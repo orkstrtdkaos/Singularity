@@ -42973,6 +42973,59 @@ console.log("\n── §516 · older ones, still true (CCODE-831) ──");
   check("§516: …and the ways to go are under the name, with the last one always in view", /\.place-card\.sheet \.map-details > button \{ order: -1;/.test(css) && /\.place-card\.sheet > \[data-cardextra\] \{ position: sticky;/.test(css) && /s\.height \+ \(box\.hang \|\| 0\)/.test(A));
 }
 
+/* ═════ §517 — THE REGION MAP UP CLOSE (CCODE-832) ═════
+ * The map was painted once and the picture stretched, so a phone opened it on names four times their size. With it: Aevi's F229, and her count of acts the code sent to the wrong place (§21). */
+console.log("\n── §517 · the region map up close (CCODE-832) ──");
+{
+  const WM = await import("../engine/worldmap.js"), ML = await import("../engine/maplabel.js"), C = await import("../engine/casefile.js"), D = await import("../engine/devreport.js"), A = rd("app.js");
+  const near = (a, b, e = 0.01) => Math.abs(a - b) < e;
+
+  // 1 · painted at the size it is looked at
+  const at = WM.viewWindow({ k: 4, cx: 0.5, cy: 0.25 }, 800, 400), big = WM.viewWindow({ k: 4, cx: 0.5, cy: 0.25 }, 3200, 1600);
+  check("§517: the same view is the same ground, however large the map was painted", near(at.sx / 800, big.sx / 3200) && near(at.sy / 400, big.sy / 1600) && near(at.sw / 800, big.sw / 3200), JSON.stringify([at, big]));
+  const edge = WM.viewWindow({ k: 2, cx: 0, cy: 1 }, 800, 400), odd = WM.viewWindow({ k: "x", cx: null }, 800, 400);
+  check("§517: …never past its edge, and nonsense is the whole map", edge.sx === 0 && edge.sy === 200 && WM.viewWindow({ k: 99 }, 800, 400).k === 4 && odd.k === 1 && odd.sx === 0 && odd.sw === 800, JSON.stringify([edge, odd]));
+  const p1 = WM.paintScale(1, 358, 188, { dpr: 3 }), p4 = WM.paintScale(3.9, 358, 188, { dpr: 3 }), desk = WM.paintScale(4, 1060, 560, { dpr: 2 });
+  check("§517: ⛔ a map seen at 4× is painted at 4×, at the screen's own sharpness", p1.pk === 1 && p1.rs === 3 && p4.pk === 4 && p4.rs === 3, JSON.stringify([p1, p4]));
+  check("§517: …and never past what a phone will hold", desk.pk === 4 && desk.rs < 2 && 1060 * 4 * 560 * 4 * desk.rs ** 2 <= 12e6 + 1, JSON.stringify(desk));
+  let round = 0; for (let k = 1; k <= 4; k += 0.01) if (WM.paintIsOff(k, WM.paintScale(k, 358, 188).pk)) round++;
+  check("§517: ⛔ a map just painted never asks to be painted again, or it would go round for ever", round === 0 && WM.paintIsOff(2, 1) && !WM.paintIsOff(1.1, 1));
+  check("§517: …and while a pinch moves it is only stretched", /clearTimeout\(_regionSettle\);\s+if \(paintIsOff\(k, _regionPaint\.pk\)\) _regionSettle = setTimeout/.test(A));
+
+  // 2 · the slow parts are done once, at the canvas's size
+  check("§517: the roads, whose ground it is, and a round city are worked out once, whatever the zoom", /routedRoadsFor\(regionId, net\.roads, ext, base, cw, ch\)/.test(A) && /territoryFor\(regionId, ext, base, walk\.w, walk\.h\)/.test(A) && /paintCrossingCity\(ctx, regionId, cw, ch, \{ x: W \/ cw, y: H \/ ch \}\)/.test(A));
+  check("§517: ⛔ …and up close it is the same city: it was laid out again to fill the larger picture", /ctx\.save\(\); ctx\.scale\(x, y\); paintCityPlan\(ctx, plan, W, H, \{ by: x \}\); ctx\.restore\(\);/.test(A) && /marks: plan\.marks\.map\(up\)/.test(A) && /`600 \$\{9 \/ by\}px/.test(A));
+  check("§517: the opening view is chosen before the map is painted, since it says how large", A.indexOf("if (_framedFor !== regionId) frameRegionView(") > 0 && A.indexOf("if (_framedFor !== regionId) frameRegionView(") < A.indexOf("= paintScale(_regionView.k, cw, ch"));
+
+  // 3 · names that don't cover each other
+  const sp = ML.labelSpace({ w: 400, h: 300 }), taken = sp.place(100, 100, 60, 14, {}), over = { x0: taken.x0 + 4, y0: taken.y0 + 2, x1: taken.x1 + 4, y1: taken.y1 + 2 };
+  check("§517: a road's far end looks before it is written, and looking takes nothing", sp.free(over) === false && sp.free({ x0: 300, y0: 200, x1: 340, y1: 214 }) === true && sp.free({ x0: 300, y0: 200, x1: 340, y1: 214 }) === true, JSON.stringify(taken));
+  check("§517: ⛔ a name is centred on its own spot when it is drawn, whatever was drawn before it", /q\.ctx\.textAlign = q\.opts\.align \|\| "center";[^\n]*\n\s*drawLabel\(q\.ctx/.test(A));
+  check("§517: a power's lines are in one box, and a town's name once", /space\.place\(L\.x, L\.y \+ 12, wide, high,/.test(A) && /parts\.forEach\(\(t, i\) => queueLabel\(ctx, t, box, "power", sOpt, -12 - \(parts\.length - 1 - i\) \* lineH\)\)/.test(A) && /!placeBox\.has\(c\.lead\.id\)/.test(A));
+  check("§517: ⛔ a name wider than a phone's map goes on two lines, and is never shrunk or cut", ML.inTwo("The Castellany of the Echo Bridge").join("|") === "The Castellany|of the Echo Bridge" && ML.inTwo("Millbrook").join("|") === "Millbrook" && ML.inTwo("The Fell Pell").length === 2, ML.inTwo("The Castellany of the Echo Bridge").join("|"));
+
+  check("§517: ⛔ the numbered badge opens its cluster, and a place nobody has told you of isn't an empty dot in it", /c\.members\.length > 1 \? \(c\.x \+ 10 - x\) \*\* 2 \+ \(c\.y - 10 - y\) \*\* 2 : Infinity/.test(A) && /name: m\.name \|\| "Unknown place"/.test(A));
+
+  // 4 · F229
+  const ask = "the two scrip and the cord owed to Pell at first light", rows = [{ ask, asks: [ask] }, { ask: "Why Carol wouldn't meet your eye", asks: ["Why Carol wouldn't meet your eye"] }, { ask: "Who cut the rope at the well?", asks: ["Who cut the rope at the well?"] }];
+  const acting = [{ kind: "truth", id: "t1", name: "The well", text: "The well is failing." }], made = why => C.readCases({ cases: [{ n: 1, is: "mood" }, { n: 2, is: "mood" }, { n: 3, is: "mystery", answer: "The miller cut it so that nobody would draw water there", by: ["The miller"], to: 1, why, clues: [{ what: "A knife with rope fibres in its hinge", where: "the mill" }, { what: "Wet boots by the mill door", where: "the mill" }], end: { how: "found", what: "The knife" }, left: { how: "obvious", what: "The miller leaves" } }] }, rows, acting, { people: ["Tal Reed", "Carol Finch", "The Miller"] });
+  const bad = made("Tal wanted the well closed."), good = made("The well is failing, and the miller knew.");
+  check("§517: ⛔ money owed is owed, whatever the answer calls it, and a mood is still a mood (F229)", bad[0].is === "owed" && bad[1].is === "mood" && C.owedPlainly("what Dray lent you") && !C.owedPlainly("why she slowed at the gate"), JSON.stringify(bad?.slice(0, 2)));
+  check("§517: ⛔ a reason that names somebody who isn't in the question is left out, and the file kept (F229)", bad[2].is === "mystery" && !bad[2].why && /the miller knew/.test(good[2].why), JSON.stringify([bad?.[2], good?.[2]?.why]));
+  check("§517: …a name is a whole word, and the person the question is about is no stranger", C.strangerIn("Talk of the well", "the well", ["Tal Reed"]) === null && C.strangerIn("Carol hid it", "Why Carol slowed", ["Carol Finch"]) === null && C.strangerIn("Tal hid it", "Why Carol slowed", ["Tal Reed"]) === "Tal Reed");
+
+  // 5 · acts sent the wrong way (§21)
+  let l; for (let i = 0; i < 49; i++) l = D.sentTo(l, i % 7 ? "scene" : "journey");
+  check("§517: every act is counted where it was sent, and fifty are needed before it says anything", D.routeSaid(undefined) === null && D.routeSaid(l).acts === 49 && D.routeSaid(l).sent.journey === 7 && !D.routeSaid(l).enough && D.sentTo(l, "nowhere") === l);
+  l = D.sentTo(l, "scene"); const m1 = D.missedRoute(l, { sent: "scene", was: "battle", said: "I hit him with the bucket", day: 3 }), m0 = D.missedRoute(l, { sent: "scene", was: "journey", said: "I look at the sky", asked: false });
+  check("§517: ⛔ one in fifty is a miss too many, and under it the code stays", D.routeSaid(l).holds && !D.routeSaid(m1).holds && D.routeSaid(m1).oneIn === 50 && D.routeSaid(m1).last[0].said === "I hit him with the bucket");
+  check("§517: …a telling that sets out when nobody asked is the telling's doing, and counted apart", D.routeSaid(m0).missed === 0 && D.routeSaid(m0).unasked === 1 && D.missedRoute(l, { sent: "scene", was: "scene" }) === l);
+  let many = l; for (let i = 0; i < 30; i++) many = D.missedRoute(many, { sent: "journey", was: "scene", said: `act ${i}` });
+  check("§517: …and the save keeps the last few only", many.last.length === 12 && D.routeSaid(many).last[0].said === "act 29" && D.routeSaid(many).missed === 30);
+  check("§517: it is in the report that play sends, and on the developer's page", D.buildDevReport({ _routes: m1 }).route.missed === 1 && D.buildDevReport({}).route === null && /\$\{nameTagsHTML\(\)\}\$\{routesHTML\(\)\}/.test(A));
+  check("§517: …an act that comes back from its own question is counted once, and the three ways it can be wrong are all watched", /if \(!activeEnc\(\) && !choice\.departureDeclined\) character\._routes = sentTo\(/.test(A) && (A.match(/routeMissed\(\{/g) || []).length === 3 && (A.match(/setOutUnseen\(resolution\?\.action/g) || []).length === 2);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

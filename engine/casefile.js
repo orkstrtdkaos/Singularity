@@ -127,7 +127,7 @@ export function caseAsk(character, rows, acting, record, { beats = [], day = nul
   const system = `You keep the answers in a story that is made up as it is told. It is told to ${you}. The storyteller has left something open, and nobody has decided what lies behind it. You decide, now and once. From here on the storyteller works from what you write, and ${you} never sees it.
 For each open question, "is" is one of these:
 "mystery": something happened, or somebody did or hides something, and there is an answer to find.
-"owed": something promised, arranged, or still to be done. That is kept elsewhere. Write nothing more for it.
+"owed": something promised, arranged, or still to be done. Money, a payment, a debt, or a thing lent or still to be handed over is always this. That is kept elsewhere. Write nothing more for it.
 "mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made. Write nothing more for it.
 "same": the answer to another one here, or to one that has a file already, answers this one too. Say which in "as": its number, or its id. Use it whenever one act lies behind both: one good answer is better than three.
 ⛔ Write out at most ${CASE.full === 2 ? "TWO" : CASE.full} mysteries in full: the ones the others hang on. Put every other question that their answer covers down as "same". A mystery you have no room for is "later": you will be asked about it again, with these answers in front of you.
@@ -136,7 +136,7 @@ For a mystery:
 - "answer": what happened and who did it. At most 45 words, plain. Use people who are in the story already, wherever one of them will do. ⛔ It must fit EVERY line of the record and of the tellings. What somebody only said may be a mistake or a lie, and then your answer has to say why they said it.
 - "because": why they did it: what they gain, fear or owe. One sentence. A deed with no reason is no answer.
 - "by": the names of those who did it and of those who keep it hidden, as the record spells them, at most three. Empty if nobody did.
-- "why": why it leads where it leads, or why it is its own. One line.
+- "why": why it leads where it leads, or why it is its own. One line. Name nobody in it who isn't in the question, in your answer or in the thing it leads to.
 - "clues": three to five things still to be found, in the order that brings the answer nearer. "what" is something ${you} could see, hear or be told, and "where" is the place, the thing or the person it is with: near enough to reach. None of them has been told yet, and each points at your answer. The last one settles it.
 - "herring": one thing already told or close by that points the wrong way, and what it really is. Null if there is none.
 - "end": what becomes of it when ${you} has worked on it for a while and not found the answer, from what the world would do. "how" is one of: "found" (${you} gets the answer after all: somebody owns up, it is overheard, it turns up), "cold" (nobody finds out now, and the trail stops there), "overtaken" (something happens that makes it matter no more), "obvious" (it comes out by itself, in front of everybody), "somebody" (another person works it out, and "who" is their name, from the record). "what" is how, in one sentence. It leaves ${you} facing what it leads to, or free to go on. Most are "found".${lean.short >= 2 ? ` The last ones came to nothing much, so this one is "found" unless it plainly can't be.` : lean.short === 0 ? " The last three were all found, so another way may suit this one." : ""}
@@ -153,6 +153,13 @@ Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery"
 }
 
 // ── WHAT COMES BACK ──
+/** ⛔ CCODE-832 (Aevi's F229): "the two scrip and the cord owed to Pell at first light" was filed as a mood and left alone. Something plainly owed is owed, whatever the answer calls it. Pure. */
+export const owedPlainly = ask => /\b(?:ow(?:e|es|ed|ing)|debts?|unpaid|repay|pay(?:ment|able)?|lent|loaned|borrowed|scrip|coins?)\b/i.test(String(ask || ""));
+/** ⛔ …and the reason for another question named somebody who wasn't there. Is anybody of `people` in `said` who is nowhere in `from`? Pure. */
+export function strangerIn(said, from, people = []) {
+  const has = (s, w) => new RegExp(`(?<![\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u").test(String(s || "")), words = n => String(n || "").split(/\s+/).filter(w => w.length > 2 && /^\p{Lu}/u.test(w) && !/^(?:The|Old|Of|And)$/.test(w));
+  return people.find(n => words(n).some(w => has(said, w)) && !words(n).some(w => has(from, w))) || null;
+}
 const ISNT = { owed: "owed", promise: "owed", arranged: "owed", mood: "mood", feeling: "mood", choice: "mood" };
 /** ⛔ CCODE-826 (Aevi's F228): what was finished in an answer that was cut off. Five files didn't fit in the room there was, the JSON never closed, and all of it was thrown away, the good files too. Reads whole entries of the list and stops at the one that breaks off. Pure. */
 export function closedFiles(raw) {
@@ -175,7 +182,7 @@ export function readWay(x, { away = false, you = null } = {}) {
   const days = Number(o.days); return { how, ...(what ? { what } : {}), ...(how === "somebody" ? { who } : {}), ...(away && Number.isFinite(days) && days > 0 ? { days: Math.min(30, Math.max(2, Math.round(days))) } : {}) };
 }
 /** The answer, one for each question, null where there is nothing that can be used. Pure. */
-export function readCases(raw, rows, acting, { you = null, others = [] } = {}) {
+export function readCases(raw, rows, acting, { you = null, others = [], people = [] } = {}) {
   // CCODE-828: another player's character does what that player says. A file that has one of them as the doer is no file, and an ending or a clue that needs one of them is left out
   const theirs = s => others.some(n => new RegExp(`(?<![\\p{L}])${(n.split(" ").find(w => w.length > 3) || n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u").test(String(s || "")));
   let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { o = closedFiles(raw); } }
@@ -183,14 +190,14 @@ export function readCases(raw, rows, acting, { you = null, others = [] } = {}) {
   const out = rows.map(() => null);
   for (const x of o.cases) {
     const i = Number(x?.n) - 1, is = String(x?.is || "").toLowerCase().trim(); if (!rows[i] || out[i]) continue;
-    if (ISNT[is]) { out[i] = { is: ISNT[is] }; continue; }
+    if (ISNT[is]) { out[i] = { is: ISNT[is] === "mood" && rows[i].asks.some(owedPlainly) ? "owed" : ISNT[is] }; continue; }
     if (is === "same") { const as = /^m\d+$/i.test(String(x.as || "").trim()) ? String(x.as).trim().toLowerCase() : rows[Number(x.as) - 1] && Number(x.as) - 1 !== i ? Number(x.as) - 1 : null; if (as !== null) out[i] = { is: "same", as }; continue; }
     const what = line(x.answer, 380), because = typeof x.because === "string" ? line(x.because, 220) : "", answer = because && !what.includes(because) ? `${bare(what)}. ${because}` : what, clues = arr(x.clues).map(c => (typeof c === "string" ? { what: line(c, 200) } : { what: line(c?.what, 200), ...(c?.where ? { where: line(c.where, 120) } : {}) })).filter(c => c.what && !theirs(`${c.what} ${c.where || ""}`)).slice(0, 5);
     if (answer.split(" ").length < 5 || clues.length < 2 || [].concat(x.by || []).some(theirs)) continue;
     const at = acting[Number(x.to) - 1] || null, by = [].concat(x.by || []).filter(n => typeof n === "string" && n.trim() && !/^(?:null|none|nobody|no one)$/i.test(n.trim())).map(n => line(n, 80)).slice(0, 3), to = at?.kind === "want" && by.some(n => sameName(at.who, n)) ? null : at, s = (k, n) => (typeof x[k] === "string" && x[k].trim() && !/^(?:null|none|nothing)\.?$/i.test(x[k].trim()) ? { [k]: line(x[k], n) } : {});
     // whoever did it doesn't work it out: they own up, and it is out
     const ownsUp = w => (!w || theirs(`${w.what || ""} ${w.who || ""}`) ? null : w.how === "somebody" && by.some(n => sameName(n, w.who)) ? { ...w, how: "obvious", who: undefined } : w), ends = ownsUp(readWay(x.end, { you })), left = ownsUp(readWay(x.left, { away: true, you }));
-    out[i] = { is: "mystery", answer, clues, ...(to ? { back: { kind: to.kind, id: to.id, name: to.name } } : {}), ...s("why", 220), ...(theirs(x.herring) ? {} : s("herring", 240)), ...(ends?.what ? { end: ends.what } : {}), ...(ends && ends.how !== "found" ? { ending: ends.how, ...(ends.who ? { endWho: ends.who } : {}) } : {}), ...(left ? { left } : {}), ...(by.length ? { by } : {}) };
+    out[i] = { is: "mystery", answer, clues, ...(to ? { back: { kind: to.kind, id: to.id, name: to.name } } : {}), ...(strangerIn(x.why, [rows[i].ask, ...rows[i].asks, answer, ...by, at?.name, at?.text, ...clues.map(c => `${c.what} ${c.where || ""}`)].join(" . "), people) ? {} : s("why", 220)), ...(theirs(x.herring) ? {} : s("herring", 240)), ...(ends?.what ? { end: ends.what } : {}), ...(ends && ends.how !== "found" ? { ending: ends.how, ...(ends.who ? { endWho: ends.who } : {}) } : {}), ...(left ? { left } : {}), ...(by.length ? { by } : {}) };
   }
   return out;
 }
@@ -279,7 +286,7 @@ export async function askCases(character, rows, acting, record, ask = {}, { call
   try {
     const { system, user } = caseAsk(character, rows, acting, record, ask);
     const raw = await Promise.race([call([{ role: "user", content: user }], { task: "case-file", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const cases = readCases(raw, rows, acting, { you: character?.name, others: playedByOthers(character) }); if (cases) return done({ cases });
+    const cases = readCases(raw, rows, acting, { you: character?.name, others: playedByOthers(character), people: Object.values(character?.npcRegistry || {}).map(p => p?.name).filter(Boolean) }); if (cases) return done({ cases });
     return done({ cases: rows.map(() => null), error: meta?.stop_reason === "max_tokens" ? `the answer was cut off at ${meta.usage?.output_tokens || "its"} tokens, with no file finished` : "the answer had no files in it" });   // it was asked and paid for, so it counts as a try (a call that never came back doesn't)
   } catch (err) { return done({ cases: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }

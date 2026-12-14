@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.36.4",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The region map is sharp up close",
+          "summary": "The map is now drawn at the size you look at it. Names stay small and clear when you zoom in, and they no longer run off the edge or cover each other."
+        },
+        {
+          "kind": "fix",
+          "title": "Places that stand close together",
+          "summary": "Where a gold number shows that several places share a spot, you can press the number to spread them out. A place nobody has told you about says \"Unknown place\"."
+        },
+        {
+          "kind": "internal",
+          "title": "Where acts are sent",
+          "summary": "The developer page counts how often the game read what you did as the wrong kind of act."
+        }
+      ]
+    },
+    {
       "version": "2.36.3",
       "date": "2026-12-14",
       "entries": [

@@ -6425,8 +6425,9 @@ await (async () => {
     check("675/M1: ⛔ …and BOTH painters draw in CSS units through a transform — or every font renders half size",
       (() => {
         // the region map and the globe each: set the ratio transform, and derive their frame by dividing it out
-        const region = /ctx\.setTransform\(dpr, 0, 0, dpr, 0, 0\);/.test(src)
-          && /const W = Math\.round\(cv\.width \/ dpr\), H = Math\.round\(cv\.height \/ dpr\);/.test(src);
+        // CCODE-832: the region's painting is as large as it is looked at, so its transform is that painting's own dots to a map pixel (`rs`)
+        const region = /ctx\.setTransform\(rs, 0, 0, rs, 0, 0\);/.test(src)
+          && /const cw = Math\.round\(cv\.width \/ dpr\), ch = Math\.round\(cv\.height \/ dpr\);/.test(src);
         const globe = /const GW = \(\) => cv\.width \/ dprOf\(\), GH = \(\) => cv\.height \/ dprOf\(\);/.test(src)
           && /ctx\.setTransform\(dprOf\(\), 0, 0, dprOf\(\), 0, 0\);/.test(src);
         return region && globe;
@@ -6441,7 +6442,7 @@ await (async () => {
     check("675/M1: ⛑ …and the view's own maths is in the SAME unit the marks were laid out in",
       // the hit tests, the hover chip and the zoom/pan all convert into CSS map pixels; the one place the two
       // units meet is the blit, which multiplies its SOURCE rectangle because the source is device-sized
-      /ctx\.drawImage\(_regionOff, sx \* dprB, sy \* dprB, sw \* dprB, sh \* dprB, 0, 0, cv\.width, cv\.height\);/.test(src)
+      /ctx\.drawImage\(_regionOff, sx \* rs, sy \* rs, sw \* rs, sh \* rs, 0, 0, cv\.width, cv\.height\);/.test(src)
       && /const mapDims = \(\) => \(\{ mw: cv\.width \/ dprOf\(\), mh: cv\.height \/ dprOf\(\) \}\);/.test(src),
       "a hit test in device pixels against marks laid out in CSS pixels picks the wrong place at 2×");
     // ⛔ AND THE GLOBE HAD NO CSS AT ALL — which was a layout bug before it was a resolution one.
@@ -24294,7 +24295,7 @@ await (async () => {
   const src4 = readFileSync(join(root, "app.js"), "utf8").replace(/\r\n/g, "\n");   // ⛑ CRLF-proof: a rebase can hand back a CRLF checkout
   const body4 = (fn) => { const a = src4.indexOf("function " + fn); const b = src4.indexOf("\nfunction ", a + 10); return a < 0 ? "" : src4.slice(a, b < 0 ? a + 40000 : b); };
   check("678/L4: ONE city painter for two tiers — `paintCityPlan` draws the region's Crossing and a city place's own ground; the local tier builds its plan from `cityPlacesOf` and takes its hits from the plan's marks",
-    /return paintCityPlan\(ctx, plan, W, H\);/.test(body4("paintCrossingCity")) && /function paintCityPlan\(ctx, plan, W, H, \{ ring = true, rim = true \}/.test(src4)
+    /return paintCityPlan\(ctx, plan, W, H\);/.test(body4("paintCrossingCity")) && /function paintCityPlan\(ctx, plan, W, H, \{ ring = true, rim = true(?:, by = 1)? \}/.test(src4)
       && /if \(isCityPlace\(locationId, CONTENT\)\)/.test(body4("paintLocalCanvas")) && /cityPlacesOf\(layout, \{ nameOf: nameOfC \}\)/.test(body4("paintLocalCanvas"))
       && /paintCityPlan\(ctx, plan, W, H, \{ ring: false, rim: true \}\)/.test(body4("paintLocalCanvas")) && /plan\.marks\.map\(\(m\) => \(\{ id: m\.id, x: m\.x, y: m\.y/.test(body4("paintLocalCanvas")));
   // L5 · depth
@@ -24373,12 +24374,12 @@ await (async () => {
     && (() => { const a = LMr.lookRand(7, 3), b = LMr.lookRand(7, 3), c = LMr.lookRand(8, 3); return a === b && a !== c && a >= 0 && a < 1; })());
   check("678/rulings: ⛔ …and the painter draws them — the fade past the middle, the drift of the DRAWN road only (the route, the marks and the clicks untouched), one fake road by the per-open seed, the hatched edge — and the hint under the title says so",
     /if \(regionLook\(regionId, CONTENT\)\?\.look === "fading"\) \{/.test(paintR) && /ctx\.scale\(1, H \/ W\);\s*\n\s*const fg = ctx\.createRadialGradient\(0, 0, W \* 0\.30, 0, 0, W \* 0\.52\);/.test(paintR)
-    && /const drift = \(pts, k\) => unsteady \? pts\.map/.test(paintR) && /const lines = routed\.roads\.map\(\(r, k\) => \(\{ r, pts: drift\(smoothRoad\(r\.points\), k\) \}\)\);/.test(paintR)
+    && /const drift = \(pts, k\) => unsteady \? pts\.map/.test(paintR) && /const lines = routed\.roads\.map\(\(r, k\) => \(\{ r, pts: drift\(smoothRoad\(evenRoad\(r\.points, [^\n]*\)\.map\(up832\), [^\n]*\), k\) \}\)\);/.test(paintR)
     && /if \(regionLook\(regionId, CONTENT\)\?\.look === "lying" && marks416\.length >= 2\) \{/.test(paintR) && /const joined = new Set\(net\.roads\.map\(\(r\) => `\$\{r\.a\}\|\$\{r\.b\}`\)\);/.test(paintR)
     && /const roaded = new Set\(net\.roads\.flatMap\(\(r\) => \[r\.a, r\.b\]\)\);/.test(paintR) && /if \(!roaded\.has\(ida\) \|\| !roaded\.has\(idb\)\) continue;/.test(paintR) && !/to nowhere/.test(paintR.replace(/\/\/[^\n]*/g, ""))
     && /ell\(0\.52\); ell\(0\.30\); ctx\.clip\("evenodd"\); ctx\.setLineDash\(\[5, 4\]\); strokeRoads\(\);/.test(paintR) && /ctx\.quadraticCurveTo\(mid\.x, mid\.y, B\.x, B\.y\)/.test(paintR)
     && /if \(isSpreading\(m\.id, CONTENT\)\) \{/.test(paintR) && /function reseedRegionMap\(\) \{ _regionOpenSeed = Date\.now\(\) % 100000; \}/.test(srcR)
-    && /reseedRegionMap\(\);\s*\/\/[^\n]*change of region/.test(paintR) && /querySelectorAll\("#open-map, \[data-open-map\]"\)\) mapBtn\.onclick = \(\) => \{ reseedRegionMap\(\); renderMap\(\); \};/.test(srcR)
+    && /reseedRegionMap\(\);\s*\/\/[^\n]*change of region/.test(bodyR("frameRegionView")) && /if \(_framedFor !== regionId\) frameRegionView\(/.test(paintR) /* CCODE-832: the frame is chosen before the painting */ && /querySelectorAll\("#open-map, \[data-open-map\]"\)\) mapBtn\.onclick = \(\) => \{ reseedRegionMap\(\); renderMap\(\); \};/.test(srcR)
     && /const look = regionLook\(focusRegion, CONTENT\); if \(look\?\.hint\) says\.push\(look\.hint\);/.test(mapR) && /says\.push\(spreadingSay\(/.test(mapR) && !/Math\.random\(\)/.test(paintR));
   check("678/rulings: ⛔ the roads draw for EVERY region — the routed roads, the exits and their labels are no longer nested under the authored-map guard that only 8 of 39 regions pass; only the named ground still reads the authored map",
     !/if \(authoredMap\) \{/.test(paintR) && /for \(const g of authoredMap\?\.namedGround \|\| \[\]\) \{/.test(paintR)

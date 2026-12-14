@@ -252,6 +252,8 @@ export function labelSpace() {
     /** ⛔ IS THIS BOX STILL HELD? The question a deferred draw has to ask, because a box reserved early can be
      *  evicted by something better-ranked arriving later — and ink already on the canvas cannot be taken back. */
     holds: (b) => !!b && taken.includes(b),
+    /** Is this ground free? Asked, and not taken. (CCODE-832: a road's far end looks before it is written, and never takes a town's ground.) */
+    free: (b) => !!b && !hits(b),
     /** ⛔ THE CHECK A GATE CAN RUN: no two reserved boxes intersect. Aevi: *"that gate could not have passed
      *  this map."* It is the boxes that matter, and asserting the source text is how mine stayed green. */
     overlaps() {
@@ -289,6 +291,13 @@ export function drawLabel(ctx, text, x, y, kind = "place", opts = {}) {
   const w = ctx.measureText(t).width;
   if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
   return { text: t, x, y, w };
+}
+
+/** CCODE-832: a name in two lines, broken where the longer of them is shortest. One word stays one line. Pure. */
+export function inTwo(name) {
+  const w = String(name || "").trim().split(/\s+/); if (w.length < 2) return [w.join(" ")];
+  const cut = (i) => [w.slice(0, i).join(" "), w.slice(i).join(" ")], longest = (p) => Math.max(p[0].length, p[1].length) + (/\b(?:of|the|and|in|to|at|for)$/i.test(p[0]) ? 4 : 0);   // a line doesn't end on a small word where it can help it
+  return w.slice(1).map((_, i) => cut(i + 1)).reduce((a, b) => (longest(b) < longest(a) ? b : a));
 }
 
 /** ⛑ HOW BIG A POWER'S NAME IS, from how much ground it holds — Aevi's "size scaled to its ground (15–22px)".

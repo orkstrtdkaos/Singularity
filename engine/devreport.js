@@ -56,6 +56,31 @@ export function fieldCoverage(records, fields) {
   return out;
 }
 
+/* ── CCODE-832 · WHERE THE CODE SENT AN ACT, AND WHERE IT TURNED OUT TO BELONG (Aevi's agent architecture, §21) ──
+ * Erik, 2026-12-14: an agent can be plain code, and the orchestrator stays code "until a played moment says otherwise". This counts those moments.
+ * ⛔ An act goes one of three ways: told as a scene, taken as setting out, or taken as a fight. It is MISSED only when play itself showed it: the player said
+ * they weren't going anywhere, or the telling set out (or opened a fight) that the player's own words had asked for and the code hadn't seen.
+ * ⚠️ A telling that sets out when nobody asked is the telling's doing, and is counted apart (`unasked`). A log, and nothing acts on it. */
+export const ROUTES = { scene: "told as a scene", journey: "taken as setting out", battle: "taken as a fight" };
+const MISSES_KEPT = 12;
+/** One more act sent somewhere. `to`: a key of ROUTES. */
+export function sentTo(log, to) {
+  const l = log || {}; if (!ROUTES[to]) return l;
+  return { ...l, acts: (l.acts || 0) + 1, sent: { ...(l.sent || {}), [to]: (l.sent?.[to] || 0) + 1 } };
+}
+/** …and one that belonged somewhere else. `asked: false`: nobody's words asked for it, so the code was right and the telling wasn't. */
+export function missedRoute(log, { sent, was, said = "", day = null, asked = true } = {}) {
+  const l = log || {}; if (!ROUTES[sent] || !ROUTES[was] || sent === was) return l;
+  if (!asked) return { ...l, unasked: (l.unasked || 0) + 1 };
+  return { ...l, missed: (l.missed || 0) + 1, last: [...(l.last || []), { day, sent, was, said: String(said || "").slice(0, 160) /* prose-cap-ok: a log line for a developer */ }].slice(-MISSES_KEPT) };
+}
+/** The counts as anybody reads them, or null when no act has been sent anywhere. `enough`: whether there are the fifty acts her rule is about. `holds`: under 1 in 50, so the code stays. */
+export function routeSaid(log) {
+  const acts = log?.acts || 0; if (!acts) return null;
+  const missed = log.missed || 0;
+  return { acts, sent: { scene: 0, journey: 0, battle: 0, ...(log.sent || {}) }, missed, unasked: log.unasked || 0, enough: acts >= 50, holds: missed * 50 < acts, oneIn: missed ? Math.round(acts / missed) : null, last: [...(log.last || [])].reverse() };
+}
+
 /** The whole report, derived from the save plus the small tallies play keeps. Pure — no I/O, no globals,
  *  so the suite can build one from a fixture and assert its shape without a browser or a network. */
 export function buildDevReport(character, { build = null, vocabulary = [], promptRows = null, promptBlocks = null, orders = null, nameTags = null, contentCounts = null, field = null } = {}) {
@@ -159,6 +184,7 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     promptBlocks: promptBlocks || null,   // CCODE-821: how often each part of the prompt changes, and how much of it from the top is what was sent last turn
     orders: orders || null,   // CCODE-827: the orders the prompt has been put in, and for each how many tellings, what they cost to read, how much came from the cache, and how often something went wrong; `better`, the votes on one turn told both ways
     nameTags: nameTags || null,   // CCODE-822: how many of the names in a telling say who they are
+    route: routeSaid(c._routes),   // CCODE-832 (§21): how many acts the code sent to a scene, a journey or a fight, how many of those belonged elsewhere (`missed`), and the last few of them in the player's words
     world: contentCounts || null,
   };
 }

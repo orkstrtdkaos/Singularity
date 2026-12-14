@@ -446,6 +446,27 @@ export function openingFrame(pts = [], W = 0, H = 0, { margin = 0.18, maxK = 4, 
   return { k, cx: ((x0 + x1) / 2) / W, cy: ((y0 + y1) / 2) / H, box: { x0, y0, x1, y1 } };
 }
 
+/** ⛔ CCODE-832 · THE PART OF A PAINTED MAP A VIEW SHOWS, in the painted map's own pixels. `W`×`H` is the whole painting; `view` says how
+ *  close (`k`) and where (`cx`, `cy`, as shares of the whole), so the same view means the same ground however large the painting is.
+ *  ⛑ Clamped, so it can never be panned off the map's edge. */
+export function viewWindow(view = {}, W = 0, H = 0, { maxK = 4 } = {}) {
+  const k = Math.max(1, Math.min(maxK, Number(view.k) || 1)), sw = W / k, sh = H / k;
+  const at = (c, full, part) => Math.max(0, Math.min(full - part, (Number.isFinite(Number(c)) ? Number(c) : 0.5) * full - part / 2));
+  return { k, sw, sh, sx: at(view.cx, W, sw), sy: at(view.cy, H, sh) };
+}
+/** ⛔ CCODE-832 · HOW LARGE TO PAINT A MAP SEEN AT `k`. ⚠️ It was painted once at 1× and that picture was stretched, so a map opened on the
+ *  places somebody knows (often at 4×) showed 13 px names at 52, soft, and on top of each other. Painted at the size it is looked at,
+ *  a name is its own size, and two places 8 px apart are 32 apart and have a name each.
+ *  ⛑ `rs` is how many stored dots go to one map pixel: the screen's own, less where the whole would pass `maxDots` (a phone refuses a
+ *  canvas past about 16 million). */
+export function paintScale(k = 1, w = 0, h = 0, { dpr = 1, maxK = 4, maxDots = 12e6 } = {}) {
+  const pk = Math.max(1, Math.min(maxK, Math.round((Number(k) || 1) * 4) / 4));
+  const dots = Math.max(1, w * pk * h * pk);
+  return { pk, rs: Math.min(Math.max(1, dpr), Math.sqrt(maxDots / dots)) };
+}
+/** Is a picture painted for `pk` too far from the `k` it is seen at? A small difference is only stretched; `paintScale`'s own rounding never asks. */
+export function paintIsOff(k = 1, pk = 1) { return Math.abs((Number(k) || 1) / (Number(pk) || 1) - 1) > 0.15; }
+
 export function placeLabels(items = [], { pad = 2 } = {}) {
   // ✅ `hiddenInto` IS NEW: hidden id → the id that displaced it. This function has always computed it (`hit.id`)
   // and thrown the pairing away, keeping only the tally — so a caller that places twice could not carry a dropped

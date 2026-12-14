@@ -69,8 +69,8 @@ import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: wh
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
 import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
-import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES } from "./engine/maplabel.js";
-import { openingFrame, placeCardBox, sheetAfterDrag } from "./engine/worldmap.js";
+import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
+import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
 import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations } from "./engine/mapstate.js";
 // ⛔ SNG-679 H1: ONE hold reader for all three tiers. "Nothing draws a hold any other way."
@@ -117,7 +117,7 @@ wireDeathModel(DeathModel);
 import { carriageOf, voyageOf, isMoored, canSail, sailHolding, voyageLine, featureRuling, canBuildOn } from "./engine/carriage.js";
 import { roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mountsAt, healingAt, quarteringOf, vaultOf, chargeOf, chargeWord, depositToVault, withdrawFromVault, holdingFieldSources, sellPlanFor, stockPolicyFor, clearingQuote, startClearing, clearingHands, setClearingHands, payArrears, arrearsSaid, holdRepairCost } from "./engine/holdings.js";   // ⛔ CCODE-429: a hold has room · CCODE-430: a yard trains   // B6b: the holding that moves
 import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, payOff, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
-import { buildDevReport, unknownOpsIn } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
+import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
@@ -243,7 +243,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.36.3";
+const APP_VERSION = "2.36.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4658,7 +4658,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. Whoever else the last telling showed doing something is asked too, in short, on the cheap model. It is <strong>one more call for each of them: two people in full and four in short at most</strong>. They all go at the same time, on the key this browser plays with, and take a few seconds more. The page then shows what they wanted, and can tell the same turn without it. On in developer play until you switch it off here; <code>?mind=0</code> in the address leaves it off for one visit.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}${(() => { const s = character?._mindTrial?.short, w = character?._mindTrial?.scenes; return `${s?.asked ? ` In short, ${s.asked} time${s.asked === 1 ? "" : "s"}${s.failed ? `, ${s.failed} with no answer` : ""}; on average ${(s.ms / s.asked / 1000).toFixed(1)} seconds, ${Math.round(s.read / s.asked)} tokens read and ${Math.round(s.wrote / s.asked)} written.` : ""}${w?.turns ? ` A turn asks ${(w.people / w.turns).toFixed(1)} people and waits ${(w.ms / w.turns / 1000).toFixed(1)} seconds for all of them together.` : ""}`; })()}</span>
     </div>${mindRecordHTML()}
-    ${stepsHTML()}${promptLogHTML()}${ordersHTML()}${nameTagsHTML()}
+    ${stepsHTML()}${promptLogHTML()}${ordersHTML()}${nameTagsHTML()}${routesHTML()}
     <div class="mach-lever"><span class="mach-label">The Canon keeper (trial)</span>
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
@@ -12874,6 +12874,11 @@ function promptLogHTML() {
       <span class="hint">Counted over ${l.turns} turn${l.turns === 1 ? "" : "s"}${l.compared ? `, ${l.compared} of them against the turn before. From the top, <strong>${l.sameFromTop}%</strong> of it was word for word what was sent last time (about ${l.chars.toLocaleString("en-US")} characters a turn, after the fixed rules). What broke the run most: ${esc(l.breaksAt.slice(0, 3).map(b => `${b.block} (${b.times})`).join(", "))}.` : ". The next turn has something to be compared with."}</span>
     </div>${l.wrong.length ? `<details class="mind-waiting" open><summary>Said to change less often than it does, or more (${l.wrong.length})</summary>${l.wrong.map(w => `<div class="mind-grown"><span><strong>${esc(w.block)}</strong> <span class="hint">${esc(w.row)}</span>: its row says ${esc(CHANGES[w.says])}, and it changed in ${w.changed}% of ${w.of} turns</span></div>`).join("")}</details>` : ""}${l.compared ? `<details class="mind-waiting"><summary>Every part, the dearest first (${l.blocks.length})</summary>${l.blocks.map(b => `<div class="mind-grown"><span><strong>${esc(b.block)}</strong> <span class="hint">${esc(b.tier)}</span>: sent ${b.sent}, ${b.changed == null ? "never twice running" : `changed ${b.changed}% of the time`}, ${b.chars.toLocaleString("en-US")} characters</span></div>`).join("")}</details>` : ""}`;
 }
+function routesHTML() {   // CCODE-832
+  const r = routeSaid(character?._routes); if (!r) return "";
+  return `<div class="mach-lever"><span class="mach-label">Where your acts were sent</span>
+      <span class="hint">The game read <strong>${r.acts}</strong> of your acts: ${r.sent.scene} ${ROUTES.scene}, ${r.sent.journey} ${ROUTES.journey} and ${r.sent.battle} ${ROUTES.battle}. <strong>${r.missed}</strong> belonged somewhere else${r.oneIn ? `, about 1 in ${r.oneIn}` : ""}. ${r.enough ? (r.holds ? "That is under 1 in 50, so the game's own rules go on deciding this." : "That is 1 in 50 or more, so it is worth asking a model to decide it.") : "Fifty acts are needed before that says much."}${r.unasked ? ` In ${r.unasked} more, the GM set out when nobody had asked to.` : ""}</span></div>${r.last.length ? `<details class="mind-waiting"><summary>The last ones that belonged somewhere else (${r.last.length})</summary>${r.last.map(m => `<div class="mind-grown"><span>Day ${m.day ?? "?"}: “${esc(m.said)}” was ${ROUTES[m.sent]}, and should have been ${ROUTES[m.was]}.</span></div>`).join("")}</details>` : ""}`;
+}
 function nameTagsHTML() {   // CCODE-822
   const t = tagsSaid(character?._nameTags); if (!t) return "";
   const list = l => l.map(x => `${esc(x.name)}${x.times > 1 ? ` (${x.times})` : ""}`).join(", ");
@@ -14742,6 +14747,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // ⛑ SO THE PARAGRAPH COMES FIRST AND THE BUTTON FOLLOWS IT. `encounterArrival` is pure and invents no
     // prose: it restores the GM's own line, or — when there is no line and no mention — says there is
     // nothing honest to offer, and the fight is not offered at all.
+    if (nd && !character.activeEncounter && encounterKind(nd) === "fight" && !resolution?.action?.intentRung && (resolution?.action?.intentTags || []).includes("attack")) routeMissed({ sent: "scene", was: "battle", said: resolution.action.exactWords || resolution.action.label });   // CCODE-832
     if (nd && !character.activeEncounter && !(turn.choices || []).some(c => c.encounterId === nd.id)) {
       const arrival = encounterArrival(turn.narration, nd);
       // ⚠️ ITALIC AND ITS OWN PARAGRAPH, the same shape every other engine-restored beat in applyTurn wears,
@@ -15176,7 +15182,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (unearnedMove) {
       const dest = CONTENT.locations[destId];
       refusedMove = true;
-      logOpOutcome("moveTo", "refused-unearned");
+      logOpOutcome("moveTo", "refused-unearned"); setOutUnseen(resolution?.action, dest?.name || moveRef);
       character._pendingArrival = { ref: moveRef, name: dest?.name || moveRef, destId };
       character._correctionAside = [character._correctionAside,
         `You are still at ${CONTENT.locations[character.currentLocationId]?.name || "where you stood"} — the beat spoke of ${dest?.name || moveRef}, but you never set out. The road is yours to take.`]
@@ -15189,7 +15195,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       const plan387 = journeyPlanFor(destId);
       if (plan387) {
         refusedMove = true;
-        logOpOutcome("moveTo", "journey-planned");
+        logOpOutcome("moveTo", "journey-planned"); if (!askedToTravel) setOutUnseen(resolution?.action, plan387.destName);
         if (character.journey?.destId !== destId) logJourney(plan387);
         character._correctionAside = [character._correctionAside, character.journey?.underway
           ? `You are still at ${CONTENT.locations[character.currentLocationId]?.name || "where the road stopped"} — the rest of the road to ${plan387.destName} is taken up from the journey card.`
@@ -15957,6 +15963,7 @@ async function onChoice(choice) {
       cost: "Setting out spends the days on the road, and the scene here ends.",
       options: [{ id: "go", label: road761.underway ? `Take up the road to ${road761.destName}` : `Set out for ${road761.destName}` }, { id: "stay", label: "Not yet, stay here" }] } : null;
     const gate = harmGate || depGate || roadGate;
+    if (!activeEnc() && !choice.departureDeclined) character._routes = sentTo(character._routes, harmGate ? "battle" : gate ? "journey" : "scene");   // CCODE-832: an act come back from its own question was counted when it was asked
     if (gate) {
       character._pendingIntent = { ...gate, resume: { choice } };
       saveCharacter(character); // reload-safe: the card reappears; nothing has committed
@@ -16684,6 +16691,15 @@ function travelIntentOf(action) {
   return { ref: cand, name: CONTENT.locations[destId].name, destId, guessed: true };
 }
 
+/** CCODE-832: an act play showed was sent the wrong way (`devreport.js`), in the player's words. */
+function routeMissed(m) { character._routes = missedRoute(character._routes, { day: readClock(character.clock).day, ...m }); }
+/** …the telling set out for a place and the code had not seen a journey in the act. It was missed only if their own words asked to go, or named the place, and weren't talk about going. */
+function setOutUnseen(action, placeName) {
+  if (!action) return;
+  const said = action.exactWords || action.label || "", place = normName(String(placeName || "").replace(/^the\s+/i, ""));
+  routeMissed({ sent: "scene", was: "journey", said, asked: !action.departureDeclined && !isSpeechAct(action.label) && (TRAVEL_PHRASE.test(said) || (!!place && normName(said).includes(place))) });
+}
+
 /** CCODE-762: the place as the player themself wrote it, or null — never a name the parser supplied. */
 function saidPlace(ti, action) {
   const ref = String(ti?.ref || "").trim();
@@ -16754,6 +16770,7 @@ async function answerIntent(optionId) {
       // ⛑ The act proceeds, marked as declined so nothing reads a journey into it. A destination the player
       // NAMED is different — there, "stay" means what it says and the road keeps.
       if (g.guessed) {
+        routeMissed({ sent: "journey", was: "scene", said: g.resume.choice.exactWords || g.resume.choice.label });
         saveCharacter(character);
         await onChoice({ ...g.resume.choice, departureDeclined: true });
         return;
@@ -17659,6 +17676,13 @@ function routedRoadsFor(regionId, netRoads, ext, base, W, H) {
   return out;
 }
 
+/** ⛔ CCODE-832: the walk's own teeth, taken out before the road is drawn larger than it was walked. ⚠️ Seen: at 4× a road that stepped one
+ *  cell up and one along for ten cells was drawn as a saw. The ends stay where the places are. */
+function evenRoad(pts, passes = 0) {
+  let p = pts;
+  for (let n = 0; n < passes && p.length > 2; n++) p = p.map((q, i) => (i === 0 || i === p.length - 1 ? q : { ...q, x: (p[i - 1].x + 2 * q.x + p[i + 1].x) / 4, y: (p[i - 1].y + 2 * q.y + p[i + 1].y) / 4 }));
+  return p;
+}
 /** ⛑ A least-cost path on a 2px grid moves in eight directions, so it arrives as a staircase. The SMOOTHING
  *  LIVES HERE, in the drawing, and not in the router: the router returns the route that was actually cheapest,
  *  and a smoothed copy of it is a picture of that route. Two passes of Chaikin, which keeps the ends pinned. */
@@ -17818,8 +17842,8 @@ const _hexRGB = (h) => {
 /** ⛔ B5 · WHOSE GROUND, PAINTED. ✅ AEVI: *"Fill in the owner's colour, fading to the reach's edge; borders by
  *  contouring each owner's blurred membership at 0.5 (dark casing, colour core); contested ground striped in both
  *  colours."* Plus R4.3's relations and R4.2's realm. */
-function paintTerritory(ctx, base, ext, regionId, W, H) {
-  const hit = territoryFor(regionId, ext, base, W, H);
+function paintTerritory(ctx, base, ext, regionId, W, H, walk = { w: W, h: H }) {
+  const hit = territoryFor(regionId, ext, base, walk.w, walk.h);   // ⛑ CCODE-832: whose ground it is doesn't change with the zoom, so it is walked once
   const T = hit?.T;
   if (!T || !T.powers.length) return null;
   // ⛔ M5 (SNG-675) — ✅ AEVI: *"no fill, one violet … the mock fills each power's ground in its own hue."*
@@ -17945,18 +17969,22 @@ function paintTerritory(ctx, base, ext, regionId, W, H) {
     // is *"no louder than a hut's"* — her words, and the whole point of the row.
     const size = powerSize(L.area || 0, (T.gw * T.gh) || 1);
     const sOpt = { colour: L.colour, size };
-    const wName = (drawLabel(mctx, name, -9999, -9999, "power", sOpt)?.w) || 0;
+    // CCODE-832: "The Castellany of the Echo Bridge" is wider than a phone's whole map. It is never shrunk, so it goes on two lines
+    const inkOf = (t) => (drawLabel(mctx, t, -9999, -9999, "power", sOpt)?.w) || 0, parts = inkOf(name) > walk.w * 0.85 ? inTwo(name) : [name];
+    const wName = Math.max(...parts.map(inkOf)), lineH = Math.round(size) + 2, high = Math.round(size) + 14 + (parts.length - 1) * lineH, step = high + 6;
     const wUnder = (drawLabel(mctx, under, -9999, -9999, "powerUnder", {})?.w) || 0;
     const wide = Math.max(wName, wUnder);
     // ⛔ D1 — THE SHARED SPACE, not a local list. The place names, the named ground, the field sources and
     // the road exits all reserve from the same one, so a power can no longer be lettered across a town.
-    const box = space.place(L.x, L.y, wide, Math.round(size) + 14,
+    // ⛔ CCODE-832: the box holds BOTH lines. It stopped 4 px under the name, and the second line is 12 px under, so a town's name could be set on it
+    const box = space.place(L.x, L.y + 12, wide, high,
       { kind: "power", clampTo: { w: W, h: H },
-        offsets: [[0, 0], [0, -(size + 20)], [0, size + 20], [-wide / 2 - 12, 0], [wide / 2 + 12, 0]] });
+        offsets: [[0, 0], [0, -step], [0, step], [-wide / 2 - 12, 0], [wide / 2 + 12, 0],
+          [0, -2 * step], [0, 2 * step], [-wide / 2 - 40, -step], [wide / 2 + 40, -step], [-wide / 2 - 40, step], [wide / 2 + 40, step]] });   // CCODE-832: a little further off before it goes unsaid
     if (!box) continue;                          // dropped, not shrunk — the border still says whose this is
     ctx.textAlign = "center";
-    queueLabel(ctx, name, box, "power", sOpt);
-    queueLabel(ctx, under, box, "powerUnder", {}, 12);
+    parts.forEach((t, i) => queueLabel(ctx, t, box, "power", sOpt, -12 - (parts.length - 1 - i) * lineH));
+    queueLabel(ctx, under, box, "powerUnder", {});
   }
   ctx.restore();
 
@@ -18369,15 +18397,20 @@ const CITY = {
 };
 
 /** Paint it. Returns the plan, so the hit test can use the same marks the eye did. */
-function paintCrossingCity(ctx, regionId, W, H) {
+function paintCrossingCity(ctx, regionId, W, H, { x = 1, y = 1 } = {}) {
   const plan = cityFor(regionId, W, H);
   if (!plan) return null;
-  return paintCityPlan(ctx, plan, W, H);
+  if (x === 1 && y === 1) return paintCityPlan(ctx, plan, W, H);
+  /* ⛔ CCODE-832: UP CLOSE IT IS THE SAME CITY. ⚠️ Its rings and lots are laid out to fill the frame they are given, so a frame three times
+   * as large was given another city, with more rings and no lots in the outer ones. It is laid out once, at the canvas's own size, and drawn larger. */
+  ctx.save(); ctx.scale(x, y); paintCityPlan(ctx, plan, W, H, { by: x }); ctx.restore();
+  const up = (p) => ({ ...p, x: p.x * x, y: p.y * y });
+  return { ...plan, cx: plan.cx * x, cy: plan.cy * y, wallR: plan.wallR * x, rimR: plan.rimR * x, marks: plan.marks.map(up) };
 }
 /** ✅ L4: ONE CITY PAINTER FOR TWO TIERS. The region tier hands it the Crossing's plan (the whole polar region as a
  *  city); the local tier hands it a city-kind place's own plan, built from its sites. The ring of poles and the rim
  *  names are the region's business and are left out on a place's ground. */
-function paintCityPlan(ctx, plan, W, H, { ring = true, rim = true } = {}) {
+function paintCityPlan(ctx, plan, W, H, { ring = true, rim = true, by = 1 } = {}) {   // by: how much larger it is being drawn, so its words stay the size they are
   const { cx, cy, wallR, rimR } = plan;
   const rad = (d) => d * Math.PI / 180;
 
@@ -18443,17 +18476,17 @@ function paintCityPlan(ctx, plan, W, H, { ring = true, rim = true } = {}) {
   ctx.setLineDash([3, 5]);
   ctx.beginPath(); ctx.arc(cx, cy, Math.min(W, H) * 0.5 - 30, 0, Math.PI * 2); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.font = "600 8px system-ui, sans-serif";
+  ctx.font = `600 ${8 / by}px system-ui, sans-serif`;
   for (const g of plan.poleRing) {
     ctx.fillStyle = CITY.lattice;
     ctx.beginPath(); ctx.arc(g.x, g.y, 2.4, 0, Math.PI * 2); ctx.fill();
     const left = g.x < cx;
     ctx.textAlign = left ? "right" : "left";
-    ctx.lineWidth = 2.2; ctx.strokeStyle = "rgba(10,12,18,0.85)";
+    ctx.lineWidth = 2.2 / by; ctx.strokeStyle = "rgba(10,12,18,0.85)";
     const nm = String(g.name).slice(0, 18);
-    ctx.strokeText(nm, g.x + (left ? -5 : 5), g.y + 3);
+    ctx.strokeText(nm, g.x + (left ? -5 : 5), g.y + 3 / by);
     ctx.fillStyle = "rgba(170,210,255,0.92)";
-    ctx.fillText(nm, g.x + (left ? -5 : 5), g.y + 3);
+    ctx.fillText(nm, g.x + (left ? -5 : 5), g.y + 3 / by);
   }
   ctx.restore();
   }
@@ -18462,16 +18495,16 @@ function paintCityPlan(ctx, plan, W, H, { ring = true, rim = true } = {}) {
   paintLandmarks(ctx, plan);
 
   // ---- the foothill each avenue runs to, lettered on the rim ----
-  ctx.font = "600 9px system-ui, sans-serif";
+  ctx.font = `600 ${9 / by}px system-ui, sans-serif`;
   for (const a of (rim ? plan.avenues : [])) {
     const left = a.rim.x < cx;
     ctx.textAlign = left ? "right" : "left";
-    ctx.lineWidth = 2.4; ctx.strokeStyle = "rgba(10,12,18,0.85)"; ctx.lineJoin = "round";
+    ctx.lineWidth = 2.4 / by; ctx.strokeStyle = "rgba(10,12,18,0.85)"; ctx.lineJoin = "round";
     const nm = String(a.name).slice(0, 20) + " →";
     const lx = Math.max(6, Math.min(W - 6, a.rim.x + (left ? -4 : 4)));
-    ctx.strokeText(nm, lx, a.rim.y + 3);
+    ctx.strokeText(nm, lx, a.rim.y + 3 / by);
     ctx.fillStyle = "rgba(232,226,210,0.92)";
-    ctx.fillText(nm, lx, a.rim.y + 3);
+    ctx.fillText(nm, lx, a.rim.y + 3 / by);
   }
   ctx.restore();
   return plan;
@@ -18912,6 +18945,7 @@ function flushLabels() {
   for (const q of _labelQueue.slice().sort((a, b) => rankOf(b.kind, b.opts) - rankOf(a.kind, a.opts))) {
     const sp = q.space || _labelSpace;
     if (sp && !sp.holds(q.box)) { overruled++; lost.push(q.kind); continue; }   // overruled after it was queued
+    q.ctx.textAlign = q.opts.align || "center";   // ⛔ CCODE-832: they are drawn long after they are queued, so "centred" has to be said again here. A power's name was drawn by whatever the last road's end had left, and ran off the map's edge
     drawLabel(q.ctx, q.text, q.box.x, q.box.y + (q.dy || 0), q.kind, q.opts);
     drawn++;
   }
@@ -18922,6 +18956,11 @@ function flushLabels() {
   _labelQueue = [];
 }
 let _regionOff = null;
+/* ⛔ CCODE-832: how the picture on `_regionOff` was painted — `pk` times the canvas's own size, `W`×`H` in all, `rs` stored dots to a map
+ * pixel. Everything kept for the pointer (`_regionPick`, the exits, the people, a fan's pills) is in THESE pixels, and so is `_regionView`'s window. */
+let _regionPaint = { pk: 1, W: 0, H: 0, rs: 1, regionId: null };
+let _regionSettle = null;     // a zoom that has stopped moving paints the map again at its new size
+let _regionRaster = { key: null };   // the ground's own picture, kept while the region and its size are the same
 // ⛔ M2/D1 — ONE COLLISION SPACE FOR THE WHOLE MAP, made fresh at the top of each paint. The region map had
 // SIX label passes; four could not see each other at all and the two that avoided collisions kept SEPARATE
 // sets, which is the pile-up Aevi reported. There was no such thing as "the labels of this map".
@@ -18940,20 +18979,22 @@ function blitRegion() {
   // by multiplying the SOURCE rectangle, because the source is the device-sized offscreen.
   const dprB = dprOf();
   const W = Math.round(cv.width / dprB), H = Math.round(cv.height / dprB);
-  const v = _regionView;
-  const k = Math.max(1, Math.min(4, v.k));
-  const sw = W / k, sh = H / k;
-  // ⛑ clamped so the frame can never be panned off its own edge — there is no more map out there
-  const sx = Math.max(0, Math.min(W - sw, v.cx * W - sw / 2));
-  const sy = Math.max(0, Math.min(H - sh, v.cy * H - sh / 2));
-  Object.assign(_regionView, { k, sx, sy, sw, sh });
+  // ⛔ CCODE-832: the window is in the PAINTING's pixels, which are `pk` times the canvas's
+  const rs = _regionPaint.rs, win = viewWindow(_regionView, _regionPaint.W, _regionPaint.H);
+  const { k, sx, sy, sw, sh } = win;
+  Object.assign(_regionView, win);
   const ctx = cv.getContext("2d");
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
   ctx.clearRect(0, 0, W, H);
-  ctx.drawImage(_regionOff, sx * dprB, sy * dprB, sw * dprB, sh * dprB, 0, 0, cv.width, cv.height);
+  ctx.drawImage(_regionOff, sx * rs, sy * rs, sw * rs, sh * rs, 0, 0, cv.width, cv.height);
+  /* ⛔ CCODE-832: while a wheel or a pinch is moving, this only stretches the picture, which costs nothing. Once it has stopped, the map is
+   * painted at the size it is now seen at. Its own last line is this function, and a fresh painting is never "off", so it can't go round. */
+  clearTimeout(_regionSettle);
+  if (paintIsOff(k, _regionPaint.pk)) _regionSettle = setTimeout(() => { try { if (document.getElementById("region-map") === cv) paintRegionMap(_regionPaint.regionId); } catch { /* the stretched picture stays */ } }, 160);
   if (k > 1.01) {
     ctx.save();
+    ctx.setTransform(dprB, 0, 0, dprB, 0, 0);   // ⛔ CCODE-832: this canvas is in the device's pixels, so on a phone the line stood half size in the middle of the map
     ctx.font = "600 10px system-ui, sans-serif";
     ctx.textAlign = "right";
     ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(10,12,18,0.8)";
@@ -18975,6 +19016,26 @@ function review(x, y, W, H) {
   const v = _regionView;
   if (!v.sw || !v.sh) return { x, y };
   return { x: (x - v.sx) / v.sw * W, y: (y - v.sy) / v.sh * H };
+}
+
+const GROUND_DOTS = 420000;   // ⚠️ A DIAL: how many dots of ground one painting may work out. A desk's map is about 580,000 at its own size, and keeps that.
+/** M3's opening frame, in the canvas's own pixels, once per region. ⛑ The places are the painter's: real, not folded into another, and on the map. */
+function frameRegionView(regionId, { base, ext, locs, w, h }) {
+  _framedFor = regionId;
+  reseedRegionMap();   // ✅ ruling 2: a change of region is an open
+  const here = character.currentLocationId, aliased = character?.locationAliases || {};
+  const known = new Set([here, ...(character?.knownPlaces || []), ...Object.keys(character?.placeMemory || {}), ...(character?.holdings || []).map((x) => x?.locationId).filter(Boolean)]);
+  const plan = ext.polar ? cityFor(regionId, w, h) : null, pts = [];
+  for (const id of known) {
+    const l = locs[id];
+    if (!l?.worldPos || (l.regionId || l.region) !== regionId || l.supersededBy || aliased[id] || regionFaceOf(id, CONTENT).suppressed) continue;
+    const m = plan ? plan.marks.find((q) => q.id === id) : null;
+    const p = m ? { x: m.x, y: m.y } : base.toScreen(l.worldPos.longitude, l.worldPos.colatitude - 90, w, h);
+    if (p.x < -20 || p.y < -20 || p.x > w + 20 || p.y > h + 20) continue;
+    pts.push(p);
+  }
+  const fr = openingFrame(pts, w, h, { maxK: 4 });
+  Object.assign(_regionView, fr ? { k: fr.k, cx: fr.cx, cy: fr.cy } : { k: 1, cx: 0.5, cy: 0.5 });
 }
 
 function paintRegionMap(regionId) {
@@ -19027,10 +19088,15 @@ function paintRegionMap(regionId) {
   // ⛔ W AND H ARE CSS "MAP PIXELS", NOT DEVICE PIXELS, and every line below depends on that: fonts, marker
   // radii, label offsets and the two walks' cells are all absolute numbers, and they mean CSS pixels.
   const dpr = dprOf();
-  const W = Math.round(cv.width / dpr), H = Math.round(cv.height / dpr);
-  // ⛑ the offscreen is DEVICE-sized and carries the transform, so the vectors are laid out in CSS units and
+  const cw = Math.round(cv.width / dpr), ch = Math.round(cv.height / dpr);
+  if (_framedFor !== regionId) frameRegionView(regionId, { base, ext, locs: locs692, w: cw, h: ch });
+  // ⛔ CCODE-832: PAINTED AT THE SIZE IT IS LOOKED AT. `cw`×`ch` is the canvas; W×H is the whole map at this zoom, and the view is a window on it.
+  const { pk, rs } = paintScale(_regionView.k, cw, ch, { dpr });
+  const W = Math.round(cw * pk), H = Math.round(ch * pk);
+  _regionPaint = { pk, W, H, rs, regionId };
+  // ⛑ the offscreen carries the transform, so the vectors are laid out in CSS units and
   // rasterised at the device's resolution. `blitRegion` then shows whatever part of it the view wants.
-  const offW = Math.round(W * dpr), offH = Math.round(H * dpr);
+  const offW = Math.round(W * rs), offH = Math.round(H * rs);
   if (!_regionOff || _regionOff.width !== offW || _regionOff.height !== offH) {
     _regionOff = document.createElement("canvas");
     _regionOff.width = offW; _regionOff.height = offH;
@@ -19040,7 +19106,7 @@ function paintRegionMap(regionId) {
   _exitBoxes = [];                   // M11: rebuilt each paint, like every other hit target on this canvas
   _labelQueue = [];                  // D1: every label is queued and flushed once, in rank order
   _exitSpace = labelSpace();         // §0: the exits' own band, at the frame's rim
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(rs, 0, 0, rs, 0, 0);
   ctx.clearRect(0, 0, W, H);
   // ⛑ THE RASTER IS COMPUTED IN THE MAP'S OWN (CSS) FRAME and drawn through the transform, so it rasterises
   // to device pixels without the loop ever growing. This is a per-OUTPUT-PIXEL loop — 336,000 of them at
@@ -19049,19 +19115,21 @@ function paintRegionMap(regionId) {
   // ⚠️ IT STILL GOES THROUGH AN OFFSCREEN FOR ONE REASON: `putImageData` IGNORES THE TRANSFORM. It would
   // paint W×H device pixels into the top-left corner at 1:1, which is a quarter of the map in the corner of
   // the frame. `drawImage` respects it; `putImageData` does not, and nothing warns you.
-  const rw = W, rh = H;
-  const img = ctx.createImageData(rw, rh);
-  const D = img.data;
+  // ⛑ CCODE-832: the ground is worked out at the canvas's own size however close the view is, and finer only where that is still cheap (a phone).
+  const fine832 = Math.max(1, Math.min(pk, Math.sqrt(GROUND_DOTS / Math.max(1, cw * ch))));
+  const rw = Math.round(cw * fine832), rh = Math.round(ch * fine832);
   // ⛔ X · A POLAR REGION IS DRAWN AS A CITY, not as ground. ✅ ERIK on the polar terrain: *"really bad"* — and
   // he was right: at ~1° across the Crossing is below the terrain's 0.25° information floor, so what he saw was
   // the generator meeting the pole. There is no ground down there to draw better.
   // ⛑ EVERYTHING BELOW STILL RUNS. The city only replaces the RASTER; the places, the chip, the clusters, the
   // clicks and the lenses all carry on, because the plan gives them screen positions the same way a base does.
-  const city = ext.polar ? paintCrossingCity(ctx, regionId, W, H) : null;
+  const city = ext.polar ? paintCrossingCity(ctx, regionId, cw, ch, { x: W / cw, y: H / ch }) : null;
   const muteGround = !city && !!(fieldCtl.on && fieldCtl.kinds.size && worldField());
   const step = contourStepFor(ext.polar ? 2 * ext.poleRadiusDeg
     : Math.max(ext.la1 - ext.la0, (ext.lo1 - ext.lo0) * base.conv));
-  for (let y = 0; city ? false : y < rh; y++) {
+  const rasterKey = `${baseKey712}|${rw}x${rh}|${muteGround ? 1 : 0}|${step}`, kept832 = _regionRaster.key === rasterKey && _regionRaster.of === _terrain;
+  const img = city || kept832 ? null : ctx.createImageData(rw, rh), D = img?.data;
+  for (let y = 0; !img ? false : y < rh; y++) {
     for (let x = 0; x < rw; x++) {
       const w = base.toWorld(x + 0.5, y + 0.5, rw, rh);
       const sm = base.sample(w.lon, w.lat);
@@ -19095,8 +19163,8 @@ function paintRegionMap(regionId) {
       _rasterOff = document.createElement("canvas");
       _rasterOff.width = rw; _rasterOff.height = rh;
     }
-    _rasterOff.getContext("2d").putImageData(img, 0, 0);
-    ctx.imageSmoothingEnabled = true;
+    if (img) { _rasterOff.getContext("2d").putImageData(img, 0, 0); _regionRaster = { key: rasterKey, of: _terrain }; }
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
     ctx.drawImage(_rasterOff, 0, 0, rw, rh, 0, 0, W, H);
     /* ✅ AEVI (ruling 2): THE NUMINOUS REACH — *"the map fades out past its settled middle. 'The survey gives out here.'"*
      * The ground goes to the stage's dark beyond the middle; the marks and the roads drawn after this stay exactly where they are. */
@@ -19176,18 +19244,7 @@ function paintRegionMap(regionId) {
   // ⛑ `knownPlaces` IS A REAL FIELD AND NOT A GUESS — Silas's save carries 19 of them, beside `placeMemory`
   // (22). So "what the player knows" is read, never inferred from where they happen to be standing.
   // ⚠️ ONCE PER REGION, not per paint: recomputing it would snap the view back the moment anyone panned.
-  if (_framedFor !== regionId) {
-    _framedFor = regionId;
-    reseedRegionMap();   // ✅ ruling 2: a change of region is an open
-    const known416 = new Set([...(character?.knownPlaces || []), ...Object.keys(character?.placeMemory || {})]);
-    const mine416 = new Set((character?.holdings || []).map((h) => h?.locationId).filter(Boolean));
-    const pts416 = marks416
-      .filter((m) => m.id === here || known416.has(m.id) || mine416.has(m.id))
-      .map((m) => m.p);
-    const fr416 = openingFrame(pts416, W, H, { maxK: 4 });
-    if (fr416) { _regionView.k = fr416.k; _regionView.cx = fr416.cx; _regionView.cy = fr416.cy; }
-    else { _regionView.k = 1; _regionView.cx = 0.5; _regionView.cy = 0.5; }
-  }
+  // ⛑ CCODE-832: it is decided in `frameRegionView`, before anything is painted, because the map is painted at the size the frame asks for.
   const rank416 = (m) => (m.id === here ? 0 : m.l.waygate ? 1 : m.l.tier === "site" ? 3 : 2);
   // ⛔ ERIK'S MAP, 2026-10-01 — A LABEL IS PLACED AT THE WIDTH IT IS ACTUALLY DRAWN AT.
   // ⚠️ This measured `m.name` and then drew `m.name + " +N"`. The badge `placeLabels` itself produces was not in
@@ -19244,7 +19301,7 @@ function paintRegionMap(regionId) {
   }
 
   if (fieldCtl.territory && !city) {
-    try { paintTerritory(ctx, base, ext, regionId, W, H); }
+    try { paintTerritory(ctx, base, ext, regionId, W, H, { w: cw, h: ch }); }
     catch (err) { console.warn("[region-map] the territory layer did not draw — the ground still did:", err); }
   }
   // ⛔ CCODE-472 — THE POWER FIELD, EVALUATED, WASHED OVER THE GROUND. Erik: "the regional would be similar,
@@ -19271,7 +19328,7 @@ function paintRegionMap(regionId) {
     try {
       // ✅ CCODE-739: the lens is one function now, and the globe draws it too
       drawFieldLens(ctx, { F: worldField(), W, H, kinds: fieldCtl.kinds,
-        cacheKey: `${ext.polar ? `p${ext.poleRadiusDeg}` : `${ext.la0},${ext.lo0},${ext.la1},${ext.lo1}`}|${W}x${H}|${[...fieldCtl.kinds].sort().join(",")}`,
+        cacheKey: `${ext.polar ? `p${ext.poleRadiusDeg}` : `${ext.la0},${ext.lo0},${ext.la1},${ext.lo1}`}|${cw}x${ch}|${[...fieldCtl.kinds].sort().join(",")}`,
         toWorld: (x, y) => base.toWorld(x, y, W, H), toScreen: (lon, lat) => base.toScreen(lon, lat, W, H),
         onMap: (x, y) => (!base.polar || base.insideDisc(x, y, W, H)),
         dry: (x, y) => { const w2 = base.toWorld(x, y, W, H); return base.sample(w2.lon, w2.lat).type !== 0; },
@@ -19446,7 +19503,9 @@ function paintRegionMap(regionId) {
     const net = roadNetwork(locs692, { k: 1.1 });   // ✅ CCODE-692: a road opened is a road, to where the place stands
     // ⛑ on a city the AVENUES are the roads — drawn already, from the hall out through the wall — so routing
     // them a second time would lay a duplicate set over the top on a projection the city no longer uses.
-    const routed = city ? null : routedRoadsFor(regionId, net.roads, ext, base, W, H);
+    // ⛑ CCODE-832: a road is found once, at the canvas's own size (it is the slow part), and drawn at whatever size the map is
+    const routed = city ? null : routedRoadsFor(regionId, net.roads, ext, base, cw, ch), sx832 = W / cw, sy832 = H / ch;
+    const up832 = (p) => ({ ...p, x: p.x * sx832, y: p.y * sy832 });
     const exits = [];
     if (routed) {
       /* ✅ AEVI (ruling 2): THE PATTERN REACH — *"its lines redraw a little differently each time you open the map. 'The lines here
@@ -19454,7 +19513,7 @@ function paintRegionMap(regionId) {
        * the marks and the clicks are untouched. */
       const unsteady = regionLook(regionId, CONTENT)?.look === "unsteady";
       const drift = (pts, k) => unsteady ? pts.map((p, i) => ({ x: p.x + (lookRand(_regionOpenSeed + k, i) - 0.5) * 4.8, y: p.y + (lookRand(_regionOpenSeed + k * 7, i + 31) - 0.5) * 4.8 })) : pts;
-      const lines = routed.roads.map((r, k) => ({ r, pts: drift(smoothRoad(r.points), k) }));
+      const lines = routed.roads.map((r, k) => ({ r, pts: drift(smoothRoad(evenRoad(r.points, pk > 1.4 ? 5 : 0).map(up832), pk > 2 ? 3 : 2), k) }));
       // ⚠️ EVERY CASING FIRST, THEN EVERY FILL. Cased road by cased road, a later road's dark edge cuts a
       // notch straight across an earlier road's cream fill at each crossing, and a junction reads as a break
       // in the road rather than a join.
@@ -19556,7 +19615,8 @@ function paintRegionMap(regionId) {
       // ⛑ AND A YARD ALREADY KNOWS WHERE IT GOES: `the_lensward_gate_yard` ("the Lit Apron") carries
       // `region: radiant_wastes`. So this is a read, not a new mapping — the yard's own region IS the
       // destination, and `rules.regions` carries that region's display name.
-      for (const x of routed.exits) {
+      for (const x0 of routed.exits) {
+        const x = { ...x0, at: up832(x0.at) };
         const near = exits.find((g) => Math.hypot(g.at.x - x.at.x, g.at.y - x.at.y) < 26);
         const dest = locs692?.[x.to];
         const name = exitNameFor(dest, x.to, regionId);
@@ -19614,9 +19674,14 @@ function paintRegionMap(regionId) {
         const eText = shown + more + " →";
         const ew = (drawLabel(ctx, eText, -9999, -9999, "exit", {})?.w) || 0;
         const ex0 = ex.at.x + dx, ey0 = Math.max(10, Math.min(H - 4, ex.at.y - 3));
-        const ebox = exSpace.place(ex0, ey0, ew, 12, { kind: "exit", clampTo: { w: W, h: H } });
+        // ⛔ CCODE-832: …and it is written where no town or power is. It still takes nobody's ground (§0): it looks above and below, and says nothing where neither is free.
+        // ⚠️ Its middle is what is placed. The edge it hangs from was, so the name was drawn half its own width from the ground that had been looked at.
+        const half832 = ew / 2 + 4, mid832 = Math.max(half832, Math.min(W - half832, ex0 + (ctx.textAlign === "right" ? -ew / 2 : ctx.textAlign === "left" ? ew / 2 : 0)));
+        const clear832 = [0, -15, 15, -30, 30].find((d) => !_labelSpace || _labelSpace.free({ x0: mid832 - ew / 2, x1: mid832 + ew / 2, y0: ey0 + d - 12, y1: ey0 + d + 4 }));
+        const ebox = exSpace.place(mid832, ey0 + (clear832 || 0), ew, 12, { kind: "exit", clampTo: { w: W, h: H } });
         if (ebox) {
-          queueLabel(ctx, eText, ebox, "exit", { align: ctx.textAlign }, 0, exSpace);
+          if (clear832 === undefined || (_labelSpace && !_labelSpace.free(ebox))) continue;   // and what isn't written can't be pressed
+          queueLabel(ctx, eText, ebox, "exit", { align: "center" }, 0, exSpace);
           // ⛑ M11's OTHER HALF, and it costs almost nothing now that M2's label space hands back a BOX: the
           // yard keeps its name on hover. `showChip` takes a location id and a yard IS a location, so the
           // chip that already describes a place describes this one with no new rendering at all.
@@ -19853,13 +19918,14 @@ function paintRegionMap(regionId) {
     ctx.fillStyle = "#15171c"; ctx.font = "700 9px system-ui, sans-serif"; ctx.textAlign = "center";
     ctx.fillText(String(c.members.length), c.x + 10, c.y - 7);
     ctx.fillStyle = "rgba(232,230,221,0.9)"; ctx.font = "600 10px system-ui, sans-serif";
-    ctx.fillText(c.lead.name, c.x, c.y + 22);
+    if (!placeBox.has(c.lead.id)) ctx.fillText(c.lead.name, c.x, c.y + 22);   // ⛔ CCODE-832: its name is on the map already; written twice, 4 px apart, neither could be read
     // ⚠️ HER EXACT SENTENCE, and the two counts are different facts: how many stand NEARBY, how many are WITHIN.
     const bits = [];
     if (c.neighbours.length) bits.push(`${c.neighbours.length} nearby`);
     if (c.rooms.length) bits.push(`${c.rooms.length} within`);
     ctx.fillStyle = "rgba(232,230,221,0.6)"; ctx.font = "italic 9px system-ui, sans-serif";
-    ctx.fillText(bits.join(" · "), c.x, c.y + 32);
+    const bitsW = ctx.measureText(bits.join(" · ")).width / 2 + 2;
+    if (!_labelSpace || _labelSpace.free({ x0: c.x - bitsW, x1: c.x + bitsW, y0: c.y + 23, y1: c.y + 34 })) ctx.fillText(bits.join(" · "), c.x, c.y + 32);
     ctx.font = "600 10px system-ui, sans-serif";
   }
 
@@ -19868,7 +19934,10 @@ function paintRegionMap(regionId) {
   if (_regionFan) {
     const cl = _regionPick.clusters.find(c => c.key === _regionFan.key);
     if (cl) {
-      const pills = clusterLayout(cl, W, H, (s) => ctx.measureText(s).width);
+      // ⛑ CCODE-832: the pills are laid out in what the view shows, or a fan opened close up puts half its names off the screen
+      const win = viewWindow(_regionView, W, H), off = (m) => ({ ...m, name: m.name || "Unknown place", x: m.x - win.sx, y: m.y - win.sy });   // one nobody has told you of was an empty black dot
+      const pills = clusterLayout({ ...cl, lead: off(cl.lead), rooms: cl.rooms.map(off), neighbours: cl.neighbours.map(off) }, win.sw, win.sh, (s) => ctx.measureText(s).width)
+        .map((p) => ({ ...p, x: p.x + win.sx, y: p.y + win.sy, from: { x: p.from.x + win.sx, y: p.from.y + win.sy } }));
       _regionFan.pills = pills;
       // ① the soft ellipse, wide enough to hold the columns it is dimming under
       const xs = pills.map(p => p.x), ys = pills.map(p => p.y);
@@ -19975,7 +20044,8 @@ function wireRegionGroundMap(selectedId) {
     }
     let best = null, bd = REGION_HIT * REGION_HIT;
     for (const c of P.clusters) {
-      const d = (c.x - x) ** 2 + (c.y - y) ** 2;
+      // ⛔ CCODE-832: a seal's numbered badge is the part that asks to be pressed, and it hangs 14 px off the ring's middle, where nothing answered
+      const d = Math.min((c.x - x) ** 2 + (c.y - y) ** 2, c.members.length > 1 ? (c.x + 10 - x) ** 2 + (c.y - 10 - y) ** 2 : Infinity);
       if (d < bd) { bd = d; best = c; }
     }
     if (!best) return null;
@@ -20094,8 +20164,8 @@ function wireRegionGroundMap(selectedId) {
       if (Math.abs(k - was) < 1e-6) return;
       const fx = m.x / mapDims().mw, fy = m.y / mapDims().mh;
       _regionView.k = k;
-      _regionView.cx = (at.x - (fx - 0.5) * (mapDims().mw / k)) / mapDims().mw;
-      _regionView.cy = (at.y - (fy - 0.5) * (mapDims().mh / k)) / mapDims().mh;
+      _regionView.cx = at.x / _regionPaint.W - (fx - 0.5) / k;
+      _regionView.cy = at.y / _regionPaint.H - (fy - 0.5) / k;
       hideChip();
       blitRegion();
     },
@@ -22178,7 +22248,7 @@ function renderMap(selectedId = null) {
       const cvR = document.getElementById("region-map");
       const mk = _regionPick?.marks?.find((m) => m.id === here);
       if (!cvR || !mk) return;
-      const mw = cvR.width / dprOf(), mh = cvR.height / dprOf();
+      const mw = _regionPaint.W, mh = _regionPaint.H;
       _regionView = { ..._regionView, k: 2.2, cx: mk.x / mw, cy: mk.y / mh };
       blitRegion();
     }; }

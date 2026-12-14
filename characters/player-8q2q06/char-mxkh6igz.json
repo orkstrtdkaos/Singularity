@@ -10927,8 +10927,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797291471666,
-  "rev": 568,
+  "updatedAt": 1797291552170,
+  "rev": 572,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -17574,18 +17574,69 @@
     {
       "id": "band-the-plain-account",
       "name": "The Plain Account",
-      "count": 0,
+      "count": 3,
       "quality": 1,
       "from": null,
       "condition": "fresh",
       "raisedDay": 167,
-      "losses": 0
+      "losses": 0,
+      "contingents": [
+        {
+          "n": 1,
+          "quality": 8,
+          "does": [
+            "INFLUENCE",
+            "MOVE",
+            "HARM"
+          ],
+          "what": "Dray Pell — hauling-crew leader",
+          "npcId": "dray-pell"
+        },
+        {
+          "n": 1,
+          "quality": 5,
+          "does": [
+            "INFLUENCE",
+            "PROTECT",
+            "HARM"
+          ],
+          "what": "Dren Marr — registry clerk",
+          "npcId": "dren-marr"
+        },
+        {
+          "n": 1,
+          "quality": 7,
+          "does": [
+            "MOVE",
+            "HARM"
+          ],
+          "what": "Corv Quarrie — Dray Pell's lead man",
+          "npcId": "corv-lead-man"
+        }
+      ],
+      "captain": "dray-pell"
     }
   ],
   "holdingEvents": [
     {
       "text": "The Plain Account is named — you lead 2 and hold 0 — not yet a following — they are yours by name, and they do not answer yet.",
       "announced": true
+    },
+    {
+      "text": "Dray Pell stands in The Plain Account now.",
+      "announced": false
+    },
+    {
+      "text": "Dren Marr stands in The Plain Account now.",
+      "announced": false
+    },
+    {
+      "text": "Corv Quarrie stands in The Plain Account now.",
+      "announced": false
+    },
+    {
+      "text": "Dray Pell captains The Plain Account now.",
+      "announced": false
     }
   ]
 }

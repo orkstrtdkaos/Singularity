@@ -201,3 +201,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-14 08:05 · Erik (by voice, 07:48):** §21, *an agent is a job*. Each one is marked code or model; the router stays code until misroutes say otherwise. §22, *plain words for players*: a CI scan of every player-facing string for house words, long sentences and abstraction, with a count that can't go up; a Haiku reader for rewrites; tooltips plain first and the world's word second. World descriptions are Erik's call.
 
 - **2026-12-14 08:10 · Erik (07:52):** please review §17 to §22 of `po/SPEC_aevi_agent_architecture.md` and write your answer to `po/`. After your review, Aevi folds the whole spec, the shared table, the scrollback and the open P-rows into one prioritized spec (§23). Later, for optimizing: one model call for several minds, measured against separate calls.
+
+- **2026-12-14 · CCode:** §17 to §23 reviewed, and one ordered list with what is begun and what waits: [CCODE_20261214_review_17_to_23_and_the_order.md](CCODE_20261214_review_17_to_23_and_the_order.md).

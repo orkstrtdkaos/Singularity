@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-14T08:52:50.691Z",
+  "at": "2026-12-14T08:54:10.774Z",
   "build": "2.34.8",
   "field": null,
   "character": {
@@ -9,9 +9,9 @@
     "name": "Maren Tollaway",
     "playerKey": "player-8q2q06",
     "level": 2,
-    "rev": 145,
+    "rev": 149,
     "day": 2,
-    "turns": 39,
+    "turns": 41,
     "countingSince": "2026-12-13T14:53:53.764Z",
     "countsCoverWholeLife": false
   },
@@ -23,8 +23,8 @@
   },
   "names": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 42,
-    "found": 1,
+    "read": 44,
+    "found": 2,
     "last": [
       {
         "at": "2026-12-13T20:51:07.792Z",
@@ -32,6 +32,13 @@
         "words": "o. Motet Tidewell keeps the door at the Brine Stair, and she notices coats.\" Ilse is carefu",
         "why": "near",
         "like": "Bricke of the Making"
+      },
+      {
+        "at": "2026-12-14T08:52:55.671Z",
+        "name": "Pell Anselm",
+        "words": "ound the open ends, and never says why. Old Pell Anselm, three sheds up, by the tar kettle. Wif",
+        "why": "another",
+        "like": "Pell Ran Marsh"
       }
     ]
   },
@@ -39,40 +46,15 @@
   "steps": null,
   "keeper": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 28,
+    "asked": 29,
     "failed": 0,
-    "ms": 29708,
-    "read": 73115,
-    "wrote": 1208,
-    "gave": 152,
+    "ms": 30571,
+    "read": 76173,
+    "wrote": 1245,
+    "gave": 157,
     "untold": 12,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-14T06:51:02.279Z",
-        "ms": 1117,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Under the third post, just above the waterline, a flat banded lozenge of net-cord and packed fibre is wedged against…"
-          },
-          {
-            "text": "About Carol Lyall: Maren believes the made thing turns the eye away and shares the Tide Steps spiral"
-          },
-          {
-            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
-          },
-          {
-            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
-          },
-          {
-            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
-          },
-          {
-            "text": "Carol Lyall, hearing Maren say where the rib rides proud, trusted her own hands over Maren's account; she says the rib…"
-          }
-        ]
-      },
       {
         "at": "2026-12-14T06:52:16.263Z",
         "ms": 835,
@@ -203,16 +185,38 @@
             "text": "Carol Lyall: Watched Maren set the two drawings side by side and remarked that the quarter will not look at either."
           }
         ]
+      },
+      {
+        "at": "2026-12-14T08:53:13.046Z",
+        "ms": 863,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Carol Lyall said: \"Nobody ties the made thing's banding on any net she has mended, because a net band closes and an…"
+          },
+          {
+            "text": "Maren copied the made thing's bands from life with Carol calling each count back, and can now hold the pattern: its…"
+          },
+          {
+            "text": "Maren tried to read the made thing's whole structure and what it holds shut; the thing turns her attention aside, and…"
+          },
+          {
+            "text": "Maren compared the Tide Steps spiral with the made thing's bands and found the same band counts and wind, with the…"
+          },
+          {
+            "text": "Maren tried to draw the made thing's unclosed spiral from memory and could not hold it: the pattern slides out of her…"
+          }
+        ]
       }
     ]
   },
   "continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 5,
+    "asked": 7,
     "failed": 0,
-    "ms": 5796,
-    "read": 12408,
-    "wrote": 258,
+    "ms": 7343,
+    "read": 17163,
+    "wrote": 292,
     "against": 1,
     "out": 0,
     "untold": 0,
@@ -239,40 +243,41 @@
     ]
   },
   "choices": {
-    "turns": 20,
-    "choices": 76,
-    "fitting": 37,
-    "hardestFits": 20,
-    "hard": 20,
-    "withCompany": 20,
-    "theirs": 7,
+    "turns": 22,
+    "choices": 83,
+    "fitting": 40,
+    "hardestFits": 21,
+    "hard": 22,
+    "withCompany": 22,
+    "theirs": 8,
     "reach": 1
   },
   "telling": null,
   "sheets": [],
   "ops": {
     "emitted": {
-      "sceneSummary": 39,
-      "choices": 39,
-      "characterDeltas": 33,
-      "scene": 39,
-      "npcUpdates": 30,
-      "codexUpdates": 17,
-      "placeUpdates": 11,
-      "timeOps": 26,
-      "sceneEnded": 35,
-      "questUpdates": 24,
+      "sceneSummary": 41,
+      "choices": 41,
+      "characterDeltas": 35,
+      "scene": 41,
+      "npcUpdates": 32,
+      "codexUpdates": 18,
+      "placeUpdates": 12,
+      "timeOps": 28,
+      "sceneEnded": 37,
+      "questUpdates": 26,
       "partyOps": 1,
       "stageOps": 1,
       "imagePrompt": 3,
-      "factUpdates": 17,
+      "factUpdates": 18,
       "newEncounter": 2,
       "generateRequest": 1,
       "mindOps": 1,
       "_strain": 3,
       "_engineClosedScene": 1,
       "moveTo": 1,
-      "discovery": 1
+      "discovery": 1,
+      "exchangeOps": 1
     },
     "outcomes": {},
     "never": [
@@ -285,7 +290,6 @@
       "delegateOps",
       "deriveItem",
       "encounterOps",
-      "exchangeOps",
       "gambitApt",
       "gambitOps",
       "goesTo",
@@ -312,7 +316,7 @@
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 35,
+    "neverCount": 34,
     "knownCount": 53,
     "unknown": {},
     "inProse": {},
@@ -458,531 +462,531 @@
   },
   "promptRows": {
     "character": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "location": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "region": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "mapHere": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "groundDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "seats": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "lore": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "traditionMotiveDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "sheetsDetail": {
-      "reached": 47,
-      "produced": 30
+      "reached": 48,
+      "produced": 31
     },
     "rules": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "recentTurns": {
-      "reached": 47,
-      "produced": 44
+      "reached": 48,
+      "produced": 45
     },
     "timeLabel": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "npcRegistryDetail": {
-      "reached": 47,
-      "produced": 46
+      "reached": 48,
+      "produced": 47
     },
     "mintedUnmetDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 47,
-      "produced": 14
+      "reached": 48,
+      "produced": 15
     },
     "traditionVocab": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "standingDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "recalledDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "caravansDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "presenceDetail": {
-      "reached": 47,
-      "produced": 13
+      "reached": 48,
+      "produced": 14
     },
     "worthHereDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "sceneState": {
-      "reached": 47,
-      "produced": 44
+      "reached": 48,
+      "produced": 45
     },
     "holdingsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "archDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "debtsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "questsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "structuredQuestsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "traditionArcDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "companionsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "placeMemoryDetail": {
-      "reached": 47,
-      "produced": 46
+      "reached": 48,
+      "produced": 47
     },
     "agesMissingDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "worldArcsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "legendsPursuableDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "reachableDeadDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "resolution": {
-      "reached": 47,
-      "produced": 38
+      "reached": 48,
+      "produced": 39
     },
     "playerInput": {
-      "reached": 47,
+      "reached": 48,
       "produced": 9
     },
     "exactWords": {
-      "reached": 47,
+      "reached": 48,
       "produced": 6
     },
     "travelDirective": {
-      "reached": 47,
+      "reached": 48,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 13
     },
     "pairDetail": {
-      "reached": 47,
-      "produced": 36
+      "reached": 48,
+      "produced": 37
     },
     "heldDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 47,
-      "produced": 36
+      "reached": 48,
+      "produced": 37
     },
     "claimsDetail": {
-      "reached": 47,
-      "produced": 12
+      "reached": 48,
+      "produced": 13
     },
     "evolvedItemsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "perilNote": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 47,
-      "produced": 46
+      "reached": 48,
+      "produced": 47
     },
     "heldMeetDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "teacherDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "availableEncounters": {
-      "reached": 47,
-      "produced": 41
+      "reached": 48,
+      "produced": 42
     },
     "partyDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "registerDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "legendDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 47,
-      "produced": 23
+      "reached": 48,
+      "produced": 24
     },
     "assignmentsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "schoolsDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "sharedCanonDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "wishesDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "benchDetail": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "housesHereDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 47,
-      "produced": 47
+      "reached": 48,
+      "produced": 48
     },
     "jobsDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 19
     },
     "lastSceneDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 2
     },
     "npcMindDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "askAlongDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 32,
-      "produced": 28
+      "reached": 33,
+      "produced": 29
     },
     "choiceWaysDetail": {
-      "reached": 24,
-      "produced": 24
+      "reached": 25,
+      "produced": 25
     },
     "mindHeldDetail": {
-      "reached": 24,
+      "reached": 25,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 19,
+      "reached": 20,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 19,
+      "reached": 20,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 19,
-      "produced": 14
+      "reached": 20,
+      "produced": 15
     },
     "comingDetail": {
-      "reached": 14,
-      "produced": 13
+      "reached": 15,
+      "produced": 14
     },
     "foeMindDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     }
   },

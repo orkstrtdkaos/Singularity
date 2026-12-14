@@ -179,7 +179,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.34.6 | CCODE-818: whoever the last telling showed doing something thinks too (short minds on Haiku); F210 the shape of a secret | ⬜ Needs `?mind=1`; the scheduled run stays at `?mind=0` (Erik's cost rule). For the live session |
 | 2.34.7 | CCODE-819: a telling held against the record (Continuity, logged only); F211 | **F211 ✅ Session 35, live, Maren:** Ilse's and Carol's popovers read "While you were away: …"; Carol's page has only "Bonesetter of the fishers' quarter". ◐ Continuity, Session 35: 3 tellings read, 0 against the record, 0 secrets told, 1 dropped ("someone set it down in her", an old line of Ilse's, not in the telling: the guard was right). Nothing it missed that I could see. Keep reading it |
 | 2.34.8 | CCODE-820: the row of who is working on a turn | ✅ **Session 35, live, Maren, `?mind=0`:** lit while working, then seconds: 📖 Canon keeper 1.1 s · ✒️ The telling 17.6 s · 🧷 Continuity 0.8 s · 🧵 Their story 1.0 s; "4 calls, and 18.7 seconds…, 75866 tokens read and 2148 written" under the telling. A typed act adds 🔎 What you mean (1.5 s). "Which does a turn really wait for" needs `?mind=1` (live session) |
-| main (PR #25) | F213: a typed act that rolls shows the words typed; F214: a technique card hides a failed picture; F215: "1 thing" | ✅ Session 35: headless Chrome at 1264 and 390 px (the act line with the play screen's class, the card with a failing picture, Machine's line); smoke and how_it_works 5963 ok on the tree merged with main; CI green. No version bump. Live once it ships |
+| main (PR #25) | F213: a typed act that rolls shows the words typed; F214: a technique card hides a failed picture; F215: "1 thing" | ✅ Session 35: headless Chrome at 1264 and 390 px (the act line with the play screen's class, the card with a failing picture, Machine's line); smoke and how_it_works 5963 ok on the tree merged with main; CI green. **Merged 01:04**. No version bump. Live once it ships |
 | main (PR #24) | F185, F186: the fight's fog line names "the aggressor"; a variant's title is filled in; the review card keeps the player's case | ✅ Session 29, headless (the review card, the titles). **Fog line ✅ live, Session 30** ("the aggressor" in every line). **Merged 13:12**; no version bump |
 | main (PR #23) | F171: a typed act shows the words typed, not the parser's label | ✅ Session 28: headless Chrome at 1264 and 390 px with the site's CSS, and the line live at 958 px. **Merged 11:04** (smoke, how_it_works 5325 ok on the tree merged with v2.33.1; CI green). No version bump. Live once it reaches the site |
 
@@ -229,9 +229,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### B. Ready for CCode (no decision needed)
 
 **From Session 35 (2.34.8, Maren):**
-- **F216 (P3; the choice\'s cost):** a choice\'s "3 energy" leaves out The Second Manifestation (charged 2 and 4 for two "3 energy" crafts). Done when the button shows what is charged, modifiers in.
+- **F216 (P3; the choice's cost):** a choice's "3 energy" leaves out The Second Manifestation (charged 2 and 4 for two "3 energy" crafts). Done when the button shows what is charged, modifiers in.
 - **F217 (P2, `clarify`; the scene close):** the scene closed between two turns (13 beats → an empty scene → a new one at `wellspring`) and nothing said so; the header kept "The Piling Walk · morning" until a reopen showed "Wellspring · midday". Done when a scene that closes says so on that turn and the header and clock are current without a reload. Repro and saves (revs 128–133 of `char-mxlyr5pq`) in the log.
-- **F218 (P3, dev only; `atwork.js`):** on a typed act, the last turn\'s told row takes "🔎 What you mean" for ~1.5 s before the new row starts. Done when the intent call opens the new turn\'s row.
+- **F218 (P3, dev only; `atwork.js`):** on a typed act, the last turn's told row takes "🔎 What you mean" for ~1.5 s before the new row starts. Done when the intent call opens the new turn's row.
 - ~~F211~~ fixed in 2.34.7, seen live S35.
 
 **From Session 34 (2.34.5, Maren):**

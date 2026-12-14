@@ -185,3 +185,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-13 15:45 · Erik (15:31):** P66, sort the sheet's crafts by *% here*, highest first, plus a line that says why a place is hard; F197, a place picture keyed `gen-object-object`. Splarf's ground measured fine at the Thinning, so look at the difficulty band the GM sets there. Details in `po/PLAYTEST_aevi.md`.
 
 - **2026-12-13 22:00 · Erik ratified (21:54 "Yes"):** §16 of `po/SPEC_aevi_agent_architecture.md`. A character's circle (minds per turn, companions held at full depth) starts from Rapport and grows by attentive acts: promises kept, debts paid unasked, confidences held. It replaces the fixed `MIND.most = 4`.
+
+- **2026-12-13 22:40 · Superseded:** §16 is now *More thinking, for everyone* (Erik 22:37). The circle stat is withdrawn because it duplicated followers. Instead, everyone the telling shows acting gets a mind next turn: 2 full plus 4 short (Haiku) per turn, for every character.

@@ -797,7 +797,26 @@ It needs §14's choice row (the list has to be the character's before it can be 
 3. The ceiling on turns: **"Skill dependent."** It's `holds` on each craft.
 4. Softening for young players: **"I don't think this game will be for younger players... the ratings settings are preferences. No."** No softening by rating. (The existing floor for a profile marked as a minor is not a preference and is untouched.)
 
-## 16 · A character's circle grows with practice (Erik, 2026-12-13 21:54: "Yes")
+## 16 · More thinking, for everyone (Erik, 2026-12-13 22:37; this replaces the circle)
+
+*Superseded the same evening. The first version below made a character's "circle" a stat that grew from Rapport and practice. Erik: "I don't like that it would only benefit certain characters... and rapport and presence already build how many followers you can have. This sounds like an argument for more thinking in general." He's right: it duplicated followers and rewarded one play style. Kept below for the record.*
+
+**What we saw.** At the store hut seven people stood in the scene, and at most two minds ran on a turn. Hobb and Wick held a rope for six turns. Wick kept looking at Aske's boots, and nothing ever said why. The limit is the plan's budget (`MIND.most = 4`, and in practice the plan picks one or two), not anything about the player.
+
+**The rule.** The scene decides how many people think, not the character:
+- **Everyone the telling shows acting gets a mind on the next turn.** A look, a step, a held breath that the telling gave them counts, as well as speaking or being spoken to. Wick looking at the boots earns Wick a mind next turn, so the look gets a reason.
+- **Two kinds of mind.** *Full*, as now, for whoever the turn turns on (spoken to, confronted, the subject of the act). *Short*, for the edges: a wants line and one *would*, on the cheap model (`MODEL_MAP` task `mind-short`, Haiku), about 60 words out. They run in parallel, so a crowded scene costs one wait, not several.
+- **Budget per turn:** up to 2 full and 4 short (6 people), the same for every character. A scene with fewer people uses fewer.
+- **Nothing changed for good still applies**, so short minds mostly write nothing to sheets.
+
+**Done when:**
+1. A person the last telling showed acting gets at least a short mind on the next turn, and a test covers a look-only person (no words).
+2. Full and short run in parallel, and a seven-person scene's mind time is under the slowest single mind plus 1 s.
+3. On the real GM, at the store hut or anywhere crowded: the edge people's behaviour gets a reason inside two turns, and the test report counts short minds and their cost (`minds.short`, tokens).
+
+---
+
+### 16 (superseded 22:37) · A character's circle grows with practice (Erik, 21:54: "Yes")
 
 *The question was: should a character's circle of close people grow with practice? Erik said yes. It came from his own framework claim that attention is bounded at any moment, and the bound widens with practice. §10 already lets one person's sheet hold more as they matter more. This is the other half: how many people a player's character can hold at depth.*
 

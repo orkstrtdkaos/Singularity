@@ -2424,7 +2424,7 @@ console.log("\n── §179 · labelled rows and chips on the holding card; Hugi
     // ⚠️ THE LABEL ITSELF MOVED (Aevi, 2026-09-30: *"put it in the tab's what-you-can-do section with a label that
     // says what it does"*), so this asks for a labelled row carrying the craft picker rather than for one wording.
     && /<div class="hold-ctl"><span class="hold-ctl-label">Put a craft to the place<\/span><select data-hold-craft=/.test(app179)
-    && /raises the place a rung, once per craft/.test(app179)
+    && /raises the place one step, once for each craft/.test(app179)
     && /<div class="hw-row"><span class="hw-kind">/.test(app179)
     && !/<div class="opt-row" style="margin-top:4px;gap:6px;flex-wrap:wrap">/.test(app179));
   // ⛑ SNG-651 §2.2 MOVED THE HOME, NOT THE CLAIM. The compact "has: chip chip chip" sentence lived on the list
@@ -14824,7 +14824,7 @@ console.log("\n── §193 · a name that cannot vanish, four sources with thei
   // reason and the wrong one. The CLAIM is that the surface un-tells a save that still lists one; that is a
   // property of the SURFACE, and it does not need a player's copy to still be broken to be true.
   check("§193: …and a save that still lists a foreclosed pole is UN-TOLD rather than left believing it",
-    /That rule was retired — nothing forecloses a pole any more/.test(A193)
+    /That rule is gone\. No people is closed to anybody now/.test(A193)
     && /foreclosed/.test(A193));
   check("§193: …and a station names the DOMAIN its tradition sits in, the same thirteen the craft tree groups by",
     /domainOfTrad\?\.\[t\] \|\| null/.test(A193) && /of \$\{esc\(dom\)\}/.test(A193)
@@ -42532,8 +42532,8 @@ console.log("\n── §509 · an open question knows its own answer (CCODE-824)
 
   // the call, and the page
   { let seen = null; const c = vell(), { fresh } = K.keepOpen(c, [ROPE], { day: 7 }), r = await K.askCases(c, fresh, K.actingOn(c, { quests: c.quests }), [], {}, { call: async (m, o) => { seen = o; o.onMeta({ usage: { input_tokens: 10, output_tokens: 5 } }); return JSON.stringify({ cases: [answer()] }); } }), bad = await K.askCases(c, fresh, [], [], {}, { call: async () => { throw new Error("529"); } });
-    check("§509: it is one small call on the cheap model, with a name the player can see, and it never throws", r.cases[0].is === "mystery" && seen.task === "case-file" && /"case-file": "claude-haiku/.test(AI) && /"case-file": 2200/.test(AI) && bad.error === "529" && bad.cases === null && /"case-file": \{ icon/.test(rd("engine/atwork.js")));
-    check("§509: ⛔ a call that fails costs the question nothing: it is asked again after the next telling", fresh[0].tries === undefined && K.freshCases(c).length === 1 && /r\.error \? \[\] : fileCases\(/.test(A)); }
+    check("§509: it is one small call on the cheap model, with a name the player can see, and it never throws", r.cases[0].is === "mystery" && seen.task === "case-file" && /"case-file": "claude-haiku/.test(AI) && /"case-file": 3200/.test(AI) && bad.error === "529" && bad.cases === null && /"case-file": \{ icon/.test(rd("engine/atwork.js")));
+    check("§509: ⛔ a call that fails costs the question nothing: it is asked again after the next telling", fresh[0].tries === undefined && K.freshCases(c).length === 1 && /r\.cases \? fileCases\(/.test(A)); }
   check("§509: nobody waits for it, and it isn't asked in a fight or at a table others share", /\n  lookBehind\(\);/.test(A) && !/await lookBehind/.test(A) && /const casesNow = \(\) => casesOn\(\) && !!character && !activeEnc\(\) && !tableOn\(\);/.test(A));
   const page = A.slice(A.indexOf("function casesHTML()"), A.indexOf("/* ── CCODE-814 · SOMEBODY YOU FIGHT"));
   check("§509: ⛔ Machine shows what is open and how long it has; what lies behind it only in developer play, behind a fold", /Open now/.test(page) && /leftOf\(r\)/.test(page) && (page.match(/r\.answer/g) || []).length === 1 && page.indexOf("r.answer") > page.indexOf("dev && open.length") && !/<details class="mind-waiting" open><summary>Show what lies/.test(page));
@@ -42601,6 +42601,41 @@ console.log("\n── §510 · plain words, names read back, and pictures from t
   { const w = A.slice(A.indexOf("function wireLightbox()"), A.indexOf("function wireLightbox()") + 2600), o = A.slice(A.indexOf("function openLightbox("), A.indexOf("function wireLightbox()"));
     check("§510: every picture that opens can be reached and opened with the keyboard, and says what it is", /querySelectorAll\("img\[data-lightbox\]:not\(\[tabindex\]\)"\)/.test(w) && /img\.tabIndex = 0; img\.setAttribute\("role", "button"\)/.test(w) && /Open the picture: \$\{of\}/.test(w) && /e\.key === "Enter" \|\| e\.key === " "/.test(w));
     check("§510: …the keyboard goes in with it, and back to the picture when it closes", /el\.tabIndex = -1; el\.focus\(/.test(o) && /back\?\.focus\?\.\(/.test(o) && /img\[data-lightbox\]:focus-visible \{ outline: 2px/.test(rd("style.css"))); }
+}
+
+/* ═════ §511 — A CASE FILE THAT WAS CUT OFF (CCODE-826, Aevi's F228) ═════
+ * Vell's first real turn with the mysteries: five questions, one answer, 2,200 tokens of it, and then nothing, because the JSON never closed. It would have been the same on every turn. */
+console.log("\n── §511 · a case file that was cut off (CCODE-826) ──");
+{
+  const K = await import("../engine/casefile.js"), A = rd("app.js").replace(/\r\n/g, "\n"), AI = rd("engine/claude.js");
+  const ASKS = ["where Ansel took the coil", "what the Choir is to Ansel", "who the thin man in the grey coat is", "whether the spare rope was signed out and hidden", "who retied the tuck and sawed the line"];
+  const c0 = () => ({ id: "v", name: "Vell Saumblau", npcRegistry: {}, quests: [] }), rowsOf = c => { K.keepOpen(c, ASKS, { day: 7 }); return K.freshCases(c); };
+  const file = n => ({ n, is: "mystery", to: null, answer: `A man took the thing for reason number ${n} and said "nothing {of} it" to anybody.`, because: "He was paid for it.", by: ["A Man"], why: "Its own.", clues: [{ what: "A mark [cut] on the post", where: "the yard" }, { what: "A receipt with his hand on it", where: "the hut" }], herring: null, end: "He owns up." });
+  const whole = JSON.stringify({ cases: [1, 2, 3, 4, 5].map(file) }), cutAt = k => whole.slice(0, whole.indexOf(`{"n":${k},`) + 90);
+
+  { const c = c0(), rows = rowsOf(c), got = K.readCases(cutAt(3), rows, []);
+    check("§511: ⛔ an answer that breaks off in its third file keeps the two that were finished", got && got.filter(Boolean).length === 2 && got[0].is === "mystery" && got[1].clues.length === 2 && got[2] === null, got);
+    const lines = K.fileCases(c, rows, got, { day: 7 });
+    check("§511: …they go on file, and the three it never got to are asked about next, with nothing held against them", lines.length === 2 && K.openCases(c).length === 2 && K.freshCases(c).length === 3 && K.freshCases(c).every(r => !r.tries), K.freshCases(c)); }
+  check("§511: a brace or a quote inside the words doesn't end a file early, and one that broke off inside the first gives nothing", K.closedFiles(cutAt(3)).cases.length === 2 && K.closedFiles(cutAt(1)) === null && K.closedFiles("I'm not able to.") === null);
+  check("§511: a whole answer is read as before", K.readCases(whole, rowsOf(c0()), []).every(x => x?.is === "mystery"));
+  { const c = c0(), rows = rowsOf(c), got = K.readCases(JSON.stringify({ cases: [file(1), { n: 2, is: "same", as: 1 }, { n: 3, is: "later" }, { n: 4, is: "mood" }, file(5)] }), rows, []); K.fileCases(c, rows, got, { day: 7 });
+    check("§511: one left for later waits its turn", K.freshCases(c).map(r => r.ask).join() === ASKS[2] && !K.freshCases(c)[0].tries); }
+
+  { const c = c0(), rows = rowsOf(c); for (let i = 0; i < 8; i++) K.keepOpen(c, ASKS, { day: 7 });
+    check("§511: a question nobody has decided spends none of its tellings while it waits, and can't be closed", rows.every(r => r.beats === 0 && !r.over) && K.closingNow(c) === null && K.freshCases(c).length === 5); K.fileCases(c, rows, K.readCases(JSON.stringify({ cases: [file(1)] }), rows, []), { day: 7 }); K.keepOpen(c, ASKS, { day: 7 });
+    check("§511: …and from its answer on, it does", c.caseFiles[0].beats === 1 && c.caseFiles[1].beats === 0); }
+  { const c = c0(), rows = rowsOf(c), { system } = K.caseAsk(c, rows, [], [], {});
+    check("§511: it sees all five, and is told to write out two", rows.length === 5 && K.CASE.full === 2 && /Write out at most TWO mysteries in full/.test(system) && /"is": "later"/.test(system));
+    const room = Number(/"case-file": (\d+)/.exec(AI)[1]); check("§511: …with room for two and more", room >= 3000 && K.CASE.wait_ms >= room / 80 * 1000, room); }
+
+  { const c = c0(), rows = rowsOf(c), ask = (text, meta) => K.askCases(c, rows, [], [], {}, { call: async (_, o) => { o.onMeta(meta); if (text === null) throw new Error("offline"); return text; } });
+    const cut = await ask(cutAt(3), { stop_reason: "max_tokens", usage: { output_tokens: 3200 } }), nothing = await ask(cutAt(1), { stop_reason: "max_tokens", usage: { output_tokens: 3200 } }), off = await ask(null, null);
+    check("§511: a cut-off reads as one, and isn't a failure when something was finished", cut.cut === true && !cut.error && cut.cases.filter(Boolean).length === 2 && /cut off at 3200 tokens/.test(nothing.error));
+    for (let i = 0; i < K.CASE.tries; i++) K.fileCases(c, rows, nothing.cases, { day: 7 });
+    check("§511: ⛔ …and one with nothing in it counts as a try, so it can't be paid for on every turn for ever; a call that never came back costs nothing", nothing.cases.length === 5 && rows.every(r => r.is === "mood") && !K.freshCases(c).length && off.cases === null && /r\.cases \? fileCases\(mine/.test(A));
+    const l = K.noteCases(K.noteCases(null, { r: nothing }), { r: cut }); check("§511: the log says how often, and forgets the error when it is over", l.asked === 2 && l.failed === 1 && l.cut === 2 && l.error === undefined, l); }
+  check("§511: Machine lists what is still waiting for its answer", /<summary>Not decided yet \(\$\{waits\.length\}\)<\/summary>/.test(A) && /waits = freshCases\(character\)/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

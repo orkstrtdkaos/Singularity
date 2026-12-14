@@ -9796,7 +9796,7 @@ await (async () => {
   // SNG-190 — so a long-lived character carries outcomes the emission counter never saw (Silas: 57 offers
   // emitted, 64 outcomes). Side by side they invite a subtraction that is not valid, so the panel says which.
   check("551: outcomes exceeding emissions are flagged, not silently rendered beside the emission count",
-    /preEpoch/.test(appSrc195) && /do not share a start/.test(appSrc195));
+    /preEpoch/.test(appSrc195) && /older than the count of what was sent, so don't take one from the other/.test(appSrc195));
 }
 
 // --- SNG-195 G2: teachers TAKE the initiative (engine-gated), and reactsToReputation reaches the offer ---
@@ -9907,7 +9907,7 @@ await (async () => {
   const appSrcB = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   check("192 §5+§6b: the ability step renders a build readout (coverage + common ground)", /Your build so far/.test(appSrcB) && /commonGroundFor\(trads/.test(appSrcB) && /functionCoverage\(\{ abilities: buildAb/.test(appSrcB));
   check("192 §6b: the no-common-ground case is a WARNING, not a block", /share no ground — wherever you stand, one of them is starved/.test(appSrcB));
-  check("192 §6c: coherence↔divergence is framed, never a penalty", /Coherence makes you strong here; divergence makes you new/.test(appSrcB) && /Off-source picks are seeds/.test(appSrcB));
+  check("192 §6c: coherence↔divergence is framed, never a penalty", /Coherence makes you strong here; divergence makes you new/.test(appSrcB) && /What you pick from far off is a seed/.test(appSrcB));
 }
 
 // --- SNG-192 Phase C §4: the archetype lens (load the orphan; bias suggestions toward a shape, never lock) ---

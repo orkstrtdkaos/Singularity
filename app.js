@@ -240,7 +240,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.35.3";
+const APP_VERSION = "2.35.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12710,8 +12710,8 @@ function lookBehind() {
     const record = recordOfCase(mine, rows, { secrets: secretsOf(mine, { here: people, drives, day: absoluteWorldDay(), rung: mindRung }), locationId: mine.currentLocationId, placeName });
     _looking = true;
     askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()) }).then(r => {
-      const lines = r.error ? [] : fileCases(mine, rows, r.cases, { day }); mine._cases = noteCases(mine._cases, { r, lines, day });
-      for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error) console.warn(`[threads] ${r.error}`);
+      const lines = r.cases ? fileCases(mine, rows, r.cases, { day }) : []; mine._cases = noteCases(mine._cases, { r, lines, day });
+      for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error || r.cut) console.warn(`[threads] ${r.error || "the answer was cut off; what was finished is kept"}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
     }).finally(() => { _looking = false; });
   } catch (err) { _looking = false; console.warn("[threads] not asked:", err?.message || err); }   // it never costs a beat
@@ -12719,11 +12719,12 @@ function lookBehind() {
 /** Machine's page of it. ⛔ Where one leads, and what lies behind it, are only in developer play and behind a fold: they are what the player is trying to find out. */
 function casesHTML() {
   if (!character) return "";
-  const l = character._cases, n = l?.asked || 0, open = openCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", over: "Over" }, HOW = { told: "answered", left: "nobody came back to it", "let go": "let go" };
+  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", over: "Over" }, HOW = { told: "answered", left: "nobody came back to it", "let go": "let go" };
   return `<div class="mach-lever"><span class="mach-label">What lies behind the open questions</span>
       <button class="btn secondary" id="mach-threads-toggle">${casesOn() ? "On — switch it off" : "Off — switch it on"}</button>
-      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go, ${l.left} left behind.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go, ${l.left} left behind.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${open.length ? `<details class="mind-waiting" open><summary>Open now (${open.length})</summary>${open.map(r => `<div class="mind-grown"><span>${esc(r.ask)} <span class="hint">(${leftOf(r)} telling${leftOf(r) === 1 ? "" : "s"} left${r.on ? "" : ", left lying"})</span></span></div>`).join("")}</details>` : ""}${
+    waits.length ? `<details class="mind-waiting" open><summary>Not decided yet (${waits.length})</summary><p class="hint">They are asked about after the next telling, ${CASE.full} answers at a time.${dev && l?.error ? ` Last time: ${esc(l.error)}.` : ""}</p>${waits.map(r => `<div class="mind-grown"><span>${esc(r.ask)}</span></div>`).join("")}</details>` : ""}${
     dev && open.length ? `<details class="mind-waiting"><summary>Show what lies behind them (this gives them away)</summary>${open.map(r => `<div class="mind-grown"><span><strong>${esc(r.ask)}</strong> ${esc(r.answer)}<br>${r.back ? `Leads to: ${esc(r.back.name)}. ` : ""}${esc(r.why || (r.back ? "" : "Its own."))}<br>${r.clues.map((c, i) => `${i + 1}. ${esc(c.what)}${c.where ? ` <span class="hint">(${esc(c.where)})</span>` : ""}${c.found != null ? " <strong>Found.</strong>" : ""}`).join("<br>")}${r.herring ? `<br>Points the wrong way: ${esc(r.herring)}` : ""}${r.end ? `<br>If nothing better offers: ${esc(r.end)}` : ""}</span></div>`).join("")}</details>` : ""}${
     dev && l?.log?.length ? `<details class="mind-waiting"><summary>What was decided of each (${l.log.length})</summary>${[...l.log].reverse().map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}${esc(x.ask)} <span class="hint">(${x.is === "over" ? `Over: ${HOW[x.by] || esc(x.by)}, after ${x.beats} telling${x.beats === 1 ? "" : "s"}` : `${IS[x.is]}${x.is === "same" ? ` ${esc(x.to)}` : x.is === "mystery" ? (x.to ? `, leading to ${esc(x.to)}` : ", its own") : ""}${x.why ? `. ${esc(x.why)}` : ""}`})</span></span></div>`).join("")}</details>` : ""}`;
 }
@@ -14762,7 +14763,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (turn.offerPromotion?.domainKey === "secondary" || turn.offerPromotion?.domainKey === "tertiary") {
     const dk = turn.offerPromotion.domainKey;
     const e = promotionEligible(character, dk, CONTENT.rules, { catalog: fullCatalog(), traditionIndex: CONTENT.traditionIndex });
-    if (e.eligible) { character.pendingPromotion = dk; turn.narration += `\n\n*✦ You are being recognized — you may be raised into **${traditionLabel(e.trad)}** as your ${e.to}. Choose on your Character screen. Nobody is closed to you by it.*`; }
+    if (e.eligible) { character.pendingPromotion = dk; turn.narration += `\n\n*✦ You are being recognized — you may be raised into **${traditionLabel(e.trad)}** as your ${e.to}. Choose on your Character screen. It shuts you off from nobody.*`; }
   }
   // SNG-102: the GM offers a NEW people to join — the engine flags it only if genuinely acquirable; the
   // player commits (Law 9). Nothing is foreclosed by it (R9/R16).
@@ -14770,7 +14771,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const tid = turn.offerAcquisition.traditionId;
     if (acquirable(character, tid, CONTENT.rules, { traditionIndex: CONTENT.traditionIndex }).ok) {
       character.pendingAcquisition = tid;
-      turn.narration += `\n\n*✦ The ${traditionLabel(tid)} would take you as one of their own. You may join them on your Character screen — entering as a novice (Tier I). Nobody is closed to you by it.*`;
+      turn.narration += `\n\n*✦ The ${traditionLabel(tid)} would take you as one of their own. You may join them on your Character screen — entering as a novice (Tier I). It shuts you off from nobody.*`;
     }
   }
   // SNG-145: the GM raises an intent gate for fiction-recognized costly acts the engine's
@@ -26235,9 +26236,8 @@ function chronicleViewCtx(character) {
   const standing = standingRoster(character, CONTENT.rules, { settlements: [home].filter(Boolean) })
     .map(s => ({ who: s.kind === "people" ? traditionLabel(s.holderId) : (CONTENT.locations?.[character.currentLocationId]?.name || s.holderId), band: s.band }));
   const dshape = traditions.map(traditionLabel).join(" · ");
-  const fore = (character.foreclosed || []).length ? ` Foreclosed (braid-only): ${character.foreclosed.map(traditionLabel).join(", ")}.` : "";
   const aim = character.bio?.currentAim || character.bio?.motivation || "";
-  const arc = `${aim ? aim + " — " : ""}${dshape}${fore}`.trim();
+  const arc = `${aim ? aim + " — " : ""}${dshape}`.trim();
   return { bonds, standing, arc, ratingLine: ratingLineForGM() };
 }
 

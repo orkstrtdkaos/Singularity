@@ -16,7 +16,7 @@ import { smartClamp } from "./namematch.js";
 import { stems, rankTruths } from "./truth.js";
 
 /** `own` and `back`: how many tellings a question has, by itself and when it leads to something bigger. `nags`: how often the GM is asked to end it. `wait`: the days one is left lying before it is let go. `told`: how many files the GM is shown. */
-export const CASE = { own: 6, back: 12, nags: 3, wait: 7, ask: 5, told: 4, aside: 2, lines: 30, tries: 3, kept: 40, log: 30, wait_ms: 45000 };
+export const CASE = { own: 6, back: 12, nags: 3, wait: 7, ask: 5, full: 2, told: 4, aside: 2, lines: 30, tries: 3, kept: 40, log: 30, wait_ms: 60000 };   // ask: how many questions one call sees. full: how many of them it writes a file for
 
 const arr = x => (Array.isArray(x) ? x : []);
 const line = (s, n = 220) => smartClamp(String(s || "").replace(/\s+/g, " ").trim(), n);
@@ -61,7 +61,7 @@ export function keepOpen(character, threads, { day = null, quests = null } = {})
     if (r.over) continue;
     r.on = seen.has(r);
     if (r.gone) { delete r.gone; end(r, "told"); continue; }
-    if (r.on) { r.seen = day; r.beats++; if (r === asked && (r.nag = (r.nag || 0) + 1) >= CASE.nags) end(r, "let go"); }
+    if (r.on) { r.seen = day; if (r.is === "mystery") r.beats++; if (r === asked && (r.nag = (r.nag || 0) + 1) >= CASE.nags) end(r, "let go"); }
     else if (r.is === "mystery" && day != null && r.seen != null && day - r.seen >= CASE.wait) end(r, "left");
   }
   // a question that went before it had a file needs none, and what was never a mystery is remembered only while it is about
@@ -99,6 +99,7 @@ For each open question, "is" is one of these:
 "owed": something promised, arranged, or still to be done. That is kept elsewhere. Write nothing more for it.
 "mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made. Write nothing more for it.
 "same": the answer to another one here, or to one that has a file already, answers this one too. Say which in "as": its number, or its id. Use it whenever one act lies behind both: one good answer is better than three.
+⛔ Write out at most ${CASE.full === 2 ? "TWO" : CASE.full} mysteries in full: the ones the others hang on. Put every other question that their answer covers down as "same". A mystery you have no room for is "later": you will be asked about it again, with these answers in front of you.
 For a mystery:
 - "to": where it leads. The number of ONE of the things acting on ${you}, when its answer is honestly a part of that thing's answer. Try the quests first, each of them: could this have been done because of that, or by somebody who is in it? Then what is brewing in the country. What a person wants comes last, and only if they aren't the one who did this. Null when it is its own: something small and ordinary, soon over. As a rule about two in three lead to something bigger, because a story is better for it; never every one, and not everybody is part of the plot.${lean.of ? ` So far ${lean.back} of ${lean.of} have.${lean.run ? " The last three all did, so this one is its own unless it plainly isn't." : ""}` : ""} Never bend what was told to make it lead there.
 - "answer": what happened and who did it. At most 45 words, plain. Use people who are in the story already, wherever one of them will do. ⛔ It must fit EVERY line of the record and of the tellings. What somebody only said may be a mistake or a lie, and then your answer has to say why they said it.
@@ -108,7 +109,7 @@ For a mystery:
 - "clues": three to five things still to be found, in the order that brings the answer nearer. "what" is something ${you} could see, hear or be told, and "where" is the place, the thing or the person it is with: near enough to reach. None of them has been told yet, and each points at your answer. The last one settles it.
 - "herring": one thing already told or close by that points the wrong way, and what it really is. Null if there is none.
 - "end": how the answer comes out if ${you} doesn't find it: somebody owns up, it is overheard, it turns up. One sentence. It leaves ${you} facing what it leads to, or free to go on.${ratingLine ? `\n${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
-Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery", "to": 2, "answer": "…", "because": "…", "by": ["…"], "why": "…", "clues": [{"what": "…", "where": "…"}], "herring": "…", "end": "…"}, {"n": 2, "is": "same", "as": 1}, {"n": 3, "is": "mood"}]}`;
+Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery", "to": 2, "answer": "…", "because": "…", "by": ["…"], "why": "…", "clues": [{"what": "…", "where": "…"}], "herring": "…", "end": "…"}, {"n": 2, "is": "same", "as": 1}, {"n": 3, "is": "mood"}, {"n": 4, "is": "later"}]}`;
   const told = arr(beats).filter(b => b?.summary || b?.narration), full = new Set(told.filter(b => b.narration).slice(-3));
   const user = [`${day != null ? `IT IS day ${day}. ` : ""}${place ? `${you} is here: ${line(place, 300)}` : ""}`,
     `\nTHE OPEN QUESTIONS, as the storyteller wrote them down:\n${rows.map((r, i) => `${i + 1}. ${r.ask}${r.asks.length > 1 ? ` (before that: ${r.asks.filter(a => a !== r.ask).slice(-2).join("; ")})` : ""}`).join("\n")}`,
@@ -121,9 +122,20 @@ Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery"
 
 // ── WHAT COMES BACK ──
 const ISNT = { owed: "owed", promise: "owed", arranged: "owed", mood: "mood", feeling: "mood", choice: "mood" };
+/** ⛔ CCODE-826 (Aevi's F228): what was finished in an answer that was cut off. Five files didn't fit in the room there was, the JSON never closed, and all of it was thrown away, the good files too. Reads whole entries of the list and stops at the one that breaks off. Pure. */
+export function closedFiles(raw) {
+  const s = String(raw || ""), from = s.indexOf("[", Math.max(0, s.indexOf('"cases"'))), out = []; if (from < 0 || !s.includes('"cases"')) return null;
+  for (let i = from + 1, deep = 0, at = -1, quoted = false; i < s.length; i++) {
+    const ch = s[i]; if (quoted) { if (ch === "\\") i++; else if (ch === '"') quoted = false; continue; }
+    if (ch === '"') quoted = true;
+    else if (ch === "{" || ch === "[") { if (!deep++) at = i; }
+    else if (ch === "}" || ch === "]") { if (!deep) break; if (!--deep) { try { out.push(JSON.parse(s.slice(at, i + 1))); } catch { /* not one of ours */ } } }
+  }
+  return out.length ? { cases: out } : null;
+}
 /** The answer, one for each question, null where there is nothing that can be used. Pure. */
 export function readCases(raw, rows, acting) {
-  let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
+  let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { o = closedFiles(raw); } }
   if (!Array.isArray(o?.cases)) return null;
   const out = rows.map(() => null);
   for (const x of o.cases) {
@@ -139,11 +151,12 @@ export function readCases(raw, rows, acting) {
 }
 /** …and put on file. Its beats begin now: it isn't blamed for the tellings before anybody knew. Changes the character; returns a line for each, for the log. */
 export function fileCases(character, rows, cases, { day = null } = {}) {
-  const files = arr(character.caseFiles), lines = [], miss = r => { r.tries = (r.tries || 0) + 1; if (r.tries >= CASE.tries) r.is = "mood"; };
+  // a question is only held against itself when nothing at all came back: with two files written out, the others are waiting their turn
+  const files = arr(character.caseFiles), lines = [], none = !arr(cases).some(Boolean), miss = r => { r.tries = (r.tries || 0) + 1; if (r.tries >= CASE.tries) r.is = "mood"; };
   let n = files.reduce((m, r) => Math.max(m, r.filed || 0), 0);
   rows.forEach((r, i) => {
     const c = cases?.[i]; if (!files.includes(r) || r.is || r.over || c?.is === "same") return;
-    if (!c) { miss(r); return; }
+    if (!c) { if (none) miss(r); return; }
     if (c.is !== "mystery") { r.is = c.is; lines.push({ id: r.id, ask: r.ask, is: c.is }); return; }
     Object.assign(r, c, { beats: 0, since: day, filed: ++n }); delete r.tries; lines.push({ id: r.id, ask: r.ask, is: "mystery", to: r.back?.name || null, ...(isBigger(r) ? { bigger: true } : {}), why: r.why || null });
   });
@@ -200,17 +213,18 @@ export function offersWay(choices, way) { if (!way) return true; const want = ne
 /** Nobody waits for it, and a question with no answer yet is simply asked again after the next telling. */
 export async function askCases(character, rows, acting, record, ask = {}, { call = callClaude, wait = CASE.wait_ms, clock = () => Date.now() } = {}) {
   const at = clock(); let meta = null, timer = null;
-  const done = x => ({ ms: clock() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, ...x });
+  const done = x => ({ ms: clock() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, ...(meta?.stop_reason === "max_tokens" ? { cut: true } : {}), ...x });
   try {
     const { system, user } = caseAsk(character, rows, acting, record, ask);
     const raw = await Promise.race([call([{ role: "user", content: user }], { task: "case-file", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const cases = readCases(raw, rows, acting); return cases ? done({ cases }) : done({ cases: null, error: "the answer had no files in it" });
+    const cases = readCases(raw, rows, acting); if (cases) return done({ cases });
+    return done({ cases: rows.map(() => null), error: meta?.stop_reason === "max_tokens" ? `the answer was cut off at ${meta.usage?.output_tokens || "its"} tokens, with no file finished` : "the answer had no files in it" });   // it was asked and paid for, so it counts as a try (a call that never came back doesn't)
   } catch (err) { return done({ cases: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }
 /** The log, on the save, for Machine and the test report. ⛔ It says where each one leads and why, and never its answer. Returns it. */
 export function noteCases(log, { r = null, lines = [], closed = [], clues = 0, loose = 0, day = null, at = new Date().toISOString() } = {}) {
-  const l = Object.assign(log || {}, { since: at, asked: 0, failed: 0, mystery: 0, back: 0, owed: 0, mood: 0, same: 0, clues: 0, loose: 0, answered: 0, letGo: 0, left: 0, ms: 0, read: 0, wrote: 0, log: [], ...log });
-  if (r) { l.asked++; l.ms += r.ms || 0; l.read += r.read || 0; l.wrote += r.wrote || 0; if (r.error) { l.failed++; l.error = r.error; } }
+  const l = Object.assign(log || {}, { since: at, asked: 0, failed: 0, cut: 0, mystery: 0, back: 0, owed: 0, mood: 0, same: 0, clues: 0, loose: 0, answered: 0, letGo: 0, left: 0, ms: 0, read: 0, wrote: 0, log: [], ...log });
+  if (r) { l.asked++; l.ms += r.ms || 0; l.read += r.read || 0; l.wrote += r.wrote || 0; if (r.cut) l.cut++; if (r.error) { l.failed++; l.error = r.error; } else delete l.error; }
   for (const x of lines) { l[x.is]++; if (x.bigger) l.back++; }
   l.clues += clues; l.loose += loose;
   for (const c of closed) l[c.over?.by === "told" ? "answered" : c.over?.by === "left" ? "left" : "letGo"]++;

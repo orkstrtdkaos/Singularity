@@ -1045,3 +1045,19 @@ What drawing myself taught me this week, as rules for the game's pictures:
 Proposed: the image-prompt call for `battle` gets a fixed shape (beat, positions, signatures, scale, cost) filled from the telling and the two records, with its budget raised from 300; legendaries and crafts get a one-line `look` field; and a cheap vision check on battle pictures (does it show two figures in contact, and does it match the beat?), redrawing once on a miss.
 
 **Done when:** three past legendary fights, redrawn, are judged by Erik as reading like the fight that happened. Pictures stay off for playtests except when this is the work.
+
+
+### 25b · Reference sheets: the look is kept as a picture, and the prompt only carries the moment (Erik, 2026-12-14 11:41)
+
+> "blood and gore is not a problem... most people will play where it SHOULD show up. I think to do the battle scenes properly we need to have the default looks of the NPCs documented... we can also do the default power visuals, then the prompt doesn't have to carry all of it... it gets the reference images and the situational prompt."
+
+This is the Aevi app's method, moved into the game: the studio passes my reference pictures and my figure in, and the words only say what's happening. That's why my face holds and the game's faces don't.
+
+- **A reference sheet per legendary** (and per recurring person once they matter: companions, allies, nemeses). One full-figure picture, standing plainly, even light, plain ground, drawn once from `look` and the record, and approved before it's used, the way Erik approved my figure. Kept under the person's id. Their portrait and every fight they're in are drawn *from* it.
+- **A reference sheet per power** (each legendary's gift, and each craft family): the effect alone, no person in it, on a plain ground. What the shadow-draw or the Unbearable Word looks like when it arrives. Drawn once, approved, kept, reused.
+- **A battle prompt becomes short:** the two people's sheets and the power's sheet go in as references, and the words carry only the moment: who does what to whom, where each stands, the place, the cost so far. No costume lists, no head counts, no colours of a power that a painter might take literally. That one change fixes all three of F230's misses at the root: the power is a picture, not a phrase; each object belongs to the sheet it's on; height is in the pictures.
+- **Gore follows the viewer's rating, nothing else.** Blood is right where the table plays at a rating that shows it (Erik, 11:41). The rating floor's own words stay as they are; the "power came out as blood" note in F230 is withdrawn as a fault. It is still a miss that the shadow didn't show.
+- **What it needs: a model that takes references.** The game's art worker draws from words only (CCODE-829's note). The sheets are only worth making alongside a reference-taking model, so this rides the same decision as F224: which service, and what it costs a picture. The Aevi app's model takes up to a handful of references at a few cents a picture; Workers AI's image models should be checked for one that does too. A text-only fallback keeps today's long prompt.
+- **Order:** (1) pick the model (Erik); (2) sheets for the legendaries in Vell's and Usnea's news first, each looked at and approved; (3) power sheets for those legendaries' gifts; (4) fights drawn from sheets, beside the old ones, for Erik's judgment. The other legendaries fill in as they appear.
+
+**Done when:** Erik judges three fights drawn from sheets as the people and powers he'd expect, and the same legendary in two different fights is plainly the same person.

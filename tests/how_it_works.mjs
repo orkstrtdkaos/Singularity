@@ -7802,7 +7802,7 @@ console.log("\n── §IMG · the banner takes what the place has, and mints on
   // resolver in CCODE-422's order: what you CHOSE, the world's canon look, the authored picture, then the one
   // drawn for you once. A gate on the engine alone would pass while the screen kept minting.
   check("§IMG: …and the banner is handed `locationImageFor`, so it is the SAME picture every other surface shows",
-    /existing: locationImageFor\(location\?\.id\)/.test(rd("app.js"))
+    /const placeShot = locationImageFor\(location\?\.id\) \|\|/.test(rd("app.js")) && /existing: placeShot \}/.test(rd("app.js"))   // CCODE-868: drawn once for the place when it has none
     && /if \(mode !== "off" && existing\) return existing;/.test(rd("engine/art.js")),
     "proving the engine is not proving the screen");
 }
@@ -44529,6 +44529,44 @@ console.log("\n── §552 · how hard, part 2 (CCODE-866) ──");
   /* ---- a threat beside a band ---- */
   check("§552: ⛔ AN ENCOUNTER'S THREAT BESIDE A BAND IS TWO TERMS: 'easy' + 12 made the band 'easy12', read as normal, and the threat was lost",
     /if \(typeof action\.difficulty === "string"\) action\.opposedDifficulty = \(Number\(action\.opposedDifficulty\) \|\| 0\) \+ encDiff;/.test(A));
+}
+
+/* ═════ §554 — A LEAD HANDED OVER IS TAKEN; ONE PICTURE FOR A PLACE (CCODE-868) ═════ */
+// Erik, playing Splarf, 2026-12-15: "the scene image at the top changes every beat... i don't think it needs to do that and it's in efficient for a scene that is
+// mostly dialog between two people. That dialog seems to be very very slow.. Cevaine is working through things but it shouldn't get stuck there".
+console.log("\n── §554 · a lead handed over is taken; one picture for a place (CCODE-868) ──");
+{
+  const R = await import("../engine/gm_registry.js"), A = rd("app.js"), G = rd("engine/gm.js");
+  // Splarf's own words in the scene on the bench, in order: the handovers, and the rest
+  const said = ["Yes... it made me want to be more like the thing I wanted. And I'm ok with that.", "Tell her you want her closer, and let her decide how close",
+    "I would like you to be as close as you would like.", "That sounds fun and meaningful to me.  May I press my lips against yours?", "I want you and await your initiation.",
+    "I will stay right here and wait for you to decide.", "Read the quiet between you with Numen-Sense and feel where her form is tightening or opening", "Stay still and let her speak first",
+    "Say nothing and keep your wrist where it is, letting her finish her breath", "Read her breath and form through Numen-Sense", "I want you to do as you please.  Don't be afraid.",
+    "Tell her, in your own words, what you are feeling as she holds your hand"];
+  const lead = said.map(w => R.LEAD_WORDS.test(w));
+  check("§554: ⛔ THE PLAYER'S WORDS THAT HAND SOMEBODY THE LEAD ARE HEARD: all seven of Splarf's, and none of the other five",
+    lead.join() === [false, true, true, false, true, true, false, true, true, false, true, false].join(), lead.join());
+  check("§554: …and words about somebody else's moment are not a handover", !R.LEAD_WORDS.test("I wait for the guard to pass") && !R.LEAD_WORDS.test("Attack the raider"));
+  const env = { exactWords: "I want you and await your initiation.", sceneState: { npcsPresent: [{ name: "Cevaine" }] }, sceneTurns: [] };
+  const line = R.leadHandedOver(env);
+  check("§554: ⛔ THE GM IS TOLD IN THAT BEAT: the person takes it now, decides, says it and does it, and the waiting ends",
+    /THE LEAD IS HANDED OVER/.test(line) && /TAKES it in THIS beat/.test(line) && /the waiting ends now: no held breath, no single small gesture, no "not yet"/.test(line) && /await your initiation/.test(line));
+  check("§554: …what they choose is theirs, and told within the ceiling", /yes, no, or something the player did not expect/.test(line) && /within the CONTENT CEILING/.test(line));
+  check("§554: …with nobody here to take it, nothing is said", R.leadHandedOver({ ...env, sceneState: { npcsPresent: [] } }) === null && R.leadHandedOver({ ...env, exactWords: "Read her breath" }) === null);
+  const again = R.leadHandedOver({ ...env, sceneTurns: [{ player: "Read her breath" }, { player: "I will stay right here and wait for you to decide." }] });
+  check("§554: …and a second wait running says this beat must not end where the last one did", /has waited on them 2 beats running/.test(again) && !/beats running/.test(line));
+  const pace = R.GM_CONTEXT.find(e => e.key === "scenePacingDetail");
+  const both = pace.build({ ...env, sceneBeats: 9, rules: {} }), long = pace.build({ ...env, exactWords: "Read her breath", sceneBeats: 9, rules: {} });
+  check("§554: it rides in the scene's pacing block, beside the scene's length, every beat it applies",
+    /THE LEAD IS HANDED OVER/.test(both) && /This scene has run 9 beats/.test(both) && !/LEAD/.test(long) && /This scene has run 9 beats/.test(long) && pace.build({ ...env, exactWords: "Read her breath", sceneBeats: 2, rules: {} }) === null);
+  check("§554: ⛔ AND THE GM'S OWN RULES SAY IT: a lead handed over is taken, a small gesture is not a turn, and no choice to wait right after a wait",
+    /A LEAD HANDED OVER IS TAKEN: when the player waits on someone, gives them the choice, or asks them to begin, that person decides and acts in THIS beat/.test(G)
+    && /a held breath or a thumb that moves once is not a turn/.test(G) && /Never offer a choice to wait right after a beat of waiting/.test(G));
+  check("§554: ⛔ ONE PICTURE FOR A PLACE: the picture at the top is the place's own, drawn once from its record and kept when it has none, never one a beat",
+    /const placeShot = locationImageFor\(location\?\.id\) \|\| \(imagesEnabled\(\) && location\?\.id && CONTENT\.locations\?\.\[location\.id\] \? \(\(\) => \{ try \{ return ensureLocationImage\(location\.id\); \} catch \{ return null; \} \}\)\(\) : null\);/.test(A)
+    && /const banner = placeShot \? sceneImage\(location, sceneState, \{ ratingLevel: viewerRatingLevel\(\), who: character, existing: placeShot \}\)/.test(A));
+  check("§554: …and a place the game keeps no record for is drawn once a scene, and a new scene starts over",
+    /if \(sceneBanner868\?\.at === at && sceneBanner868\.url\) return sceneBanner868\.url;/.test(A) && /sceneBanner868 = null;       \/\/ CCODE-868: and a new scene may have its own picture at the top/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

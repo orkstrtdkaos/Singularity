@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.12",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The picture at the top stays put",
+          "summary": "A place with no picture of its own was drawn again every beat. Now it's drawn once and kept, and a moment worth a picture still gets its own."
+        },
+        {
+          "kind": "fix",
+          "title": "When you hand someone the lead, they take it",
+          "summary": "Waiting on someone, giving them the choice or asking them to begin now moves the scene: they decide and act that beat, instead of holding their breath for several."
+        }
+      ]
+    },
+    {
       "version": "2.39.11",
       "date": "2026-12-15",
       "entries": [

@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.11";
+const APP_VERSION = "2.39.12";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1045,6 +1045,7 @@ let sharedCanonRead = false; // ⛔ CCODE-422: has THIS PAGE read the shared wor
 let sharedCreaturePool = [];
 let setRightSaid = new Set();   // CCODE-806: whose pronouns this scene has already said it set right
 let sceneArtCount = 0;   // SNG-035: moment-art mints this scene (clamp ~1/scene)
+let sceneBanner868 = null;   // CCODE-868: the picture at the top for a place the game keeps none for, drawn once a scene
 let mapShowKG = false;   // SNG-046: knowledge-overlay toggle on the world map
 let mapShowLinks = false; // ✅ SNG-678: "Connections" — the threads between places, on the ground, off by default
 let _lightboxWired = false; // SNG-053: one-time lightbox click delegation (referenced by boot)
@@ -12462,6 +12463,7 @@ async function startScene(prompt = null, news = [], aside = null) {
   gambitHintDismissed = false; // SNG-031: a new scene may be plan-apt again
   sceneGenCount = 0;           // SNG-BATCH-9: fresh generation budget each scene
   sceneArtCount = 0; setRightSaid = new Set();          // SNG-035: fresh moment-art budget each scene
+  sceneBanner868 = null;       // CCODE-868: and a new scene may have its own picture at the top
   sceneEncounterFired = false; // SNG-075: one narrative encounter per scene, reset here
   quietTurns = 0; pressureStreak = 0; // SNG-080: a fresh scene starts the idle count over
   // ⛔ CCODE-749 (F41): "Begin in The Scour", and the first telling opened in rooms the weave had written for him in another town
@@ -32197,8 +32199,18 @@ function renderPlay(turn, opts = {}) {
   // ⛔ CCODE-515 — WHAT THE PLACE ALREADY HAS, BEFORE ANYTHING IS DRAWN. `locationImageFor` is the read-only
   // resolver (chosen → the world's canon look → authored → drawn once); handing it in is what stops a mint on
   // every beat at a place the character is standing still in.
-  const banner = sceneImage(location, sceneState, { ratingLevel: viewerRatingLevel(), who: character,
-    existing: locationImageFor(location?.id) });
+  // ⛔ CCODE-868 (Erik, playing Splarf: "the scene image at the top changes every beat... i don't think it needs to do that and it's in efficient for a scene
+  // that is mostly dialog between two people") — CCODE-515 kept a place's own picture when it had one, but a place with NONE was still drawn anew from each
+  // beat's setting line: the Thinning had no picture in Splarf's game, so every beat of a talk on one bench was a new one. A place with none is now drawn
+  // once from its own record and kept, as arriving there does; one the game keeps no record for is drawn once a scene. A beat worth a picture is a moment (SNG-035).
+  const placeShot = locationImageFor(location?.id) || (imagesEnabled() && location?.id && CONTENT.locations?.[location.id] ? (() => { try { return ensureLocationImage(location.id); } catch { return null; } })() : null);
+  const banner = placeShot ? sceneImage(location, sceneState, { ratingLevel: viewerRatingLevel(), who: character, existing: placeShot }) : (() => {
+    const at = String(location?.id || location?.name || "");
+    if (sceneBanner868?.at === at && sceneBanner868.url) return sceneBanner868.url;
+    const url = sceneImage(location, sceneState, { ratingLevel: viewerRatingLevel(), who: character, existing: null });
+    if (url) sceneBanner868 = { at, url };
+    return url;
+  })();
   const time = readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() }));   // CCODE-377: near the ring, fewer seasons
   // SNG-247 Tier 0: the play surface carries the KIND of the bounded thing you are inside, so `--enc-hue` cascades
   // to the frame strip AND the contest panel from one place. Same encounterKind() the engine uses to pick the exit

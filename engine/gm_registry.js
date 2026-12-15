@@ -1007,9 +1007,14 @@ export const GM_CONTEXT = [
   { key: "readAloudDetail", slot: "telling", changes: "static", builder: "narration_voice.readAloudDirective (SNG-155)", carries: ["spoken at a table", "write for the ear"],
     reachedBy: "Settings → read aloud + the ▶ speak control", spec: "§16b", views: ["turn"],
     build: (env) => readAloudDirective(env.profile?.readAloud) },
-  { key: "scenePacingDetail", slot: "telling", changes: "turn", builder: "gm_registry (scene length pressure)", carries: ["scene has run long", "find its close"],
+  { key: "scenePacingDetail", slot: "telling", changes: "turn", builder: "gm_registry (scene length pressure; a lead handed over, CCODE-868)", carries: ["scene has run long", "find its close", "the lead is handed over"],
     reachedBy: "always (paced)", spec: "§11", views: ["turn"],
-    build: (env) => {
+    build: (env) => [leadHandedOver(env), scenePressure(env)].filter(Boolean).join("\n") || null },
+];
+
+/** The scene's length, said once it runs long. Pure. */
+function scenePressure(env) {
+    {
       // SNG-266/1d — COUNT BEATS, NOT MEMORY. This read `sceneTurns.length`, which is BOUNDED STORAGE
       // (`slice(-40)`): a scene that ran 200 beats reported 40 forever, so the pressure to close plateaued
       // exactly when it should have become irresistible. `sceneBeats` is the real count and never trims.
@@ -1021,8 +1026,23 @@ export const GM_CONTEXT = [
       return n + 1 >= hard
         ? `THIS SCENE HAS RUN ${n} BEATS — past its length. Bring it to an honest close THIS BEAT unless the character is mid-action — IF YOU DO NOT, THE ENGINE CLOSES IT FOR YOU and your sceneSummary becomes the chronicle entry as-is, so write that summary as if it were the last thing you say about this scene: let the moment finish, and emit "sceneEnded": true with a sceneSummary covering the whole scene. A new scene opens on the next beat.`
         : `This scene has run ${n} beats. Start looking for its natural close — when the current exchange resolves, end it ("sceneEnded": true) with a summing-up. Do not force it mid-action.`;
-    } },
-];
+    }
+}
+
+/** ⛔ CCODE-868 (Erik, playing Splarf: "Cevaine is working through things but it shouldn't get stuck there") — A LEAD HANDED OVER. The player
+ *  waited on her for eight beats ("I want you and await your initiation", "I will stay right here and wait for you to decide", "Stay still and
+ *  let her speak first", "I want you to do as you please"), and each beat she held a breath or moved a thumb: the canon keeper kept telling the
+ *  GM she was "waiting on her own decision", and nothing told it the waiting was over. Until the scene ran out of beats and was closed on it.
+ *  Words that give somebody present the next move now come with the order to take it, in the beat they are said. */
+export const LEAD_WORDS = /\b(?:a?wait(?:ing)? (?:for |on )?(?:you|your|her|his|him|them|their)\b|let(?:ting)? (?:her|him|them) (?:decide|choose|lead|begin|start|speak|go first|make|take|finish|set)\b|(?:your|her|his|their) (?:call|choice|lead|move|decision|initiati\w*)\b|as you (?:would )?(?:please|wish|like|want)\b|as (?:close|much|far|long) as you (?:would )?(?:like|want|wish)\b|when (?:you|she|he|they)(?:'re|'s| are| is)? ready\b|follow (?:your|her|his|their) lead\b|take your time\b|say nothing\b|(?:stay|keep) (?:still|quiet|silent)\b)/i;
+/** The line, when the player's words hand the lead to somebody here; null otherwise, and with nobody here to take it. Pure. */
+export function leadHandedOver(env = {}) {
+  const words = String(env.exactWords || env.playerInput || env.resolution?.action?.label || "").trim();
+  const here = (env.sceneState?.npcsPresent || []).filter(n => n && (typeof n === "string" || n.name));
+  if (!words || !here.length || !LEAD_WORDS.test(words)) return null;
+  const before = (env.sceneTurns || []).slice(-2).filter(t => LEAD_WORDS.test(String(t?.player || t?.playerInput || ""))).length;
+  return `⛔ THE LEAD IS HANDED OVER — the player's words give the next move to someone here ("${smartClamp(words, 160)}"). That person TAKES it in THIS beat: they decide, say what they decided, and do it, and the scene moves on from there. Whatever they were waiting for, the waiting ends now: no held breath, no single small gesture, no "not yet". What they choose is theirs and in character — yes, no, or something the player did not expect — but it is made, and told within the CONTENT CEILING.${before ? ` ⚠️ The player has waited on them ${before + 1} beats running: this beat must not end where the last one did.` : ""}`;
+}
 
 /** Assemble the GM context for a view by ITERATING the registry (Law 16 / §23.2).
  *  This is the ONLY sanctioned way to build a gmTurn/gmAsk ctx. */

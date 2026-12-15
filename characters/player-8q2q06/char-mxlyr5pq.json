@@ -1321,17 +1321,6 @@
           {
             "day": 6,
             "scene": "11:6",
-            "turn": 62,
-            "did": "served",
-            "by": 0,
-            "how": "you laid out the cord and counted its bands against the rings",
-            "want": "to know what the tally-cord truly says",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
-          {
-            "day": 6,
-            "scene": "11:6",
             "turn": 63,
             "did": "served",
             "by": 0,
@@ -1445,6 +1434,17 @@
             "by": 0,
             "how": "you walked the groove and marked what the stone told",
             "want": "to see the counts laid bare and true",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 7,
+            "scene": "13:7",
+            "turn": 78,
+            "did": "served",
+            "by": 0,
+            "how": "you knelt and felt what holds the keeping from ending",
+            "want": "to understand what has been kept and tended here",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -9331,8 +9331,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797367867288,
-  "rev": 601,
+  "updatedAt": 1797367869293,
+  "rev": 603,
   "corrections": [
     {
       "kind": "purse",
@@ -13379,15 +13379,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 97,
+    "asked": 98,
     "failed": 0,
-    "ms": 134764,
-    "read": 280991,
-    "wrote": 6855,
+    "ms": 137097,
+    "read": 284023,
+    "wrote": 7029,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 50,
+    "dropped": 52,
     "log": [
       {
         "day": 2,
@@ -13488,18 +13488,6 @@
     ],
     "refused": [
       {
-        "day": 5,
-        "kind": "out",
-        "words": "Ysenkar asked the strand road, called it the wrong way and then the right way as if testing which he would correct, and he corrected neither.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 6,
-        "kind": "out",
-        "words": "She looked at the water end. Up the middle track, where the reeds go down toward it.",
-        "why": "those words aren't in the telling"
-      },
-      {
         "day": 6,
         "kind": "out",
         "words": "She looked at the water end. Up the middle track, where the reeds go down toward it. Not at the salt-works road.",
@@ -13546,6 +13534,18 @@
         "kind": "out",
         "words": "The grey light in the opened seam falls from a narrow slot cut high in the left wall",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "The pale light with no source shows the floor of the hollow plainly.",
+        "why": "that line is no secret"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "It is one thing, tended in two places, and the keeper's habit was to be present rather than to bar it.",
+        "why": "that line is no secret"
       }
     ]
   },
@@ -14809,7 +14809,7 @@
         "costed": 24,
         "plain": 507624,
         "kept": 493619,
-        "checked": 23,
+        "checked": 24,
         "read": 964287,
         "out": 1
       }
@@ -16980,30 +16980,17 @@
     },
     "n": 78,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 79,
-    "asked": 77,
+    "beats": 80,
+    "asked": 78,
     "failed": 0,
-    "ms": 135408,
-    "read": 107939,
-    "wrote": 10155,
+    "ms": 136962,
+    "read": 109129,
+    "wrote": 10259,
     "up": 13,
     "down": 24,
-    "held": 26,
+    "held": 27,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -4,
-        "by": 0,
-        "now": -4,
-        "want": "to know if you can be trusted with what the counts hold",
-        "how": "you stayed on your knees and held silence, showing you would not flee or force",
-        "held": "they are on the other side of “The Thin Door”",
-        "from": "mind",
-        "cost": "your safety in the presence of the sealed thing"
-      },
       {
         "day": 4,
         "id": "corvane-ledgerlow",
@@ -17485,6 +17472,18 @@
         "now": -4,
         "want": "to see the counts laid bare and true",
         "how": "you walked the groove and marked what the stone told",
+        "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -4,
+        "by": 0,
+        "now": -4,
+        "want": "to understand what has been kept and tended here",
+        "how": "you knelt and felt what holds the keeping from ending",
         "held": "one scene moves them once",
         "from": "mind"
       }

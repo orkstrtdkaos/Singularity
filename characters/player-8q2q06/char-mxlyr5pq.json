@@ -926,7 +926,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -6,
+      "relationship": -5,
       "history": [
         "[d4] Found that her own count stops at the end of the long band of the closed ring, and suspects it was made to.",
         "[d4] Agreed to stand at the sill each morning and ask the held patience while Maren goes after Ysenkar; will ask in her own counting voice, not Maren's.",
@@ -979,19 +979,6 @@
         ],
         "big": 9,
         "log": [
-          {
-            "day": 4,
-            "scene": "9:4",
-            "turn": 45,
-            "did": "served",
-            "by": 0,
-            "how": "you asked Sol to stand at the sill and ask each morning",
-            "want": "to know you can be trusted with what she guards",
-            "from": "mind",
-            "cost": "your promise to return and ask it yourself",
-            "big": true,
-            "held": "one scene moves them once"
-          },
           {
             "day": 4,
             "scene": "9:4",
@@ -1113,6 +1100,16 @@
             "want": "to know her count's stopping place has a reason and a shape",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 6,
+            "scene": "12:6",
+            "turn": 66,
+            "did": "served",
+            "by": 1,
+            "how": "you showed her the count was left that way on purpose",
+            "want": "to know the silence was not her failure, but a threshold",
+            "from": "mind"
           }
         ],
         "against": {
@@ -8903,8 +8900,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797354056165,
-  "rev": 543,
+  "updatedAt": 1797354057575,
+  "rev": 544,
   "corrections": [
     {
       "kind": "purse",
@@ -16033,30 +16030,17 @@
     },
     "n": 66,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 67,
-    "asked": 65,
+    "beats": 68,
+    "asked": 66,
     "failed": 0,
-    "ms": 113765,
-    "read": 91882,
-    "wrote": 8693,
-    "up": 10,
+    "ms": 116041,
+    "read": 93380,
+    "wrote": 8861,
+    "up": 11,
     "down": 23,
     "held": 20,
-    "talk": 4,
+    "talk": 5,
     "moves": [
-      {
-        "day": 4,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -2,
-        "by": 0,
-        "now": -2,
-        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-        "how": "you read the spiral's order aloud, showing the closing was mercy not fear",
-        "held": "they are on the other side of “The Thin Door”",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -16550,6 +16534,18 @@
         "how": "you named the unfinished count as hers to carry, not a flaw",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -6,
+        "by": 1,
+        "now": -5,
+        "want": "to know the silence was not her failure, but a threshold",
+        "how": "you showed her the count was left that way on purpose",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -16676,6 +16672,20 @@
         "day": 6,
         "name": "Motet Tidewell",
         "by": "you told her plainly Ysenkar chose to leave, not feared it",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 6,
+        "name": "Motet Tidewell",
+        "delta": 1,
+        "by": "you told her plainly that the count was left unfinished on purpose, and asked what she would do with it",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 6,
+        "name": "Motet Tidewell",
+        "by": "you asked her straight what she would do, and she chose to pass it on",
         "why": "that was talk",
         "mind": true
       }

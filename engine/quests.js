@@ -18,6 +18,7 @@ import { carriageOf, CARRIAGE_KINDS } from "./carriage.js"; // …and a hold tha
 import { recordDeed } from "./reputation.js";   // SNG-282: a resolved quest is a deed, and deeds travel
 import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
 import { whereForGM, whereShort } from "./questplace.js";   // CCODE-837
+import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: a giver grows by the weight of what was done for them
 import { renderNamesDeep } from "./names.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
 
 /** SNG-217: models often "type" \n / \t as the literal two-character escape inside their JSON strings.
@@ -158,7 +159,7 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
       } else if (op === "complete" || op === "fail") {
         existing.status = op === "complete" ? "completed" : "failed";
       // ⚠️ ONLY A COMPLETION CREDITS. A quest that failed is not work the giver is the better for.
-      if (existing.status === "completed") creditQuestGiver(character, existing);
+      if (existing.status === "completed") creditQuestGiver(character, existing, { cfg: ctx?.npcCfg || null, levelOf: ctx?.levelOf || null });
         existing.resolvedAt = new Date().toISOString();
         if (u.note) existing.progress = [...(existing.progress || []), clampNote(u.note)].slice(-8);
         if (op === "complete") {
@@ -1310,7 +1311,7 @@ export function giverRegistryId(registry, giver) {
   return hit?.id || null;
 }
 
-export function creditQuestGiver(character, quest) {
+export function creditQuestGiver(character, quest, { cfg = null, levelOf = null } = {}) {
   const reg = character?.npcRegistry || {};
   const qid = quest?.id ? slugify(quest.id) : null;
   const raw = String(quest?.giver || "").trim();
@@ -1321,7 +1322,11 @@ export function creditQuestGiver(character, quest) {
   const credited = Array.isArray(hit.creditedQuests) ? hit.creditedQuests : [];
   if (credited.includes(qid)) return null;
   hit.creditedQuests = [...credited, qid];
-  hit.completions = (Number(hit.completions) || 0) + 1;
+  // ⛔ CCODE-877 (Erik's Ruling 5) — WEIGHED BY WHAT WAS DONE FOR THEM: the quest at the level of the one who ran it (its own, if it
+  // has one) against the giver's. "I ran a quest for Aldric so he should be leveled out" still holds (a level-34 Silas's quest is two
+  // levels to a level-9 Aldric), and a level-5 errand for a legend is a sliver. A caller with no dials counts it, as before.
+  const w = cfg ? workWeight({ workLevel: Number(quest?.level) || Number(character?.level) || 0, personLevel: typeof levelOf === "function" ? Number(levelOf(hit.id)) || 0 : 0, score: 1, cfg }) : 0;
+  creditWork(hit, w, { cfg: cfg || {}, count: "completions" });
   return hit.id;
 }
 
@@ -1504,7 +1509,7 @@ export function resolveStructuredQuest(character, questId, outcomeId, ctx = {}) 
   // has said so since it was written ("a quest that failed is not work the giver is the better for"), and
   // making failure a real ending here left this line firing for both. Caught by §191, which is a gate about
   // WHO GETS CREDIT and was right to go red.
-  if (!outcome.failure) creditQuestGiver(character, q);
+  if (!outcome.failure) creditQuestGiver(character, q, { cfg: ctx?.npcCfg || null, levelOf: ctx?.levelOf || null });
   q.outcomeId = outcome.id; q.outcomeName = outcome.name;
   q.resolvedAt = ctx.nowISO || null; q.resolvedWorldDay = ctx.worldDay ?? null;
   // ⛔ CCODE-354: A WORLD-TIER ENDING GOES ON THE SHARED RECORD. Silas ended What the Water Remembers on world-day 26 and it

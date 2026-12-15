@@ -21,6 +21,7 @@ import { successChance, critProfile, outcomeOdds } from "./resolve.js";
 import { familyOfVerb } from "./functions.js";
 import { battleSkillsForCharacter, personOpponentFor, personThreatForLevel } from "./battle_turn.js";
 import { personRecordFor } from "./npcsheet.js";
+import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: work is weighed against who did it
 import { levelOfPerson, poolRows, atSideRows, wherePerson } from "./fellowship.js";
 import { activeCompany } from "./company.js";
 import { routeBetween } from "./journey.js";
@@ -668,7 +669,15 @@ export function applyJobEffects(character, entry, fx, { content = {}, itemCatalo
     if (id === "player") continue;
     const rec = character.npcRegistry?.[id];
     if (!rec) continue;
-    if (good) { rec.completions = num(rec.completions, 0) + 1; grew.push(entry.names?.[id] || rec.name || id); }
+    // ⛔ CCODE-877 (Erik's Ruling 5: "it should depend on what they do") — THE JOB IS WEIGHED AGAINST WHO DID IT: its level against
+    // theirs, by how well it went (the job's own score dials), at most `workWeightCap` levels. A legend on a village chore grows by a
+    // sliver of what a hand grows by on it. `completions` still counts it.
+    if (good) {
+      const cfg877 = content?.rules?.npcStanding || content?.rules?.resolution?.npcStanding || {};
+      const lvl877 = (() => { try { return levelOfPerson(character, id, { content, worldDay: absoluteWorldDay() }); } catch { return 0; } })();
+      creditWork(rec, workWeight({ workLevel: num(entry.job?.level, 0), personLevel: lvl877, score: num(jobRules(content?.rules || {}).score?.[fx.degree], 1), cfg: cfg877 }), { cfg: cfg877, count: "completions" });
+      grew.push(entry.names?.[id] || rec.name || id);
+    }
     if (fx.harmEach > 0) rec.statusNote = smartClamp(`back from "${entry.job?.label}" hurt${fx.degree === "crit_failure" ? " badly" : ""} (−${fx.harmEach})`, 240);
   }
   // ⚠️ `addItem` hands the item back even when a full pack (30) did not take it — so what is said is what the pack now holds
@@ -1014,7 +1023,7 @@ export function rollErrands({ character, content = {}, assignments = [], worldCo
       if (outcome === "progress" || outcome === "done") progress++;
       if (outcome === "done" || outcome === "problem") break;
     }
-    advancements.push({ assignmentId: a.id, outcome: sequence[sequence.length - 1], sequence, degrees, level, family,
+    advancements.push({ assignmentId: a.id, outcome: sequence[sequence.length - 1], sequence, degrees, level, family, steps: steps || null,   // CCODE-877: what a step of headway is a share of
       odds: dist, note: errandNote(a, sequence), rolled: true });
   }
   return { advancements };

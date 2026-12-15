@@ -6806,7 +6806,7 @@ console.log("\n── §69 · the five — roll=card, meaning ceiling, stacking 
   check("§69: …a `closed` craft is never written", NS69.commitGrowth({ id: "z", name: "Z", met: 12, skillsObserved: [craft69.name], closed: [craft69.id] }, C69.abilities, { day: 1, cfg: cfg69 }).length === 0);
   const wt69 = rd("engine/worldtick.js");
   check("§69: …the tick STAMPS the record — a done assignment adds a completion, a condition step on a kept hold adds a step, and `commitGrowth` runs",
-    /n\.completions = \(Number\(n\.completions\) \|\| 0\) \+ 1;/.test(wt69) && /n\.conditionSteps = \(Number\(n\.conditionSteps\) \|\| 0\) \+ 1;/.test(wt69) && /commitGrowth\(n, content\?\.abilities/.test(wt69));
+    /creditWork\(n, whole877 \* score877 \/ steps877, \{ cfg: cfg877, count: outcome === "done" \? "completions" : null \}\)/.test(wt69) && (wt69.match(/count: "conditionSteps" \}\);/g) || []).length === 2 && /commitGrowth\(n, content\?\.abilities/.test(wt69));
 
   // ── Q5-B · debts
   const mk69 = () => ({ id: "pc", purse: { crystal: 100 }, holdings: [], worldState: {}, npcRegistry: { the_kestrel: { id: "the_kestrel", name: "The Kestrel", status: "active" }, greta: { id: "greta", name: "Greta", status: "active" } } });
@@ -14558,7 +14558,7 @@ console.log("\n── §191 · the meetings already on the record, the quest its
     check("§191: ⛔ THE GIVER IS CREDITED BY A COMPLETION AND NEVER BY A FAILURE — \"a quest that failed is not work the giver is the better for\", which the freeform path has enforced since it was written and the structured path did not once an ending could BE a failure. Driven at both doors rather than pinned to a source line",
       won.ok && won.status === "resolved" && won.credited === 1
       && lost.ok && lost.status === "failed" && lost.credited === 0
-      && /if \(existing\.status === "completed"\) creditQuestGiver\(character, existing\);/.test(rd("engine/quests.js")),
+      && /if \(existing\.status === "completed"\) creditQuestGiver\(character, existing, \{ cfg: ctx\?\.npcCfg \|\| null, levelOf: ctx\?\.levelOf \|\| null \}\);/.test(rd("engine/quests.js")),   // CCODE-877: weighed, still only on a completion
       JSON.stringify({ won, lost }));
   }
 
@@ -43656,7 +43656,7 @@ console.log("\n── §528 · the odds stop where the roll does, kin are their 
 
   // ── the pickers ──
   const pick = A.slice(A.indexOf("function showBandRecruitPicker("), A.indexOf("function showBandMusterPicker("));
-  check("§528: ⛔ the list to join a band gives the level the captain's list gives (F246)", /level: bandLevelOf\(id\) \|\| derivedLevel\(n\)/.test(pick) && /quality: bandLevelOf\(id\) \|\| derivedLevel\(n\)/.test(A));
+  check("§528: ⛔ the list to join a band gives the level the captain's list gives (F246)", /level: bandLevelOf\(id\) \|\| derivedLevel\(n\)/.test(pick) && /quality: 1 \+ Math\.floor\(\(bandLevelOf\(id\) \|\| derivedLevel\(n\)/.test(A));   // CCODE-877: the same level, by the band's own rule
   check("§528: ⛔ nobody who hardly knows you is sworn in at a tap (F247)", /if \(r\.how\) \{[\s\S]*band: \{ id: unit\.id, name: unit\.name \}[\s\S]*return;\s*\}[\s\S]*standInBand\(r\.id, unit\.id\)/.test(pick) && !/addContingent\(/.test(pick));
   check("§528: ⛔ only those in the scene are offered to be asked, and who is nearby is said to be nearby (F244)", /askable = recruitable\.filter\(p => inIt\.has\(String\(p\.id\)\)\)/.test(A) && /Nearby, not in this scene/.test(A) && /\$\{askable\.map\(p =>/.test(A));
 
@@ -44887,6 +44887,62 @@ console.log("\n── §562 · Who comes for a group (CCODE-876) ──");
   const a2 = SE.appraiseOpponent(me, foe, sheet, C562.rules, sb, { ...(sb.appraisal || {}), group: { size: 3, power: solo * 3 } });
   check(`§562: ⛔ THE CARD SIZES THE FOE AGAINST THE GROUP that will fight it: "${a1.band.label}" alone, "${a2.band.label}" with two beside you`,
     a1.band.key === "hard" && ["trivial", "beneath"].includes(a2.band.key) && /against you and the 2 with you, /.test(a2.lines[0].text) && /against your \d+$/.test(a1.lines[0].text) && a2.solo === solo);
+}
+
+/* ═════ §563 — PEOPLE GROW BY THE WEIGHT OF WHAT THEY DID (CCODE-877) ═════ */
+// Erik, Ruling 5: "It seems like it should depend on what they do. But we need to keep an eye on the trend to keep some sort of balance."
+// Erik, Ruling 4: "followers can be all kinds, low level workers or even high level legends. Look at Silas' save."
+console.log("\n── §563 · People grow by the weight of what they did (CCODE-877) ──");
+{
+  const WC = await import("../engine/workcredit.js"), NS = await import("../engine/npcsheet.js"), CH = await import("../engine/champion.js");
+  const Q = await import("../engine/quests.js"), ML = await import("../engine/melee.js");
+  const { loadContentHeadless: lch563 } = await import("./headless_content.mjs");
+  const C563 = await lch563();
+  const cfg = C563.rules.npcStanding;
+  check("§563: the dials are authored — a piece of work pays at most 2 levels, and a standing charge shares by 5 steps",
+    cfg.workWeightCap === 2 && cfg.standingStepsPerShare === 5 && /RULING 5/i.test(cfg._workWeightCap || "") && cfg.levelPerCompletion === 1);
+  const W = (o) => WC.workWeight({ cfg, ...o });
+  check(`§563: ⛔ THE WORK IS WEIGHED AGAINST WHO DID IT: a level-5 hand on a level-10 job grows ${W({ workLevel: 10, personLevel: 5 })}, a level-60 legend ${W({ workLevel: 10, personLevel: 60 })}, a level-10 worker 1; a strong success counts double up to the cap, a partial half`,
+    W({ workLevel: 10, personLevel: 5 }) === 2 && Math.abs(W({ workLevel: 10, personLevel: 60 }) - 0.167) < 0.001 && W({ workLevel: 10, personLevel: 10 }) === 1
+    && W({ workLevel: 10, personLevel: 10, score: 2 }) === 2 && W({ workLevel: 40, personLevel: 10, score: 2 }) === 2 && W({ workLevel: 10, personLevel: 10, score: 0.5 }) === 0.5
+    && W({ ratio: 1.5 }) === 1.5 && WC.workWeight({ workLevel: 10, personLevel: 5, cfg: {} }) === 0);
+  // nobody loses what the flat rate paid
+  const old = { id: "o", name: "O", met: 1, completions: 3 };
+  const before = NS.derivedLevel(old, { cfg });
+  WC.creditWork(old, W({ workLevel: 10, personLevel: 60 }), { cfg, count: "completions" });
+  check("§563: ⛔ NOBODY LOSES A LEVEL THEY HAD: the first weighed credit is seeded from what the flat rate paid (3), the count still counts (4), and a legend's chore adds a sixth, not a level",
+    old.workCredit === 3.167 && old.completions === 4 && NS.derivedLevel(old, { cfg }) === before);
+  const hand = { id: "h", name: "H", met: 1 }, legend = { id: "l", name: "L", met: 1 };
+  for (let i = 0; i < 10; i++) { WC.creditWork(hand, W({ workLevel: 10, personLevel: 10 }), { cfg, count: "completions" }); WC.creditWork(legend, W({ workLevel: 10, personLevel: 60 }), { cfg, count: "completions" }); }
+  const base = NS.derivedLevel({ id: "b", name: "B", met: 1 }, { cfg });
+  check(`§563: ten level-10 jobs grow a level-10 hand ${NS.derivedLevel(hand, { cfg }) - base} levels and a level-60 legend ${NS.derivedLevel(legend, { cfg }) - base}; an unauthored dial still adds nothing`,
+    NS.derivedLevel(hand, { cfg }) - base === 10 && NS.derivedLevel(legend, { cfg }) - base === 1 && NS.derivedLevel(hand, { cfg: {} }) === NS.derivedLevel({ id: "b", name: "B", met: 1 }, { cfg: {} }));
+  const champ = { id: "c", name: "C" };
+  check("§563: a champion's fight is weighed by the foe against them, once per fight; with no dials it is counted, as before",
+    CH.creditChampion(champ, "f1", { weight: W({ ratio: 0.4 }), cfg }) && champ.workCredit === 0.4 && champ.completions === 1
+    && !CH.creditChampion(champ, "f1", { weight: 2, cfg }) && champ.workCredit === 0.4
+    && CH.creditChampion({ id: "d" }, "f1") === true);
+  const giverOf = (lvl) => ({ level: lvl, npcRegistry: { aldric: { id: "aldric", name: "Aldric", role: "smokehouse man" } } });
+  const g34 = giverOf(34), g5 = giverOf(5);
+  Q.creditQuestGiver(g34, { id: "q1", giver: "Aldric" }, { cfg, levelOf: () => 9 });
+  Q.creditQuestGiver(g5, { id: "q1", giver: "Aldric" }, { cfg, levelOf: () => 60 });
+  check(`§563: ⛔ A GIVER GROWS BY WHAT WAS DONE FOR THEM: a level-34 player's quest is ${g34.npcRegistry.aldric.workCredit} levels to a level-9 Aldric ("he should be leveled out"), a level-5 player's ${g5.npcRegistry.aldric.workCredit} to a legend`,
+    g34.npcRegistry.aldric.workCredit === 2 && g34.npcRegistry.aldric.completions === 1 && Math.abs(g5.npcRegistry.aldric.workCredit - 0.083) < 0.001);
+  const A = rd("app.js"), J = rd("engine/jobs.js"), T = rd("engine/worldtick.js");
+  check("§563: …and every door weighs: the job by its level and score, each step of a charge by its share, a kept hold's climb where it climbs, the champion by the foe, the giver by the quest",
+    /creditWork\(rec, workWeight\(\{ workLevel: num\(entry\.job\?\.level, 0\), personLevel: lvl877, score: num\(jobRules\(content\?\.rules \|\| \{\}\)\.score\?\.\[fx\.degree\], 1\)/.test(J)
+    && /steps: steps \|\| null,/.test(J)
+    && /const steps877 = Math\.max\(1, Number\(adv\.steps\) \|\| Number\(cfg877\.standingStepsPerShare\) \|\| 5\);/.test(T)
+    && /if \(grew && h\.steward && character\?\.npcRegistry\?\.\[h\.steward\]\) \{/.test(T)
+    && /creditChampion\(rec, def\.id, \{ weight: workWeight\(\{ ratio: out\.ratio/.test(A)
+    && (A.match(/npcCfg: CONTENT\.rules\?\.npcStanding \|\| null, levelOf: bandLevelOf/g) || []).length === 2);
+  // Ruling 4's audit: Marrow stood in Silas's band at quality 63 — her LEVEL, photographed
+  const unit = { id: "u", contingents: [{ n: 1, quality: 63, npcId: "marrow", does: ["HARM"] }, { n: 4, quality: 2, does: ["HARM"] }] };
+  const live = ML.resolvedContingents([], unit, { levelOf: (id) => (id === "marrow" ? 64 : 0) });
+  check(`§563: ⛔ A PERSON IN A UNIT IS AS GOOD AS THEY ARE TODAY, by the band's own rule: a stored 63 for a level-64 Marrow reads ${live.find(c => c.npcId === "marrow")?.quality}; the hands keep theirs; stood in afresh, a level is turned into a quality`,
+    live.find(c => c.npcId === "marrow").quality === 7 && live.find(c => !c.npcId).quality === 2 && /quality: 1 \+ Math\.floor\(\(bandLevelOf\(id\) \|\| derivedLevel\(n\) \|\| 1\) \/ 10\)/.test(A));
+  check("§563: and the trend is watched — the balance report prints who serves, how high, from what, and who would rise a season on with no play",
+    /Ruling 5 — who serves, how high, and from what/.test(rd("tests/balance_sim.mjs")) && /a season on with no play/.test(rd("tests/balance_sim.mjs")));
 }
 
 /* ══════════ REPORT ══════════ */

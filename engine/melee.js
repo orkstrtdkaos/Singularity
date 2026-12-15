@@ -1262,7 +1262,12 @@ export function resolvedContingents(bands, unit, { levelOf = null, cfg = {} } = 
   // is the defect this project finds most often (CCODE-402 was exactly that, one level up).
   const lift = (cs, by) => (by > 0 ? cs.map(c => ({ ...c, quality: Math.max(0, num(c.quality, 1)) + by })) : cs);
   const parts = legionParts(bands, unit);
-  const kitted = (cs) => cs.map(c => kitLift(c));   // ⛔ CCODE-445: what they carry rides the quality too, part by part, before any leader's lift
+  // ⛔ CCODE-877 — A PERSON STANDING IN A UNIT IS AS GOOD AS THEY ARE TODAY, by the band's own rule (`1 + floor(level / 10)`, the way
+  // `contingentsFromPeople` turns a level into a quality). The stored figure was a photograph, and `standInBand` photographed the LEVEL:
+  // Marrow, level 64, stood in Silas's band at quality 63. With `levelOf` handed in, the stored figure is only the fallback.
+  // ⚠️ A PERSON IS ONE: a pile of hands that names where it came from is still a pile, and keeps the quality it was raised at.
+  const named = (cs) => (typeof levelOf === "function" ? cs.map(c => { if (!c?.npcId || num(c.n, 1) > 1) return c; const l = num(levelOf(c.npcId), 0); return l > 0 ? { ...c, quality: 1 + Math.floor(l / 10) } : c; }) : cs);
+  const kitted = (cs) => named(cs).map(c => kitLift(c));   // ⛔ CCODE-445: what they carry rides the quality too, part by part, before any leader's lift
   if (!parts.length) return lift(kitted(contingentsOf(unit)), leaderBonusOf(unit, { levelOf, cfg }));
   // ⚑ "LIKE A SCALED UP BAND": each part is lifted by its OWN captain, and the whole formation again by the legion's commander — so a
   // legion of well-captained bands under a good commander is worth more than the same heads under nobody, at both scales.

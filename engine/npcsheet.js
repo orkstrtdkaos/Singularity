@@ -26,6 +26,7 @@ import { normName } from "./namematch.js";              // SNG-572: the registry
 import { freeFloorVerbs } from "./capabilities.js";   // R47/R50: a kit whose free floor HARMS needs no bare strike
 import { pcBodyAt, SUB_OF, craftSubAttribute, sanitizeNewAbility } from "./progression.js";   // ✅ Erik 2026-09-11: a person carries a player's body
 import { describedNow } from "./npcs.js";   // CCODE-815
+import { workLevels } from "./workcredit.js";   // ⛔ CCODE-877: the work term, weighed (Erik's Ruling 5)
 import { freshRaisedAffinity, undeadAffinity } from "./undeath.js";   // §48.5: a raised body answers a mending with a burn
 const num = (v, d = 0) => (v == null || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -97,8 +98,10 @@ export function derivedLevel(entry, { day = null, cfg = {}, authored = null } = 
   // The RECORD carries the counts (`completions`, `conditionSteps`, stamped by the world tick where the work happens);
   // unauthored dials are 0, so a save that predates the ruling derives exactly as before. ⛔ R37c: NO service-band term —
   // the band is deliberately unset, and a level per day served would be exactly the term Erik declined to set.
-  const fromWork = num(entry?.completions, 0) * num(cfg.levelPerCompletion, 0)
-    + num(entry?.conditionSteps, 0) * num(cfg.levelPerConditionStep, 0);
+  // ⛔ CCODE-877 (Erik's Ruling 5, 2026-12-15: "It seems like it should depend on what they do") — THE WORK TERM IS WEIGHED, not
+  // counted: each piece of work paid its own level against the person's (`workcredit.js`). A record from before the ruling reads the
+  // flat rate it earned, and an unauthored dial still adds nothing.
+  const fromWork = workLevels(entry, cfg);
   const growth = fromDeeds + fromTime + standing + fromWork;
 
   // ⛔ AEVI'S CORRECTION, AND SHE IS RIGHT: "do not replace it with 100 — a Mythical is NEAR 100 and the

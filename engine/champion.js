@@ -19,6 +19,7 @@
 // This module knows about neither, the same way `arceffects` knows nothing about the world-tick.
 
 import { threatBand } from "./threat.js";
+import { creditWork } from "./workcredit.js";   // ⛔ CCODE-877: the fight, weighed
 
 /** ⛔ WHO CAN BE SENT, AND WHAT THIS FIGHT IS TO THEM.
  *
@@ -125,11 +126,13 @@ export function resolveChampion(champion, { rng = Math.random, cfg = {} } = {}) 
  *  already credited live on the person, so a re-render, a reload or a replayed turn cannot double-count.
  *
  *  Mutates the record it is handed (as `creditQuestGiver` does) and returns whether it credited. */
-export function creditChampion(record, encounterId) {
+export function creditChampion(record, encounterId, { weight = null, cfg = null } = {}) {
   if (!record || !encounterId) return false;
   const done = Array.isArray(record.creditedFights) ? record.creditedFights : [];
   if (done.includes(encounterId)) return false;
   record.creditedFights = [...done, encounterId];
-  record.completions = (Number(record.completions) || 0) + 1;
+  // ⛔ CCODE-877 (Erik's Ruling 5): THE FIGHT IS WEIGHED — the caller hands in the foe set against the champion (`workWeight({ ratio })`),
+  // so a walkover pays a sliver and a fight above them pays up to the cap. A caller with no dials counts it, as R37a did.
+  creditWork(record, weight, { cfg: cfg || {}, count: "completions" });
   return true;
 }

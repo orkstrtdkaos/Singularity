@@ -1,6 +1,6 @@
 # BALANCE — the dials, what they actually do, and how to turn one without lying to yourself
 
-**CCode · started 2026-08-30 · v2.39.21**
+**CCode · started 2026-08-30 · v2.39.22**
 
 > Erik: *"we need to build toward balance and use the dials."*
 
@@ -69,7 +69,8 @@ What balance means here is narrower and testable:
 | `npcStanding.body` | `resolution` | **player** (v1.9.450) | Erik 2026-09-11 — a person carries the body a PLAYER of their level carries (`pcBodyAt`), soak from what they wear; `legacy` = round(level/2)+1 in every attribute and soak level/3 |
 | `deathSave.saveBonus` | `skill_battle_system` | **20** | R35 — the target's weight on the save. 0 → 66% of landed Cut Thread hits kill a fresh equal (R43: the only craft that offers the save) · 10 → 58% · **20 → 48%** · 30 → 38% |
 | `deathSave.saveOn` / `notForClasses` | `skill_battle_system` | strength, presence / feral_construct, made_weapon | what the target rolls; the classes the Cut Thread cannot be aimed at (Aevi, from its `notFor` prose). ⛔ **R43b, built 2026-09-11:** the save fires where a craft AUTHORS `mechanic.killCost` — `rungs` and `defaultKillCost` are gone (a rung list enrolled 51 lethal crafts; a default price would re-enrol them) |
-| `npcStanding.levelPerCompletion` / `levelPerConditionStep` | `resolution` | **1 / 1** (v1.9.348) | R37 — a done assignment, a condition climb on a kept hold; stacks on acquaintance. ⛔ no service-band dial (R37c) |
+| `npcStanding.levelPerCompletion` / `levelPerConditionStep` | `resolution` | **1 / 1** (v1.9.348) | R37 — a done assignment, a condition climb on a kept hold; stacks on acquaintance. ⛔ no service-band dial (R37c). ⚖ Since 2.39.22 the RATE a piece of work is weighed at (below) |
+| `npcStanding.workWeightCap` / `standingStepsPerShare` | `resolution` | **2 / 5** (v2.39.22) | Ruling 5 — a piece of work pays its level ÷ the person's, × how well it went, at most 2 levels; a standing charge's headway shares by 5 steps. The trend: `tests/balance_sim.mjs` §3 |
 | `meaning.*` (base, tags, tier, community, perPerson, presentCap, ceilingFloor) | `the_substrate` | 0.1 · sacred 0.35 / locus 0.2 / cult 0.15 / home 0.1 · settlement 0.15 / region 0.1 / site 0.05 · 0.1 · 0.04 (cap 0.2) · **0.35** | R38 — crude on purpose; Choirheight 0.75, a fringe 0.20. `ceilingFloor` is what a meaningless place still allows a metaphysical craft |
 | `holdStore.yieldByCondition` / `upkeepByKind` | `economy` | **8 / 4 / 2 / 0** · **enterprise 14, post 0** | Q8 — at ordinary demand: +18 / +2 / −6 / −14 per pass (a unit = `useful` 4 × need × scarcity where sold) |
 | `holdStore.fullAt` / `raid.base` / `takeShare` / `defendedMult` | `economy` | **40 / 0.03 / 0.5 / 0.5** | a full store at danger 4: ~12% raided per pass, ~6% with a garrison |

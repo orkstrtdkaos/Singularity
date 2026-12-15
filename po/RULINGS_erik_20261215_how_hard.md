@@ -23,8 +23,8 @@ The five §1.6 rows that were already ruled (B25, D32, D15, D1, C37) needed no n
 | D11 | Mental sub-attributes giving skill points | **+1 at Insight 7 and +1 at 14.** | As ruled. ✅ 2.39.18 (CCODE-873) |
 | `rankLevelReq` | The level gate on auto rank 2 | **Keep it.** | Nothing changes. |
 | D39 | T4 and T5 crafts trainable | **Stay use-only.** | Nothing changes. |
-| Ruling 4 | How far below the player someone serving them may stand | **"We should already have rules in place for npc growth... followers can be all kinds, low level workers or even high level legends. Look at Silas' save."** | **No floor.** Followers grow by the people-growth rules already in place. CCode checks Silas's followers against those rules. |
-| Ruling 5 | The charge rate: 1 level for each completion and each condition step | **"It seems like it should depend on what they do. But we need to keep an eye on the trend to keep some sort of balance."** | Growth follows the weight of what they did, not a flat 1. The balance report watches the trend of people's levels over time. |
+| Ruling 4 | How far below the player someone serving them may stand | **"We should already have rules in place for npc growth... followers can be all kinds, low level workers or even high level legends. Look at Silas' save."** | **No floor.** Followers grow by the people-growth rules already in place. CCode checks Silas's followers against those rules. ✅ 2.39.22 (CCODE-877) |
+| Ruling 5 | The charge rate: 1 level for each completion and each condition step | **"It seems like it should depend on what they do. But we need to keep an eye on the trend to keep some sort of balance."** | Growth follows the weight of what they did, not a flat 1. The balance report watches the trend of people's levels over time. ✅ 2.39.22 (CCODE-877) |
 | C15 | The damage curve at L1–L2 | **Deliberate.** | Nothing changes. |
 
 ## CCode's own call

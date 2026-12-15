@@ -26,6 +26,8 @@ import { gateHoldPass, powerSeizesArch, powersReleaseArches } from "./gatehold.j
 import { domainAccess } from "./traditions.js";   // SNG-659 §1: the three-domain draw a person's kit is dealt from
 import { meaningDensity, peoplePresentAt } from "./substrate.js";   // R46b: what the pilgrims come for   // SNG-358: holdings ride the same world-gated pass
 import { commitGrowth } from "./npcsheet.js";   // ✅ R37: growth writes, on the tick
+import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: …weighed by the work (Erik's Ruling 5)
+import { levelOfPerson } from "./fellowship.js";           // …against the person who did it
 import { bearersOf } from "./npcs.js";           // ✅ R45c: what other people carry
 import { refreshEvolvingItems } from "./evolution.js";   // ✅ R45c: "so it evolves itself when the time comes"
 import { spreadDeeds } from "./reputation.js";
@@ -67,7 +69,7 @@ import { localsMendPass, mapThingOf, learnMapEvents, knownStateOf, ladderOf, MAP
 import { postMendingJobs, reckoningPass, postHuntJobs, holdHitsPass, holdDebtPass, closeDamages } from "./mending.js";   // ✅ SNG-679 Part R · R6: mending is a job on the job list · R3: the reckoning
 import { voyageTick, whereaboutsOf } from "./carriage.js";   // ⛔ B6b: a voyage arrives on world time, and where she is now is where she can be raided
 import { advanceAssignment, progressAgainst, problemCost, chargesOf } from "./assignments.js"; // SNG-191 §4: the world advances delegated work
-import { rollErrands, workCraftsOf, workDayChance, workHeads, bandMissionOutcome, recruitOutcome } from "./jobs.js";   // ⛔ CCODE-428: …by the job's own dice · CCODE-450: standing work
+import { rollErrands, jobRules, workCraftsOf, workDayChance, workHeads, bandMissionOutcome, recruitOutcome } from "./jobs.js";   // ⛔ CCODE-428: …by the job's own dice · CCODE-450: standing work
 import { tickWork, workMods, workTable, workersAt } from "./holdwork.js";   // ⛔ CCODE-450
 import { payAt, saidPaid } from "./money.js";   // ⛔ CCODE-450: those at standing work are paid, in the money of the hold's place
 import { buildFunctionIndex } from "./functions.js";     // the verb → family index the dice read a person's crafts through
@@ -411,10 +413,21 @@ export async function advanceDelegatedWork({ character, content, advanceAssignme
       const seq = Array.isArray(adv.sequence) && adv.sequence.length ? adv.sequence : [adv.outcome];
       for (const o of seq) advanceAssignment(a, o, count);
       const outcome = seq[seq.length - 1];
-      // ✅ R37a: A COMPLETION IS WORTH ONE LEVEL — stamped on the person's record, read by `derivedLevel`.
-      if (outcome === "done" && a.npcId && character?.npcRegistry?.[a.npcId]) {
+      // ✅ R37a: a finished charge is a completion on the person's record. ⛔ CCODE-877 (Erik's Ruling 5: "it should depend on what
+      // they do") — AND EVERY STEP OF HEADWAY IS WORK DONE, paying its share: the errand's level against the person's own, by how well
+      // each roll went (the job's score dials), over the steps that finish its kind. A standing charge, which the dice never finish (a
+      // watch kept, the accounts run), shares by `standingStepsPerShare` — before this, 49 steps of it on Silas's save grew nobody.
+      if (a.npcId && character?.npcRegistry?.[a.npcId]) {
         const n = character.npcRegistry[a.npcId];
-        n.completions = (Number(n.completions) || 0) + 1;
+        const cfg877 = content?.rules?.npcStanding || content?.rules?.resolution?.npcStanding || {};
+        const scores877 = jobRules(content?.rules || {}).score || {};
+        const degrees877 = Array.isArray(adv.degrees) ? adv.degrees : [];
+        let score877 = 0;
+        seq.forEach((o, i) => { if (o === "progress" || o === "done") score877 += Math.max(0, Number(scores877[degrees877[i]] ?? 1) || 0); });
+        const steps877 = Math.max(1, Number(adv.steps) || Number(cfg877.standingStepsPerShare) || 5);
+        const lvl877 = (() => { try { return levelOfPerson(character, a.npcId, { content, worldDay: absoluteWorldDay() }); } catch { return 0; } })();
+        const whole877 = workWeight({ workLevel: Number(adv.level) || 0, personLevel: lvl877, score: 1, cfg: cfg877 });
+        if (score877 > 0 || outcome === "done") creditWork(n, whole877 * score877 / steps877, { cfg: cfg877, count: outcome === "done" ? "completions" : null });
       }
       // ⛔ SNG-541 §2 — AND A `problem` COSTS SOMETHING NOW. Aevi measured that nothing consumed this status:
       // `advanceAssignment` set it and the only reader merely EXCLUDED those assignments from a count, so an
@@ -690,10 +703,10 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
     advanceHolding(h, outcome, count, why, holdEffects);
     const line = holdingNews(h, before, holdEffects);
     if (line) news.push(line);
-    // ✅ R37a: A CONDITION STEP ON A HOLD THEY KEEP IS ONE LEVEL — stamped on the keeper's record.
+    // ✅ R37a: A CONDITION STEP ON A HOLD THEY KEEP — on the keeper's record, at the authored step dial (CCODE-877: through the one door).
     if (h.steward && CONDITIONS.indexOf(h.condition) > CONDITIONS.indexOf(before) && character?.npcRegistry?.[h.steward]) {
-      const n = character.npcRegistry[h.steward];
-      n.conditionSteps = (Number(n.conditionSteps) || 0) + 1;
+      const cfg877 = content?.rules?.npcStanding || content?.rules?.resolution?.npcStanding || {};
+      creditWork(character.npcRegistry[h.steward], workWeight({ per: cfg877.levelPerConditionStep, cfg: cfg877 }), { cfg: cfg877, count: "conditionSteps" });
     }
     // ✅ Q8 (SPEC_hold_store): the store runs itself on the tick — yield by condition, upkeep from the purse, a full
     // store a target. Needs the economy dials and the place; a caller without content sees the tick it saw before.
@@ -707,6 +720,13 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
     const holdCfg = content?.rules?.economy?.holdStore ? { ...content.rules.economy.holdStore, features: content.rules.economy.holdFeatures || null } : null;
     const grew = growHolding(character, h, { cfg: holdCfg, npcs: content?.npcs || {}, npcCfg: content?.rules?.npcStanding || {},
       worldCount: count, day: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), nameOf: (id) => character?.npcRegistry?.[id]?.name || content?.npcs?.[id]?.name || id });
+    // ⛔ CCODE-877 — AND THE CLIMB ITSELF. A kept hold climbs here, in `growHolding` (Q18), never in `advanceHolding` above (a steward's
+    // pass is a stall), so R37a's stamp never once credited a keeper: five thriving holds on Silas's save, 0 steps between their keepers.
+    // A climb has no level of its own to weigh against the keeper, so it pays the authored step dial, as R37a set it.
+    if (grew && h.steward && character?.npcRegistry?.[h.steward]) {
+      const cfg877 = content?.rules?.npcStanding || content?.rules?.resolution?.npcStanding || {};
+      creditWork(character.npcRegistry[h.steward], workWeight({ per: cfg877.levelPerConditionStep, cfg: cfg877 }), { cfg: cfg877, count: "conditionSteps" });
+    }
     const st = tickStore(character, h, { cfg: holdCfg, economy: content?.rules?.economy || null,
       // ✅ SNG-665: the runs draw their units out of this pass's product, before the keeper sells any of it.
       // Handed in because `holdings.js` cannot import `caravan.js` without a cycle, and this is where both meet.

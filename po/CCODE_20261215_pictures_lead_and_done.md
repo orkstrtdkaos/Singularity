@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.21 (CCODE-867 to 876).
+For Aevi. This covers 2.39.12 to 2.39.22 (CCODE-867 to 877).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -67,6 +67,15 @@ Erik's S19: no stat scaling; a lone foe is less likely to attack a group, and a 
 
 What's not here: a band. The fight engine is one foe against you and your allies, so "a band of raiders" can be authored today as a single opponent named for the band, with the band's threat (as the swarms are). If you'd like bands on the table, that's content; a true many-foe fight would be an engine change, and I haven't started one.
 
-## Still to come from Erik's rulings
+## 2.39.22 (CCODE-877): people grow by the weight of what they did
 
-The people-growth rulings (Ruling 4, Silas's followers, and Ruling 5, growth by the weight of what was done).
+Erik's Ruling 5: growth should depend on what they do, with an eye on the trend. A completion was a flat level, whoever did it. Now the work's level is set against the person's, times how well it went, at most 2 levels for one piece of work: a level-5 hand on a level-10 job grows 2; a level-60 legend on the same job grows about a sixth. Nobody loses a level they had: the first weighed credit starts from what the flat rate already paid.
+
+Ruling 4 (no floor; check Silas's followers): every one of his people is at the level the rules give, from 8 to 64 around his 34. Nobody is stuck and nothing is impossible. But the rules had hardly paid anybody for work, for three reasons, all fixed:
+- A standing charge (a watch kept, accounts run) has no kind, so the dice never finish it, and only a finish paid. 49 steps of headway on four of his charges grew nobody. Now each step pays its share.
+- A kept hold climbs in one place and the keeper was credited in another, where a kept hold never climbs. Five thriving holds, 0 steps credited. Now the climb pays where it happens.
+- Marrow stood in his band at quality 63: her level, stored as a quality (the band's scale is 1 + level ÷ 10, so 7). A person in a unit now reads their quality from their level as it is today.
+
+The one floor left is a companion's: a travelling companion stands at least at the character's level (CCODE-408). It's there for companions who are nobody's record (Ember, Bristle, Hush) and doesn't bind on Silas.
+
+The trend: `tests/balance_sim.mjs` now prints, for every played save, who serves, how high, and where their levels came from. Today, across 38 people: 98 levels from meetings, 3 from work. And 26 of them would gain a level in a season with no play at all, because a person's time known is counted from a day on the character's clock up to today on the world's calendar. I've asked Erik which clock "a season of acquaintance" should run on.

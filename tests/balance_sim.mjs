@@ -4,6 +4,8 @@
 //       gate: the numbers are tuned HERE, never eyeballed in the engine), and print the factor table.
 //   (2) SNG-078 — report the success-chance ceiling by attribute × difficulty so the level-5
 //       flattening is visible (a report, not yet a gate — Erik's balance call is pending).
+//   (3) CCODE-877, Erik's Ruling 5 — the people-growth trend: who serves, how high, and from what
+//       (a report, never a gate: "we need to keep an eye on the trend to keep some sort of balance").
 //
 // Run: node tests/balance_sim.mjs   (exit 1 if a substrate anchor drifts)
 
@@ -70,6 +72,52 @@ for (const attr of [2, 3, 4, 5, 6]) {
   }).join(""));
 }
 console.log("(a 'very hard' (diff 30) roll should still bite a maxed character — if attr 4–6 all sit ≥90% at diff 30, the game has ceilinged: SNG-078.)");
+
+// ---------- (3) Ruling 5 — the people-growth trend (report) ----------
+// ⛔ CCODE-877, ERIK'S RULING 5 (2026-12-15): "It seems like it should depend on what they do. But we need to keep an eye on the
+// trend to keep some sort of balance." Growth now follows the weight of the work (engine/workcredit.js); this is the eye on it. For
+// every played save: those who serve (companions, people standing in a unit, keepers, people on a charge), their levels against the
+// player's, and where the levels came from. Then the same people a season (96 world days) on with NO play: a level that appears there
+// grew on the calendar, not by anything anybody did. ⚠️ The merged rules, never the raw file: without `tierSignals` everyone reads 1.
+console.log("\n=== Ruling 5 — who serves, how high, and from what (report) ===");
+{
+  const { readdirSync, existsSync } = await import("node:fs");
+  const { loadContentHeadless } = await import("./headless_content.mjs");
+  const { levelOfPerson, unitsOf } = await import("../engine/fellowship.js");
+  const { workLevels } = await import("../engine/workcredit.js");
+  const { absoluteWorldDay } = await import("../engine/worldtime.js");
+  const quiet = [console.log, console.warn]; console.log = console.warn = () => {};   // the loader narrates; this report should not
+  let C; try { C = await loadContentHeadless(); } finally { [console.log, console.warn] = quiet; }
+  const cfg = C.rules?.npcStanding || {};
+  const today = absoluteWorldDay();
+  const n0 = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const saves = [];
+  const dir = join(root, "characters");
+  if (existsSync(dir)) for (const d of readdirSync(dir)) {
+    let files = []; try { files = readdirSync(join(dir, d)).filter(f => f.endsWith(".json")); } catch { continue; }
+    for (const f of files) { try { const j = JSON.parse(readFileSync(join(dir, d, f), "utf8")); saves.push(j.character || j); } catch { /* not this report's problem */ } }
+  }
+  const all = { people: 0, meet: 0, work: 0, drift: 0 };
+  for (const s of saves.filter(x => Number(x.actionCount) > 0 && x.name !== "Test Hero (dev)")) {
+    const ids = new Set();
+    for (const c of s.companions || []) ids.add(String(c?.id || c));
+    try { for (const u of unitsOf(s)) for (const g of (u?.unit?.contingents || [])) if (g?.npcId) ids.add(String(g.npcId)); } catch { /* an old shape */ }
+    for (const h of s.holdings || []) if (h?.steward) ids.add(String(h.steward));
+    for (const a of Object.values(s.worldState?.assignments || {})) if (a?.npcId) ids.add(String(a.npcId));
+    const rows = [...ids].map(id => {
+      const n = s.npcRegistry?.[id] || {};
+      const lvl = n0(levelOfPerson(s, id, { content: C, worldDay: today, cfg }));
+      const later = n0(levelOfPerson(s, id, { content: C, worldDay: today + 96, cfg }));
+      return { lvl, later, meet: Math.floor(n0(n.met || 1) / Math.max(1, n0(cfg.levelPerMeetings) || 4)), work: workLevels(n, cfg) };
+    }).filter(r => r.lvl > 0);
+    if (!rows.length) continue;
+    const lv = rows.map(r => r.lvl).sort((a, b) => a - b), med = lv[Math.floor(lv.length / 2)];
+    const meet = rows.reduce((t, r) => t + r.meet, 0), work = rows.reduce((t, r) => t + r.work, 0), drift = rows.filter(r => r.later > r.lvl).length;
+    all.people += rows.length; all.meet += meet; all.work += work; all.drift += drift;
+    console.log(`${String(s.name || s.id).slice(0, 22).padEnd(23)} L${String(s.level || 1).padEnd(3)} ${String(rows.length).padStart(3)} serving · levels ${lv[0]}–${lv[lv.length - 1]}, median ${med} (${med - n0(s.level) >= 0 ? "+" : ""}${med - n0(s.level)} on the player) · from meetings ${meet}, from work ${work} · a season on with no play: ${drift} rise`);
+  }
+  console.log(`(all saves: ${all.people} people; ${all.meet} levels from meetings, ${all.work} from work; ${all.drift} would rise a season on with no play. Work is what Ruling 5 grows on: if meetings keep outrunning it, or levels rise with no play, the trend is off.)`);
+}
 
 console.log(failures === 0 ? "\nBalance sim: substrate anchors hold." : `\nBalance sim: ${failures} ANCHOR FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

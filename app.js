@@ -170,6 +170,7 @@ import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367:
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit } from "./engine/combatants.js";
 import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
+import { workWeight } from "./engine/workcredit.js";   // ⛔ CCODE-877: a champion's fight, weighed
 import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
@@ -250,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.21";
+const APP_VERSION = "2.39.22";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15417,7 +15418,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (portraitNote) turn.narration += `\n\n*✦ ${portraitNote}*`;
   // quests: typed ops from the GM, applied within bounds; ctx.entities links giver/location
   // to codex nodes and lets the resolver match drifted titles (SNG-BATCH-7 Phase 3)
-  const questNotes = applyStep("questUpdates", () => applyQuestUpdates(character, turn.questUpdates || [], { entities: codexEntities(), defs: CONTENT.quests, placeOf: (ref) => placeMeantNow(ref)?.id || null })) || [];
+  const questNotes = applyStep("questUpdates", () => applyQuestUpdates(character, turn.questUpdates || [], { entities: codexEntities(), defs: CONTENT.quests, placeOf: (ref) => placeMeantNow(ref)?.id || null, npcCfg: CONTENT.rules?.npcStanding || null, levelOf: bandLevelOf })) || [];
   clearDoneAsks(character);   // CCODE-872: the beat that read "the player says this is done" has settled it, one way or the other
   if (questNotes.some(n => /couldn't match/i.test(n))) console.warn("[quests]", questNotes.filter(n => /couldn't match/i.test(n)));
   if (questNotes.some(n => /complet/i.test(n))) autoVerifyLeg("b7-inv", "a quest progressed to complete"); // SNG-051 auto-verify
@@ -16370,7 +16371,7 @@ async function onChoice(choice) {
     const rec = character.npcRegistry?.[ch.id] || null;
     // ⛑ THE CREDIT GOES THROUGH R37a'S DOOR: `completions` is what `derivedLevel` already reads, authored at a
     // level apiece. Idempotent by record, so a reload or a replayed turn cannot double-count it.
-    const credited = (out.won && rec) ? creditChampion(rec, def.id) : false;
+    const credited = (out.won && rec) ? creditChampion(rec, def.id, { weight: workWeight({ ratio: out.ratio, cfg: CONTENT.rules?.npcStanding || {} }), cfg: CONTENT.rules?.npcStanding || {} }) : false;   // CCODE-877: weighed by the foe against them
     // and what happened goes on their record through the writer that clamps and caps it
     try {
       applyNpcUpdates(character, [{ op: "update", npcId: ch.id,
@@ -27033,6 +27034,7 @@ function questResolveCtx() {
     // ⛔ CCODE-458: the endings come off the DEF. Without this an ending authored after the quest started
     // drew a button and then refused it — "unknown outcome" — on every save already in flight.
     defs: CONTENT?.quests || null,
+    npcCfg: CONTENT.rules?.npcStanding || null, levelOf: bandLevelOf,   // ⛔ CCODE-877: the giver grows by the weight of what was done for them
     worldDay: absoluteWorldDay(), nowISO: new Date().toISOString(),
     // SNG-282: WHERE it was resolved, so the deed it records has somewhere to travel FROM. A deed with no
     // community is a deed `spreadDeeds` skips — the record would exist and never reach anyone.
@@ -27856,7 +27858,7 @@ const walkingIds = () => new Set([...activeCompany(character).map(m => String(m.
 function standInBand(id, bandId) {
   const unit = unitsOf(character).find(u => u.id === bandId), n = character.npcRegistry?.[id]; if (!unit || !n) return { ok: false, why: "That band isn't there to stand in any more." };
   const does = contributionsOf({ ...n, id }, { evidence: true });
-  return addContingent(unit.unit, { npcId: id, quality: bandLevelOf(id) || derivedLevel(n) || 1, does: does.length ? does : ["HARM", "MARTIAL"], what: `${n.name || id}${n.role ? ` — ${n.role}` : ""}` });
+  return addContingent(unit.unit, { npcId: id, quality: 1 + Math.floor((bandLevelOf(id) || derivedLevel(n) || 1) / 10),   /* ⛔ CCODE-877: a LEVEL becomes a quality by the band's own rule — Marrow stood in at 63 */ does: does.length ? does : ["HARM", "MARTIAL"], what: `${n.name || id}${n.role ? ` — ${n.role}` : ""}` });
 }
 /** ⛔ CCODE-843 (Aevi's F247): swearing into a band was one tap, whoever it was. Who walks with you, is sworn to you or counts you an ally takes their place when you say so; anybody else is asked, to their face, and answers in the story. */
 const standsAtAWord = (id, n) => walkingIds().has(String(id)) || (Number(n?.relationship) || 0) >= 4 || [n?.bondType, n?.kin, n?.bondStage].includes("sworn");

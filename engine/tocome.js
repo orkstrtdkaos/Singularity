@@ -78,6 +78,33 @@ export function waitsUntil(words, now, coming = []) {
   const e = arr(coming).filter(x => x && !x.came && x.from != null && ok(x.from)).find(x => { const d = ` ${plain(x.due)} `; return keys.every(k => d.includes(` ${k} `)); });
   return e ? e.from : null;
 }
+/** ⛔ CCODE-849 (Aevi's F256, Session 46) — AN ACT THAT SAYS WHEN IT IS DONE IS DONE THEN. "Go up the hillside at first light with Sol and Marrow", chosen in the small
+ *  hours, left the header at "Day 4, deep night" while the telling climbed in grey light; the hour the act names is when it happens, so the clock gets there. Only a part of
+ *  the day said as WHEN ("at first light", "come dusk", "tomorrow morning", "in the evening"), not one talked about ("ask about the morning bells"), not somebody else's
+ *  act ("ask Sol to meet me at first light"), not what has been ("what happened at dawn"), not a question, and not a part already here. → the hour, or null. Pure. */
+const SAID_AT = /\b(?:at|come|this|tomorrow|in the)\s+(?:the\s+)?(first light|dawn|daybreak|day break|sun ?up|sunrise|grey light|mid ?night|noon|mid ?day|morning|afternoon|dusk|sun ?down|sunset|twilight|evening|night ?fall|nightfall|full dark|night)\b/;
+const NOT_NOW = /\b(?:ask|asks|asked|asking|tell|tells|told|beg|begs|let|lets|have|has|had|order|orders|urge|urges|bid|bids|send|sends|promise|promises|promised|agree|agrees|agreed|plan|plans|planned|say|says|said|remember|remembers|recall|recalls|was|were|did|happened|saw|ago|yesterday|last)\b/;
+export function doneAt(words, now) {
+  const raw = String(words || ""), w = plain(raw), m = SAID_AT.exec(w); if (!m || !Number.isFinite(now) || /\?\s*["'”’]?\s*$/.test(raw) || NOT_NOW.test(w.slice(0, m.index))) return null;
+  if (!/^(?:|with|and|then|to|for|before|after|so|while|when|once|on|tomorrow|today|again|or|but|if)$/.test(w.slice(m.index + m[0].length).trim().split(" ")[0])) return null;   // "in the morning dew" is a thing, not an hour
+  const said = /\btomorrow\b/.test(w) && !/^tomorrow\b/.test(m[0]) ? `tomorrow ${m[0]}` : m[0], at = whenIs(said, now), ok = h => h != null && h > now + 0.01 && h - now <= 24;
+  if (!at || at.by || (at.part && partAt(now) === at.part)) return null;
+  if (ok(at.from)) return at.from;
+  return at.part && !/\b(?:today|tonight|this)\b/.test(said) && ok(at.from + 24) ? at.from + 24 : null;
+}
+/** …AND WHAT THE CHARACTER SAID THEY WOULD DO, THEY HAVE DONE. "◷ At first light: Maren announced she will go up the hillside" stood over both tellings after she had
+ *  climbed it. Their own plan, due by now, whose own words (not names, not the hour, not the saying of it) are all in the act, is kept. Changes the character. → what was kept. */
+const SAYING = /^(?:announced|announces|announce|says|said|will|would|shall|going|plans|planned|intends|intended|means|meant|promised|promises|tomorrow|tonight|today|first|light|dawn|morning|evening|night|midday|noon|dusk|afternoon|again|back|with|from|into|onto|that|this|there|then|they|them|their|she|he|her|his)$/;
+export function keptByDoing(character, words, now, { day = null } = {}) {
+  const act = ` ${plain(words)} `, me = plain(character?.name).split(" ").filter(Boolean), kept = []; if (!act.trim() || !Number.isFinite(now)) return kept;
+  for (const e of stillToCome(character)) {
+    if (e.owes?.id !== "you" || e.fixed || e.from == null || now < e.from - 1 || now > e.till + 24) continue;
+    const own = plain(e.text).split(" ").filter(x => x.length > 3 && !SAYING.test(x) && !me.includes(x)); if (!own.length || !own.some(x => x.length > 4)) continue;
+    if (!own.every(x => act.includes(` ${x} `))) continue;
+    Object.assign(e, { came: "kept", on: { day, how: "they did it" } }); delete e.nag; kept.push(e);
+  }
+  return kept;
+}
 const partAt = h => { const x = h % 24; return x < 5 ? "night" : x < 8 ? "first light" : x < 12 ? "morning" : x < 14 ? "midday" : x < 18 ? "afternoon" : x < 20 ? "evening" : "night"; };
 const IN = { "first light": "at first light", midnight: "at midnight", midday: "at midday", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening", night: "at night" };
 const BY = { "first light": "by first light", midnight: "by midnight", midday: "by midday", morning: "by morning", afternoon: "by the afternoon", evening: "by evening", night: "by nightfall" };

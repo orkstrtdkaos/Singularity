@@ -667,7 +667,7 @@ export function craftsAskFor(entry, owed = [], { verbs = [] } = {}) {
     `Each craft's "functions" are 1 to 3 verbs, ONLY from this list: ${(verbs || []).join(" ")}. Choose the verbs that say what the craft does in the world.`,
     'Output ONE JSON object and nothing else: { "crafts": [ { "for": "the exact words it answers, copied from the list given", "name": "a short plain name", "description": "what it does and its limits, in one or two sentences", "attribute": "physical|mental|social|practical", "energyCost": 4, "functions": ["verb"], "notFor": "what it cannot do" } ] }. One craft for each thing listed. Leave a thing out only if it is no skill at all.',
   ].join("\n\n");
-  const said = String(entry?.description || "").slice(0, 300);
+  const said = String(entry?.description || "").replace(Number(entry?.met) > 0 ? /(?:\s*[;,.:—–-]\s*|\s+)(?:and\s+|but\s+)?not (?:yet )?met(?: in person)?\.?\s*$/i : /$^/, ".").slice(0, 300);   // CCODE-849: met is met
   const user = [
     `WHO: ${entry?.name || "someone"}${entry?.role ? `, ${entry.role}` : ""}.`,
     said ? `AS THE STORY DESCRIBES THEM: ${said}` : "",

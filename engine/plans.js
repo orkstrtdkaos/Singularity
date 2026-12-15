@@ -14,9 +14,10 @@ export const SELLING = false;
  *  story that is not looked up or checked against itself, and pictures drawn from words each time. */
 export const PREMIUM = [
   { id: "telling",  label: "The fuller telling",        what: "Every beat is told by the larger model, and the Rich telling is there. The basic app tells with the quick one." },
-  { id: "minds",    label: "People who think for themselves", what: "Before a beat is told, each person in it is asked what they want and what they would do." },
-  { id: "keeper",   label: "The Canon keeper",           what: "What is already true in this story is looked up and handed to the storyteller, so the story contradicts itself less." },
-  { id: "check",    label: "Each telling checked",       what: "Each telling is held against the record afterwards, and what does not fit is noted." },
+  // ⛔ CCODE-849 (Aevi's F261): `trial`, these three run only in developer play while they are tried (`mindOn`, `keeperOn`, `checkOn`), and Settings says so rather than tick them
+  { id: "minds",    label: "People who think for themselves", what: "Before a beat is told, each person in it is asked what they want and what they would do.", trial: true },
+  { id: "keeper",   label: "The Canon keeper",           what: "What is already true in this story is looked up and handed to the storyteller, so the story contradicts itself less.", trial: true },
+  { id: "check",    label: "Each telling checked",       what: "Each telling is held against the record afterwards, and what does not fit is noted.", trial: true },
   { id: "likeness", label: "Pictures that keep a face",  what: "People are drawn from a reference picture of their own, so they look the same from one picture to the next, and a fight is drawn from the two in it." },
 ];
 const IDS = new Set(PREMIUM.map(f => f.id));

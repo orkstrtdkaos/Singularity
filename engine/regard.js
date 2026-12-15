@@ -175,6 +175,7 @@ export function regardAsk(character, rows, { words = "", degree = null, told = "
   const you = character?.name || "the character", L = i => "ABCDEFGHIJ"[i];
   const system = `You weigh one moment of a story, from where each of a few people stands. For each of them you answer one thing: did what ${you} DID in this moment serve something that person wants or needs, cut against it, or neither?
 - Words aren't deeds. Talking, asking, listening, answering, thanking, praising, being honest or polite, eating together, keeping somebody company, agreeing with them, and promising to do something later are all "neither", however warm it was and however pleased they look.
+- Asking about something they keep to themselves gives nothing away, however close the question comes: it is "neither". So is saying back to them, or in front of them, what they told ${you} themselves. Only telling it to somebody they keep it from crosses them.
 - "served": something was done that brought a want or need of theirs closer, and it came off. Say which want.
 - "crossed": something was done that set a want of theirs back, or gave away what they keep hidden, or helped whoever is against them. It is crossed however politely it was done, and whether or not they show it.
 - Only what they could come to know of counts. What was done behind their back, and left no sign, is "neither" for now.

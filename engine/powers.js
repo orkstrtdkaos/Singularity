@@ -28,6 +28,12 @@ import { applyMapChange } from "./mapstate.js";   // ✅ SNG-679 S4: a seat brok
 /** ⛔ THE LOADED POWERS, or an empty list. ⚠️ ALWAYS AN ARRAY: every reader below runs on a world with no
  *  powers in it at all and must behave exactly as the game did before them, because for most of the
  *  world's places that is the truth. */
+/** ⛔ CCODE-849 (Aevi's F268): "The Seraphic Orders's crusade", "The Wardens of Cairnhold has lost people". A power whose name is a plural is a they ("The Edge Riders
+ *  have"), and a plural owns with a bare apostrophe ("the Orders' crusade"). The head word is the one before "of": the Wardens, not Cairnhold. Pure. */
+export const pluralName = n => { const head = String(n || "").split(/\s+(?:of|at|on|in|from|under|beyond|below|above)\s+/i)[0].trim().split(/\s+/).at(-1) || ""; return /(?:men|folk|people|kin)$/i.test(head) || (/[^s]s$/i.test(head) && !/(?:us|is|ys|as)$/i.test(head)); };
+export const whoseName = n => (pluralName(n) && /s$/i.test(String(n || "")) ? `${n}'` : `${n}'s`);
+const they = n => (pluralName(n) ? { has: "have", is: "are", was: "were", it: "they", its: "their" } : { has: "has", is: "is", was: "was", it: "it", its: "its" });
+
 export function powersFrom(content) {
   const p = content?.powers;
   if (Array.isArray(p)) return p.filter(Boolean);
@@ -531,9 +537,9 @@ export function powerPass(character, { content = null, rules = null, day = null 
         // that just landed rather than as the cause of the whole growth, which would be a third true.
         const how = s.winHow; s.winHow = null;
         if (isKnownPower(character, p.id)) news.push({
-          text: how === "quest"
-            ? `${p.name || p.id} is stronger than it was — ${took} more under it, their champion home from the grey road.`
-            : `${p.name || p.id} is stronger than it was — ${took} more under it.`,
+          text: (g => how === "quest"
+            ? `${p.name || p.id} ${g.is} stronger than ${g.it} ${g.was} — ${took} more under ${g.it === "it" ? "it" : "them"}, their champion home from the grey road.`
+            : `${p.name || p.id} ${g.is} stronger than ${g.it} ${g.was} — ${took} more under ${g.it === "it" ? "it" : "them"}.`)(they(p.name || p.id)),
           section: "world", powerId: p.id, grew: took });
       }
     } else if ((Number(s.losses) || 0) >= lossPer) {
@@ -553,9 +559,9 @@ export function powerPass(character, { content = null, rules = null, day = null 
         const how = s.lossHow;
         s.lossFrom = null; s.lossHow = null;
         if (isKnownPower(character, p.id)) news.push({
-          text: !by ? `${p.name || p.id} has lost people it will not get back — ${took} of them, to a quarrel of its own.`
-            : how === "crusade" ? `${p.name || p.id} has lost people it will not get back — ${took} of them, to ${by}'s crusade.`
-            : `${p.name || p.id} has lost people it will not get back — ${took} of them, to its feud with ${by}.`,
+          text: (g => !by ? `${p.name || p.id} ${g.has} lost people ${g.it} will not get back — ${took} of them, to a quarrel of ${g.its} own.`
+            : how === "crusade" ? `${p.name || p.id} ${g.has} lost people ${g.it} will not get back — ${took} of them, to ${whoseName(by)} crusade.`
+            : `${p.name || p.id} ${g.has} lost people ${g.it} will not get back — ${took} of them, to ${g.its} feud with ${by}.`)(they(p.name || p.id)),
           section: "world", powerId: p.id, shrank: took });
       }
     }
@@ -804,7 +810,7 @@ export function noticePass(character, { content = null, rules = null, day = null
       if (!have.includes(p.wantsFromYou)) leader.interiority.wants = [...have, p.wantsFromYou];
       st.noticed.throughLeader = p.leader;
     }
-    news.push({ text: `${p.name || p.id} has taken an interest in you — ${hit.why}.`, section: "world",
+    news.push({ text: `${p.name || p.id} ${they(p.name || p.id).has} taken an interest in you — ${hit.why}.`, section: "world",
                 powerId: p.id, noticed: hit.trigger });
   }
   return news;

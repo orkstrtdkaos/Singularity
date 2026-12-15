@@ -26,6 +26,10 @@ import { pinFact } from "./facts.js";      // ✅ 2026-09-12: SNG-334's kin-fact
  *  face and a real name, and every op that already referenced the met id keeps working. Matches by the
  *  request hint NAMING the met person (the model references who it just met). Mutates character; returns
  *  the id the record now lives under (the met id when merged, else its own). Pure but for that mutation. */
+/** ⛔ CCODE-849 (Aevi, Session 46): "Named by Ilse; not yet met", on somebody met fourteen times, was read on her page and handed to whoever wrote her crafts. A description
+ *  written when they were only a name loses the words that say so once they are met. Pure. */
+export const metNow = d => (typeof d === "string" ? d.replace(/(?:\s*[;,.:—–-]\s*|\s+)(?:and\s+|but\s+)?not (?:yet )?met(?: in person)?\.?\s*$/i, ".").replace(/\.\.$/, ".") : d);
+
 export function reconcileGeneratedNpcWithMeet(character, npcUpdates, req, rec) {
   if (!rec?.id || !character?.npcRegistry) return rec?.id;
   const hint = normName(`${req?.hint || ""} ${req?.name || ""}`);
@@ -908,7 +912,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
     // SNG-333 — ⚠️ COUNT THE MEETINGS. Erik: "if you interface with the NPCs then it should count those
     // interactions and keep the ones you meet more than once from dropping off." This is the only new
     // field, and it is written at the one place every interaction already passes through.
-    if (here !== false) n.met = (Number(n.met) || 0) + 1;
+    if (here !== false) { n.met = (Number(n.met) || 0) + 1; const d = metNow(n.description); if (d !== n.description) n.description = d; }   // CCODE-849: met, so no longer "not yet met"
     // ✅ SNG-664 §2.2 — AND THE GM CAN FINALLY SAY "NOT THEM". `distinctFrom` was read in four places and written only
     // by one hand-rolled reconcile step; the matcher has honoured it since CCODE-423 and nothing in play could set it.
     if (Array.isArray(u.distinctFrom) && u.distinctFrom.length) {

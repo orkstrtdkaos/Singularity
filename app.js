@@ -23,7 +23,7 @@ import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessS
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { giverRegistryId, applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
@@ -53,7 +53,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, doneAt, keptByDoing, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -248,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.1";
+const APP_VERSION = "2.39.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1189,7 +1189,7 @@ async function syncPullCharacter(local) {
   try { remote = await fetchRemoteCharacter(local.playerKey, local.id); }
   catch (err) { console.warn("[sync] pull failed — using local:", err.message); return { character: local, note: null }; }
   if (!remote) return { character: local, note: null };
-  const res = resolveSaveConflict(local, remote);
+  const res = resolveSaveConflict(local, remote, { ownPush: ownPushOf(local.id) });   // CCODE-849: what this device sent itself is no other device's
   if (res.reason === "remote-newer") {
     if (res.conflict) preserveRecovery(local, "local"); // both advanced — don't lose local work
     adoptRemoteCharacter(remote);
@@ -1243,8 +1243,13 @@ function noteLastPush(id, info) {
   const prev = lastPushInfo(id) || {};
   const okAt = info.ok ? info.at : (prev.lastOkAt ?? (prev.ok ? prev.at : null));
   const okRev = info.ok ? info.rev : (prev.lastOkRev ?? (prev.ok ? prev.rev : null));
-  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev })); } catch { /* best-effort */ }
+  const okSent = info.ok ? (info.sent ?? null) : (prev.lastOkSent ?? (prev.ok ? prev.sent ?? null : null));
+  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev, lastOkSent: okSent })); } catch { /* best-effort */ }
 }
+/** ⛔ CCODE-849 (Aevi's P89): the `updatedAt` of the copy this device last saw land, or null. A remote that is exactly this is our own. */
+const ownPushOf = id => { const s = Number(lastPushInfo(id)?.lastOkSent); return Number.isFinite(s) && s > 0 ? s : null; };
+/** …and the save itself learns it: the copy up there and the one here were the same at `sent`. It goes down with the next save. */
+const landed = (c, sent) => { if (c && sent > (Number(c.syncedAt) || 0)) c.syncedAt = sent; };
 
 // ⛔ CCODE-427: above zero while a fire test applies a turn to a COPY — nothing it does is stored, pushed, or reported (runFireTests)
 let _fireTestDry = 0;
@@ -1275,9 +1280,9 @@ function queueSync({ now = false } = {}) {
 
 async function sendOwed() {
   if (!_syncOwed.size || _syncInFlight || !syncEnabled()) return;
-  const [id, c] = [..._syncOwed][0], rev = c.rev || 0;
+  const [id, c] = [..._syncOwed][0], rev = c.rev || 0, sent = Number(c.updatedAt) || 0;
   _syncOwed.delete(id); _syncInFlight = true;
-  try { const r = await backupSaves(c, null); noteLastPush(id, { at: Date.now(), rev, ok: !!r?.ok, reason: r?.reason || null }); }
+  try { const r = await backupSaves(c, null); noteLastPush(id, { at: Date.now(), rev, sent, ok: !!r?.ok, reason: r?.reason || null }); if (r?.ok) landed(c, sent); }
   catch (err) { noteLastPush(id, { at: Date.now(), rev, ok: false, reason: err?.message || "the push failed" }); }
   finally { _syncInFlight = false; }
   if (_syncOwed.size) return sendOwed();
@@ -1288,11 +1293,12 @@ async function flushSync() {
   const c = _syncTarget;
   if (!c || !syncEnabled() || _syncInFlight || !_syncDirty) return;
   _syncInFlight = true; _syncDirty = false;
-  const id = c.id, rev = c.rev || 0;
+  const id = c.id, rev = c.rev || 0, sent = Number(c.updatedAt) || 0;
   try {
     const r = await backupSaves(c, profile);
     const ok = !!r?.ok;
-    noteLastPush(id, { at: Date.now(), rev, ok, reason: r?.reason || null });
+    noteLastPush(id, { at: Date.now(), rev, sent, ok, reason: r?.reason || null });
+    if (ok) landed(c, sent);   // ⛔ CCODE-849 (P89)
     // ⛔ SNG-553: THE SAVE'S VERDICT AND THE PROFILE'S ARE NOT THE SAME VERDICT. The character can land while the
     // profile (shared by every character on this key) refuses — which is how one failing file came to wear Silas's
     // name on one screen and Usnea's on the next. The save decides `ok`; the profile gets its own sentence.
@@ -5123,7 +5129,7 @@ function renderSettings(note = "") {
     ${/* ✅ CCODE-844 (Erik): the full app's parts, open to everybody while the game is free, and a way to play the basic app to see how it holds up */""}
     <div class="field"><label>The full app</label>
       <div class="hint" style="margin-bottom:4px">${SELLING ? "What this profile has unlocked:" : "All of this is open while the game is free. The basic app plays without it."}</div>
-      ${PREMIUM.map(f => `<div class="hint">${hasFeature(profile, f.id) ? "✓" : "·"} <strong>${esc(f.label)}</strong>: ${esc(f.what)}</div>`).join("")}
+      ${PREMIUM.map(f => { const trying = f.trial && !isDevMode(); return `<div class="hint">${hasFeature(profile, f.id) && !trying ? "✓" : "·"} <strong>${esc(f.label)}</strong>: ${esc(f.what)}${trying ? " <em>On trial, and not yet in play: for now it runs only in developer play.</em>" : ""}</div>`; }).join("")}
       <label class="rating-check" style="margin-top:6px"><input type="checkbox" id="set-basic" ${planOf(profile) === "basic" ? "checked" : ""}> Play this profile as the basic app</label></div>
     <div class="field"><label>Developer mode</label>
       <label class="rating-check"><input type="checkbox" id="set-dev" ${(() => { try { return localStorage.getItem("singularity.devPersist") === "1"; } catch { return false; } })() ? "checked" : ""}> Show developer tools (the 🧪 Legs panel, test-encounter buttons, the scenario runner)</label>
@@ -5430,7 +5436,7 @@ async function renderDiscoverCharacters(entry) {
     if (!remote) { renderDiscoverCharacters(entry); return; }
     // guard both directions: keep a newer local, take a newer remote, preserve a conflicting loser
     const local = loadCharacter(remote.id);
-    const res = resolveSaveConflict(local, remote);
+    const res = resolveSaveConflict(local, remote, { ownPush: local ? ownPushOf(local.id) : null });
     if (!local || res.reason === "remote-newer") { if (res.conflict) preserveRecovery(local, "local"); adoptRemoteCharacter(remote); }
     else if (res.conflict) preserveRecovery(remote, "remote");
     const c = migrate(loadCharacter(remote.id));
@@ -6800,7 +6806,8 @@ function hoursOfTurn(turn, act = "") {
   let hours = declared ? Math.max(0.25, Number(turn.timeOps.hoursPassed)) : (turn.sceneEnded ? ADVANCE.sceneEnd : ADVANCE.beat) + extraHours;
   if (declared) hours = toldHours(character.clock, hours, { act, why: turn.timeOps.why, narration: turn.narration });   // CCODE-836: a night told to first light ends there
   { const now = storyHour() + (Number(character.clock?.part) || 0), end = turn.newEncounter ? null : waitsUntil(act, now, stillToCome(character)) ?? (declared ? waitsUntil(turn.timeOps.why, now, stillToCome(character)) : null);
-    if (end != null) hours = Math.max(0.25, Math.round((end - now) * 100) / 100); }   // ⛔ CCODE-848 (Aevi's F256): a wait to a named hour ends at that hour, whatever the telling counted
+    if (end != null) hours = Math.max(0.25, Math.round((end - now) * 100) / 100);   // ⛔ CCODE-848 (Aevi's F256): a wait to a named hour ends at that hour, whatever the telling counted
+    else { const at = turn.newEncounter ? null : doneAt(act, now); if (at != null) hours = Math.max(hours, Math.round((at - now) * 100) / 100 + 0.5); } }   // ⛔ CCODE-849 (F256, S46): an act done "at first light" is done then
   if (turn._round && !turn._leads) hours = 0;   // CCODE-776: a round's hours are the leader's to count, once; the party's clock brings them here
   if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
   return hours;
@@ -12959,7 +12966,7 @@ function openQuestions(turn, { fresh = false } = {}) {
   // what has ended comes off the scene's list, so that the next telling doesn't take it up again
   if (closed.length) {
     const way = wayBack(quests, closed[0]);
-    if (way && Array.isArray(turn.choices) && turn.choices.length && !offersWay(turn.choices, way)) turn.choices.push({ label: `Go back to what you came for: ${way.title}`, attribute: "practical", subAttribute: "wits", axes: {}, difficulty: "easy", intentTags: ["careful"], trivial: true });
+    if (way && !questsMoved(character, turn).has(way.id) && Array.isArray(turn.choices) && turn.choices.length && !offersWay(turn.choices, way)) turn.choices.push({ label: `Go back to what you came for: ${way.title}`, attribute: "practical", subAttribute: "wits", axes: {}, difficulty: "easy", intentTags: ["careful"], trivial: true });
     for (const r of closed) console.info(`[threads] ${HOW_OVER[endedBy(r)] || endedBy(r)}: "${r.ask}"`);
   }
   if (closed.length || clues || loose || lines.length) character._cases = noteCases(character._cases, { closed, clues, loose, lines, day });
@@ -15211,6 +15218,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const hours = hoursOfTurn(turn, playerWords || resolution?.action?.label);
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
+  if (!ask) keptByDoing(character, playerWords || resolution?.action?.label, storyHour(), { day: storyDay() });   // ⛔ CCODE-849 (F256): what they said they'd do, done
   if (!ask) comingTick(character, storyHour(), { day: storyDay() });   // CCODE-811: what has gone by with nobody saying what became of it is asked about, and not for ever
   if (!ask) markSeen(character, character.currentLocationId, turn.moveTo ? dayBefore : storyDay());   // CCODE-828: so that coming back knows how long it has been. Days on the road are days away
   applyStep("questDeadlines", () => runQuestDeadlines(turn));   // ⛔ CCODE-459b: and a quest whose time is up ends on it
@@ -29323,6 +29331,9 @@ function personGrownHtml(rec) {
   const rows = rec.grown ? grownRows(rec) : "";
   return rows ? `<div class="dev-panel"><div class="dev-title">What grew in play (dev only)</div><div data-grown-box>${rows}</div></div>` : "";
 }
+/** ⛔ CCODE-849 (Aevi, Session 46): the crafts a person earned in play (CCODE-847), on their page. Sol had three, and the news said so, and her page showed none. Only their own:
+ *  what the story showed them doing, so nothing is told that wasn't seen. */
+const ownCraftsShown = rec => Object.values(rec?.ownCrafts && typeof rec.ownCrafts === "object" ? rec.ownCrafts : {}).filter(c => c?.name);
 function personSheetOnly(rec) {
   if (!rec) return "";
   const s = playerSheetFor(rec, { cfg: CONTENT.rules?.npcStanding || {}, day: absoluteWorldDay(), npcs: CONTENT.npcs || null });
@@ -29350,6 +29361,7 @@ function personSheetOnly(rec) {
   return `${doing14}<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Their sheet <span class="hint" style="text-transform:none">— as much of it as you have seen</span></h3>
     ${s.witnessed.length ? `<div class="hint" style="margin:0 0 4px">What you have watched them do</div>
       ${s.witnessed.map(w => `<div class="codex-fact">${datedHtml(w)}</div>`).join("")}` : ""}
+    ${(own => own.length ? `<div class="hint" style="margin:8px 0 4px">Crafts of their own</div>${own.map(c => `<div class="codex-fact"><strong>${esc(c.name)}</strong>${c.observedAs ? ` <span class="hint">— from what you saw: ${esc(String(c.observedAs))}</span>` : ""}</div>`).join("")}` : "")(ownCraftsShown(rec))}
     ${s.is ? `<div class="hint" style="margin:8px 0 4px">What they are</div>
       ${row("", s.is.role)}${row("", s.is.description)}
       ${s.standing?.bondType ? row("Bond", `${s.standing.bondType}${s.standing.bondStage ? " · " + s.standing.bondStage : ""}`) : ""}
@@ -32376,6 +32388,8 @@ function renderPlay(turn, opts = {}) {
       const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${atTable ? `for ${esc(c.toPartner.name)}` : `${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn`}</span>` : "";   // CCODE-773; at the table they take it in the same telling
       const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
       const sp = spendOf(c);
+      const plainCost = !sp.crafts.length && !(c.trivial && !c.abilityId) && !c.encounterId && !c.championNote ? (c.energyCost ?? sp.energy) : 0;
+      if (plainCost > 0) abilityHtml = `<span class="spend-tag" title="What a rolled act with no craft in it takes."> · ${plainCost} energy</span>`;   // ⛔ CCODE-849 (Aevi's F269): it took 5 and said nothing, beside crafted ones that said 2
       if (sp.crafts.length) {
         abilityHtml = `<span class="ability-tag"> ✦ ${sp.crafts.map(x => esc(x.name)).join(" + ")}</span>`
           + `<span class="spend-tag intensity-${sp.key}" title="${esc([sp.options.find(o => o.key === sp.key)?.says, sp.note && `What is happening in the world (${sp.note.reasons.map(r => r.arcName).join(", ")}) makes it ${Math.abs(sp.note.delta)} energy ${sp.note.delta > 0 ? "dearer" : "cheaper"} for now.`].filter(Boolean).join(" "))}"> · ${sp.key === "standard" ? "" : `${sp.key}, `}${sp.energy} energy${sp.key === "surge" ? " ⚠" : ""}</span>`;

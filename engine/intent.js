@@ -312,7 +312,9 @@ const A_SPOT = /\b(?:house|home|cottage|room|kitchen|yard|garden|stable|barn|cel
 export function roomNow(setting, room, known = [], said = undefined) {
   const list = (known || []).filter(r => r?.name), text = ` ${roomPlain(setting)} `, inText = (w) => text.includes(` ${w} `);
   const of = (name) => { const n = roomPlain(name), w = roomWords(name); return list.find(r => roomPlain(r.name) === n) || list.find(r => { const x = roomWords(r.name); return x.length && w.length && (x.every(y => w.includes(y)) || w.every(y => x.includes(y))); }) || null; };
-  if (said !== undefined) { if (!said) return room && inText(roomPlain(room.name)) ? room : null; const r = of(said); return r || (room && roomPlain(room.name) === roomPlain(said) ? room : null); }
+  // ⛔ CCODE-849 (Aevi's P90, F266, F48's family): "in the open" kept the room only when its whole name stood in the setting word for word, so "…at the foot of the sealed
+  // slot in the rock", on the hillside, lost "the sealed slot on the hillside" at every reopening. Every word of its name there is the test the next branch already uses.
+  if (said !== undefined) { if (!said) return room && (inText(roomPlain(room.name)) || roomWords(room.name).every(inText)) ? room : null; const r = of(said); return r || (room && roomPlain(room.name) === roomPlain(said) ? room : null); }
   if (!String(setting || "").trim()) return room || null;
   if (room && (inText(roomPlain(room.name)) || roomWords(room.name).every(inText))) return room;
   if (room && leftTheRoom(setting, room.name)) return null;

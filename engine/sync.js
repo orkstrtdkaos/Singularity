@@ -452,11 +452,16 @@ export async function fetchRemoteCharacter(playerKey, characterId) {
  *  different rhythms and the clock decides; above it, one copy demonstrably has writes the other never saw. */
 export const REV_LEAD = 8;
 
-export function resolveSaveConflict(local, remote) {
+export function resolveSaveConflict(local, remote, { ownPush = null } = {}) {
   if (!remote) return { winner: local, loser: null, conflict: false, reason: "no-remote" };
   if (!local) return { winner: remote, loser: null, conflict: false, reason: "no-local" };
   const lu = local.updatedAt || 0, ru = remote.updatedAt || 0;
-  const synced = local.syncedAt || 0;
+  // ⛔ CCODE-849 (Aevi's P89, F265): THE COPY UP THERE WAS THIS DEVICE'S OWN. `syncedAt` was only ever set when a copy was taken FROM the
+  // repo, never when this device's own push landed, so nine hours after the last adopt, every reopening found "both sides moved": this
+  // device's last push looked like another device's work, the player read "the other device's copy was saved as a recovery copy" on a
+  // phone that was the only device, and 330 KB went into the browser each time. `ownPush` is the `updatedAt` this device last saw land;
+  // a remote that is exactly that is the common point. Another device's push has a stamp of its own, and still makes a conflict.
+  const synced = Math.max(local.syncedAt || 0, ownPush != null && Number(ownPush) === ru ? ru : 0);
   const conflict = synced > 0 && lu > synced && ru > synced && lu !== ru; // both moved since last common sync
   // ⛔ A DECISIVE REV LEAD BEATS THE CLOCK, because `rev` is the stronger evidence and was never consulted.
   // `saveCharacter` increments it on every write — "a monotonic rev so cross-device load-latest can tell

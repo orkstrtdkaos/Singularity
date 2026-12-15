@@ -16,6 +16,52 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.2",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "No more warnings about another device",
+          "summary": "Opening your game again on the same device no longer says another device saved a newer copy, and no longer keeps a spare copy of your save each time."
+        },
+        {
+          "kind": "fix",
+          "title": "Outdoor spots are kept",
+          "summary": "A spot outdoors, like the sealed slot on a hillside, is still where you are when you open the game again."
+        },
+        {
+          "kind": "fix",
+          "title": "An act done at an hour happens then",
+          "summary": "Choosing to do something \"at first light\" moves the clock to first light. A plan you said you would carry out comes off Still to come once you have done it."
+        },
+        {
+          "kind": "fix",
+          "title": "The way back waits until you need it",
+          "summary": "The choice to go back to your quest no longer appears on a beat that has just moved that quest along."
+        },
+        {
+          "kind": "fix",
+          "title": "Every rolled choice shows its cost",
+          "summary": "A choice that rolls without a skill now shows the energy it takes, like the others do."
+        },
+        {
+          "kind": "fix",
+          "title": "News about groups reads right",
+          "summary": "News about a group with a plural name now reads \"the Wardens have\" and \"the Orders' crusade\"."
+        },
+        {
+          "kind": "fix",
+          "title": "Settings says what is still on trial",
+          "summary": "Three parts of the full app are still being tried and don't run in normal play yet. Settings now says so instead of ticking them."
+        },
+        {
+          "kind": "fix",
+          "title": "People's pages show their own skills",
+          "summary": "A person's page lists the skills they have earned in play, with what you saw them do. Someone you have met is no longer described as not yet met."
+        }
+      ]
+    },
+    {
       "version": "2.39.1",
       "date": "2026-12-15",
       "entries": [

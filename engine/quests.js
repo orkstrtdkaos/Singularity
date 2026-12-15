@@ -33,6 +33,14 @@ export function normalizeProse(s) {
 
 /** Resolve an incoming quest op to an existing quest: exact id → slugified-title id →
  *  title/alias fuzzy. Returns the quest or null. */
+/** ⛔ CCODE-849 (Aevi's F260): the quests this beat moved, by id: a quest update that finds one, or a stage step. "Go back to what you came for: The Thin Door"
+ *  was offered in the middle of The Thin Door, on a beat that wrote a line of its progress. Pure. */
+export function questsMoved(character, turn = {}) {
+  const ids = new Set();
+  for (const u of Array.isArray(turn?.questUpdates) ? turn.questUpdates : []) { const q = u && resolveQuest(character, u); if (q?.id) ids.add(q.id); }
+  for (const o of Array.isArray(turn?.stageOps) ? turn.stageOps : []) if (o?.questId) ids.add(slugify(String(o.questId)));
+  return ids;
+}
 export function resolveQuest(character, u) {
   const quests = character.quests || [];
   const id = u.questId ? slugify(u.questId) : null;

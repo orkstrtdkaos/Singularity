@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.20",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "change",
+          "title": "Modest fights are gentler",
+          "summary": "A fight the card calls modest now usually costs a new character a third to a half of their health, not most of it."
+        },
+        {
+          "kind": "feature",
+          "title": "The card says what a fight will cost",
+          "summary": "Before a fight, the card now plays it out and tells you what it usually costs in health and energy, what it costs when it goes badly, and how often it puts you down."
+        },
+        {
+          "kind": "fix",
+          "title": "Being driven back no longer costs energy twice",
+          "summary": "Each time a foe drove you back in a fight, the energy it cost was taken twice. It's taken once now."
+        },
+        {
+          "kind": "fix",
+          "title": "The card no longer contradicts itself",
+          "summary": "A fight the card called modest could also say it was one you might not win. The card's advice now matches how hard it says the fight is."
+        }
+      ]
+    },
+    {
       "version": "2.39.19",
       "date": "2026-12-15",
       "entries": [

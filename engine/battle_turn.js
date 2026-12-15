@@ -33,7 +33,7 @@ import { usableCombatItems, wieldBonusFor, consumeItem, removeItem, wornSoak, wo
 import { recordUse } from "./practice.js";
 import { applyCondition, clearOnHeal, activeConditions } from "./conditions.js";
 import { protectionFromCraft, tickProtections } from "./intercept.js";
-import { authoredBlock } from "./craftmechanics.js";
+import { authoredBlock, mechanicFor } from "./craftmechanics.js";
 import { smartClamp } from "./namematch.js";
 import { slugify } from "./quests.js";
 import { sheetFor as personSheetFor, battleSkillsFor, personRecordFor } from "./npcsheet.js";
@@ -484,4 +484,64 @@ export function endBattle(character, { outcome, def, rules = {}, content = null,
     }
   }
   return { xp, plan };
+}
+
+/** ⛔ CCODE-875 (Erik, U53: "make the card honest… the card's words and energy match what a round really costs") — WHAT THIS FIGHT WILL
+ *  LIKELY COST, PLAYED OUT. Not a formula beside the fight: the fight itself, `runs` times on a copy of the character, with seeded dice, a
+ *  plain policy (read with your first sense craft, then your hardest-hitting harm craft at standard, as its bonus too), and the foe's own
+ *  brain. The card says the median and the bad case. The character is never touched. Null when you have no harm craft or it cannot play.
+ *  Returns { runs, health: { max, median, bad }, energy: { median }, exchanges: { median }, down: share, won: share }. */
+export function forecastFight(character, def, { content = null, rules = {}, sb = null, steps = null, catalog = {}, oppSheet = null, ground = null, day = null, runs = 24, seed = 1, maxExchanges = 12 } = {}) {
+  if (!character || !def?.opponent) return null;
+  const harmFns = new Set(sb?.damage?.harmFunctions || ["strike", "break"]), senseFns = new Set(sb?.senseStep?.senseFunctions || ["reveal", "foresee", "track"]);
+  const hit = (row) => {
+    const f = mechanicFor(catalog[row.id] || null, { verb: row.function, tier: row.tier, rank: row.rank || 1, intensity: "standard", cfg: rules.craftMechanics || {} })?.fields || {};
+    return f.dice ? (Number(f.dice.n) || 1) * ((Number(f.dice.d) || 6) + 1) / 2 + (Number(f.plus) || 0) * (Number(f.mult) || 1) : 1 + (Number(row.tier) || 1) * 0.5;
+  };
+  // the body the fight reads, without the story it does not: a long journal cloned two dozen times is the slow part, and no round reads it
+  const { journal, log, history, sceneLog, beats, ...lean } = character;
+  const lost = [], spent = [], lengths = []; let down = 0, won = 0;
+  const qs = (arr, q) => { const s = [...arr].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(q * s.length))] : 0; };
+  for (let i = 0; i < runs; i++) {
+    let s = ((seed >>> 0) + i * 2654435761) >>> 0 || 1;
+    const rng = () => { s = (s * 1664525 + 1013904223) >>> 0; return (s % 100000) / 100000; };
+    let c;
+    try { c = structuredClone(lean); } catch { return null; }
+    const menu = battleSkillsForCharacter(c, { catalog, rules, sb });
+    const lead = menu.filter(r => harmFns.has(r.function) && !r.itemMove).sort((a, b) => hit(b) - hit(a))[0];
+    if (!lead) return null;
+    const sense = menu.find(r => senseFns.has(r.function) && !r.itemMove) || null;
+    const h0 = Number(c.health) || 0, e0 = Number(c.energy) || 0;
+    let n = 0, out = null;
+    try {
+      c.activeEncounter = { defId: def.id, state: startEncounter(def, { oppSheet }) };
+      while (n < maxExchanges && !out) {
+        const action = declFromSelection([lead], menu, "standard", { character: c, sb });
+        if (!action) return null;
+        const played = playTurn(c, def, { sense: sense ? declFromSelection([sense], menu, "standard", { character: c, sb }) : null, action, bonus: action, intensity: "standard",
+          content, rules, sb, steps, rng, day, catalog, party: null, ground });
+        n++;
+        if (played?.rr?.ended) out = played.rr.outcome || "ended";
+        if ((Number(c.health) || 0) <= 0) out = out || "player_down";
+      }
+    } catch { return null; }
+    lost.push(Math.max(0, h0 - Math.max(0, Number(c.health) || 0))); spent.push(Math.max(0, e0 - Math.max(0, Number(c.energy) || 0))); lengths.push(n);
+    if (out && /down|incapac|death|dead/.test(out) || (Number(c.health) || 0) <= 0) down++;
+    else if (out && /yield|fell|overcome|solved|fled|won|victory/.test(out)) won++;
+  }
+  const max = Number(character.maxHealth) || Number(character.health) || 1;
+  return { runs, health: { max, median: qs(lost, 0.5), bad: qs(lost, 0.8) }, energy: { median: qs(spent, 0.5) }, exchanges: { median: qs(lengths, 0.5) },
+    down: down / runs, won: won / runs };
+}
+
+/** The forecast in the card's words: a share in plain words, with the numbers beside it. */
+export function forecastLine(f) {
+  if (!f) return null;
+  const share = (x) => { const r = x / Math.max(1, f.health.max); return x <= 0 ? "nothing" : r < 0.08 ? "a scratch" : r < 0.18 ? "a little of your health"
+    : r < 0.3 ? "about a quarter of your health" : r < 0.42 ? "about a third of your health" : r < 0.62 ? "about half your health" : r < 0.85 ? "most of your health" : "all of your health"; };
+  const down = f.down >= 0.5 ? " More often than not, it puts you down." : f.down >= 0.15 ? ` About ${Math.round(f.down * 10)} times in 10, it puts you down.` : "";
+  const m = f.health.median, b = f.health.bad;
+  const usual = m <= 0 ? "it usually costs you nothing" : `it usually costs ${share(m)} (~${m} of ${f.health.max})`;
+  const badly = b <= m ? "" : share(b) === share(m) ? `, ~${b} when it goes badly` : `, ${share(b)} (~${b}) when it goes badly`;
+  return `If you fight it: ${usual}${badly}, and ~${f.energy.median} energy over ${f.exchanges.median} exchange${f.exchanges.median === 1 ? "" : "s"}.${down}`;
 }

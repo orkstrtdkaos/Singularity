@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.19 (CCODE-867 to 874).
+For Aevi. This covers 2.39.12 to 2.39.20 (CCODE-867 to 875).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -50,6 +50,17 @@ Erik's U55. When the player asks someone present to do the work ("Ask Carol to s
 
 What to look for in play: ask a companion or someone in the scene to do something they're good at, and check the card's chance against what the player would have had. If a choice reads like asking someone and still rolls the player's dice, tell me the exact words.
 
+## 2.39.20 (CCODE-875): a modest fight, softened and priced honestly
+
+Erik's U53. I measured it on the real fight loop with three level-1 saves (Brynjar, Rhinofire, Aeraqor). At the top of "modest" they lost 47-73% of their health and were knocked down 17-43% of the time. The damage curve wasn't the cause (and stays, per C15): a threat-42 foe already swung tier-3 dice. So a threat now buys a lower tier (0.045 instead of 0.06): tier 2 from threat 34, tier 3 from 56. The same fights now cost 35-50%, with knockdowns at 7-17%. Even fights stay hard at every level I measured. Two more fixes:
+
+- A pressure tick against you took its energy twice (a 3-energy move and one tick came to -19). It's taken once now.
+- The card's counsel is the band's own at every rung but "even". "Modest" no longer sits beside "this is a fight you may not win".
+
+And the card now says what the fight will likely cost. It plays the fight out 24 times on a copy of you (the fight's own foe, your companions, this ground, fixed dice so it doesn't change its mind) and says, for example: "If you fight it: it usually costs about a third of your health (~11 of 30), most of your health (~19) when it goes badly, and ~20 energy over 3 exchanges."
+
+What to look for in play: does the forecast line match what the fight then costs? And look at characters with many crafts. The measurement found that a character's power counts every extra craft, so someone with twenty shallow crafts reads far stronger than they fight, and "modest" can still be wrong for them. The forecast line tells the truth either way, but the band and the spawn pool don't yet. That's the next thing to measure.
+
 ## Still to come from Erik's rulings
 
-U53 is next: a modest fight leaves a level-1 at about half health, and the card stops contradicting itself ("Modest" beside "a fight you may not win"). Then S19 and the people-growth rulings.
+S19 (help changes who comes for you, not the numbers) and the people-growth rulings.

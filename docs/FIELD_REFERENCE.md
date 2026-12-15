@@ -689,11 +689,11 @@ contribute to authored dice without recreating the double-scaling bug.
 | `targets` | 149 | `mechanic`×149 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `melee.js` |
 | `gated` | 113 | `root`×113 | ✅ READ | `borncontract.js`, `generate.js`, `gm_registry.js` |
 | `damageType` | 110 | `mechanic`×110 | ✅ READ | `craftmechanics.js`, `damagetypes.js`, `gm.js` |
-| `dice` | 105 | `mechanic`×105 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `gm.js` |
+| `dice` | 105 | `mechanic`×105 | ✅ READ | `battle_turn.js`, `capabilities.js`, `craftmechanics.js` |
 | `crit` | 93 | `mechanic`×93 | ✅ READ | `craftmechanics.js`, `encounters.js`, `foresee.js` |
 | `range` | 81 | `mechanic`×81 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `localground.js` |
 | `backlashRung` | 80 | `root`×20 `tree`×60 | ✅ READ | `progression.js` |
-| `plus` | 73 | `mechanic`×73 | ✅ READ | `craftmechanics.js`, `damagetypes.js`, `gm.js` |
+| `plus` | 73 | `mechanic`×73 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
 | `schemaVersion` | 66 | `root`×66 | ✅ READ | `canon.js`, `codex.js`, `devreport.js` |
 | `wardTypes` | 55 | `mechanic`×55 | ✅ READ | `damagetypes.js`, `gm.js`, `skill_battle.js` |
 | `folkAccessible` | 47 | `root`×47 | ✅ READ | `state.js` |

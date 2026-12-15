@@ -44788,6 +44788,61 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
     !!hx.craft && theirs > mine);
 }
 
+/* ═════ §561 — A MODEST FIGHT, SOFTENED AND PRICED HONESTLY (CCODE-875) ═════ */
+// Erik, U53: soften it, and make the card honest. A modest fight leaves a level-1 at about half health; the card's words and energy match what a
+// round really costs.
+console.log("\n── §561 · A modest fight, softened and priced honestly (CCODE-875) ──");
+{
+  const { loadContentHeadless: lch561 } = await import("./headless_content.mjs");
+  const C561 = await lch561();
+  const sb = C561.skillBattle.engine;
+  const BT = await import("../engine/battle_turn.js"), RE = await import("../engine/random_encounters.js"), EN = await import("../engine/encounters.js");
+  const TH = await import("../engine/threat.js"), SE = await import("../engine/sense.js");
+  const syn = sb.opponentSheetSynthesis;
+  const tierAt = (threat) => Math.max(0, ...(EN.contestSheetFor(RE.synthesizeDuelDef({ id: "t" + threat, seed: "x", flavor: "ambush", opponent: { name: "a raider", threat } }), { sb, content: C561 })?.skills || []).map(s => Number(s.tier) || 0));
+  check("§561: ⛔ A THREAT BUYS A LOWER TIER: 0.045, with the measurement that chose it; tier 2 from threat 34, tier 3 from 56 (a threat-42 foe swung tier-3 dice at 0.06)",
+    syn.threatToTier === 0.045 && /35-50%/.test(syn.threatToTierNote || "") && tierAt(33) === 1 && tierAt(42) === 2 && tierAt(56) === 3, `33→${tierAt(33)} 42→${tierAt(42)} 56→${tierAt(56)}`);
+  const ENC = rd("engine/encounters.js");
+  check("§561: ⛔ A PRESSURE TICK TAKES ITS ENERGY ONCE: the round takes it off the fight's energy, and the delta (that energy minus where it began) already holds it",
+    !/deltas\.energy -= r\.pressureEvent\.energyLoss/.test(ENC) && /deltas\.health -= r\.pressureEvent\.healthLoss \|\| 0;/.test(ENC)
+    && /const deltas = \{ health: 0, energy: r\.state\.playerEnergy - before \}/.test(ENC)
+    && /else playerEnergy = Math\.max\(0, playerEnergy - loss\.energy\);/.test(rd("engine/skill_battle.js")));
+  // the card: a level-1 whose rank-1 crafts read "out-crafted" by anything of tier 2, at the top of modest
+  const me = { attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, abilities: [{ abilityId: "x", level: 1 }] };
+  const them = { attributes: { physical: 6, practical: 6 }, skills: [{ tier: 3 }] };
+  const power = TH.characterPower(me, C561.skillBattle?.engine?.appraisal?.power || {});
+  const at = (ratio) => SE.appraiseOpponent(me, { opponent: { threat: Math.round(power * ratio) } }, them, C561.rules, sb, sb.appraisal || {});
+  const modest = at(0.7), even = at(1.0);
+  check("§561: ⛔ \"MODEST\" NO LONGER SITS BESIDE \"A FIGHT YOU MAY NOT WIN\": the band speaks for itself at every rung but the middle",
+    modest.band.key === "trivial" && modest.counsel === modest.band.counsel && !/may not win/.test(modest.counsel)
+    && modest.lines[1].rel === "high" && modest.lines[2].rel === "high", `${modest.band.key}: ${modest.counsel}`);
+  check("§561: …and in the middle, where it really is in doubt, the craft-and-body compare is still the reading",
+    even.band.key === "even" && /may not win/.test(even.counsel), `${even.band.key}: ${even.counsel}`);
+  // the forecast: the fight itself, played on a copy
+  const raw = JSON.parse(rd("characters/player-0jwfjo/char-mrcdwiw3.json")); const ch = raw.character || raw;
+  const before = JSON.stringify(ch);
+  const p1 = TH.characterPower(ch, {});
+  const def = RE.synthesizeDuelDef({ id: "t561", seed: "x", flavor: "ambush", opponent: { name: "a raider", threat: Math.round(p1 * 0.79) } });
+  const opts = { content: C561, rules: C561.rules, sb, steps: C561.intensity.steps, catalog: { ...(C561.abilities || {}) }, oppSheet: EN.contestSheetFor(def, { sb, content: C561 }), runs: 24, seed: 7, day: 100 };
+  const f1 = BT.forecastFight(ch, def, opts), f2 = BT.forecastFight(ch, def, opts);
+  const share = f1 && f1.health.median / f1.health.max;
+  check(`§561: ⛔ A REAL LEVEL-1 AT THE TOP OF MODEST: the forecast plays the fight out and says ~${f1?.health.median} of ${f1?.health.max} (a quarter to a half), down ${Math.round((f1?.down || 0) * 100)}% of the time`,
+    ch.level === 1 && !!f1 && share >= 0.25 && share <= 0.55 && f1.down <= 0.2 && f1.won >= 0.75, JSON.stringify(f1));
+  check("§561: …the same fight gives the same forecast, and the character is never touched",
+    JSON.stringify(f1) === JSON.stringify(f2) && JSON.stringify(ch) === before);
+  const L = BT.forecastLine;
+  check("§561: the card's words: a share in plain words with the numbers beside it, said once when the bad case shares the word, and how often it puts you down",
+    L({ health: { max: 30, median: 0, bad: 6 }, energy: { median: 10 }, exchanges: { median: 2 }, down: 0 }) === "If you fight it: it usually costs you nothing, about a quarter of your health (~6) when it goes badly, and ~10 energy over 2 exchanges."
+    && L({ health: { max: 30, median: 6, bad: 8 }, energy: { median: 10 }, exchanges: { median: 2 }, down: 0 }) === "If you fight it: it usually costs about a quarter of your health (~6 of 30), ~8 when it goes badly, and ~10 energy over 2 exchanges."
+    && / About 5 times in 10, it puts you down\.$/.test(L({ health: { max: 30, median: 26, bad: 30 }, energy: { median: 31 }, exchanges: { median: 4 }, down: 0.46 })) && L(null) === null);
+  const A = rd("app.js");
+  check("§561: ⛔ BOTH DOORS TO A FIGHT CARRY IT, read off the fight's own sheet, and the card shows it under the counsel",
+    (A.match(/\._appraisal\.cost = forecastLine\(fightForecast\(/g) || []).length === 2
+    && /const sheet586 = contestSheetFor\(nd\) \|\|/.test(A) && /const _sheet = contestSheetFor\(offer\.def\) \|\|/.test(A)
+    && /\$\{_a\.cost \? `<div class="appraise-line appraise-cost">\$\{esc\(_a\.cost\)\}<\/div>` : ""\}/.test(A)
+    && /return forecastFight\(character, def, \{ content: CONTENT,[\s\S]{0,200}oppSheet, ground: sbGround\(\), day: absoluteWorldDay\(\), runs: 24, seed \}\);/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

@@ -111,7 +111,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 // ⛔ 2026-09-05 (Erik: "I want our test harnesses to simulate the real game"): THE ONE PATH a skill battle takes — the menu, the
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
-import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle } from "./engine/battle_turn.js";
+import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
 import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames } from "./engine/npcs.js";   // R45c: a person can hold a thing
 import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.19";
+const APP_VERSION = "2.39.20";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15225,9 +15225,10 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // one of them was informed, which is why the other read as a coin flip with a number on it.
         if (nd.type === "duel" && nd.opponent) {
           try {
-            const sheet586 = synthesizeOpponentSheet(withKind(nd.opponent, nd), CONTENT.skillBattle?.engine || {});
+            const sheet586 = contestSheetFor(nd) || synthesizeOpponentSheet(withKind(nd.opponent, nd), CONTENT.skillBattle?.engine || {});   // CCODE-875: the fight's own sheet
             turn._appraisal = appraiseOpponent(character, nd, sheet586, CONTENT.rules,
               CONTENT.skillBattle?.engine || {}, CONTENT.skillBattle?.engine?.appraisal || {});
+            turn._appraisal.cost = forecastLine(fightForecast(nd, sheet586));
           } catch { /* a read is a grace, never a blocker on the offer — same rule as the offer path */ }
         }
       } else {
@@ -16127,6 +16128,16 @@ function sbGroundChip(g) {
  *  every fight round the way `substrateForAction` hands it to a free action: the place, what you carry (a Waystaff, a
  *  companion's aura, a hold's field), who is present, the meaning a hold lends. The engine turns it into each side's
  *  verdict (`groundForDecl`) — one answer for the card, the free roll and the fight. Null away from any place. */
+/** ⛔ CCODE-875 (Erik, U53: "make the card honest… the card's words and energy match what a round really costs") — WHAT THIS FIGHT WILL
+ *  LIKELY COST YOU, played out two dozen times on a copy of you, with the fight's own sheet, your companions and this ground. The same def
+ *  always gives the same dice, so the card does not change its mind on a redraw. Null when it cannot be priced: a read is a grace. */
+function fightForecast(def, oppSheet) {
+  try {
+    const seed = [...String(def?.id || "")].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0, 7);
+    return forecastFight(character, def, { content: CONTENT, rules: CONTENT.rules, sb: CONTENT.skillBattle?.engine || null, steps: CONTENT.intensity?.steps || null,
+      catalog: fullCatalog(), oppSheet, ground: sbGround(), day: absoluteWorldDay(), runs: 24, seed });
+  } catch { return null; }
+}
 function sbGround() {
   const location = hereNow();
   if (!location || !CONTENT.substrateModel) return null;
@@ -16888,8 +16899,9 @@ async function fireEncounter(entryOrFlavor, { dev = false, news = [], aggressor 
   const offerTurn = { narration: offer.narration, choices: offer.choices, sceneEnded: false };
   if (offer.def?.type === "duel" && offer.def.opponent) {
     try {
-      const _sheet = synthesizeOpponentSheet(withKind(offer.def.opponent, offer.def), CONTENT.skillBattle?.engine || {});
+      const _sheet = contestSheetFor(offer.def) || synthesizeOpponentSheet(withKind(offer.def.opponent, offer.def), CONTENT.skillBattle?.engine || {});   // CCODE-875: the fight's own sheet
       offerTurn._appraisal = appraiseOpponent(character, offer.def, _sheet, CONTENT.rules, CONTENT.skillBattle?.engine || {}, CONTENT.skillBattle?.engine?.appraisal || {});
+      offerTurn._appraisal.cost = forecastLine(fightForecast(offer.def, _sheet));
     } catch { /* a read is a grace, never a blocker on the offer */ }
   }
   if (character.activeScene) { character.activeScene.lastTurn = offerTurn; saveCharacter(character); }
@@ -32808,6 +32820,7 @@ function renderPlay(turn, opts = {}) {
         ${_a.lines.map(l => `<div class="appraise-line ${_rc(l.rel)}">${esc(l.text)}</div>`).join("")}
         <div class="appraise-line">They are <strong>${esc(_a.disposition)}</strong></div>
         <div class="appraise-counsel">${esc(_a.counsel)}</div>
+        ${_a.cost ? `<div class="appraise-line appraise-cost">${esc(_a.cost)}</div>` : ""}
       </div>`;
     }
     // SNG-246 (Erik: "the encounter should remove most of the normal actions… keep the ask the GM"): during a

@@ -191,7 +191,11 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   // contradicting itself in two adjacent rows, which is the same defect the always-deadly band had, seen from
   // the easy side. ⚠️ The craft-vs-prowess compare is the interesting reading in the MIDDLE, where the fight
   // is genuinely in doubt; at either extreme the power gap is the whole story and the band should say it.
-  const finalCounsel = ["flee", "dire", "beneath"].includes(rung.key) ? (rung.counsel || counsel) : counsel;
+  // ⛔ CCODE-875 (Erik, U53: "make the card honest") — AND AT EVERY RUNG BUT THE MIDDLE. "Modest" sat beside "this is a fight you may not
+  // win", and "serious" beside "An even contest": a level-1 holds rank 1, so any foe of tier 2 or more reads as out-crafting them, while the
+  // band, which weighs the whole of both, says otherwise. The band speaks for itself everywhere but "even", where the fight really is in
+  // doubt and the craft-and-body compare is the reading. The compare's own two lines stay on the card either way.
+  const finalCounsel = rung.key !== "even" ? (rung.counsel || counsel) : counsel;
   return { skill, prowess, disposition: dispositionOf(def, content), threat: band, threatScore: threat,
     power, band: rung, counsel: finalCounsel,
     lines: [{ label: "how they stand to you", rel: rung.key, text: `${rung.label} — threat ${threat} against your ${power}` },

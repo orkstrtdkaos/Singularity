@@ -1728,6 +1728,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .appraise-line.worse { color: var(--bad); }
 .appraise-line.better { color: var(--accent2, #7a9); }
 .appraise-counsel { font-size: 12px; font-style: italic; color: var(--ink-dim); margin-top: 5px; line-height: 1.45; }
+.appraise-cost { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line, rgba(127,127,127,.3)); }   /* CCODE-875: what it will likely cost, played out */
 /* CCODE-45 — THE TURN: sense → action → bonus, selected step by step. */
 .sb-steps { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-family: var(--font-ui); font-size: 11px; margin-bottom: 7px; }
 .sb-step { padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--ink-dim); white-space: nowrap; }

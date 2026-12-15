@@ -686,7 +686,9 @@ export function skillBattleRound(state, def, playerDecl, { character, rules, sb,
     const say = (s, fallback) => (s ? String(s).replace(/\{them\}/g, def.opponent.name) : fallback);
     if (r.pressureEvent.side === "player") {
       deltas.health -= r.pressureEvent.healthLoss || 0;
-      deltas.energy -= r.pressureEvent.energyLoss || 0;
+      // ⛔ CCODE-875 (Erik's U53: "the card's words and energy match what a round really costs") — NOT THE ENERGY AGAIN. `battleRound` already
+      // took the tick's energy off `playerEnergy`, and `deltas.energy` is that state minus `before`, so this line charged every tick twice:
+      // a 3-energy move and one tick came to -19 (3 + 8 + 8). Health is not in the state and is still charged here, once.
       events.push(say(pl.player, `${def.opponent.name} drives you back hard — you give ground but you are still standing.`));
     } else {
       events.push(say(pl.opponent, `You drive ${def.opponent.name} back hard — they are shaken, but not done.`));

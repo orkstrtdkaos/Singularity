@@ -1290,7 +1290,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -7,
+      "relationship": -8,
       "history": [
         "[d4] Still at the sill counting; she does not know what Maren has asked or been told below.",
         "[d4] Still counting at the sill; does not know what Maren has asked or been told.",
@@ -1340,17 +1340,6 @@
         ],
         "big": 4,
         "log": [
-          {
-            "day": 4,
-            "scene": "7:4",
-            "turn": 21,
-            "did": "crossed",
-            "by": -1,
-            "how": "you drew the stone gap and walked it up the hillside to the sealed way",
-            "want": "A",
-            "from": "mind",
-            "secret": true
-          },
           {
             "day": 4,
             "scene": "7:4",
@@ -1475,6 +1464,16 @@
             "by": -1,
             "how": "you drew her into naming what she guards in front of Motet",
             "want": "keep the record unbroken and the boundary held",
+            "from": "mind"
+          },
+          {
+            "day": 4,
+            "scene": "9:4",
+            "turn": 43,
+            "did": "crossed",
+            "by": -1,
+            "how": "you drew the secret into the open air",
+            "want": "to hold the boundary between kept and told",
             "from": "mind"
           }
         ],
@@ -8845,8 +8844,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797332330846,
-  "rev": 431,
+  "updatedAt": 1797332352357,
+  "rev": 435,
   "corrections": [
     {
       "kind": "purse",
@@ -11956,15 +11955,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 62,
+    "asked": 63,
     "failed": 0,
-    "ms": 85018,
-    "read": 177417,
-    "wrote": 4647,
+    "ms": 86712,
+    "read": 180351,
+    "wrote": 4760,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 34,
+    "dropped": 35,
     "log": [
       {
         "day": 2,
@@ -12047,12 +12046,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "Under the quiet the worn grief you heard a moment ago does not answer your thanks. It stiffens around the word *sets it down*",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "Something old and level in the passage comes up through your knees, a weight with no hands, and you are made to feel what it is to hold a thing for as long as this",
         "why": "that line is no secret"
       },
@@ -12103,6 +12096,12 @@
         "kind": "out",
         "words": "the held thing in your seam is the reason she never came back",
         "why": "somebody only says it"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "The stranger who passed through ahead of Maren chose to go on past the turn, deeper into the passage and further from the light.",
+        "why": "those words aren't in the telling"
       }
     ]
   },
@@ -13323,7 +13322,7 @@
         "costed": 9,
         "plain": 189994,
         "kept": 157509,
-        "checked": 8,
+        "checked": 9,
         "read": 363860,
         "out": 1
       }
@@ -13352,6 +13351,18 @@
         "with": "You reach under the patience for the fear and take only that. It is a small, dense thing, packed hard against the wanting for so long the two had grown into one grain. You lift it the way you would lift a hand from a dying person's chest: slowly, without taking anything else with it. The wanting stays where it is, thin and low and plain.\n\nThe weight in the trough goes slack. Nothing has been set down. It has stopped bracing, and for the first time you can feel the shape of what is underneath, a worn, tired wish to be done with something. You say it aloud into the stone, low and unhurried: \"Set it down, or keep holding? I'll listen either way.\" Marrow goes still against your ankle. Far up the passage, Sol's count carries on, a band, a stop, a band.\n\nThe answer comes slowly, through the floor under your knees. It does not say set it down. It does not say keep holding. It gives you the wanting without the fear to hide it, and the wanting is to be asked this again, tomorrow, and the day after, by someone who will still be here. It has never been asked twice. Then, off to your left, where there is only wall, the grey light gives a small tremor, as if what is feeding it has just drawn breath.",
         "without": "You close your eyes and reach for the fear alone, the way you would ease a dying patient's panic without touching the person underneath. It is tangled through the wanting like cord through cord. You find the loose end and draw it gently, and the thing in the dark lets it come. The metal taste on your tongue thins. Against your ankle, Marrow shifts its feathers once and goes still again.\n\nThe weight ahead does not vanish. It lightens, and for the first time it holds without bracing. You say it into the trough, low and plain: \"Set it down, or keep holding?\" Nothing answers for a long while. Then something moves in the stone under your knees, a slow settling of weight, the way a body turns when it has stopped bracing against a blow. You do not hear a word. You hear what the wanting says now that fear is not talking over it. It does not want to be rid of the thing. It wants to keep holding, and it wants someone to stay and know that it chose.\n\nFar behind you, Sol's count carries down the passage, a band, a stop, a band, still steady. The grey light that falls from the wall at your left, where there is only wall, has not changed. You can see now what the dark ahead was hiding: the trough runs on, and the weight in it is waiting for you to say what you will do next.",
         "better": "with"
+      },
+      {
+        "at": "2026-12-15T10:59:12.357Z",
+        "who": "cheap",
+        "mind": null,
+        "words": {
+          "with": 275,
+          "without": 256
+        },
+        "with": "\"Where did Ysenkar go, and what was the shut count for?\" you ask. Motet's cord is still in her lap, and her thumb stops moving on it. She does not look toward the door at her back, and she does not look at Sol.\n\n\"Went out of the quarter by the east stair, the morning after the closed ring was tied,\" she says. \"Nobody walked her to the foot of it. She carried the count in her head and a leaf in her sleeve, and she did not look at the third post going by. As to where she went after the stair, I have only what the tide-gossip says, and the tide-gossip says four different places.\" Her mouth tightens. \"I would not set my name to any of them.\"\n\nThe count itself she hands over in pieces. It was the tally of what the closing kept shut: a number for each band the hand wound, and a number for the cord left unwound at the end. \"The shut count tells you how much is held and how much is let to leak. Whoever has it can tune the leak. Open it a finger, shut it a finger.\" She looks at you now, level. \"Ysenkar took it so no one could. Leave it in the quarter and every frightened hand would have fiddled with it, and called that mercy.\"\n\nSol, on the step beside you, has gone very still. Her own count ran out at the end of the long band, and you can see her place that gap against what Motet has just said. Marrow shifts on the rail and says nothing at all.",
+        "without": "You ask her plainly where Ysenkar went and what the shut count was for. Motet does not look up from the cord in her lap. She runs it once through her fingers, end to end, and the slack goes out of it.\n\n\"Where, I can't say. She left the quarter at night, by the water stair, and nobody saw her take the east road or the west. I've asked every boat that came in for six years.\" Her thumb stops on a knot. \"The count I can tell you about, because it isn't a secret, only a thing nobody asked me. It was her tally of what had been shut and when. Every closing she tied went into it, with the day and the wind. Without it, nobody can say which ones were meant to stay shut and which were only meant to wait.\"\n\nSol shifts on the step beside you. \"The old counts end where hers begins,\" she says, not quite to anyone. \"I always thought that was a gap in the ledgers.\" Motet's mouth tightens, and she says nothing to that. Marrow has hopped down from the rail onto the sill, close enough to touch her boot, and sits there with that unhurried eye turned up at her. When Motet finally speaks again it is lower. \"She took it because someone would have asked her for it. That's what I think. And whoever asked would have been told what the opened seam holds, and she wasn't sure they'd leave it as they found it.\"",
+        "better": null
       }
     ],
     "better": {
@@ -14227,7 +14238,42 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "is": "mystery",
+      "answer": "Ysenkar went to find the stranger who passed through the seam before Maren—the stranger who went deeper into the dark past the turn and did not return. Ysenkar carries the shut count in her head to prevent anyone else from opening what she has closed, and to hold the thing steady while she searches. Ysenkar tied the closed ring and took the shut count because the held thing's grief called to her across the bands, and she could not leave it grieving alone for a person it had let go. She followed the stranger's path…",
+      "clues": [
+        {
+          "what": "A marking on the leaf Ysenkar carried in her sleeve—a name, a direction, or a date scored into it before she left",
+          "where": "In Motet Tidewell's keeping, or among the old counts Sol Tidewell guards"
+        },
+        {
+          "what": "Word from someone who saw Ysenkar pass the third post on the east stair, or saw her on the tide-gossip's four roads: which way she actually turned",
+          "where": "Carol Lyall in the netting sheds, or one of the fishers who works the stairs daily"
+        },
+        {
+          "what": "A sign or token the stranger left behind in the dark past the turn—footprints in dust, a torn thread, a mark on stone, or something the held thing has sensed and tried to describe",
+          "where": "Deep in the seam, past the turn where the grey light fails and Maren's Storm-Glass went blind"
+        }
+      ],
+      "why": "The held thing wants to be kept company while it decides whether to let go or hold on. Ysenkar answered that want by taking the shut count where nobody else could meddle with the balance, and by going where the…",
+      "herring": "Motet said 'the held thing is the reason she never came back,' which sounds like Ysenkar is dead or trapped. The truth is simpler and darker: Ysenkar cannot come back while the stranger is still lost, because the held thing is asking…",
+      "end": "Sol Tidewell will recognize the shape of Ysenkar's choice reflected in her own: she too chose to come as far as she could bear to, and to stay at the threshold of what she could not follow. Sol will open the old counts and show Maren the name and the date and what Ysenkar wrote…",
+      "left": {
+        "how": "somebody",
+        "what": "Carol Lyall will come to understand what Ysenkar did, and will carry the knowing to the fishers who trade with the coast roads; word of a woman bearing the shut count will eventually reach the places where Ysenkar walks.",
+        "who": "Carol Lyall",
+        "days": 8
+      },
+      "by": [
+        "Ysenkar"
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 4,
+      "filed": 19
     }
   ],
   "_caseNo": 41,
@@ -14288,11 +14334,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 26,
+    "asked": 27,
     "failed": 0,
     "cut": 4,
-    "mystery": 19,
-    "back": 12,
+    "mystery": 20,
+    "back": 13,
     "owed": 3,
     "mood": 5,
     "same": 7,
@@ -14303,19 +14349,10 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 593102,
-    "read": 155822,
-    "wrote": 49392,
+    "ms": 611451,
+    "read": 162262,
+    "wrote": 50971,
     "log": [
-      {
-        "day": 3,
-        "id": "m15",
-        "ask": "Sol will walk Maren down to Motet Tidewell at the Brine Stair",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "The thin door's logic runs on closing paths. Motet Tidewell reads them and keeps the door at the Brine Stair. If Maren means to find the way out before the thin place closes on someone else, she must learn from the one…"
-      },
       {
         "day": 3,
         "id": "m16",
@@ -14530,6 +14567,15 @@
         "is": "over",
         "by": "told",
         "beats": 5
+      },
+      {
+        "day": 4,
+        "id": "m41",
+        "ask": "where Ysenkar went after the east stair",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The held thing wants to be kept company while it decides whether to let go or hold on. Ysenkar answered that want by taking the shut count where nobody else could meddle with the balance, and by going where the…"
       }
     ],
     "bent": 10
@@ -14566,14 +14612,14 @@
     },
     "n": 43,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 44,
-    "asked": 42,
+    "beats": 45,
+    "asked": 43,
     "failed": 0,
-    "ms": 71194,
-    "read": 59501,
-    "wrote": 5483,
+    "ms": 72778,
+    "read": 61041,
+    "wrote": 5601,
     "up": 4,
-    "down": 19,
+    "down": 20,
     "held": 10,
     "talk": 3,
     "moves": [
@@ -15006,6 +15052,18 @@
         "how": "you drew her into naming what she guards in front of Motet",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -7,
+        "by": -1,
+        "now": -8,
+        "want": "to hold the boundary between kept and told",
+        "how": "you drew the secret into the open air",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -15069,6 +15127,13 @@
         "day": 4,
         "name": "Sol Tidewell",
         "by": "you said aloud you would not go through, and walked back to the sill",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 4,
+        "name": "Motet Tidewell",
+        "by": "you asked what the shut count was for",
         "why": "that was talk",
         "mind": true
       }

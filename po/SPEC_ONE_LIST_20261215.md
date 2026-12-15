@@ -41,13 +41,13 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 - **`SPEC_npc_level_balance`** says built in its header, but its §2d floor has no code. Fix the header now; the floor waits on Erik's N (§6.2).
 - **"2.0 is this cluster, whole"** (25.7). Strike the claim, or list what's left. My lean is to strike it (§6.6).
 
-**1.7 Instructions the GM gets twice.** Rule 8 and the recovery guide still tell the GM to report time in `timeAdvanceHours`, and the app reads that only as an old alias. Point both at `timeOps` and retire the alias. (CCode #1, checked.)
+**1.7 Instructions the GM gets twice.** ✅ **2.39.2** (CCODE-849, rule 8 and the recovery guide); the alias stays, see `po/CCODE_20261215_one_list_2.md`. Rule 8 and the recovery guide still tell the GM to report time in `timeAdvanceHours`, and the app reads that only as an old alias. Point both at `timeOps` and retire the alias. (CCode #1, checked.)
 
-**1.8 Recipes that name crafts which no longer exist.** Nine recipes still name `soma`, `noesis`, `logos`, `strike_basic` and others. Fix them, and add the check that every part resolves, which §20 #12 claims already exists. (CCode #8.)
+**1.8 Recipes that name crafts which no longer exist.** ✅ **2.39.5** (CCODE-855). Nine recipes still name `soma`, `noesis`, `logos`, `strike_basic` and others. Fix them, and add the check that every part resolves, which §20 #12 claims already exists. (CCode #8.)
 
-**1.9 Level Up offers what Repair took away** (U32). The cached suggestions survive a Repair strip. (CCode #9.)
+**1.9 Level Up offers what Repair took away** (U32). ✅ **2.39.5** (CCODE-857). The cached suggestions survive a Repair strip. (CCode #9.)
 
-**1.10 The island's names overprint on a phone** (F272, P93). At 390 px the rim names pile up on the left. Apply the prototype's "only where there's room" rule to the rim names too.
+**1.10 The island's names overprint on a phone** (F272, P93). ✅ **2.39.5** (CCODE-856). At 390 px the rim names pile up on the left. Apply the prototype's "only where there's room" rule to the rim names too.
 
 **1.11 Small truths in the text.** The GM's voice leaks a rank name (F267). Plurals in the news: "The Seraphic Orders's" and "has lost" (F268, ✅ **2.39.2**). "Go back to The Thin Door" is offered inside The Thin Door (F260, ✅ **2.39.2**).
 

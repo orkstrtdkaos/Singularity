@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.5",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Ten combinations can be found again",
+          "summary": "Ten pairings of crafts named crafts that had been renamed or retired, so they could never be discovered. They now name crafts that exist."
+        },
+        {
+          "kind": "fix",
+          "title": "The island's names fit on a phone",
+          "summary": "On a narrow screen the peoples' names around the island's rim no longer pile on top of each other or run off the edge, and a craft's name no longer covers them."
+        },
+        {
+          "kind": "fix",
+          "title": "Level Up stops offering what Repair removed",
+          "summary": "After Repair takes a craft off, Level Up asks for fresh suggestions instead of offering the same crafts back."
+        }
+      ]
+    },
+    {
       "version": "2.39.4",
       "date": "2026-12-15",
       "entries": [

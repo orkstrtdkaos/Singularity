@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.4";
+const APP_VERSION = "2.39.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -23726,7 +23726,10 @@ function renderLevelUp(status = "") {
         <button class="btn" data-lvllearn="${esc(p.abilityId)}">Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}</button>
       </div>`; }).join("")}${note ? `<div class="hint" style="margin-top:6px">${esc(note)}</div>` : ""}`;
   const sc = character._suggestCache;
-  const cachedPicks = (sc && sc.level === character.level) ? (sc.picks || []).filter(p => reachableNow.some(a => a.id === p.abilityId)) : [];
+  // ⛔ CCODE-857 (the one list §1.9, Aevi's U32): kept for the whole level, the picks came back after Repair stripped two crafts, the same two, with the same
+  // argument. The cache knows every craft the character had when it was asked (`uses`); one gone since means it was asked of somebody else, and it is asked again.
+  const strippedSince = !!sc && Object.keys(sc.uses || {}).some(id => !(character.abilities || []).some(a => a.abilityId === id));
+  const cachedPicks = (sc && sc.level === character.level && !strippedSince) ? (sc.picks || []).filter(p => reachableNow.some(a => a.id === p.abilityId)) : [];
   const useCachedSuggest = cachedPicks.length > 0;
   // CCODE-794 (Aevi's F90): kept for a whole level, the note went on saying four crafts sat unused after she had used them. It goes when a craft it names has been used since.
   const noteHolds = !(character.abilities || []).some(a => (character.practice?.uses?.[a.abilityId] || 0) !== (sc?.uses?.[a.abilityId] ?? -1) && cat0[a.abilityId]?.name && String(sc?.note || "").includes(cat0[a.abilityId].name));

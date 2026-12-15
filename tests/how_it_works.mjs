@@ -44089,6 +44089,66 @@ console.log("\n── §539 · the public face through the rating lens (CCODE-85
     && /\$\{lensLine\(def\.publicFace \|\| "", profile\)\}/.test(rd("engine/worldtick.js")) && /await syncSharedWorld\(\{ character, content: CONTENT, profile \}\)/.test(A));
 }
 
+/* ═════ §540 — A RECIPE'S PARTS ARE CRAFTS THAT EXIST (CCODE-855; the one list §1.8, audit: SYSTEM_SPEC §20 #12) ═════ */
+// Eleven combination recipes named `soma`, `noesis`, `logos` or `the-attended-end`: the first three are renamed or cut in the rename map, the last was spelt
+// with hyphens. Nobody could pair them, so the braid could never be found, and §20 #12 claimed a check that every part resolves. This is that check.
+console.log("\n── §540 · a recipe's parts are crafts that exist (CCODE-855) ──");
+{
+  const { loadContentHeadless: lch540 } = await import("./headless_content.mjs"), C = await lch540();
+  const R = JSON.parse(rd("content/packs/core/rules/combination_recipes.json")), RN = JSON.parse(rd("content/packs/core/rules/ability_rename_map.json"));
+  const gone = new Set(); (function walk(o) { for (const [k, v] of Object.entries(o || {})) { if (v && typeof v === "object" && "to" in v && !k.startsWith("_")) gone.add(k); else if (v && typeof v === "object" && !Array.isArray(v)) walk(v); } })(RN);
+  const broken = R.recipes.flatMap(r => (r.parts || []).filter(p => !C.abilities[p]).map(p => `${r.id}: ${p}`));
+  check("§540: ⛔ every part of every combination recipe is a craft in the catalogue", broken.length === 0 && R.recipes.length > 50, broken.join("; ") || `${R.recipes.length} recipes`);
+  check("§540: …and none names a craft the rename map has renamed or cut", R.recipes.every(r => (r.parts || []).every(p => !gone.has(p) || C.abilities[p])), [...gone].filter(g => R.recipes.some(r => r.parts.includes(g))).join(","));
+  check("§540: each repointed recipe keeps what it was, and why, and The Whole Act, now the craft Perfect Motion, is retired with its reason",
+    R.recipes.filter(r => r._partsWere).length === 10 && R.recipes.every(r => !r._partsWere || /CCODE-855/.test(r._partsWere.why)) && !R.recipes.some(r => r.name === "The Whole Act") && R._retired_CCODE855?.[0]?.id === "perfect_motion");
+  const T = JSON.parse(rd("content/packs/core/rules/traditions.json")).traditions, dead = ["soma", "noesis", "logos", "the_followed_thread"];
+  check("§540: a people's list of crafts names none that is cut, and none twice", T.every(t => !Array.isArray(t.abilities) || (!t.abilities.some(a => dead.includes(a)) && new Set(t.abilities).size === t.abilities.length)));
+}
+
+/* ═════ §541 — THE ISLAND'S RIM NAMES HAVE ROOM ON A PHONE (CCODE-856; the one list §1.10, Aevi's F272, P93) ═════ */
+// At 390 px five or six peoples' names and their domains overprinted in one heap at the left, the outermost were cut off by the frame, and close up a craft's
+// name was drawn over the domain's. The crafts' own rule (§7: front first, each only where it has room) now holds for the rim, inside the frame.
+console.log("\n── §541 · the rim names have room on a phone (CCODE-856) ──");
+{
+  const E = await import("../engine/energymap.js"), DR = await import("../engine/energymap_draw.js"), D = rd("engine/energymap_draw.js");
+  const { loadContentHeadless: lch541 } = await import("./headless_content.mjs"), C = await lch541(), cfg = C.rules.energyMap;
+  const ring = (C.traditionIndex.stations || []).slice().sort((a, b) => a.position - b.position).map(s => s.traditionId), n = ring.length;
+  const seats = ring.map(t => ({ name: t.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) + "-Folk", domain: cfg.traditions[t].domain })), names = new Set(seats.map(s => s.name));
+  const run = (W, H, focus = null) => {
+    const drawn = [], st = { font: "" }, frames = [], g = globalThis, was = { raf: g.requestAnimationFrame, caf: g.cancelAnimationFrame, win: g.window };
+    const ctx = new Proxy(st, { get(o, k) { if (k in o) return o[k]; if (k === "measureText") return s => ({ width: String(s).length * (parseFloat(/(\d+)px/.exec(o.font)?.[1]) || 11) * 0.55 });
+      if (k === "createLinearGradient" || k === "createRadialGradient") return () => ({ addColorStop() {} }); if (k === "getTransform") return () => ({ a: 1, d: 1, e: 0, f: 0 });
+      return (...a) => { if (k === "fillText" && names.has(a[0])) drawn.push({ s: a[0], x: a[1], y: a[2], w: a[0].length * (parseFloat(/(\d+)px/.exec(o.font)?.[1]) || 11) * 0.55, h: parseFloat(/(\d+)px/.exec(o.font)?.[1]) || 11 }); }; },
+      set(o, k, v) { o[k] = v; return true; } });
+    g.requestAnimationFrame = f => { frames.push(f); return frames.length; }; g.cancelAnimationFrame = () => {}; g.window = { devicePixelRatio: 1, addEventListener() {}, removeEventListener() {} };
+    const canvas = { isConnected: true, width: 0, height: 0, style: {}, classList: { add() {}, remove() {} }, getContext: () => ctx, getBoundingClientRect: () => ({ left: 0, top: 0, width: W, height: H }), addEventListener() {}, removeEventListener() {} };
+    try { const api = DR.mountEnergyMap(canvas, { nodes: [], ring, seats, cfg, reduced: true }); if (focus != null) api.focusSeat(focus);
+      for (let i = 0; i < (focus != null ? 120 : 3); i++) { const f = frames.shift(); if (f) f(i * 16); }
+      const last = drawn.slice(-Math.min(drawn.length, n)), seen = new Map(); for (const d of drawn.slice().reverse()) if (!seen.has(d.s)) seen.set(d.s, d); api.destroy(); return [...seen.values()].filter(d => last.includes(d)); }
+    finally { g.requestAnimationFrame = was.raf; g.cancelAnimationFrame = was.caf; g.window = was.win; }
+  };
+  const fits = (list, W) => list.every(d => d.x - d.w / 2 >= 0 && d.x + d.w / 2 <= W);
+  const apart = list => list.every((a, i) => list.every((b, j) => j <= i || Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= Math.max(a.h, b.h)));
+  const phone = run(390, 640), wide = run(1264, 720), close = run(390, 640, ring.indexOf("abyssal"));
+  check("§541: ⛔ F272 at 390 px no two peoples' names at the rim are drawn over each other, and every one is inside the frame", phone.length >= 4 && apart(phone) && fits(phone, 390), `${phone.length} names drawn`);
+  check("§541: …the same on a wide screen, where more of them have room", wide.length >= phone.length && apart(wide) && fits(wide, 1264), `${wide.length} names drawn`);
+  check("§541: …and flown to a corner on a phone, its own people's name is the one drawn first", close.some(d => /Abyssal/.test(d.s)) && apart(close) && fits(close, 390));
+  check("§541: a craft's name gives way to a name at the rim, as it does to another craft's", /boxes = \[\.\.\.rimTaken\], want = \[\]/.test(D) && /if \(rimTaken\.some\(b => hit\(b, bx\)\)\) continue;/.test(D));
+}
+
+/* ═════ §542 — LEVEL UP ASKS AGAIN AFTER REPAIR TAKES A CRAFT (CCODE-857; the one list §1.9, Aevi's U32) ═════ */
+// Kept for the whole level, the suggestions came back after Repair stripped two crafts: the same two, with the same "no craft for negotiation" argument.
+console.log("\n── §542 · Level Up asks again after a strip (CCODE-857) ──");
+{
+  const A = rd("app.js");
+  check("§542: ⛔ U32 the cached picks are used only while every craft the character had when they were asked is still theirs",
+    /const strippedSince = !!sc && Object\.keys\(sc\.uses \|\| \{\}\)\.some\(id => !\(character\.abilities \|\| \[\]\)\.some\(a => a\.abilityId === id\)\);/.test(A)
+    && /const cachedPicks = \(sc && sc\.level === character\.level && !strippedSince\) \?/.test(A));
+  check("§542: …and the cache does record every craft they had, so a strip is seen", /character\._suggestCache = \{ level: character\.level, picks: [^\n]*uses: Object\.fromEntries\(\(character\.abilities \|\| \[\]\)\.map\(a => \[a\.abilityId/.test(A));
+  check("§542: …with no cached read, the screen asks afresh rather than showing nothing", /if \(useCachedSuggest\) return; \/\/ a reasoned read for THIS level is already shown from cache/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

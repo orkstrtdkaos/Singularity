@@ -167,14 +167,21 @@ export function mountEnergyMap(canvas, { nodes = [], ring = [], seats = [], cfg 
     [...(byP.get(-1) || [])].sort((a, b) => a.z - b.z).forEach(drawNode);
     order.filter(p => !UNDER.has(p)).forEach(layer);
     if (sel) { const k = reduced ? 0.72 : ((t - selT) * 0.55) % 1, hue = hueOf(sel.kind === "pole" ? sel.pos : -1, n), col = al => `hsla(${hue},90%,72%,${al})`; (USE[sel.inUse?.family] || USE.SUSTAIN)(sel, col, k); }
-    // the rim: tradition and domain names
-    cx.textAlign = "center"; rimBoxes = [];
-    for (let p = 0; p < n; p++) { const q = P(V3(1.13, seatAngle(p, n), 0.02)); if (q.z < -0.1) continue; const al = Math.min(1, (q.z + 0.1) * 1.6), s = seats[p] || {};
-      cx.font = `500 ${Math.round(11.5 * q.s * SC * 1.05)}px Inter, system-ui, sans-serif`; cx.lineWidth = 3; cx.strokeStyle = "rgba(6,9,20,.7)"; cx.strokeText(s.name || "", q.x, q.y); cx.fillStyle = hsl(p, 78, al * 0.95); cx.fillText(s.name || "", q.x, q.y);
-      if (q.z > 0) { const hw = Math.max(28, cx.measureText(s.name || "").width / 2 + 6); rimBoxes.push([q.x - hw, q.y - 14 * q.s * SC, q.x + hw, q.y + 18 * q.s * SC, p]); }   // a tap on a near name flies to its corner
-      cx.font = `600 ${Math.round(14 * q.s * SC * 1.05)}px "Cormorant Garamond", Georgia, serif`; cx.fillStyle = `rgba(236,228,210,${al * (filt.dom === s.domain ? 0.95 : 0.5)})`; cx.fillText(s.domain || "", q.x, q.y + 15 * q.s * SC); }
-    // craft names: front first, each only where it has room (§7)
-    cx.textAlign = "left"; const showAll = filt.q || (visible && visible.size <= 60) || focusPos != null, boxes = [], want = [];
+    // the rim: tradition and domain names. ⛔ CCODE-856 (the one list §1.10, Aevi's F272): at 390 px they piled up in one heap at the left and the outermost were cut
+    // by the frame. Now §7's rule for the crafts holds for them too: the corner in focus and the chosen domain first, then front to back, each only where it has
+    // room, and each kept inside the frame.
+    cx.textAlign = "center"; rimBoxes = []; const rimTaken = [], seatsNow = [], hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    for (let p = 0; p < n; p++) { const q = P(V3(1.13, seatAngle(p, n), 0.02)); if (q.z >= -0.1) seatsNow.push([p, q]); }
+    seatsNow.sort((a, b) => (b[0] === focusPos) - (a[0] === focusPos) || (seats[b[0]]?.domain === filt.dom) - (seats[a[0]]?.domain === filt.dom) || b[1].z - a[1].z);
+    for (const [p, q] of seatsNow) { const al = Math.min(1, (q.z + 0.1) * 1.6), s = seats[p] || {}, nf = Math.round(11.5 * q.s * SC * 1.05), df = Math.round(14 * q.s * SC * 1.05), dy = 15 * q.s * SC;
+      cx.font = `500 ${nf}px Inter, system-ui, sans-serif`; const nw = cx.measureText(s.name || "").width; cx.font = `600 ${df}px "Cormorant Garamond", Georgia, serif`; const dw = cx.measureText(s.domain || "").width;
+      const hw = Math.max(nw, dw) / 2 + 4, x = Math.max(hw + 4, Math.min(W - hw - 4, q.x)), bx = [x - hw, q.y - nf, x + hw, q.y + dy + 4];
+      if (rimTaken.some(b => hit(b, bx))) continue; rimTaken.push(bx);
+      cx.font = `500 ${nf}px Inter, system-ui, sans-serif`; cx.lineWidth = 3; cx.strokeStyle = "rgba(6,9,20,.7)"; cx.strokeText(s.name || "", x, q.y); cx.fillStyle = hsl(p, 78, al * 0.95); cx.fillText(s.name || "", x, q.y);
+      if (q.z > 0) { const tw = Math.max(28, hw + 2); rimBoxes.push([x - tw, q.y - 14 * q.s * SC, x + tw, q.y + 18 * q.s * SC, p]); }   // a tap on a near name flies to its corner
+      cx.font = `600 ${df}px "Cormorant Garamond", Georgia, serif`; cx.fillStyle = `rgba(236,228,210,${al * (filt.dom === s.domain ? 0.95 : 0.5)})`; cx.fillText(s.domain || "", x, q.y + dy); }
+    // craft names: front first, each only where it has room (§7), and none drawn over a name at the rim (F272)
+    cx.textAlign = "left"; const showAll = filt.q || (visible && visible.size <= 60) || focusPos != null, boxes = [...rimTaken], want = [];
     for (const o of proj) { const c = o.n; if (!o.ok || o.fade < 0.5) continue; const pr = c === sel ? 4 : c === hover ? 3 : c.lens === "mine" ? 2 : (showAll && (focusPos == null || c.pos === focusPos) ? 1 : (V.zoom > 1.9 && o.z > 0.3 ? 0 : -1)); if (pr >= 0) want.push([pr, o]); }
     want.sort((a, b) => b[0] - a[0] || b[1].z - a[1].z);
     for (const [pr, o] of want) { const c = o.n, fs = Math.round((c === sel ? 13 : 11.5) * o.s * SC * 1.1); cx.font = `${c === sel ? 600 : 500} ${fs}px Inter, system-ui, sans-serif`;

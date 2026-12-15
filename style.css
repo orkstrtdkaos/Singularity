@@ -1100,8 +1100,8 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .beat.player-action { color: var(--accent); font-style: italic; }
 .beat .roll-receipt { font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); border-left: 2px solid var(--border); padding-left: 10px; margin: 6px 0; }
 .roll-receipt .crit_success { color: var(--accent); } .roll-receipt .success { color: var(--ok); }
-.roll-receipt .partial { color: var(--accent2); } .roll-receipt .failure { color: var(--danger); }
-.roll-receipt .crit_failure { color: var(--danger); font-weight: bold; }
+.roll-receipt .partial { color: var(--accent2); } .roll-receipt .failure { color: var(--bad); }   /* Aevi's F292: --danger is 3.6 to 3.9 on these panels */
+.roll-receipt .crit_failure { color: var(--bad); font-weight: bold; }
 .degraded-note { font-size: 11px; color: var(--ink-dim); font-style: italic; }
 .scene-over { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line, currentColor); font-size: 13px; color: var(--ink-dim); }   /* CCODE-821 */
 
@@ -1708,12 +1708,12 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
    rungs CCODE-52 actually uses are keyed flee/dire/hard/even/trivial/beneath, and none of them matched a rule
    here — so the chip lost its colour the moment the band started reading correctly (SNG-586). Both ladders
    are coloured now, by the same intent, and the authored one lights up again the day its rungs carry ratios. */
-.appraise-deadly, .appraise-dangerous, .appraise-flee, .appraise-dire { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, var(--border)); }
+.appraise-deadly, .appraise-dangerous, .appraise-flee, .appraise-dire { color: var(--bad); border-color: color-mix(in srgb, var(--danger) 50%, var(--border)); }
 .appraise-serious, .appraise-hard { color: var(--accent, #c9a227); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
 .appraise-even { color: var(--ink); }
 .appraise-modest, .appraise-slight, .appraise-trivial, .appraise-beneath { color: var(--ink-dim); }
 .appraise-line { font-family: var(--font-ui); font-size: 12px; line-height: 1.5; color: var(--ink); }
-.appraise-line.worse { color: var(--danger); }
+.appraise-line.worse { color: var(--bad); }
 .appraise-line.better { color: var(--accent2, #7a9); }
 .appraise-counsel { font-size: 12px; font-style: italic; color: var(--ink-dim); margin-top: 5px; line-height: 1.45; }
 /* CCODE-45 — THE TURN: sense → action → bonus, selected step by step. */

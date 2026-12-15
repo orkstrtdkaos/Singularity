@@ -66,7 +66,7 @@ const figureSaid = (line) => `${/^two\b/i.test(line) ? "The same two figures as 
  *  the record's own line, and for a portrait its style (empty: the plain painted figure); for the figure, what it keeps of the portrait. The pose and the floors stay the game's. Pure. */
 export function sheetLine(kind, fig) {
   if (kind === "power") return { line: String(fig?.powerLook || "").trim(), style: null };
-  if (kind === "powerShow") return { line: String(fig?.powerLook || "").trim(), style: String(fig?.powerSubjects || "").trim() };   // §31: the subjects sit where a portrait's style does
+  if (kind === "powerShow") return { line: String(fig?.powerLook || "").trim(), style: String(fig?.powerSubjects || "").trim(), where: String(fig?.backdrop || "").trim() };   // §31: the subjects sit where a portrait's style does, and its people's place is shown filled in (CCODE-867)
   if (kind === "sheet") return { line: String(fig?.figureWords || "").trim() || figureSaid(up(plainForArt(fig?.look))), style: null };
   return { line: String(fig?.look || "").trim(), style: String(fig?.sheetStyle || "").trim() };
 }
@@ -75,7 +75,12 @@ export function withOwnWords(kind, fig, own) {
   if (!fig || !own || typeof own !== "object") return fig;
   const line = typeof own.line === "string" ? own.line.trim() : "", style = typeof own.style === "string" ? own.style.trim() : null;
   if (kind === "power") return line ? { ...fig, powerLook: line } : fig;
-  if (kind === "powerShow") { const out = line ? { ...fig, powerLook: line } : { ...fig }; if (style !== null) { if (style) out.powerSubjects = style; else delete out.powerSubjects; } return out; }
+  if (kind === "powerShow") {
+    const out = line ? { ...fig, powerLook: line } : { ...fig }, where = typeof own.where === "string" ? own.where.trim() : null;
+    if (style !== null) { if (style) out.powerSubjects = style; else delete out.powerSubjects; }
+    if (where !== null) { if (where) out.backdrop = where; else delete out.backdrop; }   // CCODE-867: where it is, as changed for this picture
+    return out;
+  }
   if (kind === "sheet") return line ? { ...fig, figureWords: line } : fig;
   const out = { ...fig };
   if (line) out.look = line;

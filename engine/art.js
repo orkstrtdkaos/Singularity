@@ -1185,28 +1185,30 @@ export function lookFor(subjectId, { mine = null, canon = null, authored = null,
  *  ⛑ AND IT STAMPS THE DAY. SNG-402 asked for this and it was never built: a person who is maimed, ages, or
  *  is raised as an Afterling should not keep a look locked before it happened — so a stale look is FINDABLE
  *  rather than permanent. */
-export function canonLookRecord(entity, { url = null, appearance = null, by = null, worldDay = null, style = null, drawnFrom = null, ownWords = null } = {}) {
+export function canonLookRecord(entity, { url = null, appearance = null, by = null, worldDay = null, style = null, drawnFrom = null, ownWords = null, where = null } = {}) {
   if (!entity || typeof entity !== "object") return null;
   const u = typeof url === "string" && url.trim() ? url.trim() : null;
   const words = typeof appearance === "string" && appearance.trim() ? appearance.trim() : null;
   const styled = typeof style === "string" && style.trim() ? style.trim() : null;   // ⛔ §28.1: a portrait's own style, kept as the record's from now on
-  if (!u && !words && !styled) return null;
+  const placed = typeof where === "string" && where.trim() ? where.trim() : null;   // ⛔ CCODE-867: a craft's showcase in a place of its own, in place of its people's
+  if (!u && !words && !styled && !placed) return null;
   const out = { ...entity, _canon: { ...(entity._canon || {}) } };
   // ⛔ THE WORDS FIRST, AND THAT IS THE WHOLE OF SNG-402'S FINDING: "PINNING A URL FIXES ONE CARD. LOCKING THE
   // WORDS FIXES EVERY FUTURE IMAGE" — the same person also appears in a battle image, a death image and scene
   // art, each a separate generation, and the drift is BETWEEN pictures of the same subject.
   if (words) out.appearance = words;
   if (styled) out.style = styled;
+  if (placed) out.where = placed;
   // ⛔ §28.1 (Erik, 2026-12-15: "I would want a way to add or alter the prompt"): A PICTURE KEEPS THE WORDS IT WAS DRAWN FROM. `drawnFrom` is the record's words when it was
   // approved, so a record that changes later still says so; `ownWords` are words changed for this picture only. A picture approved without them carries none of an older one's.
   if (u) {
     out.image = u;
     if (typeof drawnFrom === "string" && drawnFrom) out.drawnFrom = drawnFrom; else delete out.drawnFrom;
-    if (ownWords && typeof ownWords === "object" && typeof ownWords.line === "string" && ownWords.line.trim()) out.ownWords = { line: ownWords.line.trim(), ...(typeof ownWords.style === "string" && ownWords.style.trim() ? { style: ownWords.style.trim() } : {}) }; else delete out.ownWords;
+    if (ownWords && typeof ownWords === "object" && typeof ownWords.line === "string" && ownWords.line.trim()) out.ownWords = { line: ownWords.line.trim(), ...(typeof ownWords.style === "string" && ownWords.style.trim() ? { style: ownWords.style.trim() } : {}), ...(typeof ownWords.where === "string" && ownWords.where.trim() ? { where: ownWords.where.trim() } : {}) }; else delete out.ownWords;
   }
   out._canon.lookBy = by || out._canon.lookBy || null;
   out._canon.lookAt = Number.isFinite(Number(worldDay)) ? Number(worldDay) : (out._canon.lookAt ?? null);
-  if (words || styled) { out._canon.wordsBy = by || null; out._canon.wordsAt = Number.isFinite(Number(worldDay)) ? Number(worldDay) : null; }   // who changed the record's words, and when: an approval after it doesn't take that away
+  if (words || styled || placed) { out._canon.wordsBy = by || null; out._canon.wordsAt = Number.isFinite(Number(worldDay)) ? Number(worldDay) : null; }   // who changed the record's words, and when: an approval after it doesn't take that away
   return out;
 }
 

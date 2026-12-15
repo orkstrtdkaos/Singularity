@@ -44244,7 +44244,7 @@ console.log("\n── §546 · power looks on the Author page (CCODE-862) ──
     rj("schemas/ability.schema.json").properties?.powerLook?.type === "string" && rj("schemas/ability.schema.json").additionalProperties === false);
   check("§546: the Author page shows the section and wires its buttons, after the reference pictures",
     /\$\{powerLooksHtml\(\)\}/.test(A) && /wireSheets\(app\);\n\s+wirePowerLooks\(app\);/.test(A)
-    && /data-power-draw="\$\{kind\}">\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /data-power-yes="\$\{kind\}">Approve/.test(A));   // §31.3: a door per picture
+    && /data-power-draw="\$\{kind\}">\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /\$\{approveDoors\("data-power-yes", kind, s\)\}/.test(A) && /: `<button class="btn" \$\{attr\}="\$\{kind\}">Approve<\/button> `/.test(A));   // §31.3: a door per picture; CCODE-867: the keep choice is made here
   check("§546: ⛑ an approved one is kept for everybody as a 'power' look, as a legend's power picture is",
     /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, key\), [^}]*kind, authored: true, \.\.\.also \}\), kind\)/.test(A) && /await keep\("power", url, got\.key/.test(A));   // §31.3: the plain one, made from the showcase
   const withLine = Object.values(C.abilities || {}).filter(a => S.craftPowerFig(a)).length;
@@ -44287,17 +44287,17 @@ console.log("\n── §547 · edit the words before drawing (CCODE-863) ──"
     put.where === "look" && put.landed.appearance === "new words" && put.landed.image === url);
   check("§547: on the Author page, Draw it and Redraw open the words first, for the reference pictures and the power looks alike",
     /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /b\.onclick = \(\) => \{ const kind = b\.dataset\.powerDraw, at = lookKey\(kind, fig\.id\);\s+openWords\(b\.closest\("\.sheet-cell"\), kind/.test(A)
-    && /For this picture only/.test(A) && /As the record's look from now on/.test(A));
+    && /Approve for this picture only/.test(A) && /Approve, and keep these words for everyone/.test(A));   // CCODE-867: chosen at the approval, not before the drawing
   check("§547: ⛑ the record's words go to the world first, with who and when, and only a change does; Redraw starts from the last try's words",
-    /if \(mine && keepAs === "record" && kind !== "sheet"\) \{[\s\S]{0,300}?const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: line, style:/.test(A)
+    /async function keepRecordWords\(kind, fig, own\) \{[\s\S]{0,200}?const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: own\.line, style:/.test(A)   // CCODE-867: when the picture is approved
     && /wordsBox\(kind, fig, ownFor\(at, sheetTries\(\)\[at\] \|\| 0\)\)/.test(A));
   check("§547: ⛑ an approval sends the try's own words with it, and the record's words it was drawn beside",
-    /keep\(kind, url, got\.key, kind === "sheet" \? \{ ownWords: own \} : \{ drawnFrom: sheetWords\(kind, fig\), ownWords: own \}\)/.test(A)
-    && /await keep\(kind, url, got\.key, \{ drawnFrom: sheetWords\(kind, fig, \{ from \}\), ownWords: own \}\)/.test(A));   // §31.3: and a picture made from the showcase says so
+    /keep\(kind, url, got\.key, kind === "sheet" \? \{ ownWords: own \} : \{ drawnFrom: sheetWords\(kind, now\), ownWords: toRecord \? null : own \}\)/.test(A)
+    && /await keep\(kind, url, got\.key, \{ drawnFrom: sheetWords\(kind, now, \{ from \}\), ownWords: toRecord \? null : own \}\)/.test(A));   // §31.3; CCODE-867: words kept for everyone are the record's, so the picture carries none of its own
   check("§547: ⛑ the record's words, once changed, are the record from then on: read with the world's looks, and at once on this page",
     /sharedCanonRead = true;\n\s+applyRecordWords\(\);/.test(A) && /sharedCanonLooks\[lookKey\(kind, r\.entityId\)\] = r\.look; applyRecordWords\(\);/.test(A)
     && /if \(line\) fig\.look = line;/.test(A) && /ab\.powerLook = line/.test(A));
-  check("§547: ⛑ the worker of the world's looks carries the new fields through", /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords \}\)/.test(rd("engine/worldtick.js")));
+  check("§547: ⛑ the worker of the world's looks carries the new fields through", /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place \}\)/.test(rd("engine/worldtick.js")));
 }
 
 /* ═════ §548 — A NEW USE COSTS ENERGY AND RISK, NEVER THE CHANCE (CCODE-864; R7, D15) ═════ */
@@ -44452,7 +44452,7 @@ console.log("\n── §551 · a power in its world (CCODE-865) ──");
     cat.disarm?.powerSubjects === "the fighter whose grip fails" && cat.held_breath?.powerSubjects === "two duellists" && cat.answered_motion?.powerSubjects === "the hand that threw the knife"
     && cat.long_reach?.powerSubjects === "the spear-bearer, small in the distance" && cat.answered_prayer?.powerSubjects === "the household at the door" && /"powerSubjects": \{/.test(rd("schemas/ability.schema.json")));
   check("§551: the Author page draws the showcase first, and approving it makes the plain one at once, as a portrait makes its figure",
-    /const craftFig = \(ab\) => \{ const t = ab \? abilityTradition\(ab\) : null; return craftPowerFig\(ab, \{ backdrop: t \? CONTENT\.rules\?\.energyMap\?\.traditions\?\.\[t\]\?\.backdrop/.test(A)
+    /const craftFig = \(ab\) => \{\n\s+const t = ab \? abilityTradition\(ab\) : null, place = ab\?\.powerWhere \|\| \(t \? CONTENT\.rules\?\.energyMap\?\.traditions\?\.\[t\]\?\.backdrop/.test(A)
     && /\["powerShow", "power"\]\.map\(kind =>/.test(A) && /if \(kind !== "powerShow"\) return null;\s*said\.textContent = "Kept\. Making the plain one for fights…"; return makeReference\(\);/.test(A)
     && /const done = x => !!filedSheet\("powerShow", x\.fig\.id\)/.test(A));
   check("§551: a craft's card shows its approved showcase, unless the player chose a picture of their own", /const card = pinned \? null : filedSheet\("powerShow", `craft-\$\{id\}`\)\?\.image; if \(card\) return card;/.test(A));
@@ -44595,6 +44595,39 @@ console.log("\n── §555 · the cached order is everybody's (CCODE-869) ─�
     && /buildTiers\(\{ \.\.\.ctx, partyDetail: null \}, "cheap"\)/.test(GS) && /\{ text: t\.now, now: true \}\]\.filter\(b => b\.text && b\.text\.trim\(\)\);\n  let calls = 0/.test(GS));
   check("§555: …a turn is copied for the side by side only when a developer's address asked for an order, never every turn",
     /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null :/.test(A) && /const orderAsked = \(\) => \{ try \{ return isDevMode\(\) && !tableOn\(\) && new URLSearchParams\(location\.search\)\.has\("slots"\);/.test(A));
+}
+
+/* ═════ §553 — THE WORDS FILLED IN, THE KEEP CHOICE AT THE APPROVAL (CCODE-867) ═════ */
+// Erik, 2026-12-15: "the author page has me select whether it's for this picture only or for everyone... before i even generate the picture. that should probably be
+// after. Plus the text should fill in based on the domain and descriptions already provided."
+console.log("\n── §553 · the words filled in, the keep choice at the approval (CCODE-867) ──");
+{
+  const S = await import("../engine/sheets.js"), ART = await import("../engine/art.js"), A = rd("app.js");
+  const ab = { id: "disarm", name: "Disarming Strike", powerLook: "a sword spinning out of an empty grip", powerSubjects: "the fighter whose grip fails" };
+  const fig = S.craftPowerFig(ab, { backdrop: "a muddy field at dawn, torn banners on poles", people: "Marchers" });
+  const w = S.sheetLine("powerShow", fig);
+  check("§553: ⛔ THE BOX SHOWS EVERY WORD THE PAINTER IS TOLD, FILLED IN: the line, the subjects, and where it is, from its people's place",
+    w.line === ab.powerLook && w.style === ab.powerSubjects && w.where === "a muddy field at dawn, torn banners on poles" && /Where it is<textarea rows="2" data-edit-where/.test(A));
+  const moved = S.withOwnWords("powerShow", fig, { line: ab.powerLook, style: ab.powerSubjects, where: "a frozen lake under stars" }), none = S.withOwnWords("powerShow", fig, { line: ab.powerLook, style: "", where: "" });
+  check("§553: …a changed place draws in that place, and an emptied one draws the power alone, for that picture only",
+    /Around it, a frozen lake under stars/.test(S.sheetWords("powerShow", moved)) && !/Around it/.test(S.sheetWords("powerShow", none)) && fig.backdrop === "a muddy field at dawn, torn banners on poles");
+  check("§553: ⛔ NOTHING IS ASKED BEFORE THE DRAWING: the box has no keep choice, and drawing never writes to the record",
+    !/type="radio"/.test(A.slice(A.indexOf("function wordsBox("), A.indexOf("function openWords("))) && /async function drawSheetTry\(\{ kind, fig, at, words, urlFor \}\)/.test(A)
+    && !/pushCanonLook/.test(A.slice(A.indexOf("async function drawSheetTry("), A.indexOf("async function keepRecordWords("))) && /then you choose this picture only, or everyone/.test(A));
+  check("§553: ⛔ THE CHOICE IS MADE AT THE APPROVAL, with the picture in front of you: two doors when the words were changed, one when they weren't",
+    /s\.ownWaits && kind !== "sheet"\n\s+\? `<button class="btn" \$\{attr\}="\$\{kind\}" data-keep="once">\$\{KEEP_SAID\.once\}<\/button> <button class="btn" \$\{attr\}="\$\{kind\}" data-keep="record">\$\{KEEP_SAID\.record\}<\/button> `/.test(A)
+    && (A.match(/const toRecord = own && b\.dataset\.keep === "record"/g) || []).length === 2 && (A.match(/approveDoors\("data-(?:sheet|power)-yes", kind, s\)/g) || []).length === 2);
+  check("§553: …kept for everyone, the words go to the record first, with who and when, and the picture is filed as drawn from them",
+    /const refused = toRecord \? await keepRecordWords\(kind, fig, own\) : null;|refused = toRecord \? await keepRecordWords\(kind, fig, own\) : null;/.test(A) && /drawnFrom: sheetWords\(kind, now, \{ from \}\), ownWords: toRecord \? null : own/.test(A));
+  const rec = ART.canonLookRecord({ id: "craft-disarm" }, { appearance: "x", style: "y", where: "a frozen lake", by: "p1", worldDay: 7 });
+  check("§553: …a craft's own place is kept on its record and comes back as its place, ahead of its people's",
+    rec.where === "a frozen lake" && rec._canon.wordsBy === "p1" && /if \(ab && where\) ab\.powerWhere = where;/.test(A) && /place = ab\?\.powerWhere \|\|/.test(A)
+    && /"powerWhere": \{ "type": "string"/.test(rd("schemas/ability.schema.json")));
+  check("§553: ⛔ A CRAFT WITH NO LOOK LINE STARTS FROM WHAT IT DOES (its description), in its people's place, and says so",
+    /const start = ab && !String\(ab\.powerLook \|\| ""\)\.trim\(\) \? startLine\(ab\) : "";/.test(A) && /No look line yet\. From what it does: /.test(A) && /No look line yet \(\$\{more\}\): their words start from what the craft does/.test(A));
+  const startLine = new Function(`return ${A.match(/const startLine = (\(ab\) => \{[^\n]*\});/)[1]}`)();
+  check("§553: …its first sentence, as the painter will read it", startLine({ description: "End a threat without ending a life — disarm, disable, drop a foe clean. The Edge's mercy." }) === "End a threat without ending a life — disarm, disable, drop a foe clean" && startLine({}) === "");
+  check("§553: …and the hundreds of them are drawn into the page only when their list is opened", /more\.addEventListener\("toggle", \(\) => \{ if \(!more\.open \|\| more\.dataset\.filled\) return;/.test(A) && /function powerMoreRows\(\)/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

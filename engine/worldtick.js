@@ -1694,7 +1694,7 @@ const CANON_PATH = (region = "valley") => `world/canon/${region}.json`;
  *  in. A subject the store has never heard of returns `{ ok: false }` and says why.
  *
  *  ⛑ Best-effort and never throws: a picture is never worth breaking a turn for. */
-export async function pushCanonLook({ entityId, url = null, appearance = null, by = null, worldDay = null, region = "valley", kind = null, authored = false, style = null, drawnFrom = null, ownWords = null } = {}) {
+export async function pushCanonLook({ entityId, url = null, appearance = null, by = null, worldDay = null, region = "valley", kind = null, authored = false, style = null, drawnFrom = null, ownWords = null, place = null } = {}) {
   if (!syncEnabled()) return { ok: false, why: "sync is off — a canon look needs the shared world" };
   const id = String(entityId || "").trim();
   if (!id) return { ok: false, why: "nothing named" };
@@ -1703,7 +1703,7 @@ export async function pushCanonLook({ entityId, url = null, appearance = null, b
     await pushMergedFile(CANON_PATH(region), (remote) => {
       // ⛔ CCODE-422: the decision is `applyCanonLook`'s — an entity the world promoted, or an AUTHORED subject's look in `store.looks`
       const r = applyCanonLook(ensureCanonStore(remote || {}, region), { entityId: id, kind, authored },
-        (base) => canonLookRecord(base, { url, appearance, by, worldDay, style, drawnFrom, ownWords }));
+        (base) => canonLookRecord(base, { url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place }));   // CCODE-867: a craft's own place
       if (r.missing) { missing = true; return null; }          // ⚠️ returning null aborts the write cleanly
       landed = r.landed; where = r.where;
       return r.store;

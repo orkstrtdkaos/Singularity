@@ -1213,7 +1213,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": 0,
+      "relationship": -1,
       "history": [
         "[d7] Took the first bowl at the fire; his brother's boat leaves north at first light.",
         "[d8] Watching from his lamp as the keel casts off.",
@@ -1261,6 +1261,17 @@
             "how": "you pushed on the keel but failed to free her",
             "want": "the boat freed from mud and ready to work",
             "from": "mind"
+          },
+          {
+            "day": 8,
+            "scene": "7:8",
+            "turn": 21,
+            "did": "crossed",
+            "by": -1,
+            "how": "you failed to push at the right moment, keel settled back",
+            "want": "the boat freed before the swell makes it impossible",
+            "from": "mind",
+            "secret": true
           }
         ]
       }
@@ -11276,8 +11287,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797378323400,
-  "rev": 380,
+  "updatedAt": 1797378325859,
+  "rev": 381,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12927,14 +12938,14 @@
     },
     "n": 21,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 5,
-    "asked": 5,
+    "beats": 6,
+    "asked": 6,
     "failed": 0,
-    "ms": 9844,
-    "read": 6559,
-    "wrote": 735,
+    "ms": 12295,
+    "read": 7858,
+    "wrote": 948,
     "up": 2,
-    "down": 1,
+    "down": 2,
     "held": 0,
     "talk": 0,
     "moves": [
@@ -12973,6 +12984,19 @@
         "how": "you pushed on the keel but failed to free her",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "mudrun-stooped-man",
+        "name": "Aldous Fenwick",
+        "was": 0,
+        "by": -1,
+        "now": -1,
+        "want": "the boat freed before the swell makes it impossible",
+        "how": "you failed to push at the right moment, keel settled back",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [

@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 137,
+  "xp": 148,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -64,7 +64,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 95,
+  "energy": 105,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -182,180 +182,172 @@
         "narration": "The Crossing's last ward gives out behind you around midmorning, and the road becomes what it is out here: packed clay, rutted by cart wheels, with a stripe of salt-grass down the middle where nobody walks. Freki takes the verge and keeps to it. You have been on short rations for a day, and it shows in the shoulders: the pack sits heavier than it did, and your pace is the Hard Mile pace, steady and unlovely, which is the only kind you can hold on a thin belly.\n\nBy the time the sun is clear of the hills, you have the coast road to yourself. The wind comes in off the water carrying wet mud and rotting weed, and ahead the land flattens toward the low shine of the estuary. A milestone leans in the ditch, its face worn blank. Somewhere out there the Mudrun meets the road, twenty days spinward by Doss's count, and you have covered a small part of that.\n\nA cairn of fist-sized stones stands where the road crests a rise, a place carters stop to let their beasts blow. Flat ground beside it has been trampled bare by many fires. No one is here now. Freki circles it once, nose down, and sits with his back to the wind, looking at you as if asking whether this is the place to eat. You have a Waterskin, the Traveler's Pack, and the rest of the day.",
         "at": "2026-12-15T23:30:27.611Z",
         "day": 6
+      },
+      {
+        "player": "Make camp at the carters' fire-ring and see what the pack and the land can feed you",
+        "summary": "Brynjar made camp at the carters' fire-ring, foraged sea-beet and samphire from the ditch, and shared a real meal with Freki.",
+        "narration": "The fire-ring is older than the cairn, a scorched circle of flat stones with a century of carters' ash packed into the cracks. You clear the old char with the flat of your hand and find dry kindling under the lee of the cairn, where the wind has been herding dead reed stalks for years. The flint takes on the second strike. Within a few breaths you have a small, clean fire, and Freki has moved from the verge to the warm side of it, watching you the way he watches anything that might turn into food.\n\nThe pack gives up more than you expected. Under the bedroll, wedged against the mess kit, is the heel of Doss's bread, hard as a roof-slate, and a twist of hard cheese you had written off as finished. You set the bread on a stone near the heat to soften and shave the cheese thin. Then you walk the ditch behind the milestone, because wet ground by a road always holds something, and the estuary wind has been working it: sea-beet in dark crinkled clumps, and a stand of samphire along the water-line, green and fleshy, salt on the tongue when you bite one. You fill the mess tin with both and set it on the stones to wilt in the heat.\n\nThe meal is plain and it is enough. You split the cheese with Freki, who takes his half without ceremony, and when you push the softened bread across, he takes that too, then lies down with his chin on your boot. The ache in your shoulders loosens. The road runs on ahead toward the Mudrun, empty in both directions, and for the first time since the Crossing you are not walking on an empty stomach.",
+        "degree": "crit_success",
+        "at": "2026-12-15T23:31:14.299Z",
+        "day": 6,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "The Crossing's last ward gives out behind you around midmorning, and the road becomes what it is out here: packed clay, rutted by cart wheels, with a stripe of salt-grass down the middle where nobody walks. Freki takes the verge and keeps to it. You have been on short rations for a day, and it shows in the shoulders: the pack sits heavier than it did, and your pace is the Hard Mile pace, steady and unlovely, which is the only kind you can hold on a thin belly.\n\nBy the time the sun is clear of the hills, you have the coast road to yourself. The wind comes in off the water carrying wet mud and rotting weed, and ahead the land flattens toward the low shine of the estuary. A milestone leans in the ditch, its face worn blank. Somewhere out there the Mudrun meets the road, twenty days spinward by Doss's count, and you have covered a small part of that.\n\nA cairn of fist-sized stones stands where the road crests a rise, a place carters stop to let their beasts blow. Flat ground beside it has been trampled bare by many fires. No one is here now. Freki circles it once, nose down, and sits with his back to the wind, looking at you as if asking whether this is the place to eat. You have a Waterskin, the Traveler's Pack, and the rest of the day.",
-      "sceneSummary": "Brynjar and Freki walked out of the Crossing on the coast road toward the Mudrun, arriving hungry at a carters' resting place on a rise.",
+      "narration": "The fire-ring is older than the cairn, a scorched circle of flat stones with a century of carters' ash packed into the cracks. You clear the old char with the flat of your hand and find dry kindling under the lee of the cairn, where the wind has been herding dead reed stalks for years. The flint takes on the second strike. Within a few breaths you have a small, clean fire, and Freki has moved from the verge to the warm side of it, watching you the way he watches anything that might turn into food.\n\nThe pack gives up more than you expected. Under the bedroll, wedged against the mess kit, is the heel of Doss's bread, hard as a roof-slate, and a twist of hard cheese you had written off as finished. You set the bread on a stone near the heat to soften and shave the cheese thin. Then you walk the ditch behind the milestone, because wet ground by a road always holds something, and the estuary wind has been working it: sea-beet in dark crinkled clumps, and a stand of samphire along the water-line, green and fleshy, salt on the tongue when you bite one. You fill the mess tin with both and set it on the stones to wilt in the heat.\n\nThe meal is plain and it is enough. You split the cheese with Freki, who takes his half without ceremony, and when you push the softened bread across, he takes that too, then lies down with his chin on your boot. The ache in your shoulders loosens. The road runs on ahead toward the Mudrun, empty in both directions, and for the first time since the Crossing you are not walking on an empty stomach.",
+      "sceneSummary": "Brynjar made camp at the carters' fire-ring, foraged sea-beet and samphire from the ditch, and shared a real meal with Freki.",
       "choices": [
         {
-          "label": "Make camp at the carters' fire-ring and see what the pack and the land can feed you",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
+          "label": "Sit a while at the fire and think through Ragnar's silence, and where a man who goes widdershins alone might be bound",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "difficulty": "easy",
           "intentTags": [
-            "craft",
-            "sustain"
+            "study",
+            "careful"
           ],
-          "abilityId": null,
+          "trivial": true,
           "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Climb the cairn and read the road ahead, and anything on it, before you go on",
+          "label": "Look over the carters' resting place for what other travelers left: marks on the cairn, ruts, droppings, anything that says who has been through and which way",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
+          "axes": {
+            "concrete_abstract": -0.2
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "scout",
+            "study"
+          ],
+          "abilityId": "order_sense",
+          "spend": "standard",
+          "_n": 1
+        },
+        {
+          "label": "Climb the rise's far side and read the estuary road ahead for anything watching it, before you commit your day to it",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "violence_peace": -0.2
+          },
+          "difficulty": "normal",
           "intentTags": [
             "scout",
             "careful"
           ],
           "abilityId": "read_the_fight",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
+          "spend": "standard",
+          "_n": 2
         },
         {
-          "label": "Skip the rest and push the Hard Mile on to the estuary before dark, to reach the Mudrun days sooner",
+          "label": "Strike camp and press on to the Mudrun at a hard pace, aiming to reach the river before dark rather than a night in the open",
           "attribute": "physical",
           "subAttribute": "strength",
-          "axes": {},
           "difficulty": "hard",
-          "opposedDifficulty": null,
           "intentTags": [
             "travel",
             "risky"
           ],
           "abilityId": "long_road",
           "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "novel": true,
-          "_n": 2
-        },
-        {
-          "label": "Let Freki work the verge and the ditch for what the marsh edge has to give",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "from": "reach"
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": -4,
-        "energyWhy": "a day of short rations and a hard morning's walk"
+        "health": 1,
+        "energy": 10,
+        "xp": 3
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north."
+          "note": "Brynjar fed himself and Freki at a carters' fire-ring on the coast road, bound for the Mudrun."
         }
       ],
       "scene": {
-        "setting": "Outdoors on the coast road a day's walk out of the Crossing, at a carters' resting place on a low rise: a trampled flat beside a fire-ring and a cairn of stones. Mid-morning, clear, a cold wind off the estuary smelling of mud and weed.",
-        "room": null,
+        "setting": "Outdoors on the coast road a day's walk out of the Crossing, at a carters' resting place on a low rise: a trampled flat beside a fire-ring and a cairn of stones. Mid-morning, clear, a cold wind off the estuary smelling of mud and weed. A small fire burns in the ring.",
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "sitting with his back to the wind, watching you and waiting to see if this is where you eat"
+            "state": "lying by the fire with his chin on your boot, full and warm"
           }
         ],
         "objects": [
           "stone cairn",
-          "old fire-ring",
+          "old fire-ring with a small fire",
           "worn milestone in the ditch",
           "Traveler's Pack",
-          "Waterskin"
+          "Waterskin",
+          "mess tin of wilted sea-beet and samphire"
         ],
         "threads": [
           "the road north by the Mudrun to a coastal cargo boat",
-          "Ragnar left widdershins alone and told nobody where",
-          "your hunger after a day on short rations"
+          "Ragnar left widdershins alone and told nobody where"
         ]
       },
       "npcUpdates": [],
       "timeOps": {
-        "hoursPassed": 0,
-        "why": "the journey's hours are already counted; the scene opens on arrival"
+        "hoursPassed": 1,
+        "why": "made camp, foraged and ate a meal by the fire"
+      },
+      "moveTo": {
+        "location": "gen-the-coast-road-toward-the-mudrun",
+        "why": "the scene is on the coast road, not in the Crossing"
       },
       "sceneEnded": false,
-      "_drains": [
+      "names": [
         {
-          "why": "a day of short rations and a hard morning's walk",
-          "cost": 4
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
         }
-      ]
+      ],
+      "imagePrompt": "One person (Stocky, average-height man with pale skin and icy blue eyes, chestnut hair shaved at sides and back, thick beard with two braids flanking the mouth, vertical dark blue rune tattoos descend from above his brows) made camp at the carters' fire-ring, foraged sea-beet and samphire from the ditch, and shared a real meal with Freki, at The Coast Road Toward The Mudrun. Seen from a few steps back, everyone in it dressed for the place and the weather and busy with what is happening, the things named here in plain sight",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/One%20person%20(Stocky%2C%20average-height%20man%20with%20pale%20skin%20and%20icy%20blue%20eyes%2C%20chestnut%20hair%20shaved%20at%20sides%20and%20back%2C%20thick%20beard%20with%20two%20braids%20flanking%20the%20mouth%2C%20vertical%20dark%20blue%20rune%20tattoos%20descend%20from%20above%20his%20brows)%20made%20camp%20at%20the%20carters'%20fire-ring%2C%20foraged%20sea-beet%20and%20samphire%20from%20the%20ditch%2C%20and%20shared%20a%20real%20meal%20with%20Freki%2C%20at%20The%20Coast%20Road%20Toward%20The%20Mudrun.%20Seen%20from%20a%20few%20steps%20back%2C%20everyone%20in%20it%20dressed%20for%20the%20place%20and%20the%20weather%20and%20busy%20with%20what%20is%20happening%2C%20the%20things%20named%20here%20in%20plain%20sight%2C%20candid%20cinematic%20still%2C%20caught%20in%20the%20middle%20of%20it%2C%20everyone%20in%20it%20true%20to%20life%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=26167&nologo=true"
     },
     "sceneState": {
-      "setting": "Outdoors on the coast road a day's walk out of the Crossing, at a carters' resting place on a low rise: a trampled flat beside a fire-ring and a cairn of stones. Mid-morning, clear, a cold wind off the estuary smelling of mud and weed.",
-      "room": null,
+      "setting": "Outdoors on the coast road a day's walk out of the Crossing, at a carters' resting place on a low rise: a trampled flat beside a fire-ring and a cairn of stones. Mid-morning, clear, a cold wind off the estuary smelling of mud and weed. A small fire burns in the ring.",
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "sitting with his back to the wind, watching you and waiting to see if this is where you eat"
+          "state": "lying by the fire with his chin on your boot, full and warm"
         }
       ],
       "objects": [
         "stone cairn",
-        "old fire-ring",
+        "old fire-ring with a small fire",
         "worn milestone in the ditch",
         "Traveler's Pack",
-        "Waterskin"
+        "Waterskin",
+        "mess tin of wilted sea-beet and samphire"
       ],
       "threads": [
         "the road north by the Mudrun to a coastal cargo boat",
-        "Ragnar left widdershins alone and told nobody where",
-        "your hunger after a day on short rations"
+        "Ragnar left widdershins alone and told nobody where"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null,
     "part": 0.25
   },
@@ -419,14 +411,14 @@
         "s2"
       ],
       "progress": [
-        "↳ Brynjar pressed south at pace, closed the gap on Sera's trail before it cooled, and caught her a mile from the Stillhold approach — the thread deepened into direct confrontation.",
         "Maret received the bundle and walked the last mile alone. She named the anomaly — someone knew her route before she walked it — and promised to meet Brynjar again coming out. The follower's backer is now the live thread.",
         "Maret has named what she learned: restricted creditor, knowing clerk, seven-year-old marker. The follower's backer is now a figure or faction inside the Stillhold.",
         "Ragnar is confirmed gone widdershins on his own, alone and unannounced. Brynjar must decide whether to go north without him.",
         "With Ragnar gone widdershins and no answer on the board, Brynjar returned to the Crow and Thistle to choose between the Mudrun and Longshore in the morning.",
         "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north.",
         "Brynjar left the Marchward at dawn and set out on the coast road for the Mudrun, to ride a coastal cargo boat north.",
-        "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north."
+        "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north.",
+        "Brynjar fed himself and Freki at a carters' fire-ring on the coast road, bound for the Mudrun."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1553,7 +1545,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 10,
+    "turnsSinceOffer": 11,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9762,22 +9754,23 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.6385831391213417,
-    "cerebral": 9.199936293715394,
-    "strategic": 9.864953659901788,
-    "ruthless": 0.9312298472573171,
-    "social": 8.750795985996428,
-    "cautious": 9.62957559277514,
-    "generous": 1.6671983900027953,
-    "patient": 1.191743222390439,
-    "risky": 0.9268593749999999
+    "leadership": 3.547618560643308,
+    "cerebral": 8.96993788637251,
+    "strategic": 9.618329818404243,
+    "ruthless": 0.9079491010758841,
+    "social": 8.532026086346518,
+    "cautious": 9.388836202955762,
+    "generous": 1.6255184302527255,
+    "patient": 2.1619496418306783,
+    "risky": 0.9036878906249999,
+    "craft": 1
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "banner"
   ],
-  "actionCount": 71,
+  "actionCount": 72,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9831,6 +9824,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 104,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "One person (Stocky, average-height man with pale skin and icy blue eyes, chestnut hair shaved at sides and back, thick beard with two braids flanking the mouth, vertical dark blue rune tattoos descend",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/One%20person%20(Stocky%2C%20average-height%20man%20with%20pale%20skin%20and%20icy%20blue%20eyes%2C%20chestnut%20hair%20shaved%20at%20sides%20and%20back%2C%20thick%20beard%20with%20two%20braids%20flanking%20the%20mouth%2C%20vertical%20dark%20blue%20rune%20tattoos%20descend%20from%20above%20his%20brows)%20made%20camp%20at%20the%20carters'%20fire-ring%2C%20foraged%20sea-beet%20and%20samphire%20from%20the%20ditch%2C%20and%20shared%20a%20real%20meal%20with%20Freki%2C%20at%20The%20Coast%20Road%20Toward%20The%20Mudrun.%20Seen%20from%20a%20few%20steps%20back%2C%20everyone%20in%20it%20dressed%20for%20the%20place%20and%20the%20weather%20and%20busy%20with%20what%20is%20happening%2C%20the%20things%20named%20here%20in%20plain%20sight%2C%20candid%20cinematic%20still%2C%20caught%20in%20the%20middle%20of%20it%2C%20everyone%20in%20it%20true%20to%20life%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=26167&nologo=true",
+      "caption": "Brynjar made camp at the carters' fire-ring, foraged sea-beet and samphire from the ditch,",
+      "worldDay": 168,
+      "at": "2026-12-15T23:31:14.315Z"
+    },
     {
       "kind": "location",
       "prompt": "The Coast Road Toward The Mudrun",
@@ -10923,8 +10924,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377443346,
-  "rev": 357,
+  "updatedAt": 1797377474315,
+  "rev": 359,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11640,14 +11641,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:30:27.583Z",
+      "lastAt": "2026-12-15T23:31:14.275Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 8
+      "beats": 9
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797377386245,
+  "syncedAt": 1797377443346,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -11659,28 +11660,28 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 69,
-    "choices": 69,
-    "scene": 69,
+    "sceneSummary": 70,
+    "choices": 70,
+    "scene": 70,
     "npcUpdates": 59,
     "placeUpdates": 8,
     "generateRequest": 4,
-    "moveTo": 9,
-    "timeOps": 60,
+    "moveTo": 10,
+    "timeOps": 61,
     "codexUpdates": 47,
-    "sceneEnded": 25,
-    "characterDeltas": 30,
+    "sceneEnded": 26,
+    "characterDeltas": 31,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
-    "questUpdates": 10,
+    "questUpdates": 11,
     "stageOps": 2,
     "factUpdates": 3,
-    "names": 6,
+    "names": 7,
     "threadOps": 1,
     "_drains": 1
   },
-  "_opTurns": 69,
+  "_opTurns": 70,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11802,7 +11803,7 @@
     "help": 3,
     "plan": 3,
     "guard": 1,
-    "sustain": 2,
+    "sustain": 3,
     "study": 9,
     "travel": 15,
     "ask": 2,
@@ -11814,7 +11815,8 @@
     "investigate": 1,
     "analyze": 1,
     "persuade": 2,
-    "risky": 1
+    "risky": 1,
+    "craft": 1
   },
   "aptitudeEarnCount": {
     "banner": 1,
@@ -12509,7 +12511,7 @@
         "over": true
       }
     },
-    "n": 8,
+    "n": 9,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 2,
     "asked": 2,
@@ -12532,30 +12534,30 @@
       }
     ]
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 8,
-    "choices": 28,
-    "fitting": 17,
-    "hardestFits": 4,
-    "hard": 6,
-    "withCompany": 8,
+    "turns": 9,
+    "choices": 32,
+    "fitting": 20,
+    "hardestFits": 5,
+    "hard": 7,
+    "withCompany": 9,
     "theirs": 2,
     "reach": 1
   },
   "_choiceLed": [
-    "",
     "long_road",
+    "",
     ""
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 8,
+    "read": 9,
     "found": 0,
     "last": []
   },
-  "_sincePair": 13,
+  "_sincePair": 14,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12615,7 +12617,7 @@
         "the road north by the Mudrun to a coastal cargo boat"
       ],
       "day": 4,
-      "beats": 7,
+      "beats": 8,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12672,7 +12674,7 @@
         "Ragnar left widdershins alone and told nobody where"
       ],
       "day": 4,
-      "beats": 4,
+      "beats": 5,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12726,7 +12728,7 @@
       "day": 6,
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
-      "on": true,
+      "on": false,
       "seen": 6,
       "is": "mystery",
       "answer": "Your belly is hollow because you rationed hard yesterday to make the supplies stretch. You ate half-portions to keep the pack weight down and the pace fast, knowing Ragnar drew pursuit away but not knowing how long the leash would stay drawn. It is a choice, not a deprivation. You move faster on short rations than on a full belly; fear reads the math the same way hunger does.",
@@ -13012,11 +13014,5 @@
   "_placeSlip": {
     "id": "the_crossing",
     "name": "The Crossing"
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

@@ -566,6 +566,17 @@ function questOverlong(character, q) {
   return q.startedBeat != null ? (Number(character?.actionCount) || 0) - q.startedBeat >= FLAT_BEATS : (q.progress || []).length >= 8;
 }
 
+/** ⛔ CCODE-872 (Erik, F117) — "THIS IS DONE" IS A QUESTION FOR THE GM. The ask is written on the record, read by `questsForGM` on the next beat,
+ *  and cleared once that beat's quest updates are applied, whichever way it went. Here, so no player-facing surface reads `character.quests` raw (§189). */
+export function askQuestDone(character, questId) {
+  const rec = (character?.quests || []).find(x => x.id === questId);
+  if (rec) rec.doneAsked = true;
+  return !!rec;
+}
+export function clearDoneAsks(character) {
+  for (const q of character?.quests || []) if (q.doneAsked) delete q.doneAsked;
+}
+
 /** Active-quest block for the GM prompt. */
 export function questsForGM(character, defs = null, where = null) {
   // the same rule as `structuredQuestsForGM`: progress from the record, words from the def.

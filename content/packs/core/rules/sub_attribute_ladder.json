@@ -267,6 +267,11 @@
    "parent": "mental",
    "kind": "rate",
    "governs": "senseTier",
+   "bonus": {
+    "note": "Erik, 2026-12-15 (D11): '+1 at Insight 7 and +1 at 14.' What reaching a rank adds, once, paid against ladderBonusPaid (engine/ladder.js applyLadderBonuses).",
+    "7": { "skillPoints": 1 },
+    "14": { "skillPoints": 1 }
+   },
    "line": "What you can see coming. Insight is the read on the odds before you commit.",
    "unit": "attunement toward sense tier",
    "perRank": {
@@ -316,9 +321,9 @@
    "milestones": {
     "1": "Risky or safe — you can tell that much.",
     "4": "⚑ SENSE TIER: the five bands. You know roughly how bad this is.",
-    "7": "You read WHY, not only how much.",
+    "7": "You read WHY, not only how much. ✦ And a skill point.",
     "10": "⚑ SENSE TIER: close numeric read plus reasons. Very little surprises you.",
-    "14": "You see the shape of a thing before it has finished becoming it.",
+    "14": "You see the shape of a thing before it has finished becoming it. ✦ And a skill point.",
     "18": "The odds are legible even when the situation is not.",
     "20": "You are rarely wrong about what is about to happen."
    },

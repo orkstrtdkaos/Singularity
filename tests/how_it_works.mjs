@@ -44684,13 +44684,13 @@ console.log("\n── §558 · the GM settles \"This is done\"; a level fills th
   const { applyLevelUps } = await import("../engine/progression.js");
   const btn = A.slice(A.indexOf('const rBtn = document.getElementById("quest-resolve");'), A.indexOf('const lBtn = document.getElementById("quest-letgo");'));
   check("§558: ⛔ THE BUTTON PAYS NOTHING ON ITS OWN: it asks the GM, and says so",
-    btn.length > 0 && !/xpReward|applyQuestUpdates|\+25 xp/.test(btn) && /yes: "Tell the GM", no: "Not yet"/.test(btn) && /if \(rec\) rec\.doneAsked = true;/.test(btn));
+    btn.length > 0 && !/xpReward|applyQuestUpdates|\+25 xp/.test(btn) && /yes: "Tell the GM", no: "Not yet"/.test(btn) && /askQuestDone\(character, q\.id\);/.test(btn));
   const ch = { quests: [{ id: "the-lost-ledger", title: "The Lost Ledger", summary: "find it", status: "active", doneAsked: true }, { id: "a-quiet-road", title: "A Quiet Road", summary: "walk it", status: "active" }] };
   const told = questsForGM(ch) || "";
   check("§558: …the next beat's GM reads it on that quest alone: close it with what it is worth, or show what still stands",
     /\[the-lost-ledger\][^\n]*THE PLAYER SAYS THIS IS DONE: settle it in this beat/.test(told) && !/\[a-quiet-road\][^\n]*THE PLAYER SAYS/.test(told) && /If something still stands, show in the telling what it is, and it stays open/.test(told), told);
   check("§558: …and the ask ends with the beat that read it, whichever way it went",
-    /for \(const q of character\.quests \|\| \[\]\) if \(q\.doneAsked\) delete q\.doneAsked;/.test(A) && A.indexOf("if (q.doneAsked) delete q.doneAsked") > A.indexOf('const questNotes = applyStep("questUpdates"'));
+    /clearDoneAsks\(character\);   \/\/ CCODE-872/.test(A) && A.indexOf("clearDoneAsks(character);") > A.indexOf('const questNotes = applyStep("questUpdates"'));
   const c = { level: 1, xp: 150, attunement: 0, maxHealth: 38, maxEnergy: 40, health: 9, energy: 6 };
   const said = applyLevelUps(c, { leveling: { xpPerLevel: 100 } });
   check("§558: a level still fills both bars, and its line no longer says your strength is all back",
@@ -44702,6 +44702,32 @@ console.log("\n── §558 · the GM settles \"This is done\"; a level fills th
   check("§558: …written into the character the GM reads, and stamped when a level comes after the beat is told",
     /\$\{c\.energy <= 0 \? " \(EXHAUSTED[^`]*\$\{refilledNote\(c\)\}\. Abilities/.test(rd("engine/gm.js"))
     && /const lv872 = applyLevelUps\(character, CONTENT\.rules\);\n  if \(character\.level > prevLevel\) character\.levelRefill = \{ level: character\.level, beat: Number\(character\.actionCount\) \|\| 0 \};/.test(A));
+}
+
+/* ═════ §559 — INSIGHT PAYS A SKILL POINT AT 7 AND AT 14 (CCODE-873) ═════ */
+// Erik, D11: "+1 at Insight 7 and +1 at 14."
+console.log("\n── §559 · Insight pays a skill point at 7 and at 14 (CCODE-873) ──");
+{
+  const ladder = JSON.parse(rd("content/packs/core/rules/sub_attribute_ladder.json"));
+  const { ladderBonusesOwed, applyLadderBonuses } = await import("../engine/ladder.js");
+  const { spendSubPoint } = await import("../engine/progression.js");
+  const subs = (n) => ({ strength: 3, agility: 3, reason: 3, insight: n, presence: 3, rapport: 3, craft: 3, wits: 3 });
+  check("§559: ⛔ THE RULE IS AUTHORED ON INSIGHT'S LADDER, and its rungs say so", JSON.stringify(ladder.subs.insight.bonus?.["7"]) === '{"skillPoints":1}' && JSON.stringify(ladder.subs.insight.bonus?.["14"]) === '{"skillPoints":1}'
+    && /✦ And a skill point\.$/.test(ladder.subs.insight.milestones["7"]) && /✦ And a skill point\.$/.test(ladder.subs.insight.milestones["14"])
+    && Object.entries(ladder.subs).filter(([k, d]) => d.bonus).map(([k]) => k).join() === "insight");
+  const six = { subAttributes: subs(6), skillPoints: 0 }, nine = { subAttributes: subs(9), skillPoints: 2 }, top = { subAttributes: subs(15), skillPoints: 0 };
+  check("§559: below 7 nothing; at 7 to 13 one point; at 14 and past it two", ladderBonusesOwed(six, ladder).length === 0
+    && applyLadderBonuses(nine, ladder).length === 1 && nine.skillPoints === 3 && nine.ladderBonusPaid.insight === 9
+    && applyLadderBonuses(top, ladder).length === 2 && top.skillPoints === 2);
+  check("§559: ⛔ PAID ONCE: a second pass pays nothing, and the next point comes at 14, not 10", applyLadderBonuses(nine, ladder).length === 0 && nine.skillPoints === 3
+    && (nine.subAttributes.insight = 13, applyLadderBonuses(nine, ladder).length === 0) && (nine.subAttributes.insight = 14, applyLadderBonuses(nine, ladder).length === 1) && nine.skillPoints === 4);
+  const raiser = { subAttributes: subs(6), attributes: { physical: 3, mental: 3, social: 3, practical: 3 }, pendingSubPoints: 1, skillPoints: 0 };
+  check("§559: …the point comes the moment Insight is raised to 7", spendSubPoint(raiser, "insight", { leveling: { subAttributeCap: 20 }, subAttributeLadder: ladder }) === true
+    && raiser.subAttributes.insight === 7 && raiser.skillPoints === 1 && raiser.ladderBonusPaid?.insight === 7);
+  const R = rd("engine/reconcile.js"), A = rd("app.js");
+  check("§559: …a new character past a rung is paid at birth, and a character already past one is paid once on load (step 102)",
+    /applyLadderBonuses\(character, CONTENT\.rules\.subAttributeLadder\);   \/\/ CCODE-873/.test(A)
+    && /version: 102, id: "insight-skill-points", playerFacing: true,[\s\S]{0,400}const paid = applyLadderBonuses\(c, ladder\);/.test(R) && /one comes at Insight 7, and one at 14\./.test(R));
 }
 
 /* ══════════ REPORT ══════════ */

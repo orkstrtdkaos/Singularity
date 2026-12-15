@@ -26,7 +26,7 @@ import { tidyJourneys } from "./journeyplan.js";   // CCODE-794: step 100
 import { foldPlayer } from "./partybond.js";   // CCODE-777: somebody else's character is nobody's townsperson
 import { holdPurposeOf } from "./assignments.js";   // ✅ Aevi item 13: a charge knows which hold and which purpose it is about   // ⛔ step 75: Erik's ruling — the sex matches the gender, and gender leads   // ⛔ step 73: everyone already met has the name the world knows them by
 import { grantMartialKit, retiredBaselineIds } from "./martial.js";
-import { applyLadderGrants } from "./ladder.js";
+import { applyLadderGrants, applyLadderBonuses } from "./ladder.js";
 import { servicedURL } from "./art.js";   // ⛔ step 72: the pictures now ask our own service
 import { credit, debit } from "./purse.js";   // R48: the purse has ONE door in, and it records an origin · step 48: and one door out
 import { mergeCodexTopics, ensureCodex, applyCodexUpdates, foldTopicsByIdPrefix, seedReferenceTopic } from "./codex.js";   // step 43: the named fold
@@ -3442,6 +3442,19 @@ export const CHARACTER_STEPS = [
         return { notes: [`Your records held a place called "[Object Object]". That was never its name. What happened there is written under ${locs[to].name} now.`] };
       }
       return page || picture ? { notes: [`Your records held a place called "[Object Object]". That was never a name, so its ${page && picture ? "page and picture are" : page ? "page is" : "picture is"} gone. What you did there is kept.`] } : {};
+    }
+  },
+  {
+    version: 102, id: "insight-skill-points", playerFacing: true,
+    // ⛔ CCODE-873 (Erik, D11: "+1 at Insight 7 and +1 at 14."). A character already past those ranks is paid now, once, against the same mark a raise pays against.
+    apply: (c, ctx) => {
+      const ladder = ctx?.rules?.subAttributeLadder || ctx?.content?.rules?.subAttributeLadder;
+      if (!ladder) return {};
+      const paid = applyLadderBonuses(c, ladder);
+      if (!paid.length) return {};
+      const n = paid.filter(g => g.field === "skillPoints").reduce((s, g) => s + g.amount, 0);
+      return { applied: paid.map(g => `${g.sub} ${g.at} → +${g.amount} ${g.field}`),
+        notes: n ? [`Your Insight has earned you ${n === 1 ? "a skill point" : `${n} skill points`}: one comes at Insight 7, and one at 14.`] : [] };
     }
   },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content

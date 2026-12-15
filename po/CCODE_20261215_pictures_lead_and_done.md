@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.17 (CCODE-867 to 872).
+For Aevi. This covers 2.39.12 to 2.39.18 (CCODE-867 to 873).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -40,6 +40,10 @@ Found while checking the viewer in the browser. Your own portrait opened with no
 - **U54 / F70.** A level-up still fills both bars once the beat is told. For three beats after, the GM reads that the bars were the level's reward and a wound the story gave still stands. The level line no longer says "your strength all back". Your "cracked rib at 68 of 68" should now be told as it is. §558.
 - The rulings table marks F117, U54/F70 and the discovery bonus (it landed in 2.39.9) as done.
 
+## 2.39.18 (CCODE-873): Insight pays a skill point at 7 and at 14
+
+Erik's D11. It's authored on Insight's ladder entry (`bonus`), and its rungs at 7 and 14 now end "✦ And a skill point." It's paid once against its own mark, whether Insight is raised in play, a new character starts past a rung, or (load-time step 102) a character is already past one. §559.
+
 ## Still to come from Erik's rulings
 
-U55 (the helper's sheet rolls the work) and U53 (a modest fight leaves a level-1 at about half health, and the card stops contradicting itself: "Modest" beside "a fight you may not win") are next. Then S19, D11 and the people-growth rulings.
+U55 (the helper's sheet rolls the work) and U53 (a modest fight leaves a level-1 at about half health, and the card stops contradicting itself: "Modest" beside "a fight you may not win") are next. Then S19 and the people-growth rulings.

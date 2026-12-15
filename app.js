@@ -23,7 +23,7 @@ import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessS
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences } from "./engine/quests.js";
+import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
@@ -104,7 +104,7 @@ import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regi
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
 import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
-import { applyLadderGrants, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
+import { applyLadderGrants, applyLadderBonuses, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
 import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.17";
+const APP_VERSION = "2.39.18";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -11960,6 +11960,7 @@ function renderCreate() {
     // ⛔ CCODE-749 (Aevi's F32): what their first ranks are worth is theirs from the start. A character is born past the reconcile step that pays it,
     // so it waited for the first raise and came all at once: Reason said +8 and gave 24, and Wits gave eight health.
     if (applyLadderGrants(character, CONTENT.rules.subAttributeLadder).length) { character.health = character.maxHealth; character.energy = character.maxEnergy; }
+    applyLadderBonuses(character, CONTENT.rules.subAttributeLadder);   // CCODE-873: born past a rung that pays once, it is paid now
     ensureCodex(character);
     // ⛔ CCODE-483 (ERIK) — WHAT THEY HAVE ALREADY HEARD OF. "Your codex will list the powers of the region
     // you start in or are from, as well as some of the bigger powers in the world." A crown is a name you
@@ -15386,7 +15387,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // quests: typed ops from the GM, applied within bounds; ctx.entities links giver/location
   // to codex nodes and lets the resolver match drifted titles (SNG-BATCH-7 Phase 3)
   const questNotes = applyStep("questUpdates", () => applyQuestUpdates(character, turn.questUpdates || [], { entities: codexEntities(), defs: CONTENT.quests, placeOf: (ref) => placeMeantNow(ref)?.id || null })) || [];
-  for (const q of character.quests || []) if (q.doneAsked) delete q.doneAsked;   // CCODE-872: the beat that read "the player says this is done" has settled it, one way or the other
+  clearDoneAsks(character);   // CCODE-872: the beat that read "the player says this is done" has settled it, one way or the other
   if (questNotes.some(n => /couldn't match/i.test(n))) console.warn("[quests]", questNotes.filter(n => /couldn't match/i.test(n)));
   if (questNotes.some(n => /complet/i.test(n))) autoVerifyLeg("b7-inv", "a quest progressed to complete"); // SNG-051 auto-verify
   // SNG-162 §3: an unmatched quest op is a CONTENT bug worth seeing. It was already never silent,
@@ -26852,8 +26853,7 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
     // needs to be handled by the GM." So the button pays nothing on its own: it asks, and the GM settles it on the next beat — closing it with what
     // it is worth when the story has finished it, or showing what still stands when it has not.
     if (!await askYes(`Tell the GM "${q.title}" is done?\n\nThe GM settles it on your next turn: if the story has finished it, it closes and pays what a close pays. If something still stands, the telling shows you what.`, { yes: "Tell the GM", no: "Not yet" })) return;
-    const rec = (character.quests || []).find(x => x.id === q.id);
-    if (rec) rec.doneAsked = true;
+    askQuestDone(character, q.id);
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `The GM will settle ${q.title} on your next turn.` });
   };

@@ -7,7 +7,7 @@
 //     roll, wider crit-fail band, engine-applied backlash on crit failure — but a
 //     critical success mints a permanent named technique with a standing bonus.
 
-import { applyLadderGrants } from "./ladder.js";
+import { applyLadderGrants, applyLadderBonuses } from "./ladder.js";
 import { slugify } from "./quests.js";
 import { meetsLearnGate, meetsRank3Gate, atCapacity, skillPointCost, learnPointCost, rankExpression, forkPending, abilityTier, tierPrice, isPrecursorArt } from "./skilltree.js";
 import { domainAccess, traditionOf, isFolkTradition, antipodeOf, isPoleTradition, STATION_CEILING } from "./traditions.js";
@@ -396,7 +396,7 @@ export function spendSubPoint(character, sub, rules) {
   // never sees land — they would spend a point, watch nothing change, and read the ladder as a lie.
   // Both paths call the same applyLadderGrants against the same high-water mark, so they cannot disagree
   // and cannot double-pay.
-  if (rules?.subAttributeLadder) applyLadderGrants(character, rules.subAttributeLadder);
+  if (rules?.subAttributeLadder) { applyLadderGrants(character, rules.subAttributeLadder); applyLadderBonuses(character, rules.subAttributeLadder); }   // CCODE-873: and a rung that pays once
   return true;
 }
 

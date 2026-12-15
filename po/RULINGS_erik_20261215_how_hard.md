@@ -20,7 +20,7 @@ The five §1.6 rows that were already ruled (B25, D32, D15, D1, C37) needed no n
 | F37 | Travel gear aiding every travel act | **Long or thirsty legs only.** | Gear helps on long journeys, in dry country and in bad weather, and not on a walk down a causeway. ✅ 2.39.11 (CCODE-866) |
 | S19 | Encounters and party size | **"Direct scaling isn't the thing to fix this... lone enemies that would be very hard by yourself are now easy because you have help... but they are also less likely to attack you. And you are more likely to be targeted by a band or monsters that can threaten your group size..."** | No stat scaling. Who comes for you depends on whether they think they can win: a lone foe is less likely to attack a group, and a group draws bands and beasts that can threaten its size. |
 | SNG-079 | Difficulty by distance from a craft's pole | **"The ground and its wells and sinks already take care of this."** | Nothing new. The row is **stale**, overtaken by the substrate. The ±25 limit stays. |
-| D11 | Mental sub-attributes giving skill points | **+1 at Insight 7 and +1 at 14.** | As ruled. |
+| D11 | Mental sub-attributes giving skill points | **+1 at Insight 7 and +1 at 14.** | As ruled. ✅ 2.39.18 (CCODE-873) |
 | `rankLevelReq` | The level gate on auto rank 2 | **Keep it.** | Nothing changes. |
 | D39 | T4 and T5 crafts trainable | **Stay use-only.** | Nothing changes. |
 | Ruling 4 | How far below the player someone serving them may stand | **"We should already have rules in place for npc growth... followers can be all kinds, low level workers or even high level legends. Look at Silas' save."** | **No floor.** Followers grow by the people-growth rules already in place. CCode checks Silas's followers against those rules. |

@@ -58,6 +58,33 @@ export function applyLadderGrants(character, ladder) {
   return owed;
 }
 
+/** ⛔ CCODE-873 (Erik, D11: "+1 at Insight 7 and +1 at 14.") — A RUNG THAT PAYS ONCE. `bonus` on a sub's ladder entry names what reaching a rank adds, once:
+ *  `{ "7": { "skillPoints": 1 } }`. It is not the rank's pool, so a `rate` sub like Insight can carry one. ⛑ Paid against its own high-water mark,
+ *  `ladderBonusPaid[sub]`, the same way the pools are: a raise, a new character and the load-time pass are one path and cannot pay twice. */
+const rankOf = (character, sub) => Math.max(0, Math.min(20, Math.round(Number(character?.subAttributes?.[sub] || 0))));
+export function ladderBonusesOwed(character, ladder) {
+  if (!ladder || !character) return [];
+  const paid = character.ladderBonusPaid || {}, owed = [];
+  for (const [sub, def] of Object.entries(ladder.subs || {})) {
+    const rungs = Object.entries(def?.bonus || {}).filter(([k]) => /^\d+$/.test(k)).map(([k, give]) => [Number(k), give]);
+    const rank = rankOf(character, sub), from = Math.max(0, Math.round(Number(paid[sub] || 0)));
+    for (const [at, give] of rungs) {
+      if (at <= from || at > rank) continue;
+      for (const [field, n] of Object.entries(give || {})) if (Number(n) > 0) owed.push({ sub, field, at, amount: Number(n), to: rank });
+    }
+  }
+  return owed;
+}
+/** Pay what `ladderBonusesOwed` finds, and move the mark to the rank it was paid at. Returns what it paid. */
+export function applyLadderBonuses(character, ladder) {
+  const owed = ladderBonusesOwed(character, ladder);
+  for (const g of owed) {
+    character[g.field] = Number(character[g.field] || 0) + g.amount;
+    character.ladderBonusPaid = { ...(character.ladderBonusPaid || {}), [g.sub]: Math.max(Number(character.ladderBonusPaid?.[g.sub] || 0), g.to) };
+  }
+  return owed;
+}
+
 /** What a rank BUYS, for the player-facing readout — the same authored line the engine pays from, so the
  *  screen and the arithmetic can never disagree. Returns null past the authored top. */
 export function ladderRungLine(ladder, sub, rank) {

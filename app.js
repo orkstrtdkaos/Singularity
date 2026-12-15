@@ -23731,7 +23731,7 @@ function renderLevelUp(status = "") {
   chrome(`<div class="screen">
     <h2>⬆ Level Up ${infoDot("ability.ranks")}</h2>
     <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth is earned through use</strong>, not bought. <span class="cap-line">${craftsHeld()}${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
-    ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent);padding-left:10px">${esc(status)}</div>` : ""}
+    ${status ? `<div class="cs-block" id="lvl-status" role="status" tabindex="-1" style="border-left:3px solid var(--accent);padding-left:10px">${esc(status)}</div>` : ""}
     ${giveBackHtml()}
     ${(() => {
       // SNG-218 §2: a reasoned read already taken at THIS level → show it straight from cache (no spinner, no
@@ -23802,6 +23802,8 @@ function renderLevelUp(status = "") {
     else renderLevelUp(r.why);
   }; };
   bindLearn(); wireGiveBack((id, msg) => renderLevelUp(msg));
+  // Aevi's U58 (playtest S49, S50): a craft learned from the plain list, a page down, left the player at the foot of the page with "Learned…" and the way to give it back out of sight above.
+  if (status) { const said = document.getElementById("lvl-status"), box = said?.getBoundingClientRect(); said?.focus({ preventScroll: true }); if (box && (box.top < 56 || box.bottom > window.innerHeight)) window.scrollTo(0, Math.max(0, box.top + window.scrollY - 56)); }   // 56: clear of the "← Done" that stays at the top
   document.getElementById("lvl-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
   // SNG-218 §3: open the wheel as the browse+highlight surface; its Back returns here (wheelReturnTo).
   const lvlBuyable = document.getElementById("lvl-buyable");
@@ -31808,7 +31810,7 @@ function renderPlay(turn, opts = {}) {
       <div class="hint sidebar-wheel-line" style="margin-bottom:6px">
         ${(character.skillPoints || 0) > 0
           ? `<strong>${character.skillPoints} skill point${(character.skillPoints || 0) === 1 ? "" : "s"}</strong> to spend`
-          : `No skill points yet`}
+          : (character.level || 1) > 1 ? "No skill points to spend" : "No skill points yet"}
         ${/* ⛔ THE CAPACITY SENTENCE, CARRIED OFF THE RETIRED LIST. It is in Erik's screenshot and it is the one thing a
               player with spare points most needs: at capacity the points BANK rather than being lost. Deleting the list
               without it would have been the migration failure this repo has recorded three times. */""}
@@ -31911,7 +31913,7 @@ function renderPlay(turn, opts = {}) {
       ${myQuests().filter(q => q.status === "active").map(q => { const stage = q.structured ? (q.stages?.[q.stageIndex] || q.stages?.[q.stages.length - 1]) : null;
         return `<button class="quest quest-click" data-quest="${esc(q.id)}"><span class="quest-title">${esc(q.title)}</span>${q.structured ? ` <span class="cost">✦</span>` : ""}
           <div class="quest-note">${esc(q.structured ? (stage?.objective || "resolve") : (q.progress?.length ? q.progress[q.progress.length - 1] : q.summary))}</div>${(() => { const w = stage && !q.awaitingResolution ? questWhere(q, stage) : ""; return w ? `<div class="hint quest-where">Where: ${esc(w)}</div>` : ""; })()}${thingsGoneHtml(q)}
-        </button>`; }).join("") || "<div class='insight'>no undertakings yet — the valley will provide</div>"}
+        </button>`; }).join("") || `<div class='insight'>${myQuests().length ? "nothing underway just now" : "no undertakings yet — the valley will provide"}</div>`}
       ${(() => { const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState)); return avail.length ? `<div class="hint" style="margin-top:4px">✦ ${avail.length} quest${avail.length === 1 ? "" : "s"} to take up here</div>` : ""; })()}
       <div id="coming-now">${comingHtml()}</div>
       ${(() => { const all = myQuests();   // ⛔ SNG-542: one reader here too. Status is not prose, but a rendering line that reaches past the reader is where the next prose read gets written.

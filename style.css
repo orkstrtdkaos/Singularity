@@ -1217,7 +1217,9 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .tune-panel { flex-basis: 100%; margin: 4px 0 8px; padding: 8px; border: 1px solid #4a3c2c; border-radius: 8px; background: #1b140d; }
 .tune-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
 .tune-lbl { font-size: 11px; color: #8b7d6b; width: 62px; text-transform: uppercase; letter-spacing: 0.04em; }
-.tune-ab, .tune-int { font-size: 12px; padding: 3px 9px; border-radius: 6px; border: 1px solid #4a3c2c; background: #241c14; color: #cdbfa8; cursor: pointer; }
+.tune-panel .hint { font-size: 12px; font-family: var(--font-ui); color: #cdbfa8; margin: 0 0 6px; }   /* F311: these lines stood at the telling's own size, over chips at 12 */
+.tune-ab, .tune-int { font-size: 12px; min-height: 24px; padding: 3px 9px; border-radius: 6px; border: 1px solid #4a3c2c; background: #241c14; color: #cdbfa8; cursor: pointer; }
+@media (max-width: 600px) { .tune-lbl { width: 100%; } }   /* a label beside three stacked rows read as belonging to the first */
 .tune-ab.sel, .tune-int.sel { border-color: #d4a24a; color: #f0e4d0; background: #33260f; }
 .tune-int.intensity-conserve.sel { border-color: #5aa8a0; }
 .tune-int.intensity-surge.sel { border-color: #d46a4a; }

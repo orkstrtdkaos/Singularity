@@ -24,7 +24,7 @@
 import { abilityTier } from "./skilltree.js";
 import { normName } from "./namematch.js";              // SNG-572: the registry-to-authored join matches on normalised names
 import { freeFloorVerbs } from "./capabilities.js";   // R47/R50: a kit whose free floor HARMS needs no bare strike
-import { pcBodyAt, SUB_OF, craftSubAttribute } from "./progression.js";   // ✅ Erik 2026-09-11: a person carries a player's body
+import { pcBodyAt, SUB_OF, craftSubAttribute, sanitizeNewAbility } from "./progression.js";   // ✅ Erik 2026-09-11: a person carries a player's body
 import { describedNow } from "./npcs.js";   // CCODE-815
 import { freshRaisedAffinity, undeadAffinity } from "./undeath.js";   // §48.5: a raised body answers a mending with a burn
 const num = (v, d = 0) => (v == null || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
@@ -592,6 +592,12 @@ function sheetFrom(entry, { day = null, cfg = {}, roleAttributes = null, levelOv
  *  ("reveal": "Calvar reads spectral signatures…"), which is a description, not a kit — and `.map` on it threw inside the fight's own
  *  sheet build (measured: Silas's grown Calvar). A description is not read as craft ids here; it stays on the record untouched. */
 function abilityListOf(entry) { return Array.isArray(entry?.abilities) ? entry.abilities : []; }
+/** ⛔ CCODE-847 — THE CRAFTS THAT ARE THIS PERSON'S OWN (`ownCrafts`, id → a craft written the way every craft is), each answering
+ *  something the story showed them doing (`observedAs`). Read beside the catalogue, never into it: nobody else holds them. */
+function ownCraftsOf(entry) {
+  const o = entry?.ownCrafts;
+  return o && typeof o === "object" && !Array.isArray(o) ? Object.values(o).filter(c => c && c.id) : [];
+}
 
 export function craftsOf(entry, catalog = {}, { limit = 8 } = {}) {
   // ⛔ SNG-486 — A READER WITH NO WRITER MET A WRITER WITH NO READER, AND THEY WERE THE SAME DEFECT.
@@ -604,15 +610,22 @@ export function craftsOf(entry, catalog = {}, { limit = 8 } = {}) {
   // authored one is read FIRST — "an authored sheet always wins" is this file's own stated contract.
   const authoredIds = abilityListOf(entry).map(a => String(a?.abilityId || a || "").toLowerCase().trim()).filter(Boolean);
   const seen = [...authoredIds, ...(entry?.skillsObserved || []).map(s => String(s).toLowerCase().trim()).filter(Boolean)];
-  const byId = {}, byName = {};
+  const byId = {}, byName = {}, byObs = {};
   for (const [id, ab] of Object.entries(catalog || {})) {
     byId[String(id).toLowerCase()] = ab;
     if (ab?.name) byName[String(ab.name).toLowerCase()] = ab;
   }
+  // ⛔ CCODE-847: and their own, by id, by name, and by the words of what the story showed them doing
+  for (const ab of ownCraftsOf(entry)) {
+    const k = String(ab.id).toLowerCase();
+    if (!byId[k]) byId[k] = ab;
+    if (ab.name && !byName[String(ab.name).toLowerCase()]) byName[String(ab.name).toLowerCase()] = ab;
+    for (const w of [].concat(ab.observedAs || [])) if (w) byObs[String(w).toLowerCase().trim()] = ab;
+  }
   const matched = [], unmatched = [];
   for (const s of seen) {
     const key = s.replace(/[\s'’-]+/g, "_");
-    const hit = byId[key] || byName[s] || byId[s] || null;
+    const hit = byId[key] || byName[s] || byId[s] || byObs[s] || null;
     if (hit) { if (!matched.some(m => m.id === hit.id)) matched.push(hit); }
     else unmatched.push(s);
   }
@@ -625,6 +638,72 @@ export function craftsOf(entry, catalog = {}, { limit = 8 } = {}) {
   const observed = matched.filter(m => !authoredSet.has(String(m.id).toLowerCase()));
   return { crafts: [...authored, ...observed.slice(0, Math.max(0, limit - authored.length))], unmatched,
     authored: authored.map(m => m.id) };
+}
+
+/** ⛔ CCODE-847 — A PERSON WHO STAYS IS OWED THEIR OWN CRAFTS. Erik: "People met in play should be minted and must follow the json
+ *  creation process... if they stick around they get skills and grow as a defined npc." What the story has shown a permanent person
+ *  doing (`skillsObserved`) that no craft expresses — "rope and load judgment", "registry copying" — was a request to author that nothing
+ *  answered, so every Verist the story met carried the same five Verist crafts whatever their trade, and no one's record ever gained one.
+ *  These are the words still owed: a permanent person's, not asked for in `retryDays`, at most `max`. A face in a crowd is owed nothing.
+ *  Pure. */
+export const OWN_CRAFT_RETRY_DAYS = 3;
+export function craftsOwed(entry, catalog = {}, { day = null, at = 3, retryDays = OWN_CRAFT_RETRY_DAYS, max = 3 } = {}) {
+  if (!entry || typeof entry !== "object" || !isPermanent(entry, { at })) return [];
+  if (entry.abilities != null && !Array.isArray(entry.abilities)) return [];   // a prose map (CCODE-413): growth waits
+  const shown = new Set((entry.skillsObserved || []).map(s => String(s).toLowerCase().trim()).filter(Boolean));
+  const asked = entry.craftsAsked && typeof entry.craftsAsked === "object" ? entry.craftsAsked : {};
+  const { unmatched } = craftsOf(entry, catalog, { limit: 99 });
+  return [...new Set(unmatched)].filter(s => shown.has(s))
+    .filter(s => { const t = Number(asked[s]); return !Number.isFinite(t) || day == null || (Number(day) - t) >= retryDays; })
+    .slice(0, Math.max(0, max));
+}
+
+/** ⛔ CCODE-847 — THE JSON CREATION STEP for a person's own crafts: the same shape the GM's `newAbility` writes, verbs only from the
+ *  game's list, so each comes out a craft the rules can resolve. Ordinary learned skill at its first rank, not a power. Pure. */
+export function craftsAskFor(entry, owed = [], { verbs = [] } = {}) {
+  const system = [
+    "You write the crafts a person in a narrative RPG has, from what the story has shown them doing. The game resolves a craft by its verbs, so each must be a real craft the rules can use, written the way every craft in the game is.",
+    "A craft here is ordinary learned skill: a trade, a knack, a practised habit, at its first rank. It is not a power unless what they were seen doing plainly was one.",
+    `Each craft's "functions" are 1 to 3 verbs, ONLY from this list: ${(verbs || []).join(" ")}. Choose the verbs that say what the craft does in the world.`,
+    'Output ONE JSON object and nothing else: { "crafts": [ { "for": "the exact words it answers, copied from the list given", "name": "a short plain name", "description": "what it does and its limits, in one or two sentences", "attribute": "physical|mental|social|practical", "energyCost": 4, "functions": ["verb"], "notFor": "what it cannot do" } ] }. One craft for each thing listed. Leave a thing out only if it is no skill at all.',
+  ].join("\n\n");
+  const said = String(entry?.description || "").slice(0, 300);
+  const user = [
+    `WHO: ${entry?.name || "someone"}${entry?.role ? `, ${entry.role}` : ""}.`,
+    said ? `AS THE STORY DESCRIBES THEM: ${said}` : "",
+    `WHAT THE STORY HAS SHOWN THEM DOING: ${(owed || []).map(s => `"${s}"`).join("; ")}.`,
+    "Write their crafts now.",
+  ].filter(Boolean).join("\n");
+  return { system, user };
+}
+
+/** ⛔ CCODE-847 — KEPT AS THEIRS: each answer cleaned by the door every made craft passes (`sanitizeNewAbility`), with no real verb
+ *  refused, its id their own (`own-…`, out of the catalogue's way), and what it answers kept on it (`observedAs`), so `craftsOf` finds it
+ *  and the tick's `commitGrowth` writes it onto their sheet. Every word asked is marked asked (`craftsAsked`), answered or not, so a
+ *  miss waits `OWN_CRAFT_RETRY_DAYS` rather than asking every beat. `check(def)` is the born-whole contract; false refuses. Returns what
+ *  was kept. */
+export function keepOwnCrafts(entry, raw, owed = [], { verbs = null, day = null, check = null } = {}) {
+  if (!entry || typeof entry !== "object") return [];
+  const asked = { ...(entry.craftsAsked && typeof entry.craftsAsked === "object" ? entry.craftsAsked : {}) };
+  for (const s of owed || []) asked[String(s).toLowerCase().trim()] = Number.isFinite(Number(day)) ? Number(day) : 0;
+  entry.craftsAsked = asked;
+  const want = new Set((owed || []).map(s => String(s).toLowerCase().trim()));
+  const list = Array.isArray(raw?.crafts) ? raw.crafts : Array.isArray(raw) ? raw : [];
+  const kept = [];
+  for (const c of list.slice(0, want.size + 2)) {
+    const forWhat = String(c?.for || "").toLowerCase().trim();
+    if (!want.has(forWhat) || !c?.name) continue;
+    const def = sanitizeNewAbility({ ...c, id: `own-${c.name}`, taughtBy: null }, { verbVocab: verbs });
+    if (!def || !def.functions.length) continue;
+    if (typeof check === "function" && check(def) === false) continue;
+    const own = entry.ownCrafts && typeof entry.ownCrafts === "object" && !Array.isArray(entry.ownCrafts) ? { ...entry.ownCrafts } : {};
+    if (own[def.id]) continue;
+    own[def.id] = { ...def, energyCost: Math.min(8, def.energyCost), observedAs: forWhat, gainedDay: Number.isFinite(Number(day)) ? Number(day) : null };
+    entry.ownCrafts = own;
+    want.delete(forWhat);
+    kept.push(own[def.id]);
+  }
+  return kept;
 }
 
 /** ⛔ GROWTH. Erik: "as the NPC grows they should gain levels and skills just like the PC."

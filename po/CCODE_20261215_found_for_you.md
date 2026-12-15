@@ -22,6 +22,8 @@ Erik: *"you could ask someone to recruit people for you. That would need to work
 
 ⛔ **A finding you should know about: errands could not succeed for people the story made.** The errand screen reads what somebody does from their band and their record; the dice read crafts written on a sheet, and people met in play have none. So every errand of Dray's, Dren's and Corv's rolled as a need nobody covers, with no headway at all. They now do it their own way at their level: Dren and Dray find people at 61% headway a roll. On a copy of Vell's save the real world tick brought three hands into The Plain Account and put the question to Hollin.
 
+⛑ **Corrected in CCODE-847: this finding was wrong.** My test asked the errand dice with no function index, so every craft lost its family. In play the tick passes one, and Dren, Dray and Corv always rolled on their sheets. The stand-in roll is gone. See `CCODE_20261215_their_own_skills.md`.
+
 ## The full app
 
 Erik: the image work, the thinking people and the larger models are the paid app's, to be unlocked, while the basic app still plays. `plans.js` is the one place that decides, for five things: the larger model's telling, people's minds, the Canon keeper, the check, and pictures drawn from references. **While the game is free everybody has all five.** Settings lists them, and "Play this profile as the basic app" turns them off for that profile, to see how it holds up. In the trial the basic app told the beat with the quick model, and the full app with the larger one. Selling it is one switch, `SELLING`, and unlocking is ready for the whole plan or one part.

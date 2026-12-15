@@ -2549,7 +2549,7 @@ console.log("\n── §182 · the reverse schema gate: what the engine reads of
   const schema182 = rj("schemas/ability.schema.json");
   const top182 = new Set(Object.keys(schema182.properties || {})), rank182 = new Set(Object.keys(schema182.properties?.tree?.items?.properties || {}));
   // ⛔ THE ENGINE'S OWN STAMPS — written by the engine, never by content, so never in the schema. Each names its writer; add one only with its writer.
-  const RUNTIME182 = { minted: "braids.js mints a braid onto customAbilities; reconcile.js reads it", subAttributeByFunction: "state.js stamps it at load (§166)", image: "app.js stamps the gallery portrait", packSystem: "state.js stamps the file a craft comes from at load (CCODE-219)" };
+  const RUNTIME182 = { minted: "braids.js mints a braid onto customAbilities; reconcile.js reads it", subAttributeByFunction: "state.js stamps it at load (§166)", image: "app.js stamps the gallery portrait", packSystem: "state.js stamps the file a craft comes from at load (CCODE-219)", observedAs: "npcsheet.js keepOwnCrafts stamps what a person's own craft answers (CCODE-847)" };
   const JS182 = new Set("length map filter find some every forEach slice join push includes reduce flatMap sort indexOf toLowerCase toUpperCase trim split replace startsWith endsWith keys values entries hasOwnProperty toString concat at test match size add has get set delete call apply bind then catch constructor prototype".split(" "));
   // the names the engine binds a craft to; a craft bound to another name escapes this scan, which is a naming defect worth a name
   const VARS182 = ["ability", "ab", "abDef", "abilityDef", "craft"];
@@ -24616,7 +24616,7 @@ console.log("\n── §307 · errands by the job's roll — a charge is a one-n
   const bare307 = J307.errandOdds(who307, { id: "x", npcId: "nobody-at-all", npcName: "X", charge: "keep the ledgers", status: "working" }, { content: CT307, fnIndex: fn307 });
   const mission307 = odds307.find(({ o }) => o.person) ? J307.errandOdds(silas307, { ...odds307.find(({ o }) => o.person).a, kind: "word" }, { content: CT307, fnIndex: fn307 }) : null;
   check("§307: …someone the sheet cannot build does it by plain effort, and a MISSION rolls on its kind's family — or, carrying neither, as a need nobody covers",
-    bare307.how === "effort" && bare307.person === null && !!mission307 && ["MOVE"].includes(mission307.family) && ["craft", "uncovered", "own"].includes(mission307.how)
+    bare307.how === "effort" && bare307.person === null && !!mission307 && ["MOVE"].includes(mission307.family) && ["craft", "uncovered"].includes(mission307.how)
     && mission307.steps === 1);
   const crisis307 = J307.errandOdds({ worldState: { eventStages: { w: { stage: 3 } } }, npcRegistry: {} }, { id: "y", npcId: "n", npcName: "Y", charge: "hold the crews", targetEventId: "w" }, { content: CT307, fnIndex: fn307 });
   check("§307: …at the errand level — ordinary work 10, and a charge set against a crisis opposes at five more per stage it has reached",
@@ -43718,9 +43718,10 @@ console.log("\n── §529 · a person as they are, people found for you, and t
   check("§529: …and their yes seats them", said[0]?.answer === "yes" && /Hollin Marsk stands in The Plain Account now/.test(said[0].line), JSON.stringify(said));
   const c2 = mk(); c2.bands = []; const lone = AS.addAssignment(c2.worldState, { character: c2, npcId: "corv", npcName: "Corv", charge: "find hands", kind: "recruit", want: 2 }, 1);
   check("§529: with no band to take them, it says so and makes nobody up", /no band of yours to take them/.test(J.recruitOutcome(c2, lone, ["progress"])[0] || "") && !c2.bands.length);
+  let CT844;
   const plan844 = (await E("jobs")).errandOdds({ name: "V", bands: [{ id: "b", name: "B", contingents: [{ npcId: "dren", n: 1, quality: 1, does: ["INFLUENCE", "HARM"] }] }], npcRegistry: { dren: { id: "dren", name: "Dren Marr", role: "registry clerk", description: "A registry clerk who reads as you read.", skillsObserved: ["registry copying", "guarded speech under pressure"], domains: { primary: "verist" }, domainsSource: "derived", met: 18, relationship: 1, status: "active", sex: "male", age: 38, history: [], knownFacts: [] } } },
-    { npcId: "dren", npcName: "Dren Marr", kind: "recruit", charge: "find hands" }, { content: await loadHeadless844() });
-  check("§529: ⛔ what the errand screen says somebody does, the dice believe: a person the story made, with no crafts written down, does it their own way at their level, never as a need nobody covers", plan844.how === "own" && plan844.family === "INFLUENCE" && plan844.shares.headway > 0.3, JSON.stringify({ how: plan844.how, shares: plan844.shares }));
+    { npcId: "dren", npcName: "Dren Marr", kind: "recruit", charge: "find hands" }, { content: CT844 = await loadHeadless844(), fnIndex: (await import("../engine/functions.js")).buildFunctionIndex(CT844.functionVocabulary) });
+  check("§529: a person the story made rolls an errand on their own sheet, never a stand-in (CCODE-847 took the stand-in out: its test had no function index)", plan844.how === "craft" && plan844.family === "INFLUENCE" && !!plan844.craft && plan844.shares.headway > 0.2, JSON.stringify({ how: plan844.how, craft: plan844.craft, shares: plan844.shares }));
   check("§529: it can go wrong like the others, and the tick pays out what it found", /promised pay in your name/.test(AS.problemCost({ kind: "recruit", npcName: "Corv" })?.line || "") && J.ERRAND_DEFAULTS.steps.recruit === 2
     && /if \(a\.kind === "recruit"\) bandNews\.push\(\.\.\.recruitOutcome\(character, a, seq, \{ askAlong \}\)\)/.test(W));
   check("§529: the errand screen asks who for, how many and who to ask; the storyteller's charge op carries the same", /id="errand-band"/.test(A) && /id="errand-want"/.test(A) && /id="errand-ask"/.test(A) && /forBand: band844 \? \{ id: band844\.id, name: band844\.name \} : null, ask: ask844, want: want844/.test(A)
@@ -43784,6 +43785,40 @@ console.log("\n── §531 · a yes said in words, one Tide Steps, and places b
   check("§531: ⛔ a room she stood in is the place on the map of that name in the same place: she has been there", !!M.roomOnMap(maren, gate) && !M.roomOnMap(maren, { ...gate, parentId: "elsewhere" }) && !M.roomOnMap(maren, { ...gate, name: "Grey Quay", aliases: [] }) && !M.roomOnMap({ placeMemory: { wellspring: { subPlaces: { x: { name: "The Tide Steps", visited: false } } } } }, gate));
   check("§531: …the map says so, and going there from the place it stands in is a walk, not three hours", /\|\| !!roomOnMap\(character, CONTENT\.locations\[id\]\)/.test(A) && /room846 \? `Walk there \(\+\$\{ADVANCE\.beat\}h\)`/.test(A) && /if \(travelBtn\.dataset\.near\) \{ travelTo\(travelBtn\.dataset\.dest, \{ cost: \{ hours: ADVANCE\.beat, energy: 0 \} \}\); return; \}/.test(A));
   check("§531: ⛔ a news line names the place as the map does, and its id only when nothing names it", /\(near \$\{nameOf\("loc", e\.where, content\) \|\| nameOf\("region", e\.where, content\) \|\| e\.where\.replace\(\/_\/g, " "\)\}\)/.test(rd("engine/worldtick.js")));
+}
+
+/* ═════ §532 — A PERSON WHO STAYS GETS SKILLS OF THEIR OWN (CCODE-847; Erik, 12-15) ═════ */
+// Erik: "People met in play should be minted and must follow the json creation process... if they stick around they get skills and grow as a
+// defined npc." What the story showed a met person doing never became a craft: every Verist the story met carried the same five Verist crafts.
+console.log("\n── §532 · a person who stays gets skills of their own (CCODE-847) ──");
+{
+  const A = rd("app.js"), JS = rd("engine/jobs.js"), N = await import("../engine/npcsheet.js"), J = await import("../engine/jobs.js");
+  const CT = await (await import("./headless_content.mjs")).loadContentHeadless(), FN = await import("../engine/functions.js");
+  const fn = FN.buildFunctionIndex(CT.functionVocabulary), verbs = Object.values(fn.byFamily || {}).flat();
+  const dray = (o = {}) => ({ id: "dray", name: "Dray Pell", role: "hauling-crew leader", description: "Leads the upper-wall hauling crew.", skillsObserved: ["rope and load judgment", "holding a moving haul line on a word"], domains: { primary: "verist" }, domainsSource: "derived", met: 30, relationship: 2, status: "active", sex: "male", age: 44, history: [], knownFacts: [], ...o });
+  check("§532: ⛔ a face in a crowd is owed nothing; a person who stays is owed what the story showed them doing", N.craftsOwed(dray({ met: 1 }), CT.abilities, { day: 10 }).length === 0 && JSON.stringify(N.craftsOwed(dray(), CT.abilities, { day: 10 })) === JSON.stringify(["rope and load judgment", "holding a moving haul line on a word"]));
+  const ask = N.craftsAskFor(dray(), ["rope and load judgment"], { verbs });
+  check("§532: the ask is the JSON creation step: the game's verbs only, the words owed, and ordinary skill rather than a power", /ONLY from this list: strike/.test(ask.system) && /"for":/.test(ask.system) && /ordinary learned skill/.test(ask.system) && /"rope and load judgment"/.test(ask.user) && /Dray Pell, hauling-crew leader/.test(ask.user));
+  const d = dray(), raw = { crafts: [
+    { for: "rope and load judgment", name: "Load Judgment", description: "Reads a load and its lashing at a glance and knows what will hold on a grade.", attribute: "practical", energyCost: 12, functions: ["reveal", "sustain", "flarp"], notFor: "Lifting what is too heavy." },
+    { for: "holding a moving haul line on a word", name: "Line on a Word", description: "Holds a crew to a moving line by voice alone.", attribute: "social", functions: ["channel"] },
+    { for: "something nobody asked for", name: "Stray", description: "Not asked.", functions: ["move"] } ] };
+  const kept = N.keepOwnCrafts(d, raw, ["rope and load judgment", "holding a moving haul line on a word"], { verbs, day: 10 });
+  const k0 = d.ownCrafts?.["own-load-judgment"];
+  check("§532: ⛔ kept as theirs through the door every made craft passes: their own id, real verbs only, a first-rank cost, what it answers kept on it", kept.length === 1 && !!k0 && JSON.stringify(k0.functions) === JSON.stringify(["reveal", "sustain"]) && k0.energyCost <= 8 && k0.observedAs === "rope and load judgment" && k0.levelReq === 1, JSON.stringify(d.ownCrafts));
+  check("§532: …a craft with no real verb is refused, an answer to nothing asked is dropped, and every word asked waits before it is asked again", !Object.values(d.ownCrafts).some(c => /Line on a Word|Stray/.test(c.name)) && d.craftsAsked["holding a moving haul line on a word"] === 10 && N.craftsOwed(d, CT.abilities, { day: 11 }).length === 0 && JSON.stringify(N.craftsOwed(d, CT.abilities, { day: 13 })) === JSON.stringify(["holding a moving haul line on a word"]));
+  const kit = N.craftsOf(d, CT.abilities);
+  check("§532: what the story showed them doing is a craft of theirs now, found by its words", kit.crafts.some(c => c.id === "own-load-judgment") && !kit.unmatched.includes("rope and load judgment"));
+  const gained = N.commitGrowth(d, CT.abilities, { day: 12, cfg: CT.rules.npcStanding || {} });
+  check("§532: ⛔ and the tick's growth writes it onto their sheet, as a player's is, so the world can say so", gained.some(c => c.id === "own-load-judgment") && d.abilities.some(a => a.abilityId === "own-load-judgment" && a.level === 1 && a.gainedDay === 12), JSON.stringify(d.abilities));
+  const c = { name: "Vell", npcRegistry: { dray: d }, bands: [] };
+  const p = J.jobPersonFor(c, "dray", { content: CT });
+  const o = J.errandOdds(c, { id: "e", npcId: "dray", npcName: "Dray Pell", kind: "trade", charge: "keep the stores" }, { content: CT, fnIndex: fn });
+  check("§532: ⛔ every reader of a person's kit sees it: a job finds it on them, and an errand that needs it rolls on it", (p?.skills || []).some(s => s.id === "own-load-judgment") && o.how === "craft" && o.family === "SUSTAIN", JSON.stringify({ skills: (p?.skills || []).map(s => s.id), how: o.how, family: o.family, craft: o.craft }));
+  check("§532: ⛔ the stand-in roll is gone: errands are rolled on a person's crafts, or by plain effort, never on a guess", !/how: "own"/.test(JS) && !/function familiesOfPerson/.test(JS));
+  check("§532: after each beat one person who stays has theirs written, never blocking, on a call with a name and a model", /applyTurn\(result\.turn, resolution, playerWords, \{ settled \}\);\n\s*growOwnCraftsAfter\(\);/.test(A) && /task: "person-crafts"/.test(A) && /keepOwnCrafts\(owing\.n, raw, owing\.owed/.test(A) && /checkBorn\(def, "skill"/.test(A) && /"person-crafts":/.test(rd("engine/claude.js")) && /"person-crafts": \{ icon:/.test(rd("engine/atwork.js")));
+  const ps = JSON.parse(rd("schemas/person.schema.json")).properties;
+  check("§532: a met person's record has room for a sheet: their crafts, their own crafts, and when each was asked", !!ps.abilities && !!ps.ownCrafts && !!ps.craftsAsked);
 }
 
 /* ══════════ REPORT ══════════ */

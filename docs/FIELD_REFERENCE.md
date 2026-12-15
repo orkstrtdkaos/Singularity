@@ -721,7 +721,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `variance` | 15 | `mechanic`×15 | ✅ READ | `craftmechanics.js`, `app.js` |
 | `area` | 14 | `mechanic`×14 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `gm.js` |
 | `damageMix` | 13 | `mechanic`×13 | ✅ READ | `damagetypes.js` |
-| `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `progression.js` |
+| `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `npcsheet.js` |
 | `sectFlavour` | 12 | `root`×12 | ✅ READ | `progression.js` |
 | `interceptDamage` | 11 | `tree`×11 | ✅ READ | `battle_turn.js`, `intercept.js` |
 | `companionId` | 9 | `root`×9 | ✅ READ | `companionlives.js`, `companions.js`, `evolution.js` |

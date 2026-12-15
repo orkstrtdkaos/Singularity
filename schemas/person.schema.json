@@ -48,6 +48,21 @@
       "type": "array",
       "description": "97% — facts the character has learned about them."
     },
+    "abilities": {
+      "type": "array",
+      "description": "CCODE-847: the crafts on their sheet, as a player's are ({ abilityId, level, gainedDay }), written by growth (`commitGrowth`) when the story has shown them using one.",
+      "items": { "type": "object", "properties": { "abilityId": { "type": "string" }, "level": { "type": "number" }, "gainedDay": { "type": ["number", "null"] } }, "required": ["abilityId"] }
+    },
+    "ownCrafts": {
+      "type": "object",
+      "description": "CCODE-847: crafts that are this person's own, written through the JSON creation step from what the story showed them doing (`observedAs`), keyed `own-…`. Read beside the catalogue, never into it.",
+      "additionalProperties": { "type": "object", "required": ["id", "name", "functions"] }
+    },
+    "craftsAsked": {
+      "type": "object",
+      "description": "CCODE-847: the world-day each thing the story showed them doing was last asked to become a craft, so a miss waits before it is asked again.",
+      "additionalProperties": { "type": "number" }
+    },
     "skillsObserved": {
       "type": "array",
       "description": "97% — things the character has SEEN them do. Read by `contributionsOf` for what they bring to a fight or a watch."

@@ -960,15 +960,8 @@ export function errandOdds(character, assignment, ctx = {}) {
   if (kind) {
     // a MISSION: its kind's family or its second — and a kind they carry neither of is rolled as a need nobody covers (near-certain to fail)
     const pick = bestOf([kind.wants, kind.also].filter(Boolean));
-    // ⛔ CCODE-844 — WHAT THE ERRAND SCREEN SAYS THEY DO, THE DICE BELIEVE. Somebody the story made has no crafts on a sheet, so every errand of theirs rolled as a need
-    // nobody covers, at no headway at all, while the screen that sent them said they were exactly who to send. ⚑ Measured on Vell's: Dray, Dren and Corv, every kind.
-    // Who carries the family (their band's word for what they do, or their own record's) does it their own way, at their level, on the attribute it is done with.
-    const own = !pick ? [kind.wants, kind.also].filter(Boolean).find(f => familiesOfPerson(character, assignment?.npcId).has(f)) : null;
-    if (own) {
-      const R = jobRules(rules), rank = 1 + Math.floor(num(person.level, 1) / 10);
-      const { odds } = craftOdds(person.sheet || {}, { attribute: R.unitAttribute?.[own] || "practical", rank, name: "their own way with it" }, { rules, opposed, location, source: "the errand" });
-      return { dist: odds, shares: sharesOf(odds, E), level, family: own, craft: null, how: "own", person, steps };
-    }
+    // ⛑ CCODE-847: CCODE-844 rolled a stand-in here for people "with no crafts". It was a misreading: its test asked these dice with no
+    // function index, so every craft lost its family. In play the tick passes one, and a person met in play rolls on their sheet. Gone.
     const plan = planJob(jobFor(pick?.f || kind.wants), [person], { rules, fnIndex, location });
     return { dist: plan.dist, shares: sharesOf(plan.dist, E), level, family: pick?.f || kind.wants, craft: pick?.c?.name || null,
       how: pick ? "craft" : "uncovered", person, steps };
@@ -982,15 +975,6 @@ export function errandOdds(character, assignment, ctx = {}) {
   if (!pick) { const d = effort(person.sheet); return { dist: d, shares: sharesOf(d, E), level, family: named[0] || null, craft: null, how: "effort", person, steps }; }
   const plan = planJob(jobFor(pick.f), [person], { rules, fnIndex, location });
   return { dist: plan.dist, shares: sharesOf(plan.dist, E), level, family: pick.f, craft: pick.c.name || null, how: "craft", person, steps };
-}
-
-/** CCODE-844: what a person does, as the errand screen reads it: their band's word for it, and their own record's. Pure. */
-function familiesOfPerson(character, id) {
-  const out = new Set(); if (!id) return out;
-  for (const b of character?.bands || []) for (const c of contingentsOf(b)) if (String(c.npcId) === String(id)) for (const f of c.does || []) out.add(String(f).toUpperCase());
-  const rec = character?.npcRegistry?.[id] || null;
-  for (const f of [...(Array.isArray(rec?.does) ? rec.does : []), ...(rec ? familiesFromEvidence(rec) : [])]) out.add(String(f).toUpperCase());
-  return out;
 }
 
 /** The line a person's record carries after the dice — what moved, true to the rolls, and nothing the dice did not decide. Pure. */

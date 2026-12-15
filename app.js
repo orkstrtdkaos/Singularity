@@ -168,7 +168,7 @@ import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367:
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit } from "./engine/combatants.js";
 import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
-import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
+import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
 import { STANCE_NAMES, FIGHT_FAMILIES, FAMILY_WORDS, FAMILY_LANDS, stanceTable, stanceOf, allocateTurn, allyChoice, partyRound } from "./engine/orderofbattle.js";   // CCODE-448: the order of battle
@@ -248,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.38.4";
+const APP_VERSION = "2.39.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13329,6 +13329,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   }
   try {
     applyTurn(result.turn, resolution, playerWords, { settled });
+    growOwnCraftsAfter();   // ⛔ CCODE-847: one person who stays gets the crafts the story has shown them, after the beat
     // SNG-231 §2 (resilience): applyStep ISOLATED each op-group, so applyTurn completed even if one threw — the
     // turn stood AND every OTHER op (crucially newEncounter, so a duel starts) landed. Surface which group(s) were
     // lost, named, so it's diagnosable and the GM restates them next beat — without the old abort-cascade.
@@ -27250,6 +27251,35 @@ function toggleAsk(id) {
 /** The line over the box: who is about to be asked. Nothing while the question is already on its way. */
 /** ⛔ CCODE-846 (Aevi's F249): AN ASK THE GM SENT NO OP FOR IS READ OFF THE TELLING, once, on the cheap model, after the beat. A yes seats them as an op would have, a no is a no,
  *  and anything else says it couldn't be recorded, never that they said nothing. Without a key it says so at once. It never costs a beat. */
+/** ⛔ CCODE-847 — A PERSON WHO STAYS GETS SKILLS OF THEIR OWN (Erik: "if they stick around they get skills and grow as a defined npc").
+ *  After a beat, the one permanent person most met whose shown skills no craft expresses has them written, through the same JSON door
+ *  and born-whole check as the GM's `newAbility`, and kept on their record; the tick's growth puts them on their sheet. One at a time,
+ *  never blocking, never costing a beat. With no key nothing is asked, and they stay owed. */
+let _ownCraftsBusy = false;
+async function growOwnCraftsAfter() {
+  if (_ownCraftsBusy || !getApiKey() || !character?.npcRegistry) return;
+  const day = (() => { try { return absoluteWorldDay(); } catch { return null; } })();
+  const owing = Object.entries(character.npcRegistry)
+    .filter(([id, n]) => n && typeof n === "object" && !String(id).startsWith("companion-") && n.status !== "dead")
+    .map(([, n]) => ({ n, owed: craftsOwed(n, CONTENT.abilities || {}, { day }) }))
+    .filter(x => x.owed.length)
+    .sort((a, b) => (Number(b.n.met) || 0) - (Number(a.n.met) || 0))[0];
+  if (!owing) return;
+  _ownCraftsBusy = true;
+  const me = character, verbs = genContractDeps().vocabs["function_vocabulary.verbs"];
+  const check = (def) => { const rep = checkBorn(def, "skill", CONTENT.consumerContract, { vocabs: genContractDeps().vocabs }); if (rep.gated && rep.verdict !== "clean") console.warn(`[born-contract] ${owing.n.name}'s craft ${describeBorn(rep)}`); };
+  let raw = null;
+  try {
+    const { system, user } = craftsAskFor(owing.n, owing.owed, { verbs });
+    raw = await callClaudeJSON([{ role: "user", content: user }], { task: "person-crafts", system });
+  } catch (err) { console.warn("[people] their crafts were not written:", err?.message); }
+  finally { _ownCraftsBusy = false; }
+  if (character !== me) return;
+  const kept = keepOwnCrafts(owing.n, raw, owing.owed, { verbs, day, check });
+  if (kept.length) console.log(`[people] ${owing.n.name} has ${kept.map(k => k.name).join(", ")} now`);
+  saveCharacter(character);
+}
+
 function readAnswersAfter(asks, told) {
   const mine = character;
   const land = (results) => {

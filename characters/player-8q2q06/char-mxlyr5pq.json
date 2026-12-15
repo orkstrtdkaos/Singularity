@@ -1210,7 +1210,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -8,
+      "relationship": -6,
       "history": [
         "[d4] Her count carries down the passage steady; Maren heard under it that she believes what she said about the three taught the old counts.",
         "[d4] Her count carries down the passage steady; Maren heard under it that she believes what she said about the three taught and fears the answer below.",
@@ -1258,20 +1258,8 @@
           3,
           4
         ],
-        "big": 3,
+        "big": 4,
         "log": [
-          {
-            "day": 4,
-            "scene": "6:4",
-            "turn": 18,
-            "did": "served",
-            "by": 0,
-            "how": "you attempted the system and it collapsed before you could read it",
-            "want": "maintain control of how much you learn and when",
-            "from": "mind",
-            "secret": true,
-            "held": "they are on the other side of “The Thin Door”"
-          },
           {
             "day": 4,
             "scene": "7:4",
@@ -1397,6 +1385,18 @@
             "from": "record",
             "secret": true,
             "side": true
+          },
+          {
+            "day": 4,
+            "scene": "9:4",
+            "turn": 41,
+            "did": "served",
+            "by": 2,
+            "how": "you promised to ask again, showing patient respect for the boundary",
+            "want": "to know if the ring's secret can be safely shared",
+            "from": "mind",
+            "cost": "your certainty and speed toward the answer",
+            "big": true
           }
         ],
         "against": {
@@ -8763,8 +8763,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797332143234,
-  "rev": 422,
+  "updatedAt": 1797332144781,
+  "rev": 424,
   "corrections": [
     {
       "kind": "purse",
@@ -11852,15 +11852,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 60,
+    "asked": 61,
     "failed": 0,
-    "ms": 81880,
-    "read": 171389,
-    "wrote": 4422,
+    "ms": 83591,
+    "read": 174210,
+    "wrote": 4553,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 32,
+    "dropped": 33,
     "log": [
       {
         "day": 2,
@@ -11943,12 +11943,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "the hand that tied them taught that order to three people, two of whom were now on the landing",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "it is both, held and holding worn into one weight",
         "why": "those words aren't in the telling"
       },
@@ -11998,6 +11992,12 @@
         "day": 4,
         "kind": "out",
         "words": "it was cut on purpose so that what is held here does not sit in the dark",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "Under the quiet in the opened seam is a long, worn grief for the one who sealed the passage, a hand that chose and chose again and was never thanked; the patience knows that one's shape and misses it.",
         "why": "those words aren't in the telling"
       }
     ]
@@ -13207,7 +13207,7 @@
         "costed": 7,
         "plain": 148035,
         "kept": 83442,
-        "checked": 6,
+        "checked": 7,
         "read": 319272,
         "out": 1
       }
@@ -14430,13 +14430,13 @@
     },
     "n": 41,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 42,
-    "asked": 40,
+    "beats": 43,
+    "asked": 41,
     "failed": 0,
-    "ms": 67814,
-    "read": 56509,
-    "wrote": 5249,
-    "up": 2,
+    "ms": 69354,
+    "read": 57908,
+    "wrote": 5355,
+    "up": 3,
     "down": 18,
     "held": 10,
     "talk": 3,
@@ -14832,6 +14832,19 @@
         "held": "",
         "from": "record",
         "secret": true
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -8,
+        "by": 2,
+        "now": -6,
+        "want": "to know if the ring's secret can be safely shared",
+        "how": "you promised to ask again, showing patient respect for the boundary",
+        "held": "",
+        "from": "mind",
+        "cost": "your certainty and speed toward the answer"
       }
     ],
     "refused": [

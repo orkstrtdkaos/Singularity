@@ -10575,7 +10575,6 @@
         "label": "Verath-Sem",
         "kind": "person",
         "facts": [
-          "[d9] Day 9 dawn: named by Aevi as its maker. Authored the authentication key Aevi was carrying when sent. The lower chamber's geometry recognized the name independently. Whether Verath-Sem chose to break the record in transit is unknown — that part is not in what the room held.",
           "[d9] Named by Aevi as its maker—the one who authored the authentication key. Also carved into the stone ledger at the secondary system's binding chamber, evidence of direct involvement with the secondary system's design or abandonment. Unknown whether Verath-Sem knew the Council's plan to hide the…",
           "[d9] Carved into the stone ledger at the secondary system's binding chamber—evidence of direct involvement with the secondary system's design or abandonment. Aevi named Verath-Sem as its maker, author of the authentication key. Whether Verath-Sem knew the Council's plan to hide the secondary system, or…",
           "[d9] Pre-Transition Archive engineer with access to the deepest stacks. Authored Aevi's authentication key. Involved in the design or abandonment of the secondary purification system—their name is carved at the binding chamber's heart. Whether they knew the Council's plan to hide the system remains…",
@@ -10595,7 +10594,13 @@
         "aliases": [],
         "createdDay": 9,
         "updatedDay": 9,
-        "entityId": "verath-sem"
+        "entityId": "verath-sem",
+        "summary": "Verath-Sem was a Pre-Transition Archive engineer in the water systems division with authority-level access to the deepest classified stacks. Aevi named Verath-Sem as its maker, the author of the authentication key it carried, and Verath-Sem's name is carved into the secondary system's binding-chamber stone, indicating involvement in its design or abandonment. The Council restricts the full record to locked files, leaving only sanitized teaching entries to archivists, and one of those entries was quietly pulled from the index with no notice. Whether Verath-Sem knew of the Council's plan to hide the secondary system, or chose to break the record in transit, is unknown.",
+        "summarisedAt": 6,
+        "summaryDay": 9,
+        "archive": [
+          "[d9] Day 9 dawn: named by Aevi as its maker. Authored the authentication key Aevi was carrying when sent. The lower chamber's geometry recognized the name independently. Whether Verath-Sem chose to break the record in transit is unknown — that part is not in what the room held."
+        ]
       },
       "the-preparation-order": {
         "id": "the-preparation-order",
@@ -10654,32 +10659,19 @@
         "label": "Anomaly on the Northeast Bearing",
         "kind": "mystery",
         "facts": [
-          "[d9] Day 9 dawn, half an hour northeast-by-east of the lower chamber: Motes' Vigil caught a pressure in the field that sits outside the zone's own interference pattern. Not a creature, not a named threat — a note of difference on the bearing toward the upstream structure. Aevi cannot name it at this…"
-        ],
-        "links": [
-          "the-preparation-order",
-          "second-river-rising",
-          "aevi_the_watcher",
-          "what-the-water-remembers"
-        ],
-        "aliases": [],
-        "createdDay": 9,
-        "updatedDay": 9
-      },
-      "the-anomaly-northeast": {
-        "id": "the-anomaly-northeast",
-        "label": "The Anomaly Ahead",
-        "kind": "mystery",
-        "facts": [
+          "[d9] Day 9 dawn, half an hour northeast-by-east of the lower chamber: Motes' Vigil caught a pressure in the field that sits outside the zone's own interference pattern. Not a creature, not a named threat — a note of difference on the bearing toward the upstream structure. Aevi cannot name it at this…",
           "[d9] Day 9 dawn: a Resonant Sight probe of the anomaly on the northeast-by-east bearing scattered before reaching it — the interference layer pushed back in a directed way inconsistent with passive zone static. Aevi judged it active and aware that it was probed. Nature and distance remain unknown."
         ],
         "links": [
-          "second-river-rising",
           "the-preparation-order",
+          "second-river-rising",
           "aevi_the_watcher",
+          "what-the-water-remembers",
           "teva-directional-interval-count"
         ],
-        "aliases": [],
+        "aliases": [
+          "The Anomaly Ahead"
+        ],
         "createdDay": 9,
         "updatedDay": 9
       },
@@ -10819,7 +10811,8 @@
         "facts": [
           "[d9] The Radiant water-accountability office is building a secondary purification system in secret, racing against the preparation order's completion timeline. They chose infrastructure over intervention.",
           "[d9] The Radiant Council's secondary purification system is built but incomplete—it cannot be activated without the authentication sequence housed in the upstream pre-Transition structure. They chose to hide the preparation order rather than stop it, and their fallback depends on reaching the upstream…",
-          "[d9] The Radiant Council built a post-filtration chemical system to handle water that no longer matches the original arrays' specifications after the preparation order completes. It is incomplete. It will handle maybe sixty percent of household draws if the Council diverts every reserve they have. The…"
+          "[d9] The Radiant Council built a post-filtration chemical system to handle water that no longer matches the original arrays' specifications after the preparation order completes. It is incomplete. It will handle maybe sixty percent of household draws if the Council diverts every reserve they have. The…",
+          "[d9] The Radiant Council deliberately ordered bearing markers moved to conceal the upstream structure's location. Rather than stopping the preparation order, they chose to build a hidden secondary purification system—a choice that depends entirely on reaching the upstream structure first and retrieving…"
         ],
         "links": [
           "what-the-water-remembers",
@@ -10828,7 +10821,8 @@
           "sorel"
         ],
         "aliases": [
-          "Council's Fallback — Tied to the Key"
+          "Council's Fallback — Tied to the Key",
+          "The Council's Choice"
         ],
         "createdDay": 9,
         "entityId": "radiant-folk",
@@ -10850,23 +10844,6 @@
         "createdDay": 9,
         "updatedDay": 9
       },
-      "the-councils-choice": {
-        "id": "the-councils-choice",
-        "label": "The Council's Choice",
-        "kind": "event",
-        "facts": [
-          "[d9] The Radiant Council deliberately ordered bearing markers moved to conceal the upstream structure's location. Rather than stopping the preparation order, they chose to build a hidden secondary purification system—a choice that depends entirely on reaching the upstream structure first and retrieving…"
-        ],
-        "links": [
-          "what-the-water-remembers",
-          "second-river-rising",
-          "the-preparation-order",
-          "sorel"
-        ],
-        "aliases": [],
-        "createdDay": 9,
-        "updatedDay": 9
-      },
       "the-authentication-sequence": {
         "id": "the-authentication-sequence",
         "label": "The Authentication Sequence",
@@ -10876,7 +10853,7 @@
         ],
         "links": [
           "what-the-water-remembers",
-          "the-councils-choice",
+          "radiant-folk",
           "the-preparation-order"
         ],
         "aliases": [],
@@ -10936,15 +10913,19 @@
         "label": "The Upstream Structure — Reached",
         "kind": "place",
         "facts": [
-          "[d9] The party has crossed the shimmer and reached the upstream pre-Transition structure. Hemispherical stone chamber with precise geometric dressing. Machinery running at full preparation cycle beneath the mound. The structure recognizes Aevi's arrival. Hours remain before the preparation order…"
+          "[d9] The party has crossed the shimmer and reached the upstream pre-Transition structure. Hemispherical stone chamber with precise geometric dressing. Machinery running at full preparation cycle beneath the mound. The structure recognizes Aevi's arrival. Hours remain before the preparation order…",
+          "[d9] The hemispherical chamber is a precise receiving mechanism—every seam resonates at the four-second interval, every curve was made to listen. The chamber holds machinery beneath the floor. A ramp spirals downward into deeper levels where the preparation cycle runs. The structure was not built to…"
         ],
         "links": [
           "what-the-water-remembers",
           "second-river-rising",
           "aevi_the_watcher",
-          "sorel"
+          "sorel",
+          "upstream-structure-machinery"
         ],
-        "aliases": [],
+        "aliases": [
+          "The Upstream Structure's Interior"
+        ],
         "createdDay": 9,
         "entityId": "upstream-mound",
         "updatedDay": 9
@@ -10966,23 +10947,6 @@
         "aliases": [
           "The Structure's True Design"
         ],
-        "createdDay": 9,
-        "updatedDay": 9
-      },
-      "upstream-structure-interior": {
-        "id": "upstream-structure-interior",
-        "label": "The Upstream Structure's Interior",
-        "kind": "place",
-        "facts": [
-          "[d9] The hemispherical chamber is a precise receiving mechanism—every seam resonates at the four-second interval, every curve was made to listen. The chamber holds machinery beneath the floor. A ramp spirals downward into deeper levels where the preparation cycle runs. The structure was not built to…"
-        ],
-        "links": [
-          "what-the-water-remembers",
-          "second-river-rising",
-          "aevi_the_watcher",
-          "upstream-structure-machinery"
-        ],
-        "aliases": [],
         "createdDay": 9,
         "updatedDay": 9
       },
@@ -11039,7 +11003,6 @@
         "label": "The Council's Secondary Purification System",
         "kind": "mystery",
         "facts": [
-          "[d9] The Radiant Council built a hidden secondary purification system designed to treat water remade by the preparation order. It is buried two levels below the upstream structure, threaded with filtration matrices that don't match current Harmonic or Radiant designs. It is incomplete—crystal nodes sit…",
           "[d9] A pre-Transition purification system buried two levels beneath the upstream structure, deliberately designed to require both Harmonic and Radiant engineering to complete. Three key chambers sit empty, waiting for components that would bind the two civilizations' power fields into a unified…",
           "[d9] Two levels beneath the hemispherical chamber—a vast honeycomb of resonance chambers carved from living stone. Deliberately designed as a collaboration-lock: three empty chambers require both Harmonic and Radiant components to complete it. Whoever designed it built bottleneck into the system…",
           "[d9] A collaboration-locked design requiring both Harmonic and Radiant power to complete. Three empty chambers sit at the binding chamber's heart, waiting for components neither civilization has built. Designed with a deliberate bottleneck—cooperation is the only path to activation. Verath-Sem was…",
@@ -11062,7 +11025,13 @@
           "The Secondary Purification System"
         ],
         "createdDay": 9,
-        "updatedDay": 9
+        "updatedDay": 9,
+        "summary": "The Radiant Council built a hidden secondary purification system two levels beneath the upstream structure, designed to treat water remade by the preparation order and meant to run in parallel with it. Its geometry requires both Harmonic and Radiant engineering to complete: three key chambers sit empty, a deliberate collaboration-lock with a bottleneck that makes cooperation the only path to activation. Its stated purpose is contradictory across the records, which give water purification, a holding-structure to slow two civilizations so a precursor presence beneath the valley could wake, and control over whether transformed water spreads valley-wide, and the records do not reconcile these.",
+        "summarisedAt": 6,
+        "summaryDay": 9,
+        "archive": [
+          "[d9] The Radiant Council built a hidden secondary purification system designed to treat water remade by the preparation order. It is buried two levels below the upstream structure, threaded with filtration matrices that don't match current Harmonic or Radiant designs. It is incomplete—crystal nodes sit…"
+        ]
       },
       "what-the-water-remembers": {
         "id": "what-the-water-remembers",
@@ -11874,7 +11843,22 @@
       }
     },
     "notSame": [
-      "maren-voss-tuning-warden::missing-apprentice-teva"
+      "maren-voss-tuning-warden::missing-apprentice-teva",
+      "chamber-structural-question::teva-anselvar-missing-apprentice",
+      "forward-stone-alcove-mark::teva-anselvar-missing-apprentice",
+      "council-water-survey::what-the-water-remembers",
+      "the-council-s-choice::the-secondary-system",
+      "chamber-structural-question::forward-stone-alcove-mark",
+      "structure-awareness::the-preparation-order",
+      "council-water-survey::radiant-folk",
+      "council-water-survey::the-councils-choice",
+      "authentication-gate-mechanism::the-authentication-sequence",
+      "structure-certainty::upstream-structure-machinery",
+      "structure-certainty::upstream-structure-mechanism",
+      "chamber-structural-question::courier-reagent-mystery",
+      "courier-reagent-mystery::the-council-s-choice",
+      "harmonic-heights-terrace::second-step-boundary-marker",
+      "council-knowledge::power-harmonic-heights"
     ],
     "mergeUndo": [
       {
@@ -11921,6 +11905,132 @@
           "entityId": null
         },
         "relinked": []
+      },
+      {
+        "at": "2026-12-15T04:42:53.552Z",
+        "source": {
+          "id": "upstream-structure-interior",
+          "label": "The Upstream Structure's Interior",
+          "kind": "place",
+          "facts": [
+            "[d9] The hemispherical chamber is a precise receiving mechanism—every seam resonates at the four-second interval, every curve was made to listen. The chamber holds machinery beneath the floor. A ramp spirals downward into deeper levels where the preparation cycle runs. The structure was not built to…"
+          ],
+          "links": [
+            "what-the-water-remembers",
+            "second-river-rising",
+            "aevi_the_watcher",
+            "upstream-structure-machinery"
+          ],
+          "aliases": [],
+          "createdDay": 9,
+          "updatedDay": 9
+        },
+        "targetId": "upstream-mound",
+        "targetBefore": {
+          "facts": [
+            "[d9] The party has crossed the shimmer and reached the upstream pre-Transition structure. Hemispherical stone chamber with precise geometric dressing. Machinery running at full preparation cycle beneath the mound. The structure recognizes Aevi's arrival. Hours remain before the preparation order…"
+          ],
+          "links": [
+            "what-the-water-remembers",
+            "second-river-rising",
+            "aevi_the_watcher",
+            "sorel"
+          ],
+          "aliases": [],
+          "entityId": "upstream-mound",
+          "summary": null,
+          "summarisedAt": null,
+          "createdDay": 9,
+          "updatedDay": 9
+        },
+        "relinked": [],
+        "relinkedBoth": []
+      },
+      {
+        "at": "2026-12-15T04:42:53.554Z",
+        "source": {
+          "id": "the-anomaly-northeast",
+          "label": "The Anomaly Ahead",
+          "kind": "mystery",
+          "facts": [
+            "[d9] Day 9 dawn: a Resonant Sight probe of the anomaly on the northeast-by-east bearing scattered before reaching it — the interference layer pushed back in a directed way inconsistent with passive zone static. Aevi judged it active and aware that it was probed. Nature and distance remain unknown."
+          ],
+          "links": [
+            "second-river-rising",
+            "the-preparation-order",
+            "aevi_the_watcher",
+            "teva-directional-interval-count"
+          ],
+          "aliases": [],
+          "createdDay": 9,
+          "updatedDay": 9
+        },
+        "targetId": "zone-interference-anomaly",
+        "targetBefore": {
+          "facts": [
+            "[d9] Day 9 dawn, half an hour northeast-by-east of the lower chamber: Motes' Vigil caught a pressure in the field that sits outside the zone's own interference pattern. Not a creature, not a named threat — a note of difference on the bearing toward the upstream structure. Aevi cannot name it at this…"
+          ],
+          "links": [
+            "the-preparation-order",
+            "second-river-rising",
+            "aevi_the_watcher",
+            "what-the-water-remembers"
+          ],
+          "aliases": [],
+          "entityId": null,
+          "summary": null,
+          "summarisedAt": null,
+          "createdDay": 9,
+          "updatedDay": 9
+        },
+        "relinked": [],
+        "relinkedBoth": []
+      },
+      {
+        "at": "2026-12-15T04:42:53.554Z",
+        "source": {
+          "id": "the-councils-choice",
+          "label": "The Council's Choice",
+          "kind": "event",
+          "facts": [
+            "[d9] The Radiant Council deliberately ordered bearing markers moved to conceal the upstream structure's location. Rather than stopping the preparation order, they chose to build a hidden secondary purification system—a choice that depends entirely on reaching the upstream structure first and retrieving…"
+          ],
+          "links": [
+            "what-the-water-remembers",
+            "second-river-rising",
+            "the-preparation-order",
+            "sorel"
+          ],
+          "aliases": [],
+          "createdDay": 9,
+          "updatedDay": 9
+        },
+        "targetId": "radiant-folk",
+        "targetBefore": {
+          "facts": [
+            "[d9] The Radiant water-accountability office is building a secondary purification system in secret, racing against the preparation order's completion timeline. They chose infrastructure over intervention.",
+            "[d9] The Radiant Council's secondary purification system is built but incomplete—it cannot be activated without the authentication sequence housed in the upstream pre-Transition structure. They chose to hide the preparation order rather than stop it, and their fallback depends on reaching the upstream…",
+            "[d9] The Radiant Council built a post-filtration chemical system to handle water that no longer matches the original arrays' specifications after the preparation order completes. It is incomplete. It will handle maybe sixty percent of household draws if the Council diverts every reserve they have. The…"
+          ],
+          "links": [
+            "what-the-water-remembers",
+            "second-river-rising",
+            "the-preparation-order",
+            "sorel"
+          ],
+          "aliases": [
+            "Council's Fallback — Tied to the Key"
+          ],
+          "entityId": "radiant-folk",
+          "summary": null,
+          "summarisedAt": null,
+          "createdDay": 9,
+          "updatedDay": 9
+        },
+        "relinked": [
+          "the-authentication-sequence"
+        ],
+        "relinkedBoth": []
       }
     ],
     "refused": [
@@ -12361,8 +12471,8 @@
     "stalwart"
   ],
   "actionCount": 257,
-  "updatedAt": 1797309567748,
-  "rev": 303,
+  "updatedAt": 1797309773555,
+  "rev": 305,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14833,5 +14943,141 @@
       "name": "Sorel",
       "at": "disputed_zone_fringe"
     }
-  ]
+  ],
+  "localLayouts": {
+    "disputed_zone_fringe": {
+      "radiusMetres": 800,
+      "extent": [
+        {
+          "id": "disputed_zone_fringe:built",
+          "name": null,
+          "kind": "built",
+          "bearing": 0,
+          "fromMetres": 0,
+          "radiusMetres": 240,
+          "generated": true
+        },
+        {
+          "id": "disputed_zone_fringe:field0",
+          "name": null,
+          "kind": "field",
+          "bearing": 166.89616592321545,
+          "fromMetres": 534,
+          "radiusMetres": 510,
+          "generated": true
+        },
+        {
+          "id": "disputed_zone_fringe:field1",
+          "name": null,
+          "kind": "field",
+          "bearing": -164.852915675845,
+          "fromMetres": 563,
+          "radiusMetres": 500,
+          "generated": true
+        },
+        {
+          "id": "disputed_zone_fringe:wood0",
+          "name": null,
+          "kind": "wood",
+          "bearing": 86.35098198987544,
+          "fromMetres": 566,
+          "radiusMetres": 420,
+          "generated": true
+        }
+      ],
+      "sites": [
+        {
+          "id": "the-upstream-mound",
+          "name": "The Upstream Mound",
+          "kind": "square",
+          "localMap": {
+            "bearing": 168,
+            "metres": 640
+          },
+          "basis": "road",
+          "placedBecause": "its name says nothing about where it sits — placed on a road out, in turn; on a road out (echo_river_crossing, bearing 168°) — ⚠️ no `toward` given, so WHICH road is a guess",
+          "generated": true,
+          "visited": true
+        },
+        {
+          "id": "the-upstream-hemispherical-chamber",
+          "name": "The Upstream Hemispherical Chamber",
+          "kind": "square",
+          "localMap": {
+            "bearing": -163,
+            "metres": 640
+          },
+          "basis": "road",
+          "placedBecause": "its name says nothing about where it sits — placed on a road out, in turn; on a road out (harmonic_heights_terrace, bearing -163°) — ⚠️ no `toward` given, so WHICH road is a guess",
+          "generated": true,
+          "visited": true
+        },
+        {
+          "id": "the-secondary-system-s-binding-chamber",
+          "name": "The Secondary System's Binding Chamber",
+          "kind": "square",
+          "localMap": {
+            "bearing": 170,
+            "metres": 640
+          },
+          "basis": "road",
+          "placedBecause": "its name says nothing about where it sits — placed on a road out, in turn; on a road out (radiant_plateau_edge, bearing 170°) — ⚠️ no `toward` given, so WHICH road is a guess",
+          "generated": true,
+          "visited": true
+        }
+      ],
+      "generated": true,
+      "_measured": {
+        "uphillBearing": null,
+        "relief": null,
+        "riverBearing": null,
+        "riverDistanceDeg": null,
+        "roadsOut": [
+          {
+            "to": "echo_river_crossing",
+            "bearing": 168,
+            "mi": 358.88821639414607
+          },
+          {
+            "to": "harmonic_heights_terrace",
+            "bearing": -163,
+            "mi": 1501.2631464408573
+          },
+          {
+            "to": "radiant_plateau_edge",
+            "bearing": 170,
+            "mi": 1299.6436527379337
+          },
+          {
+            "to": "thornwake_glade",
+            "bearing": -164,
+            "mi": 1594.7298840151352
+          },
+          {
+            "to": "kestrels_roost",
+            "bearing": -132,
+            "mi": 1958.067071391874
+          },
+          {
+            "to": "greywater_stilts",
+            "bearing": -157,
+            "mi": 1154.534638085663
+          },
+          {
+            "to": "gen-disputed-zone-far-side",
+            "bearing": 0,
+            "mi": 0.00002219811480254144
+          },
+          {
+            "to": "the-low-lamp-inn",
+            "bearing": 170,
+            "mi": 2274.376392291384
+          }
+        ]
+      },
+      "kind": "region",
+      "placeId": "disputed_zone_fringe"
+    }
+  },
+  "_codexDigest": "Your codex has gathered itself — 3 scattered entries merged under The Upstream Structure — Reached, Anomaly on the Northeast Bearing, The Council's Secondary System. 15 looked alike but aren't the same thing — I won't ask again."
 }

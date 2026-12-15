@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.29 (CCODE-867 to 894).
+For Aevi. This covers 2.39.12 to 2.39.30 (CCODE-867 to 897).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -169,3 +169,25 @@ The census now reads the code as well as the saves. Any field the code starts wr
   - Sol, left at the Brine Stair, isn't weighed, warmed or put in `saw` at the landing.
   - Companions still go with you.
   - Not built: marking someone as staying ("at the sill" in the Company block) and the road card leaving them out. Both need a way to say who stays, so I've left them for a follow-up.
+
+## 2.39.30 (CCODE-895 to 897): who helped you, whose hands, Power looks
+
+- **P92, Sol cooled for "Go in".**
+  - The judge is now told that what somebody said and did in the moment counts above a want nobody has seen, and it answers "helped" for each person.
+  - Somebody who told Maren to do it, or helped her do it, isn't crossed by it, and isn't marked against the quest for it. An old mark comes off, the way a kept word takes it off.
+  - Somebody who really works against a quest still cools.
+- **S48, Corvane across town.**
+  - When a quest goes further, only those against it who are here cool for it. Corvane, across town, doesn't hear of a stage closed at the sill.
+- The one-letter want ("A") was already refused in CCODE-852.
+- **P124, one question to Marrow rolled three ways.**
+  - Offered, a choice that *is* asking someone here (it starts with "Ask Marrow…", "Ask Motet to…") no longer carries your craft or your energy. It's their roll.
+  - When the craft on it is theirs, like Attended End, they use it: "Marrow’s roll, Attended End".
+  - Typed, the work's own verb is read for what it does: "read" finds a craft that reveals, "set" one that mends. A lift ("empower") is never the work.
+  - A companion asked to do what one of its own crafts is for isn't in doubt, at any bond, so there's no asking roll.
+  - When an asking is rolled, the line says so: "Your asking — … · Corvane won’t", or "Your asking: 40 vs 63 · Corvane agreed".
+- **P125, the invitation.**
+  - Asking someone to come along, to get their coat, to agree or to give their word is your asking, never their work. This is in the code and in what the act reader is told.
+- **F303.** A look line set in daylight ("in clear even daylight", "under a pale sky") is painted on a pale ground in daylight. A line can also name its own ground ("…; ground: dawn mist over a river"). Powers that give off light keep the dark ground that shows them.
+- **U60.** While a picture draws, a frame its size holds its place, so nothing below moves when it lands. If nothing is drawn, your words come back.
+- **U61.** Each Draw and Approve button names its craft for a screen reader ("Draw Answered Motion"), and the section has room above it.
+- **Also:** a person's record now declares `isMinor`. The engine writes it on anyone the record shows is under 18, so they are kept out of romance and pictures. A save from play held one before the schema knew the field, and `schema_census` went red on main.

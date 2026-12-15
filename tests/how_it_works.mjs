@@ -25157,7 +25157,7 @@ console.log("\n── §315 · the phantom axis — one door into the fingerprin
     && /driftAlignment\(character, resolution\.action\.axes, \{ ids: spectrumIdsOf\(CONTENT\), mode: "toward"/.test(A315)
     && /driftAlignment\(character, ab\.axes \|\| \{\}, \{ ids: spectrumIdsOf\(CONTENT\), mode: "peril"/.test(A315));
   check("§315: ⛔ every GM turn's choices and a craft it mints are cleaned where the turn arrives — before anything reads them — and a drop is COUNTED for the dev report",
-    /async function landTurn\(result, [^\n]*\n[\s\S]{0,1500}const ids436 = spectrumIdsOf\(CONTENT\)/.test(A315)   /* CCODE-885: one call longer (stretchedOffers) */ && !/applyTurn\(/.test((A315.match(/async function landTurn\([\s\S]*?const ids436/) || ["applyTurn("])[0])
+    /async function landTurn\(result, [^\n]*\n[\s\S]{0,2400}const ids436 = spectrumIdsOf\(CONTENT\)/.test(A315)   /* CCODE-885: one call longer (stretchedOffers); CCODE-896: and theirHands, with its comment */ && !/applyTurn\(/.test((A315.match(/async function landTurn\([\s\S]*?const ids436/) || ["applyTurn("])[0])
     && /const r = cleanAxes\(ch\.axes, ids436\); ch\.axes = r\.axes;/.test(A315) && /result\.turn\.newAbility\.axes = r\.axes;/.test(A315)
     && /character\._axesDropped = \[[\s\S]{0,160}drops436\.map\(d => \(\{ at: [^\n]*from: d\.from/.test(A315));
   const G315 = rd("engine/gambit.js").replace(/\r\n/g, "\n");
@@ -43870,7 +43870,7 @@ console.log("\n── §533 · hours said, a not yet, a walk, a side, a craft na
   const fresh = { id: "sol", name: "Sol", regard: {} }, w2 = { name: "Maren", quests: [q], npcRegistry: { sol: fresh } };
   check("§533: …a promise of theirs for the quest, kept since, takes it off; and nothing marks anybody without a want that it fail", R.sideOf(kept, kept.npcRegistry.motet) === null && R.setSide(w2, fresh, "door", { want: "to set the pace of what Maren learns", day: 3 }) === null && !fresh.regard.against && !!R.setSide(w2, fresh, "door", { want: "Maren gone home", day: 3 }));
   const rr = R.readRegard(JSON.stringify({ people: [{ n: 1, it: "neither", against: "A", fails: "the ring never read" }] }), [{ person: fresh, wants: [] }], { quests: [q] }), ask = R.regardAsk(w2, [{ person: fresh, wants: [] }], { quests: [q] }).system;
-  check("§533: …the judge is asked what they want instead, and it has to be the quest failing", rr.fails[0] === "the ring never read" && /"fails" is what they want instead[^\n]*has to be that quest failing/.test(ask) && /"fails": ""\}\]\}/.test(ask));
+  check("§533: …the judge is asked what they want instead, and it has to be the quest failing", rr.fails[0] === "the ring never read" && /"fails" is what they want instead[^\n]*has to be that quest failing/.test(ask) && /"fails": "", "helped": false\}\]\}/.test(ask));   // CCODE-895 adds "helped"
   // F255
   const maren = { name: "Maren", abilities: ["pattern_sense", "named_exclusion"].map(abilityId => ({ abilityId, level: 1 })) };
   const pick = (words, id = "named_exclusion") => G.craftsSaid({ abilityId: id, comboAbilities: [], novelUse: true, noveltyHint: "x" }, words, maren, CT.abilities);
@@ -44245,7 +44245,7 @@ console.log("\n── §546 · power looks on the Author page (CCODE-862) ──
     rj("schemas/ability.schema.json").properties?.powerLook?.type === "string" && rj("schemas/ability.schema.json").additionalProperties === false);
   check("§546: the Author page shows the section and wires its buttons, after the reference pictures",
     /\$\{powerLooksHtml\(\)\}/.test(A) && /wireSheets\(app\);\n\s+wirePowerLooks\(app\);/.test(A)
-    && /data-power-draw="\$\{kind\}">\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /\$\{approveDoors\("data-power-yes", kind, s\)\}/.test(A) && /: `<button class="btn" \$\{attr\}="\$\{kind\}">Approve<\/button> `/.test(A));   // §31.3: a door per picture; CCODE-867: the keep choice is made here
+    && /data-power-draw="\$\{kind\}" aria-label="\$\{esc\(`\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw"\} \$\{who\}`\)\}">\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /\$\{approveDoors\("data-power-yes", kind, s, who\)\}/.test(A) && /: `<button class="btn" \$\{attr\}="\$\{kind\}"\$\{named\("Approve"\)\}>Approve<\/button> `/.test(A));   // CCODE-897 (U61): each door says whose picture   // §31.3: a door per picture; CCODE-867: the keep choice is made here
   check("§546: ⛑ an approved one is kept for everybody as a 'power' look, as a legend's power picture is",
     /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, key\), [^}]*kind, authored: true, \.\.\.also \}\), kind\)/.test(A) && /await keep\("power", url, got\.key/.test(A));   // §31.3: the plain one, made from the showcase
   const withLine = Object.values(C.abilities || {}).filter(a => S.craftPowerFig(a)).length;
@@ -44287,7 +44287,7 @@ console.log("\n── §547 · edit the words before drawing (CCODE-863) ──"
   check("§547: changing the words alone goes through the world's one door for looks, and keeps the picture",
     put.where === "look" && put.landed.appearance === "new words" && put.landed.image === url);
   check("§547: on the Author page, Draw it and Redraw open the words first, for the reference pictures and the power looks alike",
-    /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /b\.onclick = \(\) => \{ const kind = b\.dataset\.powerDraw, at = lookKey\(kind, fig\.id\);\s+openWords\(b\.closest\("\.sheet-cell"\), kind/.test(A)
+    /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /b\.onclick = \(\) => \{ const kind = b\.dataset\.powerDraw, at = lookKey\(kind, fig\.id\);\s+const cell = b\.closest\("\.sheet-cell"\);\s+openWords\(cell, kind/.test(A)   /* CCODE-897: the cell holds the picture's room */
     && /Approve for this picture only/.test(A) && /Approve, and keep these words for everyone/.test(A));   // CCODE-867: chosen at the approval, not before the drawing
   check("§547: ⛑ the record's words go to the world first, with who and when, and only a change does; Redraw starts from the last try's words",
     /async function keepRecordWords\(kind, fig, own\) \{[\s\S]{0,200}?const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: own\.line, style:/.test(A)   // CCODE-867: when the picture is approved
@@ -44345,7 +44345,7 @@ console.log("\n── §548 · a new use costs energy and risk, never the chance
   check("§548: the energy is on the button before it is pressed: spendOf prices the stretch, and the roll carries it and the Wits share to the dice",
     /const nv = noveltyOf\(choice\), stretch = nv\.novel \? novelStretch\(\{ \.\.\.choice, \.\.\.nv \}, CONTENT\.rules\) : null;/.test(A)
     && /witsShare: novelShare\(CONTENT\.rules\?\.subAttributeLadder, character\)/.test(A) && /if \(nv\.novel\) \{ action\.stretch = nv\.stretch; action\.witsShare = nv\.witsShare; \}/.test(A)
-    && /stretch: intent\.stretch \|\| null/.test(A) && !/discoveryBonus \?\? 10/.test(A));
+    && /stretch: theirs896 \? null : intent\.stretch \|\| null/.test(A) && !/discoveryBonus \?\? 10/.test(A));   // CCODE-896: none when it is their hands
   check("§548: ⛔ TOO TIRED TO BE CLEVER — when only the new ground is out of reach, the player is told so, and that the usual use still is not",
     /Too tired to be clever: a new use of a craft costs more than you have left\. Use it as it is meant, or rest first\./.test(A) && /spend\.novelExtra > 0 && character\.energy >= energyCost - spend\.novelExtra/.test(A));
   const nov = new Function("CONTENT", "esc", "shortName", "novelStretch", A.slice(A.indexOf("function noveltyLineHtml(r)"), A.indexOf("function choiceRoll(")) + "; return noveltyLineHtml;")({ rules: { ...rules, xp: { novelBonus: 8 } } }, s => s, s => s, R.novelStretch);
@@ -44616,8 +44616,8 @@ console.log("\n── §553 · the words filled in, the keep choice at the appro
     !/type="radio"/.test(A.slice(A.indexOf("function wordsBox("), A.indexOf("function openWords("))) && /async function drawSheetTry\(\{ kind, fig, at, words, urlFor \}\)/.test(A)
     && !/pushCanonLook/.test(A.slice(A.indexOf("async function drawSheetTry("), A.indexOf("async function keepRecordWords("))) && /then you choose this picture only, or everyone/.test(A));
   check("§553: ⛔ THE CHOICE IS MADE AT THE APPROVAL, with the picture in front of you: two doors when the words were changed, one when they weren't",
-    /s\.ownWaits && kind !== "sheet"\n\s+\? `<button class="btn" \$\{attr\}="\$\{kind\}" data-keep="once">\$\{KEEP_SAID\.once\}<\/button> <button class="btn" \$\{attr\}="\$\{kind\}" data-keep="record">\$\{KEEP_SAID\.record\}<\/button> `/.test(A)
-    && (A.match(/const toRecord = own && b\.dataset\.keep === "record"/g) || []).length === 2 && (A.match(/approveDoors\("data-(?:sheet|power)-yes", kind, s\)/g) || []).length === 2);
+    /s\.ownWaits && kind !== "sheet"\n\s+\? `<button class="btn" \$\{attr\}="\$\{kind\}" data-keep="once"\$\{named\(KEEP_SAID\.once\)\}>\$\{KEEP_SAID\.once\}<\/button> <button class="btn" \$\{attr\}="\$\{kind\}" data-keep="record"\$\{named\(KEEP_SAID\.record\)\}>\$\{KEEP_SAID\.record\}<\/button> `/.test(A)
+    && (A.match(/const toRecord = own && b\.dataset\.keep === "record"/g) || []).length === 2 && (A.match(/approveDoors\("data-(?:sheet|power)-yes", kind, s(?:, who)?\)/g) || []).length === 2);   // CCODE-897 (U61): each door names its picture
   check("§553: …kept for everyone, the words go to the record first, with who and when, and the picture is filed as drawn from them",
     /const refused = toRecord \? await keepRecordWords\(kind, fig, own\) : null;|refused = toRecord \? await keepRecordWords\(kind, fig, own\) : null;/.test(A) && /drawnFrom: sheetWords\(kind, now, \{ from \}\), ownWords: toRecord \? null : own/.test(A));
   const rec = ART.canonLookRecord({ id: "craft-disarm" }, { appearance: "x", style: "y", where: "a frozen lake", by: "p1", worldDay: 7 });
@@ -44758,7 +44758,7 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
   const A = rd("app.js");
   check("§560: ⛔ THE BEAT ROLLS ON THEIR BODY; the asking is rolled first only when it is in doubt, and a refusal is the beat",
     /const helper874 = usesAbility \? null : workerFor\(choice, action\);/.test(A)
-    && /const asking874 = helper874 && choice\.askInDoubt \? resolveAction\(/.test(A)
+    && /const asking874 = helper874 && inDoubt\(choice, helper874\) \? resolveAction\(/.test(A)   // CCODE-896: never for a companion's own craft
     && /const resolution = refused874 \? asking874 : helper874 \? resolveAction\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\} \}\) : resolveAction\(/.test(A)
     && /jobPersonFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\)/.test(A));
   check("§560: …their work costs the player no energy and is not the player's practice; the card shows THEIR odds",
@@ -44767,7 +44767,7 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
     && /if \(helper\) return successChance\(\{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\} \}\);/.test(A));
   check("§560: …and the BUTTON the player presses shows them too: their odds, their name, no energy of the player's (Aevi's F324)",
     /function chanceOnCard\([^)]*\) \{\s*(?:\/\/[^\n]*\n\s*)*const helper = sp\.crafts\.length \? null : workerFor\(/.test(A)
-    && /’s roll, \$\{c\.askInDoubt \? `\$\{plainCost\} energy if it’s a no` : "no energy of yours"\}/.test(A));
+    && A.includes("’s roll${helper.action.craft ? `, with ${esc(helper.action.craft.name)}` : \"\"}, ${inDoubt(c, helper) ? `${plainCost} energy if it’s a no` : \"no energy of yours\"}"));   // CCODE-896: and with what
   const { resolutionForGM } = await import("../engine/gm.js");
   const G = rd("engine/gm.js");
   const told = resolutionForGM({ action: { label: "Ask Carol to set the rib — Carol's hands" }, degree: "failure", roll: 80, chance: 55, crafts: [], doneBy: { name: "Carol Lyall", craft: "Bone-setting", rank: 3, asked: "unrolled" } });
@@ -44778,7 +44778,7 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
   check("§560: …and the GM can name the helper: doneBy and askInDoubt in both schemas, carried through the act parser",
     (G.match(/"doneBy": /g) || []).length >= 2 && /"encounterId": null, "doneBy": null, "askInDoubt": false,/.test(G)
     && /doneBy: raw\?\.doneBy && !raw\?\.abilityId \? smartClamp\(String\(raw\.doneBy\), 60\) : null, askInDoubt: !!raw\?\.askInDoubt,/.test(G)
-    && /doneBy: intent\.doneBy \|\| null, askInDoubt: !!intent\.askInDoubt,/.test(A));
+    && /doneBy: theirs896 \? typed896\.doneBy : intent\.doneBy && !invites\(text\) \? intent\.doneBy : null, doneByCraft: typed896\.doneByCraft \|\| null, askInDoubt: !!intent\.askInDoubt,/.test(A));   // CCODE-896
   const { loadContentHeadless: lch560 } = await import("./headless_content.mjs");
   const C560 = await lch560();
   const J560 = await import("../engine/jobs.js"), R560 = await import("../engine/resolve.js");
@@ -45010,7 +45010,7 @@ console.log("\n── §565 · A helper's roll is theirs; the card says who it w
   check("§565: ⛔ A HELPER'S ROLL IS NAMED ON THE LINE AND EXPLAINED IN THEIR NAME — \"Corv Quarrie’s roll — d100: 79 vs 76\", and \"CORV QUARRIE’S ROLL… Corv Quarrie’s base\"; a refusal is the player's own asking, and stays theirs",
     /const hands879 = r\.doneBy\?\.name && r\.doneBy\.asked !== "refused" \? r\.doneBy\.name : null;/.test(A)
     && /\.\.\.\(hands879 \? \{ who: \{ side: "helper", name: hands879 \} \} : \{\}\)/.test(A)
-    && /<div class="roll-receipt">\$\{hands879 \? `\$\{esc\(hands879\)\}’s roll — ` : ""\}d100: \$\{r\.roll\} vs \$\{chanceCell\}/.test(A)
+    && A.includes("<div class=\"roll-receipt\">${hands879 ? `${esc(hands879)}’s roll${r.doneBy.craft ? `, ${esc(r.doneBy.craft)}` : \"\"} — ` : no896 ? \"Your asking — \" : \"\"}d100: ${r.roll} vs ${chanceCell}")   // CCODE-896: with what, and an asking says so
     && /const theirs = who\?\.side === "opponent" \|\| who\?\.side === "helper";/.test(A)
     && /const title = theirs \? `\$\{nm\.toUpperCase\(\)\}’S ROLL` : "YOUR ROLL";/.test(A) && /const possess = theirs \? `\$\{nm\}’s` : "your";/.test(A));
   const { loadContentHeadless: lch565 } = await import("./headless_content.mjs");
@@ -45214,7 +45214,7 @@ console.log("\n── §570 · A craft offered for what it doesn't do is a new u
   check(`§570: …so it is priced as a stretch: "${st.tier}", +${Math.round(st.energy * 100)}% energy, and the critical failure band widened by ${st.widen}`, st.tier === "real" && st.energy > 0);
   const A = rd("app.js");
   check("§570: both places that clean an offered list mark it, after the pairs are settled",
-    A.split("map(a => a.abilityId)); stretchedOffers(").length - 1 === 2 && /familyOfTag: t => FN_INDEX\.verbToFamily\?\.\[t\] \|\| tagFam\.get\(t\) \|\| null/.test(A));
+    A.split("map(a => a.abilityId)); theirHands(").length - 1 === 2 && A.split("fullCatalog()); stretchedOffers(").length - 1 === 2 && /familyOfTag: t => FN_INDEX\.verbToFamily\?\.\[t\] \|\| tagFam\.get\(t\) \|\| null/.test(A));
 }
 
 /* ═════ §571 — WHAT POINTS THE WRONG WAY ISN'T TOLD WHAT IT REALLY IS (CCODE-886) ═════ */
@@ -45366,6 +45366,104 @@ console.log("\n── §579 · Who of the company is here (CCODE-894) ──");
   const readers = ["function lookInto(", "async function truthsForThis(", "function checkTelling(", "function comeToThink(", "async function peopleStep(", "async function mindsOfWhoIsHere("].map(h => { const i = A.indexOf(h), j = A.indexOf("\nfunction ", i + 10), k = A.indexOf("\nasync function ", i + 10); return A.slice(i, Math.min(...[j, k].filter(x => x > 0))); });
   check("§579: …so whoever is weighed, warmed, put in `saw`, asked or thought of is somebody here; the party's own seats still go by who walks with them",
     readers.every(b => b.includes("walkingHere()") && !b.includes("walkingWithMe()")) && /\.\.\.companyHere\(\)\]\);/.test(A) && /const mine = walkingWithMe\(\), seat = seatMine\(\);/.test(A));
+}
+
+/* ═════ §580 — WHO HELPED YOU DO IT ISN'T CROSSED BY IT (CCODE-895) ═════ */
+// Aevi's P92 (F259's second half, F270; S48): "Sol said 'Go in', counted aloud at the sill so Maren could find her way back, and her page has 'Cooler: you went past the threshold'." And: "closing a stage by hand cooled Corvane (across town) … Nobody should cool for what they can't know of yet."
+console.log("\n── §580 · Who helped you do it isn't crossed by it (CCODE-895) ──");
+{
+  const R = await import("../engine/regard.js"), A = rd("app.js").replace(/\r\n/g, "\n");
+  const person = (id, name, more = {}) => ({ id, name, relationship: 0, met: 3, firstMet: { locationId: "stone", day: 3 }, history: [], knownFacts: [], aliases: [], skillsObserved: [], ...more });
+  const story = () => ({ id: "t", name: "Maren Tollaway", clock: { day: 7, hour: 10 }, chronicle: [], toCome: [], caseFiles: [], quests: [{ id: "door", title: "The Thin Door", status: "active", giver: "motet", completedStages: [] }],
+    npcRegistry: { sol: person("sol", "Sol Tidewell"), corvane: person("corvane", "Corvane Esk"), motet: person("motet", "Motet Rill") } });
+  const at = (day, scene = 0, turn = 1) => ({ day, scene: `${scene}:${day}`, turn });
+  const s = story(), sol = s.npcRegistry.sol, rows = [{ person: sol, wants: [{ text: "the thin door left sealed, its secrets unread" }] }];
+  const said = R.readRegard(JSON.stringify({ people: [{ n: 1, it: "crossed", want: 1, did: "you went past the threshold", against: "A", fails: "the thin door left sealed, its secrets unread", helped: true }] }), rows, { quests: [{ id: "door", title: "The Thin Door" }], you: "Maren Tollaway", character: s });
+  const moved = R.weigh(s, rows, said, at(7));
+  check(`§580: ⛔ SOL SAID "GO IN" AND COUNTED AT THE SILL: the judge's "crossed" is set down ("${said?.dropped?.[0]?.why}"), she isn't marked against the door, and she stays at ${sol.relationship}`,
+    said.found[0] === null && said.helped[0] === true && said.sides[0] === null && moved.moves.length === 0 && sol.relationship === 0 && !R.sideOf(s, sol));
+  R.setSide(s, sol, "door", { want: "the thin door left sealed, its secrets unread", day: 6 });
+  const was = !!R.sideOf(s, sol), again = R.readRegard(JSON.stringify({ people: [{ n: 1, it: "neither", helped: "yes" }] }), rows, { quests: [{ id: "door", title: "The Thin Door" }], you: "Maren Tollaway", character: s });
+  R.weigh(s, rows, again, at(7, 1));
+  check("§580: …and helping with the quest's own act takes an old mark off, as a word kept for it does", was && !R.sideOf(s, sol));
+  const foe = story(), corv = foe.npcRegistry.corvane, r2 = [{ person: corv, wants: [{ text: "the thin door never opened" }] }];
+  const hurt = R.readRegard(JSON.stringify({ people: [{ n: 1, it: "crossed", want: 1, did: "you opened the thin door", against: "A", fails: "the thin door never opened", helped: false }] }), r2, { quests: [{ id: "door", title: "The Thin Door" }], you: "Maren Tollaway", character: foe });
+  const m2 = R.weigh(foe, r2, hurt, at(7));
+  check(`§580: …while somebody who really works against it still cools (by ${m2.moves[0]?.by}) and is marked against it`, m2.moves[0]?.by === -1 && R.sideOf(foe, corv)?.quest === "door");
+  const rec = story(); R.setSide(rec, rec.npcRegistry.corvane, "door", { want: "the thin door never opened", day: 5 }); R.setSide(rec, rec.npcRegistry.sol, "door", { want: "the thin door left sealed, its secrets unread", day: 5 });
+  R.fromTheRecord(rec); rec.quests[0].completedStages.push("sill");
+  const far = R.fromTheRecord(rec, { here: ["Sol"] }).filter(x => x.v.side).map(x => x.entry.name), all = (() => { const o = story(); R.setSide(o, o.npcRegistry.corvane, "door", { want: "the thin door never opened", day: 5 }); R.fromTheRecord(o); o.quests[0].completedStages.push("sill"); return R.fromTheRecord(o).filter(x => x.v.side).map(x => x.entry.name); })();
+  check(`§580: ⛔ CORVANE, ACROSS TOWN, DOESN'T COOL FOR A STAGE CLOSED AT THE SILL: of those against it, only ${far.join(", ")} hears of it; with no list given, as before, everybody does (${all.join(", ")})`,
+    far.join() === "Sol Tidewell" && all.join() === "Corvane Esk");
+  const sys = R.regardAsk(s, rows.map(r => ({ ...r, wants: r.wants })), { words: "went in", told: "Sol counted at the sill." }).system;
+  check("§580: …the judge is told that what they said and did here outranks what they were thought to want, and asked who helped",
+    /Somebody who told \$\{you\} to do it, or helped \$\{you\} do it, is never crossed by it/.test(rd("engine/regard.js")) && /is never crossed by it: set "helped": true for them/.test(sys) && /"helped": false\}\]\}/.test(sys)
+    && /counted = countRecord\(mine, paid, hereNow\)/.test(A) && /const moves = countRecord\(mine, \[\], \[\.\.\.\(sceneState\?\.npcsPresent \|\| \[\]\)\.map\(n => n\?\.name\), \.\.\.walkingHere\(\)\]\.filter\(Boolean\)\)/.test(A) && !/countRecord\(mine\)/.test(A) && /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)/.test(A));
+}
+
+/* ═════ §581 — WHOSE HANDS: AN ASKING IS THEIRS, AN INVITATION IS YOURS (CCODE-896) ═════ */
+// Aevi's P124/F325: "The same question to Marrow rolled three ways. Offered: my Attended End, 95, 2 energy. Typed at the desk: Marrow's, 48, with no craft of its own… Typed in the chamber: my asking, 63, 'hard −15', at bond 6, and the line says only 'crit failure'."
+// And P125/F326: "'Will you get your coat, and read it that line yourself?' became Corvane's roll, 62 on his own rapport, so he declined because he failed. It should be my asking."
+console.log("\n── §581 · Whose hands: an asking is theirs, an invitation is yours (CCODE-896) ──");
+{
+  const CH = await import("../engine/choosing.js"), J = await import("../engine/jobs.js"), A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), cat = C.abilities || {};
+  const marrow = J.companionWorkerFor({ id: "t", name: "Maren", level: 8, attributes: { physical: 3, mental: 3, social: 3, practical: 3 }, companions: ["marrow"] }, "marrow", { content: C, abilityCatalog: cat, worldDay: 30 });
+  const words = "“We'd better know before we go down,” I say quietly. Marrow, read the pit.", lows = s => s.toLowerCase().match(/[a-z]+/g) || [];
+  const desk = CH.helperAction(marrow, { label: words, attribute: "social", subAttribute: "rapport", intentTags: ["persuade", "listen"] }, { verbs: [undefined, ...lows(words.slice(words.indexOf("Marrow")))] });
+  check(`§581: ⛔ TYPED AT THE DESK AFTER SOMETHING SAID, "READ THE PIT" FINDS MARROW'S OWN CRAFT: ${desk.craft?.name} on ${desk.attribute}, not plain hands on the speech's rapport`,
+    desk.craft?.id === "the_attended_end" && desk.attribute === "mental" && desk.abilityLevel >= 1);
+  const carol = { id: "carol", name: "Carol Lyall", short: "Carol", skills: [{ id: "bone_setting", name: "Bone-setting", function: "mend", attribute: "practical", rank: 3 }, { id: "lift_me", name: "Lift Me", function: "empower", attribute: "social", rank: 5 }, { id: "trail", name: "Trail-reading", function: "track", attribute: "mental", rank: 2 }] };
+  check("§581: …a word of work is read to what it does (\"set\" is mending, \"read\" to a tracker is tracking, by its family), and a lift is never the work",
+    CH.helperAction(carol, { intentTags: [] }, { verbs: ["set"] }).craft?.id === "bone_setting" && CH.helperAction(carol, { intentTags: [] }, { verbs: ["read"] }).craft?.id === "trail"
+    && CH.helperAction({ ...carol, skills: carol.skills.filter(s => s.id === "lift_me") }, { intentTags: [] }, { verbs: ["heal"] }).craft === null && CH.workFunction("read") === "reveal" && CH.workFunction("chat") === null);
+  const offered = [{ label: "Ask Marrow whether the dead here were given their end", abilityId: "the_attended_end", spend: { at: 2 } }, { label: "Ask Motet to read the sill before the light goes", abilityId: "spoken_tally", spend: { at: 4 }, novel: true },
+    { label: "Ask Carol what the fishers say about the pilings", abilityId: "spoken_tally" }, { label: "Read the sill with Motet beside you", abilityId: "spoken_tally" }, { label: "Ask Marrow whether it knows this song", abilityId: "spoken_tally" }];
+  const n = CH.theirHands(offered, [{ id: "marrow", name: "Marrow" }, { id: "motet", name: "Motet Rill" }, { id: "carol", name: "Carol Lyall" }], { the_attended_end: cat.the_attended_end, spoken_tally: { id: "spoken_tally" } });
+  check(`§581: ⛔ OFFERED, "ASK MARROW WHETHER…" WITH MARROW'S OWN CRAFT AND "ASK MOTET TO READ THE SILL" WITH YOURS ARE THEIR HANDS: ${n} changed, your craft and energy off them, the craft kept as Marrow's`,
+    n === 2 && offered[0].doneBy === "Marrow" && offered[0].doneByCraft === "the_attended_end" && !offered[0].abilityId && !offered[0].spend && offered[1].doneBy === "Motet Rill" && !offered[1].abilityId && !offered[1].novel && !offered[1].doneByCraft
+    && offered.slice(2).every(c => c.abilityId === "spoken_tally" && !c.doneBy));
+  const pick = CH.helperAction(marrow, { intentTags: [] }, { verbs: ["whether", "the", "dead"], prefer: "the_attended_end" });
+  check("§581: …and Marrow reaches for that craft when the words name no work", pick.craft?.id === "the_attended_end");
+  check("§581: ⛔ AN INVITATION IS THE PLAYER'S ASKING: getting your coat, coming along, giving your word; asking them to read the line here, or to go round the wall and find the mark, is still their work",
+    CH.invites("Will you get your coat, and read it that line yourself? …and wait for his answer") && CH.invites("Will you come with me to the seam?") && CH.invites("Give me your word you'll keep it")
+    && !CH.invites("Ask Corvane to read the line") && !CH.invites("ask Marrow to go round the wall and find the oldest mark")
+    && /const named = choice\?\.doneBy && !invites\(choice\?\.exactWords \|\| choice\?\.label\) \? resolveByName/.test(A) && /Asking them to come, to agree or to give their word is never doneBy/.test(G));
+  const fn = A.match(/function inDoubt\(choice, helper\) \{[\s\S]*?\n\}/)?.[0], inDoubt = new Function(`${fn}; return inDoubt;`)();
+  check("§581: ⛔ A COMPANION ASKED TO DO WHAT A CRAFT OF THEIRS IS FOR IS NOT IN DOUBT, at any bond; on plain hands, or a person, the GM's doubt stands",
+    inDoubt({ askInDoubt: true }, { companion: true, action: { craft: { name: "Attended End" } } }) === false && inDoubt({ askInDoubt: true }, { companion: true, action: { craft: null } }) === true
+    && inDoubt({ askInDoubt: true }, { companion: false, action: { craft: { name: "Ledgers" } } }) === true && inDoubt({ askInDoubt: false }, { companion: false, action: { craft: null } }) === false);
+  check("§581: ⛔ THE LINE SAYS WHOSE HANDS AND WITH WHAT, AND AN ASKING SAYS IT WAS ONE: \"Marrow’s roll, Attended End\", \"Your asking — … · Corvane won’t\", and \"Your asking: 40 vs 63 … agreed\" when it passed",
+    /asking: \{ roll: asking874\.roll, chance: asking874\.chance, degree: asking874\.degree \}/.test(A) && /no896 \? "Your asking — " : ""/.test(A) && /\$\{no896 \? ` · \$\{esc\(String\(no896\)\.split\(\/\\s\+\/\)\[0\]\)\} won’t` : ""\}/.test(A)
+    && /<div class="roll-affinity">Your asking: \$\{r\.doneBy\.asking\.roll\} vs \$\{r\.doneBy\.asking\.chance\}/.test(A) && /’s roll\$\{helper\.action\.craft \? `, with \$\{esc\(helper\.action\.craft\.name\)\}` : ""\}/.test(A));
+  check("§581: …offered choices and typed acts both go through it, and a helper is asked with the craft named for them and the families of what crafts do",
+    /theirHands\(result\.turn\?\.choices, peopleHere\(\), fullCatalog\(\)\); stretchedOffers\(result\.turn\?\.choices\);/.test(A) && /theirs896 = theirHands\(\[typed896\], peopleHere\(\), fullCatalog\(\)\) > 0;/.test(A)
+    && /prefer: choice\?\.doneByCraft \|\| null, familyOf: fn => FN_INDEX\?\.verbToFamily\?\.\[fn\] \|\| null/.test(A) && /const asking874 = helper874 && inDoubt\(choice, helper874\) \? resolveAction\(/.test(A)
+    && A.split("map(a => a.abilityId)); theirHands(").length - 1 === 2);   // both places that clean an offered list
+}
+
+/* ═════ §582 — POWER LOOKS: DAYLIGHT, A STILL PAGE, A NAME FOR EACH DOOR (CCODE-897) ═════ */
+// Aevi's F303: "Light powers fight the template. The painter is always told 'on plain dark ground', and True Ground's line asks for 'clear even daylight'. It came back as a grey stone disc in smoke on black."
+// U60: "One Draw it pushes everything below it down by a picture's height, so a second quick click lands on the wrong card." U61: "'Power looks' starts with no space above it… its 24 'Draw it' buttons have the same name to a screen reader."
+console.log("\n── §582 · Power looks: daylight, a still page, a name for each door (CCODE-897) ──");
+{
+  const S = await import("../engine/sheets.js"), A = rd("app.js").replace(/\r\n/g, "\n"), css = rd("style.css").replace(/\r\n/g, "\n");
+  const tg = "a circle of plain stone ground in clear even daylight, mist and false shapes burning away at its edge, everything inside it sharp and true";
+  const said = S.sheetWords("power", { id: "craft-true_ground", powerLook: tg }) || "";
+  check(`§582: ⛔ TRUE GROUND IS PAINTED IN DAYLIGHT: "${said.slice(0, 160)}…"`, /on a plain pale ground, in clear daylight/.test(said) && !/dark ground/.test(said));
+  check("§582: …a power that gives off light keeps the dark that shows it, and a line may say its own ground, which is not painted as part of the power",
+    S.groundOf("hard white sunlight blazing from his chest and hands, every shadow burned away") === "on plain dark ground" && S.groundOf("a jar of captured sunlight") === "on plain dark ground"
+    && S.groundOf("a bare plateau under a cloudless pale sky") === "on a plain pale ground, in clear daylight"
+    && S.sheetWords("power", { id: "craft-x", powerLook: "a thread of white flame; ground: dawn mist over a river" }) === "A thread of white flame. The effect alone, filling the picture, on a plain ground, in dawn mist over a river. A painted study"
+    && /plain dark ground/.test(S.sheetWords("power", { id: "craft-y", powerLook: "a coil of white flame around a raised hand" }) || ""));
+  check("§582: ⛔ EACH DOOR SAYS WHOSE PICTURE (\"Draw Answered Motion\", \"Approve: Answered Motion, the power alone\"), and the section has room above it",
+    /who = `\$\{ab\.name \|\| ab\.id\}\$\{kind === "power" \? ", the power alone" : ""\}`/.test(A) && /aria-label="\$\{esc\(`\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw"\} \$\{who\}`\)\}"/.test(A)
+    && /approveDoors\("data-power-yes", kind, s, who\)/.test(A) && /const named = l => \(who \? ` aria-label="\$\{esc\(`\$\{l\}: \$\{who\}`\)\}"` : ""\);/.test(A)
+    && /<h3 class="power-looks-head">Power looks/.test(A) && /\.power-looks-head \{ margin-top: 28px; \}/.test(css));
+  check("§582: ⛔ WHILE IT DRAWS, THE CARD KEEPS THE PICTURE'S ROOM: a frame the picture's size where it will be (a waiting one keeps its place), the words step aside, and come back if nothing is drawn",
+    /if \(!cell\.querySelector\("\.sheet-waits"\)\) \{[^}]*sheet-await[^}]*doors\.before\(f\); \}/.test(A) && /ed\.hidden = true; doors\.hidden = false;/.test(A) && /back\(\) \{ f\?\.remove\(\); ed\.hidden = false; doors\.hidden = true; \}/.test(A)
+    && /const room = holdPictureRoom\(cell\); return doing\("Drawing…", async \(\) => \{[^\n]*if \(typeof why === "string"\) room\.back\(\); return why; \}\);/.test(A)
+    && /\.sheet-await-box \{ width: 100%; aspect-ratio: 1 \/ 1; max-height: 300px;/.test(css) && /\.sheet-show \.sheet-await-box \{ max-height: min\(72vh, 1024px\); \}/.test(css) && /\.sheet-show \.sheet-shot img \{ max-height: min\(72vh, 1024px\); \}/.test(css));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -50,7 +50,7 @@ import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
-import { askedToDo, helperAction, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { askedToDo, helperAction, theirHands, invites, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.29";
+const APP_VERSION = "2.39.30";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1807,6 +1807,15 @@ function wordsBox(kind, fig, own) {
   return `<div class="sheet-edit"><label class="hint">${kind === "sheet" ? "What the figure keeps of the portrait" : kind === "power" || kind === "powerShow" ? "How the power looks" : "How they look"}<textarea rows="${kind === "sheet" ? 3 : 4}" data-edit-line>${esc(w.line || "")}</textarea></label>${kind === "show" ? `<label class="hint">Style<textarea rows="2" data-edit-style placeholder="Empty: a plain painted figure, low light from one side, dark ground">${esc(w.style || "")}</textarea></label>` : kind === "powerShow" ? `<label class="hint">What else is in it<textarea rows="2" data-edit-style placeholder="Empty: the power alone, in its people's place">${esc(w.style || "")}</textarea></label><label class="hint">Where it is<textarea rows="2" data-edit-where placeholder="Empty: no place, the power alone">${esc(w.where || "")}</textarea></label>` : ""}<div class="hint">${kind === "sheet" ? "A change here is for this picture only." : "Changed words are for this picture until you approve it: then you choose this picture only, or everyone."}</div><div class="hint">The game adds the pose and keeps to the table's limits around these words.</div><div class="sheet-doors"><button class="btn" data-edit-go>Draw</button> <button class="btn secondary" data-edit-cancel>Cancel</button></div></div>`;
 }
 /** Opens the box in place of the doors. `go(words)` draws. */
+/** ⛔ CCODE-897 (Aevi's U60) — WHILE IT DRAWS, THE CARD KEEPS THE PICTURE'S ROOM. One Draw it pushed everything below it down by a picture's height when the picture came, so a
+ *  second quick click landed on the wrong card. When Draw is pressed the words box steps aside, the doors come back (pressed for nothing while it draws), and a frame the
+ *  picture's size stands where it will be; a picture already waiting keeps its place. If nothing is drawn, the words come back as they were. */
+function holdPictureRoom(cell) {
+  const ed = cell?.querySelector(".sheet-edit"), doors = cell?.querySelector(".sheet-doors"); if (!cell || !ed || !doors) return { back() {} };
+  let f = null; if (!cell.querySelector(".sheet-waits")) { const t = document.createElement("div"); t.innerHTML = `<figure class="sheet-shot sheet-await" aria-hidden="true"><div class="sheet-await-box"></div><figcaption class="hint">Drawing…</figcaption></figure>`; f = t.firstElementChild; doors.before(f); }
+  ed.hidden = true; doors.hidden = false;
+  return { back() { f?.remove(); ed.hidden = false; doors.hidden = true; } };
+}
 function openWords(cell, kind, fig, at, go) {
   if (!cell || cell.querySelector(".sheet-edit")) return;
   const doors = cell.querySelector(".sheet-doors"); if (!doors) return;
@@ -1836,9 +1845,10 @@ async function keepRecordWords(kind, fig, own) {
   return r?.ok ? null : `the record's words weren't changed, because ${r?.why || "the shared world could not be reached"}`;
 }
 /** The approve doors for a waiting try: one, or, when it was drawn from changed words, the two ways to keep them (CCODE-867). */
-const approveDoors = (attr, kind, s) => !s.waits ? "" : s.ownWaits && kind !== "sheet"
-  ? `<button class="btn" ${attr}="${kind}" data-keep="once">${KEEP_SAID.once}</button> <button class="btn" ${attr}="${kind}" data-keep="record">${KEEP_SAID.record}</button> `
-  : `<button class="btn" ${attr}="${kind}">Approve</button> `;
+// CCODE-897 (Aevi's U61): `who` names the picture for a screen reader, where one page has many of them
+const approveDoors = (attr, kind, s, who = "") => { const named = l => (who ? ` aria-label="${esc(`${l}: ${who}`)}"` : ""); return !s.waits ? "" : s.ownWaits && kind !== "sheet"
+  ? `<button class="btn" ${attr}="${kind}" data-keep="once"${named(KEEP_SAID.once)}>${KEEP_SAID.once}</button> <button class="btn" ${attr}="${kind}" data-keep="record"${named(KEEP_SAID.record)}>${KEEP_SAID.record}</button> `
+  : `<button class="btn" ${attr}="${kind}"${named("Approve")}>Approve</button> `; };
 const SHEET_SAID = { show: "The portrait", sheet: "Just the figure, for fights", power: "Their power" };
 /** A legend's three pictures: the portrait their page shows, the figure and the power fights are drawn from, the one that waits for a yes, and the doors. Nothing at all for a player, and nothing is drawn until Draw is pressed. */
 function sheetsHtml(fig) {
@@ -1911,15 +1921,15 @@ const POWER_SAID = { powerShow: "The showcase, in its people's place", power: "F
  *  approved showcase as a figure is made from a portrait. One drawn alone before there were showcases stays in use until a showcase is approved. */
 function powerLookRow(ab, fig) {
   const show = filedSheet("powerShow", fig.id)?.image || null;
-  const shot = (url, kind, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${ab.name}: ${kind === "powerShow" ? "its showcase" : "its power alone"}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
+  const shot = (url, kind, under, waits = false) => `<figure class="sheet-shot${waits ? " sheet-waits" : ""}"><img src="${esc(url)}" alt="${esc(`${ab.name}: ${kind === "powerShow" ? "its showcase" : "its power alone"}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
   const cells = ["powerShow", "power"].map(kind => {
     const at = lookKey(kind, fig.id), go = sheetTries()[at] || 0, s = sheetStands(kind, fig, { filed: filedSheet(kind, fig.id), go, own: ownFor(at, go), from: kind === "power" ? show : null });
     if (!s.words) return "";
     const kept = !s.approved ? "" : shot(s.approved, kind, !s.stale ? (s.ownKept ? "Approved, drawn from its own words" : "Approved")
       : kind === "power" ? (show ? "In use, but made from another showcase" : "In use, drawn alone before showcases") : "Approved, but its words have changed since");
-    const waits = s.waits ? shot(s.waits, kind, s.ownWaits ? "New, drawn from words changed for this picture; not approved yet" : "New, not approved yet") : "";
+    const waits = s.waits ? shot(s.waits, kind, s.ownWaits ? "New, drawn from words changed for this picture; not approved yet" : "New, not approved yet", true) : "", who = `${ab.name || ab.id}${kind === "power" ? ", the power alone" : ""}`;
     const doors = kind === "power" && !show ? `<div class="hint">${s.approved ? "A new one is made from the showcase when you approve it." : "Made from the showcase when you approve it."}</div>`
-      : `<div class="sheet-doors">${approveDoors("data-power-yes", kind, s)}<button class="btn secondary" data-power-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>`;
+      : `<div class="sheet-doors">${approveDoors("data-power-yes", kind, s, who)}<button class="btn secondary" data-power-draw="${kind}" aria-label="${esc(`${s.waits || s.approved ? "Redraw" : "Draw"} ${who}`)}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>`;   // CCODE-897 (U61): "Draw Answered Motion"
     return `<div class="sheet-cell sheet-${kind === "powerShow" ? "show" : "power"}"><div class="hint">${POWER_SAID[kind]}</div>${kept}${waits}${doors}</div>`;
   }).join("");
   if (!cells) return "";
@@ -1929,7 +1939,7 @@ function powerLookRow(ab, fig) {
 /** Every craft with an approved look line, the ones a fight is drawn with first. Nothing is drawn until Draw it is pressed. Developers only, as the sheets are. */
 function powerLooksHtml() {
   if (!isDev() || !hasFeature(profile, "likeness")) return "";
-  const head = `<h3>Power looks <span class="hint" style="font-weight:400">— each craft's power, drawn first in its people's place; approving that makes the plain one fights are drawn from. An approved one is kept for everybody. Each drawing uses a little of the day's pictures.</span></h3>`;
+  const head = `<h3 class="power-looks-head">Power looks <span class="hint" style="font-weight:400">— each craft's power, drawn first in its people's place; approving that makes the plain one fights are drawn from. An approved one is kept for everybody. Each drawing uses a little of the day's pictures.</span></h3>`;
   const all = Object.values(fullCatalog()).map(ab => ({ ab, fig: craftFig(ab) })).filter(x => x.fig)
     .sort((a, b) => (fightsWith(b.ab) - fightsWith(a.ab)) || String(a.ab.name || a.ab.id).localeCompare(String(b.ab.name || b.ab.id)));
   if (!all.length) return `${head}<p class="hint">No craft has an approved look line yet. Each line goes in as <code>powerLook</code> on its craft, and it shows here.</p>`;
@@ -1960,7 +1970,8 @@ function wirePowerLooks(root) {
     };
     // ⛔ §28.1: Draw it and Redraw open the words first
     for (const b of box.querySelectorAll("[data-power-draw]")) b.onclick = () => { const kind = b.dataset.powerDraw, at = lookKey(kind, fig.id);
-      openWords(b.closest(".sheet-cell"), kind, fig, at, (words) => doing("Drawing…", () => drawSheetTry({ kind, fig, at, words, urlFor: (f, go) => sheetURL(kind, f, go, kind === "power" ? showNow() : null) }))); };
+      const cell = b.closest(".sheet-cell");
+      openWords(cell, kind, fig, at, (words) => { const room = holdPictureRoom(cell); return doing("Drawing…", async () => { const why = await drawSheetTry({ kind, fig, at, words, urlFor: (f, go) => sheetURL(kind, f, go, kind === "power" ? showNow() : null) }); if (typeof why === "string") room.back(); return why; }); }); };
     for (const b of box.querySelectorAll("[data-power-yes]")) b.onclick = () => doing("Keeping it for everybody…", async () => {
       const kind = b.dataset.powerYes, at = lookKey(kind, fig.id), go = sheetTries()[at] || 1, own = ownFor(at, go), from = kind === "power" ? showNow() : null;
       const url = sheetURL(kind, own ? withOwnWords(kind, fig, own) : fig, go, from), got = await askSheet(url);
@@ -12977,7 +12988,7 @@ function mindsLand(turn) {
   delete character._mindTest;
   if (t.you) turn._strain = t.you; if (t.act) turn._act = t.act; if (r.you) turn._reach = r.you;
   // ⛔ a command that came with no list of its own has none: the usual one was written for a mind still its own, and nothing on it obeys
-  const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); stretchedOffers(theirs); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
+  const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); theirHands(theirs, peopleHere(), fullCatalog()); stretchedOffers(theirs); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
   choicesHeld(character, turn);
   for (const x of r.trespass) if (x.noticed) wrongDone(x, { muddle: "clouded their mind", sway: "put a feeling into them that wasn’t theirs", command: "made them do it" }[x.does]);
 }
@@ -13128,7 +13139,7 @@ function howItEnded(turn) {
       _ending++;
       askEnds(mine, items, record, { now, told }).then(r => {
         const closed = r.error ? [] : closeEnds(mine, items, r.ends, { now, day }); mine._ends = noteEnds(mine._ends, r, closed, { day, asked: items.length });
-        if (closed.length) { const moves = countRecord(mine); if (moves.length) regardKept(mine, { moves }); }   // CCODE-838: a promise read as kept counts with whoever it was made to
+        if (closed.length) { const moves = countRecord(mine, [], [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean)); if (moves.length) regardKept(mine, { moves }); }   // CCODE-838: a promise read as kept counts with whoever it was made to
         for (const c of closed) console.info(`[ends] ${c.came}: "${c.text}"${c.how ? ` (${c.how})` : ""}`); if (r.error) console.warn(`[ends] ${r.error}`);
         if (character !== mine) return; if (!_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
         const list = document.getElementById("coming-now"); if (list && closed.length) list.innerHTML = comingHtml();
@@ -13151,7 +13162,7 @@ function endsHTML() {
 const regardOn = () => { try { const now = new URLSearchParams(location.search).get("regard"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.regard") !== "0"; } catch { return true; } };
 const regardAt = mine => { const day = readClock(mine.clock).day; return { day, scene: `${(mine.chronicle || []).length}:${day}`, turn: mine._regard?.n || 0 }; };   // one scene of one day
 /** What nobody has to judge. Returns the moves. */
-const countRecord = (mine, paid = []) => fromTheRecord(mine, { paid }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean);
+const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean);
 function regardKept(mine, kept) {
   mine._regard = noteRegard(mine._regard, { ...kept, day: readClock(mine.clock).day });
   for (const m of kept.moves || []) if (m.by || m.held) console.info(`[regard] ${m.name} ${m.was} → ${m.now}: ${m.how}${m.want ? ` (${m.want})` : ""}${m.held ? `; held: ${m.held}` : ""}`);
@@ -13160,9 +13171,9 @@ function regardKept(mine, kept) {
 function comeToThink(turn, { resolution = null, words = "" } = {}) {
   const hints = turn?._suggest || [], paid = turn?._paidTo || []; if (turn) { delete turn._suggest; delete turn._paidTo; }
   try {
-    const mine = character; if (!mine || !turn) return;
+    const mine = character; if (!mine || !turn) return;   // CCODE-895: the record is counted only with who is here
     (mine._regard = mine._regard || {}).n = (Number(mine._regard.n) || 0) + 1;
-    const at = regardAt(mine), counted = countRecord(mine, paid), suggest = new Map(hints.filter(h => h.s).map(h => [h.id, h.s]));
+    const at = regardAt(mine), hereNow = [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), counted = countRecord(mine, paid, hereNow), suggest = new Map(hints.filter(h => h.s).map(h => [h.id, h.s]));
     const did = /^\(/.test(String(words).trim()) ? "" : String(words), acted = !!resolution || ["exchangeOps", "debtOps", "itemUpdates", "questUpdates", "stageOps", "holdingOps"].some(k => turn[k]?.length) || (turn.npcUpdates || []).some(u => u?.carries?.length || u?.returns?.length);
     const quests = (mine.quests || []).filter(q => q?.id && q.status === "active").map(q => ({ id: q.id, title: q.title || q.id, objective: stageNow(q)?.objective || q.summary || q.premise || "", giver: giverRegistryId(mine.npcRegistry, q.giver) })).slice(0, 8);
     const people = whoIsWeighed(mine, { here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), words: did, suggest, not: [...Object.values(CONTENT.companions || {}).flatMap(c => [c?.name, compName(c)]), ...partnersNow().map(p => p.name)].filter(Boolean) });
@@ -13525,7 +13536,8 @@ function regardBegins() { if (!character._regard?.quests) { try { fromTheRecord(
 async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) { namesIn(result.turn); regardBegins();   // CCODE-822, CCODE-838
   const partners773 = partnersNow();
   const ways = choiceWays(), held808 = mindHold(character);   // CCODE-808: a list written under somebody else's will isn't counted as theirs, and under a command it isn't theirs to order
-  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); stretchedOffers(result.turn?.choices); { const whose = cleanFrom(result.turn?.choices, besideMe(), { due: !ways || ways.due }); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
+  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); theirHands(result.turn?.choices, peopleHere(), fullCatalog()); stretchedOffers(result.turn?.choices);   // CCODE-896 (P124): an offered "ask them to…" is their hands
+ { const whose = cleanFrom(result.turn?.choices, besideMe(), { due: !ways || ways.due }); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
   try { if (held808?.depth !== "commanded") leanChoices(result.turn?.choices, { ways }); } catch (err) { console.warn("[choices] not put in order:", err?.message || err); }   // CCODE-807
   // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
@@ -16126,7 +16138,7 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
  *  ("ask Carol to set the rib"). Null when nobody is asked, or they are not on record to be rolled: then the player rolls, as before. */
 function workerFor(choice, action) {
   const here = peopleHere();
-  const named = choice?.doneBy ? resolveByName(choice.doneBy, here) : null;
+  const named = choice?.doneBy && !invites(choice?.exactWords || choice?.label) ? resolveByName(choice.doneBy, here) : null;   // CCODE-896 (P125): an invitation is the player's asking
   const who = named || askedToDo(choice?.exactWords || choice?.label, here);
   if (!who?.id) return null;
   let person = null;
@@ -16134,8 +16146,15 @@ function workerFor(choice, action) {
   // ⛔ CCODE-881 (Aevi's P121): a companion has no crafts on record for that to find; they work on their own body, with what they bring
   if (!person) { try { person = companionWorkerFor(character, who.id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { person = null; } }
   if (!person || person.isYou) return null;
-  return { id: person.id, name: person.name, short: person.short, body: { attributes: person.sheet.attributes, subAttributes: person.sheet.subAttributes, energy: 100, level: person.level },
-    action: helperAction(person, action, { verbs: [who.verb, ...String(choice?.label || "").toLowerCase().match(/[a-z]+/g) || []] }) };
+  // ⛔ CCODE-896 (P124): the craft the choice named for them first, then the work's own verb (the words after their name before the rest), then the act's tags
+  const words = String(choice?.exactWords || choice?.label || ""), from = words.toLowerCase().indexOf(String(who.name || "").split(/\s+/)[0].toLowerCase()), lows = s => s.toLowerCase().match(/[a-z]+/g) || [];
+  return { id: person.id, name: person.name, short: person.short, companion: !!person.companion, body: { attributes: person.sheet.attributes, subAttributes: person.sheet.subAttributes, energy: 100, level: person.level },
+    action: helperAction(person, action, { verbs: [who.verb, ...(from >= 0 ? lows(words.slice(from)) : []), ...lows(String(choice?.label || ""))], prefer: choice?.doneByCraft || null, familyOf: fn => FN_INDEX?.verbToFamily?.[fn] || null }) };
+}
+/** ⛔ CCODE-896 (Aevi's P124/F325: "my asking, 63, 'hard −15', at bond 6" for Marrow reading the pit) — whether the asking is rolled: when the GM says they might say no,
+ *  but never for a companion asked to do what a craft of their own is for. */
+function inDoubt(choice, helper) {
+  return !!choice?.askInDoubt && !(helper?.companion && helper?.action?.craft);
 }
 function cardChance(c) {
   const location = CONTENT.locations?.[character.currentLocationId], rules = CONTENT.rules; if (!c || !location) return null;
@@ -16602,14 +16621,14 @@ async function onChoice(choice) {
   // ⛔ CCODE-874 (Erik, U55: "The helper's sheet rolls the work. The player rolls only the asking, and only if the asking is in doubt."). Somebody here asked
   // to do the work does it on their own sheet; when they might say no, the player's asking is rolled first, and a refusal is the beat.
   const helper874 = usesAbility ? null : workerFor(choice, action);
-  const asking874 = helper874 && choice.askInDoubt ? resolveAction({ character, action: { ...action, label: `Ask ${helper874.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null }, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
+  const asking874 = helper874 && inDoubt(choice, helper874) ? resolveAction({ character, action: { ...action, label: `Ask ${helper874.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null }, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
   const refused874 = !!asking874 && /failure/.test(asking874.degree);
   const resolution = refused874 ? asking874 : helper874 ? resolveAction({ character: helper874.body, action: helper874.action, location, rules: CONTENT.rules, aptitudeMods: {} }) : resolveAction({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
     helps: [{ label: "your companion", value: comp.bonus }, { label: "what this place favours", value: aff.bonus }, { label: `spent as ${intensity}`, value: iMod }], substratePenalty: substrate?.chancePenalty || 0 });
   // SNG-169 §2c: keep the ITEM helpers separately. `equipHelpers` mixes items and companions, and
   // the roll receipt makes item names tappable — a companion name looked up as an item would
   // silently do nothing. Both lists are kept: equipHelpers stays for the bond-growth check above.
-  if (helper874) resolution.doneBy = { id: helper874.id, name: helper874.name, craft: helper874.action.craft?.name || null, rank: helper874.action.abilityLevel, asked: asking874 ? (refused874 ? "refused" : "agreed") : "unrolled" };
+  if (helper874) resolution.doneBy = { id: helper874.id, name: helper874.name, craft: helper874.action.craft?.name || null, rank: helper874.action.abilityLevel, asked: asking874 ? (refused874 ? "refused" : "agreed") : "unrolled", ...(asking874 ? { asking: { roll: asking874.roll, chance: asking874.chance, degree: asking874.degree } } : {}) };   // CCODE-896: the asking is said
   if (!helper874 && equip.bonus + comp.bonus > 0) { resolution.equipHelpers = [...equip.helpers, ...comp.helpers]; resolution.itemHelpers = [...equip.helpers]; }
   if (!helper874 && aff.bonus !== 0) resolution.locationAffinity = affinityReceipt(aff);
   if (usesAbility) { resolution.intensity = intensity; resolution.intensityBy = spend.by; resolution.energySpent = energyCost; }
@@ -16861,16 +16880,18 @@ async function onFreeform(text) {
     _atWork = workWas; renderPlay(character.activeScene?.lastTurn || null, { aside: intent.infeasibleReason || "That isn't possible here.", typed: text });
     return;
   }
+  // ⛔ CCODE-896 (Aevi's P124/F325): typed, "ask Marrow whether…" read with Marrow's own craft is Marrow's hands, as an offered one is
+  const typed896 = { label: text, abilityId: intent.abilityId, comboAbilities: intent.comboAbilities || [] }, theirs896 = theirHands([typed896], peopleHere(), fullCatalog()) > 0;
   await onChoice({
     label: intent.label || text, attribute: intent.attribute, subAttribute: intent.subAttribute,
     axes: intent.axes, difficulty: intent.difficulty, intentTags: intent.intentTags,
-    abilityId: intent.abilityId, energyCost: null, spend: intent.spend || null, spendBy: "words",
-    novel: !!intent.novelUse || (intent.comboAbilities || []).length > 1,
-    comboAbilities: (intent.comboAbilities || []).filter(id => character.abilities.some(a => a.abilityId === id)),
-    noveltyHint: intent.noveltyHint || "", stretch: intent.stretch || null,   // ⛔ R7 (CCODE-864)
+    abilityId: theirs896 ? null : intent.abilityId, energyCost: null, spend: theirs896 ? null : intent.spend || null, spendBy: "words",
+    novel: !theirs896 && (!!intent.novelUse || (intent.comboAbilities || []).length > 1),
+    comboAbilities: theirs896 ? [] : (intent.comboAbilities || []).filter(id => character.abilities.some(a => a.abilityId === id)),
+    noveltyHint: intent.noveltyHint || "", stretch: theirs896 ? null : intent.stretch || null,   // ⛔ R7 (CCODE-864)
     trivial: !!intent.trivial,
     ownWork: intent.ownWork || null,   // ⛔ P17
-    doneBy: intent.doneBy || null, askInDoubt: !!intent.askInDoubt,   // ⛔ CCODE-874 (U55)
+    doneBy: theirs896 ? typed896.doneBy : intent.doneBy && !invites(text) ? intent.doneBy : null, doneByCraft: typed896.doneByCraft || null, askInDoubt: !!intent.askInDoubt,   // ⛔ CCODE-874 (U55); CCODE-896 (P125): an invitation is the player's asking
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
   });
@@ -32751,7 +32772,9 @@ function renderPlay(turn, opts = {}) {
       const hands879 = r.doneBy?.name && r.doneBy.asked !== "refused" ? r.doneBy.name : null;
       const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, ...(hands879 ? { who: { side: "helper", name: hands879 } } : {}), roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : `${r.chance}`;
       _lastRoll = r;   // CCODE-751 (U14): so Ask GM can be asked about it
-      main += `<div class="roll-receipt">${hands879 ? `${esc(hands879)}’s roll — ` : ""}d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span> ${rollHelp}${helpers}</div>${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
+      // ⛔ CCODE-896 (Aevi's P124/F325): a refused asking said only "crit failure", as if the reading had gone wrong; and one that passed was never said at all
+      const no896 = r.doneBy?.asked === "refused" ? r.doneBy.name : null, ask896 = r.doneBy?.asked === "agreed" && r.doneBy.asking ? `<div class="roll-affinity">Your asking: ${r.doneBy.asking.roll} vs ${r.doneBy.asking.chance}, ${esc(String(r.doneBy.asking.degree || "").replace("_", " "))} · ${esc(String(r.doneBy.name).split(/\s+/)[0])} agreed</div>` : "";
+      main += `<div class="roll-receipt">${hands879 ? `${esc(hands879)}’s roll${r.doneBy.craft ? `, ${esc(r.doneBy.craft)}` : ""} — ` : no896 ? "Your asking — " : ""}d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span>${no896 ? ` · ${esc(String(no896).split(/\s+/)[0])} won’t` : ""} ${rollHelp}${helpers}</div>${ask896}${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
       // SNG-246 Fix D: the encounter's mechanical receipt line — the round result SHOWN (not inferred from
       // prose). SNG-252 §2b: it renders here only when the encounter has ENDED. While one is live the ribbon
       // owns it (persisted as state._lastReceipt), because "fold it IN, not floating" is the whole point of
@@ -32914,7 +32937,7 @@ function renderPlay(turn, opts = {}) {
       const plainCost = !sp.crafts.length && !(c.trivial && !c.abilityId) && !c.encounterId && !c.championNote ? (c.energyCost ?? sp.energy) : 0;
       // Aevi's F324: whose roll this is, and that it takes none of the player's energy (the button said 5). A refusal, when it is in doubt, still costs the asking.
       const helper = sp.crafts.length || c.trivial || c.encounterId || c.championNote ? null : workerFor(c, { ...action, ...choiceRoll(c), ...noveltyOf(c), ...choiceCritTerms(c), intentTags: c.intentTags || [] });
-      if (helper) abilityHtml = `<span class="spend-tag" title="${esc(helper.short)} does this on their own skill, so it takes none of your energy.${c.askInDoubt ? " They might say no: then only your asking is rolled, and it costs what a plain act does." : ""}"> · ${esc(helper.short)}’s roll, ${c.askInDoubt ? `${plainCost} energy if it’s a no` : "no energy of yours"}</span>`;
+      if (helper) abilityHtml = `<span class="spend-tag" title="${esc(helper.short)} does this on their own skill, so it takes none of your energy.${inDoubt(c, helper) ? " They might say no: then only your asking is rolled, and it costs what a plain act does." : ""}"> · ${esc(helper.short)}’s roll${helper.action.craft ? `, with ${esc(helper.action.craft.name)}` : ""}, ${inDoubt(c, helper) ? `${plainCost} energy if it’s a no` : "no energy of yours"}</span>`;   // CCODE-896 (P124): with what
       else if (plainCost > 0) abilityHtml = `<span class="spend-tag" title="What a rolled act with no craft in it takes."> · ${plainCost} energy</span>`;   // ⛔ CCODE-849 (Aevi's F269): it took 5 and said nothing, beside crafted ones that said 2
       if (sp.crafts.length) {
         abilityHtml = `<span class="ability-tag"> ✦ ${sp.crafts.map(x => esc(x.name)).join(" + ")}</span>`

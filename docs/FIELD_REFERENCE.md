@@ -678,7 +678,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |
 | `energyCost` | 414 | `root`×414 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `company.js` |
-| `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `capabilities.js`, `claims.js` |
+| `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `capabilities.js`, `choosing.js` |
 | `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `practice.js` |
 | `duration` | 330 | `mechanic`×330 | ✅ READ | `capabilities.js`, `claims.js`, `craftmechanics.js` |
 | `magnitude` | 319 | `mechanic`×319 | ✅ READ | `capabilities.js`, `conditions.js`, `craftmechanics.js` |
@@ -703,7 +703,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `atwork.js`, `canon.js` |
 | `soakRank` | 32 | `mechanic`×32 | ✅ READ | `skill_battle.js`, `app.js` |
 | `meaning` | 31 | `mechanic`×31 | ✅ READ | `casefile.js`, `field.js`, `gm.js` |
-| `sense` | 31 | `root`×31 | ✅ READ | `battle_turn.js`, `combatants.js`, `encounters.js` |
+| `sense` | 31 | `root`×31 | ✅ READ | `battle_turn.js`, `choosing.js`, `combatants.js` |
 | `powerMix` | 28 | `root`×28 | ⛔ DARK | — |
 | `stage` | 27 | `tree`×27 | ✅ READ | `arceffects.js`, `art.js`, `authormode.js` |
 | `subAttribute` | 27 | `root`×27 | ✅ READ | `affinities.js`, `battle_turn.js`, `choosing.js` |
@@ -725,7 +725,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `npcsheet.js` |
 | `sectFlavour` | 12 | `root`×12 | ✅ READ | `progression.js` |
 | `interceptDamage` | 11 | `tree`×11 | ✅ READ | `battle_turn.js`, `intercept.js` |
-| `companionId` | 9 | `root`×9 | ✅ READ | `companionlives.js`, `companions.js`, `evolution.js` |
+| `companionId` | 9 | `root`×9 | ✅ READ | `choosing.js`, `companionlives.js`, `companions.js` |
 | `companionTaught` | 9 | `root`×9 | ✅ READ | `progression.js`, `reconcile.js`, `state.js` |
 | `antisoakImposed` | 8 | `mechanic`×2 `tree`×6 | ✅ READ | `capabilities.js`, `skill_battle.js` |
 | `evasion` | 7 | `mechanic`×7 | ✅ READ | `craftmechanics.js`, `skill_battle.js`, `app.js` |
@@ -736,7 +736,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `persistUntilHealed` | 6 | `tree`×6 | ✅ READ | `battle_turn.js`, `capabilities.js`, `conditions.js` |
 | `requiresSelf` | 6 | `mechanic`×6 | ✅ READ | `skill_battle.js` |
 | `powerSubjects` | 5 | `root`×5 | ✅ READ | `sheets.js`, `app.js` |
-| `summon` | 5 | `root`×5 | ✅ READ | `combatants.js`, `encounters.js`, `gm.js` |
+| `summon` | 5 | `root`×5 | ✅ READ | `choosing.js`, `combatants.js`, `encounters.js` |
 | `wildVariance` | 5 | `root`×5 | ✅ READ | `resolve.js`, `app.js` |
 | `backlashRungNone` | 3 | `root`×3 | ✅ READ | `progression.js`, `app.js` |
 | `companionStageName` | 3 | `tree`×3 | ⛔ DARK | — |

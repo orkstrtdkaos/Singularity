@@ -251,6 +251,27 @@ const workAfterGoing = (rest) => {
 /** The present person an act asks to do the work — "ask Carol to set the rib", "have Ilse read the wall", "let Marrow take the oars" — or null. A
  *  question ("ask Carol what…", "ask her whether…") and a favour of words or company ("ask Carol to tell me", "to come along") are not work: those stay the
  *  player's plain ask (U48). `people`: `{ id, name, aliases }`. Pure. */
+/** ⛔ CCODE-896 (Aevi's P124/F325) — AN OFFERED "ASK THEM TO…" IS THEIR HANDS, NOT YOUR CRAFT. "Ask Motet to read the sill… ✦ Spoken Tally · 4 energy" was the player's craft and
+ *  energy for Motet's reading, and "Ask Marrow whether… ✦ Attended End" rolled the player's copy of Marrow's own craft at 95: a craft on a choice means the helper is never asked.
+ *  A choice that IS the asking (it starts with it) of somebody here, to do work or with a craft of their own, has the player's craft taken off and says whose hands; the
+ *  craft stays as the one they reach for when it is theirs. Anything else is left as it is. `people`: `{ id, name, aliases }`; `catalog`: the crafts. Changes the choices. */
+export function theirHands(choices, people = [], catalog = {}) {
+  let n = 0;
+  for (const c of arr(choices)) {
+    const s = String(c?.label || "").replace(/^[\s"“]+/, ""); if (!s || !c.abilityId && !arr(c.comboAbilities).length) continue;
+    const at = arr(people).find(p => [p?.name, ...arr(p?.aliases), String(p?.name || "").split(/[ ,(]/)[0]].some(x => x && String(x).length >= 3 && new RegExp(`^(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(x)}\\b`, "i").test(s)));
+    if (!at) continue;
+    const def = catalog?.[c.abilityId], own = !!def && def.companionId != null && String(def.companionId) === String(at.id), asked = askedToDo(s, [at]);
+    if (!own && !asked) continue;   // "ask Carol what the fishers say" with your craft stays yours (U48)
+    if (own) c.doneByCraft = c.abilityId;
+    c.doneBy = at.name; delete c.abilityId; delete c.comboAbilities; delete c.spend; delete c.energyCost; delete c.novel; delete c.stretch; n++;
+  }
+  return n;
+}
+/** ⛔ CCODE-896 (Aevi's P125/F326) — AN INVITATION IS THE PLAYER'S ASKING. "Will you get your coat, and read it that line yourself?" came back as Corvane's work, his sheet rolled
+ *  62, and he declined because HE failed. Asking somebody to come, to agree or to give their word is never their work this beat. Pure. */
+const INVITES = /\b(?:get (?:your|his|her|their) (?:coat|cloak|things|boots|bag)|come (?:with|along|away|and see|back with)|will you come|would you come|join (?:me|us)|walk with (?:me|us)|follow me|give (?:me )?(?:your|his|her|their) word|do you agree|will you agree|promise me)\b/i;
+export const invites = words => INVITES.test(String(words || ""));
 export function askedToDo(words, people = []) {
   const s = String(words || "").replace(/\s+/g, " ");
   if (!s) return null;
@@ -268,15 +289,33 @@ export function askedToDo(words, people = []) {
   }
   return null;
 }
+/** ⛔ CCODE-896 (Aevi's P124/F325) — THE WORK'S OWN VERB, READ TO WHAT IT DOES. Typed at the desk, "Marrow, read the pit" was Marrow's roll on plain hands, 48,
+ *  because the act's tags were the speech's and "read" is no function's name. A word of work is read to the function it is (`read` → reveal, `set` → mend); failing
+ *  that, to another of the same family. Never to "empower": a lift is never the work. */
+const WORK_AS = { reveal: "read|reads|study|examine|inspect|look|check|search|find|seek|spot|see|decipher|interpret|identify|count|tally|measure|map|sense|hear|learn|test|weigh|judge|appraise|reveal",
+  track: "track|trace|trail", foresee: "foresee|foretell|divine|predict|forecast|scry", heal: "heal|cure|treat|nurse|tend|bandage", mend: "mend|fix|repair|set|stitch|patch|splint", restore: "restore",
+  shield: "shield|guard|protect|defend|cover|shelter", ward: "ward", resist: "resist|endure", strike: "strike|hit|attack|fight|stab|shoot|wound|kill", break: "break|smash|shatter", hinder: "hinder|slow|trip",
+  make: "make|build|forge|craft|carve|brew|cook|sew|weave|bake", transform: "transform|shape|change", summon: "summon|call", persuade: "persuade|convince|sway", soothe: "soothe|calm",
+  bargain: "bargain|haggle|trade", deceive: "deceive|distract|trick|lie", conceal: "conceal|hide", bind: "bind", command: "command|order", provoke: "provoke|goad|taunt",
+  open: "open|unlock|pick", move: "move|carry|haul|lift|pull|push|fetch|bring|drag|row|climb", travel: "travel|ride|sail|steer", sustain: "sustain|feed|maintain" };
+const FAMILY_OF = { reveal: "KNOW", track: "KNOW", foresee: "KNOW", heal: "RESTORE", mend: "RESTORE", restore: "RESTORE", shield: "PROTECT", ward: "PROTECT", resist: "PROTECT", strike: "HARM", break: "HARM", hinder: "HARM",
+  make: "SHAPE", transform: "SHAPE", summon: "SHAPE", persuade: "INFLUENCE", soothe: "INFLUENCE", bargain: "INFLUENCE", deceive: "INFLUENCE", conceal: "INFLUENCE", bind: "INFLUENCE", command: "INFLUENCE", provoke: "INFLUENCE",
+  open: "MOVE", move: "MOVE", travel: "MOVE", sustain: "SUSTAIN" };
+const WORK_FN = (() => { const o = {}; for (const [fn, s] of Object.entries(WORK_AS)) for (const v of s.split("|")) o[v] = o[v] || fn; return o; })();
+/** The function a word of work is, or null: "read" → "reveal". Pure. */
+export const workFunction = v => WORK_FN[String(v || "").toLowerCase()] || null;
 /** The helper's own action for the work: their best craft for it, at its rank, on its attribute; plain hands on the act's own attribute when they
  *  have none for it. A craft is for the work when its function is one of the act's tags or the verbs of its words ("mend", "heal", "open").
  *  Never a craft merely on the same attribute or in the same broad family: a lockpick is not for setting a rib, and neither is "empower".
  *  The player's background, gear and new uses are not theirs. Pure. */
-export function helperAction(person, action = {}, { verbs = [] } = {}) {
+export function helperAction(person, action = {}, { verbs = [], prefer = null, familyOf = null } = {}) {
   const tags = new Set([...(action.intentTags || []), ...(action.tags || []), ...verbs].map(t => String(t).toLowerCase()).filter(Boolean));
   const best = list => list.reduce((b, s) => (!b || (Number(s.rank) || 1) > (Number(b.rank) || 1) ? s : b), null);
-  const skills = (person?.skills || []).filter(s => s && s.id !== "_strike");
-  const s = best(skills.filter(k => tags.has(String(k.function || "").toLowerCase())));
+  const skills = (person?.skills || []).filter(s => s && s.id !== "_strike"), fnOf = k => String(k.function || "").toLowerCase();
+  // CCODE-896 (P124): the craft the choice already named, when it is theirs; then the work's own verb, read to what it does; then the act's tags, as before
+  const work = verbs.map(workFunction).find(Boolean) || null, fam = work ? (familyOf?.(work) || FAMILY_OF[work]) : null, famOf = fn => familyOf?.(fn) || FAMILY_OF[fn] || null;
+  const s = (prefer && best(skills.filter(k => k.id === prefer))) || (work && best(skills.filter(k => fnOf(k) === work)))
+    || (fam && best(skills.filter(k => fnOf(k) !== "empower" && famOf(fnOf(k)) === fam))) || best(skills.filter(k => tags.has(fnOf(k))));
   return { ...action, label: `${action.label || "the work"} — ${person?.short || person?.name || "their"}'s hands`,
     attribute: s?.attribute || action.attribute, subAttribute: s ? (s.subAttribute || null) : (action.subAttribute || null),
     abilityLevel: s ? Math.max(1, Number(s.rank) || 1) : 0, abilityId: null, comboAbilities: [], novel: false, ownWork: null,

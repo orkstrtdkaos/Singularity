@@ -62,6 +62,10 @@
       "description": "CCODE-847: crafts that are this person's own, written through the JSON creation step from what the story showed them doing (`observedAs`), keyed `own-…`. Read beside the catalogue, never into it.",
       "additionalProperties": { "type": "object", "required": ["id", "name", "functions"] }
     },
+    "isMinor": {
+      "type": "boolean",
+      "description": "Written by the engine (npcs.js) when the record shows this person is under 18, and taken off when an age says otherwise. Read by art.js `isMinorSubject`: no romance, no reference pictures. A save from play held it before it was declared, and schema_census went red."
+    },
     "craftsAsked": {
       "type": "object",
       "description": "CCODE-847: the world-day each thing the story showed them doing was last asked to become a craft, so a miss waits before it is asked again.",

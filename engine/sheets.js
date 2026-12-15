@@ -40,13 +40,22 @@ export function powerAlone(line) {
   return (clean.length ? clean : parts).join(", ");
 }
 
+/** ⛔ CCODE-897 (Aevi's F303) — A POWER SET IN DAYLIGHT ISN'T PAINTED ON BLACK. The painter was always told "on plain dark ground", and True Ground's line asks for "clear even daylight":
+ *  it came back as a grey stone disc in smoke on black. A line that sets itself in daylight gets a pale ground in daylight; one that says its own ground ("…; ground: dawn mist") gets that.
+ *  A power that gives off light ("white sunlight blazing from his chest") still reads best on dark, and keeps it. Pure. */
+const SET_IN_DAY = /\b(?:in|under|by) (?:\w+ ){0,3}(?:day ?light|sun ?light|sunshine|noon|midday|(?:a |the )?(?:\w+ )?(?:sky|sun))\b/i, OWN_GROUND = /[;,.]?\s*\bground:\s*([^;,.]+?)[.\s]*$/i;
+export function groundOf(look) {
+  const s = String(look || ""), own = s.match(OWN_GROUND)?.[1]?.trim();
+  return own ? `on a plain ground, in ${own}` : SET_IN_DAY.test(s.replace(OWN_GROUND, "")) ? "on a plain pale ground, in clear daylight" : "on plain dark ground";
+}
+const lookOnly = look => String(look || "").replace(OWN_GROUND, "");
 /** The words one is drawn from: the record's own line and how to stand, and nothing else; for the figure, only what to keep of the portrait it is made from. Null when nothing is on file, and for anybody who may be a child. Pure. */
 export function sheetWords(kind, fig, { from = null } = {}) {
   if (kind === "powerShow") return showcaseWords(fig);
-  const line = up(plainForArt(kind === "power" ? powerAlone(fig?.powerLook) : fig?.look));
+  const line = up(plainForArt(kind === "power" ? powerAlone(lookOnly(fig?.powerLook)) : fig?.look)), ground = groundOf(fig?.powerLook);
   if (!line || isMinorSubject(fig)) return null;   // ⛔ a fight is drawn from these: nobody the record leaves as a child has one, whatever their look says (`art.js`: a recorded age is the answer)
   // ⛔ §31.3: a craft's reference is made from its approved showcase, and keeps the power and nothing else of it
-  const said = kind === "power" ? (refOf(from) ? `The same power as in image 1, and only the power: ${line}. Filling the picture, on plain dark ground, with nobody, no creature and no place from image 1. A painted study` : `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`)
+  const said = kind === "power" ? (refOf(from) ? `The same power as in image 1, and only the power: ${line}. Filling the picture, ${ground}, with nobody, no creature and no place from image 1. A painted study` : `${line}. The effect alone, filling the picture, ${ground}. A painted study`)   // CCODE-897 (F303)
     : kind === "sheet" ? (String(fig?.figureWords || "").trim().replace(/[.\s]+$/, "") || figureSaid(line))   // ⛔ a throne is the room's and not the person's: in a fight they are on their feet
     : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
@@ -54,7 +63,7 @@ export function sheetWords(kind, fig, { from = null } = {}) {
 /** ⛔ §31.4 — WHAT A SHOWCASE IS TOLD, in this order: the craft's line, its subjects, its people's place, and the one style line. People in it are nobody in particular,
  *  of the craft's own people and in their dress, the face turned away, in shadow or small, so no picture invents a face a reference will later contradict (§31.2). Pure. */
 function showcaseWords(fig) {
-  const line = up(plainForArt(fig?.powerLook));
+  const line = up(plainForArt(lookOnly(fig?.powerLook)));
   if (!line || isMinorSubject(fig)) return null;
   const subj = up(plainForArt(fig?.powerSubjects || "")), place = String(fig?.backdrop || "").trim().replace(/[.\s]+$/, "");
   const who = subj ? `${subj}. Anyone in it is nobody in particular${fig?.people ? `, one of the ${fig.people} in their own dress` : ""}, the face turned away, in shadow or small` : "";

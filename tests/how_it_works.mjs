@@ -1411,8 +1411,8 @@ console.log("\n── §154 · the death save is the Cut Thread's, and the groun
   check("§154: ⛔ THE SEAM — skillBattleRound ACCEPTS `ground`, computes BOTH sides with `groundForDecl`, and HANDS it to battleRound",
     enc154.includes("ground = null } = {}) {") && enc154.split("groundForDecl(").length - 1 === 2 && enc154.includes("    ground: groundNow,"));
   check("§154: …playTurn forwards it to all three phases", bt154.split(", ground, tickEffects").length - 1 === 3);
-  check("§154: …and every fight round the app plays carries `ground: sbGround()` — the sense (via playTurn), the skipped sense, the action, the bonus, the foe's bonus, the shared-fight lock, the single declare",
-    app154.split("ground: sbGround()").length - 1 === 7, String(app154.split("ground: sbGround()").length - 1));
+  check("§154: …and every fight round the app plays carries `ground: sbGround()` — the sense (via playTurn), the skipped sense, the action, the bonus, the foe's bonus, the shared-fight lock, the single declare, and (CCODE-875) the forecast the pre-fight card plays out",
+    app154.split("ground: sbGround()").length - 1 === 8, String(app154.split("ground: sbGround()").length - 1));
   check("§154: …and the odds the player SEES before committing carry the same ground (SNG-116: a preview that omits a term the roll pays lies)",
     app154.includes("- (gv?.chancePenalty || 0);") && app154.includes("groundForDecl({ ...s, abilityId: s.id }, character"));
 }
@@ -44819,7 +44819,7 @@ console.log("\n── §561 · A modest fight, softened and priced honestly (CCO
   check("§561: …and in the middle, where it really is in doubt, the craft-and-body compare is still the reading",
     even.band.key === "even" && /may not win/.test(even.counsel), `${even.band.key}: ${even.counsel}`);
   // the forecast: the fight itself, played on a copy
-  const raw = JSON.parse(rd("characters/player-0jwfjo/char-mrcdwiw3.json")); const ch = raw.character || raw;
+  const raw = JSON.parse(savedSave("player-0jwfjo/char-mrcdwiw3.json")); const ch = raw.character || raw;   // ⚠️ the frozen copy, never the live save (§364)
   const before = JSON.stringify(ch);
   const p1 = TH.characterPower(ch, {});
   const def = RE.synthesizeDuelDef({ id: "t561", seed: "x", flavor: "ambush", opponent: { name: "a raider", threat: Math.round(p1 * 0.79) } });
@@ -44841,6 +44841,52 @@ console.log("\n── §561 · A modest fight, softened and priced honestly (CCO
     && /const sheet586 = contestSheetFor\(nd\) \|\|/.test(A) && /const _sheet = contestSheetFor\(offer\.def\) \|\|/.test(A)
     && /\$\{_a\.cost \? `<div class="appraise-line appraise-cost">\$\{esc\(_a\.cost\)\}<\/div>` : ""\}/.test(A)
     && /return forecastFight\(character, def, \{ content: CONTENT,[\s\S]{0,200}oppSheet, ground: sbGround\(\), day: absoluteWorldDay\(\), runs: 24, seed \}\);/.test(A));
+}
+
+/* ═════ §562 — WHO COMES FOR A GROUP (CCODE-876) ═════ */
+// Erik, S19: "Direct scaling isn't the thing to fix this... lone enemies that would be very hard by yourself are now easy because you have help...
+// but they are also less likely to attack you. And you are more likely to be targeted by a band or monsters that can threaten your group size..."
+console.log("\n── §562 · Who comes for a group (CCODE-876) ──");
+{
+  const RE = await import("../engine/random_encounters.js");
+  const table = JSON.parse(rd("content/packs/valley/events/random_encounters.json"));
+  const gb = table.groupBoldness || {};
+  const B = (t, g) => RE.boldnessAgainst(t, g, gb);
+  check("§562: ⛔ ALONE, NOTHING CHANGES; with others beside you, a foe that cannot threaten the group comes less often, and one that can comes as often as ever",
+    gb.canWinAt === 0.8 && /S19/.test(gb.note || "")
+    && B(30, { size: 1, power: 50 }) === 1 && B(30, null) === 1
+    && B(40, { size: 2, power: 100 }) < 0.3 && B(40, { size: 2, power: 100 }) >= gb.floor
+    && B(80, { size: 2, power: 100 }) === 1 && B(150, { size: 3, power: 150 }) === 1
+    && B(5, { size: 4, power: 400 }) === gb.floor);
+  // the pick itself: a weak beast and a strong one, alone and with company
+  const weak = { id: "w", routing: "duel", flavor: "dangerous", weight: 1, regions: ["*"], tags: [], opponent: { threat: 30 } };
+  const strong = { id: "s", routing: "duel", flavor: "dangerous", weight: 1, regions: ["*"], tags: [], opponent: { threat: 90 } };
+  const gift = { id: "g", routing: "narrative", flavor: "beneficial", weight: 1, regions: ["*"], tags: [], threat: "trivial" };
+  const t2 = { ...table, encounters: [weak, strong, gift] };
+  const loc = { id: "x", region: "valley", dangerLevel: 3, tags: [] };
+  const share = (group) => { let s = 0; for (let i = 0; i < 2000; i++) { const r = ((i + 0.5) / 2000); const e = RE.pickEncounter(t2, loc, () => r, { group }); if (e?.id === "w") s++; } return s / 2000; };
+  const alone = share({ size: 1, power: 50 }), withThree = share({ size: 4, power: 110 });
+  check(`§562: in the pick, the lone weak foe is ${Math.round(alone * 100)}% of what comes for you alone and ${Math.round(withThree * 100)}% with three beside you`,
+    alone > 0.2 && withThree < alone / 2);
+  const A = rd("app.js");
+  check("§562: ⛔ THE GROUP IS EVERYONE HERE AND ABLE, at the power of the sheet a fight would give them, read by the same kit the champions panel uses",
+    /function groupNow\(\) \{/.test(A) && /return \{ size: 1 \+ with_\.length, solo, power: solo \+ with_\.reduce/.test(A)
+    && /a\.present === false \|\| a\.canAct === false\) continue;/.test(A) && /const \{ allies, sheetOf, powerOf \} = allyKit\(\);\s*return championsFor\(/.test(A));
+  check("§562: …and every door uses it: the three rolls on the road, the pool the GM is offered, and both pre-fight cards",
+    (A.match(/arcBias: encounterBias\(arcEffectsNow\(\)\), group: groupNow\(\) \}\)/g) || []).length === 3
+    && /eligibleEncountersFor\(encounterTable\(\), loc, \{ power: groupNow\(\)\.power,/.test(A)
+    && (A.match(/group: groupNow\(\) \}\);   \/\/ CCODE-876: sized against the group/g) || []).length === 2);
+  const { loadContentHeadless: lch562 } = await import("./headless_content.mjs");
+  const C562 = await lch562();
+  const SE = await import("../engine/sense.js"), TH = await import("../engine/threat.js");
+  const sb = C562.skillBattle.engine;
+  const me = { attributes: { physical: 4, mental: 4, social: 4, practical: 4 }, abilities: [{ abilityId: "x", level: 2 }] };
+  const solo = TH.characterPower(me, sb.appraisal?.power || {});
+  const foe = { opponent: { threat: Math.round(solo * 1.5) } }, sheet = { attributes: { physical: 5, practical: 5 }, skills: [{ tier: 2 }] };
+  const a1 = SE.appraiseOpponent(me, foe, sheet, C562.rules, sb, sb.appraisal || {});
+  const a2 = SE.appraiseOpponent(me, foe, sheet, C562.rules, sb, { ...(sb.appraisal || {}), group: { size: 3, power: solo * 3 } });
+  check(`§562: ⛔ THE CARD SIZES THE FOE AGAINST THE GROUP that will fight it: "${a1.band.label}" alone, "${a2.band.label}" with two beside you`,
+    a1.band.key === "hard" && ["trivial", "beneath"].includes(a2.band.key) && /against you and the 2 with you, /.test(a2.lines[0].text) && /against your \d+$/.test(a1.lines[0].text) && a2.solo === solo);
 }
 
 /* ══════════ REPORT ══════════ */

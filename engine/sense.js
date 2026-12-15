@@ -175,7 +175,12 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   // everyone — so the same warpling was "deadly" to a level-20 character, and the world could never tell you that
   // you had outgrown a thing, nor that what is in front of you is far beyond you. "Your level sets the mean about
   // which the encounters revolve": the rung is threat ÷ YOUR power. Labels are Aevi's once authored (CCODE-52).
-  const power = characterPower(character, content.power || {});
+  // ⛔ CCODE-876 (Erik, S19: "lone enemies that would be very hard by yourself are now easy because you have help") — the companions fight beside
+  // you, and the fight forecast already counts them; the band is read against the same group, or the card would call "deadly" what the forecast
+  // prices as a third of your health. `content.group` is `groupNow()`; alone, it is your own power as before.
+  const solo = characterPower(character, content.power || {});
+  const group = Number(content.group?.size) > 1 && Number(content.group?.power) > solo ? content.group : null;
+  const power = group ? Math.round(Number(group.power)) : solo;
   const rung = threatBand(power, threat, content.threatBands || null);
   const band = rung.label;
   const against = [skill, prowess].filter(r => r === "high").length;
@@ -198,7 +203,8 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   const finalCounsel = rung.key !== "even" ? (rung.counsel || counsel) : counsel;
   return { skill, prowess, disposition: dispositionOf(def, content), threat: band, threatScore: threat,
     power, band: rung, counsel: finalCounsel,
-    lines: [{ label: "how they stand to you", rel: rung.key, text: `${rung.label} — threat ${threat} against your ${power}` },
+    solo, group: group ? { size: group.size, power } : null,
+    lines: [{ label: "how they stand to you", rel: rung.key, text: `${rung.label} — threat ${threat} against ${group ? `you and the ${group.size - 1} with you, ${power}` : `your ${power}`}` },
             { label: "craft", rel: skill, text: `Their craft ${APPR_WORD[skill]}` },
             { label: "prowess", rel: prowess, text: `Their physical prowess ${APPR_WORD[prowess]}` }] };
 }

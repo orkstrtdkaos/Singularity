@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.20 (CCODE-867 to 875).
+For Aevi. This covers 2.39.12 to 2.39.21 (CCODE-867 to 876).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -61,6 +61,12 @@ And the card now says what the fight will likely cost. It plays the fight out 24
 
 What to look for in play: does the forecast line match what the fight then costs? And look at characters with many crafts. The measurement found that a character's power counts every extra craft, so someone with twenty shallow crafts reads far stronger than they fight, and "modest" can still be wrong for them. The forecast line tells the truth either way, but the band and the spawn pool don't yet. That's the next thing to measure.
 
+## 2.39.21 (CCODE-876): who comes for a group
+
+Erik's S19: no stat scaling; a lone foe is less likely to attack a group, and a group draws what can threaten it. A foe now sizes up the whole group: you, plus everyone here and able beside you, each at the power of the sheet a fight would give them. On the road, a foe under the "even" rung of the group's power comes less often ((ratio ÷ 0.8)², never under a tenth); one that can threaten the group comes as often as ever, so more of what does come is that. The pool the GM is offered centres on the group's power, and the pre-fight card sizes the foe against the group ("threat 60 against you and the 2 with you, 150"). Alone, nothing changes.
+
+What's not here: a band. The fight engine is one foe against you and your allies, so "a band of raiders" can be authored today as a single opponent named for the band, with the band's threat (as the swarms are). If you'd like bands on the table, that's content; a true many-foe fight would be an engine change, and I haven't started one.
+
 ## Still to come from Erik's rulings
 
-S19 (help changes who comes for you, not the numbers) and the people-growth rulings.
+The people-growth rulings (Ruling 4, Silas's followers, and Ruling 5, growth by the weight of what was done).

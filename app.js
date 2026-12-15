@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.20";
+const APP_VERSION = "2.39.21";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6801,7 +6801,7 @@ function listAvailableEncounters() {
   const seeded = new Set((loc.encounterSeeds || []).map(s => s.encounterId));
   // CCODE-52: the pool the GM is offered revolves around THIS character's power — the region supplies the cast,
   // the player's power supplies the mean, and a foe they have outgrown drops out unless it is special.
-  const poolLines = eligibleEncountersFor(encounterTable(), loc, { power: characterPower(character, CONTENT.rules?.threat || {}), ownerOf: ownerFilterHere(loc?.id) })
+  const poolLines = eligibleEncountersFor(encounterTable(), loc, { power: groupNow().power, ownerOf: ownerFilterHere(loc?.id) })   // CCODE-876 (S19): what can threaten the GROUP
     .filter(e => !seeded.has(e.id))                              // don't duplicate a hand-seeded encounter
     .map(e => `- id "${e.id}" (${e.routing}${e.flavor ? "/" + e.flavor : ""}): ${smartClamp(String(e.seed || e.look || e.id), 150)}`);
   const lines = [...seedLines, ...poolLines];
@@ -6820,6 +6820,15 @@ function listAvailableEncounters() {
  *  a different question from the fight, which is the defect the appraisal panel exists to avoid. */
 function championsNow(def) {
   try {
+    const { allies, sheetOf, powerOf } = allyKit();
+    return championsFor(allies, def, { sheetOf, powerOf, bands: CONTENT.skillBattle?.engine?.appraisal?.threatBands || null });
+  } catch (err) { console.warn("[champion] roster read failed:", err?.message); return []; }
+}
+
+/** ⛔ CCODE-875/876 — the allies, the sheet a fight would build each of them, and that sheet's power: one reader for the champions panel and
+ *  for the group a foe sizes up (S19). */
+function allyKit() {
+  {
     const allies = alliesOf(character, { companions: CONTENT.companions || {}, npcs: CONTENT.npcs || {},
       company: character.company || null, party: character.party || null, catalog: fullCatalog(), fnIndex: FN_INDEX });
     const cfg = CONTENT.rules?.npcStanding || {};
@@ -6832,8 +6841,26 @@ function championsNow(def) {
       traditionIndex: CONTENT.traditionIndex, items: CONTENT.items, leveling: CONTENT.rules?.leveling || null });
     const powerOf = (sh) => characterPower({ attributes: sh.attributes, abilities: (sh.skills || []).map(x => ({ level: x.rank || 1 })) },
       CONTENT.skillBattle?.engine?.appraisal?.power || {});
-    return championsFor(allies, def, { sheetOf, powerOf, bands: CONTENT.skillBattle?.engine?.appraisal?.threatBands || null });
-  } catch (err) { console.warn("[champion] roster read failed:", err?.message); return []; }
+    return { allies, sheetOf, powerOf };
+  }
+}
+
+/** ⛔ CCODE-876 (Erik, S19: "Direct scaling isn't the thing to fix this... lone enemies that would be very hard by yourself are now easy because
+ *  you have help... but they are also less likely to attack you. And you are more likely to be targeted by a band or monsters that can threaten
+ *  your group size") — THE GROUP A FOE SIZES UP: you, and everyone with you who is here and able, each at the power of the sheet a fight would
+ *  give them. `size` 1 is you alone, and then nothing changes. Never throws: a roster that cannot be read is you alone. */
+function groupNow() {
+  const solo = characterPower(character, CONTENT.rules?.threat || {});
+  try {
+    const { allies, sheetOf, powerOf } = allyKit();
+    const with_ = [];
+    for (const a of allies || []) {
+      if (!a || a.isPlayer || a.kind === "player" || a.present === false || a.canAct === false) continue;
+      let p = 0; try { p = Number(powerOf(sheetOf(a.record || a))) || 0; } catch { p = 0; }
+      if (p > 0) with_.push({ id: a.id, name: a.name, power: p });
+    }
+    return { size: 1 + with_.length, solo, power: solo + with_.reduce((s, x) => s + x.power, 0), with: with_ };
+  } catch { return { size: 1, solo, power: solo, with: [] }; }
 }
 
 /** SNG-236 UX: the ⚙ Moves gear for an active encounter. Groups the encounter's contextual actions (attempt/
@@ -15227,7 +15254,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
           try {
             const sheet586 = contestSheetFor(nd) || synthesizeOpponentSheet(withKind(nd.opponent, nd), CONTENT.skillBattle?.engine || {});   // CCODE-875: the fight's own sheet
             turn._appraisal = appraiseOpponent(character, nd, sheet586, CONTENT.rules,
-              CONTENT.skillBattle?.engine || {}, CONTENT.skillBattle?.engine?.appraisal || {});
+              CONTENT.skillBattle?.engine || {}, { ...(CONTENT.skillBattle?.engine?.appraisal || {}), group: groupNow() });   // CCODE-876: sized against the group
             turn._appraisal.cost = forecastLine(fightForecast(nd, sheet586));
           } catch { /* a read is a grace, never a blocker on the offer — same rule as the offer path */ }
         }
@@ -16872,7 +16899,7 @@ async function fireEncounter(entryOrFlavor, { dev = false, news = [], aggressor 
   const table = encounterTable();
   if (!table) return false;
   const entry = typeof entryOrFlavor === "string"
-    ? pickEncounter(table, hereNow(), Math.random, { flavor: entryOrFlavor, ignoreDanger: dev, arcBias: encounterBias(arcEffectsNow()) })
+    ? pickEncounter(table, hereNow(), Math.random, { flavor: entryOrFlavor, ignoreDanger: dev, arcBias: encounterBias(arcEffectsNow()), group: groupNow() })
     : entryOrFlavor;
   if (!entry) { if (dev) renderPlay(character.activeScene?.lastTurn || null, { aside: `No ${entryOrFlavor} encounter fits here.` }); return false; }
   const offer = buildOffer(entry, character, fullCatalog(), CONTENT.rules, { aggressor });
@@ -16900,7 +16927,7 @@ async function fireEncounter(entryOrFlavor, { dev = false, news = [], aggressor 
   if (offer.def?.type === "duel" && offer.def.opponent) {
     try {
       const _sheet = contestSheetFor(offer.def) || synthesizeOpponentSheet(withKind(offer.def.opponent, offer.def), CONTENT.skillBattle?.engine || {});   // CCODE-875: the fight's own sheet
-      offerTurn._appraisal = appraiseOpponent(character, offer.def, _sheet, CONTENT.rules, CONTENT.skillBattle?.engine || {}, CONTENT.skillBattle?.engine?.appraisal || {});
+      offerTurn._appraisal = appraiseOpponent(character, offer.def, _sheet, CONTENT.rules, CONTENT.skillBattle?.engine || {}, { ...(CONTENT.skillBattle?.engine?.appraisal || {}), group: groupNow() });   // CCODE-876: sized against the group
       offerTurn._appraisal.cost = forecastLine(fightForecast(offer.def, _sheet));
     } catch { /* a read is a grace, never a blocker on the offer */ }
   }
@@ -16945,7 +16972,7 @@ async function maybeRandomEncounter(trigger, news = [], { onFire = null } = {}) 
   const challenger = challengerOfferFor(trigger, pace.mult);
   if (challenger) { onFire?.(); return fireEncounter(challenger, { news }); }
   if (!rollTrigger(trigger, hereNow(), table, Math.random, pace.mult)) return false;
-  const entry = pickEncounter(table, hereNow(), Math.random, { arcBias: encounterBias(arcEffectsNow()) });
+  const entry = pickEncounter(table, hereNow(), Math.random, { arcBias: encounterBias(arcEffectsNow()), group: groupNow() });
   if (!entry) return false;
   onFire?.();
   return fireEncounter(entry, { news });
@@ -16999,7 +17026,7 @@ function maybeNarrativeEncounter(turn, resolution) {
     : kind === "travel" ? rollTrigger("onTravel", loc, table, Math.random, pace.mult)
     : rollNarrativeTime(hoursPassed, loc, table, Math.random, pace.mult);
   if (!fired) return;
-  const entry = pickEncounter(table, loc, Math.random, { arcBias: encounterBias(arcEffectsNow()) });
+  const entry = pickEncounter(table, loc, Math.random, { arcBias: encounterBias(arcEffectsNow()), group: groupNow() });
   if (!entry) return;
   // SNG-236 fix A: a STRUCTURED pick (duel/challenge → a real fireable def, SNG-231 fire path) is a
   // RECOGNIZABLE encounter — offer it HARD (a framed choice the GM MUST present), not woven invisibly.

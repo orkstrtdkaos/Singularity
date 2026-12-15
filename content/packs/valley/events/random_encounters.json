@@ -10,6 +10,12 @@
   "chase",
   "fight"
  ],
+ "groupBoldness": {
+   "note": "CCODE-876 (Erik, S19: no stat scaling; a lone foe is less likely to attack a group, and a group draws what can threaten its size). A foe weighs the whole group: you plus everyone here and able beside you, each at the power of their own fight sheet. Under canWinAt of that power (0.8 is the even rung), it comes (ratio / canWinAt) ^ exponent as often, never under floor; at or over it, as often as ever. Alone, nothing changes.",
+   "canWinAt": 0.8,
+   "exponent": 2,
+   "floor": 0.1
+ },
  "encounters": [
   {
    "id": "re_windfall_cache",

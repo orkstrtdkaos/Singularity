@@ -426,7 +426,19 @@ export function eligibleEncountersFor(table, location, { cap = 8, power = null, 
     .map(x => x.e);
 }
 
-export function pickEncounter(table, location, rng = Math.random, { flavor = null, ignoreDanger = false, arcBias = null } = {}) {
+/** ⛔ CCODE-876 (Erik, S19) — WHETHER A FOE THINKS IT CAN WIN, against the whole group in front of it. Alone (`size` 1) it changes nothing. With
+ *  others beside you, a foe whose threat is under `canWinAt` of the group's power (the "even" rung: where a fight is really in doubt) is
+ *  less likely to come for you, by (ratio ÷ canWinAt) to the `exponent`, never under `floor`; one that can threaten the group comes as
+ *  often as ever, so its share of what does come rises. Nothing about any foe is scaled. Pure. */
+export function boldnessAgainst(threat, group = null, cfg = {}) {
+  const size = Number(group?.size) || 1, power = Number(group?.power) || 0, t = Number(threat) || 0;
+  if (size <= 1 || t <= 0 || power <= 0) return 1;
+  const at = Number(cfg.canWinAt ?? 0.8), floor = Number(cfg.floor ?? 0.1), k = Number(cfg.exponent ?? 2);
+  const r = t / power;
+  return r >= at ? 1 : Math.max(floor, Math.pow(r / at, k));
+}
+
+export function pickEncounter(table, location, rng = Math.random, { flavor = null, ignoreDanger = false, arcBias = null, group = null } = {}) {
   let pool = (table?.encounters || []).filter(e => isEligible(e, location, { ignoreDanger }));
   if (flavor) pool = pool.filter(e => e.flavor === flavor);
   if (!pool.length) return null;
@@ -441,7 +453,11 @@ export function pickEncounter(table, location, rng = Math.random, { flavor = nul
     for (const t of tags) if (arcBias.has(t)) m = Math.max(m, arcBias.get(t));
     return m;
   };
-  const weights = pool.map(e => Math.max(0.01, (e.weight || 1) * (flavor ? 1 : flavorMultiplier(e.flavor, danger)) * biasFor(e)));
+  // ⛔ CCODE-876 (S19): a foe that comes for you sized the group up first. Only a foe with a real threat number that would fight (a duel or a
+  // stand-off); a hazard, a gift or a stranger on the road is not choosing whether it can win.
+  const num = v => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const bold = (e) => (e.routing === "duel" || e.routing === "opposed") ? boldnessAgainst(num(e.opponent?.threat) ?? num(e.threat), group, table?.groupBoldness || {}) : 1;
+  const weights = pool.map(e => Math.max(0.01, (e.weight || 1) * (flavor ? 1 : flavorMultiplier(e.flavor, danger)) * biasFor(e) * bold(e)));
   const total = weights.reduce((a, b) => a + b, 0);
   let r = rng() * total;
   for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i]; }

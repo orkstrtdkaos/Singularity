@@ -11866,8 +11866,9 @@ await (async () => {
     // argument moved from CONTENT.randomEncounters to encounterTable() — the ONE merge point that folds this
     // character's GENERATED creatures into the authored pool. The property this check protects — seeds AND
     // the eligible pool both reach the offer — is unchanged; only where the pool comes from moved.
+    // CCODE-876 (Erik's S19): the pool now revolves around the GROUP's power — the player's own `characterPower` plus those beside them.
     /eligibleEncountersFor\(encounterTable\(\), loc(,|\))/.test(appSrc231) && /don't duplicate a hand-seeded/.test(appSrc231)
-    && /power: characterPower\(character/.test(appSrc231));
+    && /eligibleEncountersFor\(encounterTable\(\), loc, \{ power: groupNow\(\)\.power/.test(appSrc231) && /const solo = characterPower\(character/.test(appSrc231));
   check("231 §3: a GM-offered POOL id routes through fireEncounter (the decline/engage beat), not a silent no-op",
     // CCODE-55: reads encounterTable() rather than CONTENT.randomEncounters, so a GM-offered GENERATED
     // creature resolves here too — reading the raw pool would make every grown monster un-engageable.

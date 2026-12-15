@@ -149,7 +149,11 @@ check("CCODE-51 (the exit he could not reach): health at zero ENDS it — an opp
   })());
 check("CCODE-51: a TURNED-ASIDE blow does no damage — only the winner of the exchange wounds",
   (() => {
-    const out = skillBattleRound({ ...sbState, opponentHealth: 40 }, hardyDef,
+    // ⚠️ CCODE-875 (Erik's U53) bought a lower tier per point of threat (0.06 → 0.045): the threat-30 raider fell from tier 2 to tier 1,
+    // and the poke this check needs turned aside WON the exchange. The claim is about the LOSER of an exchange, so it gets a foe who wins
+    // it: threat 40, tier 2, as the raider stood when this was written.
+    const winner = synthesizeOpponentSheet({ ...duelDef.opponent, threat: 40 }, sb);
+    const out = skillBattleRound({ ...sbState, opponentHealth: 40, opponentSheet: winner }, hardyDef,
       { function: "strike", tier: 1, attribute: "practical", intensity: "conserve", name: "a poke" },
       { character: char, rules, sb, steps, rng: seqRng([0.98, 0.02]) });
     return out.damage?.side !== "opponent" && out.state.opponentHealth === 40;

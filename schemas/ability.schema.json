@@ -49,6 +49,11 @@
   "description": {
    "type": "string"
   },
+  "powerLook": {
+   "type": "string",
+   "minLength": 1,
+   "description": "CCODE-862 (the one list §2.1): the approved one-line look of the craft's power: the effect alone, its colour, its shape and how it moves. Aevi writes it and Erik approves it; the Author page draws a picture from it."
+  },
   "notFor": {
    "type": [
     "string",

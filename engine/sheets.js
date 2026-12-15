@@ -44,6 +44,16 @@ export function sheetWords(kind, fig) {
     : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
 }
+/** ⛔ CCODE-862 (the one list §2.1) — A CRAFT'S POWER LOOK AS A SHEET'S SUBJECT. Aevi writes one line per craft, Erik approves them in batches, and an
+ *  approved line goes in as `powerLook`. Its picture is a "power" sheet like a legend's, the effect alone on dark ground, filed under `craft-<id>` so a craft
+ *  and a legend never share one. Null with no line. Pure. */
+export const craftPowerFig = (ab) => {
+  const line = typeof ab?.powerLook === "string" ? ab.powerLook.trim() : "";
+  return ab?.id && line ? { id: `craft-${ab.id}`, name: ab.name || ab.id, powerLook: line, look: line } : null;
+};
+/** The crafts a fight is drawn with: they strike, shield, ward, hinder or resist at some rank. Their looks are written and drawn first. Pure. */
+const FIGHT_FNS = new Set(["strike", "shield", "ward", "hinder", "resist"]);
+export const fightsWith = (ab) => (ab?.tree || []).some(r => (r?.functions || []).some(f => FIGHT_FNS.has(f)));
 /** Where one is. `go`: which try at it. `from`: the approved portrait, which a figure is made from; without one there is no figure. Pure. */
 export function sheetURL(kind, fig, go = 1, from = null) {
   const words = sheetWords(kind, fig), ref = kind === "sheet" ? refOf(from) : "";

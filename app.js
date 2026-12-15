@@ -19,7 +19,7 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef } from "./engine/sheets.js";
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.6";
+const APP_VERSION = "2.39.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1831,6 +1831,47 @@ function wireSheets(root) {
       if (why) return `Not kept: ${why}.`;
       if (kind !== "show") return null;
       said.textContent = "Kept. Making the figure for fights…"; return makeFigure();
+    });
+  }
+}
+// ---------- CCODE-862 (the one list §2.1): power looks, through the game's own buttons ----------
+/** One craft's power look: its approved line, the picture approved for everybody, the try that waits, and Draw it, Approve and Redraw, as the reference pictures. */
+function powerLookRow(ab, fig) {
+  const s = sheetStands("power", fig, { filed: filedSheet("power", fig.id), go: sheetTries()[lookKey("power", fig.id)] || 0 });
+  if (!s.words) return "";
+  const shot = (url, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${ab.name}: its power`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
+  return `<div class="sheets power-look" data-power-look="${esc(ab.id)}"><div class="cs-label">${esc(ab.name || ab.id)}</div><div class="hint">${esc(fig.powerLook)}</div>
+    <div class="sheet-row">${s.approved ? shot(s.approved, s.stale ? "Approved, but the line has changed since" : "Approved") : ""}${s.waits ? shot(s.waits, "New, not approved yet") : ""}</div>
+    <div class="sheet-doors">${s.waits ? `<button class="btn" data-power-yes>Approve</button> ` : ""}<button class="btn secondary" data-power-draw>${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>
+    <div class="hint sheet-said" role="status"></div></div>`;
+}
+/** Every craft with an approved look line, the ones a fight is drawn with first. Nothing is drawn until Draw it is pressed. Developers only, as the sheets are. */
+function powerLooksHtml() {
+  if (!isDev() || !hasFeature(profile, "likeness")) return "";
+  const head = `<h3>Power looks <span class="hint" style="font-weight:400">— each craft's power, drawn alone on dark ground. An approved one is kept for everybody. Each drawing uses a little of the day's pictures.</span></h3>`;
+  const all = Object.values(fullCatalog()).map(ab => ({ ab, fig: craftPowerFig(ab) })).filter(x => x.fig)
+    .sort((a, b) => (fightsWith(b.ab) - fightsWith(a.ab)) || String(a.ab.name || a.ab.id).localeCompare(String(b.ab.name || b.ab.id)));
+  if (!all.length) return `${head}<p class="hint">No craft has an approved look line yet. Each line goes in as <code>powerLook</code> on its craft, and it shows here.</p>`;
+  const done = x => !!filedSheet("power", x.fig.id), open = all.filter(x => !done(x)), kept = all.filter(done), rows = l => l.map(x => powerLookRow(x.ab, x.fig)).join("");
+  return `${head}${open.length ? `<p class="hint">Not approved yet (${open.length})</p>${rows(open)}` : ""}${kept.length ? `<details><summary>Approved (${kept.length})</summary>${rows(kept)}</details>` : ""}`;
+}
+function wirePowerLooks(root) {
+  for (const box of root?.querySelectorAll?.("[data-power-look]") || []) {
+    const ab = fullCatalog()[box.dataset.powerLook], fig = craftPowerFig(ab), said = box.querySelector(".sheet-said"); if (!fig) continue;
+    const at = lookKey("power", fig.id);
+    const again = (words = "") => { const t = document.createElement("div"); t.innerHTML = powerLookRow(ab, fig); const next = t.firstElementChild; if (!next) { box.remove(); return; } box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wirePowerLooks(next.parentElement); };
+    const doing = async (words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (typeof why === "string") { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(); };
+    const draw = box.querySelector("[data-power-draw]"), yes = box.querySelector("[data-power-yes]");
+    if (draw) draw.onclick = () => doing("Drawing…", async () => {
+      const go = (sheetTries()[at] || 0) + 1, got = await askSheet(sheetURL("power", fig, go));
+      if (got.why) return `Not drawn: ${got.why}.`;
+      sheetTries(at, go); return null;
+    });
+    if (yes) yes.onclick = () => doing("Keeping it for everybody…", async () => {
+      const url = sheetURL("power", fig, sheetTries()[at] || 1), got = await askSheet(url);
+      if (got.why) return `Not kept: ${got.why}.`;
+      const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, got.key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind: "power", authored: true }), "power");
+      return r?.ok ? null : `Not kept: ${r?.why || "the shared world could not be reached"}.`;
     });
   }
 }
@@ -5004,6 +5045,7 @@ function renderAuthorPanel() {
     ${(() => { const { near, rest } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("show", f.id) || filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
       return near.length || rest.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— an approved portrait is what everybody sees on a legend's page. Fights are drawn from the figure made from it. Each drawing uses a little of the day's free allowance</span></h3>
         ${near.length ? `<p class="hint">In this character's news (${near.length})</p>${rows(near)}` : ""}${rest.length ? `<details><summary>Every other legend (${rest.length})</summary>${rows(rest)}</details>` : ""}` : ""; })()}
+    ${powerLooksHtml()}
 
     <div id="au-status" class="hint" style="margin-top:10px;min-height:1.2em"></div>
     <h3>Recent author edits (${edits.length})</h3>
@@ -5034,6 +5076,7 @@ function renderAuthorPanel() {
   };
   document.getElementById("au-back").onclick = () => renderRoster();
   wireSheets(app);
+  wirePowerLooks(app);   // CCODE-862
 }
 
 // ---------- settings ----------

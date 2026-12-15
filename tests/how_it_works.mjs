@@ -44219,6 +44219,33 @@ console.log("\n── §545 · no craft's words promise harm to your own (CCODE-
     /ally|allies|friend/i.test(words(byId("in_the_way")) || ""));
 }
 
+/* ═════ §546 — POWER LOOKS ON THE AUTHOR PAGE (CCODE-862; the one list §2.1, the energy map's step 4) ═════ */
+// Each craft with an approved look line gets Draw it, Approve and Redraw, the way the reference pictures work. The art service draws only for the game, so
+// these buttons are the only way it draws them. The lines are Aevi's; until one is in as `powerLook`, the section says so.
+console.log("\n── §546 · power looks on the Author page (CCODE-862) ──");
+{
+  const S = await import("../engine/sheets.js"), A = rd("app.js");
+  const { loadContentHeadless: lch546 } = await import("./headless_content.mjs"), C = await lch546();
+  const ab = { id: "test_flame", name: "Test Flame", powerLook: "a column of white flame, rising and folding over itself", tree: [{ rank: 1, functions: ["strike"] }] };
+  const fig = S.craftPowerFig(ab), url = S.sheetURL("power", fig, 1);
+  check("§546: a craft with a look line is a power sheet's subject, filed under craft-<id> so it never meets a legend's", fig?.id === "craft-test_flame" && fig.powerLook === ab.powerLook);
+  check("§546: …a craft with no line is not, and no picture can be asked for it", S.craftPowerFig({ id: "x", name: "X" }) === null && S.craftPowerFig({ id: "x", powerLook: "  " }) === null);
+  check("§546: …its picture is asked for with its own line, the effect alone on dark ground, and each try is its own picture",
+    typeof url === "string" && url.includes(encodeURIComponent("white flame")) && url.includes(encodeURIComponent("plain dark ground")) && url !== S.sheetURL("power", fig, 2));
+  check("§546: …and a waiting try shows beside nothing approved, so Approve is offered",
+    (() => { const s = S.sheetStands("power", fig, { filed: null, go: 1 }); return !!s.words && s.approved === null && s.waits === url; })());
+  check("§546: the crafts a fight is drawn with come first", S.fightsWith(ab) && !S.fightsWith({ tree: [{ functions: ["reveal", "mend"] }] }));
+  check("§546: ⛔ the craft schema admits the line, so a craft that carries one passes content CI (it forbids every field it does not name)",
+    rj("schemas/ability.schema.json").properties?.powerLook?.type === "string" && rj("schemas/ability.schema.json").additionalProperties === false);
+  check("§546: the Author page shows the section and wires its buttons, after the reference pictures",
+    /\$\{powerLooksHtml\(\)\}/.test(A) && /wireSheets\(app\);\n\s+wirePowerLooks\(app\);/.test(A)
+    && /data-power-draw>\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /data-power-yes>Approve/.test(A));
+  check("§546: ⛑ an approved one is kept for everybody as a 'power' look, as a legend's power picture is",
+    /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, got\.key\), [^}]*kind: "power", authored: true \}\), "power"\)/.test(A));
+  const withLine = Object.values(C.abilities || {}).filter(a => S.craftPowerFig(a)).length;
+  check("§546: ⛑ with no line in yet the section says how one arrives, rather than showing nothing", /No craft has an approved look line yet/.test(A), `${withLine} crafts have a line today`);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

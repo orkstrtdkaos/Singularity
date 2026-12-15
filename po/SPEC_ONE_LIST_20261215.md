@@ -54,7 +54,7 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 ## 2 · Finish what's half built
 
 **2.1 The energy map, steps 4 and 5** (§27).
-- **Power pictures through the game's own buttons.** Give the Author page a "Power looks" section that works like "Reference pictures": each craft with an approved line gets Draw it, Approve and Redraw. That's also the only way the art service will draw them, since it draws only for the game.
+- **Power pictures through the game's own buttons.** ✅ **2.39.7** (CCODE-862). Give the Author page a "Power looks" section that works like "Reference pictures": each craft with an approved line gets Draw it, Approve and Redraw. That's also the only way the art service will draw them, since it draws only for the game.
 - **The lines are mine.** 24 are written (`ErikIAm/docs/aevi_writing/power_looks_batch1_20261215.md`); 408 to go, battle crafts first. Erik approves them in batches. I'll move them into the content as a `powerLook` on each craft.
 - **Per-craft in-use data, battle crafts first:** shape, start, landing, colour and timing.
 

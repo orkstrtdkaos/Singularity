@@ -59,6 +59,11 @@
       "enum": ["male", "female", "none"],
       "description": "The player character's own sex, chosen on the creation screen (`finishOnce` in app.js). `none` is a real answer; absent means it was left unset. Declared 2026-12-12 (CCODE-744) when Halvard Ness's save was the first to carry it."
     },
+    "refPicture": {
+      "type": "object",
+      "description": "CCODE-845 (§25c): the player's own reference picture. `figure` is made from their kept portrait and every moment they are in is drawn from it; `from` is that portrait, `waits` a try they have not used yet, `waitsFrom` its portrait, `go` how many tries.",
+      "properties": { "figure": { "type": ["string", "null"] }, "from": { "type": ["string", "null"] }, "waits": { "type": ["string", "null"] }, "waitsFrom": { "type": ["string", "null"] }, "go": { "type": "number" }, "at": { "type": ["number", "null"] } }
+    },
     "pronouns": {
       "type": "string",
       "enum": ["she/her", "he/him", "they/them"],

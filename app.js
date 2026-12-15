@@ -19,7 +19,7 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -72,7 +72,7 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
@@ -248,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.38.2";
+const APP_VERSION = "2.38.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1824,6 +1824,35 @@ function wireSheets(root) {
     });
   }
 }
+// ---------- CCODE-845 (§25c, P87): the player's own reference picture ----------
+/** Their kept portrait is how they look; a figure made from it is what every moment of them is drawn from. Nothing is drawn until they press the button, and a try is theirs to use or leave. */
+function likenessHtml() {
+  if (!character?.portrait || !imagesEnabled() || !hasFeature(profile, "likeness")) return "";
+  const s = likenessStands(character);
+  if (s.young) return "";
+  if (!s.canMake && !s.figure) return "";
+  const shot = (url, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${character.name}: reference picture`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
+  return `<section class="likeness" data-likeness><h3>Your reference picture</h3><div class="hint">Pictures of moments you are in are drawn from this, so your face stays the same. It is made from your portrait.</div>
+    <div class="sheet-row">${s.figure ? shot(s.figure, s.behind ? "In use, made from an earlier portrait" : "In use") : ""}${s.waits ? shot(s.waits, "New, not in use yet") : ""}</div>
+    <div class="sheet-doors">${s.waits ? `<button class="btn" data-likeness-yes>Use this one</button> ` : ""}${s.canMake ? `<button class="btn secondary" data-likeness-draw>${s.figure || s.waits ? "Draw another" : "Make it from my portrait"}</button>` : ""}</div><div class="hint sheet-said" role="status"></div></section>`;
+}
+function wireLikeness(root) {
+  const box = root?.querySelector?.("[data-likeness]"); if (!box) return;
+  const said = box.querySelector(".sheet-said"), busy = (on) => { for (const b of box.querySelectorAll("button")) b.disabled = on; };
+  const again = (words = "") => { const t = document.createElement("div"); t.innerHTML = likenessHtml(); const next = t.firstElementChild; if (!next) { box.remove(); return; } box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wireLikeness(next.parentElement); };
+  const draw = box.querySelector("[data-likeness-draw]"), yes = box.querySelector("[data-likeness-yes]");
+  if (draw) draw.onclick = async () => {
+    busy(true); said.textContent = "Drawing…";
+    const l = (character.refPicture = character.refPicture || {}), go = (Number(l.go) || 0) + 1, from = character.portrait, url = sheetURL("sheet", likenessFig(character), go, from), got = url ? await askSheet(url) : { why: "there is nothing to draw it from" };
+    if (got.why) { said.textContent = `Not drawn: ${got.why}.`; busy(false); return; }
+    l.go = go; l.waits = withKey(url, got.key); l.waitsFrom = from; saveCharacter(character); again();
+  };
+  if (yes) yes.onclick = () => {
+    const l = character.refPicture || {}; if (!l.waits) return;
+    character.refPicture = { ...l, figure: l.waits, from: l.waitsFrom || character.portrait, waits: null, waitsFrom: null, at: absoluteWorldDay() };
+    saveCharacter(character); again("In use. The next moment you are in is drawn from it.");
+  };
+}
 /** The legends with a look on file, those in this character's news first: they are the ones who get drawn. */
 function sheetRoster() {
   const inNews = new Set(newsLogOf(character).flatMap(n => [n?.victimId, n?.killerId, n?.winnerId, n?.loserId]).filter(Boolean)), all = (worldRoster(character.worldState || {}, CONTENT) || []).filter(f => f?.look);
@@ -2750,7 +2779,7 @@ function keepLightboxItem(it, said = "") {
   const lk = likenessKey(it.regen);
   let kept = null;
   if (lk) {
-    character.likeness = character.likeness || {};
+    character.refPicture = character.refPicture || {};
     // ⛔ CCODE-175 — THE VOTE READS THE PROMPT, AND THE PROMPT MAY NOT CONTAIN WHAT YOU LIKE. Erik: "I have
     // Cevaine's image with white hair that I love… but no re-render is giving her white hair anymore."
     // Measured: NOTHING in her record mentions hair. Her beloved picture was minted from "a person,
@@ -13413,6 +13442,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   // SNG-035: MOMENT ART — the GM flagged this beat worth a picture. Build it through the floors,
   // attach to the turn for render, drop it in the gallery. Clamped ~1/scene; art-off = no-op.
   // CCODE-755 (F34): a critical success always earns its picture; the GM's own words for it are used when it wrote some
+  const said845 = result.turn.imagePrompt || null;   // CCODE-845: the GM's own words, before anybody's look is written into them
   if (result.turn.imagePrompt) result.turn.imagePrompt = artworkStyle(result.turn.imageMedium) ? result.turn.imagePrompt : momentPicturePrompt(result.turn.imagePrompt, character);   // CCODE-799: with their own look in it. A thing they made is of what they drew
   else if (resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
     result.turn.imagePrompt = critPicturePrompt(character, { place: hereNow(), summary: result.turn.sceneSummary, did: resolution.action?.label }) || undefined;
@@ -13422,13 +13452,17 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt) };
       // ⛔ CCODE-357: a picture the character MADE is drawn in its own medium, and kept as their artwork.
       const medium357 = artworkStyle(result.turn.imageMedium) ? String(result.turn.imageMedium) : null;
-      const url = ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: !medium357 && someoneYoung(`${moment.prompt} ${result.turn.sceneSummary || ""}`, character), field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
+      const young845 = !medium357 && someoneYoung(`${moment.prompt} ${result.turn.sceneSummary || ""}`, character);
+      // ⛔ CCODE-845 (§25c): a moment the player is in is drawn from their own reference picture, when they have one, so it is their face and not a new guess at it
+      const ref845 = !medium357 && hasFeature(profile, "likeness") ? likenessRef(character) : null;
+      const drawn845 = ref845 ? momentWithLikeness(said845 || moment.prompt, character, { ref: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
+      const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
       if (url) {
         result.turn.momentArt = url;
         sceneArtCount++;
         // SNG-401 §1: a moment has no record to re-read, so its prompt IS its provenance — held in the
         // url-keyed lookup rather than a DOM attribute, because it is the GM's own words about a beat.
-        notePromptFor(url, moment.prompt);
+        notePromptFor(url, drawn845?.prompt || moment.prompt);
         addGalleryImage(character, { kind: medium357 ? "artwork" : "moment", ...(medium357 ? { medium: medium357 } : {}), prompt: moment.prompt, url,
           caption: medium357 ? `${character.name}'s ${medium357}` : (result.turn.sceneSummary || "").slice(0, 90), worldDay: absoluteWorldDay() });
         saveCharacter(character);
@@ -25633,6 +25667,7 @@ function renderCharacterScreen() {
         </div>
       </div>
     </div>
+    ${likenessHtml()}
     ${characterTabBar("traits")}
     ${/* ⛔ CCODE-227b — WHAT YOU ARE CARRYING, WHERE YOU CAN SEE IT. A condition that sits on the sheet and
          never appears on screen is the same failure as one that never lands: the player cannot act on what
@@ -25956,6 +25991,7 @@ function renderCharacterScreen() {
   if (regenP) regenP.onclick = () => regeneratePortraitFlow();
   const galB = document.getElementById("cs-gallery");
   if (galB) galB.onclick = () => renderGallery();
+  wireLikeness(document);   // CCODE-845
   const homeB = document.getElementById("cs-go-home");   // CCODE-369
   if (homeB) homeB.onclick = () => travelTo(homeB.dataset.home);
   document.getElementById("cs-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});

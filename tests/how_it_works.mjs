@@ -43666,7 +43666,7 @@ console.log("\n── §528 · the odds stop where the roll does, kin are their 
   const mine = ART.momentPicturePrompt("[YOU] bending over a slate tally-board in a lamplit hut", vell);
   check("§528: …and the GM's own picture keeps its words first, with the same person in it", /^A woman in her early thirties bending over a slate tally-board in a lamplit hut\. The woman in her early thirties: ash-brown hair/.test(mine) && ART.assembleImagePrompt("moment", { prompt: crock }) === crock, mine);
   check("§528: a long beat ends at a clause, not in the middle of a word", (() => { const p = ART.critPicturePrompt({}, { summary: `${"The gate stands open and the yard is full of carts, ".repeat(9)}and nobody speaks` }); return /carts\. /.test(p) && !/…/.test(p.split(". ")[0]); })());
-  check("§528: ⛔ a child in the beat is a child to the art floor", ART.someoneYoung("Pip hands over the coin", vell) && !ART.someoneYoung("Ilse opens the crock", vell) && /isMinor: !medium357 && someoneYoung\(/.test(A));
+  check("§528: ⛔ a child in the beat is a child to the art floor", ART.someoneYoung("Pip hands over the coin", vell) && !ART.someoneYoung("Ilse opens the crock", vell) && /(?:isMinor:|const young845 =) !medium357 && someoneYoung\(/.test(A));
   check("§528: the framing that asked for a held beat is gone, and comes off a picture drawn with it", !/a held beat/.test(ART.sanitizeImagePrompt("a crock on a table", { kind: "moment", ratingLevel: 3 })) && ART.bareImagePrompt("a crock on a table, cinematic still, a held beat") === "a crock on a table");
 
   // ── the pack ──
@@ -43736,6 +43736,27 @@ console.log("\n── §529 · a person as they are, people found for you, and t
     /const tier = tellingFor\(profile, /.test(A) && /isDevMode\(\) && hasFeature\(profile, "minds"\)/.test(A) && /isDevMode\(\) && hasFeature\(profile, "keeper"\)/.test(A) && /isDevMode\(\) && hasFeature\(profile, "check"\)/.test(A)
     && /!hasFeature\(profile, "likeness"\)\) return ""/.test(A) && /if \(sheets && hasFeature\(profile, "likeness"\)\) return fightFromSheets/.test(A) && !/profile\.plan\.(?:full|unlocked)/.test(A));
   check("§529: Settings lists what the full app adds and can switch this profile to the basic app; the plan is declared on the profile", /id="set-basic"/.test(A) && /PREMIUM\.map\(f => /.test(A) && !!rj("schemas/player_profile.schema.json").properties.plan?.properties?.basic);
+}
+
+/* ═════ §530 — YOU LOOK LIKE YOURSELF: THE PLAYER'S REFERENCE PICTURE (CCODE-845; §25c, P87) ═════ */
+// Aevi, F242: "Vell has a different face in almost every picture." Erik, 12-14 17:28: "we need to have everything have a reference." The player's kept portrait is how they
+// look; a figure is made from it, and they say which try is used; every moment they are in is drawn from that figure and never from words about their face.
+console.log("\n── §530 · you look like yourself: the player's reference picture (CCODE-845) ──");
+{
+  const A = rd("app.js"), ART = await import("../engine/art.js"), SH = await import("../engine/sheets.js");
+  const vell = { id: "vell1", name: "Vell Ashgrove", age: 34, appearance: "a tall woman with cropped grey hair and ink-stained fingers, in a long brown coat", portrait: "https://singularity-art.orkstrtdkaos.workers.dev/prompt/a%20tall%20woman?width=512&height=640&seed=4&nologo=true", npcRegistry: { ilse: { id: "ilse", name: "Ilse Marrow", appearance: "a small woman in a sea-green shawl" } } };
+  const key = "0123456789abcdef0123456789abcdef01234567", made = { ...vell, refPicture: { figure: `https://singularity-art.orkstrtdkaos.workers.dev/prompt/x?width=384&height=496#k=${key}`, from: vell.portrait } };
+  const m = ART.momentWithLikeness("Vell holds the cracked stone up to the lamp while Ilse watches from the door", made, { ref: SH.likenessRef(made), seedKey: "moment-1", ratingLevel: 2 });
+  check("§530: ⛔ a moment the player is in is drawn from their figure: they are the person in image 1, and their face is never put in words again", !!m && /the person in image 1 holds the cracked stone/i.test(m.prompt) && !/cropped grey hair|brown coat/.test(m.prompt) && m.url.includes(`&ref=${key}`) && m.url.includes("with=flux-2-klein-4b"), m?.prompt);
+  check("§530: …everybody else in it is said as before, and the floors are on it like every picture", /Ilse.*sea-green shawl/.test(m?.prompt || "") && /everyone in it true to life/.test(m?.prompt || "") && /width=1024&height=512/.test(m?.url || ""), m?.prompt);
+  check("§530: no reference, or a moment without the player in it, is drawn the old way", ART.momentWithLikeness("Vell holds the stone", vell, { ref: SH.likenessRef(vell) }) === null && ART.momentWithLikeness("Ilse lights the lamp alone", made, { ref: key }) === null);
+  const st = SH.likenessStands(made), st2 = SH.likenessStands({ ...made, portrait: "https://singularity-art.orkstrtdkaos.workers.dev/prompt/another" }), kid = { ...vell, age: 12, refPicture: made.refPicture };
+  check("§530: ⛔ the figure is made from the portrait they kept, never from words; a new portrait leaves the old figure in use and says so", st.canMake && !st.behind && st2.behind && /^The same figure as in image 1/.test(SH.sheetURL("sheet", SH.likenessFig(vell), 1, vell.portrait) ? decodeURIComponent(SH.sheetURL("sheet", SH.likenessFig(vell), 1, vell.portrait).split("/prompt/")[1]) : "") && SH.sheetURL("sheet", SH.likenessFig(vell), 1, vell.portrait).includes(`&ref=${encodeURIComponent(vell.portrait)}`));
+  check("§530: ⛔ nobody who may be a child has one, or is drawn from one", SH.likenessStands(kid).young && !SH.likenessStands(kid).canMake && SH.likenessRef(kid) === null);
+  check("§530: the character screen offers it, draws only when asked, and a try is used only when the player says so", /\$\{likenessHtml\(\)\}/.test(A) && /data-likeness-draw/.test(A) && /data-likeness-yes/.test(A) && /figure: l\.waits, from: l\.waitsFrom \|\| character\.portrait/.test(A) && /wireLikeness\(document\);/.test(A));
+  check("§530: ⛔ the moment is drawn from the GM's own words before anybody's look was written into them, and only in the full app", /const said845 = result\.turn\.imagePrompt \|\| null;/.test(A) && A.indexOf("const said845") < A.indexOf("momentPicturePrompt(result.turn.imagePrompt, character)") && /const ref845 = !medium357 && hasFeature\(profile, "likeness"\) \? likenessRef\(character\) : null;/.test(A) && /const url = drawn845\?\.url \|\| ensureImage\(moment, "moment"/.test(A));
+  check("§530: ⛔ it is its own field, refPicture, and never `likeness`, which holds the pictures a player has kept (CCODE-164): the first try at this wrote over them", !/character\.likeness = \{ \.\.\.l, figure/.test(A) && /character\.refPicture = \{ \.\.\.l, figure: l\.waits/.test(A) && /character\?\.likeness\?\.\[k\]\?\.keeps/.test(A));
+  check("§530: the save declares it", /"refPicture": \{/.test(rd("schemas/character.schema.json")));
 }
 
 /* ══════════ REPORT ══════════ */

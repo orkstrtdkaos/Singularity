@@ -716,7 +716,7 @@ function meInIt(words, character) {
   const full = [body, look].filter(Boolean).join(", ");
   if (!me) return { me: false, said, rest: full };
   const put = said.replace(me, called || (full ? `one person (${full})` : "one person")).replace(/\[YOU\]/gi, "them");
-  return { me: true, said: put[0].toUpperCase() === put[0] || !/^(?:a|an|one)\b/.test(put) ? put : put[0].toUpperCase() + put.slice(1), rest: called && parts.length > 1 ? `${called.replace(/^an?\s+/i, "The ")}: ${parts.slice(1).join(", ")}` : "" };
+  return { me: true, said: put[0].toUpperCase() === put[0] || !/^(?:a|an|one)\b/.test(put) ? put : put[0].toUpperCase() + put.slice(1), rest: called && parts.length > 1 ? `${called.replace(/^an?\s+/i, "The ")}: ${parts.slice(1).join(", ")}` : "", re: me };
 }
 const named = (words, who) => { const n = String(who?.name || "").split(/\s+/)[0].replace(/[^\p{L}'-]/gu, ""); return n.length > 2 && new RegExp(`(^|[^\\p{L}])${n}(?![\\p{L}])`, "u").test(String(words || "")); };
 /** The people on the character's record whom these words name. Pure. */
@@ -745,6 +745,18 @@ export function critPicturePrompt(character = {}, { place = null, summary = "", 
 export function momentPicturePrompt(prompt, character = {}) {
   const said = wholeBeat(prompt, 340), mine = meInIt(said, character);
   return [mine.me ? mine.said : said, mine.me ? mine.rest : "", ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
+}
+
+/** ⛔ CCODE-845 (§25c, P87) — A MOMENT WITH THE PLAYER IN IT, DRAWN FROM THEIR OWN REFERENCE. Aevi: "Vell has a different face in almost every picture." Words are a new
+ *  guess at a face every time, so here the player is "the person in image 1" and their face is never put in words again; everybody else in it is said as before.
+ *  `prompt`: the GM's own words, before anybody's look was written into them. `ref`: the key of their figure. Null without one, or when the player isn't in it. Pure. */
+export function momentWithLikeness(prompt, character = {}, { ref = "", seedKey = "", ratingLevel = 2, isMinor = false, aesthetic = null } = {}) {
+  const said = wholeBeat(prompt, 340), mine = ref ? meInIt(said, character) : null;
+  if (!mine?.me || !mine.re) return null;
+  const put = said.replace(mine.re, "the person in image 1").replace(/\[YOU\]/gi, "them");
+  const words = [put.charAt(0).toUpperCase() + put.slice(1), "The person in image 1 keeps exactly the same face, build and colouring", ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
+  const safe = sanitizeImagePrompt(words, { ratingLevel, isMinor, kind: "moment" });
+  return { prompt: safe, url: drawnFromURL(`${safe}, ${houseStyleFor(aesthetic)}`, { ...IMG_SIZES.moment, seedKey, refs: [ref] }) };
 }
 
 /** SNG-110: name a piece of gear in a portrait WITH ITS PROVENANCE — a player-named item reads as

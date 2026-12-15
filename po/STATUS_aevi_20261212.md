@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–51; last 2026-12-15 09:13 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–52; last 2026-12-15 11:27 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,9 +209,11 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
-| 2.39.6 | CCODE-858 to 861 (one list §1.6): Afterlings without a cocoon; Redo picks a new primary; three crafts spare your own; two docs | ⬜ Redo in creation (next run, with a test character or the sandbox). ⬜ Afterlings: nobody has one. The craft words are in the build, not read in play |
+| main (no bump) | PR #37: the act box grows with the act (F305). PR #38: the people opposite aren't "closed" in creation or on the wheel (F306) | ✅ #37 live, S52 (638 px). #38: looked at headless at 1264 and 390 px; merged 11:20, the live page not re-read yet |
+| 2.39.7 | CCODE-862 (one list §2.1): Power looks on the Author page | ✅ Live session, 10:40: seven drawn, none approved. ✅ S52: the section at 1264 and 390 px. F303 (light powers on dark ground), U60, U61 |
+| 2.39.6 | CCODE-858 to 861 (one list §1.6): Afterlings without a cocoon; Redo picks a new primary; three crafts spare your own; two docs | ✅ Redo in creation, S52 (sandbox): it asks for a primary and takes another people. ⬜ Afterlings: nobody has one. The craft words are in the build, not read in play |
 | 2.39.5 | CCODE-855 to 857 (one list §1.8 to §1.10): recipes that resolve; the island's rim names; Level Up after a strip | **F272 ✅ S51**, live, 1519 and 390 px. ⬜ A recipe used in play. ⬜ Level Up after a Repair strip (needs Erik's word to strip a craft) |
-| 2.39.4 | CCODE-851 to 854 (one list §1.2 to §1.5): the room kept; a want in words; the case's answer earned; the public face through the rating lens | **S51, Maren:** the room ✅ outdoors, seven beats, three places (⬜ going inside with a room on the header); a want ✅, six of six; the lens ✅ (nothing to dial down); the answer ❌ **in part**: gone from the file's own line and from Ask GM ✅, but the herring and some clues still state it, and the last telling gave one away with no clue found (**F295 → P107**) |
+| 2.39.4 | CCODE-851 to 854 (one list §1.2 to §1.5): the room kept; a want in words; the case's answer earned; the public face through the rating lens | **S51, Maren:** the room ✅ outdoors, seven beats, three places, ✅ and going inside (S52, the Brine Stair to the Ledger Desks); a want ✅, six of six; the lens ✅ (nothing to dial down); the answer ❌ **in part**: gone from the file's own line and from Ask GM ✅, but the herring and some clues still state it, and the last telling gave one away with no clue found (**F295 → P107**) |
 | main (PR #36) | F300, F301: dark scroll bars on Windows; the boost ✦ can be seen before it's lit | ✅ Merged, Session 51: smoke, how_it_works and CI green on the merged tree; looked at in Chrome on Windows (1519 and 390 px) and headless (1264, 768, 390 px). ✅ Live on 2.39.6. No version bump |
 | 2.39.2 | CCODE-849, Session 46's: F265 no false "another device"; F266 the outdoor room; F256 an act done at its hour, and a plan kept by doing it; F260 the way back; F261 "on trial"; F268 plural powers; F269 the plain choice's energy; "Crafts of their own"; F259 asking gives nothing away | ◐ **S47, Maren, 2.39.3:** F265 ✅, F266 ✅ (but going *inside* loses the room, **F273 → P91**), F260 ✅, F269 ✅, "Crafts of their own" ✅. F256 ❌ in part: the plan she has done stays over every telling (**P94**); the clock on a first-light choice ❌ S50 (04:00; **P104**). F259 ◐: asking Sol what she wants warmed her; then she was cooled twice for what she told Maren to do (**P92**). ⬜ F268 (no new war line); ⬜ F261 (only outside developer play) |
 | 2.39.3 | CCODE-850: the energy map (the wheel's ⛰ Island, the Library's ✦ The energy map) | ✅ **S47**, live and at 1264, 768 and 390 px: toggle, chips, peoples, search, cards. F271 fixed (PR #32); rim names overprint (**F272 → P93**). Erik's: does it hold on his phone, and do the corners read without their names |
@@ -278,6 +280,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 52 (2.39.7, Maren); details in the log, rows P113 to P115:**
+- **P113 / F307 (P1; case files; first):** every new question in Maren's town is tied to her finished quest and ended one telling later. "Where is the next unmapped door?" was gone in one beat. Done when a file can't hang on a quest that has ended.
+- **P109 / F297 again (P1; journeys):** the twin of the far landing now catches the player's own words too.
+- **P114 / F306 (P3; the reading's prompt):** still asks what each people "closes". The wheel's red seats need Erik.
+- **P115 / F308 (P3; header):** a closed scene's header forgets the room.
+- **P105, P103, P102, P92 again,** one line each in the log.
+- **F303 (P3; picture words), U60 and U61 (P3; Author page):** from the live session and S52.
 
 **From Session 51 (2.39.4 to 2.39.6, Maren); details in the log, rows P107 to P112:**
 - **P109 / F297 (P1; journeys; first):** a road card for 1.3 days to the place she was standing on, because one reply gave it two names. Done when a move that names this reply's own new room is a step.

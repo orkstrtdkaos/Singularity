@@ -9271,8 +9271,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797353605079,
-  "rev": 540,
+  "updatedAt": 1797353621227,
+  "rev": 541,
   "corrections": [
     {
       "kind": "purse",
@@ -15764,7 +15764,43 @@
       "room": "The Brine Stair",
       "on": true,
       "seen": 6,
-      "bent": 1
+      "is": "mystery",
+      "answer": "Motet Tidewell has known Ysenkar took the shut count to the basin and did not return. She waited years without asking, holding silence to protect what Ysenkar chose. Maren's plain words—that it was chosen—released her from that burden. Motet was bound by the keeper's teaching to tend what cannot ask and to honor the closure. Ysenkar's choice demanded the same silence Motet had given the keeper. She could not break it, only wait to be told.",
+      "clues": [
+        {
+          "what": "Motet's hand going still when she reads the line about the last knot being tied on purpose",
+          "where": "the sill, where Motet reads the partial count"
+        },
+        {
+          "what": "the tiredness in the quiet under Motet's silence—old, settled, known",
+          "where": "Motet's face and body as she sits with the cord"
+        },
+        {
+          "what": "Motet's hand loosening, not tightening, when the truth is spoken aloud",
+          "where": "the sill, in her lap where the cord lies"
+        },
+        {
+          "what": "the relief that surfaces beneath the tiredness when Maren says Ysenkar meant the count to be carried forward",
+          "where": "in what Motet does not say, but in what stops weighing on her"
+        },
+        {
+          "what": "Motet's willingness now to be asked again at the sill, the asking she refused before the way was open",
+          "where": "in what will come when Maren returns to ask what the closing proves"
+        }
+      ],
+      "why": "The closure Motet reads is complete only when witnessed plainly. She needed to hear from someone who had seen the basin and kept what lay there untouched, confirming that the choice was held as sacred. Maren's refusal…",
+      "herring": "Motet's refusal to walk the hillside might suggest she did not know what lay beyond the opened seam, but she teaches the old counts; the keeper taught her the whole spiral. She stayed at the sill because she was waiting to hear the ending…",
+      "end": "Motet will read the closing from the partial count and name what it means: a mercy, not a fear—and she will ask Maren to hear it.",
+      "left": {
+        "how": "obvious",
+        "what": "Sol and Motet will carry the unfinished count between them, each holding what the other cannot read alone. The quarter will know Ysenkar chose to tend the basin. The sill will be kept.",
+        "days": 3
+      },
+      "by": [
+        "Ysenkar Tidewell"
+      ],
+      "since": 6,
+      "filed": 27
     },
     {
       "id": "m53",
@@ -15778,7 +15814,48 @@
       "room": "The Brine Stair",
       "on": true,
       "seen": 6,
-      "bent": 1
+      "is": "mystery",
+      "answer": "Sol Tidewell counted the spiral's bands and her count stopped at the same place every time—where Ysenkar tied the knot shut. Sol has been waiting at the sill, counting into silence, holding the place where the shut count begins. She knew the count was incomplete because she was not taught where it ends. Sol was taught the old counts by the hand that tied the closed ring. She counted faithfully, but the keeper never showed her the final knot because the keeper was not there to teach it. Sol has held the incomplete…",
+      "clues": [
+        {
+          "what": "Sol counting steady at the sill every dawn, her thumb working the edge of the leaf",
+          "where": "the sill, where Sol keeps watch"
+        },
+        {
+          "what": "Sol's count agreeing with the partial count up to the fourth band, then stopping at the same place her lips have traced a hundred times",
+          "where": "in the figures on the stone, where Sol's finger finds it"
+        },
+        {
+          "what": "Sol's feeling coming slower and sitting lower than Motet's—not relief, but recognition",
+          "where": "in Sol's body and breath as she hears the truth"
+        },
+        {
+          "what": "Sol's thumb lifting and coming down a finger's width to the left, on the fourth band itself, as if marking where the work she was given ends",
+          "where": "on the copied rings, where Sol makes her mark"
+        },
+        {
+          "what": "Sol's willingness to hold the unfinished count now that someone else has been to the place where it ends and kept it sacred",
+          "where": "in what Sol will do when she and Motet read the closing together"
+        }
+      ],
+      "why": "Sol's finger moves to the fourth band when Maren speaks the truth. She grieves not that the count is incomplete, but that she was never meant to finish it alone. Maren's presence at the sill, counting with her, makes…",
+      "herring": "Sol's silence at the sill might suggest she has nothing to say, but she is counting—her work is constant and true. She was waiting for someone to reach the end she could not reach, so that she could know her incomplete count was kept…",
+      "end": "Sol will carry the fourth band and the silence beyond it as her part of the closed ring's work. She will count the closing with Motet, and her incomplete count will be enough.",
+      "left": {
+        "how": "obvious",
+        "what": "Sol's count at the sill will become a fixed point in the quarter's keeping, marked where the keeper's teaching ended. The silence will be honored as part of the count itself.",
+        "days": 2
+      },
+      "by": [
+        "Sol Tidewell"
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 6,
+      "filed": 28
     }
   ],
   "_caseNo": 53,
@@ -15855,11 +15932,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 36,
+    "asked": 37,
     "failed": 0,
     "cut": 4,
-    "mystery": 27,
-    "back": 16,
+    "mystery": 29,
+    "back": 17,
     "owed": 4,
     "mood": 5,
     "same": 11,
@@ -15870,25 +15947,10 @@
     "left": 0,
     "cold": 0,
     "moved": 4,
-    "ms": 809260,
-    "read": 218430,
-    "wrote": 67376,
+    "ms": 827924,
+    "read": 224751,
+    "wrote": 68933,
     "log": [
-      {
-        "day": 4,
-        "id": "m40",
-        "ask": "whether the stranger who never said a feeling aloud will come back",
-        "is": "mystery",
-        "to": null,
-        "why": "The held thing's answer to Maren's question about whether the stranger went on was a half-answer because it cannot distinguish between going on and not returning, and because it still hopes the stranger will come back…"
-      },
-      {
-        "day": 4,
-        "id": "m39",
-        "ask": "whether the held patience will wait for tomorrow's asking",
-        "is": "same",
-        "to": "m36"
-      },
       {
         "day": 4,
         "id": "m36",
@@ -16106,6 +16168,23 @@
         "ask": "whether anyone keeps the daily asking at the sill",
         "is": "bent",
         "to": "The Thin Door"
+      },
+      {
+        "day": 6,
+        "id": "m52",
+        "ask": "whether the last knot can be read without untying it",
+        "is": "mystery",
+        "to": null,
+        "why": "The closure Motet reads is complete only when witnessed plainly. She needed to hear from someone who had seen the basin and kept what lay there untouched, confirming that the choice was held as sacred. Maren's refusal…"
+      },
+      {
+        "day": 6,
+        "id": "m53",
+        "ask": "whether anyone keeps the daily asking at the sill",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "Sol's finger moves to the fourth band when Maren speaks the truth. She grieves not that the count is incomplete, but that she was never meant to finish it alone. Maren's presence at the sill, counting with her, makes…"
       }
     ],
     "bent": 14
@@ -16121,7 +16200,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797353524117,
+  "syncedAt": 1797353605079,
   "_opLedger": {
     "threadOps": {
       "applied": 17,

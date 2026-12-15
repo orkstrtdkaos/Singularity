@@ -757,7 +757,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -1,
+      "relationship": -2,
       "history": [
         "[d3] Named by Sol as the last living student of the hand that tied the closed ring, and the keeper who reads closing paths at the Brine Stair.",
         "[d3] Seen at the stair door as Maren and Sol arrive.",
@@ -801,7 +801,7 @@
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "control how and where knowledge of the rings is revealed"
+          "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
           {
@@ -854,6 +854,17 @@
             "from": "mind",
             "secret": true,
             "held": "they are on the other side of “The Thin Door”"
+          },
+          {
+            "day": 3,
+            "scene": "6:3",
+            "turn": 14,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked her to believe your word on what the closing means",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind",
+            "secret": true
           }
         ]
       },
@@ -1199,7 +1210,7 @@
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "control the pace and terms of what Maren learns"
+          "want": "to maintain control of how much Maren learns and when"
         }
       },
       "roleSince": 168,
@@ -8306,8 +8317,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303623617,
-  "rev": 291,
+  "updatedAt": 1797303625590,
+  "rev": 292,
   "corrections": [
     {
       "kind": "purse",
@@ -12962,14 +12973,14 @@
     },
     "n": 14,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 13,
-    "asked": 13,
+    "beats": 14,
+    "asked": 14,
     "failed": 0,
-    "ms": 25595,
-    "read": 18847,
-    "wrote": 2095,
+    "ms": 27561,
+    "read": 20136,
+    "wrote": 2253,
     "up": 1,
-    "down": 4,
+    "down": 5,
     "held": 7,
     "talk": 2,
     "moves": [
@@ -13128,6 +13139,19 @@
         "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
         "how": "you listened beneath her stillness and found her true fear, asking nothing",
         "held": "they are on the other side of “The Thin Door”",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 3,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -1,
+        "by": -1,
+        "now": -2,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you asked her to believe your word on what the closing means",
+        "held": "",
         "from": "mind",
         "secret": true
       }

@@ -1072,7 +1072,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -3,
+      "relationship": -4,
       "history": [
         "[d3] Walked up to the landing beside Maren with the ledger held shut against her chest, saying nothing.",
         "[d3] Stood silent beside Maren with the ledger shut against her chest while Maren listened to Motet.",
@@ -1251,13 +1251,24 @@
             "want": "A",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 4,
+            "scene": "7:4",
+            "turn": 22,
+            "did": "crossed",
+            "by": -1,
+            "how": "you read the seam's shape and proved you understand what it guards",
+            "want": "protect the secret of the ring's binding",
+            "from": "mind",
+            "secret": true
           }
         ],
         "against": {
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "A"
+          "want": "protect the secret of the ring's binding"
         }
       },
       "roleSince": 168,
@@ -1779,7 +1790,7 @@
         "valley.sunken_choir"
       ]
     },
-    "lastSharedReadAt": "2026-12-15T04:57:03.452Z",
+    "lastSharedReadAt": "2026-12-15T04:57:46.313Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -7731,7 +7742,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -7771,9 +7782,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "tax",
       "lastVerbDay": 4,
       "lost": {
@@ -7800,9 +7811,9 @@
       },
       "lastVerb": "patrol",
       "lastVerbDay": 4,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_harvest_hand",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 32
       },
@@ -7840,9 +7851,9 @@
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_seraphic_orders",
+      "lossHow": "crusade",
+      "losses": 1,
       "lost": {
         "0": 30
       },
@@ -7867,9 +7878,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -7894,7 +7905,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 1
@@ -7946,7 +7957,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -7958,7 +7969,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -8112,11 +8123,13 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 2,
-      "winHow": "recruit",
+      "wins": 0,
+      "winHow": null,
       "lossFrom": null,
       "lossHow": null,
-      "losses": 0
+      "losses": 0,
+      "grownHeads": 9,
+      "grewDay": 4
     },
     "power_firstsight_barony": {
       "lastVerb": "tax",
@@ -8164,9 +8177,9 @@
     "power_the_ceaseless": {
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "lossFrom": "power_scaffold_court",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 22
       },
@@ -8191,9 +8204,9 @@
       "winHow": null,
       "grownHeads": 12,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_cairnhold_wardens",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 12
       },
@@ -8225,7 +8238,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 2
@@ -8233,7 +8246,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -8253,7 +8266,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
@@ -8578,8 +8591,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797310645781,
-  "rev": 329,
+  "updatedAt": 1797310670685,
+  "rev": 333,
   "corrections": [
     {
       "kind": "purse",
@@ -13606,14 +13619,14 @@
     },
     "n": 22,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 21,
-    "asked": 21,
+    "beats": 22,
+    "asked": 22,
     "failed": 0,
-    "ms": 40416,
-    "read": 30248,
-    "wrote": 3345,
+    "ms": 41680,
+    "read": 31432,
+    "wrote": 3412,
     "up": 1,
-    "down": 9,
+    "down": 10,
     "held": 9,
     "talk": 3,
     "moves": [
@@ -13862,6 +13875,19 @@
         "now": -3,
         "want": "A",
         "how": "you drew the stone gap and walked it up the hillside to the sealed way",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": -1,
+        "now": -4,
+        "want": "protect the secret of the ring's binding",
+        "how": "you read the seam's shape and proved you understand what it guards",
         "held": "",
         "from": "mind",
         "secret": true

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 4,
-  "xp": 364,
+  "xp": 369,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -85,7 +85,7 @@
     "body_mind": -0.003525000000000004,
     "dark_light": -0.015,
     "mechanical_spiritual": 0.07037300023437498,
-    "chaos_order": 0.09890349093749999
+    "chaos_order": 0.10895831639062499
   },
   "attunement": 4,
   "maxHealth": 53,
@@ -212,66 +212,67 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "Open the seam fully, drawing the gap's wind from the leaf, and stand at the sill without stepping through",
+        "summary": "At the sealed slot on the hillside, Maren drew the stone gap's wind from the leaf and opened the seam fully, then stood at the sill without stepping through, with Sol and Marrow beside her.",
+        "narration": "You keep the leaf flat against the stone and let the last band's wind come off the paper into your finger. The seam is the same shape as the drawing, a line one cord short of closing, and you follow it along the lower edge with the leaf's gap held exactly over the thin place in the seal. The smooth stone does not crack. It parts the way a knot parts when you stop pulling the wrong end: a hand's width at the bottom, then the whole slot, with a sound like a long breath let out.\n\nCold comes up out of the opening and carries the metal taste you remember, thin and bright on the back of your tongue. The light inside falls at its wrong angle, level and grey, and you can see a floor of the same smooth stone running back past where the dawn reaches. You set your boots on the last wet grass at the sill and go no further. Marrow stands very still beside your ankle, head cocked, watching the dark and not you.\n\nSol has stopped breathing through her mouth. Her ledger is open now, and she is not reading it. \"That is a closing that answered,\" she says, quiet and flat, as if reading a date. The edge of the leaf has gone soft with damp in your fingers, and the open slot waits in front of you, neither pulling nor pushing, just open.",
+        "degree": "success",
+        "at": "2026-12-15T06:51:17.904Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "sol-tidewell-old-counts",
+            "name": "Sol Tidewell",
+            "said": "Sol",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You take your hand off the stone and turn to Sol, who has not moved from her pace behind you. \"This is your counts' business as much as mine,\" you say. \"Before I open it: if it opens, do you want me to go through, or stop at the sill?\"\n\nSol looks at the thin place in the seal, then at the leaf folded in your fingers. She opens her mouth and shuts it again. \"Stop at the sill,\" she says, and a breath later, \"No. Go in.\" She shakes her head at herself. \"I have read how a closing is tied for thirty years and never once stood at one that answered. I can tell you which way my counts run. I cannot tell you what is on the other side, and I will not pretend a page has told me.\" Her ledger stays shut against her chest, her knuckles pale on its edge. She has given you two answers and kept neither, and she does not take either back.\n\nThe grass is wet to the ankle and the light has barely greyed. Marrow has not shifted from beside your knee, one eye on the seam and one on you, as unhurried as ever.",
-      "sceneSummary": "At the thin place in the sealed slot, Maren asked Sol whether to go through or stop at the sill; Sol answered both ways and committed to neither, admitting her counts cannot say what lies beyond.",
+      "narration": "You keep the leaf flat against the stone and let the last band's wind come off the paper into your finger. The seam is the same shape as the drawing, a line one cord short of closing, and you follow it along the lower edge with the leaf's gap held exactly over the thin place in the seal. The smooth stone does not crack. It parts the way a knot parts when you stop pulling the wrong end: a hand's width at the bottom, then the whole slot, with a sound like a long breath let out.\n\nCold comes up out of the opening and carries the metal taste you remember, thin and bright on the back of your tongue. The light inside falls at its wrong angle, level and grey, and you can see a floor of the same smooth stone running back past where the dawn reaches. You set your boots on the last wet grass at the sill and go no further. Marrow stands very still beside your ankle, head cocked, watching the dark and not you.\n\nSol has stopped breathing through her mouth. Her ledger is open now, and she is not reading it. \"That is a closing that answered,\" she says, quiet and flat, as if reading a date. The edge of the leaf has gone soft with damp in your fingers, and the open slot waits in front of you, neither pulling nor pushing, just open.",
+      "sceneSummary": "At the sealed slot on the hillside, Maren drew the stone gap's wind from the leaf and opened the seam fully, then stood at the sill without stepping through, with Sol and Marrow beside her.",
       "choices": [
         {
-          "label": "Read the whole seam and the shut way behind it as one ring, and hold in mind what it would take to pass through and come back",
+          "label": "Draw the whole of the opened passage onto a fresh leaf from the sill, how far it runs and where it leans, so the way can be walked again",
           "attribute": "mental",
-          "subAttribute": "insight",
+          "subAttribute": "reason",
           "axes": {
-            "chaos_order": 0.4
+            "chaos_order": 0.3
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "plan",
-            "gamble"
+            "scout",
+            "careful"
           ],
-          "abilityId": "order_sense",
+          "abilityId": "solved_route",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Press Sol once more: ask which of her two answers she would stake her counts on",
+          "label": "Tell Sol you will go down to the Brine Stair and ask Motet again now that the way is open, and leave the seam as it stands",
           "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
             "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Tell Sol you will wait until Motet can stand at the sill with you, and go back down for her",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "negotiate"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -279,16 +280,35 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Step through the seam, leaving Sol and Marrow at the sill",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "risky",
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 3
         },
         {
-          "label": "Open the seam fully, drawing the gap's wind from the leaf, and stand at the sill without stepping through",
+          "label": "Read what the opened way is, form by form, from the sill, before putting a foot past it",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "chaos_order": 0.3
+            "concrete_abstract": 0.3
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
@@ -300,96 +320,120 @@
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 1
+          "_n": 0
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "At the seam that answers the drawn gap, Maren asked Sol whether to go through or stop at the sill. Sol answered both ways and would not choose for her."
+          "note": "The seam on the hillside opened fully to the stone gap drawn right. Maren stands at its sill, and the way in is open to be walked back through."
         }
       ],
+      "scene": {
+        "setting": "Outdoors on the hillside above the Tide Steps just before dawn on day 4, early rains, grass wet underfoot, cold grey light. The sealed slot now stands open at Maren's feet, doorway-wide, with level grey light and a smooth stone floor running back inside.",
+        "room": null,
+        "npcsPresent": [
+          {
+            "name": "Sol Tidewell",
+            "state": "standing a pace behind Maren, ledger open in her hands and unread, eyes on the opened seam"
+          },
+          {
+            "name": "Marrow",
+            "state": "on the ground beside Maren's ankle, head cocked toward the dark, very still"
+          }
+        ],
+        "objects": [
+          "the opened slot in the hillside",
+          "the folded leaf with the stone gap drawn right, damp at the edge",
+          "the smooth stone floor inside the opening"
+        ],
+        "threads": [
+          "The seam is open and Maren stands at its sill; whether to cross it is undecided",
+          "Sol has given two answers about going through and committed to neither",
+          "Motet will be asked again now that the way is open"
+        ]
+      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "sol-tidewell-old-counts",
           "here": true,
-          "note": "Asked by Maren whether to go through the opened seam or stop at the sill, she gave both answers in turn and committed to neither, saying her counts cannot say what lies beyond.",
+          "note": "Watched the seam open under Maren's hand and named it a closing that answered; her ledger lies open and unread.",
           "learned": [
-            "Has never stood at a closing that answered, in thirty years of reading how they are tied"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Stayed very still beside Maren's knee, watching the seam."
+            "has now stood at a closing that answered"
+          ],
+          "statusNote": "beside Maren at the opened seam on the hillside"
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren asked Sol Tidewell, at the thin place in the sealed slot, whether to go through or stop at the sill once it opens; Sol answered 'stop at the sill' and then 'go in', and would not choose, saying her counts cannot say what is on the other side.",
-          "by": "Sol Tidewell",
-          "to": "Maren Tollaway",
+          "text": "The seam on the hillside opened fully when Maren drew the stone gap's wind from the leaf against its thin place; it is open now, doorway-wide, with level grey light and a smooth stone floor running back inside. Maren stopped at the sill and did not step through.",
+          "by": "Maren Tollaway",
+          "to": "the sealed slot",
           "at": "the hillside slot above Tide Steps",
           "seenBy": [
             "Sol Tidewell",
             "Marrow"
           ]
+        },
+        {
+          "op": "add",
+          "text": "Sol Tidewell, who had never stood at a closing that answered, watched this one open and named it so aloud.",
+          "by": "Sol Tidewell",
+          "at": "the hillside slot above Tide Steps",
+          "seenBy": [
+            "Maren Tollaway",
+            "Marrow"
+          ]
         }
       ],
-      "placeUpdates": [],
-      "scene": {
-        "setting": "Outdoors on the hillside above the Tide Steps just before dawn on day 4, early rains, grass wet underfoot, cold grey light, at the foot of the sealed slot in the rock.",
-        "room": "the sealed slot on the hillside",
-        "npcsPresent": [
-          {
-            "name": "Sol Tidewell",
-            "state": "standing a pace behind Maren, ledger closed against her chest, knuckles pale, undecided"
-          },
-          {
-            "name": "Marrow",
-            "state": "on the ground beside Maren's knee, very still, one eye on the seam"
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "The sealed slot on the hillside opens fully to the stone gap's wind drawn right from the leaf; it does not break, it parts. Inside lies a smooth stone floor under level grey light, and the metal taste comes up from it. The hand that tied the rings left a way back that answers to being read.",
+          "links": [
+            "wellspring-gate-yard",
+            "sol-tidewell-old-counts",
+            "marrow"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The sealed slot on the hillside above the Tide Steps stands open: it opened to the stone gap drawn right, and shows a smooth stone floor under level grey light.",
+          "subPlace": {
+            "name": "the sealed slot on the hillside",
+            "parent": "wellspring-gate-yard",
+            "note": "A seam in the rock, doorway-width, now open at the foot of the hillside path.",
+            "visited": true
           }
-        ],
-        "objects": [
-          "the sealed slot in the hillside",
-          "the folded leaf with the stone gap drawn right",
-          "the thin place in the seal at the drawn gap's end"
-        ],
-        "threads": [
-          "The seam has answered the drawn stone gap; its seal is thin at that spot and has not yet been opened",
-          "Sol has given two answers about going through and committed to neither",
-          "Motet will be asked again once the way is open"
-        ]
-      },
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short exchange at the seam"
+        "why": "a short while at the seam, working it open and standing at its sill"
       },
       "sceneEnded": false,
       "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
         {
           "k": "p",
           "id": "sol-tidewell-old-counts",
           "name": "Sol Tidewell",
           "said": "Sol",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
         }
       ],
       "_order": "today",
@@ -401,30 +445,30 @@
       }
     },
     "sceneState": {
-      "setting": "Outdoors on the hillside above the Tide Steps just before dawn on day 4, early rains, grass wet underfoot, cold grey light, at the foot of the sealed slot in the rock.",
-      "room": "the sealed slot on the hillside",
+      "setting": "Outdoors on the hillside above the Tide Steps just before dawn on day 4, early rains, grass wet underfoot, cold grey light. The sealed slot now stands open at Maren's feet, doorway-wide, with level grey light and a smooth stone floor running back inside.",
+      "room": null,
       "npcsPresent": [
         {
           "name": "Sol Tidewell",
-          "state": "standing a pace behind Maren, ledger closed against her chest, knuckles pale, undecided"
+          "state": "standing a pace behind Maren, ledger open in her hands and unread, eyes on the opened seam"
         },
         {
           "name": "Marrow",
-          "state": "on the ground beside Maren's knee, very still, one eye on the seam"
+          "state": "on the ground beside Maren's ankle, head cocked toward the dark, very still"
         }
       ],
       "objects": [
-        "the sealed slot in the hillside",
-        "the folded leaf with the stone gap drawn right",
-        "the thin place in the seal at the drawn gap's end"
+        "the opened slot in the hillside",
+        "the folded leaf with the stone gap drawn right, damp at the edge",
+        "the smooth stone floor inside the opening"
       ],
       "threads": [
-        "The seam has answered the drawn stone gap; its seal is thin at that spot and has not yet been opened",
+        "The seam is open and Maren stands at its sill; whether to cross it is undecided",
         "Sol has given two answers about going through and committed to neither",
-        "Motet will be asked again once the way is open"
+        "Motet will be asked again now that the way is open"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-sealed-slot-on-the-hillside",
       "name": "the sealed slot on the hillside",
@@ -436,7 +480,7 @@
     "day": 4,
     "hour": 5,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -598,14 +642,14 @@
         "s1"
       ],
       "progress": [
-        "Heard from Motet Tidewell what the closed ring would have to show her to be a mercy; she began reading it against the stone spiral on the landing.",
         "Read the stone spiral's order aloud on the landing; Sol says the rings taught Maren the order, and Motet has the closed-ring leaf laid against the stone.",
         "Asked Motet on the Tide Steps landing whether the hand that tied the rings shut the way in behind her; Motet refused to answer for the dead hand.",
         "Maren tried to draw all four rings together on the leaf and failed to hold the gap toward the hillside; Motet's single hint marks the stone ring as the one she already had right.",
         "Motet ranked the rings by honesty: the stone ring as the one cut in fear but left open to walk back to, the closed ring as the one she trusts least.",
         "Maren resolves to go up the hillside at first light with the stone gap drawn right, testing whether the shut way answers it.",
         "At the hillside seam, the stone gap drawn right answered: the sealing thins exactly where the drawn gap ends. The way in is waiting, not locked.",
-        "At the seam that answers the drawn gap, Maren asked Sol whether to go through or stop at the sill. Sol answered both ways and would not choose for her."
+        "At the seam that answers the drawn gap, Maren asked Sol whether to go through or stop at the sill. Sol answered both ways and would not choose for her.",
+        "The seam on the hillside opened fully to the stone gap drawn right. Maren stands at its sill, and the way in is open to be walked back through."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -1078,7 +1122,6 @@
       },
       "relationship": -2,
       "history": [
-        "[d3] Stood silent beside Maren with the ledger shut against her chest while Maren listened to Motet.",
         "[d3] Tightened her hold on the ledger at Maren's question to Motet.",
         "[d3] Lowered her ledger a finger's width and kept silent while Motet spoke.",
         "[d3] Told Maren the rings themselves showed her the order, and that she has spoken it to the other two students of the hand that tied them.",
@@ -1087,17 +1130,18 @@
         "[d4] Watched Maren announce the hillside climb; no objection raised.",
         "[d4] Climbed the hillside beside Maren at first light with the ledger under her arm, watching the seam without comment.",
         "[d4] Closed her ledger when the seam answered; watching, saying nothing.",
-        "[d4] Asked by Maren whether to go through the opened seam or stop at the sill, she gave both answers in turn and committed to neither, saying her counts cannot say what lies beyond."
+        "[d4] Asked by Maren whether to go through the opened seam or stop at the sill, she gave both answers in turn and committed to neither, saying her counts cannot say what lies beyond.",
+        "[d4] Watched the seam open under Maren's hand and named it a closing that answered; her ledger lies open and unread."
       ],
       "knownFacts": [
-        "does not press a silence",
         "has now seen all four drawings, including Pell's buried ring and the closed ring under the net-menders' shed",
         "Carol Lyall and Pell Anselm both already know the rings and asked Maren to leave the shed floor alone",
         "Knows the hand that tied the closed ring taught the old counts to three people, one dead, herself, and Motet Tidewell",
         "Sol will vouch for Maren at the Brine Stair; Motet has never refused her",
         "Maren read the order of the stone spiral aloud on the landing",
         "Maren intends to climb the hillside at first light",
-        "Has never stood at a closing that answered, in thirty years of reading how they are tied"
+        "Has never stood at a closing that answered, in thirty years of reading how they are tied",
+        "has now stood at a closing that answered"
       ],
       "skillsObserved": [
         "counts a ring's bands by their wind",
@@ -1118,7 +1162,7 @@
         "locationId": "wellspring_gate_yard",
         "day": 4
       },
-      "met": 20,
+      "met": 21,
       "regard": {
         "days": [
           3,
@@ -1277,7 +1321,7 @@
         }
       },
       "roleSince": 168,
-      "statusNote": "beside Maren on the landing, ledger held against her chest",
+      "statusNote": "beside Maren at the opened seam on the hillside",
       "craftsAsked": {
         "counts a ring's bands by their wind": 168,
         "overlays two drawings against the lamp to read open against shut": 168,
@@ -1475,7 +1519,8 @@
       "visits": 1,
       "notes": [
         "[d4] A sealed slot in the hillside above Tide Steps, the way Maren first came in, now located against the drawn stone gap.",
-        "[d4] The sealed slot's seal is thin at the spot the drawn stone gap lines up with its lower edge; it answers the trace."
+        "[d4] The sealed slot's seal is thin at the spot the drawn stone gap lines up with its lower edge; it answers the trace.",
+        "[d4] The sealed slot on the hillside above the Tide Steps stands open: it opened to the stone gap drawn right, and shows a smooth stone floor under level grey light."
       ],
       "flags": {},
       "lastVisit": 3,
@@ -1490,7 +1535,7 @@
           "day": 4,
           "lastSeen": 4,
           "visited": true,
-          "note": "A seam in the rock, doorway-width, its seal thin where the stone gap lines up."
+          "note": "A seam in the rock, doorway-width, now open at the foot of the hillside path."
         }
       },
       "lastEntered": {
@@ -3226,7 +3271,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 90,
+    "turnsSinceOffer": 91,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -7503,7 +7548,8 @@
           "[d3] Motet Tidewell agreed to read the closed ring with Maren on the Tide Steps landing after the last bell on day 3, after hearing its bands laid out in drawn order with no meaning attached.",
           "[d3] Maren read the stone spiral's order aloud and it matched the closed ring's wind; Sol says the rings teach their own order, and the hand that tied them taught it to three, two of them on the landing with Maren.",
           "[d4] Asked on the Tide Steps landing whether the hand that tied the rings shut the way in behind her, Maren was refused: Motet will not answer for the dead hand or say what would open the way again.",
-          "[d4] The hillside seam answers the stone gap drawn right: its sealing thins exactly where the drawn gap ends. The way in is waiting to be read, not locked."
+          "[d4] The hillside seam answers the stone gap drawn right: its sealing thins exactly where the drawn gap ends. The way in is waiting to be read, not locked.",
+          "[d4] The sealed slot on the hillside opens fully to the stone gap's wind drawn right from the leaf; it does not break, it parts. Inside lies a smooth stone floor under level grey light, and the metal taste comes up from it. The hand that tied the rings left a way back that answers to being read."
         ],
         "links": [
           "wellspring",
@@ -8284,15 +8330,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.538029235870187,
-    "risky": 2.5304434433006358,
-    "social": 22.72562181491516,
-    "cautious": 19.908367298449452,
-    "strategic": 9.221342042708503,
-    "generous": 5.141792042321061,
-    "craft": 0.4078909039676341,
-    "carousing": 1.1931371683711633,
-    "patient": 1.2117343682769375
+    "cerebral": 21.99957850497343,
+    "risky": 2.4671823572181197,
+    "social": 22.15748126954228,
+    "cautious": 20.410658115988216,
+    "strategic": 8.99080849164079,
+    "generous": 5.013247241263034,
+    "craft": 0.39769363136844327,
+    "carousing": 1.1633087391618842,
+    "patient": 1.181441009070014
   },
   "aptitudes": [
     "silver_tongue",
@@ -8303,7 +8349,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 81,
+  "actionCount": 82,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8604,8 +8650,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797317452710,
-  "rev": 339,
+  "updatedAt": 1797317477904,
+  "rev": 341,
   "corrections": [
     {
       "kind": "purse",
@@ -9742,6 +9788,31 @@
         "sol-tidewell-old-counts",
         "marrow"
       ]
+    },
+    {
+      "id": "f64",
+      "text": "The seam on the hillside opened fully when Maren drew the stone gap's wind from the leaf against its thin place; it is open now, doorway-wide, with level grey light and a smooth stone floor running back inside. Maren stopped at the sill and did not step through.",
+      "day": 4,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the sealed slot",
+      "at": "the hillside slot above Tide Steps",
+      "saw": [
+        "sol-tidewell-old-counts",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f65",
+      "text": "Sol Tidewell, who had never stood at a closing that answered, watched this one open and named it so aloud.",
+      "day": 4,
+      "subjectId": null,
+      "by": "Sol Tidewell",
+      "at": "the hillside slot above Tide Steps",
+      "saw": [
+        "marrow",
+        "sol-tidewell-old-counts"
+      ]
     }
   ],
   "regionsKnown": {
@@ -10431,13 +10502,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T06:50:50.015Z",
+      "lastAt": "2026-12-15T06:51:17.889Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 90
+      "beats": 91
     }
   ],
-  "_sincePair": 28,
+  "_sincePair": 29,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -10446,14 +10517,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I don't hand her the leaf yet. I stand beside Motet, quiet, and listen with Under-Song for what is under her stillness: what she is afraid this reading will show.",
-      "summary": "On the Tide Steps landing, Maren held the leaf back and used Under-Song to listen under Motet Tidewell's stillness, learning that what she dreads is the landing and the hall's gaze, and what she hopes is that the closing was a mercy.",
-      "narration": "You stay where you are, one step above her, and do not say a word. You let the Under-Song go down under what she is showing you, the way you would set a palm flat on a wall to find the warm pipe inside it.\n\nIt isn't fear of the ring. Under the stillness there is a held, careful dread, and it points at the landing itself: at standing where the hall can see her, in the same breath as the thing that was tied by the hand that taught her. Under that is something older and sorer, and it sounds like hope with the lid kept on. She wants it to be a mercy, the closing. She wants to be told that the hand she was taught by shut something because it had to be shut, and not because it was afraid. She would never ask that aloud, and it is why she stopped two steps short.\n\nNothing in her face changes. She is still looking at the stone spiral, the cord a little slack between her fingers. Sol beside you hasn't moved either, the ledger flat against her chest, but Motet's eyes slide once toward her and away. Marrow shifts its feet on your shoulder, a dry scrape of claws, and says nothing at all.",
-      "degree": "success",
-      "at": "2026-12-15T02:57:24.235Z",
-      "day": 3
-    },
     {
       "player": "Step down beside her and say, low, that she may read it as a mercy or as a fear, and you will not tell her which",
       "summary": "On the Tide Steps landing, Maren tells Motet the closing may be a mercy or a fear, and does not say which; Motet's stillness eases a little.",
@@ -10604,20 +10667,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 83,
-    "choices": 83,
+    "sceneSummary": 84,
+    "choices": 84,
     "characterDeltas": 76,
-    "scene": 82,
-    "npcUpdates": 72,
-    "codexUpdates": 38,
-    "placeUpdates": 23,
-    "timeOps": 61,
-    "sceneEnded": 73,
-    "questUpdates": 59,
+    "scene": 83,
+    "npcUpdates": 73,
+    "codexUpdates": 39,
+    "placeUpdates": 24,
+    "timeOps": 62,
+    "sceneEnded": 74,
+    "questUpdates": 60,
     "partyOps": 3,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 55,
+    "factUpdates": 56,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -10626,17 +10689,17 @@
     "moveTo": 5,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 36,
+    "_tags": 37,
     "ledgerEvents": 1,
     "_beats": 4,
-    "_order": 32,
-    "names": 22,
+    "_order": 33,
+    "names": 23,
     "debtOps": 1,
     "threadOps": 6,
     "_suggest": 6,
     "gambitApt": 2
   },
-  "_opTurns": 83,
+  "_opTurns": 84,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T06:50:50.469Z",
@@ -10747,8 +10810,8 @@
   },
   "skillUses": {
     "persuade": 20,
-    "careful": 46,
-    "study": 33,
+    "careful": 47,
+    "study": 34,
     "scout": 10,
     "travel": 13,
     "help": 13,
@@ -10948,7 +11011,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 86,
+    "read": 87,
     "found": 2,
     "last": [
       {
@@ -11194,22 +11257,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 3,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 64,
-    "choices": 236,
-    "fitting": 123,
+    "turns": 65,
+    "choices": 240,
+    "fitting": 125,
     "hardestFits": 54,
-    "hard": 60,
-    "withCompany": 64,
+    "hard": 61,
+    "withCompany": 65,
     "theirs": 19,
     "reach": 4
   },
   "_choiceLed": [
-    "pattern_sense",
     "cutting_figure",
-    "order_sense"
+    "order_sense",
+    "solved_route"
   ],
   "lean": {
     "lead": "new",
@@ -12681,6 +12744,11 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -12695,12 +12763,12 @@
         "read": 81964
       },
       "today": {
-        "turns": 29,
-        "costed": 29,
-        "plain": 165715,
-        "kept": 1273741,
+        "turns": 30,
+        "costed": 30,
+        "plain": 171273,
+        "kept": 1303603,
         "checked": 23,
-        "read": 830116,
+        "read": 871821,
         "out": 2
       }
     },
@@ -13273,30 +13341,19 @@
       "filed": 13
     },
     {
-      "id": "m25",
-      "ask": "The seam has answered the drawn stone gap; its seal is thin at that spot and has not yet been opened",
-      "asks": [
-        "The seam has answered the drawn stone gap; its seal is thin at that spot and has not yet been opened"
-      ],
-      "day": 4,
-      "beats": 0,
-      "at": "wellspring_gate_yard",
-      "room": "the sealed slot on the hillside",
-      "on": true,
-      "seen": 4
-    },
-    {
       "id": "m26",
-      "ask": "Motet will be asked again once the way is open",
+      "ask": "Motet will be asked again now that the way is open",
       "asks": [
-        "Motet will be asked again once the way is open"
+        "Motet will be asked again once the way is open",
+        "Motet will be asked again now that the way is open"
       ],
       "day": 4,
       "beats": 0,
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "bent": 1
     },
     {
       "id": "m27",
@@ -13309,12 +13366,26 @@
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
+      "seen": 4,
+      "is": "mood"
+    },
+    {
+      "id": "m28",
+      "ask": "The seam is open and Maren stands at its sill; whether to cross it is undecided",
+      "asks": [
+        "The seam is open and Maren stands at its sill; whether to cross it is undecided"
+      ],
+      "day": 4,
+      "beats": 0,
+      "at": "wellspring_gate_yard",
+      "room": "the sealed slot on the hillside",
+      "on": true,
       "seen": 4
     }
   ],
-  "_caseNo": 27,
+  "_caseNo": 28,
   "_wordsTold": {
-    "tellings": 32,
+    "tellings": 33,
     "said": 1,
     "bare": 1,
     "words": {
@@ -13350,13 +13421,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 17,
+    "asked": 18,
     "failed": 0,
     "cut": 2,
     "mystery": 14,
     "back": 9,
     "owed": 3,
-    "mood": 2,
+    "mood": 3,
     "same": 5,
     "clues": 5,
     "loose": 0,
@@ -13365,31 +13436,10 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 367572,
-    "read": 96796,
-    "wrote": 30581,
+    "ms": 388767,
+    "read": 103149,
+    "wrote": 32373,
     "log": [
-      {
-        "day": 2,
-        "id": "m2",
-        "ask": "the net-mender's silence and her hoop stopped one cord short of closing",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "The quest asks Maren to read thin places to their meaning. The rings are thin places made solid. Carol is an ally showing Maren how to see without breaking her silence."
-      },
-      {
-        "day": 2,
-        "id": "m3",
-        "ask": "the two scrip and the cord owed to Pell at first light",
-        "is": "mood"
-      },
-      {
-        "day": 2,
-        "id": "m4",
-        "ask": "Carol's binding to be looked at at first light",
-        "is": "owed"
-      },
       {
         "day": 2,
         "id": "m5",
@@ -13595,9 +13645,29 @@
         "to": "The Thin Door",
         "bigger": true,
         "why": "What Maren learns here determines whether the thin door answers to what she has mapped, and whether the way out lies in the rings' logic or in something the keeper of the shut count chose to hold back."
+      },
+      {
+        "day": 4,
+        "id": "m25",
+        "ask": "The seam has answered the drawn stone gap; its seal is thin at that spot and has not yet been opened",
+        "is": "bent",
+        "to": "The Thin Door"
+      },
+      {
+        "day": 4,
+        "id": "m26",
+        "ask": "Motet will be asked again once the way is open",
+        "is": "bent",
+        "to": "The Thin Door"
+      },
+      {
+        "day": 4,
+        "id": "m27",
+        "ask": "Sol has given two answers about going through and committed to neither",
+        "is": "mood"
       }
     ],
-    "bent": 6
+    "bent": 8
   },
   "_opUnknown": {
     "names": 6
@@ -13609,7 +13679,7 @@
       "journey": 2
     }
   },
-  "syncedAt": 1797278813294,
+  "syncedAt": 1797317452710,
   "_opLedger": {
     "threadOps": {
       "applied": 6,
@@ -13628,7 +13698,7 @@
         "n": 1
       }
     },
-    "n": 23,
+    "n": 24,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 23,
     "asked": 23,
@@ -14008,17 +14078,17 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 3,
       "fixed": 0,
       "flag": 1,
       "odd": [
         "the landing"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -14110,11 +14180,5 @@
       "why": "read",
       "because": "read in them by Under-Song"
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

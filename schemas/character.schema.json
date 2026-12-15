@@ -668,9 +668,12 @@
       }
     },
     "askingAlong": {
-      "type": "object",
+      "type": [
+        "array",
+        "object"
+      ],
       "additionalProperties": false,
-      "description": "Who is to be asked to walk with the character, with the next thing the player does (`company.js`, `askAlong`). Gone once they have answered, or the place is left.",
+      "description": "Who is to be asked to walk with the character, or to stand in a band of theirs, with the next thing the player does (`company.js`, `askAlong`): up to three of them. A save from before CCODE-843 holds the one, not in a list. Gone once they have answered, or the place is left.",
       "properties": {
         "npcId": {
           "type": "string"
@@ -691,6 +694,49 @@
         "alone": {
           "type": "boolean",
           "description": "the question is the whole act"
+        }
+      },
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "npcId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sent": {
+            "type": "string",
+            "description": "`told` alone, `round` at the table: the question is on its way"
+          },
+          "alone": {
+            "type": "boolean",
+            "description": "the question is the whole act"
+          },
+          "said": {
+            "type": "boolean",
+            "description": "the player's own words ask it"
+          },
+          "band": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "the band they are asked to stand in; without it, they are asked to travel",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

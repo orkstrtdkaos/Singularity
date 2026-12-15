@@ -442,7 +442,8 @@ const RETIRED_TONES = [
   "dark, intense, cinematic, mature dramatic tone",
   "dark, intense, dramatic",
   "dramatic, mild peril, no gore",
-  "child, age-appropriate, wholesome, fully clothed, non-sexual, innocent"
+  "child, age-appropriate, wholesome, fully clothed, non-sexual, innocent",
+  "cinematic still, a held beat"
 ];
 
 // CCODE-176, Erik: "The ceiling tone needs to shift wording depending on the image/scene. a fight might be
@@ -454,7 +455,7 @@ const KIND_TONE = {
   death:    "still, final, hushed, the aftermath rather than the blow",
   beast:    "ominous, predatory, seen a moment too late",
   location: "wide establishing shot, atmospheric, no figures in the foreground",
-  moment:   "cinematic still, a held beat",
+  moment:   "candid cinematic still, caught in the middle of it",   // CCODE-843: "a held beat" was drawn as somebody posing
   item:     "clean even light, plain ground, the object alone"
 };
 
@@ -678,25 +679,61 @@ export function formOf(subject = {}) {
   return "a person";
 }
 
+// ⛔ CCODE-843 (Aevi's F243): "Ilse revealed the cracked third stone is hidden in her bread crock" was drawn as a young woman in a slip, with no crock and no stone. The prompt opened with the player's face, cut
+// off before her coat, and said what happened last; and nobody told the painter that Ilse is forty-six and grey. So a moment says what happens first, then who is in it, by what a picture can show of them.
+const SHOWS = /\b(?:hair|haired|beard\w*|braid\w*|bald|coat|cloak|robe\w*|dress|gown|shirt|blouse|tunic|trousers|skirt|shawl|stole|scarf|hat|hood\w*|boots|gloves|apron|vest|jacket|leathers?|furs?|armou?r\w*|mail|helm\w*|uniform|wrap\w*|sash|belt|linen|wool\w*|silk|satchel|pack|bag|staff|spear|sword|bow|lantern|scar\w*|tattoo\w*|horn\w*|antler\w*|bark|scales?|feather\w*|wings?|tail|tusk\w*|skin|glasses|spectacles)\b/i;
+const SOMEBODY_SAID = /^(an?)\s+(?=.*\b(?:woman|man|girl|boy|youth|lad|lass|child|person|figure|elder|ent|creature|being|giant|giantess|soldier|traveller|traveler)\b)/i;
+/** What a picture can show of how somebody looks: who they are, then their hair, their clothes and what they carry, in their own words. A short one is kept whole. */
+function looksShort(words, max) {
+  const all = String(words || "").replace(/\s+/g, " ").trim().replace(/[.\s]+$/, ""); if (all.length <= max) return all;
+  const parts = all.split(/[.;]\s+|,\s+/).map(s => s.trim()).filter(Boolean), kept = [parts[0]]; let room = max - parts[0].length;
+  for (const s of parts.slice(1)) if (SHOWS.test(s) && s.length + 2 <= room) { kept.push(s[0].toLowerCase() + s.slice(1)); room -= s.length + 2; }
+  return kept.length > 1 || parts[0].length <= max ? kept.join(", ") : smartClamp(all, max);
+}
+/** A beat's own line, whole sentences of it, and never cut in the middle of what happened where a clause ends sooner. */
+function wholeBeat(words, max) {
+  const t = String(words || "").replace(/[*_✦]/g, "").replace(/\s+/g, " ").trim().replace(/[.!…]+$/, ""); if (t.length <= max) return t;
+  const cut = t.slice(0, max), at = Math.max(...[". ", "; ", ", ", ": "].map(s => cut.lastIndexOf(s)));
+  return at > max * 0.45 ? cut.slice(0, at) : smartClamp(t, max).replace(/…$/, "");
+}
+/** The player's character, put where a picture's words have [YOU], their name or a nameless lone figure: `said` with them in it, `rest` for what more there is to show of them. `me` is false where the words have none of these. */
+function meInIt(words, character) {
+  const said = String(words || ""), first = String(character.name || "").split(/\s+/)[0], body = bodyWord(character), look = looksShort(character.appearance || character.form || character.lineage || "a person", 220);
+  const name = first.length > 2 ? first.replace(/[^\p{L}'-]/gu, "") : null;
+  const me = [/\[YOU\]/i, name ? new RegExp(`\\b${name}\\b(?!['’]s)`, "u") : null, /\b(?:a|the) (?:lone|single|solitary|small) (?:figure|person|traveller|traveler|silhouette)\b/i].find(re => re?.test(said));
+  const parts = look.split(/, /), called = SOMEBODY_SAID.test(parts[0]) && parts[0].length <= 70 ? `${parts[0][0].toLowerCase()}${parts[0].slice(1)}` : null;
+  const full = [body, look].filter(Boolean).join(", ");
+  if (!me) return { me: false, said, rest: full };
+  const put = said.replace(me, called || (full ? `one person (${full})` : "one person")).replace(/\[YOU\]/gi, "them");
+  return { me: true, said: put[0].toUpperCase() === put[0] || !/^(?:a|an|one)\b/.test(put) ? put : put[0].toUpperCase() + put.slice(1), rest: called && parts.length > 1 ? `${called.replace(/^an?\s+/i, "The ")}: ${parts.slice(1).join(", ")}` : "" };
+}
+const named = (words, who) => { const n = String(who?.name || "").split(/\s+/)[0].replace(/[^\p{L}'-]/gu, ""); return n.length > 2 && new RegExp(`(^|[^\\p{L}])${n}(?![\\p{L}])`, "u").test(String(words || "")); };
+/** The people on the character's record whom these words name. Pure. */
+export const whoIsInIt = (words, character = {}) => Object.values(character.npcRegistry || {}).filter(p => p?.name && !p.nameUnknown && named(words, p));
+/** Is anybody in this moment a child? The player's character, or somebody these words name. Pure. */
+export const someoneYoung = (words, character = {}) => isMinorSubject(character) || whoIsInIt(words, character).some(p => isMinorSubject(p));
+/** How somebody else in a moment looks, in a few words: what was written of them where it is a look, else what they do, and how old they are. */
+function otherInIt(p) {
+  const told = String(p.look || p.appearance || (/^an?\s/i.test(p.description || "") ? p.description : "") || p.role || "").split(/[.;]\s/)[0].trim(); if (!told) return "";
+  let s = ""; for (const c of told.split(/,\s+/)) { if (s && s.length + c.length + 2 > 84) break; s = s ? `${s}, ${c}` : c; }
+  const age = statedAge(p.age); return `${p.name}: ${smartClamp(s, 100)}${age != null ? `, aged ${age}` : ""}`;
+}
+
 /** PURE. CCODE-755 (F34) — THE PICTURE A CRITICAL SUCCESS EARNS, when the GM did not describe one. Erik expects a crit to make a scene picture,
  *  and a picture was drawn only if the telling happened to carry an `imagePrompt`; Vell's first crit carried none. ⛑ Built from what the turn
- *  already holds: how they look, what the beat's one line says happened, and where. Empty when there is nothing to draw. */
+ *  already holds: what the beat's one line says happened, where, and how whoever is in it looks. Empty when there is nothing to draw. */
 export function critPicturePrompt(character = {}, { place = null, summary = "", did = "" } = {}) {
-  const what = String(summary || did || "").replace(/[*_✦]/g, "").replace(/\s+/g, " ").trim().replace(/[.!…]+$/, "");
-  if (!what) return "";
-  const look = smartClamp([bodyWord(character), character.appearance || formOf(character)].filter(Boolean).join(", "), 100);
-  const where = place?.name ? `, at ${place.name}` : "";
-  return smartClamp(`${look}. The moment: ${smartClamp(what, 150)}${where}`, 300);
+  const what = wholeBeat(summary || did, 240); if (!what) return "";
+  const mine = meInIt(what, character), where = place?.name && !what.includes(place.name) ? `, at ${place.name}` : "";
+  const others = whoIsInIt(what, character).slice(0, 2), who = [mine.me || !mine.rest ? mine.rest : `${others.length ? "There with them" : "The one doing it"}: ${mine.rest}`, ...others.map(otherInIt)].filter(Boolean);
+  return [`${mine.said}${where}`, ...who, "Seen from a few steps back, everyone in it dressed for the place and the weather and busy with what is happening, the things named here in plain sight"].join(". ");
 }
 
 /** ⛔ CCODE-799 (Aevi's F181 / P59): a moment the GM asks to have drawn, with the player's character looking like themself. Its prompt said "a lone figure", so the picture was of nobody. The GM writes [YOU] where
  *  they stand, and their look goes in there; where it forgot, their own name or a nameless lone figure is them. A picture with neither is of somewhere or somebody else, and is left as it was. Pure. */
 export function momentPicturePrompt(prompt, character = {}) {
-  const said = String(prompt || "").replace(/\s+/g, " ").trim(), first = String(character.name || "").split(/\s+/)[0];
-  const look = smartClamp([bodyWord(character), character.appearance || formOf(character)].filter(Boolean).join(", "), 110);
-  const me = [/\[YOU\]/i, first.length > 2 ? new RegExp(`\\b${first.replace(/[^\p{L}'-]/gu, "")}\\b(?!['’]s)`, "u") : null, /\b(?:a|the) (?:lone|single|solitary|small) (?:figure|person|traveller|traveler|silhouette)\b/i].find(re => re?.test(said));
-  if (!me) return smartClamp(said, 300);
-  return smartClamp(said.replace(me, look ? `one person (${look})` : "one person").replace(/\[YOU\]/gi, "them"), 380);
+  const said = wholeBeat(prompt, 340), mine = meInIt(said, character);
+  return [mine.me ? mine.said : said, mine.me ? mine.rest : "", ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
 }
 
 /** SNG-110: name a piece of gear in a portrait WITH ITS PROVENANCE — a player-named item reads as
@@ -825,7 +862,7 @@ export function assembleImagePrompt(kind, subject = {}, ctx = {}) {
       : (tradName ? ` — rendered in the aesthetic of the ${tradName} tradition` : "");
     return `${subject.name || "a craft"}: ${desc}${style}`;
   }
-  if (kind === "moment") return String(subject.prompt || subject).slice(0, 380);
+  if (kind === "moment") return smartClamp(String(subject.prompt || subject), 860);
   // CCODE-31: a beast/creature — its bestiary `look` IS the prompt (a hazard, not a person: no bond, no name-face).
   if (kind === "beast") return `a dangerous creature, ${subject.name || "a beast"}: ${String(subject.look || subject.description || subject.flavor || "").slice(0, 300)} — dark fantasy creature art, ominous, no text`; // prose-cap-ok: an image PROMPT, not displayed prose (matches the sibling ability/location/moment prompt caps)
   return String(subject.name || subject || "");

@@ -4,10 +4,13 @@
 // prompt doesn't have to carry all of it... it gets the reference images and the situational prompt."
 //
 // ⛑ THE RULES:
-//   · A SHEET IS ONE PLAIN PICTURE, drawn once from the record: the person (`look`), whole, standing unless the record names a pose, painted dark and lit from one side; or their power alone (`powerLook`), with nobody in it.
-//   · IT IS PENDING UNTIL SOMEBODY APPROVES IT. An approved one is filed with the world's shared looks (`canon.js`, kinds `sheet` and `power`), so every game draws from the same
-//     one. A redraw is a new picture to approve, and the approved one stands until then.
-//   · A RECORD THAT CHANGES LEAVES ITS SHEET BEHIND (`stale`): the sheet says what it was drawn from, and nothing redraws it on its own.
+//   · ✅ ERIK, 2026-12-14 (CCODE-842): "we should do a full detail image then shrink it. And the one used for a reference needs to be just the figure." So there are three:
+//       `show`  THE PORTRAIT: large, in full detail, from the record's look and its own style, with whatever is around them. It is what somebody judges, and what a legend's page shows.
+//       `sheet` JUST THE FIGURE: small, made FROM the approved portrait and never from words, so the face and the armour are the same ones and the room is gone. Fights are drawn from it.
+//       `power` their power alone (`powerLook`), with nobody in it.
+//   · ONE IS PENDING UNTIL SOMEBODY APPROVES IT. An approved one is filed with the world's shared looks (`canon.js`), so every game draws from the same one. A redraw is a new
+//     picture to approve, and the approved one stands until then. Approving a portrait makes its figure, and the figure alone can be redrawn when it drifts.
+//   · A RECORD THAT CHANGES LEAVES ITS PICTURE BEHIND (`stale`), and a new portrait leaves the old figure behind: each says what it was drawn from, and nothing redraws it on its own.
 //   · A FIGHT IS DRAWN FROM THEM only when both people have an approved one. The winner's power goes in when it has one; without it, its words do. Anybody else's fight is
 //     told the long way, as before (`battlescene.js`).
 //
@@ -16,7 +19,7 @@
 import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt } from "./art.js";
 import { shortLook } from "./battlescene.js";
 
-const SIZE = { sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 } };   // ⚠️ under 512 a side: the painter takes no bigger picture to draw from
+const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 } };   // ⚠️ a fight is drawn from the last two, and the painter takes nothing of 512 a side or more to draw from. The portrait is as large as it paints; the service shrinks it when a figure is made from it
 const up = (s) => { const t = String(s || "").trim().replace(/[\s.;,…]+$/, ""); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; };
 
 /** ⛔ A POWER'S LINE WITH ITS OWNER TAKEN OUT. The first one drawn for real ("shadow pouring in toward his open hands, ink-red marks lighting on the skin of whoever faces him") came back as a
@@ -32,24 +35,25 @@ export function powerAlone(line) {
   return (clean.length ? clean : parts).join(", ");
 }
 
-/** The words a sheet is drawn from: the record's own line and how to stand, and nothing else. Null when nothing is on file, and for anybody who may be a child. Pure. */
+/** The words one is drawn from: the record's own line and how to stand, and nothing else; for the figure, only what to keep of the portrait it is made from. Null when nothing is on file, and for anybody who may be a child. Pure. */
 export function sheetWords(kind, fig) {
   const line = up(plainForArt(kind === "power" ? powerAlone(fig?.powerLook) : fig?.look));
   if (!line || isMinorSubject(fig)) return null;   // ⛔ a fight is drawn from these: nobody the record leaves as a child has one, whatever their look says (`art.js`: a recorded age is the answer)
   const said = kind === "power" ? `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`
-    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, cinematic low light from one side with a cold rim light on the edges, a dim smoky atmosphere behind with a few distant embers. ${line}. Dark fantasy concept art, a richly detailed painterly digital illustration, high contrast, deep blacks with one strong accent colour, grave and imposing`;   // ⛑ Erik, 2026-12-14 16:15: "I am not a fan of the whole miniature looking game piece... I think we need a vibe shift." Plain grey ground and even light drew figurines; a pose the record names (seated, enthroned) is kept. 16:30, Erik showed the vibe he wants (two dark-fantasy portraits): cinematic rim light, smoky depth, embers, deep blacks with one strong accent, detailed painterly concept art. Taken in words only; no outside picture is ever passed in
+    : kind === "sheet" ? `${/^two\b/i.test(line) ? "The same two figures as in image 1, alone together" : "The same figure as in image 1, alone"}, whole from head to feet, standing, facing the viewer, with exactly the same face, build and colours and everything worn and carried. Plain dark ground, low light from one side. The same painting style`   // ⛔ a throne is the room's and not the person's: in a fight they are on their feet
+    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
 }
-/** Where a sheet is. `go`: which try at it. Pure. */
-export function sheetURL(kind, fig, go = 1) {
-  const words = sheetWords(kind, fig);
-  return words && fig?.id ? drawnFromURL(words, { ...SIZE[kind], seedKey: `${kind}:${fig.id}#${go}` }) : null;
+/** Where one is. `go`: which try at it. `from`: the approved portrait, which a figure is made from; without one there is no figure. Pure. */
+export function sheetURL(kind, fig, go = 1, from = null) {
+  const words = sheetWords(kind, fig), ref = kind === "sheet" ? refOf(from) : "";
+  return words && fig?.id && (kind !== "sheet" || ref) ? drawnFromURL(words, { ...SIZE[kind], seedKey: `${kind}:${fig.id}#${go}`, refs: [ref] }) : null;
 }
-/** How a sheet stands: what was approved, and the try that waits. `filed` is the world's look for it, `go` the try this browser is on. Pure. */
-export function sheetStands(kind, fig, { filed = null, go = 0 } = {}) {
-  const url = filed?.image || null, words = sheetWords(kind, fig);
-  const waits = go > 0 ? sheetURL(kind, fig, go) : null;
-  return { words, approved: url, by: filed?._canon?.lookBy || null, stale: !!url && !!words && !url.includes(`/prompt/${encodeURIComponent(words)}?`), waits: waits && waits !== String(url || "").split("#")[0] ? waits : null };
+/** How one stands: what was approved, and the try that waits. `filed` is the world's look for it, `go` the try this browser is on, `from` the approved portrait. A figure is behind when it was made from another portrait than that one. Pure. */
+export function sheetStands(kind, fig, { filed = null, go = 0, from = null } = {}) {
+  const url = filed?.image || null, words = sheetWords(kind, fig), ref = kind === "sheet" ? refOf(from) : "";
+  const waits = go > 0 ? sheetURL(kind, fig, go, from) : null, behind = kind === "sheet" ? !!ref && !String(url).includes(`&ref=${encodeURIComponent(ref)}`) : !String(url).includes(`/prompt/${encodeURIComponent(words || "")}?`);
+  return { words, approved: url, by: filed?._canon?.lookBy || null, stale: !!url && !!words && behind, waits: waits && waits !== String(url || "").split("#")[0] ? waits : null };
 }
 /** An approved sheet's address keeps its key behind a `#`, which no request ever carries. → the key to draw from, or the address where there is none. Pure. */
 export const refOf = (url) => String(url || "").match(/#k=([0-9a-f]{40})$/)?.[1] || String(url || "").split("#")[0];

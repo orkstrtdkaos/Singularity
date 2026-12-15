@@ -26,7 +26,7 @@
 import { smartClamp } from "./namematch.js";   // model prose is clamped on a word, never sliced
 import { fnvHex } from "./fates.js";
 import { walkingDays } from "./worldmap.js";   // ✅ S7: word of a ruin travels at a walk
-import { positionedPlace } from "./worldtime.js";   // ✅ S8: the live locations carry H5's moving places too   // ⛔ ONE HASH. A second id rule is a second identity for one event.
+import { positionedPlace, closingPosition } from "./worldtime.js";   // ✅ S8: the live locations carry H5's moving places too   // ⛔ ONE HASH. A second id rule is a second identity for one event.
 
 /* ═════ S0 · THE INVENTORY, AS A TABLE ═════
  * ✅ AEVI: *"This table is the scope. A gate (G1) keeps it complete … A new class drawn on a map without a
@@ -996,9 +996,14 @@ export function overlayAdded(layout, placeId, character, { content = null } = {}
  * road opened is walked and drawn, and a village moved above the flood line is reached where it now stands. Content is never edited.
  * ⛑ Memoised by what can change them (the save's world revision, what it has learned, the day), because the globe asks every frame. */
 let _live = { loc: null, ch: null, key: null, out: null };
+/** CCODE-842: a place that moves with the days, as this character's own story has it: with `stoodAt`, the place they stood on it from (`questplace.js`, `metHere`), or as it was. Pure. */
+export function standsMet(character, l) {
+  const at = l?.closes ? (character?.quests || []).map((q) => (q?.metAt?.[l.id] || []).at(-1)).filter(Boolean).at(-1) : null;
+  return at ? { ...l, stoodAt: at } : l;
+}
 export function liveLocations(character, locations, { content = null, worldDay = null } = {}) {
   if (!locations) return locations;
-  const key = `${character?.id || ""}|${character?.worldRevision || 0}|${Object.keys(character?.mapLearned || {}).length}|${(character?.mapEvents || []).length}|${Object.keys(character?.worldMapStore?.keys || {}).length}|${worldDay == null ? "-" : Math.floor(Number(worldDay))}`;
+  const key = `${character?.id || ""}|${character?.worldRevision || 0}|${Object.keys(character?.mapLearned || {}).length}|${(character?.mapEvents || []).length}|${Object.keys(character?.worldMapStore?.keys || {}).length}|${worldDay == null ? "-" : Math.floor(Number(worldDay))}|${(character?.quests || []).map((q) => (q?.metAt ? JSON.stringify(q.metAt) : "")).join("")}`;
   if (_live.loc === locations && _live.ch === character && _live.key === key) return _live.out;
   let out = null;
   const copy = (id) => { out = out || { ...locations }; if (out[id] === locations[id]) out[id] = { ...locations[id] }; return out[id]; };
@@ -1026,6 +1031,8 @@ export function liveLocations(character, locations, { content = null, worldDay =
   }
   if (worldDay != null) for (const [id, l] of Object.entries(locations)) {
     if (!l?.carriage?.circuit && !l?.closes) continue;
+    const stood = standsMet(character, l), near = stood.stoodAt ? closingPosition(stood, worldDay, { locations }) : null;
+    if (near) { const c = copy(id); c.worldPos = { ...near.worldPos }; c.closesAt = near; c.stoodAt = stood.stoodAt; continue; }   // CCODE-842: for this character it is where their story stood on it
     const live = positionedPlace(locations, id, { worldDay });
     if (live?.closesAt) { const c = copy(id); c.worldPos = { ...live.worldPos }; c.closesAt = live.closesAt; }   // CCODE-837
     if (live?.circuitAt) { const c = copy(id); c.worldPos = { ...live.worldPos }; c.circuitAt = live.circuitAt; }

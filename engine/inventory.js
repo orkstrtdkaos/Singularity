@@ -79,6 +79,10 @@ function recordItemAlias(it, name) {
  *  more than one way ("shadow tablet" / "shadow sheet" / "shadow slate" — Erik's ruling: one object,
  *  three names) was only re-linkable under its canonical name, so a save holding an alternate kept a
  *  bare `{kind:"misc"}` stub with no description, no tags, and no way to know what it was. */
+// ⛔ CCODE-843 (Aevi's U56): a thing written into a pack by name alone ("Writing Case", misc, nothing more) was never told it is the Writing Case everybody else carries, so nobody could say what it is for. A bare name
+// that IS a catalogue item's is that item; anything somebody has said about it since (a description, a name of its own, a history) leaves it alone.
+const onlyAName = it => it && typeof it === "object" && !it.id && it.name && !["description", "customName", "provenance", "effects", "bonusTags", "grants", "evoStageName", "madeAtLevel"].some(k => it[k] && (!Array.isArray(it[k]) || it[k].length));
+const asCatalogued = (it, catalog) => { const cat = onlyAName(it) ? Object.values(catalog).find(c => c?.name && c.name.toLowerCase() === String(it.name).toLowerCase()) : null; return cat ? { ...it, ...Object.fromEntries(Object.entries(fromCatalog(cat, it.qty || 1)).filter(([, v]) => v !== undefined)) } : it; };
 export function normalizeInventory(character, catalog = {}) {
   const byName = {};
   for (const it of Object.values(catalog)) {
@@ -86,7 +90,7 @@ export function normalizeInventory(character, catalog = {}) {
     for (const a of it.aliases || []) if (!byName[String(a).toLowerCase()]) byName[String(a).toLowerCase()] = it;
   }
   character.inventory = (character.inventory || []).map(entry => {
-    if (typeof entry !== "string") return entry;
+    if (typeof entry !== "string") return asCatalogued(entry, catalog);
     const cat = byName[entry.toLowerCase()];
     return cat ? fromCatalog(cat) : { id: null, name: entry, kind: "misc", qty: 1 };
   });
@@ -239,6 +243,7 @@ export function addItem(character, incoming, catalog = {}, opts = {}) {
       image: incoming.image
     };
   }
+  item = asCatalogued(item, catalog);
   // SNG-BATCH-7 Phase 3: resolve to an existing stack (fuzzy), not just exact-name
   const existing = opts.distinct ? null : resolveInventoryItem(character, item, catalog);
   if (existing) {

@@ -641,6 +641,50 @@
         }
       }
     },
+    "regard": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What moved them toward the character or away (`regard.js`, CCODE-838), and whose side they are on.",
+      "properties": {
+        "face": { "type": "number", "description": "The day good company alone moved them, once." },
+        "days": { "type": "array", "items": { "type": "number" }, "description": "The different days they were helped on." },
+        "big": { "type": "number", "description": "How often something weighed more than a hand lent." },
+        "against": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The quest of the character's that they want to fail.",
+          "properties": {
+            "quest": { "type": "string" },
+            "title": { "type": "string" },
+            "day": { "type": ["number", "null"] },
+            "want": { "type": "string" }
+          }
+        },
+        "log": {
+          "type": "array",
+          "description": "What moved them, the last twelve.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "day": { "type": ["number", "null"] },
+              "scene": { "type": "string" },
+              "turn": { "type": "number" },
+              "did": { "type": "string", "enum": ["served", "crossed"] },
+              "by": { "type": "number" },
+              "how": { "type": "string" },
+              "want": { "type": "string" },
+              "from": { "type": "string" },
+              "secret": { "type": "boolean" },
+              "cost": { "type": "string" },
+              "big": { "type": "boolean" },
+              "side": { "type": "boolean" },
+              "held": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
     "mind": {
       "type": "object",
       "additionalProperties": false,
@@ -689,6 +733,10 @@
         },
         "rel": {
           "type": "number"
+        },
+        "band": {
+          "type": "string",
+          "description": "the band they were asked to stand in, where that was the question"
         }
       }
     }

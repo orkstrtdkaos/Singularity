@@ -638,7 +638,31 @@
       "appearance": "A stout woman in her mid-fifties, broad through the shoulders, heavy-handed in the way of someone who has carried kegs since she was fifteen. Skin the colour of old oak, short grey hair kept close to the skull for practicality. A crescent scar at the left jaw from a long-ago disagreement. Apron is clean — she changes it twice a day on principle. Eyes the flat, still grey of a whetstone, and about as yielding.",
       "met": 12,
       "sex": "female",
-      "age": 54
+      "age": 54,
+      "craftsAsked": {
+        "quick read of a stranger's intent": 168
+      },
+      "ownCrafts": {
+        "own-size-up": {
+          "id": "own-size-up",
+          "name": "Size Up",
+          "description": "Doss reads a person's mood, honesty, and rough purpose from posture, eyes, and small tells gathered in a moment's watch. Works on those she can observe directly; gives impression and instinct, not fact.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "Cannot uncover secrets the subject has never shown in body or manner, and gives nothing on those she cannot see.",
+          "narrationHints": "Doss reads a person's mood, honesty, and rough purpose from posture, eyes, and small tells gathered in a moment's watch. Works on those she can observe directly; gives impression and instinct, not…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "quick read of a stranger's intent",
+          "gainedDay": 168
+        }
+      }
     },
     "ragnar-solmyr": {
       "id": "ragnar-solmyr",
@@ -10709,8 +10733,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377106997,
-  "rev": 337,
+  "updatedAt": 1797377111764,
+  "rev": 338,
   "generated": {
     "schemaVersion": 1,
     "npc": {

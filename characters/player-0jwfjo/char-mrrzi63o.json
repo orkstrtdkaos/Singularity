@@ -287,48 +287,73 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Take the shorter road to the Mudrun and ride a coastal cargo boat north",
+        "summary": "Brynjar left the Crow and Thistle at dawn and set out on the coast road spinward for the Mudrun, with Freki beside him and no word yet from Ragnar.",
+        "narration": "You shoulder the pack, whistle Freki up from the floor, and go down the stair into a common room that is only just waking. Doss has the shutters half open and a pot going. She looks at the pack and the hound, then at your face, and slides a heel of bread and a wedge of hard cheese across the bar without asking what you've decided. \"Mudrun, then,\" she says, and it isn't a question. \"Twenty days spinward on the coast road. Keep the water on your right hand and you'll come to it.\" You pay her what the bread is worth, tuck the rest into the pack, and ask once more whether anyone has seen Ragnar. She shakes her head.\n\nThe lane outside is grey and cold, and Freki's breath smokes in front of him. At the Hub Hall the chalk-board column still carries your message, the letters a little smudged where someone's sleeve has brushed them. Nothing is written beneath it. You do not stand and stare at it. You turn spinward onto the coast road and let your legs find the long pace.\n\nThe first hours are easy walking. The road runs between wet fields and low stone walls, with carters coming the other way and a boy driving geese off the verge. Freki ranges ahead, comes back, ranges ahead again, nose busy. Past noon the hedges give way to open ground, and the smell of salt and river mud begins to come up the road to meet you.",
+        "at": "2026-12-15T23:29:46.245Z",
+        "day": 5,
+        "names": [
+          {
+            "k": "p",
+            "id": "doss",
+            "name": "Doss Halveck",
+            "said": "Doss",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "ragnar-solmyr",
+            "name": "Ragnar Solmyr",
+            "said": "Ragnar",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You pull the fire-bucket close to the door, shed the shield and axe within reach of the straw, and lie down in your boots. Freki turns once at the foot of the bed and settles with his chin across your ankle. Below, the murmur in the common room thins, then stops. A bar-stool scrapes, a latch drops, and the Crow and Thistle goes quiet.\n\nYou sleep hard, the way the road has taught you, and the night passes without a dream you keep. Grey light comes through the shutter slats before you wake. Your shoulders ache less than they did, and the damp has gone out of your clothes. Freki is already up, nose to the crack under the door, tail loose. Nothing out there has troubled him.\n\nSitting on the edge of the bed with your boots on the boards, you count what you have. Ragnar is gone widdershins and said nothing, and the Hub Hall board carries your message into whatever silence he left. The Mudrun lies about twenty days spinward, small flat-bottomed boats on a coastal hop. Longshore is sixty days out, a proper deep-water port with a hull that could carry you north in earnest. You are no closer to the man who burned Javiksholm than you were, but the water is clean and the road is open, and today you choose which way to walk.",
-      "sceneSummary": "Brynjar slept through the night at the Crow and Thistle and woke in grey morning, ready to choose between the Mudrun and Longshore for the road north.",
+      "narration": "You shoulder the pack, whistle Freki up from the floor, and go down the stair into a common room that is only just waking. Doss has the shutters half open and a pot going. She looks at the pack and the hound, then at your face, and slides a heel of bread and a wedge of hard cheese across the bar without asking what you've decided. \"Mudrun, then,\" she says, and it isn't a question. \"Twenty days spinward on the coast road. Keep the water on your right hand and you'll come to it.\" You pay her what the bread is worth, tuck the rest into the pack, and ask once more whether anyone has seen Ragnar. She shakes her head.\n\nThe lane outside is grey and cold, and Freki's breath smokes in front of him. At the Hub Hall the chalk-board column still carries your message, the letters a little smudged where someone's sleeve has brushed them. Nothing is written beneath it. You do not stand and stare at it. You turn spinward onto the coast road and let your legs find the long pace.\n\nThe first hours are easy walking. The road runs between wet fields and low stone walls, with carters coming the other way and a boy driving geese off the verge. Freki ranges ahead, comes back, ranges ahead again, nose busy. Past noon the hedges give way to open ground, and the smell of salt and river mud begins to come up the road to meet you.",
+      "sceneSummary": "Brynjar left the Crow and Thistle at dawn and set out on the coast road spinward for the Mudrun, with Freki beside him and no word yet from Ragnar.",
       "choices": [
         {
-          "label": "Make for Longshore and hire a deep-water hull north",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Keep the steady marching pace and make for the Mudrun, stopping only to eat and water Freki",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "travel",
-            "plan"
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "standard",
+          "abilityId": "long_road",
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
+          "trivial": false,
+          "ownWork": "trade",
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
+          "novel": true,
           "_n": 0
         },
         {
-          "label": "Take the shorter road to the Mudrun and ride a coastal cargo boat north",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Stop the next carter heading toward the Crossing and ask whether a hard-built man with a jawbone necklace passed him on the road",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel"
+            "persuade",
+            "scout"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -337,29 +362,32 @@
           "_n": 1
         },
         {
-          "label": "Go down and ask Doss one more time whether anyone left word for you before you leave the Marchward",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
+          "label": "Push hard through the night and the next day to reach the Mudrun days ahead of a walker's pace",
+          "attribute": "physical",
+          "subAttribute": "strength",
+          "axes": {
+            "body_mind": -0.2
+          },
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "study"
+            "travel",
+            "risky"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "long_road",
+          "spend": "surge",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
+          "novel": true,
           "_n": 2
         },
         {
-          "label": "Check the Hub Hall board once more for Ragnar's answer, and only then decide",
+          "label": "Let Freki lead off the road to check a patch of churned mud and a crushed fern edge for fresh boot-tracks",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -369,8 +397,8 @@
             "scout",
             "careful"
           ],
-          "abilityId": "order_sense",
-          "spend": "conserve",
+          "abilityId": null,
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -378,13 +406,16 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          }
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 3,
-        "energy": 40,
+        "health": 0,
+        "energy": 0,
         "xp": 0
       },
       "ledgerEvents": [],
@@ -392,28 +423,23 @@
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north."
+          "note": "Brynjar left the Marchward at dawn and set out on the coast road for the Mudrun, to ride a coastal cargo boat north."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "The second-door room at the Crow and Thistle, early grey morning. Light comes through the shutter slats; the common room below is still quiet.",
-        "room": "Second-door room",
+        "setting": "The coast road spinward of the Crossing, open ground between wet fields and low stone walls, early on a cold grey spring morning turning toward midday, with the smell of salt and river mud beginning to come up the road.",
+        "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "Up and alert at the door, nose to the crack, calm."
-          },
-          {
-            "name": "Doss Halveck",
-            "state": "Downstairs, likely rising to open the common room."
+            "state": "Ranging ahead and back along the road, nose busy."
           }
         ],
         "objects": [
-          "Round Shield on the peg",
-          "Hand-Axe within reach of the bed",
-          "Traveler's Pack at the bedside",
-          "fire-bucket by the door"
+          "Round Shield on your back",
+          "Hand-Axe at your belt",
+          "Traveler's Pack with bread and cheese",
+          "Waterskin"
         ],
         "threads": [
           "Ragnar left widdershins alone and told nobody where",
@@ -421,39 +447,57 @@
           "Maret's whereabouts"
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "doss",
+          "here": false,
+          "note": "Sold Brynjar bread and cheese at dawn, named the Mudrun road twenty days spinward, and had no word of Ragnar.",
+          "learned": [
+            "Gave Brynjar the road to the Mudrun: keep the water on the right hand"
+          ],
+          "relationshipDelta": 0
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 8,
-        "why": "slept through the night until grey morning"
+        "hoursPassed": 6,
+        "why": "set out at dawn and walked the first stretch of the coast road until past noon"
       },
-      "sceneEnded": false,
+      "moveTo": {
+        "location": "the coast road toward the Mudrun",
+        "why": "left the Crossing at dawn on foot, spinward along the coast road"
+      },
       "names": [
         {
           "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
+          "id": "doss",
+          "name": "Doss Halveck",
+          "said": "Doss",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "ragnar-solmyr",
+          "name": "Ragnar Solmyr",
+          "said": "Ragnar",
+          "card": "npc"
         }
       ]
     },
     "sceneState": {
-      "setting": "The second-door room at the Crow and Thistle, early grey morning. Light comes through the shutter slats; the common room below is still quiet.",
-      "room": "Second-door room",
+      "setting": "The coast road spinward of the Crossing, open ground between wet fields and low stone walls, early on a cold grey spring morning turning toward midday, with the smell of salt and river mud beginning to come up the road.",
+      "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "Up and alert at the door, nose to the crack, calm."
-        },
-        {
-          "name": "Doss Halveck",
-          "state": "Downstairs, likely rising to open the common room."
+          "state": "Ranging ahead and back along the road, nose busy."
         }
       ],
       "objects": [
-        "Round Shield on the peg",
-        "Hand-Axe within reach of the bed",
-        "Traveler's Pack at the bedside",
-        "fire-bucket by the door"
+        "Round Shield on your back",
+        "Hand-Axe at your belt",
+        "Traveler's Pack with bread and cheese",
+        "Waterskin"
       ],
       "threads": [
         "Ragnar left widdershins alone and told nobody where",
@@ -461,17 +505,13 @@
         "Maret's whereabouts"
       ]
     },
-    "beats": 7,
-    "subPlace": {
-      "slug": "second-door-room",
-      "name": "Second-door room",
-      "day": 4
-    }
+    "beats": 8,
+    "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 6,
+    "hour": 12,
     "realAnchor": null
   },
   "companions": [
@@ -534,14 +574,14 @@
         "s2"
       ],
       "progress": [
-        "↳ Brynjar used Read the Fight on the pursuit trail and established a concrete lead — a deliberate follower closing on Sera, south toward the Stillhold road.",
         "Caught up with Sera on the chalk track a mile north of the Stillhold approach — she has stopped and is reading the situation.",
         "↳ Brynjar pressed south at pace, closed the gap on Sera's trail before it cooled, and caught her a mile from the Stillhold approach — the thread deepened into direct confrontation.",
         "Maret received the bundle and walked the last mile alone. She named the anomaly — someone knew her route before she walked it — and promised to meet Brynjar again coming out. The follower's backer is now the live thread.",
         "Maret has named what she learned: restricted creditor, knowing clerk, seven-year-old marker. The follower's backer is now a figure or faction inside the Stillhold.",
         "Ragnar is confirmed gone widdershins on his own, alone and unannounced. Brynjar must decide whether to go north without him.",
         "With Ragnar gone widdershins and no answer on the board, Brynjar returned to the Crow and Thistle to choose between the Mudrun and Longshore in the morning.",
-        "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north."
+        "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north.",
+        "Brynjar left the Marchward at dawn and set out on the coast road for the Mudrun, to ride a coastal cargo boat north."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -552,6 +592,19 @@
       "livedNo": [
         "s3"
       ]
+    },
+    {
+      "id": "journey-gen-the-coast-road-toward-the-mudrun-168",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to The Coast Road Toward The Mudrun",
+      "summary": "about 0.9 days on foot · 1 ration for the road — you carry 0 (1 short) · the worst of the road: The Coast Road Toward The Mudrun (dangerous) · with Freki · Hard Mile shortens the road. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-15T23:29:46.242Z",
+      "startedAtDay": 5,
+      "journeyDestId": "gen-the-coast-road-toward-the-mudrun"
     }
   ],
   "npcRegistry": {
@@ -642,7 +695,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d3] Told Brynjar that Ragnar left heading widdershins around first light; Maret never came in through the Crow and Thistle at all — no gate-log entry matching her description.",
         "[d3] Told Brynjar that Ragnar left before first light heading widdershins and cannot be reached directly; offered to put word on the waygate chalk-board. Named Longshore (sixty days spinward) as the nearest proper hire-port, and the Mudrun river road (twenty days spinward) as the closer option for…",
         "[d3] Brynjar stepped outside; Doss working the room without watching the door.",
         "[d3] Brynjar re-entered the inn; Doss working the room, not watching the door.",
@@ -651,17 +703,18 @@
         "[d4] Spotted Brynjar returning late and told him the second-door room was made up without being asked; no conversation beyond that.",
         "[d4] Working the morning shift; common room half-awake around her.",
         "[d4] Told Brynjar again that nobody has seen Ragnar since first light.",
-        "[d4] Watched Brynjar come in from the fire-pits, said nothing about Ragnar, and nodded him toward the stair."
+        "[d4] Watched Brynjar come in from the fire-pits, said nothing about Ragnar, and nodded him toward the stair.",
+        "[d5] Sold Brynjar bread and cheese at dawn, named the Mudrun road twenty days spinward, and had no word of Ragnar."
       ],
       "knownFacts": [
-        "Doss kept the bundle because it felt deliberate, not lost",
         "The side door leads east, then forks — waygate approach north, Stillhold road south",
         "Keeps the inn through the small hours; reads returning travelers fast and without fuss",
         "Ragnar departed widdershins at first light after eating and paying",
         "Maret did not sign in at the Crow and Thistle — may have used a different door",
         "Ragnar left before first light heading widdershins — no stated destination",
         "Longshore is the nearest deep-water hire port — sixty days spinward and outward",
-        "The Mudrun meets the coast road about twenty days spinward — flat-bottomed cargo boats running coastal hops toward the north"
+        "The Mudrun meets the coast road about twenty days spinward — flat-bottomed cargo boats running coastal hops toward the north",
+        "Gave Brynjar the road to the Mudrun: keep the water on the right hand"
       ],
       "skillsObserved": [
         "quick read of a stranger's intent"
@@ -1647,7 +1700,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 8,
+    "turnsSinceOffer": 9,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9842,22 +9895,22 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.7318801426885555,
-    "cerebral": 9.435832096118354,
-    "strategic": 10.11790118964286,
-    "ruthless": 0.9551075356485303,
-    "social": 8.975175370252746,
-    "cautious": 9.876487787461683,
-    "generous": 1.7099470666695338,
-    "patient": 1.2223007409132707,
-    "risky": 0.9506249999999999
+    "leadership": 3.6385831391213417,
+    "cerebral": 9.199936293715394,
+    "strategic": 9.864953659901788,
+    "ruthless": 0.9312298472573171,
+    "social": 8.750795985996428,
+    "cautious": 9.62957559277514,
+    "generous": 1.6671983900027953,
+    "patient": 1.191743222390439,
+    "risky": 0.9268593749999999
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "banner"
   ],
-  "actionCount": 70,
+  "actionCount": 71,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10995,8 +11048,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377330585,
-  "rev": 350,
+  "updatedAt": 1797377386245,
+  "rev": 352,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11139,7 +11192,7 @@
           "entityId": "doss-halveck",
           "type": "npc",
           "birthWeight": 2,
-          "engagementScore": 4,
+          "engagementScore": 6,
           "tier": "established",
           "rating": "R+",
           "provenance": {
@@ -11159,6 +11212,10 @@
             {
               "kind": "interact",
               "day": 4
+            },
+            {
+              "kind": "interact",
+              "day": 5
             }
           ],
           "createdDay": 1,
@@ -11172,7 +11229,7 @@
               "outcome": "progress"
             }
           ],
-          "lastAttentionDay": 4,
+          "lastAttentionDay": 5,
           "depthTier": "established"
         },
         "peopleSource": "generated",
@@ -11475,6 +11532,83 @@
           "longitude": 11.298999999999978,
           "depth": 0
         }
+      },
+      "gen-the-coast-road-toward-the-mudrun": {
+        "id": "gen-the-coast-road-toward-the-mudrun",
+        "name": "The Coast Road Toward The Mudrun",
+        "regionId": "the_center",
+        "descriptionSeed": "A stopping place on the road out of The Crossing.",
+        "appearance": "",
+        "tags": [
+          "transitional"
+        ],
+        "connections": [
+          "the_crossing"
+        ],
+        "_mintedAs": "transit",
+        "dangerLevel": 2,
+        "_gen": {
+          "type": "location",
+          "tier": "fresh",
+          "engagementScore": 0,
+          "birthWeight": 1,
+          "rating": null,
+          "attentionHistory": [],
+          "createdDay": 5,
+          "provenance": {
+            "playerKey": "player-0jwfjo",
+            "characterId": "char-mrrzi63o",
+            "locationId": "the_crossing",
+            "day": null,
+            "hint": "transit"
+          }
+        },
+        "worldPos": {
+          "colatitude": 0.6,
+          "longitude": 167.10000000000002,
+          "depth": 0,
+          "derivedFrom": "the_crossing"
+        },
+        "spectrum": {
+          "violence_peace": 0.1,
+          "chaos_order": -0.1,
+          "death_life": 0.1,
+          "mechanical_spiritual": 0,
+          "concrete_abstract": 0
+        },
+        "axisVector": [
+          0,
+          0,
+          0,
+          0.1,
+          0,
+          0,
+          -0.1,
+          0,
+          0.1,
+          0,
+          0,
+          0
+        ],
+        "axisVectorNote": "Derived from the spectrum against world_node_atlas.axisOrder. Disposition — what this place IS. Distinct from where it is.",
+        "poleIntensity": {
+          "peace": 0.1,
+          "chaos": 0.1,
+          "life": 0.1
+        },
+        "tier": "settlement",
+        "substrateDensity": 0.7461739560104682,
+        "role": "waypoint",
+        "loreRefs": [
+          "the_twelve_reaches",
+          "the_coordinate_world",
+          "crossing_wards"
+        ],
+        "_seedDerived": true,
+        "map": {
+          "x": 0,
+          "y": 0
+        }
       }
     },
     "arc": {},
@@ -11485,7 +11619,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 36,
+    "the_center": 37,
     "the_palelands": 3
   },
   "practice": {
@@ -11625,10 +11759,10 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:28:50.551Z",
+      "lastAt": "2026-12-15T23:29:46.087Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 6
+      "beats": 7
     }
   ],
   "_pendingArrival": null,
@@ -11644,27 +11778,27 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 67,
-    "choices": 67,
-    "scene": 67,
-    "npcUpdates": 58,
+    "sceneSummary": 68,
+    "choices": 68,
+    "scene": 68,
+    "npcUpdates": 59,
     "placeUpdates": 8,
     "generateRequest": 4,
-    "moveTo": 8,
-    "timeOps": 58,
+    "moveTo": 9,
+    "timeOps": 59,
     "codexUpdates": 47,
     "sceneEnded": 24,
-    "characterDeltas": 28,
+    "characterDeltas": 29,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
-    "questUpdates": 8,
+    "questUpdates": 9,
     "stageOps": 2,
     "factUpdates": 3,
-    "names": 5,
+    "names": 6,
     "threadOps": 1
   },
-  "_opTurns": 67,
+  "_opTurns": 68,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11675,6 +11809,11 @@
       "applied": 1,
       "rejected": 0,
       "lastWhy": null
+    },
+    "moveTo": {
+      "applied": 0,
+      "rejected": 1,
+      "lastWhy": "journey-planned"
     }
   },
   "companionMemory": {
@@ -11727,7 +11866,8 @@
     "gen-the-waygate",
     "cairnhold",
     "cairnhold_gate_yard",
-    "the_crossing_gate_yard"
+    "the_crossing_gate_yard",
+    "gen-the-coast-road-toward-the-mudrun"
   ],
   "locationImages": {
     "the_stillhold": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Stillhold%3A%20A%20walled%20city%20of%20absolute%20peace%20%E2%80%94%20no%20violence%20in%20living%20memory%2C%20no%20weapons%2C%20no%20raised%20voices.%20Beautiful%2C%20ordered%2C%20and%20subtly%20WRONG.%20What%20rides%20with%20the%20peace%20here%20is%20FALSEHOOD%3A%20the%20stillness%20rests%20on%20something%20no%20one%20is%20allowed%20to%20say%2C%20a%20load-bearing%20untruth%20so%20old%20it%20has%20become%20the%20air.%20The%20peace%20i%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=1024&height=320&seed=78311&nologo=true",
@@ -11746,7 +11886,8 @@
   },
   "placeEdges": {
     "the_crossing": [
-      "gen-the-colosseum"
+      "gen-the-colosseum",
+      "gen-the-coast-road-toward-the-mudrun"
     ],
     "gen-the-colosseum": [
       "gen-the-waygate"
@@ -11780,7 +11921,7 @@
     "guard": 1,
     "sustain": 2,
     "study": 9,
-    "travel": 14,
+    "travel": 15,
     "ask": 2,
     "lead": 2,
     "scout": 8,
@@ -12453,22 +12594,26 @@
         "was": "scene",
         "said": "Walk back toward the Marchward fire-pits and look for Ragnar where the Redline men gather after dark"
       }
-    ]
+    ],
+    "unasked": 1
   },
   "_regard": {
     "quests": {
       "brynjar-andyrsson-thread": {
         "n": 2
+      },
+      "journey-gen-the-coast-road-toward-the-mudrun-168": {
+        "n": 0
       }
     },
-    "n": 6,
+    "n": 7,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 1,
-    "asked": 1,
+    "beats": 2,
+    "asked": 2,
     "failed": 0,
-    "ms": 1489,
-    "read": 1259,
-    "wrote": 69,
+    "ms": 2635,
+    "read": 2493,
+    "wrote": 141,
     "up": 0,
     "down": 0,
     "held": 0,
@@ -12484,30 +12629,30 @@
       }
     ]
   },
-  "_ideaAgo": 3,
-  "_safeFor": 1,
+  "_ideaAgo": 0,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 6,
-    "choices": 22,
-    "fitting": 12,
-    "hardestFits": 2,
-    "hard": 4,
-    "withCompany": 6,
-    "theirs": 1,
+    "turns": 7,
+    "choices": 25,
+    "fitting": 15,
+    "hardestFits": 3,
+    "hard": 5,
+    "withCompany": 7,
+    "theirs": 2,
     "reach": 0
   },
   "_choiceLed": [
     "",
     "",
-    ""
+    "long_road"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 6,
+    "read": 7,
     "found": 0,
     "last": []
   },
-  "_sincePair": 11,
+  "_sincePair": 12,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12566,7 +12711,7 @@
         "The road north: Mudrun or Longshore"
       ],
       "day": 4,
-      "beats": 5,
+      "beats": 6,
       "at": "the_crossing",
       "on": true,
       "seen": 5,
@@ -12623,7 +12768,7 @@
         "Ragnar left widdershins alone and told nobody where"
       ],
       "day": 4,
-      "beats": 2,
+      "beats": 3,
       "at": "the_crossing",
       "on": true,
       "seen": 5,
@@ -12711,5 +12856,116 @@
     "read": 0,
     "wrote": 0,
     "log": []
+  },
+  "worldRevision": 1,
+  "journey": {
+    "id": "journey-gen-the-coast-road-toward-the-mudrun-168",
+    "destId": "gen-the-coast-road-toward-the-mudrun",
+    "destName": "The Coast Road Toward The Mudrun",
+    "fromId": "the_crossing",
+    "fromName": "The Crossing",
+    "createdWorldDay": 168,
+    "options": [
+      {
+        "key": "road-0",
+        "kind": "road",
+        "label": "on foot",
+        "days": 0.9,
+        "energy": 0,
+        "path": [
+          "the_crossing",
+          "gen-the-coast-road-toward-the-mudrun"
+        ],
+        "gate": null,
+        "march": 0.08,
+        "worst": {
+          "id": "gen-the-coast-road-toward-the-mudrun",
+          "name": "The Coast Road Toward The Mudrun",
+          "level": 2
+        },
+        "nights": 0,
+        "roofs": 0,
+        "camps": 0,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "the_crossing",
+            "toId": "gen-the-coast-road-toward-the-mudrun",
+            "fromName": "The Crossing",
+            "toName": "The Coast Road Toward The Mudrun",
+            "days": 0.9199999999999063,
+            "danger": 2,
+            "roof": false,
+            "gate": null,
+            "straight": true
+          }
+        ]
+      },
+      {
+        "key": "road-1",
+        "kind": "road",
+        "label": "in the saddle",
+        "days": 0.3,
+        "energy": 0,
+        "path": [
+          "the_crossing",
+          "gen-the-coast-road-toward-the-mudrun"
+        ],
+        "gate": null,
+        "carrier": {
+          "how": "ride",
+          "way": "road",
+          "speed": 4,
+          "name": "a hired horse",
+          "hired": true
+        },
+        "march": 0.75,
+        "worst": {
+          "id": "gen-the-coast-road-toward-the-mudrun",
+          "name": "The Coast Road Toward The Mudrun",
+          "level": 2
+        },
+        "nights": 0,
+        "roofs": 0,
+        "camps": 0,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "the_crossing",
+            "toId": "gen-the-coast-road-toward-the-mudrun",
+            "fromName": "The Crossing",
+            "toName": "The Coast Road Toward The Mudrun",
+            "days": 0.24999999999997455,
+            "danger": 2,
+            "roof": false,
+            "gate": null,
+            "straight": true
+          }
+        ],
+        "fee": 2,
+        "choice": "Hire a horse for 2 crystal"
+      }
+    ],
+    "chosenKey": "road-0",
+    "soleWay": true,
+    "rations": {
+      "needed": 1,
+      "carried": 0
+    },
+    "company": [
+      "Freki"
+    ],
+    "crafts": {
+      "march": [
+        "Hard Mile"
+      ]
+    },
+    "slow": null,
+    "riders": 1,
+    "only": [],
+    "buy": {
+      "count": 1,
+      "value": 20
+    }
   }
 }

@@ -1389,19 +1389,8 @@
           3,
           4
         ],
-        "big": 4,
+        "big": 5,
         "log": [
-          {
-            "day": 4,
-            "scene": "7:4",
-            "turn": 22,
-            "did": "crossed",
-            "by": -1,
-            "how": "you read the seam's shape and proved you understand what it guards",
-            "want": "protect the secret of the ring's binding",
-            "from": "mind",
-            "secret": true
-          },
           {
             "day": 4,
             "scene": "7:4",
@@ -1526,6 +1515,19 @@
             "how": "you drew the secret into the open air",
             "want": "to hold the boundary between kept and told",
             "from": "mind"
+          },
+          {
+            "day": 4,
+            "scene": "9:4",
+            "turn": 44,
+            "did": "served",
+            "by": 0,
+            "how": "you showed your work plainly and accepted the answer",
+            "want": "to know if Maren can be trusted with the full count",
+            "from": "mind",
+            "cost": "your hope of finding the number in the rings",
+            "big": true,
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -8836,8 +8838,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797332389215,
-  "rev": 437,
+  "updatedAt": 1797332391106,
+  "rev": 439,
   "corrections": [
     {
       "kind": "purse",
@@ -11962,15 +11964,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 63,
+    "asked": 64,
     "failed": 0,
-    "ms": 86712,
-    "read": 180351,
-    "wrote": 4760,
+    "ms": 88529,
+    "read": 183260,
+    "wrote": 4858,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 35,
+    "dropped": 36,
     "log": [
       {
         "day": 2,
@@ -12053,12 +12055,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "Something old and level in the passage comes up through your knees, a weight with no hands, and you are made to feel what it is to hold a thing for as long as this",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "Under it runs the same long grief you felt before, and for the first time the grief seems to be looking at something other than the sealed hand.",
         "why": "that line is no secret"
       },
@@ -12108,6 +12104,12 @@
         "day": 4,
         "kind": "out",
         "words": "The stranger who passed through ahead of Maren chose to go on past the turn, deeper into the passage and further from the light.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "The shut count is the tally of the closing: a number for each band wound and the cord left unwound at the end.",
         "why": "those words aren't in the telling"
       }
     ]
@@ -13326,7 +13328,7 @@
         "costed": 10,
         "plain": 211856,
         "kept": 160147,
-        "checked": 9,
+        "checked": 10,
         "read": 422214,
         "out": 1
       }
@@ -14623,15 +14625,15 @@
     },
     "n": 44,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 45,
-    "asked": 43,
+    "beats": 46,
+    "asked": 44,
     "failed": 0,
-    "ms": 72778,
-    "read": 61041,
-    "wrote": 5601,
+    "ms": 74662,
+    "read": 62585,
+    "wrote": 5760,
     "up": 4,
     "down": 20,
-    "held": 10,
+    "held": 11,
     "talk": 3,
     "moves": [
       {
@@ -15075,6 +15077,19 @@
         "how": "you drew the secret into the open air",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -8,
+        "by": 0,
+        "now": -8,
+        "want": "to know if Maren can be trusted with the full count",
+        "how": "you showed your work plainly and accepted the answer",
+        "held": "one scene moves them once",
+        "from": "mind",
+        "cost": "your hope of finding the number in the rings"
       }
     ],
     "refused": [

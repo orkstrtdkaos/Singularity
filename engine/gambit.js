@@ -5,6 +5,7 @@
 // and forces a decision: fallback, spend an adaptation point to reroll, press on,
 // or abandon. The GM narrates the whole run cinematically afterward from receipts.
 
+import { smartClamp } from "./namematch.js";   // CCODE-866: a background's words, clamped at a word
 import { normalizeDifficulty } from "./resolve.js";
 import { callClaudeJSON } from "./claude.js";
 import { resolveAction, successChance } from "./resolve.js";
@@ -16,12 +17,16 @@ import { cleanAxes } from "./spectrum.js";   // CCODE-436: a step's axes are the
  *  craft roll the craft's own sub (CCODE-379, `rollForChoice`); without them the parser's pick stands, as before. */
 export async function parseGambitSteps(stepTexts, character, location, { catalog = null, table = null, spectrumIds = null } = {}) {
   const sys = `Classify each step of an RPG player's declared plan into an action spec. Reply ONLY JSON:
-{"steps": [{"label": "short restatement", "attribute": "physical|mental|social|practical", "subAttribute": "strength|agility|reason|insight|presence|rapport|craft|wits", "axes": {"<spectrum id>": <number -1..1>}, "difficulty": "very easy|easy|normal|hard|very hard", "intentTags": ["..."], "abilityId": "id-or-null", "comboAbilities": ["ids if deliberately combining two abilities, else []"], "novelUse": false, "noveltyHint": "2-4 words, only if novelUse"}]}
+{"steps": [{"label": "short restatement", "attribute": "physical|mental|social|practical", "subAttribute": "strength|agility|reason|insight|presence|rapport|craft|wits", "axes": {"<spectrum id>": <number -1..1>}, "difficulty": "very easy|easy|normal|hard|very hard", "intentTags": ["..."], "abilityId": "id-or-null", "comboAbilities": ["ids if deliberately combining two abilities, else []"], "novelUse": false, "noveltyHint": "2-4 words, only if novelUse", "trivial": false, "ownWork": null}]}
+trivial=true when the step has no real chance of failure and no meaningful cost (ordinary talk with someone willing, safe movement, looking around): it is not rolled and costs nothing, as the same act chosen alone would be. Never trivial for ability use, risk, or contested acts.
+ownWork="trade" when the step is work their own days are made of (below) with nobody against it, "routine" when it is what they do every day; else null.
 One entry per input step, same order. subAttribute picks the finest fit: strength (force) / agility (speed, balance, stealth) / reason (analysis) / insight (perception, reading people) / presence (command) / rapport (charm) / craft (tool work) / wits (improvisation).
 Spectrum ids — each axis a step sets is KEYED BY ITS ID and valued -1..1 (e.g. "axes": {"violence_peace": -0.6, "dark_light": 0.3}); set only the axes the step truly leans on, or {}: emotional_logical, falsehood_truth, demonic_angelic, violence_peace, concrete_abstract, mechanical_spiritual, chaos_order, dark_light, death_life, space_time, body_mind, destruction_creation.
 Intent tags: plan, scout, prepare, attack, climb, force, persuade, charm, negotiate, comfort, study, investigate, analyze, gamble, drink, revel, risky, careful, retreat, help, give, rescue, heal, meditate, threaten, steal, rapport, finesse, discipline.
 abilityId must be one the character actually has, or null. novelUse=true when an ability is pushed outside its normal envelope or two are braided together. Later steps in a plan are typically harder (guards alerted, time pressure) — reflect that by moving DOWN the band ladder ("easy" → "normal" → "hard"), not by inventing numbers.`;
+  const days = [String(character.background || "").replace(/[-_]+/g, " "), character.bio?.livelihood].filter(Boolean).map(s => smartClamp(String(s), 170)).join("; ");
   const content = `Character abilities: ${(character.abilities || []).map(a => a.abilityId).join(", ") || "none"}. ` +
+    (days ? `Their days are made of: ${days}. ` : "") +
     `Inventory: ${(character.inventory || []).map(i => i.name || i).join(", ") || "empty"}. ` +
     `Location: ${location.name} (${(location.tags || []).join(", ")}).\n` +
     `Plan steps:\n${stepTexts.map((s, i) => `${i + 1}. ${s}`).join("\n")}`;
@@ -51,6 +56,9 @@ abilityId must be one the character actually has, or null. novelUse=true when an
       abilityLevel: combo.length > 1 ? Math.min(...combo.map(rankOf)) : abilityId ? rankOf(abilityId) : 0,
       comboAbilities: combo,
       novel: !!steps[i]?.novelUse || combo.length > 1,
+      // ⛔ U50 (Erik, 2026-12-15: "free and unrolled") — a step that would be free and unrolled outside a plan is so inside it
+      trivial: !!steps[i]?.trivial && !abilityId && !combo.length && !steps[i]?.novelUse,
+      ownWork: ["trade", "routine"].includes(steps[i]?.ownWork) && !steps[i]?.novelUse ? steps[i].ownWork : null,   // ⛔ P17
       noveltyHint: steps[i]?.noveltyHint || "",
       planned: true,
       tags: Array.isArray(steps[i]?.intentTags) ? steps[i].intentTags : []
@@ -65,6 +73,7 @@ abilityId must be one the character actually has, or null. novelUse=true when an
  *  bonuses: (action) => number — equipment/companion bonus resolver from the app. */
 export function assessGambit(actions, { character, location, rules, aptitudeMods = {}, bonuses = () => 0 }) {
   const assessed = actions.map(action => {
+    if (action?.trivial) return { action, chance: null, trivial: true, sense: { tier: null, text: "no roll — just do it" } };   // ⛔ U50
     const equipmentBonus = bonuses(action);
     const chance = successChance({ character, action, location, rules, aptitudeMods, equipmentBonus });
     const sense = senseAction({ character, action, location, rules, aptitudeMods }, chance);
@@ -72,9 +81,10 @@ export function assessGambit(actions, { character, location, rules, aptitudeMods
   });
   // the weak link: visible to characters with a real read (tier >= 2)
   let weakIndex = null;
-  if (assessed.length && assessed[0].sense.tier >= 2) {
-    weakIndex = assessed.reduce((min, a, i) => a.chance < assessed[min].chance ? i : min, 0);
-    if (assessed.length > 1 && assessed.every(a => a.chance === assessed[0].chance)) weakIndex = null;   // CCODE-749 (U17): two steps at the same odds have no weakest
+  const rolled = assessed.map((a, i) => ({ a, i })).filter(x => !x.a.trivial);   // ⛔ U50: a step that is not rolled is never the weakest
+  if (rolled.length && rolled[0].a.sense.tier >= 2) {
+    weakIndex = rolled.reduce((min, x) => x.a.chance < assessed[min].chance ? x.i : min, rolled[0].i);
+    if (rolled.length > 1 && rolled.every(x => x.a.chance === rolled[0].a.chance)) weakIndex = null;   // CCODE-749 (U17): two steps at the same odds have no weakest
   }
   return { steps: assessed, weakIndex };
 }
@@ -92,6 +102,7 @@ export function executeGambit(actions, { character, location, rules, aptitudeMod
   const receipts = [];
   for (let i = startIndex; i < actions.length; i++) {
     const action = actions[i];
+    if (action?.trivial) { receipts.push({ index: i, trivial: true, degree: "success", roll: null, chance: null }); continue; }   // ⛔ U50: done, not rolled
     const equipmentBonus = bonuses(action);
     const r = resolveAction({ character, action, location, rules, aptitudeMods, equipmentBonus }, rng);
     const receipt = { index: i, ...r };
@@ -114,7 +125,7 @@ export function rerollStep(action, ctx, rng = Math.random) {
 export function gambitResolutionForGM(goal, allReceipts, actions, outcome) {
   const lines = allReceipts.map(r => {
     const a = actions[r.index];
-    let line = `Step ${r.index + 1}: ${a.label} — ${r.degree.replace("_", " ")} (rolled ${r.roll} vs ${r.chance})`;
+    let line = r.trivial ? `Step ${r.index + 1}: ${a.label} — done (no roll)` : `Step ${r.index + 1}: ${a.label} — ${r.degree.replace("_", " ")} (rolled ${r.roll} vs ${r.chance})`;
     if (r.complication) line += ` [complication: ${r.complication}]`;
     if (r.viaFallback) line += ` [fallback used: ${r.viaFallback}]`;
     if (r.rerolled) line += ` [adaptation: rerolled from a failure]`;

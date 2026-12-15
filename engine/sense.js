@@ -29,9 +29,16 @@ export function senseTier({ character, action, location, rules, aptitudeMods = {
 /** Render what the character perceives about their odds. Returns { tier, text }.
  *  text is diegetic — a feeling, not a number — until mastery. */
 export function renderSense(trueChance, tier, rules = null) {
-  if (tier <= 0) return { tier, text: null }; // no read at all — flying blind
+  // ⛔ U48 (Erik, 2026-12-15): "it needs to not be a completely masked 5% chance on an offered simple looking act. the characters mind should
+  // give them some intuition as a basic read from their attributes. as they gain skills and training that shifts from intuition to training to
+  // active skills based insights." Tier 0 is a gut feeling that speaks at the ends (`senseTiers[0].intuition`); training (tier 1) splits the
+  // middle as well; insight names five bands, then numbers. Words, never a number, below the precise tier.
+  const gut = (Array.isArray(rules?.senseTiers) ? rules.senseTiers.find(t => t?.tier === 0)?.intuition : null) || {};
+  const sure = Number(gut.sure ?? 80), longShot = Number(gut.longShot ?? 20);
+  if (tier <= 0) return { tier, gut: true, text: trueChance >= sure ? "Your gut says you can do this." : trueChance < longShot ? "Your gut says this is a long shot." : "Your gut can’t call this one." };
   if (tier === 1) {
-    return { tier, text: trueChance >= 50 ? "Something in you settles — this feels doable." : "A prickle of doubt — this feels risky." };
+    return { tier, text: trueChance >= sure ? "Something in you settles — this feels sure." : trueChance >= 50 ? "Something in you settles — this feels doable."
+      : trueChance >= longShot ? "A prickle of doubt — this feels risky." : "A cold prickle — this feels like a long shot." };
   }
   if (tier === 2) {
     const bands = [

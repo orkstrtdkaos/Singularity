@@ -56,7 +56,7 @@ export function waysForGM(w) {
   const lines = [
     w.strong.length ? `- GOOD AT: ${say(w.strong)}.${w.weak.length ? ` Poor at: ${say(w.weak)}.` : ""}` : null,
     w.best.length ? `- CRAFTS MOST LIKELY TO LAND HERE: ${w.best.map(c => `${c.name} [${c.id}] ${Math.round(c.chance)} in 100`).join("; ")}.` : null,
-    w.work.length ? `- THEIR DAYS ARE MADE OF: ${w.work.map(s => line(s[0].toUpperCase() + s.slice(1))).join(" ")} This work, with nobody against them, is "easy" or "very easy" for them, however fine it is; going for far more than the work asks is not.` : null,
+    w.work.length ? `- THEIR DAYS ARE MADE OF: ${w.work.map(s => line(s[0].toUpperCase() + s.slice(1))).join(" ")} This work, with nobody against them, is "easy" or "very easy" for them, however fine it is; going for far more than the work asks is not. Mark such a choice "ownWork": "trade", or "routine" when they do it every day, and the rules make it so.` : null,
     boldLine(w),
     w.moves ? `- WHAT MOVES THEM: ${line(w.moves)}` : null,
     leanLine(w),

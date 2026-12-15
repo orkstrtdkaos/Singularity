@@ -61,6 +61,13 @@ export function novelStretch(action = {}, rules = {}) {
   return { tier, energy: (Number(t.energy) || 0) * share, widen: Math.round((Number(t.critFailWiden) || 0) * Math.max(0, share)), share };
 }
 
+/** ⛔ P17 (Erik, 2026-12-15: "a rules term") — the band a character's OWN WORK is at least: `rules.ownWork[action.ownWork]` ("trade" is easy,
+ *  "routine" very easy), or null. Pure. */
+export function ownWorkBand(action = {}, rules = {}) {
+  const m = rules?.ownWork || {}, k = action?.ownWork, b = typeof k === "string" ? m[k] : null;
+  return typeof b === "string" && b in (rules?.difficultyBands || {}) && !action?.novel ? b : null;
+}
+
 export function successChance(ctx) {
   const { character, action, location, rules, aptitudeMods = {}, equipmentBonus = 0, skillBonus = 0, substratePenalty = 0 } = ctx;
   const bc = rules.baseChance;
@@ -225,12 +232,18 @@ export function successChance(ctx) {
   // SEPARATE named lines rather than one blended number — the breakdown must say WHY, and "difficulty −50"
   // teaches the player nothing about which half they could have changed.
   const bands = rules.difficultyBands || {};
-  const bandKey = typeof action.difficulty === "string" ? action.difficulty.trim().toLowerCase().replace(/[\s-]+/g, "_") : null;
+  let bandKey = typeof action.difficulty === "string" ? action.difficulty.trim().toLowerCase().replace(/[\s-]+/g, "_") : null;
+  // ⛔ P17 (Erik, 2026-12-15) — WORK THE BACKGROUND TAUGHT, WITH NOBODY AGAINST IT, IS EASY, or very easy when it is routine. The GM says
+  // which work is theirs (`ownWork`); the rules say what that makes it. Never with an opponent in it, and never lower than the band given.
+  const against = !!((!bandKey && Number(action.difficulty)) || Number(action.opposedDifficulty) || action.difficultySource);
+  const own = against ? null : ownWorkBand(action, rules);
+  let bandSaid = bandKey ? bandKey.replace(/_/g, " ") : null;
+  if (own && (bands[own] ?? 0) > ((bandKey ? bands[bandKey] : 0) ?? 0)) { bandKey = own; bandSaid = `${own.replace(/_/g, " ")}: your own work`; }
   if (bandKey) {
     // ⛔ AN UNKNOWN BAND IS NEVER SILENTLY ZERO. The GM emits this field; a typo or a band nobody defined
     // would otherwise read as "normal" and look exactly like a correct call. Loud, and treated as normal.
     if (!(bandKey in bands)) console.warn(`[resolve] unknown difficulty band "${action.difficulty}" — treating as normal; known:`, Object.keys(bands).filter(k => !k.startsWith("_")).join(", "));
-    else if (bands[bandKey]) add(bandKey.replace(/_/g, " "), bands[bandKey]);
+    else if (bands[bandKey]) add(bandSaid, bands[bandKey]);
   }
   // The opposed/legacy numeric term. Still a PENALTY by sign convention, unchanged for every existing save.
   const diff = bandKey ? 0 : (Number(action.difficulty) || 0);
@@ -238,6 +251,16 @@ export function successChance(ctx) {
   // A band and an opponent can both apply: `opposedDifficulty` carries the threat when `difficulty` is a band.
   const opposed = Number(action.opposedDifficulty) || 0;
   if (opposed) add(action.difficultySource || "opposed", -opposed);
+
+  // ⛔ P6 (Erik, 2026-12-15) — AN EASY THING IS EASY: "only for the easy things they are trying to do... they shouldn't get to do very hard
+  // dangerous things more easily just because they're level 1, they should learn to avoid those things or run away." An easy act with nobody
+  // against it lands at least `rules.easyFloor` (easy 65, very easy 80) however green the hand; hard and very hard keep what they are, and
+  // exhaustion still bites below it. One named line, so the sum still says why.
+  const floor = against ? 0 : Number(rules.easyFloor?.[bandKey]) || 0;
+  if (floor) {
+    const tired = components.filter(c => c.label === "exhausted").reduce((n, c) => n + c.value, 0);
+    if (chance < floor + tired) add(`${bandKey.replace(/_/g, " ")} work: at least ${floor}`, floor + tired - chance);
+  }
 
   // hard guard: malformed inputs must never reach the dice as NaN
   if (!Number.isFinite(chance)) {

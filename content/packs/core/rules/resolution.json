@@ -30,7 +30,10 @@
    "_note": "CCODE-748 (Aevi's F8, F37, P20). A tool helps the work it is for. 'manner' tags say HOW a thing is done, not what is being done, so they never earn a tool's bonus alone (a road pack's 'careful' was aiding reading and listening). 'road' tags are for moving and weathering, so they count on physical and practical rolls only (a waterskin was aiding a question put to a clerk).",
    "manner": ["careful"],
    "road": ["retreat", "weather", "travel", "survival"],
-   "roadOn": ["physical", "practical"]
+   "roadOn": ["physical", "practical"],
+   "_longOnly": "F37 (Erik, 2026-12-15: travel gear helps on long or thirsty legs only). A 'longOnly' tag earns a tool's help only on a journey leg of 'longDays' days or more: a waterskin aided a walk down a causeway and a ferry's crossing. 'weather' and 'survival' stay, for the dry country and the bad weather the GM names.",
+   "longOnly": ["travel"],
+   "longDays": 1
   },
   "evoStageStep": 2
  },
@@ -88,14 +91,16 @@
   {
    "tier": 0,
    "minAttunement": 0,
-   "label": "none",
-   "precision": "nothing"
+   "label": "gut",
+   "precision": "a gut feeling, at the ends only: sure, a long shot, or can't tell",
+   "note": "U48 (Erik, 2026-12-15): 'it needs to not be a completely masked 5% chance on an offered simple looking act. the characters mind should give them some intuition as a basic read from their attributes. as they gain skills and training that shifts from intuition to training to active skills based insights.' Words, never a number. Training (tier 1) splits the middle; insight names bands, then numbers.",
+   "intuition": { "sure": 80, "longShot": 20 }
   },
   {
    "tier": 1,
    "minAttunement": 2,
    "label": "vibes",
-   "precision": "risky-or-safe only"
+   "precision": "risky or safe, and the ends"
   },
   {
    "tier": 2,
@@ -1255,6 +1260,16 @@
   "normal": 0,
   "hard": -15,
   "very_hard": -30
+ },
+ "easyFloor": {
+  "note": "P6 (Erik, 2026-12-15): lift the starting odds 'only for the easy things they are trying to do... they shouldn't get to do very hard dangerous things more easily just because they're level 1, they should learn to avoid those things or run away.' An easy act with nobody against it lands at least this, however green the hand (the _target above: about 2 in 3). Hard and very hard keep what they are. Exhaustion still bites below it. engine/resolve.js successChance, one named line.",
+  "easy": 65,
+  "very_easy": 80
+ },
+ "ownWork": {
+  "note": "P17 (Erik, 2026-12-15: 'a rules term'). Work the character's background taught them, with nobody against it, is at least easy, or very easy when it is what they do every day. The GM says which work is theirs ('ownWork' on a choice, a typed act or a plan step); this says what that makes it. Never with an opponent in it, never a new use of a craft, and never lower than the band the GM gave.",
+  "trade": "easy",
+  "routine": "very_easy"
  },
  "melee": {
   "maxNamed": 3,

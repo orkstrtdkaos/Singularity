@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.10";
+const APP_VERSION = "2.39.11";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15924,7 +15924,7 @@ function spendOf(choice = {}) {
 /** ⛔ CCODE-746 (Aevi's F20, P24) — WHERE THE ENERGY WENT, by part: each craft, how hard, the world's own pull on it, and anything the scene took. */
 /** ⛔ CCODE-749 (Aevi's U17): "After 'Run it', the beat shows no roll lines at all." Every step, in order, with what it took to get past it. */
 function gambitRollsHtml(r) {
-  return r.gambitRolls.map(s => `<div class="roll-receipt">Step ${s.index + 1}, ${esc(s.label)}: ${s.roll} vs ${s.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...s.breakdown, roll: s.roll, degree: s.degree })}" tabindex="0" role="button" title="Why this number?">${s.chance}</span>` : s.chance} — <span class="${s.degree}">${s.degree.replace("_", " ")}</span>${s.viaFallback ? " · by your fallback" : s.rerolled ? " · on a second try" : s.tried ? " · and you tried again" : ""}</div>`).join("")
+  return r.gambitRolls.map(s => s.trivial ? `<div class="roll-receipt">Step ${s.index + 1}, ${esc(s.label)}: done, no roll</div>` : `<div class="roll-receipt">Step ${s.index + 1}, ${esc(s.label)}: ${s.roll} vs ${s.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...s.breakdown, roll: s.roll, degree: s.degree })}" tabindex="0" role="button" title="Why this number?">${s.chance}</span>` : s.chance} — <span class="${s.degree}">${s.degree.replace("_", " ")}</span>${s.viaFallback ? " · by your fallback" : s.rerolled ? " · on a second try" : s.tried ? " · and you tried again" : ""}</div>`).join("")
     + (r.energyTaken ? `<div class="roll-energy">Energy −${r.energyTaken}: the whole plan</div>` : "");
 }
 function energyLineHtml(r) {
@@ -15971,7 +15971,7 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
 /** The same for a choice nobody is drawing. Null with no place to stand. */
 function cardChance(c) {
   const location = CONTENT.locations?.[character.currentLocationId], rules = CONTENT.rules; if (!c || !location) return null;
-  const sp = spendOf(c), action = { label: c.label || "", attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: sp.crafts.length ? sp.level : 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
+  const sp = spendOf(c), action = { label: c.label || "", attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, ownWork: c.ownWork || null, tags: c.intentTags || [], abilityLevel: sp.crafts.length ? sp.level : 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
   Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
   return chanceOnCard(c, action, { location, rules, mods: aptitudeMods(character, rules.playerAptitudes), sp });
 }
@@ -16175,7 +16175,7 @@ async function onChoice(choice) {
   const action = {
     label: choice.label, attribute: rolled.attribute,
     subAttribute: rolled.subAttribute,
-    axes: choice.axes || {}, difficulty: choice.difficulty || 0, intentTags: choice.intentTags || [], abilityLevel,
+    axes: choice.axes || {}, difficulty: choice.difficulty || 0, ownWork: choice.ownWork || null, intentTags: choice.intentTags || [], abilityLevel,
     tags: choice.intentTags || [], planned: (choice.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)),
     ...(choice.from?.name ? { idea: { name: choice.from.name, says: choice.says || "" } } : {}),   // CCODE-806 (F194): whose idea it was, and how they put it
     novel: !!choice.novel, abilityId: choice.abilityId || null, comboAbilities: choice.comboAbilities || [], noveltyHint: choice.noveltyHint || "", // CCODE-23: carry the primary abilityId — recordAspirationProgress reads action.abilityId; without it a SOLO same-tradition cast never fed an aspiration (only combos did)
@@ -16394,7 +16394,10 @@ async function onChoice(choice) {
   const encD = activeEnc();
   if (encD) {
     const encDiff = encounterDifficulty(encD.state, encD.def, CONTENT.rules, { flee: choice.encounterAction === "flee" });
-    action.difficulty = (action.difficulty || 0) + encDiff;
+    // ⛔ CCODE-866: a band ("easy") and a threat are two terms. Added together they made the band "easy12", which the roll read as an
+    // unknown band (normal) and the threat was lost. The threat rides as `opposedDifficulty` beside a band.
+    if (typeof action.difficulty === "string") action.opposedDifficulty = (Number(action.opposedDifficulty) || 0) + encDiff;
+    else action.difficulty = (action.difficulty || 0) + encDiff;
     // SNG-106: name the opposed term so the roll breakdown reads "the raider (threat N) −11", not anonymous.
     if (encDiff) action.difficultySource = `${encD.def.name || "the opposition"}${encD.def.opponent?.threat ? ` (threat ${encD.def.opponent.threat})` : ""}`;
   }
@@ -16682,6 +16685,7 @@ async function onFreeform(text) {
     comboAbilities: (intent.comboAbilities || []).filter(id => character.abilities.some(a => a.abilityId === id)),
     noveltyHint: intent.noveltyHint || "", stretch: intent.stretch || null,   // ⛔ R7 (CCODE-864)
     trivial: !!intent.trivial,
+    ownWork: intent.ownWork || null,   // ⛔ P17
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
   });
@@ -17591,7 +17595,7 @@ let roadWalking = false;   // one walk at a time: a second tap must never walk a
 
 /** The context a perilous leg's plan is assessed and run in — a declared gambit's own, at the leg's end (the ground itself, where no place is). */
 function roadCtx(locId, leg = null) {
-  return gambitCtx(CONTENT.locations[locId] || standIn(leg, { locations: CONTENT.locations }) || hereNow());
+  return gambitCtx(CONTENT.locations[locId] || standIn(leg, { locations: CONTENT.locations }) || hereNow(), leg);
 }
 
 /** ⛔ CCODE-833: SOMETHING HAPPENED HERE, off the roads: the ground they stand on becomes a place they know, as any stop on a road is. Ground that was only walked over
@@ -29940,12 +29944,13 @@ const placeSlipLine = () => (character._placeSlip && character._placeSlip.id !==
 /** The words that say who an action is aimed at: the button's, and the player's own when they typed it. */
 const aimWords = c => [c?.label, c?.exactWords].filter(Boolean).join(". ");
 
-function gambitCtx(location = hereNow()) {
+function gambitCtx(location = hereNow(), leg = null) {
+  const where = leg ? { days: Number(leg.days) || 0 } : null;   // ⛔ F37: road gear counts on a long leg only (`aidTags`)
   const mods = aptitudeMods(character, CONTENT.rules.playerAptitudes);
   const comps = activeCompanions(character, CONTENT.companions);
   return {
     character, location, rules: CONTENT.rules, aptitudeMods: mods,
-    bonuses: (action) => equipmentBonus(character, action.tags || [], CONTENT.rules, action.attribute).bonus +
+    bonuses: (action) => equipmentBonus(character, action.tags || [], CONTENT.rules, action.attribute, where).bonus +
                          companionBonus(comps, action.tags || [], CONTENT.rules, character, aimWords(action)).bonus
                          // ⛔ CCODE-749 (Aevi's U17): the plan read a step at 100 and the same act on the play screen stood at 70. The plan never
                          // counted the place, the ground under a craft, or training; now it pays every term a single choice does.
@@ -29956,6 +29961,7 @@ function gambitCtx(location = hereNow()) {
 /** SNG-043 Part B: the energy a planned step will cost — the ability's effective cost when the
  *  step uses one, else the flat per-step default. Lets the builder budget a plan before commit. */
 function gambitStepEnergy(action) {
+  if (action?.trivial) return 0;   // ⛔ U50 (Erik: "free and unrolled")
   const flat = CONTENT.rules.gambit?.stepEnergyCost ?? 4;
   if (action?.abilityId) { const ab = fullCatalog()[action.abilityId]; if (ab) return effectiveEnergyCost(ab, character, CONTENT.rules); }
   return flat;
@@ -30143,7 +30149,7 @@ async function runGambit() {
     const a = g.actions[failed.index];
     chrome(`<div class="screen">
       <h2>The plan hits a wall</h2>
-      ${/* CCODE-794 (Aevi's U51): the steps that went well were nowhere on the page that asks what to do about the one that did not */run.receipts.filter(r => r.index < failed.index).map(r => `<div class="roll-receipt" style="margin:6px 0">Step ${r.index + 1}: ${esc(r.viaFallback || g.actions[r.index]?.label || "")} — d100: ${r.roll} vs ${r.chance} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span></div>`).join("")}
+      ${/* CCODE-794 (Aevi's U51): the steps that went well were nowhere on the page that asks what to do about the one that did not */run.receipts.filter(r => r.index < failed.index).map(r => `<div class="roll-receipt" style="margin:6px 0">Step ${r.index + 1}: ${esc(r.viaFallback || g.actions[r.index]?.label || "")} — ${r.trivial ? "done, no roll" : `d100: ${r.roll} vs ${r.chance} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span>`}</div>`).join("")}
       <div class="roll-receipt" style="margin:10px 0">Step ${failed.index + 1}: ${esc(a.label)} — d100: ${failed.roll} vs ${failed.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...failed.breakdown, roll: failed.roll, degree: failed.degree, ...(failed.crit ? { crit: failed.crit, critRoll: failed.critRoll, critText: failed.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${failed.chance}</span>` : failed.chance} — <span class="${failed.degree}">${failed.degree.replace("_", " ")}</span></div>
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
         ${g.steps[failed.index]?.fallback && !run.fallbackUsed[failed.index] ? `<button class="choice" id="c-fallback">Fallback: ${esc(g.steps[failed.index].fallback)}</button>` : ""}
@@ -30195,7 +30201,7 @@ async function finishGambit(run) {
   let cost = 0;
   for (const r of run.receipts) {
     const a = g.actions[r.index];
-    cost += a.abilityId ? effectiveEnergyCost(fullCatalog()[a.abilityId], character, CONTENT.rules) : per;
+    cost += a.trivial ? 0 : a.abilityId ? effectiveEnergyCost(fullCatalog()[a.abilityId], character, CONTENT.rules) : per;   // ⛔ U50: a free step is free
   }
   character.energy = Math.max(0, character.energy - cost);
   // practice ledger: each executed step with abilities counts once
@@ -30221,7 +30227,7 @@ async function finishGambit(run) {
   saveProfile(profile); saveCharacter(character);
   const resolution = gambitResolutionForGM(g.goal, run.receipts, g.actions, outcome);
   resolution.gambitRolls = [...run.tries.map(t => ({ ...t, tried: true })), ...run.receipts.map(r => ({ ...r, label: r.viaFallback || g.actions[r.index].label }))]
-    .sort((x, y) => x.index - y.index).map(({ index, label, roll, chance, degree, breakdown, tried, viaFallback, rerolled }) => ({ index, label, roll, chance, degree, breakdown, tried, viaFallback, rerolled }));
+    .sort((x, y) => x.index - y.index).map(({ index, label, roll, chance, degree, breakdown, tried, viaFallback, rerolled, trivial }) => ({ index, label, roll, chance, degree, breakdown, tried, viaFallback, rerolled, trivial }));
   resolution.energyTaken = cost;
   // novel steps inside a gambit carry the same stakes: backlash on crit failure,
   // a mintable technique on crit success
@@ -32695,7 +32701,7 @@ function renderPlay(turn, opts = {}) {
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
       const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${atTable ? `for ${esc(c.toPartner.name)}` : `${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn`}</span>` : "";   // CCODE-773; at the table they take it in the same telling
-      const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
+      const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, ownWork: c.ownWork || null, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
       const sp = spendOf(c);
       const plainCost = !sp.crafts.length && !(c.trivial && !c.abilityId) && !c.encounterId && !c.championNote ? (c.energyCost ?? sp.energy) : 0;
       if (plainCost > 0) abilityHtml = `<span class="spend-tag" title="What a rolled act with no craft in it takes."> · ${plainCost} energy</span>`;   // ⛔ CCODE-849 (Aevi's F269): it took 5 and said nothing, beside crafted ones that said 2

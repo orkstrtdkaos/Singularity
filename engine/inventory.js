@@ -682,14 +682,18 @@ export function skillBonus(character, actionTags = [], rules = {}) {
 }
 
 /** ⛔ CCODE-748: the action's tags that can earn a TOOL's help on this kind of roll — the lists are the rules file's (`baseChance.aid`). */
-export function aidTags(actionTags = [], rules, attribute = null) {
+export function aidTags(actionTags = [], rules, attribute = null, where = null) {
   const a = rules?.baseChance?.aid; if (!a) return actionTags;
   const road = !attribute || (a.roadOn || []).includes(attribute);
-  return (actionTags || []).filter(t => !(a.manner || []).includes(t) && (road || !(a.road || []).includes(t)));
+  // ⛔ F37 (Erik, 2026-12-15: "long or thirsty legs only") — gear for the road helps on a long leg, not on a walk down a causeway or a ferry's
+  // crossing: a `longOnly` tag counts only where `where.days` is `longDays` or more (a journey leg's plan says it). "weather" and "survival"
+  // stay, for the dry country and the bad weather the GM names.
+  const long = Number(where?.days) >= (Number(a.longDays) || 1);
+  return (actionTags || []).filter(t => !(a.manner || []).includes(t) && (road || !(a.road || []).includes(t)) && (long || !(a.longOnly || []).includes(t)));
 }
 
-export function equipmentBonus(character, allTags = [], rules, attribute = null) {
-  const actionTags = aidTags(allTags, rules, attribute);
+export function equipmentBonus(character, allTags = [], rules, attribute = null, where = null) {
+  const actionTags = aidTags(allTags, rules, attribute, where);
   const per = rules.baseChance.equipmentBonus ?? 5;
   // ⛔ SNG-356 §1c — THE LADDER PAID INTO A FIELD NOTHING READ. `sub_attribute_ladder.json` authors
   // craft → `equipmentBonusCap`, and `applyLadderGrants` has been writing `character.equipmentBonusCap`

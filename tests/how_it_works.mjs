@@ -38825,7 +38825,8 @@ console.log("\n── §439 · who is here, and what helped ──");
   const bag = { inventory: [{ name: "Traveler's Pack", bonusTags: ["retreat", "careful"] }, { name: "Waterskin", bonusTags: ["weather", "travel", "survival"] }] };
   const aid = (tags, attr) => I.equipmentBonus(bag, tags, R, attr).helpers.join();
   check("§439: ⛔ A WATERSKIN DOES NOT HELP YOU QUESTION A CLERK (F37), nor a road pack help you read (F8)", aid(["travel", "rapport"], "social") === "" && aid(["investigate", "careful"], "mental") === "" && aid(["careful"], "physical") === "");
-  check("§439: …and on the road they help exactly as they did", aid(["travel"], "physical") === "Waterskin" && aid(["survival"], "practical") === "Waterskin" && aid(["retreat", "careful"], "physical") === "Traveler's Pack" && I.equipmentBonus(bag, ["travel"], R, "physical").bonus === 5);
+  // ⛔ F37 (Erik, 2026-12-15: "long or thirsty legs only"): a "travel" tag earns road gear's help on a leg of a day or more, and "survival" and "weather" wherever they are said
+  check("§439: …and on the road they help exactly as they did, on a long leg (§552)", aid(["travel"], "physical") === "" && I.equipmentBonus(bag, ["travel"], R, "physical", { days: 1 }).helpers.join() === "Waterskin" && aid(["survival"], "practical") === "Waterskin" && aid(["retreat", "careful"], "physical") === "Traveler's Pack" && I.equipmentBonus(bag, ["travel"], R, "physical", { days: 1 }).bonus === 5);
   const quill = { id: "quill", name: "Ink", canonicalName: "Quill", assistTags: ["study"] }, at = w => C.aimedAt(quill, w);
   const onHer = ["Ask Quill who else handled the book", "Question Quill about the cut page", "Lay Verity on Quill's answer", "Watch Quill while she speaks", "Ask Ink to explain the gap", "Test whether Quill knew", "Press Ink. She is hiding something"], withHer = ["Ask Quill to hold the lamp", "Read the page with Quill", "Let Quill compare the two hands", "Have Ink trace the stroke", "Compare the cuts while Quill keeps the door", "Question the clerk with Quill beside me", "Study the quill pen on the desk"];
   check("§439: ⛔ QUILL DOES NOT AID THE QUESTIONING OF QUILL (F19)", onHer.every(at), onHer.filter(w => !at(w)).join(" | "));
@@ -38867,7 +38868,7 @@ console.log("\n── §440 · levelling, beginning, and the odds on the button 
   const who = { skills: { study: 1 }, attributes: { mental: 3 }, subAttributes: { reason: 3 }, alignment: {}, energy: 50, attunement: 9 }, act = { label: "read", attribute: "mental", subAttribute: "reason", axes: {}, difficulty: 0, tags: ["study"], intentTags: ["study"] };
   const told = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules, skillBonus: I.skillBonus(who, ["study"], rules).bonus }), bare = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules });
   check("§440: ⛔ THE ODDS ON THE BUTTON COUNT TRAINING, AS THE ROLL ALWAYS HAS", told - bare === 10 && (app.match(/successChance\(\{[^\n]*skillBonus: skillBonus\(character, action\.tags, rules\)\.bonus/g) || []).length === 2, `${bare} → ${told}`);
-  check("§440: …and a gambit step pays every term a single choice does (U17)", /skillBonus\(character, action\.tags \|\| \[\], CONTENT\.rules\)\.bonus \+ affinityFor\(action, location\)\.bonus - substratePenaltyFor\(action, location\)/.test(app) && /return gambitCtx\(CONTENT\.locations\[locId\] \|\| standIn\(leg, \{ locations: CONTENT\.locations \}\) \|\| hereNow\(\)\)/.test(app));
+  check("§440: …and a gambit step pays every term a single choice does (U17)", /skillBonus\(character, action\.tags \|\| \[\], CONTENT\.rules\)\.bonus \+ affinityFor\(action, location\)\.bonus - substratePenaltyFor\(action, location\)/.test(app) && /return gambitCtx\(CONTENT\.locations\[locId\] \|\| standIn\(leg, \{ locations: CONTENT\.locations \}\) \|\| hereNow\(\), leg\)/.test(app));
   const same = B.assessGambit([act, { ...act }], { character: who, location: { spectrum: {} }, rules }), odd = B.assessGambit([act, { ...act, difficulty: 30 }], { character: { ...who, attunement: 99 }, location: { spectrum: {} }, rules });
   check("§440: ⛔ TWO STEPS AT THE SAME ODDS HAVE NO WEAKEST LINK, and the rolls are shown after", same.weakIndex === null && (odd.weakIndex === 1 || odd.steps[0].sense.tier < 2) && /resolution\.gambitRolls = /.test(app) && /gambitRollsHtml\(opts\.playerBeat\.resolution\)/.test(app), `${same.weakIndex} ${odd.weakIndex} tier ${odd.steps[0].sense.tier}`);
 }
@@ -44456,6 +44457,78 @@ console.log("\n── §551 · a power in its world (CCODE-865) ──");
   check("§551: a craft's card shows its approved showcase, unless the player chose a picture of their own", /const card = pinned \? null : filedSheet\("powerShow", `craft-\$\{id\}`\)\?\.image; if \(card\) return card;/.test(A));
   check("§551: subjects changed 'from now on' are kept on the craft's power record and come back as its subjects",
     /const recKind = kind === "powerShow" \? "power" : kind;/.test(A) && /if \(ab && style\) ab\.powerSubjects = style;/.test(A) && /What else is in it<textarea/.test(A));
+}
+
+/* ═════ §552 — HOW HARD, PART 2: EASY IS EASY, ONE'S OWN WORK, A GUT FEELING, A FREE PLAN STEP, ROAD GEAR ON THE ROAD (CCODE-866) ═════ */
+// Erik's rulings of 2026-12-15 (po/RULINGS_erik_20261215_how_hard.md): P6, P17, U48, U50 and F37.
+console.log("\n── §552 · how hard, part 2 (CCODE-866) ──");
+{
+  const R = await import("../engine/resolve.js"), SE = await import("../engine/sense.js"), I = await import("../engine/inventory.js"), G = await import("../engine/gambit.js"), GM = await import("../engine/gm.js");
+  const rules = rj("content/packs/core/rules/resolution.json"), A = rd("app.js"), gmSrc = rd("engine/gm.js"), gb = rd("engine/gambit.js");
+  const green = { attributes: { social: 1, practical: 1 }, subAttributes: { presence: 1, craft: 1 }, alignment: {}, energy: 50, skills: {} };
+  const act = (difficulty, more = {}) => ({ label: "x", attribute: "social", subAttribute: "presence", axes: {}, tags: [], difficulty, ...more });
+  const odds = (a, who = green) => { const ctx = { character: who, action: a, location: null, rules }; const c = R.successChance(ctx); return { c, lines: ctx._breakdown.components.map(x => x.label) }; };
+
+  /* ---- P6: easy is easy, for a green hand too; hard stays hard ---- */
+  const e = odds(act("easy")), ve = odds(act("very easy")), n = odds(act("normal")), h = odds(act("hard"));
+  check("§552: ⛔ P6 — AN EASY ACT LANDS AT LEAST 65 AND A VERY EASY ONE 80, however green the hand (Erik: 'only for the easy things they are trying to do')",
+    rules.easyFloor?.easy === 65 && rules.easyFloor?.very_easy === 80 && e.c === 65 && ve.c === 80 && e.lines.includes("easy work: at least 65"), `${e.c} ${ve.c} ${e.lines}`);
+  check("§552: …normal, hard and very hard keep what they are ('they shouldn't get to do very hard dangerous things more easily just because they're level 1')",
+    n.c < 65 && h.c < n.c && !n.lines.some(l => /at least/.test(l)) && !h.lines.some(l => /at least/.test(l)), `${n.c} ${h.c}`);
+  const opp = odds(act("easy", { opposedDifficulty: 12, difficultySource: "the raider (threat 12)" }));
+  check("§552: …and never with somebody against it: an opponent's threat stands beside the band, unfloored", !opp.lines.some(l => /at least/.test(l)) && opp.lines.includes("easy") && opp.lines.includes("the raider (threat 12)") && opp.c < 65, `${opp.c} ${opp.lines}`);
+  const tired = odds(act("easy"), { ...green, energy: 0 });
+  check("§552: …exhaustion still bites below the floor", tired.c === 65 - (rules.energy?.exhaustedPenalty ?? 10), String(tired.c));
+  const strong = { attributes: { social: 9 }, subAttributes: { presence: 9 }, alignment: {}, energy: 50, skills: {} }, se = odds(act("easy"), strong);
+  check("§552: …a hand already past it is not touched", se.c > 65 && !se.lines.some(l => /at least/.test(l)), `${se.c}`);
+
+  /* ---- P17: one's own work is easy, or very easy when routine ---- */
+  const t = odds(act("normal", { ownWork: "trade" })), r = odds(act("hard", { ownWork: "routine" })), keep = odds(act("very easy", { ownWork: "trade" }));
+  check("§552: ⛔ P17 — WORK THE BACKGROUND TAUGHT IS EASY, routine work very easy, and the breakdown says why (Erik: 'a rules term')",
+    rules.ownWork?.trade === "easy" && rules.ownWork?.routine === "very_easy" && t.lines.includes("easy: your own work") && t.c === 65 && r.lines.includes("very easy: your own work") && r.c === 80, `${t.lines} | ${r.lines}`);
+  check("§552: …never lower than the band the GM gave", keep.lines.includes("very easy") && !keep.lines.some(l => /your own work/.test(l)) && keep.c === 80);
+  const ownOpp = odds(act("normal", { ownWork: "trade", opposedDifficulty: 20, difficultySource: "a rival (threat 20)" })), ownNovel = R.ownWorkBand({ ownWork: "trade", novel: true }, rules);
+  check("§552: …never with an opponent in it, and never for a new use of a craft", !ownOpp.lines.some(l => /your own work/.test(l)) && ownNovel === null && R.ownWorkBand({ ownWork: "chores" }, rules) === null);
+  const si = GM.sanitizeIntent({ label: "rub the stone", attribute: "practical", difficulty: "hard", ownWork: "routine" }, { abilities: [] }, "I take a rubbing"), sn = GM.sanitizeIntent({ label: "x", novelUse: true, ownWork: "trade" }, { abilities: [] }, "x");
+  check("§552: …a typed act keeps the parser's word for it, and drops it for a new use", si.ownWork === "routine" && sn.ownWork === null, `${si.ownWork} ${sn.ownWork}`);
+  check("§552: …the GM marks it on a choice, the parser on a typed act and a plan step, each told what their days are made of",
+    /"trivial": false, "ownWork": null, "encounterId": null/.test(gmSrc) && /carries "ownWork": "trade", or "routine" when they do it every day/.test(gmSrc) && /ownWork="trade" when the action is work their own days are made of/.test(gmSrc)
+    && /Their days are made of: \$\{d\}/.test(gmSrc) && /ownWork="trade" when the step is work their own days are made of/.test(gb) && /Their days are made of: \$\{days\}/.test(gb)
+    && /Mark such a choice "ownWork": "trade"/.test(rd("engine/choosing.js")));
+  check("§552: …and every door onto a roll carries it: the card, the roll, a typed act",
+    (A.match(/difficulty: c\.difficulty \|\| 0, ownWork: c\.ownWork \|\| null/g) || []).length === 2 && /difficulty: choice\.difficulty \|\| 0, ownWork: choice\.ownWork \|\| null/.test(A) && /ownWork: intent\.ownWork \|\| null/.test(A));
+
+  /* ---- U48: a gut feeling at tier 0 ---- */
+  const gut = x => SE.renderSense(x, 0, rules).text, trained = x => SE.renderSense(x, 1, rules).text;
+  check("§552: ⛔ U48 — AN UNTRAINED SENSE IS A GUT FEELING, NOT BLINDNESS: a 5% offered question reads as a long shot (Erik: 'not a completely masked 5% chance')",
+    gut(5) === "Your gut says this is a long shot." && gut(90) === "Your gut says you can do this." && gut(50) === "Your gut can’t call this one." && SE.renderSense(5, 0, rules).gut === true);
+  check("§552: …words, never a number, and training reads finer than the gut (doable or risky in the middle, the same ends)",
+    ![5, 50, 90].some(x => /\d/.test(gut(x) + trained(x))) && /doable/.test(trained(60)) && /risky/.test(trained(40)) && /long shot/.test(trained(5)) && /sure/.test(trained(90))
+    && rules.senseTiers[0].label === "gut" && rules.senseTiers[0].intuition?.sure === 80 && rules.senseTiers[0].intuition?.longShot === 20);
+
+  /* ---- U50: a free step is free in a plan too ---- */
+  const free = { label: "ask Ysolt the way", attribute: "social", axes: {}, difficulty: "easy", tags: [], trivial: true }, hard = { label: "climb", attribute: "physical", axes: {}, difficulty: "hard", tags: [] };
+  const who = { ...green, attunement: 99 }, ctx = { character: who, location: { spectrum: {} }, rules };
+  const as = G.assessGambit([free, hard], ctx);
+  let draws = 0; const rng = () => { draws++; return 0.01; };
+  const run = G.executeGambit([free, hard], ctx, rng);
+  check("§552: ⛔ U50 — A STEP THAT WOULD BE FREE AND UNROLLED ALONE IS SO IN A PLAN (Erik: 'free and unrolled'): no chance, no roll, never the weakest link",
+    as.steps[0].trivial && as.steps[0].chance === null && as.steps[0].sense.text === "no roll — just do it" && as.weakIndex === 1
+    && run.receipts[0].trivial && run.receipts[0].roll === null && run.receipts[0].degree === "success" && run.receipts.length === 2 && draws > 0, JSON.stringify(as.weakIndex));
+  check("§552: …it costs no energy, before or after, and is told as done",
+    /if \(action\?\.trivial\) return 0;/.test(A) && /cost \+= a\.trivial \? 0 :/.test(A) && /done, no roll/.test(A) && /done \(no roll\)/.test(gb)
+    && /trivial: !!steps\[i\]\?\.trivial && !abilityId && !combo\.length/.test(gb));
+
+  /* ---- F37: road gear on a long leg ---- */
+  const bag = { inventory: [{ name: "Waterskin", bonusTags: ["weather", "travel", "survival"] }] }, aid = (tags, where) => I.equipmentBonus(bag, tags, rules, "physical", where).helpers.join();
+  check("§552: ⛔ F37 — A WATERSKIN DOES NOT AID A WALK DOWN A CAUSEWAY, and does a day's leg (Erik: 'long or thirsty legs only')",
+    aid(["travel"]) === "" && aid(["travel"], { days: 0.5 }) === "" && aid(["travel"], { days: 1 }) === "Waterskin" && aid(["weather"]) === "Waterskin" && aid(["survival"]) === "Waterskin");
+  check("§552: …and a journey leg's plan says how long the leg is", /function gambitCtx\(location = hereNow\(\), leg = null\) \{\n\s+const where = leg \? \{ days: Number\(leg\.days\) \|\| 0 \} : null;/.test(A)
+    && /equipmentBonus\(character, action\.tags \|\| \[\], CONTENT\.rules, action\.attribute, where\)/.test(A) && /\|\| hereNow\(\), leg\);/.test(A));
+
+  /* ---- a threat beside a band ---- */
+  check("§552: ⛔ AN ENCOUNTER'S THREAT BESIDE A BAND IS TWO TERMS: 'easy' + 12 made the band 'easy12', read as normal, and the threat was lost",
+    /if \(typeof action\.difficulty === "string"\) action\.opposedDifficulty = \(Number\(action\.opposedDifficulty\) \|\| 0\) \+ encDiff;/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

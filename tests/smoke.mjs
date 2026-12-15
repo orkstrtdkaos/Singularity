@@ -15684,8 +15684,10 @@ await (async () => {
       ladder.every((v, i) => i === 0 || v < ladder[i - 1]), ladder.join(" > "));
     check("346: easy is a BONUS, not the absence of a penalty — it beats normal",
       at("easy") > at("normal") && at("very_easy") > at("easy"));
-    check("346: …and the spread is EVEN, so the ladder is learnable in one look",
-      new Set([at("very_easy") - at("easy"), at("easy") - at("normal"), at("normal") - at("hard"), at("hard") - at("very_hard")]).size === 1);
+    // ⛔ P6 (Erik, 2026-12-15): easy work lands at least 65 and very easy 80 for a green hand (`easyFloor`), so the BANDS' spread is read without it
+    const bare = (d) => successChance({ character: who, action: { attribute: "social", subAttribute: "presence", tags: [], difficulty: d }, location: null, rules: { ...rules346, easyFloor: {} } });
+    check("346: …and the spread is EVEN, so the ladder is learnable in one look (the bands themselves; P6's floor lifts a green hand's easy work on top)",
+      new Set([bare("very_easy") - bare("easy"), bare("easy") - bare("normal"), bare("normal") - bare("hard"), bare("hard") - bare("very_hard")]).size === 1);
 
     // ⛔ THE LEGACY VOCABULARY KEEPS ITS EXACT MEANING. The old 0/15/30 IS the negative half of the new
     // scale, so no in-flight turn and no save changes meaning — this is why the migration is safe.

@@ -11046,8 +11046,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377793414,
-  "rev": 365,
+  "updatedAt": 1797377801857,
+  "rev": 366,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12946,7 +12946,34 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "No berth is open because the boats are full with cargo and crew, and you arrived at the wrong hour—after hiring is done for the day. First light brings departure; the work is finished now. The mudbank operates on the rhythm of tidal and daylight work. Passage north costs coin or labor, and both are settled in daylight hours. You have neither coin nor time before the boats leave.",
+      "clues": [
+        {
+          "what": "The woman with the mallet, who spoke without unkindness about the boats going out at first light",
+          "where": "At the far hull, by the fire past the last hull"
+        },
+        {
+          "what": "Coin, or the lack of it—what you could trade for passage that isn't your hands",
+          "where": "In your pack, or not there"
+        },
+        {
+          "what": "Another boat, or another crew, or a captain who moves on a different count than the rest",
+          "where": "Along the mudbank, where the work is still moving as the light goes orange"
+        }
+      ],
+      "why": "This is ordinary—the world moves on its own time, not yours.",
+      "herring": "The crews' refusals sounded like walls—'kin enough,' 'stranger on the cargo'—as if something was pushing them back from you.",
+      "really": "The refusals were ordinary labor-speak, the boundary-line between a shore and a boat. Nothing turns on them but your next move.",
+      "end": "Either you find coin to buy a berth, work passage by labor before dawn, or you walk on toward Longshore. Someone on this mudbank knows which one is possible, and will say it if you ask the right way.",
+      "left": {
+        "how": "cold",
+        "what": "The Mudrun stays full of boats that leave without you. You are sixty days' walk from Longshore on foot, or you turn back to the Crossing. The debt on the chalk-board will find other readers.",
+        "days": 3
+      },
+      "since": 6,
+      "filed": 6
     }
   ],
   "_caseNo": 7,

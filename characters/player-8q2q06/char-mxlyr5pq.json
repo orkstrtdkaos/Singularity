@@ -100,8 +100,8 @@
   "attunement": 7,
   "maxHealth": 68,
   "health": 68,
-  "maxEnergy": 138,
-  "energy": 138,
+  "maxEnergy": 146,
+  "energy": 146,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1218,20 +1218,8 @@
           4,
           5
         ],
-        "big": 7,
+        "big": 8,
         "log": [
-          {
-            "day": 4,
-            "scene": "8:4",
-            "turn": 34,
-            "did": "crossed",
-            "by": -1,
-            "how": "you brought “The Thin Door” further",
-            "want": "the door remains sealed, its maker unknown",
-            "from": "record",
-            "secret": true,
-            "side": true
-          },
           {
             "day": 4,
             "scene": "8:4",
@@ -1355,6 +1343,19 @@
             "from": "mind",
             "cost": "your sleep and comfort through cold hours",
             "big": true
+          },
+          {
+            "day": 5,
+            "scene": "10:5",
+            "turn": 52,
+            "did": "served",
+            "by": 0,
+            "how": "you knelt and asked it what it wants, and listened to its answer",
+            "want": "to know if the held thing can be trusted with what Maren knows",
+            "from": "mind",
+            "cost": "your caution about the boundary",
+            "big": true,
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -6902,14 +6903,14 @@
   "subAttributes": {
     "strength": 3,
     "agility": 3,
-    "reason": 3,
+    "reason": 4,
     "insight": 8,
     "presence": 3,
     "rapport": 5,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
+  "pendingSubPoints": 0,
   "skillPoints": 3,
   "discoveries": [
     {
@@ -6927,7 +6928,7 @@
   ],
   "ladderPaid": {
     "strength": 3,
-    "reason": 3,
+    "reason": 4,
     "rapport": 5,
     "craft": 3
   },
@@ -8783,8 +8784,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797339371095,
-  "rev": 475,
+  "updatedAt": 1797339417610,
+  "rev": 479,
   "corrections": [
     {
       "kind": "purse",
@@ -11889,32 +11890,32 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 6,
+    "level": 7,
     "picks": [
       {
-        "abilityId": "my_reality",
-        "why": "You already reshape perception with Cutting Figure (which you've never actually used) and read situations with Pattern-Sense at rank 2 — My Reality scales that same insight-8 strength into mass perceptual rewriting, turning your figurist core into something that can flip an entire room's understanding of where it is, which is exactly the kind of large social-cerebral lever your play style reaches for.",
+        "abilityId": "memory_palace",
+        "why": "Pattern-Sense is your most-used craft by a wide margin and it runs on insight 8 — Memory-Palace deepens exactly that same cerebral read-the-room engine, trains by the same cog unaided method you already use, and gives your high-social, high-cautious character a way to sharpen any action with recalled detail rather than improvising blind.",
         "fit": "strength"
       },
       {
-        "abilityId": "memory_palace",
-        "why": "You are already the character who reads the world (Pattern-Sense 20 uses, Order-Sense, Numen-Sense) — Memory-Palace is a cogitant craft trained by your own cog unaided school, so it deepens the same discipline you already practice, and it closes the gap between all that observation and actually surfacing what you already know mid-crisis at insight 8.",
-        "fit": "synergy"
+        "abilityId": "my_reality",
+        "why": "You have Cutting Figure (never used) and True Figure sitting in your kit, but no way to impose a full environmental illusion — My Reality is your own people's craft, rolls on insight 8, and closes a genuine gap: you can read and diagnose a space beautifully but currently have no tool to reshape what others perceive it to be, which a social-first character with sage and silver-tongue aptitudes will reach for constantly.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "mind_read_folk",
+        "why": "Your play is emphatically social and cerebral (social 28, cerebral 21) and you already lean on Named Exclusion and Solved Route to navigate people — Cold-Read rolls insight 8, costs only 1pt, and gives you a moment-to-moment read on intent and tells that your current kit entirely lacks, turning every conversation into ground you understand before you speak.",
+        "fit": "gap"
       },
       {
         "abilityId": "ignore_me",
-        "why": "You are social and cautious but own nothing that lets you simply remove yourself from attention — Ignore Me fills that defensive-exit gap at 1 point and insight 8, giving your high-social, pattern-reading character a way to walk away from a situation that has turned, which your Quiet the Room (used only once) almost never provides.",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "force_the_move",
-        "why": "Your kit is built for reading and persuading but has no way to break a stalemate or flush a carefully waiting enemy — Force the Move adds a pressure tool on insight 8 that complements Named Exclusion's lock-out and Solved Route's navigation, and it costs only 2 points against a character whose social-cerebral play style regularly ends up in standoffs they want to end on their own terms.",
+        "why": "Quiet the Room and Kept Vigil are almost untouched, suggesting your cautious streak (19.6) hasn't had the right tools — Ignore Me costs 1pt, rolls insight 8, and gives you the low-profile exit your all-social, no-stealth kit is currently missing; where you can talk your way in, you now have a way to walk out unnoticed when talking your way out isn't an option.",
         "fit": "gap"
       }
     ],
-    "note": "This level the strongest signal is deepening your figurist-cogitant identity (My Reality, Memory-Palace) while picking up the one defensive-social escape your kit genuinely lacks (Ignore Me) — Force the Move is the aggressive complement if you'd rather end standoffs than slip them.",
+    "note": "With 3 skill points, you can pair the two 1pt picks (Cold-Read + Ignore Me) and still have a point left, or go deep on Memory-Palace or My Reality alone — the shape of this level is whether you want to sharpen the read you already have or finally fill the stealth-and-perception gap your high-insight kit never addressed.",
     "uses": {
-      "pattern_sense": 20,
+      "pattern_sense": 21,
       "numen_sense": 7,
       "order_sense": 7,
       "formcraft": 4,
@@ -11925,7 +11926,8 @@
       "spoken-tally": 2,
       "the_true_figure": 2,
       "shared_grief": 5,
-      "quiet_the_room": 1
+      "quiet_the_room": 1,
+      "long_watch": 1
     }
   },
   "_pendingIntent": null,
@@ -12245,11 +12247,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 71,
+    "asked": 72,
     "failed": 0,
-    "ms": 97178,
-    "read": 203218,
-    "wrote": 5153,
+    "ms": 97939,
+    "read": 206027,
+    "wrote": 5170,
     "against": 1,
     "out": 6,
     "untold": 0,
@@ -13614,7 +13616,7 @@
         "costed": 14,
         "plain": 300633,
         "kept": 242623,
-        "checked": 13,
+        "checked": 14,
         "read": 583510,
         "out": 1
       }
@@ -15064,29 +15066,17 @@
     },
     "n": 52,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 53,
-    "asked": 51,
+    "beats": 54,
+    "asked": 52,
     "failed": 0,
-    "ms": 88275,
-    "read": 72836,
-    "wrote": 6791,
+    "ms": 89834,
+    "read": 74153,
+    "wrote": 6876,
     "up": 6,
     "down": 23,
-    "held": 13,
+    "held": 14,
     "talk": 3,
     "moves": [
-      {
-        "day": 3,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": 2,
-        "by": 0,
-        "now": 2,
-        "want": "to know the full extent of what you have mapped before opening the ledgers",
-        "how": "you laid out all four drawings in order, showing the pattern you found",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 3,
         "id": "sol-tidewell-old-counts",
@@ -15592,6 +15582,19 @@
         "held": "",
         "from": "mind",
         "cost": "your sleep and comfort through cold hours"
+      },
+      {
+        "day": 5,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -8,
+        "by": 0,
+        "now": -8,
+        "want": "to know if the held thing can be trusted with what Maren knows",
+        "how": "you knelt and asked it what it wants, and listened to its answer",
+        "held": "one scene moves them once",
+        "from": "mind",
+        "cost": "your caution about the boundary"
       }
     ],
     "refused": [

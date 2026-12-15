@@ -810,13 +810,33 @@
             "how": "you declared readiness and awaited her initiation",
             "want": "to initiate on her own terms, not yours",
             "from": "mind"
+          },
+          {
+            "day": 5,
+            "scene": "7:5",
+            "turn": 2,
+            "did": "served",
+            "by": 0,
+            "how": "you stayed still and let her decide alone",
+            "want": "to make her own choice without pressure or intrusion",
+            "from": "mind",
+            "cost": "your own need to act or speak",
+            "big": true,
+            "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far), and three promises kept, debts paid or risks taken for them (1 so far)"
           }
-        ]
+        ],
+        "days": [
+          5
+        ],
+        "big": 1
       },
       "craftsAsked": {
         "the ability to release precision without losing presence": 168,
         "the ability to recognize when the form can release without b": 168,
-        "the capacity to yield to rest and touch, at least with this": 168
+        "the capacity to yield to rest and touch, at least with this": 168,
+        "the ability to read the path with her body": 168,
+        "the discipline to refuse without coldness": 168,
+        "the precision to say exactly what the form knows": 168
       },
       "ownCrafts": {
         "own-held-stillness": {
@@ -877,6 +897,65 @@
           ],
           "effectTags": [],
           "observedAs": "the capacity to yield to rest and touch, at least with this",
+          "gainedDay": 168
+        },
+        "own-path-reading": {
+          "id": "own-path-reading",
+          "name": "Path-Reading",
+          "description": "Cevaine reads structural order — a room's layout, a crowd's flow, a route's geometry — through physical attunement and trained spatial awareness. She can trace where things have moved or where pressure is building, but only in spaces she can directly perceive.",
+          "energyCost": 4,
+          "attribute": "physical",
+          "axes": {},
+          "notFor": "Cannot read intentions, emotions, or anything beyond physical structure and movement.",
+          "narrationHints": "Cevaine reads structural order — a room's layout, a crowd's flow, a route's geometry — through physical attunement and trained spatial awareness. She can trace where things have moved or where…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "track",
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "the ability to read the path with her body",
+          "gainedDay": 168
+        },
+        "own-measured-refusal": {
+          "id": "own-measured-refusal",
+          "name": "Measured Refusal",
+          "description": "Cevaine holds a boundary or denies a request in a way that neither wounds nor invites negotiation, closing a social path cleanly. She can halt an approach, end an exchange, or deny entry without creating hostility or leaving ambiguity.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "Cannot persuade, compel, or change what someone wants — only close off a direction without damage.",
+          "narrationHints": "Cevaine holds a boundary or denies a request in a way that neither wounds nor invites negotiation, closing a social path cleanly. She can halt an approach, end an exchange, or deny entry without…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "hinder",
+            "soothe"
+          ],
+          "effectTags": [],
+          "observedAs": "the discipline to refuse without coldness",
+          "gainedDay": 168
+        },
+        "own-lattice-recitation": {
+          "id": "own-lattice-recitation",
+          "name": "Lattice Recitation",
+          "description": "Cevaine retrieves and delivers exactly what a structure, protocol, or record contains — no more, no less — with trained exactness drawn from her order-reader discipline. She can answer questions from formalized knowledge with high fidelity, but only what the form itself holds.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot interpret beyond the form, speculate, or draw on knowledge outside structured lattice-trained sources.",
+          "narrationHints": "Cevaine retrieves and delivers exactly what a structure, protocol, or record contains — no more, no less — with trained exactness drawn from her order-reader discipline. She can answer questions…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "the precision to say exactly what the form knows",
           "gainedDay": 168
         }
       }
@@ -12146,8 +12225,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797358202503,
-  "rev": 378,
+  "updatedAt": 1797358211674,
+  "rev": 380,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14766,15 +14845,15 @@
     },
     "n": 2,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 1,
-    "asked": 1,
+    "beats": 2,
+    "asked": 2,
     "failed": 0,
-    "ms": 1922,
-    "read": 977,
-    "wrote": 68,
+    "ms": 3687,
+    "read": 1966,
+    "wrote": 142,
     "up": 0,
     "down": 1,
-    "held": 0,
+    "held": 1,
     "talk": 0,
     "moves": [
       {
@@ -14788,6 +14867,19 @@
         "how": "you declared readiness and awaited her initiation",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 5,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 9,
+        "by": 0,
+        "now": 9,
+        "want": "to make her own choice without pressure or intrusion",
+        "how": "you stayed still and let her decide alone",
+        "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far), and three promises kept, debts paid or risks taken for them (1 so far)",
+        "from": "mind",
+        "cost": "your own need to act or speak"
       }
     ],
     "refused": []

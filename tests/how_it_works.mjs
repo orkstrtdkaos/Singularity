@@ -40874,7 +40874,7 @@ console.log("\n── §481 · the ＋ asks, with the next thing the player does
   const yes = answer([{ op: "join", npcId: "ilse", why: "she wants to see it" }]), no = answer([{ op: "decline", npcId: "Ilse", why: "That place gives nothing." }]), none = answer([]);
   check("§481: ⛔ a yes is a yes: she walks with you, and you aren't asked to say it again", C.activeCompany(yes.c).some(m => m.npcId === "ilse") && yes.out.proposed.length === 0 && yes.said.answer === "yes" && /^Ilse walks with you now/.test(yes.said.line) && !yes.c.askingAlong, JSON.stringify(yes.said));
   check("§481: ⛔ a no is a no: she isn't with you, why is said, and she isn't offered again for three days, or until she thinks better of you on a later day (CCODE-806)", C.activeCompany(no.c).length === 0 && no.said.line === "Ilse won't come with you for now. That place gives nothing." && C.turnedYouDown(no.c.npcRegistry.ilse, 12) && !C.turnedYouDown(no.c.npcRegistry.ilse, 13) && C.turnedYouDown({ ...no.c.npcRegistry.ilse, relationship: 4 }, 10) && !C.turnedYouDown({ ...no.c.npcRegistry.ilse, relationship: 4 }, 11), no.said.line);
-  check("§481: …no answer is said to be none, and the question is gone", none.said.answer === null && /didn't say yes or no/.test(none.said.line) && !none.c.askingAlong && C.activeCompany(none.c).length === 0);
+  check("§481: …no op is no answer yet: the telling is read for it after the beat (CCODE-846), and the question is gone", none.said.answer === null && !none.said.line && none.said.unread?.npcId === "ilse" && !none.c.askingAlong && C.activeCompany(none.c).length === 0);
   const typed = me(); C.applyPartyOps(typed, [{ op: "decline", npcId: "ilse", why: "no" }], { day: 10 }); const out = C.applyPartyOps(me(), [{ op: "join", npcId: "ilse" }], { day: 10 });
   check("§481: somebody asked in the player's own typed words can say no the same way, and one who offers is still the player's to take", C.turnedYouDown(typed.npcRegistry.ilse, 10) && out.proposed.length === 1);
   const withHer = me(); C.recruit(withHer, "ilse", { day: 1 }); C.applyPartyOps(withHer, [{ op: "decline", npcId: "ilse", why: "x" }], { day: 10 });
@@ -43757,6 +43757,33 @@ console.log("\n── §530 · you look like yourself: the player's reference pi
   check("§530: ⛔ the moment is drawn from the GM's own words before anybody's look was written into them, and only in the full app", /const said845 = result\.turn\.imagePrompt \|\| null;/.test(A) && A.indexOf("const said845") < A.indexOf("momentPicturePrompt(result.turn.imagePrompt, character)") && /const ref845 = !medium357 && hasFeature\(profile, "likeness"\) \? likenessRef\(character\) : null;/.test(A) && /const url = drawn845\?\.url \|\| ensureImage\(moment, "moment"/.test(A));
   check("§530: ⛔ it is its own field, refPicture, and never `likeness`, which holds the pictures a player has kept (CCODE-164): the first try at this wrote over them", !/character\.likeness = \{ \.\.\.l, figure/.test(A) && /character\.refPicture = \{ \.\.\.l, figure: l\.waits/.test(A) && /character\?\.likeness\?\.\[k\]\?\.keeps/.test(A));
   check("§530: the save declares it", /"refPicture": \{/.test(rd("schemas/character.schema.json")));
+}
+
+/* ═════ §531 — A YES SAID IN WORDS, ONE TIDE STEPS, AND PLACES BY THEIR NAMES (CCODE-846; Aevi's F249, F250, F252) ═════ */
+// F249: asked in her own words, Sol said yes in the telling and the line above it said she hadn't, because the GM sent no op. F250: the Tide Steps were two places, and the map
+// said Maren had never been to one she arrived at. F252: a news line printed a place's id.
+console.log("\n── §531 · a yes said in words, one Tide Steps, and places by their names (CCODE-846) ──");
+{
+  const A = rd("app.js"), C = await import("../engine/company.js"), M = await import("../engine/mapstate.js");
+  const sol = (o = {}) => ({ name: "Maren", currentLocationId: "hall", company: [], bands: [{ id: "b1", name: "The Low Lamp", contingents: [{ n: 2, quality: 1, does: ["HARM"] }] }], npcRegistry: { sol: { id: "sol", name: "Sol Tidewell", met: 4, relationship: 3, status: "active", history: [], knownFacts: [] } }, ...o });
+  const asked = (c) => { C.askAlong(c, "sol", { at: "hall" }); return C.answerAlong(c, { proposed: [], declined: [], notes: [] }, { day: 10 })[0]; };
+  const c1 = sol(), s1 = asked(c1);
+  check("§531: ⛔ no op from the GM is no answer yet, never \"didn't say yes or no\": nothing is said above the telling, and the ask goes to be read", s1.answer === null && !s1.line && s1.unread?.npcId === "sol" && !c1.askingAlong);
+  const r1 = C.answerRead(c1, [{ ask: s1.unread, said: "yes" }], { day: 10 });
+  check("§531: ⛔ a yes read off the telling seats them the one way a yes always does, and says so", C.activeCompany(c1).some(m => m.npcId === "sol") && /^Sol Tidewell walks with you now/.test(r1[0]?.line || "") && !c1.askingAlong, JSON.stringify(r1));
+  const c2 = sol(), s2 = asked(c2), r2 = C.answerRead(c2, [{ ask: s2.unread, said: "no" }], { day: 10 }), c3 = sol(), s3 = asked(c3), r3 = C.answerRead(c3, [{ ask: s3.unread, said: "unclear" }], { day: 10 });
+  check("§531: a no is a no, and anything else says plainly that it couldn't be recorded", C.activeCompany(c2).length === 0 && /^Sol Tidewell won't come with you for now\./.test(r2[0]?.line || "") && C.activeCompany(c3).length === 0 && r3[0].line === "Sol Tidewell's answer couldn't be recorded. You can ask again." && !c3.askingAlong, JSON.stringify([r2, r3]));
+  const q = C.askReadOf([s1.unread, { npcId: "hollin", name: "Hollin", band: { id: "b1", name: "The Low Lamp" } }], "\"Motet Tidewell. I'll walk you down,\" Sol says.", "Maren");
+  check("§531: the cheap model is asked about the passage alone: who, what they were asked, and yes, no or unclear", /Sol Tidewell \(npcId sol\): will they come and travel with Maren\?/.test(q.user) && /Hollin \(npcId hollin\): will they stand in The Low Lamp/.test(q.user) && /I'll walk you down/.test(q.user) && /"yes\|no\|unclear"/.test(q.user));
+  const read = C.answersReadFrom('Here: {"answers":[{"npcId":"sol","said":"yes"},{"npcId":"hollin","said":"maybe"}]}', [s1.unread, { npcId: "hollin", name: "Hollin" }]);
+  check("§531: what comes back is read for each ask, and anything it can't read is unclear", read[0].said === "yes" && read[1].said === "unclear" && C.answersReadFrom("no json here", [s1.unread])[0].said === "unclear");
+  check("§531: it is read after the beat, on the cheap model, and without a key it says so at once", /if \(unread846\.length\) readAnswersAfter\(unread846, turn\.narration \|\| ""\);/.test(A) && /task: "ask-answer"/.test(A) && /"ask-answer": "claude-haiku/.test(rd("engine/claude.js")) && /if \(!getApiKey\(\)\) \{ land\(asks\.map\(ask => \(\{ ask, said: "unclear" \}\)\)\); return; \}/.test(A));
+
+  const gate = { id: "wellspring_gate_yard", name: "Tide Steps", aliases: ["the Tide Steps"], parentId: "wellspring" };
+  const maren = { placeMemory: { wellspring: { subPlaces: { "the-tide-steps": { name: "The Tide Steps", parentId: "wellspring", visited: true } } } } };
+  check("§531: ⛔ a room she stood in is the place on the map of that name in the same place: she has been there", !!M.roomOnMap(maren, gate) && !M.roomOnMap(maren, { ...gate, parentId: "elsewhere" }) && !M.roomOnMap(maren, { ...gate, name: "Grey Quay", aliases: [] }) && !M.roomOnMap({ placeMemory: { wellspring: { subPlaces: { x: { name: "The Tide Steps", visited: false } } } } }, gate));
+  check("§531: …the map says so, and going there from the place it stands in is a walk, not three hours", /\|\| !!roomOnMap\(character, CONTENT\.locations\[id\]\)/.test(A) && /room846 \? `Walk there \(\+\$\{ADVANCE\.beat\}h\)`/.test(A) && /if \(travelBtn\.dataset\.near\) \{ travelTo\(travelBtn\.dataset\.dest, \{ cost: \{ hours: ADVANCE\.beat, energy: 0 \} \}\); return; \}/.test(A));
+  check("§531: ⛔ a news line names the place as the map does, and its id only when nothing names it", /\(near \$\{nameOf\("loc", e\.where, content\) \|\| nameOf\("region", e\.where, content\) \|\| e\.where\.replace\(\/_\/g, " "\)\}\)/.test(rd("engine/worldtick.js")));
 }
 
 /* ══════════ REPORT ══════════ */

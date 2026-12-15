@@ -578,6 +578,33 @@ export function answerAlong(character, out, { how = null, day = null, ladder = n
       if (a.band && rec?.wontCome) rec.wontCome.band = a.band.name;
       return { ...said, answer: "no", line: `${name} won't ${a.band ? `stand in ${a.band.name}` : "come with you"} for now.${no.why ? ` ${asSentence(no.why, name)}` : ""}` };
     }
-    return { ...said, answer: null, line: `${name} didn't say yes or no. You can ask again.` };
+    return { ...said, answer: null, unread: a, line: "" };   // ⛔ CCODE-846 (F249): no op is not no answer: the telling is read for it after the beat (`answerRead`)
   });
+}
+
+/** ⛔ CCODE-846 (Aevi's F249) — AN ASK THE TELLING ANSWERED IN WORDS. Asked in her own words, Sol said yes in the telling ("I'll walk you down"), and the line above it said she
+ *  hadn't: the GM sent no op, so there was nothing to read. The telling is read for it instead, once, on the cheap model, after the beat. A yes seats them as an op would have;
+ *  a no is a no; anything else says plainly that it couldn't be recorded, and never that they said nothing. */
+export const unansweredLine = (name) => `${name}'s answer couldn't be recorded. You can ask again.`;
+/** What the cheap model is asked: one passage, and for each person, what they were asked. Pure. */
+export function askReadOf(asks, told, me = "the player") {
+  const who = asks.map(a => `- ${a.name} (npcId ${a.npcId}): ${a.band ? `will they stand in ${a.band.name}, the band that fights under ${me}?` : `will they come and travel with ${me}?`}`).join("\n");
+  return { system: "You read one passage of a story and say how a question in it was answered. Answer only with JSON.",
+    user: `${me} asked:\n${who}\n\nThe passage:\n"""\n${String(told || "").slice(0, 6000)}\n"""\n\nFor each person: "yes" if in the passage they plainly agree, "no" if they plainly refuse, "unclear" if they don't answer or leave it open. Reply as JSON: {"answers":[{"npcId":"...","said":"yes|no|unclear"}]}` };
+}
+/** What came back, one answer for each ask; anything unreadable is "unclear". Pure. */
+export function answersReadFrom(raw, asks) {
+  let j = raw && typeof raw === "object" ? raw : null;
+  if (!j) { try { j = JSON.parse(String(raw || "").match(/\{[\s\S]*\}/)?.[0] || "null"); } catch { j = null; } }
+  const list = Array.isArray(j?.answers) ? j.answers : [];
+  return asks.map(ask => { const r = list.find(x => String(x?.npcId) === String(ask.npcId)); return { ask, said: r?.said === "yes" || r?.said === "no" ? r.said : "unclear" }; });
+}
+/** What was read, done: the asks are put back and answered as `answerAlong` answers an op, so a yes seats them the one way it always does. `opts` as `answerAlong`'s.
+ *  Changes `character`; returns each answer and its line. */
+export function answerRead(character, results, opts = {}) {
+  const read = results.filter(r => r.said === "yes" || r.said === "no");
+  keepAsks(character, [...everyAsk(character), ...read.map(r => ({ ...r.ask, sent: "read" }))]);
+  const out = { proposed: read.filter(r => r.said === "yes").map(r => ({ npcId: r.ask.npcId, name: r.ask.name })), declined: read.filter(r => r.said === "no").map(r => ({ npcId: r.ask.npcId })), notes: [] };
+  const said = read.length ? answerAlong(character, out, { ...opts, how: "read" }) : [];
+  return [...said, ...results.filter(r => !read.includes(r)).map(r => ({ npcId: r.ask.npcId, answer: null, line: unansweredLine(character?.npcRegistry?.[r.ask.npcId]?.name || r.ask.name) }))];
 }

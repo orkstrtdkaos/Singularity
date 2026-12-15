@@ -997,6 +997,14 @@ export function overlayAdded(layout, placeId, character, { content = null } = {}
  * ⛑ Memoised by what can change them (the save's world revision, what it has learned, the day), because the globe asks every frame. */
 let _live = { loc: null, ch: null, key: null, out: null };
 /** CCODE-842: a place that moves with the days, as this character's own story has it: with `stoodAt`, the place they stood on it from (`questplace.js`, `metHere`), or as it was. Pure. */
+/** ⛔ CCODE-846 (Aevi's F250) — A ROOM THAT IS A PLACE ON THE MAP. Maren arrived at the Tide Steps on day 1: the story kept it as a room of Wellspring, and the map's Tide Steps,
+ *  a site of Wellspring by the same name, said she had never been and cost three hours from the city she stood in. It is one place: the room of the place it stands in, by its
+ *  name or another of its names. → the room she stood in, or null. Pure. */
+export function roomOnMap(character, l) {
+  if (!l?.parentId) return null;
+  const bare = (s) => String(s || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim(), names = new Set([l.name, ...(l.aliases || [])].map(bare).filter(Boolean));
+  return Object.values(character?.placeMemory?.[l.parentId]?.subPlaces || {}).find((r) => r && r.visited !== false && names.has(bare(r.name))) || null;
+}
 export function standsMet(character, l) {
   const at = l?.closes ? (character?.quests || []).map((q) => (q?.metAt?.[l.id] || []).at(-1)).filter(Boolean).at(-1) : null;
   return at ? { ...l, stoodAt: at } : l;

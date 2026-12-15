@@ -76,7 +76,7 @@ import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWi
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
-import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations, standsMet } from "./engine/mapstate.js";
+import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations, standsMet, roomOnMap } from "./engine/mapstate.js";
 // ⛔ SNG-679 H1: ONE hold reader for all three tiers. "Nothing draws a hold any other way."
 import { mapHolds, holdMarker, ensureHoldSite, placeHoldSite, holdSiteOf, holdView } from "./engine/mapholds.js";
 import { brokenAt, giftMend, owedForHold } from "./engine/mending.js";   // ✅ SNG-679 Part R · R4: what is broken at a place, on its card
@@ -127,7 +127,7 @@ import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbidd
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
-import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown } from "./engine/company.js";
+import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead } from "./engine/company.js";
 import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, rosterLine, levelOfPerson } from "./engine/fellowship.js";
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
@@ -248,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.38.3";
+const APP_VERSION = "2.38.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -14585,6 +14585,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       did797 = withAsk(playerWords, [character.askingAlong].flat().filter(a => a?.sent === how));
       const said = applyStep("askAlong", () => answerAlong(character, partyResult, { how, day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder, sheetOf: id => CONTENT.npcs?.[id] || null, seat: a => standInBand(a.npcId, a.band.id) })) || [];
       if (said.length) partyResult.notes = [...(partyResult.notes || []), ...said.map(s => s.line).filter(Boolean)];
+      const unread846 = said.filter(s => s.unread).map(s => s.unread);
+      if (unread846.length) readAnswersAfter(unread846, turn.narration || "");   // ⛔ CCODE-846 (F249): no op came for them; what the telling says is read, after the beat
       asksTidied(character, character.currentLocationId);   // the place or the person is behind you
     } }
   if (partyResult.proposed?.length) character.pendingCompanyOffers = partyResult.proposed;
@@ -22335,7 +22337,7 @@ function wirePlaceCard(root) {
   const insideBtn = root.querySelector("#map-lookinside");
   if (insideBtn) insideBtn.onclick = () => { mapTier = "location"; mapFocus = insideBtn.dataset.inside; renderMap(); };
   const travelBtn = root.querySelector("#map-travel");
-  if (travelBtn) travelBtn.onclick = () => { if (!planJourneyTo(travelBtn.dataset.dest)) travelTo(travelBtn.dataset.dest); };   // CCODE-387: far is a journey
+  if (travelBtn) travelBtn.onclick = () => { if (travelBtn.dataset.near) { travelTo(travelBtn.dataset.dest, { cost: { hours: ADVANCE.beat, energy: 0 } }); return; } if (!planJourneyTo(travelBtn.dataset.dest)) travelTo(travelBtn.dataset.dest); };   // CCODE-846: a room of here is a walk   // CCODE-387: far is a journey
   const wgBtn = root.querySelector("#map-waygate");
   if (wgBtn) wgBtn.onclick = () => (wgBtn.dataset.wgopen   // CCODE-418: aimed open pays the hop, like a network fold
     ? travelTo(wgBtn.dataset.wgdest, { cost: { hours: Number(wgBtn.dataset.wghours) || 0, energy: Number(wgBtn.dataset.wgenergy) || 0 } })
@@ -22355,10 +22357,10 @@ function placeCardHTML(selectedId) {
   const here = character.currentLocationId;
   // ⛑ the two predicates renderMap defines inline, recreated rather than read off its scope — they are two
   // lines each, and a card that needs its caller's closure is not a card that can float.
-  const isVisited = (id) => (character.placeMemory?.[id]?.visits || 0) > 0 || id === here;
+  const isVisited = (id) => (character.placeMemory?.[id]?.visits || 0) > 0 || id === here || !!roomOnMap(character, CONTENT.locations[id]);   // CCODE-846 (F250): a room she stood in is the place
   const isKnown = (id) => isPlaceKnown(character, id, CONTENT.locations);
     const l = CONTENT.locations[selectedId];
-    const visited = isVisited(l.id);
+    const visited = isVisited(l.id), room846 = l.parentId && l.parentId === here ? roomOnMap(character, l) : null;   // CCODE-846: a room of the place she stands in is a walk, not a journey
     const known = isKnown(l.id); // SNG-117
     const stoodOn842 = !visited && !!standsMet(character, l).stoodAt, today842 = (() => { try { return liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }); } catch { return CONTENT.locations; } })();   // CCODE-842: a moving place is as far as it is today, and one their story has stood on isn't hearsay
     const pm = character.placeMemory?.[l.id];
@@ -22440,7 +22442,7 @@ function placeCardHTML(selectedId) {
         : known ? `<p class="map-details-desc">You've heard travelers mention it, nothing more. Someone would have to go and see.</p>`
         : `<p class="map-details-desc">No one has told you of this place. The roads reach it; what it is, you will learn by going.</p>`}
       ${l.id !== here ? ((reachable || routePlan || routeShort)
-        ? `<button class="btn" id="map-travel" data-dest="${esc(l.id)}" style="margin-top:8px">${(() => {
+        ? `<button class="btn" id="map-travel" data-dest="${esc(l.id)}"${room846 ? ' data-near="1"' : ""} style="margin-top:8px">${(() => {
             /* ⛔ THE TRAVEL BUTTON HAS NEVER ONCE SHOWN ITS LABEL, AND A `//` COMMENT IS WHY.
              * This line used to read, all on one line:
              *     ${(() => { const jp = routePlan || journeyPlanFor(l.id);   // …not a second run of it return jp ? …
@@ -22457,7 +22459,7 @@ function placeCardHTML(selectedId) {
              * done-when is *"'Plan the journey' and 'Look inside' work from the card."*
              * ⚠️ A BLOCK COMMENT NOW, on its own lines. The `//` form is what made a one-line join lethal. */
             const jp = routePlan || journeyPlanFor(l.id);   // the plan already laid for the gate above, not a second run of it
-            return jp ? `Plan the journey (${waysBrief833(jp)})` : `Travel here (+${ADVANCE.travel}h)`;
+            return jp ? `Plan the journey (${waysBrief833(jp)})` : room846 ? `Walk there (+${ADVANCE.beat}h)` : `Travel here (+${ADVANCE.travel}h)`;
           })()}</button>${(() => {
             // SNG-180: how far this actually is, in the world's own geometry. Erik's year-to-walk
             // scale makes the number mean something — a neighbouring Reach is weeks and your
@@ -27246,6 +27248,23 @@ function toggleAsk(id) {
   saveCharacter(character); redrawPlay();
 }
 /** The line over the box: who is about to be asked. Nothing while the question is already on its way. */
+/** ⛔ CCODE-846 (Aevi's F249): AN ASK THE GM SENT NO OP FOR IS READ OFF THE TELLING, once, on the cheap model, after the beat. A yes seats them as an op would have, a no is a no,
+ *  and anything else says it couldn't be recorded, never that they said nothing. Without a key it says so at once. It never costs a beat. */
+function readAnswersAfter(asks, told) {
+  const mine = character;
+  const land = (results) => {
+    if (character !== mine) return;
+    const lines = answerRead(mine, results, { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder, sheetOf: id => CONTENT.npcs?.[id] || null, seat: a => standInBand(a.npcId, a.band.id) }).map(s => s.line).filter(Boolean);
+    if (!lines.length) return;
+    const last = !_landing ? [...document.querySelectorAll(".beat")].at(-1) : null;
+    if (last) last.insertAdjacentHTML("afterend", `<div class="beat"><em>${lines.map(l => esc(`(${l})`)).join("<br>")}</em></div>`);
+    else mine._stepAsides = [...(mine._stepAsides || []), ...lines].slice(-4);   // while a beat is being lived, it is said with it
+    if (!_landing) saveCharacter(mine);
+  };
+  if (!getApiKey()) { land(asks.map(ask => ({ ask, said: "unclear" }))); return; }
+  const { system, user } = askReadOf(asks, told, mine.name);
+  callClaude([{ role: "user", content: user }], { task: "ask-answer", system }).then(raw => land(answersReadFrom(raw, asks)), () => land(asks.map(ask => ({ ask, said: "unclear" }))));
+}
 function askAlongHTML() {
   const l = askMode || activeEnc() ? [] : asksNow(character, character.currentLocationId).filter(a => !a.sent);
   // ✅ CCODE-844: an answer somebody you sent is bringing back is not yours to call off

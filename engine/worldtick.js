@@ -1373,7 +1373,7 @@ export async function syncSharedWorld({ character, content }) {
     // (derived from its real-time .at, or its own worldDay stamp) — so their timeline and yours
     // share ONE calendar. This is the fix for the Day-8-vs-Day-11 drift.
     for (const e of fromOthers) news.push({
-      text: `${e.impactsLocal ? "This reaches your area — " : "Word reaches you: "}${e.what}${e.where ? ` (near ${e.where.replace(/_/g, " ")})` : ""}`,
+      text: `${e.impactsLocal ? "This reaches your area — " : "Word reaches you: "}${e.what}${e.where ? ` (near ${nameOf("loc", e.where, content) || nameOf("region", e.where, content) || e.where.replace(/_/g, " ")})` : ""}`,
       section: "elsewhere",   // ⚠️ another character's deed, arriving by the SNG-363 distance gate — not your valley turning
       worldDay: e.worldDay ?? worldDayAt(e.at),
       // ⛔ CCODE-398: `where` is the ledger's own place and the line already says it in prose — it is carried as a FACT now, so the

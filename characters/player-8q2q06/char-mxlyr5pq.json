@@ -8120,8 +8120,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303220411,
-  "rev": 270,
+  "updatedAt": 1797303253997,
+  "rev": 274,
   "corrections": [
     {
       "kind": "purse",
@@ -10596,7 +10596,48 @@
       "the_true_figure": 0
     }
   },
-  "_pendingIntent": null,
+  "_pendingIntent": {
+    "kind": "departure",
+    "act": "Set out for The Landing? The way there isn't certain from here — leaving is a real journey, so it is yours to choose.",
+    "cost": "Travel takes hours on the road, and the scene here ends.",
+    "options": [
+      {
+        "id": "go",
+        "label": "Take the road to The Landing"
+      },
+      {
+        "id": "stay",
+        "label": "Stay here for now"
+      }
+    ],
+    "default": "stay",
+    "resume": {
+      "choice": {
+        "label": "wait on the step until the last bell, then walk to the landing with Motet and…",
+        "attribute": "mental",
+        "subAttribute": "wits",
+        "axes": {
+          "death_life": -0.2
+        },
+        "difficulty": "easy",
+        "intentTags": [
+          "travel",
+          "plan",
+          "careful"
+        ],
+        "abilityId": null,
+        "energyCost": null,
+        "spend": "conserve",
+        "spendBy": "words",
+        "novel": false,
+        "comboAbilities": [],
+        "noveltyHint": "",
+        "trivial": false,
+        "travelTo": "the landing",
+        "exactWords": "I wait out the rest of the day on the step until the last bell rings and the singers have gone to bed. Then I pick up the leaf as it is and walk to the landing with Motet and Sol."
+      }
+    }
+  },
   "toCome": [
     {
       "id": "due-1",
@@ -10796,11 +10837,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 34,
+    "asked": 35,
     "failed": 0,
-    "ms": 43961,
-    "read": 95335,
-    "wrote": 2287,
+    "ms": 44702,
+    "read": 98068,
+    "wrote": 2304,
     "against": 1,
     "out": 2,
     "untold": 0,
@@ -11806,7 +11847,7 @@
         "costed": 16,
         "plain": 88954,
         "kept": 710453,
-        "checked": 14,
+        "checked": 15,
         "read": 454780,
         "out": 2
       }
@@ -12323,20 +12364,7 @@
       "id": "m20",
       "ask": "Motet will remember that Sol named the ring first",
       "asks": [
-        "Motet will remember that Sol named the ring first"
-      ],
-      "day": 3,
-      "beats": 0,
-      "at": "wellspring",
-      "room": "The Brine Stair",
-      "on": true,
-      "seen": 3,
-      "bent": 1
-    },
-    {
-      "id": "m21",
-      "ask": "Motet will read the ring on the Tide Steps landing after the last bell tonight, and not before",
-      "asks": [
+        "Motet will remember that Sol named the ring first",
         "Motet will read the ring on the Tide Steps landing after the last bell tonight, and not before"
       ],
       "day": 3,
@@ -12344,7 +12372,41 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Sol named the closed ring to Motet first because Sol was testing whether Maren could be trusted to know the old counts' secrets without breaking them. Sol needed to see how Motet would respond to a stranger who had drawn the held thing's seal—whether Motet would refuse her outright or slow down and listen. By naming the ring herself, Sol gave Motet the choice to send Maren…. Sol guards the boundary between what the city's figurists may know and what the quarter's hands keep sealed. She needed proof Maren would hold the secrets whole.",
+      "clues": [
+        {
+          "what": "Motet's refusal to read anywhere but the sill, with the door at her back",
+          "where": "Motet's own words and what she will not do"
+        },
+        {
+          "what": "Sol's silence after Motet's reproof, and the moment she lets out a breath and opens the ledger",
+          "where": "The old ledger's page, which Sol turns to show the closed ring's name"
+        },
+        {
+          "what": "What Motet says she will remember about Sol naming the ring first",
+          "where": "Motet's voice on the sill, when she speaks it plainly"
+        }
+      ],
+      "why": "It settles whether Maren will be taught the old counts or turned away from them forever, and proves her fit to carry what the hand that tied the ring taught to only three living people.",
+      "herring": "Sol's silence looks like shame or failure, as though she has broken Maren's trust by rushing the naming. It is the opposite: Sol was watching Motet's answer to know whether Maren deserved to be brought forward at all.",
+      "end": "Motet will tell Maren on the landing tonight, when she reads the closed ring with the door at her back, that Sol's naming was not a mistake but the second test—and that Maren passed it by not pressing, by sitting slow on the step, and by telling the truth about the way shutting…",
+      "left": {
+        "how": "obvious",
+        "what": "Sol and Motet will speak together at the Brine Stair after Maren leaves, and Sol will tell Motet whether Maren is ready to be taught the keeper's work or whether the secret must stay sealed. Motet will keep the closed ring on the sill until then.",
+        "days": 2
+      },
+      "by": [
+        "Sol Tidewell"
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 3,
+      "filed": 13
     }
   ],
   "_caseNo": 21,
@@ -12376,14 +12438,14 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 12,
+    "asked": 13,
     "failed": 0,
     "cut": 2,
-    "mystery": 12,
-    "back": 7,
+    "mystery": 13,
+    "back": 8,
     "owed": 3,
     "mood": 2,
-    "same": 3,
+    "same": 4,
     "clues": 4,
     "loose": 0,
     "answered": 0,
@@ -12391,9 +12453,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 271144,
-    "read": 66091,
-    "wrote": 22411,
+    "ms": 290351,
+    "read": 72181,
+    "wrote": 24077,
     "log": [
       {
         "day": 2,
@@ -12569,6 +12631,22 @@
         "ask": "Motet will remember that Sol named the ring first",
         "is": "bent",
         "to": "The Thin Door"
+      },
+      {
+        "day": 3,
+        "id": "m20",
+        "ask": "Motet will remember that Sol named the ring first",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "It settles whether Maren will be taught the old counts or turned away from them forever, and proves her fit to carry what the hand that tied the ring taught to only three living people."
+      },
+      {
+        "day": 3,
+        "id": "m21",
+        "ask": "Motet will read the ring on the Tide Steps landing after the last bell tonight, and not before",
+        "is": "same",
+        "to": "m20"
       }
     ],
     "bent": 3
@@ -12577,10 +12655,10 @@
     "names": 6
   },
   "_routes": {
-    "acts": 9,
+    "acts": 10,
     "sent": {
       "scene": 8,
-      "journey": 1
+      "journey": 2
     }
   },
   "syncedAt": 1797278813294,
@@ -12599,12 +12677,12 @@
     },
     "n": 10,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 9,
-    "asked": 9,
+    "beats": 10,
+    "asked": 10,
     "failed": 0,
-    "ms": 18439,
-    "read": 13229,
-    "wrote": 1500,
+    "ms": 19568,
+    "read": 14676,
+    "wrote": 1612,
     "up": 1,
     "down": 4,
     "held": 4,

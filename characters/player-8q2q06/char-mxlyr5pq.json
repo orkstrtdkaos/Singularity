@@ -1305,7 +1305,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -1,
+      "relationship": 0,
       "history": [
         "[d3] Stayed at his desk as Maren and Sol left, sleeve taut, eyes on his ledger.",
         "[d6] Named by Motet as the one person in the quarter who has read the pages from before the halls.",
@@ -1409,16 +1409,30 @@
             "how": "you showed him you had asked the deep question",
             "want": "to know you understand what the count is for",
             "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "13:7",
+            "turn": 85,
+            "did": "served",
+            "by": 1,
+            "how": "you showed him the chamber and asked him to read the broken word",
+            "want": "to know what the count is truly for",
+            "from": "mind",
+            "cost": "you gave him what may reshape everything he has kept",
+            "big": true
           }
         ],
         "days": [
           6,
           7
-        ]
+        ],
+        "big": 1
       },
       "craftsAsked": {
         "reads a stranger's injuries and pack at a glance": 168,
-        "careful comparison of hands": 168
+        "careful comparison of hands": 168,
+        "reads a hand by how it closes its letters": 168
       },
       "ownCrafts": {
         "own-ledger-eye": {
@@ -1457,6 +1471,25 @@
           ],
           "effectTags": [],
           "observedAs": "careful comparison of hands",
+          "gainedDay": 168
+        },
+        "own-handwriting-reading": {
+          "id": "own-handwriting-reading",
+          "name": "Handwriting Reading",
+          "description": "Examines written script to deduce the habits, identity, or intent of the writer from letterforms, pressure, and closing strokes; works only from physical samples of script and cannot divine what was never written.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "cannot read spoken words, forged hands it has not studied, or intentions left entirely unwritten",
+          "narrationHints": "Examines written script to deduce the habits, identity, or intent of the writer from letterforms, pressure, and closing strokes; works only from physical samples of script and cannot divine what was…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "reads a hand by how it closes its letters",
           "gainedDay": 168
         }
       },
@@ -1538,17 +1571,6 @@
         ],
         "big": 9,
         "log": [
-          {
-            "day": 6,
-            "scene": "11:6",
-            "turn": 64,
-            "did": "served",
-            "by": 0,
-            "how": "you brought her the partial count laid beside the rings",
-            "want": "to know how far the count reaches and what lies beyond",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 6,
             "scene": "11:6",
@@ -1665,6 +1687,17 @@
             "by": 0,
             "how": "you found the oldest mark and wrote it down",
             "want": "to know what this place holds, and when",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 7,
+            "scene": "13:7",
+            "turn": 85,
+            "did": "served",
+            "by": 0,
+            "how": "you showed him the chamber and asked him to read the broken word",
+            "want": "to know what the count is truly for",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -9567,8 +9600,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375068584,
-  "rev": 633,
+  "updatedAt": 1797375072820,
+  "rev": 636,
   "corrections": [
     {
       "kind": "purse",
@@ -13625,11 +13658,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 104,
+    "asked": 105,
     "failed": 0,
-    "ms": 143522,
-    "read": 301891,
-    "wrote": 7304,
+    "ms": 144400,
+    "read": 305114,
+    "wrote": 7321,
     "against": 3,
     "out": 6,
     "untold": 0,
@@ -15058,7 +15091,7 @@
         "costed": 31,
         "plain": 659100,
         "kept": 583711,
-        "checked": 30,
+        "checked": 31,
         "read": 1323502,
         "out": 1
       }
@@ -17374,43 +17407,17 @@
     },
     "n": 85,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 86,
-    "asked": 84,
+    "beats": 87,
+    "asked": 85,
     "failed": 0,
-    "ms": 145685,
-    "read": 117034,
-    "wrote": 10923,
-    "up": 14,
+    "ms": 147849,
+    "read": 118580,
+    "wrote": 11104,
+    "up": 15,
     "down": 24,
-    "held": 28,
+    "held": 29,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -5,
-        "by": -1,
-        "now": -6,
-        "want": "turn back without following through the thin place",
-        "how": "you called her down into the trough toward the thin place",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -6,
-        "by": -1,
-        "now": -7,
-        "want": "keep the secret sealed and unread",
-        "how": "you asked the bird aloud what the slot was cut for",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "corvane-ledgerlow",
@@ -17877,6 +17884,31 @@
         "want": "to know you understand what the count is for",
         "how": "you showed him you had asked the deep question",
         "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "corvane-ledgerlow",
+        "name": "Corvane Ledgerlow",
+        "was": -1,
+        "by": 1,
+        "now": 0,
+        "want": "to know what the count is truly for",
+        "how": "you showed him the chamber and asked him to read the broken word",
+        "held": "",
+        "from": "mind",
+        "cost": "you gave him what may reshape everything he has kept"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -4,
+        "by": 0,
+        "now": -4,
+        "want": "to know what the count is truly for",
+        "how": "you showed him the chamber and asked him to read the broken word",
+        "held": "one scene moves them once",
         "from": "mind"
       }
     ],

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 5,
-  "xp": 427,
+  "xp": 432,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -82,13 +82,13 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.0506845131783438,
+    "emotional_logical": -0.023150287519426604,
     "falsehood_truth": 0.1630792145356615,
     "concrete_abstract": 0.04322138694822268,
-    "death_life": 0.05342891127324218,
+    "death_life": 0.06575746570958008,
     "violence_peace": 0.012087684374999998,
     "body_mind": 0.006651249999999998,
-    "dark_light": 0.015962500000000008,
+    "dark_light": 0.03516437500000001,
     "mechanical_spiritual": 0.08401163271152343,
     "chaos_order": 0.12351040057109373,
     "space_time": 0.025
@@ -97,7 +97,7 @@
   "maxHealth": 58,
   "health": 58,
   "maxEnergy": 128,
-  "energy": 115,
+  "energy": 110,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -259,41 +259,101 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I've decided, and I say it so the patience and Sol both hear: I won't go through. Whoever cut that light wanted you seen from the sill, so I'll be the one who stands there and asks. If the one who went on ahead wants to come back, I'll be here for that too. Then I walk back along the bar of light to the sill, with Sol and Marrow.",
+        "summary": "Maren chose not to go through, spoke her decision to the held patience and Sol, and walked back with them and Marrow to stand at the sill of the opened seam, facing the held thing.",
+        "narration": "You say it aloud, to the dark past the turn, so the patience and Sol both hear it: you will not go through. Whoever cut the slot wanted the held thing seen from the sill, and you will be the one who stands there and asks. If the one who went on ahead wants to come back, you will be here for that too. Nothing in the dark answers. But the weight you have been feeling under the quiet shifts a little, the way a held breath shifts when it is let out slowly, and it does not brace away from you.\n\nSol lets her breath go beside you. She tucks the leaf against her ledger, says nothing about her count, and falls in at your shoulder. You turn out of the bar of grey light and walk back along the smooth floor with one hand on the wall, Marrow riding your boot until the light turns and then dropping off to walk ahead, unhurried, as though it had always meant to. Thirty paces. The shadows lie toward the doorway, and so do you.\n\nThe sill comes up pale and wide, the hillside air thin and clean after the metal taste. You stop on the stone lip, outside the dark and not yet out of it, and turn to face the passage the way the slot was cut to be faced. Sol stops beside you. The trough runs away into the grey at your back. You came to read the thin place, and you stand at its edge now, where it can see you.\n\n*✦ The Thin Door (3 of 3) — Maren faced the meaning of the thin place, used the Storm-Glass to read the slot's angle, and decided aloud not to go through, standing at the sill to ask instead. Every stage is done; how it ends is yours to choose.*",
+        "degree": "success",
+        "at": "2026-12-15T10:54:36.010Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "sol-tidewell-old-counts",
+            "name": "Sol Tidewell",
+            "said": "Sol",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You turn your head toward the bird on your boot and ask it aloud, low, so the question stays in the bar of light: was the slot cut to hold the dark open, or to keep it company? Marrow does not look at the slot. It looks at the dark past the turn, where the Storm-Glass goes blind, and takes its time, the way it takes all of it.\n\n\"Company,\" it says. The word comes out like a door on a cold hinge, and it is the second time it has used the voice for you. Then, after a long beat with its feathers flat: \"Not for the dark. For the held.\" It will not say it twice, and it does not. It shifts its grip on your boot, which is the bird's way of saying the answer is finished.\n\nBeside you Sol has not moved. She still holds the leaf flat, but her eyes have gone up to the slot, and then down to the doorway the light is thrown toward. \"Then someone stood at the sill and wanted it seen from there,\" she says quietly. \"Or wanted whoever came in to be seen.\" Her thumb is pressed white against the leaf's edge. The trough runs on past the light, smooth and slow, into the part of the passage nobody lit.",
-      "sceneSummary": "Maren asked Marrow whether the slot's light was cut to hold the dark open or keep it company; Marrow answered 'company, for the held, not for the dark,' and Sol read the light's throw as meant to be seen from the sill.",
+      "narration": "You say it aloud, to the dark past the turn, so the patience and Sol both hear it: you will not go through. Whoever cut the slot wanted the held thing seen from the sill, and you will be the one who stands there and asks. If the one who went on ahead wants to come back, you will be here for that too. Nothing in the dark answers. But the weight you have been feeling under the quiet shifts a little, the way a held breath shifts when it is let out slowly, and it does not brace away from you.\n\nSol lets her breath go beside you. She tucks the leaf against her ledger, says nothing about her count, and falls in at your shoulder. You turn out of the bar of grey light and walk back along the smooth floor with one hand on the wall, Marrow riding your boot until the light turns and then dropping off to walk ahead, unhurried, as though it had always meant to. Thirty paces. The shadows lie toward the doorway, and so do you.\n\nThe sill comes up pale and wide, the hillside air thin and clean after the metal taste. You stop on the stone lip, outside the dark and not yet out of it, and turn to face the passage the way the slot was cut to be faced. Sol stops beside you. The trough runs away into the grey at your back. You came to read the thin place, and you stand at its edge now, where it can see you.\n\n*✦ The Thin Door (3 of 3) — Maren faced the meaning of the thin place, used the Storm-Glass to read the slot's angle, and decided aloud not to go through, standing at the sill to ask instead. Every stage is done; how it ends is yours to choose.*",
+      "sceneSummary": "Maren chose not to go through, spoke her decision to the held patience and Sol, and walked back with them and Marrow to stand at the sill of the opened seam, facing the held thing.",
       "choices": [
         {
-          "label": "Tell Sol what the bird said, and what the patience has asked of you, and ask her to read the slot's cutting against her ledger",
+          "label": "Stay at the sill and say, quietly, that you will ask it again tomorrow",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "emotional_logical": -0.2
+            "violence_peace": 0.3
           },
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
-            "help"
+            "comfort",
+            "devote"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Ask Sol what she will do with the counts now that a closing has answered",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Read the slot's cutting against what you know of the closed ring: was the same hand that tied the rings the one who cut a window for the held?",
+          "label": "Go back down the hillside and tell Motet the way is open and the patience wants company",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Read the whole seam from the sill and draw it true: the trough, the slot, the turn of the light",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
             "concrete_abstract": 0.2
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
@@ -305,122 +365,123 @@
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Kneel again at the edge of the light and ask the held patience, quietly, whether the light was cut for it",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.5
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "comfort",
-            "careful"
-          ],
-          "abilityId": "shared_grief",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 3
-        },
-        {
-          "label": "Press on past the turn of the light with one hand on the wall, following the trough into the part nobody lit",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {
-            "dark_light": -0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
+          "_n": 2
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "title": "The Thin Door",
-          "note": "Marrow answered that the slot's light was cut to keep the held company, not to hold the dark open; Sol reads it as meant to be seen from the sill."
+          "note": "Maren chose not to cross, declared she will stand at the sill and ask, and returned to the opened seam's threshold with Sol and Marrow."
         }
       ],
-      "stageOps": [],
+      "stageOps": [
+        {
+          "questId": "the-thin-door",
+          "stageId": "s3",
+          "evidence": "Maren faced the meaning of the thin place, used the Storm-Glass to read the slot's angle, and decided aloud not to go through, standing at the sill to ask instead."
+        }
+      ],
       "scene": {
-        "setting": "Indoors, in the opened seam beneath the hillside above Tide Steps, early morning. Maren stands in the tilted bar of grey light that falls from the narrow slot high in the left wall, the Storm-Glass in her hand; the worn trough runs at her feet. Past the turn of the light the dark ahead is whole. The air tastes thin and sour of metal. Sol stands beside her where the light turns.",
-        "room": "the sealed slot on the hillside",
+        "setting": "Outdoors-edge, at the sill of the opened seam in the hillside above Tide Steps, early morning. Maren stands on the stone lip facing back into the passage, grey light falling in its slot behind her; the hillside air is thin and clean at her back. Sol stands beside her.",
+        "room": null,
         "npcsPresent": [
           {
-            "name": "Marrow",
-            "state": "perched on Maren's boot, feathers flat, watching the dark past the light, finished speaking"
+            "name": "Sol Tidewell",
+            "state": "standing at Maren's shoulder at the sill, leaf held against her ledger, eyes on the passage"
           },
           {
-            "name": "Sol Tidewell",
-            "state": "standing at the turn of the light with the leaf held flat and her ledger under her arm, eyes on the slot and the doorway it throws toward"
+            "name": "Marrow",
+            "state": "walking a few paces ahead on the sill stone, unhurried, looking back toward the dark"
           }
         ],
         "objects": [
-          "the shallow worn trough in the stone floor",
-          "the tilted bar of grey light",
-          "the narrow slot high in the left wall",
+          "the stone lip of the sill",
+          "the opened seam running back into dark",
+          "the slot's grey light behind them",
+          "the shallow worn trough",
           "the Storm-Glass",
-          "the folded leaf with the stone gap drawn right, in Sol's hand",
-          "Sol's ledger, shut, under her arm"
+          "the folded leaf with the stone gap drawn right",
+          "Sol's ledger"
         ],
         "threads": [
-          "whether to go on past where the light turns",
-          "whether the thing ahead that Marrow calls made is a person",
-          "what wore the trough into the floor",
-          "who passed this way ahead of Maren and whether they went on",
-          "who cut the slot, and who it was meant to be seen by"
+          "whether the held patience will wait for tomorrow's asking",
+          "whether the stranger who never said a feeling aloud will come back",
+          "what Sol will do with the old counts now"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "marrow",
+          "npcId": "sol-tidewell-old-counts",
           "here": true,
-          "note": "Answered that the slot's light was cut to keep the held company, not the dark, and would not say it twice."
+          "note": "Heard Maren decline to go through and walked back to the sill with her.",
+          "learned": [
+            "Maren will not cross but will stand at the sill and ask it each day"
+          ]
         },
         {
           "op": "update",
-          "npcId": "sol-tidewell-old-counts",
+          "npcId": "marrow",
           "here": true,
-          "note": "Read the slot's light as meant to be seen from the sill, by someone who stood there or wanted the one who came in to be seen."
+          "note": "Walked ahead of Maren out of the seam to the sill."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Marrow told Maren the slot's light in the opened seam was cut to keep the held company, not to hold the dark open, and that it will not say it twice.",
-          "by": "Marrow",
-          "to": "Maren Tollaway",
+          "text": "Maren decided not to go through the opened seam, declared it aloud to the held patience and Sol, and walked back to stand at the sill, facing the held thing.",
+          "by": "Maren Tollaway",
+          "to": "the opened seam",
+          "at": "the sill of the opened seam above Tide Steps",
+          "seenBy": [
+            "Maren Tollaway",
+            "Sol Tidewell",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "add",
+          "text": "Maren told the held patience that she will be at the sill to ask, and that if the one who went on ahead wants to come back she will be there for that too.",
+          "by": "Maren Tollaway",
+          "to": "the held patience",
           "at": "inside the opened seam beneath the hillside above Tide Steps",
           "seenBy": [
             "Maren Tollaway",
-            "Sol Tidewell"
+            "Sol Tidewell",
+            "Marrow"
           ]
         }
       ],
+      "threadOps": [
+        {
+          "op": "answered",
+          "id": "m29",
+          "how": "Maren chose not to go on past where the light turns, and went back to the sill instead."
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Maren decided not to cross into the dark past the turn of the light, standing at the sill of the opened seam to ask it, daily, what it wants.",
+          "links": [
+            "wellspring-gate-yard"
+          ]
+        }
+      ],
+      "intentsHeard": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short exchange in the light"
+        "why": "a short walk back along the passage to the sill"
       },
       "sceneEnded": false,
       "names": [
@@ -430,60 +491,59 @@
           "name": "Sol Tidewell",
           "said": "Sol",
           "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
         }
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 1,
+        "tagged": 2,
         "said": 2,
-        "bare": [
-          "Storm-Glass"
-        ],
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Indoors, in the opened seam beneath the hillside above Tide Steps, early morning. Maren stands in the tilted bar of grey light that falls from the narrow slot high in the left wall, the Storm-Glass in her hand; the worn trough runs at her feet. Past the turn of the light the dark ahead is whole. The air tastes thin and sour of metal. Sol stands beside her where the light turns.",
-      "room": "the sealed slot on the hillside",
+      "setting": "Outdoors-edge, at the sill of the opened seam in the hillside above Tide Steps, early morning. Maren stands on the stone lip facing back into the passage, grey light falling in its slot behind her; the hillside air is thin and clean at her back. Sol stands beside her.",
+      "room": null,
       "npcsPresent": [
         {
-          "name": "Marrow",
-          "state": "perched on Maren's boot, feathers flat, watching the dark past the light, finished speaking"
+          "name": "Sol Tidewell",
+          "state": "standing at Maren's shoulder at the sill, leaf held against her ledger, eyes on the passage"
         },
         {
-          "name": "Sol Tidewell",
-          "state": "standing at the turn of the light with the leaf held flat and her ledger under her arm, eyes on the slot and the doorway"
+          "name": "Marrow",
+          "state": "walking a few paces ahead on the sill stone, unhurried, looking back toward the dark"
         }
       ],
       "objects": [
-        "the shallow worn trough in the stone floor",
-        "the tilted bar of grey light",
-        "the narrow slot high in the left wall",
+        "the stone lip of the sill",
+        "the opened seam running back into dark",
+        "the slot's grey light behind them",
+        "the shallow worn trough",
         "the Storm-Glass",
-        "the folded leaf with the stone gap drawn right, in Sol's hand",
-        "Sol's ledger, shut, under her arm"
+        "the folded leaf with the stone gap drawn right",
+        "Sol's ledger"
       ],
       "threads": [
-        "whether to go on past where the light turns",
-        "whether the thing ahead that Marrow calls made is a person",
-        "what wore the trough into the floor",
-        "who passed this way ahead of Maren and whether they went on",
-        "who cut the slot, and who it was meant to be seen by"
+        "whether the held patience will wait for tomorrow's asking",
+        "whether the stranger who never said a feeling aloud will come back",
+        "what Sol will do with the old counts now"
       ]
     },
-    "beats": 5,
-    "subPlace": {
-      "slug": "the-sealed-slot-on-the-hillside",
-      "name": "the sealed slot on the hillside",
-      "day": 4
-    }
+    "beats": 6,
+    "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 4,
     "hour": 9,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -640,31 +700,34 @@
           ]
         }
       ],
-      "stageIndex": 2,
+      "stageIndex": 3,
       "completedStages": [
         "s1",
-        "s2"
+        "s2",
+        "s3"
       ],
       "progress": [
-        "Maren knelt in the trough, thanked the held patience and asked what happens if it sets the thing down; the question struck it at its rawest and the answering weight went through her.",
         "Maren stayed kneeling in the trough, silent, and the held patience stopped bracing away from her and let her remain.",
         "Marrow answered that the held thing is slow, not cruel, and made, but would not say whether it is a person.",
         "Under-Song found what the held patience wants: to be asked, and to be kept company while it decides. It cannot yet part wanting from fear.",
         "With the fear lifted, the held patience answered plainly: it wants to be asked again, by someone who stays. It has not chosen between setting down and holding.",
         "Maren promised the held patience a daily return and asked about the stranger; it half-answered with a flicker of recognition. She found the slot in the wall that lets the grey light in.",
         "Maren measured the light in the opened seam with the Storm-Glass: the slot was cut to throw its light back toward the doorway, and the glass reads nothing toward the dark ahead.",
-        "Marrow answered that the slot's light was cut to keep the held company, not to hold the dark open; Sol reads it as meant to be seen from the sill."
+        "Marrow answered that the slot's light was cut to keep the held company, not to hold the dark open; Sol reads it as meant to be seen from the sill.",
+        "Maren chose not to cross, declared she will stand at the sill and ask, and returned to the opened seam's threshold with Sol and Marrow.",
+        "↳ Maren faced the meaning of the thin place, used the Storm-Glass to read the slot's angle, and decided aloud not to go through, standing at the sill to ask instead."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
       "startedWorldDay": 166,
-      "stageStartedAt": 91,
+      "stageStartedAt": 98,
       "livedAskedAt": 89,
       "livedNo": [
         "s1",
         "s3"
       ],
-      "lived": {}
+      "lived": {},
+      "awaitingResolution": true
     }
   ],
   "npcRegistry": {
@@ -1138,9 +1201,8 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -6,
+      "relationship": -7,
       "history": [
-        "[d4] Watched the seam open under Maren's hand and named it a closing that answered; her ledger lies open and unread.",
         "[d4] Stood at the sill and counted the last band's wind aloud so Maren could hear which way is back.",
         "[d4] Her count carries down the passage steady; Maren heard under it that she believes what she said about the three taught the old counts.",
         "[d4] Her count carries down the passage steady; Maren heard under it that she believes what she said about the three taught and fears the answer below.",
@@ -1149,17 +1211,18 @@
         "[d4] Her count at the sill has gone silent; she does not know what Maren has asked or been told below.",
         "[d4] Came down from the sill at Maren's call and stopped where the light turns, admitting her count ran out at the end of the long band.",
         "[d4] Took the leaf from Maren and held it flat; steadier, and read the light's direction aloud: it points at the sill where she stood.",
-        "[d4] Read the slot's light as meant to be seen from the sill, by someone who stood there or wanted the one who came in to be seen."
+        "[d4] Read the slot's light as meant to be seen from the sill, by someone who stood there or wanted the one who came in to be seen.",
+        "[d4] Heard Maren decline to go through and walked back to the sill with her."
       ],
       "knownFacts": [
-        "Maren read the order of the stone spiral aloud on the landing",
         "Maren intends to climb the hillside at first light",
         "Has never stood at a closing that answered, in thirty years of reading how they are tied",
         "has now stood at a closing that answered",
         "Counted the wind of the long band and then the short one, stopping where the cord stops, steady at the sill while Maren went in",
         "Sincerely believes the hand that tied the closed ring taught the old counts to three people, one dead, herself, and Motet Tidewell",
         "Her count ran out at the end of the long band, with nowhere to take the next one.",
-        "The slot in the left wall throws its light back toward the doorway, toward where Sol stood at the sill"
+        "The slot in the left wall throws its light back toward the doorway, toward where Sol stood at the sill",
+        "Maren will not cross but will stand at the sill and ask it each day"
       ],
       "skillsObserved": [
         "counts a ring's bands by their wind",
@@ -1180,7 +1243,7 @@
         "locationId": "wellspring_gate_yard",
         "day": 4
       },
-      "met": 26,
+      "met": 27,
       "regard": {
         "days": [
           3,
@@ -1188,20 +1251,6 @@
         ],
         "big": 3,
         "log": [
-          {
-            "day": 3,
-            "scene": "6:3",
-            "turn": 11,
-            "did": "served",
-            "by": 0,
-            "how": "you waited for her timing, let her lead you up after the singers slept",
-            "want": "to set the pace and terms of what you learn of the old counts",
-            "from": "mind",
-            "secret": true,
-            "cost": "you spent the day waiting",
-            "big": true,
-            "held": "they are on the other side of “The Thin Door”"
-          },
           {
             "day": 4,
             "scene": "6:4",
@@ -1325,6 +1374,17 @@
             "by": -1,
             "how": "you called her down into the trough toward the thin place",
             "want": "turn back without following through the thin place",
+            "from": "mind",
+            "secret": true
+          },
+          {
+            "day": 4,
+            "scene": "8:4",
+            "turn": 39,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked the bird aloud what the slot was cut for",
+            "want": "keep the secret sealed and unread",
             "from": "mind",
             "secret": true
           }
@@ -3289,7 +3349,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 106,
+    "turnsSinceOffer": 107,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -7568,7 +7628,8 @@
           "[d4] The held patience in the opened seam wants to be asked what it wants and kept company while it decides; it cannot yet part its wanting from its fear.",
           "[d4] The patience held in the opened seam is not asking to be freed or to be left. Without its fear it wants to be asked again, by someone who stays.",
           "[d4] The grey light in the opened seam falls through a narrow slot cut on purpose high in the left wall, so that what is held here is not left in the dark. The held patience half-answered about the stranger who never said a feeling aloud: a flicker of recognition, no word on whether they went on.",
-          "[d4] The slot that lets grey light into the opened seam is cut to throw its light down and back toward the doorway; the Storm-Glass reads that angle and goes blind toward the dark ahead."
+          "[d4] The slot that lets grey light into the opened seam is cut to throw its light down and back toward the doorway; the Storm-Glass reads that angle and goes blind toward the dark ahead.",
+          "[d4] Maren decided not to cross into the dark past the turn of the light, standing at the sill of the opened seam to ask it, daily, what it wants."
         ],
         "links": [
           "wellspring",
@@ -8359,15 +8420,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 25.41487017276747,
-    "risky": 3.3004910796285216,
-    "social": 26.55181237324301,
-    "cautious": 18.758139546122397,
-    "strategic": 7.647694174298242,
-    "generous": 5.354789814870189,
-    "craft": 0.2720306703730488,
-    "carousing": 0.7957272412840153,
-    "patient": 0.8081300889774047
+    "cerebral": 24.77949841844828,
+    "risky": 3.2179788026378087,
+    "social": 27.888017063911935,
+    "cautious": 20.289186057469337,
+    "strategic": 7.456501819940786,
+    "generous": 5.220920069498434,
+    "craft": 0.26522990361372256,
+    "carousing": 0.7758340602519149,
+    "patient": 0.7879268367529696
   },
   "aptitudes": [
     "silver_tongue",
@@ -8377,7 +8438,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 97,
+  "actionCount": 98,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8678,8 +8739,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797332033305,
-  "rev": 413,
+  "updatedAt": 1797332076010,
+  "rev": 417,
   "corrections": [
     {
       "kind": "purse",
@@ -10030,567 +10091,593 @@
       "saw": [
         "sol-tidewell-old-counts"
       ]
+    },
+    {
+      "id": "f82",
+      "text": "Maren decided not to go through the opened seam, declared it aloud to the held patience and Sol, and walked back to stand at the sill, facing the held thing.",
+      "day": 4,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the opened seam",
+      "at": "the sill of the opened seam above Tide Steps",
+      "saw": [
+        "sol-tidewell-old-counts",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f83",
+      "text": "Maren told the held patience that she will be at the sill to ask, and that if the one who went on ahead wants to come back she will be there for that too.",
+      "day": 4,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the held patience",
+      "at": "inside the opened seam beneath the hillside above Tide Steps",
+      "saw": [
+        "sol-tidewell-old-counts",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 106
+    "the_feeling_coast": 107
   },
   "_promptRows": {
     "character": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "location": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "region": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "mapHere": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "groundDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "seats": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "lore": {
-      "reached": 106,
+      "reached": 107,
       "produced": 78
     },
     "traditionMotiveDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "sheetsDetail": {
-      "reached": 106,
-      "produced": 75
+      "reached": 107,
+      "produced": 76
     },
     "rules": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "recentTurns": {
-      "reached": 106,
-      "produced": 101
+      "reached": 107,
+      "produced": 102
     },
     "timeLabel": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "npcRegistryDetail": {
-      "reached": 106,
-      "produced": 105
+      "reached": 107,
+      "produced": 106
     },
     "mintedUnmetDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 45
     },
     "traditionVocab": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "standingDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "recalledDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 4
     },
     "bearingsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "caravansDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "presenceDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 28
     },
     "worthHereDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "sceneState": {
-      "reached": 106,
-      "produced": 101
+      "reached": 107,
+      "produced": 102
     },
     "holdingsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "archDetail": {
-      "reached": 106,
-      "produced": 28
+      "reached": 107,
+      "produced": 29
     },
     "moneyDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "debtsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "questsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "structuredQuestsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "traditionArcDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "companionsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "placeMemoryDetail": {
-      "reached": 106,
-      "produced": 95
+      "reached": 107,
+      "produced": 96
     },
     "agesMissingDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 1
     },
     "newsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "worldArcsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "legendsPursuableDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "reachableDeadDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "resolution": {
-      "reached": 106,
-      "produced": 97
+      "reached": 107,
+      "produced": 98
     },
     "playerInput": {
-      "reached": 106,
+      "reached": 107,
       "produced": 9
     },
     "exactWords": {
-      "reached": 106,
-      "produced": 27
+      "reached": 107,
+      "produced": 28
     },
     "travelDirective": {
-      "reached": 106,
+      "reached": 107,
       "produced": 2
     },
     "itemAdvance": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 6
     },
     "encounterOfferDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 5
     },
     "fightFramingDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 21
     },
     "teacherOfferDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 37
     },
     "pairDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 83
     },
     "heldDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 5
     },
     "placeSlipDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 106,
-      "produced": 95
+      "reached": 107,
+      "produced": 96
     },
     "claimsDetail": {
-      "reached": 106,
-      "produced": 71
+      "reached": 107,
+      "produced": 72
     },
     "evolvedItemsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "perilNote": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 106,
-      "produced": 5
+      "reached": 107,
+      "produced": 6
     },
     "bookkeepingRestate": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 106,
-      "produced": 105
+      "reached": 107,
+      "produced": 106
     },
     "heldMeetDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "teacherDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "availableEncounters": {
-      "reached": 106,
-      "produced": 100
+      "reached": 107,
+      "produced": 101
     },
     "partyDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "registerDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "legendDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 54
     },
     "assignmentsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "schoolsDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "sharedCanonDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "wishesDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 78
     },
     "benchDetail": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "housesHereDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 106,
-      "produced": 106
+      "reached": 107,
+      "produced": 107
     },
     "jobsDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 106,
-      "produced": 28
+      "reached": 107,
+      "produced": 29
     },
     "readAloudDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 106,
+      "reached": 107,
       "produced": 37
     },
     "lastSceneDetail": {
-      "reached": 98,
+      "reached": 99,
       "produced": 4
     },
     "npcMindDetail": {
-      "reached": 98,
+      "reached": 99,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 98,
-      "produced": 98
+      "reached": 99,
+      "produced": 99
     },
     "askAlongDetail": {
-      "reached": 98,
+      "reached": 99,
       "produced": 5
     },
     "truthsDetail": {
-      "reached": 91,
-      "produced": 81
+      "reached": 92,
+      "produced": 82
     },
     "choiceWaysDetail": {
-      "reached": 83,
-      "produced": 83
+      "reached": 84,
+      "produced": 84
     },
     "mindHeldDetail": {
-      "reached": 83,
+      "reached": 84,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 78,
+      "reached": 79,
       "produced": 1
     },
     "framesUsedDetail": {
-      "reached": 78,
+      "reached": 79,
       "produced": 3
     },
     "notSeenDetail": {
-      "reached": 78,
-      "produced": 73
+      "reached": 79,
+      "produced": 74
     },
     "comingDetail": {
-      "reached": 73,
-      "produced": 72
+      "reached": 74,
+      "produced": 73
     },
     "foeMindDetail": {
-      "reached": 73,
+      "reached": 74,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 73,
+      "reached": 74,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 70,
+      "reached": 71,
       "produced": 2
     },
     "whichOneDetail": {
-      "reached": 52,
+      "reached": 53,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 3
     },
     "caseDetail": {
-      "reached": 48,
-      "produced": 47
+      "reached": 49,
+      "produced": 48
     },
     "caseNewsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "backDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 9
     },
     "caseEndDetail": {
-      "reached": 48,
-      "produced": 3
+      "reached": 49,
+      "produced": 4
     }
   },
   "localLayouts": {
@@ -10719,13 +10806,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T10:53:53.123Z",
+      "lastAt": "2026-12-15T10:54:35.827Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 106
+      "beats": 107
     }
   ],
-  "_sincePair": 2,
+  "_sincePair": 3,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -10734,28 +10821,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Walk on toward the held patience, one hand on the wall, slow as a bedside",
-      "summary": "Maren walks ten paces further into the opened seam toward the held patience, finding a shallow trough worn into the floor, with Sol's count growing thin behind her.",
-      "narration": "You walk on with your right hand on the wall, slow as a bedside, and the cold stone slides under your palm without a seam to catch on. Marrow keeps to your ankle, head low. The grey light stays on your left, falling from solid wall, and your shadow lies back along the floor toward the doorway like something trying to go home.\n\nBehind you Sol's count thins with every step. It is still level and still the same pitch, but it comes smaller now, a thread rather than a line, and you start to feel the length of it. The metal taste thickens on your tongue. Ten paces on, the floor changes under your boots: it is still smooth, but there is a faint dip in it, a shallow trough running down the middle of the passage, worn by something that passed this way slowly, or stood in one place a very long time and shifted its weight. You do not look down long. Ahead, the grey light thins toward something that is not quite dark.\n\nThe patience is nearer. You don't hear it so much as feel the quiet around you take a shape, the way a room goes still when someone in it is waiting for you to speak. It has not moved. If it knows you are here, it has not decided yet what that means.",
-      "at": "2026-12-15T08:51:08.433Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I stop where the light gives out and say it low, the way I would at a bedside: my name is Maren Tollaway. I came in by this way four days ago and it closed behind me. I sit with things that are ending. Is it you that's being held, or you that's doing the holding?",
       "summary": "Maren asked the held patience in the opened seam whether it was held or holding; it turned toward her and answered that it is both, without being able to part them.",
@@ -10876,20 +10941,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 99,
-    "choices": 99,
-    "characterDeltas": 88,
-    "scene": 98,
-    "npcUpdates": 83,
-    "codexUpdates": 50,
+    "sceneSummary": 100,
+    "choices": 100,
+    "characterDeltas": 89,
+    "scene": 99,
+    "npcUpdates": 84,
+    "codexUpdates": 51,
     "placeUpdates": 26,
-    "timeOps": 77,
-    "sceneEnded": 88,
-    "questUpdates": 73,
+    "timeOps": 78,
+    "sceneEnded": 89,
+    "questUpdates": 74,
     "partyOps": 3,
-    "stageOps": 1,
+    "stageOps": 2,
     "imagePrompt": 4,
-    "factUpdates": 71,
+    "factUpdates": 72,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -10898,18 +10963,18 @@
     "moveTo": 5,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 52,
+    "_tags": 53,
     "ledgerEvents": 1,
     "_beats": 5,
-    "_order": 48,
-    "names": 35,
+    "_order": 49,
+    "names": 36,
     "debtOps": 1,
-    "threadOps": 8,
+    "threadOps": 9,
     "_suggest": 6,
     "gambitApt": 2,
     "deeds": 1
   },
-  "_opTurns": 99,
+  "_opTurns": 100,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T06:50:50.469Z",
@@ -11019,8 +11084,8 @@
     ]
   },
   "skillUses": {
-    "persuade": 25,
-    "careful": 53,
+    "persuade": 26,
+    "careful": 54,
     "study": 39,
     "scout": 11,
     "travel": 15,
@@ -11042,8 +11107,9 @@
     "analyze": 3,
     "sustain": 1,
     "endure": 1,
-    "comfort": 8,
-    "finesse": 1
+    "comfort": 9,
+    "finesse": 1,
+    "retreat": 1
   },
   "practice": {
     "schemaVersion": 1,
@@ -11243,7 +11309,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 102,
+    "read": 103,
     "found": 2,
     "last": [
       {
@@ -11319,40 +11385,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 81,
+    "asked": 82,
     "failed": 0,
-    "ms": 82769,
-    "read": 259261,
-    "wrote": 3537,
-    "gave": 472,
+    "ms": 83637,
+    "read": 263141,
+    "wrote": 3580,
+    "gave": 479,
     "untold": 29,
     "over": 2,
     "last": [
-      {
-        "at": "2026-12-15T08:55:34.226Z",
-        "ms": 987,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Marrow told Maren the held thing ahead in the opened seam is slow, not cruel, and made, and would not say whether it…"
-          },
-          {
-            "text": "Under the quiet in the opened seam ahead of Maren there is a vast, worn patience, held a very long time, wanting the…"
-          },
-          {
-            "text": "Maren asked the held patience in the opened seam whether it was the one held or the one holding; it turned toward her…"
-          },
-          {
-            "text": "Maren walked thirty paces into the opened seam, hand on the wall, with Marrow; Sol stayed at the sill counting the…"
-          },
-          {
-            "text": "Under the quiet in the opened seam is a long, worn grief for the one who sealed the passage, a hand that chose and…"
-          },
-          {
-            "text": "Sol Tidewell: Stood at the sill and counted the last band's wind aloud so Maren could hear which way is back."
-          }
-        ]
-      },
       {
         "at": "2026-12-15T10:50:36.057Z",
         "ms": 759,
@@ -11484,6 +11525,34 @@
             "text": "Maren lifted only the fear from the held patience in the opened seam, leaving its wanting; unburdened, it answered the…"
           }
         ]
+      },
+      {
+        "at": "2026-12-15T10:54:19.302Z",
+        "ms": 868,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Marrow told Maren the slot's light in the opened seam was cut to keep the held company, not to hold the dark open, and…"
+          },
+          {
+            "text": "Under the quiet in the opened seam is a long, worn grief for the one who sealed the passage, a hand that chose and…"
+          },
+          {
+            "text": "Sol Tidewell: Read the slot's light as meant to be seen from the sill, by someone who stood there or wanted the one…"
+          },
+          {
+            "text": "Maren asked the held patience in the opened seam whether it was the one held or the one holding; it turned toward her…"
+          },
+          {
+            "text": "Maren promised the held patience in the opened seam to return daily and ask what it wants. Asked whether the stranger…"
+          },
+          {
+            "text": "Marrow told Maren the held thing ahead in the opened seam is slow, not cruel, and made, and would not say whether it…"
+          },
+          {
+            "text": "The grey light in the opened seam falls from a narrow slot cut high in the left wall, a hand's width wide and running…"
+          }
+        ]
       }
     ]
   },
@@ -11491,21 +11560,21 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
-  "_safeFor": 0,
+  "_ideaAgo": 2,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 80,
-    "choices": 297,
-    "fitting": 166,
+    "turns": 81,
+    "choices": 301,
+    "fitting": 168,
     "hardestFits": 65,
     "hard": 76,
-    "withCompany": 80,
+    "withCompany": 81,
     "theirs": 24,
     "reach": 4
   },
   "_choiceLed": [
-    "pattern_sense",
     "cutting_figure",
+    "",
     ""
   ],
   "lean": {
@@ -11782,15 +11851,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 58,
+    "asked": 59,
     "failed": 0,
-    "ms": 79787,
-    "read": 165113,
-    "wrote": 4301,
+    "ms": 81227,
+    "read": 168167,
+    "wrote": 4399,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 31,
+    "dropped": 32,
     "log": [
       {
         "day": 2,
@@ -11873,12 +11942,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "she begins to count the wind of the last band, the long one, then the short one",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "the hand that tied them taught that order to three people, two of whom were now on the landing",
         "why": "those words aren't in the telling"
       },
@@ -11929,6 +11992,12 @@
         "kind": "out",
         "words": "The hand that tied the closed ring sealed itself in the opened seam before the Threnodist halls were built, choosing to hold the made thing's ending patience rather than let it loose or bind it shut…",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "it was cut on purpose so that what is held here does not sit in the dark",
+        "why": "those words aren't in the telling"
       }
     ]
   },
@@ -11945,12 +12014,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 52,
+    "turns": 53,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 521,
@@ -11958,8 +12027,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -11967,8 +12036,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 722,
@@ -11976,8 +12045,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -12003,8 +12072,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1087,
@@ -12012,8 +12081,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 428,
@@ -12030,8 +12099,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 420,
@@ -12039,8 +12108,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1681,
@@ -12057,8 +12126,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -12066,8 +12135,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -12075,8 +12144,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 2,
         "came": 0,
         "chars": 1175,
@@ -12084,8 +12153,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 2109,
@@ -12093,8 +12162,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 676,
@@ -12102,8 +12171,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 253,
@@ -12111,8 +12180,8 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 2,
         "came": 0,
         "chars": 303,
@@ -12120,8 +12189,8 @@
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 2,
         "came": 0,
         "chars": 9080,
@@ -12138,8 +12207,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 2,
         "came": 0,
         "chars": 1255,
@@ -12147,8 +12216,8 @@
       },
       "THE PEOPLES": {
         "tier": "rules",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -12156,8 +12225,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 245,
@@ -12165,26 +12234,26 @@
       },
       "KNOWN PEOPLE": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
-        "changed": 36,
+        "sent": 53,
+        "against": 42,
+        "changed": 37,
         "came": 0,
-        "chars": 7373,
+        "chars": 7396,
         "row": "npcRegistryDetail"
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
-        "changed": 35,
+        "sent": 53,
+        "against": 42,
+        "changed": 36,
         "came": 0,
-        "chars": 1364,
+        "chars": 1456,
         "row": "couldBeHereDetail"
       },
       "CODEX": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 33,
         "came": 0,
         "chars": 3522,
@@ -12201,8 +12270,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -12210,17 +12279,17 @@
       },
       "PLACE HISTORY": {
         "tier": "now",
-        "sent": 42,
-        "against": 31,
-        "changed": 14,
+        "sent": 43,
+        "against": 32,
+        "changed": 15,
         "came": 1,
-        "chars": 1050,
+        "chars": 1261,
         "row": "placeMemoryDetail"
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 74,
@@ -12228,8 +12297,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1677,
@@ -12237,11 +12306,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 50,
-        "against": 38,
-        "changed": 37,
+        "sent": 51,
+        "against": 39,
+        "changed": 38,
         "came": 2,
-        "chars": 1583,
+        "chars": 1591,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -12255,8 +12324,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 2,
         "came": 0,
         "chars": 2449,
@@ -12264,8 +12333,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 475,
@@ -12273,17 +12342,17 @@
       },
       "ACTIVE QUESTS": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
-        "changed": 33,
+        "sent": 53,
+        "against": 42,
+        "changed": 34,
         "came": 0,
-        "chars": 431,
+        "chars": 400,
         "row": "questsDetail"
       },
       "WHAT MAKES A QUEST": {
         "tier": "rules",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -12291,17 +12360,17 @@
       },
       "STRUCTURED QUESTS": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
-        "changed": 41,
+        "sent": 53,
+        "against": 42,
+        "changed": 42,
         "came": 0,
         "chars": 2903,
         "row": "structuredQuestsDetail"
       },
       "THE REPAIR PANEL": {
         "tier": "rules",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -12309,8 +12378,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 1,
         "came": 0,
         "chars": 988,
@@ -12327,8 +12396,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -12336,17 +12405,17 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
-        "changed": 29,
+        "sent": 53,
+        "against": 42,
+        "changed": 30,
         "came": 0,
-        "chars": 12326,
+        "chars": 12263,
         "row": "factsDetail"
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 9,
         "came": 0,
         "chars": 3628,
@@ -12354,17 +12423,17 @@
       },
       "CHARACTER": {
         "tier": "now",
-        "sent": 52,
-        "against": 41,
-        "changed": 40,
+        "sent": 53,
+        "against": 42,
+        "changed": 41,
         "came": 0,
         "chars": 1510,
         "row": "character"
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 3,
         "came": 0,
         "chars": 1626,
@@ -12372,17 +12441,17 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 50,
-        "against": 38,
-        "changed": 38,
+        "sent": 51,
+        "against": 39,
+        "changed": 39,
         "came": 2,
-        "chars": 4301,
+        "chars": 4409,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 8,
         "came": 0,
         "chars": 682,
@@ -12390,34 +12459,34 @@
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 52,
-        "against": 41,
-        "changed": 41,
+        "sent": 53,
+        "against": 42,
+        "changed": 42,
         "came": 0,
-        "chars": 208
+        "chars": 725
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 52,
-        "against": 41,
-        "changed": 30,
+        "sent": 53,
+        "against": 42,
+        "changed": 31,
         "came": 0,
-        "chars": 508,
+        "chars": 510,
         "row": "namesTakenDetail"
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 46,
-        "against": 33,
-        "changed": 33,
+        "sent": 47,
+        "against": 34,
+        "changed": 34,
         "came": 2,
-        "chars": 1764,
+        "chars": 2311,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 52,
-        "against": 41,
+        "sent": 53,
+        "against": 42,
         "changed": 11,
         "came": 0,
         "chars": 906,
@@ -12425,20 +12494,20 @@
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 52,
-        "against": 41,
-        "changed": 30,
+        "sent": 53,
+        "against": 42,
+        "changed": 31,
         "came": 0,
-        "chars": 1977,
+        "chars": 1948,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 52,
-        "against": 41,
-        "changed": 30,
+        "sent": 53,
+        "against": 42,
+        "changed": 31,
         "came": 0,
-        "chars": 1877,
+        "chars": 1884,
         "row": "choiceWaysDetail"
       },
       "TWO CRAFTS TOGETHER": {
@@ -12452,8 +12521,8 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "now",
-        "sent": 44,
-        "against": 33,
+        "sent": 45,
+        "against": 34,
         "changed": 12,
         "came": 4,
         "chars": 277,
@@ -12478,11 +12547,11 @@
       },
       "PLAYER'S EXACT WORDS": {
         "tier": "player",
-        "sent": 19,
+        "sent": 20,
         "against": 4,
         "changed": 4,
-        "came": 12,
-        "chars": 416,
+        "came": 13,
+        "chars": 518,
         "row": "exactWords"
       },
       "AN ENCOUNTER IS UPON YOU": {
@@ -12505,11 +12574,11 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
-        "sent": 47,
-        "against": 37,
-        "changed": 31,
+        "sent": 48,
+        "against": 38,
+        "changed": 32,
         "came": 1,
-        "chars": 8666,
+        "chars": 8831,
         "row": "caseDetail"
       },
       "RECALLED": {
@@ -12577,8 +12646,8 @@
       },
       "THE ARCH": {
         "tier": "world",
-        "sent": 28,
-        "against": 23,
+        "sent": 29,
+        "against": 24,
         "changed": 0,
         "came": 1,
         "chars": 245,
@@ -12586,8 +12655,8 @@
       },
       "WAYGATE": {
         "tier": "world",
-        "sent": 28,
-        "against": 23,
+        "sent": 29,
+        "against": 24,
         "changed": 0,
         "came": 1,
         "chars": 1137,
@@ -12613,11 +12682,11 @@
       },
       "THIS ONE ENDS NOW": {
         "tier": "player",
-        "sent": 3,
+        "sent": 4,
         "against": 1,
         "changed": 0,
-        "came": 1,
-        "chars": 1279,
+        "came": 2,
+        "chars": 1395,
         "row": "caseEndDetail"
       },
       "SOMETHING HAPPENS": {
@@ -12648,8 +12717,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 5,
-        "against": 4,
+        "sent": 6,
+        "against": 5,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -12657,11 +12726,6 @@
       }
     },
     "runs": [
-      {
-        "chars": 92923,
-        "same": 8776,
-        "first": "WHAT THESE PEOPLE CAN DO"
-      },
       {
         "chars": 92121,
         "same": 37448,
@@ -12856,6 +12920,11 @@
         "chars": 101420,
         "same": 46256,
         "first": "KNOWN PEOPLE"
+      },
+      {
+        "chars": 104607,
+        "same": 46088,
+        "first": "KNOWN PEOPLE"
       }
     ]
   },
@@ -12866,14 +12935,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 1,
-      "said": 2,
-      "bad": 0,
-      "bare": [
-        "Carol"
-      ]
-    },
     {
       "tagged": 2,
       "said": 4,
@@ -13116,6 +13177,11 @@
       "bare": [
         "Storm-Glass"
       ]
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -13140,12 +13206,12 @@
         "out": 2
       },
       "cheap": {
-        "turns": 5,
-        "costed": 5,
-        "plain": 106382,
+        "turns": 6,
+        "costed": 6,
+        "plain": 128370,
         "kept": 70489,
-        "checked": 4,
-        "read": 217160,
+        "checked": 5,
+        "read": 274684,
         "out": 1
       }
     },
@@ -13387,16 +13453,17 @@
     },
     {
       "id": "m10",
-      "ask": "the keeper will name who holds the old counts, and what she will want to see first",
+      "ask": "what Sol will do with the old counts now",
       "asks": [
-        "the keeper will name who holds the old counts, and what she will want to see first"
+        "the keeper will name who holds the old counts, and what she will want to see first",
+        "what Sol will do with the old counts now"
       ],
       "day": 3,
       "beats": 0,
       "at": "wellspring",
       "room": "The Ledger Desks",
-      "on": false,
-      "seen": 3,
+      "on": true,
+      "seen": 4,
       "is": "owed"
     },
     {
@@ -13754,7 +13821,7 @@
       "beats": 12,
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
-      "on": true,
+      "on": false,
       "seen": 4,
       "is": "mystery",
       "answer": "The hand that tied the closed ring sealed itself in the opened seam before the Threnodist halls were built, choosing to hold the made thing's ending patience rather than let it loose or bind it shut forever. It waits still, worn smooth by centuries of choice held in suspension—to release or to endure—unable to decide, and Sol Tidewell's count carries the boundary of that…. The keeper bound itself to the held thing so that neither would drift into decision alone; to serve as witness and weight, keeping the balance until someone walked in who could read what the rings meant and choose for…",
@@ -13795,7 +13862,12 @@
         "name": "The Thin Door"
       },
       "since": 4,
-      "filed": 14
+      "filed": 14,
+      "over": {
+        "day": 4,
+        "by": "told",
+        "how": "Maren chose not to go on past where the light turns, and went back to the sill instead."
+      }
     },
     {
       "id": "m30",
@@ -13857,7 +13929,7 @@
       "beats": 0,
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
-      "on": true,
+      "on": false,
       "seen": 4,
       "is": "mood"
     },
@@ -13885,7 +13957,7 @@
       "day": 4,
       "beats": 11,
       "at": "wellspring_gate_yard",
-      "on": true,
+      "on": false,
       "seen": 4,
       "is": "mystery",
       "answer": "The trough in the stone floor was worn by the keeper's slow, deliberate pacing—or by the keeper's body, rocking in one place with the held thing pressing down, over centuries. It is the shape of waiting made into stone. Each passage of weight ground the channel deeper, one step at a time, until the stone itself became a record of patience. The keeper chose to remain. The wear in the stone is evidence that the choice was kept, day after day, year after year—that the keeper did not break or flee, but stayed and held the balance with the held thing, neither…",
@@ -13937,7 +14009,7 @@
       "day": 4,
       "beats": 3,
       "at": "wellspring_gate_yard",
-      "on": true,
+      "on": false,
       "seen": 4,
       "is": "mystery",
       "answer": "The keeper of the held thing sealed themselves in the opened seam centuries ago, choosing to remain with it—neither releasing it nor binding it forever—as witness and counterweight. They paced the trough into stone over decades and centuries, holding the balance between the held thing's desperate wanting and its terror of consequence, unable to decide alone which mercies to…. The keeper was bound by oath to hold the boundary between the city's knowledge and the quarter's silence, and chose to remain rather than abandon the held thing to its own indecision.",
@@ -13980,22 +14052,33 @@
       "filed": 17
     },
     {
-      "id": "m38",
-      "ask": "who cut the slot, and who it was meant to be seen by",
+      "id": "m39",
+      "ask": "whether the held patience will wait for tomorrow's asking",
       "asks": [
-        "who cut the slot, and who it was meant to be seen by"
+        "whether the held patience will wait for tomorrow's asking"
       ],
       "day": 4,
       "beats": 0,
       "at": "wellspring_gate_yard",
-      "room": "the sealed slot on the hillside",
+      "on": true,
+      "seen": 4
+    },
+    {
+      "id": "m40",
+      "ask": "whether the stranger who never said a feeling aloud will come back",
+      "asks": [
+        "whether the stranger who never said a feeling aloud will come back"
+      ],
+      "day": 4,
+      "beats": 0,
+      "at": "wellspring_gate_yard",
       "on": true,
       "seen": 4
     }
   ],
-  "_caseNo": 38,
+  "_caseNo": 40,
   "_wordsTold": {
-    "tellings": 48,
+    "tellings": 49,
     "said": 2,
     "bare": 2,
     "words": {
@@ -14051,9 +14134,9 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 24,
+    "asked": 25,
     "failed": 0,
-    "cut": 3,
+    "cut": 4,
     "mystery": 18,
     "back": 12,
     "owed": 3,
@@ -14061,23 +14144,15 @@
     "same": 6,
     "clues": 7,
     "loose": 0,
-    "answered": 2,
+    "answered": 3,
     "letGo": 0,
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 529520,
-    "read": 142626,
-    "wrote": 44059,
+    "ms": 568257,
+    "read": 149123,
+    "wrote": 47259,
     "log": [
-      {
-        "day": 3,
-        "id": "m13",
-        "ask": "Sol Tidewell wants to know what else Maren has drawn before she opens the old counts",
-        "is": "mystery",
-        "to": null,
-        "why": "What Maren has drawn shows what Maren has understood. Sol's question is not curiosity; it is measurement of a threshold. The answer will decide whether the old counts open or close."
-      },
       {
         "day": 3,
         "id": "m7",
@@ -14292,6 +14367,14 @@
         "to": "The Thin Door",
         "bigger": true,
         "why": "This made thing and its holder are now one worn weight, and that weight is what Maren has come through the thin door to meet—the choice held in suspension waiting for a stranger who can read the rings to ask it what it…"
+      },
+      {
+        "day": 4,
+        "id": "m29",
+        "ask": "whether to go on past where the light turns",
+        "is": "over",
+        "by": "told",
+        "beats": 12
       }
     ],
     "bent": 10
@@ -14300,16 +14383,16 @@
     "names": 6
   },
   "_routes": {
-    "acts": 33,
+    "acts": 34,
     "sent": {
-      "scene": 31,
+      "scene": 32,
       "journey": 2
     }
   },
   "syncedAt": 1797332007467,
   "_opLedger": {
     "threadOps": {
-      "applied": 9,
+      "applied": 10,
       "rejected": 0,
       "lastWhy": null
     },
@@ -14322,19 +14405,19 @@
   "_regard": {
     "quests": {
       "the-thin-door": {
-        "n": 2
+        "n": 3
       }
     },
-    "n": 39,
+    "n": 40,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 39,
-    "asked": 38,
+    "beats": 40,
+    "asked": 39,
     "failed": 0,
-    "ms": 64998,
-    "read": 53615,
-    "wrote": 5046,
+    "ms": 66495,
+    "read": 54958,
+    "wrote": 5150,
     "up": 2,
-    "down": 15,
+    "down": 16,
     "held": 10,
     "talk": 3,
     "moves": [
@@ -14687,6 +14770,19 @@
         "now": -6,
         "want": "turn back without following through the thin place",
         "how": "you called her down into the trough toward the thin place",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -6,
+        "by": -1,
+        "now": -7,
+        "want": "keep the secret sealed and unread",
+        "how": "you asked the bird aloud what the slot was cut for",
         "held": "",
         "from": "mind",
         "secret": true

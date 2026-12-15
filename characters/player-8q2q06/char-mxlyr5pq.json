@@ -74,6 +74,10 @@
     {
       "abilityId": "shared_grief",
       "level": 1
+    },
+    {
+      "abilityId": "quiet_the_room",
+      "level": 1
     }
   ],
   "alignment": {
@@ -6734,12 +6738,12 @@
     "reason": 3,
     "insight": 7,
     "presence": 3,
-    "rapport": 4,
+    "rapport": 5,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [
     {
       "key": "pattern_sense:anchoring-pattern-recall",
@@ -6757,10 +6761,10 @@
   "ladderPaid": {
     "strength": 3,
     "reason": 3,
-    "rapport": 4,
+    "rapport": 5,
     "craft": 3
   },
-  "companyCapacity": 6,
+  "companyCapacity": 9,
   "equipmentBonusCap": 2,
   "codex": {
     "schemaVersion": 1,
@@ -8574,8 +8578,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797324950433,
-  "rev": 386,
+  "updatedAt": 1797325016783,
+  "rev": 390,
   "corrections": [
     {
       "kind": "purse",
@@ -11428,33 +11432,33 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 4,
+    "level": 5,
     "picks": [
       {
-        "abilityId": "my_reality",
-        "why": "This character already leans on Pattern-Sense and Solved Route to read and shape situations from the inside — My Reality is the natural escalation: where those crafts let them understand a space, this one rewrites what everyone else sees when they enter it, and it rolls on their insight 7 at a cost of only 2pt from their own people.",
+        "abilityId": "memory_palace",
+        "why": "Pattern-Sense is your most-used craft by a wide margin and you play cerebral first — Memory-Palace deepens exactly that signature: it sharpens what you are already doing by letting your own accumulated knowledge accelerate a read, and it trains by the same cog unaided method you already use, so it costs you nothing to adopt.",
         "fit": "strength"
       },
       {
-        "abilityId": "ignore_me",
-        "why": "Cerebral and cautious by play-style, they read every room but have no way to simply exit one unseen — Ignore Me fills that gap at 1pt, rolls insight 7, and gives their calculating, risk-aware character a silent withdrawal option that neither Solved Route nor any other owned craft provides.",
-        "fit": "gap"
-      },
-      {
         "abilityId": "quiet_the_room",
-        "why": "With silver tongue, orator, and high social play the character already commands attention, but Cutting Figure has never been used and they have no owned craft that stops a situation from collapsing into chaos — Quiet the Room ends fear, rage, or panic as a condition, rolls insight 7, costs only 1pt, and is the precise social-control tool missing from an otherwise articulate kit.",
+        "why": "You are social 23 and play cautious 20, yet your kit has no way to end panic, rage, or a rout in the moment — Quiet the Room closes that gap cleanly, rolls on your insight 7, and costs only 1 point, leaving you the second point free.",
         "fit": "gap"
       },
       {
-        "abilityId": "prism_ward",
-        "why": "Pattern-Sense and Order-Sense together say this character watches for hidden structure — Prism Ward is the standing extension of that instinct, stringing a lattice that reports anything crossing it; it rolls insight 7, costs 4pt as an outside-their-peoples reach, but nothing in their own pool offers passive environmental surveillance to match how they already play.",
+        "abilityId": "shielding_word",
+        "why": "Your entire kit is diagnostic and observational — Pattern-Sense, Numen-Sense, Order-Sense — but you have nothing that physically interposes between harm and a person you care about; Shielding Word is your own people's open ward, rolls insight 7, and gives your cautious, generous streak a way to actually protect someone in a crisis moment.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "mind_read_folk",
+        "why": "You read situations constantly (Pattern-Sense 20 uses) but Cold-Read gives you a second, socially-grounded layer — inferring intent and tells from micro-signals is exactly what a silver-tongue orator-scholar does in conversation, it rolls insight 7, and costs only 1 point, pairing naturally with your high social and cerebral play.",
         "fit": "synergy"
       }
     ],
-    "note": "No aspirations are declared, so the shape of this level is entirely about who they have already become: a cerebral, cautious figure who reads spaces and people. The two 1-2pt picks (Ignore Me, Quiet the Room) are efficient and immediately usable; My Reality and Prism Ward are bigger investments that deepen the same signature.",
+    "note": "Two 1-point crafts are on the table this level — Memory-Palace or Cold-Read for 1pt each lets you pick two; Shielding Word and Quiet the Room each cost more and address the real defensive gap in an otherwise all-read, no-ward kit.",
     "uses": {
-      "pattern_sense": 16,
-      "numen_sense": 6,
+      "pattern_sense": 20,
+      "numen_sense": 7,
       "order_sense": 7,
       "formcraft": 4,
       "physicians_tome": 9,
@@ -11462,7 +11466,8 @@
       "solved_route": 8,
       "cutting_figure": 0,
       "spoken-tally": 2,
-      "the_true_figure": 2
+      "the_true_figure": 2,
+      "shared_grief": 5
     }
   },
   "_pendingIntent": null,
@@ -14059,7 +14064,7 @@
       "journey": 2
     }
   },
-  "syncedAt": 1797324826038,
+  "syncedAt": 1797325016783,
   "_opLedger": {
     "threadOps": {
       "applied": 8,
@@ -14080,12 +14085,12 @@
     },
     "n": 34,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 34,
-    "asked": 33,
+    "beats": 35,
+    "asked": 34,
     "failed": 0,
-    "ms": 57739,
-    "read": 46446,
-    "wrote": 4516,
+    "ms": 59207,
+    "read": 47945,
+    "wrote": 4622,
     "up": 2,
     "down": 14,
     "held": 10,
@@ -14603,9 +14608,9 @@
   ],
   "_justLearned": [
     {
-      "abilityId": "shared_grief",
-      "cost": 4,
-      "beat": 69,
+      "abilityId": "quiet_the_room",
+      "cost": 1,
+      "beat": 92,
       "uses": 0
     }
   ],

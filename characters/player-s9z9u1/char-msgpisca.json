@@ -911,12 +911,25 @@
             "cost": "you spoke what mattered to you, risking she might turn away",
             "big": true,
             "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)"
+          },
+          {
+            "day": 5,
+            "scene": "8:5",
+            "turn": 9,
+            "did": "served",
+            "by": 0,
+            "how": "you waited quietly and held her hand steady",
+            "want": "space to find her own pace without pressure",
+            "from": "mind",
+            "cost": "your own need to know what troubles her",
+            "big": true,
+            "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)"
           }
         ],
         "days": [
           5
         ],
-        "big": 4
+        "big": 5
       },
       "craftsAsked": {
         "the ability to release precision without losing presence": 168,
@@ -12708,8 +12721,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797378278681,
-  "rev": 417,
+  "updatedAt": 1797378280175,
+  "rev": 419,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -15717,7 +15730,8 @@
         "turns": 1,
         "costed": 1,
         "plain": 12057,
-        "kept": 61446
+        "kept": 61446,
+        "checked": 1
       }
     }
   },
@@ -15730,15 +15744,15 @@
     },
     "n": 9,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 8,
-    "asked": 8,
+    "beats": 9,
+    "asked": 9,
     "failed": 0,
-    "ms": 14682,
-    "read": 8118,
-    "wrote": 711,
+    "ms": 16177,
+    "read": 9114,
+    "wrote": 810,
     "up": 0,
     "down": 2,
-    "held": 4,
+    "held": 5,
     "talk": 1,
     "moves": [
       {
@@ -15816,6 +15830,19 @@
         "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)",
         "from": "mind",
         "cost": "you spoke what mattered to you, risking she might turn away"
+      },
+      {
+        "day": 5,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "space to find her own pace without pressure",
+        "how": "you waited quietly and held her hand steady",
+        "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)",
+        "from": "mind",
+        "cost": "your own need to know what troubles her"
       }
     ],
     "refused": [
@@ -16212,11 +16239,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 8,
+    "asked": 9,
     "failed": 0,
-    "ms": 8687,
-    "read": 17708,
-    "wrote": 154,
+    "ms": 9404,
+    "read": 19908,
+    "wrote": 171,
     "against": 0,
     "out": 0,
     "untold": 0,

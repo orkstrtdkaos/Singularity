@@ -44659,6 +44659,20 @@ console.log("\n── §556 · every picture the Author page's way (CCODE-870) �
     /if \(words\) \{ const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: `craft-\$\{id\}`, appearance: words, [^\n]*kind: "power", authored: true \}\), "power"\); if \(!r\?\.ok\) return r; \}/.test(kinds));
 }
 
+/* ═════ §557 — EVERY PICTURE KNOWS WHOSE IT IS (CCODE-871) ═════ */
+// Found checking §556 in the browser: your own portrait opened with no subject, so it became a loose moment with nothing to draw from — no "Draw again",
+// no "Describe differently". The picture at the top of a scene, when it is the place's own, and a job's picture of where it is, opened the same way.
+console.log("\n── §557 · every picture knows whose it is (CCODE-871) ──");
+{
+  const A = rd("app.js");
+  check("§557: ⛔ YOUR OWN PORTRAIT NAMES YOU, everywhere it is shown, so it can be redrawn and its words changed",
+    (A.match(/data-lightbox="portrait" data-regen-kind="character" data-regen-subject="\$\{esc\(character\.id \|\| ""\)\}"/g) || []).length === 3
+    && !/data-regen-kind="character" onerror/.test(A));
+  check("§557: …the scene's picture is the PLACE's when it is the place's own picture, and opens as the place",
+    /data-lightbox="scene"\$\{placeShot && location\?\.id \? ` data-regen-kind="location" data-regen-subject="\$\{esc\(location\.id\)\}"` : ""\}/.test(A));
+  check("§557: …and so is a job's picture of where it is", /class="job-banner"[^\n]*data-lightbox="location" data-regen-kind="location" data-regen-subject="\$\{esc\(job\.where\)\}"/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

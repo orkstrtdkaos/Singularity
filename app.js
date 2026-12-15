@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.15";
+const APP_VERSION = "2.39.16";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -26047,7 +26047,7 @@ function renderCharacterScreen() {
   const galleryCount = (character.gallery || []).length;
   chrome(`<div class="screen screen-ground">
     <div class="cs-header">
-      ${character.portrait ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" onerror="this.style.display='none'">` : ""}
+      ${character.portrait ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
       <div class="cs-header-text">
         <h2 style="margin:0">${esc(character.name)}</h2>
         <div class="hint"><span class="trait-tap" data-trait="origin:${esc(character.origin)}" title="tap: lore + mechanics">${esc(character.origin)}</span> · <span class="trait-tap" data-trait="background:${esc(character.background)}" title="tap: lore + mechanics">${esc(character.background)}</span> · level ${character.level} — ${character.xp}/${xpNeed} xp ${infoDot("growth.level")}${character.pendingSubPoints ? ` · <span class="grow-badge">+${character.pendingSubPoints} attribute</span>` : ""}${character.skillPoints ? ` · <span class="grow-badge">${character.skillPoints} skill</span>` : ""}</div>
@@ -28243,7 +28243,7 @@ function renderJobsTab(selId = null) {
     }
     const img = art(job.where);
     panel = `<div class="cs-block job-panel">
-      <div class="job-head">${img ? `<img class="job-banner" src="${esc(img)}" alt="${esc(place(job.where))}" data-lightbox="location" loading="lazy" onerror="this.style.display='none'">` : ""}
+      <div class="job-head">${img ? `<img class="job-banner" src="${esc(img)}" alt="${esc(place(job.where))}" data-lightbox="location" data-regen-kind="location" data-regen-subject="${esc(job.where)}" loading="lazy" onerror="this.style.display='none'">` : ""}
         <div><h3 class="codex-title" style="font-size:16px;margin:0">${esc(job.label)}</h3>
         <div class="hint">at ${esc(place(job.where))} · level ${job.level}, opposing at ${opposed}${job.from ? ` · for ${esc(job.from)}` : ""} · ${Math.round(job.effort * 10) / 10} hand-days of work${cost ? ` · costs ${cost} crystal to send` : ""}</div></div></div>
       <div class="job-needs">${job.needs.map(n => `<span class="hold-chip">${esc(JOB_WORD[n.family] || n.family)}${n.weight > 1 ? ` ×${n.weight}` : ""}${n.what ? ` — ${esc(n.what)}` : ""}</span>`).join("")}</div>
@@ -29186,7 +29186,7 @@ function renderChronicle() {
   chrome(`<div class="screen screen-ground">
     <h2>${esc(character.name)}</h2>
     ${characterTabBar("chronicle")}
-    ${character.portrait ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" onerror="this.style.display='none'">` : ""}
+    ${character.portrait ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
     <h3 style="margin-top:6px">${esc(character.name)}${character.level ? ` · level ${character.level}` : ""}</h3>
     ${character._chronicleError ? `<div class="hint">${esc(character._chronicleError)}</div>` : ""}
     <section><h3>The story so far</h3>
@@ -32015,7 +32015,7 @@ function renderPlay(turn, opts = {}) {
           character screen and in the gallery, so the face you play as was two clicks away from every scene. Same `data-lightbox`
           and `data-regen-kind` hooks the big one carries, so tapping it opens and re-minting works from here too. */""}
     <div class="sb-ident">
-      ${character.portrait ? `<img class="sb-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" onerror="this.style.display='none'">` : ""}
+      ${character.portrait ? `<img class="sb-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
       <div class="sb-ident-who">
         <h2>${esc(character.name)}</h2>
         <div class="meta">${esc(character.origin)} · ${esc(character.background)} · level ${character.level} (${character.xp} xp)</div>
@@ -32288,7 +32288,7 @@ function renderPlay(turn, opts = {}) {
   // rule — one source of truth for "what kind of thing is this", so the colour can never contradict the mechanics.
   const encKindNow = (() => { const e = activeEnc(); return e ? encounterKind(e.def) : null; })();
   let main = `<div tabindex="-1" class="play${activeEnc()?.state?.mode === "skill_battle" ? " play-in-fight" : ""}${encKindNow ? ` enc-kind-${encKindNow}` : ""}">
-    ${banner ? `<img class="scene-banner" data-lightbox="scene" src="${esc(banner)}" alt="${esc(location.name)}" onerror="this.style.display='none'">` : ""}
+    ${banner ? `<img class="scene-banner" data-lightbox="scene"${placeShot && location?.id ? ` data-regen-kind="location" data-regen-subject="${esc(location.id)}"` : ""} src="${esc(banner)}" alt="${esc(location.name)}" onerror="this.style.display='none'">` : ""}
     ${(() => {
       // ⛔ CCODE-359 — ANOTHER TRAVELER IS HERE. Quiet, one line, and a door: the meeting is the players' to make.
       if (sharedScene) return "";

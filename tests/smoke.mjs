@@ -22656,7 +22656,7 @@ await (async () => {
   // a real offer. It did not before: `regenerateImage` re-derives its own prompt, so the composer at the
   // call site only ever saw a re-describe or a prompt-only tile.
   check("CCODE-198: Draw again composes for a record-backed subject, not just a re-describe",
-    /const rawWords = describe \|\| \(record \? regenPromptFor\(record, it\.regen\.kind/.test(app198),
+    /const rawWords = said \? regenPromptFor\(said, it\.regen\.kind, \{ promptOpts: regenOpts \}\) : describe \|\| \(record \? regenPromptFor\(record, it\.regen\.kind/.test(app198),   // CCODE-870: changed words take the look's place first
     "without this, the button Erik was pointed at does not use the feature he was pointed at it for");
   // 2 · ⚠️ AND THE LIKENESS SURVIVES IT. `promptOverride` deliberately skips `withLikeness`, so composing
   // the bare assembly would have thrown away every look the player kept — a silent cost paid on the exact

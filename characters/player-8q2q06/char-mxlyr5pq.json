@@ -1181,7 +1181,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -7,
+      "relationship": -6,
       "history": [
         "[d4] stood beside Maren at the sill while she promised the held patience she would ask again; said 'daily' and found it held",
         "[d4] Stood on the step beside Maren while Motet named Ysenkar.",
@@ -1232,20 +1232,8 @@
           5,
           6
         ],
-        "big": 8,
+        "big": 9,
         "log": [
-          {
-            "day": 4,
-            "scene": "9:4",
-            "turn": 41,
-            "did": "crossed",
-            "by": -1,
-            "how": "you saw “The Thin Door” through",
-            "want": "Maren turns back without crossing through",
-            "from": "record",
-            "secret": true,
-            "side": true
-          },
           {
             "day": 4,
             "scene": "9:4",
@@ -1369,6 +1357,18 @@
             "want": "to know what happened to Ysenkar Vael and bear witness to it rightly",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 6,
+            "scene": "11:6",
+            "turn": 61,
+            "did": "served",
+            "by": 1,
+            "how": "you sat in stillness and let the basin answer without words",
+            "want": "to understand what the bowl holds and what Ysenkar kept",
+            "from": "mind",
+            "cost": "your comfort and time, sitting hurt and stiff for hours",
+            "big": true
           }
         ],
         "against": {
@@ -9170,8 +9170,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797347459979,
-  "rev": 520,
+  "updatedAt": 1797347461585,
+  "rev": 522,
   "corrections": [
     {
       "kind": "purse",
@@ -12915,11 +12915,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 80,
+    "asked": 81,
     "failed": 0,
-    "ms": 111150,
-    "read": 230430,
-    "wrote": 5909,
+    "ms": 111900,
+    "read": 233713,
+    "wrote": 5926,
     "against": 1,
     "out": 6,
     "untold": 0,
@@ -14280,7 +14280,7 @@
         "costed": 46,
         "plain": 269164,
         "kept": 1929877,
-        "checked": 39,
+        "checked": 40,
         "read": 1456083,
         "out": 2
       },
@@ -16037,31 +16037,17 @@
     },
     "n": 61,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 62,
-    "asked": 60,
+    "beats": 63,
+    "asked": 61,
     "failed": 0,
-    "ms": 104363,
-    "read": 85266,
-    "wrote": 8001,
-    "up": 8,
+    "ms": 105957,
+    "read": 86576,
+    "wrote": 8113,
+    "up": 9,
     "down": 23,
     "held": 16,
     "talk": 4,
     "moves": [
-      {
-        "day": 3,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -1,
-        "by": 0,
-        "now": -1,
-        "want": "to know the truth of what happened at the door",
-        "how": "you told her plainly how the way in shut behind you",
-        "held": "they are on the other side of “The Thin Door”",
-        "from": "mind",
-        "cost": "you risked showing her you understand more than you have said",
-        "secret": true
-      },
       {
         "day": 3,
         "id": "sol-tidewell-old-counts",
@@ -16562,6 +16548,19 @@
         "how": "you followed the ruts to the water end and saw what she left",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -7,
+        "by": 1,
+        "now": -6,
+        "want": "to understand what the bowl holds and what Ysenkar kept",
+        "how": "you sat in stillness and let the basin answer without words",
+        "held": "",
+        "from": "mind",
+        "cost": "your comfort and time, sitting hurt and stiff for hours"
       }
     ],
     "refused": [

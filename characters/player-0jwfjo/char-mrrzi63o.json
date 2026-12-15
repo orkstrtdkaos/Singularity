@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 125,
+  "xp": 127,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -63,7 +63,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 113,
+  "energy": 108,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -178,157 +178,213 @@
         "player": null,
         "summary": "Brynjar wakes in the Crow and Thistle on day 4; the valley has changed around him overnight — water clean, Grael dead, Loki's name in the air — and the road north waits.",
         "narration": "Morning comes to the Crossing the way it always does — sideways, through gaps between buildings that were never meant to align. You wake in the second-door room at the Crow and Thistle with Freki's weight against your shins and the smell of woodsmoke and cooling tallow. The straw bed held you well enough. Your axe is where you left it, your shield leaned against the door-peg, pack buckled at the foot of the frame.\n\nDownstairs, the common room is half-awake. Two travellers eat in silence at the near table. Doss Halveck moves between taps with the unhurried efficiency of a woman who has been doing this since before you were born, setting out bread and hard cheese without being asked. The morning light is pale and flat — mid-autumn thin. Freki drops from the bed and shakes once, nosing toward the door.\n\nThe news that reached you overnight is of the kind that settles in quietly and changes the texture of things without announcing itself. The water is clean — has been clean, the valley got on with it without ceremony. Upstream from that: an administrator's decree that someone else handled; a shrine at a gate you know by name but not by road; something moving on the moorland north that sent a warden on shadow-wings. The Crossing knows most of it already, in the way the Crossing knows things — a word at a table, a chalk-board update, someone's face when they heard the news about Grael. Overseer Grael of the Edge District, a Lattice-Cities man, dead before the knife reached its intended mark. The name Loki is in the air here and the air is not sure what to do with it.\n\nFreki sits at the door and looks back at you. The question this morning is the same one it was when you wrote Ragnar's name on the chalk-board and went to sleep — north, and by what road."
+      },
+      {
+        "player": "I’m going to gather Ragnar Solmyr as well as any other companions I may have with me or I know of and prepare to make a journey to the closest Coastal city or town.",
+        "summary": "Brynjar spent the afternoon searching the Crossing for Ragnar and Maret to gather them for the northern journey. Neither could be found, and he went on with only Freki.",
+        "narration": "You settle the bill with Doss, shoulder the Traveler's Pack, and go looking for the people you mean to take north. The Hub Hall is the first stop. The chalk-board is the same column you wrote on that morning, and under your own line there is nothing in Ragnar's hand. You ask two lamplighters and a woman selling pins at the arch. Nobody remembers a hard-built man with a jawbone necklace. One of them says a lot of men like that pass through before noon, and none of them leave a name.\n\nThe afternoon thins out. You walk the Drill Ward's edge, ask at a fencing hall, and try the common room at the Crow and Thistle a second time, where Doss only shakes her head without looking up from her taps. Nobody has seen him since first light. Maret is no easier to find. She was at the Marchward fire-pit last you knew, and a woman in grey wool who keeps quiet on purpose does not turn up because you want her to. You come out of the last door with the road half-planned and nobody beside you but Freki, who has been at your heel all afternoon and sits down the moment you stop.\n\nYour pack is ready and the light is going amber. The name on the chalk-board will have to do the asking for you. You can wait on it, you can go and look where the Marchers keep their yards, or you can stop looking and go north on your own.",
+        "degree": "failure",
+        "at": "2026-12-15T23:23:10.292Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "doss",
+            "name": "Doss Halveck",
+            "said": "Doss",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "ragnar-solmyr",
+            "name": "Ragnar Solmyr",
+            "said": "Ragnar",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "sera",
+            "name": "Maret Threnwick",
+            "said": "Maret",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "Morning comes to the Crossing the way it always does — sideways, through gaps between buildings that were never meant to align. You wake in the second-door room at the Crow and Thistle with Freki's weight against your shins and the smell of woodsmoke and cooling tallow. The straw bed held you well enough. Your axe is where you left it, your shield leaned against the door-peg, pack buckled at the foot of the frame.\n\nDownstairs, the common room is half-awake. Two travellers eat in silence at the near table. Doss Halveck moves between taps with the unhurried efficiency of a woman who has been doing this since before you were born, setting out bread and hard cheese without being asked. The morning light is pale and flat — mid-autumn thin. Freki drops from the bed and shakes once, nosing toward the door.\n\nThe news that reached you overnight is of the kind that settles in quietly and changes the texture of things without announcing itself. The water is clean — has been clean, the valley got on with it without ceremony. Upstream from that: an administrator's decree that someone else handled; a shrine at a gate you know by name but not by road; something moving on the moorland north that sent a warden on shadow-wings. The Crossing knows most of it already, in the way the Crossing knows things — a word at a table, a chalk-board update, someone's face when they heard the news about Grael. Overseer Grael of the Edge District, a Lattice-Cities man, dead before the knife reached its intended mark. The name Loki is in the air here and the air is not sure what to do with it.\n\nFreki sits at the door and looks back at you. The question this morning is the same one it was when you wrote Ragnar's name on the chalk-board and went to sleep — north, and by what road.",
-      "sceneSummary": "Brynjar wakes in the Crow and Thistle on day 4; the valley has changed around him overnight — water clean, Grael dead, Loki's name in the air — and the road north waits.",
+      "narration": "You settle the bill with Doss, shoulder the Traveler's Pack, and go looking for the people you mean to take north. The Hub Hall is the first stop. The chalk-board is the same column you wrote on that morning, and under your own line there is nothing in Ragnar's hand. You ask two lamplighters and a woman selling pins at the arch. Nobody remembers a hard-built man with a jawbone necklace. One of them says a lot of men like that pass through before noon, and none of them leave a name.\n\nThe afternoon thins out. You walk the Drill Ward's edge, ask at a fencing hall, and try the common room at the Crow and Thistle a second time, where Doss only shakes her head without looking up from her taps. Nobody has seen him since first light. Maret is no easier to find. She was at the Marchward fire-pit last you knew, and a woman in grey wool who keeps quiet on purpose does not turn up because you want her to. You come out of the last door with the road half-planned and nobody beside you but Freki, who has been at your heel all afternoon and sits down the moment you stop.\n\nYour pack is ready and the light is going amber. The name on the chalk-board will have to do the asking for you. You can wait on it, you can go and look where the Marchers keep their yards, or you can stop looking and go north on your own.",
+      "sceneSummary": "Brynjar spent the afternoon searching the Crossing for Ragnar and Maret to gather them for the northern journey. Neither could be found, and he went on with only Freki.",
       "choices": [
         {
-          "label": "Go down and ask Doss what the Crossing is saying about Grael's death — she hears everything before the chalk-board does",
+          "label": "Walk the Drill Ward yards and ask the fencing halls for Ragnar by name",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.2
+            "violence_peace": -0.2
           },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": false,
+          "_n": 0
+        },
+        {
+          "label": "Sit by the chalk-board until dusk and see who reads your message",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "ask"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false
-        },
-        {
-          "label": "Check the Hub Hall chalk-board — see if Ragnar has answered, and read what else the board is carrying this morning",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {
-            "concrete_abstract": -0.1
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
+            "careful",
             "scout"
           ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": true
+          "abilityId": "read_the_fight",
+          "spend": "conserve",
+          "trivial": false,
+          "_n": 1
         },
         {
-          "label": "Eat, settle the room, and step out into the Crossing — put your feet to the road north toward the Mudrun, twenty days spinward",
+          "label": "Stop looking: leave the Crossing now, with Freki, for the coast road",
           "attribute": "physical",
           "subAttribute": "strength",
-          "axes": {
-            "chaos_order": 0.1
-          },
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "travel"
           ],
-          "abilityId": "long_road",
-          "energyCost": 3,
-          "trivial": false
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": true,
+          "_n": 2
         }
       ],
-      "scene": {
-        "setting": "Interior of the Crow and Thistle, second-door room and common room below. Morning light, pale and flat through gaps in the shutters. Woodsmoke, tallow, bread smell from downstairs.",
-        "npcsPresent": [
-          {
-            "name": "Doss Halveck",
-            "state": "Moving between taps, setting out bread and hard cheese for the morning crowd, unhurried."
-          },
-          {
-            "name": "Freki",
-            "state": "Sitting at the door, looking back at Brynjar — ready to move."
-          }
-        ],
-        "objects": [
-          "Hand-Axe on the floor beside the bed",
-          "Round Shield leaned against the door-peg",
-          "Traveler's Pack buckled at the foot of the frame",
-          "Straw bed, recently slept in"
-        ],
-        "threads": [
-          "Ragnar's answer (or silence) on the Hub Hall chalk-board",
-          "Loki's name and Grael's death in the Crossing's air",
-          "The road north — Mudrun or Longshore"
-        ]
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
+      "ledgerEvents": [],
+      "questUpdates": [],
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "doss-halveck",
-          "age": 54,
-          "note": "Working the morning shift; common room half-awake around her.",
-          "statusNote": "Behind the bar at the Crow and Thistle, working the morning hours."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "cairnhold",
-          "label": "Cairnhold",
-          "kind": "place",
-          "fact": "The water crisis is over — the valley's boiling is done, springs running clean again, the valley got on with it without ceremony.",
-          "links": [
-            "brynjar-andyrsson-thread",
-            "the-crossing"
-          ]
+          "npcId": "ragnar-solmyr",
+          "here": false,
+          "note": "Brynjar searched the Hub Hall and the Drill Ward for him this afternoon; no sign.",
+          "status": "active"
         },
         {
-          "topic": "power-undercount",
-          "label": "The Undercount",
-          "kind": "faction",
-          "fact": "Overseer Grael of the Edge District — a Lattice-Cities man — was killed at the Grand Lattice by a knife meant for The Still Lattice, sent by the one called Loki. The Crossing knows the face. The name Loki sits uneasily in the air.",
-          "links": [
-            "the-crossing",
-            "gen-the-waygate"
-          ]
+          "op": "update",
+          "npcId": "maret-threnwick",
+          "here": false,
+          "note": "Brynjar looked for her around the Crossing; she is not to be found.",
+          "status": "active"
+        },
+        {
+          "op": "update",
+          "npcId": "doss",
+          "here": true,
+          "note": "Told Brynjar again that nobody has seen Ragnar since first light."
         }
       ],
+      "scene": {
+        "setting": "The Crossing, late afternoon. Brynjar has finished his search of the Hub Hall and the Drill Ward and stands in the street outside the Crow and Thistle, pack on his back, light going amber.",
+        "room": null,
+        "npcsPresent": [
+          {
+            "name": "Freki",
+            "state": "Sitting at Brynjar's heel, watching the street."
+          }
+        ],
+        "objects": [
+          "Hand-Axe at your belt",
+          "Round Shield on your back",
+          "Traveler's Pack buckled and ready",
+          "Chalk-board message for Ragnar at the Hub Hall"
+        ],
+        "threads": [
+          "Ragnar's answer (or silence) on the Hub Hall chalk-board",
+          "The road north: Mudrun or Longshore",
+          "Maret's whereabouts"
+        ]
+      },
       "timeOps": {
-        "hoursPassed": 8,
-        "why": "full night's sleep from before dawn to morning"
+        "hoursPassed": 3,
+        "why": "an afternoon spent searching the Crossing for Ragnar and Maret"
       },
-      "characterDeltas": {
-        "health": 3,
-        "energy": 40
-      },
-      "sceneEnded": false
+      "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "doss",
+          "name": "Doss Halveck",
+          "said": "Doss",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "ragnar-solmyr",
+          "name": "Ragnar Solmyr",
+          "said": "Ragnar",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "sera",
+          "name": "Maret Threnwick",
+          "said": "Maret",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
     },
     "sceneState": {
-      "setting": "Interior of the Crow and Thistle, second-door room and common room below. Morning light, pale and flat through gaps in the shutters. Woodsmoke, tallow, bread smell from downstairs.",
+      "setting": "The Crossing, late afternoon. Brynjar has finished his search of the Hub Hall and the Drill Ward and stands in the street outside the Crow and Thistle, pack on his back, light going amber.",
+      "room": null,
       "npcsPresent": [
         {
-          "name": "Doss Halveck",
-          "state": "Moving between taps, setting out bread and hard cheese for the morning crowd, unhurried."
-        },
-        {
           "name": "Freki",
-          "state": "Sitting at the door, looking back at Brynjar — ready to move."
+          "state": "Sitting at Brynjar's heel, watching the street."
         }
       ],
       "objects": [
-        "Hand-Axe on the floor beside the bed",
-        "Round Shield leaned against the door-peg",
-        "Traveler's Pack buckled at the foot of the frame",
-        "Straw bed, recently slept in"
+        "Hand-Axe at your belt",
+        "Round Shield on your back",
+        "Traveler's Pack buckled and ready",
+        "Chalk-board message for Ragnar at the Hub Hall"
       ],
       "threads": [
         "Ragnar's answer (or silence) on the Hub Hall chalk-board",
-        "Loki's name and Grael's death in the Crossing's air",
-        "The road north — Mudrun or Longshore"
+        "The road north: Mudrun or Longshore",
+        "Maret's whereabouts"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 4,
-    "hour": 16,
+    "hour": 19,
     "realAnchor": null
   },
   "companions": [
@@ -432,7 +488,11 @@
       "pronouns": "he/him",
       "_backfilledFrom": "establishedFacts",
       "met": 1,
-      "sex": "male"
+      "sex": "male",
+      "domains": {
+        "primary": "stillhold"
+      },
+      "domainsSource": "derived"
     },
     "wardhouse-officer": {
       "id": "wardhouse-officer",
@@ -494,7 +554,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d1] Told Brynjar the side door opens onto the east lane — north fork to the waygate, south fork to the Stillhold road. Watched him and Freki with the stillness of someone making a decision.",
         "[d3] Gave Brynjar a room and a bowl of barley soup without ceremony at the small hours of morning. Set a bowl of water on the flagstone for Freki unprompted.",
         "[d3] Told Brynjar that Ragnar left heading widdershins around first light; Maret never came in through the Crow and Thistle at all — no gate-log entry matching her description.",
         "[d3] Told Brynjar that Ragnar left before first light heading widdershins and cannot be reached directly; offered to put word on the waygate chalk-board. Named Longshore (sixty days spinward) as the nearest proper hire-port, and the Mudrun river road (twenty days spinward) as the closer option for…",
@@ -503,7 +562,8 @@
         "[d3] Working the bar while Brynjar holds his standoff with the heavy-wool man; uninvolved this beat",
         "[d4] Brynjar stood and left the heavy-wool man's table without incident; Doss working the room, uninvolved this beat",
         "[d4] Spotted Brynjar returning late and told him the second-door room was made up without being asked; no conversation beyond that.",
-        "[d4] Working the morning shift; common room half-awake around her."
+        "[d4] Working the morning shift; common room half-awake around her.",
+        "[d4] Told Brynjar again that nobody has seen Ragnar since first light."
       ],
       "knownFacts": [
         "Doss kept the bundle because it felt deliberate, not lost",
@@ -535,7 +595,7 @@
       "people": "human",
       "peopleSource": "generated",
       "appearance": "A stout woman in her mid-fifties, broad through the shoulders, heavy-handed in the way of someone who has carried kegs since she was fifteen. Skin the colour of old oak, short grey hair kept close to the skull for practicality. A crescent scar at the left jaw from a long-ago disagreement. Apron is clean — she changes it twice a day on principle. Eyes the flat, still grey of a whetstone, and about as yielding.",
-      "met": 11,
+      "met": 12,
       "sex": "female",
       "age": 54
     },
@@ -551,7 +611,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] Passed through the waygate with Brynjar, now reading the hall's exits on arrival.",
         "[d1] Took a position with his back to a pillar — watching exits and arriving faces. Said nothing during the log-in. Did his work.",
         "[d1] Registered Chernak's presence in his hall-sweep without comment.",
         "[d1] Heard Brynjar's inquiry about the Coliseum; glanced at him once then returned attention to the widdershins threshold.",
@@ -560,7 +619,8 @@
         "[d1] Jaw settled — confirmed shape, no comment. Still watching the middle distance.",
         "[d1] Read the debt cord's shape plainly — named the restricted creditor as inside standing, the seven-year hold as a leash, and the real question as what they wanted Maret doing on that road at that moment.",
         "[d1] Heard Maret's hard stop and said nothing — processing it the same way he processes a fight's tell.",
-        "[d1] Acknowledged Brynjar's departure with a lifted chin — no words needed."
+        "[d1] Acknowledged Brynjar's departure with a lifted chin — no words needed.",
+        "[d4] Brynjar searched the Hub Hall and the Drill Ward for him this afternoon; no sign."
       ],
       "knownFacts": [
         "Route-knowledge before a delivery means someone already knew the debt existed, the cord was moving, and the road it would take — planning, not surveillance; inside information, not hired eyes.",
@@ -797,7 +857,8 @@
         }
       },
       "lastVisit": 3,
-      "vectorsKnown": []
+      "vectorsKnown": [],
+      "seen": 4
     },
     "gen-the-colosseum": {
       "visits": 1,
@@ -1200,7 +1261,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 2,
+    "turnsSinceOffer": 3,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -8266,7 +8327,7 @@
     ],
     "worldMovedOnSeen": {
       "water_crisis": {
-        "beats": 1
+        "beats": 2
       }
     },
     "seatsTaken": {
@@ -9325,21 +9386,21 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.237525048204931,
-    "cerebral": 10.983797312571854,
-    "strategic": 8.647566694123132,
-    "ruthless": 1.1117946436953927,
-    "social": 8.28905276929463,
-    "cautious": 9.197741062067367,
-    "generous": 0.9648259309775896,
-    "patient": 1.422821374568615
+    "leadership": 3.1565869219998075,
+    "cerebral": 10.709202379757556,
+    "strategic": 10.431377526770053,
+    "ruthless": 1.083999777603008,
+    "social": 8.081826450062264,
+    "cautious": 8.967797535515682,
+    "generous": 1.94070528270315,
+    "patient": 1.3872508402043995
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "banner"
   ],
-  "actionCount": 64,
+  "actionCount": 65,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10477,8 +10538,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797376909184,
-  "rev": 329,
+  "updatedAt": 1797376990293,
+  "rev": 330,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -10621,7 +10682,7 @@
           "entityId": "doss-halveck",
           "type": "npc",
           "birthWeight": 2,
-          "engagementScore": 0,
+          "engagementScore": 2,
           "tier": "fresh",
           "rating": "R+",
           "provenance": {
@@ -10633,7 +10694,12 @@
             "hint": "Doss, the innkeep at the Crow and Thistle — fifties, stout, sharp, reads strangers faster than they read themselves; kee",
             "why": "Doss is a named, established NPC the fiction has introduced as a central information source for the Sera thread and road"
           },
-          "attentionHistory": [],
+          "attentionHistory": [
+            {
+              "kind": "interact",
+              "day": 4
+            }
+          ],
           "createdDay": 1,
           "repaired": false,
           "stubbed": false,
@@ -10644,7 +10710,8 @@
               "note": "A knife-fight broke out between two drovers in the Crow and Thistle's common room; Doss put one man on the floor herself and barred both from the premises, and word of it is already spreading the short distance up the road — the inn has a reputation now, however small and local.",
               "outcome": "progress"
             }
-          ]
+          ],
+          "lastAttentionDay": 4
         },
         "peopleSource": "generated",
         "domainsSource": "generated",
@@ -10954,7 +11021,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 30,
+    "the_center": 31,
     "the_palelands": 3
   },
   "practice": {
@@ -11073,10 +11140,18 @@
       "startDay": 88,
       "endDay": 88,
       "beats": 1
+    },
+    {
+      "id": "sess-9",
+      "startedAt": "2026-12-15T23:23:10.261Z",
+      "lastAt": "2026-12-15T23:23:10.261Z",
+      "startDay": 168,
+      "endDay": 168,
+      "beats": 1
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1792509929077,
+  "syncedAt": 1797376909184,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -11088,25 +11163,26 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 61,
-    "choices": 61,
-    "scene": 61,
-    "npcUpdates": 55,
+    "sceneSummary": 62,
+    "choices": 62,
+    "scene": 62,
+    "npcUpdates": 56,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 7,
-    "timeOps": 53,
+    "timeOps": 54,
     "codexUpdates": 46,
-    "sceneEnded": 18,
-    "characterDeltas": 22,
+    "sceneEnded": 19,
+    "characterDeltas": 23,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
     "questUpdates": 5,
     "stageOps": 2,
-    "factUpdates": 2
+    "factUpdates": 2,
+    "names": 1
   },
-  "_opTurns": 61,
+  "_opTurns": 62,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11212,16 +11288,16 @@
   "skillUses": {
     "negotiate": 11,
     "careful": 10,
-    "help": 2,
-    "plan": 2,
+    "help": 3,
+    "plan": 3,
     "guard": 1,
     "sustain": 2,
     "study": 9,
-    "travel": 10,
+    "travel": 11,
     "ask": 2,
     "lead": 1,
     "scout": 7,
-    "prepare": 1,
+    "prepare": 2,
     "meditate": 1,
     "threaten": 1,
     "investigate": 1,
@@ -11873,5 +11949,98 @@
     "regionId": "valley",
     "keys": {}
   },
-  "damagesClosed": {}
+  "damagesClosed": {},
+  "_routes": {
+    "acts": 1,
+    "sent": {
+      "scene": 1
+    }
+  },
+  "_regard": {
+    "quests": {
+      "brynjar-andyrsson-thread": {
+        "n": 2
+      }
+    },
+    "n": 1
+  },
+  "_ideaAgo": 1,
+  "_safeFor": 1,
+  "_choiceFit": {
+    "turns": 1,
+    "choices": 3,
+    "fitting": 3,
+    "hardestFits": 1,
+    "hard": 0,
+    "withCompany": 1,
+    "theirs": 0,
+    "reach": 0
+  },
+  "_choiceLed": [
+    ""
+  ],
+  "_namesTold": {
+    "since": "2026-12-15T23:23:10.257Z",
+    "read": 1,
+    "found": 0,
+    "last": []
+  },
+  "_sincePair": 6,
+  "filmsUnlocked": {
+    "film_arcs_and_powers": 168,
+    "film_breaking_building": 168,
+    "film_life_death": 168
+  },
+  "_exchangeReceipts": [],
+  "caseFiles": [
+    {
+      "id": "m1",
+      "ask": "Ragnar's answer (or silence) on the Hub Hall chalk-board",
+      "asks": [
+        "Ragnar's answer (or silence) on the Hub Hall chalk-board"
+      ],
+      "day": 4,
+      "beats": 0,
+      "at": "the_crossing",
+      "on": true,
+      "seen": 4
+    },
+    {
+      "id": "m2",
+      "ask": "The road north: Mudrun or Longshore",
+      "asks": [
+        "The road north: Mudrun or Longshore"
+      ],
+      "day": 4,
+      "beats": 0,
+      "at": "the_crossing",
+      "on": true,
+      "seen": 4
+    },
+    {
+      "id": "m3",
+      "ask": "Maret's whereabouts",
+      "asks": [
+        "Maret's whereabouts"
+      ],
+      "day": 4,
+      "beats": 0,
+      "at": "the_crossing",
+      "on": true,
+      "seen": 4
+    }
+  ],
+  "_caseNo": 3,
+  "storyBefore": [],
+  "_ends": {
+    "days": [
+      {
+        "day": 4,
+        "open": 0,
+        "plans": 0,
+        "closed": 0,
+        "told": 0
+      }
+    ]
+  }
 }

@@ -65,7 +65,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 82,
+  "energy": 77,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1383,7 +1383,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d7] Took the first bowl at the fire; his brother's boat leaves north at first light.",
         "[d8] Watching from his lamp as the keel casts off."
@@ -1405,7 +1405,24 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 2
+      "met": 2,
+      "regard": {
+        "days": [
+          8
+        ],
+        "log": [
+          {
+            "day": 8,
+            "scene": "6:8",
+            "turn": 19,
+            "did": "served",
+            "by": 1,
+            "how": "you took passage on deck and offered your strength pushing off",
+            "want": "cargo and crew safe north without paying extra hands",
+            "from": "mind"
+          }
+        ]
+      }
     },
     "mudrun-prop-girl": {
       "id": "mudrun-prop-girl",
@@ -11414,8 +11431,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797378202271,
-  "rev": 373,
+  "updatedAt": 1797378235887,
+  "rev": 375,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11994,7 +12011,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 49,
+    "the_center": 50,
     "the_palelands": 3
   },
   "practice": {
@@ -13035,9 +13052,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 11,
+    "acts": 12,
     "sent": {
-      "scene": 10,
+      "scene": 11,
       "journey": 1
     },
     "missed": 1,
@@ -13063,13 +13080,13 @@
     },
     "n": 19,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 3,
-    "asked": 3,
+    "beats": 4,
+    "asked": 4,
     "failed": 0,
-    "ms": 4915,
-    "read": 3916,
-    "wrote": 339,
-    "up": 1,
+    "ms": 7566,
+    "read": 5295,
+    "wrote": 537,
+    "up": 2,
     "down": 0,
     "held": 0,
     "talk": 0,
@@ -13083,6 +13100,18 @@
         "now": 1,
         "want": "work to begin, boats ready to launch",
         "how": "you fixed your mind on the boats and their northward road",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "mudrun-stooped-man",
+        "name": "Aldous Fenwick",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "cargo and crew safe north without paying extra hands",
+        "how": "you took passage on deck and offered your strength pushing off",
         "held": "",
         "from": "mind"
       }
@@ -13426,7 +13455,8 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "tries": 1
     }
   ],
   "_caseNo": 8,
@@ -13611,5 +13641,11 @@
     "warned": 3,
     "again": 0,
     "last": []
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
   }
 }

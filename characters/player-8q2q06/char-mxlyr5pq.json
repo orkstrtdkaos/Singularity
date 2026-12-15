@@ -564,7 +564,7 @@
       "startedAt": "2026-12-13T14:53:37.286Z",
       "startedWorldDay": 166,
       "stageStartedAt": 9,
-      "livedAskedAt": 57,
+      "livedAskedAt": 65,
       "livedNo": [
         "s1"
       ]
@@ -634,7 +634,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": 0,
+      "relationship": -1,
       "history": [
         "[d1] Named by Ilse as someone who would recognise the salt-coated man.",
         "[d3] Named by Sol as the last living student of the hand that tied the closed ring, and the keeper who reads closing paths at the Brine Stair.",
@@ -660,7 +660,28 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "met": 2
+      "met": 2,
+      "regard": {
+        "against": {
+          "quest": "the-thin-door",
+          "title": "The Thin Door",
+          "day": 3,
+          "want": "to control how and where knowledge of the rings is revealed"
+        },
+        "log": [
+          {
+            "day": 3,
+            "scene": "6:3",
+            "turn": 7,
+            "did": "crossed",
+            "by": -1,
+            "how": "you named the closed ring before she asked, forcing her hand",
+            "want": "to control how and where knowledge of the rings is revealed",
+            "from": "mind",
+            "secret": true
+          }
+        ]
+      }
     },
     "carol-lyall-bonesetter": {
       "id": "carol-lyall-bonesetter",
@@ -830,7 +851,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": 2,
+      "relationship": 1,
       "history": [
         "[d3] Read Maren's closed ring and judged its wind true; asked who showed her the second ring and did not press when Maren was silent; offered her a seat before opening the old pages.",
         "[d3] Read all four of Maren's drawings in order, overlaid the stone spiral and the closed ring against the lamp, called them one wind with open gaps and a single shut ring, and set a question about who in the shed quarter already knows before she will open the counts.",
@@ -923,12 +944,24 @@
             "cost": "you folded the ring away unread, trusting her judgment over your own",
             "big": true,
             "held": "they are on the other side of “The Thin Door”"
+          },
+          {
+            "day": 3,
+            "scene": "6:3",
+            "turn": 7,
+            "did": "crossed",
+            "by": -1,
+            "how": "you revealed the ring's nature through Sol before Motet could question you",
+            "want": "to decide whether Maren can be trusted with the sealed secret",
+            "from": "mind",
+            "secret": true
           }
         ],
         "against": {
           "quest": "the-thin-door",
           "title": "The Thin Door",
-          "day": 3
+          "day": 3,
+          "want": "to decide whether Maren can be trusted with the sealed secret"
         }
       },
       "roleSince": 168
@@ -8007,8 +8040,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303047447,
-  "rev": 258,
+  "updatedAt": 1797303050140,
+  "rev": 261,
   "corrections": [
     {
       "kind": "purse",
@@ -10690,15 +10723,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 31,
+    "asked": 32,
     "failed": 0,
-    "ms": 38802,
-    "read": 86145,
-    "wrote": 1928,
+    "ms": 41361,
+    "read": 89363,
+    "wrote": 2160,
     "against": 1,
     "out": 2,
     "untold": 0,
-    "dropped": 15,
+    "dropped": 17,
     "log": [
       {
         "day": 2,
@@ -10734,18 +10767,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 2,
-        "kind": "out",
-        "words": "the cord spiral under the third post was not tied by a mending hand",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 2,
-        "kind": "out",
-        "words": "something under the pilings below the netting sheds, low and left of the third post, is made and slow, and is not all net",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 2,
         "kind": "out",
@@ -10793,6 +10814,18 @@
         "kind": "out",
         "words": "The ring you drew last. Keep it folded when we reach her. Motet reads closings, and she does not like to be shown the answer before the question",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 3,
+        "kind": "out",
+        "words": "Sol says, 'This is Maren, who has drawn the closed ring,' and the ring is the one thing you asked to hold back.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 3,
+        "kind": "out",
+        "words": "Motet does not look at the folded leaf in your hand. She looks at your mouth, and her fingers go on working the cord",
+        "why": "that line is no secret"
       }
     ]
   },
@@ -11667,7 +11700,7 @@
         "costed": 13,
         "plain": 71979,
         "kept": 611517,
-        "checked": 11,
+        "checked": 12,
         "read": 329668,
         "out": 2
       }
@@ -12431,14 +12464,14 @@
     },
     "n": 7,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 6,
-    "asked": 6,
+    "beats": 7,
+    "asked": 7,
     "failed": 0,
-    "ms": 12195,
-    "read": 8630,
-    "wrote": 980,
+    "ms": 14416,
+    "read": 10129,
+    "wrote": 1151,
     "up": 1,
-    "down": 1,
+    "down": 3,
     "held": 3,
     "talk": 0,
     "moves": [
@@ -12504,6 +12537,32 @@
         "held": "they are on the other side of “The Thin Door”",
         "from": "mind",
         "cost": "you folded the ring away unread, trusting her judgment over your own",
+        "secret": true
+      },
+      {
+        "day": 3,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 0,
+        "by": -1,
+        "now": -1,
+        "want": "to control how and where knowledge of the rings is revealed",
+        "how": "you named the closed ring before she asked, forcing her hand",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 3,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": 2,
+        "by": -1,
+        "now": 1,
+        "want": "to decide whether Maren can be trusted with the sealed secret",
+        "how": "you revealed the ring's nature through Sol before Motet could question you",
+        "held": "",
+        "from": "mind",
         "secret": true
       }
     ],

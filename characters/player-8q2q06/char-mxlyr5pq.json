@@ -1276,16 +1276,6 @@
         "big": 9,
         "log": [
           {
-            "day": 4,
-            "scene": "10:4",
-            "turn": 49,
-            "did": "crossed",
-            "by": -1,
-            "how": "you called across the water to it, naming the meeting",
-            "want": "keep the sealed thing's secret hidden",
-            "from": "mind"
-          },
-          {
             "day": 5,
             "scene": "10:5",
             "turn": 51,
@@ -1405,6 +1395,17 @@
             "by": 0,
             "how": "you copied the rings and count true, without guessing past the slack",
             "want": "to know the rings are faithfully held and the count kept right",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 6,
+            "scene": "12:6",
+            "turn": 69,
+            "did": "served",
+            "by": 0,
+            "how": "you held silence and openness, showing readiness to learn the work",
+            "want": "the count kept alive through someone who grasps its true purpose",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -9229,8 +9230,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797360677635,
-  "rev": 557,
+  "updatedAt": 1797360679974,
+  "rev": 559,
   "corrections": [
     {
       "kind": "purse",
@@ -13105,15 +13106,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 88,
+    "asked": 89,
     "failed": 0,
-    "ms": 123050,
-    "read": 253998,
-    "wrote": 6423,
+    "ms": 124946,
+    "read": 256805,
+    "wrote": 6513,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 47,
+    "dropped": 48,
     "log": [
       {
         "day": 2,
@@ -13214,12 +13215,6 @@
     ],
     "refused": [
       {
-        "day": 4,
-        "kind": "out",
-        "words": "She asked whether the strand road along this side still ran to the salt-works, and when he said it did, she said it was the wrong way and the right way",
-        "why": "that line is no secret"
-      },
-      {
         "day": 5,
         "kind": "out",
         "words": "Ysenkar crossed at the chain-ferry after dusk on the night Maren watched",
@@ -13271,6 +13266,12 @@
         "day": 6,
         "kind": "out",
         "words": "Her count has always run out at the end of the long band of the closed ring, and she now thinks it was meant to.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "out",
+        "words": "can say why the old counts run opposite the rings, if asked what the count is for rather than what it holds",
         "why": "those words aren't in the telling"
       }
     ]
@@ -14511,7 +14512,7 @@
         "costed": 15,
         "plain": 320716,
         "kept": 305196,
-        "checked": 14,
+        "checked": 15,
         "read": 583510,
         "out": 1
       }
@@ -16442,30 +16443,17 @@
     },
     "n": 69,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 70,
-    "asked": 68,
+    "beats": 71,
+    "asked": 69,
     "failed": 0,
-    "ms": 120439,
-    "read": 96240,
-    "wrote": 9146,
+    "ms": 122763,
+    "read": 97541,
+    "wrote": 9328,
     "up": 11,
     "down": 24,
-    "held": 21,
-    "talk": 5,
+    "held": 22,
+    "talk": 6,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -1,
-        "by": 0,
-        "now": -1,
-        "want": "maintain control of how much you learn and when",
-        "how": "you attempted the system and it collapsed before you could read it",
-        "held": "they are on the other side of “The Thin Door”",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -16956,23 +16944,21 @@
         "how": "you asked her to betray what the keeper taught her by naming doors",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -5,
+        "by": 0,
+        "now": -5,
+        "want": "the count kept alive through someone who grasps its true purpose",
+        "how": "you held silence and openness, showing readiness to learn the work",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": [
-      {
-        "day": 3,
-        "name": "Motet Tidewell",
-        "delta": 1,
-        "by": "you laid the bands out in order with no meaning attached, and asked for the landing at an hour when the hall is empty",
-        "why": "to them it was the other way: you unfolded the closed ring and showed Motet the order you drew"
-      },
-      {
-        "day": 3,
-        "name": "Motet Tidewell",
-        "delta": 1,
-        "by": "you refused to tell her which it was, leaving the answer to her",
-        "why": "it neither helped nor hurt anything they want"
-      },
       {
         "day": 3,
         "name": "Motet Tidewell",
@@ -17096,6 +17082,20 @@
         "day": 6,
         "name": "Corvane Ledgerlow",
         "by": "you asked him what the old count was made for, not what it holds",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 6,
+        "name": "Corvane Ledgerlow",
+        "delta": 1,
+        "by": "you asked what the count is for, then held the silence and did not press him",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 6,
+        "name": "Corvane Ledgerlow",
+        "by": "you listened without filling silence, letting him speak what mattered",
         "why": "that was talk",
         "mind": true
       }

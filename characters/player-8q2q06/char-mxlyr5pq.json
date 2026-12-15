@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 7,
-  "xp": 630,
+  "xp": 638,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -263,39 +263,75 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Leave the cord and coat untouched, sit at the rim, and keep the vigil Ysenkar kept, to see whether the bowl answers a patient presence",
+        "summary": "At the water end, Maren left Ysenkar's coat and cord untouched and kept the vigil at the basin's rim; the bowl neither answered nor refused her, and she understood that it holds the same pressure as the ring and the opened seam.",
+        "narration": "You set the pack down well back from the rim and leave the coat and the cord exactly as they lie. Then you sit on the shingle beside the flat stone, close enough to see your own breath over the water, and keep the stillness she kept. The grey light doesn't change. The basin lies flat and even-rimmed, with no ripple and no sound but the small settling of pebbles under you. Marrow folds its wings beside the coat and stares at the water without blinking.\n\nPatience comes easier than you feared. You let the hours pass over you without reaching for any of them, and somewhere in the long middle of the morning your breathing slows to the same count as the cord's last band. The basin gives you nothing you could carry away. It makes no sound, shows no shape and shifts nothing at the rim. But the quiet here is not the quiet of an empty place. It is the quiet of a held one, the same worn, even weight you knelt in under the hillside, thinner and further off and plainly of one kind with it. When you turn your head the pressure doesn't brace, and it doesn't lean in either. It lets you stay. You can't say the bowl answers you. You can say it does not refuse.\n\nYou haven't asked it anything, and you notice that you don't want to. The question was never about what the basin holds. It is the same thing the patience holds under the hill, and the ring holds, and the cord was wound to tend: one pressure, kept in three places, and a hand that carried the count to where the three meet. The coat is folded because she meant to be found by someone who would sit. At the edge of your sight Marrow tips its head once toward the water and settles. You're stiff, your rib is sore, and the light has only crept a little along the shingle, but nothing here is hurrying you out.",
+        "degree": "partial",
+        "at": "2026-12-15T15:10:59.979Z",
+        "day": 6,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You match her pace. The ruts hold their single-file width, narrow as a held breath, and for a few hundred paces there is only the hush of reeds brushing your sleeves and the soft give of the ground underfoot. Then the reeds begin to thin. The earth tilts beneath you, gently at first and then with intent, and you understand that the track is not crossing this place at all. It is carrying you down, toward the water end.\n\nThe bends come as they came before, each one curling a little further round than the last, a slow tightening you can feel in your hips and shoulders as you turn. Marrow has stopped hopping ahead. It walks the crown of the ruts now, head down, unhurried, as if it is reading the same page you are and has reached the same line.\n\nThen the reeds break.\n\nYou step out onto a shelf of grey packed shingle, and the track simply ends there, finished. Below it lies a sheet of water so still and flat it seems less like water than like something set down and left, held in a bowl of stone. No tide-slap reaches this place. No lap, no suck, no restless edge. The bowl was cut; its rim runs too even for anything the sea ever made. And at your feet, laid into the shingle in dark cord-wound stones, is the spiral of the closed ring, shut all the way round, with no gap left anywhere in it.\n\nThe pale heel-drag scuff you have followed goes straight across the shelf to the rim. Nothing leads back out of it.\n\nAt the rim, a woman's tide-grey coat lies folded on a flat stone, squared with care, weighted with a single pebble so the wind cannot have it. Beside it sits a tally-cord as long as your forearm. Every band is wound and tied. The last one is knotted off, complete.\n\nYsenkar did not come back from here. She came to the place where the rings point, set down what she carried, and stayed to keep it.\n\nMarrow settles on the stone beside the coat, folding itself down small, and says nothing. You know its silences by now, and this one has the timing it keeps for endings. But this ending is not fresh and not sudden. It is old, and slow, and it is being tended.",
-      "sceneSummary": "Maren followed the middle track to its end at a stone-cut basin, where the closed ring is laid in the shingle and Ysenkar's folded coat and finished tally-cord mark where she took the shut count to keep it.",
+      "narration": "You set the pack down well back from the rim and leave the coat and the cord exactly as they lie. Then you sit on the shingle beside the flat stone, close enough to see your own breath over the water, and keep the stillness she kept. The grey light doesn't change. The basin lies flat and even-rimmed, with no ripple and no sound but the small settling of pebbles under you. Marrow folds its wings beside the coat and stares at the water without blinking.\n\nPatience comes easier than you feared. You let the hours pass over you without reaching for any of them, and somewhere in the long middle of the morning your breathing slows to the same count as the cord's last band. The basin gives you nothing you could carry away. It makes no sound, shows no shape and shifts nothing at the rim. But the quiet here is not the quiet of an empty place. It is the quiet of a held one, the same worn, even weight you knelt in under the hillside, thinner and further off and plainly of one kind with it. When you turn your head the pressure doesn't brace, and it doesn't lean in either. It lets you stay. You can't say the bowl answers you. You can say it does not refuse.\n\nYou haven't asked it anything, and you notice that you don't want to. The question was never about what the basin holds. It is the same thing the patience holds under the hill, and the ring holds, and the cord was wound to tend: one pressure, kept in three places, and a hand that carried the count to where the three meet. The coat is folded because she meant to be found by someone who would sit. At the edge of your sight Marrow tips its head once toward the water and settles. You're stiff, your rib is sore, and the light has only crept a little along the shingle, but nothing here is hurrying you out.",
+      "sceneSummary": "At the water end, Maren left Ysenkar's coat and cord untouched and kept the vigil at the basin's rim; the bowl neither answered nor refused her, and she understood that it holds the same pressure as the ring and the opened seam.",
       "choices": [
         {
-          "label": "Ask the stone bowl, as you asked the patience in the seam, what is held here and whether it knows someone has come",
+          "label": "Quiet the held thing's fear, as you did under the hill, and sit with whatever is left of its wanting",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "death_life": 0.2
+            "emotional_logical": -0.4
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "comfort",
             "calm"
           ],
-          "abilityId": "the_true_feeling",
-          "spend": "standard",
+          "abilityId": "quiet_the_room",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 1
+          "_n": 2
         },
         {
-          "label": "Kneel by the cord and read its bands against the closed ring in the shingle, to learn what Ysenkar's count actually holds",
+          "label": "Rise from the rim, fold the coat into your pack with the cord, and take Ysenkar's account back across the water to Motet and Sol",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Lay a hand flat on the shingle beside the closed ring and let your trained attention read how it is wound, as you would a map you mean to draw",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
@@ -310,75 +346,43 @@
           "_n": 0
         },
         {
-          "label": "Leave the cord and coat untouched, sit at the rim, and keep the vigil Ysenkar kept, to see whether the bowl answers a patient presence",
+          "label": "Spread the tally-cord on the flat stone and count its bands against the rings you copied, to see whether the shut count can be read from it",
           "attribute": "mental",
           "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "chaos_order": 0.3
+          },
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "sustain",
-            "endure",
-            "careful"
+            "study",
+            "plan"
           ],
-          "abilityId": "long_watch",
-          "spend": "conserve",
+          "abilityId": "the_true_figure",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Ask Marrow what is ending in the bowl, and whether the one who tended it is still there",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "Made. Held. Not gone. She is here, Maren, and she is tired."
+          "_n": 1
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
-      "ledgerEvents": [
-        {
-          "what": "Maren Tollaway followed Ysenkar's single-file ruts to the end of the middle track and found Ysenkar's coat and a finished tally-cord at the rim of a stone bowl where the closed ring is laid in the shingle",
-          "tags": [
-            "discovery",
-            "wellspring"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": false
-        }
-      ],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 5
+      },
+      "ledgerEvents": [],
       "questUpdates": [],
-      "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
       "stageOps": [],
       "scene": {
-        "setting": "A shelf of grey packed shingle at the end of the middle track, early-rains dawn, level grey light. Below it lies a still, flat stone-cut basin of water with an even rim. A closed ring of dark cord-wound stones is laid into the shingle.",
-        "room": null,
+        "setting": "A shelf of grey packed shingle at the end of the middle track, early-rains morning, level grey light. Maren sits on the shingle beside the flat stone, a little back from the rim of the still stone-cut basin.",
+        "room": "The Water End Basin",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "settled on the flat stone beside the folded coat, silent and watching the water"
+            "state": "settled beside the folded coat, wings folded, watching the water without blinking"
           }
         ],
         "objects": [
@@ -389,52 +393,26 @@
           "the still stone-cut basin"
         ],
         "threads": [
-          "what Ysenkar's finished tally-cord holds",
-          "what is held in the basin"
+          "what Ysenkar's finished tally-cord holds"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Walked the ruts beside you and settled on the stone by the coat; silent in the way it keeps for slow endings."
-        }
-      ],
-      "intentsHeard": [],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The middle track ends at a stone-cut basin on a shelf of shingle where the closed ring is laid in cord-wound stones, shut all the way round; Ysenkar's pale heel-drag scuff crosses the shelf to the rim and nothing leads back out.",
+          "text": "Maren sat the vigil at the basin's rim on day 6 morning, leaving Ysenkar's coat and tally-cord untouched; the basin neither answered nor refused her, and the pressure at the water end is the same kind as the held patience in the opened seam and the closed ring.",
           "by": "Maren Tollaway",
-          "at": "the shingle shelf at the water end",
+          "to": "the basin at the water end",
+          "at": "The Water End Basin",
           "seenBy": [
-            "Maren Tollaway",
-            "Marrow"
-          ]
-        },
-        {
-          "op": "add",
-          "text": "Ysenkar's tide-grey coat lies folded on a flat stone at the rim of the basin, weighted with a pebble, beside a tally-cord with every band wound and the last knotted off complete.",
-          "by": "Ysenkar Vael",
-          "at": "the shingle shelf at the water end",
-          "seenBy": [
-            "Maren Tollaway",
             "Marrow"
           ]
         }
       ],
       "placeUpdates": [
         {
-          "note": "The middle track above the far landing ends at a stone-cut basin at the water end; Ysenkar's folded coat and finished tally-cord lie at its rim, and the closed ring is laid in the shingle beside it.",
+          "note": "Maren kept a vigil at the basin rim on day 6; Ysenkar's coat and finished tally-cord still lie untouched on the flat stone.",
           "flag": {
-            "water_end_basin_found": true
-          },
-          "subPlace": {
-            "name": "The Water End Basin",
-            "parent": "wellspring",
-            "note": "A shingle shelf at the end of the middle track above the far landing, with a stone-cut basin and a closed ring laid in the shingle.",
-            "visited": true
+            "vigil_kept_at_basin": "true"
           }
         }
       ],
@@ -443,28 +421,16 @@
           "topic": "the-thin-door",
           "label": "The Thin Door",
           "kind": "mystery",
-          "fact": "The middle track from the far landing ends at a stone-cut basin at the water end, where the closed ring is laid in cord-wound stones and Ysenkar's coat and a finished tally-cord lie at the rim; she took the shut count to the place the rings point and stayed to keep what is held.",
+          "fact": "[d6] The basin at the water end carries the same held pressure as the closed ring and the opened seam; sitting a vigil at its rim, it neither answers nor refuses, and Ysenkar's folded coat reads as left for someone who would sit.",
           "links": [
             "wellspring",
-            "marrow",
-            "sol-tidewell-old-counts"
+            "ysenkar-vael"
           ]
         }
       ],
-      "threadOps": [
-        {
-          "op": "answered",
-          "id": "m49",
-          "how": "Maren followed Ysenkar's single-file ruts to the water end and found her coat and finished tally-cord at the rim of a stone basin, the closed ring laid in the shingle beside it: she took the shut count to where the rings point and stayed to tend what is held."
-        }
-      ],
       "timeOps": {
-        "hoursPassed": 1,
-        "why": "a slow walk up the middle track to its end"
-      },
-      "moveTo": {
-        "location": "The Water End Basin",
-        "why": "followed the middle track to its end"
+        "hoursPassed": 3,
+        "why": "a long morning's vigil at the basin rim"
       },
       "sceneEnded": false,
       "names": [
@@ -473,31 +439,23 @@
           "id": "marrow",
           "name": "Marrow",
           "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "ysenkar-vael",
-          "name": "Ysenkar Vael",
-          "said": "Ysenkar",
-          "card": "npc"
         }
       ],
       "_order": "today",
       "_tags": {
-        "tagged": 2,
-        "said": 2,
+        "tagged": 1,
+        "said": 1,
         "bare": [],
         "bad": 0
-      },
-      "_retold": true
+      }
     },
     "sceneState": {
-      "setting": "A shelf of grey packed shingle at the end of the middle track, early-rains dawn, level grey light. Below it lies a still, flat stone-cut basin of water with an even rim. A closed ring of dark cord-wound stones is laid into the shingle.",
-      "room": null,
+      "setting": "A shelf of grey packed shingle at the end of the middle track, early-rains morning, level grey light. Maren sits on the shingle beside the flat stone, a little back from the rim of the still stone-cut basin.",
+      "room": "The Water End Basin",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "settled on the flat stone beside the folded coat, silent and watching the water"
+          "state": "settled beside the folded coat, wings folded, watching the water without blinking"
         }
       ],
       "objects": [
@@ -508,11 +466,10 @@
         "the still stone-cut basin"
       ],
       "threads": [
-        "what Ysenkar's finished tally-cord holds",
-        "what is held in the basin"
+        "what Ysenkar's finished tally-cord holds"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-water-end-basin",
       "name": "The Water End Basin",
@@ -522,7 +479,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 8,
+    "hour": 11,
     "realAnchor": null,
     "part": 0.8
   },
@@ -1679,7 +1636,6 @@
     "wellspring": {
       "visits": 2,
       "notes": [
-        "[d2] The untarred packed-earth corner of Pell's lean-to is a third real gap of the spiral ring; the ground there drinks tar.",
         "[d2] A buried ring lies under the untarred packed-earth corner of Pell's lean-to, open at a gap that faces the water.",
         "[d2] The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it.",
         "[d2] Maren read the net-menders' shed floor with True Figure and found a fully closed ring under the back wall, the whole counterpart to the open-gapped spirals.",
@@ -1690,14 +1646,16 @@
         "[d4] The chain-ferry landing past the east stair is a plank apron, winch-post and latched hut run by Aubade Rondel; three roads leave the far landing.",
         "[d5] Maren spent the day of day 5 working at the chain-ferry landing with Aubade Rondel: a rotted apron plank replaced with a sound one, pulley oiled, chain scrubbed of salt-rime.",
         "[d6] Maren crossed the channel at first light on day 6; the far landing has three tracks into the reeds, and Ysenkar was seen looking up the middle one toward the water end.",
-        "[d6] The middle track above the far landing ends at a stone-cut basin at the water end; Ysenkar's folded coat and finished tally-cord lie at its rim, and the closed ring is laid in the shingle beside it."
+        "[d6] The middle track above the far landing ends at a stone-cut basin at the water end; Ysenkar's folded coat and finished tally-cord lie at its rim, and the closed ring is laid in the shingle beside it.",
+        "[d6] Maren kept a vigil at the basin rim on day 6; Ysenkar's coat and finished tally-cord still lie untouched on the flat stone."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
         "third_gap_under_pells_kettle": "true",
         "buried_ring_under_pells_corner": true,
         "closed_ring_read_as_seal": true,
-        "water_end_basin_found": true
+        "water_end_basin_found": true,
+        "vigil_kept_at_basin": "true"
       },
       "subPlaces": {
         "the-tide-steps": {
@@ -3762,7 +3720,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 127,
+    "turnsSinceOffer": 128,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8042,17 +8000,18 @@
           "[d4] Maren promised whatever crosses the chain-ferry channel after dark that she will return at dusk tomorrow with one question; there was no answer.",
           "[d6] Aubade Rondel says Ysenkar stood on the far apron looking up the middle track toward the water end, not toward the salt-works road.",
           "[d6] The middle track above the far landing is walked in single file, steady and unbroken, and its bends turn further toward the water end with each arc in the same wind as the rings; it was walked by someone who knew where it ended.",
-          "[d6] The middle track from the far landing ends at a stone-cut basin at the water end, where the closed ring is laid in cord-wound stones and Ysenkar's coat and a finished tally-cord lie at the rim; she took the shut count to the place the rings point and stayed to keep what is held."
+          "[d6] The middle track from the far landing ends at a stone-cut basin at the water end, where the closed ring is laid in cord-wound stones and Ysenkar's coat and a finished tally-cord lie at the rim; she took the shut count to the place the rings point and stayed to keep what is held.",
+          "[d6] The basin at the water end carries the same held pressure as the closed ring and the opened seam; sitting a vigil at its rim, it neither answers nor refuses, and Ysenkar's folded coat reads as left for someone who would sit."
         ],
         "links": [
-          "carol-lyall-bonesetter",
           "marrow",
           "pell-anselm",
           "sol-tidewell-old-counts",
           "motet-tidewell-brine-stair",
           "wellspring-gate-yard",
           "aubade-rondel-ferryman",
-          "wellspring"
+          "wellspring",
+          "ysenkar-vael"
         ],
         "aliases": [],
         "createdDay": 1,
@@ -8890,17 +8849,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.979187946643492,
-    "risky": 2.5734271646648677,
-    "social": 28.389339730920728,
-    "cautious": 19.744955890139916,
-    "strategic": 8.31576064643578,
-    "generous": 7.135217918046346,
-    "craft": 0.15985079533369,
-    "carousing": 0.4675856300081924,
-    "patient": 1.4017331724250206,
-    "devotion": 1.4347930141433902,
-    "amorous": 0.7569213803350267
+    "cerebral": 23.379708247977405,
+    "risky": 2.509091485548246,
+    "social": 27.679606237647707,
+    "cautious": 20.251331992886417,
+    "strategic": 8.107866630274886,
+    "generous": 6.956837470095188,
+    "craft": 0.15585452545034775,
+    "carousing": 0.4558959892579876,
+    "patient": 3.3666898431143952,
+    "devotion": 1.3989231887898055,
+    "amorous": 0.7379983458266509
   },
   "aptitudes": [
     "silver_tongue",
@@ -8910,7 +8869,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 118,
+  "actionCount": 119,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9211,8 +9170,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797347388435,
-  "rev": 519,
+  "updatedAt": 1797347459979,
+  "rev": 520,
   "corrections": [
     {
       "kind": "purse",
@@ -10977,6 +10936,18 @@
         "marrow",
         "ysenkar-vael"
       ]
+    },
+    {
+      "id": "f106",
+      "text": "Maren sat the vigil at the basin's rim on day 6 morning, leaving Ysenkar's coat and tally-cord untouched; the basin neither answered nor refused her, and the pressure at the water end is the same kind as the held patience in the opened seam and the closed ring.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the basin at the water end",
+      "at": "The Water End Basin",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -11666,13 +11637,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T15:00:50.418Z",
+      "lastAt": "2026-12-15T15:10:59.762Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 127
+      "beats": 128
     }
   ],
-  "_sincePair": 8,
+  "_sincePair": 9,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -11681,29 +11652,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I take the bread, and thank him. Then I stand up at the edge of the apron and say it across the water, to whatever it is that crosses after dark: tomorrow at dusk I'll be standing here again, and I'll have one question for you. I mean it as a promise.",
-      "summary": "At dusk on the chain-ferry apron, Maren took Aubade's bread and called a promise across the water to whatever crosses after dark: she will return tomorrow at dusk with one question. Nothing answered.",
-      "narration": "You take the heel of bread from Aubade's wet fingers. It is dense and a little sour, and you thank him with your mouth half full. He grunts and goes back to the winch, checking the pawl twice, which is the nearest he comes to a reply.\n\nThen you step to the edge of the planks, where the apron ends and the brown water starts. The far reeds are black now, and there is no light on the other side. You say it across the channel, plainly: tomorrow at dusk you will stand here again, with one question. It comes out smaller than you meant. The water takes the words and gives back only the slap of the current on the pilings, and your voice sounds like a woman talking to herself on a dock. Nothing on the far bank stirs. You hear the pawl click behind you as Aubade sets it a third time, and he does not turn around.\n\nMarrow has not moved from the winch-post, but its head is still toward the far track, and it keeps it there after you have finished speaking. Whatever answer there is, you do not get it tonight. The bread sits in your stomach and the cold off the water works through your coat, and you are very aware that a promise made to something that never answered is yours to keep alone.",
-      "degree": "failure",
-      "at": "2026-12-15T12:54:23.449Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Sit down on the planks beside Marrow and keep a watch on the far track until the dark is complete",
       "summary": "Maren kept watch on the chain-ferry apron through the dark beside Marrow; the far track stayed empty, with Aubade shut in his hut behind her.",
@@ -11866,20 +11814,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 120,
-    "choices": 119,
-    "characterDeltas": 105,
-    "scene": 119,
+    "sceneSummary": 121,
+    "choices": 120,
+    "characterDeltas": 106,
+    "scene": 120,
     "npcUpdates": 103,
-    "codexUpdates": 60,
-    "placeUpdates": 30,
-    "timeOps": 96,
-    "sceneEnded": 108,
+    "codexUpdates": 61,
+    "placeUpdates": 31,
+    "timeOps": 97,
+    "sceneEnded": 109,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 4,
-    "factUpdates": 89,
+    "factUpdates": 90,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -11888,22 +11836,22 @@
     "moveTo": 10,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 73,
+    "_tags": 74,
     "ledgerEvents": 2,
     "_beats": 7,
-    "_order": 69,
-    "names": 52,
+    "_order": 70,
+    "names": 53,
     "debtOps": 1,
     "threadOps": 15,
     "_suggest": 11,
     "gambitApt": 2,
     "deeds": 1
   },
-  "_opTurns": 120,
+  "_opTurns": 121,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
-    "at": "2026-12-15T15:00:51.005Z",
-    "build": "2.39.5",
+    "at": "2026-12-15T15:11:00.240Z",
+    "build": "2.39.6",
     "results": [
       {
         "op": "jobOps",
@@ -12010,7 +11958,7 @@
   },
   "skillUses": {
     "persuade": 32,
-    "careful": 63,
+    "careful": 64,
     "study": 45,
     "scout": 14,
     "travel": 21,
@@ -12030,8 +11978,8 @@
     "gamble": 2,
     "risky": 5,
     "analyze": 3,
-    "sustain": 2,
-    "endure": 1,
+    "sustain": 3,
+    "endure": 2,
     "comfort": 12,
     "finesse": 1,
     "retreat": 1,
@@ -12270,7 +12218,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 123,
+    "read": 124,
     "found": 2,
     "last": [
       {
@@ -12543,22 +12491,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 100,
-    "choices": 372,
-    "fitting": 216,
+    "turns": 101,
+    "choices": 376,
+    "fitting": 218,
     "hardestFits": 79,
-    "hard": 93,
-    "withCompany": 100,
+    "hard": 94,
+    "withCompany": 101,
     "theirs": 30,
     "reach": 4
   },
   "_choiceLed": [
-    "shared_grief",
     "",
-    "the_true_feeling"
+    "the_true_feeling",
+    "quiet_the_room"
   ],
   "lean": {
     "lead": "new",
@@ -14093,14 +14041,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 2,
-      "said": 3,
-      "bad": 0,
-      "bare": [
-        "Tide Steps"
-      ]
-    },
-    {
       "tagged": 1,
       "said": 1,
       "bad": 0
@@ -14316,6 +14256,11 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -14331,12 +14276,12 @@
         "out": 2
       },
       "today": {
-        "turns": 45,
-        "costed": 45,
-        "plain": 263344,
-        "kept": 1894248,
+        "turns": 46,
+        "costed": 46,
+        "plain": 269164,
+        "kept": 1929877,
         "checked": 39,
-        "read": 1414329,
+        "read": 1456083,
         "out": 2
       },
       "cheap": {
@@ -15628,7 +15573,7 @@
         "what Ysenkar's finished tally-cord holds"
       ],
       "day": 6,
-      "beats": 0,
+      "beats": 1,
       "at": "wellspring",
       "room": "The Water End Basin",
       "on": true,
@@ -15669,7 +15614,13 @@
         "Ysenkar Vael"
       ],
       "since": 6,
-      "filed": 25
+      "filed": 25,
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "nag": 1
     },
     {
       "id": "m51",
@@ -15681,7 +15632,7 @@
       "beats": 0,
       "at": "wellspring",
       "room": "The Water End Basin",
-      "on": true,
+      "on": false,
       "seen": 6,
       "is": "mystery",
       "answer": "The basin holds what the closed ring was always meant to hold: the kept thing that the keeper held, that the held patience holds in the opened seam, that the stone spiral and its bands were wound to tend. It is the same in all three places—the pressure that was held at the water end of the rings, now held at the place where the rings point. Ysenkar took the shut count to the place where the architecture of holding was always completed. The basin is the destination of the spiral's wind, the still point at the center. Putting the finished count at its rim…",
@@ -15723,7 +15674,7 @@
   ],
   "_caseNo": 51,
   "_wordsTold": {
-    "tellings": 69,
+    "tellings": 70,
     "said": 4,
     "bare": 4,
     "words": {
@@ -16064,7 +16015,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797346871813,
+  "syncedAt": 1797347388435,
   "_opLedger": {
     "threadOps": {
       "applied": 16,
@@ -16084,7 +16035,7 @@
         "over": true
       }
     },
-    "n": 60,
+    "n": 61,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 62,
     "asked": 60,
@@ -16775,11 +16726,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -16825,6 +16771,11 @@
       "odd": [
         "The far landing of the chain-ferry"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -16900,11 +16851,5 @@
       "gen-the-far-landing-of-the-chain-ferry"
     ]
   },
-  "journey": null,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "journey": null
 }

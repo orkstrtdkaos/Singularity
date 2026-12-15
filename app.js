@@ -1050,6 +1050,8 @@ let mapShowKG = false;   // SNG-046: knowledge-overlay toggle on the world map
 let mapShowLinks = false; // ✅ SNG-678: "Connections" — the threads between places, on the ground, off by default
 let _lightboxWired = false; // SNG-053: one-time lightbox click delegation (referenced by boot)
 let tuneOpen = null;             // SNG-015 Part B: index of the choice whose tune panel is open
+let tuneFor = "";                // …and the list it was opened on (Aevi's F310): a panel left open came back on the next turn's choice with last turn's craft picked
+const tuneList = cs => (cs || []).map(c => c.label).join("|");
 let tuneSel = { abilityId: undefined, intensity: "standard" }; // current tune selection
 /** The choice as the panel has it set. One craft picked stands alone; none picked keeps a two-craft choice's pair. */
 const tuned = c => ({ ...c, abilityId: tuneSel.abilityId || null, intensity: tuneSel.intensity, comboAbilities: tuneSel.abilityId ? [] : (c.comboAbilities || []), energyCost: tuneSel.abilityId === c.abilityId ? c.energyCost : null, ...(tuneSel.stretch ? { stretch: tuneSel.stretch } : {}) });   // ⛔ R7 (CCODE-864): how far, set in the gear
@@ -14044,7 +14046,7 @@ function showBraidMoment(def) {
   // ⚠️ IT HAD ALREADY GENERALISED ITSELF TWICE (discovery, recognition, bond gift) off one implementation, so
   // the markup is extracted rather than copied. ⛔ A SECOND COPY OF THIS CARD WOULD DRIFT WITHIN A WEEK.
   pop.innerHTML = momentCard({
-    kicker, ariaLabel: isDiscovery ? "A technique discovered" : isRecognition ? "A braid recognised" : "A braid forms",
+    kicker, ariaLabel: isBondGift ? "A bond deepens" : isDiscovery ? "A technique discovered" : isRecognition ? "A braid recognised" : "A braid forms",
     image: def.image, imageAlt: def.name, regenKind: "ability", regenSubject: def.id,
     provenance: `<strong>${parents}</strong>`, arrow, name: def.name,
     finder: isRecognition && finder ? `first found by ${esc(finder)} — and now yours too` : "",
@@ -16004,7 +16006,13 @@ function spendOf(choice = {}) {
 /** ⛔ CCODE-749 (Aevi's U17): "After 'Run it', the beat shows no roll lines at all." Every step, in order, with what it took to get past it. */
 function gambitRollsHtml(r) {
   return r.gambitRolls.map(s => s.trivial ? `<div class="roll-receipt">Step ${s.index + 1}, ${esc(s.label)}: done, no roll</div>` : `<div class="roll-receipt">Step ${s.index + 1}, ${esc(s.label)}: ${s.roll} vs ${s.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...s.breakdown, roll: s.roll, degree: s.degree })}" tabindex="0" role="button" title="Why this number?">${s.chance}</span>` : s.chance} — <span class="${s.degree}">${s.degree.replace("_", " ")}</span>${s.viaFallback ? " · by your fallback" : s.rerolled ? " · on a second try" : s.tried ? " · and you tried again" : ""}</div>`).join("")
-    + (r.energyTaken ? `<div class="roll-energy">Energy −${r.energyTaken}: the whole plan</div>` : "");
+    + planEnergyHtml(r);
+}
+/** Aevi's F312: the plan said "Energy −6" and the bar fell by ten. What the story took on the way is said here too, as it is after a single act. */
+function planEnergyHtml(r) {
+  const drains = r.energyDrains || [], total = (r.energyTaken || 0) + drains.reduce((n, d) => n + d.cost, 0);
+  if (!total) return "";
+  return `<div class="roll-energy">Energy −${total}: the whole plan${drains.length ? ` ${r.energyTaken || 0} · ${drains.map(d => `${esc(d.why)} ${d.cost}`).join(" · ")}` : ""}</div>`;
 }
 function energyLineHtml(r) {
   if (r?.energyTaken == null) return "";
@@ -23124,7 +23132,7 @@ function skillSelectionActions(ab) {
   return `<div class="skill-actions">${ladderBlock}
     ${!verdict.ok
       ? `<span class="hint">🔒 ${esc(verdict.why || "not learnable yet")}</span>`
-      : `<button class="btn" data-skilllearn="${esc(ab.id)}">Learn${ripe ? " (free — practiced)" : ` (${cost} pt${cost > 1 ? "s" : ""})`}</button>`}
+      : `<button class="btn" data-skilllearn="${esc(ab.id)}" aria-label="Learn${ripe ? " (free — practiced)" : ` (${cost} pt${cost > 1 ? "s" : ""})`}: ${esc(ab.name)}">Learn${ripe ? " (free — practiced)" : ` (${cost} pt${cost > 1 ? "s" : ""})`}</button>`}
   </div>`;
 }
 
@@ -23939,7 +23947,7 @@ function renderLevelUp(status = "") {
       <div class="hint">${esc(smartClamp(playerText((r1 ? r1.grants : ab.description) || ""), 130))}</div>
       ${blocked
         ? `<span class="hint">🔒 ${!gate.ok ? esc(gate.why) : capBlock ? "at capacity — this waits until your next level widens it" : "need " + cost + " point" + (cost > 1 ? "s" : "")}</span>`
-        : `<button class="btn" data-lvllearn="${esc(ab.id)}">Learn${ripe ? " (free)" : ` (${cost} pt${cost > 1 ? "s" : ""})`}</button>`}
+        : `<button class="btn" data-lvllearn="${esc(ab.id)}" aria-label="Learn${ripe ? " (free)" : ` (${cost} pt${cost > 1 ? "s" : ""})`}: ${esc(ab.name)}">Learn${ripe ? " (free)" : ` (${cost} pt${cost > 1 ? "s" : ""})`}</button>`}
     </div>`;
   };
 
@@ -23954,7 +23962,7 @@ function renderLevelUp(status = "") {
       return `<div class="cs-ability sug-row">
         <div><strong class="entity-hover" data-entity="skill:${esc(p.abilityId)}" title="Tap to see how this craft grows rank by rank">${esc(ab?.name || p.abilityId)}</strong> ${functionChips(ab)}${p.fit ? ` <span class="fit-tag fit-${esc(String(p.fit).replace(/[^a-z]/gi, ""))}">${esc(p.fit)}</span>` : ""}${ec != null ? ` <span class="hint" title="energy to use (effective)">⚡${ec}</span>` : ""}${rollChip(ab, "hint")}</div>
         <div class="hint">✦ ${esc(p.why || "")}</div>
-        <button class="btn" data-lvllearn="${esc(p.abilityId)}">Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}</button>
+        <button class="btn" data-lvllearn="${esc(p.abilityId)}" aria-label="Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}: ${esc(fullCatalog()[p.abilityId]?.name || "")}">Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}</button>
       </div>`; }).join("")}${note ? `<div class="hint" style="margin-top:6px">${esc(note)}</div>` : ""}`;
   const sc = character._suggestCache;
   // ⛔ CCODE-857 (the one list §1.9, Aevi's U32): kept for the whole level, the picks came back after Repair stripped two crafts, the same two, with the same
@@ -23988,7 +23996,7 @@ function renderLevelUp(status = "") {
       const rows = suggestions.map(s => { const ab = fullCatalog()[s.abilityId]; const c = suggCost(s.abilityId); return `<div class="cs-ability sug-row">
           <div><strong class="entity-hover" data-entity="skill:${esc(s.abilityId)}" title="Tap to see how this craft grows rank by rank">${esc(s.name)}</strong> ${functionChips(ab)}${s.cost != null ? ` <span class="hint" title="energy to use (effective)">⚡${s.cost}</span>` : ""}${rollChip(ab, "hint")}</div>
           <div class="hint">✦ ${esc(s.why)}</div>
-          <button class="btn" data-lvllearn="${esc(s.abilityId)}">Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}</button>
+          <button class="btn" data-lvllearn="${esc(s.abilityId)}" aria-label="Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}: ${esc(fullCatalog()[s.abilityId]?.name || "")}">Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}</button>
         </div>`; }).join("");
       const spinner = reachableNow.length >= 2 ? `<div class="sug-spinner hint" id="lvl-suggest-spin"><span class="spin-dot"></span> reasoning about your next crafts…</div>` : "";
       return `<div class="cs-block sug-block" id="lvl-suggest"${suggestions.length ? "" : ' style="display:none"'}>
@@ -32790,6 +32798,7 @@ function renderPlay(turn, opts = {}) {
     const mind808 = mindHold(character); main += mindBannerHtml();   // CCODE-808: whose will it is
     if (mind808?.depth === "commanded" && !activeEnc() && !(turn.choices || []).some(c => c?.obeys)) { turn.choices = []; choicesHeld(character, turn); }   // a list from before it took hold has nothing on it they could do
     if ((turn.choices || []).length > 1 && mind808?.depth !== "commanded") main += leanChipsHtml() + nothingNewHtml();   // CCODE-807
+    if (tuneOpen !== null && tuneFor !== tuneList(turn.choices)) tuneOpen = null;
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
       const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${atTable ? `for ${esc(c.toPartner.name)}` : `${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn`}</span>` : "";   // CCODE-773; at the table they take it in the same telling
@@ -32833,28 +32842,31 @@ function renderPlay(turn, opts = {}) {
       }
       // SNG-015 Part B: fast tap = auto intensity + default ability; ⚙ expand-to-tune
       const canTune = !(c.trivial && !c.abilityId) && !c.encounterId && !c.emergenceId;
-      const gear = canTune ? `<button class="tune-toggle" data-tune="${i}" title="Tune which ability + how hard (Conserve / Standard / Surge)">⚙</button>` : "";
+      const gear = canTune ? `<button class="tune-toggle" data-tune="${i}" aria-expanded="${tuneOpen === i}" aria-label="Choose the craft and how hard, for: ${esc(c.label)}" title="Tune which ability + how hard (Conserve / Standard / Surge)">⚙</button>` : "";
       let panel = "";
       if (canTune && tuneOpen === i) {
         const owned = character.abilities.map(a => fullCatalog()[a.abilityId]).filter(Boolean);
         const sel = tuneSel.abilityId, set = spendOf(tuned(c));   // CCODE-746: the panel prices what Commit would really do
-        const abChips = [`<button class="tune-ab ${!sel ? "sel" : ""}" data-tuneab="">${!sel && set.crafts.length ? set.crafts.map(x => esc(x.name)).join(" + ") : "no craft"}</button>`]
-          .concat(owned.map(ab => `<button class="tune-ab ${sel === ab.id ? "sel" : ""}" data-tuneab="${esc(ab.id)}">${esc(ab.name)}</button>`)).join("");
+        const abChips = [`<button class="tune-ab ${!sel ? "sel" : ""}" aria-pressed="${!sel}" data-tuneab="">${!sel && set.crafts.length ? set.crafts.map(x => esc(x.name)).join(" + ") : "no craft"}</button>`]
+          .concat(owned.map(ab => `<button class="tune-ab ${sel === ab.id ? "sel" : ""}" aria-pressed="${sel === ab.id}" data-tuneab="${esc(ab.id)}">${esc(ab.name)}</button>`)).join("");
         // a craft its author says cannot be held back (or pushed) does not offer it, and without a craft there is nothing to lean on
         const no = set.crafts.flatMap(x => refusedIntensities(fullCatalog()[x.id], x.level));
         const intBtns = !set.crafts.length ? `<span class="hint">An action without a craft always costs ${set.energy} energy.</span>` : set.options.filter(o => !no.includes(o.key)).map(o =>
-          `<button class="tune-int intensity-${o.key} ${set.key === o.key ? "sel" : ""}" data-tunint="${o.key}" title="${esc(o.says)}">${o.label} · ${o.energy} energy${o.warn ? " ⚠" : ""}</button>`).join("");
+          `<button class="tune-int intensity-${o.key} ${set.key === o.key ? "sel" : ""}" aria-pressed="${set.key === o.key}" data-tunint="${o.key}" title="${esc(o.says)}">${o.label} · ${o.energy} energy${o.warn ? " ⚠" : ""}</button>`).join("");
+        const isNew = noveltyOf(tuned(c)).novel;
         // what the dial does, then what it means for THIS craft, in its author's words
-        const setSays = set.crafts.length ? [set.options.find(o => o.key === set.key)?.says, set.note && `${Math.abs(set.note.delta)} energy ${set.note.delta > 0 ? "dearer" : "cheaper"} for now, for what is happening in the world (${set.note.reasons.map(r => r.arcName).join(", ")})`,
+        const setSays = set.crafts.length ? [isNew && set.key === "standard" ? null : set.options.find(o => o.key === set.key)?.says, set.note && `${Math.abs(set.note.delta)} energy ${set.note.delta > 0 ? "dearer" : "cheaper"} for now, for what is happening in the world (${set.note.reasons.map(r => r.arcName).join(", ")})`,
           ...set.crafts.map(x => intensitySays(fullCatalog()[x.id], set.key, x.level).says).filter(Boolean).map(s => playerText(s))].filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1).replace(/[.]$/, "")).join(". ") : "";
         // ⛔ R7 (CCODE-864): "Stretch lives in the gear-shaped configure control beside conserve and surge, and is orthogonal to them." Only for a new use;
         // each says what it costs at the effort chosen. It never moves the chance, so nothing here is "harder".
-        const isNew = noveltyOf(tuned(c)).novel, stretches = CONTENT.rules?.novel?.stretch || {};
+        const stretches = CONTENT.rules?.novel?.stretch || {};
+        const far = isNew && set.crafts.length ? novelStretch({ ...tuned(c), ...noveltyOf(tuned(c)) }, CONTENT.rules) : null;
+        const farSays = far && `${{ adjacent: "A little past what the craft lists", real: "Past what the craft does", against: "What the craft says it is not for" }[far.tier] || ""}${far.widen > 0 ? `: a critical failure is ${far.widen} likelier` : ""}.`;
         const strBtns = isNew && set.crafts.length ? Object.entries(stretches).map(([k, s]) => { const p = spendOf({ ...tuned(c), stretch: k });
-          return `<button class="tune-int ${(tuned(c).stretch || novelStretch(tuned(c), CONTENT.rules).tier) === k ? "sel" : ""}" data-tunstretch="${k}" title="${esc(s.said)}">${{ adjacent: "A little", real: "Well past it", against: "Against its grain" }[k] || k} · ${p.energy} energy</button>`; }).join("") : "";
+          const on = far.tier === k; return `<button class="tune-int ${on ? "sel" : ""}" aria-pressed="${on}" data-tunstretch="${k}" title="${esc(s.said)}">${{ adjacent: "A little", real: "Well past it", against: "Against its grain" }[k] || k} · ${p.energy} energy</button>`; }).join("") : "";
         panel = `<div class="tune-panel"><div class="tune-row"><span class="tune-lbl">Apply</span>${abChips}</div>` +
           `<div class="tune-row"><span class="tune-lbl">How hard</span>${intBtns}</div>` +
-          (strBtns ? `<div class="tune-row"><span class="tune-lbl">How far past the craft</span>${strBtns}</div>` : "") +
+          (strBtns ? `<div class="tune-row"><span class="tune-lbl">How far past the craft</span>${strBtns}</div><div class="hint">${esc(farSays)}</div>` : "") +
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
@@ -32969,7 +32981,7 @@ function renderPlay(turn, opts = {}) {
       e.stopPropagation();
       const i = parseInt(btn.dataset.tune);
       if (tuneOpen === i) { tuneOpen = null; }
-      else { tuneOpen = i; const c = turn.choices[i]; tuneSel = { abilityId: c.abilityId || undefined, intensity: spendOf(c).key, stretch: c.stretch || undefined }; }
+      else { tuneOpen = i; tuneFor = tuneList(turn.choices); const c = turn.choices[i]; tuneSel = { abilityId: c.abilityId || undefined, intensity: spendOf(c).key, stretch: c.stretch || undefined }; }
       renderPlay(turn, opts);
     };
     for (const btn of app.querySelectorAll("[data-tuneab]")) btn.onclick = () => { tuneSel.abilityId = btn.dataset.tuneab || undefined; renderPlay(turn, opts); };

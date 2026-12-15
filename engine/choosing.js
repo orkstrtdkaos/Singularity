@@ -168,6 +168,23 @@ export function cleanBraids(choices, held = []) {
   }
 }
 
+/** ⛔ CCODE-885 (Aevi's P116/F316: "Maren was offered Cutting Figure (Break, Hinder, Strike) to read which way a torn line was pulled, at its plain 6
+ *  energy. The same act typed would cost 8 and risk more.") — A CRAFT OFFERED FOR WHAT IT DOESN'T DO IS A NEW USE. Only a pair was marked `novel`;
+ *  one craft waited on the GM to say so. When the act's own words name what it is for (its `intentTags`, read to families through the craft verbs
+ *  and the authored tag families: `familyOfTag`) and a craft they hold does none of that (`familiesOf`), it is a stretch, and priced as one: the
+ *  rules' own default for one craft ("real"). A tag that names no family ("careful", "risky") decides nothing. Changes the choices; returns how many. */
+export function markStretched(choices, { held = [], catalog = {}, familyOfTag = () => null, familiesOf = () => [] } = {}) {
+  const mine = new Set(arr(held).map(String)); let n = 0;
+  for (const c of arr(choices)) {
+    if (!c?.abilityId || c.novel || arr(c.comboAbilities).length > 1 || !mine.has(String(c.abilityId))) continue;
+    const ab = catalog[c.abilityId]; if (!ab) continue;
+    const want = new Set(arr(c.intentTags).map(t => familyOfTag(String(t).toLowerCase().trim())).filter(Boolean)), has = new Set(arr(familiesOf(ab)));
+    if (!want.size || !has.size || [...want].some(f => has.has(f))) continue;
+    c.novel = true; n++;
+  }
+  return n;
+}
+
 /** ⛔ CCODE-809 (Aevi's F201) — IS THAT THEIRS TO SAY, OR THE PLAYER'S QUESTION PUT IN THEIR MOUTH? "Ask Marrow what is ending on the stair" came back with Marrow saying "What is ending on the east stair?", and "Ask Hessa…" with
  *  Hessa saying "Does his face mean anything to you, Hessa?". Theirs when they don't speak to themselves by name, and when a choice that is asking THEM doesn't have them ask it. Pure. */
 export function theirOwnWords(label, says, name) {

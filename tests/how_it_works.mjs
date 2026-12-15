@@ -15920,7 +15920,7 @@ console.log("\n── §206 · the ladder under the other punctuation ──");
   const A206 = rd("app.js");
   check("§206: ⛑ a bond grant that names a catalogue craft GRANTS IT — no sanitised copy is written",
     /const canon = def && normalisedCatalogId\(def\.id\);/.test(A206)
-    && /character\.abilities\.push\(\{ abilityId: canon, level: 1 \}\);/.test(A206));
+    && /character\.abilities\.push\(\{ abilityId: canon, level: 1(?:, bond: true)? \}\);/.test(A206));   // CCODE-884: written as a gift
   // ⛔ AND A GRANT THAT NAMES NOTHING IS STILL A REAL GIFT. Five crafts on his save resolve to nothing at all, and
   // for those the sanitised copy IS the definition — the old path has to survive for them.
   check("§206: ⛔ …and a grant naming nothing in the catalogue still mints its copy, because that copy is its only definition",
@@ -25157,7 +25157,7 @@ console.log("\n── §315 · the phantom axis — one door into the fingerprin
     && /driftAlignment\(character, resolution\.action\.axes, \{ ids: spectrumIdsOf\(CONTENT\), mode: "toward"/.test(A315)
     && /driftAlignment\(character, ab\.axes \|\| \{\}, \{ ids: spectrumIdsOf\(CONTENT\), mode: "peril"/.test(A315));
   check("§315: ⛔ every GM turn's choices and a craft it mints are cleaned where the turn arrives — before anything reads them — and a drop is COUNTED for the dev report",
-    /async function landTurn\(result, [^\n]*\n[\s\S]{0,1400}const ids436 = spectrumIdsOf\(CONTENT\)/.test(A315) && !/applyTurn\(/.test((A315.match(/async function landTurn\([\s\S]*?const ids436/) || ["applyTurn("])[0])
+    /async function landTurn\(result, [^\n]*\n[\s\S]{0,1500}const ids436 = spectrumIdsOf\(CONTENT\)/.test(A315)   /* CCODE-885: one call longer (stretchedOffers) */ && !/applyTurn\(/.test((A315.match(/async function landTurn\([\s\S]*?const ids436/) || ["applyTurn("])[0])
     && /const r = cleanAxes\(ch\.axes, ids436\); ch\.axes = r\.axes;/.test(A315) && /result\.turn\.newAbility\.axes = r\.axes;/.test(A315)
     && /character\._axesDropped = \[[\s\S]{0,160}drops436\.map\(d => \(\{ at: [^\n]*from: d\.from/.test(A315));
   const G315 = rd("engine/gambit.js").replace(/\r\n/g, "\n");
@@ -42526,7 +42526,8 @@ console.log("\n── §509 · an open question knows its own answer (CCODE-824)
     let n = 0; while (!c.caseFiles[0].over && n < 9) { K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }); n++; } check("§509: …and one the GM won't end is let go after it was asked three times", n === K.CASE.nags && c.caseFiles[0].over.by === "let go", `${n}`);
     const w = K.wayBack(c.quests, { back: { kind: "quest", id: "choir" } }); check("§509: ⛔ the choices after it have a way back to a quest, and code puts one there when the GM didn't", w.title === "The Choir That Means Nothing" && !K.offersWay([{ label: "Ask Berrin about his brother" }], w) && K.offersWay([{ label: "Set out for the choir, and see how far its growth has come" }], w) && /if \(way && !questsMoved\(character, turn\)\.has\(way\.id\) && Array\.isArray\(turn\.choices\) && turn\.choices\.length && !offersWay\(turn\.choices, way\)\) turn\.choices\.push/.test(A)); }
   { const c = vell(); filed(c, [ROPE], [answer()]); for (let i = 0; i < 8; i++) K.keepOpen(c, [ROPE], { day: 7, quests: c.quests });
-    check("§509: one that leads to a quest runs longer, and no longer than the quest", !K.closingNow(c, { quests: c.quests }) && !!K.closingNow(c, { quests: c.quests.filter(q => q.id !== "seal") }));
+    // ⛔ CCODE-883 (Aevi's P113): it used to close the moment the quest was gone, and so did every question tied to it after; now it runs as its own, a few tellings more
+    check("§509: one that leads to a quest runs longer, and when the quest is over it runs as its own: a few tellings more, not closed at once", !K.closingNow(c, { quests: c.quests }) && !K.closingNow(c, { quests: c.quests.filter(q => q.id !== "seal") }) && K.leftOf({ ...c.caseFiles[0], back: null, beats: K.CASE.own - K.CASE.again }) === K.CASE.again);
     const beats = c.caseFiles[0].beats; K.keepOpen(c, [], { day: 9, quests: c.quests }); check("§509: walk away from it, and it waits: no telling is spent, and the GM has a line of it", c.caseFiles[0].beats === beats && !c.caseFiles[0].on && /left lying/.test(K.casesForGM(c)));
     const k = K.worldMoves(c, { day: 7 + K.CASE.wait }); check("§509: …and after some days the world's clock has run for it (§513)", k.length === 1 && c.caseFiles[0].cold === 7 + K.CASE.wait && !K.openCases(c).length); }
 
@@ -44991,8 +44992,8 @@ console.log("\n── §564 · A person's time runs on the world clock (CCODE-87
   const lo = Math.min(...pairs.map(p => p[1])), wd = reg.map(n => n.firstMet.worldDay);
   const again = JSON.stringify(si.npcRegistry); si.reconcileVersion = 102; RC.reconcile(si, "character", {}, step);
   check(`§564: ⛔ STEP 103 DATES EVERY OLD MEETING ONCE: Silas's ${reg.length} people all dated, none before his first play (${lo}); Pell, met on day 1, at ${si.npcRegistry.pell?.firstMet?.worldDay}, Fendt on day 3 at ${si.npcRegistry.fendt?.firstMet?.worldDay}; a second pass changes nothing`,
-    step.length === 1 && step[0].id === "meetings-on-the-world-clock" && Math.max(...RC.CHARACTER_STEPS.map(s => s.version)) === 103
-    && first.applied.length === 0 && si.reconcileVersion === 103 && wd.every(x => Number.isFinite(x) && x >= lo)
+    step.length === 1 && step[0].id === "meetings-on-the-world-clock" && Math.max(...RC.CHARACTER_STEPS.map(s => s.version)) >= 103   /* CCODE-884: step 104 came after */
+    && first.applied.length === 0 && si.reconcileVersion >= 103 && wd.every(x => Number.isFinite(x) && x >= lo)
     && si.npcRegistry.pell?.firstMet?.worldDay === 14 && si.npcRegistry.fendt?.firstMet?.worldDay === 17 && JSON.stringify(si.npcRegistry) === again);
   check("§564: the trend report reads each save as its next load will, and counts the calendar as its own column",
     /levels from the calendar/.test(rd("tests/balance_sim.mjs")) && /clockNowPair\(s\)/.test(rd("tests/balance_sim.mjs")) && /TIME KNOWN RUNS ON THE WORLD CLOCK AT BOTH ENDS, FROM WHEN THEY WERE MINTED/.test(rd("engine/npcsheet.js")));
@@ -45115,6 +45116,102 @@ console.log("\n── §567 · A companion asked to do the work rolls it (CCODE-
   check("§567: the card and the beat both ask for a companion when no person's record answers",
     /if \(!person\) \{ try \{ person = companionWorkerFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\); \} catch \{ person = null; \} \}/.test(A)
     && (A.match(/workerFor\(/g) || []).length >= 3);
+}
+
+/* ═════ §568 — A STORY THAT IS OVER LETS ITS QUESTIONS GO (CCODE-883) ═════ */
+// Aevi's P113/F307: "every new question in Maren's town is tied to her finished quest and ended one telling later" (m54, m57, m59, m60), and
+// P118: "two of three new questions are answered with Ysenkar, whose story is over".
+console.log("\n── §568 · A story that is over lets its questions go (CCODE-883) ──");
+{
+  const K = await import("../engine/casefile.js");
+  const DOOR = { kind: "quest", id: "the-thin-door", name: "The Thin Door" };
+  const OLD = "Ysenkar carried the shut count down the strand road to the basin at the water end and laid the closed ring beside the kept thing, so the keepers' count would stop one cord short for good";
+  const NEW = "The keepers cut the strand road door at the water end so the shut count could be carried to the basin, and the closed ring was laid beside the kept thing one cord short";
+  // Maren's m54's answer, near enough to m52's that it would have been tied to The Thin Door, and not the same answer
+  const N54 = "Corvane Ledgerlow keeps pre-hall ledgers that say why the old counts were wound, and a loose sheet of his marks a second door past the basin at the water end of the strand road, where the closed ring was first cut";
+  const maren = (status = "resolved") => ({ name: "Maren Tollaway", quests: [{ id: "the-thin-door", title: "The Thin Door", status }],
+    caseFiles: [{ id: "m52", is: "mystery", ask: "whether the last knot can be read without untying it", asks: ["whether the last knot can be read without untying it"], answer: OLD, by: ["Ysenkar"],
+      back: { ...DOOR }, beats: 7, filed: 27, day: 6, clues: [{ what: "the knot" }, { what: "the cord" }], on: false }] });
+  const names = new Set(["maren", "tollaway"]);
+  { const c = maren();
+    check("§568: ⛔ A NEW ANSWER IS NEVER TIED TO A STORY THAT IS OVER: the same words lead to The Thin Door while it goes on, and to nothing once it is resolved",
+      K.partOf(NEW, c.caseFiles, names, [{ id: "the-thin-door", status: "active" }])?.id === "m52" && K.partOf(NEW, c.caseFiles, names, c.quests) === null && K.partOf(NEW, c.caseFiles, names)?.id === "m52"); }
+  { const c = maren();
+    check("§568: …and one whose story is over isn't spent for that: it was closed one telling after it opened, now it has its own tellings",
+      !K.spent(c.caseFiles[0], { quests: c.quests }) && K.leftOf({ ...c.caseFiles[0], back: null, beats: 3 }) === 3); }
+  { const c = maren(), loose = K.unhook(c, { quests: c.quests }), r = c.caseFiles[0];
+    check(`§568: ⛔ WHEN THE STORY IS OVER, its open questions let it go and run as their own: m52 keeps what it was (${r.was?.name}), ${K.leftOf(r)} tellings left`,
+      loose.length === 1 && !r.back && r.was?.id === "the-thin-door" && r.beats === K.CASE.own - K.CASE.again && /it is its own, and small/.test(K.casesForGM({ ...c, caseFiles: [{ ...r, on: true }] }) || "")
+      && K.unhook(maren("active"), { quests: [{ id: "the-thin-door", status: "active" }] }).length === 0 && K.unhook(maren(), {}).length === 0); }
+  // Maren's m54, played: asked after the quest ended, filed with an answer that shares the old file's words
+  { const c = maren(), q = c.quests, ASK = "Maren asked where the next unmapped door might be; Motet pointed her toward Corvane's ledgers";
+    const k = K.keepOpen(c, [ASK], { day: 7, quests: q }), row = k.fresh[0];
+    K.fileCases(c, k.fresh, [{ is: "mystery", answer: N54, clues: [{ what: "a ledger" }, { what: "a loose sheet" }, { what: "a mark" }] }], { day: 7, quests: q });
+    let told = 0, closedAt = null;
+    for (let i = 1; i <= 7 && closedAt == null; i++) { K.keepOpen(c, [ASK], { day: 7, quests: q }); told++; if (K.closingNow(c, { quests: q }) === row) closedAt = told; }
+    check(`§568: ⛔ MAREN'S m54 STAYS OPEN FOR ITS OWN SIX TELLINGS: filed after The Thin Door was over, it leads to ${row.back?.name || "nothing"}, and the GM is first asked to end it after telling ${closedAt}`,
+      row.is === "mystery" && !row.back && !row.was && closedAt === K.CASE.own && K.partOf(N54, [{ ...maren().caseFiles[0] }], names)?.id === "m52"); }
+  // the call
+  { const c = maren(); K.unhook(c, { quests: c.quests });
+    // who it turned on: Ysenkar, by three spellings in three files; not Carol, named once, who still lives in the town
+    for (const [id, by] of [["m49", ["Ysenkar Vael"]], ["m50", ["Ysenkar Tidewell", "Carol Lyall"]], ["m47", ["The hand that tied the closed ring"]]]) c.caseFiles.push({ id, is: "mystery", ask: id, asks: [id], answer: "x", by, back: { ...DOOR }, over: { day: 6, by: "told" } });
+    c.caseFiles.push({ id: "m59", is: "mystery", ask: "who or what wore the hollow", asks: ["The groove ends at a worn hollow, and nothing says yet who or what wore it"], beats: 0, day: 7 });
+    const over = K.storiesOver(c), { system, user } = K.caseAsk(c, [c.caseFiles.at(-1)], [], [], { day: 7 });
+    check(`§568: ⛔ THE CALL IS TOLD WHICH STORIES ARE OVER, and who was in them: "${user.split("\n").find(l => l.startsWith("- The Thin Door"))}"`,
+      over.length === 1 && over[0].people.join() === "Ysenkar" && /THESE STORIES ARE OVER, and nothing new leads to them:\n- The Thin Door \(resolved\)\. It turned on Ysenkar/.test(user)
+      && /m52\. .* \(that was part of The Thin Door, which is over\)/.test(user)); 
+    check("§568: …that somewhere new is answered from what is there, and a person from a story that is over only when the tellings bring them in; and that where a road goes is no question",
+      /has only now come to is answered from what is there and who is there, unless the tellings themselves join it/.test(system) && /comes into a new answer only when the tellings bring them into this very question/.test(system)
+      && /So is a line with nothing in it to find out: where a road or a track goes, or what somebody means to do next/.test(system));
+    check("§568: …and with no story over, the call reads as before", !/STORIES ARE OVER/.test(K.caseAsk(maren("active"), [c.caseFiles.at(-1)], [], [], { day: 7 }).user)); }
+  const A = rd("app.js");
+  check("§568: the app files an answer knowing which quests are going on", /fileCases\(mine, rows, r\.cases, \{ day, quests: questsNow\(\) \}\)/.test(A));
+}
+
+/* ═════ §569 — A COMPANION'S GIFT TAKES NO LEARNED PLACE (CCODE-884) ═════ */
+// Aevi's P117/F317: "Maren: 9 of 9, then Attended End, '10 of 9', and the Insight point from CCODE-873 can't be spent."
+console.log("\n── §569 · A companion's gift takes no learned place (CCODE-884) ──");
+{
+  const { loadContentHeadless: lch569 } = await import("./headless_content.mjs");
+  const C569 = await lch569();
+  const { breadthUsed } = await import("../engine/skilltree.js");
+  const R569 = await import("../engine/reconcile.js");
+  const chosen = Object.values(C569.abilities).filter(a => a && !a.companionTaught && !a.companionId && a.id && !a.baseline).slice(0, 9).map(a => ({ abilityId: a.id, level: 1 }));
+  const maren = () => ({ name: "Maren", level: 8, abilities: [...chosen.map(a => ({ ...a })), { abilityId: "the_attended_end", level: 1 }] });
+  check("§569: ⛔ A GIFT IS NOT A CHOICE: marked `bond`, it takes no place, as a native, baseline or companion-made craft never did",
+    breadthUsed(maren()) === 10 && breadthUsed({ ...maren(), abilities: [...chosen, { abilityId: "the_attended_end", level: 1, bond: true }] }) === 9);
+  const step = R569.CHARACTER_STEPS.find(s => s.id === "a-companions-gift-takes-no-room"), c = maren(), out = step.apply(c, { content: C569, rules: C569.rules });
+  const used = breadthUsed(c), free = c.abilities.length - used;
+  check(`§569: ⛔ A SAVE FROM BEFORE IS PUT RIGHT ONCE, and told: "${out.notes?.[0]}"; Maren's reads "${used} of 9 learned crafts, and ${free} more that take no room"`,
+    used === 9 && free === 1 && c.abilities.at(-1).bond === true && chosen.every((a, i) => !c.abilities[i].bond) && /Attended End was a companion's gift, so it no longer takes one of your learned places/.test(out.notes?.[0] || "")
+    && JSON.stringify(step.apply(c, { content: C569, rules: C569.rules })) === "{}" && step.playerFacing === true);
+  const A = rd("app.js");
+  check("§569: …and a gift given from now on is written as one, by both doors (a catalogue craft, and one the companion's record makes)",
+    /character\.abilities\.push\(\{ abilityId: canon, level: 1, bond: true \}\)/.test(A) && /character\.abilities\.push\(\{ abilityId: def\.id, level: 1, bond: true \}\)/.test(A));
+}
+
+/* ═════ §570 — A CRAFT OFFERED FOR WHAT IT DOESN'T DO IS A NEW USE (CCODE-885) ═════ */
+// Aevi's P116/F316: "Maren was offered Cutting Figure (Break, Hinder, Strike) to read which way a torn line was pulled, at its plain 6 energy."
+console.log("\n── §570 · A craft offered for what it doesn't do is a new use (CCODE-885) ──");
+{
+  const { loadContentHeadless: lch570 } = await import("./headless_content.mjs");
+  const C570 = await lch570();
+  const { markStretched } = await import("../engine/choosing.js");
+  const F570 = await import("../engine/functions.js"), CB570 = await import("../engine/combatants.js"), RS570 = await import("../engine/resolve.js");
+  const idx = F570.buildFunctionIndex(C570.functionVocabulary), tagFam = new Map(Object.entries(CB570.DEFAULT_TAG_FAMILIES).flatMap(([f, t]) => t.map(x => [x, f])));
+  const opts = { held: ["cutting_figure", "the_attended_end"], catalog: C570.abilities, familyOfTag: t => idx.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => F570.familiesOfAbility(ab, idx) };
+  const offer = (abilityId, intentTags, x = {}) => ({ label: "Read which way the torn line was pulled", attribute: "mental", abilityId, intentTags, ...x });
+  const torn = offer("cutting_figure", ["investigate", "careful"]), n = markStretched([torn], opts);
+  check(`§570: ⛔ CUTTING FIGURE (${C570.abilities.cutting_figure.functions.join(", ")}) PUT TO READING A TORN LINE is a new use`, n === 1 && torn.novel === true);
+  const cases = [offer("cutting_figure", ["strike"]), offer("cutting_figure", ["careful", "risky"]), offer("the_attended_end", ["investigate"]), offer("cutting_figure", []),
+    offer("unheld_craft", ["investigate"]), offer("cutting_figure", ["investigate"], { comboAbilities: ["cutting_figure", "the_attended_end"] })];
+  markStretched(cases, opts);
+  check("§570: …and not a craft put to its own work, an act whose words name no purpose, a craft they don't hold, or a pair (a pair is new already)", cases.every(c => !c.novel));
+  const st = RS570.novelStretch({ ...torn }, C570.rules);
+  check(`§570: …so it is priced as a stretch: "${st.tier}", +${Math.round(st.energy * 100)}% energy, and the critical failure band widened by ${st.widen}`, st.tier === "real" && st.energy > 0);
+  const A = rd("app.js");
+  check("§570: both places that clean an offered list mark it, after the pairs are settled",
+    A.split("map(a => a.abilityId)); stretchedOffers(").length - 1 === 2 && /familyOfTag: t => FN_INDEX\.verbToFamily\?\.\[t\] \|\| tagFam\.get\(t\) \|\| null/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

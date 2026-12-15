@@ -50,7 +50,7 @@ import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
-import { askedToDo, helperAction, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { askedToDo, helperAction, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
@@ -168,7 +168,7 @@ import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, where
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
-import { contributionsOf, familiesOfKit } from "./engine/combatants.js";
+import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
 import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
 import { workWeight } from "./engine/workcredit.js";   // ⛔ CCODE-877: a champion's fight, weighed
 import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.26";
+const APP_VERSION = "2.39.27";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12969,7 +12969,7 @@ function mindsLand(turn) {
   delete character._mindTest;
   if (t.you) turn._strain = t.you; if (t.act) turn._act = t.act; if (r.you) turn._reach = r.you;
   // ⛔ a command that came with no list of its own has none: the usual one was written for a mind still its own, and nothing on it obeys
-  const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
+  const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); stretchedOffers(theirs); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
   choicesHeld(character, turn);
   for (const x of r.trespass) if (x.noticed) wrongDone(x, { muddle: "clouded their mind", sway: "put a feeling into them that wasn’t theirs", command: "made them do it" }[x.does]);
 }
@@ -13232,7 +13232,7 @@ function lookBehind() {
     const record = recordOfCase(mine, rows, { secrets: secretsOf(mine, { here: people, drives, day: absoluteWorldDay(), rung: mindRung }), locationId: mine.currentLocationId, placeName });
     _looking = true;
     askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()), company: goingAlong() }).then(r => {
-      const lines = r.cases ? fileCases(mine, rows, r.cases, { day }) : []; mine._cases = noteCases(mine._cases, { r, lines, day });
+      const lines = r.cases ? fileCases(mine, rows, r.cases, { day, quests: questsNow() }) : [];   // CCODE-883: never into a story that is over mine._cases = noteCases(mine._cases, { r, lines, day });
       for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error || r.cut) console.warn(`[threads] ${r.error || "the answer was cut off; what was finished is kept"}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
     }).finally(() => { _looking = false; });
@@ -13517,7 +13517,7 @@ function regardBegins() { if (!character._regard?.quests) { try { fromTheRecord(
 async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) { namesIn(result.turn); regardBegins();   // CCODE-822, CCODE-838
   const partners773 = partnersNow();
   const ways = choiceWays(), held808 = mindHold(character);   // CCODE-808: a list written under somebody else's will isn't counted as theirs, and under a command it isn't theirs to order
-  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); { const whose = cleanFrom(result.turn?.choices, besideMe(), { due: !ways || ways.due }); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
+  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); stretchedOffers(result.turn?.choices); { const whose = cleanFrom(result.turn?.choices, besideMe(), { due: !ways || ways.due }); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
   try { if (held808?.depth !== "commanded") leanChoices(result.turn?.choices, { ways }); } catch (err) { console.warn("[choices] not put in order:", err?.message || err); }   // CCODE-807
   // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
@@ -14504,14 +14504,14 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // ⛑ So the stub becomes what it should always have been — a POINTER plus the teaching prose.
         const canon = def && normalisedCatalogId(def.id);
         if (canon && !character.abilities.some(a => a.abilityId === canon)) {
-          character.abilities.push({ abilityId: canon, level: 1 });
+          character.abilities.push({ abilityId: canon, level: 1, bond: true });   // ⛔ CCODE-884 (Aevi's P117): a gift takes no place you could have learned in
           try { showBraidMoment({ ...CONTENT.abilities[canon], kind: "bondGift", _teacherName: compName(c) }); } catch { /* a ceremony must never break the turn */ }
         } else if (def && !canon && !character.abilities.some(a => a.abilityId === def.id)) {
           // ⚠️ A GRANT THAT NAMES NOTHING IN THE CATALOGUE IS STILL A REAL GIFT and keeps the old path: the sanitised
           // copy IS its definition, and dropping it would delete the craft rather than de-duplicate it.
           character.customAbilities = character.customAbilities || {};
           character.customAbilities[def.id] = def;
-          character.abilities.push({ abilityId: def.id, level: 1 });
+          character.abilities.push({ abilityId: def.id, level: 1, bond: true });
           // ⛔ ERIK'S RULING: THE GOAL IS LEGIBLE, THE ARRIVAL IS AN EVENT. The panel names the gift and its
           // threshold and seals what it does; when it lands it uses the SAME celebration a discovered braid
           // gets, not a line in a status list. Reuses a ceremony that already exists rather than inventing
@@ -16004,6 +16004,12 @@ const modsWith = (mods, joint) => (joint && mods.soloPenalty ? { ...mods, soloPe
 /** ⛔ CCODE-415 — ONE ANSWER TO "IS THIS NOVEL, OR A TECHNIQUE ALREADY FOUND?", for the roll and the preview alike. ⚑ The preview never
  *  asked: a novel choice's "how hard" was read without the novelty surcharge the roll paid (−15 then; since R7, CCODE-864, energy and a wider critical failure, never the chance) — and
  *  with the bar drawing numbers now, the gap would have been a number on the button the dice then contradicted. */
+/** ⛔ CCODE-885 (Aevi's P116): an offered craft put to what it doesn't do is marked a new use, so its price and its risk are the stretch's. A tag reads to a
+ *  family through the craft verbs first, then the authored tag families (`DEFAULT_TAG_FAMILIES`: "investigate", "study" are KNOW). Changes the choices. */
+function stretchedOffers(choices) {
+  const tagFam = new Map(Object.entries(DEFAULT_TAG_FAMILIES).flatMap(([f, tags]) => tags.map(t => [t, f])));
+  try { return markStretched(choices, { held: (character.abilities || []).map(a => a.abilityId), catalog: fullCatalog(), familyOfTag: t => FN_INDEX.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => familiesOfAbility(ab, FN_INDEX) }); } catch { return 0; }
+}
 function noveltyOf(choice) {
   const ids = [choice?.abilityId, ...(choice?.comboAbilities || [])].filter(Boolean), known = { novel: false, discoveryBonus: CONTENT.rules.novel?.discoveryBonus ?? 15 };
   // ⛔ R7 (CCODE-864): a new use carries how far it stretches and what the character's Wits leaves of its cost, for the energy (`spendOf`) and the critical band (`novelStretch`)

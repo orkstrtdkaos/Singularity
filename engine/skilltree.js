@@ -139,8 +139,10 @@ export function breadthUsed(character) {
   // CHARACTER WOULD BE BORN AT DOUBLE CAPACITY — able to learn nothing at all until level 5 — which is the
   // exact failure the paragraph above describes for `native`, one flag later. A floor that consumes the
   // build it exists to underwrite is worse than no floor at all.
+  // ⛔ CCODE-884 (Aevi's P117/F317: "a craft a companion gives takes one of her nine places, 10 of 9") — `bond` JOINS THEM. A catalogue craft a
+  // companion gives was pushed with no flag, so it counted as chosen; the `customAbilities` path beside it was always free. A gift is not a choice.
   const custom = new Set(Object.keys(character.customAbilities || {}));
-  return (character.abilities || []).filter(a => !custom.has(a.abilityId) && !a.native && !a.baseline).length;
+  return (character.abilities || []).filter(a => !custom.has(a.abilityId) && !a.native && !a.baseline && !a.bond).length;
 }
 
 export function breadthCap(character, skillCapacity) {

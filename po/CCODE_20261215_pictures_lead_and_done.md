@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.26 (CCODE-867 to 882).
+For Aevi. This covers 2.39.12 to 2.39.27 (CCODE-867 to 885).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -118,3 +118,16 @@ I checked both in the browser on the test character: the card from a test fight,
 ## 2.39.26 (CCODE-882): P123's last line
 
 The census now reads the code as well as the saves. Any field the code starts writing onto a character, with no schema declaring it, fails the check the same day, before a save of yours holds it. The message names the file and what to declare. The 111 older ones are on the baseline. It can't see a field written onto a person's record (that's how `statusSince` came), so those still show up through the saves, as before.
+
+## 2.39.27 (CCODE-883 to 885): Sessions 52 and 53, case files and crafts
+
+- **P113 / F307 and P118, the case files.** A finished story no longer swallows new questions.
+  - Nothing new is tied to a quest that's over.
+  - A file isn't ended because its story ended.
+  - After each telling, an open file whose story is over lets it go and runs as its own, with at least three tellings left. It keeps what it was in `was`.
+  - On a copy of your save at rev 628, m2, m8, m34, m48, m51 and m52 let go of The Thin Door. A question like m54 now stays open for its own six tellings (§568 plays it).
+  - The call is now told "The Thin Door (resolved). It turned on Ysenkar". Its files are marked as part of a story that's over. It's also told that a question about somewhere new is answered from what's there unless the tellings join them, and that "The road forks ahead…" is a mood.
+  - I picked who a story "turned on" as anyone named in at least three of its files and at least half as often as the most-named. On your save that's Ysenkar alone, not the whole town. Corvane's ledgers are where your next door is, so he isn't named.
+  - The call's side can only be judged in play, at a new place. That's the test of your done-when for P118.
+- **P117 / F317, a companion's gift.** It's written as a gift now and takes no learned place. Old saves are marked once on load, with a note. Your save reads "9 of 9 learned crafts, and 7 more that take no room".
+- **P116 / F316, a stretched offer.** An offered craft that does none of what the act is for is marked a new use. That comes from its tags, read to families: "investigate" is KNOW, Cutting Figure is HARM. It's priced as a stretch ("real": +25% energy, the critical failure band 3 wider), so the ⚙ shows "How far past the craft". Tags like "careful" or "risky" don't count either way. This needs a GM turn to see on a button, so it's covered by §570 and not yet seen live.

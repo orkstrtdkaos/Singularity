@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.27",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A finished story lets its questions go",
+          "summary": "Questions that come up after a quest is over are no longer tied to it and closed a moment later. They run as their own, and are answered from where you are, not from a story that is over."
+        },
+        {
+          "kind": "fix",
+          "title": "A companion's gift takes no room",
+          "summary": "A craft a companion gives you no longer takes one of your learned places. Saves from before are put right when they load."
+        },
+        {
+          "kind": "fix",
+          "title": "An offered craft used for something else costs what it should",
+          "summary": "When a choice offers a craft for something it doesn't do, it is now marked a new use, with the stretched price and risk on the button, the same as typing it."
+        }
+      ]
+    },
+    {
       "version": "2.39.26",
       "date": "2026-12-15",
       "entries": [

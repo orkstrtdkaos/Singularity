@@ -138,6 +138,7 @@
           "is": { "type": "string", "enum": ["mystery", "owed", "mood"], "description": "Not there until somebody has looked into it." },
           "answer": { "type": "string" }, "by": { "type": "array", "items": { "type": "string" }, "description": "Who did it, and who keeps it hidden." }, "why": { "type": "string", "description": "Why it leads where it leads." },
           "back": { "type": "object", "description": "What it leads to: `{kind: quest|arc|want, id, name}`. Not there when it is its own." },
+          "was": { "type": "object", "description": "CCODE-883: what it led to before that story was over, `{kind, id, name}`. Since then it has run as its own." },
           "clues": { "type": "array", "items": { "type": "object" }, "description": "`{what, where, found}`, with `found` the day it was." }, "herring": { "type": "string" }, "end": { "type": "string", "description": "How it comes out once its tellings are gone." },
           "ending": { "type": "string", "enum": ["cold", "overtaken", "obvious", "somebody"], "description": "CCODE-828: which way that is. Not there when it is found." }, "endWho": { "type": "string", "description": "Who works it out, when somebody else does." },
           "left": { "type": "object", "description": "CCODE-828: what the world does with it while nobody works on it: `{how, what, who, days}`, `days` counted from the last telling that had it open." },
@@ -282,6 +283,10 @@
           },
           "level": {
             "type": "integer"
+          },
+          "bond": {
+            "type": "boolean",
+            "description": "CCODE-884: a companion gave it, so it takes no learned place (skilltree.js breadthUsed)."
           }
         }
       }

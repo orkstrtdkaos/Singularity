@@ -52,15 +52,30 @@ export function sameAnswer(a, b, names = new Set()) {
   return small.size >= 8 && [...small].filter(k => big.has(k)).length / small.size >= 0.6;
 }
 /** ⛔ CCODE-842: "its own" is what the answer says, and not what it is called. Maren's last four were all filed as their own, and every one was about the held thing that her quest is. The one leading to something bigger that this answer is about too, by what they share beyond names; null when it is about something else. (In two saves, separate stories shared at most 15 in 100 of their words, and one story told twice 27 or more.) Pure. */
-export function partOf(answer, files, names = new Set()) {
+export function partOf(answer, files, names = new Set(), quests = null) {
   const x = new Set(stems(answer).filter(k => !names.has(k))), share = r => { const y = new Set(stems(r.answer).filter(k => !names.has(k))), n = [...x].filter(k => y.has(k)).length; return n >= 8 ? n / Math.min(x.size, y.size) : 0; };
-  return arr(files).filter(isBigger).map(r => [r, share(r)]).filter(([, s]) => s >= 0.25).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  return arr(files).filter(isBigger).filter(r => liveBack(r, quests)).map(r => [r, share(r)]).filter(([, s]) => s >= 0.25).sort((a, b) => b[1] - a[1])[0]?.[0] || null;   // ⛔ CCODE-883: never a story that is over
 }
 export const openCases = character => arr(character?.caseFiles).filter(r => r.is === "mystery" && !r.over && r.cold == null);
 /** …and those whose trail went cold. They stay where they were left. Pure. */
 export const coldCases = character => arr(character?.caseFiles).filter(r => r.is === "mystery" && !r.over && r.cold != null);
 /** It leads to something bigger than the people in front of them. Pure. */
 export const isBigger = r => ["quest", "arc"].includes(r?.back?.kind);
+/** ⛔ CCODE-883 (Aevi's P113/F307: "every new question in Maren's town is tied to her finished quest and ended one telling later") — WHAT IT LEADS TO IS
+ *  STILL GOING ON. A quest that is over is nothing a question can be part of any more. With no `quests` to go by, it is taken as going on, as before. Pure. */
+export const liveBack = (r, quests = null) => !(r?.back?.kind === "quest" && Array.isArray(quests) && !quests.some(q => q?.id === r.back.id && q?.status === "active"));
+/** …and one whose story is over runs as its own small one: at least `CASE.again` tellings more, then it ends as those do. Pure. */
+const asOwn = r => ({ ...r, back: null, beats: Math.min(r?.beats || 0, CASE.own - CASE.again) });
+/** The stories that are over, for the call: a quest not going on any more, and who it turned on: the people its questions' answers named most, by
+ *  their first name ("Ysenkar", "Ysenkar Vael" and "Ysenkar Tidewell" are one), in at least three of them and at least half as often as the most.
+ *  ⚠️ Not everyone they named: on Maren's save that is the whole town, and Corvane's ledgers are where her next door is. Pure. */
+const OVER = new Set(["completed", "failed", "resolved", "ended", "abandoned"]);
+export const storiesOver = character => arr(character?.quests).filter(q => q?.title && q.kind !== "journey" && OVER.has(q.status)).map(q => {
+  const n = new Map();
+  for (const r of arr(character?.caseFiles).filter(r => [r.back, r.was].some(b => b?.kind === "quest" && b.id === q.id))) for (const who of new Set(arr(r.by).filter(x => typeof x === "string" && x.length < 60).map(x => x.trim().split(/[\s,(]/)[0]).filter(w => /^\p{Lu}\p{L}{2,}$/u.test(w) && !/^(?:The|An?|Some|One|Each)$/.test(w)))) n.set(who, (n.get(who) || 0) + 1);
+  const top = Math.max(0, ...n.values());
+  return { id: q.id, name: q.title, status: q.status, people: [...n].filter(([, k]) => k >= 3 && k * 2 >= top).sort((a, b) => b[1] - a[1]).map(([w]) => w).slice(0, 3) };
+});
 export const budgetOf = r => (isBigger(r) ? CASE.back : CASE.own);
 /** HOW IT CAN END. `found`: they see it, or are told. The rest is the world's doing, and `cold` is no end: a later clue takes it up again. */
 export const ENDWAYS = { found: "found", cold: "the trail went cold", overtaken: "overtaken by events", obvious: "came out by itself", somebody: "somebody else worked it out" };
@@ -72,13 +87,27 @@ export const heldHere = (r, { at = null, people = [] } = {}) => (!!at && r?.at =
 export const endedBy = r => r?.over?.by || (r?.cold != null ? "cold" : null);
 export const leftOf = r => Math.max(0, budgetOf(r) - (r?.beats || 0));
 /** It has run its course: its beats are gone, or what it led to is over. Pure. */
-export const spent = (r, { quests = null } = {}) => r?.is === "mystery" && !r.over && (leftOf(r) <= 0 || (r.back?.kind === "quest" && Array.isArray(quests) && !quests.some(q => q.id === r.back.id && q.status === "active")));
+// ⛔ CCODE-883: it was also spent the moment what it led to was over, so every question that `partOf` tied to a finished quest was closed one telling
+// after it opened (Maren's m54, m57, m59, m60). Now a story that is over lets its questions go on as their own.
+export const spent = (r, { quests = null } = {}) => r?.is === "mystery" && !r.over && leftOf(liveBack(r, quests) ? r : asOwn(r)) <= 0;
+/** ⛔ CCODE-883 — WHEN THE STORY IT LED TO IS OVER: the file lets go of it (`was` keeps what it was), and runs as its own small one. Run after every
+ *  telling, so a save from before is put right at its next one. Changes the character; returns the ones let go of their story. */
+export function unhook(character, { quests = null } = {}) {
+  if (!Array.isArray(quests)) return [];
+  const out = [];
+  for (const r of arr(character?.caseFiles)) {
+    if (r.is !== "mystery" || r.over || !r.back || liveBack(r, quests)) continue;
+    const own = asOwn(r); r.was = { ...r.back }; delete r.back; r.beats = own.beats; out.push(r);
+  }
+  return out;
+}
 
 /** AFTER A TELLING: what it left open is held against what is on file. One that is still there has spent a beat. One that isn't waits. One nobody has come back to for days is let go, and so is one the GM was asked to end and didn't.
  *  `at` and `room`: where they stand, which is where a new one belongs. `people`: who is there. One that went cold on an earlier day and is asked about again has a few tellings more, and this time it is found.
  *  Changes the character; returns `{fresh, strike, closed, lines}`: the questions with no file yet, the ones on the list that are over (so they come off it), what ended now, and what was settled without asking anybody, for the log. `own`: the companions' names. */
 export function keepOpen(character, threads, { day = null, quests = null, at = null, room = null, people = [], regionOf = null, own = [] } = {}) {
-  const you = youOf(character), lines = foldSame(character, { own }), files = character.caseFiles || (character.caseFiles = []), names = nameStems(character), strike = [], closed = [], seen = new Set(), asked = closingNow(character, { quests });
+  unhook(character, { quests });   // CCODE-883: a story that is over first lets its questions go
+  const you = youOf(character), lines = foldSame(character, { own, quests }), files = character.caseFiles || (character.caseFiles = []), names = nameStems(character), strike = [], closed = [], seen = new Set(), asked = closingNow(character, { quests });
   for (const r of untoldCases(character, { at, people, day, regionOf })) r.heard++;   // the telling that just landed had it in front of it
   for (const t of arr(threads)) {
     const ask = textOf(t); if (!ask) continue;
@@ -105,14 +134,14 @@ export function keepOpen(character, threads, { day = null, quests = null, at = n
   return { fresh: freshCases(character), strike, closed, lines };
 }
 /** WHAT IS ON FILE, PUT RIGHT (CCODE-841), for files written before there was a rule: a promise is no mystery; a companion is nobody's hidden stranger, so that one is looked into again; one whose answer another holds goes into the older; what somebody has asked of the character is no mystery, and one that is about the plot says so (CCODE-842). ⛔ One that has had a clue found stays as it was told. Changes the character; returns a line for each. */
-export function foldSame(character, { own = [] } = {}) {
+export function foldSame(character, { own = [], quests = null } = {}) {
   const names = nameStems(character), lines = [], bare = (r, is) => { for (const k of ["answer", "by", "why", "back", "clues", "herring", "end", "ending", "endWho", "left", "since", "filed", "is"]) delete r[k]; r.beats = 0; if (is) r.is = is; }, told = r => arr(r.clues).some(c => c.found != null);
   for (const r of openCases(character)) {
     if (told(r)) continue;
     if (plainlyOwed(r.ask) || arr(r.asks).every(a => plainlyOwed(a) || askedOfThem(a, youOf(character)))) { bare(r, "owed"); lines.push({ id: r.id, ask: r.ask, is: "owed" }); continue; }
     if (arr(r.by).some(n => own.some(o => sameName(o, n)))) { bare(r); continue; }
     const older = openCases(character).find(o => o !== r && (o.filed ?? 0) < (r.filed ?? 0) && (coversAsk(o, r.ask, names) || sameAnswer(o.answer, r.answer, names) || arr(o.asks).some(a => arr(r.asks).some(b => sameAsk(a, b, names)))));
-    if (!older) { const p = isBigger(r) ? null : partOf(r.answer, openCases(character).filter(o => o !== r), names); if (p) r.back = { ...p.back }; continue; }
+    if (!older) { const p = isBigger(r) ? null : partOf(r.answer, openCases(character).filter(o => o !== r), names, quests); if (p) r.back = { ...p.back }; continue; }
     older.asks = [...new Set([...older.asks, ...r.asks])].slice(-8); older.on = older.on || r.on; older.seen = Math.max(older.seen ?? 0, r.seen ?? 0); older.beats = Math.min(older.beats || 0, r.beats || 0);
     character.caseFiles = character.caseFiles.filter(x => x !== r); lines.push({ id: r.id, ask: r.ask, is: "same", to: older.id });
   }
@@ -157,17 +186,17 @@ export function recordOfCase(character, rows, { secrets = [], locationId = null,
 }
 /** The question. `beats`: the tellings so far, the story's own rows. Pure. */
 export function caseAsk(character, rows, acting, record, { beats = [], day = null, place = "", lean = leanOf(character), open = openCases(character), ratingLine = "", company = [] } = {}) {
-  const you = youOf(character), known = open.filter(r => !rows.includes(r)), others = playedByOthers(character);
+  const you = youOf(character), known = open.filter(r => !rows.includes(r)), others = playedByOthers(character), over = storiesOver(character);
   const system = `You keep the answers in a story that is made up as it is told. It is told to ${you}. The storyteller has left something open, and nobody has decided what lies behind it. You decide, now and once. From here on the storyteller works from what you write, and ${you} never sees it.
 For each open question, "is" is one of these:
 "mystery": something happened, or somebody did or hides something, and there is an answer to find.
 "owed": something promised, arranged, or still to be done. Money, a payment, a debt, or a thing lent or still to be handed over is always this. So is what somebody has asked ${you}, or wants from ${you} first: it has been said, and nothing lies behind it to find. That is kept elsewhere. Write nothing more for it.
-"mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made. Write nothing more for it.
+"mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made. So is a line with nothing in it to find out: where a road or a track goes, or what somebody means to do next. Write nothing more for it.
 "same": the answer to another one here, or to one that has a file already, answers this one too. Say which in "as": its number, or its id. Use it whenever one act lies behind both: one good answer is better than three.
 ⛔ Write out at most ${CASE.full === 2 ? "TWO" : CASE.full} mysteries in full: the ones the others hang on. Put every other question that their answer covers down as "same". A mystery you have no room for is "later": you will be asked about it again, with these answers in front of you.
 For a mystery:
 - "to": where it leads. The number of ONE of the things acting on ${you}, when its answer is honestly a part of that thing's answer. Try the quests first, each of them: could this have been done because of that, or by somebody who is in it? Then what is brewing in the country. What a person wants comes last, and only if they aren't the one who did this. Null when it is its own: something small and ordinary, soon over. As a rule about two in three lead to something bigger, because a story is better for it; never every one, and not everybody is part of the plot.${lean.of ? ` So far ${lean.back} of ${lean.of} have.` : ""} Never bend what was told to make it lead there.${lean.may >= 2 ? "" : `\n⛔ ${lean.may ? "The last one led to something bigger. Of those you write out now, at most ONE may, and every other is ITS OWN" : "The last ones all led to something bigger. Of those you write out now, NONE may: every one is ITS OWN"}: "to" is null, and somebody ordinary did it for a reason of their own, a debt, a quarrel, a fear, a mistake, a kindness. Nobody stands behind them, and the answer doesn't speak of any of the things acting on ${you}, or of what the files already there are about. Write out the questions that can honestly be that. One that can't is "same" as a file that answers it, or "later".`}
-- "answer": what happened and who did it. At most 45 words, plain. Use people who are in the story already, wherever one of them will do. ⛔ It must fit EVERY line of the record and of the tellings. What somebody only said may be a mistake or a lie, and then your answer has to say why they said it.
+- "answer": what happened and who did it. At most 45 words, plain. Use people who are in the story already, wherever one of them will do. ⛔ A question about a place, a mark or a thing ${you} has only now come to is answered from what is there and who is there, unless the tellings themselves join it to something you are told of. A story that is OVER is not one of those things: whoever it turned on comes into a new answer only when the tellings bring them into this very question. ⛔ It must fit EVERY line of the record and of the tellings. What somebody only said may be a mistake or a lie, and then your answer has to say why they said it.
 - "because": why they did it: what they gain, fear or owe. One sentence. A deed with no reason is no answer.
 - "by": the names of those who did it and of those who keep it hidden, as the record spells them, at most three. Empty if nobody did.
 - "why": why it leads where it leads, or why it is its own. One line. Name nobody in it who isn't in the question, in your answer or in the thing it leads to.
@@ -180,7 +209,9 @@ Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery"
   const user = [`${day != null ? `IT IS day ${day}. ` : ""}${place ? `${you} is here: ${line(place, 300)}` : ""}`,
     `\nTHE OPEN QUESTIONS, as the storyteller wrote them down:\n${rows.map((r, i) => `${i + 1}. ${r.ask}${r.asks.length > 1 ? ` (before that: ${r.asks.filter(a => a !== r.ask).slice(-2).join("; ")})` : ""}`).join("\n")}`,
     company.length ? `\nWHO GOES WITH ${you.toUpperCase()}: ${company.map(c => `${c.name}${c.what ? `, ${c.what}` : ""}`).join("; ")}.` : "",
-    known.length ? `\nTHESE HAVE A FILE ALREADY:\n${known.slice(-6).map(r => `${r.id}. ${r.ask} ANSWER: ${r.answer}`).join("\n")}` : "",
+    known.length ? `\nTHESE HAVE A FILE ALREADY:\n${known.slice(-6).map(r => `${r.id}. ${r.ask} ANSWER: ${r.answer}${r.was ? ` (that was part of ${r.was.name}, which is over)` : ""}`).join("\n")}` : "",
+    // ⛔ CCODE-883 (Aevi's P118: "two of three new questions are answered with Ysenkar, whose story is over")
+    over.length ? `\nTHESE STORIES ARE OVER, and nothing new leads to them:\n${over.map(s => `- ${s.name} (${s.status})${s.people.length ? `. It turned on ${s.people.join(" and ")}` : ""}`).join("\n")}` : "",
     `\nWHAT IS ACTING ON ${you.toUpperCase()} NOW:\n${acting.length ? acting.map((a, i) => `${i + 1}. ${a.kind === "quest" ? "A quest, " : a.mine ? `${you}'s own story, ` : a.kind === "arc" ? "In this country: " : ""}${a.kind === "arc" && !a.mine ? a.text : `${a.name}: ${a.text}`}`).join("\n") : "Nothing."}`,
     record.length ? `\nTHE RECORD:\n${record.map(l => `- ${l.day != null ? `(day ${l.day}) ` : ""}${l.text}${l.secret ? ` (${you} doesn't know)` : ""}`).join("\n")}` : "",
     told.length ? `\nTHE TELLINGS SO FAR, the last one last:\n${told.slice(-14).map(b => `- ${b.day != null ? `(day ${b.day}) ` : ""}${b.player ? `${you} chose: ${line(b.player, 160)} → ` : ""}${full.has(b) ? line(b.narration, 1500) : line(b.summary || b.narration, 320)}`).join("\n")}` : ""].filter(Boolean).join("\n");
@@ -247,7 +278,7 @@ export function readCases(raw, rows, acting, { you = null, others = [], people =
   return out;
 }
 /** …and put on file. Its beats begin now: it isn't blamed for the tellings before anybody knew. Changes the character; returns a line for each, for the log. */
-export function fileCases(character, rows, cases, { day = null } = {}) {
+export function fileCases(character, rows, cases, { day = null, quests = null } = {}) {
   // a question is only held against itself when nothing at all came back: with two files written out, the others are waiting their turn
   const files = arr(character.caseFiles), lines = [], none = !arr(cases).some(Boolean), miss = r => { r.tries = (r.tries || 0) + 1; if (r.tries >= CASE.tries) r.is = "mood"; };
   const names = nameStems(character); let n = files.reduce((m, r) => Math.max(m, r.filed || 0), 0), may = leanOf(character).may;
@@ -256,7 +287,7 @@ export function fileCases(character, rows, cases, { day = null } = {}) {
     if (!c) { if (none) miss(r); return; }
     if (c.is !== "mystery") { r.is = c.is; lines.push({ id: r.id, ask: r.ask, is: c.is }); return; }
     const t = openCases(character).find(o => sameAnswer(o.answer, c.answer, names)); if (t) { cases[i] = { is: "same", as: t.id }; return; }
-    const p = isBigger(c) ? null : partOf(c.answer, openCases(character), names); if (p) c.back = { ...p.back };   // CCODE-842
+    const p = isBigger(c) ? null : partOf(c.answer, openCases(character), names, quests); if (p) c.back = { ...p.back };   // CCODE-842 · CCODE-883: and never a story that is over
     // ⛔ CCODE-841: one more than may lead to the plot is sent back, once. If it comes back the same it plainly does, and it stays: a lean, and not a wall
     if (isBigger(c) && may <= 0 && !r.bent) { r.bent = 1; lines.push({ id: r.id, ask: r.ask, is: "bent", to: c.back.name }); return; }
     may = isBigger(c) ? may - 1 : CASE.run; delete r.bent;

@@ -3459,6 +3459,18 @@ export const CHARACTER_STEPS = [
     }
   },
   {
+    version: 104, id: "a-companions-gift-takes-no-room", playerFacing: true,
+    // ⛔ CCODE-884 (Aevi's P117/F317): a craft a companion gave before 2.39.27 was written as if it were chosen, and took a learned place
+    // ("10 of 9"). A craft the catalogue says a companion teaches (`companionTaught`, `companionId`) is marked `bond` once, and takes none.
+    apply: (c, ctx) => {
+      const catalog = ctx?.content?.abilities || {};
+      const given = (c?.abilities || []).filter(a => a?.abilityId && !a.bond && !a.native && !a.baseline && (catalog[a.abilityId]?.companionTaught || catalog[a.abilityId]?.companionId));
+      for (const a of given) a.bond = true;
+      return given.length ? { applied: given.map(a => `${a.abilityId} is a companion's gift`),
+        notes: [`${given.map(a => catalog[a.abilityId]?.name || a.abilityId).join(", ")} ${given.length === 1 ? "was a companion's gift, so it no longer takes" : "were companions' gifts, so they no longer take"} one of your learned places.`] } : {};
+    }
+  },
+  {
     version: 103, id: "meetings-on-the-world-clock",
     // ⛔ CCODE-878 (Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine.")
     // A meeting written before 2.39.23 carries only the day on the character's own clock, and a person's time known is counted on the

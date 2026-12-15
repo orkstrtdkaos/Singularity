@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 4,
-  "xp": 394,
+  "xp": 399,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -81,7 +81,7 @@
     "falsehood_truth": 0.1630792145356615,
     "concrete_abstract": 0.0665488283665502,
     "death_life": 0.0387274078125,
-    "violence_peace": -0.013476250000000006,
+    "violence_peace": 0.0021975624999999947,
     "body_mind": -0.003525000000000004,
     "dark_light": -0.004249999999999997,
     "mechanical_spiritual": 0.05685435022265623,
@@ -373,48 +373,36 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Stay on your knees, say nothing more, and let it be seen that you are not leaving",
+        "summary": "Maren knelt on in the trough and said nothing; the held patience stopped bracing away and let her stay.",
+        "narration": "You stay where you are. Your knees have found the hollow in the stone and your hands lie open on your thighs, empty, where anything ahead of you could see them. You say nothing more. The metal taste stays thick on your tongue, and Marrow is a warm weight against your ankle, its feathers pressed flat.\n\nThe rigid thing ahead of you does not ease. For a long while it only holds, and you hold with it. Far behind, thin as a thread, Sol's count carries down the passage, band after band, and each time it stops, the quiet closes in.\n\nThen the weight changes. It does not lift. It turns toward you and stops pressing away, the way a person who has been braced against a door lets their shoulder rest on it. What reaches you is not words. It is that someone has stayed. Under it runs the same long grief you felt before, and for the first time the grief seems to be looking at something other than the sealed hand. The dark ahead has not moved, and the grey light behind you is still wrong. You are still in the trough, and nothing has told you to leave it.",
+        "degree": "success",
+        "at": "2026-12-15T08:53:16.603Z",
+        "day": 4
       }
     ],
     "lastTurn": {
-      "narration": "You step over the clean edge and the grey light is behind you, and the dark takes your eyes at once, so that the trough is only a cold you feel through your boots. You go down on your knees in it, the stone worn to a hollow that fits a kneeling person better than it has any right to. Marrow presses against your ankle and does not move. Your voice comes out low, the way you would speak across a bed: thank you for holding this shut every day. Nobody ever did. Then you ask what happens to the rest of us if it sets it down.\n\nThe patience does not turn toward you this time. It goes still all at once, and the stillness is the worst of it. The metal taste floods your mouth. Under the quiet the worn grief you heard a moment ago does not answer your thanks. It stiffens around the word *sets it down* as a hand stiffens around a rope that has gone slack in the dark, and you understand too late that you have named the one thing it has spent its whole length not saying to itself. Something old and level in the passage comes up through your knees, a weight with no hands, and you are made to feel what it is to hold a thing for as long as this and to have a stranger ask, kindly, how long you can go on. It is not anger. It is nearer to being found out.\n\nThe weight lands whole. Your breath goes out of you and does not come back right, and your knees stay where they are because there is nothing else under you. A long way behind, thin as a thread, Sol's count carries on at the sill, level, not knowing. Marrow lifts its head, and for the first time since the Tide Steps it says nothing at all.",
-      "sceneSummary": "Maren knelt in the trough past the edge of the light, thanked the held patience for holding the seam, and asked what happens if it sets the thing down; the question struck the patience at its rawest and the answering weight went through her.",
+      "narration": "You stay where you are. Your knees have found the hollow in the stone and your hands lie open on your thighs, empty, where anything ahead of you could see them. You say nothing more. The metal taste stays thick on your tongue, and Marrow is a warm weight against your ankle, its feathers pressed flat.\n\nThe rigid thing ahead of you does not ease. For a long while it only holds, and you hold with it. Far behind, thin as a thread, Sol's count carries down the passage, band after band, and each time it stops, the quiet closes in.\n\nThen the weight changes. It does not lift. It turns toward you and stops pressing away, the way a person who has been braced against a door lets their shoulder rest on it. What reaches you is not words. It is that someone has stayed. Under it runs the same long grief you felt before, and for the first time the grief seems to be looking at something other than the sealed hand. The dark ahead has not moved, and the grey light behind you is still wrong. You are still in the trough, and nothing has told you to leave it.",
+      "sceneSummary": "Maren knelt on in the trough and said nothing; the held patience stopped bracing away and let her stay.",
       "choices": [
         {
-          "label": "Bind your own failing breath with the full sequence, steady and in order, before the weight takes your feet",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "death_life": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "craft",
-            "defend"
-          ],
-          "abilityId": "physicians_tome",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Stay on your knees, say nothing more, and let it be seen that you are not leaving",
+          "label": "Speak low and tell it what you have seen of the rings, so it knows who has come",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {
-            "violence_peace": 0.3
+            "falsehood_truth": 0.4,
+            "emotional_logical": -0.3
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -422,35 +410,17 @@
           "_n": 0
         },
         {
-          "label": "Back out of the trough on your hands to the clean edge and the grey light, and call Sol's count in closer",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "defend"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 3
-        },
-        {
-          "label": "Draw the stone gap's wind from the leaf against the dark, to give the patience's held weight a way to ease rather than break",
+          "label": "Press a hand flat to the trough floor and read the shape of what is held ahead",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
+            "concrete_abstract": 0.3,
             "chaos_order": 0.3
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "craft",
+            "study",
             "risky"
           ],
           "abilityId": "pattern_sense",
@@ -460,29 +430,77 @@
           "encounterId": null,
           "emergenceId": null,
           "_n": 1
+        },
+        {
+          "label": "Offer to take the weight with it for a while, and ask what it would cost you to sit the watch",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "death_life": 0.3,
+            "violence_peace": 0.4
+          },
+          "difficulty": "very hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "help",
+            "devote",
+            "risky"
+          ],
+          "abilityId": "shared_grief",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Ask Marrow what it makes of the held thing now that the patience has eased",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Ask me before you go further in. I can tell you what is ending, and how long it has left."
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": -6,
-        "energy": -8,
-        "energyWhy": "the held weight of the patience passing through her all at once, and the breath it took with it"
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren knelt in the trough, thanked the held patience and asked what happens if it sets the thing down; the question struck it at its rawest and the answering weight went through her."
+          "note": "Maren stayed kneeling in the trough, silent, and the held patience stopped bracing away from her and let her remain."
         }
       ],
       "scene": {
-        "setting": "Indoors, about sixty paces inside the opened seam beneath the hillside above Tide Steps, at dawn. Maren kneels in the worn trough just past the clean edge where the grey light stops; the dark ahead is nearly total. The air tastes strongly of metal. Sol's count reaches thinly from the sill far behind.",
+        "setting": "Indoors, in the opened seam beneath the hillside above Tide Steps, at dawn. Maren kneels in the worn trough just past the clean edge where the grey light stops; the dark ahead is nearly total. The air tastes strongly of metal. Sol's count reaches thinly from the sill far behind.",
         "room": "the sealed slot on the hillside",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "pressed against Maren's ankle in the trough, head lifted, silent"
+            "state": "pressed against Maren's ankle in the trough, head low, silent"
           },
           {
             "name": "Sol Tidewell",
@@ -499,7 +517,7 @@
           "whether to go on past where the light turns",
           "what the wrong-angled light is falling from",
           "what Marrow says is made, held and ending ahead, and whether it is a person",
-          "what the patience ahead wants",
+          "what the patience ahead wants now that it has stopped bracing away",
           "what wore the trough into the floor"
         ]
       },
@@ -507,7 +525,7 @@
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren knelt in the trough past the edge of the light, thanked the held patience for holding the seam and asked what happens to the rest of them if it sets the thing down; the patience went rigid and the question struck it at its rawest, as a thing named that it has never said to itself.",
+          "text": "Maren stayed kneeling in the trough without speaking, and the held patience in the opened seam stopped bracing away from her and let her remain.",
           "by": "Maren Tollaway",
           "to": "the held patience in the opened seam",
           "at": "inside the opened seam beneath the hillside above Tide Steps",
@@ -516,56 +534,26 @@
           ]
         }
       ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "The held patience in the opened seam does not take thanks lightly: asked what happens if it sets its charge down, it stiffens as if found out, which suggests it has never let itself think of the setting-down.",
-          "links": [
-            "wellspring",
-            "marrow"
-          ]
-        }
-      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a few slow minutes kneeling in the trough"
+        "why": "a long silence kneeling in the trough"
       },
-      "imagePrompt": "A woman kneeling in a worn stone trough at the edge of grey light, a dark passage ahead of her and a grey-black bird pressed against her ankle",
       "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        }
-      ],
       "_order": "slots",
       "_tags": {
-        "tagged": 2,
-        "said": 3,
-        "bare": [
-          "Tide Steps"
-        ],
+        "tagged": 0,
+        "said": 0,
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Indoors, about sixty paces inside the opened seam beneath the hillside above Tide Steps, at dawn. Maren kneels in the worn trough just past the clean edge where the grey light stops; the dark ahead is nearly total. The air tastes strongly of metal. Sol's count reaches thinly from the sill far behind.",
+      "setting": "Indoors, in the opened seam beneath the hillside above Tide Steps, at dawn. Maren kneels in the worn trough just past the clean edge where the grey light stops; the dark ahead is nearly total. The air tastes strongly of metal. Sol's count reaches thinly from the sill far behind.",
       "room": "the sealed slot on the hillside",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "pressed against Maren's ankle in the trough, head lifted, silent"
+          "state": "pressed against Maren's ankle in the trough, head low, silent"
         },
         {
           "name": "Sol Tidewell",
@@ -582,11 +570,11 @@
         "whether to go on past where the light turns",
         "what the wrong-angled light is falling from",
         "what Marrow says is made, held and ending ahead, and whether it is a person",
-        "what the patience ahead wants",
+        "what the patience ahead wants now that it has stopped bracing away",
         "what wore the trough into the floor"
       ]
     },
-    "beats": 11,
+    "beats": 12,
     "subPlace": {
       "slug": "the-sealed-slot-on-the-hillside",
       "name": "the sealed slot on the hillside",
@@ -598,7 +586,7 @@
     "day": 4,
     "hour": 7,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -760,14 +748,14 @@
         "s1"
       ],
       "progress": [
-        "At the seam that answers the drawn gap, Maren asked Sol whether to go through or stop at the sill. Sol answered both ways and would not choose for her.",
         "The seam on the hillside opened fully to the stone gap drawn right. Maren stands at its sill, and the way in is open to be walked back through.",
         "Maren entered the opened seam with Marrow, Sol counting at the sill, and walked thirty paces to where the light turns wrong.",
         "Maren listened under the quiet in the opened seam and felt a long, worn patience held ahead, and Sol's steadiness behind her.",
         "Maren went ten paces further into the opened seam and found a shallow trough worn along the floor, as if something stood or moved here very slowly for a very long time.",
         "Maren asked the held patience in the opened seam whether it was held or holding; it turned toward her and gave back both at once, without being able to part them.",
         "Maren stepped into the worn trough and heard under the held patience a long grief for the hand that sealed the passage; she stands at the edge of the grey light.",
-        "Maren knelt in the trough, thanked the held patience and asked what happens if it sets the thing down; the question struck it at its rawest and the answering weight went through her."
+        "Maren knelt in the trough, thanked the held patience and asked what happens if it sets the thing down; the question struck it at its rawest and the answering weight went through her.",
+        "Maren stayed kneeling in the trough, silent, and the held patience stopped bracing away from her and let her remain."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -3391,7 +3379,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 98,
+    "turnsSinceOffer": 99,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8456,15 +8444,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.021138901313435,
-    "risky": 4.041491202036808,
-    "social": 22.460170044496913,
-    "cautious": 19.78541122239968,
-    "strategic": 9.364693912389935,
-    "generous": 4.19905374541776,
-    "craft": 0.3331048424225988,
-    "carousing": 0.9743776205667941,
-    "patient": 0.9895650574129125
+    "cerebral": 22.445610428780597,
+    "risky": 3.940453921985888,
+    "social": 22.898665793384488,
+    "cautious": 20.290775941839687,
+    "strategic": 9.130576564580187,
+    "generous": 4.094077401782315,
+    "craft": 0.3247772213620338,
+    "carousing": 0.9500181800526243,
+    "patient": 0.9648259309775896
   },
   "aptitudes": [
     "silver_tongue",
@@ -8474,7 +8462,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 89,
+  "actionCount": 90,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8775,8 +8763,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797324756389,
-  "rev": 376,
+  "updatedAt": 1797324796603,
+  "rev": 377,
   "corrections": [
     {
       "kind": "purse",
@@ -10033,6 +10021,18 @@
       "saw": [
         "marrow"
       ]
+    },
+    {
+      "id": "f74",
+      "text": "Maren stayed kneeling in the trough without speaking, and the held patience in the opened seam stopped bracing away from her and let her remain.",
+      "day": 4,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the held patience in the opened seam",
+      "at": "inside the opened seam beneath the hillside above Tide Steps",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -10722,13 +10722,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T08:52:32.484Z",
+      "lastAt": "2026-12-15T08:53:16.423Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 98
+      "beats": 99
     }
   ],
-  "_sincePair": 5,
+  "_sincePair": 6,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -10736,49 +10736,22 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [
-    {
-      "player": "I thank Motet for the truth of it and fold the leaf away. I say I'm going up to the hillside where I came in, at first light, with the stone's open gap drawn right, to see if the shut way answers it. I ask Motet if she'll come with us.",
-      "summary": "On the Tide Steps landing, Maren thanks Motet, folds the leaf, and announces she will go up the hillside at first light; Motet declines to walk up the hill yet.",
-      "narration": "You thank Motet for the truth of it and fold the leaf along its creases, keeping the drawing face inward. You tell her you are going up the hillside where you came in, at first light, with the stone's open gap drawn right, to see whether the shut way answers it. Sol closes her ledger halfway and watches you over its edge.\n\nMotet takes a long breath and lets it out through her nose. Her cord stays slack. She looks at the folded leaf in your hand, then at the stone spiral, then up the stair toward the dark hillside beyond the city wall. When you ask her to come with you, she says nothing for the length of three tide-pulls against the lowest step.\n\n\"I read closings at this sill,\" she says at last. \"That is where I am any use. Ask me again when you have the way open and something on the far side to read.\"",
-      "degree": "success",
-      "at": "2026-12-15T04:56:11.734Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        }
-      ],
-      "over": "Tide Steps",
-      "cut": true
-    }
-  ],
+  "storyBefore": [],
   "_opEmitted": {
-    "sceneSummary": 91,
-    "choices": 91,
-    "characterDeltas": 81,
-    "scene": 90,
+    "sceneSummary": 92,
+    "choices": 92,
+    "characterDeltas": 82,
+    "scene": 91,
     "npcUpdates": 77,
     "codexUpdates": 45,
     "placeUpdates": 25,
-    "timeOps": 69,
-    "sceneEnded": 81,
-    "questUpdates": 66,
+    "timeOps": 70,
+    "sceneEnded": 82,
+    "questUpdates": 67,
     "partyOps": 3,
     "stageOps": 1,
     "imagePrompt": 4,
-    "factUpdates": 63,
+    "factUpdates": 64,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -10787,17 +10760,17 @@
     "moveTo": 5,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 44,
+    "_tags": 45,
     "ledgerEvents": 1,
     "_beats": 4,
-    "_order": 40,
+    "_order": 41,
     "names": 29,
     "debtOps": 1,
     "threadOps": 7,
     "_suggest": 6,
     "gambitApt": 2
   },
-  "_opTurns": 91,
+  "_opTurns": 92,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T06:50:50.469Z",
@@ -10908,7 +10881,7 @@
   },
   "skillUses": {
     "persuade": 21,
-    "careful": 50,
+    "careful": 51,
     "study": 36,
     "scout": 11,
     "travel": 15,
@@ -10930,7 +10903,7 @@
     "analyze": 2,
     "sustain": 1,
     "endure": 1,
-    "comfort": 4
+    "comfort": 5
   },
   "practice": {
     "schemaVersion": 1,
@@ -11117,7 +11090,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 94,
+    "read": 95,
     "found": 2,
     "last": [
       {
@@ -11367,22 +11340,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 72,
-    "choices": 267,
-    "fitting": 143,
-    "hardestFits": 60,
-    "hard": 68,
-    "withCompany": 72,
-    "theirs": 21,
+    "turns": 73,
+    "choices": 270,
+    "fitting": 146,
+    "hardestFits": 61,
+    "hard": 69,
+    "withCompany": 73,
+    "theirs": 22,
     "reach": 4
   },
   "_choiceLed": [
     "",
-    "",
-    "physicians_tome"
+    "physicians_tome",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -12680,15 +12653,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 0,
-      "said": 2,
-      "bad": 0,
-      "bare": [
-        "Tide Steps",
-        "Pell"
-      ]
-    },
-    {
       "tagged": 1,
       "said": 1,
       "bad": 0
@@ -12938,18 +12902,23 @@
       "bare": [
         "Tide Steps"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 0,
+      "bad": 0
     }
   ],
   "_orderTrial": {
     "since": "2026-12-14T16:51:43.244Z",
     "by": {
       "slots": {
-        "turns": 7,
-        "costed": 7,
-        "plain": 37571,
-        "kept": 296062,
+        "turns": 8,
+        "costed": 8,
+        "plain": 44006,
+        "kept": 326438,
         "checked": 7,
-        "read": 207079,
+        "read": 248784,
         "out": 2
       },
       "today": {
@@ -13551,7 +13520,7 @@
         "whether to go on past where the light turns"
       ],
       "day": 4,
-      "beats": 4,
+      "beats": 5,
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
@@ -13604,7 +13573,7 @@
         "what the wrong-angled light is falling from"
       ],
       "day": 4,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
@@ -13656,9 +13625,10 @@
     },
     {
       "id": "m33",
-      "ask": "what the patience ahead wants",
+      "ask": "what the patience ahead wants now that it has stopped bracing away",
       "asks": [
-        "what the patience ahead wants"
+        "what the patience ahead wants",
+        "what the patience ahead wants now that it has stopped bracing away"
       ],
       "day": 4,
       "beats": 0,
@@ -13674,7 +13644,7 @@
         "what wore the trough into the floor"
       ],
       "day": 4,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring_gate_yard",
       "on": true,
       "seen": 4,
@@ -13722,7 +13692,7 @@
   ],
   "_caseNo": 34,
   "_wordsTold": {
-    "tellings": 40,
+    "tellings": 41,
     "said": 1,
     "bare": 1,
     "words": {
@@ -14012,7 +13982,7 @@
       "journey": 2
     }
   },
-  "syncedAt": 1797324697597,
+  "syncedAt": 1797324756389,
   "_opLedger": {
     "threadOps": {
       "applied": 8,
@@ -14031,7 +14001,7 @@
         "n": 1
       }
     },
-    "n": 31,
+    "n": 32,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 31,
     "asked": 31,
@@ -14547,14 +14517,8 @@
     }
   ],
   "_framesTold": {
-    "warned": 1,
+    "warned": 2,
     "again": 0,
     "last": []
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

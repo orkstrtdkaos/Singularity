@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 6,
-  "xp": 590,
+  "xp": 595,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -225,14 +225,37 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "Sit down on the planks beside Marrow and keep a watch on the far track until the dark is complete",
+        "summary": "Maren kept watch on the chain-ferry apron through the dark beside Marrow; the far track stayed empty, with Aubade shut in his hut behind her.",
+        "narration": "You sit down on the planks with your back against the winch-post and your legs out in front of you, and Marrow shifts along the post until it is level with your shoulder. The cracked rib complains once as you settle and then goes quiet. Aubade checks the pawl a third time, throws a sack over the coiled chain, and goes into the hut without a word. The latch drops behind him, and a thin line of lamplight shows under the shutter for a while and then goes out.\n\nYou watch the track. The reeds go from black to a flat darker black, and the water stops being brown and becomes only a sound against the pilings. You keep your eyes slightly off the place where the track meets the bank, because a thing you stare at in this light starts to move. The hours come on slowly, and you do not hurry them. Twice the chain ticks against the post as the current shifts it. Once something small goes into the water far down the bank and does not come up. Marrow does not turn its head for any of it.\n\nNear the bottom of the night the far side is still empty. No lamp, no figure, no boat. The cold has come up through the planks into your hips. Marrow makes one low sound in its throat, dry and unhurried, and settles its feathers. You stay where you are.",
+        "degree": "success",
+        "at": "2026-12-15T12:54:48.917Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You take the heel of bread from Aubade's wet fingers. It is dense and a little sour, and you thank him with your mouth half full. He grunts and goes back to the winch, checking the pawl twice, which is the nearest he comes to a reply.\n\nThen you step to the edge of the planks, where the apron ends and the brown water starts. The far reeds are black now, and there is no light on the other side. You say it across the channel, plainly: tomorrow at dusk you will stand here again, with one question. It comes out smaller than you meant. The water takes the words and gives back only the slap of the current on the pilings, and your voice sounds like a woman talking to herself on a dock. Nothing on the far bank stirs. You hear the pawl click behind you as Aubade sets it a third time, and he does not turn around.\n\nMarrow has not moved from the winch-post, but its head is still toward the far track, and it keeps it there after you have finished speaking. Whatever answer there is, you do not get it tonight. The bread sits in your stomach and the cold off the water works through your coat, and you are very aware that a promise made to something that never answered is yours to keep alone.",
-      "sceneSummary": "At dusk on the chain-ferry apron, Maren took Aubade's bread and called a promise across the water to whatever crosses after dark: she will return tomorrow at dusk with one question. Nothing answered.",
+      "narration": "You sit down on the planks with your back against the winch-post and your legs out in front of you, and Marrow shifts along the post until it is level with your shoulder. The cracked rib complains once as you settle and then goes quiet. Aubade checks the pawl a third time, throws a sack over the coiled chain, and goes into the hut without a word. The latch drops behind him, and a thin line of lamplight shows under the shutter for a while and then goes out.\n\nYou watch the track. The reeds go from black to a flat darker black, and the water stops being brown and becomes only a sound against the pilings. You keep your eyes slightly off the place where the track meets the bank, because a thing you stare at in this light starts to move. The hours come on slowly, and you do not hurry them. Twice the chain ticks against the post as the current shifts it. Once something small goes into the water far down the bank and does not come up. Marrow does not turn its head for any of it.\n\nNear the bottom of the night the far side is still empty. No lamp, no figure, no boat. The cold has come up through the planks into your hips. Marrow makes one low sound in its throat, dry and unhurried, and settles its feathers. You stay where you are.",
+      "sceneSummary": "Maren kept watch on the chain-ferry apron through the dark beside Marrow; the far track stayed empty, with Aubade shut in his hut behind her.",
       "choices": [
         {
-          "label": "Sit down on the planks beside Marrow and keep a watch on the far track until the dark is complete",
+          "label": "Keep the watch to first light, then walk back up the east stair to the sill",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -240,75 +263,57 @@
           "opposedDifficulty": null,
           "intentTags": [
             "careful",
-            "scout"
-          ],
-          "abilityId": "long_watch",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Ask Aubade what he has heard cross here after dusk, and what he does when it does",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "study"
+            "travel"
           ],
           "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
+          "trivial": true,
           "_n": 0
         },
         {
-          "label": "Ask Marrow what it makes of the far bank, and whether anything over there is ending",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Marrow, quietly, whether it can tell if anything near the far track is ending",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study"
+            "scout",
+            "careful"
           ],
           "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
           "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "Ask me before you go down. The far side has been quiet too long, and quiet is a kind of ending."
+          "_n": 1
         },
         {
-          "label": "Draw the far landing and its three roads on a clean leaf before the light is gone, so tomorrow you cross knowing the ground",
+          "label": "Lay your hand on the planks and chain and listen with True Figure for the shape of what crosses here after dark",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.3
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "scout"
+          ],
+          "abilityId": "the_true_figure",
+          "trivial": false,
+          "_n": 2
+        },
+        {
+          "label": "Check your cracked rib by feel and re-bind it before the cold stiffens it, using what you know from the Physician's Tome",
           "attribute": "practical",
           "subAttribute": "craft",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "scout",
+            "craft",
             "careful"
           ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "energyCost": null,
+          "abilityId": "physicians_tome",
           "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
           "_n": 3
         }
       ],
@@ -319,46 +324,32 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Maren called across the water from the chain-ferry apron at dusk that she will stand there again tomorrow at dusk with one question for whatever crosses after dark; nothing answered.",
-          "by": "Maren Tollaway",
-          "to": "whatever crosses the channel after dark",
-          "at": "The Chain-Ferry Landing",
-          "due": "at dusk tomorrow",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
-        }
-      ],
+      "questUpdates": [],
       "scene": {
-        "setting": "Outdoors on the chain-ferry apron at full dusk, the copper gone and the light a flat grey over brown water. Plank apron, winch-post with the pawl set, latched hut at Maren's back, far reeds dark across the channel.",
+        "setting": "Outdoors on the chain-ferry apron in full dark, deep in the evening and toward the small hours. Plank apron, winch-post with the pawl set, latched hut with its light out, far reeds black across the channel. Cold coming up through the planks.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Aubade Rondel",
-            "state": "back at the winch, checking the pawl, not looking at the far bank"
+            "state": "shut in the ferry hut, lamp out, asleep or pretending to be"
           },
           {
             "name": "Marrow",
-            "state": "on the winch-post, head still turned toward the far track"
+            "state": "on the winch-post at your shoulder, head level with yours, feathers settled, watching the far bank"
           }
         ],
         "objects": [
-          "the chain coiled flat on the planks",
+          "the chain coiled flat on the planks under a sack",
           "the winch-post and its pawl",
           "the latched ferry hut",
-          "the thin track through the far reeds",
+          "the thin track through the far reeds, unlit",
           "the heel of bread, half eaten"
         ],
         "threads": [
-          "where Ysenkar went after the east stair",
-          "whether the far road really bends back toward the water end",
           "what crosses the channel after dusk",
           "the promise to be back here at dusk tomorrow",
-          "the morning question at the sill, which Sol will keep"
+          "the morning question at the sill, which Sol will keep",
+          "where Ysenkar went by the far road that bends back toward the water end"
         ]
       },
       "npcUpdates": [
@@ -366,46 +357,35 @@
           "op": "update",
           "npcId": "aubade-rondel-ferryman",
           "here": true,
-          "note": "Gave Maren half his bread, said nothing when she called a promise across the water, and kept to the winch.",
-          "skillsObserved": []
+          "note": "Went into his hut and shut the light out while Maren kept watch on the apron; he left her to it.",
+          "relationshipDelta": 0
         },
         {
           "op": "update",
           "npcId": "marrow",
           "here": true,
-          "note": "Kept its head toward the far track through Maren's promise and did not turn from it."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "Maren promised whatever crosses the chain-ferry channel after dark that she will return at dusk tomorrow with one question; there was no answer.",
-          "links": [
-            "wellspring",
-            "aubade-rondel-ferryman"
-          ]
+          "note": "Sat at Maren's shoulder on the winch-post through the night watch and made one low sound near its end.",
+          "relationshipDelta": 0
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quiet exchange at the water's edge as dusk finished"
+        "hoursPassed": 6,
+        "why": "kept watch on the ferry apron through the night"
       },
       "sceneEnded": false,
       "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
         {
           "k": "p",
           "id": "aubade-rondel-ferryman",
           "name": "Aubade Rondel",
           "said": "Aubade",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
         }
       ],
       "_order": "cheap",
@@ -417,23 +397,23 @@
       }
     },
     "sceneState": {
-      "setting": "Outdoors on the chain-ferry apron at full dusk, the copper gone and the light a flat grey over brown water. Plank apron, winch-post with the pawl set, latched hut at Maren's back, far reeds dark across the channel.",
+      "setting": "Outdoors on the chain-ferry apron in full dark, deep in the evening and toward the small hours. Plank apron, winch-post with the pawl set, latched hut with its light out, far reeds black across the channel. Cold coming up through the planks.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Aubade Rondel",
-          "state": "back at the winch, checking the pawl, not looking at the far bank"
+          "state": "shut in the ferry hut, lamp out, asleep or pretending to be"
         },
         {
           "name": "Marrow",
-          "state": "on the winch-post, head still turned toward the far track"
+          "state": "on the winch-post at your shoulder, head level with yours, feathers settled, watching the far bank"
         }
       ],
       "objects": [
-        "the chain coiled flat on the planks",
+        "the chain coiled flat on the planks under a sack",
         "the winch-post and its pawl",
         "the latched ferry hut",
-        "the thin track through the far reeds",
+        "the thin track through the far reeds, unlit",
         "the heel of bread, half eaten"
       ],
       "threads": [
@@ -442,15 +422,14 @@
         "the morning question at the sill, which Sol will keep"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 4,
-    "hour": 18,
-    "realAnchor": null,
-    "part": 0.25
+    "hour": 20,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -1445,7 +1424,8 @@
       "history": [
         "[d4] Told Maren a woman in tide-grey crossed alone after the ring was tied and took the far road the ferrymen do not use.",
         "[d4] Let Maren coil the chain beside him through the afternoon, then offered her half his bread at dusk.",
-        "[d4] Gave Maren half his bread, said nothing when she called a promise across the water, and kept to the winch."
+        "[d4] Gave Maren half his bread, said nothing when she called a promise across the water, and kept to the winch.",
+        "[d4] Went into his hut and shut the light out while Maren kept watch on the apron; he left her to it."
       ],
       "knownFacts": [
         "Remembers the only slow crossing that morning",
@@ -1465,7 +1445,7 @@
         "locationId": "wellspring",
         "day": 4
       },
-      "met": 3,
+      "met": 4,
       "regard": {
         "days": [
           4
@@ -3318,7 +3298,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 116,
+    "turnsSinceOffer": 117,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8421,17 +8401,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.372339894724924,
-    "risky": 3.39986058198782,
-    "social": 29.406499596824197,
-    "cautious": 17.989038679980148,
-    "strategic": 8.672540102743314,
-    "generous": 7.035769837369087,
-    "craft": 0.21118546719203152,
-    "carousing": 0.6177466275311587,
-    "patient": 0.6273753255785077,
-    "devotion": 0.8166518036622618,
-    "amorous": 1
+    "cerebral": 22.7880313973568,
+    "risky": 3.3148640674381245,
+    "social": 28.671337106903593,
+    "cautious": 18.539312712980642,
+    "strategic": 9.455726600174732,
+    "generous": 6.85987559143486,
+    "craft": 0.20590583051223071,
+    "carousing": 0.6023029618428798,
+    "patient": 0.611690942439045,
+    "devotion": 0.7962355085707052,
+    "amorous": 0.975
   },
   "aptitudes": [
     "silver_tongue",
@@ -8441,7 +8421,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 107,
+  "actionCount": 108,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8742,8 +8722,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797339265672,
-  "rev": 465,
+  "updatedAt": 1797339288917,
+  "rev": 466,
   "corrections": [
     {
       "kind": "purse",
@@ -10961,13 +10941,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T12:54:23.254Z",
+      "lastAt": "2026-12-15T12:54:48.734Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 116
+      "beats": 117
     }
   ],
-  "_sincePair": 12,
+  "_sincePair": 13,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -10976,29 +10956,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "\"You didn't lose your place,\" I tell Sol. \"You came. Hold the leaf for me?\" Then I stand up into the bar of light and raise the Storm-Glass in it, and measure the angle it falls at, to learn which way through it was cut to point.",
-      "summary": "Maren steadied Sol, handed her the leaf, and used the Storm-Glass in the light bar: the slot throws its light back toward the sill, and the glass goes blind toward the dark ahead.",
-      "narration": "\"You didn't lose your place,\" you tell Sol. \"You came. Hold the leaf for me?\" You hold it out, the folded drawing with the stone gap drawn right, and she takes it in the hand that isn't on the wall. Her fingers are cold. The ledger goes under her arm. She doesn't say her count is gone again, but she holds the leaf flat and level the way she would hold a page she meant to read.\n\nYou stand up out of the trough into the grey bar and lift the Storm-Glass into it. The crystal clouds, then clears, and settles on a slow drift of colour that reads the light's angle as well as it reads weather. It gives you a bearing that holds still: the slot in the left wall was cut to throw its light down and slightly back toward the doorway. You can't make it say more than that. The glass reads the angle, not the reason, and when you tilt it toward the dark ahead it goes milky and gives you nothing. The cut points the way you came in. Whoever made it wanted the light to find the passage mouth, or to find whoever stood in this trough looking out.\n\nSol watches the glass instead of the dark. \"It points at the sill,\" she says, and some of the steadiness comes back into her voice. \"At where I stood.\" Marrow has crept up onto your boot, feathers flat, eyes on the dark past the light. It makes no sound, and the light stays on the stone behind you.",
-      "degree": "partial",
-      "at": "2026-12-15T10:53:24.942Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Ask Marrow whether the light was cut to hold the dark open or to keep it company",
       "summary": "Maren asked Marrow whether the slot's light was cut to hold the dark open or keep it company; Marrow answered 'company, for the held, not for the dark,' and Sol read the light's throw as meant to be seen from the sill.",
@@ -11238,15 +11195,15 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 109,
-    "choices": 109,
-    "characterDeltas": 95,
-    "scene": 108,
-    "npcUpdates": 93,
+    "sceneSummary": 110,
+    "choices": 110,
+    "characterDeltas": 96,
+    "scene": 109,
+    "npcUpdates": 94,
     "codexUpdates": 57,
     "placeUpdates": 27,
-    "timeOps": 85,
-    "sceneEnded": 98,
+    "timeOps": 86,
+    "sceneEnded": 99,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
@@ -11260,18 +11217,18 @@
     "moveTo": 7,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 62,
+    "_tags": 63,
     "ledgerEvents": 1,
     "_beats": 6,
-    "_order": 58,
-    "names": 44,
+    "_order": 59,
+    "names": 45,
     "debtOps": 1,
     "threadOps": 12,
     "_suggest": 9,
     "gambitApt": 2,
     "deeds": 1
   },
-  "_opTurns": 109,
+  "_opTurns": 110,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T06:50:50.469Z",
@@ -11382,9 +11339,9 @@
   },
   "skillUses": {
     "persuade": 30,
-    "careful": 56,
+    "careful": 57,
     "study": 42,
-    "scout": 12,
+    "scout": 13,
     "travel": 16,
     "help": 17,
     "rapport": 12,
@@ -11479,7 +11436,7 @@
     }
   },
   "companionBonds": {
-    "marrow": 5.25
+    "marrow": 5.5
   },
   "bondLogFrom": 1,
   "bondLog": [
@@ -11562,6 +11519,14 @@
       "day": 4,
       "worldDay": 168,
       "actionCount": 104
+    },
+    {
+      "companionId": "marrow",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 4,
+      "worldDay": 168,
+      "actionCount": 107
     }
   ],
   "abilityImages": {
@@ -11621,7 +11586,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 112,
+    "read": 113,
     "found": 2,
     "last": [
       {
@@ -11864,22 +11829,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
-  "_safeFor": 1,
+  "_ideaAgo": 1,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 90,
-    "choices": 334,
-    "fitting": 189,
-    "hardestFits": 72,
-    "hard": 84,
-    "withCompany": 90,
+    "turns": 91,
+    "choices": 338,
+    "fitting": 193,
+    "hardestFits": 73,
+    "hard": 85,
+    "withCompany": 91,
     "theirs": 27,
     "reach": 4
   },
   "_choiceLed": [
-    "shared_grief",
     "",
-    "long_watch"
+    "long_watch",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -13333,11 +13298,6 @@
       "bad": 0
     },
     {
-      "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 1,
       "bad": 0,
@@ -13560,6 +13520,11 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -13584,12 +13549,12 @@
         "out": 2
       },
       "cheap": {
-        "turns": 11,
-        "costed": 11,
-        "plain": 235293,
-        "kept": 221058,
+        "turns": 12,
+        "costed": 12,
+        "plain": 256810,
+        "kept": 223726,
         "checked": 11,
-        "read": 422214,
+        "read": 480568,
         "out": 1
       }
     },
@@ -14601,7 +14566,7 @@
   ],
   "_caseNo": 45,
   "_wordsTold": {
-    "tellings": 58,
+    "tellings": 59,
     "said": 3,
     "bare": 3,
     "words": {
@@ -14934,7 +14899,7 @@
         "over": true
       }
     },
-    "n": 49,
+    "n": 50,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 51,
     "asked": 49,
@@ -15702,11 +15667,5 @@
     ]
   },
   "worldEvents": [],
-  "locationState": {},
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "locationState": {}
 }

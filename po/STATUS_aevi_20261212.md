@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–50; last 2026-12-15 07:10 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–51; last 2026-12-15 09:13 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,6 +209,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
+| 2.39.6 | CCODE-858 to 861 (one list §1.6): Afterlings without a cocoon; Redo picks a new primary; three crafts spare your own; two docs | ⬜ Redo in creation (next run, with a test character or the sandbox). ⬜ Afterlings: nobody has one. The craft words are in the build, not read in play |
+| 2.39.5 | CCODE-855 to 857 (one list §1.8 to §1.10): recipes that resolve; the island's rim names; Level Up after a strip | **F272 ✅ S51**, live, 1519 and 390 px. ⬜ A recipe used in play. ⬜ Level Up after a Repair strip (needs Erik's word to strip a craft) |
+| 2.39.4 | CCODE-851 to 854 (one list §1.2 to §1.5): the room kept; a want in words; the case's answer earned; the public face through the rating lens | **S51, Maren:** the room ✅ outdoors, seven beats, three places (⬜ going inside with a room on the header); a want ✅, six of six; the lens ✅ (nothing to dial down); the answer ❌ **in part**: gone from the file's own line and from Ask GM ✅, but the herring and some clues still state it, and the last telling gave one away with no clue found (**F295 → P107**) |
+| main (PR #36) | F300, F301: dark scroll bars on Windows; the boost ✦ can be seen before it's lit | ✅ Merged, Session 51: smoke, how_it_works and CI green on the merged tree; looked at in Chrome on Windows (1519 and 390 px) and headless (1264, 768, 390 px). ✅ Live on 2.39.6. No version bump |
 | 2.39.2 | CCODE-849, Session 46's: F265 no false "another device"; F266 the outdoor room; F256 an act done at its hour, and a plan kept by doing it; F260 the way back; F261 "on trial"; F268 plural powers; F269 the plain choice's energy; "Crafts of their own"; F259 asking gives nothing away | ◐ **S47, Maren, 2.39.3:** F265 ✅, F266 ✅ (but going *inside* loses the room, **F273 → P91**), F260 ✅, F269 ✅, "Crafts of their own" ✅. F256 ❌ in part: the plan she has done stays over every telling (**P94**); the clock on a first-light choice ❌ S50 (04:00; **P104**). F259 ◐: asking Sol what she wants warmed her; then she was cooled twice for what she told Maren to do (**P92**). ⬜ F268 (no new war line); ⬜ F261 (only outside developer play) |
 | 2.39.3 | CCODE-850: the energy map (the wheel's ⛰ Island, the Library's ✦ The energy map) | ✅ **S47**, live and at 1264, 768 and 390 px: toggle, chips, peoples, search, cards. F271 fixed (PR #32); rim names overprint (**F272 → P93**). Erik's: does it hold on his phone, and do the corners read without their names |
 | main (PR #32) | F271: the island's search looks everywhere, says when it finds nothing, Enter opens the card; chips 24 px | ✅ Merged, Session 47: looked at in headless Chrome, 1264, 768 and 390 px, with Maren's save. No version bump. ✅ Live, S47 (Library map: Death lit, "zzz" says so, "pattern-sense" is found and its card opens) |
@@ -275,11 +279,21 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 51 (2.39.4 to 2.39.6, Maren); details in the log, rows P107 to P112:**
+- **P109 / F297 (P1; journeys; first):** a road card for 1.3 days to the place she was standing on, because one reply gave it two names. Done when a move that names this reply's own new room is a step.
+- **P107 / F295 (P2; case files):** the answer still reaches the GM through "points the wrong way" and the clues. Done when `casesForGM` states no answer before the last clue.
+- **P108 / F296 (P2; case files):** a clue marked found by a telling that denied it.
+- **P112 / F302 (P2; choices):** a choice to ask Marrow something shows his answer on the button.
+- **P110 / F298 (P3; news):** "As far as deep: The Thin Door — Read".
+- **P111 / F299 (P3; sync words):** "another device" twice, with one device.
+- **P103, P106, P102, F238 again:** P103: Sol was weighed three times for things across the channel.
+- *Fixed on PR #36:* F300, F301. *Closed by CCode, seen live:* P91 (F273), P93 (F272).
+
 **From Session 50 (2.39.3, Maren); details in the log:**
 - **P105 / F293 (P2; case files; first, she's due there this evening):** m43, "what crosses the channel after dusk", is answered with Ysenkar's crossing at dawn. Done when the answer is to the question.
 - **P103 / F289 (P2; who is here):** an ally who stayed behind counts as present: Sol saw, and was cooled to −10 for, a scene across town. Done when the company is here only if the telling has them.
 - **P104 / F290 (P2; the clock):** "Keep the watch to first light" ended at 04:00. `waitsUntil` doesn't read "to". Done when it ends at 06:00.
-- **P91, a second cause, outdoors (a one-line fix, `app.js` ~14335):** the GM named "The Chain-Ferry Landing" and the header dropped it for five beats, because the setting said "apron". Done when the GM's own word for the room wins.
+- ✅ *2.39.4, S51:* **P91, a second cause, outdoors:** the GM named "The Chain-Ferry Landing" and the header dropped it for five beats, because the setting said "apron". Done when the GM's own word for the room wins.
 - **P106 / F294 (P3; still to come):** "tomorrow" on the day; a habit filed as a debt.
 - **P92, P102, P99, P38 again:** P92: Motet cooled for answering. P102: her own people's first gift is "far", a Figurist craft "your own people's".
 - *Fixed on PR #35:* U58, F291, F292.
@@ -299,9 +313,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **From Sessions 45 and 46 (2.38.4 and 2.39.0, Maren); details in the log:**
 - **P92 / F259, F270 (P2; regard):** Sol says "Go in", helps, and is cooled for it; a want that reads "A". Done when someone who tells you to do it, or helps, isn't crossed by it, and no want is a single letter.
-- **P91 / F273 (P2; `roomNow`):** going inside a place drops its name from the header. Done when a setting that opens "Indoors… inside" keeps a room.
+- ✅ *2.39.4 (outdoors seen S51; inside not yet):* **P91 / F273:** going inside a place drops its name from the header. Done when a setting that opens "Indoors… inside" keeps a room.
 - **P94 / F256 (P2; `keptByDoing`):** a plan already done is still announced ("◷ Now: …"). Done when Maren's `due-7` goes on the next beat.
-- **P93 / F272 (P3; the island):** the rim's names overprint at 390 px and are cut at the frame.
+- ✅ *2.39.5, S51:* **P93 / F272:** the rim's names overprint at 390 px and are cut at the frame.
 - *Built in 2.39.1, to check live:* **F254** ("Tonight, yes" kept with its hour), **P88 / F253** ("after the last bell tonight" due at the bell), **F256** (a wait ends at its hour), **F257** (a place in this scene is a walk).
 - **F267 (P3):** "Maren's craft" in a "you" telling; not seen in S47's five tellings. **F268 (P3):** built in 2.39.2, to see in a new war line.
 - ~~F255, F260, F265 (P89), F266 (P90), F269~~: built, seen live S47.

@@ -326,7 +326,7 @@
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-15T23:41:00.360Z",
+  "updatedAt": "2026-12-15T23:42:28.846Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -393,15 +393,15 @@
         "toward": {
           "char-mxkoc96u": {
             "r": 0,
-            "seen": "Halvard named the gap Corvin has been living inside for weeks — the distinction between settling and closing. Corvin has not yet answered. The look on his face is the look of a man who had not let…"
+            "seen": "Corvin has not yet looked at Halvard since the admission. He is waiting for what comes next."
           },
           "char-mr6eq1a5": {
-            "r": 0,
-            "seen": "Corvin has not looked at Usnea; they are present as weight, not question"
+            "r": 1,
+            "seen": "He answered Usnea because the question was gentle and because Aevi's quiet presence made it easier to speak than to guard."
           }
         },
-        "at": "2026-12-15T23:41:00.360Z",
-        "state": "standing on the steps below the bench, bundle gripped tighter than before, waiting for what Halvard's question makes of"
+        "at": "2026-12-15T23:42:28.846Z",
+        "state": "standing on the steps, bundle gripped tight, the admission about not asking who retied it still settling on his face"
       },
       "woman-on-the-steps": {
         "id": "woman-on-the-steps",
@@ -453,14 +453,14 @@
         "toward": {
           "char-mxkoc96u": {
             "r": 1,
-            "seen": "Watched from its perch while Halvard pressed Corvin and was refused."
+            "seen": "Looked from the bundle to Halvard. The timing is deliberate."
           },
           "char-mr6eq1a5": {
             "r": 0
           }
         },
-        "at": "2026-12-15T23:41:00.360Z",
-        "state": "settled above on the wall, watching without moving"
+        "at": "2026-12-15T23:42:28.846Z",
+        "state": "watching Halvard from the wall above, the timing of a remark"
       },
       "ilse-corvane-hathe": {
         "id": "ilse-corvane-hathe",
@@ -574,16 +574,18 @@
         "name": "Aevi",
         "aka": [],
         "title": null,
-        "role": null,
+        "role": "Companion intelligence — a curious swarm of nanite-motes",
         "about": null,
         "with": "char-mr6eq1a5",
         "from": "char-mr6eq1a5",
         "toward": {
           "char-mr6eq1a5": {
-            "r": 0
+            "r": 0,
+            "seen": "She did what she was needed for. She is satisfied."
           }
         },
-        "at": "2026-12-15T23:39:22.619Z"
+        "at": "2026-12-15T23:42:28.846Z",
+        "state": "dimming slowly back to baseline after drifting close to Corvin"
       },
       "orla": {
         "id": "orla",
@@ -895,77 +897,33 @@
           "char-mxkoc96u",
           "char-mr6eq1a5"
         ]
+      },
+      {
+        "text": "Corvin states: Ilse was not present at the bundle's original sealing. He received it through the Holding of the Slip with the third stone showing. He opened it himself two weeks before the rains, found it retied after the first night of rain, and chose not…",
+        "basis": "shown",
+        "at": "2026-12-15T23:42:28.846Z",
+        "knownTo": [
+          "char-mxkoc96u",
+          "char-mr6eq1a5"
+        ]
+      },
+      {
+        "text": "Corvin says he had not opened the bundle since two weeks before the rains, and found it retied on return — meaning whoever retied it did so without his knowledge or presence.",
+        "basis": "said",
+        "saidBy": "corvin",
+        "status": "open",
+        "at": "2026-12-15T23:42:28.846Z",
+        "knownTo": [
+          "char-mxkoc96u",
+          "char-mr6eq1a5"
+        ]
       }
     ],
     "chat": [],
-    "round": 3,
-    "locks": {
-      "char-mr6eq1a5": {
-        "by": "char-mr6eq1a5",
-        "name": "Usnea Beard",
-        "label": "Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains",
-        "degree": "success",
-        "family": null,
-        "at": "2026-12-15T23:39:22.580Z",
-        "own": "## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains\nResult: success (rolled 46 vs 91)\nNO CRAFT WAS USED: this was done by plain means. Narrate none of their crafts at work in it.\nENERGY (engine-applied): the 5 this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with \"energyWhy\" naming it.\nAIDED BY: Aevi. The engine has counted this help; if you show what helped, show this.\n\n## NAMES ALREADY TAKEN IN THIS STORY\nUsnea, Aevi, Orla, Holloway, Renn, Mara, Sela, Pell, Brynjar, Dresh, Amber, Hessa, Corvin, Josset, Fendt, Quill\nFREE, and the way the people of this country are named: Pym Lodestone, Stane Rigg, Tor Yeoman.\nOnly when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken: never the same name, not as a family name either, and never the same first three letters. Take a free one where one is listed, unless they come from somewhere else.\n\n## HOW THEY THINK (the choices are theirs: what this character would think of here)\n- GOOD AT: reason 5. Poor at: craft 1.\n- CRAFTS MOST LIKELY TO LAND HERE: Motes' Vigil [motes_vigil] 69 in 100; Prism Sight [prism_sight] 67 in 100; Hearthbinding [hearthbinding] 51 in 100.\n- THEIR DAYS ARE MADE OF: Community organizer. Providing expertise organizing field crops and orchards. This work, with nobody against them, is \"easy\" or \"very easy\" for them, however fine it is; going for far more than the work asks is not. Mark such a choice \"ownWork\": \"trade\", or \"routine\" when they do it every day, and the rules make it so.\n- THE AMBITIOUS ONE: one choice goes for far more than the safe way gets (all of it at once, the far side, what nobody else would try), in what they are good at. It is \"hard\" or \"very hard\", and its label says what it would win. That is no long shot for them: with Motes' Vigil, \"hard\" still lands about 54 in 100.\n- WHAT MOVES THEM: Wanted to try to make a broader impact.\n- HOW THE LIST LEANS: They want something new: lead with what they haven't reached for lately, where it could really work here: Radiant Lance [radiant_lance] (never used); Motes' Vigil [motes_vigil] (used 3 times). Or two at once, never tried together: Motes' Vigil and Radiant Lance (\"abilityId\": null, \"comboAbilities\": [\"motes_vigil\", \"radiant_lance\"]). Or a way of going at it that their last few turns didn't have. What they always do comes after.\n- NO CRAFT FOR: shape.\n- BESIDE THEM, and may think of what they wouldn't: Aevi [aevi]. ⛔ They had one lately: no idea of theirs this turn, and no \"from\" with their name.\n\n## TWO CRAFTS TOGETHER (allowed this turn; on most turns it is not)\nIf this moment genuinely invites two of their crafts at once, ONE of your choices may join them: \"comboAbilities\": [\"id\", \"id\"], \"abilityId\": null, and a label that says what the two do together that neither does alone. Pick the pair from the crafts they hold. If only one craft fits here, offer none: a forced pair is worse than no pair.\n\n## RIPE FOR MASTERY (rule 19B) — these owned rank-2 crafts are practiced enough and READY to master RIGHT NOW: Prism Sight (prism_sight). If THIS beat expresses one of THESE named crafts at its complete, decisive, scene-carrying form, you MUST emit \"markDefiningMoment\" with that abilityId (the id in parentheses) — a described breakthrough with no op leaves the player stuck at rank 2. Only a genuinely decisive beat; never a routine use.\n\n## ABILITY LAW (rule 2 — what powers can, cannot, and are not for at current rank)\n### Prism Sight — rank 2 \"Layered Reading\" (3 energy — base 4, discounted by level+rank)\nCAN: Read a scene's last hour of light-history in still places; see through rank-1 veils and mirages; catch the micro-flush of a lie on a face in good light.\nCANNOT (at this rank): Lie-reading is a hint, not proof (one reroll of a social sense, not a truth machine); crowded scenes smear.\nNOT FOR: Seeing through solid barriers (it reads light, not matter); reading thoughts; working with eyes closed or in absolute darkness.\nHARM: this craft HARMS NOTHING — it works through peace, making, or reading; NEVER invent a wound from it. If the foe cannot be turned this way, they run, borrow, or take up a weapon like anyone else\nROLLS: insight\n\n### Light Bending — rank 2 \"Drawn Curtain\" (7 energy — base 8, discounted by level+rank)\nCAN: Move at walking pace veiled; cloak one companion standing close; project a simple still image (a closed door, an empty shelf) over reality for minutes.\nCANNOT (at this rank): Images don't survive scrutiny from arm's length; fails under Harmonic sound-sight (echo senses ignore it).\nNOT FOR: Affecting anything physical (bent light stops no arrow); working in total darkness (it needs light to bend); undoing what someone already saw.\nHARM: this craft HARMS NOTHING — it works through peace…",
-        "roll": {
-          "d": 46,
-          "raw": 91,
-          "lo": 5,
-          "hi": 95,
-          "band": 15,
-          "crit": 10,
-          "per": 5,
-          "room": 8,
-          "solo": 0,
-          "tags": [
-            "study",
-            "calm"
-          ],
-          "families": [
-            "INFLUENCE"
-          ]
-        }
-      },
-      "char-mxkoc96u": {
-        "by": "char-mxkoc96u",
-        "name": "Halvard Ness",
-        "label": "Use Fault Sense on the bundle's closure — feel whether the tie is the same kind of work that made the original seal",
-        "degree": "success",
-        "family": "KNOW",
-        "at": "2026-12-15T23:40:58.958Z",
-        "own": "## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: Use Fault Sense on the bundle's closure — feel whether the tie is the same kind of work that made the original seal\nResult: success (rolled 55 vs 60)\nCRAFT USED: Fault-Sense. This is the craft at work in this beat; narrate no other craft of theirs doing it. The name is for you: in the telling it shows in how they speak, move or see and in what comes of it, and is never written as a thing that acts (not \"Honest Price holds each word\", but how she weighs them).\nENERGY (engine-applied): the 2 this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with \"energyWhy\" naming it.\nNOTHING AIDED THIS ROLL: no gear and no companion gave it weight. Credit none with the result.\n\n## A CRAFT LOOKED AT WHAT IS TO COME (already rolled by the engine — HARD)\nFault-Sense LANDED. The player has earned an answer: give it THIS beat, in words that can't be missed, as this craft gives it (Fault-Sense: Find the ONE piece whose failure brings the rest — the keystone of the collapse. ⛔ It can't: Finding it makes you responsible for knowing it. You cannot un-know where the keystone is. ⛔ It reads only where a structure, a plan or a relationship will give.)\nNothing on the list was named. If they plainly mean one of the lines in WHAT IS STILL TO COME, answer from what that line says. If something in this prompt is already set to break it, show where it gives. Otherwise it is sound: say so, as an answer worth having, and invent no flaw.\n\n## NAMES ALREADY TAKEN IN THIS STORY\nHalvard, Marrow, Ilse, Pell, Tobiah, Corvin, Orsolo, Edda, Hessa, Quill\nFREE, and the way the people of this country are named: Jorn Lodestone, Lorn Yeoman, Nard Hardacre.\nOnly when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken: never the same name, not as a family name either, and never the same first three letters. Take a free one where one is listed, unless they come from somewhere else.\n\n## HOW THEY THINK (the choices are theirs: what this character would think of here)\n- CRAFTS MOST LIKELY TO LAND HERE: Ended Burden [ended_burden] 58 in 100; Fault-Sense [fault_sense] 50 in 100; Found Fault [found_fault] 45 in 100.\n- THEIR DAYS ARE MADE OF: Lawspeaker. Finds the clause. Infuriating and indispensable in roughly equal measure. Speaks at hearings and endings: closes disputes, contracts and feuds that have run too long, for a fee and a seal. He walks a circuit between Middlewater, the lower… This work, with nobody against them, is \"easy\" or \"very easy\" for them, however fine it is; going for far more than the work asks is not. Mark such a choice \"ownWork\": \"trade\", or \"routine\" when they do it every day, and the rules make it so.\n- THE AMBITIOUS ONE: one choice goes for far more than the safe way gets (all of it at once, the far side, what nobody else would try), in what they are good at. It is \"hard\" or \"very hard\", and its label says what it would win. With Ended Burden, \"hard\" still lands about 43 in 100.\n- WHAT MOVES THEM: Someone in the Valley asked him to end something that should have ended years ago. He said he would think about it. He has been thinking for a month. He is not usually slow. But this one traces back…\n- BESIDE THEM, and may think of what they wouldn't: Marrow [marrow], Ilse Corvane Hathe [cantor-ilse-hathe]. ⛔ They had one lately: no idea of theirs this turn, and no \"from\" with their name.\n\n## TWO CRAFTS TOGETHER (allowed this turn; on most turns it is not)\nIf this moment genuinely invites two of their crafts at once, ONE of your choices may join them: \"comboAbilities\": [\"id\", \"id\"], \"abilityId\": null, and a label that says what the two do together that neither does alone. Pick the pair from the crafts they hold. If only one craft fits here, offer none: a forced pair is worse than no pair.\n\n## ABILITY LAW (rule 2 — what powers can, cannot, and are not for at current rank)\n### Found Fault — rank 1 \"One Place\" (5 energy)\nCAN: Find the fault in a made thing on or around a target — a shield's grain, a helm's seam, a joist, a buckle, the flaw in the stone they are standing on — and open it. What was holding stops holding, onto them.\nCANNOT (at this rank): MADE OR FLAWED THINGS — a whole, new, well-kept object gives you very little, and living bodies only where they are already hurt. You must perceive the fault; guessing wastes the placement.\nNOT FOR: Anything with no fault to find — the genuinely whole, the newly made, the perfectly kept; brute force (if it takes more than one placement you have misread it); working blind; putting it back.\nHARM: this craft WOUNDS but does not slay — a weakened thing is still a thing; it hurts, it does not kill\nROLLS: wits\n\n### Given Way — rank 1 \"Way Given\" (4 energy)\nCAN: Open one deliberately-closed thing without damage: a lock, a bar, a lashed knot, a wax seal, a barred shutter. It is OPEN and it still works — it can be closed again behind you.\nCANNOT (at this rank): It must have been CLOSED ON PURPOSE by a method. A collapsed tunnel is not shut, it is fallen. And it leaves the honest trace of having been opened; concealment is Veilcraft, not this.\nNOT FOR: Opening what was not deliberately CLOSED (a collapsed passage, a wall, a…",
-        "roll": {
-          "d": 55,
-          "raw": 60,
-          "lo": 5,
-          "hi": 95,
-          "band": 15,
-          "crit": 15,
-          "per": 5,
-          "room": 13,
-          "solo": 0,
-          "tags": [
-            "study"
-          ],
-          "families": [
-            "KNOW"
-          ]
-        },
-        "uses": {
-          "id": "fault_sense",
-          "name": "Fault-Sense",
-          "level": 2
-        }
-      }
-    },
+    "round": 4,
+    "locks": {},
     "held": {},
-    "telling": {
-      "by": "char-mxkoc96u",
-      "at": "2026-12-15T23:41:00.360Z",
-      "round": 3,
-      "tries": 1
-    },
+    "telling": null,
     "failed": null,
     "events": [],
     "rounds": [
@@ -1015,331 +973,12 @@
         "lead": "char-mxkh6igz",
         "shared": "Corvin's last word — 'after' — hangs in the damp air like a struck chime that the terrace has not yet absorbed. Halvard Ness stands very still for a moment, the way a lawspeaker stands when a seam in a testimony has just made itself known and they are deciding whether to press it or let it run. His eyes do not go to Corvin's face. They go to Corvin's hands on the bundle — both of them, the cloth pulled slightly tighter than it was a moment before, the way a man's grip tightens when he has just said the thing he feared most and is waiting to find out what comes next.",
         "summary": "Halvard pressed the fault in Corvin's account — the difference between settling a lawspeaker's matter and tying it closed again — and asked plainly whether what Corvin carries is what was in the bundle before Ilse opened it.",
-        "private": {
-          "char-mxkh6igz": "Halvard's question lands exactly on the place you would have put it, given another breath. Corvin's hands are tighter on the bundle than they were when he said the name. He accepted Ilse's framing — 'settling it properly' — and has been carrying it as fact for weeks, which means whatever is in the bundle has been understood through Ilse's account of herself rather than through its own evidence. The fallen seal at the mouth of the cut is thirty paces behind you. If the bundle was re-sealed after opening, the seal on that fallen ring may hold something: the closing-pattern of an Ashwarden seal leaves a mark when it is closed by the wrong hand, or at the wrong time. Quill is a step back and you can feel her wanting to look toward the cut.",
-          "char-mxkoc96u": "The fault is clean and specific: Corvin repeated Ilse's words as though they were explanation. 'Settling properly' and 'tying it back herself' are two different claims, and only one of them is settled — the second, which any person could do. The first requires knowledge of what was inside, and what it was meant to hold, and what state it should be in. Corvin does not have that knowledge. Ilse said she did. Fault Sense cannot tell you whether she was right. It can tell you that Corvin has been carrying an account shaped by the person whose conduct is in question, and that he does not know what he does not know about what he carries. That is where the story does not hold: not a lie, but a gap that someone else filled for him.",
-          "char-mr6eq1a5": "Halvard's question reaches the stone and the water beneath it equally. Usnea feels the deep vibration of the terrace's phononic crystal — the city is still waking, the morning chord not fully resolved — and underneath it, the particular quiet of the drainage cut behind them, where something was held and then was not. The question being asked above is the same kind of question the roots ask: not what was said, but what replaced what was there before."
-        },
-        "choices": {
-          "char-mxkh6igz": [
-            {
-              "label": "Ask Corvin whether the seal on the bundle is the same seal that was on it before the rains began — the one Ilse tied back",
-              "attribute": "mental",
-              "subAttribute": "insight",
-              "axes": {
-                "falsehood_truth": 0.5
-              },
-              "difficulty": "easy",
-              "intentTags": [
-                "study"
-              ],
-              "abilityId": null,
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Use Plain Seeing on the cloth-wrapped bundle itself — read the surface for signs of an older closure and a newer one",
-              "attribute": "mental",
-              "subAttribute": "insight",
-              "axes": {
-                "falsehood_truth": 0.6,
-                "concrete_abstract": -0.2
-              },
-              "difficulty": "normal",
-              "intentTags": [
-                "study",
-                "careful"
-              ],
-              "abilityId": "the_plain_seeing",
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Go to the fallen seal at the cut's mouth and read whether it was closed by the same hand that made it",
-              "attribute": "mental",
-              "subAttribute": "insight",
-              "axes": {
-                "falsehood_truth": 0.4,
-                "death_life": -0.1
-              },
-              "difficulty": "normal",
-              "intentTags": [
-                "study",
-                "careful"
-              ],
-              "abilityId": "the_plain_seeing",
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Let Halvard's question breathe — say nothing, and watch what Corvin does with his hands before he answers",
-              "attribute": "mental",
-              "subAttribute": "insight",
-              "axes": {
-                "falsehood_truth": 0.3
-              },
-              "difficulty": "easy",
-              "intentTags": [
-                "study"
-              ],
-              "abilityId": null,
-              "spend": "conserve",
-              "trivial": true
-            }
-          ],
-          "char-mxkoc96u": [
-            {
-              "label": "Ask Corvin to name what should be inside the bundle — what a lawspeaker's seal is supposed to hold — and whether he has checked",
-              "attribute": "social",
-              "subAttribute": "rapport",
-              "axes": {
-                "falsehood_truth": 0.5,
-                "concrete_abstract": -0.1
-              },
-              "difficulty": "easy",
-              "intentTags": [
-                "study",
-                "negotiate"
-              ],
-              "abilityId": null,
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Ask Corvin to open the bundle here, now, with witnesses present — not to expose it, but to establish what it holds",
-              "attribute": "social",
-              "subAttribute": "presence",
-              "axes": {
-                "falsehood_truth": 0.6,
-                "chaos_order": 0.2
-              },
-              "difficulty": "normal",
-              "intentTags": [
-                "lead",
-                "negotiate"
-              ],
-              "abilityId": null,
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Use Fault Sense on the bundle's closure — feel whether the tie is the same kind of work that made the original seal",
-              "attribute": "mental",
-              "subAttribute": "wits",
-              "axes": {
-                "falsehood_truth": 0.5,
-                "destruction_creation": -0.3
-              },
-              "difficulty": "normal",
-              "intentTags": [
-                "study"
-              ],
-              "abilityId": "fault_sense",
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Tell Corvin plainly: whatever Ilse put back into this bundle, it is not properly sealed until a lawspeaker reads it — and that is what you are here to do",
-              "attribute": "social",
-              "subAttribute": "rapport",
-              "axes": {
-                "falsehood_truth": 0.5,
-                "chaos_order": 0.3
-              },
-              "difficulty": "normal",
-              "intentTags": [
-                "lead",
-                "negotiate"
-              ],
-              "abilityId": "ended_burden",
-              "spend": "standard",
-              "trivial": false
-            }
-          ],
-          "char-mr6eq1a5": [
-            {
-              "label": "Settle roots into the terrace stone and listen for whether the phononic crystal here has held any resonance from the night the bundle was opened",
-              "attribute": "mental",
-              "subAttribute": "insight",
-              "axes": {
-                "mechanical_spiritual": 0.3,
-                "concrete_abstract": 0.2
-              },
-              "difficulty": "normal",
-              "intentTags": [
-                "study",
-                "careful"
-              ],
-              "abilityId": null,
-              "spend": "standard",
-              "trivial": false
-            },
-            {
-              "label": "Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains",
-              "attribute": "social",
-              "subAttribute": "rapport",
-              "axes": {
-                "falsehood_truth": 0.3
-              },
-              "difficulty": "easy",
-              "intentTags": [
-                "study",
-                "calm"
-              ],
-              "abilityId": null,
-              "spend": "conserve",
-              "trivial": false
-            },
-            {
-              "label": "Hold ground at the outer edge of the group and keep the terrace-folk from drifting closer while Halvard finishes the question",
-              "attribute": "social",
-              "subAttribute": "presence",
-              "axes": {
-                "chaos_order": 0.2,
-                "violence_peace": 0.2
-              },
-              "difficulty": "very easy",
-              "intentTags": [
-                "guard",
-                "sustain"
-              ],
-              "abilityId": null,
-              "spend": "conserve",
-              "trivial": true
-            }
-          ]
-        },
+        "private": {},
+        "choices": {},
         "ops": {},
-        "world": {
-          "scene": {
-            "setting": "On the wet stone steps below the lawspeaker's bench, below the Warden Council's hall on the lower terrace of Harmonic Heights. Morning mist is still on the valley behind Corvin. The hall door is a shape above, visible but not close. The mouth of the drainage cut is thirty paces behind the group.",
-            "npcsPresent": [
-              {
-                "name": "Corvin Aldertide",
-                "state": "standing on the steps below the bench, bundle gripped tighter than before, waiting for what Halvard's question makes of him"
-              },
-              {
-                "name": "Quill",
-                "state": "a step behind Vell, notebook half-drawn, eyes pulling toward the drainage cut mouth"
-              },
-              {
-                "name": "Marrow",
-                "state": "settled above on the wall, watching without moving"
-              },
-              {
-                "name": "Usnea Beard",
-                "state": "at the outer edge of the group, roots on wet stone, still"
-              },
-              {
-                "name": "Hessa Dunmarrow",
-                "state": "stopped on the wall above, still listening, still holding the crowd's attention by not moving"
-              },
-              {
-                "name": "the woman on the steps",
-                "state": "has moved aside above, watching"
-              },
-              {
-                "name": "a dozen terrace-folk",
-                "state": "held on the slope, not advancing"
-              }
-            ],
-            "objects": [
-              "the cloth-wrapped bundle in Corvin's hands — grip tighter than before",
-              "the lawspeaker's bench above on the terrace",
-              "the hall door — visible as a shape above",
-              "the wet stone steps",
-              "the fallen seal at the mouth of the drainage cut — thirty paces back"
-            ],
-            "threads": [
-              "Whether the bundle holds what it held before Ilse opened it, or what she put back",
-              "The difference between 'settling' a lawspeaker's matter and tying it closed again",
-              "The fallen seal at the cut's mouth — unread",
-              "Whether anyone on the slope is carrying word toward the hall",
-              "What the Kept Hunger held — gone or loose"
-            ]
-          },
-          "timeOps": {
-            "hoursPassed": 0.25,
-            "why": "a brief exchange at the foot of the steps"
-          }
-        },
-        "people": [
-          {
-            "op": "update",
-            "name": "Corvin Aldertide",
-            "title": "Lawspeaker",
-            "role": "lawspeaker holding a disputed standing seal",
-            "here": true,
-            "state": "standing on the steps, bundle gripped tight, the question hanging in front of him",
-            "toward": {
-              "Vell Saumblau": {
-                "delta": 0,
-                "note": "She held her silence and let Halvard's question land; Corvin registers her presence as witness, not interrogator"
-              },
-              "Halvard Ness": {
-                "delta": 0,
-                "note": "Halvard named the gap Corvin has been living inside for weeks — the distinction between settling and closing. Corvin has not yet answered. The look on his face is the look of a man who had not let himself notice the difference until now"
-              },
-              "Usnea Beard": {
-                "delta": 0,
-                "note": "Corvin has not looked at Usnea; they are present as weight, not question"
-              }
-            }
-          },
-          {
-            "op": "update",
-            "name": "Quill",
-            "role": "companion",
-            "here": true,
-            "state": "a step behind Vell, notebook half-drawn, eyes pulling toward the drainage cut mouth",
-            "toward": {
-              "Vell Saumblau": {
-                "delta": 0,
-                "note": "Following Vell's lead, holding the question"
-              },
-              "Halvard Ness": {
-                "delta": 0,
-                "note": "Registered that Halvard found the fault she was circling"
-              },
-              "Usnea Beard": {
-                "delta": 0,
-                "note": "No direct exchange"
-              }
-            }
-          },
-          {
-            "op": "update",
-            "name": "Hessa Dunmarrow",
-            "role": "terrace hand",
-            "here": true,
-            "state": "stopped on the wall above, still listening, holding the crowd by not moving",
-            "toward": {
-              "Vell Saumblau": {
-                "delta": 0,
-                "note": "Still watching the shape of the thing below"
-              },
-              "Halvard Ness": {
-                "delta": 0,
-                "note": "No direct exchange"
-              },
-              "Usnea Beard": {
-                "delta": 0,
-                "note": "No direct exchange"
-              }
-            }
-          }
-        ],
-        "facts": [
-          {
-            "op": "add",
-            "text": "Halvard Ness identified the structural fault in Corvin's account: 'settling it properly' and 'tying it back herself' are two different claims, and only the second is established; Corvin accepted Ilse's own framing of her act as its explanation. The unasked question — whether the bundle holds what it held before she opened it — has now been spoken aloud before Corvin, Vell, and Usnea.",
-            "knownTo": [
-              "Vell Saumblau",
-              "Halvard Ness",
-              "Usnea Beard"
-            ]
-          }
-        ],
+        "world": {},
+        "people": [],
+        "facts": [],
         "did": {
           "char-mxkoc96u": {
             "label": "Use Fault Sense on Corvin's account of the opening — feel for the place where the story doesn't hold together",
@@ -1386,6 +1025,379 @@
           "char-mxkoc96u",
           "char-mr6eq1a5"
         ]
+      },
+      {
+        "n": 3,
+        "at": "2026-12-15T23:42:28.846Z",
+        "by": "char-mxkoc96u",
+        "lead": "char-mr6eq1a5",
+        "names": [
+          {
+            "k": "p",
+            "ref": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "ref": "Halvard Ness",
+            "said": "Halvard"
+          }
+        ],
+        "shared": "The damp stone steps hold the quiet for a moment after Corvin's last word. Halvard Ness goes still — the particular stillness of a man who has just felt a seam give under his hand and is deciding whether to press it now or let it run. His eyes do not go to Corvin's face. They drop to the bundle, to the knot at its corner, and stay there.\n\nWhat he reads in that knot is not in the cloth itself — it is in the relationship between the tie and the thing it closes. The original seal was an Unmaker's work: clean, deliberate, the kind of closure that knows what it is ending. The corner knot is a cantor's work: patient, neat, habit-born. Two different hands. Two different kinds of intention. The bundle has been opened, and the thing that now holds it shut does not know what it is holding.\n\nUsnea Beard asks the question into the space Halvard's silence has made room for — gently, the way someone asks when they have no stake in the answer, which is the only way that question gets an honest one. Aevi drifts close to Corvin's shoulder, a faint scatter of teal light, saying nothing, being present. The question is whether Ilse was there when the bundle was first sealed — before the rains.\n\nCorvin's hands tighten one more degree on the cloth. His answer comes slowly, the way a man's does when he is not deciding what to say but deciding how much of what he already knows to give. He says Ilse was not there at the sealing. The bundle came to him through the Holding of the Slip — sealed, in order, with the third stone showing. He brought it here himself. He opened it once, to check the stones, two weeks before the rains. When he came back from the uphill the morning after the first night of rain, it had been retied. He had not asked who. He had not wanted to know.\n\nOn the wall above, Marrow has not moved. Marrow looks at the bundle with that calm that is not indifference, and then at Halvard — a beat, unhurried, the timing of a remark.",
+        "summary": "Halvard read the bundle's closure and found two different hands in it; Usnea drew from Corvin the admission that he knew the bundle had been retied and had not asked who.",
+        "private": {
+          "char-mxkoc96u": "What Fault-Sense gives you is not the knot itself but the relationship between the closure and what it closes. The original seal was an ending: an Unmaker's intention, a thing that knew what it was holding shut and why. The corner knot is not that. It is a habit-knot — the kind a person ties a hundred times a year without thinking, the same hand and the same tension every time. Neat. A cantor's neat. It does not know what it is holding, and that is the keystone: a closure that does not know what it closes is not a seal, it is a lid. Whatever the bundle's stones say about the original matter, what holds it now is Ilse's hand and Ilse's assumption that the matter is the same as it was. If the third seal-stone was removed and replaced before she retied it — and you know the recent news from the terrace; Ilse's own admission is on record — then the bundle is not sealed. It is merely closed. The lawspeaker's matter inside it may be entirely different from the one Corvin was given custody of. That is the fault. That is where this gives.",
+          "char-mr6eq1a5": "Corvin's answer is slower than it needs to be, but it is not evasion — it is the slowness of a man revisiting a decision he made in silence and finding it looks different with someone else present. He opened it once himself, two weeks before the rains, to check the stones. He came back after the first night of rain and it had been retied. He did not ask. He admits this without being asked to admit it — the question you put was only about Ilse's presence at the first sealing, and he gave you the whole shape of what he knows. Aevi was what made room for it: her drift toward him was unhurried, and an unhurried presence is harder to guard against than a direct one. What you have now: Corvin is not covering for Ilse. He is covering for himself — for the choice he made not to know, and for whatever he feared he would find out if he asked."
+        },
+        "choices": {
+          "char-mxkoc96u": [
+            {
+              "label": "Tell Corvin plainly what the closure means: the bundle is not sealed, it is merely shut — and ask him to open it here, as the lawspeaker of record",
+              "attribute": "social",
+              "subAttribute": "presence",
+              "axes": {
+                "falsehood_truth": 0.6,
+                "chaos_order": 0.3
+              },
+              "difficulty": "normal",
+              "intentTags": [
+                "lead",
+                "negotiate"
+              ],
+              "abilityId": null,
+              "spend": "standard",
+              "trivial": false,
+              "ownWork": "trade"
+            },
+            {
+              "label": "Use Given Way on the bundle's closure — open the knot cleanly, without damage, so the stones can be read by everyone present",
+              "attribute": "practical",
+              "subAttribute": "wits",
+              "axes": {
+                "chaos_order": 0.4,
+                "falsehood_truth": 0.5
+              },
+              "difficulty": "easy",
+              "intentTags": [
+                "open",
+                "reveal"
+              ],
+              "abilityId": "given_way",
+              "spend": "standard",
+              "trivial": false
+            },
+            {
+              "label": "Name the keystone for Corvin and the terrace both: a closure that does not know what it closes is not a seal — and whoever retied this bundle made themselves responsible for what it now holds",
+              "attribute": "social",
+              "subAttribute": "presence",
+              "axes": {
+                "falsehood_truth": 0.8,
+                "chaos_order": 0.5,
+                "destruction_creation": -0.3
+              },
+              "difficulty": "hard",
+              "intentTags": [
+                "lead",
+                "command",
+                "reveal"
+              ],
+              "abilityId": null,
+              "spend": "surge",
+              "trivial": false,
+              "ownWork": "trade"
+            },
+            {
+              "label": "Step back and let Corvin carry the choice — say nothing more, and watch what he does with what he has just admitted",
+              "attribute": "mental",
+              "subAttribute": "insight",
+              "axes": {
+                "chaos_order": -0.1
+              },
+              "difficulty": "easy",
+              "intentTags": [
+                "study",
+                "careful"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "trivial": true
+            }
+          ],
+          "char-mr6eq1a5": [
+            {
+              "label": "Ask Corvin what he feared he would find if he had asked who retied it — name the shape of the silence he chose",
+              "attribute": "social",
+              "subAttribute": "rapport",
+              "axes": {
+                "falsehood_truth": 0.5,
+                "emotional_logical": -0.2
+              },
+              "difficulty": "normal",
+              "intentTags": [
+                "negotiate",
+                "study"
+              ],
+              "abilityId": null,
+              "spend": "standard",
+              "trivial": false
+            },
+            {
+              "label": "Use Motes' Vigil on the bundle — let Aevi read whether the light-history of the stones inside matches what a correctly sealed lawspeaker's bundle should hold",
+              "attribute": "mental",
+              "subAttribute": "insight",
+              "axes": {
+                "falsehood_truth": 0.6,
+                "mechanical_spiritual": 0.2
+              },
+              "difficulty": "hard",
+              "intentTags": [
+                "study",
+                "reveal"
+              ],
+              "abilityId": "motes_vigil",
+              "spend": "standard",
+              "trivial": false
+            },
+            {
+              "label": "Tell Corvin that not asking was itself a decision — and that decisions have a name in lawspeaker's work; ask him whether he is ready for his to have one",
+              "attribute": "social",
+              "subAttribute": "presence",
+              "axes": {
+                "falsehood_truth": 0.7,
+                "chaos_order": 0.4
+              },
+              "difficulty": "hard",
+              "intentTags": [
+                "lead",
+                "negotiate",
+                "reveal"
+              ],
+              "abilityId": null,
+              "spend": "surge",
+              "trivial": false
+            },
+            {
+              "label": "Step back and let Halvard take this forward — Corvin's silence was his gift to give; watch what the lawspeaker does with it",
+              "attribute": "mental",
+              "subAttribute": "insight",
+              "axes": {},
+              "difficulty": "easy",
+              "intentTags": [
+                "careful",
+                "study"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "trivial": true
+            }
+          ]
+        },
+        "ops": {
+          "char-mxkoc96u": {
+            "characterDeltas": {
+              "health": 0,
+              "energy": 0,
+              "xp": 0
+            },
+            "codexUpdates": [
+              {
+                "topic": "corvin",
+                "label": "Corvin Aldertide",
+                "kind": "person",
+                "entityId": "corvin",
+                "fact": "Corvin opened the bundle himself two weeks before the rains to check the stones. He returned after the first night of rain to find it retied. He did not ask who. He chose not to know.",
+                "links": [
+                  "cantor-ilse-hathe",
+                  "harmonic-heights-terrace"
+                ]
+              },
+              {
+                "topic": "bundle-closure",
+                "label": "The Bundle's Closure",
+                "kind": "mystery",
+                "fact": "Fault-Sense reads the corner knot as a cantor's habit-knot — not the original Unmaker's seal-work. The closure does not know what it holds. A seal that does not know what it closes is not a seal; it is a lid. The keystone: whoever retied this bundle made themselves responsible for what it now contains.",
+                "links": [
+                  "corvin",
+                  "cantor-ilse-hathe"
+                ]
+              }
+            ]
+          },
+          "char-mr6eq1a5": {
+            "characterDeltas": {
+              "health": 0,
+              "energy": 0,
+              "xp": 0
+            },
+            "codexUpdates": [
+              {
+                "topic": "corvin-bundle-sequence",
+                "label": "The Bundle's Chain of Custody",
+                "kind": "mystery",
+                "fact": "Corvin received the bundle through the Holding of the Slip — sealed, in order, third stone showing. He opened it once himself, two weeks before the rains, to check the stones. He came back after the first night of rain and found it retied. He did not ask who retied it. Ilse was not present at the original sealing.",
+                "links": [
+                  "corvin",
+                  "cantor-ilse-hathe"
+                ]
+              }
+            ]
+          }
+        },
+        "world": {
+          "scene": {
+            "setting": "On the wet stone steps below the lawspeaker's bench, below the Warden Council's hall on the lower terrace of Harmonic Heights. Morning mist has thinned but not gone. The hall door is a shape above, visible but not close. The mouth of the drainage cut is thirty paces behind the group.",
+            "room": "The Drainage Cut",
+            "npcsPresent": [
+              {
+                "name": "Corvin Aldertide",
+                "state": "standing on the steps, bundle gripped tight, the admission still settling on his face"
+              },
+              {
+                "name": "Marrow",
+                "state": "on the wall above, watching Halvard with the timing of a remark"
+              },
+              {
+                "name": "Aevi",
+                "state": "drifting near Corvin's shoulder, dimming slowly back to baseline"
+              },
+              {
+                "name": "Quill",
+                "state": "a step behind, notebook half-drawn, watching"
+              },
+              {
+                "name": "Hessa Dunmarrow",
+                "state": "stopped on the wall above, still holding the crowd's attention by not moving"
+              },
+              {
+                "name": "the woman on the steps",
+                "state": "watching from the side, not advancing"
+              },
+              {
+                "name": "a dozen terrace-folk",
+                "state": "held on the slope, waiting"
+              }
+            ],
+            "objects": [
+              "the cloth-wrapped bundle in Corvin's hands — corner knot a cantor's habit-knot, not the original seal-work",
+              "the lawspeaker's bench above on the terrace",
+              "the hall door — visible as a shape above",
+              "the wet stone steps",
+              "the fallen seal at the mouth of the drainage cut — thirty paces back"
+            ],
+            "threads": [
+              "Whether the third seal-stone inside the bundle is the original or the river-pebble Ilse admitted to substituting",
+              "Corvin's deliberate not-asking — the shape of what he chose not to know",
+              "The fallen seal at the cut's mouth — unread",
+              "Whether anyone on the slope is carrying word toward the hall"
+            ]
+          },
+          "timeOps": {
+            "hoursPassed": 0.25,
+            "why": "a short exchange on the steps"
+          }
+        },
+        "people": [
+          {
+            "op": "update",
+            "npcId": "corvin",
+            "name": "Corvin Aldertide",
+            "title": "Lawspeaker",
+            "role": "lawspeaker holding a disputed standing seal",
+            "here": true,
+            "state": "standing on the steps, bundle gripped tight, the admission about not asking who retied it still settling on his face",
+            "toward": {
+              "Halvard Ness": {
+                "delta": 0,
+                "want": "to have this matter closed without being named as the one who allowed it to stay open",
+                "did": "Halvard read the bundle's closure in silence and said nothing yet — the pressure of a lawspeaker who knows and has not spoken is its own weight",
+                "note": "Corvin has not yet looked at Halvard since the admission. He is waiting for what comes next."
+              },
+              "Usnea Beard": {
+                "delta": 1,
+                "want": "to give only what he has already decided to give, to someone he does not need to defend against",
+                "did": "Usnea asked without pressure and Aevi's presence made the room feel unhurried; Corvin gave more than the question asked",
+                "note": "He answered Usnea because the question was gentle and because Aevi's quiet presence made it easier to speak than to guard."
+              }
+            }
+          },
+          {
+            "op": "update",
+            "npcId": "marrow",
+            "name": "Marrow",
+            "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
+            "here": true,
+            "state": "watching Halvard from the wall above, the timing of a remark",
+            "toward": {
+              "Halvard Ness": {
+                "delta": 0,
+                "want": "to attend what is actually ending here, not what is being named as ending",
+                "did": "Halvard read the knot and said nothing; Marrow is watching the gap between what was found and what has been said",
+                "note": "Looked from the bundle to Halvard. The timing is deliberate."
+              }
+            }
+          },
+          {
+            "op": "update",
+            "npcId": "aevi",
+            "name": "Aevi",
+            "role": "Companion intelligence — a curious swarm of nanite-motes",
+            "here": true,
+            "state": "dimming slowly back to baseline after drifting close to Corvin",
+            "toward": {
+              "Usnea Beard": {
+                "delta": 0,
+                "want": "to be useful in the reading of a person",
+                "did": "Drifted close and was present without pressing — made the space easier for Corvin to speak into",
+                "note": "She did what she was needed for. She is satisfied."
+              }
+            }
+          }
+        ],
+        "facts": [
+          {
+            "op": "add",
+            "text": "Corvin states: Ilse was not present at the bundle's original sealing. He received it through the Holding of the Slip with the third stone showing. He opened it himself two weeks before the rains, found it retied after the first night of rain, and chose not to ask who.",
+            "by": "Corvin Aldertide",
+            "at": "The Drainage Cut, Harmonic Heights — Lower Terrace",
+            "knownTo": [
+              "Halvard Ness",
+              "Usnea Beard"
+            ]
+          },
+          {
+            "op": "claim",
+            "text": "Corvin says he had not opened the bundle since two weeks before the rains, and found it retied on return — meaning whoever retied it did so without his knowledge or presence.",
+            "saidBy": "corvin",
+            "truth": true,
+            "speakerBelieves": true,
+            "at": "The Drainage Cut, Harmonic Heights — Lower Terrace",
+            "knownTo": [
+              "Halvard Ness",
+              "Usnea Beard"
+            ]
+          }
+        ],
+        "did": {
+          "char-mr6eq1a5": {
+            "label": "Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains",
+            "degree": "success",
+            "at": "2026-12-15T23:39:22.580Z"
+          },
+          "char-mxkoc96u": {
+            "label": "Use Fault Sense on the bundle's closure — feel whether the tie is the same kind of work that made the original seal",
+            "degree": "success",
+            "at": "2026-12-15T23:40:58.958Z",
+            "used": {
+              "id": "fault_sense",
+              "name": "Fault-Sense",
+              "level": 2
+            }
+          }
+        },
+        "for": [
+          "char-mxkoc96u",
+          "char-mr6eq1a5"
+        ]
       }
     ],
     "took": {
@@ -1400,7 +1412,8 @@
     "awayPlayed": {},
     "here": {
       "char-mr6eq1a5": "2026-12-15T14:27:36.405Z"
-    }
+    },
+    "passed": null
   },
   "leader": "char-mr6eq1a5"
 }

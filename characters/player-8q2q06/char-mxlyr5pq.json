@@ -794,6 +794,18 @@
             "cost": "you delayed your quest",
             "big": true,
             "held": "they are on the other side of “The Thin Door”"
+          },
+          {
+            "day": 3,
+            "scene": "6:3",
+            "turn": 12,
+            "did": "served",
+            "by": 0,
+            "how": "you listened beneath her stillness and found her true fear, asking nothing",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind",
+            "secret": true,
+            "held": "they are on the other side of “The Thin Door”"
           }
         ]
       },
@@ -8244,8 +8256,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303444235,
-  "rev": 284,
+  "updatedAt": 1797303446131,
+  "rev": 286,
   "corrections": [
     {
       "kind": "purse",
@@ -10972,15 +10984,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 36,
+    "asked": 37,
     "failed": 0,
-    "ms": 45485,
-    "read": 101078,
-    "wrote": 2321,
+    "ms": 47544,
+    "read": 103829,
+    "wrote": 2421,
     "against": 1,
     "out": 2,
     "untold": 0,
-    "dropped": 18,
+    "dropped": 19,
     "log": [
       {
         "day": 2,
@@ -11016,12 +11028,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 2,
-        "kind": "out",
-        "words": "Carol knows Maren walks the thin door's logic and needs to learn to read held things before…",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 3,
         "kind": "out",
@@ -11074,6 +11080,12 @@
         "day": 3,
         "kind": "out",
         "words": "she reads closings only on the Brine Stair sill with the door at her back, and told Maren to sit and ask again slowly",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 3,
+        "kind": "out",
+        "words": "Sol was testing whether Maren could be trusted to know the old counts' secrets without breaking them",
         "why": "those words aren't in the telling"
       }
     ]
@@ -12050,7 +12062,7 @@
         "costed": 18,
         "plain": 101908,
         "kept": 774219,
-        "checked": 16,
+        "checked": 17,
         "read": 538188,
         "out": 2
       }
@@ -12887,15 +12899,15 @@
     },
     "n": 12,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 11,
-    "asked": 11,
+    "beats": 12,
+    "asked": 12,
     "failed": 0,
-    "ms": 21788,
-    "read": 16197,
-    "wrote": 1799,
+    "ms": 23680,
+    "read": 17601,
+    "wrote": 1930,
     "up": 1,
     "down": 4,
-    "held": 6,
+    "held": 7,
     "talk": 1,
     "moves": [
       {
@@ -13041,6 +13053,19 @@
         "held": "they are on the other side of “The Thin Door”",
         "from": "mind",
         "cost": "you spent the day waiting",
+        "secret": true
+      },
+      {
+        "day": 3,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -1,
+        "by": 0,
+        "now": -1,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you listened beneath her stillness and found her true fear, asking nothing",
+        "held": "they are on the other side of “The Thin Door”",
+        "from": "mind",
         "secret": true
       }
     ],

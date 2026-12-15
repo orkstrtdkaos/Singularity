@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-15T15:01:11.669Z",
+  "at": "2026-12-15T15:02:07.691Z",
   "build": "2.39.5",
   "field": null,
   "character": {
@@ -9,7 +9,7 @@
     "name": "Maren Tollaway",
     "playerKey": "player-8q2q06",
     "level": 7,
-    "rev": 515,
+    "rev": 516,
     "day": 6,
     "turns": 120,
     "countingSince": "2026-12-13T14:53:53.764Z",
@@ -1107,11 +1107,11 @@
   },
   "cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 34,
+    "asked": 35,
     "failed": 0,
     "cut": 4,
-    "mystery": 25,
-    "back": 15,
+    "mystery": 27,
+    "back": 16,
     "owed": 4,
     "mood": 5,
     "same": 11,
@@ -1122,26 +1122,10 @@
     "left": 0,
     "cold": 0,
     "moved": 4,
-    "ms": 763578,
-    "read": 206392,
-    "wrote": 63631,
+    "ms": 784670,
+    "read": 212114,
+    "wrote": 65308,
     "log": [
-      {
-        "day": 4,
-        "id": "m34",
-        "ask": "what wore the trough into the floor",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": null
-      },
-      {
-        "day": 4,
-        "id": "m35",
-        "ask": "whether Maren will promise to come back and ask again",
-        "is": "same",
-        "to": "m29"
-      },
       {
         "day": 4,
         "id": "m30",
@@ -1360,6 +1344,23 @@
         "is": "over",
         "by": "told",
         "beats": 1
+      },
+      {
+        "day": 6,
+        "id": "m50",
+        "ask": "what Ysenkar's finished tally-cord holds",
+        "is": "mystery",
+        "to": null,
+        "why": "The shut count is now complete and finished. No frightened hand can alter how much leaks out. What was held by one person's will is now held by the stone's answer and the rings' own language, which Motet reads and…"
+      },
+      {
+        "day": 6,
+        "id": "m51",
+        "ask": "what is held in the basin",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The stone-cut basin is part of the same system as the closed ring and the opened seam—the architecture that holds what cannot be named directly. What is in the water is what has been held all along, now resting in the…"
       }
     ],
     "bent": 12

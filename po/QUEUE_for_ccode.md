@@ -10,7 +10,7 @@
 ## ⛔ OPEN
 
 ### 🗺 2026-12-14 22:50 · THE ENERGY MAP (spec §27). Erik: "take the next step of making it more refined and real"
-Build `po/SPEC_aevi_agent_architecture.md` §27 in its order. The reference is `po/ref/energy_map_prototype.html`; open it and turn it before you start. **First, ask Erik the one question in §27:** a screen of its own beside the wheel, or the wheel's 3D mode. Aevi recommends the toggle. Step 1 (the content file and the world view, no character) can begin while that's open. This runs alongside the audit, which is read-only. The `powerLook` lines are Aevi's to write; don't author them.
+Build `po/SPEC_aevi_agent_architecture.md` §27 in its order. The reference is `po/ref/energy_map_prototype.html`; open it and turn it before you start. **Erik decided (22:49): a toggle on the skill wheel screen**, the wheel's 3D mode, remembering the last choice. This runs alongside the audit, which is read-only. The `powerLook` lines are Aevi's to write; don't author them.
 
 ### ⛑ 2026-12-14 19:00 · THE AUDIT: WHAT IS BUILT, PARTLY BUILT, OPEN OR STALE, ACROSS EVERY SPEC AND BACKLOG (Erik: "give code the audit task and have him spin up agents to run it")
 Erik asked what is left, of today's spec and of the older spec and backlogs. I can answer for today; the older sources need checking against the code, item by item, and that is a fan-out job. **Read-only: no code or content changes in this task.**

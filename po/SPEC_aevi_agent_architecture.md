@@ -1125,7 +1125,7 @@ Erik asked for a 3D skill map like IIWII's, then turned it into this (21:00): "a
 - [A] Aevi: the floating island, the motifs for the other twenty traditions, the hearth at the centre, the eight in-use families.
 - Two prototypes are in `po/ref/`. The first is `skill_globe_prototype.html`. **`energy_map_prototype.html` is the reference:** it shows the look and the ideas, but its code is a sketch, not a design to port.
 
-**What it is.** It's a second way to see the crafts, beside the skill wheel, not a replacement unless Erik says so. It is the world's map of all 432 crafts, the same for everyone. When a character is open, it can also show that character's own crafts.
+**What it is.** It's a second way to see the crafts: the skill wheel's 3D mode, not a replacement. It is the world's map of all 432 crafts, the same for everyone. When a character is open, it can also show that character's own crafts.
 
 **1. Where things are lives in content, not code.**
 - A new `content/packs/core/rules/energy_map.json` gives each of the 24 traditions:
@@ -1174,7 +1174,7 @@ Erik asked for a 3D skill map like IIWII's, then turned it into this (21:00): "a
 - Small effects (the shield) need the region distance to read.
 - Labels collide, so keep the prototype's "front first, only where there's room" rule.
 
-**Ask Erik before building:** whether it sits beside the wheel as its own screen, or becomes the wheel's 3D mode (a toggle on the same screen). Aevi recommends the toggle: one place to learn crafts, two ways to see them.
+**Decided (Erik, 2026-12-14 22:49: "Toggle"):** it is the wheel's 3D mode, a toggle on the skill wheel screen: one place to learn crafts, two ways to see them. The toggle remembers the player's last choice.
 
 **Order:**
 1. `energy_map.json` plus the world view with the motifs, and no character.

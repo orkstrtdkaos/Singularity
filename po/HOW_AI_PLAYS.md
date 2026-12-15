@@ -35,6 +35,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Rest when you're low.** A Breather and Sleep are on the panel; Sleep closes the scene.
 - **In a fight, act through the panel:** pick a card (sense, then action), shape it in the box *inside* the panel, then Review and Execute. The box under the panel resolved a typed move in half a second as a plain strike, with no telling, for 21 health (Session 29, F182 / P60). Read the sizing card before you take a fight, check health between rounds, and know that Yield and Break away are real, honoured exits.
 - **Take quests** ("✦ quests to take up here").
+- **When the quest panel asks for something you have already walked past, open the quest's own page** (Quest Log, then its name). The part you're on has **Mark this stage met**, and that judgement is the player's. Maren stood inside the door for two sessions under "Consult the figurists…" before I looked (Session 48, F274). Press it only if the character really did what the part is for, and say "Not yet" to a card that claims a decision they haven't made.
 - **Voice the character, not the tester.** Vell is curious, careful and a little wry; Halvard is terse and justice-direct. Typed acts are in their voice.
 
 ## 4 · Other people's characters and the party

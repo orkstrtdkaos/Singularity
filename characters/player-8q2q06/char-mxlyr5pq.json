@@ -9486,8 +9486,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797368106058,
-  "rev": 627,
+  "updatedAt": 1797368128523,
+  "rev": 628,
   "corrections": [
     {
       "kind": "purse",
@@ -16842,7 +16842,37 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "The first keeper set a presence—an ending, a held thing—in the pit before the halls were built. The second keeper stood in the hollow answering that setting with yearly company: the count performed, not written. Corvane's sheet breaks mid-word because it was never finished. Someone else wrote what comes after, or the keeper who tended the hollow knew the rest by heart and…. The first keeper's act was complete. The second keeper's work was to witness, not to record—to stand and count one short so what was held would know it was not forgotten.",
+      "clues": [
+        {
+          "what": "The last word on Corvane's sheet, the stroke it breaks on, what letter it begins with",
+          "where": "The loose brown sheet Corvane is holding, the ink gone the color of tea"
+        },
+        {
+          "what": "Who sat at Corvane's desk and asked what the count was for, nineteen years ago",
+          "where": "Corvane's memory, or a mark in one of the old ledgers showing when that question was asked"
+        },
+        {
+          "what": "Whether Corvane's own hand has copied or completed the pre-hall sheet since it came to him",
+          "where": "The back pages of his ledger, or the desk itself, or what he says when you ask him directly"
+        }
+      ],
+      "why": "The unfinished page mirrors the unfinished count: both are meant to remain open, waiting for the hand that will tend them. Corvane knows this and will not complete the word.",
+      "herring": "That the hook and the page must be from the same hand to mean the same thing. Corvane tested this and stepped back from it—they are from different hands, different times, but they answer the same keeping.",
+      "end": "Corvane will read or speak the unfinished word, or admit he knows what it says and why it was left incomplete. The sheet will be placed in your hands, or you will read it in the old ledgers.",
+      "left": {
+        "how": "somebody",
+        "what": "Sol Tidewell reads the sheet in the old pages and brings it to you, or Motet speaks the word aloud, or the page turns up in a ledger from before the halls with the sentence complete.",
+        "who": "Sol Tidewell",
+        "days": 6
+      },
+      "by": [
+        "The first keeper"
+      ],
+      "since": 7,
+      "filed": 36
     },
     {
       "id": "m64",
@@ -16855,7 +16885,37 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "The second keeper did not finish what the first did because finishing would have been interference. The second keeper's work was to count one short each year—a performed act that answers the first keeper's setting without altering it. The count is never complete because the held thing is never told it is alone; each year the visitor comes and stops one short, and that…. The first keeper left a keeping finished and whole. To finish it again, to close what was left open, would be to assume the first keeper's act was incomplete. Instead, the second keeper tends it by bearing witness—by…",
+      "clues": [
+        {
+          "what": "The names or marks of all the keepers who stood in the hollow and counted one short, in order, from the year the second keeper began",
+          "where": "The old ledgers in Sol's keeping, or marked on the walls of the chamber itself"
+        },
+        {
+          "what": "The exact year Corvane taught someone to ask what the count was for, and what her answer was when she asked",
+          "where": "Corvane's desk, in a note or a mark in the ledger margins from nineteen years ago"
+        },
+        {
+          "what": "What Ysenkar said or wrote when she went to the basin with the shut count, if anything was left in Ysenkar's coat beside the cord",
+          "where": "Ysenkar's coat at the basin, or in a note in the shut count's final knot, or in Motet's memory of what Ysenkar told her"
+        }
+      ],
+      "why": "Ysenkar understood the architecture of this work and took the shut count to the basin to perform the same act at the place where the keeping was made complete: she finished the count at the place that was always meant…",
+      "herring": "That the second keeper's work is unfinished because they did not close the count. In fact, it is finished—finished by not being finished. The incompleteness is the entire point.",
+      "end": "You will read the names of the keepers in the old ledgers, or you will understand it from the architecture of what you have already seen: the rings' last band stops short, the cairn count leaves the fourth place empty, the loose sheet breaks mid-word, and Ysenkar took the…",
+      "left": {
+        "how": "obvious",
+        "what": "The pattern emerges from what is already in front of you. The count is a performed act, not a record, and it is meant to be incomplete. This becomes clear when anyone who tends the rings realizes what they are doing: not recording, but visiting.",
+        "days": 3
+      },
+      "by": [
+        "The second keeper",
+        "Ysenkar"
+      ],
+      "since": 7,
+      "filed": 37
     }
   ],
   "_caseNo": 64,
@@ -16954,10 +17014,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 46,
+    "asked": 47,
     "failed": 0,
     "cut": 4,
-    "mystery": 36,
+    "mystery": 38,
     "back": 21,
     "owed": 4,
     "mood": 5,
@@ -16969,26 +17029,10 @@
     "left": 0,
     "cold": 0,
     "moved": 6,
-    "ms": 999532,
-    "read": 275906,
-    "wrote": 82988,
+    "ms": 1023932,
+    "read": 282385,
+    "wrote": 85053,
     "log": [
-      {
-        "day": 5,
-        "id": "m48",
-        "ask": "what Aubade is holding back about Ysenkar's road",
-        "is": "mystery",
-        "to": null,
-        "why": "The shut count is kept where the held patience is kept, in forms and places the oath still binds. The four roads Motet named are all tide-gossip; only Aubade knows the truth."
-      },
-      {
-        "day": 6,
-        "id": "m1",
-        "ask": "what the closed ring holds shut at the water end",
-        "is": "over",
-        "by": "somebody",
-        "beats": 3
-      },
       {
         "day": 6,
         "id": "m13",
@@ -17215,6 +17259,22 @@
         "is": "mystery",
         "to": null,
         "why": "The pit is the first cut on the wall, and everything that came after—the rings, the groove, the spiral, the counts, the cairns, Ysenkar's choice—is an answer to what was set there. It leads nowhere because it is its…"
+      },
+      {
+        "day": 7,
+        "id": "m63",
+        "ask": "the sheet breaks off mid-word and Corvane is holding his reading there",
+        "is": "mystery",
+        "to": null,
+        "why": "The unfinished page mirrors the unfinished count: both are meant to remain open, waiting for the hand that will tend them. Corvane knows this and will not complete the word."
+      },
+      {
+        "day": 7,
+        "id": "m64",
+        "ask": "the sheet says the second keeper should stay and count one short, not finish what the first did",
+        "is": "mystery",
+        "to": null,
+        "why": "Ysenkar understood the architecture of this work and took the shut count to the basin to perform the same act at the place where the keeping was made complete: she finished the count at the place that was always meant…"
       }
     ],
     "bent": 16
@@ -17230,7 +17290,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797368032573,
+  "syncedAt": 1797368106058,
   "_opLedger": {
     "threadOps": {
       "applied": 24,

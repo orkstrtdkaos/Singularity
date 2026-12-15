@@ -710,7 +710,7 @@
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "to control how and where knowledge of the rings is revealed"
+          "want": "control how and where knowledge of the rings is revealed"
         },
         "log": [
           {
@@ -1037,7 +1037,7 @@
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "to control the pace and terms of what Maren learns"
+          "want": "control the pace and terms of what Maren learns"
         }
       },
       "roleSince": 168
@@ -8120,8 +8120,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303135674,
-  "rev": 267,
+  "updatedAt": 1797303138739,
+  "rev": 269,
   "corrections": [
     {
       "kind": "purse",
@@ -12331,7 +12331,8 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "bent": 1
     },
     {
       "id": "m21",
@@ -12376,9 +12377,9 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 11,
+    "asked": 12,
     "failed": 0,
-    "cut": 1,
+    "cut": 2,
     "mystery": 12,
     "back": 7,
     "owed": 3,
@@ -12391,9 +12392,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 233630,
-    "read": 60431,
-    "wrote": 19211,
+    "ms": 271144,
+    "read": 66091,
+    "wrote": 22411,
     "log": [
       {
         "day": 2,
@@ -12562,9 +12563,16 @@
         "ask": "Motet has refused to read the ring on the landing but says Maren may ask again, slowly",
         "is": "bent",
         "to": "The Thin Door"
+      },
+      {
+        "day": 3,
+        "id": "m20",
+        "ask": "Motet will remember that Sol named the ring first",
+        "is": "bent",
+        "to": "The Thin Door"
       }
     ],
-    "bent": 2
+    "bent": 3
   },
   "_opUnknown": {
     "names": 6
@@ -12592,16 +12600,16 @@
     },
     "n": 9,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 8,
-    "asked": 8,
+    "beats": 9,
+    "asked": 9,
     "failed": 0,
-    "ms": 16660,
-    "read": 11650,
-    "wrote": 1330,
+    "ms": 18439,
+    "read": 13229,
+    "wrote": 1500,
     "up": 1,
     "down": 4,
     "held": 4,
-    "talk": 0,
+    "talk": 1,
     "moves": [
       {
         "day": 3,
@@ -12728,6 +12736,13 @@
         "by": "you told her Carol and Pell both know the rings and asked you to leave the shed floor alone",
         "why": "that was talk",
         "mind": true
+      },
+      {
+        "day": 3,
+        "name": "Motet Tidewell",
+        "delta": 1,
+        "by": "you laid the bands out in order with no meaning attached, and asked for the landing at an hour when the hall is empty",
+        "why": "to them it was the other way: you unfolded the closed ring and showed Motet the order you drew"
       }
     ]
   },

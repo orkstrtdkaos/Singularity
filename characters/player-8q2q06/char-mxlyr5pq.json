@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 4,
-  "xp": 302,
+  "xp": 307,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -77,12 +77,12 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.008224011914327676,
+    "emotional_logical": -0.01718718868138871,
     "falsehood_truth": 0.1319437280173535,
     "concrete_abstract": 0.05541487489902342,
     "death_life": -0.005012500000000001,
     "violence_peace": -0.029975000000000005,
-    "body_mind": -0.019500000000000003,
+    "body_mind": -0.003525000000000004,
     "dark_light": -0.015,
     "mechanical_spiritual": 0.03531634374999999,
     "chaos_order": 0.09890349093749999
@@ -249,70 +249,34 @@
             "card": "place"
           }
         ]
+      },
+      {
+        "player": "I don't hand her the leaf yet. I stand beside Motet, quiet, and listen with Under-Song for what is under her stillness: what she is afraid this reading will show.",
+        "summary": "On the Tide Steps landing, Maren held the leaf back and used Under-Song to listen under Motet Tidewell's stillness, learning that what she dreads is the landing and the hall's gaze, and what she hopes is that the closing was a mercy.",
+        "narration": "You stay where you are, one step above her, and do not say a word. You let the Under-Song go down under what she is showing you, the way you would set a palm flat on a wall to find the warm pipe inside it.\n\nIt isn't fear of the ring. Under the stillness there is a held, careful dread, and it points at the landing itself: at standing where the hall can see her, in the same breath as the thing that was tied by the hand that taught her. Under that is something older and sorer, and it sounds like hope with the lid kept on. She wants it to be a mercy, the closing. She wants to be told that the hand she was taught by shut something because it had to be shut, and not because it was afraid. She would never ask that aloud, and it is why she stopped two steps short.\n\nNothing in her face changes. She is still looking at the stone spiral, the cord a little slack between her fingers. Sol beside you hasn't moved either, the ledger flat against her chest, but Motet's eyes slide once toward her and away. Marrow shifts its feet on your shoulder, a dry scrape of claws, and says nothing at all.",
+        "degree": "success",
+        "at": "2026-12-15T02:57:24.235Z",
+        "day": 3
       }
     ],
     "lastTurn": {
-      "narration": "The afternoon goes the way the lane goes: slow, then slower. The light moves off the lintel and down the wall, the pale lamp in its niche stays pale, and the tar-smell comes back with the evening damp. Nobody speaks, and nobody has to. When the quarter's lamps come up one by one along the netting sheds, Motet stands for the first time since you sat down. She puts the cord in her sleeve and looks at the door behind her as if checking it will keep.\n\nThe last bell comes down from the halls, long and wet-sounding. You count the strokes. Then you pick up the leaf as it is, unfolded once, nothing added, and rise with a hand at your rib. Sol is already on her feet with the ledger held against her chest. Marrow drops from the step to your shoulder and stays there, silent.\n\nYou go up the east stair three abreast, Motet in the middle, not hurrying and not lagging. Her sandals are quiet on the stone. At the ninth niche the floor levels and the singing of the halls thins to a few scattered voices, and then to none. Ahead of you the Tide Steps climb out of the dark water, and the stone spiral on the landing is just visible, one cord short of closing, its gap turned toward the arcade. Motet stops two steps below it and does not go up.\n\n*You feel it settle into you — a new steadiness. (Level 4: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-      "sceneSummary": "Maren waited out the day on the Brine Stair step, then walked up to the Tide Steps landing with Motet and Sol after the last bell, carrying the closed-ring leaf unchanged.",
+      "narration": "You stay where you are, one step above her, and do not say a word. You let the Under-Song go down under what she is showing you, the way you would set a palm flat on a wall to find the warm pipe inside it.\n\nIt isn't fear of the ring. Under the stillness there is a held, careful dread, and it points at the landing itself: at standing where the hall can see her, in the same breath as the thing that was tied by the hand that taught her. Under that is something older and sorer, and it sounds like hope with the lid kept on. She wants it to be a mercy, the closing. She wants to be told that the hand she was taught by shut something because it had to be shut, and not because it was afraid. She would never ask that aloud, and it is why she stopped two steps short.\n\nNothing in her face changes. She is still looking at the stone spiral, the cord a little slack between her fingers. Sol beside you hasn't moved either, the ledger flat against her chest, but Motet's eyes slide once toward her and away. Marrow shifts its feet on your shoulder, a dry scrape of claws, and says nothing at all.",
+      "sceneSummary": "On the Tide Steps landing, Maren held the leaf back and used Under-Song to listen under Motet Tidewell's stillness, learning that what she dreads is the landing and the hall's gaze, and what she hopes is that the closing was a mercy.",
       "choices": [
         {
-          "label": "Draw all four rings together on the landing stone in one pass, open gaps and closed ring as a single figure, and read the whole system at once with True Figure before anyone speaks",
+          "label": "Read the stone spiral's last band against her reading before she speaks, so the question you put to her is exact",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "chaos_order": 0.4,
             "concrete_abstract": 0.3
-          },
-          "difficulty": "very hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "gamble",
-            "study"
-          ],
-          "abilityId": "the_true_figure",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 3
-        },
-        {
-          "label": "Hand Motet the leaf and say nothing until she has read it all the way through",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.2
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "persuade"
+            "study",
+            "plan"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Ask Motet, plainly and before she reads, what she is afraid the reading will show",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
+          "abilityId": "pattern_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -321,25 +285,67 @@
           "_n": 2
         },
         {
-          "label": "Lay the leaf on the landing beside the stone spiral and read the closed ring against it with Pattern-Sense, then ask Motet which of the two she trusts",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Step down beside her and say, low, that she may read it as a mercy or as a fear, and you will not tell her which",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "concrete_abstract": 0.3
+            "emotional_logical": -0.4
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "comfort",
+            "careful",
+            "persuade"
           ],
-          "abilityId": "pattern_sense",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Hold out the leaf and let her take it from your hand without a word",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "help"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 1
+        },
+        {
+          "label": "Draw the closing, as she was taught it, out of her with one patient question that could win you her whole reading",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study",
+            "risky"
+          ],
+          "abilityId": "shared_grief",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
@@ -353,29 +359,24 @@
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Waited out the day on the Brine Stair and brought Motet Tidewell and Sol up to the Tide Steps landing after the last bell, with the closed-ring leaf unchanged."
+          "note": "Heard under Motet Tidewell's stillness what she dreads and hopes for before reading the closed ring."
         }
       ],
-      "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
-      "stageOps": [],
       "scene": {
         "setting": "Outdoors on the Tide Steps below the stone spiral on the landing in Wellspring, night after the last bell on day 3 in the early rains, lamps lit along the quarter below, tide audible against the lowest steps.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Motet Tidewell",
-            "state": "stopped two steps below the landing, the cord in her sleeve, looking up at the stone spiral"
+            "state": "standing two steps below the landing, cord slack in her fingers, looking at the stone spiral"
           },
           {
             "name": "Sol Tidewell",
-            "state": "standing beside Maren with the ledger held against her chest, silent"
+            "state": "standing beside Maren, ledger held flat against her chest, silent"
           },
           {
             "name": "Marrow",
-            "state": "perched on Maren's shoulder, still and watching the landing"
+            "state": "perched on Maren's shoulder, shifting its claws, watching the landing"
           }
         ],
         "objects": [
@@ -393,61 +394,41 @@
           "op": "update",
           "npcId": "motet-tidewell-brine-stair",
           "here": true,
-          "note": "Rose at the last bell and climbed to the Tide Steps landing with Maren and Sol, stopping two steps below the stone spiral."
+          "note": "Stood still on the Tide Steps while Maren listened under her stillness with Under-Song.",
+          "learned": [
+            "Dreads standing on the landing in the hall's sight beside the thing her teacher's hand tied",
+            "Hopes the closing was a mercy and not a fear, and will not ask it aloud"
+          ]
         },
         {
           "op": "update",
           "npcId": "sol-tidewell-old-counts",
           "here": true,
-          "note": "Walked up to the landing beside Maren with the ledger held shut against her chest, saying nothing."
+          "note": "Stood silent beside Maren with the ledger shut against her chest while Maren listened to Motet."
         }
       ],
       "factUpdates": [
         {
-          "op": "came",
-          "id": "due-6",
-          "kept": "kept",
-          "how": "After the last bell Motet Tidewell left the Brine Stair and walked up to the Tide Steps landing with Maren and Sol, bringing the reading to the place she agreed to."
+          "op": "read",
+          "who": "Motet Tidewell",
+          "of": "feels",
+          "text": "She is braced against the landing and the hall's gaze, and braced against what the closed ring will say of the hand that taught her."
+        },
+        {
+          "op": "read",
+          "who": "Motet Tidewell",
+          "of": "wants",
+          "text": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud."
         }
       ],
-      "threadOps": [],
-      "timeOps": {
-        "hoursPassed": 5,
-        "why": "waited out the afternoon and evening on the step until the last bell, then climbed the east stair to the Tide Steps"
-      },
-      "moveTo": {
-        "location": "wellspring_gate_yard",
-        "why": "walked up the east stair with Motet and Sol to the Tide Steps landing after the last bell"
-      },
       "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        },
-        {
-          "k": "l",
-          "id": "wellspring_gate_yard",
-          "name": "Tide Steps",
-          "said": "Tide Steps",
-          "card": "place"
-        }
-      ],
       "_order": "today",
       "_tags": {
-        "tagged": 3,
-        "said": 3,
-        "bare": [],
+        "tagged": 0,
+        "said": 1,
+        "bare": [
+          "Motet"
+        ],
         "bad": 0
       }
     },
@@ -457,15 +438,15 @@
       "npcsPresent": [
         {
           "name": "Motet Tidewell",
-          "state": "stopped two steps below the landing, the cord in her sleeve, looking up at the stone spiral"
+          "state": "standing two steps below the landing, cord slack in her fingers, looking at the stone spiral"
         },
         {
           "name": "Sol Tidewell",
-          "state": "standing beside Maren with the ledger held against her chest, silent"
+          "state": "standing beside Maren, ledger held flat against her chest, silent"
         },
         {
           "name": "Marrow",
-          "state": "perched on Maren's shoulder, still and watching the landing"
+          "state": "perched on Maren's shoulder, shifting its claws, watching the landing"
         }
       ],
       "objects": [
@@ -478,13 +459,13 @@
         "Motet will remember that Sol named the ring first"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 21,
+    "hour": 22,
     "realAnchor": null,
     "part": 0.75
   },
@@ -648,14 +629,14 @@
         "s1"
       ],
       "progress": [
-        "Maren laid all four drawings in order before Sol Tidewell, who read the open gaps and the closed ring as one hand's work and set a condition before opening the old counts.",
         "Maren told Sol that Carol and Pell both know the rings and both asked her to leave the shed floor alone; Sol agreed to open the old ledger to the closed ring's page if Maren says what she means to do with it.",
         "Sol Tidewell read the old ledger with Maren: the closed ring's hand is marked by a single-cord sign, and its last living student, Motet Tidewell at the Brine Stair, keeps closing-path knowledge. Sol will walk Maren down to her.",
         "Sol Tidewell came down with Maren to the Brine Stair to bring the closed ring's drawings to Motet Tidewell.",
         "Maren asked Motet Tidewell to read the closed ring on the landing; Motet refused the landing but kept the Brine Stair sill open to a slower asking.",
         "Told Motet Tidewell how the way in shut behind her; Motet will read the ring only on the Brine Stair sill, in order of what was seen.",
         "Laid the closed ring out in drawn order for Motet Tidewell; she will read it with Maren on the Tide Steps landing after the last bell tonight, keeping to the Brine Stair until then.",
-        "Waited out the day on the Brine Stair and brought Motet Tidewell and Sol up to the Tide Steps landing after the last bell, with the closed-ring leaf unchanged."
+        "Waited out the day on the Brine Stair and brought Motet Tidewell and Sol up to the Tide Steps landing after the last bell, with the closed-ring leaf unchanged.",
+        "Heard under Motet Tidewell's stillness what she dreads and hopes for before reading the closed ring."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -740,13 +721,16 @@
         "[d3] Heard Maren tell how the way in shut behind her; softened toward a slow reading on the sill, but marked that Sol named the ring first.",
         "[d3] Heard the closed ring laid out in drawn order with no meaning attached; agreed to read it with Maren on the landing after the last bell, but would not leave the Brine Stair by day.",
         "[d3] Kept her sill and her silence through the day while Maren rested below her.",
-        "[d3] Rose at the last bell and climbed to the Tide Steps landing with Maren and Sol, stopping two steps below the stone spiral."
+        "[d3] Rose at the last bell and climbed to the Tide Steps landing with Maren and Sol, stopping two steps below the stone spiral.",
+        "[d3] Stood still on the Tide Steps while Maren listened under her stillness with Under-Song."
       ],
       "knownFacts": [
         "Reads closings only on the Brine Stair sill with the door at her back",
         "Does not read for anyone who wants it done quickly or in view of the hall",
         "The way in shut behind Maren, and she fears it may shut behind someone else",
-        "Maren draws the shut band last, which Motet says most who draw it do not"
+        "Maren draws the shut band last, which Motet says most who draw it do not",
+        "Dreads standing on the landing in the hall's sight beside the thing her teacher's hand tied",
+        "Hopes the closing was a mercy and not a fear, and will not ask it aloud"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -760,10 +744,10 @@
       "domainsSource": "derived",
       "heardOf": false,
       "lastSeen": {
-        "locationId": "wellspring",
+        "locationId": "wellspring_gate_yard",
         "day": 3
       },
-      "met": 6,
+      "met": 7,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -817,6 +801,34 @@
         "day": 168,
         "why": "She will not leave the Brine Stair in daylight, and will read the ring on the landing only after the last bell tonight.",
         "rel": -1
+      },
+      "readIn": [
+        {
+          "of": "feels",
+          "text": "She is braced against the landing and the hall's gaze, and braced against what the closed ring will say of the hand that taught her.",
+          "by": "Under-Song",
+          "day": 3
+        },
+        {
+          "of": "wants",
+          "text": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud.",
+          "by": "Under-Song",
+          "day": 3
+        }
+      ],
+      "grown": {
+        "wants": [
+          {
+            "id": "wants-168-0-read",
+            "text": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud.",
+            "day": 168,
+            "seen": 168,
+            "idle": 0,
+            "times": 1,
+            "why": "read",
+            "because": "read in them by Under-Song"
+          }
+        ]
       }
     },
     "carol-lyall-bonesetter": {
@@ -989,7 +1001,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d3] Read Maren's closed ring and judged its wind true; asked who showed her the second ring and did not press when Maren was silent; offered her a seat before opening the old pages.",
         "[d3] Read all four of Maren's drawings in order, overlaid the stone spiral and the closed ring against the lamp, called them one wind with open gaps and a single shut ring, and set a question about who in the shed quarter already knows before she will open the counts.",
         "[d3] Maren told her plainly that Carol and Pell both know the rings and asked her to leave the shed floor alone; Sol unclasped the old ledger and asked what Maren means to do with what she learns.",
         "[d3] Heard Maren say she means to leave the rings whole; turned the old ledger to the closed ring's page, named the three students of the hand that tied it, and offered to walk Maren down to Motet Tidewell.",
@@ -998,7 +1009,8 @@
         "[d3] Stood silent beside Maren after Motet's reproach for naming the ring first, ledger shut under her thumb.",
         "[d3] Stood silent beside Maren while Motet agreed to the night reading; she let out a breath and said nothing.",
         "[d3] Sat beside Maren through the day, ledger shut, watching the lane.",
-        "[d3] Walked up to the landing beside Maren with the ledger held shut against her chest, saying nothing."
+        "[d3] Walked up to the landing beside Maren with the ledger held shut against her chest, saying nothing.",
+        "[d3] Stood silent beside Maren with the ledger shut against her chest while Maren listened to Motet."
       ],
       "knownFacts": [
         "reads the old counts, which run opposite to the Threnodist wind",
@@ -1025,10 +1037,10 @@
       "domainsSource": "role",
       "heardOf": false,
       "lastSeen": {
-        "locationId": "wellspring",
+        "locationId": "wellspring_gate_yard",
         "day": 3
       },
-      "met": 10,
+      "met": 11,
       "regard": {
         "days": [
           3
@@ -1246,7 +1258,8 @@
       "lastVisit": 3,
       "vectorsKnown": [
         "emotional_logical"
-      ]
+      ],
+      "seen": 3
     }
   },
   "worldState": {
@@ -2878,7 +2891,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 78,
+    "turnsSinceOffer": 79,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -7911,15 +7924,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.312099646574634,
-    "risky": 3.4287928389137803,
-    "social": 19.16991398524261,
-    "cautious": 18.75639029240098,
-    "strategic": 6.080991915127219,
-    "generous": 6.9672135058265035,
-    "craft": 0.5526989406876583,
-    "carousing": 0.42282137456861496,
-    "patient": 1.6419201684248255
+    "cerebral": 22.779297155410266,
+    "risky": 3.343073017940936,
+    "social": 18.690666135611544,
+    "cautious": 19.287480535090953,
+    "strategic": 5.928967117249039,
+    "generous": 6.793033168180841,
+    "craft": 0.5388814671704669,
+    "carousing": 0.41225084020439956,
+    "patient": 1.6008721642142048
   },
   "aptitudes": [
     "silver_tongue",
@@ -7930,7 +7943,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 69,
+  "actionCount": 70,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8231,8 +8244,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303424263,
-  "rev": 283,
+  "updatedAt": 1797303444235,
+  "rev": 284,
   "corrections": [
     {
       "kind": "purse",
@@ -9912,13 +9925,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T02:55:14.640Z",
+      "lastAt": "2026-12-15T02:57:24.037Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 78
+      "beats": 79
     }
   ],
-  "_sincePair": 16,
+  "_sincePair": 17,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -9927,21 +9940,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Take the east stair now and ask the Threnodists' ledger-keepers who reads closing paths",
-      "summary": "Maren climbed the east stair to the Public Arcade and put her question about closing paths to a Threnodist ledger-keeper, who deflected the shed but offered to name the one who keeps the old counts.",
-      "narration": "You take the east stair with one hand flat against the wall and your ribs held tight under Carol's binding. The steps are wet from the night's tide and worn hollow in the middle, and above the ninth niche the floor levels out as she said it would. The sound changes as you climb: the slap of water falls away behind you and the arcade's long hum takes its place, hundreds of voices in the cupped stone, already starting on the morning's grief. Marrow flies the stair ahead of you and lands on a lamp-niche, waiting.\n\nThe ledger-keepers are not hard to find once you stop looking for singers. Along the quiet wall past the soundless gap, a row of low desks stands under shuttered lamps, and a thin man in a tide-grey sleeve is rubbing ink from his fingers at the nearest. He looks at your bound side, then your face, then the notebook in your cloak. \"The singers will want to know how you feel,\" he says. \"We only want to know what you're carrying. Which is it?\"\n\nYou tell him you are looking for someone who reads closing paths: rings that stop a cord short, gaps that face the water. He does not ask where you saw them. His eyes go to the shed-side of the arcade and come back, and he caps his ink. \"Closing paths are read from the ledgers of the old counts, and I can't hand those to a stranger before the second bell.\" He turns one palm up on the desk. \"But I can tell you who keeps them, and what she'll want to see first.\"",
-      "at": "2026-12-14T20:53:28.738Z",
-      "day": 3,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Show him the buried ring and the stone spiral in your notebook and ask whose ledger holds that wind",
       "summary": "Maren showed the Threnodist ledger-keeper her drawings of the buried ring and the stone spiral; he judged their wind older than the halls and named Sol Tidewell, keeper of the old counts, who will want to see the closed ring first.",
@@ -10117,20 +10115,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 71,
-    "choices": 71,
-    "characterDeltas": 64,
-    "scene": 71,
-    "npcUpdates": 60,
+    "sceneSummary": 72,
+    "choices": 72,
+    "characterDeltas": 65,
+    "scene": 72,
+    "npcUpdates": 61,
     "codexUpdates": 35,
     "placeUpdates": 21,
     "timeOps": 52,
-    "sceneEnded": 63,
-    "questUpdates": 50,
+    "sceneEnded": 64,
+    "questUpdates": 51,
     "partyOps": 3,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 44,
+    "factUpdates": 45,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -10139,16 +10137,16 @@
     "moveTo": 5,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 24,
+    "_tags": 25,
     "ledgerEvents": 1,
     "_beats": 3,
-    "_order": 20,
+    "_order": 21,
     "names": 15,
     "debtOps": 1,
     "threadOps": 4,
     "_suggest": 3
   },
-  "_opTurns": 71,
+  "_opTurns": 72,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T02:50:47.754Z",
@@ -10259,8 +10257,8 @@
   },
   "skillUses": {
     "persuade": 15,
-    "careful": 39,
-    "study": 29,
+    "careful": 40,
+    "study": 30,
     "scout": 9,
     "travel": 12,
     "help": 13,
@@ -10274,7 +10272,7 @@
     "heal": 2,
     "give": 2,
     "rescue": 1,
-    "investigate": 9,
+    "investigate": 10,
     "discipline": 1,
     "gamble": 1,
     "risky": 2,
@@ -10447,7 +10445,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 74,
+    "read": 75,
     "found": 2,
     "last": [
       {
@@ -10704,22 +10702,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 52,
-    "choices": 195,
-    "fitting": 91,
-    "hardestFits": 44,
-    "hard": 51,
-    "withCompany": 52,
+    "turns": 53,
+    "choices": 199,
+    "fitting": 94,
+    "hardestFits": 45,
+    "hard": 52,
+    "withCompany": 53,
     "theirs": 17,
     "reach": 1
   },
   "_choiceLed": [
     "",
-    "",
-    "the_true_figure"
+    "the_true_figure",
+    "pattern_sense"
   ],
   "lean": {
     "lead": "new",
@@ -12026,6 +12024,14 @@
       "tagged": 3,
       "said": 3,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -12040,12 +12046,12 @@
         "read": 81964
       },
       "today": {
-        "turns": 17,
-        "costed": 17,
-        "plain": 94460,
-        "kept": 744513,
+        "turns": 18,
+        "costed": 18,
+        "plain": 101908,
+        "kept": 774219,
         "checked": 16,
-        "read": 496484,
+        "read": 538188,
         "out": 2
       }
     },
@@ -12566,7 +12572,7 @@
         "Motet will read the closed ring here on the landing, and has not stepped onto it yet"
       ],
       "day": 3,
-      "beats": 1,
+      "beats": 2,
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
@@ -12609,7 +12615,7 @@
   ],
   "_caseNo": 21,
   "_wordsTold": {
-    "tellings": 20,
+    "tellings": 21,
     "said": 1,
     "bare": 1,
     "words": {
@@ -12879,7 +12885,7 @@
         "n": 1
       }
     },
-    "n": 11,
+    "n": 12,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 11,
     "asked": 11,
@@ -13113,6 +13119,11 @@
       "odd": [
         "the landing"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
   ],
   "chronicleCache": {
@@ -13131,10 +13142,18 @@
       "uses": 0
     }
   ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "sheetChanges": [
+    {
+      "at": "2026-12-15T02:57:24.223Z",
+      "day": 168,
+      "npcId": "motet-tidewell-brine-stair",
+      "who": "Motet Tidewell",
+      "kind": "wants",
+      "op": "added",
+      "id": "wants-168-0-read",
+      "text": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud.",
+      "why": "read",
+      "because": "read in them by Under-Song"
+    }
+  ]
 }

@@ -8686,8 +8686,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797332004943,
-  "rev": 409,
+  "updatedAt": 1797332007467,
+  "rev": 412,
   "corrections": [
     {
       "kind": "purse",
@@ -11787,20 +11787,25 @@
         "motet-tidewell-brine-stair",
         "sol-tidewell-old-counts"
       ],
-      "nag": 1
+      "came": "kept",
+      "on": {
+        "day": 4,
+        "how": "Maren climbed the hillside at first light and tested the shut way with the stone gap drawn right; the seam opened.",
+        "read": "At first light Maren climbed the hillside with Sol and Marrow and reached the sealed slot where she first came in, the drawn stone gap lined up to its lower edge."
+      }
     }
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 57,
+    "asked": 58,
     "failed": 0,
-    "ms": 77053,
-    "read": 162039,
-    "wrote": 4138,
+    "ms": 79787,
+    "read": 165113,
+    "wrote": 4301,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 30,
+    "dropped": 31,
     "log": [
       {
         "day": 2,
@@ -11881,12 +11886,6 @@
     ],
     "refused": [
       {
-        "day": 3,
-        "kind": "out",
-        "words": "Sol was testing whether Maren could be trusted to know the old counts' secrets without breaking them",
-        "why": "those words aren't in the telling"
-      },
-      {
         "day": 4,
         "kind": "out",
         "words": "she begins to count the wind of the last band, the long one, then the short one",
@@ -11939,6 +11938,12 @@
         "kind": "out",
         "words": "High on the left, above where your hand would reach, a narrow slot is cut through the stone, a hand's width wide and running up into the hillside",
         "why": "that line is no secret"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "The hand that tied the closed ring sealed itself in the opened seam before the Threnodist halls were built, choosing to hold the made thing's ending patience rather than let it loose or bind it shut…",
+        "why": "those words aren't in the telling"
       }
     ]
   },
@@ -13151,7 +13156,7 @@
         "costed": 4,
         "plain": 85586,
         "kept": 70489,
-        "checked": 3,
+        "checked": 4,
         "read": 159636,
         "out": 1
       }
@@ -14033,6 +14038,27 @@
         "closed": 6,
         "told": 4
       }
+    ],
+    "since": "2026-12-15T10:53:26.950Z",
+    "asked": 1,
+    "failed": 0,
+    "things": 1,
+    "kept": 1,
+    "broken": 0,
+    "now": 0,
+    "quiet": 0,
+    "dropped": 0,
+    "ms": 1989,
+    "read": 2206,
+    "wrote": 129,
+    "log": [
+      {
+        "day": 4,
+        "text": "Maren announced she will go up the hillside where she came in, at first light, with the stone gap drawn right, to test whether the shut way answers it.",
+        "came": "kept",
+        "how": "Maren climbed the hillside at first light and tested the shut way with the stone gap drawn right; the seam opened.",
+        "words": "At first light Maren climbed the hillside with Sol and Marrow and reached the sealed slot where she first came in, the drawn stone gap lined up to its lower edge."
+      }
     ]
   },
   "_cases": {
@@ -14313,12 +14339,12 @@
     },
     "n": 38,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 38,
-    "asked": 37,
+    "beats": 39,
+    "asked": 38,
     "failed": 0,
-    "ms": 63700,
-    "read": 52168,
-    "wrote": 4942,
+    "ms": 64998,
+    "read": 53615,
+    "wrote": 5046,
     "up": 2,
     "down": 15,
     "held": 10,

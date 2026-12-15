@@ -8,7 +8,7 @@
   "whyHere": "You came back into the world to find out whether it still holds anything worth staying material for.",
   "background": "orphan",
   "level": 3,
-  "xp": 244,
+  "xp": 251,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -56,7 +56,7 @@
     }
   ],
   "alignment": {
-    "mechanical_spiritual": 0.16885873846784033,
+    "mechanical_spiritual": 0.1804158015444483,
     "body_mind": 0.054580263466254685,
     "chaos_order": 0.013872500000000005,
     "concrete_abstract": 0.062072401562499976,
@@ -68,7 +68,7 @@
   "maxHealth": 61,
   "health": 61,
   "maxEnergy": 110,
-  "energy": 93,
+  "energy": 91,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -407,24 +407,32 @@
         "narration": "You stay where you are on the stone bench, your wrist still under her loose hand. Cevaine does not move. Her palm stays turned up, fingers resting without weight, and her eyes stay on your face while the melt-water keeps up its roar below the overhang. Neither of you speaks. The cold air smells of wet rock. Her thumb is still now, though you can feel her breath change once against your shoulder, a catch and then an even pull, as if she is listening to something inside herself.\n\nYou wait. The silence is not empty. It holds the decision she told you she would make on her own, and you let it stay hers.",
         "at": "2026-12-15T18:10:01.482Z",
         "day": 5
+      },
+      {
+        "player": "Read the quiet between you with Numen-Sense and feel where her form is tightening or opening",
+        "summary": "On the overhang bench, Splarf reads Cevaine's breath and the tightening-then-loosening of her form through Numen-Sense, and she makes her first small deliberate touch.",
+        "narration": "You keep your wrist under her loose hand and let the quiet stay as long as it needs to. Through Numen-Sense you feel her form, the way it holds its breath: a tightening at the base of her ribs, then a slow loosening, as if she has just set something heavy down to look at it. Her breath steadies against your shoulder. The melt-water below the overhang keeps up its roar, and the cold air smells of wet stone.\n\nShe does not speak yet, but her thumb moves once against the inside of your wrist, deliberately, and stops. The stillness that comes after is different now. It is not waiting for you to fill it. It is her own decision taking shape, and you can feel the edge of it without reaching for it.",
+        "degree": "success",
+        "at": "2026-12-15T18:11:46.487Z",
+        "day": 5
       }
     ],
     "lastTurn": {
-      "narration": "You stay where you are on the stone bench, your wrist still under her loose hand. Cevaine does not move. Her palm stays turned up, fingers resting without weight, and her eyes stay on your face while the melt-water keeps up its roar below the overhang. Neither of you speaks. The cold air smells of wet rock. Her thumb is still now, though you can feel her breath change once against your shoulder, a catch and then an even pull, as if she is listening to something inside herself.\n\nYou wait. The silence is not empty. It holds the decision she told you she would make on her own, and you let it stay hers.",
-      "sceneSummary": "Splarf stays still on the overhang bench and waits while Cevaine decides when and how to begin.",
+      "narration": "You keep your wrist under her loose hand and let the quiet stay as long as it needs to. Through Numen-Sense you feel her form, the way it holds its breath: a tightening at the base of her ribs, then a slow loosening, as if she has just set something heavy down to look at it. Her breath steadies against your shoulder. The melt-water below the overhang keeps up its roar, and the cold air smells of wet stone.\n\nShe does not speak yet, but her thumb moves once against the inside of your wrist, deliberately, and stops. The stillness that comes after is different now. It is not waiting for you to fill it. It is her own decision taking shape, and you can feel the edge of it without reaching for it.",
+      "sceneSummary": "On the overhang bench, Splarf reads Cevaine's breath and the tightening-then-loosening of her form through Numen-Sense, and she makes her first small deliberate touch.",
       "choices": [
         {
-          "label": "Read the quiet between you with Numen-Sense and feel where her form is tightening or opening",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask her quietly what she is feeling in her form right now",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "mechanical_spiritual": 0.4
+            "emotional_logical": 0.3
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "study"
+            "study",
+            "calm"
           ],
           "abilityId": "numen_sense",
           "spend": "standard",
@@ -432,18 +440,18 @@
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Stay still and keep your hand where it is, letting her decide",
+          "label": "Stay still and let her speak first",
           "attribute": "social",
           "subAttribute": "presence",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "careful",
-            "comfort"
+            "endure"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -454,17 +462,17 @@
           "_n": 0
         },
         {
-          "label": "Ask her quietly what she is listening for inside herself",
+          "label": "Turn your palm up to meet hers and let her decide the next contact",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "emotional_logical": 0.3
+            "violence_peace": 0.5
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "calm"
+            "romantic",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -472,53 +480,64 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 1
+          "_n": 2
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "xp": 0,
+        "xp": 2,
         "inventoryAdd": [],
         "inventoryRemove": []
       },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
-      "stageOps": [],
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "cevaine",
           "here": true,
+          "note": "Feeling her form tighten and then open, she has begun to act on her own decision, touching Splarf's wrist once with intent.",
           "learned": [
-            "Splarf waited without pressing her, leaving her decision her own."
+            "Her form tightens before it opens, and she can feel the shift in herself."
           ],
-          "relationshipDelta": 0,
+          "skillsObserved": [
+            "Self-audit mid-intimacy without withdrawing"
+          ],
+          "relationshipDelta": 1,
           "relationshipWhy": {
-            "want": "to decide her own pace without being pushed",
-            "did": "waited without reaching for her"
+            "want": "to choose her own pace and make the next step hers",
+            "did": "you waited and let her decide without pressing"
           }
         }
       ],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short held silence on the bench"
-      },
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Cevaine made her first deliberate touch of the night, a single movement of her thumb against Splarf's wrist, signalling her own decision to begin.",
+          "due": null
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "presence-without-demand",
+          "label": "Presence Without Demand",
+          "kind": "lore",
+          "entityId": "cevaine",
+          "fact": "[d5] Cevaine's deliberate touch came only after she had audited her own form; presence without demand let her choose the moment herself.",
+          "links": [
+            "cevaine",
+            "the-unbroken-practice"
+          ]
+        }
+      ],
       "scene": {
-        "setting": "Stone overhang on the switchback descent, evening of day five, cold and dry, melt-water audible below. Splarf and Cevaine sit shoulder to shoulder on the stone bench, her palm turned up under their wrist.",
+        "setting": "Stone overhang on the switchback descent, night of day five, cold and dry, melt-water audible below. Splarf and Cevaine sit shoulder to shoulder on the stone bench, her palm turned up under their wrist.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Cevaine",
-            "state": "Sitting close, palm under Splarf's wrist, still and waiting, deciding when to begin."
+            "state": "Sitting close, thumb resting on Splarf's wrist after her first deliberate touch, deciding what comes next."
           }
         ],
         "objects": [
@@ -529,24 +548,26 @@
           "When Cevaine will begin, and what she is ready to offer"
         ]
       },
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short, quiet exchange on the bench"
+      },
       "sceneEnded": false,
       "_order": "today",
       "_tags": {
         "tagged": 0,
-        "said": 1,
-        "bare": [
-          "Cevaine"
-        ],
+        "said": 0,
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Stone overhang on the switchback descent, evening of day five, cold and dry, melt-water audible below. Splarf and Cevaine sit shoulder to shoulder on the stone bench, her palm turned up under their wrist.",
+      "setting": "Stone overhang on the switchback descent, night of day five, cold and dry, melt-water audible below. Splarf and Cevaine sit shoulder to shoulder on the stone bench, her palm turned up under their wrist.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Cevaine",
-          "state": "Sitting close, palm under Splarf's wrist, still and waiting, deciding when to begin."
+          "state": "Sitting close, thumb resting on Splarf's wrist after her first deliberate touch, deciding what comes next."
         }
       ],
       "objects": [
@@ -557,14 +578,15 @@
         "When Cevaine will begin, and what she is ready to offer"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
     "hour": 21,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "hush"
@@ -729,7 +751,6 @@
       },
       "relationship": 9,
       "history": [
-        "[d5] Rested beside Splarf in the overhang. Chose to yield to the call for rest as deliberately as she chose desire. Learning that stopping is also a form of permission.",
         "[d5] In the gathering morning light on the switchback descent, Cevaine breaks the held silence and asks the question that neither has yet voiced—what Splarf will do when the path forces her to choose between the Lattice and desire. The sentinel's precision is back, and the fear beneath it is visible.",
         "[d5] Received Splarf's pledge to serve when the time comes, and held Splarf's gaze with quiet trust.",
         "[d5] Asked to explain her earlier question; she is considering her answer about whether desire is allowed.",
@@ -738,25 +759,26 @@
         "[d5] Moved closer on Splarf's word and rested her hand on their forearm, leaving the next step to them.",
         "[d5] Shared close space on the bench, palm turned up under Splarf's wrist, agreeing to find her limit slowly.",
         "[d5] Kissed Splarf; she answered, then paused to check whether closeness was allowed, and left the next step open.",
-        "[d5] Waiting on her own decision to begin, hand loose on Splarf's wrist."
+        "[d5] Waiting on her own decision to begin, hand loose on Splarf's wrist.",
+        "[d5] Feeling her form tighten and then open, she has begun to act on her own decision, touching Splarf's wrist once with intent."
       ],
       "knownFacts": [
-        "Splarf believes they will serve her when the time comes",
         "Cevaine suspects the lattice's rejection of desire is fear rather than law.",
         "Splarf admits to having felt the same kind of wanting that she describes.",
         "Splarf still wants her and is not ashamed of changing because of it.",
         "Splarf wants her closer and is willing to say so plainly",
         "The stopping in her may be fear or care; she has not yet decided which.",
         "Wants Splarf to wait while she decides when to begin",
-        "Splarf waited without pressing her, leaving her decision her own."
+        "Splarf waited without pressing her, leaving her decision her own.",
+        "Her form tightens before it opens, and she can feel the shift in herself."
       ],
       "skillsObserved": [
-        "The ability to release precision without losing presence",
         "The ability to recognize when the form can release without b",
         "The capacity to yield to rest and touch, at least with this ",
         "The ability to read the path with her body",
         "The discipline to refuse without coldness",
-        "The precision to say exactly what the form knows"
+        "The precision to say exactly what the form knows",
+        "Self-audit mid-intimacy without withdrawing"
       ],
       "status": "active",
       "gender": "Woman",
@@ -772,7 +794,7 @@
       },
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Tall%20angular%20woman%2C%20translucent%20pale%20skin%2C%20geometric%20precision%20in%20gaze%2C%20rigid%20lattice-disciplined%20posture%2C%20ethereal%20sentinel%20bearing%20witness%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=47408&nologo=true",
       "_portraitTier": "devoted",
-      "met": 47,
+      "met": 48,
       "bondType": "romantic",
       "bondStage": "together",
       "deeds": [
@@ -794,7 +816,7 @@
       "sex": "female",
       "age": 28,
       "mind": {
-        "lately": "The reaching-for-more still frightens me, but Splarf stayed themselves through it. I need to know if I can hold both the want and the checking—if the form stays whole when I let it stay longer. That kiss showed me the… To feel my own desire without the lattice ordering it away. To know I can want Splarf and still be unbroken.",
+        "lately": "I can feel them waiting—truly waiting, not performing patience. The form holds. I am not dissolving into want or collapsing into fear. Both live in me at once and I do not break. This is what I needed to know. To move into this myself, to speak the next thing aloud so it becomes real and chosen, not given to me.",
         "day": 168,
         "rel": 9,
         "note": "Sleeping peacefully in the overhang, learning the discipline of rest. The form is beginning to recognize that all choices—yielding, pausing, choosing rest—are expressions of the same permission."
@@ -1389,21 +1411,6 @@
       {
         "source": "threat-attack",
         "kind": "threat-attack",
-        "subjectId": "beast_hollow_pace",
-        "aimedAtPlayer": true,
-        "urgency": 3,
-        "oneLineHook": "A a hollow-pace has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
-        "becomes": {
-          "type": "encounter",
-          "encounterId": "beast_hollow_pace",
-          "name": "a hollow-pace"
-        },
-        "addedDay": 5,
-        "locationId": "the_thinning"
-      },
-      {
-        "source": "threat-attack",
-        "kind": "threat-attack",
         "subjectId": "beast_warpling_hare",
         "aimedAtPlayer": true,
         "urgency": 3,
@@ -1447,7 +1454,7 @@
         "locationId": "the_thinning"
       }
     ],
-    "turnsSinceOffer": 23,
+    "turnsSinceOffer": 24,
     "recentOffers": [
       {
         "thing": "The caretaker's quiet competence and the shelter's genuine welcome—a place that asks nothing and offers warmth without demand",
@@ -10575,7 +10582,8 @@
           "[d4] [while away] Cevaine found a repeatable signature in two adjacent Thinning nodes and has drafted a provisional glyph-pair for 'attenuated adjacency' — the first concrete entry in what might become the schema's working vocabulary.",
           "[d5] The lattice teaches form and structure, but forbids desire—it teaches the body as a system to optimize, not to feel. Cevaine is beginning to question whether this was the lattice's own fear speaking: that if the discipline stopped running from itself, it would become something it cannot predict or…",
           "[d5] The Lattice's Fear of Desire — The lattice forbids desire not as an absolute truth but as a protective incompleteness—those who teach it are afraid of what would happen if the form learned to want, because desire would require the perfect structure to change. The incompleteness is intentional.",
-          "[d5] [while away] Cevaine completes a third notation layer — the one governing recursive bleed at threshold boundaries — filling the last gap in the middle schema, leaving only the outermost frame uncharted."
+          "[d5] [while away] Cevaine completes a third notation layer — the one governing recursive bleed at threshold boundaries — filling the last gap in the middle schema, leaving only the outermost frame uncharted.",
+          "[d5] Cevaine's deliberate touch came only after she had audited her own form; presence without demand let her choose the moment herself."
         ],
         "links": [
           "hoss",
@@ -11701,18 +11709,18 @@
     ]
   },
   "tendencies": {
-    "stealth": 1.5499977615691622,
-    "strategic": 4.408799144266775,
-    "cautious": 11.284649065081851,
-    "cerebral": 5.983167542377725,
-    "patient": 2.619557266614145,
-    "devotion": 0.5564771979282559,
-    "risky": 1.69556661322627,
-    "generous": 4.6206256339206,
-    "social": 20.730248923164417,
-    "craft": 0.34906395025732867,
-    "amorous": 12.392979157876931,
-    "leadership": 0.42282137456861496
+    "stealth": 1.511247817529933,
+    "strategic": 5.298579165660105,
+    "cautious": 11.002532838454805,
+    "cerebral": 6.833588353818282,
+    "patient": 2.5540683349487914,
+    "devotion": 0.5425652679800494,
+    "risky": 1.6531774478956132,
+    "generous": 4.505109993072585,
+    "social": 20.211992700085307,
+    "craft": 0.34033735150089545,
+    "amorous": 12.083154678930008,
+    "leadership": 0.41225084020439956
   },
   "aptitudes": [
     "silver_tongue",
@@ -11722,7 +11730,7 @@
     "charmer",
     "naive"
   ],
-  "actionCount": 84,
+  "actionCount": 85,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12225,8 +12233,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797358211674,
-  "rev": 380,
+  "updatedAt": 1797358308335,
+  "rev": 384,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12465,7 +12473,7 @@
   ],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_numinous_reach": 92
+    "the_numinous_reach": 93
   },
   "opLossPending": false,
   "_applyFailures": null,
@@ -12521,10 +12529,10 @@
     {
       "id": "sess-7",
       "startedAt": "2026-12-15T18:07:03.408Z",
-      "lastAt": "2026-12-15T18:10:01.318Z",
+      "lastAt": "2026-12-15T18:11:46.312Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 2
+      "beats": 3
     }
   ],
   "establishedFacts": [
@@ -12588,6 +12596,17 @@
       "day": 5,
       "subjectId": "cevaine",
       "at": "Stone Overhang Shelter, The Thinning"
+    },
+    {
+      "id": "f11",
+      "text": "Cevaine made her first deliberate touch of the night, a single movement of her thumb against Splarf's wrist, signalling her own decision to begin.",
+      "day": 5,
+      "subjectId": null,
+      "at": "The Thinning",
+      "saw": [
+        "cevaine",
+        "hush"
+      ]
     }
   ],
   "_opLedger": {
@@ -12599,23 +12618,23 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 82,
-    "scene": 82,
-    "choices": 82,
+    "sceneSummary": 83,
+    "scene": 83,
+    "choices": 83,
     "offer": 34,
-    "codexUpdates": 37,
+    "codexUpdates": 38,
     "imagePrompt": 32,
     "gambitApt": 55,
-    "sceneEnded": 79,
-    "characterDeltas": 68,
+    "sceneEnded": 80,
+    "characterDeltas": 69,
     "arcOps": 1,
-    "factUpdates": 9,
+    "factUpdates": 10,
     "placeUpdates": 19,
-    "timeOps": 53,
+    "timeOps": 54,
     "deeds": 13,
     "ledgerEvents": 4,
     "questUpdates": 18,
-    "npcUpdates": 71,
+    "npcUpdates": 72,
     "generateRequest": 2,
     "newEncounter": 1,
     "encounterOps": 1,
@@ -12625,15 +12644,16 @@
     "stageOps": 4,
     "standingOps": 1,
     "moveTo": 1,
-    "_order": 2,
-    "_tags": 2
+    "_order": 3,
+    "_tags": 3,
+    "_suggest": 1
   },
-  "_opTurns": 82,
+  "_opTurns": 83,
   "practice": {
     "schemaVersion": 1,
     "uses": {
       "beastfriend": 3,
-      "numen_sense": 8,
+      "numen_sense": 9,
       "storykeeper": 5,
       "the_unbroken_practice": 4,
       "steady_soul": 8,
@@ -12644,26 +12664,31 @@
       {
         "abilityId": "greenlore",
         "since": "2026-08-05T23:25:06.049Z",
-        "progress": 11
+        "progress": 12
       },
       {
         "abilityId": "wayfinding",
         "since": "2026-08-05T23:25:30.590Z",
-        "progress": 11
+        "progress": 12
       }
     ],
     "lastUsed": {
       "beastfriend": 37,
-      "numen_sense": 165,
+      "numen_sense": 168,
       "storykeeper": 92,
       "the_unbroken_practice": 38,
       "steady_soul": 38,
       "unbroken_practice": 92
+    },
+    "grounds": {
+      "numen_sense": [
+        "waygate"
+      ]
     }
   },
   "customAbilities": {},
   "companionBonds": {
-    "hush": 8.25
+    "hush": 8.5
   },
   "teachers": {},
   "forkChoices": {},
@@ -12767,7 +12792,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797358034542,
+  "syncedAt": 1797358211674,
   "corrections": [
     {
       "kind": "gender",
@@ -12795,7 +12820,7 @@
     "speak": 1,
     "honest": 1,
     "devote": 1,
-    "study": 4,
+    "study": 5,
     "negotiate": 2,
     "travel": 3,
     "romantic": 14,
@@ -12808,7 +12833,7 @@
     "guard": 1,
     "endure": 1,
     "rest": 1,
-    "scout": 2,
+    "scout": 3,
     "risky": 1,
     "investigate": 1,
     "plan": 2,
@@ -13534,6 +13559,14 @@
       "day": 5,
       "worldDay": 92,
       "actionCount": 71
+    },
+    {
+      "companionId": "hush",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 5,
+      "worldDay": 168,
+      "actionCount": 84
     }
   ],
   "aurasOff": {
@@ -13574,7 +13607,7 @@
     "keys": {}
   },
   "damagesClosed": {},
-  "_sincePair": 14,
+  "_sincePair": 15,
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_chaos_order": 165,
@@ -13590,13 +13623,13 @@
   "refPicture": {},
   "_keeperTrial": {
     "since": "2026-12-15T18:06:54.900Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 0,
-    "ms": 3253,
-    "read": 5744,
-    "wrote": 77,
-    "gave": 11,
-    "untold": 3,
+    "ms": 4332,
+    "read": 8893,
+    "wrote": 117,
+    "gave": 17,
+    "untold": 5,
     "over": 0,
     "last": [
       {
@@ -13648,6 +13681,33 @@
             "text": "Cevaine: Kissed Splarf; she answered, then paused to check whether closeness was allowed, and left the next step open."
           }
         ]
+      },
+      {
+        "at": "2026-12-15T18:11:35.263Z",
+        "ms": 1079,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About Cevaine: Wants Splarf to wait while she decides when to begin"
+          },
+          {
+            "text": "Cevaine: Waiting on her own decision to begin, hand loose on Splarf's wrist."
+          },
+          {
+            "text": "Cevaine: Received Splarf's pledge to serve when the time comes, and held Splarf's gaze with quiet trust.",
+            "untold": true
+          },
+          {
+            "text": "Cevaine: Kissed Splarf; she answered, then paused to check whether closeness was allowed, and left the next step open."
+          },
+          {
+            "text": "Cevaine: In the gathering morning light on the switchback descent, Cevaine breaks the held silence and asks the…",
+            "untold": true
+          },
+          {
+            "text": "The lattice's rejection of desire is not universal law but fear—the discipline forbids it not because it is…"
+          }
+        ]
       }
     ]
   },
@@ -13667,11 +13727,11 @@
     },
     "short": {
       "since": "2026-12-15T18:06:56.497Z",
-      "asked": 2,
+      "asked": 3,
       "failed": 0,
-      "ms": 6394,
-      "read": 4139,
-      "wrote": 296,
+      "ms": 8812,
+      "read": 6155,
+      "wrote": 429,
       "last": [
         {
           "at": "2026-12-15T18:06:56.497Z",
@@ -13688,13 +13748,21 @@
           "why": "The reaching-for-more still frightens me, but Splarf stayed themselves through it. I need to know if I can hold both the want and the checking—if the form stays whole when I let it stay longer. That kiss showed me the…",
           "wants": "To feel my own desire without the lattice ordering it away. To know I can want Splarf and still be unbroken.",
           "does": "I turn my head slightly to look at their face. My thumb moves once, slow, across the inside of their wrist where the pulse is."
+        },
+        {
+          "at": "2026-12-15T18:11:36.614Z",
+          "who": "Cevaine",
+          "ms": 2418,
+          "why": "I can feel them waiting—truly waiting, not performing patience. The form holds. I am not dissolving into want or collapsing into fear. Both live in me at once and I do not break. This is what I needed to know.",
+          "wants": "To move into this myself, to speak the next thing aloud so it becomes real and chosen, not given to me.",
+          "does": "I turn my head toward them slowly and say, 'I am going to touch your face now.'"
         }
       ]
     },
     "scenes": {
-      "turns": 2,
-      "people": 2,
-      "ms": 6395,
+      "turns": 3,
+      "people": 3,
+      "ms": 8814,
       "over": 1,
       "last": [
         {
@@ -13710,575 +13778,582 @@
           "short": 1,
           "ms": 2913,
           "slowest": 2912
+        },
+        {
+          "at": "2026-12-15T18:11:36.614Z",
+          "full": 0,
+          "short": 1,
+          "ms": 2419,
+          "slowest": 2418
         }
       ]
     }
   },
   "_promptRows": {
     "character": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "location": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "region": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "mapHere": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "groundDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sovereignMark": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "seats": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "lore": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "traditionMotiveDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sheetsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "rules": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "recentTurns": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "lastSceneDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "timeLabel": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "npcRegistryDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "mintedUnmetDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "npcSeedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "standingDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "recalledDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "bearingsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "caravansDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "presenceDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sceneState": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "holdingsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "archDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "moneyDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "debtsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "questsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "structuredQuestsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "companionsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "placeMemoryDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "agesMissingDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "newsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "worldArcsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "legendsPursuableDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "reachableDeadDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "undeadDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "resolution": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "playerInput": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "exactWords": {
-      "reached": 2,
+      "reached": 3,
       "produced": 2
     },
     "travelDirective": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "teacherOfferDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 2,
-      "produced": 0
+      "reached": 3,
+      "produced": 1
     },
     "truthsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "choiceWaysDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "ideaDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "moneyToldDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "mindHeldDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "comingDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "caseDetail": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "caseNewsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "backDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "caseEndDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "foeMindDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "askAlongDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "pairDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "heldDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 1
     },
     "romanceGuidanceDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "claimsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "perilNote": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "heldMeetDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "repairPanelDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "teacherDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "availableEncounters": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "partyDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "registerDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "legendDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "assignmentsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "schoolsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sharedCanonDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "wishesDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "benchDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "housesHereDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worldCountLabel": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "jobsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "readAloudDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 2,
-      "produced": 0
+      "reached": 3,
+      "produced": 1
     }
   },
   "_promptBlocks": {
-    "turns": 2,
+    "turns": 3,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 521,
@@ -14286,8 +14361,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 2977,
@@ -14295,8 +14370,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 943,
@@ -14304,8 +14379,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 347,
@@ -14313,8 +14388,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1071,
@@ -14322,8 +14397,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 558,
@@ -14331,8 +14406,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 222,
@@ -14340,8 +14415,8 @@
       },
       "THE GROUND HERE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 339,
@@ -14349,8 +14424,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 632,
@@ -14358,8 +14433,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1636,
@@ -14367,17 +14442,17 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 472,
+        "chars": 323,
         "row": "sheetsDetail"
       },
       "LORE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 7968,
@@ -14385,8 +14460,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1594,
@@ -14394,8 +14469,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -14403,8 +14478,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1127,
@@ -14412,8 +14487,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 2068,
@@ -14421,8 +14496,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 901,
@@ -14430,8 +14505,8 @@
       },
       "THE DEAD WHO ARE NOT GONE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 603,
@@ -14439,8 +14514,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 253,
@@ -14448,8 +14523,8 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 308,
@@ -14457,8 +14532,8 @@
       },
       "THE ARCH": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 247,
@@ -14466,8 +14541,8 @@
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 4923,
@@ -14475,8 +14550,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1219,
@@ -14484,8 +14559,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1255,
@@ -14493,8 +14568,8 @@
       },
       "THE PEOPLES": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -14502,8 +14577,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 600,
@@ -14511,26 +14586,26 @@
       },
       "KNOWN PEOPLE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 5312,
+        "chars": 5302,
         "row": "npcRegistryDetail"
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
-        "changed": 0,
+        "sent": 3,
+        "against": 2,
+        "changed": 1,
         "came": 0,
-        "chars": 938,
+        "chars": 892,
         "row": "couldBeHereDetail"
       },
       "PEOPLE MINTED FOR THIS STORY, NOT YET IN KNOWN PEOPLE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 599,
@@ -14538,17 +14613,17 @@
       },
       "CODEX": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
-        "changed": 0,
+        "sent": 3,
+        "against": 2,
+        "changed": 1,
         "came": 0,
-        "chars": 5558,
+        "chars": 5409,
         "row": "codexDetail"
       },
       "LIVING WORLD": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 477,
@@ -14556,8 +14631,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1479,
@@ -14565,8 +14640,8 @@
       },
       "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 694,
@@ -14574,8 +14649,8 @@
       },
       "PLACE HISTORY": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 3946,
@@ -14583,8 +14658,8 @@
       },
       "WAYGATE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 955,
@@ -14592,8 +14667,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 97,
@@ -14601,8 +14676,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -14610,17 +14685,17 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 879,
+        "chars": 878,
         "row": "sceneState"
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 2699,
@@ -14628,8 +14703,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 780,
@@ -14637,8 +14712,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -14646,8 +14721,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 375,
@@ -14655,8 +14730,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -14664,17 +14739,17 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
-        "changed": 0,
+        "sent": 3,
+        "against": 2,
+        "changed": 1,
         "came": 0,
         "chars": 1363,
         "row": "toolkitDetail"
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1015,
@@ -14682,8 +14757,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "state",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 2719,
@@ -14691,17 +14766,17 @@
       },
       "CHARACTER": {
         "tier": "state",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 3567,
+        "chars": 3568,
         "row": "character"
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 1324,
@@ -14709,70 +14784,70 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "state",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 3316,
+        "chars": 3191,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
-        "changed": 0,
+        "sent": 3,
+        "against": 2,
+        "changed": 1,
         "came": 0,
-        "chars": 682,
+        "chars": 680,
         "row": "worldCountLabel"
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 170
+        "chars": 955
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 471,
+        "chars": 475,
         "row": "namesTakenDetail"
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 1036,
+        "chars": 1447,
         "row": "truthsDetail"
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
-        "changed": 0,
+        "sent": 3,
+        "against": 2,
+        "changed": 1,
         "came": 0,
-        "chars": 1328,
+        "chars": 1416,
         "row": "choiceWaysDetail"
       },
       "THE MIND OF SOMEBODY HERE": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 0,
-        "chars": 1022,
+        "chars": 961,
         "row": "npcMindDetail"
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 0,
         "chars": 406,
@@ -14798,8 +14873,8 @@
       },
       "THERE IS ROOM IN THIS BEAT": {
         "tier": "scene",
-        "sent": 1,
-        "against": 0,
+        "sent": 2,
+        "against": 1,
         "changed": 0,
         "came": 1,
         "chars": 976,
@@ -14807,18 +14882,41 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
+        "sent": 2,
+        "against": 1,
+        "changed": 1,
+        "came": 1,
+        "chars": 1442,
+        "row": "caseDetail"
+      },
+      "SCENE PACING": {
+        "tier": "scene",
         "sent": 1,
         "against": 0,
         "changed": 0,
         "came": 1,
-        "chars": 1442,
-        "row": "caseDetail"
+        "chars": 203,
+        "row": "scenePacingDetail"
+      },
+      "THE SUBSTRATE": {
+        "tier": "scene",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 1,
+        "chars": 361,
+        "row": "substrateDetail"
       }
     },
     "runs": [
       {
         "chars": 89230,
         "same": 9416,
+        "first": "WHAT THESE PEOPLE CAN DO"
+      },
+      {
+        "chars": 90303,
+        "same": 9528,
         "first": "WHAT THESE PEOPLE CAN DO"
       }
     ]
@@ -14827,12 +14925,12 @@
     "since": "2026-12-15T18:07:03.380Z",
     "by": {
       "today": {
-        "turns": 2,
-        "costed": 2,
-        "plain": 4580,
-        "kept": 99328,
-        "checked": 2,
-        "read": 42136
+        "turns": 3,
+        "costed": 3,
+        "plain": 7401,
+        "kept": 128163,
+        "checked": 3,
+        "read": 84272
       }
     }
   },
@@ -14843,14 +14941,14 @@
         "over": true
       }
     },
-    "n": 2,
+    "n": 3,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 2,
-    "asked": 2,
+    "beats": 3,
+    "asked": 3,
     "failed": 0,
-    "ms": 3687,
-    "read": 1966,
-    "wrote": 142,
+    "ms": 5528,
+    "read": 3001,
+    "wrote": 249,
     "up": 0,
     "down": 1,
     "held": 1,
@@ -14884,15 +14982,16 @@
     ],
     "refused": []
   },
-  "_ideaAgo": 2,
-  "_safeFor": 2,
+  "_ideaAgo": 3,
+  "_safeFor": 3,
   "_choiceLed": [
     "",
+    "numen_sense",
     "numen_sense"
   ],
   "_namesTold": {
     "since": "2026-12-15T18:07:03.405Z",
-    "read": 2,
+    "read": 3,
     "found": 0,
     "last": []
   },
@@ -14912,10 +15011,20 @@
       "bare": [
         "Cevaine"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 0,
+      "bad": 0
     }
   ],
   "_exchangeReceipts": [],
   "_placeNames": [
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    },
     {
       "ok": 0,
       "fixed": 0,
@@ -14935,7 +15044,7 @@
         "When Cevaine will begin, and what she is ready to offer"
       ],
       "day": 5,
-      "beats": 1,
+      "beats": 2,
       "at": "the_thinning",
       "on": true,
       "seen": 5,
@@ -14973,7 +15082,7 @@
   ],
   "_caseNo": 1,
   "_wordsTold": {
-    "tellings": 2,
+    "tellings": 3,
     "said": 0,
     "bare": 0,
     "words": {}
@@ -15098,11 +15207,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 0,
-    "ms": 2066,
-    "read": 4404,
-    "wrote": 34,
+    "ms": 3034,
+    "read": 6723,
+    "wrote": 51,
     "against": 0,
     "out": 0,
     "untold": 0,
@@ -15141,5 +15250,11 @@
         "why": "The form relearns itself through sensation and speech; she will not move faster than she can speak what she discovers, and she will not move at all until she has claimed the choice as hers."
       }
     ]
+  },
+  "_routes": {
+    "acts": 1,
+    "sent": {
+      "scene": 1
+    }
   }
 }

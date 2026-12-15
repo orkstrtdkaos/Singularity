@@ -77,15 +77,19 @@ console.log("(a 'very hard' (diff 30) roll should still bite a maxed character �
 // ⛔ CCODE-877, ERIK'S RULING 5 (2026-12-15): "It seems like it should depend on what they do. But we need to keep an eye on the
 // trend to keep some sort of balance." Growth now follows the weight of the work (engine/workcredit.js); this is the eye on it. For
 // every played save: those who serve (companions, people standing in a unit, keepers, people on a charge), their levels against the
-// player's, and where the levels came from. Then the same people a season (96 world days) on with NO play: a level that appears there
-// grew on the calendar, not by anything anybody did. ⚠️ The merged rules, never the raw file: without `tierSignals` everyone reads 1.
+// player's, and where the levels came from: the calendar, meetings, work. ⛔ CCODE-878 (Erik, 2026-12-15: "the floor should be the world
+// clock, but if they accelerate through player story that is fine") — the calendar is the FLOOR everyone grows on, and meetings and
+// work are the story's acceleration on top, so the line to watch is how far the story outruns the floor, and which way. Each save is
+// read as its next load will see it (old meetings dated on the world clock, step 103). ⚠️ The merged rules, never the raw file.
 console.log("\n=== Ruling 5 — who serves, how high, and from what (report) ===");
 {
   const { readdirSync, existsSync } = await import("node:fs");
   const { loadContentHeadless } = await import("./headless_content.mjs");
   const { levelOfPerson, unitsOf } = await import("../engine/fellowship.js");
   const { workLevels } = await import("../engine/workcredit.js");
-  const { absoluteWorldDay } = await import("../engine/worldtime.js");
+  const { absoluteWorldDay, clockWorldPairs, clockNowPair, worldDayOfClockDay } = await import("../engine/worldtime.js");
+  // what step 103 does on load, done to the copy this report reads
+  const dated = (s) => { const pairs = clockWorldPairs(s), now = clockNowPair(s); for (const n of Object.values(s.npcRegistry || {})) { const fm = n?.firstMet; if (fm && typeof fm === "object" && fm.worldDay == null && fm.day != null) { const wd = worldDayOfClockDay(pairs, Number(fm.day), { now }); if (wd != null) fm.worldDay = wd; } } return s; };
   const quiet = [console.log, console.warn]; console.log = console.warn = () => {};   // the loader narrates; this report should not
   let C; try { C = await loadContentHeadless(); } finally { [console.log, console.warn] = quiet; }
   const cfg = C.rules?.npcStanding || {};
@@ -95,9 +99,9 @@ console.log("\n=== Ruling 5 — who serves, how high, and from what (report) ===
   const dir = join(root, "characters");
   if (existsSync(dir)) for (const d of readdirSync(dir)) {
     let files = []; try { files = readdirSync(join(dir, d)).filter(f => f.endsWith(".json")); } catch { continue; }
-    for (const f of files) { try { const j = JSON.parse(readFileSync(join(dir, d, f), "utf8")); saves.push(j.character || j); } catch { /* not this report's problem */ } }
+    for (const f of files) { try { const j = JSON.parse(readFileSync(join(dir, d, f), "utf8")); saves.push(dated(j.character || j)); } catch { /* not this report's problem */ } }
   }
-  const all = { people: 0, meet: 0, work: 0, drift: 0 };
+  const all = { people: 0, cal: 0, meet: 0, work: 0, drift: 0 };
   for (const s of saves.filter(x => Number(x.actionCount) > 0 && x.name !== "Test Hero (dev)")) {
     const ids = new Set();
     for (const c of s.companions || []) ids.add(String(c?.id || c));
@@ -108,15 +112,16 @@ console.log("\n=== Ruling 5 — who serves, how high, and from what (report) ===
       const n = s.npcRegistry?.[id] || {};
       const lvl = n0(levelOfPerson(s, id, { content: C, worldDay: today, cfg }));
       const later = n0(levelOfPerson(s, id, { content: C, worldDay: today + 96, cfg }));
-      return { lvl, later, meet: Math.floor(n0(n.met || 1) / Math.max(1, n0(cfg.levelPerMeetings) || 4)), work: workLevels(n, cfg) };
+      const timeless = n0(levelOfPerson(s, id, { content: C, worldDay: null, cfg }));
+      return { lvl, later, cal: Math.max(0, lvl - timeless), meet: Math.floor(n0(n.met || 1) / Math.max(1, n0(cfg.levelPerMeetings) || 4)), work: workLevels(n, cfg) };
     }).filter(r => r.lvl > 0);
     if (!rows.length) continue;
     const lv = rows.map(r => r.lvl).sort((a, b) => a - b), med = lv[Math.floor(lv.length / 2)];
-    const meet = rows.reduce((t, r) => t + r.meet, 0), work = rows.reduce((t, r) => t + r.work, 0), drift = rows.filter(r => r.later > r.lvl).length;
-    all.people += rows.length; all.meet += meet; all.work += work; all.drift += drift;
-    console.log(`${String(s.name || s.id).slice(0, 22).padEnd(23)} L${String(s.level || 1).padEnd(3)} ${String(rows.length).padStart(3)} serving · levels ${lv[0]}–${lv[lv.length - 1]}, median ${med} (${med - n0(s.level) >= 0 ? "+" : ""}${med - n0(s.level)} on the player) · from meetings ${meet}, from work ${work} · a season on with no play: ${drift} rise`);
+    const cal = rows.reduce((t, r) => t + r.cal, 0), meet = rows.reduce((t, r) => t + r.meet, 0), work = rows.reduce((t, r) => t + r.work, 0), drift = rows.filter(r => r.later > r.lvl).length;
+    all.people += rows.length; all.cal += cal; all.meet += meet; all.work += work; all.drift += drift;
+    console.log(`${String(s.name || s.id).slice(0, 22).padEnd(23)} L${String(s.level || 1).padEnd(3)} ${String(rows.length).padStart(3)} serving · levels ${lv[0]}–${lv[lv.length - 1]}, median ${med} (${med - n0(s.level) >= 0 ? "+" : ""}${med - n0(s.level)} on the player) · from the calendar ${cal}, meetings ${meet}, work ${work} · a season from now on the calendar: ${drift} rise`);
   }
-  console.log(`(all saves: ${all.people} people; ${all.meet} levels from meetings, ${all.work} from work; ${all.drift} would rise a season on with no play. Work is what Ruling 5 grows on: if meetings keep outrunning it, or levels rise with no play, the trend is off.)`);
+  console.log(`(all saves: ${all.people} people; ${all.cal} levels from the calendar, ${all.meet} from meetings, ${all.work} from work; ${all.drift} rise a season from now on the calendar alone. The calendar is the floor (Erik, 2026-12-15); meetings and work are the story on top. Watch which of those two carries the growth, and how far it outruns the floor.)`);
 }
 
 console.log(failures === 0 ? "\nBalance sim: substrate anchors hold." : `\nBalance sim: ${failures} ANCHOR FAILURE(S)`);

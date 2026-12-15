@@ -34,7 +34,11 @@
     },
     "firstMet": {
       "type": "object",
-      "description": "97% — `{locationId, day}`: where and when the character first met them."
+      "description": "97% — `{locationId, day, worldDay}`: where and when the character first met them. `day` is the character's own clock; `worldDay` the world's (CCODE-878: stamped since 2.39.23, and dated once on load for an older meeting, reconcile step 103)."
+    },
+    "mintedWorldDay": {
+      "type": "number",
+      "description": "CCODE-878 (Erik: \"once people are minted... they should grow like anyone else\"): the world day they came to be, which a person's time known counts from (`npcsheet.js`, `derivedLevel`). Meeting somebody only heard of does not move it; a merge keeps the earlier."
     },
     "relationship": {
       "type": "number",
@@ -178,6 +182,18 @@
     "roleSince": {
       "type": "number",
       "description": "3% — the day they took their current role."
+    },
+    "roleBy": {
+      "type": "object",
+      "description": "CCODE-385: who gave them their current role, `{characterId, name}`, as the shared world's record of their life has it (`fates.js`)."
+    },
+    "statusSince": {
+      "type": "number",
+      "description": "CCODE-385: the day their current status began, folded in from the shared world's record of their life (`fates.js`), where the latest day wins."
+    },
+    "statusBy": {
+      "type": "object",
+      "description": "CCODE-385: whose story set their current status, `{characterId, name}` (`fates.js`)."
     },
     "questState": {
       "type": "string",

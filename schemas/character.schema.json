@@ -745,6 +745,24 @@
           }
         }
       }
+    },
+    "levelRefill": {
+      "type": "object",
+      "description": "CCODE-872 (Erik, U54: refill after the beat; the wound stays): a level the character reached in this beat, whose bars are filled once the beat is told (`gm.js` tells the GM a story wound still stands). Cleared when the refill lands.",
+      "properties": {
+        "level": { "type": "integer", "minimum": 1 },
+        "beat": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ladderPaid": {
+      "type": "object",
+      "description": "The rank each sub-attribute's pool has been paid to on the ladder (`ladder.js`, `applyLadderGrants`), so a raise, a new character and the load-time pass are one path and cannot pay twice.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "ladderBonusPaid": {
+      "type": "object",
+      "description": "CCODE-873 (Erik, D11: \"+1 at Insight 7 and +1 at 14.\"): the rank each sub-attribute's one-time bonuses have been paid to (`ladder.js`, `applyLadderBonuses`), kept the same way as `ladderPaid`.",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
     }
   }
 }

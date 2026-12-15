@@ -22,6 +22,7 @@ import { canRaiseBand, raiseBand } from "./melee.js";   // R49: the fellowship t
 import { worldPosForGenerated } from "./worldmap.js";
 import { personName, looksLikeRole } from "./names.js";
 import { sexFromGender, sexUnsaid, normalizeSex, mergePeople, correctKnownNames, knownNameWords } from "./npcs.js";
+import { clockWorldPairs, clockNowPair, worldDayOfClockDay } from "./worldtime.js";   // CCODE-878: step 103
 import { tidyJourneys } from "./journeyplan.js";   // CCODE-794: step 100
 import { foldPlayer } from "./partybond.js";   // CCODE-777: somebody else's character is nobody's townsperson
 import { holdPurposeOf } from "./assignments.js";   // ✅ Aevi item 13: a charge knows which hold and which purpose it is about   // ⛔ step 75: Erik's ruling — the sex matches the gender, and gender leads   // ⛔ step 73: everyone already met has the name the world knows them by
@@ -3455,6 +3456,27 @@ export const CHARACTER_STEPS = [
       const n = paid.filter(g => g.field === "skillPoints").reduce((s, g) => s + g.amount, 0);
       return { applied: paid.map(g => `${g.sub} ${g.at} → +${g.amount} ${g.field}`),
         notes: n ? [`Your Insight has earned you ${n === 1 ? "a skill point" : `${n} skill points`}: one comes at Insight 7, and one at 14.`] : [] };
+    }
+  },
+  {
+    version: 103, id: "meetings-on-the-world-clock",
+    // ⛔ CCODE-878 (Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine.")
+    // A meeting written before 2.39.23 carries only the day on the character's own clock, and a person's time known is counted on the
+    // world's. It is dated ONCE, from what this save already pairs (every deed and every companion's bond is written on both clocks): a
+    // meeting on clock day d gets the last moment of play on that day, kept between the days around it (worldtime.js
+    // `worldDayOfClockDay`), so nobody is credited more time than the record shows. Silent: what the player meets is the right level.
+    apply: (c) => {
+      const pairs = clockWorldPairs(c), now = clockNowPair(c);
+      if (!pairs.length && !now) return {};
+      let dated = 0;
+      for (const n of Object.values(c?.npcRegistry || {})) {
+        const fm = n?.firstMet;
+        if (!fm || typeof fm !== "object" || fm.worldDay != null || fm.day == null || !Number.isFinite(Number(fm.day))) continue;
+        const wd = worldDayOfClockDay(pairs, Number(fm.day), { now });
+        if (wd == null) continue;
+        fm.worldDay = wd; dated++;
+      }
+      return dated ? { applied: [`${dated} meeting(s) dated on the world clock`] } : {};
     }
   },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content

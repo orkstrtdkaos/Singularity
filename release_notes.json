@@ -16,6 +16,42 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.29",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Energy a quiet moment takes is shown",
+          "summary": "When the story takes energy on a moment with no roll, the amount and the reason are now shown under what you did."
+        },
+        {
+          "kind": "fix",
+          "title": "The ground line names the craft",
+          "summary": "The line about power in the ground now says which craft wanted more or less of it, so two crafts on the same ground no longer seem to contradict each other."
+        },
+        {
+          "kind": "fix",
+          "title": "The room stays when a scene closes",
+          "summary": "When a scene ends, the place at the top keeps naming the room you are in, and the next scene opens there."
+        },
+        {
+          "kind": "fix",
+          "title": "A mystery's answer fits its question",
+          "summary": "A mystery about what happens after dusk is no longer answered with something that happened at dawn years ago."
+        },
+        {
+          "kind": "fix",
+          "title": "Someone who stayed behind isn't in the scene",
+          "summary": "A person travelling with you who stayed somewhere else is no longer counted as present, and doesn't react to what you do where they aren't."
+        },
+        {
+          "kind": "fix",
+          "title": "Small wording fixes",
+          "summary": "Craft advice says “your strongest domain” rather than “from your own people” when that isn't so; a level up says how many skill points it gives; a place against you says “against”."
+        }
+      ]
+    },
+    {
       "version": "2.39.28",
       "date": "2026-12-15",
       "entries": [

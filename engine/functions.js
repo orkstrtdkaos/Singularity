@@ -94,7 +94,7 @@ export function recommendSkills(character, learnable = [], opts = {}) {
     if (held?.side === "weak") score -= 2; else if (held?.side === "strong" && score) score += 1;
     const why = isRipe ? "ready to learn — you've practiced toward it"
       : fillsGap ? `fills your ${gapFamily} gap`
-      : isPrimaryNative ? `a ${prettyTrad(trad)} basic, from your own people`
+      : isPrimaryNative ? `a ${prettyTrad(trad)} basic, ${String(character?.origin || "").toLowerCase() === String(trad || "").toLowerCase() ? "from your own people" : "your strongest domain"}`   // CCODE-890 (Aevi's P102/F287): Maren is a Threnodist with Figurist her first domain
       : suitsStyle ? "suits how you play"
       : "a craft within your reach";
     const gaps = fams.filter(f => missing.has(f)).map(f => ({ family: f, verb: (ab.functions || []).find(v => familyOfVerb(v, fnIndex) === f) || null }));

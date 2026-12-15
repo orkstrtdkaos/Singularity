@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.28";
+const APP_VERSION = "2.39.29";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7923,8 +7923,15 @@ function partnersNow() {
   return partnersOf(sharedScene, character.id).filter(p => !played[p.id]);
 }
 /** CCODE-810: the people on record who are here: whoever these listings of a scene name (or the scene as it stands), and whoever travels with me. `{id, name, aliases}`. */
-const peopleHere = (names = (sceneState?.npcsPresent || []).map(n => n?.name)) => presentOf(character, names.filter(Boolean), [...activeCompanions(character, CONTENT.companions).map(c => ({ id: c.id, name: compName(c) })), ...activeCompany(character).map(m => ({ id: m?.npcId, name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name })).filter(p => p.name)]);
+const peopleHere = (names = (sceneState?.npcsPresent || []).map(n => n?.name)) => presentOf(character, names.filter(Boolean), [...activeCompanions(character, CONTENT.companions).map(c => ({ id: c.id, name: compName(c) })), ...companyHere()]);   // CCODE-894: of the company, who the telling has here
 /** CCODE-773: who walks with me, by name, as the others' games are told it. */
+/** ⛔ CCODE-894 (Aevi's P103/F289) — WHO OF THE COMPANY IS HERE. Sol stayed at the Brine Stair across the channel, and at the landing she was weighed for what Maren did, warmed for it and put in `saw`, because the whole company
+ *  was added to every telling. A person of the company is here when the telling's list has them, or when it has none. A companion goes with you. The party's own seats still read `walkingWithMe`. */
+const companyHere = () => {
+  const told = (sceneState?.npcsPresent || []).map(n => String((typeof n === "string" ? n : n?.name) || "").toLowerCase().trim()).filter(Boolean), first = s => s.split(/\s+/)[0];
+  return activeCompany(character).map(m => ({ id: m?.npcId, name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name })).filter(p => p.name && (!told.length || told.some(n => n === p.name.toLowerCase() || first(n) === first(p.name.toLowerCase()))));
+};
+const walkingHere = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...companyHere().map(p => p.name)].filter(Boolean);
 const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
 
 /** CCODE-777: the kinds of help my crafts are, for whoever I go with: the families of what I can do, and anybody with hands can strike. */
@@ -12547,6 +12554,7 @@ async function enterPlay() {
     renderPlay(character.activeScene.lastTurn, { resumed: true, newsFlash: news, aside: backfillAside });
   } else {
     if (met776) await raceTimeout(met776, 9000, "GH_TIMEOUT").catch(() => null);   // CCODE-776: whether a scene opens for me alone is the party's to say
+    if (left796?.room && left796.locationId === character.currentLocationId) sceneSubPlace = left796.room;   // CCODE-892: the room a scene closed in is where they still are
     // CCODE-796 (F178): the scene ended, and its last page still offers something to do. That page comes back; the next scene opens on what the player chooses there
     if (stillOpen && !busy && !tableOn()) renderPlay(left796.lastTurn, { resumed: true, newsFlash: news, aside: backfillAside });
     else if (!busy) startScene(undefined, news, backfillAside);
@@ -12985,7 +12993,7 @@ function wrongDone(x, did) {
 const drivesFor = id => CONTENT.npcInteriority?.npcs?.[id] || null;
 function lookInto(resolution, words) {
   try {
-    const here = [...new Set([...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean))];
+    const here = [...new Set([...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean))];
     return readFor(character, { resolution, catalog: fullCatalog(), words, sceneNames: here, person: mindPerson, drives: drivesFor, rung: mindRung, day: absoluteWorldDay(), moment: { here, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), locationId: character.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id } });
   } catch (err) { console.warn("[reading] not read:", err?.message || err); return null; }   // it never costs a beat
 }
@@ -13061,7 +13069,7 @@ async function truthsForThis({ resolution = null, words = "" }) {
   try {
     waitingSays("Looking up what is already so…");
     const told = scenesSoFar(character.storyBefore, sceneTurns), last = spelledRows([...told].reverse().filter(t => t?.narration).slice(0, 1))[0]?.narration || "";
-    const r = await askKeeper(character, { words, degree: resolution?.degree || null, target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", here: [...new Set([...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean))],
+    const r = await askKeeper(character, { words, degree: resolution?.degree || null, target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", here: [...new Set([...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean))],
       threads: sceneState?.threads || [], objects: (sceneState?.objects || []).map(String), place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), last, locationId: character.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
     if (r.asked) character._keeperTrial = noteKeeper(character._keeperTrial, r);
     if (r.error) console.warn(`[keeper] ${r.error}. Code picked the list for this turn.`);
@@ -13085,7 +13093,7 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     const mine = character, day = readClock(mine.clock).day, people = (sceneState?.npcsPresent || []).map(n => mine.npcRegistry?.[n?.id] || Object.values(mine.npcRegistry || {}).find(p => p?.name === n?.name)).filter(Boolean);
     const secrets = secretsOf(mine, { here: people, open: lookedInto?.won ? [lookedInto.who] : [], drives: CONTENT.npcInteriority?.npcs || {}, day: absoluteWorldDay(), rung: mindRung });
     if (casesNow()) secrets.push(...caseSecrets(mine, { quests: questsNow(), but: (turn.threadOps || []).map(u => String(u?.id || "").toLowerCase()) }));   // CCODE-824: nor may it give away what lies behind an open question
-    const list = recordFor(mine, spelled(turn.narration, turn.names), { secrets, gave: gave.map(t => t.text), here: [...people.map(p => p.name), ...walkingWithMe()].filter(Boolean), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
+    const list = recordFor(mine, spelled(turn.narration, turn.names), { secrets, gave: gave.map(t => t.text), here: [...people.map(p => p.name), ...walkingHere()].filter(Boolean), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
     if (list.length < CHECK.few) return;
     askCheck(mine, turn.narration, list, { did: words, degree: resolution?.degree || null, moved: movedBy(turn), names: whoIsWho(turn.names) }).then(r => {
       mine._continuity = noteCheck(mine._continuity, r, { day });
@@ -13157,7 +13165,7 @@ function comeToThink(turn, { resolution = null, words = "" } = {}) {
     const at = regardAt(mine), counted = countRecord(mine, paid), suggest = new Map(hints.filter(h => h.s).map(h => [h.id, h.s]));
     const did = /^\(/.test(String(words).trim()) ? "" : String(words), acted = !!resolution || ["exchangeOps", "debtOps", "itemUpdates", "questUpdates", "stageOps", "holdingOps"].some(k => turn[k]?.length) || (turn.npcUpdates || []).some(u => u?.carries?.length || u?.returns?.length);
     const quests = (mine.quests || []).filter(q => q?.id && q.status === "active").map(q => ({ id: q.id, title: q.title || q.id, objective: stageNow(q)?.objective || q.summary || q.premise || "", giver: giverRegistryId(mine.npcRegistry, q.giver) })).slice(0, 8);
-    const people = whoIsWeighed(mine, { here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean), words: did, suggest, not: [...Object.values(CONTENT.companions || {}).flatMap(c => [c?.name, compName(c)]), ...partnersNow().map(p => p.name)].filter(Boolean) });
+    const people = whoIsWeighed(mine, { here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), words: did, suggest, not: [...Object.values(CONTENT.companions || {}).flatMap(c => [c?.name, compName(c)]), ...partnersNow().map(p => p.name)].filter(Boolean) });
     const asks = regardOn() && !!getApiKey() && !activeEnc() && people.length > 0 && ((!!did && acted) || suggest.size > 0);
     const rows = (asks ? people.slice(0, REGARD.people) : []).map(x => ({ ...x, wants: wantsOf(mine, x.person, { authored: drivesFor(x.person.id), quests, day: absoluteWorldDay(), rung: mindRung(x.person) }) })), rest = people.filter(x => x.s && !rows.some(r => r.person === x.person));
     const now = weigh(mine, rest, null, at);
@@ -13241,7 +13249,7 @@ function lookBehind() {
 /** Machine's page of it. ⛔ Where one leads, and what lies behind it, are only in developer play and behind a fold: they are what the player is trying to find out. */
 function casesHTML() {
   if (!character) return "";
-  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed, arranged, or asked of them: kept with the promises", mood: "A mood: left alone", same: "The same as", bent: "Sent back: the last ones all led to something bigger too, and this one led to", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
+  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed, arranged, or asked of them: kept with the promises", mood: "A mood: left alone", same: "The same as", again: "Asked again: its answer was to another question", bent: "Sent back: the last ones all led to something bigger too, and this one led to", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
   return `<div class="mach-lever"><span class="mach-label">What lies behind the open questions</span>
       <button class="btn secondary" id="mach-threads-toggle">${casesOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. It belongs to the place it opened in and the people in its answer. Leave it there, and after some days the world settles it without you. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}${l.same ? `, ${l.same} that ${l.same === 1 ? "was" : "were"} another one asked again` : ""}${l.bent ? `, ${l.bent} sent back because the last ones all led to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go${l.cold ? `, ${l.cold} gone cold` : ""}${l.moved ? `, ${l.moved} the world settled without you` : ""}${l.left ? `, ${l.left} left behind` : ""}.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
@@ -13278,7 +13286,7 @@ async function peopleStep({ now = false } = {}) {
   if (_stepping || !character || !mindOn() || !getApiKey() || sharedScene) return 0;
   const mine = character, today = readClock(mine.clock).day, drives = CONTENT.npcInteriority?.npcs || {}, npcs = CONTENT.npcs || {}; let asked = 0; _stepping = true;
   try {
-    const withMe = walkingWithMe().filter(Boolean), due = whoMightMove(mine, { today, npcs, drives, rungs: mindRung, worldDay: absoluteWorldDay(), not: partnersNow().map(p => p.name), now });
+    const withMe = walkingHere().filter(Boolean), due = whoMightMove(mine, { today, npcs, drives, rungs: mindRung, worldDay: absoluteWorldDay(), not: partnersNow().map(p => p.name), now });
     const known = [mine.name, ...Object.values(mine.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName])].filter(Boolean), free = namesFreeHere(mine, hereNow(), CONTENT, { n: 4 });
     const threads = [...(sceneState?.threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")), ...myQuests().filter(q => q.status === "active").map(q => [q.title, q.summary, q.stages?.[q.stageIndex || 0]?.objective].filter(Boolean).join(" "))];
     for (const [i, who] of due.entries()) {   // ⛔ one at a time, and never two in one question: each knows only their own things
@@ -13359,13 +13367,13 @@ function waitingSays(text) { const el = document.getElementById("thinking-now");
 async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
   try {
     const drives = CONTENT.npcInteriority?.npcs || {}, told = spelledRows(scenesSoFar(character.storyBefore, sceneTurns)), last = [...told].reverse().find(t => t?.narration)?.narration || "";
-    const who = whoThinks(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, turns: told, threads: sceneState?.threads || [], target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: partnersNow().map(p => p.name).filter(Boolean), walking: walkingWithMe().filter(Boolean), drives }), people = [...who.full, ...who.short];   // CCODE-818: in full for whoever the turn is on, and short for the edges
+    const who = whoThinks(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, turns: told, threads: sceneState?.threads || [], target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: partnersNow().map(p => p.name).filter(Boolean), walking: walkingHere().filter(Boolean), drives }), people = [...who.full, ...who.short];   // CCODE-818: in full for whoever the turn is on, and short for the edges
     if (!people.length) return null;
     for (const p of people) if (p.fresh) p.description = (sceneState?.npcsPresent || []).find(n => n?.name === p.name)?.state || "";   // CCODE-810: nobody has written them down, so what the scene says of them is all there is
     const say = who.full.length ? who.full : people.slice(0, 3); waitingSays(`${say.map(p => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${say.length > 1 ? "are" : "is"} weighing it…`);
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
-    const { asked, ms, slowest } = await askThem(character, who, (person, i) => ({ words, here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean), degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
+    const { asked, ms, slowest } = await askThem(character, who, (person, i) => ({ words, here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
       dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), reached: lookedInto?.name && (lookedInto.who === person.id || lookedInto.name === person.name) ? feltLine(lookedInto, character.name) : null, day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) }));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     noteScene(character._mindTrial, { full: who.full.length, short: who.short.length, ms, slowest });
@@ -14373,7 +14381,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (by < 0 && resolution?.energyTaken != null && !why) console.info(`[turn] the GM charged ${-by} energy again for an action already paid for — not taken`);
     else {
       character.energy = Math.max(0, Math.min(character.maxEnergy, had + by));
-      if (by < 0 && resolution && had > character.energy) (resolution.energyDrains ||= []).push({ why: why || "the scene", cost: had - character.energy });
+      if (by < 0 && had > character.energy) { const dr = { why: why || "the scene", cost: had - character.energy }; if (resolution) (resolution.energyDrains ||= []).push(dr); else (turn._drains ||= []).push(dr); }   // CCODE-889 (Aevi's P97): a beat with no roll says it too
     }
   }
   if (d.xp) character.xp += Math.max(0, Math.min(25, d.xp | 0));
@@ -15817,7 +15825,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // ⛔ SPEC_intent_heard_and_unheard — settled on the LEADER'S turn, because the leader's turn IS the party's decision.
   if (sharedScene && turn.sceneSummary && (turn._round || !tableOn())) settleIntents(turn);
   // chronicle + scene persistence
-  let endedIn = null;   // who was there when it ended
+  let endedIn = null, endedRoom = null;   // who was there when it ended, and the room it ended in (CCODE-892)
   if (turn.sceneSummary) {
     if (isDevMode()) noteHouseWords(character, sceneTurns.map(t => t?.narration).filter(Boolean), turn.narration, CONTENT.houseWords);   // CCODE-825: words only this game has, with nothing to say what they are
     const worn809 = character._framesTold?.again || 0; if (!turn._round) noteFrames(character, sceneTurns.map(t => t?.narration).filter(Boolean), turn.narration);   // CCODE-809: was it asked not to say it that way again, and did it?
@@ -15831,7 +15839,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // eventually miss one and leave a scene permanently "long".
     sceneBeats = (character.activeScene?.beats || 0) + 1;
     if (turn.sceneEnded) turn._beats = sceneBeats;   // CCODE-821 (Aevi's F217): the page says the scene is over, and how long it ran
-    if (turn.sceneEnded) { character.chronicle.push(turn.sceneSummary); endedIn = sceneState; sceneTurns = endOfScene(); sceneState = null; sceneSubPlace = null; character._intentAsked = null; } // SNG-145: a new scene may ask again
+    if (turn.sceneEnded) { character.chronicle.push(turn.sceneSummary); endedIn = sceneState; sceneTurns = endOfScene(); sceneState = null; endedRoom = sceneSubPlace; character._intentAsked = null; } // CCODE-892 (Aevi's P115): the room stays, for the header and the next scene, until something moves them · SNG-145: a new scene may ask again
   }
   // THE HARD CLOSE (SNG-266/1d). The soft rung ASKS the GM to close; this rung does not ask. A scene that
   // runs forever is not a long scene — it is a scene with no chronicle entry, no per-scene XP boundary, and
@@ -15850,7 +15858,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // done in place of the four choices they were looking at. Cut by the engine, the next scene has begun already, on this page. Ended by the telling, the page is kept until another beat takes its place.
   if (turn._engineClosedScene) character.activeScene = { locationId: character.currentLocationId, turns: sceneTurns, lastTurn: turn, sceneState, beats: 0, subPlace: sceneSubPlace };
   if (character.activeScene) delete character.closedOn;
-  else character.closedOn = { locationId: character.currentLocationId, lastTurn: turn, did: did797 || null, scene: endedIn };
+  else character.closedOn = { locationId: character.currentLocationId, room: endedRoom || null, lastTurn: turn, did: did797 || null, scene: endedIn };
   // ✅ AEVI F (CCODE-725): everyone the turn brought in, by whatever door, practises something before the save
   applyStep("affiliateSweep", () => affiliateRegistry(character, affiliateNpc, { authored: CONTENT.npcs || null }));
   saveCharacter(character); if (!_fireTestDry) saveProfile(profile);
@@ -16052,8 +16060,24 @@ function planEnergyHtml(r) {
   if (!total) return "";
   return `<div class="roll-energy">Energy −${total}: the whole plan${drains.length ? ` ${r.energyTaken || 0} · ${drains.map(d => `${esc(d.why)} ${d.cost}`).join(" · ")}` : ""}</div>`;
 }
+/** ⛔ CCODE-889 (Aevi's P97/F277): "Energy the story takes on a beat with no roll is never said." The drain hung on `resolution`, which a "no roll — just do it" choice hasn't got. The same small line, under the act. */
+function drainLineHtml(drains) {
+  const ds = (drains || []).filter(d => d?.cost > 0), total = ds.reduce((n, d) => n + d.cost, 0); if (!total) return "";
+  return `<div class="roll-energy">Energy −${total}: ${ds.length === 1 ? esc(ds[0].why) : ds.map(d => `${esc(d.why)} ${d.cost}`).join(" · ")}</div>`;
+}
+/** ⛔ CCODE-890 (Aevi's P102/F288): "too much power in the ground here" for one craft and "too little" for the next, on the same ground. It is said of the craft: each wants its own measure of it. And a side that is
+ *  neither (a floor, a place that answers, one with little meaning) was called "too much" too. */
+function groundWords(r) {
+  const cn = esc((r.crafts || []).map(c => c.name).filter(Boolean).join(" and ") || "your craft"), s = r.substrate?.side;
+  return s === "starved" ? `less power in this ground than ${cn} wants (a thin lattice), so it ran at`
+    : s === "floored" ? `less power in this ground than ${cn} wants, but it keeps a floor of its own, so it ran at`
+    : s === "crowded" ? `more power in this ground than ${cn} wants (a crowded lattice), so it ran at`
+    : s === "empowered" ? `this ground answers ${cn}, so it ran at`
+    : s === "meaningless" ? `this place means too little for ${cn} to reach far, so it ran at`
+    : `${cn} ran at`;
+}
 function energyLineHtml(r) {
-  if (r?.energyTaken == null) return "";
+  if (r?.energyTaken == null) return drainLineHtml(r?.energyDrains);
   const drains = r.energyDrains || [], total = r.energyTaken + drains.reduce((n, d) => n + d.cost, 0);
   if (!total) return "";
   const how = !r.crafts?.length ? `an action without a craft ${r.energyTaken}`
@@ -32718,7 +32742,7 @@ function renderPlay(turn, opts = {}) {
         ? ` <span class="cost" title="What you have with you changes how much power is in the ground here, by this much. It may be a companion, a charged thing you hold, or a well or sink at your own hold. A + helps a craft that wants more of it, and hurts one that wants less.">(${esc(r.substrate.carriedBy.map(c => `${c.name} ${c.delta > 0 ? "+" : ""}${c.delta}`).join(", "))})</span>` : "";
       // CCODE-30: this line is CRAFT STRENGTH (the % of full power the craft ran at, set by the lattice density),
       // NOT the success roll and NOT spectral fit — so it points to roll.substrate, its own explanation.
-      const subBit = r.substrate ? `<div class="roll-affinity">${r.substrate.side === "starved" ? "too little power in the ground here (a thin lattice), so your craft ran at" : "too much power in the ground here (a crowded lattice), so your craft ran at"} ${r.substrate.percent}%${carriedBit} ${infoDot("roll.substrate")}</div>` : "";
+      const subBit = r.substrate ? `<div class="roll-affinity">${groundWords(r)} ${r.substrate.percent}%${carriedBit} ${infoDot("roll.substrate")}</div>` : "";
       // SNG-084 Ph2: one contextual ⓘ on the roll — why it was hard (novel), suddenly easy (discovery), or the d100-vs-chance basics.
       const rollHelp = r.action?.novel ? infoDot("roll.novel") : (r.usedDiscovery || r.action?.discoveryBonus) ? infoDot("roll.discovery") : infoDot("roll.difficulty");
       // SNG-106: the chance is tappable → the full component breakdown (only when this turn retained one).
@@ -32733,7 +32757,7 @@ function renderPlay(turn, opts = {}) {
       // owns it (persisted as state._lastReceipt), because "fold it IN, not floating" is the whole point of
       // the one container — printing it in both places would put the same readout inside and outside the box.
       if (r.encReceiptLine && !activeEnc()) main += `<div class="enc-receipt">${esc(r.encReceiptLine)}</div>`;
-    }
+    } else if (turn?._drains?.length) main += drainLineHtml(turn._drains);   // CCODE-889
   }
   if (opts.itemsAdvanced?.length) main += opts.itemsAdvanced.map(a => `<div class="beat item-woke">✦ ${esc(a.itemName)} stirs — <em>${esc(a.stageName)}</em></div>`).join("");
   // ⛔ SNG-588 (Erik, in play) — "it dumped me out of combat with NO narration… but I was wrong… i just

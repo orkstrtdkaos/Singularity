@@ -215,7 +215,8 @@ export function applyLevelUps(character, rules) {
     character.health = character.maxHealth; character.energy = character.maxEnergy;
     character.pendingSubPoints = (character.pendingSubPoints || 0) + (rules.leveling?.subPointPerLevel ?? 1);
     character.skillPoints = (character.skillPoints || 0) + (rules.leveling?.skillPointPerLevel ?? 1);
-    msgs.push(`Level ${character.level}: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and a skill point.`);
+    const subs = rules.leveling?.subPointPerLevel ?? 1, sks = rules.leveling?.skillPointPerLevel ?? 1, n = (k, w) => `${k === 1 ? "a" : k} ${w}${k === 1 ? "" : "s"}`;   // CCODE-891 (Aevi's P99/F279): it said "a skill point" when the rule gave two
+    msgs.push(`Level ${character.level}: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — ${n(subs, "sub-attribute point")} and ${n(sks, "skill point")}.`);
   }
   return msgs;
 }

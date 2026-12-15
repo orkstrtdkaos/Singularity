@@ -38747,12 +38747,12 @@ console.log("\n── §437 · the craft you pick, how hard, and what it costs �
   check("§437: …that the energy is already taken (F20), and what a surge of THIS craft means", /ENERGY \(engine-applied\): the 6 this action cost is already taken/.test(told(res())) && /FOR VERITY, in its author's words — narrate THIS: you will know/.test(told(res({ intensity: "surge", intensitySays: [{ name: "Verity", says: "you will know" }] }))));
 
   const apply = app.slice(app.indexOf("if (d.energy) {"), app.indexOf("if (d.energy) {") + 900);
-  const charge = new Function("d", "character", "resolution", "clampInt", "smartClamp", `${apply.slice(0, apply.indexOf("\n  if (d.xp)"))}; return character.energy;`);
-  const go = (d, r) => { const c = { energy: 50, maxEnergy: 100 }, i = console.info; console.info = () => {}; try { return [charge(d, c, r, (n, a, b) => Math.max(a, Math.min(b, n | 0)), s => s), (r?.energyDrains || []).map(x => `${x.why} ${x.cost}`).join()].join("|"); } finally { console.info = i; } };
+  const charge = new Function("d", "character", "resolution", "clampInt", "smartClamp", "turn", `${apply.slice(0, apply.indexOf("\n  if (d.xp)"))}; return character.energy;`);
+  const go = (d, r) => { const c = { energy: 50, maxEnergy: 100 }, i = console.info; console.info = () => {}; try { return [charge(d, c, r, (n, a, b) => Math.max(a, Math.min(b, n | 0)), s => s, {}), (r?.energyDrains || []).map(x => `${x.why} ${x.cost}`).join()].join("|"); } finally { console.info = i; } };
   check("§437: ⛔ A SECOND CHARGE FOR AN ACTION ALREADY PAID FOR IS NOT TAKEN; a drain with its own cause is, and is named", go({ energy: -4 }, { energyTaken: 2 }) === "50|" && go({ energy: -4, energyWhy: "The cold of the river." }, { energyTaken: 2 }) === "46|The cold of the river 4");
   check("§437: …and what the scene gives, or takes on a beat nothing was rolled for, still lands", go({ energy: 10 }, { energyTaken: 2 }) === "60|" && go({ energy: -4 }, null) === "46|" && go({ energy: -4 }, { degree: "auto" }) === "46|the scene 4", [go({ energy: 10 }, { energyTaken: 2 }), go({ energy: -4 }, null), go({ energy: -4 }, { degree: "auto" })].join(" ; "));
 
-  const line = new Function("r", "esc", `${app.slice(app.indexOf("function energyLineHtml("), app.indexOf("/** …and what a new use"))}; return energyLineHtml(r).replace(/<[^>]+>/g, "");`), esc = s => String(s);
+  const line = new Function("r", "esc", `${app.slice(app.indexOf("function drainLineHtml("), app.indexOf("/** …and what a new use"))}; return energyLineHtml(r).replace(/<[^>]+>/g, "");`), esc = s => String(s);
   check("§437: ⛔ THE ROLL LINE SAYS WHERE THE ENERGY WENT, BY PART, and who chose how hard (P24, F27)",
     line({ crafts: [{ name: "The Plain Seeing", cost: 4 }], intensity: "conserve", intensityBy: "stakes", energyTaken: 2, energyDrains: [{ why: "the cold of the river", cost: 4 }] }, esc) === "Energy −6: The Plain Seeing, conserve (for what was at stake) 2 · the cold of the river 4"
     && line({ crafts: [{ name: "Verity", cost: 6 }, { name: "Held Truth", cost: 4 }], intensity: "surge", intensityBy: "you", energyTaken: 16, energyArc: "+1, The War" }, esc) === "Energy −16: Verity 6 + Held Truth 4, surge (you set it) 16 (+1, The War)"
@@ -38933,7 +38933,7 @@ console.log("\n── §443 · a narrow screen, and the second character of the 
   const cleared = [...(let_go || "").matchAll(/(\w+):/g)].map(m => m[1]).sort();
   check(`§443: ⛔ opening a different character clears everything a turn keeps in memory (${cleared.length} of ${held.length}), and the last roll`, held.length > 10 && JSON.stringify(held) === JSON.stringify(cleared) && /_lastRoll = null; lastPlayerAction = null; gambitDraft = null;/.test(src), held.filter(h => !cleared.includes(h)).join(", "));
   check("§443: …before anything else in enterPlay, and only when it IS a different one", /async function enterPlay\(\) \{\n  forgetLastCharacter\(\);/.test(src) && /if \(_playedLast === character\.id\) return;/.test(src));
-  check("§443: ⛔ wherever the place changes, the room is left behind with it (F48)", [...src.matchAll(/character\.currentLocationId = locId;\n  character\.activeScene = null;\n  sceneTurns = \[\];\n  sceneState = null;([^\n]*)/g)].every(m => /sceneSubPlace = null/.test(m[1])) && (src.match(/sceneState = null; sceneSubPlace = null;/g) || []).length >= 5);
+  check("§443: ⛔ wherever the place changes, the room is left behind with it (F48)", [...src.matchAll(/character\.currentLocationId = locId;\n  character\.activeScene = null;\n  sceneTurns = \[\];\n  sceneState = null;([^\n]*)/g)].every(m => /sceneSubPlace = null/.test(m[1])) && (src.match(/sceneState = null; sceneSubPlace = null;/g) || []).length >= 4 && /sceneState = null; endedRoom = sceneSubPlace;/.test(src));   // CCODE-892 (P115): a scene the telling closes is no move, and keeps its room
   check("§443: a point on the great circle can be reached and picked from the keyboard, and − and + say what they change", /data-dom="\$\{esc\(nd\.t\)\}" role="button" tabindex="0"/.test(src) && (src.match(/aria-label="Less \$\{k\}, now \$\{v\}"/g) || []).length === 2 && (src.match(/aria-label="More \$\{k\}, now \$\{v\}"/g) || []).length === 2);
   check("§443: one button on the row is called Act (U18), an empty purse folds its kinds away but still names them (U19), and the map speaks to a player (U20)", /\$\{askMode \? "Ask" : "Do it"\}<\/button>/.test(src) && /<details class="purse-kinds">/.test(src) && !/above the membership line<|reads above the membership line"|THIS REGION's share|knee at/.test(src));
   const { resolveAction } = await import("../engine/resolve.js");
@@ -42573,7 +42573,7 @@ console.log("\n── §510 · plain words, names read back, and pictures from t
   check("§510: the page has the counts, and there are no more flags than it says", !!was && !W.over(S.counts, was).length, W.over(S.counts, was));
   check("§510: …one more than was written down is over, and so is a kind nobody counted", W.over({ hint: 3, craft: 5 }, { hint: 2, craft: 5 }).map(x => x.kind).join() === "hint" && W.over({ new: 1 }, {}).length === 1 && !W.over({ hint: 1 }, { hint: 2 }).length);
   check("§510: every push runs it", /\["plain_words", "node", \["tests\/plain_words\.mjs"\]\]/.test(rd("scripts/run_tests.mjs")));
-  check("§510: the four lines Aevi quoted say the plain thing first", /title="How much power is in the ground here: \$\{/.test(A) && /too much power in the ground here \(a crowded lattice\), so your craft ran at/.test(A) && /title="Everybody says what they do first, and then it all happens at once\./.test(A) && /How careful or bold the choices you are offered mostly are\./.test(A)
+  check("§510: the four lines Aevi quoted say the plain thing first", /title="How much power is in the ground here: \$\{/.test(A) && /more power in this ground than \$\{cn\} wants \(a crowded lattice\), so it ran at/.test(A)   /* CCODE-890: said of the craft */ && /title="Everybody says what they do first, and then it all happens at once\./.test(A) && /How careful or bold the choices you are offered mostly are\./.test(A)
     && !/Substrate density here|crowds your signal|Everything is declared before anything resolves|How bold your choices lean/.test(A));
   check("§510: nobody is shown a note about the code, or who decided something", !/title="Erik |This line used to say/.test(A.split("\n").filter(l => !/^\s*(?:\/\/|\*|\/\*)/.test(l)).join("\n")));
   check("§510: a help page names no family player's character", !/Cellaceron|Usnea|Silas|Vell\b|Maren/.test(rd("content/packs/core/rules/helper_text.json")));
@@ -45282,6 +45282,90 @@ console.log("\n── §573 · A choice that asks them doesn't carry their answe
   CH.cleanFrom(ask, [{ id: "marrow", name: "Marrow" }]); CH.cleanFrom(go, [{ id: "marrow", name: "Marrow" }]);
   check("§573: …so Aevi's button keeps whose idea it is and loses the reply, and a companion's reason to try something stays", ask[0].from?.name === "Marrow" && !("says" in ask[0]) && go[0].says === "Look at where it falls.");
   check("§573: and the storyteller is told so", /nor with its answer: when the choice asks them something, leave "says" out, for what they answer is the telling's/.test(rd("engine/gm.js")));
+}
+
+/* ═════ §574 — WHAT A BEAT WITH NO ROLL TOOK IS SAID (CCODE-889) ═════ */
+// Aevi's P97/F277: "Energy the story takes on a beat with no roll is never said. energyDrains hangs on resolution, which a 'no roll — just do it' choice hasn't got."
+console.log("\n── §574 · What a beat with no roll took is said (CCODE-889) ──");
+{
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const fn = A.match(/function drainLineHtml\(drains\) \{[\s\S]*?\n\}/)?.[0];
+  const drainLineHtml = new Function("esc", `${fn}; return drainLineHtml;`)(s => String(s));
+  check(`§574: ⛔ THE SAME SMALL LINE: "${drainLineHtml([{ why: "the strain of walking slow into the quiet", cost: 2 }]).replace(/<[^>]+>/g, "")}", and two at once are each named`,
+    /Energy −2: the strain of walking slow into the quiet</.test(drainLineHtml([{ why: "the strain of walking slow into the quiet", cost: 2 }])) && /Energy −3: the cold 1 · the climb 2/.test(drainLineHtml([{ why: "the cold", cost: 1 }, { why: "the climb", cost: 2 }])) && drainLineHtml([]) === "");
+  check("§574: …kept on the turn when there is no roll to hang it on, and drawn under the act; a roll's line shows it too when no craft was paid for",
+    /if \(resolution\) \(resolution\.energyDrains \|\|= \[\]\)\.push\(dr\); else \(turn\._drains \|\|= \[\]\)\.push\(dr\);/.test(A) && /\} else if \(turn\?\._drains\?\.length\) main \+= drainLineHtml\(turn\._drains\);/.test(A) && /if \(r\?\.energyTaken == null\) return drainLineHtml\(r\?\.energyDrains\);/.test(A));
+}
+
+/* ═════ §575 — TWO LINES SAY WHAT THEY ARE ABOUT (CCODE-890) ═════ */
+// Aevi's P102/F287, F288: "a primary-domain craft 'from your own people' to somebody of another people", and "too much power in the ground here" for one craft and "too little" for the next, on the same ground.
+console.log("\n── §575 · Two lines say what they are about (CCODE-890) ──");
+{
+  const F = await import("../engine/functions.js"), { loadContentHeadless: lch575 } = await import("./headless_content.mjs"), C575 = await lch575();
+  const fnIndex = F.buildFunctionIndex(C575.functionVocabulary);
+  const ab = { id: "x_basic", name: "Plain Figure", functions: [], nativeOrCombination: "native", tradition: "figurist" };   // no family, so it isn't offered for a gap first
+  const whyFor = origin => F.recommendSkills({ origin, domains: { primary: "figurist" }, abilities: [] }, [ab], { fnIndex, traditionIndex: {}, primary: "figurist", catalog: {} })[0]?.why || "";
+  const maren = whyFor("threnodist"), own = whyFor("figurist");
+  check(`§575: ⛔ A FIGURIST BASIC TO A THRENODIST: "${maren}"; to a Figurist: "${own}"`, /your strongest domain/.test(maren) && !/own people/.test(maren) && /from your own people/.test(own));
+  const A = rd("app.js").replace(/\r\n/g, "\n"), fn = A.match(/function groundWords\(r\) \{[\s\S]*?\n\}/)?.[0];
+  const groundWords = new Function("esc", `${fn}; return groundWords;`)(s => String(s));
+  const quiet = groundWords({ crafts: [{ name: "Quiet the Room" }], substrate: { side: "crowded" } }), sense = groundWords({ crafts: [{ name: "Pattern-Sense" }], substrate: { side: "starved" } });
+  check(`§575: ⛔ THE SAME GROUND, TWO CRAFTS: "${quiet} …" and "${sense} …"`, /more power in this ground than Quiet the Room wants/.test(quiet) && /less power in this ground than Pattern-Sense wants/.test(sense));
+  check("§575: …and a side that is neither isn't called \"too much\" any more", ["floored", "empowered", "meaningless"].every(s => !/more power/.test(groundWords({ crafts: [{ name: "X" }], substrate: { side: s } }))) && /\$\{groundWords\(r\)\} \$\{r\.substrate\.percent\}%/.test(A));
+}
+
+/* ═════ §576 — TWO MORE LINES SAY WHAT IS SO (CCODE-891) ═════ */
+// Aevi's P99/F279: "progression.js says 'a skill point' whatever skillPointPerLevel gives (two now). affinities.js writes '−8 aligned to emotional/logical' when the place is against you."
+console.log("\n── §576 · Two more lines say what is so (CCODE-891) ──");
+{
+  const P = await import("../engine/progression.js"), { loadContentHeadless: lch576 } = await import("./headless_content.mjs"), C576 = await lch576();
+  const per = C576.rules.leveling?.xpPerLevel ?? 100, c = { level: 1, xp: per, maxHealth: 20, maxEnergy: 20, health: 20, energy: 20 }   /* one level's worth: past levelCostCap the price holds flat */, msgs = P.applyLevelUps(c, C576.rules), two = C576.rules.leveling?.skillPointPerLevel;
+  check(`§576: ⛔ A LEVEL SAYS WHAT IT GIVES: "${msgs[0]?.split("— ")[1]}" (the rule gives ${two})`, two === 2 && /a sub-attribute point and 2 skill points\.$/.test(msgs[0] || "") && /and 1 skill point|and a skill point\./.test(P.applyLevelUps({ level: 1, xp: per, maxHealth: 1, maxEnergy: 1 }, { ...C576.rules, leveling: { ...C576.rules.leveling, skillPointPerLevel: 1 } })[0] || ""));
+  const src = rd("engine/affinities.js");
+  check("§576: …and a place against you is \"against\" its axes, not \"aligned to\" them", /\$\{aff\.vectorBonus < 0 \? "against" : "aligned to"\}/.test(src));
+}
+
+/* ═════ §577 — A CLOSED SCENE KEEPS ITS ROOM (CCODE-892) ═════ */
+// Aevi's P115/F308: "When a scene closes, the header forgets the room. `sceneSubPlace = null` runs with the telling still on the page, so 'Wellspring' stands over the Brine Stair until the next act."
+console.log("\n── §577 · A closed scene keeps its room (CCODE-892) ──");
+{
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const close = A.match(/if \(turn\.sceneEnded\) \{ character\.chronicle\.push\(turn\.sceneSummary\);[^\n]*/)?.[0] || "";
+  check("§577: ⛔ THE TELLING THAT CLOSES A SCENE LEAVES THE ROOM WHERE IT WAS: the header goes on naming it, and the next scene opens in it",
+    /endedRoom = sceneSubPlace;/.test(close) && !/sceneSubPlace = null/.test(close) && /const sub = sceneSubPlace\?\.name \|\| null;/.test(A));
+  check("§577: …kept with the closed page, so a reload stands them in it again, and only at that place",
+    /character\.closedOn = \{ locationId: character\.currentLocationId, room: endedRoom \|\| null, lastTurn: turn,/.test(A) && /if \(left796\?\.room && left796\.locationId === character\.currentLocationId\) sceneSubPlace = left796\.room;/.test(A));
+}
+
+/* ═════ §578 — THE ANSWER IS TO THE QUESTION ASKED (CCODE-893) ═════ */
+// Aevi's P105/F293: "Maren's m43, 'what crosses the channel after dusk', is answered with Ysenkar's crossing at dawn, years back."
+console.log("\n── §578 · The answer is to the question asked (CCODE-893) ──");
+{
+  const K = await import("../engine/casefile.js");
+  const ASK = "what crosses the channel after dusk", DAWN = "Ysenkar crossed the channel at dawn, years back, carrying the shut count to the basin.", DUSK = "After dusk Aubade draws the chain ferry across empty, so the far landing hears it come and knows the count is kept.";
+  check(`§578: ⛔ AN ANSWER OF ANOTHER TIME OF DAY ISN'T AN ANSWER: "${DAWN}"`, !K.answersIt(ASK, DAWN) && K.answersIt(ASK, DUSK) && K.answersIt("whose boots stood by the water stair", "Berrin's: he came down at night with the ledger under his coat.") && K.answersIt("what Corvane's glance meant", "A warning: she knew the count was short."));
+  const clues = [{ what: "A wet rope at the post", where: "the near landing" }, { what: "A lantern hung low on the chain", where: "the far landing" }];
+  const reply = answer => JSON.stringify({ cases: [{ n: 1, is: "mystery", to: null, answer, because: "It keeps the count.", by: ["Aubade Rondel"], why: "Its own.", clues }] });
+  const c = { name: "Maren Tollaway", caseFiles: [], quests: [] }, { fresh } = K.keepOpen(c, [ASK], { day: 7, quests: [] });
+  const first = K.fileCases(c, fresh, K.readCases(reply(DAWN), fresh, []), { day: 7 }), r = c.caseFiles[0];
+  const kept = r.again === 1 && !r.is && first.some(l => l.is === "again");
+  K.fileCases(c, [r], K.readCases(reply(DAWN), [r], []), { day: 8 });
+  check("§578: …it is asked for once more; if it comes back so again it stands, as a lean and not a wall", kept && r.is === "mystery" && r.again == null && /dawn/.test(r.answer));
+  const c2 = { name: "Maren Tollaway", caseFiles: [], quests: [] }, f2 = K.keepOpen(c2, [ASK], { day: 7, quests: [] }).fresh; K.fileCases(c2, f2, K.readCases(reply(DUSK), f2, []), { day: 7 });
+  check("§578: …one that answers it is filed at once, and the call is asked for the question as it is asked", c2.caseFiles[0].is === "mystery" && c2.caseFiles[0].again == null && /Its first sentence answers the question as it is asked, at the time of day it asks about\./.test(rd("engine/casefile.js")));
+}
+
+/* ═════ §579 — WHO OF THE COMPANY IS HERE (CCODE-894) ═════ */
+// Aevi's P103/F289: "Sol, across the channel, was weighed for the ruts read, the basin found and the vigil kept, and warmed for two … and the road card counted her as a traveller."
+console.log("\n── §579 · Who of the company is here (CCODE-894) ──");
+{
+  const A = rd("app.js").replace(/\r\n/g, "\n"), fn = A.match(/const companyHere = \(\) => \{[\s\S]*?\n\};/)?.[0];
+  const make = list => new Function("sceneState", "activeCompany", "character", "CONTENT", `${fn}; return companyHere;`)(list ? { npcsPresent: list } : null, () => [{ npcId: "sol-tidewell" }], { npcRegistry: { "sol-tidewell": { name: "Sol Tidewell" } } }, { npcs: {} })().map(p => p.name).join();
+  check(`§579: ⛔ SOL, LEFT AT THE BRINE STAIR, ISN'T AT THE LANDING: with Aubade and Marrow told there, the company here is "${make([{ name: "Aubade Rondel" }, { name: "Marrow" }])}"; told by her first name she is; with no list, she is`,
+    make([{ name: "Aubade Rondel" }, { name: "Marrow" }]) === "" && make([{ name: "Sol" }]) === "Sol Tidewell" && make(["Sol Tidewell"]) === "Sol Tidewell" && make(null) === "Sol Tidewell" && make([]) === "Sol Tidewell");
+  const readers = ["function lookInto(", "async function truthsForThis(", "function checkTelling(", "function comeToThink(", "async function peopleStep(", "async function mindsOfWhoIsHere("].map(h => { const i = A.indexOf(h), j = A.indexOf("\nfunction ", i + 10), k = A.indexOf("\nasync function ", i + 10); return A.slice(i, Math.min(...[j, k].filter(x => x > 0))); });
+  check("§579: …so whoever is weighed, warmed, put in `saw`, asked or thought of is somebody here; the party's own seats still go by who walks with them",
+    readers.every(b => b.includes("walkingHere()") && !b.includes("walkingWithMe()")) && /\.\.\.companyHere\(\)\]\);/.test(A) && /const mine = walkingWithMe\(\), seat = seatMine\(\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

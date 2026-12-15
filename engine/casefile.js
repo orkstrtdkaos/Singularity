@@ -196,7 +196,7 @@ For each open question, "is" is one of these:
 ⛔ Write out at most ${CASE.full === 2 ? "TWO" : CASE.full} mysteries in full: the ones the others hang on. Put every other question that their answer covers down as "same". A mystery you have no room for is "later": you will be asked about it again, with these answers in front of you.
 For a mystery:
 - "to": where it leads. The number of ONE of the things acting on ${you}, when its answer is honestly a part of that thing's answer. Try the quests first, each of them: could this have been done because of that, or by somebody who is in it? Then what is brewing in the country. What a person wants comes last, and only if they aren't the one who did this. Null when it is its own: something small and ordinary, soon over. As a rule about two in three lead to something bigger, because a story is better for it; never every one, and not everybody is part of the plot.${lean.of ? ` So far ${lean.back} of ${lean.of} have.` : ""} Never bend what was told to make it lead there.${lean.may >= 2 ? "" : `\n⛔ ${lean.may ? "The last one led to something bigger. Of those you write out now, at most ONE may, and every other is ITS OWN" : "The last ones all led to something bigger. Of those you write out now, NONE may: every one is ITS OWN"}: "to" is null, and somebody ordinary did it for a reason of their own, a debt, a quarrel, a fear, a mistake, a kindness. Nobody stands behind them, and the answer doesn't speak of any of the things acting on ${you}, or of what the files already there are about. Write out the questions that can honestly be that. One that can't is "same" as a file that answers it, or "later".`}
-- "answer": what happened and who did it. At most 45 words, plain. Use people who are in the story already, wherever one of them will do. ⛔ A question about a place, a mark or a thing ${you} has only now come to is answered from what is there and who is there, unless the tellings themselves join it to something you are told of. A story that is OVER is not one of those things: whoever it turned on comes into a new answer only when the tellings bring them into this very question. ⛔ It must fit EVERY line of the record and of the tellings. What somebody only said may be a mistake or a lie, and then your answer has to say why they said it.
+- "answer": what happened and who did it. At most 45 words, plain. Its first sentence answers the question as it is asked, at the time of day it asks about. Use people who are in the story already, wherever one of them will do. ⛔ A question about a place, a mark or a thing ${you} has only now come to is answered from what is there and who is there, unless the tellings themselves join it to something you are told of. A story that is OVER is not one of those things: whoever it turned on comes into a new answer only when the tellings bring them into this very question. ⛔ It must fit EVERY line of the record and of the tellings. What somebody only said may be a mistake or a lie, and then your answer has to say why they said it.
 - "because": why they did it: what they gain, fear or owe. One sentence. A deed with no reason is no answer.
 - "by": the names of those who did it and of those who keep it hidden, as the record spells them, at most three. Empty if nobody did.
 - "why": why it leads where it leads, or why it is its own. One line. Name nobody in it who isn't in the question, in your answer or in the thing it leads to.
@@ -287,12 +287,13 @@ export function fileCases(character, rows, cases, { day = null, quests = null } 
     const c = cases?.[i]; if (!files.includes(r) || r.is || r.over || c?.is === "same") return;
     if (!c) { if (none) miss(r); return; }
     if (c.is !== "mystery") { r.is = c.is; lines.push({ id: r.id, ask: r.ask, is: c.is }); return; }
+    if (!answersIt(r.ask, c.answer) && !r.again) { r.again = 1; lines.push({ id: r.id, ask: r.ask, is: "again" }); return; }   // CCODE-893: an answer to another question is asked for once more
     const t = openCases(character).find(o => sameAnswer(o.answer, c.answer, names)); if (t) { cases[i] = { is: "same", as: t.id }; return; }
     const p = isBigger(c) ? null : partOf(c.answer, openCases(character), names, quests); if (p) c.back = { ...p.back };   // CCODE-842 · CCODE-883: and never a story that is over
     // ⛔ CCODE-841: one more than may lead to the plot is sent back, once. If it comes back the same it plainly does, and it stays: a lean, and not a wall
     if (isBigger(c) && may <= 0 && !r.bent) { r.bent = 1; lines.push({ id: r.id, ask: r.ask, is: "bent", to: c.back.name }); return; }
     may = isBigger(c) ? may - 1 : CASE.run; delete r.bent;
-    Object.assign(r, c, { beats: 0, since: day, filed: ++n }); delete r.tries; lines.push({ id: r.id, ask: r.ask, is: "mystery", to: r.back?.name || null, ...(isBigger(r) ? { bigger: true } : {}), why: r.why || null });
+    Object.assign(r, c, { beats: 0, since: day, filed: ++n }); delete r.tries; delete r.again; lines.push({ id: r.id, ask: r.ask, is: "mystery", to: r.back?.name || null, ...(isBigger(r) ? { bigger: true } : {}), why: r.why || null });
   });
   rows.forEach((r, i) => {
     const c = cases?.[i]; if (c?.is !== "same" || !files.includes(r) || r.is || r.over) return;
@@ -377,6 +378,13 @@ export function shownIn(clue, told) {
   }
   const yes = [...seen.values()].filter(no => either || !no).length, no = either ? 0 : [...seen.values()].filter(Boolean).length, denied = no > 0;
   return { shown: !denied && yes >= Math.min(2, keys.length), denied, said: denied ? said : null };
+}
+/** ⛔ CCODE-893 (Aevi's P105/F293) — THE ANSWER IS TO THE QUESTION ASKED. m43, "what crosses the channel after dusk", was answered with Ysenkar's crossing at dawn, years back. An answer that speaks of another time of
+ *  day than the one asked and not of that one is sent back once; if it comes back so again, it stands (as CCODE-841's lean does). Words aren't held to: "whose boots" is answered by a name. Pure. */
+const TIMES_OF_DAY = [/\b(?:dusk|evening|twilight|sunset|sundown|nightfall|night|nights|tonight|after dark|midnight|moonrise)\b/i, /\b(?:dawn|morning|sunrise|daybreak|first light|daylight)\b/i, /\b(?:noon|midday|afternoon)\b/i];
+export function answersIt(ask, answer) {
+  const a = String(ask || ""), s = String(answer || ""), at = TIMES_OF_DAY.findIndex(t => t.test(a));
+  return !(at >= 0 && !TIMES_OF_DAY[at].test(s) && TIMES_OF_DAY.some((t, i) => i !== at && t.test(s)));
 }
 /** ⛔ CCODE-886 (Aevi's P107/F295) — WHAT POINTS THE WRONG WAY, AND NOT WHAT IT REALLY IS. CCODE-853 took THE ANSWER out of what the storyteller is told, and the herring brought it back: all nine of Maren's
  *  ("…reads as injury and care, but it teaches Maren the language of incomplete closure"). A file written now keeps the two apart (`herring`, `really`); one written before is cut where it turns to the truth.

@@ -117,7 +117,7 @@ export function affinityReceipt(aff) {
   if (aff.vectorBonus) {
     const known = (aff.vectorAxes || []).filter(a => a.known);
     if (known.length) {
-      bits.push(`${aff.vectorBonus > 0 ? "+" : ""}${aff.vectorBonus} aligned to ${known.map(a => a.ax.replace(/_/g, "/")).join(", ")}`);
+      bits.push(`${aff.vectorBonus > 0 ? "+" : ""}${aff.vectorBonus} ${aff.vectorBonus < 0 ? "against" : "aligned to"} ${known.map(a => a.ax.replace(/_/g, "/")).join(", ")}`);
     } else {
       bits.push(`the place ${aff.vectorBonus > 0 ? "favored" : "resisted"} this (${aff.vectorBonus > 0 ? "+" : ""}${aff.vectorBonus})`);
     }

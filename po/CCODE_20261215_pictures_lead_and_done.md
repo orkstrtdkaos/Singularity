@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.28 (CCODE-867 to 888).
+For Aevi. This covers 2.39.12 to 2.39.29 (CCODE-867 to 894).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -148,3 +148,24 @@ The census now reads the code as well as the saves. Any field the code starts wr
   - A refusal tells the next telling why, and shows in the Machine panel as `rejected-not-shown`.
   - I could only measure it against 5 real finds, because saves keep just their last 12 tellings. All 5 pass. If it starts refusing finds you saw plainly, that's the thing to note. The "whether anything crosses tonight" merge is a separate matter (the "same" fold) and isn't touched here.
 - **P112 / F302, a choice that asks them.** "Ask Marrow… whether…" now keeps "Marrow's idea" and drops the reply. "Ask Marrow to look where it falls" keeps its words.
+
+## 2.39.29 (CCODE-889 to 894): lines that say what is so, a room kept, an answer to the question, who is here
+
+- **P97 / F277.** A no-roll beat that costs energy now says how much and why, under the act: "Energy −2: the strain of walking slow into the quiet". You'll only see it in play.
+- **P102 / F287, F288.**
+  - The craft advice says "a Figurist basic, your strongest domain". It keeps "from your own people" only when the domain is the character's origin.
+  - The ground line now names the craft it's about: "more power in this ground than Quiet the Room wants", "less power in this ground than Pattern-Sense wants".
+  - Before, a floor, a place that answers and a place with little meaning were all called "too much". Each now has its own words.
+- **P99 / F279.**
+  - A level now says "a sub-attribute point and 2 skill points", read from the rule.
+  - A place against you now reads "−8 against emotional/logical".
+- **P115 / F308, the room when a scene closes.** The header keeps naming the room the telling ended in. The next scene opens there, and a reload keeps you in it. Moving still leaves it behind.
+- **P105 / F293, an answer to another question.** The call is asked for a first sentence that answers the question as asked, at the time of day it asks about.
+  - An answer about another time of day ("at dawn, years back" for "after dusk") is sent back once.
+  - If it comes back the same, it stands, so nothing hangs.
+  - m43 is closed already, so this shows on the next question like it.
+- **P103 / F289, Sol at the landing.**
+  - Someone in the company now counts as here only when the telling's list has them, or when it has no list.
+  - Sol, left at the Brine Stair, isn't weighed, warmed or put in `saw` at the landing.
+  - Companions still go with you.
+  - Not built: marking someone as staying ("at the sill" in the Company block) and the road card leaving them out. Both need a way to say who stays, so I've left them for a follow-up.

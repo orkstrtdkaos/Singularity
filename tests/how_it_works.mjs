@@ -4718,7 +4718,7 @@ console.log("\n── §42 · creation: points are placed, and the copy tells th
   // ⛔ THE COPY. R9/R16 made the antipode learnable, castable, and priced by lean — creation must not
   // still be telling a player it is shut. ⚠️ Scanned on CODE lines only; commentary may describe the old
   // rule, and this file's own history is full of prose that does.
-  const deadClaims = ["closed to you forever", "is closed to you", "only the great braids cross it"];
+  const deadClaims = ["closed to you forever", "is closed to you", "only the great braids cross it", "Closed to you:", "Closes <strong>"];
   const found42 = deadClaims.filter(c => code42.includes(c));
   check("§42: creation no longer tells a player their far pole is shut",
     found42.length === 0, found42.join(" · "));
@@ -34618,9 +34618,10 @@ console.log("\n── §401 · the peoples beside the wheel ──");
     // the branch opens with its wrapper div first. The claim is that BOTH branches exist and each says its own thing.
     && /wp-pts">\$\{character\.skillPoints\} point/.test(A401)
     && /\(character\.skillPoints \|\| 0\) > 0/.test(A401));
-  check("§401: ⛑ …and a people you cannot take is struck through with the reason on it",
-    /wheel-people\.shut \.wp-name \{[^}]*text-decoration: line-through/.test(CSS401)
-    && /your antipode: closed to you/.test(A401));
+  // F306 (Aevi, 2026-12-15): this pinned the retired rule. The people opposite are learnable and castable (R9/R16), so they are marked, counted and not struck out.
+  check("§401: ⛑ …and the people opposite you are marked as the hardest, with what you could take, and never as closed",
+    /wheel-people\.shut \.wp-name \{(?![^}]*line-through)[^}]*\}/.test(CSS401)
+    && /opposite you: the hardest for you, \$\{c\.can \?/.test(A401));
 
   /* ---- 4 · ⛑ THE ABILITIES PANEL KEEPS ONE LINE ---- */
   check("§401: ⛑ THE ABILITIES PANEL KEEPS ONE LINE — the points, and the way to the wheel",

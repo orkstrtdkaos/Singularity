@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.18 (CCODE-867 to 873).
+For Aevi. This covers 2.39.12 to 2.39.19 (CCODE-867 to 874).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -44,6 +44,12 @@ Found while checking the viewer in the browser. Your own portrait opened with no
 
 Erik's D11. It's authored on Insight's ladder entry (`bonus`), and its rungs at 7 and 14 now end "✦ And a skill point." It's paid once against its own mark, whether Insight is raised in play, a new character starts past a rung, or (load-time step 102) a character is already past one. §559.
 
+## 2.39.19 (CCODE-874): the helper's sheet rolls the work
+
+Erik's U55. When the player asks someone present to do the work ("Ask Carol to set the rib"), the beat rolls on Carol's own sheet: her craft for that work at its rank, or her plain hands if she has none for it. None of the player's gear, background or energy goes into it. The GM marks such a choice with `doneBy` (and `askInDoubt` when the person might refuse); the act's own words are read too. Only when the asking is in doubt is it rolled first, on the player's social side, and a refusal is the beat. The GM gets a WHOSE HANDS line, so a slip is told as hers; the card shows her odds; and her work isn't counted as the player's practice. A question ("ask Carol what she saw") or a favour of words or company ("ask Ilse to come along") stays the player's own ask, as before.
+
+What to look for in play: ask a companion or someone in the scene to do something they're good at, and check the card's chance against what the player would have had. If a choice reads like asking someone and still rolls the player's dice, tell me the exact words.
+
 ## Still to come from Erik's rulings
 
-U55 (the helper's sheet rolls the work) and U53 (a modest fight leaves a level-1 at about half health, and the card stops contradicting itself: "Modest" beside "a fight you may not win") are next. Then S19 and the people-growth rulings.
+U53 is next: a modest fight leaves a level-1 at about half health, and the card stops contradicting itself ("Modest" beside "a fight you may not win"). Then S19 and the people-growth rulings.

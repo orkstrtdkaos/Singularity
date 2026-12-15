@@ -5680,7 +5680,7 @@ await (async () => {
   const appSrc145 = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   const gmSrc145 = readFileSync(new URL('../engine/gm.js', import.meta.url), 'utf8');
   check("145: onChoice gates BEFORE the dice (harmGateFor called ahead of resolveAction)",
-    appSrc145.indexOf("harmGateFor(abilityIds") < appSrc145.indexOf("const resolution = resolveAction("));
+    appSrc145.indexOf("harmGateFor(abilityIds") < appSrc145.indexOf("const asking874 = "));   // CCODE-874: the first dice of the beat are now the asking (U55)
   check("145: escrow is persisted on character (_pendingIntent) — reload-safe", /_pendingIntent = \{ \.\.\.gate, resume: \{ choice \} \}/.test(appSrc145));
   check("145: offerIntent contracted with the gambit discipline (ask, don't resolve) + whitelisted for salvage",
     /"offerIntent": \{"kind": "harm\|departure\|irreversible"/.test(gmSrc145) && /DO NOT also emit the act's own characterDeltas/.test(gmSrc145) && /"offerAcquisition", "offerIntent"/.test(gmSrc145));

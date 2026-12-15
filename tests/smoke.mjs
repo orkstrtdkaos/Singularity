@@ -17225,7 +17225,7 @@ await (async () => {
     ensureImage(tail, "npc", { ratingLevel: 2 });
     check("035/401/176/182: …and the ceiling rides every first mint that HAS one", /mild peril, no gore/.test(decodeURIComponent(tail.image || "")));
   }
-  check("401: the prompt lookup is keyed off the DOM, not stored in it", /const _regenPrompts = new Map\(\)/.test(appSrc401) && /notePromptFor\(url, moment\.prompt\)/.test(appSrc401));
+  check("401: the prompt lookup is keyed off the DOM, not stored in it", /const _regenPrompts = new Map\(\)/.test(appSrc401) && /notePromptFor\(url, (?:drawn845\?\.prompt \|\| )?moment\.prompt\)/.test(appSrc401));
   if (artWas) localStorage.setItem("singularity.artMode", artWas);
 }
 

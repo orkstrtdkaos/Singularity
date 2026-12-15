@@ -19,7 +19,7 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -72,11 +72,11 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
-import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations, standsMet } from "./engine/mapstate.js";
+import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations, standsMet, roomOnMap } from "./engine/mapstate.js";
 // ⛔ SNG-679 H1: ONE hold reader for all three tiers. "Nothing draws a hold any other way."
 import { mapHolds, holdMarker, ensureHoldSite, placeHoldSite, holdSiteOf, holdView } from "./engine/mapholds.js";
 import { brokenAt, giftMend, owedForHold } from "./engine/mending.js";   // ✅ SNG-679 Part R · R4: what is broken at a place, on its card
@@ -127,7 +127,7 @@ import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbidd
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
-import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown } from "./engine/company.js";
+import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead } from "./engine/company.js";
 import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, rosterLine, levelOfPerson } from "./engine/fellowship.js";
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
@@ -248,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.38.2";
+const APP_VERSION = "2.38.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1824,6 +1824,35 @@ function wireSheets(root) {
     });
   }
 }
+// ---------- CCODE-845 (§25c, P87): the player's own reference picture ----------
+/** Their kept portrait is how they look; a figure made from it is what every moment of them is drawn from. Nothing is drawn until they press the button, and a try is theirs to use or leave. */
+function likenessHtml() {
+  if (!character?.portrait || !imagesEnabled() || !hasFeature(profile, "likeness")) return "";
+  const s = likenessStands(character);
+  if (s.young) return "";
+  if (!s.canMake && !s.figure) return "";
+  const shot = (url, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${character.name}: reference picture`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
+  return `<section class="likeness" data-likeness><h3>Your reference picture</h3><div class="hint">Pictures of moments you are in are drawn from this, so your face stays the same. It is made from your portrait.</div>
+    <div class="sheet-row">${s.figure ? shot(s.figure, s.behind ? "In use, made from an earlier portrait" : "In use") : ""}${s.waits ? shot(s.waits, "New, not in use yet") : ""}</div>
+    <div class="sheet-doors">${s.waits ? `<button class="btn" data-likeness-yes>Use this one</button> ` : ""}${s.canMake ? `<button class="btn secondary" data-likeness-draw>${s.figure || s.waits ? "Draw another" : "Make it from my portrait"}</button>` : ""}</div><div class="hint sheet-said" role="status"></div></section>`;
+}
+function wireLikeness(root) {
+  const box = root?.querySelector?.("[data-likeness]"); if (!box) return;
+  const said = box.querySelector(".sheet-said"), busy = (on) => { for (const b of box.querySelectorAll("button")) b.disabled = on; };
+  const again = (words = "") => { const t = document.createElement("div"); t.innerHTML = likenessHtml(); const next = t.firstElementChild; if (!next) { box.remove(); return; } box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wireLikeness(next.parentElement); };
+  const draw = box.querySelector("[data-likeness-draw]"), yes = box.querySelector("[data-likeness-yes]");
+  if (draw) draw.onclick = async () => {
+    busy(true); said.textContent = "Drawing…";
+    const l = (character.refPicture = character.refPicture || {}), go = (Number(l.go) || 0) + 1, from = character.portrait, url = sheetURL("sheet", likenessFig(character), go, from), got = url ? await askSheet(url) : { why: "there is nothing to draw it from" };
+    if (got.why) { said.textContent = `Not drawn: ${got.why}.`; busy(false); return; }
+    l.go = go; l.waits = withKey(url, got.key); l.waitsFrom = from; saveCharacter(character); again();
+  };
+  if (yes) yes.onclick = () => {
+    const l = character.refPicture || {}; if (!l.waits) return;
+    character.refPicture = { ...l, figure: l.waits, from: l.waitsFrom || character.portrait, waits: null, waitsFrom: null, at: absoluteWorldDay() };
+    saveCharacter(character); again("In use. The next moment you are in is drawn from it.");
+  };
+}
 /** The legends with a look on file, those in this character's news first: they are the ones who get drawn. */
 function sheetRoster() {
   const inNews = new Set(newsLogOf(character).flatMap(n => [n?.victimId, n?.killerId, n?.winnerId, n?.loserId]).filter(Boolean)), all = (worldRoster(character.worldState || {}, CONTENT) || []).filter(f => f?.look);
@@ -2750,7 +2779,7 @@ function keepLightboxItem(it, said = "") {
   const lk = likenessKey(it.regen);
   let kept = null;
   if (lk) {
-    character.likeness = character.likeness || {};
+    character.refPicture = character.refPicture || {};
     // ⛔ CCODE-175 — THE VOTE READS THE PROMPT, AND THE PROMPT MAY NOT CONTAIN WHAT YOU LIKE. Erik: "I have
     // Cevaine's image with white hair that I love… but no re-render is giving her white hair anymore."
     // Measured: NOTHING in her record mentions hair. Her beloved picture was minted from "a person,
@@ -8192,6 +8221,7 @@ function renderNewsTab() {
     </div>
   </div>`);
   wireCharacterTabs();
+  sheetBack("news-back");
   wireBattleNews(app);
   for (const b of app.querySelectorAll("[data-news-filter]")) b.onclick = () => { _newsUi.filter = b.dataset.newsFilter; _newsUi.shown = 60; renderNewsTab(); };
   const more = document.getElementById("news-more");
@@ -13412,6 +13442,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   // SNG-035: MOMENT ART — the GM flagged this beat worth a picture. Build it through the floors,
   // attach to the turn for render, drop it in the gallery. Clamped ~1/scene; art-off = no-op.
   // CCODE-755 (F34): a critical success always earns its picture; the GM's own words for it are used when it wrote some
+  const said845 = result.turn.imagePrompt || null;   // CCODE-845: the GM's own words, before anybody's look is written into them
   if (result.turn.imagePrompt) result.turn.imagePrompt = artworkStyle(result.turn.imageMedium) ? result.turn.imagePrompt : momentPicturePrompt(result.turn.imagePrompt, character);   // CCODE-799: with their own look in it. A thing they made is of what they drew
   else if (resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
     result.turn.imagePrompt = critPicturePrompt(character, { place: hereNow(), summary: result.turn.sceneSummary, did: resolution.action?.label }) || undefined;
@@ -13421,13 +13452,17 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt) };
       // ⛔ CCODE-357: a picture the character MADE is drawn in its own medium, and kept as their artwork.
       const medium357 = artworkStyle(result.turn.imageMedium) ? String(result.turn.imageMedium) : null;
-      const url = ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: !medium357 && someoneYoung(`${moment.prompt} ${result.turn.sceneSummary || ""}`, character), field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
+      const young845 = !medium357 && someoneYoung(`${moment.prompt} ${result.turn.sceneSummary || ""}`, character);
+      // ⛔ CCODE-845 (§25c): a moment the player is in is drawn from their own reference picture, when they have one, so it is their face and not a new guess at it
+      const ref845 = !medium357 && hasFeature(profile, "likeness") ? likenessRef(character) : null;
+      const drawn845 = ref845 ? momentWithLikeness(said845 || moment.prompt, character, { ref: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
+      const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
       if (url) {
         result.turn.momentArt = url;
         sceneArtCount++;
         // SNG-401 §1: a moment has no record to re-read, so its prompt IS its provenance — held in the
         // url-keyed lookup rather than a DOM attribute, because it is the GM's own words about a beat.
-        notePromptFor(url, moment.prompt);
+        notePromptFor(url, drawn845?.prompt || moment.prompt);
         addGalleryImage(character, { kind: medium357 ? "artwork" : "moment", ...(medium357 ? { medium: medium357 } : {}), prompt: moment.prompt, url,
           caption: medium357 ? `${character.name}'s ${medium357}` : (result.turn.sceneSummary || "").slice(0, 90), worldDay: absoluteWorldDay() });
         saveCharacter(character);
@@ -14550,6 +14585,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       did797 = withAsk(playerWords, [character.askingAlong].flat().filter(a => a?.sent === how));
       const said = applyStep("askAlong", () => answerAlong(character, partyResult, { how, day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder, sheetOf: id => CONTENT.npcs?.[id] || null, seat: a => standInBand(a.npcId, a.band.id) })) || [];
       if (said.length) partyResult.notes = [...(partyResult.notes || []), ...said.map(s => s.line).filter(Boolean)];
+      const unread846 = said.filter(s => s.unread).map(s => s.unread);
+      if (unread846.length) readAnswersAfter(unread846, turn.narration || "");   // ⛔ CCODE-846 (F249): no op came for them; what the telling says is read, after the beat
       asksTidied(character, character.currentLocationId);   // the place or the person is behind you
     } }
   if (partyResult.proposed?.length) character.pendingCompanyOffers = partyResult.proposed;
@@ -22300,7 +22337,7 @@ function wirePlaceCard(root) {
   const insideBtn = root.querySelector("#map-lookinside");
   if (insideBtn) insideBtn.onclick = () => { mapTier = "location"; mapFocus = insideBtn.dataset.inside; renderMap(); };
   const travelBtn = root.querySelector("#map-travel");
-  if (travelBtn) travelBtn.onclick = () => { if (!planJourneyTo(travelBtn.dataset.dest)) travelTo(travelBtn.dataset.dest); };   // CCODE-387: far is a journey
+  if (travelBtn) travelBtn.onclick = () => { if (travelBtn.dataset.near) { travelTo(travelBtn.dataset.dest, { cost: { hours: ADVANCE.beat, energy: 0 } }); return; } if (!planJourneyTo(travelBtn.dataset.dest)) travelTo(travelBtn.dataset.dest); };   // CCODE-846: a room of here is a walk   // CCODE-387: far is a journey
   const wgBtn = root.querySelector("#map-waygate");
   if (wgBtn) wgBtn.onclick = () => (wgBtn.dataset.wgopen   // CCODE-418: aimed open pays the hop, like a network fold
     ? travelTo(wgBtn.dataset.wgdest, { cost: { hours: Number(wgBtn.dataset.wghours) || 0, energy: Number(wgBtn.dataset.wgenergy) || 0 } })
@@ -22320,10 +22357,10 @@ function placeCardHTML(selectedId) {
   const here = character.currentLocationId;
   // ⛑ the two predicates renderMap defines inline, recreated rather than read off its scope — they are two
   // lines each, and a card that needs its caller's closure is not a card that can float.
-  const isVisited = (id) => (character.placeMemory?.[id]?.visits || 0) > 0 || id === here;
+  const isVisited = (id) => (character.placeMemory?.[id]?.visits || 0) > 0 || id === here || !!roomOnMap(character, CONTENT.locations[id]);   // CCODE-846 (F250): a room she stood in is the place
   const isKnown = (id) => isPlaceKnown(character, id, CONTENT.locations);
     const l = CONTENT.locations[selectedId];
-    const visited = isVisited(l.id);
+    const visited = isVisited(l.id), room846 = l.parentId && l.parentId === here ? roomOnMap(character, l) : null;   // CCODE-846: a room of the place she stands in is a walk, not a journey
     const known = isKnown(l.id); // SNG-117
     const stoodOn842 = !visited && !!standsMet(character, l).stoodAt, today842 = (() => { try { return liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }); } catch { return CONTENT.locations; } })();   // CCODE-842: a moving place is as far as it is today, and one their story has stood on isn't hearsay
     const pm = character.placeMemory?.[l.id];
@@ -22405,7 +22442,7 @@ function placeCardHTML(selectedId) {
         : known ? `<p class="map-details-desc">You've heard travelers mention it, nothing more. Someone would have to go and see.</p>`
         : `<p class="map-details-desc">No one has told you of this place. The roads reach it; what it is, you will learn by going.</p>`}
       ${l.id !== here ? ((reachable || routePlan || routeShort)
-        ? `<button class="btn" id="map-travel" data-dest="${esc(l.id)}" style="margin-top:8px">${(() => {
+        ? `<button class="btn" id="map-travel" data-dest="${esc(l.id)}"${room846 ? ' data-near="1"' : ""} style="margin-top:8px">${(() => {
             /* ⛔ THE TRAVEL BUTTON HAS NEVER ONCE SHOWN ITS LABEL, AND A `//` COMMENT IS WHY.
              * This line used to read, all on one line:
              *     ${(() => { const jp = routePlan || journeyPlanFor(l.id);   // …not a second run of it return jp ? …
@@ -22422,7 +22459,7 @@ function placeCardHTML(selectedId) {
              * done-when is *"'Plan the journey' and 'Look inside' work from the card."*
              * ⚠️ A BLOCK COMMENT NOW, on its own lines. The `//` form is what made a one-line join lethal. */
             const jp = routePlan || journeyPlanFor(l.id);   // the plan already laid for the gate above, not a second run of it
-            return jp ? `Plan the journey (${waysBrief833(jp)})` : `Travel here (+${ADVANCE.travel}h)`;
+            return jp ? `Plan the journey (${waysBrief833(jp)})` : room846 ? `Walk there (+${ADVANCE.beat}h)` : `Travel here (+${ADVANCE.travel}h)`;
           })()}</button>${(() => {
             // SNG-180: how far this actually is, in the world's own geometry. Erik's year-to-walk
             // scale makes the number mean something — a neighbouring Reach is weeks and your
@@ -23773,6 +23810,15 @@ function wireCharacterTabs() {
   go("tab-jobs", () => renderJobsTab());   // CCODE-420
   go("tab-world", () => renderWorldTab());
   go("tab-news", () => renderNewsTab());   // CCODE-439
+}
+/** Aevi's F251 (S44): Party, Legion, The World and News drew no Back, so the sticky "← Back" (which mirrors a screen's
+ *  own Back) hid too, and a player there had to open another tab to leave. One Back at the foot, as Work has it. */
+function sheetBack(id) {
+  const screen = app.querySelector(".screen");
+  if (!screen || document.getElementById(id)) return;
+  screen.insertAdjacentHTML("beforeend", `<button class="btn secondary" id="${id}" style="margin-top:14px">Back</button>`);
+  document.getElementById(id).onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
+  refreshStickyBack();
 }
 /** ✅ AEVI item 11 — CAPACITY AND PERSONNEL, composed once and shown on PARTY.
  *  ⛔ They lived at the bottom of the Holdings tab. Holdings is a page about PLACES; how many people can walk with you,
@@ -25623,6 +25669,7 @@ function renderCharacterScreen() {
         </div>
       </div>
     </div>
+    ${likenessHtml()}
     ${characterTabBar("traits")}
     ${/* ⛔ CCODE-227b — WHAT YOU ARE CARRYING, WHERE YOU CAN SEE IT. A condition that sits on the sheet and
          never appears on screen is the same failure as one that never lands: the player cannot act on what
@@ -25946,6 +25993,7 @@ function renderCharacterScreen() {
   if (regenP) regenP.onclick = () => regeneratePortraitFlow();
   const galB = document.getElementById("cs-gallery");
   if (galB) galB.onclick = () => renderGallery();
+  wireLikeness(document);   // CCODE-845
   const homeB = document.getElementById("cs-go-home");   // CCODE-369
   if (homeB) homeB.onclick = () => travelTo(homeB.dataset.home);
   document.getElementById("cs-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
@@ -27200,6 +27248,23 @@ function toggleAsk(id) {
   saveCharacter(character); redrawPlay();
 }
 /** The line over the box: who is about to be asked. Nothing while the question is already on its way. */
+/** ⛔ CCODE-846 (Aevi's F249): AN ASK THE GM SENT NO OP FOR IS READ OFF THE TELLING, once, on the cheap model, after the beat. A yes seats them as an op would have, a no is a no,
+ *  and anything else says it couldn't be recorded, never that they said nothing. Without a key it says so at once. It never costs a beat. */
+function readAnswersAfter(asks, told) {
+  const mine = character;
+  const land = (results) => {
+    if (character !== mine) return;
+    const lines = answerRead(mine, results, { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder, sheetOf: id => CONTENT.npcs?.[id] || null, seat: a => standInBand(a.npcId, a.band.id) }).map(s => s.line).filter(Boolean);
+    if (!lines.length) return;
+    const last = !_landing ? [...document.querySelectorAll(".beat")].at(-1) : null;
+    if (last) last.insertAdjacentHTML("afterend", `<div class="beat"><em>${lines.map(l => esc(`(${l})`)).join("<br>")}</em></div>`);
+    else mine._stepAsides = [...(mine._stepAsides || []), ...lines].slice(-4);   // while a beat is being lived, it is said with it
+    if (!_landing) saveCharacter(mine);
+  };
+  if (!getApiKey()) { land(asks.map(ask => ({ ask, said: "unclear" }))); return; }
+  const { system, user } = askReadOf(asks, told, mine.name);
+  callClaude([{ role: "user", content: user }], { task: "ask-answer", system }).then(raw => land(answersReadFrom(raw, asks)), () => land(asks.map(ask => ({ ask, said: "unclear" }))));
+}
 function askAlongHTML() {
   const l = askMode || activeEnc() ? [] : asksNow(character, character.currentLocationId).filter(a => !a.sent);
   // ✅ CCODE-844: an answer somebody you sent is bringing back is not yours to call off
@@ -28180,6 +28245,7 @@ function renderPartyTab() {
     ${(() => { try { return deathWishesHtml(); } catch { return ""; } })()}
   </div>`);
   wireCharacterTabs();
+  sheetBack("party-back");
   const again = () => renderPartyTab();
   wireObFoe(again);
   // ✅ ERIK 2026-10-01 — THE ASK, WIRED WHERE ITS BUTTON ACTUALLY RENDERS. ⚠️ IT DOES NOT MAKE THE PROMISE: it seeds
@@ -28301,6 +28367,7 @@ function renderLegionTab() {
         ${free.length ? `<h4 class="ob-sub">Your ${free.length === 1 ? "band" : "bands"}, each by its own stance</h4>${matrix(free.map(u => bandById(u.id)).filter(Boolean).map(rowOf), free.length > 1 ? "Together" : null)}` : ""}</div>`}
   </div>`);
   wireCharacterTabs();
+  sheetBack("legion-back");
   const again = () => renderLegionTab();
   wireObFoe(again);
   wireBandStance(again);
@@ -28660,6 +28727,7 @@ function renderWorldTab() {
     name: character.name,
   }));
   wireCharacterTabs();
+  sheetBack("world-back");
 }
 function renderChronicle() {
   bannerFrom("events");   // CCODE-355

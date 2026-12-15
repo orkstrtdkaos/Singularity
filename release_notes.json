@@ -16,6 +16,38 @@
   "next": [],
   "releases": [
     {
+      "version": "2.38.4",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A yes said in the story counts",
+          "summary": "When you ask someone to come along and they agree in the story, they now join you, even if the game wasn't told so directly. If their answer can't be read, it says so instead of saying they gave none."
+        },
+        {
+          "kind": "fix",
+          "title": "Rooms you've stood in are on the map",
+          "summary": "A place inside a town that you arrived at shows on the map as somewhere you've been, and walking there from the town takes an hour, not three."
+        },
+        {
+          "kind": "fix",
+          "title": "News calls places by their names",
+          "summary": "News lines name a place as the map does."
+        }
+      ]
+    },
+    {
+      "version": "2.38.3",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "You look like yourself",
+          "summary": "Your character's page can make a reference picture from your portrait. Pictures of moments you are in are then drawn from it, so your face stays the same from one to the next."
+        }
+      ]
+    },
+    {
       "version": "2.38.2",
       "date": "2026-12-15",
       "entries": [

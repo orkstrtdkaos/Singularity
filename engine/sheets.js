@@ -55,6 +55,16 @@ export function sheetStands(kind, fig, { filed = null, go = 0, from = null } = {
   const waits = go > 0 ? sheetURL(kind, fig, go, from) : null, behind = kind === "sheet" ? !!ref && !String(url).includes(`&ref=${encodeURIComponent(ref)}`) : !String(url).includes(`/prompt/${encodeURIComponent(words || "")}?`);
   return { words, approved: url, by: filed?._canon?.lookBy || null, stale: !!url && !!words && behind, waits: waits && waits !== String(url || "").split("#")[0] ? waits : null };
 }
+/** ⛔ CCODE-845 (§25c, P87) — THE PLAYER'S OWN REFERENCE. Their figure is made from the portrait they kept, never from words, and they say which try is used.
+ *  `character.refPicture`: `figure` in use (its key behind the `#`), `from` the portrait it was made from, `waits` a try not yet used and `waitsFrom` its portrait, `go` how many tries. */
+export const likenessFig = (character) => (character?.id ? { ...character, id: `pc-${character.id}`, look: character.appearance || character.bio?.appearance || character.form || character.lineage || "a person" } : null);
+/** What stands: the figure in use, the try that waits, whether the portrait has changed since, and whether one can be made (a portrait, and a grown person). Pure. */
+export function likenessStands(character) {
+  const l = character?.refPicture || {}, portrait = character?.portrait || null, fig = likenessFig(character), young = !!fig && isMinorSubject(fig);
+  return { figure: l.figure || null, waits: l.waits || null, behind: !!l.figure && !!portrait && l.from !== portrait, young, canMake: !!portrait && !young && !!sheetWords("sheet", fig) };
+}
+/** The key a moment is drawn from: the figure in use, and never for anybody who may be a child. Pure. */
+export const likenessRef = (character) => (character?.refPicture?.figure && !isMinorSubject(likenessFig(character)) ? refOf(character.refPicture.figure) : null);
 /** An approved sheet's address keeps its key behind a `#`, which no request ever carries. → the key to draw from, or the address where there is none. Pure. */
 export const refOf = (url) => String(url || "").match(/#k=([0-9a-f]{40})$/)?.[1] || String(url || "").split("#")[0];
 export const withKey = (url, key) => (/^[0-9a-f]{40}$/.test(String(key || "")) ? `${String(url).split("#")[0]}#k=${key}` : String(url).split("#")[0]);

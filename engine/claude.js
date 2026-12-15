@@ -17,6 +17,7 @@ const MODEL_MAP = {
   "canon-keeper": "claude-haiku-4-5-20251001",   // CCODE-798, on the same trial footing as the minds: which of the things already so bear on this moment. It picks numbers off a list and writes nothing
   "continuity": "claude-haiku-4-5-20251001",   // CCODE-819, logged only: does a telling go against the record, or say what only the GM should know? It points at a line and copies a few words, and nobody waits for it
   "case-file": "claude-haiku-4-5-20251001",   // CCODE-824 (§18): the scene has left a question open, and nobody has decided what lies behind it. Asked once for each, up to five together, and nobody waits for it
+  "ask-answer": "claude-haiku-4-5-20251001",   // CCODE-846 (F249): an ask the GM sent no op for — did the telling say yes, no, or neither? One small read after the beat
   "how-it-ended": "claude-haiku-4-5-20251001",   // CCODE-823 (§19): the hour of a promise has gone by, or what it waited on has been told. Does the record show how it came out? Once or twice a day of the story, and nobody waits for it
   "regard": "claude-haiku-4-5-20251001",   // CCODE-838 (§26): did what the character just did serve what each person there wants, cut against it, or neither? One call for all of them, only when something was done, and nobody waits for it
   "gm-retell": "claude-sonnet-4-6",       // SNG-242 §5c: the state-safe "tell it again, richer" — re-renders PROSE only from a committed beat, never re-rolls

@@ -670,7 +670,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `battlescene.js`, `braids.js` |
 | `notFor` | 432 | `root`×432 | ✅ READ | `braids.js`, `entityDetail.js`, `generate.js` |
 | `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
-| `plainly` | 432 | `root`×432 | ✅ READ | `battlescene.js`, `casefile.js`, `ends.js` |
+| `plainly` | 432 | `root`×432 | ✅ READ | `battlescene.js`, `casefile.js`, `company.js` |
 | `tier` | 432 | `root`×432 | ✅ READ | `backfill.js`, `battle_turn.js`, `borncontract.js` |
 | `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |

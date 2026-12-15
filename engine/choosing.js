@@ -201,3 +201,43 @@ export function noteChoices(character, choices, ways, { theirs = 0, reach = 0 } 
   return character._choiceFit = { turns: log.turns + 1, choices: log.choices + own.length, fitting: log.fitting + own.filter(fits).length, hardestFits: log.hardestFits + (top < 0 || own.some(c => BANDS.indexOf(String(c.difficulty).replace(/_/g, " ")) === top && fits(c)) ? 1 : 0), hard: (log.hard || 0) + (isHard ? 1 : 0),
     withCompany: log.withCompany + (arr(ways.beside).length ? 1 : 0), theirs: log.theirs + theirs, reach: log.reach + reach };
 }
+
+// ⛔ CCODE-874 (Erik, U55: "The helper's." Aevi's playtest: "Ask Carol to set the rib" rolled on Maren's dice at a hidden 25 in 100, and the failure
+// was told as Carol's hands slipping. A bonesetter setting a rib is her craft, not Maren's). WHO DOES THE WORK ROLLS IT.
+const ASK_VERBS = "ask|asks|asking|have|has|having|let|lets|get|gets|bid|bids|beg|begs|need|needs|want|wants|leave it to";
+const NOT_WORK = new Set(["tell", "say", "speak", "talk", "explain", "describe", "share", "answer", "recount", "repeat", "remember", "come", "join", "follow",
+  "walk", "wait", "stay", "go", "leave", "sit", "rest", "listen", "be", "let", "give", "decide", "choose", "lead", "begin", "start", "meet", "stop",
+  "what", "whether", "if", "about", "why", "how", "who", "where", "when", "for", "which", "me", "us", "you", "him", "her", "them", "it", "and", "or", "but"]);
+const escRx = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** The present person an act asks to do the work — "ask Carol to set the rib", "have Ilse read the wall", "let Marrow take the oars" — or null. A
+ *  question ("ask Carol what…", "ask her whether…") and a favour of words or company ("ask Carol to tell me", "to come along") are not work: those stay the
+ *  player's plain ask (U48). `people`: `{ id, name, aliases }`. Pure. */
+export function askedToDo(words, people = []) {
+  const s = String(words || "").replace(/\s+/g, " ");
+  if (!s) return null;
+  for (const p of people || []) {
+    // the longest form of the name first, and the first form that is asked decides: "Carol Lyall to tell me" is not "Carol" asked to "Lyall"
+    const names = [...new Set([p?.name, ...(p?.aliases || []), String(p?.name || "").split(/[ ,(]/)[0]].filter(n => n && String(n).length >= 3))].sort((a, b) => b.length - a.length);
+    for (const n of names) {
+      const m = new RegExp(`\\b(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(n)}\\b(?:,[^,.;]{1,40},)?\\s+(?:[a-z]+ly\\s+)?(?:to\\s+)?([a-z]+)`, "i").exec(s);
+      if (!m) continue;
+      if (!NOT_WORK.has(m[1].toLowerCase())) return { id: p.id || null, name: p.name, verb: m[1].toLowerCase() };
+      break;
+    }
+  }
+  return null;
+}
+/** The helper's own action for the work: their best craft for it, at its rank, on its attribute; plain hands on the act's own attribute when they
+ *  have none for it. A craft is for the work when its function is one of the act's tags or the verbs of its words ("mend", "heal", "open").
+ *  Never a craft merely on the same attribute or in the same broad family: a lockpick is not for setting a rib, and neither is "empower".
+ *  The player's background, gear and new uses are not theirs. Pure. */
+export function helperAction(person, action = {}, { verbs = [] } = {}) {
+  const tags = new Set([...(action.intentTags || []), ...(action.tags || []), ...verbs].map(t => String(t).toLowerCase()).filter(Boolean));
+  const best = list => list.reduce((b, s) => (!b || (Number(s.rank) || 1) > (Number(b.rank) || 1) ? s : b), null);
+  const skills = (person?.skills || []).filter(s => s && s.id !== "_strike");
+  const s = best(skills.filter(k => tags.has(String(k.function || "").toLowerCase())));
+  return { ...action, label: `${action.label || "the work"} — ${person?.short || person?.name || "their"}'s hands`,
+    attribute: s?.attribute || action.attribute, subAttribute: s ? (s.subAttribute || null) : (action.subAttribute || null),
+    abilityLevel: s ? Math.max(1, Number(s.rank) || 1) : 0, abilityId: null, comboAbilities: [], novel: false, ownWork: null,
+    craft: s ? { id: s.id, name: s.name || s.id, rank: Math.max(1, Number(s.rank) || 1) } : null };
+}

@@ -44730,6 +44730,64 @@ console.log("\n── §559 · Insight pays a skill point at 7 and at 14 (CCODE-
     && /version: 102, id: "insight-skill-points", playerFacing: true,[\s\S]{0,400}const paid = applyLadderBonuses\(c, ladder\);/.test(R) && /one comes at Insight 7, and one at 14\./.test(R));
 }
 
+/* ═════ §560 — THE HELPER'S SHEET ROLLS THE WORK (CCODE-874) ═════ */
+// Erik, U55: "The helper's sheet rolls the work. The player rolls only the asking, and only if the asking is in doubt."
+console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ──");
+{
+  const { askedToDo, helperAction } = await import("../engine/choosing.js");
+  const P = [{ id: "carol", name: "Carol Lyall" }, { id: "ilse", name: "Ilse" }, { id: "marrow", name: "Marrow" }];
+  const who = w => askedToDo(w, P)?.id || null;
+  check("§560: ⛔ ASKED TO DO THE WORK is read from the act's words: set the rib, read the wall, take the oars, past a clause about who they are",
+    who("Ask Carol to set the rib") === "carol" && who("have Ilse read the wall") === "ilse" && who("let Marrow take the oars") === "marrow"
+    && who("Ask Carol, the bonesetter, to set it") === "carol" && askedToDo("Ask Carol to set the rib", P).verb === "set");
+  check("§560: …and a question or a favour of words or company is not work: those stay the player's own ask",
+    [who("Ask Carol what the fishers say about the pilings"), who("ask Marrow plainly whether the made thing is meant to end something"),
+     who("Ask Carol Lyall to tell me what she saw"), who("Tell Ilse the shape you found"), who("Ask Ilse to come along"), who("Set the rib myself")].every(x => x === null));
+  const person = { id: "carol", name: "Carol Lyall", short: "Carol", skills: [
+    { id: "bone_setting", name: "Bone-setting", function: "mend", attribute: "practical", subAttribute: "craft", rank: 3 },
+    { id: "lockwork", name: "Lockwork", function: "open", attribute: "practical", subAttribute: "craft", rank: 4 },
+    { id: "lift_me", name: "Lift Me", function: "empower", attribute: "social", subAttribute: "presence", rank: 5 }] };
+  const act = { label: "Ask Carol to set the rib", attribute: "practical", subAttribute: "craft", intentTags: ["mend"], abilityLevel: 2, abilityId: "my_craft", novel: true, ownWork: "trade" };
+  const a = helperAction(person, act), plain = helperAction(person, { ...act, intentTags: ["heal"] });
+  check("§560: ⛔ THEIR CRAFT FOR THE WORK at its rank, and nothing of the player's: no craft, no new use, no trade of theirs",
+    a.craft?.id === "bone_setting" && a.abilityLevel === 3 && a.subAttribute === "craft" && a.abilityId === null && a.novel === false && a.ownWork === null
+    && /— Carol's hands$/.test(a.label));
+  check("§560: …never a craft merely on the same attribute or in the same broad family: no craft for the work is plain hands, and the act's own verb finds one",
+    plain.craft === null && plain.abilityLevel === 0 && plain.attribute === "practical" && helperAction(person, { ...act, intentTags: [] }, { verbs: ["ask", "carol", "open", "it"] }).craft.id === "lockwork");
+  const A = rd("app.js");
+  check("§560: ⛔ THE BEAT ROLLS ON THEIR BODY; the asking is rolled first only when it is in doubt, and a refusal is the beat",
+    /const helper874 = usesAbility \? null : workerFor\(choice, action\);/.test(A)
+    && /const asking874 = helper874 && choice\.askInDoubt \? resolveAction\(/.test(A)
+    && /const resolution = refused874 \? asking874 : helper874 \? resolveAction\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\} \}\) : resolveAction\(/.test(A)
+    && /jobPersonFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\)/.test(A));
+  check("§560: …their work costs the player no energy and is not the player's practice; the card shows THEIR odds",
+    /applyEnergyCost\(character, usesAbility \? energyCost : helper874 && !refused874 \? 0 : undefined, CONTENT\.rules\)/.test(A)
+    && /if \(!helper874\) recordAspirationProgress\(character, action, fullCatalog\(\)\);/.test(A)
+    && /if \(helper\) return successChance\(\{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\} \}\);/.test(A));
+  const { resolutionForGM } = await import("../engine/gm.js");
+  const G = rd("engine/gm.js");
+  const told = resolutionForGM({ action: { label: "Ask Carol to set the rib — Carol's hands" }, degree: "failure", roll: 80, chance: 55, crafts: [], doneBy: { name: "Carol Lyall", craft: "Bone-setting", rank: 3, asked: "unrolled" } });
+  const no = resolutionForGM({ action: { label: "Ask Carol: set the rib" }, degree: "failure", roll: 80, chance: 40, crafts: [], doneBy: { name: "Carol Lyall", asked: "refused" } });
+  check("§560: ⛔ THE GM IS TOLD WHOSE HANDS: their slip is theirs, and the plain-means line does not contradict it; a refusal is told as one",
+    /WHOSE HANDS: Carol Lyall did this work, on THEIR own skill \(Bone-setting, rank 3\)/.test(told) && /the asking was never in doubt/.test(told) && !/NO CRAFT WAS USED/.test(told)
+    && /THEY SAID NO: the player asked Carol Lyall/.test(no) && /the work is not done this beat/.test(no));
+  check("§560: …and the GM can name the helper: doneBy and askInDoubt in both schemas, carried through the act parser",
+    (G.match(/"doneBy": /g) || []).length >= 2 && /"encounterId": null, "doneBy": null, "askInDoubt": false,/.test(G)
+    && /doneBy: raw\?\.doneBy && !raw\?\.abilityId \? smartClamp\(String\(raw\.doneBy\), 60\) : null, askInDoubt: !!raw\?\.askInDoubt,/.test(G)
+    && /doneBy: intent\.doneBy \|\| null, askInDoubt: !!intent\.askInDoubt,/.test(A));
+  const { loadContentHeadless: lch560 } = await import("./headless_content.mjs");
+  const C560 = await lch560();
+  const J560 = await import("../engine/jobs.js"), R560 = await import("../engine/resolve.js");
+  const p = J560.jobPersonFor({ name: "x", npcRegistry: {} }, "aldous_thorne_border", { content: C560, worldDay: 40 });
+  const loc = C560.locations[Object.keys(C560.locations)[0]];
+  const hx = helperAction(p, { label: "Ask Aldous to bind the wound", attribute: "practical", subAttribute: "craft", intentTags: ["heal"], abilityLevel: 0 });
+  const body = { attributes: p.sheet.attributes, subAttributes: p.sheet.subAttributes, energy: 100 };
+  const theirs = R560.successChance({ character: body, action: hx, location: loc, rules: C560.rules, aptitudeMods: {} });
+  const mine = R560.successChance({ character: { attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, subAttributes: {}, energy: 100 }, action: { ...hx, abilityLevel: 0, attribute: "practical", subAttribute: "craft" }, location: loc, rules: C560.rules, aptitudeMods: {} });
+  check(`§560: on a real sheet: Aldous Thorne binds the wound with ${hx.craft?.name || "plain hands"} at ${theirs} in 100, where a level-1's own hands would be ${mine}`,
+    !!hx.craft && theirs > mine);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

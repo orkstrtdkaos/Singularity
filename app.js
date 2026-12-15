@@ -50,7 +50,7 @@ import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
-import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { askedToDo, helperAction, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
@@ -69,7 +69,7 @@ import { composeImagePrompt } from "./engine/imageprompt.js";   // CCODE-190: co
 import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
 import { grantCeiling, evolutionBudget, recordEvolution, foldGrants, canDerive, madeAtLevelOf } from "./engine/earnedpower.js"; // SNG-251 §2c · SNG-659 §2b: the level an item was made at/§4: the earned-power economy (ceiling = f(level, craft rank); ~1 evolution/day)
 import { newClock, readClock, advanceClock, nightHours, toldHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
-import { smartClamp, playerText, normName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
+import { smartClamp, playerText, normName, resolveByName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
 import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/library.js";
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.18";
+const APP_VERSION = "2.39.19";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -16056,10 +16056,26 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
     // CCODE-746: and how hard it will be spent
 }
 /** The same for a choice nobody is drawing. Null with no place to stand. */
+/** ⛔ CCODE-874 (U55) — THE PERSON HERE AN ACT ASKS TO DO THE WORK, as a body the dice can roll: named by the GM (`doneBy`) or in the act's own words
+ *  ("ask Carol to set the rib"). Null when nobody is asked, or they are not on record to be rolled: then the player rolls, as before. */
+function workerFor(choice, action) {
+  const here = peopleHere();
+  const named = choice?.doneBy ? resolveByName(choice.doneBy, here) : null;
+  const who = named || askedToDo(choice?.exactWords || choice?.label, here);
+  if (!who?.id) return null;
+  let person = null;
+  try { person = jobPersonFor(character, who.id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { person = null; }
+  if (!person || person.isYou) return null;
+  return { id: person.id, name: person.name, short: person.short, body: { attributes: person.sheet.attributes, subAttributes: person.sheet.subAttributes, energy: 100, level: person.level },
+    action: helperAction(person, action, { verbs: [who.verb, ...String(choice?.label || "").toLowerCase().match(/[a-z]+/g) || []] }) };
+}
 function cardChance(c) {
   const location = CONTENT.locations?.[character.currentLocationId], rules = CONTENT.rules; if (!c || !location) return null;
   const sp = spendOf(c), action = { label: c.label || "", attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, ownWork: c.ownWork || null, tags: c.intentTags || [], abilityLevel: sp.crafts.length ? sp.level : 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
   Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
+  // ⛔ CCODE-874 (U55): a choice that asks someone here to do the work shows THEIR odds, the ones the beat will roll
+  const helper = sp.crafts.length ? null : workerFor(c, { ...action, intentTags: c.intentTags || [] });
+  if (helper) return successChance({ character: helper.body, action: helper.action, location, rules, aptitudeMods: {} });
   return chanceOnCard(c, action, { location, rules, mods: aptitudeMods(character, rules.playerAptitudes), sp });
 }
 
@@ -16508,13 +16524,19 @@ async function onChoice(choice) {
   const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.intentTags, CONTENT.rules, character, aimWords(choice));
   const aff = affinityFor(action, location);
   const iMod = usesAbility ? effectMod(intensity, CONTENT.intensity) : 0;
-  const resolution = resolveAction({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
+  // ⛔ CCODE-874 (Erik, U55: "The helper's sheet rolls the work. The player rolls only the asking, and only if the asking is in doubt."). Somebody here asked
+  // to do the work does it on their own sheet; when they might say no, the player's asking is rolled first, and a refusal is the beat.
+  const helper874 = usesAbility ? null : workerFor(choice, action);
+  const asking874 = helper874 && choice.askInDoubt ? resolveAction({ character, action: { ...action, label: `Ask ${helper874.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null }, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
+  const refused874 = !!asking874 && /failure/.test(asking874.degree);
+  const resolution = refused874 ? asking874 : helper874 ? resolveAction({ character: helper874.body, action: helper874.action, location, rules: CONTENT.rules, aptitudeMods: {} }) : resolveAction({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
     helps: [{ label: "your companion", value: comp.bonus }, { label: "what this place favours", value: aff.bonus }, { label: `spent as ${intensity}`, value: iMod }], substratePenalty: substrate?.chancePenalty || 0 });
   // SNG-169 §2c: keep the ITEM helpers separately. `equipHelpers` mixes items and companions, and
   // the roll receipt makes item names tappable — a companion name looked up as an item would
   // silently do nothing. Both lists are kept: equipHelpers stays for the bond-growth check above.
-  if (equip.bonus + comp.bonus > 0) { resolution.equipHelpers = [...equip.helpers, ...comp.helpers]; resolution.itemHelpers = [...equip.helpers]; }
-  if (aff.bonus !== 0) resolution.locationAffinity = affinityReceipt(aff);
+  if (helper874) resolution.doneBy = { id: helper874.id, name: helper874.name, craft: helper874.action.craft?.name || null, rank: helper874.action.abilityLevel, asked: asking874 ? (refused874 ? "refused" : "agreed") : "unrolled" };
+  if (!helper874 && equip.bonus + comp.bonus > 0) { resolution.equipHelpers = [...equip.helpers, ...comp.helpers]; resolution.itemHelpers = [...equip.helpers]; }
+  if (!helper874 && aff.bonus !== 0) resolution.locationAffinity = affinityReceipt(aff);
   if (usesAbility) { resolution.intensity = intensity; resolution.intensityBy = spend.by; resolution.energySpent = energyCost; }
   if (usesAbility && intensity !== "standard") resolution.intensitySays = spend.crafts.map(c => ({ name: c.name, says: intensitySays(fullCatalog()[c.id], intensity, c.level).says })).filter(x => x.says);
   resolution.crafts = spend.crafts.map(c => ({ id: c.id, name: c.name, cost: c.cost }));   // the narrator and the roll line both name them
@@ -16580,7 +16602,7 @@ async function onChoice(choice) {
     if (heldAb?.conserveSuppresses) resolution.conserveNote = smartClamp(String(heldAb.conserveSuppresses), 300);
   }
   { const before = Number(character.energy) || 0;
-    character.energy = applyEnergyCost(character, usesAbility ? energyCost : undefined, CONTENT.rules);
+    character.energy = applyEnergyCost(character, usesAbility ? energyCost : helper874 && !refused874 ? 0 : undefined, CONTENT.rules);   // CCODE-874: their hands did the work
     resolution.energyTaken = before - character.energy;
     if (usesAbility && action.novel && spend.novelExtra) resolution.novelExtra = spend.novelExtra;   // ⛔ R7 (CCODE-864): what the new ground cost, for the receipt's line
     if (usesAbility && pendingArcCostNote?.text) resolution.energyArc = pendingArcCostNote.text; }
@@ -16592,7 +16614,7 @@ async function onChoice(choice) {
     // SNG-010C: a cast channeled with a bond-source companion present wakes evolving gear
     itemsAdvanced = noteCoUseAndRefresh(character, { bearers: bearersOf(character), usedAbilityIds: usedIds, activeCompanionIds: activeCompanions(character, CONTENT.companions).map(c => c.id), catalog: CONTENT.items });
     if (usedIds.length) notePerception(character, character.currentLocationId, hereNow(), { visited: true, usedAbilityIds: usedIds }, CONTENT.rules);
-    recordAspirationProgress(character, action, fullCatalog());
+    if (!helper874) recordAspirationProgress(character, action, fullCatalog());   // CCODE-874: somebody else's work is not the player's practice
     // SNG-011: precursor peril — using these changes you (extra alignment drift along the ability's axes)
     for (const id of usedIds) {
       const ab = fullCatalog()[id];
@@ -16773,6 +16795,7 @@ async function onFreeform(text) {
     noveltyHint: intent.noveltyHint || "", stretch: intent.stretch || null,   // ⛔ R7 (CCODE-864)
     trivial: !!intent.trivial,
     ownWork: intent.ownWork || null,   // ⛔ P17
+    doneBy: intent.doneBy || null, askInDoubt: !!intent.askInDoubt,   // ⛔ CCODE-874 (U55)
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
   });

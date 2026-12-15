@@ -30802,7 +30802,8 @@ function sbReviewCard(turn, skills) {
   const line = (k) => {
     const picked = (turn.sel[k] || []).map(i => skills[i]).filter(Boolean);
     if (!picked.length) return `<div class="sb-review-line dim">${esc(k)} — <em>skipped</em>${k === "sense" && !turn.senseDone ? ` <span class="hint">You act without looking first, so they get their read of you. Edit goes back to it.</span>` : ""}</div>`;
-    const names = picked.map(x => esc(x.name)).join(" \u22c8 ");
+    // Aevi's F322: which of the craft's moves it is. "Folded Pace" alone is a break, a move or a strike, and this card is the last look.
+    const names = picked.map(x => `${esc(x.name)}${x.function && !String(x.name).toLowerCase().includes(String(x.function).toLowerCase()) ? ` <span class="hint">${esc(x.function)}</span>` : ""}`).join(" \u22c8 ");
     const txt = turn.text[k] ? ` <span class="hint">“${esc(turn.text[k])}”</span>` : "";
     return `<div class="sb-review-line"><strong>${esc(k)}</strong> — ${names}${picked.length > 1 ? ' <span class="sb-braid-note">braided</span>' : ""}${txt}</div>`;
   };
@@ -32549,8 +32550,9 @@ function renderPlay(turn, opts = {}) {
                 .filter(x => x.f?.can);
             } catch { fin = []; }
             if (!fin.length) return "";
-            const named = fin.slice(0, 2).map(x => esc(x.s.name)).join(" or ");
-            const more = fin.length > 2 ? ` (+${fin.length - 2} more)` : "";
+            const own = [...new Set(fin.map(x => x.s.name))];   // Aevi's F322: one craft with two finishing moves read "Folded Pace or Folded Pace"
+            const named = own.slice(0, 2).map(n => esc(n)).join(" or ");
+            const more = own.length > 2 ? ` (+${own.length - 2} more)` : "";
             return `<div class="enc-frame-collapse">⚡ <strong>${named}</strong>${more} could end this in one beat — declare it as your ACTION. All or nothing: a clean crit collapses it, a botch turns it worse.</div>`;
           })()
         : `<div class="enc-frame-collapse dim">⚑ Too great to end in one stroke — you'll have to work it through.</div>`;

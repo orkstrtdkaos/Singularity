@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 167,
+  "xp": 177,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -65,7 +65,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 89,
+  "energy": 84,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -127,6 +127,42 @@
         ]
       },
       "pinned": true
+    },
+    {
+      "id": null,
+      "name": "Marsh Duck",
+      "kind": "consumable",
+      "qty": 1,
+      "description": "A fat marsh duck, brought down with the hand-axe in the Mudrun reeds at dusk. Still warm.",
+      "effects": {
+        "energy": 15
+      },
+      "consumable": true,
+      "_contract": {
+        "verdict": "reject",
+        "missing": [
+          "id"
+        ],
+        "vague": []
+      }
+    },
+    {
+      "id": null,
+      "name": "Coot",
+      "kind": "consumable",
+      "qty": 1,
+      "description": "A plump coot taken in the Mudrun reeds, lean but good eating.",
+      "effects": {
+        "energy": 10
+      },
+      "consumable": true,
+      "_contract": {
+        "verdict": "reject",
+        "missing": [
+          "id"
+        ],
+        "vague": []
+      }
     }
   ],
   "deeds": [
@@ -283,40 +319,26 @@
         "degree": "failure",
         "at": "2026-12-15T23:38:46.012Z",
         "day": 7
+      },
+      {
+        "player": "Take the hand-axe and your hunting skill into the reeds before the light goes, and come back with something to trade for a berth",
+        "summary": "Brynjar hunted the Mudrun reeds at dusk with the hand-axe and came back with a marsh duck and a coot to trade for a berth.",
+        "narration": "You take the hand-axe and go into the reeds while the light is still orange, leaving the waterskin and the pack against a hull-prop where the woman with the mallet can see them. Freki follows at your knee. The mud sucks at your boots, and you stay on the stems that hold. A hundred paces in, he stops dead with his nose pointed at a channel of black standing water, and you lower yourself behind a clump of bulrush and wait.\n\nThe heron-flock comes in low as the light goes grey. You take the throw from a kneeling crouch, flat and quick, the way you were taught to throw for a rabbit in a hedge. The axe turns once and takes a fat marsh duck across the neck. It thrashes, and Freki is on it before the reeds settle. You come back with two more birds than you went in for. The second was a fool of a coot that stood and watched you.\n\nThe mudbank has gone grey by the time you walk out of the reeds. Woodsmoke still hangs past the last hull, and the mallet has stopped. The woman looks up from the fire and counts the birds in your hand, then looks at your face. She says nothing yet. The crews are lighting lamps, and the boats leave at first light.\n\n*✦ Marsh Duck — added to your pack.*\n*✦ Coot — added to your pack.*",
+        "degree": "success",
+        "at": "2026-12-15T23:39:43.462Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You walk the length of the mudbank and make the offer to the woman with the mallet, loud enough for the whole yard to hear: every hull watched through the night, from dusk to first light, for one berth on any boat that goes north. You plant your feet and keep your voice level and steady, the way you would hold a line. Freki sits against your leg and looks at each crew in turn, so the offer comes with a hound that will not sleep.\n\nThe woman lets the mallet rest on her thigh. \"We pull the keels up on props because the river wants them back. Nobody's stolen a hull off this bank in twenty years, and the ones who tried found the Mudrun in no hurry to give them up.\" She says it without edge. Further along the bank the stooped man has stopped hauling to listen. He shakes his head once and goes back to the prop, and the girl does not look up. Whatever you offered, they have no use for it, and nobody calls you back.\n\nThe orange light has gone dull on the hulls and the wind off the water has cooled. Your stomach turns over, empty. Past the last boat the fire burns low and steady, and the woman, already bent to her work again, tells you without looking up that you can sit at it if you keep to the edge. Your hands are good and your offer was fair, but the boats leave at first light and you still have no berth.",
-      "sceneSummary": "Brynjar offered to guard the whole Mudrun boat-yard overnight for a berth; the crews refused, though the woman with the mallet let him use the fire.",
+      "narration": "You take the hand-axe and go into the reeds while the light is still orange, leaving the waterskin and the pack against a hull-prop where the woman with the mallet can see them. Freki follows at your knee. The mud sucks at your boots, and you stay on the stems that hold. A hundred paces in, he stops dead with his nose pointed at a channel of black standing water, and you lower yourself behind a clump of bulrush and wait.\n\nThe heron-flock comes in low as the light goes grey. You take the throw from a kneeling crouch, flat and quick, the way you were taught to throw for a rabbit in a hedge. The axe turns once and takes a fat marsh duck across the neck. It thrashes, and Freki is on it before the reeds settle. You come back with two more birds than you went in for. The second was a fool of a coot that stood and watched you.\n\nThe mudbank has gone grey by the time you walk out of the reeds. Woodsmoke still hangs past the last hull, and the mallet has stopped. The woman looks up from the fire and counts the birds in your hand, then looks at your face. She says nothing yet. The crews are lighting lamps, and the boats leave at first light.\n\n*✦ Marsh Duck — added to your pack.*\n*✦ Coot — added to your pack.*",
+      "sceneSummary": "Brynjar hunted the Mudrun reeds at dusk with the hand-axe and came back with a marsh duck and a coot to trade for a berth.",
       "choices": [
         {
-          "label": "Take the woman's leave and sit at the edge of her fire to rest and think",
+          "label": "Lay the birds at the woman's fire and ask what they are worth to her crew",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "comfort",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Ask the woman with the mallet plainly what a berth costs, and whether any crew sails short a hand tomorrow",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "negotiate",
@@ -329,21 +351,20 @@
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
-          "askInDoubt": true,
+          "askInDoubt": false,
           "emergenceId": null,
-          "_n": 1
+          "_n": 0
         },
         {
-          "label": "Take the hand-axe and your hunting skill into the reeds before the light goes, and come back with something to trade for a berth",
+          "label": "Pluck and spit the birds yourself, and offer the crews a hot meal before dark for a word at first light",
           "attribute": "practical",
           "subAttribute": "craft",
           "axes": {},
-          "difficulty": "hard",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
-            "scout",
-            "gamble"
+            "craft",
+            "negotiate"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -354,24 +375,45 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Walk the far end of the bank for a crew or captain not yet asked, and make your case to them one at a time",
+          "label": "Offer the whole catch and your watch through the night to the stooped man's crew, and say you will not leave the bank until they find you a place on a hull",
           "attribute": "social",
-          "subAttribute": "rapport",
+          "subAttribute": "presence",
           "axes": {},
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "scout"
+            "risky"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Cook the catch at the free fire, eat, and let Freki have his share before you turn in",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "sustain"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": "routine",
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
@@ -382,35 +424,50 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0
+        "energy": 0,
+        "inventoryAdd": [
+          {
+            "name": "Marsh Duck",
+            "kind": "consumable",
+            "description": "A fat marsh duck, brought down with the hand-axe in the Mudrun reeds at dusk. Still warm.",
+            "consumable": true,
+            "effects": {
+              "energy": 15
+            }
+          },
+          {
+            "name": "Coot",
+            "kind": "consumable",
+            "description": "A plump coot taken in the Mudrun reeds, lean but good eating.",
+            "consumable": true,
+            "effects": {
+              "energy": 10
+            }
+          }
+        ],
+        "xp": 5
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "brynjar-andyrsson-thread",
-          "note": "Offered to guard every hull on the Mudrun mudbank through the night for a berth; refused by the crews. Still no passage north, and the boats leave at first light."
-        }
-      ],
+      "questUpdates": [],
       "scene": {
-        "setting": "Outdoors on the Mudrun's mudbank at dusk, the orange light fading to grey among the tarred flat-bottomed boats propped on their keels. Woodsmoke rises from the fire past the last hull. The wind off the water is cooling.",
+        "setting": "Outdoors on the Mudrun's mudbank at dusk, coming out of the reeds into the last grey light among the tarred flat-bottomed boats propped on their keels. Woodsmoke hangs past the last hull, and the wind off the water is cooling.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "sitting against Brynjar's leg, watching the crews"
-          },
-          {
-            "name": "the stooped man",
-            "state": "back at his prop, hauling his hull upright"
-          },
-          {
-            "name": "the girl at the prop",
-            "state": "shoulder to the planking, not looking up"
+            "state": "at your knee, muddy to the shoulder, still smelling of duck"
           },
           {
             "name": "the woman with the mallet",
-            "state": "bent to her work again, having told you the fire is free to sit at"
+            "state": "at her fire, looking from the birds to your face"
+          },
+          {
+            "name": "the stooped man",
+            "state": "at his hull, lighting a lamp"
+          },
+          {
+            "name": "the girl at the prop",
+            "state": "stowing tools under the hull, glancing at the birds"
           }
         ],
         "objects": [
@@ -419,7 +476,8 @@
           "Traveler's Pack",
           "Hand-Axe",
           "Round Shield",
-          "woodsmoke past the last hull"
+          "a marsh duck and a coot",
+          "the carters' fire past the last hull"
         ],
         "threads": [
           "no berth on a northbound boat, which leave at first light",
@@ -427,33 +485,41 @@
           "your hunger after a day on short rations"
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "gen-the-coast-road-toward-the-mudrun",
+          "here": false
+        }
+      ],
       "factUpdates": [],
+      "placeUpdates": [],
+      "codexUpdates": [],
       "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "pressing the offer along the mudbank until the light dulled"
+        "hoursPassed": 1.5,
+        "why": "an hour or so in the reeds, hunting till dusk"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the Mudrun's mudbank at dusk, the orange light fading to grey among the tarred flat-bottomed boats propped on their keels. Woodsmoke rises from the fire past the last hull. The wind off the water is cooling.",
+      "setting": "Outdoors on the Mudrun's mudbank at dusk, coming out of the reeds into the last grey light among the tarred flat-bottomed boats propped on their keels. Woodsmoke hangs past the last hull, and the wind off the water is cooling.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "sitting against Brynjar's leg, watching the crews"
-        },
-        {
-          "name": "the stooped man",
-          "state": "back at his prop, hauling his hull upright"
-        },
-        {
-          "name": "the girl at the prop",
-          "state": "shoulder to the planking, not looking up"
+          "state": "at your knee, muddy to the shoulder, still smelling of duck"
         },
         {
           "name": "the woman with the mallet",
-          "state": "bent to her work again, having told you the fire is free to sit at"
+          "state": "at her fire, looking from the birds to your face"
+        },
+        {
+          "name": "the stooped man",
+          "state": "at his hull, lighting a lamp"
+        },
+        {
+          "name": "the girl at the prop",
+          "state": "stowing tools under the hull, glancing at the birds"
         }
       ],
       "objects": [
@@ -462,7 +528,8 @@
         "Traveler's Pack",
         "Hand-Axe",
         "Round Shield",
-        "woodsmoke past the last hull"
+        "a marsh duck and a coot",
+        "the carters' fire past the last hull"
       ],
       "threads": [
         "no berth on a northbound boat, which leave at first light",
@@ -470,15 +537,14 @@
         "your hunger after a day on short rations"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 6,
-    "realAnchor": null,
-    "part": 0.5
+    "hour": 8,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -1674,7 +1740,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 17,
+    "turnsSinceOffer": 18,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9883,17 +9949,17 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.0476466495779877,
-    "cerebral": 8.58688499370869,
-    "strategic": 8.262802255798386,
-    "ruthless": 0.7799902916787902,
-    "social": 9.304593154302012,
-    "cautious": 13.72791952446326,
-    "generous": 1.3964313561626687,
-    "patient": 1.8572624057099323,
-    "risky": 0.7763296208564376,
-    "craft": 0.8590683010253904,
-    "carousing": 0.975
+    "leadership": 2.971455483338538,
+    "cerebral": 8.372212868865972,
+    "strategic": 9.056232199403427,
+    "ruthless": 0.7604905343868205,
+    "social": 9.07197832544446,
+    "cautious": 13.384721536351678,
+    "generous": 1.361520572258602,
+    "patient": 1.810830845567184,
+    "risky": 0.7569213803350267,
+    "craft": 0.8375915934997556,
+    "carousing": 1.950625
   },
   "aptitudes": [
     "silver_tongue",
@@ -9901,7 +9967,7 @@
     "stalwart",
     "banner"
   ],
-  "actionCount": 78,
+  "actionCount": 79,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11055,8 +11121,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377926012,
-  "rev": 367,
+  "updatedAt": 1797377983462,
+  "rev": 368,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11556,14 +11622,18 @@
         "dangerLevel": 2,
         "_gen": {
           "type": "location",
-          "tier": "fresh",
-          "engagementScore": 2,
+          "tier": "established",
+          "engagementScore": 4,
           "birthWeight": 1,
           "rating": null,
           "attentionHistory": [
             {
               "kind": "revisit",
               "day": 5
+            },
+            {
+              "kind": "interact",
+              "day": 7
             }
           ],
           "createdDay": 5,
@@ -11574,7 +11644,7 @@
             "day": null,
             "hint": "transit"
           },
-          "lastAttentionDay": 5
+          "lastAttentionDay": 7
         },
         "worldPos": {
           "colatitude": 0.6,
@@ -11632,7 +11702,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 45,
+    "the_center": 46,
     "the_palelands": 3
   },
   "practice": {
@@ -11787,10 +11857,10 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:38:45.999Z",
+      "lastAt": "2026-12-15T23:39:43.314Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 15
+      "beats": 16
     }
   ],
   "_pendingArrival": null,
@@ -11806,17 +11876,17 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 76,
-    "choices": 76,
-    "scene": 76,
-    "npcUpdates": 61,
+    "sceneSummary": 77,
+    "choices": 77,
+    "scene": 77,
+    "npcUpdates": 62,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 67,
+    "timeOps": 68,
     "codexUpdates": 47,
-    "sceneEnded": 30,
-    "characterDeltas": 37,
+    "sceneEnded": 31,
+    "characterDeltas": 38,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
@@ -11827,7 +11897,7 @@
     "threadOps": 1,
     "_drains": 1
   },
-  "_opTurns": 76,
+  "_opTurns": 77,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11951,10 +12021,10 @@
     "guard": 2,
     "sustain": 3,
     "study": 10,
-    "travel": 18,
+    "travel": 19,
     "ask": 2,
     "lead": 2,
-    "scout": 8,
+    "scout": 9,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
@@ -11963,7 +12033,7 @@
     "persuade": 3,
     "risky": 1,
     "craft": 1,
-    "gamble": 1,
+    "gamble": 2,
     "defend": 1
   },
   "aptitudeEarnCount": {
@@ -12634,9 +12704,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 8,
+    "acts": 9,
     "sent": {
-      "scene": 7,
+      "scene": 8,
       "journey": 1
     },
     "missed": 1,
@@ -12660,7 +12730,7 @@
         "over": true
       }
     },
-    "n": 15,
+    "n": 16,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 2,
     "asked": 2,
@@ -12683,30 +12753,30 @@
       }
     ]
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 3,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 15,
-    "choices": 53,
-    "fitting": 35,
+    "turns": 16,
+    "choices": 57,
+    "fitting": 36,
     "hardestFits": 8,
-    "hard": 13,
-    "withCompany": 15,
+    "hard": 14,
+    "withCompany": 16,
     "theirs": 4,
     "reach": 2
   },
   "_choiceLed": [
-    "order_sense",
+    "",
     "",
     ""
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 15,
+    "read": 16,
     "found": 0,
     "last": []
   },
-  "_sincePair": 20,
+  "_sincePair": 21,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12827,7 +12897,7 @@
         "Ragnar left widdershins alone and told nobody where"
       ],
       "day": 4,
-      "beats": 11,
+      "beats": 12,
       "at": "the_crossing",
       "on": true,
       "seen": 7,
@@ -12879,7 +12949,7 @@
         "your hunger after a day on short rations"
       ],
       "day": 6,
-      "beats": 4,
+      "beats": 5,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 7,
@@ -12958,7 +13028,7 @@
         "no berth on a northbound boat, which leave at first light"
       ],
       "day": 6,
-      "beats": 1,
+      "beats": 2,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 7,
@@ -12993,22 +13063,6 @@
   ],
   "_caseNo": 7,
   "storyBefore": [
-    {
-      "player": "Take the fire-pits one at a time and stand your ground, naming Ragnar and the Redline until someone gives you a straight answer",
-      "summary": "Brynjar worked the Marchward fire-pits one by one and got a straight answer from a grey-bearded Redline man: Ragnar left alone, widdershins, before dawn two days back, and told no one where.",
-      "narration": "You stop asking in passing and start asking in order. You take the first pit, stand square at its edge with the flame between you and the circle, and give the room one name and one people: Ragnar Solmyr, a Redline man, jawbone necklace, hard-built. You do not shift your weight or look away while you say it. At the second pit you say it the same way, and you listen to the pit rather than the man you spoke to. Order-Sense has you reading who looks at whom when the name lands. A woman picks at a boot-strap. A man shrugs a little too evenly. At the second pit three people do the same small thing together, and none of them looks toward the Hub Hall, where you wrote the name this morning.\n\nAt the third pit the woman with the split lip has gone. In her place a squat, grey-bearded Redline man sits with a bowl on his knee, and his eyes sit on you without warming. He lets you finish. Then he says, \"He drilled the yards two mornings back and he drank here that night. He was gone before the bells, heading widdershins with a pack and no company. He said nothing about a message, and I did not ask.\" He tips his bowl toward the dark past the last fire. \"If he wanted to be found, he would have told someone where to look.\"\n\nThat is a straight answer, and it is the one you were afraid of. Ragnar left by choice, alone, before you wrote his name on the board. Freki presses against your thigh and watches the gap between the fires. The smoke drifts east across the packed earth. Nobody here has any more to give you.",
-      "degree": "success",
-      "at": "2026-12-15T23:25:54.444Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        }
-      ]
-    },
     {
       "player": "Let it rest, go back to the Crow and Thistle, and decide in the morning whether Mudrun or Longshore",
       "summary": "Brynjar left the fire-pits, returned to the Crow and Thistle, and went to bed to choose between the Mudrun and Longshore in the morning.",
@@ -13201,5 +13255,10 @@
       "worldDay": 168,
       "actionCount": 77
     }
-  ]
+  ],
+  "_framesTold": {
+    "warned": 1,
+    "again": 0,
+    "last": []
+  }
 }

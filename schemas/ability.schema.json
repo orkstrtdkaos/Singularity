@@ -54,6 +54,11 @@
    "minLength": 1,
    "description": "CCODE-862 (the one list §2.1): the approved one-line look of the craft's power: the effect alone, its colour, its shape and how it moves. Aevi writes it and Erik approves it; the Author page draws a picture from it."
   },
+  "powerSubjects": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Spec §31.2 (Erik, 2026-12-15): what is in the craft's showcase picture besides the effect: an object, a creature, or people. People are nobody in particular, of the craft's own people, the face turned away, in shadow or small. A craft aimed at someone shows who it lands on. Absent: the effect in its people's place and nothing else."
+  },
   "notFor": {
    "type": [
     "string",

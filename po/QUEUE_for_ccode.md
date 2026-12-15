@@ -9,7 +9,7 @@
 
 ## ⛔ OPEN
 
-### 🎨 2026-12-15 11:30 · A POWER IN ITS WORLD (spec §31). Erik: "each skill should have a backdrop of its tradition... add subjects"
+### 🎨 2026-12-15 11:30 · A POWER IN ITS WORLD (spec §31). Erik: "each skill should have a backdrop of its tradition... add subjects" · ✅ 2.39.10 (CCODE-865)
 Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, written by Aevi (24 lines; all tests pass). Build:
 - an optional `powerSubjects` line on crafts;
 - the Power looks section drawing a **showcase** (the line, its subjects, the tradition's backdrop) and, on approval, a **reference** (the effect alone, on plain ground) for fights, the way legends do it in CCODE-842;

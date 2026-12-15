@@ -1373,7 +1373,7 @@ Erik, after the first power pictures: "each skill should have a backdrop of its 
 
 People are unnamed and of the tradition's own people in their dress. Their faces are turned, shadowed or small, so no picture invents a face that a reference will later contradict. A craft aimed at someone (a strike, a sway, a disarm) shows who it lands on. A craft with no `powerSubjects` shows the effect in its backdrop and nothing else.
 
-**31.3 Two pictures from one draw, as for legends (CCODE-842).**
+**31.3 Two pictures from one draw, as for legends (CCODE-842).** ✅ **2.39.10** (CCODE-865).
 - **The showcase:** the power in its backdrop, with its subjects. This is what the card, the energy map's tiles and the craft's page show.
 - **The reference:** the effect alone, on plain ground, made from the approved showcase. It's what fight pictures are handed. §25b's reason for "effect alone" still holds for references, because a painter paints every body it's told of.
 

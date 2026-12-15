@@ -39,7 +39,7 @@ file is replaced.**
 
 | bucket | n | means |
 |---|---|---|
-| ✅ **READ** | **105** | a play-path file names it outside a comment |
+| ✅ **READ** | **106** | a play-path file names it outside a comment |
 | ⛔ **DARK** | **14** | **no literal reader anywhere** — see the four lies below |
 | ⚠️ **CI-ONLY** | **2** | the only consumer is a test. **That is a real consumer for correctness and not one for play** |
 | ⚠️ **COLLISION** | **0** | the name is live, but on a *different owner* |
@@ -735,6 +735,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `peril` | 6 | `root`×6 | ✅ READ | `art.js`, `gm.js`, `spectrum.js` |
 | `persistUntilHealed` | 6 | `tree`×6 | ✅ READ | `battle_turn.js`, `capabilities.js`, `conditions.js` |
 | `requiresSelf` | 6 | `mechanic`×6 | ✅ READ | `skill_battle.js` |
+| `powerSubjects` | 5 | `root`×5 | ✅ READ | `sheets.js`, `app.js` |
 | `summon` | 5 | `root`×5 | ✅ READ | `combatants.js`, `encounters.js`, `gm.js` |
 | `wildVariance` | 5 | `root`×5 | ✅ READ | `resolve.js`, `app.js` |
 | `backlashRungNone` | 3 | `root`×3 | ✅ READ | `progression.js`, `app.js` |

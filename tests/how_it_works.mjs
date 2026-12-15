@@ -44242,9 +44242,9 @@ console.log("\n── §546 · power looks on the Author page (CCODE-862) ──
     rj("schemas/ability.schema.json").properties?.powerLook?.type === "string" && rj("schemas/ability.schema.json").additionalProperties === false);
   check("§546: the Author page shows the section and wires its buttons, after the reference pictures",
     /\$\{powerLooksHtml\(\)\}/.test(A) && /wireSheets\(app\);\n\s+wirePowerLooks\(app\);/.test(A)
-    && /data-power-draw>\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /data-power-yes>Approve/.test(A));
+    && /data-power-draw="\$\{kind\}">\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /data-power-yes="\$\{kind\}">Approve/.test(A));   // §31.3: a door per picture
   check("§546: ⛑ an approved one is kept for everybody as a 'power' look, as a legend's power picture is",
-    /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, got\.key\), [^}]*kind: "power", authored: true[^}]*\}\), "power"\)/.test(A));
+    /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, key\), [^}]*kind, authored: true, \.\.\.also \}\), kind\)/.test(A) && /await keep\("power", url, got\.key/.test(A));   // §31.3: the plain one, made from the showcase
   const withLine = Object.values(C.abilities || {}).filter(a => S.craftPowerFig(a)).length;
   check("§546: ⛑ with no line in yet the section says how one arrives, rather than showing nothing", /No craft has an approved look line yet/.test(A), `${withLine} crafts have a line today`);
 }
@@ -44284,14 +44284,14 @@ console.log("\n── §547 · edit the words before drawing (CCODE-863) ──"
   check("§547: changing the words alone goes through the world's one door for looks, and keeps the picture",
     put.where === "look" && put.landed.appearance === "new words" && put.landed.image === url);
   check("§547: on the Author page, Draw it and Redraw open the words first, for the reference pictures and the power looks alike",
-    /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /if \(draw\) draw\.onclick = \(\) => openWords\(box, "power"/.test(A)
+    /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /b\.onclick = \(\) => \{ const kind = b\.dataset\.powerDraw, at = lookKey\(kind, fig\.id\);\s+openWords\(b\.closest\("\.sheet-cell"\), kind/.test(A)
     && /For this picture only/.test(A) && /As the record's look from now on/.test(A));
   check("§547: ⛑ the record's words go to the world first, with who and when, and only a change does; Redraw starts from the last try's words",
-    /if \(mine && keepAs === "record" && kind !== "sheet"\) \{\n\s+const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: line, style:/.test(A)
+    /if \(mine && keepAs === "record" && kind !== "sheet"\) \{[\s\S]{0,300}?const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: line, style:/.test(A)
     && /wordsBox\(kind, fig, ownFor\(at, sheetTries\(\)\[at\] \|\| 0\)\)/.test(A));
   check("§547: ⛑ an approval sends the try's own words with it, and the record's words it was drawn beside",
     /keep\(kind, url, got\.key, kind === "sheet" \? \{ ownWords: own \} : \{ drawnFrom: sheetWords\(kind, fig\), ownWords: own \}\)/.test(A)
-    && /authored: true, drawnFrom: sheetWords\("power", fig\), ownWords: own \}\), "power"\)/.test(A));
+    && /await keep\(kind, url, got\.key, \{ drawnFrom: sheetWords\(kind, fig, \{ from \}\), ownWords: own \}\)/.test(A));   // §31.3: and a picture made from the showcase says so
   check("§547: ⛑ the record's words, once changed, are the record from then on: read with the world's looks, and at once on this page",
     /sharedCanonRead = true;\n\s+applyRecordWords\(\);/.test(A) && /sharedCanonLooks\[lookKey\(kind, r\.entityId\)\] = r\.look; applyRecordWords\(\);/.test(A)
     && /if \(line\) fig\.look = line;/.test(A) && /ab\.powerLook = line/.test(A));
@@ -44413,6 +44413,49 @@ console.log("\n── §550 · each return costs more (CCODE-864) ──");
   check("§550: a body brought back twice and then raised carries both into its undeath", raised.undeath.priorRaisings === 2 && U.priorRaisingsOf(raised) === 2);
   const plain = {}; U.enterUndeath(plain, { kind: "mindless", day: 1 });
   check("§550: …and a first raising of someone never brought back is still 0 prior ones", plain.undeath.priorRaisings === 0);
+}
+
+/* ═════ §551 — A POWER IN ITS WORLD: THE SHOWCASE, THEN THE PLAIN ONE (CCODE-865; spec §31) ═════ */
+// Erik, 2026-12-15: "each skill should have a backdrop of its tradition. that will set the tone and general style. for some skills i think we need to add subjects not just the skill."
+// A craft's power is drawn first in its people's place, with what it needs in the picture; approving that makes the plain one fights are handed, from it.
+console.log("\n── §551 · a power in its world (CCODE-865) ──");
+{
+  const S = await import("../engine/sheets.js"), N = await import("../engine/canon.js"), A = rd("app.js");
+  const map = JSON.parse(rd("content/packs/core/rules/energy_map.json")), trads = Object.entries(map.traditions || {});
+  check("§551: every people on the energy map has a place its crafts are shown in (Aevi's 24 lines)", trads.length >= 24 && trads.every(([, t]) => typeof t.backdrop === "string" && t.backdrop.length > 30), trads.filter(([, t]) => !t.backdrop).map(([k]) => k).join(", "));
+  const ab = { id: "disarm", name: "Disarming Strike", powerLook: "a sword spinning out of an empty grip, one clean arc of steel", powerSubjects: "the fighter whose grip fails" };
+  const fig = S.craftPowerFig(ab, { backdrop: "a drill yard of packed earth under a white sky.", people: "Marchers" }), bare = S.craftPowerFig({ ...ab, powerSubjects: undefined }, { backdrop: "a drill yard of packed earth under a white sky" });
+  check("§551: a craft's figure carries its subjects, its people's place and who its people are", fig.powerSubjects === ab.powerSubjects && /drill yard/.test(fig.backdrop) && fig.people === "Marchers" && fig.id === "craft-disarm");
+  const show = S.sheetWords("powerShow", fig), at = s => show.indexOf(s);
+  check("§551: ⛔ THE SHOWCASE IS TOLD IN SPEC ORDER: the line, its subjects, the people's place, the one style line",
+    at("A sword spinning") === 0 && at("The fighter whose grip fails") > 0 && at("Around it, a drill yard") > at("The fighter whose grip fails") && at(S.POWER_CARD_STYLE) > at("Around it") && !/plain dark ground/.test(show), show);
+  check("§551: …people in it are nobody in particular, of the craft's own people, the face turned away, in shadow or small (§31.2)", /nobody in particular, one of the Marchers in their own dress, the face turned away, in shadow or small/.test(show));
+  check("§551: …and a craft with no subjects shows the effect in its place and nothing else", !/nobody in particular/.test(S.sheetWords("powerShow", bare)) && /Around it, a drill yard/.test(S.sheetWords("powerShow", bare)));
+  const from = "https://pictures.example/prompt/x?seed=1#k=" + "a".repeat(40);
+  const plain = S.sheetWords("power", fig), made = S.sheetWords("power", fig, { from });
+  check("§551: ⛔ 'ON PLAIN DARK GROUND' ONLY FOR THE REFERENCE, and the reference is made from the showcase and keeps the power alone",
+    /plain dark ground/.test(made) && /^The same power as in image 1, and only the power/.test(made) && /nobody, no creature and no place from image 1/.test(made) && !/drill yard|fighter/.test(made + plain)
+    && S.sheetURL("power", fig, 1, from).includes(`&ref=${encodeURIComponent("a".repeat(40))}`) && !S.sheetURL("power", fig, 1).includes("&ref="));
+  const filedOld = { image: S.sheetURL("power", fig, 1), drawnFrom: plain }, filedNew = { image: S.sheetURL("power", fig, 2, from), drawnFrom: made };
+  check("§551: a plain one drawn before the showcase, or from another showcase, reads as behind it; one made from it does not",
+    S.sheetStands("power", fig, { filed: filedOld, from }).stale && !S.sheetStands("power", fig, { filed: filedNew, from }).stale && !S.sheetStands("power", fig, { filed: filedOld }).stale);
+  const own = S.withOwnWords("powerShow", fig, { line: ab.powerLook, style: "a duellist's hand opening" });
+  check("§551: the words box holds the line and the subjects (where a portrait's style sits), and changing them changes only that picture's words",
+    S.sheetLine("powerShow", fig).style === ab.powerSubjects && own.powerSubjects === "a duellist's hand opening" && fig.powerSubjects === ab.powerSubjects
+    && !("powerSubjects" in S.withOwnWords("powerShow", fig, { line: ab.powerLook, style: "" })));
+  const st = N.applyCanonLook({}, { entityId: "craft-disarm", kind: "powerShow", authored: true }, b => ({ ...b, url: "u" }));
+  check("§551: the world files a showcase beside the craft's other pictures, never as a person", st.where === "look" && st.store.looks["powerShow:craft-disarm"]?.url === "u");
+  const cat = Object.assign({}, ...["reach_violence_peace", "reach_body_mind", "reach_space_time", "reach_demonic_angelic"].map(f => { const d = JSON.parse(rd(`content/packs/core/abilities/${f}.json`)); return Object.fromEntries((Array.isArray(d) ? d : d.abilities || Object.values(d)).filter(x => x?.id).map(x => [x.id, x])); }));
+  check("§551: the five Aevi named for people have them, in her words, and the schema knows the field",
+    cat.disarm?.powerSubjects === "the fighter whose grip fails" && cat.held_breath?.powerSubjects === "two duellists" && cat.answered_motion?.powerSubjects === "the hand that threw the knife"
+    && cat.long_reach?.powerSubjects === "the spear-bearer, small in the distance" && cat.answered_prayer?.powerSubjects === "the household at the door" && /"powerSubjects": \{/.test(rd("schemas/ability.schema.json")));
+  check("§551: the Author page draws the showcase first, and approving it makes the plain one at once, as a portrait makes its figure",
+    /const craftFig = \(ab\) => \{ const t = ab \? abilityTradition\(ab\) : null; return craftPowerFig\(ab, \{ backdrop: t \? CONTENT\.rules\?\.energyMap\?\.traditions\?\.\[t\]\?\.backdrop/.test(A)
+    && /\["powerShow", "power"\]\.map\(kind =>/.test(A) && /if \(kind !== "powerShow"\) return null;\s*said\.textContent = "Kept\. Making the plain one for fights…"; return makeReference\(\);/.test(A)
+    && /const done = x => !!filedSheet\("powerShow", x\.fig\.id\)/.test(A));
+  check("§551: a craft's card shows its approved showcase, unless the player chose a picture of their own", /const card = pinned \? null : filedSheet\("powerShow", `craft-\$\{id\}`\)\?\.image; if \(card\) return card;/.test(A));
+  check("§551: subjects changed 'from now on' are kept on the craft's power record and come back as its subjects",
+    /const recKind = kind === "powerShow" \? "power" : kind;/.test(A) && /if \(ab && style\) ab\.powerSubjects = style;/.test(A) && /What else is in it<textarea/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -8,6 +8,9 @@
 //       `show`  THE PORTRAIT: large, in full detail, from the record's look and its own style, with whatever is around them. It is what somebody judges, and what a legend's page shows.
 //       `sheet` JUST THE FIGURE: small, made FROM the approved portrait and never from words, so the face and the armour are the same ones and the room is gone. Fights are drawn from it.
 //       `power` their power alone (`powerLook`), with nobody in it.
+//   · ✅ ERIK, 2026-12-15 (spec §31): "each skill should have a backdrop of its tradition... for some skills i think we need to add subjects". A CRAFT has two, as a legend does:
+//       `powerShow` THE SHOWCASE: the power in its people's place (`energy_map.json` `backdrop`), with what it needs in the picture (`powerSubjects`). The card shows it.
+//       `power`     THE REFERENCE: made FROM the approved showcase, the effect alone on plain dark ground. Fights are handed it, because a painter paints every body it is told of.
 //   · ONE IS PENDING UNTIL SOMEBODY APPROVES IT. An approved one is filed with the world's shared looks (`canon.js`), so every game draws from the same one. A redraw is a new
 //     picture to approve, and the approved one stands until then. Approving a portrait makes its figure, and the figure alone can be redrawn when it drifts.
 //   · A RECORD THAT CHANGES LEAVES ITS PICTURE BEHIND (`stale`), and a new portrait leaves the old figure behind: each says what it was drawn from, and nothing redraws it on its own.
@@ -19,7 +22,9 @@
 import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt } from "./art.js";
 import { shortLook } from "./battlescene.js";
 
-const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 } };   // ⚠️ a fight is drawn from the last two, and the painter takes nothing of 512 a side or more to draw from. The portrait is as large as it paints; the service shrinks it when a figure is made from it
+const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 }, powerShow: { width: 768, height: 768 } };
+/** ⛔ §31.4: ONE STYLE LINE FOR THE WHOLE FAMILY OF CARDS, last, after the craft's own words, its subjects and its people's place. One line so every card reads as one set. */
+export const POWER_CARD_STYLE = "A painted card from one set: rich colour, painterly brushwork, the power the brightest thing in it, no words, no border";   // ⚠️ a fight is drawn from the last two, and the painter takes nothing of 512 a side or more to draw from. The portrait is as large as it paints; the service shrinks it when a figure is made from it
 const up = (s) => { const t = String(s || "").trim().replace(/[\s.;,…]+$/, ""); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; };
 
 /** ⛔ A POWER'S LINE WITH ITS OWNER TAKEN OUT. The first one drawn for real ("shadow pouring in toward his open hands, ink-red marks lighting on the skin of whoever faces him") came back as a
@@ -36,13 +41,24 @@ export function powerAlone(line) {
 }
 
 /** The words one is drawn from: the record's own line and how to stand, and nothing else; for the figure, only what to keep of the portrait it is made from. Null when nothing is on file, and for anybody who may be a child. Pure. */
-export function sheetWords(kind, fig) {
+export function sheetWords(kind, fig, { from = null } = {}) {
+  if (kind === "powerShow") return showcaseWords(fig);
   const line = up(plainForArt(kind === "power" ? powerAlone(fig?.powerLook) : fig?.look));
   if (!line || isMinorSubject(fig)) return null;   // ⛔ a fight is drawn from these: nobody the record leaves as a child has one, whatever their look says (`art.js`: a recorded age is the answer)
-  const said = kind === "power" ? `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`
+  // ⛔ §31.3: a craft's reference is made from its approved showcase, and keeps the power and nothing else of it
+  const said = kind === "power" ? (refOf(from) ? `The same power as in image 1, and only the power: ${line}. Filling the picture, on plain dark ground, with nobody, no creature and no place from image 1. A painted study` : `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`)
     : kind === "sheet" ? (String(fig?.figureWords || "").trim().replace(/[.\s]+$/, "") || figureSaid(line))   // ⛔ a throne is the room's and not the person's: in a fight they are on their feet
     : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, ${fig?.sheetStyle ? `${String(fig.sheetStyle).replace(/[.\s]+$/, "")}. ${line}` : `low light from one side, plain dark ground. ${line}. A fantasy oil painting, rich brushwork`}`;   // ⛑ Erik, 2026-12-14: 16:15 "not a fan of the whole miniature looking game piece... we need a vibe shift" (so no plain grey ground and even light); 16:56 "not every legend should get this style... this is specific to the Hollow King". A legend's own `sheetStyle` is its mood; without one, a plain painted figure. A pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
+}
+/** ⛔ §31.4 — WHAT A SHOWCASE IS TOLD, in this order: the craft's line, its subjects, its people's place, and the one style line. People in it are nobody in particular,
+ *  of the craft's own people and in their dress, the face turned away, in shadow or small, so no picture invents a face a reference will later contradict (§31.2). Pure. */
+function showcaseWords(fig) {
+  const line = up(plainForArt(fig?.powerLook));
+  if (!line || isMinorSubject(fig)) return null;
+  const subj = up(plainForArt(fig?.powerSubjects || "")), place = String(fig?.backdrop || "").trim().replace(/[.\s]+$/, "");
+  const who = subj ? `${subj}. Anyone in it is nobody in particular${fig?.people ? `, one of the ${fig.people} in their own dress` : ""}, the face turned away, in shadow or small` : "";
+  return bareImagePrompt(sanitizeImagePrompt([line, who, place ? `Around it, ${place}` : "", POWER_CARD_STYLE].filter(Boolean).join(". "), { ratingLevel: 1 }));
 }
 /** What a figure is told to keep of the portrait it is made from, when nobody has changed it. Pure. */
 const figureSaid = (line) => `${/^two\b/i.test(line) ? "The same two figures as in image 1, alone together" : "The same figure as in image 1, alone"}, whole from head to feet, standing, facing the viewer, with exactly the same face, build and colours and everything worn and carried. Plain dark ground, low light from one side. The same painting style`;
@@ -50,6 +66,7 @@ const figureSaid = (line) => `${/^two\b/i.test(line) ? "The same two figures as 
  *  the record's own line, and for a portrait its style (empty: the plain painted figure); for the figure, what it keeps of the portrait. The pose and the floors stay the game's. Pure. */
 export function sheetLine(kind, fig) {
   if (kind === "power") return { line: String(fig?.powerLook || "").trim(), style: null };
+  if (kind === "powerShow") return { line: String(fig?.powerLook || "").trim(), style: String(fig?.powerSubjects || "").trim() };   // §31: the subjects sit where a portrait's style does
   if (kind === "sheet") return { line: String(fig?.figureWords || "").trim() || figureSaid(up(plainForArt(fig?.look))), style: null };
   return { line: String(fig?.look || "").trim(), style: String(fig?.sheetStyle || "").trim() };
 }
@@ -58,6 +75,7 @@ export function withOwnWords(kind, fig, own) {
   if (!fig || !own || typeof own !== "object") return fig;
   const line = typeof own.line === "string" ? own.line.trim() : "", style = typeof own.style === "string" ? own.style.trim() : null;
   if (kind === "power") return line ? { ...fig, powerLook: line } : fig;
+  if (kind === "powerShow") { const out = line ? { ...fig, powerLook: line } : { ...fig }; if (style !== null) { if (style) out.powerSubjects = style; else delete out.powerSubjects; } return out; }
   if (kind === "sheet") return line ? { ...fig, figureWords: line } : fig;
   const out = { ...fig };
   if (line) out.look = line;
@@ -67,24 +85,25 @@ export function withOwnWords(kind, fig, own) {
 /** ⛔ CCODE-862 (the one list §2.1) — A CRAFT'S POWER LOOK AS A SHEET'S SUBJECT. Aevi writes one line per craft, Erik approves them in batches, and an
  *  approved line goes in as `powerLook`. Its picture is a "power" sheet like a legend's, the effect alone on dark ground, filed under `craft-<id>` so a craft
  *  and a legend never share one. Null with no line. Pure. */
-export const craftPowerFig = (ab) => {
-  const line = typeof ab?.powerLook === "string" ? ab.powerLook.trim() : "";
-  return ab?.id && line ? { id: `craft-${ab.id}`, name: ab.name || ab.id, powerLook: line, look: line } : null;
+export const craftPowerFig = (ab, { backdrop = null, people = null } = {}) => {
+  const line = typeof ab?.powerLook === "string" ? ab.powerLook.trim() : "", subj = typeof ab?.powerSubjects === "string" ? ab.powerSubjects.trim() : "";
+  // ⛔ §31: its people's place and who they are ride with it, for the showcase; the reference reads neither
+  return ab?.id && line ? { id: `craft-${ab.id}`, name: ab.name || ab.id, powerLook: line, look: line, ...(subj ? { powerSubjects: subj } : {}), ...(backdrop ? { backdrop: String(backdrop) } : {}), ...(people ? { people: String(people) } : {}) } : null;
 };
 /** The crafts a fight is drawn with: they strike, shield, ward, hinder or resist at some rank. Their looks are written and drawn first. Pure. */
 const FIGHT_FNS = new Set(["strike", "shield", "ward", "hinder", "resist"]);
 export const fightsWith = (ab) => (ab?.tree || []).some(r => (r?.functions || []).some(f => FIGHT_FNS.has(f)));
 /** Where one is. `go`: which try at it. `from`: the approved portrait, which a figure is made from; without one there is no figure. Pure. */
 export function sheetURL(kind, fig, go = 1, from = null) {
-  const words = sheetWords(kind, fig), ref = kind === "sheet" ? refOf(from) : "";
+  const words = sheetWords(kind, fig, { from }), ref = kind === "sheet" || kind === "power" ? refOf(from) : "";   // §31: a craft's reference is made from its showcase
   return words && fig?.id && (kind !== "sheet" || ref) ? drawnFromURL(words, { ...SIZE[kind], seedKey: `${kind}:${fig.id}#${go}`, refs: [ref] }) : null;
 }
 /** How one stands: what was approved, and the try that waits. `filed` is the world's look for it, `go` the try this browser is on, `from` the approved portrait. A figure is behind when it was made from another portrait than that one. Pure. */
 export function sheetStands(kind, fig, { filed = null, go = 0, from = null, own = null } = {}) {
-  const url = filed?.image || null, words = sheetWords(kind, fig), ref = kind === "sheet" ? refOf(from) : "";
+  const url = filed?.image || null, words = sheetWords(kind, fig, { from }), ref = kind === "sheet" || kind === "power" ? refOf(from) : "";
   // ⛔ §28.1: a try drawn from changed words is drawn from them again until another try is; an approved picture that kept the record's words when it was approved is behind only when the record has moved since
-  const drawn = own ? withOwnWords(kind, fig, own) : fig, ownSaid = drawn !== fig ? sheetWords(kind, drawn) : null;
-  const waits = go > 0 ? sheetURL(kind, drawn, go, from) : null, behind = kind === "sheet" ? !!ref && !String(url).includes(`&ref=${encodeURIComponent(ref)}`)
+  const drawn = own ? withOwnWords(kind, fig, own) : fig, ownSaid = drawn !== fig ? sheetWords(kind, drawn, { from }) : null;
+  const waits = go > 0 ? sheetURL(kind, drawn, go, from) : null, behind = kind === "sheet" || (kind === "power" && ref) ? !!ref && !String(url).includes(`&ref=${encodeURIComponent(ref)}`)
     : typeof filed?.drawnFrom === "string" ? filed.drawnFrom !== words : !String(url).includes(`/prompt/${encodeURIComponent(words || "")}?`);
   return { words, approved: url, by: filed?._canon?.lookBy || null, stale: !!url && !!words && behind, waits: waits && waits !== String(url || "").split("#")[0] ? waits : null,
     ownWaits: !!ownSaid && ownSaid !== words, ownKept: filed?.ownWords || null };

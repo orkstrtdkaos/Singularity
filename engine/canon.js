@@ -69,7 +69,7 @@ export function lookKey(kind, id) {
   return `${String(kind || "thing")}:${String(id || "")}`;
 }
 
-const SHEET_KINDS = new Set(["show", "sheet", "power"]);   // `sheets.js`: the portrait, just the figure, and their power alone
+const SHEET_KINDS = new Set(["show", "sheet", "power", "powerShow"]);   // `sheets.js`: the portrait, just the figure, their power alone, and a craft's showcase (§31)
 
 /** ⛔ CCODE-422 — ERIK: "the canon look isn't working a lot of the time." Measured: the store accepted a look only for a record the game
  *  GREW and the world PROMOTED — so every legend (The One Called Zeus, Halvex Coil), every authored place, every authored person and

@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.9";
+const APP_VERSION = "2.39.10";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1797,7 +1797,7 @@ const KEEP_SAID = { once: "For this picture only", record: "As the record's look
 /** The box Draw it and Redraw open: the words that will go, as the record has them or as the last try changed them, and how a change is kept. */
 function wordsBox(kind, fig, own) {
   const w = own || sheetLine(kind, fig), name = `keep-${kind}-${fig.id}`;
-  return `<div class="sheet-edit"><label class="hint">${kind === "sheet" ? "What the figure keeps of the portrait" : kind === "power" ? "How the power looks" : "How they look"}<textarea rows="${kind === "sheet" ? 3 : 4}" data-edit-line>${esc(w.line || "")}</textarea></label>${kind === "show" ? `<label class="hint">Style<textarea rows="2" data-edit-style placeholder="Empty: a plain painted figure, low light from one side, dark ground">${esc(w.style || "")}</textarea></label>` : ""}${kind === "sheet" ? `<div class="hint">A change here is for this picture only.</div>` : `<div class="sheet-keep">${["once", "record"].map((v, i) => `<label class="hint"><input type="radio" name="${esc(name)}" value="${v}"${i ? "" : " checked"}> ${KEEP_SAID[v]}</label>`).join("")}</div>`}<div class="hint">The game adds the pose and keeps to the table's limits around these words.</div><div class="sheet-doors"><button class="btn" data-edit-go>Draw</button> <button class="btn secondary" data-edit-cancel>Cancel</button></div></div>`;
+  return `<div class="sheet-edit"><label class="hint">${kind === "sheet" ? "What the figure keeps of the portrait" : kind === "power" || kind === "powerShow" ? "How the power looks" : "How they look"}<textarea rows="${kind === "sheet" ? 3 : 4}" data-edit-line>${esc(w.line || "")}</textarea></label>${kind === "show" ? `<label class="hint">Style<textarea rows="2" data-edit-style placeholder="Empty: a plain painted figure, low light from one side, dark ground">${esc(w.style || "")}</textarea></label>` : kind === "powerShow" ? `<label class="hint">What else is in it<textarea rows="2" data-edit-style placeholder="Empty: the power alone, in its people's place">${esc(w.style || "")}</textarea></label>` : ""}${kind === "sheet" ? `<div class="hint">A change here is for this picture only.</div>` : `<div class="sheet-keep">${["once", "record"].map((v, i) => `<label class="hint"><input type="radio" name="${esc(name)}" value="${v}"${i ? "" : " checked"}> ${KEEP_SAID[v]}</label>`).join("")}</div>`}<div class="hint">The game adds the pose and keeps to the table's limits around these words.</div><div class="sheet-doors"><button class="btn" data-edit-go>Draw</button> <button class="btn secondary" data-edit-cancel>Cancel</button></div></div>`;
 }
 /** Opens the box in place of the doors. `go(words, keepAs)` draws. */
 function openWords(cell, kind, fig, at, go) {
@@ -1818,7 +1818,9 @@ async function drawSheetTry({ kind, fig, at, words, keepAs, urlFor, refig }) {
   const said = sheetWords(kind, own); if (!said) return "Not drawn: nothing in those words can be drawn.";
   let mine = said !== sheetWords(kind, fig) ? mineWords : null;
   if (mine && keepAs === "record" && kind !== "sheet") {
-    const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, appearance: line, style: kind === "show" ? mineWords.style || null : null, by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, authored: true }), kind);
+    // ⛔ §31: a showcase's words are the craft's own line and subjects, so they are kept on its power record, which both of its pictures are drawn from
+    const recKind = kind === "powerShow" ? "power" : kind;
+    const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, appearance: line, style: kind === "show" || kind === "powerShow" ? mineWords.style || null : null, by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind: recKind, authored: true }), recKind);
     if (!r?.ok) return `Not drawn: the record's look wasn't changed, because ${r?.why || "the shared world could not be reached"}.`;
     const now = refig() || fig; if (sheetWords(kind, now) === said) mine = null;   // the record says it now
   }
@@ -1877,41 +1879,64 @@ function wireSheets(root) {
     });
   }
 }
-// ---------- CCODE-862 (the one list §2.1): power looks, through the game's own buttons ----------
-/** One craft's power look: its approved line, the picture approved for everybody, the try that waits, and Draw it, Approve and Redraw, as the reference pictures. */
+// ---------- CCODE-862 (the one list §2.1) and §31: power looks, through the game's own buttons ----------
+/** ⛔ §31 (Erik, 2026-12-15: "each skill should have a backdrop of its tradition"): a craft's figure, with its people's place (`energy_map.json` `backdrop`) and who its people are. */
+const craftFig = (ab) => { const t = ab ? abilityTradition(ab) : null; return craftPowerFig(ab, { backdrop: t ? CONTENT.rules?.energyMap?.traditions?.[t]?.backdrop || null : null, people: t ? traditionLabel(t) : null }); };
+const POWER_SAID = { powerShow: "The showcase, in its people's place", power: "For fights: the power alone" };
+/** One craft's two pictures (§31.3): the showcase, from its line, its subjects and its people's place, approved first; and the plain one fights are handed, made from the
+ *  approved showcase as a figure is made from a portrait. One drawn alone before there were showcases stays in use until a showcase is approved. */
 function powerLookRow(ab, fig) {
-  const at = lookKey("power", fig.id), go = sheetTries()[at] || 0, s = sheetStands("power", fig, { filed: filedSheet("power", fig.id), go, own: ownFor(at, go) });
-  if (!s.words) return "";
-  const shot = (url, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${ab.name}: its power`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
-  return `<div class="sheets power-look" data-power-look="${esc(ab.id)}"><div class="cs-label">${esc(ab.name || ab.id)}</div><div class="hint">${esc(fig.powerLook)}</div>
-    <div class="sheet-row">${s.approved ? shot(s.approved, s.stale ? "Approved, but the line has changed since" : s.ownKept ? "Approved, drawn from its own words" : "Approved") : ""}${s.waits ? shot(s.waits, s.ownWaits ? "New, drawn from words changed for this picture; not approved yet" : "New, not approved yet") : ""}</div>
-    <div class="sheet-doors">${s.waits ? `<button class="btn" data-power-yes>Approve</button> ` : ""}<button class="btn secondary" data-power-draw>${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>
-    <div class="hint sheet-said" role="status"></div></div>`;
+  const show = filedSheet("powerShow", fig.id)?.image || null;
+  const shot = (url, kind, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${ab.name}: ${kind === "powerShow" ? "its showcase" : "its power alone"}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${under}</figcaption></figure>`;
+  const cells = ["powerShow", "power"].map(kind => {
+    const at = lookKey(kind, fig.id), go = sheetTries()[at] || 0, s = sheetStands(kind, fig, { filed: filedSheet(kind, fig.id), go, own: ownFor(at, go), from: kind === "power" ? show : null });
+    if (!s.words) return "";
+    const kept = !s.approved ? "" : shot(s.approved, kind, !s.stale ? (s.ownKept ? "Approved, drawn from its own words" : "Approved")
+      : kind === "power" ? (show ? "In use, but made from another showcase" : "In use, drawn alone before showcases") : "Approved, but its words have changed since");
+    const waits = s.waits ? shot(s.waits, kind, s.ownWaits ? "New, drawn from words changed for this picture; not approved yet" : "New, not approved yet") : "";
+    const doors = kind === "power" && !show ? `<div class="hint">${s.approved ? "A new one is made from the showcase when you approve it." : "Made from the showcase when you approve it."}</div>`
+      : `<div class="sheet-doors">${s.waits ? `<button class="btn" data-power-yes="${kind}">Approve</button> ` : ""}<button class="btn secondary" data-power-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>`;
+    return `<div class="sheet-cell sheet-${kind === "powerShow" ? "show" : "power"}"><div class="hint">${POWER_SAID[kind]}</div>${kept}${waits}${doors}</div>`;
+  }).join("");
+  if (!cells) return "";
+  return `<div class="sheets power-look" data-power-look="${esc(ab.id)}"><div class="cs-label">${esc(ab.name || ab.id)}</div><div class="hint">${esc(fig.powerLook)}${fig.powerSubjects ? `. With ${esc(fig.powerSubjects)}` : ""}${fig.backdrop ? `. In ${esc(fig.backdrop)}` : ""}.</div>
+    <div class="sheet-row">${cells}</div><div class="hint sheet-said" role="status"></div></div>`;
 }
 /** Every craft with an approved look line, the ones a fight is drawn with first. Nothing is drawn until Draw it is pressed. Developers only, as the sheets are. */
 function powerLooksHtml() {
   if (!isDev() || !hasFeature(profile, "likeness")) return "";
-  const head = `<h3>Power looks <span class="hint" style="font-weight:400">— each craft's power, drawn alone on dark ground. An approved one is kept for everybody. Each drawing uses a little of the day's pictures.</span></h3>`;
-  const all = Object.values(fullCatalog()).map(ab => ({ ab, fig: craftPowerFig(ab) })).filter(x => x.fig)
+  const head = `<h3>Power looks <span class="hint" style="font-weight:400">— each craft's power, drawn first in its people's place; approving that makes the plain one fights are drawn from. An approved one is kept for everybody. Each drawing uses a little of the day's pictures.</span></h3>`;
+  const all = Object.values(fullCatalog()).map(ab => ({ ab, fig: craftFig(ab) })).filter(x => x.fig)
     .sort((a, b) => (fightsWith(b.ab) - fightsWith(a.ab)) || String(a.ab.name || a.ab.id).localeCompare(String(b.ab.name || b.ab.id)));
   if (!all.length) return `${head}<p class="hint">No craft has an approved look line yet. Each line goes in as <code>powerLook</code> on its craft, and it shows here.</p>`;
-  const done = x => !!filedSheet("power", x.fig.id), open = all.filter(x => !done(x)), kept = all.filter(done), rows = l => l.map(x => powerLookRow(x.ab, x.fig)).join("");
+  const done = x => !!filedSheet("powerShow", x.fig.id), open = all.filter(x => !done(x)), kept = all.filter(done), rows = l => l.map(x => powerLookRow(x.ab, x.fig)).join("");
   return `${head}${open.length ? `<p class="hint">Not approved yet (${open.length})</p>${rows(open)}` : ""}${kept.length ? `<details><summary>Approved (${kept.length})</summary>${rows(kept)}</details>` : ""}`;
 }
 function wirePowerLooks(root) {
   for (const box of root?.querySelectorAll?.("[data-power-look]") || []) {
-    const ab = fullCatalog()[box.dataset.powerLook], fig = craftPowerFig(ab), said = box.querySelector(".sheet-said"); if (!fig) continue;
-    const at = lookKey("power", fig.id);
-    const again = (words = "") => { const t = document.createElement("div"); t.innerHTML = powerLookRow(ab, fig); const next = t.firstElementChild; if (!next) { box.remove(); return; } box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wirePowerLooks(next.parentElement); };
-    const doing = async (words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (typeof why === "string") { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(); };
-    const draw = box.querySelector("[data-power-draw]"), yes = box.querySelector("[data-power-yes]");
+    const ab = fullCatalog()[box.dataset.powerLook], fig = craftFig(ab), said = box.querySelector(".sheet-said"); if (!fig) continue;
+    const again = (words = "") => { const now = fullCatalog()[ab.id], t = document.createElement("div"); t.innerHTML = powerLookRow(now, craftFig(now) || fig); const next = t.firstElementChild; if (!next) { box.remove(); return; } box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wirePowerLooks(next.parentElement); };
+    const doing = async (words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (typeof why === "string") { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(why?.said); };
+    const showNow = () => filedSheet("powerShow", fig.id)?.image || null;
+    const keep = async (kind, url, key, also = {}) => { const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, authored: true, ...also }), kind); return r?.ok ? null : r?.why || "the shared world could not be reached"; };
+    /** ⛔ §31.3 — APPROVING THE SHOWCASE MAKES THE PLAIN ONE, in use at once, as approving a portrait makes its figure. The showcase is kept whatever becomes of it. */
+    const makeReference = async () => {
+      const at = lookKey("power", fig.id), go = (sheetTries()[at] || 0) + 1, from = showNow(), url = sheetURL("power", fig, go, from), got = await askSheet(url);
+      const why = got.why || await keep("power", url, got.key, { drawnFrom: sheetWords("power", fig, { from }), ownWords: null });
+      if (got.key) { sheetTries(at, go); sheetOwn(at, null); }   // drawn: it is there to approve, even if filing it failed
+      return why ? { said: `The showcase is kept, but the plain one for fights isn't made yet: ${why}.` } : null;
+    };
     // ⛔ §28.1: Draw it and Redraw open the words first
-    if (draw) draw.onclick = () => openWords(box, "power", fig, at, (words, keepAs) => doing("Drawing…", () => drawSheetTry({ kind: "power", fig, at, words, keepAs, urlFor: (f, go) => sheetURL("power", f, go), refig: () => craftPowerFig(fullCatalog()[ab.id]) })));
-    if (yes) yes.onclick = () => doing("Keeping it for everybody…", async () => {
-      const go = sheetTries()[at] || 1, own = ownFor(at, go), url = sheetURL("power", own ? withOwnWords("power", fig, own) : fig, go), got = await askSheet(url);
+    for (const b of box.querySelectorAll("[data-power-draw]")) b.onclick = () => { const kind = b.dataset.powerDraw, at = lookKey(kind, fig.id);
+      openWords(b.closest(".sheet-cell"), kind, fig, at, (words, keepAs) => doing("Drawing…", () => drawSheetTry({ kind, fig, at, words, keepAs, urlFor: (f, go) => sheetURL(kind, f, go, kind === "power" ? showNow() : null), refig: () => craftFig(fullCatalog()[ab.id]) }))); };
+    for (const b of box.querySelectorAll("[data-power-yes]")) b.onclick = () => doing("Keeping it for everybody…", async () => {
+      const kind = b.dataset.powerYes, at = lookKey(kind, fig.id), go = sheetTries()[at] || 1, own = ownFor(at, go), from = kind === "power" ? showNow() : null;
+      const url = sheetURL(kind, own ? withOwnWords(kind, fig, own) : fig, go, from), got = await askSheet(url);
       if (got.why) return `Not kept: ${got.why}.`;
-      const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, got.key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind: "power", authored: true, drawnFrom: sheetWords("power", fig), ownWords: own }), "power");
-      return r?.ok ? null : `Not kept: ${r?.why || "the shared world could not be reached"}.`;
+      const why = await keep(kind, url, got.key, { drawnFrom: sheetWords(kind, fig, { from }), ownWords: own });
+      if (why) return `Not kept: ${why}.`;
+      if (kind !== "powerShow") return null;
+      said.textContent = "Kept. Making the plain one for fights…"; return makeReference();
     });
   }
 }
@@ -2435,7 +2460,7 @@ function applyRecordWords() {
   for (const [key, look] of Object.entries(sharedCanonLooks || {})) {
     const cut = key.indexOf(":"), kind = key.slice(0, cut), id = key.slice(cut + 1), line = String(look?.appearance || "").trim(), style = String(look?.style || "").trim();
     if ((kind !== "show" && kind !== "power") || (!line && !style)) continue;
-    if (kind === "power" && id.startsWith("craft-")) { const ab = CONTENT.abilities?.[id.slice(6)]; if (ab && line) ab.powerLook = line; continue; }
+    if (kind === "power" && id.startsWith("craft-")) { const ab = CONTENT.abilities?.[id.slice(6)]; if (ab && line) ab.powerLook = line; if (ab && style) ab.powerSubjects = style; continue; }   // §31: a craft's power record keeps its subjects where a portrait keeps its style
     const fig = (CONTENT.legends?.roster || []).find(f => f?.id === id) || (character?.worldState?.mintedFigures || []).find(f => f?.id === id);
     if (!fig) continue;
     if (kind === "power") { if (line) fig.powerLook = line; continue; }
@@ -6192,6 +6217,7 @@ function abilityImageFor(id) {
   // ⛔ CCODE-422 — the same order as a place's: chosen, the world's, authored, drawn
   const mine = character?.abilityImages?.[id] || null;
   const pinned = lookPinned("craft", id);
+  const card = pinned ? null : filedSheet("powerShow", `craft-${id}`)?.image; if (card) return card;   // ⛔ §31.3: the approved showcase
   return lookFor(id, { mine: pinned ? mine : null, canon: canonLookOf("craft", id), authored: CONTENT.abilities[id] || null,
     cached: pinned ? null : mine }).url;
 }

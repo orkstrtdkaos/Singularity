@@ -11,7 +11,7 @@
   "xp": 703,
   "attributes": {
     "physical": 3,
-    "mental": 6,
+    "mental": 7,
     "social": 4,
     "practical": 3
   },
@@ -87,6 +87,10 @@
     {
       "abilityId": "the_true_feeling",
       "level": 1
+    },
+    {
+      "abilityId": "walking_figure",
+      "level": 1
     }
   ],
   "alignment": {
@@ -104,8 +108,8 @@
   "attunement": 8,
   "maxHealth": 73,
   "health": 73,
-  "maxEnergy": 151,
-  "energy": 151,
+  "maxEnergy": 159,
+  "energy": 159,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -7324,15 +7328,15 @@
   "subAttributes": {
     "strength": 3,
     "agility": 3,
-    "reason": 4,
+    "reason": 5,
     "insight": 8,
     "presence": 3,
     "rapport": 5,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 0,
   "discoveries": [
     {
       "key": "pattern_sense:anchoring-pattern-recall",
@@ -7349,7 +7353,7 @@
   ],
   "ladderPaid": {
     "strength": 3,
-    "reason": 4,
+    "reason": 5,
     "rapport": 5,
     "craft": 3
   },
@@ -9230,8 +9234,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797360679974,
-  "rev": 559,
+  "updatedAt": 1797360757996,
+  "rev": 563,
   "corrections": [
     {
       "kind": "purse",
@@ -12705,32 +12709,32 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 7,
+    "level": 8,
     "picks": [
       {
         "abilityId": "memory_palace",
-        "why": "Pattern-Sense is your most-used craft by a wide margin and it runs on insight 8 — Memory-Palace deepens exactly that same cerebral read-the-room engine, trains by the same cog unaided method you already use, and gives your high-social, high-cautious character a way to sharpen any action with recalled detail rather than improvising blind.",
+        "why": "Pattern-Sense is your most-used craft by a wide margin — you are already a reader of hidden structure — and Memory-Palace deepens exactly that by letting your own recalled knowledge sharpen what you're doing mid-action; it rolls insight 8, trains by cog unaided which is already how you train your cogitant domain, and costs only 2 points from your 2 available (or pair with a 1pt pick if you have the room).",
         "fit": "strength"
       },
       {
-        "abilityId": "my_reality",
-        "why": "You have Cutting Figure (never used) and True Figure sitting in your kit, but no way to impose a full environmental illusion — My Reality is your own people's craft, rolls on insight 8, and closes a genuine gap: you can read and diagnose a space beautifully but currently have no tool to reshape what others perceive it to be, which a social-first character with sage and silver-tongue aptitudes will reach for constantly.",
+        "abilityId": "shielding_word",
+        "why": "You read every situation with Pattern-Sense and Physician's Tome but have no way to put yourself or a companion between harm and what it's aimed at — Shielding Word closes that gap with a spoken ward that rolls insight 8, turning your signature attribute into protection you currently lack entirely.",
         "fit": "gap"
       },
       {
         "abilityId": "mind_read_folk",
-        "why": "Your play is emphatically social and cerebral (social 28, cerebral 21) and you already lean on Named Exclusion and Solved Route to navigate people — Cold-Read rolls insight 8, costs only 1pt, and gives you a moment-to-moment read on intent and tells that your current kit entirely lacks, turning every conversation into ground you understand before you speak.",
-        "fit": "gap"
+        "why": "You play social-first and cerebral-second, you carry a silver tongue and orator aptitude, and your insight is 8 — Cold-Read hands you the micro-signal mastery that makes every conversation you're already leaning into sharper, without spending a craft slot on another attack or heal.",
+        "fit": "synergy"
       },
       {
         "abilityId": "ignore_me",
-        "why": "Quiet the Room and Kept Vigil are almost untouched, suggesting your cautious streak (19.6) hasn't had the right tools — Ignore Me costs 1pt, rolls insight 8, and gives you the low-profile exit your all-social, no-stealth kit is currently missing; where you can talk your way in, you now have a way to walk out unnoticed when talking your way out isn't an option.",
+        "why": "Quiet the Room sits in your kit with only 1 use — you have one influence-shape tool you barely reach for — but Ignore Me is the escape-hatch version of that same instinct, a 1-point craft that rolls insight 8 and gives your cautious-scoring character a way to simply not be there when things go wrong.",
         "fit": "gap"
       }
     ],
-    "note": "With 3 skill points, you can pair the two 1pt picks (Cold-Read + Ignore Me) and still have a point left, or go deep on Memory-Palace or My Reality alone — the shape of this level is whether you want to sharpen the read you already have or finally fill the stealth-and-perception gap your high-insight kit never addressed.",
+    "note": "No aspirations are declared, so the shape of this level is yours to define: Memory-Palace deepens your already-dominant read-and-know signature; Shielding Word fills the one functional family (PROTECT) you have no tool for; Cold-Read and Ignore Me each extend the social-cerebral fingerprint you've built. With 2 skill points, you can take one 2pt pick or two 1pt picks — Memory-Palace or Shielding Word alone, or Ignore Me + Cold-Read together.",
     "uses": {
-      "pattern_sense": 21,
+      "pattern_sense": 23,
       "numen_sense": 7,
       "order_sense": 7,
       "formcraft": 4,
@@ -12739,10 +12743,11 @@
       "solved_route": 8,
       "cutting_figure": 0,
       "spoken-tally": 2,
-      "the_true_figure": 2,
-      "shared_grief": 5,
+      "the_true_figure": 3,
+      "shared_grief": 6,
       "quiet_the_room": 1,
-      "long_watch": 1
+      "long_watch": 2,
+      "the_true_feeling": 1
     }
   },
   "_pendingIntent": null,
@@ -16071,7 +16076,36 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "Corvane Ledgerlow taught someone to ask what the count is for nineteen years ago. That person was Ysenkar. She sat at his desk as Maren sits now, asked the same question in the same way, and he showed her the loose sheet—the old count's purpose. It shaped what she chose to do. Corvane recognized in Ysenkar someone who needed to understand the architecture of what she would tend: that the count is not record-keeping but a yearly act of witness, a visit that reminds what is held that it is…",
+      "clues": [
+        {
+          "what": "The loose sheet Corvane holds: its text, what it says about why the count was made and what it does",
+          "where": "In Corvane's ledger, the page of soft paper with different colour, folded from handling"
+        },
+        {
+          "what": "Whether anyone else has asked Corvane this question since Ysenkar did, and what he remembers of her asking",
+          "where": "Corvane's memory, if Maren asks him directly: did she sit where you sit now"
+        },
+        {
+          "what": "Whether Ysenkar came back to the arcade after she left the quarter, to tell Corvane what she had done",
+          "where": "Corvane's knowledge—a visit unwitnessed by anyone else, or a message sent, or silence that confirmed her choice"
+        }
+      ],
+      "why": "The answer to what the count is for explains why Ysenkar took the shut count to the basin instead of leaving it unfinished at the sill—she was answering its purpose, not abandoning it. The yearly visit continues in the…",
+      "herring": "The loose sheet's soft folds suggest it is old, that it was made long ago and has been handled often—but Corvane drew it out from near the back of the ledger where the paper is a different colour, and nobody has shown how often he has…",
+      "end": "Corvane will show Maren the sheet and tell her plainly that Ysenkar asked the same question. The purpose of the count will be written there, and Maren will understand what Ysenkar answered to when she chose not to return.",
+      "left": {
+        "how": "obvious",
+        "what": "Corvane keeps the loose sheet and his memory of Ysenkar's asking. If Maren leaves the arcade without pursuing it, Sol Tidewell or Motet will eventually ask him—they know now that the old count is a yearly visit, and they will want to know its first purpose. He will show them.",
+        "days": 8
+      },
+      "by": [
+        "Corvane Ledgerlow"
+      ],
+      "since": 6,
+      "filed": 30
     }
   ],
   "_caseNo": 56,
@@ -16148,10 +16182,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 38,
+    "asked": 39,
     "failed": 0,
     "cut": 4,
-    "mystery": 30,
+    "mystery": 31,
     "back": 18,
     "owed": 4,
     "mood": 5,
@@ -16163,17 +16197,10 @@
     "left": 0,
     "cold": 0,
     "moved": 4,
-    "ms": 844953,
-    "read": 229760,
-    "wrote": 70347,
+    "ms": 865145,
+    "read": 235342,
+    "wrote": 71976,
     "log": [
-      {
-        "day": 4,
-        "id": "m42",
-        "ask": "whether the far road really bends back toward the water end",
-        "is": "same",
-        "to": "m41"
-      },
       {
         "day": 4,
         "id": "m41",
@@ -16401,6 +16428,14 @@
         "is": "over",
         "by": "told",
         "beats": 0
+      },
+      {
+        "day": 6,
+        "id": "m56",
+        "ask": "Who has performed the count each year since Ysenkar left has not been asked",
+        "is": "mystery",
+        "to": null,
+        "why": "The answer to what the count is for explains why Ysenkar took the shut count to the basin instead of leaving it unfinished at the sill—she was answering its purpose, not abandoning it. The yearly visit continues in the…"
       }
     ],
     "bent": 15
@@ -16416,7 +16451,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797354057575,
+  "syncedAt": 1797360679974,
   "_opLedger": {
     "threadOps": {
       "applied": 19,
@@ -17222,9 +17257,9 @@
   ],
   "_justLearned": [
     {
-      "abilityId": "the_true_feeling",
-      "cost": 3,
-      "beat": 110,
+      "abilityId": "walking_figure",
+      "cost": 2,
+      "beat": 127,
       "uses": 0
     }
   ],

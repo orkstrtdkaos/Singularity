@@ -16,6 +16,10 @@ import { personName, mintedWants, nameOf, isPlaceholderName } from "./names.js";
 import { drivesOf, readLine } from "./npcgrown.js";
 import { TOLD } from "./truth.js";   // CCODE-798: how much of a person's record the GM is sent, said once, so the Canon keeper knows what is left out
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
+import { absoluteWorldDay } from "./worldtime.js";   // ⛔ CCODE-878: a meeting is dated on the world's calendar too
+// ⛔ CCODE-878 (Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine.") — A MEETING IS DATED ON BOTH CLOCKS: `day` is the character's own (what the story reads), `worldDay`
+// is when it happened in the world, which is what a person's time known is counted on. A caller that hands no world day in gets today's.
+const worldDayFor = (ctx) => { const w = ctx?.worldDay; if (w != null && Number.isFinite(Number(w))) return Number(w); try { return absoluteWorldDay(); } catch { return null; } };
 import { pinFact } from "./facts.js";      // ✅ 2026-09-12: SNG-334's kin-fact pin was called here and never imported — Maren's reveal threw on it
 
 /** SNG-190 §2: a generateRequest:npc in the SAME turn as an op:"meet" for that person is ONE person.
@@ -615,7 +619,8 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
         fullName: u.fullName ? prettifyNpcName(String(u.fullName).slice(0, 80))
           : (first.fullName && first.fullName !== first.name ? prettifyNpcName(String(first.fullName).slice(0, 80)) : undefined),
         description: smartClamp(String(u.description || ""), 600), // SNG-152: model prose — word boundary, generous
-        firstMet: { locationId: ctx.locationId || null, day: ctx.day ?? null },
+        firstMet: { locationId: ctx.locationId || null, day: ctx.day ?? null, worldDay: worldDayFor(ctx) },
+        mintedWorldDay: worldDayFor(ctx),   // ⛔ CCODE-878: the day they came to be, which a later first meeting (one only heard of, then met) does not move
         relationship: 0,
         history: [],
         knownFacts: [],
@@ -906,7 +911,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
     const here = said ?? (Array.isArray(ctx.cast) && ctx.cast.length ? inCast(n, ctx.cast) : null);
     if (here === false) { if (!n.lastSeen) n.heardOf = true; }
     else {
-      if (here && heardOnly(n)) { n.firstMet = { locationId: ctx.locationId || null, day: ctx.day ?? null }; n.heardOf = false; }
+      if (here && heardOnly(n)) { n.firstMet = { locationId: ctx.locationId || null, day: ctx.day ?? null, worldDay: worldDayFor(ctx) }; n.heardOf = false; }
       noteSeen(character, n.id, ctx.day ?? null, ctx.locationId || null);
     }
     // SNG-333 — ⚠️ COUNT THE MEETINGS. Erik: "if you interface with the NPCs then it should count those
@@ -1927,6 +1932,8 @@ export function mergePeople(character, keepId, dropId, { why = null, day = null 
     const kd = num(keep.firstMet?.day), dd = num(drop.firstMet.day);
     if (dd != null && (kd == null || dd < kd)) { keep.firstMet = { ...drop.firstMet }; moved.push(`firstMet → d${dd}`); }
   }
+  // ⛔ CCODE-878: one person written down twice came to be at the earlier of the two
+  if (drop.mintedWorldDay != null && Number.isFinite(Number(drop.mintedWorldDay)) && !(Number(keep.mintedWorldDay) <= Number(drop.mintedWorldDay))) keep.mintedWorldDay = Number(drop.mintedWorldDay);
   if (drop.lastSeen && typeof drop.lastSeen === "object") {
     const kd = num(keep.lastSeen?.day), dd = num(drop.lastSeen.day);
     if (dd != null && (kd == null || dd > kd)) { keep.lastSeen = { ...drop.lastSeen }; moved.push(`lastSeen → d${dd}`); }

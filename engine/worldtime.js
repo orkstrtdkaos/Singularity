@@ -376,6 +376,44 @@ export function worldDate(nowMs = Date.now(), epoch = getWorldEpoch()) {
 /** Absolute world-day for a real-time stamp (ISO string or ms) — e.g. a ledger event's `.at`,
  *  so a cross-character event dates the SAME on every viewer's calendar. Unknown → null
  *  (derives-never-fabricates: no invented absolute dates). */
+/** ⛔ CCODE-878 (Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the
+ *  floor should be the world clock, but if they accelerate through player story that is fine.")
+ *  WHAT A CHARACTER'S OWN DAYS WERE ON THE WORLD'S CALENDAR, from the moments of PLAY a save already carries: every deed and every
+ *  companion's bond is written with both the character's clock day and the world day. ⚠️ NOT the sessions: their `startDay` is a WORLD
+ *  day (chronicle.js), so they pair nothing. ⚠️ NOT today: the world runs on between sessions while the clock stands still, so today is
+ *  no moment of play (`clockNowPair` gives it separately). Sorted by clock day. Pure. */
+export function clockWorldPairs(character) {
+  const out = [];
+  const add = (d, w) => { if (d == null || w == null) return; const a = Number(d), b = Number(w); if (Number.isFinite(a) && Number.isFinite(b) && a >= 0 && b >= 0) out.push([a, b]); };
+  for (const x of Array.isArray(character?.deeds) ? character.deeds : []) add(x?.day, x?.worldDay);
+  for (const x of Array.isArray(character?.bondLog) ? character.bondLog : []) add(x?.day, x?.worldDay);
+  return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+/** Today as [the character's clock day, the world day]. The clock as the app reads it; where that can't run (no browser settings, as
+ *  in node), the day the clock has stored. Null with no clock. */
+export function clockNowPair(character, { nowMs = Date.now() } = {}) {
+  if (!character?.clock) return null;
+  let d = null; try { d = readClock(character.clock).day; } catch { d = null; }
+  if (d == null || !Number.isFinite(Number(d))) d = character.clock.day ?? null;   // a clock stored without its hour reads as no day at all
+  return d == null || !Number.isFinite(Number(d)) ? null : [Number(d), absoluteWorldDay(nowMs)];
+}
+/** The world day a meeting on clock day `d` is dated to, crediting as little time as the record allows: the LAST moment of play the
+ *  save shows on that same clock day, never later than the first moment of a later one and never earlier than the last of an earlier one.
+ *  With nothing on that day, the first moment after it, and today is one (a meeting on the day the clock still stands at happened by
+ *  now); with nothing after, the last before; with nothing at all, today. Pure. */
+export function worldDayOfClockDay(pairs, d, { now = null } = {}) {
+  let same = null, after = null, before = null;
+  for (const [cd, wd] of Array.isArray(pairs) ? pairs : []) {
+    if (cd === d) same = same == null ? wd : Math.max(same, wd);
+    else if (cd > d) after = after == null ? wd : Math.min(after, wd);
+    else before = before == null ? wd : Math.max(before, wd);
+  }
+  if (now && now[0] >= d) after = after == null ? now[1] : Math.min(after, now[1]);
+  let out = same != null ? (after != null ? Math.min(same, after) : same) : after ?? before ?? (now ? now[1] : null);
+  if (out != null && before != null) out = Math.max(out, before);
+  return out;
+}
+
 export function worldDayAt(atMsOrIso, epoch = getWorldEpoch()) {
   const ms = typeof atMsOrIso === "number" ? atMsOrIso : Date.parse(atMsOrIso);
   if (!Number.isFinite(ms)) return null;

@@ -86,8 +86,19 @@ export function tierFromRole(entry, { cfg = {} } = {}) {
 
 export function derivedLevel(entry, { day = null, cfg = {}, authored = null } = {}) {
   const met = num(entry?.met, 1);
-  const known = day != null && entry?.firstMet?.day != null
-    ? Math.max(0, num(day, 0) - num(entry.firstMet.day, 0)) : 0;
+  // ⛔ CCODE-878 (Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine.")
+  // TIME KNOWN RUNS ON THE WORLD CLOCK AT BOTH ENDS, FROM WHEN THEY WERE MINTED. `day` is today's world day; the start is
+  // `mintedWorldDay` (stamped since 2.39.23, and not moved when somebody only heard of is met at last), else the meeting's
+  // `firstMet.worldDay` (an older meeting is dated once when its save loads, reconcile step 103), else a generated person's provenance. ⚠️ It used to subtract the CHARACTER's clock day from the world's, so a person met yesterday was "known" for as long as
+  // the world's calendar had run ahead of the character's clock, and could take a calendar level on the day they were met. A record nobody has
+  // dated yet keeps that old reading until its save loads. Meetings, work and standing are the story's acceleration on top.
+  const fm = entry?.firstMet && typeof entry.firstMet === "object" ? entry.firstMet : null;
+  const metWorld = entry?.mintedWorldDay != null && Number.isFinite(Number(entry.mintedWorldDay)) ? Number(entry.mintedWorldDay)
+    : fm?.worldDay != null && Number.isFinite(Number(fm.worldDay)) ? Number(fm.worldDay)
+    : !fm && entry?.provenance?.worldDay != null && Number.isFinite(Number(entry.provenance.worldDay)) ? Number(entry.provenance.worldDay) : null;
+  const known = day == null ? 0
+    : metWorld != null ? Math.max(0, num(day, 0) - metWorld)
+    : fm?.day != null ? Math.max(0, num(day, 0) - num(fm.day, 0)) : 0;
   const perMeet = num(cfg.levelPerMeetings, 4);       // a level per N meetings
   const perSeason = num(cfg.levelPerDaysKnown, 96);   // and a level per season of acquaintance
   const fromDeeds = Math.floor(met / Math.max(1, perMeet));

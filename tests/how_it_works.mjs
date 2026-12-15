@@ -44942,7 +44942,60 @@ console.log("\n── §563 · People grow by the weight of what they did (CCODE
   check(`§563: ⛔ A PERSON IN A UNIT IS AS GOOD AS THEY ARE TODAY, by the band's own rule: a stored 63 for a level-64 Marrow reads ${live.find(c => c.npcId === "marrow")?.quality}; the hands keep theirs; stood in afresh, a level is turned into a quality`,
     live.find(c => c.npcId === "marrow").quality === 7 && live.find(c => !c.npcId).quality === 2 && /quality: 1 \+ Math\.floor\(\(bandLevelOf\(id\) \|\| derivedLevel\(n\) \|\| 1\) \/ 10\)/.test(A));
   check("§563: and the trend is watched — the balance report prints who serves, how high, from what, and who would rise a season on with no play",
-    /Ruling 5 — who serves, how high, and from what/.test(rd("tests/balance_sim.mjs")) && /a season on with no play/.test(rd("tests/balance_sim.mjs")));
+    /Ruling 5 — who serves, how high, and from what/.test(rd("tests/balance_sim.mjs")) && /a season from now on the calendar/.test(rd("tests/balance_sim.mjs"))   /* CCODE-878: the calendar is the floor now, and the line says so */);
+}
+
+/* ═════ §564 — A PERSON'S TIME RUNS ON THE WORLD CLOCK (CCODE-878) ═════ */
+// Erik, 2026-12-15: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should
+// be the world clock, but if they accelerate through player story that is fine."
+console.log("\n── §564 · A person's time runs on the world clock (CCODE-878) ──");
+{
+  const NS = await import("../engine/npcsheet.js"), WT = await import("../engine/worldtime.js"), RC = await import("../engine/reconcile.js"), NP = await import("../engine/npcs.js");
+  const cfg = { levelPerMeetings: 4, levelPerDaysKnown: 96 };
+  const L = (e, day) => NS.derivedLevel(e, { day, cfg });
+  const base = L({ id: "b", name: "B", met: 1 }, 168);
+  const fresh = { id: "f", name: "F", met: 1, firstMet: { day: 19, worldDay: 168 }, mintedWorldDay: 168 };
+  const asWritten = { id: "o", name: "O", met: 1, firstMet: { day: 19 } };
+  check(`§564: ⛔ A PERSON MET TODAY HAS KNOWN YOU NO TIME: met on the character's day 19, which is the world's day 168, they stand at ${L(fresh, 168)} like anyone unmet (${base}); the old reading took the clock day from the world's and gave ${L(asWritten, 168)}`,
+    L(fresh, 168) === base && L(asWritten, 168) === base + 1);
+  check("§564: ⛔ THE WORLD CLOCK IS THE FLOOR: a season on they are a level up with no play at all, two seasons two",
+    L(fresh, 168 + 95) === base && L(fresh, 168 + 96) === base + 1 && L(fresh, 168 + 192) === base + 2);
+  check("§564: …and the story accelerates on top: four more meetings in that season are a level more than the calendar gave",
+    L({ ...fresh, met: 5 }, 168 + 96) === base + 2);
+  check("§564: ⛔ TIME COUNTS FROM WHEN THEY WERE MINTED: somebody heard of on day 100 and met on day 160 has known the world a season by day 196",
+    L({ id: "h", name: "H", met: 1, mintedWorldDay: 100, firstMet: { day: 30, worldDay: 160 } }, 196) === base + 1);
+  // the meeting is stamped on both clocks
+  const c = { id: "c", name: "C", npcRegistry: {} };
+  NP.applyNpcUpdates(c, [{ op: "meet", npcId: "wren-hollis", name: "Wren Hollis" }], { day: 3, worldDay: 150, locationId: "x" });
+  const wr = Object.values(c.npcRegistry).find(n => /wren/i.test(n.name || ""));
+  const S = rd("engine/npcs.js"), CO = rd("engine/company.js");
+  check(`§564: a new meeting is written on both clocks — the character's day 3 and the world's 150 — with the day they came to be beside it (${JSON.stringify(wr?.firstMet)}, minted ${wr?.mintedWorldDay})`,
+    wr?.firstMet?.day === 3 && wr?.firstMet?.worldDay === 150 && wr?.mintedWorldDay === 150
+    && /if \(here && heardOnly\(n\)\) \{ n\.firstMet = \{ locationId: ctx\.locationId \|\| null, day: ctx\.day \?\? null, worldDay: worldDayFor\(ctx\) \}; n\.heardOf = false; \}/.test(S)
+    && /firstMet: day != null \? \{ day, worldDay: worldToday\(\) \} : null, mintedWorldDay: worldToday\(\),/.test(CO)
+    && /one person written down twice came to be at the earlier of the two/.test(S));
+  // dating what was written before
+  const P = [[1, 12], [1, 14], [2, 14], [3, 17], [14, 25], [14, 41]], now = [19, 168];
+  const D = (d, o = { now }) => WT.worldDayOfClockDay(P, d, o);
+  check(`§564: ⛔ AN OLD MEETING IS DATED FROM THE SAVE'S OWN PLAY, crediting no more than it shows: day 1 → ${D(1)}, day 3 → ${D(3)}, a day with no play (7) → the next played (${D(7)}), day 14 → its last (${D(14)}), the clock's own day with nothing on it → today (${D(19)}); nothing at all → today`,
+    D(1) === 14 && D(3) === 17 && D(7) === 25 && D(14) === 41 && D(19) === 168 && WT.worldDayOfClockDay([], 5, { now }) === 168 && WT.worldDayOfClockDay([], 5) === null);
+  const disk = JSON.parse(savedSave("player-s9z9u1/char-mrhs8286.json")); const si = disk.character || disk;
+  const pairs = WT.clockWorldPairs(si);
+  check(`§564: ⚠️ today is no moment of play, and the sessions pair nothing (their days are the world's): Silas's ${pairs.length} pairs are his deeds and bonds`,
+    pairs.length === (si.deeds || []).filter(x => x.day != null && x.worldDay != null).length + (si.bondLog || []).filter(x => x.day != null && x.worldDay != null).length
+    && WT.clockNowPair({ clock: { day: 19 } })?.[0] === 19 && WT.clockNowPair({ clock: { schemaVersion: 1, day: 19, hour: 3, realAnchor: null } })?.[0] === 19);
+  si.reconcileVersion = 102;
+  const step = RC.CHARACTER_STEPS.filter(s => s.version === 103);
+  const first = RC.reconcile(si, "character", {}, step);
+  const reg = Object.values(si.npcRegistry || {}).filter(n => n?.firstMet && n.firstMet.day != null);
+  const lo = Math.min(...pairs.map(p => p[1])), wd = reg.map(n => n.firstMet.worldDay);
+  const again = JSON.stringify(si.npcRegistry); si.reconcileVersion = 102; RC.reconcile(si, "character", {}, step);
+  check(`§564: ⛔ STEP 103 DATES EVERY OLD MEETING ONCE: Silas's ${reg.length} people all dated, none before his first play (${lo}); Pell, met on day 1, at ${si.npcRegistry.pell?.firstMet?.worldDay}, Fendt on day 3 at ${si.npcRegistry.fendt?.firstMet?.worldDay}; a second pass changes nothing`,
+    step.length === 1 && step[0].id === "meetings-on-the-world-clock" && Math.max(...RC.CHARACTER_STEPS.map(s => s.version)) === 103
+    && first.applied.length === 0 && si.reconcileVersion === 103 && wd.every(x => Number.isFinite(x) && x >= lo)
+    && si.npcRegistry.pell?.firstMet?.worldDay === 14 && si.npcRegistry.fendt?.firstMet?.worldDay === 17 && JSON.stringify(si.npcRegistry) === again);
+  check("§564: the trend report reads each save as its next load will, and counts the calendar as its own column",
+    /levels from the calendar/.test(rd("tests/balance_sim.mjs")) && /clockNowPair\(s\)/.test(rd("tests/balance_sim.mjs")) && /TIME KNOWN RUNS ON THE WORLD CLOCK AT BOTH ENDS, FROM WHEN THEY WERE MINTED/.test(rd("engine/npcsheet.js")));
 }
 
 /* ══════════ REPORT ══════════ */

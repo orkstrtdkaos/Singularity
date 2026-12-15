@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.22 (CCODE-867 to 877).
+For Aevi. This covers 2.39.12 to 2.39.23 (CCODE-867 to 878).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -78,4 +78,14 @@ Ruling 4 (no floor; check Silas's followers): every one of his people is at the 
 
 The one floor left is a companion's: a travelling companion stands at least at the character's level (CCODE-408). It's there for companions who are nobody's record (Ember, Bristle, Hush) and doesn't bind on Silas.
 
-The trend: `tests/balance_sim.mjs` now prints, for every played save, who serves, how high, and where their levels came from. Today, across 38 people: 98 levels from meetings, 3 from work. And 26 of them would gain a level in a season with no play at all, because a person's time known is counted from a day on the character's clock up to today on the world's calendar. I've asked Erik which clock "a season of acquaintance" should run on.
+The trend: `tests/balance_sim.mjs` now prints, for every played save, who serves, how high, and where their levels came from. Today, across 38 people: 98 levels from meetings, 3 from work. And 26 of them would gain a level in a season with no play at all, because a person's time known was counted from a day on the character's clock up to today on the world's calendar. I asked Erik which clock "a season of acquaintance" should run on.
+
+## 2.39.23 (CCODE-878): a person's time runs on the world clock
+
+Erik's answer: "once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine."
+
+So growing a level a season with no play is right: the calendar is the floor everyone grows on, and meetings and work are the story pushing them past it. What was wrong was the start of the count. It began on the character's own clock, which stands still between sessions while the world runs on, so somebody met yesterday had "known" the character for months and could take a level the day they were met.
+
+Now both ends are the world's. A meeting is written with the world day too, and the day the person came to be beside it, so somebody first heard of and met later counts from when they were minted. Meetings written before this have only the character's day; each is dated once when its save loads, from the deeds and companion bonds, which carry both days. It takes the last moment of play on that day, so nobody gets more time than the record shows. On Silas, Pell (met on his day 1) is dated world day 14 and Fendt (his day 3) world day 17.
+
+The report now has the calendar as its own column. Across the same 38 people: 16 levels from the calendar, 98 from meetings, 3 from work.

@@ -12,6 +12,8 @@ import { relationshipBand, isPartnerAdjacent, findExistingNpc } from "./npcs.js"
 import { companyPlaces } from "./ladder.js";
 import { abilityTier } from "./skilltree.js";
 import { smartClamp } from "./namematch.js";
+import { absoluteWorldDay } from "./worldtime.js";   // ⛔ CCODE-878: a person minted by a join is dated on the world clock
+const worldToday = () => { try { return absoluteWorldDay(); } catch { return null; } };
 
 export const COMPANY_ROLES = ["companion", "trainer", "liaison", "partner", "ally"];
 const RECRUIT_BANDS = ["devoted", "ally"]; // CCODE-511: a bond this strong earns a NAMED PLACE at your side (relationshipBand)
@@ -466,7 +468,7 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
           name: String(raw?.name || "").trim() || personId.replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()),
           role: raw?.why ? String(raw.why).slice(0, 80) : null,
           relationship: 0, status: "active", met: 1,
-          firstMet: day != null ? { day } : null,
+          firstMet: day != null ? { day, worldDay: worldToday() } : null, mintedWorldDay: worldToday(),
           history: [], knownFacts: [], skillsObserved: [],
           _mintedByJoin: { day, why: "a join named somebody the registry did not hold" },
         };

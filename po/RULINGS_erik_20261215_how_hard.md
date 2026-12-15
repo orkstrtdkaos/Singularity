@@ -26,6 +26,7 @@ The five §1.6 rows that were already ruled (B25, D32, D15, D1, C37) needed no n
 | Ruling 4 | How far below the player someone serving them may stand | **"We should already have rules in place for npc growth... followers can be all kinds, low level workers or even high level legends. Look at Silas' save."** | **No floor.** Followers grow by the people-growth rules already in place. CCode checks Silas's followers against those rules. ✅ 2.39.22 (CCODE-877) |
 | Ruling 5 | The charge rate: 1 level for each completion and each condition step | **"It seems like it should depend on what they do. But we need to keep an eye on the trend to keep some sort of balance."** | Growth follows the weight of what they did, not a flat 1. The balance report watches the trend of people's levels over time. ✅ 2.39.22 (CCODE-877) |
 | C15 | The damage curve at L1–L2 | **Deliberate.** | Nothing changes. |
+| The clock | Which clock "a season known" runs on: it ran from a day on the character's clock to today on the world's | **"once people are minted... they should grow like anyone else... so a calendar growth makes sense and the floor should be the world clock, but if they accelerate through player story that is fine."** | Both ends on the world clock, counted from when the person was minted. Old meetings are dated once from the save's own play. Meetings and work stay on top. ✅ 2.39.23 (CCODE-878) |
 
 ## CCode's own call
 

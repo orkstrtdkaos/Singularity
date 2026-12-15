@@ -1249,7 +1249,74 @@
       },
       "domainsSource": "role",
       "met": 12,
-      "sex": "female"
+      "sex": "female",
+      "craftsAsked": {
+        "translating institutional ambiguity into navigable language": 168,
+        "reading the annotation's intent without knowing its author": 168,
+        "calibrated self-assessment under an open invitation": 168
+      },
+      "ownCrafts": {
+        "own-procedural-parsing": {
+          "id": "own-procedural-parsing",
+          "name": "Procedural Parsing",
+          "description": "Orla can take dense, vague, or contradictory official language and render it into plain, actionable terms that others can follow. She cannot change the underlying rules, only clarify what they already permit or require.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "rewriting, forging, or inventing institutional authority that does not exist",
+          "narrationHints": "Orla can take dense, vague, or contradictory official language and render it into plain, actionable terms that others can follow. She cannot change the underlying rules, only clarify what they…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "persuade"
+          ],
+          "effectTags": [],
+          "observedAs": "translating institutional ambiguity into navigable language",
+          "gainedDay": 168
+        },
+        "own-textual-reading": {
+          "id": "own-textual-reading",
+          "name": "Textual Reading",
+          "description": "Orla can study a written mark, record, or notation and infer the purpose, mood, and professional context of whoever made it. She reads intent from craft, not from identity, and cannot name an unknown author.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "identifying a specific person, recovering lost text, or reading spoken or unrecorded intention",
+          "narrationHints": "Orla can study a written mark, record, or notation and infer the purpose, mood, and professional context of whoever made it. She reads intent from craft, not from identity, and cannot name an…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "reading the annotation's intent without knowing its author",
+          "gainedDay": 168
+        },
+        "own-professional-composure": {
+          "id": "own-professional-composure",
+          "name": "Professional Composure",
+          "description": "Orla can accurately gauge her own standing, risk, and leverage in an ambiguous social or professional moment and present herself without overreach or false modesty. She cannot read others through this skill, only herself.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "influencing others' self-perception, concealing herself, or assessing a third party's position",
+          "narrationHints": "Orla can accurately gauge her own standing, risk, and leverage in an ambiguous social or professional moment and present herself without overreach or false modesty. She cannot read others through…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "resist",
+            "bargain"
+          ],
+          "effectTags": [],
+          "observedAs": "calibrated self-assessment under an open invitation",
+          "gainedDay": 168
+        }
+      }
     },
     "amber-lath-keeper": {
       "id": "amber-lath-keeper",
@@ -1519,7 +1586,7 @@
         "day": 13,
         "worldDay": 168
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d13] Barely registered; was focused on Vell and Halvard.",
         "[d13] Corvin has not looked at Usnea; they are present as weight, not question",
@@ -1540,7 +1607,22 @@
         "locationId": "harmonic_heights_terrace",
         "day": 13
       },
-      "met": 3
+      "met": 3,
+      "regard": {
+        "face": 13,
+        "log": [
+          {
+            "day": 13,
+            "scene": "2:13",
+            "turn": 1,
+            "did": "served",
+            "by": 1,
+            "how": "you met, and it went well",
+            "want": "",
+            "from": "face"
+          }
+        ]
+      }
     },
     "rope-hauling-woman": {
       "id": "rope-hauling-woman",
@@ -11175,7 +11257,12 @@
       "id": "tuning-warden",
       "text": "Tuning-warden plans to walk the eastern path Thursday and arrive at Millbrook common house before noon — will seek gate-senior sanction before morning review, or send word by morning tone if denied.",
       "day": 8,
-      "subjectId": "tuning-warden"
+      "subjectId": "tuning-warden",
+      "over": {
+        "day": 13,
+        "came": "kept",
+        "how": "Tuning-warden walked eastern path Thursday and arrived at Millbrook common house before noon with gate-senior authorization."
+      }
     },
     {
       "id": "mara-wells",
@@ -11489,8 +11576,8 @@
     "peacemaker"
   ],
   "actionCount": 155,
-  "updatedAt": 1797378155571,
-  "rev": 184,
+  "updatedAt": 1797378164699,
+  "rev": 187,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -13229,8 +13316,8 @@
   },
   "_opCountingSince": "2026-12-13T01:30:01.310Z",
   "_fireTests": {
-    "at": "2026-12-13T04:42:13.728Z",
-    "build": "2.32.3",
+    "at": "2026-12-15T23:42:37.488Z",
+    "build": "2.39.29",
     "results": [
       {
         "op": "jobOps",
@@ -13345,7 +13432,7 @@
   },
   "partySeen": {
     "sceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
-    "at": "2026-12-13T04:47:00.587Z",
+    "at": "2026-12-15T23:42:37.738Z",
     "chat": ""
   },
   "opLossLog": [
@@ -13392,7 +13479,41 @@
         "n": 0
       }
     },
-    "n": 1
+    "n": 1,
+    "since": "2026-12-15T23:42:37.079Z",
+    "beats": 1,
+    "asked": 1,
+    "failed": 0,
+    "ms": 1536,
+    "read": 1470,
+    "wrote": 103,
+    "up": 1,
+    "down": 0,
+    "held": 0,
+    "talk": 0,
+    "moves": [
+      {
+        "day": 13,
+        "id": "the-lawspeaker-of-the-lower-terrace",
+        "name": "Corvin Aldertide",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "",
+        "how": "you met, and it went well",
+        "held": "",
+        "from": "face"
+      }
+    ],
+    "refused": [
+      {
+        "day": 13,
+        "name": "Corvin Aldertide",
+        "by": "you asked gently whether Ilse was present at sealing",
+        "why": "that was talk",
+        "mind": true
+      }
+    ]
   },
   "_ideaAgo": 1,
   "_safeFor": 0,
@@ -13439,6 +13560,27 @@
         "plans": 2,
         "closed": 0,
         "told": 0
+      }
+    ],
+    "since": "2026-12-15T23:42:37.192Z",
+    "asked": 1,
+    "failed": 0,
+    "things": 1,
+    "kept": 1,
+    "broken": 0,
+    "now": 0,
+    "quiet": 0,
+    "dropped": 0,
+    "ms": 1623,
+    "read": 1855,
+    "wrote": 117,
+    "log": [
+      {
+        "day": 13,
+        "text": "Tuning-warden plans to walk the eastern path Thursday and arrive at Millbrook common house before noon — will seek gate-senior sanction before morning review, or send word by morning tone if denied.",
+        "came": "kept",
+        "how": "Tuning-warden walked eastern path Thursday and arrived at Millbrook common house before noon with gate-senior authorization.",
+        "words": "The tuning-warden arrived at Millbrook common house yard before noon on Thursday — via the eastern path, on time, alone."
       }
     ]
   }

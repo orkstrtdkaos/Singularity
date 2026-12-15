@@ -1270,9 +1270,10 @@
       "regard": {
         "days": [
           4,
-          5
+          5,
+          6
         ],
-        "big": 2,
+        "big": 3,
         "log": [
           {
             "day": 4,
@@ -1308,6 +1309,19 @@
             "how": "you worked beside him in silence all morning, asked nothing",
             "want": "companionship in work, acceptance without questions",
             "from": "mind"
+          },
+          {
+            "day": 6,
+            "scene": "11:6",
+            "turn": 57,
+            "did": "served",
+            "by": 0,
+            "how": "you slept on his apron by the winch so the chain would wake you before dawn",
+            "want": "to know you mean to leave at first light and will not linger or betray his post",
+            "from": "mind",
+            "cost": "your comfort and sleep",
+            "big": true,
+            "held": "an ally takes three days of knowing each other (2 so far)"
           }
         ]
       },
@@ -8635,8 +8649,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797346464809,
-  "rev": 499,
+  "updatedAt": 1797346466925,
+  "rev": 501,
   "corrections": [
     {
       "kind": "purse",
@@ -12295,11 +12309,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 76,
+    "asked": 77,
     "failed": 0,
-    "ms": 104164,
-    "read": 218335,
-    "wrote": 5494,
+    "ms": 104956,
+    "read": 221283,
+    "wrote": 5511,
     "against": 1,
     "out": 6,
     "untold": 0,
@@ -13653,7 +13667,7 @@
         "costed": 42,
         "plain": 243475,
         "kept": 1791351,
-        "checked": 35,
+        "checked": 36,
         "read": 1289067,
         "out": 2
       },
@@ -15213,31 +15227,17 @@
     },
     "n": 57,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 58,
-    "asked": 56,
+    "beats": 59,
+    "asked": 57,
     "failed": 0,
-    "ms": 97588,
-    "read": 80034,
-    "wrote": 7486,
+    "ms": 99696,
+    "read": 81321,
+    "wrote": 7655,
     "up": 7,
     "down": 23,
-    "held": 14,
+    "held": 15,
     "talk": 4,
     "moves": [
-      {
-        "day": 3,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": 2,
-        "by": 0,
-        "now": 2,
-        "want": "to know if you can be trusted with the closed ring's secret",
-        "how": "you asked plainly and let her walk you to Motet, accepting her terms",
-        "held": "they are on the other side of “The Thin Door”",
-        "from": "mind",
-        "cost": "you folded the ring away unread, trusting her judgment over your own",
-        "secret": true
-      },
       {
         "day": 3,
         "id": "motet-tidewell-brine-stair",
@@ -15741,6 +15741,19 @@
         "how": "you worked beside him in silence all morning, asked nothing",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "aubade-rondel-ferryman",
+        "name": "Aubade Rondel",
+        "was": 3,
+        "by": 0,
+        "now": 3,
+        "want": "to know you mean to leave at first light and will not linger or betray his post",
+        "how": "you slept on his apron by the winch so the chain would wake you before dawn",
+        "held": "an ally takes three days of knowing each other (2 so far)",
+        "from": "mind",
+        "cost": "your comfort and sleep"
       }
     ],
     "refused": [

@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 2,
-  "xp": 104,
+  "xp": 107,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -57,14 +57,14 @@
   ],
   "alignment": {
     "chaos_order": 0.010000000000000002,
-    "concrete_abstract": -0.029249999999999998,
+    "concrete_abstract": -0.04278749999999999,
     "violence_peace": -0.015
   },
   "attunement": 2,
   "maxHealth": 56,
   "health": 56,
   "maxEnergy": 105,
-  "energy": 105,
+  "energy": 100,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -123,147 +123,80 @@
   "deeds": [],
   "relationships": {},
   "chronicle": [
-    "You steadied yourself against the gate-yard wall and asked Ysolt what she could see under the arch; she found the raked spoil on the causeway disturbed behind you, and the clerk grew warier."
+    "You steadied yourself against the gate-yard wall and asked Ysolt what she could see under the arch; she found the raked spoil on the causeway disturbed behind you, and the clerk grew warier.",
+    "You inspected the causeway bedding and found two joints under the high middle of the spoil strip picked out and repacked with fresh, softer mortar, a slab reset a finger proud; what lies beneath is still unseen."
   ],
   "currentLocationId": "bedrock",
   "startingLocation": "bedrock",
   "activeScene": {
     "locationId": "bedrock",
-    "turns": [
-      {
-        "player": "Press the clerk now, while he is rattled, for the name of whoever held the Registrar's seal",
-        "summary": "You pressed Hale Ostrander for the name behind the Registrar's seal; he shut down, afraid of something out on the causeway, and Bristle bristled at the dark behind you.",
-        "degree": "failure",
-        "at": "2026-12-13T10:51:52.625Z"
-      },
-      {
-        "player": "Tell Hale you will not press again, and ask only what he saw come down the road tonight",
-        "summary": "You eased off the seal question and asked only what came down the road; Hale admitted a lightless, oddly loaded cart took the left-hand causeway fork after hours and never returned.",
-        "narration": "You hold up an open hand, palm out, and let the question go. \"No more about the seal,\" you say. \"I'll leave it. Just tell me what came down the road tonight.\" Hale Ostrander's shoulders come down a finger's width. His thumb stops worrying the gauge at his belt. He looks at the lit window, then at the dark under the arch, and when he speaks it is the low flat voice of a man reading figures aloud.\n\n\"A cart,\" he says. \"Two hours past the last bell, which the Weighmaster's carts do not run. No lantern on it. It went the left-hand fork toward the causeway and did not stop at the arch to be weighed.\" He swallows. \"Nobody weighs nothing, so I wrote nothing. But I heard the wheels, and the wheels were loaded wrong. Too light to be stone, too heavy to be empty.\"\n\nBristle has not eased, but the growl has thinned to a held breath, his nose working toward the causeway. Ysolt Brandreth shifts her weight beside you and says quietly that the left-hand cut is where the spoil was raked back over the slabs. Hale does not answer her, which is its own answer. He only adds, almost to himself, that the cart had not come back, and that he has been watching the road for it ever since.",
-        "degree": "success",
-        "at": "2026-12-13T10:52:28.427Z"
-      },
-      {
-        "player": "Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil",
-        "summary": "You led Ysolt and Bristle onto the left-hand causeway fork, lost your bearing, and were caught from the drop by Ysolt; she found the spoil dragged flat in a wheel-wide strip, and a knock sounded further down.",
-        "narration": "You step out from under the arch with Ysolt at your shoulder and Bristle pressed to your knee, and turn onto the left-hand fork. The cobbles give way to dressed slabs, wet and slick, and the river smell comes up cold off the water. You reach for your bearing and it does not come. The causeway runs ahead of you in the dark, but where it ought to be a line, it is only slab after slab with no edge to hold, and after a dozen paces you cannot say whether you are still bearing left or have drifted toward the drop.\n\nYour boot comes down on a slab that slopes where you thought it was flat. Ysolt catches your sleeve before you go over the rim, hard enough to wrench your shoulder, and holds you there while the water slaps below. \"Stop,\" she says, low. \"You are walking us off it.\" Bristle has dropped his nose to the stone and is casting back and forth, no longer leading, only trying to find the way you came.\n\nThen Ysolt crouches and puts two fingers to the slabs ahead. The raked spoil is there, close enough to touch, but it is not lying the way a rake leaves it. It has been dragged flat in a broad strip, the width of wheels, and pulled over something. From somewhere further down the causeway, beyond where you can see, comes one small sound: a single dry knock, like a wheel-rim meeting stone, and then nothing.",
-        "degree": "failure",
-        "at": "2026-12-13T11:52:09.666Z"
-      },
-      {
-        "player": "Push on toward the knocking, trusting your feet over the lost bearing",
-        "summary": "You pressed on along the left-hand causeway fork by feet alone, reaching the dragged spoil strip and a dark shape on it with the knocking close ahead, tired and unsure of your exact position.",
-        "narration": "You put the lost bearing out of your head and let your legs do the work. Road Ahead takes hold the way it always does, a steady pull in the thighs, and you move down the causeway with Ysolt's hand still hooked in your sleeve and Bristle pressed against your knee. Slab after wet slab goes under your boots. You never find the line you lost, but you keep covering ground, and ground is all this craft asks for.\n\nThe knock comes again, nearer: a dry, flat rap like a wheel-rim on stone, then nothing. You go toward it. Ysolt says nothing and keeps up. Bristle stops casting back and forth and goes straight ahead, nose low, a rough sound in his throat. Fifty paces on, the causeway narrows between two dressed kerbs, and the open drop is somewhere on your right, close enough that you can hear the river working at the pilings.\n\nThen your boots stop meeting wet slab and start meeting something else. A broad strip of spoil has been dragged flat over the stone and then left to lie, and you have walked onto it without seeing where it began. The craft has carried you well past where you would have stopped. The cost lands now: a heaviness in the calves, a thin ache behind the eyes, and a plain fact that you do not know exactly where on this causeway you are.\n\nAhead, low and dark against the slabs, a shape sits on the dragged spoil. It might be the cart, or something that was left where the cart stood. Beyond it, very faintly, the knocking starts up again.",
-        "degree": "partial",
-        "at": "2026-12-13T11:53:30.921Z"
-      },
-      {
-        "player": "Ask Ysolt to read the dragged spoil and what it was pulled over",
-        "summary": "Ysolt read the dragged spoil: pulled by a single wheel-wide weight and laid back over by hand, sitting too high over something still beneath, and the knocking now sounds from just past the low shape ahead.",
-        "narration": "You tell Ysolt to read it, and she lets go of your sleeve for the first time since the arch. She crouches at the edge of the strip with the brass rule in her fist and lays it flat across the slabs. \"Dragged by a weight, not swept,\" she says. \"A broom leaves lines. This is one pull, wheel-wide, and the spoil was laid back over it afterward by hand.\" She turns a slab-edge with her thumb. The grit has been pushed into the joints the wrong way, toward the river.\n\nShe works the rule along the strip, then stops, and you hear her breath catch. \"Whatever it was pulled over, it is still down there. The spoil sits too high in the middle.\" She does not say what she thinks it covers. She starts to, then glances at the low dark shape ahead and shuts her mouth. When she speaks again it is slow, the voice of a mason who will not call a thing by a name she cannot weigh. \"I can't tell you more than that without lifting it. And lifting it, I'd want it measured first.\"\n\nThe knock comes again, close enough now that Bristle's growl cuts off mid-breath. It is a dry rap, flat and patient, from the far side of the low shape, and it does not sound like a wheel any longer. The river runs unseen on your right. Ysolt's hand finds your sleeve again.",
-        "degree": "partial",
-        "at": "2026-12-13T11:54:48.943Z"
-      },
-      {
-        "player": "Call out to whatever is knocking and ask who is there",
-        "summary": "You called out to whatever was knocking beyond the dragged spoil; it went quiet, then answered with faster raps, closer, and the party's position is now given away.",
-        "narration": "You cup a hand to your mouth and call down the causeway, plain and carrying: \"Who's there?\" Your voice goes out over the wet slabs and the river takes it.\n\nNothing answers. The knocking stops dead, as if the thing at the other end had heard its own sound thrown back at it. Then it comes again, faster, three dry raps close together, and it is nearer than before. Bristle's rough sound climbs into a growl. Ysolt's hand comes back to your sleeve and closes hard, and you can feel her pulling you a half-step back from the low shape on the spoil.\n\nYou have told whatever is out there exactly where you stand. The raps do not stop. They come in a slow count now, one and one and one, and each is closer than the last.",
-        "degree": "failure",
-        "at": "2026-12-13T12:51:37.439Z"
-      },
-      {
-        "player": "Crouch by the low shape on the spoil and work out what it is before the knocking arrives",
-        "summary": "You crouched by the low shape under the spoil and found it was a wrapped, corded, hollow thing with something knocking inside, while the raps beyond it quickened and closed.",
-        "narration": "You go down on one knee beside the low shape and let your hand tell you what your eyes can't. Land Knowledge was never meant for a thing like this, but it was built on walking ground and reading what lay on it, and you read it now: the spoil under your palm is packed, not loose, hauled flat by something heavy and then raked back by someone who knew how a causeway should look. The shape is longer than it is wide, wrapped in what feels like oilcloth gone slick with river damp. One end sits higher than the other. Somewhere inside it, something is knocking, a hard dry rap against a hollow.\n\nThat much comes clear. The rest does not. You find a cord knotted at one end, a drover's hitch, then a stiff edge that might be a crate lid or a coffin board, and you cannot tell which. The knock comes again, and this time you feel it through the wrapping into the heel of your hand, so close you snatch your fingers back. Ysolt's grip is a vise on your sleeve. Bristle has stopped growling, and the silence from him is worse.\n\nBeyond the shape the causeway runs on into the dark, and the answering raps from down there are no longer slow. They have gone to a quick count, and the interval between each one is shrinking.",
-        "degree": "partial",
-        "at": "2026-12-13T12:52:08.720Z"
-      },
-      {
-        "player": "Cut the cord and open the wrapping while the knocking is still ahead of you",
-        "summary": "On the causeway you cut the drover's cord and opened the oilcloth: a lidded crate with an iron bar wired inside, a loose weight rolling in the straw, built to knock, while answering raps close in from further down.",
-        "narration": "You draw the cord's tail through the hitch the way a drover would, one slow tug, and the knot gives. The oilcloth is slick and stinks of river mud. Ysolt's hand tightens on your sleeve, but she does not pull you back. You fold the wrapping open from the corded end.\n\nUnder it is a box of pale wood, a crate with its lid nailed down, hollow and light. A flat iron bar is wired inside the lid, and it rings against the slats every time the box shifts, which it does now, a dry knock that lands against your knee. The box is not alone in there. Something else is packed in the straw, and when you press your thumb to the lid it moves, a small hard weight rolling against the side. Beyond it, down the causeway, the answering raps come again, closer, in the same slow count.\n\nBristle has gone silent against your leg, nose pointed past the crate into the dark. Ysolt breathes out through her teeth. \"That's no cargo,\" she says. \"Someone built it to knock.\"",
-        "degree": "success",
-        "at": "2026-12-13T12:52:32.102Z"
-      },
-      {
-        "player": "Pry the lid up an inch and look at what is rolling inside",
-        "summary": "You failed to pry the crate lid; the iron bar rang out, the answering knock fell silent, and then one rap came from close down the causeway.",
-        "narration": "You work the flat of your knife under the lid's edge and lean. The nails hold. The wood bows, then the blade skids on wet pine and your knuckles bark against the slats. The crate rocks in the straw and the iron bar inside slams the planks, a loud flat clang that carries down the causeway like a struck pan.\n\nYou got a thumb's width of dark gap and nothing out of it. Whatever is rolling in there rolls back out of reach. Ysolt's grip on your sleeve goes tight enough to hurt. Bristle's growl cuts off mid-breath, and you feel the hound go rigid against your knee.\n\nThe answering knock does not come at its slow count. It stops. For three held breaths there is only river sound and the drip off the oilcloth. Then a single rap sounds from down the causeway, close enough now that you can hear it come off stone rather than wood.",
-        "degree": "failure",
-        "at": "2026-12-13T13:51:20.556Z"
-      },
-      {
-        "player": "Spend a burst of stride to put the crate behind you and meet whatever is coming head on",
-        "summary": "You burst forward from the opened crate to meet what was knocking, slipped on the dragged spoil and went down, leaving yourself exposed and the answering sound silent in the dark.",
-        "narration": "You throw yourself off the crate and into the dark, and the stride goes wrong from the first step. The reach you meant to close never comes. Your lead foot lands on the wet slab, slides on the putty-slick of the dragged spoil, and the whole run folds under you. You catch yourself on one hand, knee cracking against the kerb, and the causeway rings up through your wrist.\n\nBehind you the iron bar in the crate gives a dull clank from your own jolt. Ahead there is nothing to meet, and that is worse. The single rap that came close has stopped. You have gone forward with all your weight into a gap in the dark where nothing stands, and you are down on the slabs with your head low, a long breath from the crate and the knocking it was built to answer.\n\nYsolt's boots scrape as she comes to your shoulder, brass rule gripped like a club, and her free hand finds your collar and hauls. Bristle has not followed you out. The hound is back at the crate, stiff-legged and silent, nose pointed down the causeway where the dark is thickest. You pick yourself up slowly. Your knee burns, and the river sound on the right seems to have drawn nearer. Whatever knocked is not far, and it has heard you fall.",
-        "degree": "failure",
-        "at": "2026-12-13T13:51:44.754Z"
-      },
-      {
-        "player": null,
-        "summary": "A hooded stranger stepped out of the dark onto the causeway and squared up against you, club raised, while Ysolt hauled you upright and Bristle moved to your side.",
-        "narration": "Someone is out there in the dark, and they have been waiting for you to go down. The shape steps off the causeway's far edge and comes over the wet slabs with a long, easy stride, a hooded figure with something heavy held low, and it does not call out or knock. It stops three strides from you and lets the river sound fill the gap. Whatever sent the crate wanted it answered, and this is the answer.\n\nYour wrist still rings from the fall, and your knee has gone stiff against the kerb. Ysolt's hand cinches in your collar and drags you half upright. She does not let go of the brass rule in her other hand, and she is not looking at the hooded stranger. She is looking at the crate behind you, as if it might still knock. Bristle has moved up on your left, flat-eared, a low continuous growl in his chest.\n\nThe stranger tips the heavy thing up into the light of the sky's first grey, an iron-shod club, and waits. There is room to turn back under the arch, to yield the causeway, to speak. There is room to stand. None of it will last long.",
-        "at": "2026-12-13T20:55:51.741Z",
-        "day": 2
-      },
-      {
-        "player": null,
-        "summary": "You yielded the contest on the causeway; Egan Rubbelow lowered his club, named himself the one the crate was knocking for, and waited with Ysolt and Bristle beside you.",
-        "narration": "You let the contest go. The club stays low and the stranger does not strike; you set your weight back onto your heels and open the hand that was reaching, and the whole causeway seems to exhale. Your wrist still rings from the fall and your knee has gone stiff against the kerb, but there is no new hurt in it. Ysolt's grip on your collar loosens one finger at a time, though the brass rule stays raised. Bristle's growl drops to a low rattle and does not stop.\n\nThe stranger takes it as an answer, not a win. The hood tips toward the crate, then back to you, and the iron-shod club lifts a hand's breadth and settles against a shoulder. \"Then you'll come when I say,\" Egan says, and the voice under the hood is dry and tired, a man who has stood out here half the night. He does not step closer. He nods once at the opened crate, with its lid sprung a thumb's width and the straw showing dark at the gap. \"Somebody wanted it knocked. Somebody wanted it answered. Now you know which of us is which.\"\n\nThe first grey is thin on the slabs, and the dragged strip of spoil lies pale and flat behind you. Ysolt does not take her eyes off the crate. The river runs close and unseen on your right, and the stranger waits, close enough to talk to, with the road ahead still his to open or close.",
-        "at": "2026-12-13T20:56:31.670Z",
-        "day": 2
-      },
-      {
-        "player": "Say nothing, and read the road behind him with Way-Sense for what waits past the dark stretch",
-        "summary": "You read the road behind you with Way-Sense and got only a bearing: the causeway bends away from the river, and what lies along it stays dark.",
-        "narration": "You hold your tongue and turn the sense behind you instead, letting the causeway answer for the dark stretch you just crossed. It gives you a bearing and little else: the slabs run straight back toward the gate-yard arch, and the spoil strip sits in them like a seam sewn too high. Past that, where the road should open into something you can name, the sense goes thin and quits. You have the line of it and nothing of what stands on it.\n\nEgan watches you do it. You know it without looking, the way you know a current is reading you back. His club rests on his shoulder and his hood does not move, but the stillness changes when your eyes go past him down the road. Ysolt shifts her grip on the brass rule. Bristle's growl cuts off, and he stands with his nose lifted toward the dark ahead of you both, ears forward now instead of flat.\n\nYou are sure of one thing from the bearing. The causeway ahead bends away from the river and does not come back to it for a long while, so whatever Egan means to walk you toward, it lies off the water. The sense will not tell you how far. A day's pace is still a guess, and the fork has no lantern on it.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-        "degree": "partial",
-        "at": "2026-12-13T21:19:21.477Z",
-        "day": 2
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You hold your tongue and turn the sense behind you instead, letting the causeway answer for the dark stretch you just crossed. It gives you a bearing and little else: the slabs run straight back toward the gate-yard arch, and the spoil strip sits in them like a seam sewn too high. Past that, where the road should open into something you can name, the sense goes thin and quits. You have the line of it and nothing of what stands on it.\n\nEgan watches you do it. You know it without looking, the way you know a current is reading you back. His club rests on his shoulder and his hood does not move, but the stillness changes when your eyes go past him down the road. Ysolt shifts her grip on the brass rule. Bristle's growl cuts off, and he stands with his nose lifted toward the dark ahead of you both, ears forward now instead of flat.\n\nYou are sure of one thing from the bearing. The causeway ahead bends away from the river and does not come back to it for a long while, so whatever Egan means to walk you toward, it lies off the water. The sense will not tell you how far. A day's pace is still a guess, and the fork has no lantern on it.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-      "sceneSummary": "You read the road behind you with Way-Sense and got only a bearing: the causeway bends away from the river, and what lies along it stays dark.",
+      "narration": "You crouch on the wet slab beside the dragged strip and run a thumb along the joint, the way you'd check a course you'd laid yourself. The mortar is mostly sound, grey and hard, and the slabs sit true under the spoil. At the high middle of the strip it stops being sound. Two bedding joints there have been picked out and packed again with something paler and softer than the rest, and when you press, a sliver of the new fill crumbles under your nail. Someone lifted a slab here and set it back.\n\nThat is all it gives you. You cannot tell from the joint how long ago it was done, or whether it was lifted to hide the crate or because the crate was already under it when the slab went down. The reset slab sits a finger's width proud of its neighbours, and you cannot see what lies beneath it without levering it up. Ysolt has gone quiet at your shoulder, and her eyes keep moving between the joint and the stranger.\n\nEgan has not shifted. His club stays on his shoulder and his hood stays turned toward you, but a thin wet breath of wind comes up off the river and the first grey is thickening behind him.",
+      "sceneSummary": "You inspected the causeway bedding and found two joints under the high middle of the spoil strip picked out and repacked with fresh, softer mortar, a slab reset a finger proud; what lies beneath is still unseen.",
       "choices": [
         {
-          "label": "Ask Egan plainly who sent him and where he means to take you",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Put the channel pole under the proud slab and lever it up to see what lies beneath",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Lift the lid of the crate fully and look at what rolls in the straw, with Egan watching",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
+            "scout",
             "risky"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
+          "ownWork": null,
           "encounterId": null,
-          "emergenceId": null
+          "emergenceId": null,
+          "_n": 0
         },
         {
-          "label": "Let Bristle go ahead along the causeway to read the dark for you",
+          "label": "Ask Ysolt plainly whether the Assize ever relays a slab on a causeway and who would sign for it",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Turn to Egan and ask him who sent him and what he was told to do once the crate was opened",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "threaten"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Send Bristle ahead along the causeway to see what waits where the road bends",
           "attribute": "practical",
           "subAttribute": "wits",
           "axes": {},
@@ -277,52 +210,27 @@
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
+          "ownWork": null,
           "encounterId": null,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Bristle"
-          }
-        },
-        {
-          "label": "Walk with Egan down the fork, staying close to Ysolt",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "xp": 2
+        "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "Read the road behind with Way-Sense: the causeway bends away from the river, and Egan has not yet said who sent him."
-        }
-      ],
+      "questUpdates": [],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey before dawn. You stand on the wet slabs a few strides past the opened crate, the dragged strip of spoil behind you, the river close and unseen on the right.",
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey before dawn, thickening. You crouch on the wet slabs beside the dragged spoil strip, the opened crate a few strides behind, the river close and unseen on the right.",
+        "room": null,
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "at your shoulder, brass rule raised, eyes on the crate"
+            "state": "at your shoulder, brass rule lowered, eyes moving between the joint and Egan"
           },
           {
             "name": "Bristle",
@@ -330,13 +238,15 @@
           },
           {
             "name": "Egan Rubbelow",
-            "state": "three strides ahead, club resting on his shoulder, watching you"
+            "state": "three strides ahead, club resting on his shoulder, hood turned toward you, silent"
           }
         ],
         "objects": [
           "the opened oilcloth wrapping and slack drover's cord",
           "a pale wooden crate with its lid sprung a thumb's width, iron bar inside",
           "the dragged strip of spoil, high in the middle",
+          "two repacked bedding joints under the high middle, new fill paler and softer",
+          "a reset slab a finger proud of its neighbours",
           "the open drop to the river on the right",
           "the dark stretch of causeway ahead"
         ],
@@ -345,42 +255,77 @@
           "a lightless cart took this fork and has not returned",
           "what rolls loose inside the crate is still unseen",
           "Egan has not said who sent him",
-          "the causeway ahead bends away from the river"
+          "the causeway ahead bends away from the river",
+          "a slab under the spoil strip has been lifted and reset, and what lies beneath it is unseen"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "hooded-causeway-stranger",
-          "here": true,
-          "note": "He watched you read the road behind him and did not speak; his stillness shifted when you looked past him."
-        },
-        {
-          "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "She tightened her grip on the brass rule when you looked down the road."
+          "note": "She watched you read the bedding and kept her eyes between the joint and Egan, saying nothing.",
+          "skillsObserved": [],
+          "relationshipDelta": 0
         }
       ],
-      "factUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Two bedding joints under the high middle of the dragged spoil strip on the left-hand causeway fork have been picked out and repacked with paler, softer mortar than the rest, and the slab between them sits a finger proud of its neighbours; it has been lifted and reset.",
+          "by": "someone unseen",
+          "to": "the slab under the dragged spoil strip",
+          "at": "the left-hand causeway fork beyond the gate yard arch",
+          "seenBy": [
+            "Ysolt Brandreth",
+            "Egan Rubbelow"
+          ]
+        }
+      ],
       "placeUpdates": [
         {
-          "note": "Way-Sense bearing from the left-hand causeway fork: the road bends away from the river and does not return to it for a long while."
+          "note": "On the left-hand causeway fork, a slab under the dragged spoil strip has been lifted and reset, its bedding joints repacked with fresh mortar."
         }
       ],
       "codexUpdates": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet moment on the causeway"
+        "why": "a few minutes crouched over the joints"
       },
-      "sceneEnded": false
+      "sceneEnded": true,
+      "names": [
+        {
+          "k": "p",
+          "id": "ysolt-brandreth",
+          "name": "Ysolt Brandreth",
+          "said": "Ysolt",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "hooded-causeway-stranger",
+          "name": "Egan Rubbelow",
+          "said": "Egan",
+          "card": "npc"
+        }
+      ],
+      "_order": "cheap",
+      "_tags": {
+        "tagged": 2,
+        "said": 2,
+        "bare": [],
+        "bad": 0
+      },
+      "_beats": 14,
+      "_engineClosedScene": 14
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey before dawn. You stand on the wet slabs a few strides past the opened crate, the dragged strip of spoil behind you, the river close and unseen on the right.",
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey before dawn, thickening. You crouch on the wet slabs beside the dragged spoil strip, the opened crate a few strides behind, the river close and unseen on the right.",
+      "room": null,
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "at your shoulder, brass rule raised, eyes on the crate"
+          "state": "at your shoulder, brass rule lowered, eyes moving between the joint and Egan"
         },
         {
           "name": "Bristle",
@@ -388,13 +333,15 @@
         },
         {
           "name": "Egan Rubbelow",
-          "state": "three strides ahead, club resting on his shoulder, watching you"
+          "state": "three strides ahead, club resting on his shoulder, hood turned toward you, silent"
         }
       ],
       "objects": [
         "the opened oilcloth wrapping and slack drover's cord",
         "a pale wooden crate with its lid sprung a thumb's width, iron bar inside",
         "the dragged strip of spoil, high in the middle",
+        "two repacked bedding joints under the high middle, new fill paler and softer",
+        "a reset slab a finger proud of its neighbours",
         "the open drop to the river on the right",
         "the dark stretch of causeway ahead"
       ],
@@ -406,7 +353,7 @@
         "the causeway ahead bends away from the river"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -416,9 +363,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 5,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 6,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -607,7 +553,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d2] Kept up with you along the causeway, hand in your sleeve, silent as the knocking drew closer.",
         "[d2] Read the dragged spoil for you: a single wheel-wide pull, laid back over by hand, sitting too high over something still beneath it. She will not lift it unmeasured.",
         "[d2] She pulled you back half a step when the knocking answered your call, her hand tight on your sleeve.",
         "[d2] Held your sleeve hard as you read the wrapped shape; she is waiting on you to decide whether to open it or pull back.",
@@ -616,7 +561,8 @@
         "[d2] She hauled you up by the collar after your stumble and now stands at your shoulder, rule raised, watching the dark.",
         "[d2] Hauled you upright and kept watch on the opened crate while the stranger closed on the causeway.",
         "[d2] She loosened her grip on your collar when you yielded but kept the brass rule raised and her eyes on the crate.",
-        "[d2] She tightened her grip on the brass rule when you looked down the road."
+        "[d2] She tightened her grip on the brass rule when you looked down the road.",
+        "[d2] She watched you read the bedding and kept her eyes between the joint and Egan, saying nothing."
       ],
       "knownFacts": [
         "She did not know the Weighgate milestone had been dressed off.",
@@ -645,7 +591,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 26,
+      "met": 27,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     },
     "gate-yard-clerk": {
@@ -736,7 +682,8 @@
         "[d1] The Weighmaster's gate yard: a squat dressed-stone court behind a low arch, with a clerk's lit window at its far end and the left-hand causeway fork kept clear of spoil by the Weighmaster's carts.",
         "[d2] On the left-hand causeway fork beyond the gate yard, a corded oilcloth-wrapped hollow bundle lies under dragged spoil, with something knocking inside.",
         "[d2] On the left-hand causeway fork the buried shape was opened: a lidded crate with an iron bar wired inside, built to knock, with a loose weight in the straw.",
-        "[d2] Way-Sense bearing from the left-hand causeway fork: the road bends away from the river and does not return to it for a long while."
+        "[d2] Way-Sense bearing from the left-hand causeway fork: the road bends away from the river and does not return to it for a long while.",
+        "[d2] On the left-hand causeway fork, a slab under the dragged spoil strip has been lifted and reset, its bedding joints repacked with fresh mortar."
       ],
       "flags": {},
       "subPlaces": {
@@ -764,7 +711,8 @@
       },
       "vectorsKnown": [
         "concrete_abstract"
-      ]
+      ],
+      "seen": 2
     }
   },
   "worldState": {
@@ -808,43 +756,6 @@
     "news": [
       {
         "day": 1,
-        "worldDay": 26,
-        "text": "The Water Crisis has been answered — Silas Weir saw What the Water Remembers through (The Instruction Rewritten).",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 1,
-        "worldDay": 165,
-        "text": "This reaches your area — Vell stilled the Kept Hunger at the drainage cut with a spoken truth; its rotted seal fell loose and it stopped reaching for the living (near harmonic heights terrace)",
-        "tier": "event",
-        "section": "elsewhere",
-        "impactsLocal": true,
-        "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "day": 1,
-        "worldDay": 166,
-        "text": "Across the valley, What Wakes Beneath moved forward to Awake: The engine of the imagined world has turned over. Whether it was met, sealed, or unleashed is now the shape of the world to come.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 1,
-        "worldDay": 166,
-        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
-        "tier": "event",
-        "section": "yours"
-      },
-      {
-        "day": 1,
-        "worldDay": 166,
-        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 1,
         "worldDay": 166,
         "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
         "tier": "event",
@@ -884,10 +795,165 @@
         "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 167,
+        "text": "This reaches your area — Vell fixed the drift's edge at its seventh-day line on the Choir's rise with a Standing Word and left a copy of the boundary map under a marker stone (near Harmonic Heights — Lower Terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "impactsLocal": true,
+        "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "A new name is being spoken of — Dain Garrick the Scarred, of the Great Coliseum; survived the fighting that killed The Nine-Year Master.",
+        "tier": "murmur",
+        "section": "world",
+        "kind": "birth",
+        "figureId": "person-38142c095a11e40d",
+        "locationId": "the_great_coliseum",
+        "placedBy": "figureId"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "A new name is being spoken of — Torv Dray the Unbroken Line, sent by the Great Coliseum to take up what The Nine-Year Master left unfinished.",
+        "tier": "murmur",
+        "section": "world",
+        "kind": "birth",
+        "figureId": "person-d64cc46f179b367f",
+        "locationId": "the_great_coliseum",
+        "placedBy": "figureId"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The Still Lattice killed The Nine-Year Master. They had never met. The Nine-Year Master is not coming back.",
+        "tier": "event",
+        "section": "world",
+        "kind": "death",
+        "victimId": "the_nine_year_master",
+        "killerId": "the_still_lattice",
+        "locationId": "the_grand_lattice",
+        "placedBy": "killerId"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The One Who Has Not Forgotten broke Halvex Coil, the Rewriter — a stranger, and now an enemy. Halvex Coil is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_long_grudge",
+        "loserId": "halvex_coil",
+        "outcome": "wounded",
+        "locationId": "the_lampless_market",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The One Called Loki broke The Keeper of the Unsaid — a stranger, and now an enemy. The Keeper is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_one_called_loki",
+        "loserId": "keeper_the_unsaid",
+        "outcome": "wounded",
+        "locationId": "the_wayhouse",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The Cornerstone was ambushed at Bedrock — The One Called Loki, a broker of the Bargainers, terms still shifting as it goes — and Halvex Coil, the Rewriter stood in the way, of the Cogitants, with Deduced Strike. The One Called Loki got away, but not unseen.",
+        "tier": "event",
+        "section": "world",
+        "kind": "strike",
+        "winnerId": "halvex_coil",
+        "loserId": "the_one_called_loki",
+        "outcome": "guarded",
+        "figureId": "the_cornerstone",
+        "locationId": "bedrock",
+        "arcId": "arc_block_bleed",
+        "strike": "quiet"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Ember, Who Banks the Fire was ambushed at Glasshome — The Starless One, a devourer of the Umbrals, fighting from the dark they brought — and Maren Ossitide, Who Buried the Drowned Year stood in the way, of the Ashwardens, with Last Cold. The Starless One got away, but not unseen.",
+        "tier": "event",
+        "section": "world",
+        "kind": "strike",
+        "winnerId": "maren_ossitide",
+        "loserId": "the_starless",
+        "outcome": "guarded",
+        "figureId": "ember_who_banks_the_fire",
+        "locationId": "glasshome",
+        "arcId": "arc_the_poles_pull",
+        "strike": "quiet"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The Thornmother of the Closing Wood held The One Who Called the First Moot at Grovehome. Neither will call it a defeat, and both know what it was. The One's design is stalled, not stopped.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "thornmother_sealed",
+        "loserId": "the_first_moot",
+        "outcome": "stopped",
+        "abilityId": "thin_place_sense",
+        "locationId": "grovehome",
+        "arcId": "arc_green_schism"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Sister Alder, the Ward That Does Not Break is spoken of: not forgiving herself for the last one.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Halvex Coil, the Rewriter is spoken of: admiring the quiet.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_service_ways"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Word from Radiant Plateau — Edge District — Overseer Grael of the Edge District: noticing a name that should not be there.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "radiant_plateau_edge"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Hale Ostrander: Hale spent two days tallying cart weights at the gate yard and caught a short-weighted grain load, earning a curt nod from the weighmaster.",
+        "tier": "ambient",
+        "section": "world",
+        "figureId": "gate-yard-clerk"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Ganna the Edgeholder has hit trouble — Ganna offered to take on a task beyond her usual post and was passed over for someone else, plainly reminded how she is regarded.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "person-5e7fbd40733ed12e",
+        "locationId": "the_great_coliseum",
+        "placedBy": "figureId"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.33.9",
+    "updatesToldTo": "2.39.13",
     "quarteredAtCount": 3990,
     "seatsTaken": {
       "Chaos / Order": {
@@ -910,7 +976,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4005,
+    "lastGenCount": 4050,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -961,9 +1027,21 @@
       ],
       "char-mxkh6igz::2026-12-13T21:17:03.381Z": [
         "echo_vale.old_switchback"
+      ],
+      "char-mxkh6igz::2026-12-14T00:20:31.217Z": [
+        "echo_vale.thornwake_glade"
+      ],
+      "char-mxlyr5pq::2026-12-14T14:53:25.421Z": [
+        "threnodist.deep"
+      ],
+      "char-mxkh6igz::2026-12-14T18:42:24.238Z": [
+        "valley.sunken_choir"
+      ],
+      "char-mxlyr5pq::2026-12-15T15:00:50.666Z": [
+        "threnodist.griefhouse"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T21:18:54.120Z",
+    "lastSharedReadAt": "2026-12-15T18:58:07.659Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1193,6 +1271,86 @@
         },
         "tradition": "horizon",
         "homeland": "the_long_span"
+      },
+      {
+        "id": "person-38142c095a11e40d",
+        "name": "Dain Garrick the Scarred",
+        "epithet": "the one who outlived The Nine-Year Master",
+        "provisional": false,
+        "tier": "riffraff",
+        "weight": 3,
+        "wants": "to be worth the one who did not come back",
+        "originKind": "casualty_survivor",
+        "region": "the_great_coliseum",
+        "arcAffinity": {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_what_wakes_beneath",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_manifestation_storm",
+        "personalVerbs": [
+          "asking after the ones who did not",
+          "visiting where it happened"
+        ],
+        "mintedWorldDay": 168,
+        "origin": "of the Great Coliseum; survived the fighting that killed The Nine-Year Master",
+        "legend": {
+          "tier": "riffraff",
+          "weight": 3
+        },
+        "tradition": "marcher",
+        "homeland": "the_great_coliseum"
+      },
+      {
+        "id": "person-d64cc46f179b367f",
+        "name": "Torv Dray the Unbroken Line",
+        "epithet": "the one who took The Nine-Year Master's place",
+        "provisional": false,
+        "tier": "notable",
+        "weight": 10,
+        "wants": "to be more than the one they settled for",
+        "originKind": "faction_leaderless",
+        "region": "the_great_coliseum",
+        "arcAffinity": {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_what_wakes_beneath",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_manifestation_storm",
+        "personalVerbs": [
+          "learning what the old one knew",
+          "waiting for someone who is not coming"
+        ],
+        "mintedWorldDay": 168,
+        "origin": "sent by the Great Coliseum to take up what The Nine-Year Master left unfinished",
+        "legend": {
+          "tier": "notable",
+          "weight": 10
+        },
+        "tradition": "marcher",
+        "homeland": "the_great_coliseum"
       }
     ],
     "epicStatus": {
@@ -1206,15 +1364,15 @@
         }
       },
       "halvex_coil": {
-        "status": "stopped",
-        "woundedUntilDay": 77,
-        "woundedBy": "the_appetite",
-        "sinceWorldDay": 101,
-        "stoppedUntilDay": 104,
-        "stoppedBy": "the_penitent_maw",
+        "status": "wounded",
+        "woundedUntilDay": 176,
+        "woundedBy": "the_long_grudge",
+        "sinceWorldDay": 168,
+        "stoppedUntilDay": 171,
+        "stoppedBy": "the_long_grudge",
         "fateBy": {
-          "characterId": "char-mrhs8286",
-          "name": "Silas Weir"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "sunwrack_valen": {
@@ -1238,12 +1396,12 @@
       },
       "the_cogitant_ninefold": {
         "status": "stopped",
-        "sinceWorldDay": 79,
-        "stoppedUntilDay": 82,
-        "stoppedBy": "the_unbodied_choir_master",
+        "sinceWorldDay": 168,
+        "stoppedUntilDay": 171,
+        "stoppedBy": "sunwrack_valen",
         "fateBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "harrow_the_hollowing": {
@@ -1291,16 +1449,12 @@
         }
       },
       "the_first_moot": {
-        "status": "wounded",
+        "status": "stopped",
         "woundedUntilDay": 100,
         "woundedBy": "the_starless",
-        "sinceWorldDay": 92,
-        "stoppedUntilDay": 86,
-        "stoppedBy": "the_starless",
-        "fateBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
-        }
+        "sinceWorldDay": 168,
+        "stoppedUntilDay": 171,
+        "stoppedBy": "thornmother_sealed"
       },
       "the_apostate_choir": {
         "status": "wounded",
@@ -1392,12 +1546,12 @@
       },
       "the_last_seraph": {
         "status": "stopped",
-        "stoppedUntilDay": 92,
-        "stoppedBy": "the_burning_certainty",
-        "sinceWorldDay": 89,
+        "stoppedUntilDay": 171,
+        "stoppedBy": "sunwrack_valen",
+        "sinceWorldDay": 168,
         "fateBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "the_burning_certainty": {
@@ -1451,12 +1605,22 @@
         }
       },
       "the_nine_year_master": {
-        "status": "stopped",
+        "status": "dead",
         "stoppedUntilDay": 78,
         "stoppedBy": "the_clockmother",
+        "sinceWorldDay": 168,
+        "diedWorldDay": 168,
+        "killedBy": "the_still_lattice",
+        "deathState": {
+          "diedDay": 168,
+          "bodyStatus": "intact",
+          "sealed": false,
+          "depthOverride": null,
+          "cause": "killed by The Still Lattice"
+        },
         "fateBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "the_edge_seeker": {
@@ -1472,7 +1636,7 @@
         }
       },
       "the_undefeated": {
-        "status": "wounded",
+        "status": "stopped",
         "diedWorldDay": 41,
         "killedBy": "thornmother_sealed",
         "returnedFromDeath": {
@@ -1481,12 +1645,12 @@
         },
         "woundedUntilDay": 174,
         "woundedBy": "the_hollow_king",
-        "sinceWorldDay": 166,
-        "stoppedUntilDay": 86,
-        "stoppedBy": "the_starless",
+        "sinceWorldDay": 168,
+        "stoppedUntilDay": 171,
+        "stoppedBy": "the_lidded_calm",
         "fateBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
         }
       },
       "the_doubting_lattice": {
@@ -1548,11 +1712,12 @@
       },
       "the_weeping_archive": {
         "status": "stopped",
-        "stoppedUntilDay": 81,
-        "stoppedBy": "the_scouring_hand",
+        "stoppedUntilDay": 171,
+        "stoppedBy": "the_one_called_loki",
+        "sinceWorldDay": 168,
         "fateBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
         }
       },
       "overseer_grael": {
@@ -1816,11 +1981,21 @@
           "characterId": "char-mxkh6igz",
           "name": "Vell Saumblau"
         }
+      },
+      "keeper_the_unsaid": {
+        "status": "wounded",
+        "sinceWorldDay": 168,
+        "woundedUntilDay": 176,
+        "woundedBy": "the_one_called_loki",
+        "fateBy": {
+          "characterId": "char-mr4ejo8c",
+          "name": "Cellaceron"
+        }
       }
     },
-    "fatesReadWorldDay": 166,
-    "lastTickWorldDay": 166,
-    "lastCanonWorldDay": 166,
+    "fatesReadWorldDay": 168,
+    "lastTickWorldDay": 168,
+    "lastCanonWorldDay": 168,
     "heldAbroad": [],
     "pressureQueue": [
       {
@@ -2005,6 +2180,183 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.9 — 1 new, 3 fixed, 1 changed.",
         "loggedAt": "2026-12-13T21:18:58.106Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 167,
+        "text": "This reaches your area — Vell fixed the drift's edge at its seventh-day line on the Choir's rise with a Standing Word and left a copy of the boundary map under a marker stone (near Harmonic Heights — Lower Terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "impactsLocal": true,
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "A new name is being spoken of — Dain Garrick the Scarred, of the Great Coliseum; survived the fighting that killed The Nine-Year Master.",
+        "tier": "murmur",
+        "section": "world",
+        "kind": "birth",
+        "figureId": "person-38142c095a11e40d",
+        "locationId": "the_great_coliseum",
+        "placedBy": "figureId",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "A new name is being spoken of — Torv Dray the Unbroken Line, sent by the Great Coliseum to take up what The Nine-Year Master left unfinished.",
+        "tier": "murmur",
+        "section": "world",
+        "kind": "birth",
+        "figureId": "person-d64cc46f179b367f",
+        "locationId": "the_great_coliseum",
+        "placedBy": "figureId",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The Still Lattice killed The Nine-Year Master. They had never met. The Nine-Year Master is not coming back.",
+        "tier": "event",
+        "section": "world",
+        "kind": "death",
+        "victimId": "the_nine_year_master",
+        "killerId": "the_still_lattice",
+        "locationId": "the_grand_lattice",
+        "placedBy": "killerId",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The One Who Has Not Forgotten broke Halvex Coil, the Rewriter — a stranger, and now an enemy. Halvex Coil is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_long_grudge",
+        "loserId": "halvex_coil",
+        "outcome": "wounded",
+        "locationId": "the_lampless_market",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The One Called Loki broke The Keeper of the Unsaid — a stranger, and now an enemy. The Keeper is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_one_called_loki",
+        "loserId": "keeper_the_unsaid",
+        "outcome": "wounded",
+        "locationId": "the_wayhouse",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The Cornerstone was ambushed at Bedrock — The One Called Loki, a broker of the Bargainers, terms still shifting as it goes — and Halvex Coil, the Rewriter stood in the way, of the Cogitants, with Deduced Strike. The One Called Loki got away, but not unseen.",
+        "tier": "event",
+        "section": "world",
+        "kind": "strike",
+        "winnerId": "halvex_coil",
+        "loserId": "the_one_called_loki",
+        "outcome": "guarded",
+        "figureId": "the_cornerstone",
+        "locationId": "bedrock",
+        "arcId": "arc_block_bleed",
+        "strike": "quiet",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Ember, Who Banks the Fire was ambushed at Glasshome — The Starless One, a devourer of the Umbrals, fighting from the dark they brought — and Maren Ossitide, Who Buried the Drowned Year stood in the way, of the Ashwardens, with Last Cold. The Starless One got away, but not unseen.",
+        "tier": "event",
+        "section": "world",
+        "kind": "strike",
+        "winnerId": "maren_ossitide",
+        "loserId": "the_starless",
+        "outcome": "guarded",
+        "figureId": "ember_who_banks_the_fire",
+        "locationId": "glasshome",
+        "arcId": "arc_the_poles_pull",
+        "strike": "quiet",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "The Thornmother of the Closing Wood held The One Who Called the First Moot at Grovehome. Neither will call it a defeat, and both know what it was. The One's design is stalled, not stopped.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "thornmother_sealed",
+        "loserId": "the_first_moot",
+        "outcome": "stopped",
+        "abilityId": "thin_place_sense",
+        "locationId": "grovehome",
+        "arcId": "arc_green_schism",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Sister Alder, the Ward That Does Not Break is spoken of: not forgiving herself for the last one.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Halvex Coil, the Rewriter is spoken of: admiring the quiet.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_service_ways",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Word from Radiant Plateau — Edge District — Overseer Grael of the Edge District: noticing a name that should not be there.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "radiant_plateau_edge",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Hale Ostrander: Hale spent two days tallying cart weights at the gate yard and caught a short-weighted grain load, earning a curt nod from the weighmaster.",
+        "tier": "ambient",
+        "section": "world",
+        "figureId": "gate-yard-clerk",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 168,
+        "text": "Ganna the Edgeholder has hit trouble — Ganna offered to take on a task beyond her usual post and was passed over for someone else, plainly reminded how she is regarded.",
+        "tier": "event",
+        "section": "world",
+        "figureId": "person-5e7fbd40733ed12e",
+        "locationId": "the_great_coliseum",
+        "placedBy": "figureId",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.13",
+        "worldDay": 168,
+        "text": "The game was updated to v2.39.13 — 32 new, 83 fixed, 24 changed.",
+        "loggedAt": "2026-12-15T18:58:23.101Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -2012,7 +2364,2470 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 27
+    "turnsSinceOffer": 28,
+    "lastEpicDeathDay": 168,
+    "offscreenCursor": 4,
+    "retrievalWanted": [
+      {
+        "deadId": "the_nine_year_master",
+        "deadName": "The Nine-Year Master",
+        "byId": "cinder_vael",
+        "byName": "Cinder Vael, the Wright Who Would Not Stop",
+        "depth": 0,
+        "waiting": false
+      }
+    ],
+    "arcRetrievals": [],
+    "careIdle": {
+      "sister_alder": {
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "halvex_coil": {
+        "arc_manifestation_storm": 1
+      },
+      "overseer_grael": {
+        "arc_the_poles_pull": 1
+      },
+      "maren_ossitide": {},
+      "the_hollow_king": {
+        "arc_what_wakes_beneath": 1
+      },
+      "cinder_vael": {
+        "arc_block_bleed": 1
+      },
+      "the_last_walker": {
+        "arc_the_poles_pull": 1,
+        "arc_manifestation_storm": 1
+      },
+      "neth_the_stayed": {
+        "arc_green_schism": 1,
+        "arc_the_poles_pull": 1
+      },
+      "morvane_the_harvest": {},
+      "halcyon_the_finished": {
+        "arc_manifestation_storm": 0
+      },
+      "vessa_truename": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "thornmother_sealed": {},
+      "the_last_choirmistress": {
+        "arc_manifestation_storm": 1
+      },
+      "the_unbodied_choir_master": {},
+      "sunwrack_valen": {},
+      "ember_who_banks_the_fire": {
+        "arc_manifestation_storm": 1
+      },
+      "the_deep_lantern": {
+        "arc_manifestation_storm": 1
+      },
+      "the_starless": {
+        "arc_manifestation_storm": 1
+      },
+      "the_weeping_archive": {
+        "arc_block_bleed": 1
+      },
+      "the_raw_chord": {},
+      "the_cogitant_ninefold": {
+        "arc_block_bleed": 1
+      },
+      "harrow_the_hollowing": {
+        "arc_manifestation_storm": 1
+      },
+      "the_last_mercy": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_scouring_hand": {
+        "arc_the_poles_pull": 1
+      },
+      "the_edge_that_holds": {
+        "arc_block_bleed": 1,
+        "arc_green_schism": 1
+      },
+      "the_ender_who_forgot": {
+        "arc_manifestation_storm": 1
+      },
+      "keeper_the_unsaid": {
+        "arc_block_bleed": 1
+      },
+      "the_lidded_calm": {
+        "arc_what_wakes_beneath": 1,
+        "arc_green_schism": 1
+      },
+      "the_unbending_witness": {
+        "arc_block_bleed": 1,
+        "arc_manifestation_storm": 1
+      },
+      "the_last_seraph": {
+        "arc_the_poles_pull": 1
+      },
+      "the_burning_certainty": {},
+      "the_clockmother": {
+        "arc_manifestation_storm": 1,
+        "arc_block_bleed": 1
+      },
+      "the_hour_hoarder": {
+        "arc_manifestation_storm": 1
+      },
+      "the_hundred_hands": {
+        "arc_what_wakes_beneath": 1,
+        "arc_green_schism": 1
+      },
+      "the_appetite": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_ninefold_ascendant": {
+        "arc_manifestation_storm": 1
+      },
+      "the_one_who_stayed_embodied": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_glad_dissolution": {
+        "arc_manifestation_storm": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_still_lattice": {
+        "arc_manifestation_storm": 1
+      },
+      "the_final_argument": {
+        "arc_block_bleed": 1
+      },
+      "the_kind_liar": {
+        "arc_manifestation_storm": 1
+      },
+      "the_cornerstone": {
+        "arc_manifestation_storm": 1,
+        "arc_green_schism": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_open_figure": {
+        "arc_block_bleed": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_farwalker": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_gate_that_gapes": {
+        "arc_what_wakes_beneath": 1
+      },
+      "first_flame_ateph": {
+        "arc_manifestation_storm": 1
+      },
+      "the_first_moot": {
+        "arc_the_poles_pull": 1
+      },
+      "the_oathbreaker_sel": {
+        "arc_the_poles_pull": 1
+      },
+      "prodigal_gearheart": {
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_edge_seeker": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_lost_chord_seeker": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_undefeated": {
+        "arc_the_poles_pull": 0
+      },
+      "the_doubting_lattice": {
+        "arc_the_poles_pull": 1
+      },
+      "the_apostate_choir": {
+        "arc_manifestation_storm": 1
+      },
+      "the_two_who_are_one": {
+        "arc_manifestation_storm": 1,
+        "arc_block_bleed": 1
+      },
+      "iselde_the_wanderer": {
+        "arc_green_schism": 1,
+        "arc_block_bleed": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_unravelled_mind": {
+        "arc_block_bleed": 1
+      },
+      "the_hundred_faces": {},
+      "the_long_grudge": {},
+      "the_archive_that_walks": {
+        "arc_block_bleed": 1,
+        "arc_manifestation_storm": 1
+      },
+      "the_bridgewright": {
+        "arc_manifestation_storm": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_war_ender": {
+        "arc_the_poles_pull": 0
+      },
+      "the_penitent_maw": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_pattern_prophet": {
+        "arc_what_wakes_beneath": 1,
+        "arc_block_bleed": 1
+      },
+      "the_unbound_churn": {
+        "arc_the_poles_pull": 1
+      },
+      "the_one_called_zeus": {},
+      "the_one_called_loki": {},
+      "the_one_called_athena": {},
+      "the_one_called_ares": {},
+      "person-617fc1f9d32fdabd": {
+        "arc_manifestation_storm": 1
+      },
+      "person-5e7fbd40733ed12e": {
+        "arc_manifestation_storm": 1
+      },
+      "person-daf1562a9d614dae": {
+        "arc_manifestation_storm": 1
+      },
+      "person-d9f15497a71b44d7": {
+        "arc_manifestation_storm": 1
+      },
+      "person-efeb8943b0a0dd2b": {
+        "arc_what_wakes_beneath": 1
+      },
+      "person-38142c095a11e40d": {
+        "arc_what_wakes_beneath": 1
+      },
+      "person-d64cc46f179b367f": {
+        "arc_what_wakes_beneath": 1
+      }
+    },
+    "careHeld": {
+      "sister_alder": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1
+      },
+      "halvex_coil": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1,
+        "arc_block_bleed": 1
+      },
+      "overseer_grael": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "maren_ossitide": {
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_hollow_king": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "cinder_vael": {
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_last_walker": {
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 0,
+        "arc_green_schism": 1
+      },
+      "neth_the_stayed": {
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "morvane_the_harvest": {
+        "arc_the_poles_pull": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "halcyon_the_finished": {
+        "arc_manifestation_storm": 1
+      },
+      "vessa_truename": {
+        "arc_the_poles_pull": 1,
+        "arc_block_bleed": 0
+      },
+      "thornmother_sealed": {
+        "arc_green_schism": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_last_choirmistress": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_unbodied_choir_master": {
+        "arc_what_wakes_beneath": 1,
+        "arc_manifestation_storm": 1
+      },
+      "sunwrack_valen": {
+        "arc_the_poles_pull": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "ember_who_banks_the_fire": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_deep_lantern": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_starless": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1,
+        "arc_green_schism": 1
+      },
+      "the_weeping_archive": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_raw_chord": {
+        "arc_the_poles_pull": 1,
+        "arc_manifestation_storm": 1
+      },
+      "the_cogitant_ninefold": {
+        "arc_block_bleed": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "harrow_the_hollowing": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_last_mercy": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_scouring_hand": {
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_edge_that_holds": {
+        "arc_block_bleed": 0,
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_ender_who_forgot": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "keeper_the_unsaid": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_lidded_calm": {
+        "arc_what_wakes_beneath": 0,
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_unbending_witness": {
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_last_seraph": {
+        "arc_the_poles_pull": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_burning_certainty": {
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_clockmother": {
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_hour_hoarder": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_hundred_hands": {
+        "arc_what_wakes_beneath": 0,
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_appetite": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_ninefold_ascendant": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_one_who_stayed_embodied": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_glad_dissolution": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_still_lattice": {
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_final_argument": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_kind_liar": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_cornerstone": {
+        "arc_manifestation_storm": 0,
+        "arc_green_schism": 0,
+        "arc_what_wakes_beneath": 0,
+        "arc_block_bleed": 1
+      },
+      "the_open_figure": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_farwalker": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_gate_that_gapes": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "first_flame_ateph": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_first_moot": {
+        "arc_the_poles_pull": 0,
+        "arc_green_schism": 0
+      },
+      "the_oathbreaker_sel": {
+        "arc_the_poles_pull": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "prodigal_gearheart": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 0,
+        "arc_block_bleed": 1
+      },
+      "the_edge_seeker": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_lost_chord_seeker": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_undefeated": {
+        "arc_the_poles_pull": 1
+      },
+      "the_doubting_lattice": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_apostate_choir": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_two_who_are_one": {
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "iselde_the_wanderer": {
+        "arc_green_schism": 0,
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_unravelled_mind": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_hundred_faces": {
+        "arc_manifestation_storm": 1
+      },
+      "the_long_grudge": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_archive_that_walks": {
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_bridgewright": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_war_ender": {
+        "arc_the_poles_pull": 1
+      },
+      "the_penitent_maw": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_pattern_prophet": {
+        "arc_what_wakes_beneath": 0,
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_unbound_churn": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_one_called_zeus": {
+        "arc_the_poles_pull": 1
+      },
+      "the_one_called_loki": {
+        "arc_block_bleed": 1
+      },
+      "the_one_called_athena": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_one_called_ares": {
+        "arc_the_poles_pull": 1
+      },
+      "person-617fc1f9d32fdabd": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-5e7fbd40733ed12e": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-daf1562a9d614dae": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-d9f15497a71b44d7": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-efeb8943b0a0dd2b": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "person-38142c095a11e40d": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "person-d64cc46f179b367f": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      }
+    },
+    "figureTenure": {
+      "the_scouring_hand": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "sunwrack_valen": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_ninefold_ascendant": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 1,
+        "losses": 0,
+        "deeds": 6,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          },
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "halvex_coil": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "guardIntercept",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_cornerstone": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "strikeSurvived",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_weeping_archive": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_edge_that_holds": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_lidded_calm": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "thornmother_sealed": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 1,
+        "losses": 0,
+        "deeds": 6,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          },
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_war_ender": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "maren_ossitide": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "guardIntercept",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "ember_who_banks_the_fire": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "strikeSurvived",
+            "worldDay": 168,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "sister_alder": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "overseer_grael": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hollow_king": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "cinder_vael": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_walker": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "neth_the_stayed": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "morvane_the_harvest": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "halcyon_the_finished": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "vessa_truename": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_choirmistress": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unbodied_choir_master": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_deep_lantern": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_starless": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_raw_chord": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_cogitant_ninefold": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "harrow_the_hollowing": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_mercy": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_ender_who_forgot": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "keeper_the_unsaid": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unbending_witness": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_seraph": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_burning_certainty": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_clockmother": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hour_hoarder": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hundred_hands": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_appetite": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_who_stayed_embodied": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_glad_dissolution": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_still_lattice": {
+        "tier": "legendary",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_final_argument": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_kind_liar": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_open_figure": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_farwalker": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_gate_that_gapes": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "first_flame_ateph": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_first_moot": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_oathbreaker_sel": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "prodigal_gearheart": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_edge_seeker": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_lost_chord_seeker": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_undefeated": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_doubting_lattice": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_apostate_choir": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_two_who_are_one": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "iselde_the_wanderer": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unravelled_mind": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hundred_faces": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_long_grudge": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_archive_that_walks": {
+        "tier": "epic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_bridgewright": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_penitent_maw": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_pattern_prophet": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unbound_churn": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_zeus": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_loki": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_athena": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_ares": {
+        "tier": "heroic",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-617fc1f9d32fdabd": {
+        "tier": "riffraff",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-5e7fbd40733ed12e": {
+        "tier": "notable",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-daf1562a9d614dae": {
+        "tier": "riffraff",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-d9f15497a71b44d7": {
+        "tier": "notable",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-efeb8943b0a0dd2b": {
+        "tier": "notable",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-38142c095a11e40d": {
+        "tier": "riffraff",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-d64cc46f179b367f": {
+        "tier": "notable",
+        "sinceDay": 168,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "figureCareer": {
+      "the_scouring_hand": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_raw_chord": {
+        "deeds": 0,
+        "losses": 2,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_lost_chord_seeker": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-38142c095a11e40d": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "sunwrack_valen": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_ninefold_ascendant": {
+        "deeds": 6,
+        "losses": 0,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "neth_the_stayed": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "halvex_coil": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_cornerstone": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_weeping_archive": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_edge_that_holds": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_unbending_witness": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_hundred_hands": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_lidded_calm": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "first_flame_ateph": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "thornmother_sealed": {
+        "deeds": 6,
+        "losses": 0,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "vessa_truename": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_two_who_are_one": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_war_ender": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-617fc1f9d32fdabd": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-daf1562a9d614dae": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "maren_ossitide": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 1,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "ember_who_banks_the_fire": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_first_moot": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      }
+    },
+    "epicArcPushes": {
+      "the_raw_chord": {
+        "arcId": "arc_manifestation_storm",
+        "push": 1.6
+      },
+      "the_lost_chord_seeker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.15
+      },
+      "person-38142c095a11e40d": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.15
+      },
+      "the_scouring_hand": {
+        "arcId": "arc_manifestation_storm",
+        "push": -3.5420000000000007
+      },
+      "cinder_vael": {
+        "arcId": "arc_manifestation_storm",
+        "push": 2.9920000000000004
+      },
+      "the_unbodied_choir_master": {
+        "arcId": "arc_manifestation_storm",
+        "push": 2.9920000000000004
+      },
+      "the_farwalker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.528
+      },
+      "the_gate_that_gapes": {
+        "arcId": "arc_manifestation_storm",
+        "push": 1.584
+      },
+      "the_edge_seeker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.264
+      },
+      "the_hundred_faces": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.264
+      },
+      "person-efeb8943b0a0dd2b": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.528
+      },
+      "person-d64cc46f179b367f": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.528
+      },
+      "halcyon_the_finished": {
+        "arcId": "arc_manifestation_storm",
+        "push": -1.056
+      },
+      "the_last_mercy": {
+        "arcId": "arc_manifestation_storm",
+        "push": -1.056
+      },
+      "iselde_the_wanderer": {
+        "arcId": "arc_manifestation_storm",
+        "push": -0.264
+      },
+      "sister_alder": {
+        "arcId": "arc_manifestation_storm",
+        "push": -1.056
+      },
+      "the_open_figure": {
+        "arcId": "arc_manifestation_storm",
+        "push": -0.528
+      },
+      "the_pattern_prophet": {
+        "arcId": "arc_manifestation_storm",
+        "push": -0.264
+      },
+      "sunwrack_valen": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.8776000000000006
+      },
+      "the_ninefold_ascendant": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 6
+      },
+      "neth_the_stayed": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.222222222222222
+      },
+      "halvex_coil": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 1.1440000000000003
+      },
+      "morvane_the_harvest": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.2880000000000003
+      },
+      "harrow_the_hollowing": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.9920000000000004
+      },
+      "the_burning_certainty": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.9920000000000004
+      },
+      "the_hour_hoarder": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 1.056
+      },
+      "the_oathbreaker_sel": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 0.528
+      },
+      "maren_ossitide": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.9360000000000002
+      },
+      "the_last_choirmistress": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.056
+      },
+      "the_clockmother": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.056
+      },
+      "the_long_grudge": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.264
+      },
+      "the_one_called_athena": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.264
+      },
+      "the_apostate_choir": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.264
+      },
+      "the_glad_dissolution": {
+        "arcId": "arc_block_bleed",
+        "push": 0.528
+      },
+      "the_doubting_lattice": {
+        "arcId": "arc_block_bleed",
+        "push": 0.528
+      },
+      "the_unbound_churn": {
+        "arcId": "arc_block_bleed",
+        "push": 0.264
+      },
+      "the_one_called_loki": {
+        "arcId": "arc_block_bleed",
+        "push": 0.264
+      },
+      "overseer_grael": {
+        "arcId": "arc_block_bleed",
+        "push": -0.528
+      },
+      "the_cornerstone": {
+        "arcId": "arc_block_bleed",
+        "push": -1.056
+      },
+      "the_still_lattice": {
+        "arcId": "arc_block_bleed",
+        "push": -2.2880000000000007
+      },
+      "prodigal_gearheart": {
+        "arcId": "arc_block_bleed",
+        "push": -0.264
+      },
+      "the_bridgewright": {
+        "arcId": "arc_block_bleed",
+        "push": -0.264
+      },
+      "the_edge_that_holds": {
+        "arcId": "arc_the_poles_pull",
+        "push": -2.9040000000000004
+      },
+      "the_unbending_witness": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.6
+      },
+      "the_hundred_hands": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.6
+      },
+      "the_lidded_calm": {
+        "arcId": "arc_the_poles_pull",
+        "push": 2.9040000000000004
+      },
+      "first_flame_ateph": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.3
+      },
+      "thornmother_sealed": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "vessa_truename": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.3
+      },
+      "person-617fc1f9d32fdabd": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.17553191489361702
+      },
+      "person-daf1562a9d614dae": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.17553191489361702
+      },
+      "the_war_ender": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.2408
+      },
+      "the_hollow_king": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "the_starless": {
+        "arcId": "arc_the_poles_pull",
+        "push": 2.9920000000000004
+      },
+      "the_ender_who_forgot": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.584
+      },
+      "the_appetite": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "the_final_argument": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "the_unravelled_mind": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.264
+      },
+      "the_one_called_ares": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.264
+      },
+      "person-5e7fbd40733ed12e": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.528
+      },
+      "person-d9f15497a71b44d7": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.528
+      },
+      "ember_who_banks_the_fire": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "the_deep_lantern": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "keeper_the_unsaid": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.264
+      },
+      "the_one_who_stayed_embodied": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_kind_liar": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.264
+      },
+      "the_archive_that_walks": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_penitent_maw": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.264
+      },
+      "the_one_called_zeus": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.264
+      },
+      "the_last_walker": {
+        "arcId": "arc_green_schism",
+        "push": -0.528
+      }
+    },
+    "figureExposure": {
+      "the_one_called_loki": {
+        "arcId": "arc_block_bleed",
+        "knownTo": "the_cornerstone",
+        "worldDay": 168,
+        "untilDay": 348
+      },
+      "the_starless": {
+        "arcId": "arc_the_poles_pull",
+        "knownTo": "ember_who_banks_the_fire",
+        "worldDay": 168,
+        "untilDay": 348
+      }
+    },
+    "unavenged": {
+      "the_first_moot": {
+        "by": "thornmother_sealed",
+        "byName": "The Thornmother of the Closing Wood",
+        "sinceDay": 168,
+        "winsAt": 0
+      }
+    },
+    "arcContests": {
+      "arc_manifestation_storm": {
+        "duels": 1,
+        "proWins": 0,
+        "conWins": 1,
+        "fought": 4,
+        "worked": 14
+      },
+      "arc_what_wakes_beneath": {
+        "duels": 1,
+        "proWins": 1,
+        "conWins": 0,
+        "fought": 3,
+        "worked": 17
+      },
+      "arc_block_bleed": {
+        "duels": 0,
+        "proWins": 0,
+        "conWins": 0,
+        "fought": 0,
+        "worked": 10
+      },
+      "arc_the_poles_pull": {
+        "duels": 5,
+        "proWins": 3,
+        "conWins": 2,
+        "fought": 14,
+        "worked": 24
+      },
+      "arc_green_schism": {
+        "duels": 1,
+        "proWins": 1,
+        "conWins": 0,
+        "fought": 2,
+        "worked": 2
+      }
+    },
+    "arcChallenges": [],
+    "arcCasualties": [
+      {
+        "arcId": "arc_green_schism",
+        "winner": "thornmother_sealed",
+        "loser": "the_first_moot",
+        "kind": "stopped",
+        "locationId": "grovehome",
+        "abilityId": "thin_place_sense",
+        "winnerTier": "legendary",
+        "loserTier": "heroic"
+      }
+    ],
+    "arcStrikes": [
+      {
+        "arcId": "arc_block_bleed",
+        "kind": "quiet",
+        "target": "the_cornerstone",
+        "sender": "the_one_called_loki",
+        "outcome": "guarded",
+        "guard": "halvex_coil"
+      },
+      {
+        "arcId": "arc_the_poles_pull",
+        "kind": "quiet",
+        "target": "ember_who_banks_the_fire",
+        "sender": "the_starless",
+        "outcome": "guarded",
+        "guard": "maren_ossitide"
+      }
+    ],
+    "arcVacancies": {
+      "arc_what_wakes_beneath": 18,
+      "arc_the_poles_pull": 17,
+      "arc_manifestation_storm": 27,
+      "arc_block_bleed": 15,
+      "arc_green_schism": 6
+    },
+    "arcStageSeen": {
+      "arc_manifestation_storm": 4,
+      "arc_what_wakes_beneath": 4,
+      "arc_block_bleed": 1,
+      "arc_the_poles_pull": 4,
+      "arc_green_schism": 1
+    },
+    "personalCoverage": {
+      "lived": 76,
+      "onThePage": 76,
+      "neglected": 0
+    },
+    "strikeCoverage": {
+      "traditions": 26,
+      "withDisposition": 24,
+      "crusadeTraditions": 7,
+      "eitherTraditions": 9,
+      "crusades": [
+        "rootkin",
+        "blazeborn",
+        "marcher",
+        "stillhold",
+        "verist",
+        "seraphic",
+        "syllogist"
+      ],
+      "bothKindsLive": true,
+      "note": "both kinds reachable — 7 declare, 9 do either"
+    },
+    "personalBeats": [
+      {
+        "id": "sister_alder",
+        "name": "Sister Alder, the Ward That Does Not Break",
+        "pursuit": "not forgiving herself for the last one",
+        "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "id": "halvex_coil",
+        "name": "Halvex Coil, the Rewriter",
+        "pursuit": "admiring the quiet",
+        "locationId": "the_service_ways"
+      },
+      {
+        "id": "overseer_grael",
+        "name": "Overseer Grael of the Edge District",
+        "pursuit": "noticing a name that should not be there",
+        "locationId": "radiant_plateau_edge"
+      },
+      {
+        "id": "maren_ossitide",
+        "name": "Maren Ossitide, Who Buried the Drowned Year",
+        "pursuit": "recording who she did not reach",
+        "locationId": "the_quiet_ground"
+      },
+      {
+        "id": "the_hollow_king",
+        "name": "The Hollow King of the Wild Half",
+        "pursuit": "declining something offered badly",
+        "locationId": "the_maw"
+      },
+      {
+        "id": "cinder_vael",
+        "name": "Cinder Vael, the Wright Who Would Not Stop",
+        "pursuit": "starting a thing she will not finish",
+        "locationId": "the_ceaseless"
+      },
+      {
+        "id": "the_last_walker",
+        "name": "The Last Walker of the Sealed Wood",
+        "pursuit": "a Thornwake child who asks about the world outside",
+        "locationId": "the_greenward"
+      },
+      {
+        "id": "neth_the_stayed",
+        "name": "Neth, Who Has Buried More Than She Has Known",
+        "pursuit": "keeping a bee-hive at the edge of the burying ground",
+        "locationId": "the_quiet_ground"
+      },
+      {
+        "id": "morvane_the_harvest",
+        "name": "Morvane of the Harvest Hand",
+        "pursuit": "restoring old ledgers for the pleasure of the hand",
+        "locationId": "the_long_grey"
+      },
+      {
+        "id": "halcyon_the_finished",
+        "name": "Halcyon, Who Built One Perfect Thing",
+        "pursuit": "sitting with a finished work and not adding to it",
+        "locationId": "the_forge_eternal"
+      },
+      {
+        "id": "vessa_truename",
+        "name": "Vessa Who Trades in True Names",
+        "pursuit": "drinking alone and being poor company",
+        "locationId": "the_bargain_gate"
+      },
+      {
+        "id": "thornmother_sealed",
+        "name": "The Thornmother of the Closing Wood",
+        "pursuit": "counting what the wood has lost this season",
+        "locationId": "the_heartroot"
+      },
+      {
+        "id": "the_last_choirmistress",
+        "name": "The Last Choirmistress",
+        "pursuit": "teaching a hymn to people who do not believe it",
+        "locationId": "the_numen"
+      },
+      {
+        "id": "the_unbodied_choir_master",
+        "name": "The Choirmaster Who Would Not Return",
+        "pursuit": "gathering the willing",
+        "locationId": "the_thinning"
+      },
+      {
+        "id": "sunwrack_valen",
+        "name": "Valen Sunwrack, Who Left No Shadow Standing",
+        "pursuit": "burning out one more shadowed place",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "ember_who_banks_the_fire",
+        "name": "Ember, Who Banks the Fire",
+        "pursuit": "baking, which is banking a fire for a different reason",
+        "locationId": "glasshome"
+      },
+      {
+        "id": "the_deep_lantern",
+        "name": "The Deep Lantern, Who Walks Where Light Won't",
+        "pursuit": "walking an old woman home the same route each week",
+        "locationId": "the_underlight"
+      },
+      {
+        "id": "the_starless",
+        "name": "The Starless One",
+        "pursuit": "sitting where nothing is seen",
+        "locationId": "the_slow_stair"
+      },
+      {
+        "id": "the_weeping_archive",
+        "name": "The Weeping Archive",
+        "pursuit": "recording a joy, which she does less often and should not",
+        "locationId": "the_grief_house"
+      },
+      {
+        "id": "the_raw_chord",
+        "name": "The Raw Chord",
+        "pursuit": "apologising to someone she overwhelmed",
+        "locationId": "the_wellspring_deep"
+      },
+      {
+        "id": "the_cogitant_ninefold",
+        "name": "Rethe, Who Is Becoming the Engine",
+        "pursuit": "making a considered replacement",
+        "locationId": "the_great_engine"
+      },
+      {
+        "id": "harrow_the_hollowing",
+        "name": "Harrow, Who Makes People Into Mechanisms",
+        "pursuit": "improving a mechanism that was not asked to be improved",
+        "locationId": "pressureholt"
+      },
+      {
+        "id": "the_last_mercy",
+        "name": "The Last Mercy",
+        "pursuit": "visiting an ending she granted years ago",
+        "locationId": "the_clearing_ground"
+      },
+      {
+        "id": "the_scouring_hand",
+        "name": "The Scouring Hand",
+        "pursuit": "finding a fault in a thing that had none",
+        "locationId": "the_scour"
+      },
+      {
+        "id": "the_edge_that_holds",
+        "name": "Kesh Ardent, the Edge That Holds",
+        "pursuit": "standing a watch nobody assigned him",
+        "locationId": "the_redline"
+      },
+      {
+        "id": "the_ender_who_forgot",
+        "name": "The Ender Who Forgot Why",
+        "pursuit": "ending something and not remembering why",
+        "locationId": "the_marchward"
+      },
+      {
+        "id": "keeper_the_unsaid",
+        "name": "The Keeper of the Unsaid",
+        "pursuit": "gardening at night",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_lidded_calm",
+        "name": "The Lidded Calm",
+        "pursuit": "sleeping soundly, which she notices",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_unbending_witness",
+        "name": "Seraphine the Unbending Witness",
+        "pursuit": "losing a friendship over it and not regretting it out loud",
+        "locationId": "the_unblinking_stone"
+      },
+      {
+        "id": "the_last_seraph",
+        "name": "The Last Seraph of the Pre-Transition Choir",
+        "pursuit": "keeping a rite that may be pointless",
+        "locationId": "the_unfallen"
+      },
+      {
+        "id": "the_burning_certainty",
+        "name": "The Burning Certainty",
+        "pursuit": "burning what fails the test",
+        "locationId": "choirheight"
+      },
+      {
+        "id": "the_clockmother",
+        "name": "The Clockmother, Who Keeps the Deep Hour",
+        "pursuit": "repairing clocks that are not hers",
+        "locationId": "the_slow_hour"
+      },
+      {
+        "id": "the_hour_hoarder",
+        "name": "The Hour-Hoarder",
+        "pursuit": "counting what it has cost",
+        "locationId": "the_stopped"
+      },
+      {
+        "id": "the_hundred_hands",
+        "name": "The Hundred Hands",
+        "pursuit": "cooking for more people than are coming",
+        "locationId": "the_flesh_temple"
+      },
+      {
+        "id": "the_appetite",
+        "name": "The Appetite",
+        "pursuit": "being briefly, genuinely satisfied and finding it unbearable",
+        "locationId": "the_appetite_halls"
+      },
+      {
+        "id": "the_ninefold_ascendant",
+        "name": "The Unbodied",
+        "pursuit": "forgetting what a hand was for",
+        "locationId": "the_cogitarium"
+      },
+      {
+        "id": "the_one_who_stayed_embodied",
+        "name": "The One Who Stayed Embodied",
+        "pursuit": "thinking as far as thought reaches and then stopping",
+        "locationId": "the_middle_way"
+      },
+      {
+        "id": "the_glad_dissolution",
+        "name": "The Glad Dissolution",
+        "pursuit": "refusing to finish on principle",
+        "locationId": "the_churn_edge"
+      },
+      {
+        "id": "the_still_lattice",
+        "name": "The Still Lattice",
+        "pursuit": "disliking a season for changing",
+        "locationId": "the_grand_lattice"
+      },
+      {
+        "id": "the_final_argument",
+        "name": "The Final Argument",
+        "pursuit": "proving a thing that did not need proving",
+        "locationId": "the_proof_halls"
+      },
+      {
+        "id": "the_kind_liar",
+        "name": "The Kind Liar",
+        "pursuit": "weighing when a kind lie became a cruel one",
+        "locationId": "the_kindly_court"
+      },
+      {
+        "id": "the_cornerstone",
+        "name": "The Cornerstone",
+        "pursuit": "checking a foundation from years ago",
+        "locationId": "bedrock"
+      },
+      {
+        "id": "the_open_figure",
+        "name": "The Open Figure",
+        "pursuit": "opening a pattern someone had closed",
+        "locationId": "the_untethered"
+      },
+      {
+        "id": "the_farwalker",
+        "name": "The Farwalker",
+        "pursuit": "a wayhouse keeper who leaves a lamp for her",
+        "locationId": "the_long_span"
+      },
+      {
+        "id": "the_gate_that_gapes",
+        "name": "The Gate That Gapes",
+        "pursuit": "opening a way and not looking through",
+        "locationId": "the_unlanded"
+      },
+      {
+        "id": "first_flame_ateph",
+        "name": "Ateph of the First Flame",
+        "pursuit": "giving fire away",
+        "locationId": "the_lensward"
+      },
+      {
+        "id": "the_first_moot",
+        "name": "The One Who Called the First Moot",
+        "pursuit": "keeping a silence from settling",
+        "locationId": "grovehome"
+      },
+      {
+        "id": "the_oathbreaker_sel",
+        "name": "Sel Who Broke the Warding",
+        "pursuit": "doing an unasked kindness",
+        "locationId": "the_mercy_house"
+      },
+      {
+        "id": "prodigal_gearheart",
+        "name": "Gearheart, Who Built at Twelve What Masters Couldn't",
+        "pursuit": "rebuilding the thing she made too young",
+        "locationId": "the_gearlands_verge"
+      },
+      {
+        "id": "the_edge_seeker",
+        "name": "The One Who Walks Toward the Edge",
+        "pursuit": "finding it was not the edge",
+        "locationId": "the_unlanded"
+      },
+      {
+        "id": "the_lost_chord_seeker",
+        "name": "Seeker of the Lost Chord",
+        "pursuit": "describing it badly to someone kind",
+        "locationId": "wellspring"
+      },
+      {
+        "id": "the_undefeated",
+        "name": "Saehara the Undefeated",
+        "pursuit": "winning again and being disappointed",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "the_doubting_lattice",
+        "name": "The One Who Doubts the Proof",
+        "pursuit": "being ignored by her own order",
+        "locationId": "the_unplanned_room"
+      },
+      {
+        "id": "the_apostate_choir",
+        "name": "The Apostate of the Choir",
+        "pursuit": "keeping the faithful alive",
+        "locationId": "the_lampless_hermitage"
+      },
+      {
+        "id": "the_two_who_are_one",
+        "name": "The Two Who Are One",
+        "pursuit": "being asked which one they are",
+        "locationId": "the_grief_house"
+      },
+      {
+        "id": "iselde_the_wanderer",
+        "name": "Iselde Wend, She Who Reads the Long Roads",
+        "pursuit": "leaving before she is settled",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_unravelled_mind",
+        "name": "The Unravelled Mind",
+        "pursuit": "being briefly clear",
+        "locationId": "the_cogitarium"
+      },
+      {
+        "id": "the_hundred_faces",
+        "name": "The One With a Hundred Faces",
+        "pursuit": "protecting someone from behind a face",
+        "locationId": "the_hall_of_mirrors"
+      },
+      {
+        "id": "the_long_grudge",
+        "name": "The One Who Has Not Forgotten",
+        "pursuit": "counting the debt",
+        "locationId": "the_lampless_market"
+      },
+      {
+        "id": "the_archive_that_walks",
+        "name": "The Archive That Walks",
+        "pursuit": "memorising a true thing nobody wants",
+        "locationId": "the_told_ground"
+      },
+      {
+        "id": "the_bridgewright",
+        "name": "The One Who Bridged the Unbridgeable",
+        "pursuit": "checking an old span",
+        "locationId": "the_weighing_yard"
+      },
+      {
+        "id": "the_war_ender",
+        "name": "The One Who Ended the Long War",
+        "pursuit": "repairing boots",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_penitent_maw",
+        "name": "The Penitent Maw",
+        "pursuit": "accounting, honestly, for the first time",
+        "locationId": "the_bargain_gate"
+      },
+      {
+        "id": "the_pattern_prophet",
+        "name": "The One Who Reads the Coming Shape",
+        "pursuit": "describing the pattern to someone who leaves",
+        "locationId": "cloudform"
+      },
+      {
+        "id": "the_unbound_churn",
+        "name": "The Unbound",
+        "pursuit": "leaving somewhere good",
+        "locationId": "the_wend"
+      },
+      {
+        "id": "the_one_called_zeus",
+        "name": "The One Called Zeus",
+        "pursuit": "a follower who has never once used the name, and whom he trusts most",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_loki",
+        "name": "The One Called Loki",
+        "pursuit": "counting the two",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_athena",
+        "name": "The One Called Athena",
+        "pursuit": "being consulted too late and answering anyway",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_ares",
+        "name": "The One Called Ares",
+        "pursuit": "being called for the one thing",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "person-617fc1f9d32fdabd",
+        "name": "Bram the Scarred",
+        "pursuit": "avoiding where it happened",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-5e7fbd40733ed12e",
+        "name": "Ganna the Edgeholder",
+        "pursuit": "learning what the old one knew",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-daf1562a9d614dae",
+        "name": "Cinder the Unshadowed",
+        "pursuit": "asking after the ones who did not",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "person-d9f15497a71b44d7",
+        "name": "Cinder the Burning Truth",
+        "pursuit": "waiting for someone who is not coming",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "person-efeb8943b0a0dd2b",
+        "name": "Kirra Bywater the Distance",
+        "pursuit": "holding a thing together that was not theirs to hold",
+        "locationId": "the_long_span"
+      },
+      {
+        "id": "person-38142c095a11e40d",
+        "name": "Dain Garrick the Scarred",
+        "pursuit": "visiting where it happened",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-d64cc46f179b367f",
+        "name": "Torv Dray the Unbroken Line",
+        "pursuit": "waiting for someone who is not coming",
+        "locationId": "the_great_coliseum"
+      }
+    ],
+    "neglectedLives": [],
+    "figureTier": {},
+    "outOfAction": {
+      "sister_alder": 0,
+      "halvex_coil": 1,
+      "overseer_grael": 0,
+      "maren_ossitide": 0,
+      "the_hollow_king": 0,
+      "cinder_vael": 0,
+      "the_last_walker": 0,
+      "neth_the_stayed": 0,
+      "morvane_the_harvest": 0,
+      "halcyon_the_finished": 0,
+      "vessa_truename": 0,
+      "thornmother_sealed": 0,
+      "the_last_choirmistress": 0,
+      "the_unbodied_choir_master": 0,
+      "sunwrack_valen": 0,
+      "ember_who_banks_the_fire": 0,
+      "the_deep_lantern": 0,
+      "the_starless": 0,
+      "the_weeping_archive": 1,
+      "the_raw_chord": 0,
+      "the_cogitant_ninefold": 1,
+      "harrow_the_hollowing": 0,
+      "the_last_mercy": 0,
+      "the_scouring_hand": 1,
+      "the_edge_that_holds": 0,
+      "the_ender_who_forgot": 0,
+      "keeper_the_unsaid": 1,
+      "the_lidded_calm": 0,
+      "the_unbending_witness": 0,
+      "the_last_seraph": 1,
+      "the_burning_certainty": 0,
+      "the_clockmother": 0,
+      "the_hour_hoarder": 0,
+      "the_hundred_hands": 0,
+      "the_appetite": 0,
+      "the_ninefold_ascendant": 0,
+      "the_one_who_stayed_embodied": 0,
+      "the_glad_dissolution": 0,
+      "the_still_lattice": 0,
+      "the_final_argument": 0,
+      "the_kind_liar": 0,
+      "the_cornerstone": 0,
+      "the_open_figure": 0,
+      "the_farwalker": 0,
+      "the_gate_that_gapes": 0,
+      "first_flame_ateph": 0,
+      "the_first_moot": 1,
+      "the_oathbreaker_sel": 0,
+      "prodigal_gearheart": 0,
+      "the_edge_seeker": 0,
+      "the_lost_chord_seeker": 0,
+      "the_undefeated": 1,
+      "the_doubting_lattice": 0,
+      "the_apostate_choir": 0,
+      "the_two_who_are_one": 1,
+      "iselde_the_wanderer": 0,
+      "the_unravelled_mind": 0,
+      "the_hundred_faces": 0,
+      "the_long_grudge": 0,
+      "the_archive_that_walks": 0,
+      "the_bridgewright": 0,
+      "the_war_ender": 0,
+      "the_penitent_maw": 0,
+      "the_pattern_prophet": 0,
+      "the_unbound_churn": 0,
+      "the_one_called_zeus": 0,
+      "the_one_called_loki": 0,
+      "the_one_called_athena": 0,
+      "the_one_called_ares": 0,
+      "person-617fc1f9d32fdabd": 0,
+      "person-5e7fbd40733ed12e": 0,
+      "person-daf1562a9d614dae": 0,
+      "person-d9f15497a71b44d7": 0,
+      "person-efeb8943b0a0dd2b": 0,
+      "person-38142c095a11e40d": 0,
+      "person-d64cc46f179b367f": 0
+    },
+    "tierLostFor": {},
+    "figuresDormant": 0,
+    "deedSourcesSeen": {
+      "arcContestWon": 0,
+      "guardIntercept": 0,
+      "strikeSurvived": 0
+    },
+    "careShifts": [],
+    "arcStandings": {
+      "risen": [],
+      "fallen": []
+    },
+    "arcUnheldStreak": {
+      "arc_manifestation_storm": 0,
+      "arc_what_wakes_beneath": 0,
+      "arc_block_bleed": 0,
+      "arc_the_poles_pull": 0,
+      "arc_green_schism": 0
+    },
+    "arcBirths": [],
+    "arcNetPush": {
+      "arc_manifestation_storm": 3.814000000000001,
+      "arc_what_wakes_beneath": 13.81537777777778,
+      "arc_block_bleed": -2.8160000000000007,
+      "arc_the_poles_pull": 8.414263829787235,
+      "arc_green_schism": -0.528
+    },
+    "offscreenBacklog": {
+      "person-83693e0ee6487310": {
+        "days": 2,
+        "since": 168,
+        "want": null
+      },
+      "person-daf1562a9d614dae": {
+        "days": 2,
+        "since": 168,
+        "want": null
+      },
+      "person-d9f15497a71b44d7": {
+        "days": 2,
+        "since": 168,
+        "want": null
+      },
+      "person-efeb8943b0a0dd2b": {
+        "days": 2,
+        "since": 168,
+        "want": null
+      },
+      "person-38142c095a11e40d": {
+        "days": 2,
+        "since": 168,
+        "want": null
+      },
+      "person-d64cc46f179b367f": {
+        "days": 2,
+        "since": 168,
+        "want": null
+      }
+    },
+    "wantProgress": {
+      "gate-yard-clerk": {
+        "progress": 1,
+        "status": "active",
+        "updatedWorldDay": 168,
+        "lastOutcome": "progress"
+      },
+      "person-617fc1f9d32fdabd": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 168,
+        "lastOutcome": "stall"
+      },
+      "person-5e7fbd40733ed12e": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 168,
+        "lastOutcome": "problem"
+      }
+    }
   },
   "domains": {
     "primary": "horizon",
@@ -2735,13 +5550,14 @@
         "label": "Hale Ostrander",
         "kind": "person",
         "facts": [
-          "[d1] Weighmaster's clerk at the gate yard"
+          "[d1] Weighmaster's clerk at the gate yard",
+          "[d2] [while away] Hale spent two days tallying cart weights at the gate yard and caught a short-weighted grain load, earning a curt nod from the weighmaster."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 1,
         "entityId": "gate-yard-clerk",
-        "updatedDay": 1
+        "updatedDay": 2
       },
       "hooded-causeway-stranger": {
         "id": "hooded-causeway-stranger",
@@ -2754,6 +5570,32 @@
         "aliases": [],
         "createdDay": 2,
         "entityId": "hooded-causeway-stranger",
+        "updatedDay": 2
+      },
+      "person-617fc1f9d32fdabd": {
+        "id": "person-617fc1f9d32fdabd",
+        "label": "Bram the Scarred",
+        "kind": "person",
+        "facts": [
+          "[d2] [while away] Bram kept to his usual rounds and thought of the one who did not come back, but took no step he would call worthy."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 2,
+        "entityId": "person-617fc1f9d32fdabd",
+        "updatedDay": 2
+      },
+      "person-5e7fbd40733ed12e": {
+        "id": "person-5e7fbd40733ed12e",
+        "label": "Ganna the Edgeholder",
+        "kind": "person",
+        "facts": [
+          "[d2] [while away] Ganna offered to take on a task beyond her usual post and was passed over for someone else, plainly reminded how she is regarded."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 2,
+        "entityId": "person-5e7fbd40733ed12e",
         "updatedDay": 2
       }
     },
@@ -2836,7 +5678,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -2937,7 +5779,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -3029,7 +5871,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -3041,7 +5883,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -3053,7 +5895,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -3119,7 +5961,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -3155,7 +5997,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -3219,9 +6061,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_glass_assembly",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -3238,7 +6080,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -3253,7 +6095,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
@@ -3261,7 +6103,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3280,7 +6122,7 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 2
@@ -3296,7 +6138,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -3329,21 +6171,22 @@
     }
   },
   "tendencies": {
-    "craft": 7.820494172513048,
-    "risky": 13.165139299464643,
-    "cautious": 8.12136186242073,
-    "cerebral": 8.91243980170011,
-    "social": 7.39680953618466,
-    "generous": 1.4772095115065187,
-    "strategic": 5.380215479456692,
-    "ruthless": 0.7763296208564376,
-    "physical": 0.975
+    "craft": 7.624981818200222,
+    "risky": 12.836010816978026,
+    "cautious": 7.918327815860212,
+    "cerebral": 11.689628806657607,
+    "social": 7.2118892977800435,
+    "generous": 1.4402792737188557,
+    "strategic": 5.245710092470275,
+    "ruthless": 0.7569213803350267,
+    "physical": 0.9506249999999999
   },
   "aptitudes": [
+    "scholar",
     "daredevil",
     "artisan"
   ],
-  "actionCount": 23,
+  "actionCount": 24,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3355,7 +6198,8 @@
   ],
   "aptitudeEarnCount": {
     "artisan": 1,
-    "daredevil": 1
+    "daredevil": 1,
+    "scholar": 1
   },
   "peopleDisposition": {
     "horizon": 4,
@@ -3393,7 +6237,7 @@
     }
   ],
   "nativeGrantsVersion": 2,
-  "reconcileVersion": 100,
+  "reconcileVersion": 101,
   "purse": {
     "crystal": 0,
     "coin": 0,
@@ -3568,8 +6412,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797196761478,
-  "rev": 76,
+  "updatedAt": 1797361130136,
+  "rev": 81,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3761,507 +6605,580 @@
       "truth": "open",
       "speakerBelieves": true,
       "at": "Weighmaster's gate yard, Bedrock"
+    },
+    {
+      "id": "f17",
+      "text": "Two bedding joints under the high middle of the dragged spoil strip on the left-hand causeway fork have been picked out and repacked with paler, softer mortar than the rest, and the slab between them sits a finger proud of its neighbours; it has been lifted and reset.",
+      "day": 2,
+      "subjectId": null,
+      "by": "someone unseen",
+      "to": "the slab under the dragged spoil strip",
+      "at": "the left-hand causeway fork beyond the gate yard arch",
+      "saw": [
+        "ysolt-brandreth",
+        "hooded-causeway-stranger"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_given_land": 27
+    "the_given_land": 28
   },
   "_promptRows": {
     "character": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "location": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "region": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "mapHere": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "groundDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "seats": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "lore": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "traditionMotiveDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sheetsDetail": {
-      "reached": 27,
-      "produced": 24
+      "reached": 28,
+      "produced": 25
     },
     "rules": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "recentTurns": {
-      "reached": 27,
-      "produced": 24
+      "reached": 28,
+      "produced": 25
     },
     "timeLabel": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "npcRegistryDetail": {
-      "reached": 27,
-      "produced": 26
+      "reached": 28,
+      "produced": 27
     },
     "mintedUnmetDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "standingDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "recalledDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 2
     },
     "bearingsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "caravansDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "presenceDetail": {
-      "reached": 27,
-      "produced": 15
+      "reached": 28,
+      "produced": 16
     },
     "worthHereDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sceneState": {
-      "reached": 27,
-      "produced": 24
+      "reached": 28,
+      "produced": 25
     },
     "holdingsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "archDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "debtsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "questsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "structuredQuestsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "traditionArcDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "companionsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "placeMemoryDetail": {
-      "reached": 27,
-      "produced": 26
+      "reached": 28,
+      "produced": 27
     },
     "agesMissingDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "worldArcsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "legendsPursuableDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "reachableDeadDetail": {
-      "reached": 27,
-      "produced": 0
+      "reached": 28,
+      "produced": 1
     },
     "undeadDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "resolution": {
-      "reached": 27,
-      "produced": 23
+      "reached": 28,
+      "produced": 24
     },
     "playerInput": {
-      "reached": 27,
+      "reached": 28,
       "produced": 4
     },
     "exactWords": {
-      "reached": 27,
-      "produced": 0
+      "reached": 28,
+      "produced": 1
     },
     "travelDirective": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 6
     },
     "teacherOfferDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 10
     },
     "pairDetail": {
-      "reached": 27,
-      "produced": 26
+      "reached": 28,
+      "produced": 27
     },
     "heldDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 27,
-      "produced": 22
-    },
-    "claimsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 23
     },
+    "claimsDetail": {
+      "reached": 28,
+      "produced": 24
+    },
     "evolvedItemsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "perilNote": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 1
     },
     "masteryDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 27,
-      "produced": 26
+      "reached": 28,
+      "produced": 27
     },
     "heldMeetDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "teacherDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "availableEncounters": {
-      "reached": 27,
-      "produced": 26
+      "reached": 28,
+      "produced": 27
     },
     "partyDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "registerDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "legendDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "schoolsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sharedCanonDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "wishesDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "benchDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "housesHereDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "jobsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 27,
-      "produced": 12
+      "reached": 28,
+      "produced": 13
     },
     "lastSceneDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "npcMindDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "askAlongDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "choiceWaysDetail": {
+      "reached": 2,
+      "produced": 2
+    },
+    "ideaDetail": {
       "reached": 1,
-      "produced": 1
+      "produced": 0
+    },
+    "moneyToldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "framesUsedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "mindHeldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "comingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "caseDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "caseNewsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "backDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "waresDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "caseEndDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "notSeenDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "foeMindDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "whichOneDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "foreseenDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "readInDetail": {
+      "reached": 1,
+      "produced": 0
     }
   },
   "localLayouts": {
@@ -4349,9 +7266,17 @@
       "startDay": 166,
       "endDay": 166,
       "beats": 3
+    },
+    {
+      "id": "sess-3",
+      "startedAt": "2026-12-15T18:58:49.203Z",
+      "lastAt": "2026-12-15T18:58:49.203Z",
+      "startDay": 168,
+      "endDay": 168,
+      "beats": 1
     }
   ],
-  "_sincePair": 32,
+  "_sincePair": 33,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -4359,7 +7284,112 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil",
+      "summary": "You led Ysolt and Bristle onto the left-hand causeway fork, lost your bearing, and were caught from the drop by Ysolt; she found the spoil dragged flat in a wheel-wide strip, and a knock sounded further down.",
+      "narration": "You step out from under the arch with Ysolt at your shoulder and Bristle pressed to your knee, and turn onto the left-hand fork. The cobbles give way to dressed slabs, wet and slick, and the river smell comes up cold off the water. You reach for your bearing and it does not come. The causeway runs ahead of you in the dark, but where it ought to be a line, it is only slab after slab with no edge to hold, and after a dozen paces you cannot say whether you are still bearing left or have drifted toward the drop.\n\nYour boot comes down on a slab that slopes where you thought it was flat. Ysolt catches your sleeve before you go over the rim, hard enough to wrench your shoulder, and holds you there while the water slaps below. \"Stop,\" she says, low. \"You are walking us off it.\" Bristle has dropped his nose to the stone and is casting back and forth, no longer leading, only trying to find the way you came.\n\nThen Ysolt crouches and puts two fingers to the slabs ahead. The raked spoil is there, close enough to touch, but it is not lying the way a rake leaves it. It has been dragged flat in a broad strip, the width of wheels, and pulled over something. From somewhere further down the causeway, beyond where you can see, comes one small sound: a single dry knock, like a wheel-rim meeting stone, and then nothing.",
+      "degree": "failure",
+      "at": "2026-12-13T11:52:09.666Z"
+    },
+    {
+      "player": "Push on toward the knocking, trusting your feet over the lost bearing",
+      "summary": "You pressed on along the left-hand causeway fork by feet alone, reaching the dragged spoil strip and a dark shape on it with the knocking close ahead, tired and unsure of your exact position.",
+      "narration": "You put the lost bearing out of your head and let your legs do the work. Road Ahead takes hold the way it always does, a steady pull in the thighs, and you move down the causeway with Ysolt's hand still hooked in your sleeve and Bristle pressed against your knee. Slab after wet slab goes under your boots. You never find the line you lost, but you keep covering ground, and ground is all this craft asks for.\n\nThe knock comes again, nearer: a dry, flat rap like a wheel-rim on stone, then nothing. You go toward it. Ysolt says nothing and keeps up. Bristle stops casting back and forth and goes straight ahead, nose low, a rough sound in his throat. Fifty paces on, the causeway narrows between two dressed kerbs, and the open drop is somewhere on your right, close enough that you can hear the river working at the pilings.\n\nThen your boots stop meeting wet slab and start meeting something else. A broad strip of spoil has been dragged flat over the stone and then left to lie, and you have walked onto it without seeing where it began. The craft has carried you well past where you would have stopped. The cost lands now: a heaviness in the calves, a thin ache behind the eyes, and a plain fact that you do not know exactly where on this causeway you are.\n\nAhead, low and dark against the slabs, a shape sits on the dragged spoil. It might be the cart, or something that was left where the cart stood. Beyond it, very faintly, the knocking starts up again.",
+      "degree": "partial",
+      "at": "2026-12-13T11:53:30.921Z"
+    },
+    {
+      "player": "Ask Ysolt to read the dragged spoil and what it was pulled over",
+      "summary": "Ysolt read the dragged spoil: pulled by a single wheel-wide weight and laid back over by hand, sitting too high over something still beneath, and the knocking now sounds from just past the low shape ahead.",
+      "narration": "You tell Ysolt to read it, and she lets go of your sleeve for the first time since the arch. She crouches at the edge of the strip with the brass rule in her fist and lays it flat across the slabs. \"Dragged by a weight, not swept,\" she says. \"A broom leaves lines. This is one pull, wheel-wide, and the spoil was laid back over it afterward by hand.\" She turns a slab-edge with her thumb. The grit has been pushed into the joints the wrong way, toward the river.\n\nShe works the rule along the strip, then stops, and you hear her breath catch. \"Whatever it was pulled over, it is still down there. The spoil sits too high in the middle.\" She does not say what she thinks it covers. She starts to, then glances at the low dark shape ahead and shuts her mouth. When she speaks again it is slow, the voice of a mason who will not call a thing by a name she cannot weigh. \"I can't tell you more than that without lifting it. And lifting it, I'd want it measured first.\"\n\nThe knock comes again, close enough now that Bristle's growl cuts off mid-breath. It is a dry rap, flat and patient, from the far side of the low shape, and it does not sound like a wheel any longer. The river runs unseen on your right. Ysolt's hand finds your sleeve again.",
+      "degree": "partial",
+      "at": "2026-12-13T11:54:48.943Z"
+    },
+    {
+      "player": "Call out to whatever is knocking and ask who is there",
+      "summary": "You called out to whatever was knocking beyond the dragged spoil; it went quiet, then answered with faster raps, closer, and the party's position is now given away.",
+      "narration": "You cup a hand to your mouth and call down the causeway, plain and carrying: \"Who's there?\" Your voice goes out over the wet slabs and the river takes it.\n\nNothing answers. The knocking stops dead, as if the thing at the other end had heard its own sound thrown back at it. Then it comes again, faster, three dry raps close together, and it is nearer than before. Bristle's rough sound climbs into a growl. Ysolt's hand comes back to your sleeve and closes hard, and you can feel her pulling you a half-step back from the low shape on the spoil.\n\nYou have told whatever is out there exactly where you stand. The raps do not stop. They come in a slow count now, one and one and one, and each is closer than the last.",
+      "degree": "failure",
+      "at": "2026-12-13T12:51:37.439Z"
+    },
+    {
+      "player": "Crouch by the low shape on the spoil and work out what it is before the knocking arrives",
+      "summary": "You crouched by the low shape under the spoil and found it was a wrapped, corded, hollow thing with something knocking inside, while the raps beyond it quickened and closed.",
+      "narration": "You go down on one knee beside the low shape and let your hand tell you what your eyes can't. Land Knowledge was never meant for a thing like this, but it was built on walking ground and reading what lay on it, and you read it now: the spoil under your palm is packed, not loose, hauled flat by something heavy and then raked back by someone who knew how a causeway should look. The shape is longer than it is wide, wrapped in what feels like oilcloth gone slick with river damp. One end sits higher than the other. Somewhere inside it, something is knocking, a hard dry rap against a hollow.\n\nThat much comes clear. The rest does not. You find a cord knotted at one end, a drover's hitch, then a stiff edge that might be a crate lid or a coffin board, and you cannot tell which. The knock comes again, and this time you feel it through the wrapping into the heel of your hand, so close you snatch your fingers back. Ysolt's grip is a vise on your sleeve. Bristle has stopped growling, and the silence from him is worse.\n\nBeyond the shape the causeway runs on into the dark, and the answering raps from down there are no longer slow. They have gone to a quick count, and the interval between each one is shrinking.",
+      "degree": "partial",
+      "at": "2026-12-13T12:52:08.720Z"
+    },
+    {
+      "player": "Cut the cord and open the wrapping while the knocking is still ahead of you",
+      "summary": "On the causeway you cut the drover's cord and opened the oilcloth: a lidded crate with an iron bar wired inside, a loose weight rolling in the straw, built to knock, while answering raps close in from further down.",
+      "narration": "You draw the cord's tail through the hitch the way a drover would, one slow tug, and the knot gives. The oilcloth is slick and stinks of river mud. Ysolt's hand tightens on your sleeve, but she does not pull you back. You fold the wrapping open from the corded end.\n\nUnder it is a box of pale wood, a crate with its lid nailed down, hollow and light. A flat iron bar is wired inside the lid, and it rings against the slats every time the box shifts, which it does now, a dry knock that lands against your knee. The box is not alone in there. Something else is packed in the straw, and when you press your thumb to the lid it moves, a small hard weight rolling against the side. Beyond it, down the causeway, the answering raps come again, closer, in the same slow count.\n\nBristle has gone silent against your leg, nose pointed past the crate into the dark. Ysolt breathes out through her teeth. \"That's no cargo,\" she says. \"Someone built it to knock.\"",
+      "degree": "success",
+      "at": "2026-12-13T12:52:32.102Z"
+    },
+    {
+      "player": "Pry the lid up an inch and look at what is rolling inside",
+      "summary": "You failed to pry the crate lid; the iron bar rang out, the answering knock fell silent, and then one rap came from close down the causeway.",
+      "narration": "You work the flat of your knife under the lid's edge and lean. The nails hold. The wood bows, then the blade skids on wet pine and your knuckles bark against the slats. The crate rocks in the straw and the iron bar inside slams the planks, a loud flat clang that carries down the causeway like a struck pan.\n\nYou got a thumb's width of dark gap and nothing out of it. Whatever is rolling in there rolls back out of reach. Ysolt's grip on your sleeve goes tight enough to hurt. Bristle's growl cuts off mid-breath, and you feel the hound go rigid against your knee.\n\nThe answering knock does not come at its slow count. It stops. For three held breaths there is only river sound and the drip off the oilcloth. Then a single rap sounds from down the causeway, close enough now that you can hear it come off stone rather than wood.",
+      "degree": "failure",
+      "at": "2026-12-13T13:51:20.556Z"
+    },
+    {
+      "player": "Spend a burst of stride to put the crate behind you and meet whatever is coming head on",
+      "summary": "You burst forward from the opened crate to meet what was knocking, slipped on the dragged spoil and went down, leaving yourself exposed and the answering sound silent in the dark.",
+      "narration": "You throw yourself off the crate and into the dark, and the stride goes wrong from the first step. The reach you meant to close never comes. Your lead foot lands on the wet slab, slides on the putty-slick of the dragged spoil, and the whole run folds under you. You catch yourself on one hand, knee cracking against the kerb, and the causeway rings up through your wrist.\n\nBehind you the iron bar in the crate gives a dull clank from your own jolt. Ahead there is nothing to meet, and that is worse. The single rap that came close has stopped. You have gone forward with all your weight into a gap in the dark where nothing stands, and you are down on the slabs with your head low, a long breath from the crate and the knocking it was built to answer.\n\nYsolt's boots scrape as she comes to your shoulder, brass rule gripped like a club, and her free hand finds your collar and hauls. Bristle has not followed you out. The hound is back at the crate, stiff-legged and silent, nose pointed down the causeway where the dark is thickest. You pick yourself up slowly. Your knee burns, and the river sound on the right seems to have drawn nearer. Whatever knocked is not far, and it has heard you fall.",
+      "degree": "failure",
+      "at": "2026-12-13T13:51:44.754Z"
+    },
+    {
+      "player": null,
+      "summary": "A hooded stranger stepped out of the dark onto the causeway and squared up against you, club raised, while Ysolt hauled you upright and Bristle moved to your side.",
+      "narration": "Someone is out there in the dark, and they have been waiting for you to go down. The shape steps off the causeway's far edge and comes over the wet slabs with a long, easy stride, a hooded figure with something heavy held low, and it does not call out or knock. It stops three strides from you and lets the river sound fill the gap. Whatever sent the crate wanted it answered, and this is the answer.\n\nYour wrist still rings from the fall, and your knee has gone stiff against the kerb. Ysolt's hand cinches in your collar and drags you half upright. She does not let go of the brass rule in her other hand, and she is not looking at the hooded stranger. She is looking at the crate behind you, as if it might still knock. Bristle has moved up on your left, flat-eared, a low continuous growl in his chest.\n\nThe stranger tips the heavy thing up into the light of the sky's first grey, an iron-shod club, and waits. There is room to turn back under the arch, to yield the causeway, to speak. There is room to stand. None of it will last long.",
+      "at": "2026-12-13T20:55:51.741Z",
+      "day": 2
+    },
+    {
+      "player": null,
+      "summary": "You yielded the contest on the causeway; Egan Rubbelow lowered his club, named himself the one the crate was knocking for, and waited with Ysolt and Bristle beside you.",
+      "narration": "You let the contest go. The club stays low and the stranger does not strike; you set your weight back onto your heels and open the hand that was reaching, and the whole causeway seems to exhale. Your wrist still rings from the fall and your knee has gone stiff against the kerb, but there is no new hurt in it. Ysolt's grip on your collar loosens one finger at a time, though the brass rule stays raised. Bristle's growl drops to a low rattle and does not stop.\n\nThe stranger takes it as an answer, not a win. The hood tips toward the crate, then back to you, and the iron-shod club lifts a hand's breadth and settles against a shoulder. \"Then you'll come when I say,\" Egan says, and the voice under the hood is dry and tired, a man who has stood out here half the night. He does not step closer. He nods once at the opened crate, with its lid sprung a thumb's width and the straw showing dark at the gap. \"Somebody wanted it knocked. Somebody wanted it answered. Now you know which of us is which.\"\n\nThe first grey is thin on the slabs, and the dragged strip of spoil lies pale and flat behind you. Ysolt does not take her eyes off the crate. The river runs close and unseen on your right, and the stranger waits, close enough to talk to, with the road ahead still his to open or close.",
+      "at": "2026-12-13T20:56:31.670Z",
+      "day": 2
+    },
+    {
+      "player": "Say nothing, and read the road behind him with Way-Sense for what waits past the dark stretch",
+      "summary": "You read the road behind you with Way-Sense and got only a bearing: the causeway bends away from the river, and what lies along it stays dark.",
+      "narration": "You hold your tongue and turn the sense behind you instead, letting the causeway answer for the dark stretch you just crossed. It gives you a bearing and little else: the slabs run straight back toward the gate-yard arch, and the spoil strip sits in them like a seam sewn too high. Past that, where the road should open into something you can name, the sense goes thin and quits. You have the line of it and nothing of what stands on it.\n\nEgan watches you do it. You know it without looking, the way you know a current is reading you back. His club rests on his shoulder and his hood does not move, but the stillness changes when your eyes go past him down the road. Ysolt shifts her grip on the brass rule. Bristle's growl cuts off, and he stands with his nose lifted toward the dark ahead of you both, ears forward now instead of flat.\n\nYou are sure of one thing from the bearing. The causeway ahead bends away from the river and does not come back to it for a long while, so whatever Egan means to walk you toward, it lies off the water. The sense will not tell you how far. A day's pace is still a guess, and the fork has no lantern on it.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+      "degree": "partial",
+      "at": "2026-12-13T21:19:21.477Z",
+      "day": 2
+    },
+    {
+      "player": "I crouch and look at how the causeway slabs are bedded where the spoil strip runs, the way I'd check any course I'd laid myself: is the mortar sound, has anything been lifted and reset?",
+      "summary": "You inspected the causeway bedding and found two joints under the high middle of the spoil strip picked out and repacked with fresh, softer mortar, a slab reset a finger proud; what lies beneath is still unseen.",
+      "narration": "You crouch on the wet slab beside the dragged strip and run a thumb along the joint, the way you'd check a course you'd laid yourself. The mortar is mostly sound, grey and hard, and the slabs sit true under the spoil. At the high middle of the strip it stops being sound. Two bedding joints there have been picked out and packed again with something paler and softer than the rest, and when you press, a sliver of the new fill crumbles under your nail. Someone lifted a slab here and set it back.\n\nThat is all it gives you. You cannot tell from the joint how long ago it was done, or whether it was lifted to hide the crate or because the crate was already under it when the slab went down. The reset slab sits a finger's width proud of its neighbours, and you cannot see what lies beneath it without levering it up. Ysolt has gone quiet at your shoulder, and her eyes keep moving between the joint and the stranger.\n\nEgan has not shifted. His club stays on his shoulder and his hood stays turned toward you, but a thin wet breath of wind comes up off the river and the first grey is thickening behind him.",
+      "degree": "partial",
+      "at": "2026-12-15T18:58:49.425Z",
+      "day": 2,
+      "names": [
+        {
+          "k": "p",
+          "id": "ysolt-brandreth",
+          "name": "Ysolt Brandreth",
+          "said": "Ysolt",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "hooded-causeway-stranger",
+          "name": "Egan Rubbelow",
+          "said": "Egan",
+          "card": "npc"
+        }
+      ],
+      "over": "Bedrock",
+      "cut": true
+    }
+  ],
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
@@ -4394,19 +7424,20 @@
   "skillUses": {
     "travel": 4,
     "careful": 11,
-    "study": 11,
+    "study": 12,
     "persuade": 7,
     "risky": 7,
     "help": 2,
     "plan": 2,
     "prepare": 1,
-    "investigate": 1,
+    "investigate": 2,
     "scout": 4,
     "rapport": 1,
     "negotiate": 1,
     "intimidate": 1,
     "comfort": 1,
-    "attack": 1
+    "attack": 1,
+    "analyze": 1
   },
   "_opEmitted": {
     "choices": 20,
@@ -4417,25 +7448,28 @@
     "timeOps": 15,
     "characterDeltas": 16,
     "sceneEnded": 17,
-    "questUpdates": 15,
-    "factUpdates": 9,
+    "questUpdates": 14,
+    "factUpdates": 10,
     "placeUpdates": 6,
     "codexUpdates": 6,
     "moveTo": 1,
-    "_engineClosedScene": 1,
-    "newEncounter": 1
+    "_engineClosedScene": 2,
+    "newEncounter": 1,
+    "names": 1,
+    "_order": 1,
+    "_tags": 1,
+    "_beats": 1
   },
   "_opTurns": 20,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
-    "at": "2026-12-13T21:19:21.580Z",
-    "build": "2.33.9",
+    "at": "2026-12-15T18:58:49.628Z",
+    "build": "2.39.13",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
-          "chronicle",
           "jobs",
           "storyBefore"
         ],
@@ -4618,20 +7652,20 @@
   },
   "_namesTold": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 3,
+    "read": 4,
     "found": 0,
     "last": []
   },
   "_exchangeReceipts": [],
   "_keeperTrial": {
     "since": "2026-12-13T20:56:17.791Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 0,
-    "ms": 2067,
-    "read": 6115,
-    "wrote": 98,
-    "gave": 18,
-    "untold": 1,
+    "ms": 3107,
+    "read": 9234,
+    "wrote": 138,
+    "gave": 24,
+    "untold": 2,
     "over": 0,
     "last": [
       {
@@ -4702,17 +7736,677 @@
             "text": "About Hale Ostrander: He fears someone may have followed Ysolt to the yard."
           }
         ]
+      },
+      {
+        "at": "2026-12-15T18:58:34.914Z",
+        "ms": 1040,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The raked spoil on the left-hand causeway fork was pulled flat by a single wheel-wide weight and then laid back over…"
+          },
+          {
+            "text": "Ysolt Brandreth: Read the dragged spoil for you: a single wheel-wide pull, laid back over by hand, sitting too high…",
+            "untold": true
+          },
+          {
+            "text": "Way-Sense bearing from the left-hand causeway fork: the road bends away from the river and does not return to it for a…"
+          },
+          {
+            "text": "Egan Rubbelow: He watched you read the road behind him and did not speak; his stillness shifted when you looked past…"
+          },
+          {
+            "text": "About Ysolt Brandreth: She noticed the left-hand cut's raked spoil had been disturbed since you came through."
+          },
+          {
+            "text": "About Egan Rubbelow: He says someone wanted the crate knocked and someone wanted it answered."
+          }
+        ]
       }
     ]
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_choiceFit": {
-    "turns": 1,
-    "choices": 3,
-    "fitting": 2,
+    "turns": 2,
+    "choices": 7,
+    "fitting": 4,
     "hardestFits": 1,
-    "withCompany": 1,
+    "hard": 1,
+    "withCompany": 2,
     "theirs": 1,
     "reach": 0
+  },
+  "_routes": {
+    "acts": 1,
+    "sent": {
+      "scene": 1
+    }
+  },
+  "_promptBlocks": {
+    "turns": 1,
+    "blocks": {
+      "RECOVERY GUIDE": {
+        "tier": "rules",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 521,
+        "row": "rules"
+      },
+      "CONTENT CEILING": {
+        "tier": "rules",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1860,
+        "row": "ratingDetail"
+      },
+      "THE PEOPLES": {
+        "tier": "rules",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1008,
+        "row": "traditionVocab"
+      },
+      "WHAT MAKES A QUEST": {
+        "tier": "rules",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 2949,
+        "row": "rules"
+      },
+      "THE REPAIR PANEL": {
+        "tier": "rules",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 3436,
+        "row": "repairPanelDetail"
+      },
+      "LOCATION": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 885,
+        "row": "location"
+      },
+      "NARRATIVE REGISTER": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 274,
+        "row": "registerDetail"
+      },
+      "WHO IS AROUND TODAY": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 780,
+        "row": "presenceDetail"
+      },
+      "WHO FOLLOWS YOU": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1087,
+        "row": "commandDetail"
+      },
+      "WHICH WAY THINGS LIE FROM HERE": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 686,
+        "row": "bearingsDetail"
+      },
+      "QUEST SEEDS for this location": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 273,
+        "row": "location"
+      },
+      "WHAT STANDS HERE AND CAN CHANGE": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 467,
+        "row": "mapHere"
+      },
+      "THE SEATS, AND WHO IS IN THE WAY": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1778,
+        "row": "seats"
+      },
+      "LORE": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 7968,
+        "row": "lore"
+      },
+      "WHY THESE TRADITIONS ACT": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1656,
+        "row": "traditionMotiveDetail"
+      },
+      "ACTIVE WORLD EVENTS": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1512,
+        "row": "region"
+      },
+      "RECENT NEWS in the valley": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1607,
+        "row": "newsDetail"
+      },
+      "THE WORLD'S GREATER ARCS": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 2116,
+        "row": "worldArcsDetail"
+      },
+      "HOW PEOPLE ARE CARRYING THEMSELVES": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 687,
+        "row": "arcMoodDetail"
+      },
+      "THE DEAD WHO ARE NOT GONE": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 603,
+        "row": "reachableDeadDetail"
+      },
+      "THE SEASON": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 253,
+        "row": "seasonalDetail"
+      },
+      "MONEY": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 295,
+        "row": "moneyDetail"
+      },
+      "ABILITY LAW": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 4820,
+        "row": "abilityLawDetail"
+      },
+      "POWERS THAT HOLD THIS GROUND": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1310,
+        "row": "powersHereDetail"
+      },
+      "THE COLISEUM'S CARD": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1199,
+        "row": "benchDetail"
+      },
+      "HOW YOU ARE REGARDED": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 201,
+        "row": "standingDetail"
+      },
+      "SHARED WORLD CANON": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1679,
+        "row": "sharedCanonDetail"
+      },
+      "LOCAL REPUTATION": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 55,
+        "row": "location"
+      },
+      "AVAILABLE ENCOUNTERS at this location": {
+        "tier": "world",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1677,
+        "row": "availableEncounters"
+      },
+      "COMPANIONS": {
+        "tier": "scene",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 2026,
+        "row": "companionsDetail"
+      },
+      "INVENTORY": {
+        "tier": "scene",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 602,
+        "row": "inventoryDetail"
+      },
+      "TOOLKIT": {
+        "tier": "scene",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 976,
+        "row": "toolkitDetail"
+      },
+      "THE CHARACTER'S SCHOOLS": {
+        "tier": "scene",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1009,
+        "row": "schoolsDetail"
+      },
+      "CHRONICLE": {
+        "tier": "state",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 235,
+        "row": "lastSceneDetail"
+      },
+      "WHAT THESE PEOPLE CAN DO": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 473,
+        "row": "sheetsDetail"
+      },
+      "KNOWN PEOPLE": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 3187,
+        "row": "npcRegistryDetail"
+      },
+      "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 814,
+        "row": "couldBeHereDetail"
+      },
+      "CODEX": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 2606,
+        "row": "codexDetail"
+      },
+      "PLACE HISTORY": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1994,
+        "row": "placeMemoryDetail"
+      },
+      "CURRENT SCENE STATE": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1495,
+        "row": "sceneState"
+      },
+      "SCENE PACING": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 459,
+        "row": "scenePacingDetail"
+      },
+      "ACTIVE QUESTS": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 367,
+        "row": "questsDetail"
+      },
+      "STRUCTURED QUESTS": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 3405,
+        "row": "structuredQuestsDetail"
+      },
+      "ESTABLISHED FACTS": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 2835,
+        "row": "factsDetail"
+      },
+      "WHAT PEOPLE CLAIM": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 2128,
+        "row": "claimsDetail"
+      },
+      "CHARACTER": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1235,
+        "row": "character"
+      },
+      "THIS SCENE SO FAR": {
+        "tier": "now",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 3726,
+        "row": "recentTurns"
+      },
+      "CURRENT TIME": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 669,
+        "row": "timeLabel"
+      },
+      "NAMES ALREADY TAKEN IN THIS STORY": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 479,
+        "row": "namesTakenDetail"
+      },
+      "WHAT IS ALREADY SO, AND BEARS ON THIS": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1436,
+        "row": "truthsDetail"
+      },
+      "RESOLUTION": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 706
+      },
+      "HOW THEY THINK": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 1341,
+        "row": "choiceWaysDetail"
+      },
+      "TWO CRAFTS TOGETHER": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 406,
+        "row": "pairDetail"
+      },
+      "PLAYER'S EXACT WORDS": {
+        "tier": "player",
+        "sent": 1,
+        "against": 0,
+        "changed": 0,
+        "came": 0,
+        "chars": 372,
+        "row": "exactWords"
+      }
+    }
+  },
+  "_orderTrial": {
+    "since": "2026-12-15T18:58:49.166Z",
+    "by": {
+      "cheap": {
+        "turns": 1,
+        "costed": 1,
+        "plain": 11312,
+        "kept": 59188,
+        "checked": 1
+      }
+    }
+  },
+  "_regard": {
+    "quests": {
+      "the-oar-kept-end-for-end": {
+        "n": 1
+      }
+    },
+    "n": 1
+  },
+  "_safeFor": 0,
+  "_choiceLed": [
+    ""
+  ],
+  "_nameTags": [
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
+    }
+  ],
+  "_placeNames": [
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    }
+  ],
+  "caseFiles": [
+    {
+      "id": "m1",
+      "ask": "the crate was built to knock, and Egan is what answered it",
+      "asks": [
+        "the crate was built to knock, and Egan is what answered it"
+      ],
+      "day": 2,
+      "beats": 0,
+      "at": "bedrock",
+      "room": "Weighmaster's gate yard",
+      "on": true,
+      "seen": 2
+    },
+    {
+      "id": "m2",
+      "ask": "a lightless cart took this fork and has not returned",
+      "asks": [
+        "a lightless cart took this fork and has not returned"
+      ],
+      "day": 2,
+      "beats": 0,
+      "at": "bedrock",
+      "room": "Weighmaster's gate yard",
+      "on": true,
+      "seen": 2
+    },
+    {
+      "id": "m3",
+      "ask": "what rolls loose inside the crate is still unseen",
+      "asks": [
+        "what rolls loose inside the crate is still unseen"
+      ],
+      "day": 2,
+      "beats": 0,
+      "at": "bedrock",
+      "room": "Weighmaster's gate yard",
+      "on": true,
+      "seen": 2
+    },
+    {
+      "id": "m4",
+      "ask": "Egan has not said who sent him",
+      "asks": [
+        "Egan has not said who sent him"
+      ],
+      "day": 2,
+      "beats": 0,
+      "at": "bedrock",
+      "room": "Weighmaster's gate yard",
+      "on": true,
+      "seen": 2
+    },
+    {
+      "id": "m5",
+      "ask": "the causeway ahead bends away from the river",
+      "asks": [
+        "the causeway ahead bends away from the river"
+      ],
+      "day": 2,
+      "beats": 0,
+      "at": "bedrock",
+      "room": "Weighmaster's gate yard",
+      "on": true,
+      "seen": 2
+    }
+  ],
+  "_caseNo": 5,
+  "_wordsTold": {
+    "tellings": 1,
+    "said": 0,
+    "bare": 0,
+    "words": {}
+  },
+  "_ends": {
+    "days": [
+      {
+        "day": 2,
+        "open": 0,
+        "plans": 0,
+        "closed": 0,
+        "told": 0
+      }
+    ]
+  },
+  "_continuity": {
+    "since": "2026-12-15T18:58:50.136Z",
+    "asked": 1,
+    "failed": 0,
+    "ms": 960,
+    "read": 2300,
+    "wrote": 23,
+    "against": 0,
+    "out": 0,
+    "untold": 0,
+    "dropped": 0,
+    "log": [],
+    "refused": []
   }
 }

@@ -1406,7 +1406,7 @@
         "locationId": "wellspring",
         "day": 4
       },
-      "relationship": 0,
+      "relationship": 2,
       "history": [
         "[d4] Told Maren a woman in tide-grey crossed alone after the ring was tied and took the far road the ferrymen do not use.",
         "[d4] Let Maren coil the chain beside him through the afternoon, then offered her half his bread at dusk."
@@ -1429,7 +1429,27 @@
         "locationId": "wellspring",
         "day": 4
       },
-      "met": 2
+      "met": 2,
+      "regard": {
+        "days": [
+          4
+        ],
+        "big": 1,
+        "log": [
+          {
+            "day": 4,
+            "scene": "10:4",
+            "turn": 48,
+            "did": "served",
+            "by": 2,
+            "how": "you took the chain's weight and coiled it beside him, then waited",
+            "want": "companionship in a long watch; to know you are willing to work",
+            "from": "mind",
+            "cost": "your cracked rib, your time",
+            "big": true
+          }
+        ]
+      }
     }
   },
   "placeMemory": {
@@ -8684,8 +8704,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797339162806,
-  "rev": 457,
+  "updatedAt": 1797339180724,
+  "rev": 460,
   "corrections": [
     {
       "kind": "purse",
@@ -12156,11 +12176,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 67,
+    "asked": 68,
     "failed": 0,
-    "ms": 93369,
-    "read": 192165,
-    "wrote": 5073,
+    "ms": 94286,
+    "read": 195055,
+    "wrote": 5096,
     "against": 1,
     "out": 6,
     "untold": 0,
@@ -13501,7 +13521,7 @@
         "costed": 37,
         "plain": 215126,
         "kept": 1573991,
-        "checked": 30,
+        "checked": 31,
         "read": 1122051,
         "out": 2
       },
@@ -14492,7 +14512,8 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "bent": 1
     }
   ],
   "_caseNo": 43,
@@ -14554,7 +14575,7 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 28,
+    "asked": 29,
     "failed": 0,
     "cut": 4,
     "mystery": 20,
@@ -14569,19 +14590,10 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 630015,
-    "read": 168886,
-    "wrote": 52552,
+    "ms": 647900,
+    "read": 175181,
+    "wrote": 54083,
     "log": [
-      {
-        "day": 3,
-        "id": "m20",
-        "ask": "Motet will remember that Sol named the ring first",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "It settles whether Maren will be taught the old counts or turned away from them forever, and proves her fit to carry what the hand that tied the ring taught to only three living people."
-      },
       {
         "day": 3,
         "id": "m21",
@@ -14799,9 +14811,16 @@
         "is": "over",
         "by": "let go",
         "beats": 5
+      },
+      {
+        "day": 4,
+        "id": "m43",
+        "ask": "what crosses the channel after dusk",
+        "is": "bent",
+        "to": "The Thin Door"
       }
     ],
-    "bent": 10
+    "bent": 11
   },
   "_opUnknown": {
     "names": 6
@@ -14835,13 +14854,13 @@
     },
     "n": 48,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 49,
-    "asked": 47,
+    "beats": 50,
+    "asked": 48,
     "failed": 0,
-    "ms": 80652,
-    "read": 67163,
-    "wrote": 6208,
-    "up": 4,
+    "ms": 82575,
+    "read": 68618,
+    "wrote": 6373,
+    "up": 5,
     "down": 22,
     "held": 12,
     "talk": 3,
@@ -15337,6 +15356,19 @@
         "how": "you asked who crossed after the ring was tied",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 4,
+        "id": "aubade-rondel-ferryman",
+        "name": "Aubade Rondel",
+        "was": 0,
+        "by": 2,
+        "now": 2,
+        "want": "companionship in a long watch; to know you are willing to work",
+        "how": "you took the chain's weight and coiled it beside him, then waited",
+        "held": "",
+        "from": "mind",
+        "cost": "your cracked rib, your time"
       }
     ],
     "refused": [

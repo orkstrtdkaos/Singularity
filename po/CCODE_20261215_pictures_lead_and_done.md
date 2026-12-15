@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.25 (CCODE-867 to 881).
+For Aevi. This covers 2.39.12 to 2.39.26 (CCODE-867 to 882).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -114,3 +114,7 @@ I checked both in the browser on the test character: the card from a test fight,
 
   Your two cards: "usually nothing, about a third when it goes badly" now reads **modest**. "Half your health, down 3 in 10" reads **serious** ("Winnable if everything goes right, and it will cost you something either way."). A sweep in §566 holds your done-when: no "Not a fight" or "You should win this" over half your health or a knockdown in five. I saw it in the browser on the test character: a fight that power alone called "beneath notice" reads "modest" over "a little of your health (~13 of 80), about a third (~26) when it goes badly". Cards already on the page keep their words.
 - **P121 / F320, a companion at work.** Asked to do the work, a companion now rolls on their own body, at your level or theirs, whichever is higher, with the crafts the catalogue says they teach and their `assistTags`. Marrow's are reveal, foresee, track, empower, deathsense, scout, watch and tend. "Ask Marrow to read the pit" is Marrow's Attended End, rank 1, on mental, with none of Maren's craft, novelty or trade. "Ask Marrow to go round the wall and find the oldest mark" is now read as finding: the reader goes on past going, waiting or staying to the next verb in the same sentence. It doesn't read a name, a place or a direction as the work ("go to Vell and back"). All nine companions can be asked. A companion's roll needs the GM to see live, so it's covered by §567 and not yet seen in a played turn.
+
+## 2.39.26 (CCODE-882): P123's last line
+
+The census now reads the code as well as the saves. Any field the code starts writing onto a character, with no schema declaring it, fails the check the same day, before a save of yours holds it. The message names the file and what to declare. The 111 older ones are on the baseline. It can't see a field written onto a person's record (that's how `statusSince` came), so those still show up through the saves, as before.

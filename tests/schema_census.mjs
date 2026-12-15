@@ -183,6 +183,25 @@ const declared = new Set(Object.keys(charSchema?.properties || {}));
 const undeclaredKeys = new Set();
 for (const s of saves) for (const k of Object.keys(s)) if (!declared.has(k) && !k.startsWith("_")) undeclaredKeys.add(k);
 
+// ⛔ CCODE-882 (Aevi's P123: "Worth having: a test that a field a version starts to write is declared, before a real save holds it") —
+// THE SAME QUESTION ASKED OF THE CODE INSTEAD OF THE SAVES. `undeclaredSaveKeys` only sees a field once a played save holds it, so a
+// version that starts writing one goes green here and red on main the day Aevi plays it: `levelRefill` and `ladderBonusPaid` did exactly
+// that (F323, the third time after P84 and P85). Every key the code assigns onto `character.` is read from the source, and one that the
+// character schema does not declare and the baseline has never seen FAILS AT ONCE, naming the file. Keys starting "_" are working notes,
+// as they are for the saves. ⚠️ What this cannot see: a field set through another name for the character, `Object.assign`, or onto a
+// person's record (`statusSince` came that way); those still surface through the saves, as before.
+const writtenUndeclared = new Map();
+{
+  const srcs = ["app.js", ...readdirSync(join(root, "engine")).filter(f => f.endsWith(".js")).map(f => `engine/${f}`)];
+  const rx = /\bcharacter\.([A-Za-z$][\w$]*)\s*(?:=(?![=>])|\?\?=|\|\|=|&&=)/g;
+  for (const f of srcs) for (const m of rd(f).matchAll(rx)) {
+    const k = m[1];
+    if (k.startsWith("_") || declared.has(k)) continue;
+    if (!writtenUndeclared.has(k)) writtenUndeclared.set(k, new Set());
+    writtenUndeclared.get(k).add(f);
+  }
+}
+
 // ⛔ COMPANY MEMBERS WITH NO PERSON RECORD — §4.3's first generator-wiring target, counted here so the fix is
 // visible when it lands. A party member with no person behind them cannot be read for crafts in a fight.
 const orphanMembers = [];
@@ -197,6 +216,7 @@ for (const s of saves) {
 
 console.log(`\nsave keys no schema declares: ${undeclaredKeys.size}`);
 console.log(`  ${[...undeclaredKeys].sort().join(" ")}`);
+console.log(`character fields the code writes that no schema declares: ${writtenUndeclared.size}`);
 console.log(`company members with no person record: ${orphanMembers.length}${orphanMembers.length ? ` — ${orphanMembers.join(", ")}` : ""}`);
 
 // ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -211,6 +231,7 @@ now.typesWithoutSchema = census.filter(c => !c.has).length;
 now.typesUnratified = census.filter(c => c.has && c.draft).length;
 now.undeclaredSaveKeys = undeclaredKeys.size;
 now.orphanCompanyMembers = orphanMembers.length;
+now.undeclaredWrittenKeys = writtenUndeclared.size;
 
 console.log("\n── the ratchet ──");
 
@@ -238,7 +259,15 @@ for (const c of census) {
   }
 }
 
-for (const k of ["typesWithoutSchema", "typesUnratified", "undeclaredSaveKeys", "orphanCompanyMembers"]) {
+// ⛔ CCODE-882: a NEW field written, by name — a count could trade one field declared for another started, and pass
+{
+  const known = new Set(prior.writtenUndeclared || []);
+  const fresh = [...writtenUndeclared.keys()].filter(k => !known.has(k)).sort();
+  if (prior.writtenUndeclared) check(`every character field the code starts writing is declared before a save holds it (${known.size} older ones on the baseline)`, fresh.length === 0,
+    fresh.map(k => `\`character.${k}\` is written in ${[...writtenUndeclared.get(k)].join(", ")} and no schema declares it: add it to schemas/character.schema.json, and if it holds a list or a set give it a kind in docs/ontology.json (save_fixtures)`).join(" · "));
+}
+
+for (const k of ["typesWithoutSchema", "typesUnratified", "undeclaredSaveKeys", "orphanCompanyMembers", "undeclaredWrittenKeys"]) {
   const b = base[k];
   if (b == null) continue;
   const why = k === "typesWithoutSchema"
@@ -297,7 +326,9 @@ for (const k of ["typesWithoutSchema", "typesUnratified", "undeclaredSaveKeys", 
 
 console.log(`\n${checks} checks · ${failures} FAILURE(S)`);
 if (process.env.SCHEMA_CENSUS_REBASELINE === "1") {
-  const out = { _note: "⛔ SNG-658 §3 — per-type schema failures. Counts may only go DOWN. A type at 0 is LOCKED at 0; a `_draft` schema is ratcheted but never locked, because Aevi derived it FROM the corpus and tightening it must not red the build. Re-baseline deliberately with SCHEMA_CENSUS_REBASELINE=1.", _updatedAt: new Date().toISOString().slice(0, 10), counts: now };
+  const out = { _note: "⛔ SNG-658 §3 — per-type schema failures. Counts may only go DOWN. A type at 0 is LOCKED at 0; a `_draft` schema is ratcheted but never locked, because Aevi derived it FROM the corpus and tightening it must not red the build. Re-baseline deliberately with SCHEMA_CENSUS_REBASELINE=1.", _updatedAt: new Date().toISOString().slice(0, 10), counts: now,
+    _writtenUndeclared: "CCODE-882: character fields the code writes that no schema declares, by name. A name not on this list fails at once; declaring one lets it drop off at the next re-baseline.",
+    writtenUndeclared: [...writtenUndeclared.keys()].sort() };
   const { writeFileSync } = await import("node:fs");
   writeFileSync(baselinePath, JSON.stringify(out, null, 1) + "\n");
   console.log(`re-baselined → tests/schema_baseline.json`);

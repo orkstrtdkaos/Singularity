@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-15 · v2.39.25 · 117 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-15 · v2.39.26 · 117 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -149,9 +149,9 @@ worthless.
 | `tests/taunt_wiring` | ✅ GATE | 11 | CCODE-306 |
 | `tests/world_roads_measure` | ✅ GATE | 11 | a number that fell is a baseline to rewrite (`--write`), // never a number to leave stale |
 | `tests/roll_sensitivity` | ✅ GATE | 9 | SNG-258 §SENSITIVITY |
+| `tests/schema_census` | ✅ GATE | 9 | — |
 | `tests/tradition_matrix` | ✅ GATE | 9 | WHICH KITS PERFORM, AND WHERE? A tradition × level × threat matrix |
 | `tests/breadth_currency_sweep` | ✅ GATE | 8 | SNG-260 §C+§D / SNG-261 §A |
-| `tests/schema_census` | ✅ GATE | 8 | — |
 | `tests/import_integrity` | ✅ GATE | 7 | SNG-353b |
 | `tests/endgame_scaling` | ✅ GATE | 5 | — |
 | `tests/dev_world` | ✅ GATE | 4 | CCODE-94: a DEV WORLD |

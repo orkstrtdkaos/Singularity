@@ -1350,18 +1350,6 @@
           {
             "day": 6,
             "scene": "11:6",
-            "turn": 61,
-            "did": "served",
-            "by": 1,
-            "how": "you sat in stillness and let the basin answer without words",
-            "want": "to understand what the bowl holds and what Ysenkar kept",
-            "from": "mind",
-            "cost": "your comfort and time, sitting hurt and stiff for hours",
-            "big": true
-          },
-          {
-            "day": 6,
-            "scene": "11:6",
             "turn": 62,
             "did": "served",
             "by": 0,
@@ -1475,6 +1463,17 @@
             "by": 0,
             "how": "you drew the cairn count right and crossed by its measure",
             "want": "the count held true and the crossing made",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 7,
+            "scene": "13:7",
+            "turn": 77,
+            "did": "served",
+            "by": 0,
+            "how": "you walked the groove and marked what the stone told",
+            "want": "to see the counts laid bare and true",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -9339,8 +9338,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797361351385,
-  "rev": 594,
+  "updatedAt": 1797361370399,
+  "rev": 597,
   "corrections": [
     {
       "kind": "purse",
@@ -13415,15 +13414,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 96,
+    "asked": 97,
     "failed": 0,
-    "ms": 133075,
-    "read": 277991,
-    "wrote": 6749,
+    "ms": 134764,
+    "read": 280991,
+    "wrote": 6855,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 49,
+    "dropped": 50,
     "log": [
       {
         "day": 2,
@@ -13526,12 +13525,6 @@
       {
         "day": 5,
         "kind": "out",
-        "words": "she returns to the threshold to listen for the question the held patience cannot ask itself",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 5,
-        "kind": "out",
         "words": "Ysenkar asked the strand road, called it the wrong way and then the right way as if testing which he would correct, and he corrected neither.",
         "why": "those words aren't in the telling"
       },
@@ -13581,6 +13574,12 @@
         "day": 7,
         "kind": "out",
         "words": "Read the thin place to its final meaning, decode the symbol, and walk back out along the path it reveals",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "The grey light in the opened seam falls from a narrow slot cut high in the left wall",
         "why": "those words aren't in the telling"
       }
     ]
@@ -14848,7 +14847,7 @@
         "costed": 23,
         "plain": 486732,
         "kept": 429349,
-        "checked": 22,
+        "checked": 23,
         "read": 964287,
         "out": 1
       }
@@ -16564,7 +16563,46 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "Ysenkar stood in this chamber many times, years on end, keeping vigil in the hollow at its center. The groove wore under her feet as she paced the wind of the rings, a living recitation of the count. The kept thing in the basin is held here too—not divided between two places but one presence tended in two forms: the stillness at the water end and the witness who would not…. She chose to tend what the keeper tended before her, and what the architecture was wound to hold. The count must be walked and spoken, not merely read; the keeper knew this, and so did Ysenkar. The worn hollow is proof…",
+      "clues": [
+        {
+          "what": "marks on the stone at the chamber's rim—chalk, charcoal, or small stones arranged as tally, evidence of years of counting kept by hand",
+          "where": "the floor edge where the light is brightest, or the walls at shoulder height where oil might have burned"
+        },
+        {
+          "what": "a cord wound or knotted in a pattern that matches the count's rhythm, or scraps of cloth left tied to a crevice, offerings or anchors",
+          "where": "at the base of the chamber wall, or laid across the worn hollow itself"
+        },
+        {
+          "what": "Motet's or Corvane's account of what Ysenkar said she would do, or a second person who saw her go in and return—or Aubade's memory of how often she crossed the channel in certain seasons",
+          "where": "in conversation with either of them, or in Corvane's loose sheets"
+        },
+        {
+          "what": "the coat and cord at the basin's rim are not abandoned but placed—a marker, like the cairns, meant to be seen and read as intention, not tragedy",
+          "where": "Maren's return to the basin, or Sol's reading of the cord's final knot"
+        }
+      ],
+      "why": "The kept thing requires not an answer but a watcher—a hand that visits and reminds what is held that it is tended and not forgotten. Ysenkar took the shut count to the basin because the count is itself the vigil, and…",
+      "herring": "The worn hollow reads like an empty grave or the trace of a body left here. It is neither. It is the floor worn smooth by standing, pacing, kneeling—the work of witness kept so long it marked the stone itself.",
+      "end": "Motet or Corvane will admit they knew Ysenkar returned here each year, and either one will confirm that the coat at the basin is a boundary marker—left there to show she had walked between the two places and chosen not to return to the other side.",
+      "left": {
+        "how": "somebody",
+        "what": "Sol Tidewell works it out when she is alone in the opened seam and realizes the silence there is not an ending but a threshold; she understands that Ysenkar walked into it and stayed on the other side, tending what the patience holds",
+        "who": "Sol Tidewell",
+        "days": 8
+      },
+      "by": [
+        "Ysenkar"
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 7,
+      "filed": 33
     }
   ],
   "_caseNo": 59,
@@ -16663,11 +16701,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 42,
+    "asked": 43,
     "failed": 0,
     "cut": 4,
-    "mystery": 33,
-    "back": 19,
+    "mystery": 34,
+    "back": 20,
     "owed": 4,
     "mood": 5,
     "same": 11,
@@ -16678,18 +16716,10 @@
     "left": 0,
     "cold": 0,
     "moved": 6,
-    "ms": 922540,
-    "read": 252237,
-    "wrote": 76701,
+    "ms": 941494,
+    "read": 257927,
+    "wrote": 78197,
     "log": [
-      {
-        "day": 5,
-        "id": "m43",
-        "ask": "what crosses the channel after dusk",
-        "is": "over",
-        "by": "told",
-        "beats": 0
-      },
       {
         "day": 5,
         "id": "m12",
@@ -16921,6 +16951,15 @@
         "is": "mystery",
         "to": null,
         "why": "It opens what the notch is: a place where the count is answered, where the wound spirals and the held patience meet their purpose. The cairns lead there by making the walker speak the pattern aloud before they enter."
+      },
+      {
+        "day": 7,
+        "id": "m59",
+        "ask": "The groove ends at a worn hollow, and nothing says yet who or what wore it",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The kept thing requires not an answer but a watcher—a hand that visits and reminds what is held that it is tended and not forgotten. Ysenkar took the shut count to the basin because the count is itself the vigil, and…"
       }
     ],
     "bent": 15
@@ -16963,30 +17002,17 @@
     },
     "n": 77,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 78,
-    "asked": 76,
+    "beats": 79,
+    "asked": 77,
     "failed": 0,
-    "ms": 133964,
-    "read": 106688,
-    "wrote": 10055,
+    "ms": 135408,
+    "read": 107939,
+    "wrote": 10155,
     "up": 13,
     "down": 24,
-    "held": 25,
+    "held": 26,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -3,
-        "by": -1,
-        "now": -4,
-        "want": "the door remains sealed, its contents unknown to you",
-        "how": "you asked Marrow what is ending ahead, drawing toward the sealed thing",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -17469,6 +17495,18 @@
         "now": -4,
         "want": "the count held true and the crossing made",
         "how": "you drew the cairn count right and crossed by its measure",
+        "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -4,
+        "by": 0,
+        "now": -4,
+        "want": "to see the counts laid bare and true",
+        "how": "you walked the groove and marked what the stone told",
         "held": "one scene moves them once",
         "from": "mind"
       }

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 9,
-  "xp": 821,
+  "xp": 823,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -103,8 +103,8 @@
   "alignment": {
     "emotional_logical": 0.04330073977443363,
     "falsehood_truth": 0.2729367321335922,
-    "concrete_abstract": 0.013085217609703697,
-    "death_life": 0.05805639660046892,
+    "concrete_abstract": 0.02743095672921851,
+    "death_life": 0.07515357677044548,
     "violence_peace": 0.048401178391015626,
     "body_mind": -0.02299724687500001,
     "dark_light": 0.05840615625000001,
@@ -318,85 +318,92 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "I ask Marrow to read the keeping now, from in here, with its own sense for endings: has anything in it shifted since the words were said? I stay in the hollow and don't move my feet.",
+        "summary": "Maren asked Marrow to read the keeping from the chamber for any shift since the line was read aloud; Marrow refused and turned its back on the pit.",
+        "narration": "You hold your place in the worn hollow, feet where the old wear sits, and ask Marrow to read the keeping from here, with its own sense for endings. The bird shifts on your shoulder, claws pricking through the cloth, and for a moment it does as asked: the grey head tilts toward the oldest mark and the clean pit at its end, and the eye goes flat and far.\n\nThen it stops. Marrow clacks its beak once, hard, a sound that rings in the round room, and turns its eye on you instead of the wall. It will not read this. It says so in the only way it has, by lifting off your shoulder to the lip of the hollow and standing there with its back to the pit. The silence it leaves is long and timed, and the timing is a comment. Whatever the asking cost it, you do not get the answer, and you cannot tell whether it cannot hear anything or does not want to say.\n\nThe light in the cleft has gone from grey to the dull brown of evening, and the cold flowing out past your ankles has not changed. The sheet is still in your hands, 'told' written in Corvane's careful letters. Nothing in the chamber has answered the words you read, and nothing has refused them either.",
+        "degree": "crit_failure",
+        "at": "2026-12-15T22:56:05.113Z",
+        "day": 7,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You take the sheet off the desk before the refusal has finished settling, fold it once along its old crease, and tuck it inside your notebook against the drawing of the hook and the pit. Corvane watches your hands do it and says nothing. His own stay flat on the ledger, a little apart now, as if the page were still under them.\n\n\"Marrow,\" you say, and the bird is already on your shoulder, claws light through the cloth. You do not stop to ask whether it can hear from there. You walk the arcade's length past the soundless gap, down the east stair, and out onto the strand road, and the road keeps its afternoon quiet around you: gulls working the tide-line, the salt-works pans ticking as they cool. The cairns come up the hillside in their counted places, and you recite six, four, six under your breath and step over the empty fourth.\n\nThe cleft breathes its cold, wet-stone breath against your face. You go in along the groove, and where it runs deepest Marrow does not stop this time. The chamber is as you left it: the worn hollow, the hook cut into the far wall, the clean round pit. You stand where the watcher stood, feet set facing the mouth of the cut, unfold the sheet, and read the line aloud from its beginning, to the end of it, saying 'told' where Corvane wrote it. Your voice goes into the stone and does not come back thin.",
-      "sceneSummary": "Maren took the pre-hall sheet from Corvane's desk, carried it with Marrow to the chamber above the salt-works, and read it aloud there, standing where the keeper stood.",
+      "narration": "You hold your place in the worn hollow, feet where the old wear sits, and ask Marrow to read the keeping from here, with its own sense for endings. The bird shifts on your shoulder, claws pricking through the cloth, and for a moment it does as asked: the grey head tilts toward the oldest mark and the clean pit at its end, and the eye goes flat and far.\n\nThen it stops. Marrow clacks its beak once, hard, a sound that rings in the round room, and turns its eye on you instead of the wall. It will not read this. It says so in the only way it has, by lifting off your shoulder to the lip of the hollow and standing there with its back to the pit. The silence it leaves is long and timed, and the timing is a comment. Whatever the asking cost it, you do not get the answer, and you cannot tell whether it cannot hear anything or does not want to say.\n\nThe light in the cleft has gone from grey to the dull brown of evening, and the cold flowing out past your ankles has not changed. The sheet is still in your hands, 'told' written in Corvane's careful letters. Nothing in the chamber has answered the words you read, and nothing has refused them either.",
+      "sceneSummary": "Maren asked Marrow to read the keeping from the chamber for any shift since the line was read aloud; Marrow refused and turned its back on the pit.",
       "choices": [
         {
-          "label": "Ask Marrow to read the keeping now that a voice has been spoken into it, and tell you whether anything in it has shifted",
+          "label": "Say nothing more to Marrow, and sit down in the hollow with the sheet, keeping company with the kept one the way the worn stone suggests",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "death_life": -0.2,
-            "falsehood_truth": 0.2
-          },
+          "axes": {},
           "difficulty": "easy",
           "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_attended_end",
-          "spend": "conserve",
-          "trivial": false,
-          "_n": 1
-        },
-        {
-          "label": "Take the second keeper's work upon yourself: stand in the hollow, count the bands one short aloud, and hold the vigil until something answers or the light fails",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "falsehood_truth": 0.4,
-            "death_life": 0.3
-          },
-          "difficulty": "hard",
-          "intentTags": [
-            "devote",
-            "endure",
-            "study"
+            "careful",
+            "devote"
           ],
           "abilityId": "long_watch",
-          "spend": "standard",
-          "trivial": false,
-          "novel": true,
-          "_n": 2
-        },
-        {
-          "label": "Stay in the hollow, facing the cut, and say to the kept one the thing the line only describes: you are not alone, someone is counting",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3,
-            "death_life": 0.2
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "comfort",
-            "devote",
-            "careful"
-          ],
-          "abilityId": null,
           "spend": "standard",
           "trivial": false,
           "_n": 0
         },
         {
-          "label": "Lay the sheet in the pit at the end of the oldest mark and see whether the keeping takes the words or refuses them",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
+          "label": "Ask Marrow, quietly, why it will not read it, and wait for the answer without pressing",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
           "intentTags": [
-            "risky",
-            "gamble"
+            "persuade",
+            "careful"
           ],
           "abilityId": null,
           "spend": "standard",
-          "trivial": false,
+          "trivial": true,
           "_n": 3
+        },
+        {
+          "label": "Put your hand flat on the floor of the hollow and use Attended End yourself, since Marrow will not, to read whether anything in the keeping has moved",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": 0.2
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "the_attended_end",
+          "spend": "standard",
+          "trivial": false,
+          "_n": 1
+        },
+        {
+          "label": "Speak to the kept one directly, not reading but in your own voice: tell it who counted, who stopped counting, and that someone is still here — and then wait for whatever answers, however slowly",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "hard",
+          "intentTags": [
+            "comfort",
+            "calm"
+          ],
+          "abilityId": "shared_grief",
+          "spend": "surge",
+          "trivial": false,
+          "novel": true,
+          "_n": 2
         }
       ],
       "deeds": [],
@@ -408,12 +415,12 @@
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Afternoon; cold air flows out past her, smelling of wet stone and old salt; the light from the cleft is thin and grey.",
-        "room": null,
+        "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Evening now; the light from the cleft is thin and brown, and cold air still flows out past her smelling of wet stone and old salt.",
+        "room": "The Chamber Above the Salt-Works",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "on Maren's shoulder, calm eye turned toward the far wall"
+            "state": "standing on the lip of the hollow with its back to the pit, refusing to read the keeping"
           }
         ],
         "objects": [
@@ -424,6 +431,7 @@
         ],
         "threads": [
           "whether the kept one hears and answers now that the line has been read aloud in its chamber with the word written in as 'told'",
+          "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not",
           "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
           "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'"
         ]
@@ -433,54 +441,38 @@
           "op": "update",
           "npcId": "marrow",
           "here": true,
-          "note": "Went into the chamber without stopping at the deep place on the groove, and sat quiet on Maren's shoulder while the line was read."
+          "note": "Declined to read the keeping from inside the chamber; turned its back on the pit and stood on the lip of the hollow in a long, timed silence."
         }
       ],
-      "intentsHeard": [],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren carried the pre-hall sheet from the Ledger Desks to the chamber above the salt-works and read the line aloud there, standing in the worn hollow facing the mouth of the cut, with 'told' as Corvane wrote it.",
-          "by": "Maren Tollaway",
-          "to": "the kept one in the chamber",
-          "at": "the chamber at the end of the notch above the salt-works",
+          "text": "Marrow, asked in the chamber above the salt-works to read the keeping for any shift since the sheet was read aloud, would not: it started, stopped, struck its beak once, and stood on the lip of the hollow with its back to the pit.",
+          "by": "Marrow",
+          "to": "the keeping in the chamber above the salt-works",
+          "at": "The Chamber Above the Salt-Works",
           "seenBy": [
-            "Marrow"
+            "Maren Tollaway"
           ]
         }
       ],
-      "placeUpdates": [
+      "codexUpdates": [
         {
-          "note": "Maren read the pre-hall sheet aloud in the chamber on day 7, standing in the worn hollow, with Corvane's written-in 'told'.",
-          "flag": {
-            "pre_hall_sheet_read_in_chamber": true
-          }
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Inside the chamber, Marrow would not read whether the keeping had shifted after the sheet was read aloud; it started, stopped, and turned its back on the pit, so whether it cannot or will not is not known.",
+          "links": [
+            "wellspring",
+            "ysenkar-vael"
+          ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 1.5,
-        "why": "the walk from the arcade out the strand road, up the cairns and into the cleft, and the reading"
+        "hoursPassed": 0.25,
+        "why": "a short wait in the hollow while Marrow tried and refused"
       },
-      "moveTo": {
-        "location": "The Chamber Above the Salt-Works",
-        "why": "she carried the sheet up the strand road, past the cairns and into the cleft to the chamber"
-      },
-      "threadOps": [
-        {
-          "op": "clue",
-          "id": "m66",
-          "clue": 2
-        }
-      ],
-      "sceneEnded": false,
       "names": [
-        {
-          "k": "p",
-          "id": "corvane-ledgerlow",
-          "name": "Corvane Ledgerlow",
-          "said": "Corvane",
-          "card": "npc"
-        },
         {
           "k": "p",
           "id": "marrow",
@@ -490,19 +482,21 @@
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 2,
+        "tagged": 1,
         "said": 2,
-        "bare": [],
+        "bare": [
+          "Corvane"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Afternoon; cold air flows out past her, smelling of wet stone and old salt; the light from the cleft is thin and grey.",
-      "room": null,
+      "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Evening now; the light from the cleft is thin and brown, and cold air still flows out past her smelling of wet stone and old salt.",
+      "room": "The Chamber Above the Salt-Works",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "on Maren's shoulder, calm eye turned toward the far wall"
+          "state": "standing on the lip of the hollow with its back to the pit, refusing to read the keeping"
         }
       ],
       "objects": [
@@ -513,11 +507,12 @@
       ],
       "threads": [
         "whether the kept one hears and answers now that the line has been read aloud in its chamber with the word written in as 'told'",
+        "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not",
         "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
         "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": {
       "slug": "the-chamber-above-the-salt-works",
       "name": "The Chamber Above the Salt-Works",
@@ -529,7 +524,7 @@
     "day": 7,
     "hour": 18,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "marrow"
@@ -3979,7 +3974,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 21,
+    "turnsSinceOffer": 22,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8265,7 +8260,8 @@
           "[d7] The pre-hall sheet at the Ledger Desks says a keeping was done once and whole by one hand, and that a second hand should stay and count one short so the kept thing is never told it is alone; it ends mid-word.",
           "[d7] The pre-hall sheet's broken last word reads as 'told' in the writer's own letter-habits: the second keeper's charge is to stay and count one short so the kept one is never told it is alone. Corvane judged the break deliberate.",
           "[d7] Marrow reads the one kept in the chamber as tended in two places but never spoken to: nobody has said a word meant for it in a long time, so the count's 'never told it is alone' may have been kept as silence.",
-          "[d7] Corvane wrote the broken word of the pre-hall sheet in as 'told' (his reading, in the old hand's habit): the second keeper's work is to stay and count one short so the kept one is 'never told' it is alone. With Marrow's word that nobody has spoken to it, Corvane doubted the silence was a kindness."
+          "[d7] Corvane wrote the broken word of the pre-hall sheet in as 'told' (his reading, in the old hand's habit): the second keeper's work is to stay and count one short so the kept one is 'never told' it is alone. With Marrow's word that nobody has spoken to it, Corvane doubted the silence was a kindness.",
+          "[d7] Inside the chamber, Marrow would not read whether the keeping had shifted after the sheet was read aloud; it started, stopped, and turned its back on the pit, so whether it cannot or will not is not known."
         ],
         "links": [
           "pell-anselm",
@@ -9125,18 +9121,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 29.221901225339803,
-    "risky": 2.204066163112213,
-    "social": 22.659263989547398,
-    "cautious": 20.20837080894735,
-    "strategic": 9.057940504245401,
-    "generous": 10.399321725341679,
-    "craft": 0.07479167720409796,
-    "carousing": 0.2187759743818862,
-    "patient": 2.2032320931056844,
-    "devotion": 0.6713171225985793,
-    "amorous": 1.3291516288906833,
-    "physical": 0.6840206855639235
+    "cerebral": 31.49135369470631,
+    "risky": 2.148964509034408,
+    "social": 22.09278238980871,
+    "cautious": 19.703161538723666,
+    "strategic": 8.831491991639266,
+    "generous": 10.139338682208136,
+    "craft": 0.07292188527399551,
+    "carousing": 0.21330657502233905,
+    "patient": 2.148151290778042,
+    "devotion": 0.6545341945336148,
+    "amorous": 1.2959228381684162,
+    "physical": 0.6669201684248254
   },
   "aptitudes": [
     "strategist",
@@ -9148,7 +9144,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 148,
+  "actionCount": 149,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9450,8 +9446,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375340924,
-  "rev": 658,
+  "updatedAt": 1797375365113,
+  "rev": 659,
   "corrections": [
     {
       "kind": "purse",
@@ -11767,6 +11763,16 @@
       "saw": [
         "marrow"
       ]
+    },
+    {
+      "id": "f140",
+      "text": "Marrow, asked in the chamber above the salt-works to read the keeping for any shift since the sheet was read aloud, would not: it started, stopped, struck its beak once, and stood on the lip of the hollow with its back to the pit.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Marrow",
+      "to": "the keeping in the chamber above the salt-works",
+      "at": "The Chamber Above the Salt-Works",
+      "saw": []
     }
   ],
   "regionsKnown": {
@@ -12456,13 +12462,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T22:55:39.269Z",
+      "lastAt": "2026-12-15T22:56:04.887Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 157
+      "beats": 158
     }
   ],
-  "_sincePair": 18,
+  "_sincePair": 19,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -12471,14 +12477,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "This place is older than Ysenkar; Corvane's page says it was here before the halls. I ask Marrow to go round the foot of the wall and find the oldest mark on it, the one under all the others. I stay at the lip with the pencil and write down what Marrow finds.",
-      "summary": "At the lip of the round chamber, Maren sent Marrow round the foot of the wall; it found the oldest mark, a deep level groove with a single inward hook, and Maren recorded it in her notebook.",
-      "narration": "Marrow doesn't answer. It drops from the lip, walks the curve of the chamber with its head low, and begins at the foot of the wall where it meets the floor. You stay at the lip with the pencil and the notebook open on your forearm, the cut's cold air at your back. Marrow's claws tick on clean stone. It reads the wall the way it reads a body, slowly, and the marks it passes are few and shallow: faint scratches, a smudge of old tallow, one set of parallel nicks at a height only a standing person could reach.\n\nAt the far side, a third of the way round, it stops. It does not call. It turns its head and holds the stance it takes over something finished. You go down to the edge of the hollow, keeping out of the worn place, and look along the line of its eye. Low on the wall, at the join with the floor, a mark is cut into the stone itself rather than scratched on it: a single groove, shallow and straight, running level for a hand's length and then hooking inward in the wind of the rings. Newer marks cross it twice and have worn it smooth in places, so it sits under them like a floor under a floor. It is cut deeper than any of them, and the tool that made it was not a cord or a nail. It left no ridge at the edges.\n\nYou write it down plainly: the height, the level run, the single hook, the wind. You mark which two newer marks cross it and which one does not. The hook ends in a small round pit, and the pit is empty of salt and dust, as clean as the floor.",
-      "degree": "success",
-      "at": "2026-12-15T20:51:44.377Z",
-      "day": 7
-    },
     {
       "player": "I ask Marrow to read the pit at the end of the hook, with its own sense for endings: what was set there, and is it finished? I keep my hands to myself and draw.",
       "summary": "At the oldest mark in the chamber above the salt-works, Marrow read the pit for endings and said what was set there is finished and kept, while Maren drew the groove, hook and pit.",
@@ -12609,20 +12607,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 150,
-    "choices": 149,
-    "characterDeltas": 133,
-    "scene": 149,
-    "npcUpdates": 126,
-    "codexUpdates": 79,
+    "sceneSummary": 151,
+    "choices": 150,
+    "characterDeltas": 134,
+    "scene": 150,
+    "npcUpdates": 127,
+    "codexUpdates": 80,
     "placeUpdates": 36,
-    "timeOps": 125,
+    "timeOps": 126,
     "sceneEnded": 133,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 6,
-    "factUpdates": 115,
+    "factUpdates": 116,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -12631,11 +12629,11 @@
     "moveTo": 16,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 103,
+    "_tags": 104,
     "ledgerEvents": 2,
     "_beats": 10,
-    "_order": 99,
-    "names": 77,
+    "_order": 100,
+    "names": 78,
     "debtOps": 1,
     "threadOps": 24,
     "_suggest": 14,
@@ -12643,7 +12641,7 @@
     "deeds": 1,
     "offer": 1
   },
-  "_opTurns": 150,
+  "_opTurns": 151,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T22:51:08.876Z",
@@ -12756,7 +12754,7 @@
   "skillUses": {
     "persuade": 38,
     "careful": 79,
-    "study": 60,
+    "study": 61,
     "scout": 17,
     "travel": 29,
     "help": 27,
@@ -12770,11 +12768,11 @@
     "heal": 2,
     "give": 5,
     "rescue": 1,
-    "investigate": 30,
+    "investigate": 31,
     "discipline": 1,
     "gamble": 2,
     "risky": 6,
-    "analyze": 5,
+    "analyze": 6,
     "sustain": 3,
     "endure": 3,
     "comfort": 14,
@@ -13045,7 +13043,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 153,
+    "read": 154,
     "found": 2,
     "last": [
       {
@@ -13289,22 +13287,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 5,
+  "_ideaAgo": 6,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 130,
-    "choices": 488,
-    "fitting": 298,
-    "hardestFits": 105,
-    "hard": 121,
-    "withCompany": 130,
+    "turns": 131,
+    "choices": 492,
+    "fitting": 302,
+    "hardestFits": 106,
+    "hard": 122,
+    "withCompany": 131,
     "theirs": 35,
     "reach": 4
   },
   "_choiceLed": [
-    "the_true_feeling",
     "",
-    "the_attended_end"
+    "the_attended_end",
+    "long_watch"
   ],
   "lean": {
     "lead": "new",
@@ -14899,11 +14897,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 0,
       "bad": 0
@@ -15146,6 +15139,14 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Corvane"
+      ]
     }
   ],
   "_orderTrial": {
@@ -15171,12 +15172,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 36,
-        "costed": 36,
-        "plain": 774328,
+        "turns": 37,
+        "costed": 37,
+        "plain": 796399,
         "kept": 651414,
         "checked": 36,
-        "read": 1577096,
+        "read": 1641348,
         "out": 1
       }
     },
@@ -17107,7 +17108,7 @@
         "whether to read the line aloud in the chamber herself, and whether to tell Sol and Motet first"
       ],
       "day": 7,
-      "beats": 2,
+      "beats": 3,
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
@@ -17147,11 +17148,24 @@
       ],
       "since": 7,
       "filed": 37
+    },
+    {
+      "id": "m68",
+      "ask": "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not",
+      "asks": [
+        "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not"
+      ],
+      "day": 7,
+      "beats": 0,
+      "at": "wellspring",
+      "room": "The Chamber Above the Salt-Works",
+      "on": true,
+      "seen": 7
     }
   ],
-  "_caseNo": 67,
+  "_caseNo": 68,
   "_wordsTold": {
-    "tellings": 99,
+    "tellings": 100,
     "said": 6,
     "bare": 6,
     "words": {
@@ -17519,7 +17533,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797375310559,
+  "syncedAt": 1797375340924,
   "_opLedger": {
     "threadOps": {
       "applied": 27,
@@ -17544,7 +17558,7 @@
         "over": true
       }
     },
-    "n": 90,
+    "n": 91,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 92,
     "asked": 90,
@@ -18200,11 +18214,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "The Strand Road"
@@ -18303,6 +18312,11 @@
       "odd": [
         "The Chamber Above the Salt-Works"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
   ],
   "chronicleCache": {
@@ -18377,11 +18391,5 @@
   "levelRefill": {
     "level": 9,
     "beat": 143
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

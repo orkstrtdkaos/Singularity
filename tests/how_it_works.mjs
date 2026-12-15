@@ -44625,9 +44625,38 @@ console.log("\n── §553 · the words filled in, the keep choice at the appro
     && /"powerWhere": \{ "type": "string"/.test(rd("schemas/ability.schema.json")));
   check("§553: ⛔ A CRAFT WITH NO LOOK LINE STARTS FROM WHAT IT DOES (its description), in its people's place, and says so",
     /const start = ab && !String\(ab\.powerLook \|\| ""\)\.trim\(\) \? startLine\(ab\) : "";/.test(A) && /No look line yet\. From what it does: /.test(A) && /No look line yet \(\$\{more\}\): their words start from what the craft does/.test(A));
-  const startLine = new Function(`return ${A.match(/const startLine = (\(ab\) => \{[^\n]*\});/)[1]}`)();
+  const { smartClamp } = await import("../engine/namematch.js");   // the word-safe cut it falls back to
+  const startLine = new Function("smartClamp", `return ${A.match(/const startLine = (\(ab\) => \{[^\n]*\});/)[1]}`)(smartClamp);
   check("§553: …its first sentence, as the painter will read it", startLine({ description: "End a threat without ending a life — disarm, disable, drop a foe clean. The Edge's mercy." }) === "End a threat without ending a life — disarm, disable, drop a foe clean" && startLine({}) === "");
   check("§553: …and the hundreds of them are drawn into the page only when their list is opened", /more\.addEventListener\("toggle", \(\) => \{ if \(!more\.open \|\| more\.dataset\.filled\) return;/.test(A) && /function powerMoreRows\(\)/.test(A));
+}
+
+/* ═════ §556 — EVERY PICTURE THE AUTHOR PAGE'S WAY (CCODE-870) ═════ */
+// Erik, 2026-12-15: "I also want this picture format to be how every image is interacted with - so places, scenes, objects, all NPCs, etc".
+// The viewer's "✎ Describe differently" opened an empty box, and "☑ Canon look" sent the record's OLD words even for a picture drawn from new ones.
+console.log("\n── §556 · every picture the Author page's way (CCODE-870) ──");
+{
+  const A = rd("app.js"), kinds = A.slice(A.indexOf("const REGEN_KINDS = {"), A.indexOf("function lookWordsOf("));
+  check("§556: ⛔ THE BOX STARTS FROM WHAT THE GAME HAS ON FILE, for every picture: its words, then its record's, then the words it was sent with",
+    /askText\(`Describe \$\{it\.regen\.label \|\| "this"\} as it should look`, \{ lines: 4, value: lookWordsOf\(it\), ok: "Draw it", hint: "Filled in from what the game has on file: change what's wrong\./.test(A)
+    && /if \(it\?\.words\) return String\(it\.words\);\n  const sub = regenSubject\(it\?\.regen\), own = sub\?\.spec\?\.words \? sub\.spec\.words\(sub\.record, it\.regen\.subjectId\) : "";\n  return String\(own \|\| it\?\.regen\?\.prompt \|\| _regenPrompts\.get\(String\(it\?\.url\)\) \|\| it\?\.prompt \|\| ""\)\.trim\(\);/.test(A));
+  const said = (kinds.match(/^    words: /gm) || []).length;
+  check("§556: …each kind that has a record says its own words: a person's look, your own, a figure's, a hold's, a place's, an item's, a craft's line, a creature's", said === 8, said);
+  check("§556: …a craft with no look line starts from what it does", /words: rec => String\(rec\?\.powerLook \|\| ""\)\.trim\(\) \|\| startLine\(rec\),/.test(kinds));
+  check("§556: a picture drawn from changed words remembers them", (A.match(/\.\.\.\(describe \? \{ words: describe \} : \{\}\)/g) || []).length === 2);
+  check("§556: ⛔ THE CHOICE COMES AFTER THE DRAWING, in the Author page's words: this picture only, or these words for everyone",
+    /\$\{it\.words \? "★ For this picture only" : "★ Set as default"\}/.test(A) && /\$\{it\.words \? "☑ And keep these words for everyone" : "☑ Canon look"\}/.test(A));
+  const takes = (kinds.match(/canon: (?:async )?\(id, url, seedKey, words = null\) => \{/g) || []).length, sends = (kinds.match(/appearance: words \|\| /g) || []).length;
+  check("§556: ⛔ …and for everyone, the words go with the picture: every kind takes them, and a person, you, a figure, a hold, a place, an item and a creature send them as the look",
+    takes === 8 && sends === 7 && /sub\.spec\.canon\(it\.regen\.subjectId, shownUrl\(it\.url\), it\.seedKey, it\.words \|\| null\)/.test(A), [takes, sends]);
+  check("§556: …they are the record's here too, not only in the world's copy", /if \(n && words\) n\.appearance = words;/.test(kinds) && /if \(h && words\) h\.appearance = words;/.test(kinds) && /if \(words\) it\.imagePrompt = words;/.test(kinds) && /if \(words\) character\.appearance = words;/.test(kinds));
+  const slots = (kinds.match(/^    slot: "(?:appearance|imagePrompt|description|look)",/gm) || []).length;
+  check("§556: ⛔ THE WORDS TAKE THE LOOK'S PLACE: drawn from changed words, a person, you, a figure, a place, an item, a craft and a creature keep the rest of their own picture",
+    slots === 7 && /const said = describe && record && spec\.slot \? \{ \.\.\.record, \[spec\.slot\]: describe \} : null;/.test(A)
+    && /const rawWords = said \? regenPromptFor\(said, it\.regen\.kind, \{ promptOpts: regenOpts \}\) : describe \|\|/.test(A) && /regenerateImage\(said \|\| record, it\.regen\.kind/.test(A), slots);
+  check("§556: …your own look is the one your portrait is drawn from, not a field nothing reads", /words: \(\) => character\?\.appearance \|\| character\?\.form \|\| character\?\.bio\?\.appearance \|\| "",/.test(kinds));
+  check("§556: …and a craft's go to its power record, which its reference pictures are drawn from (§553)",
+    /if \(words\) \{ const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: `craft-\$\{id\}`, appearance: words, [^\n]*kind: "power", authored: true \}\), "power"\); if \(!r\?\.ok\) return r; \}/.test(kinds));
 }
 
 /* ══════════ REPORT ══════════ */

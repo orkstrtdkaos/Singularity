@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.14";
+const APP_VERSION = "2.39.15";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1901,7 +1901,7 @@ const craftFig = (ab) => {
   return fig && start ? { ...fig, fromDescription: true } : fig;
 };
 /** A craft's first look words, from its description: its first sentence or two, as the painter will read them. Empty with no description. */
-const startLine = (ab) => { const d = String(ab?.description || "").replace(/\s+/g, " ").trim(), cut = d.match(/^.{20,220}?[.!?](?=\s|$)/)?.[0] || d.slice(0, 220); return cut.replace(/[.\s]+$/, ""); };
+const startLine = (ab) => { const d = String(ab?.description || "").replace(/\s+/g, " ").trim(), cut = d.match(/^.{20,220}?[.!?](?=\s|$)/)?.[0] || smartClamp(d, 220); return cut.replace(/[.\s]+$/, ""); };
 const POWER_SAID = { powerShow: "The showcase, in its people's place", power: "For fights: the power alone" };
 /** One craft's two pictures (§31.3): the showcase, from its line, its subjects and its people's place, approved first; and the plain one fights are handed, made from the
  *  approved showcase as a figure is made from a portrait. One drawn alone before there were showcases stays in use until a showcase is approved. */
@@ -2509,15 +2509,18 @@ const REGEN_KINDS = {
     find: id => character?.npcRegistry?.[id] || null,
     current: id => character?.npcRegistry?.[id]?.image || null,
     keep: (id, url, seedKey) => { const n = character.npcRegistry?.[id]; return n ? acceptImage(n, { url, seedKey }) : false; },
+    words: rec => rec?.appearance || rec?.descriptionSeed || "",   // CCODE-870: what the words box starts from
+    slot: "appearance",                                             // …and where changed words go when it is drawn from them
     // ⛔ SNG-576 O1/O2 — "☑ Canon look": the same accept, and THEN the world hears about it. ⛑ THE WORDS GO
     // WITH THE URL, because SNG-402's finding is that pinning a URL fixes ONE CARD while locking the WORDS
     // fixes every future image — the battle image, the death image and the scene art are separate generations.
-    canon: async (id, url, seedKey) => {
+    canon: async (id, url, seedKey, words = null) => {
       const n = character.npcRegistry?.[id];
       if (n) acceptImage(n, { url, seedKey });
+      if (n && words) n.appearance = words;   // CCODE-870: the words it was drawn from are the record's now, here and for everyone
       // ⛔ CCODE-422: an authored person's look is filed under their AUTHORED id, which is what every other table keys them by
       const authoredId = authoredSubjectId("person", canonSubjectOf(id));
-      return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: n?.appearance || null,
+      return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: words || n?.appearance || null,
         by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay(), kind: "person", authored: !!authoredId }), "person");
     },
     promptOpts: rec => ({ character, aesthetic: npcAesthetic(rec) })
@@ -2528,11 +2531,14 @@ const REGEN_KINDS = {
     find: () => character || null,
     current: () => character?.portrait || null,
     keep: (id, url, seedKey) => { const ok = acceptImage(character, { url, seedKey }, { field: "portrait" }); if (ok) character.portraitPinned = true; return ok; },
+    words: () => character?.appearance || character?.form || character?.bio?.appearance || "",   // the look a portrait is drawn from (art.js wholeLook)
+    slot: "appearance",
     // ⛔ SNG-576 (Erik: "applied to all image types") — YOUR OWN CHARACTER TOO. In a shared family world the
     // others see Silas; his face is as much world content as the Low Lamp's.
-    canon: (id, url, seedKey) => {
+    canon: (id, url, seedKey, words = null) => {
       acceptImage(character, { url, seedKey }, { field: "portrait" });
-      return pushCanonLook({ entityId: canonSubjectOf(character.id), url, appearance: character.bio?.appearance || null,
+      if (words) character.appearance = words;
+      return pushCanonLook({ entityId: canonSubjectOf(character.id), url, appearance: words || character.appearance || character.bio?.appearance || null,
         by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay() });
     },
   },
@@ -2553,13 +2559,15 @@ const REGEN_KINDS = {
       || character?.npcRegistry?.[String(id).replace(/^whois-(?:death-)?/, "")] || (companionOfSeed(id) ? companionArtRecord(companionOfSeed(id)) : null),
     current: id => character?.figureImages?.[id] || null,
     keep: (id, url) => { character.figureImages = character.figureImages || {}; character.figureImages[id] = url; return true; },
+    words: rec => rec?.appearance || "",
+    slot: "appearance",
     // ⛔ SNG-576: a world FIGURE is the clearest case Erik's ask covers — someone you only ever meet in a tick
     // digest, whose face the whole family sees or does not.
-    canon: async (id, url, seedKey) => {
+    canon: async (id, url, seedKey, words = null) => {
       character.figureImages = character.figureImages || {}; character.figureImages[id] = url;
       const fig = rosterFigureOf(id);
       const authoredId = authoredSubjectId("person", canonSubjectOf(id));   // ⛔ CCODE-422: The One Called Zeus, Halvex — authored figures
-      return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: fig?.appearance || fig?.imagePrompt || null,
+      return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: words || fig?.appearance || fig?.imagePrompt || null,
       by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay(), kind: "person", authored: !!authoredId }), "person");
     },
     promptOpts: rec => ({ aesthetic: npcAesthetic(rec) })
@@ -2575,11 +2583,13 @@ const REGEN_KINDS = {
     find: id => holdingOf(id),
     current: id => holdingOf(id)?.image || null,
     keep: (id, url, seedKey) => { const h = holdingOf(id); return h ? acceptImage(h, { url, seedKey }) : false; },
+    words: rec => rec?.appearance || rec?.description || "",
     // ⛑ A HOLD IS A PLACE, and "people and places" is one mechanism rather than two — the shared store already
     // holds `the-low-lamp-inn` beside the people in it.
-    canon: (id, url, seedKey) => {
+    canon: (id, url, seedKey, words = null) => {
       const h = holdingOf(id); if (h) acceptImage(h, { url, seedKey });
-      return pushCanonLook({ entityId: canonSubjectOf(id), url, appearance: h?.appearance || null,
+      if (h && words) h.appearance = words;
+      return pushCanonLook({ entityId: canonSubjectOf(id), url, appearance: words || h?.appearance || null,
       by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay() });
     }
   },
@@ -2589,13 +2599,15 @@ const REGEN_KINDS = {
     find: id => CONTENT.locations?.[id] || null,
     current: id => character?.locationImages?.[id] || null,
     keep: (id, url) => { character.locationImages = character.locationImages || {}; character.locationImages[id] = url; pinLook("place", id); return true; },
+    words: rec => rec?.appearance || rec?.descriptionSeed || "",
+    slot: "appearance",
     // ⛔ AND THIS IS THE ONE ERIK NAMED FIRST: "I want to be able to have THE PLACE look a certain way as I use
     // my characters to build the world."
-    canon: async (id, url) => {
+    canon: async (id, url, seedKey, words = null) => {
       character.locationImages = character.locationImages || {}; character.locationImages[id] = url; pinLook("place", id);
       const loc = CONTENT.locations?.[id] || character.generated?.location?.[id] || null;
       const authoredId = authoredSubjectId("place", canonSubjectOf(id));   // ⛔ CCODE-422: Millbrook is already everyone's
-      return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: loc?.appearance || null,
+      return adoptCanonLook(await pushCanonLook({ entityId: authoredId || canonSubjectOf(id), url, appearance: words || loc?.appearance || null,
       by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay(), kind: "place", authored: !!authoredId }), "place");
     }
   },
@@ -2605,10 +2617,12 @@ const REGEN_KINDS = {
     find: id => findItem(character, id) || null,
     current: id => findItem(character, id)?.image || null,
     keep: (id, url) => { const it = findItem(character, id); if (!it) return false; it.image = url; it.imageDirty = false; return true; },
+    words: rec => rec?.imagePrompt || rec?.description || "",   // what an item's picture is drawn from (art.js)
+    slot: "imagePrompt",
     // ⛑ AN ITEM IS A SUBJECT — a spear the fiction named Memory should look like Memory wherever it appears.
-    canon: (id, url) => {
-      const it = findItem(character, id); if (it) { it.image = url; it.imageDirty = false; }
-      return pushCanonLook({ entityId: canonSubjectOf(id), url, appearance: it?.appearance || null,
+    canon: (id, url, seedKey, words = null) => {
+      const it = findItem(character, id); if (it) { it.image = url; it.imageDirty = false; if (words) it.imagePrompt = words; }
+      return pushCanonLook({ entityId: canonSubjectOf(id), url, appearance: words || it?.appearance || null,
         by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay() });
     }
   },
@@ -2623,10 +2637,14 @@ const REGEN_KINDS = {
     // wrapper, and falling back to the house palette. A Radiant craft was being drawn in muted earth tones.
     promptOpts: rec => ({ aesthetic: rec ? aestheticFor({ tradition: abilityTradition(rec), powerSystem: rec.powerSystem }, CONTENT.visualAesthetics) : null }),   // SNG-435 §C3
     keep: (id, url) => { character.abilityImages = character.abilityImages || {}; character.abilityImages[id] = url; pinLook("craft", id); return true; },
+    words: rec => String(rec?.powerLook || "").trim() || startLine(rec),   // CCODE-870: its look line, or what it does
+    slot: "description",   // ⚠️ for the drawing only: its picture is drawn from what it does, and the craft's own description is never written
     // ⛔ SNG-576 (Erik: "applied to all image types") — A CRAFT'S ART IS WORLD CONTENT. Everyone at the table
     // casts the same Ashen Meridian; there is no reason it should look different in each of their games.
-    canon: (id, url) => {
+    canon: async (id, url, seedKey, words = null) => {
       character.abilityImages = character.abilityImages || {}; character.abilityImages[id] = url;
+      // ⛔ CCODE-870: a craft's words are its power record's now (CCODE-867), which its reference pictures are drawn from, so changed words go there
+      if (words) { const r = adoptCanonLook(await pushCanonLook({ entityId: `craft-${id}`, appearance: words, by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay(), kind: "power", authored: true }), "power"); if (!r?.ok) return r; }
       // ⚠️ NO WORDS FOR A CRAFT, AND I CHECKED RATHER THAN ASSUMED: §182 caught me reading `appearance` off an
       // ability, and ZERO of 440 carry it — I had invented the field. ⛔ So the URL is promoted and the words are
       // not, which is SNG-402's "if only one half ships, ship the words" failing honestly: for a craft there is
@@ -2653,13 +2671,15 @@ const REGEN_KINDS = {
     find: id => bestiaryOf(id),
     current: id => character?.beastImages?.[id] || null,
     keep: (id, url) => { character.beastImages = character.beastImages || {}; character.beastImages[id] = url; return true; },
+    words: rec => rec?.look || rec?.description || "",
+    slot: "look",
     // ⛑ AND A CREATURE MOST OF ALL — `SHARE_ON_SIGHT_TYPES` already holds "creature" for exactly this reason:
     // "a CREATURE is a fact about the country, not a relationship — if a thing like that is out there, it is
     // out there for everyone." A shared fact should have a shared face.
-    canon: (id, url) => {
+    canon: (id, url, seedKey, words = null) => {
       character.beastImages = character.beastImages || {}; character.beastImages[id] = url;
-      // ⚠️ SAME MEASUREMENT, SAME ANSWER: 0 of 8 bestiary records carry a look-words field either.
-      return pushCanonLook({ entityId: canonSubjectOf(id), url, appearance: null,
+      // ⚠️ SAME MEASUREMENT, SAME ANSWER: 0 of 8 bestiary records carry a look-words field either. CCODE-870: words somebody wrote for it go with the picture
+      return pushCanonLook({ entityId: canonSubjectOf(id), url, appearance: words || null,
         by: character.playerKey || getPlayerKey(), worldDay: absoluteWorldDay() });
     }
   },
@@ -2826,6 +2846,13 @@ function soloSubjectId(g) {
 /** SNG-401 §2/§3: draw it again. `describe` carries the REBUILD's new words; without it this is the
  *  re-roll — same description, new seed. Returns a NEW lightbox item; the caller appends it, and the
  *  picture the player already had is untouched and still one arrow away. */
+/** ⛔ CCODE-870 — THE WORDS A PICTURE'S BOX STARTS FROM: the words it was drawn from, when it was drawn from changed ones; else its record's own (a person's look, a
+ *  place's, an item's, a craft's line); else, for a moment or a fight, the words it was sent with. Pure but for the record it reads. */
+function lookWordsOf(it) {
+  if (it?.words) return String(it.words);
+  const sub = regenSubject(it?.regen), own = sub?.spec?.words ? sub.spec.words(sub.record, it.regen.subjectId) : "";
+  return String(own || it?.regen?.prompt || _regenPrompts.get(String(it?.url)) || it?.prompt || "").trim();
+}
 async function regenLightboxItem(it, attempt, describe = null) {
   const sub = regenSubject(it.regen);
   if (!sub) return null;
@@ -2834,7 +2861,7 @@ async function regenLightboxItem(it, attempt, describe = null) {
   const key829 = it.regen.kind === "battle" ? String(it.regen.subjectId || "") : "", fight829 = key829 ? fightOf(key829) : null;
   if (fight829) {
     const drawn = await drawFight(fight829, key829, { attempt: attempt + 1, beat: describe || "", sheets: !!it.regen.sheets }); if (!drawn) return null;
-    return { url: drawn.url, caption: it.caption, prompt: drawn.prompt, seedKey: `${key829}#r${attempt + 1}`, regen: { ...it.regen, prompt: drawn.prompt }, isDraw: true, rebuilt: !!describe, versionOf: it.versionOf || it.url, meta: it.meta };
+    return { url: drawn.url, caption: it.caption, prompt: drawn.prompt, seedKey: `${key829}#r${attempt + 1}`, regen: { ...it.regen, prompt: drawn.prompt }, isDraw: true, rebuilt: !!describe, ...(describe ? { words: describe } : {}), versionOf: it.versionOf || it.url, meta: it.meta };
   }
   // prompt-only kinds (and a subject that has since gone) fall back to the prompt the tile carried
   const stored = it.regen.prompt || _regenPrompts.get(String(it.url)) || it.prompt || null;
@@ -2850,13 +2877,17 @@ async function regenLightboxItem(it, attempt, describe = null) {
   // ⚠️ `regenPromptFor` FOLDS IN THE LIKENESS, and it must: the override path deliberately skips
   // `withLikeness`, so composing the bare assembly would have thrown away every look the player kept.
   const regenOpts = { ...(spec.promptOpts ? spec.promptOpts(record) : {}), keeps: keepsFor(it.regen) };
-  const rawWords = describe || (record ? regenPromptFor(record, it.regen.kind, { promptOpts: regenOpts }) : stored);
+  // ⛔ CCODE-870: THE WORDS TAKE THE LOOK'S PLACE, NOT THE WHOLE PICTURE'S. The box starts from the look on file, so what comes back is a look: drawn in
+  // the record's own prompt (its name, its people, the likeness kept) it is the picture those words would give if they were kept for everyone. A kind
+  // whose picture reads no look (a hold) and a moment with no record keep the old way: the words are the whole picture.
+  const said = describe && record && spec.slot ? { ...record, [spec.slot]: describe } : null;
+  const rawWords = said ? regenPromptFor(said, it.regen.kind, { promptOpts: regenOpts }) : describe || (record ? regenPromptFor(record, it.regen.kind, { promptOpts: regenOpts }) : stored);
   let words = rawWords;
   if (rawWords) {
     const c = await composeImagePrompt(rawWords, { cache: character.promptCompositions, kind: it.regen.kind });
     words = c.prompt;
   }
-  const out = regenerateImage(record, it.regen.kind, {
+  const out = regenerateImage(said || record, it.regen.kind, {
     ratingLevel: viewerRatingLevel(),            // §4: the ceiling applies to a re-roll exactly as to a first mint
     seedKey: it.regen.seedKey || record?.imageSeedKey || it.regen.subjectId || null,
     promptOpts: regenOpts,
@@ -2866,7 +2897,7 @@ async function regenLightboxItem(it, attempt, describe = null) {
   if (!out) return null;
   return {
     url: out.url, caption: it.caption, prompt: out.prompt, seedKey: out.seedKey,
-    regen: { ...it.regen, prompt: out.prompt }, isDraw: true, rebuilt: !!describe,
+    regen: { ...it.regen, prompt: out.prompt }, isDraw: true, rebuilt: !!describe, ...(describe ? { words: describe } : {}),   // CCODE-870: the words it was drawn from, to keep or not when it is chosen
     // CCODE-172: what this was drawn FROM — the root a version-run groups on, so versions of a subject-less
     // picture (a beast, a moment) still walk together.
     versionOf: it.versionOf || it.url, meta: it.meta
@@ -3167,8 +3198,8 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       ${canRegen ? `<button class="lightbox-regen" data-lbregen title="Draw ${esc(it.regen.label || "this")} again — same description, a new hand. The one you have now is kept beside it; nothing is replaced unless you choose it.">↻ Draw again</button>` : ""}
       ${canRebuild ? `<button class="lightbox-rebuild" data-lbrebuild title="Describe ${esc(it.regen.label || "this")} differently — for when the picture is not merely unlucky but wrong (wrong place, wrong look, the wrong thing happening)">✎ Describe differently</button>` : ""}
       ${canDiscard ? `<button class="lightbox-discard" data-lbdiscard title="${isDraw172 ? "Throw this draw away — it was never saved" : "Delete this picture from your gallery, and stop it guiding what they look like"}">✕ Discard</button>` : ""}
-      ${canSetDefault ? `<button class="lightbox-default" data-lbdefault title="Make this the picture shown for ${esc(it.regen.label || "this")} everywhere — the others stay in the stack">★ Set as default</button>` : ""}
-      ${canonOk ? `<button class="lightbox-keep" data-lbcanon title="Make this how ${esc(it.regen.label || "this")} looks for EVERYONE by default — anyone can still draw their own; theirs wins at their table.">☑ Canon look</button>`
+      ${canSetDefault ? `<button class="lightbox-default" data-lbdefault title="Make this the picture shown for ${esc(it.regen.label || "this")} everywhere — the others stay in the stack${it.words ? ". The words it was drawn from stay with this picture" : ""}">${it.words ? "★ For this picture only" : "★ Set as default"}</button>` : ""}
+      ${canonOk ? `<button class="lightbox-keep" data-lbcanon title="Make this how ${esc(it.regen.label || "this")} looks for EVERYONE by default — anyone can still draw their own; theirs wins at their table.${it.words ? " The words it was drawn from become the record's, with who changed them and when." : ""}">${it.words ? "☑ And keep these words for everyone" : "☑ Canon look"}</button>`
         : canCanon ? `<button class="lightbox-keep" disabled title="Not in the shared world yet — something the game grew joins it when the world promotes it, and its look can go with it then. Keep it for yourself meanwhile.">☑ Canon look — not in the shared world yet</button>` : ""}
       ${canKeep ? `<button class="lightbox-keep${isKept ? " kept" : ""}" data-lbkeep title="${isKept ? "Stop using this one as a guide to what they look like" : `Keep this look for ${esc(it.regen.label || "them")} — future pictures of them will be drawn toward it. Keep as many as you like; what they agree on counts most.`}">${isKept ? "★ kept — remove" : "☆ Keep this look"}</button>` : ""}
       </div>
@@ -3205,7 +3236,9 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
     const rebuildBtn = el.querySelector("[data-lbrebuild]");
     if (rebuildBtn) rebuildBtn.onclick = async (ev) => {
       ev.stopPropagation();
-      const said = await askText(`Describe ${it.regen.label || "this"} as it should look`, { lines: 3, ok: "Draw it", hint: "Nothing is replaced. The new picture appears beside the one you have, and you choose." });
+      // ⛔ CCODE-870 (Erik: "I also want this picture format to be how every image is interacted with - so places, scenes, objects, all NPCs, etc") — THE AUTHOR PAGE'S WAY, FOR EVERY PICTURE:
+      // the words start from what the game has on file, the new picture is drawn beside this one, and the choice of this picture only or these words for everyone comes after
+      const said = await askText(`Describe ${it.regen.label || "this"} as it should look`, { lines: 4, value: lookWordsOf(it), ok: "Draw it", hint: "Filled in from what the game has on file: change what's wrong. Nothing is replaced. The new picture appears beside this one, and then you choose: this picture only, or these words for everyone." });
       if (said === null || !said.trim()) return;
       rebuildBtn.disabled = true; rebuildBtn.textContent = "…drawing";
       try {
@@ -3272,7 +3305,7 @@ It leaves your gallery, and stops guiding what ${it.regen?.label || "they"} look
       canonBtn.disabled = true;
       canonBtn.textContent = "☑ telling the world…";
       let r = null;
-      try { r = await sub.spec.canon(it.regen.subjectId, shownUrl(it.url), it.seedKey); }
+      try { r = await sub.spec.canon(it.regen.subjectId, shownUrl(it.url), it.seedKey, it.words || null); }   // CCODE-870: and the words it was drawn from
       catch (err) { r = { ok: false, why: err?.message || "that did not reach the world" }; }
       saveCharacter(character);
       if (r?.ok) { canonBtn.textContent = "☑ canon"; }

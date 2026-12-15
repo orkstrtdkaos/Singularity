@@ -699,7 +699,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -1,
+      "relationship": -2,
       "history": [
         "[d4] Declined to walk up the hillside, saying she reads closings only at the Brine Stair sill; will be asked again once the way is open.",
         "[d4] Told of the seam opening, named Ysenkar as the hand that tied the closed ring and took the shut count, and said the held thing is why she never came back.",
@@ -860,6 +860,16 @@
             "did": "served",
             "by": 1,
             "how": "you laid out the count so she could read where it stops",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
+          },
+          {
+            "day": 6,
+            "scene": "12:6",
+            "turn": 67,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked her to betray what the keeper taught her by naming doors",
             "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
             "from": "mind"
           }
@@ -1211,16 +1221,6 @@
         "log": [
           {
             "day": 4,
-            "scene": "9:4",
-            "turn": 47,
-            "did": "crossed",
-            "by": -1,
-            "how": "you asked who crossed after the ring was tied",
-            "want": "keep the sealed ring's secret and who guards it",
-            "from": "mind"
-          },
-          {
-            "day": 4,
             "scene": "10:4",
             "turn": 49,
             "did": "crossed",
@@ -1340,6 +1340,17 @@
             "how": "you showed her the count was left that way on purpose",
             "want": "to know the silence was not her failure, but a threshold",
             "from": "mind"
+          },
+          {
+            "day": 6,
+            "scene": "12:6",
+            "turn": 67,
+            "did": "served",
+            "by": 0,
+            "how": "you copied the rings and count true, without guessing past the slack",
+            "want": "to know the rings are faithfully held and the count kept right",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -9131,8 +9142,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797354116833,
-  "rev": 545,
+  "updatedAt": 1797354133906,
+  "rev": 548,
   "corrections": [
     {
       "kind": "purse",
@@ -13016,15 +13027,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 86,
+    "asked": 87,
     "failed": 0,
-    "ms": 119417,
-    "read": 247906,
-    "wrote": 6204,
+    "ms": 121329,
+    "read": 251191,
+    "wrote": 6327,
     "against": 2,
     "out": 6,
     "untold": 0,
-    "dropped": 46,
+    "dropped": 47,
     "log": [
       {
         "day": 2,
@@ -13117,12 +13128,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "The fourth is the one my count stops at",
-        "why": "somebody only says it"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "She asked whether the strand road along this side still ran to the salt-works, and when he said it did, she said it was the wrong way and the right way",
         "why": "that line is no secret"
       },
@@ -13173,6 +13178,12 @@
         "kind": "out",
         "words": "Every band has a small slack in its turn, a thread-width of give. You add the gives together and the sum is a number.",
         "why": "that line is no secret"
+      },
+      {
+        "day": 6,
+        "kind": "out",
+        "words": "Her count has always run out at the end of the long band of the closed ring, and she now thinks it was meant to.",
+        "why": "those words aren't in the telling"
       }
     ]
   },
@@ -14399,7 +14410,7 @@
         "costed": 52,
         "plain": 301805,
         "kept": 2189062,
-        "checked": 45,
+        "checked": 46,
         "read": 1664853,
         "out": 2,
         "against": 1
@@ -15918,7 +15929,39 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "Corvane Ledgerlow keeps pre-hall ledgers that record the old counts' purpose and wind. He has read pages from before the Threnodist halls were built, and knows why those counts run opposite to the rings' wind—because they tracked a different kind of keeping, one that predates the architecture Maren has found. Corvane tends the ledger-keepers' knowledge as his duty; he holds what was written down before the halls, and will speak it to someone who asks the right question: not what the count holds, but what it was made for.",
+      "clues": [
+        {
+          "what": "The ledger-keeper's sleeve taut, eyes on his work: Corvane Ledgerlow does not give knowledge lightly, but he does give it",
+          "where": "The quiet wall of the Public Arcade, at his desk"
+        },
+        {
+          "what": "What question Maren asks him: not what the count holds, but what it was made for",
+          "where": "In the words she speaks to Corvane at the desk"
+        },
+        {
+          "what": "The pages from before the halls—what they say about the old counts' wind and the counts' purpose",
+          "where": "In Corvane Ledgerlow's keeping, in the pre-hall ledgers"
+        }
+      ],
+      "why": "What Corvane knows opens the question of how old the rings are, who wound them, and whether the keeping they record is the same keeping the basin holds—or something the basin was built to answer or contain.",
+      "herring": "That the rings and the old counts are the same thing, or that they track the same work. They do not: the counts run opposite, and that opposition is itself the answer to what they were each made for.",
+      "end": "Corvane will answer Maren plainly when she asks what the old counts were made for, not what they hold. His answer will be overheard or spoken in the record, and Maren will know whether the rings are older than the halls, and whether they were wound to do the same work the…",
+      "left": {
+        "how": "somebody",
+        "what": "Corvane will tell someone else—likely Sol, if she asks—and the answer will reach Maren later, or Maren will come back to the arcade and find it written or waiting.",
+        "who": "Sol Tidewell or another keeper",
+        "days": 6
+      },
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 6,
+      "filed": 29
     },
     {
       "id": "m55",
@@ -15931,7 +15974,8 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "bent": 1
     }
   ],
   "_caseNo": 55,
@@ -16008,11 +16052,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 37,
+    "asked": 38,
     "failed": 0,
     "cut": 4,
-    "mystery": 29,
-    "back": 17,
+    "mystery": 30,
+    "back": 18,
     "owed": 4,
     "mood": 5,
     "same": 11,
@@ -16023,27 +16067,10 @@
     "left": 0,
     "cold": 0,
     "moved": 4,
-    "ms": 827924,
-    "read": 224751,
-    "wrote": 68933,
+    "ms": 844953,
+    "read": 229760,
+    "wrote": 70347,
     "log": [
-      {
-        "day": 4,
-        "id": "m41",
-        "ask": "where Ysenkar went after the east stair",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "The held thing wants to be kept company while it decides whether to let go or hold on. Ysenkar answered that want by taking the shut count where nobody else could meddle with the balance, and by going where the…"
-      },
-      {
-        "day": 4,
-        "id": "m40",
-        "ask": "whether the stranger who never said a feeling aloud will come back",
-        "is": "over",
-        "by": "told",
-        "beats": 4
-      },
       {
         "day": 4,
         "id": null,
@@ -16261,9 +16288,25 @@
         "is": "over",
         "by": "told",
         "beats": 0
+      },
+      {
+        "day": 6,
+        "id": "m54",
+        "ask": "Maren asked where the next unmapped door might be; Motet pointed her to Corvane Ledgerlow at the arcade desks",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "What Corvane knows opens the question of how old the rings are, who wound them, and whether the keeping they record is the same keeping the basin holds—or something the basin was built to answer or contain."
+      },
+      {
+        "day": 6,
+        "id": "m55",
+        "ask": "the stone gap and the closed ring have been copied and left with the keepers",
+        "is": "bent",
+        "to": "The Thin Door"
       }
     ],
-    "bent": 14
+    "bent": 15
   },
   "_opUnknown": {
     "names": 6
@@ -16298,43 +16341,17 @@
     },
     "n": 67,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 68,
-    "asked": 66,
+    "beats": 69,
+    "asked": 67,
     "failed": 0,
-    "ms": 116041,
-    "read": 93380,
-    "wrote": 8861,
+    "ms": 118495,
+    "read": 95024,
+    "wrote": 8996,
     "up": 11,
-    "down": 23,
-    "held": 20,
+    "down": 24,
+    "held": 21,
     "talk": 5,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": 0,
-        "by": -1,
-        "now": -1,
-        "want": "maintain control of how much Maren learns and when",
-        "how": "you spoke the order Sol meant to withhold from you",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
-      {
-        "day": 4,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -2,
-        "by": -1,
-        "now": -3,
-        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-        "how": "you asked her to name the hand that shut the door, pressing for what she guards",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -16812,6 +16829,30 @@
         "now": -5,
         "want": "to know the silence was not her failure, but a threshold",
         "how": "you showed her the count was left that way on purpose",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -5,
+        "by": 0,
+        "now": -5,
+        "want": "to know the rings are faithfully held and the count kept right",
+        "how": "you copied the rings and count true, without guessing past the slack",
+        "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -1,
+        "by": -1,
+        "now": -2,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you asked her to betray what the keeper taught her by naming doors",
         "held": "",
         "from": "mind"
       }

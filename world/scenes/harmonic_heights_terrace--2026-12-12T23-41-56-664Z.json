@@ -345,7 +345,7 @@
     "spent": {
       "char-mxkh6igz": 2.75,
       "char-mxkoc96u": 1.5,
-      "char-mr6eq1a5": 2.25
+      "char-mr6eq1a5": 2.5
     },
     "rests": {}
   },
@@ -377,8 +377,8 @@
             "seen": "No direct exchange"
           }
         },
-        "at": "2026-12-15T23:41:00.360Z",
-        "state": "stopped on the wall above, still listening, still holding the crowd's attention by not moving"
+        "at": "2026-12-15T23:42:35.573Z",
+        "state": "stopped on the wall above, still holding the crowd's attention by not moving"
       },
       "corvin-aldertide": {
         "id": "corvin-aldertide",
@@ -396,12 +396,12 @@
             "seen": "Corvin has not yet looked at Halvard since the admission. He is waiting for what comes next."
           },
           "char-mr6eq1a5": {
-            "r": 1,
+            "r": 0,
             "seen": "He answered Usnea because the question was gentle and because Aevi's quiet presence made it easier to speak than to guard."
           }
         },
-        "at": "2026-12-15T23:42:28.846Z",
-        "state": "standing on the steps, bundle gripped tight, the admission about not asking who retied it still settling on his face"
+        "at": "2026-12-15T23:42:35.573Z",
+        "state": "standing on the steps, bundle gripped tight, the admission still settling on his face"
       },
       "woman-on-the-steps": {
         "id": "woman-on-the-steps",
@@ -410,7 +410,7 @@
         "title": null,
         "role": null,
         "about": null,
-        "state": "has moved aside above, watching",
+        "state": "watching from the side, not advancing",
         "from": "char-mr6eq1a5",
         "toward": {
           "char-mr6eq1a5": {
@@ -420,7 +420,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.573Z"
       },
       "dozen-terrace-folk": {
         "id": "dozen-terrace-folk",
@@ -429,7 +429,7 @@
         "title": null,
         "role": null,
         "about": null,
-        "state": "held on the slope, not advancing",
+        "state": "held on the slope, waiting",
         "from": "char-mr6eq1a5",
         "toward": {
           "char-mr6eq1a5": {
@@ -439,7 +439,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.573Z"
       },
       "marrow": {
         "id": "marrow",
@@ -459,8 +459,8 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:42:28.846Z",
-        "state": "watching Halvard from the wall above, the timing of a remark"
+        "at": "2026-12-15T23:42:35.573Z",
+        "state": "on the wall above, watching Halvard with the timing of a remark"
       },
       "ilse-corvane-hathe": {
         "id": "ilse-corvane-hathe",
@@ -519,7 +519,7 @@
             "seen": "Watched her daughter tap the rhythm with a settled expression — door-right still technically held but the posture has changed; the arithmetic completed into this."
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.573Z"
       },
       "edda-orrin": {
         "id": "edda-orrin",
@@ -584,7 +584,7 @@
             "seen": "She did what she was needed for. She is satisfied."
           }
         },
-        "at": "2026-12-15T23:42:28.846Z",
+        "at": "2026-12-15T23:42:35.573Z",
         "state": "dimming slowly back to baseline after drifting close to Corvin"
       },
       "orla": {
@@ -601,7 +601,7 @@
             "seen": "Watching Usnea read the disc, waiting for the verdict."
           }
         },
-        "at": "2026-12-15T23:39:22.619Z"
+        "at": "2026-12-15T23:42:35.573Z"
       },
       "quill": {
         "id": "quill",
@@ -610,7 +610,7 @@
         "title": null,
         "role": "companion",
         "about": null,
-        "state": "a step behind Vell, notebook half-drawn, eyes pulling toward the drainage cut mouth",
+        "state": "a step behind, notebook half-drawn, watching",
         "from": "char-mr6eq1a5",
         "toward": {
           "char-mr6eq1a5": {
@@ -622,7 +622,7 @@
             "seen": "Registered that Halvard found the fault she was circling"
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.573Z"
       }
     },
     "facts": [
@@ -1222,25 +1222,6 @@
                 ]
               }
             ]
-          },
-          "char-mr6eq1a5": {
-            "characterDeltas": {
-              "health": 0,
-              "energy": 0,
-              "xp": 0
-            },
-            "codexUpdates": [
-              {
-                "topic": "corvin-bundle-sequence",
-                "label": "The Bundle's Chain of Custody",
-                "kind": "mystery",
-                "fact": "Corvin received the bundle through the Holding of the Slip — sealed, in order, third stone showing. He opened it once himself, two weeks before the rains, to check the stones. He came back after the first night of rain and found it retied. He did not ask who retied it. Ilse was not present at the original sealing.",
-                "links": [
-                  "corvin",
-                  "cantor-ilse-hathe"
-                ]
-              }
-            ]
           }
         },
         "world": {
@@ -1401,7 +1382,7 @@
       }
     ],
     "took": {
-      "char-mr6eq1a5": 2,
+      "char-mr6eq1a5": 3,
       "char-mxkoc96u": 2
     },
     "sheets": {

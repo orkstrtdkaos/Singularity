@@ -5119,7 +5119,7 @@ function renderSettings(note = "") {
         <option value="standard" ${(!profile.narrationTier || profile.narrationTier === "standard") ? "selected" : ""}>Standard — Sonnet, the normal telling</option>
         <option value="rich" ${profile.narrationTier === "rich" ? "selected" : ""}>Rich — Sonnet, fuller + more vivid every beat</option>
       </select>
-      <div class="hint">${usingFamilyKey() ? "<strong>You are playing on the family key, so the family models page has the last word on which model answers.</strong> This still chooses between its quick telling and its normal one, and how full the telling is. " : ""}Which model tells each beat. <strong>Fast</strong> = Haiku (cheaper &amp; faster — try it and see if the telling holds up for you). <strong>Standard</strong> = Sonnet. <strong>Rich</strong> = Sonnet, told fuller. Whatever you choose here, <strong>✦ Rich</strong> beside the box you type in makes the next turn a richer one. <strong>✦ Tell it again, richer</strong>, on any turn, tells that one over: the same events, in fuller words. So: cheap by default, beautiful where it matters.</div></div>
+      <div class="hint">${usingFamilyKey() ? "<strong>You are playing on the family key, so the family models page has the last word on which model answers.</strong> This still chooses between its quick telling and its normal one, and how full the telling is. " : ""}Which model tells each beat. <strong>Fast</strong> = Haiku (cheaper &amp; faster — try it and see if the telling holds up for you). <strong>Standard</strong> = Sonnet. <strong>Rich</strong> = Sonnet, told fuller. Whatever you choose here, <strong>✦ Tell it again, richer</strong>, under any turn, tells that one over: the same events, in fuller words. So: cheap by default, beautiful where it matters.</div></div>
     ${/* ✅ CCODE-844 (Erik): the full app's parts, open to everybody while the game is free, and a way to play the basic app to see how it holds up */""}
     <div class="field"><label>The full app</label>
       <div class="hint" style="margin-bottom:4px">${SELLING ? "What this profile has unlocked:" : "All of this is open while the game is free. The basic app plays without it."}</div>
@@ -25696,7 +25696,7 @@ function renderCharacterScreen() {
         return `<div class="purse-row${n ? "" : " purse-none"}" title="${esc(tip)}">
           <span class="purse-cur">${esc(c.name)}</span>
           <span class="purse-n">${n}</span>
-          <span class="hint">${n ? (c.id === "scrip" ? scripRows.map(r => `${r.count} ${r.regionId}${r.usableHere === false ? " (not good here)" : ""}`).join(" · ") : `${(l.worthInCrystal || 0).toFixed(1)} in crystal`) : "none"}</span></div>`;
+          <span class="hint">${n ? (c.id === "scrip" ? scripRows.map(r => esc(`${r.count} ${regionDisplayName(r.regionId) || String(r.regionId || "").replace(/_/g, " ")}${r.usableHere === false ? " (not good here)" : ""}`)).join(" · ") : `${(l.worthInCrystal || 0).toFixed(1)} in crystal`) : "none"}</span></div>`;
       };
       // ⛑ `estate`, `estSum` AND `cars` WENT WITH THE BLOCK. Nothing else read them, and a computation left standing
       // with no reader is the ⇧ defect in its data form — an assert on `estSum` caught all three.

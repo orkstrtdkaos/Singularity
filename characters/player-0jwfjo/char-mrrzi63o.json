@@ -10992,8 +10992,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377593211,
-  "rev": 361,
+  "updatedAt": 1797377601637,
+  "rev": 362,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12837,7 +12837,34 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "A wooden repair-frame or water-pump stand is loose in the alder grove, struck repeatedly by the wind. No person or animal is there. The knocking is the frame's arm or beam hitting its housing as the gusts come off the estuary. The structure was left weathered and unfixed; the estuary wind is strong and regular enough to work it like a bell-clapper.",
+      "clues": [
+        {
+          "what": "A wooden arm or beam hanging loose from a frame, its motion timed to the wind-gusts",
+          "where": "Inside the alder stand, twenty paces or less from the fork"
+        },
+        {
+          "what": "The frame is old, grey, and salt-warped; it was built to pump water or to hold something that turned",
+          "where": "Visible once you are close enough to see through the alder trunks"
+        },
+        {
+          "what": "No fresh tracks in the soft ground beneath or around the frame; no smell but rust, old wood, and estuary rot",
+          "where": "The mud immediately around the structure"
+        }
+      ],
+      "why": "It is a small thing, soon over: Freki's nose reads animal-musk or human-work, but the knocking itself is mechanical and innocent. The choice of which rut to take is Brynjar's alone.",
+      "herring": "Freki's lifted paw and working nose suggest something living or purposefully made—the signs a hound gives for prey or for human presence.",
+      "really": "Freki is reading the pump-frame's wood-smell and the vibration through the ground as if something moves there. He is not wrong; he is only reading a machine as if it were alive.",
+      "end": "Brynjar walks to the alder grove, sees the loose frame working in the wind, confirms the emptiness, and returns to the main road with a clearer head.",
+      "left": {
+        "how": "obvious",
+        "what": "The wind will tear the frame apart in another season, and the knocking will stop. The alder grove will swallow what remains.",
+        "days": 12
+      },
+      "since": 6,
+      "filed": 5
     }
   ],
   "_caseNo": 6,

@@ -1095,7 +1095,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -2,
+      "relationship": -3,
       "history": [
         "[d3] Lowered her ledger a finger's width and kept silent while Motet spoke.",
         "[d3] Told Maren the rings themselves showed her the order, and that she has spoken it to the other two students of the hand that tied them.",
@@ -1145,17 +1145,6 @@
         ],
         "big": 3,
         "log": [
-          {
-            "day": 3,
-            "scene": "5:3",
-            "turn": 3,
-            "did": "served",
-            "by": 0,
-            "how": "you laid out all four drawings in order, showing the pattern you found",
-            "want": "to know the full extent of what you have mapped before opening the ledgers",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 3,
             "scene": "5:3",
@@ -1286,13 +1275,24 @@
             "from": "mind",
             "cost": "you risked her refusal to guide you",
             "big": true
+          },
+          {
+            "day": 4,
+            "scene": "7:4",
+            "turn": 25,
+            "did": "crossed",
+            "by": -1,
+            "how": "you went past the threshold into the sealed place",
+            "want": "the thin door left sealed, its secrets unread",
+            "from": "mind",
+            "secret": true
           }
         ],
         "against": {
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "the thin door left sealed, its secrets unread"
+          "want": "the door remains sealed, its contents unknown to you"
         }
       },
       "roleSince": 168,
@@ -8626,8 +8626,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797317509900,
-  "rev": 344,
+  "updatedAt": 1797317516620,
+  "rev": 347,
   "corrections": [
     {
       "kind": "purse",
@@ -11523,15 +11523,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 44,
+    "asked": 45,
     "failed": 0,
-    "ms": 54648,
-    "read": 123376,
-    "wrote": 2722,
+    "ms": 56376,
+    "read": 126157,
+    "wrote": 2811,
     "against": 1,
     "out": 2,
     "untold": 0,
-    "dropped": 21,
+    "dropped": 22,
     "log": [
       {
         "day": 2,
@@ -11567,12 +11567,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 3,
-        "kind": "out",
-        "words": "the keeper will name who holds the old counts, and what she will want to see first",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 3,
         "kind": "out",
@@ -11626,6 +11620,12 @@
         "kind": "out",
         "words": "Sol was testing whether Maren could be trusted to know the old counts' secrets without breaking them",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "she begins to count the wind of the last band, the long one, then the short one",
+        "why": "that line is no secret"
       }
     ]
   },
@@ -12759,7 +12759,7 @@
         "costed": 31,
         "plain": 177056,
         "kept": 1333593,
-        "checked": 24,
+        "checked": 25,
         "read": 913526,
         "out": 2
       }
@@ -13424,9 +13424,9 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 18,
+    "asked": 19,
     "failed": 0,
-    "cut": 2,
+    "cut": 3,
     "mystery": 14,
     "back": 9,
     "owed": 3,
@@ -13439,9 +13439,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 388767,
-    "read": 103149,
-    "wrote": 32373,
+    "ms": 427457,
+    "read": 109844,
+    "wrote": 35573,
     "log": [
       {
         "day": 2,
@@ -13703,14 +13703,14 @@
     },
     "n": 25,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 24,
-    "asked": 24,
+    "beats": 25,
+    "asked": 25,
     "failed": 0,
-    "ms": 44362,
-    "read": 34115,
-    "wrote": 3571,
+    "ms": 45691,
+    "read": 35510,
+    "wrote": 3677,
     "up": 2,
-    "down": 10,
+    "down": 11,
     "held": 9,
     "talk": 3,
     "moves": [
@@ -13988,6 +13988,19 @@
         "held": "",
         "from": "mind",
         "cost": "you risked her refusal to guide you"
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -2,
+        "by": -1,
+        "now": -3,
+        "want": "the thin door left sealed, its secrets unread",
+        "how": "you went past the threshold into the sealed place",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [

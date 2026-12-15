@@ -1231,7 +1231,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -10,
+      "relationship": -8,
       "history": [
         "[d4] Took the leaf from Maren and held it flat; steadier, and read the light's direction aloud: it points at the sill where she stood.",
         "[d4] Read the slot's light as meant to be seen from the sill, by someone who stood there or wanted the one who came in to be seen.",
@@ -1278,23 +1278,11 @@
       "regard": {
         "days": [
           3,
-          4
+          4,
+          5
         ],
-        "big": 6,
+        "big": 7,
         "log": [
-          {
-            "day": 4,
-            "scene": "7:4",
-            "turn": 32,
-            "did": "served",
-            "by": 0,
-            "how": "you stayed on your knees and held silence, showing you would not flee or force",
-            "want": "to know if you can be trusted with what the counts hold",
-            "from": "mind",
-            "cost": "your safety in the presence of the sealed thing",
-            "big": true,
-            "held": "they are on the other side of “The Thin Door”"
-          },
           {
             "day": 4,
             "scene": "8:4",
@@ -1418,6 +1406,18 @@
             "how": "you called across the water to it, naming the meeting",
             "want": "keep the sealed thing's secret hidden",
             "from": "mind"
+          },
+          {
+            "day": 5,
+            "scene": "10:5",
+            "turn": 51,
+            "did": "served",
+            "by": 2,
+            "how": "you kept watch through the night and came back as promised",
+            "want": "to know if you can be trusted with what the counts protect",
+            "from": "mind",
+            "cost": "your sleep and comfort through cold hours",
+            "big": true
           }
         ],
         "against": {
@@ -1432,7 +1432,8 @@
       "craftsAsked": {
         "counts a ring's bands by their wind": 168,
         "overlays two drawings against the lamp to read open against shut": 168,
-        "reads a hand by its habit of sign and cut": 168
+        "reads a hand by its habit of sign and cut": 168,
+        "holds a count steady through a long wait at a thin place": 168
       },
       "ownCrafts": {
         "own-wind-band-count": {
@@ -1493,6 +1494,26 @@
           ],
           "effectTags": [],
           "observedAs": "reads a hand by its habit of sign and cut",
+          "gainedDay": 168
+        },
+        "own-keeping-the-count": {
+          "id": "own-keeping-the-count",
+          "name": "Keeping the Count",
+          "description": "The keeper maintains an exact tally of spiritual pressure or passage at a threshold, holding the running count in mind without drift across long vigils. It tracks accumulated numbers but does not interpret or act on what passes through.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot seal, open, or influence the threshold itself, and cannot identify what is counted, only that it has been counted.",
+          "narrationHints": "The keeper maintains an exact tally of spiritual pressure or passage at a threshold, holding the running count in mind without drift across long vigils. It tracks accumulated numbers but does not…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "sustain",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "holds a count steady through a long wait at a thin place",
           "gainedDay": 168
         }
       },
@@ -8825,8 +8846,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797339327405,
-  "rev": 470,
+  "updatedAt": 1797339331784,
+  "rev": 473,
   "corrections": [
     {
       "kind": "purse",
@@ -12288,11 +12309,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 70,
+    "asked": 71,
     "failed": 0,
-    "ms": 96145,
-    "read": 200239,
-    "wrote": 5136,
+    "ms": 97178,
+    "read": 203218,
+    "wrote": 5153,
     "against": 1,
     "out": 6,
     "untold": 0,
@@ -13651,7 +13672,7 @@
         "costed": 13,
         "plain": 278490,
         "kept": 226275,
-        "checked": 12,
+        "checked": 13,
         "read": 538922,
         "out": 1
       }
@@ -15059,29 +15080,17 @@
     },
     "n": 51,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 52,
-    "asked": 50,
+    "beats": 53,
+    "asked": 51,
     "failed": 0,
-    "ms": 86476,
-    "read": 71343,
-    "wrote": 6686,
-    "up": 5,
+    "ms": 88275,
+    "read": 72836,
+    "wrote": 6791,
+    "up": 6,
     "down": 23,
     "held": 13,
     "talk": 3,
     "moves": [
-      {
-        "day": 3,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": 0,
-        "by": 2,
-        "now": 2,
-        "want": "to know who has read the held thing's shape and verify it against the ledger's oldest records",
-        "how": "you drew the closed ring from memory, showing Sol you had read it truly",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 3,
         "id": "sol-tidewell-old-counts",
@@ -15586,6 +15595,19 @@
         "held": "one scene moves them once",
         "from": "mind",
         "cost": "your comfort and cracked rib's pain"
+      },
+      {
+        "day": 5,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -10,
+        "by": 2,
+        "now": -8,
+        "want": "to know if you can be trusted with what the counts protect",
+        "how": "you kept watch through the night and came back as promised",
+        "held": "",
+        "from": "mind",
+        "cost": "your sleep and comfort through cold hours"
       }
     ],
     "refused": [

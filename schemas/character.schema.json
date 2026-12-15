@@ -158,6 +158,7 @@
         "type": "object",
         "properties": {
           "id": { "type": "string", "description": "`due-N`, which is how the GM names it on a later op." },
+          "along": { "type": "boolean", "description": "CCODE-848 (engine/company.js cameAnyway): their not yet to coming along, with when. Kept, it takes their no off." },
           "text": { "type": "string" }, "due": { "type": "string", "description": "When, in the GM's own words, or what it waits for." },
           "day": { "type": ["number", "null"], "description": "The character's day it was made." },
           "from": { "type": "number", "description": "The hour it falls on, counted from day nought of the character's own clock. Not there when it waits for something and not for an hour." },

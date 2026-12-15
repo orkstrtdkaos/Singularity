@@ -15,6 +15,14 @@ import { stanceTable, stanceOf } from "./orderofbattle.js";   // one stance, in 
 const arr = x => (Array.isArray(x) ? x.filter(Boolean) : []);
 const line = s => (/[.!?…"”]$/.test(s) ? s : `${s}.`);
 const words = (s, n) => smartClamp(String(s || "").replace(/\s+/g, " ").trim(), n);
+/** ⛔ CCODE-848 (Aevi, beside F259): what somebody says on a choice stops where a sentence stops. "She has never refused me, but I have…" was cut at 140 characters. Up to about `n`, or a little past it for the end of
+ *  the one sentence it is in; only a single endless sentence is cut inside. Pure. */
+export function sentencesOf(s, n = 140) {
+  const t = String(s || "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t;
+  const ends = [...t.matchAll(/[.!?…]["'”’)]*(?=\s|$)/g)].map(m => m.index + m[0].length).filter(e => e >= 12);
+  const within = ends.filter(e => e <= n + 30).at(-1), next = ends.find(e => e > n + 30 && e <= n + 80), at = within || next;
+  return at ? t.slice(0, at) : words(t, n);
+}
 const plain = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 /** After this many turns without an idea from somebody beside them, one is asked for. */
 export const IDEA_EVERY = 2;
@@ -172,7 +180,7 @@ export function theirOwnWords(label, says, name) {
 export function cleanFrom(choices, beside = [], { due = true } = {}) {
   let theirs = 0, reach = 0;
   for (const c of arr(choices)) {
-    const f = plain(c.from), who = f ? arr(beside).find(b => [b.id, b.name, String(b.name).split(/\s+/)[0]].some(x => plain(x) === f)) : null, says = words(c.says, 140).replace(/^["“”]+|["“”]+$/g, "");
+    const f = plain(c.from), who = f ? arr(beside).find(b => [b.id, b.name, String(b.name).split(/\s+/)[0]].some(x => plain(x) === f)) : null, says = sentencesOf(c.says, 140).replace(/^["“”]+|["“”]+$/g, "");
     delete c.from; delete c.says;
     if (who) { if (due && !theirs) { c.from = { id: who.id, name: who.name }; if (says && theirOwnWords(c.label, says, who.name)) c.says = says; theirs++; } } else if (f === "reach") { c.from = "reach"; reach++; }
   }

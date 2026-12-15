@@ -58,10 +58,23 @@ export function wantsOf(character, entry, { authored = null, quests = [], day = 
 }
 
 // ── SIDES ──
+/** ⛔ CCODE-848 (Aevi's F259) — A SIDE IS A WANT THAT THE QUEST FAIL. Motet was put on the other side of "The Thin Door" for wanting to choose how and where what the rings say is told, and Sol for wanting to set the pace of what
+ *  Maren learns; three lines since said "it helped with what they want" and ended in "No change", and Motet kept her word and walked up at night. Wanting a say in how, or when, isn't wanting it to fail. Pure. */
+const FAILS = /\b(?:fail\w*|stop(?:s|ped|ping)?|halt\w*|thwart\w*|prevent\w*|sabotag\w*|ruin\w*|wreck\w*|destroy\w*|abandon\w*|giv(?:e|es|en|ing) (?:it |this |that |the \w+ )?up|turn(?:s|ed)? back|(?:go|goes|gone|went|going) home|(?:come|comes|came) to nothing|never (?:be |been )?(?:\w+ )?(?:found|opened|read|reached|known|learned|finished|done|solved|crossed|entered|returned|told)|(?:nobody|no one|no-one|none) (?:ever )?(?:to )?(?:find|finds|learn|learns|know|knows|open|opens|read|reads|reach|reaches|cross|crosses|enter|enters)|(?:stay|stays|remain|remains|kept|keep|keeps|left|leave)(?: [\w'’-]+){0,3}? (?:shut|closed|sealed|hidden|buried|lost|secret|unread|unopened|unfound|undisturbed)|not (?:to )?(?:be )?(?:found|opened|read|reached|finished|done|solved|crossed|entered)|bur(?:y|ies|ied)|silenc\w*|kill\w*|out of the way)\b/i;
+export const wantsItToFail = (text) => FAILS.test(String(text || ""));
+const TIMEWORDS = /^(?:with|that|this|will|from|they|them|their|have|been|before|after|into|what|when|where|which|would|could|should|about|there|here|then|than|your|light|night|dawn|dusk|morning|evening|tonight|tomorrow|today|hour|hours|bell|first|last|back)$/;
+const content = s => new Set(String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").filter(w => w.length > 3 && !TIMEWORDS.test(w)));
+/** …and somebody who kept their word for it, since they were marked, has shown which side they are on: a promise of theirs that came out kept, about what the quest is about. Pure. */
+function keptForIt(character, entry, q, since = null) {
+  const of = content(`${q.title || ""} ${q.objective || ""} ${arr(q.stages).map(s => s?.text || s?.objective || s?.title || "").join(" ")}`);
+  return arr(character?.toCome).some(e => e?.came === "kept" && !e.hidden && e.owes?.id && e.owes.id === entry?.id && (since == null || (e.on?.day ?? e.day ?? since) >= since) && [...content(e.text)].some(w => of.has(w)));
+}
+/** Their mark on this quest, as it stands: a want that it fail, and no word of theirs kept for it since. Whether or not it still runs. Pure. */
+const marked = (character, entry, q) => { const a = entry?.regard?.against; return !!a && !!q && a.quest === q.id && wantsItToFail(a.want) && !keptForIt(character, entry, q, a.day ?? null); };
 /** The quest somebody is against, while the character is still on it: `{ quest, title, want }`, or null. Pure. */
 export function sideOf(character, entry) {
   const a = entry?.regard?.against, q = a && arr(character?.quests).find(x => x?.id === a.quest);
-  return q && q.status === "active" ? { quest: q.id, title: q.title || a.title, want: a.want || "" } : null;
+  return q && q.status === "active" && marked(character, entry, q) ? { quest: q.id, title: q.title || a.title, want: a.want || "" } : null;
 }
 /** Somebody has been found to be against a quest, or no longer to be. Changes `entry`. */
 export function setSide(character, entry, questId, { want = "", day = null } = {}) {
@@ -69,6 +82,7 @@ export function setSide(character, entry, questId, { want = "", day = null } = {
   const q = questId && arr(character?.quests).find(x => x?.status === "active" && (x.id === questId || low(x.title) === low(questId)));
   if (!q) { if (entry.regard?.against && !questId) delete entry.regard.against; return null; }
   const r = entry.regard = entry.regard || {}, was = r.against;
+  if (!wantsItToFail(say(want) || (was?.quest === q.id ? was.want : ""))) return sideOf(character, entry);   // ⛔ CCODE-848 (F259): no want that it fail, no side
   r.against = { quest: q.id, title: q.title || q.id, day: was?.quest === q.id ? was.day : day, ...(say(want) || was?.want ? { want: say(want) || was.want } : {}) };
   return r.against;
 }
@@ -147,8 +161,8 @@ export function fromTheRecord(character, { paid = [] } = {}) {
     if (first || !was || was.over) continue;
     const won = over && /^(?:completed|resolved|done)$/i.test(q.status), step = n > was.n || won; if (!step) continue;
     const said = won ? `you saw “${q.title}” through` : `you brought “${q.title}” further`, gid = giverRegistryId(reg, q.giver), giver = gid ? of(gid) : null;
-    if (giver && !(giver.regard?.against?.quest === q.id)) out.push({ entry: giver, v: { did: "served", want: `“${q.title}” to come out well`, by: said, ...(won ? { big: true } : {}), from: "record" } });
-    for (const p of Object.values(reg)) if (p?.regard?.against?.quest === q.id) out.push({ entry: p, v: { did: "crossed", want: p.regard.against.want || `“${q.title}” to fail`, by: said, secret: true, side: true, from: "record" } });
+    if (giver && !marked(character, giver, q)) out.push({ entry: giver, v: { did: "served", want: `“${q.title}” to come out well`, by: said, ...(won ? { big: true } : {}), from: "record" } });
+    for (const p of Object.values(reg)) if (marked(character, p, q)) out.push({ entry: p, v: { did: "crossed", want: p.regard.against.want || `“${q.title}” to fail`, by: said, secret: true, side: true, from: "record" } });
   }
   k.quests = now;
   return out;
@@ -168,7 +182,7 @@ export function regardAsk(character, rows, { words = "", degree = null, told = "
 - "cost": only if ${you} gave up or risked something real for them in this moment: blood, safety, money that mattered, something ${you} wanted too. Telling or showing what ${you} knows is no cost, nor is the time it took. Otherwise leave it empty.
 - Nearly always the answer is "neither".
 "want" is the number of one of their wants in the list, or, if none fits, what they plainly need in this moment, in at most 12 words. "did" is what ${you} did, in at most 12 plain words, written to ${you}: "you carried her load down the steps", never "she" or "her own" for ${you}.
-Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": ""}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. For somebody written down below as against one already, it is "turned" when they have truly given that up, and empty otherwise.`;
+Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": "", "fails": ""}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. With a letter, "fails" is what they want instead, in at most 12 words, and it has to be that quest failing ("the ring left unread", "Maren gone home"): wanting a say in how, when or what is told is not against it. For somebody written down below as against one already, "against" is "turned" when they have truly given that up, and empty otherwise.`;
   const one = ({ person: p, wants }, i) => [`${i + 1}. ${p.name}${p.role ? `, ${say(p.role, 100)}` : ""}${p.statusNote ? `. ${say(p.statusNote, 180)}` : ""}.`,
     wants.length ? `   What they want or need:\n${wants.map((w, j) => `   ${j + 1}) ${w.text}`).join("\n")}` : "   Nobody has written down what they want. Go by who they are and what they plainly need here.",
     ...[sideOf(character, p)].filter(Boolean).map(s => `   Against ${quests.findIndex(q => q.id === s.quest) >= 0 ? L(quests.findIndex(q => q.id === s.quest)) : `“${s.title}”`} already${s.want ? `: they want ${s.want}` : ""}.`), ...caseOf(character, p).slice(-1).map(a => `   What lies behind it all, which ${you} hasn't found out: ${say(a, 420)}.`)].join("\n");
@@ -178,21 +192,21 @@ Reply with one JSON object and nothing else, one line for each person: {"people"
   return { system, user };
 }
 /** The answer, bounded and held against the same rules: `rows[i].found` as a verdict for `stand`, or null for "neither"; `sides` is the quest each is against, "" for somebody who has turned, or null when it says nothing new; `dropped` is what it said that wasn't taken. Null when there is no answer in it. Pure. */
-export function readRegard(raw, rows, { quests = [], you = "" } = {}) {
+export function readRegard(raw, rows, { quests = [], you = "", character = null } = {}) {
   let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
   if (!Array.isArray(o?.people)) return null;
-  const found = rows.map(() => null), sides = rows.map(() => undefined), dropped = [];
+  const found = rows.map(() => null), sides = rows.map(() => undefined), fails = rows.map(() => ""), dropped = [];
   for (const x of o.people) {
     const i = Number(x?.n) - 1, row = rows[i]; if (!row || sides[i] !== undefined) continue;
-    const q = quests["ABCDEFGHIJ".indexOf(String(x.against || "").trim().charAt(0).toUpperCase() || "?")] || null; sides[i] = /^turned\b/i.test(say(x.against)) ? "" : /^[a-j]\.?$/i.test(String(x.against || "").trim()) && q ? q.id : null;
+    const q = quests["ABCDEFGHIJ".indexOf(String(x.against || "").trim().charAt(0).toUpperCase() || "?")] || null; sides[i] = /^turned\b/i.test(say(x.against)) ? "" : /^[a-j]\.?$/i.test(String(x.against || "").trim()) && q ? q.id : null; fails[i] = say(x.fails, 120);
     const did = low(x.it); if (did !== "served" && did !== "crossed") continue;
     const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : say(x.want, 120)), by = say(x.did, 140), sacrifice = realCost(x.cost, you), no = why => dropped.push({ name: row.person.name, did, by, why });
     if (!want) { no("it named nothing they want"); continue; }
     if (!by) { no("it didn't say what was done"); continue; }
     if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }
-    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(w?.secret || sides[i] || did === "crossed" && row.person.regard?.against ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
+    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(w?.secret || sides[i] || did === "crossed" && (character ? sideOf(character, row.person) : row.person.regard?.against) ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
   }
-  return { found, sides, dropped };
+  return { found, sides, fails, dropped };
 }
 /** Ask. Nobody waits for it. Never throws: whatever goes wrong, `error` says what, and the rule decides. */
 export async function askRegard(character, rows, beat = {}, { call = callClaude, wait = REGARD.wait, clock = () => Date.now() } = {}) {
@@ -201,7 +215,7 @@ export async function askRegard(character, rows, beat = {}, { call = callClaude,
   try {
     const { system, user } = regardAsk(character, rows, beat);
     const raw = await Promise.race([call([{ role: "user", content: user }], { task: "regard", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const r = readRegard(raw, rows, { quests: beat.quests || [], you: character?.name || "" });
+    const r = readRegard(raw, rows, { quests: beat.quests || [], you: character?.name || "", character });
     return r ? done(r) : done({ found: null, error: "the answer had no list in it" });
   } catch (err) { return done({ found: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }
@@ -212,7 +226,7 @@ export function weigh(character, rows, r, at = {}) {
   rows.forEach((row, i) => {
     const s = row.s, no = why => { if (s) refused.push({ name: row.person.name, delta: s.delta, by: s.by || s.note || "", why }); };
     if (!r?.found) { if (!s) return; const x = byTheRule(character, row.person, s, at); if (x.verdict) go(row, x.verdict); else no(x.no); return; }
-    if (r.sides[i] != null) setSide(character, row.person, r.sides[i], { want: r.found[i]?.did === "crossed" ? r.found[i].want : "", day: at.day });
+    if (r.sides[i] != null) setSide(character, row.person, r.sides[i], { want: r.fails?.[i] || (r.found[i]?.did === "crossed" ? r.found[i].want : ""), day: at.day });
     const v = r.found[i];
     if (v) { go(row, v); if (s && Math.sign(s.delta) !== (v.did === "served" ? 1 : -1)) no(`to them it was the other way: ${v.by}`); return; }
     if (s?.delta > 0 && newFace(character, row.person, at.day)) return go(row, FACE);

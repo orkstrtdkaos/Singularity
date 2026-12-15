@@ -173,6 +173,7 @@ export function recruit(character, npcId, { roles = ["ally"], teaches = null, li
   // ⚠️ REJOINING READS THE OLD RECORD. The departure is cleared but `joinedDay` and any prior roles
   // stand, so someone who walks back into the party is the person you knew, not a stranger with their name.
   if (entry.leftDay) { entry.rejoinedDay = day; delete entry.leftDay; delete entry.departedWhy; }
+  const rec848 = character?.npcRegistry?.[npcId]; if (rec848?.wontCome && !rec848.wontCome.band) delete rec848.wontCome;   // ⛔ CCODE-848 (F254): somebody walking with you has not refused to
   entry.roles = [...new Set([...entry.roles, ...clean])];
   // ⛔ SNG-355 §1c — THE FALLBACK LIVES HERE, NOT AT THE CALL SITE, because there are now two callers
   // (the button and the GM op) and a fallback written at one of them is a fallback the other lacks.
@@ -423,6 +424,10 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
       // CCODE-797: they were asked along and said no. It stands for a while, so the ＋ doesn't go over their head.
       const who = findExistingNpc(reg, npcId, String(raw?.name || ""));
       if (!who || activeCompany(character).some(m => m.npcId === who.id)) continue;
+      // ⛔ CCODE-848 (Aevi's F254): "Tonight, yes. After the last bell" is not a no. Motet's was filed as one, and the GM went on being told she refused after she had walked up with Maren. A not yet that names when is kept as
+      // their word to come (`later`, which the beat writes into what is to come), and a no they gave before it is gone.
+      const when = smartClamp(String(raw?.when || "").replace(/\s+/g, " ").trim(), 120);
+      if (when && !/^(?:never|no|not|none|nothing|n\/a|-)\b/i.test(when)) { if (!who.wontCome?.band) delete who.wontCome; out.later = [...(out.later || []), { npcId: String(who.id), name: who.name || who.id, when, why: smartClamp(String(raw?.why || ""), 160) || null }]; continue; }
       who.wontCome = { day, why: smartClamp(String(raw?.why || ""), 160) || null, rel: Number(who.relationship) || 0 };
       out.declined.push({ npcId: String(who.id), name: who.name || who.id, why: who.wontCome.why });
     } else if (op === "join") {
@@ -478,6 +483,16 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
 // Ilse said no in the telling, and the ＋ beside her name would still have put her in the company. Erik, 12-13: "The + should somehow ask the person... maybe it adds the request in as part of your next beat and action."
 // So a tap waits on the save, goes to the GM with whatever the player does next, and the person answers in that telling. Their answer is the one that counts.
 
+/** ⛔ CCODE-848 (Aevi's F254): …and once they have come, nothing on their record says they refused. A not yet that was kept (`along`), or a promise of theirs kept at the very hour their no named ("only after the last bell
+ *  tonight"), takes the no off. Changes the character; returns how many. */
+export function cameAnyway(character) {
+  const reg = character?.npcRegistry || {}, low = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); let n = 0;
+  for (const e of Array.isArray(character?.toCome) ? character.toCome : []) {
+    const who = e?.came === "kept" && e.owes?.id && e.owes.id !== "you" ? reg[e.owes.id] : null, no = who?.wontCome; if (!no || no.band) continue;
+    const due = low(e.due); if (e.along || (due.length > 4 && ` ${low(no.why)} `.includes(` ${due} `))) { delete who.wontCome; n++; }
+  }
+  return n;
+}
 /** How many days of the world a no stands, unless they come to think better of you first. */
 export const NO_STANDS = 3;
 export const turnedYouDown = (entry, day = null, { band = false } = {}) => {
@@ -548,7 +563,7 @@ export function askAlongForGM(character, at = null) {
     return `${a.said ? `In what they do, ${me} asks` : a.alone ? `${me} asks` : `As they do this, ${me} also asks`} ${a.name} (npcId "${a.npcId}") ${a.band ? `to stand in ${a.band.name}, the band that fights under ${me}: to be counted one of them, not to travel at ${me}'s side` : "to travel with them"}${a.said ? "." : ": a plain question, said aloud. Nothing was rolled for it."}${sworn ? ` ${a.name} is sworn to ${me}.` : ""}`; };
   return `${l.map(asked).join("\n")}
 ${one || "EACH OF THEM"} ANSWERS IN THIS TELLING, in words of their own, out of who they are: what they want and fear, what they would be leaving, how things stand with ${me}, and what they have already said in this story. If they turned it down a moment ago they still mean it, unless something has changed. Yes, no, and "not until..." are all good answers.
-Then record it with exactly one op${one ? "" : " for each of them"}. A yes: ${l.map(a => `"partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}`).join(" or ")}, and the engine seats them at once, so don't tell the player to confirm it. A no or a not yet: ${l.map(a => `{"op":"decline","npcId":"${a.npcId}","why":"their reason, in one short sentence about them"}`).join(" or ")}. If they truly can't be asked just now, show that, and send neither.`;
+Then record it with exactly one op${one ? "" : " for each of them"}. A yes: ${l.map(a => `"partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}`).join(" or ")}, and the engine seats them at once, so don't tell the player to confirm it. A no: ${l.map(a => `{"op":"decline","npcId":"${a.npcId}","why":"their reason, in one short sentence about them"}`).join(" or ")}. A not yet, that names when they will come ("tonight, after the last bell"): the same op with "when", that hour or moment in their words. It is kept as their word to come, not as a no. If they truly can't be asked just now, show that, and send neither.`;
 }
 /** A reason the GM noted down, as a sentence about them: one with nobody in it ("Cannot feel her way there", Aevi's F180) is given them. Pure. */
 export function asSentence(why, name) {
@@ -574,6 +589,8 @@ export function answerAlong(character, out, { how = null, day = null, ladder = n
       if (a.via && !a.band) return { ...said, answer: "yes", line: `${a.via.name} brings back ${name}'s yes. ${name} walks with you now.` };
       return { ...said, answer: "yes", line: a.band ? `${name} stands in ${a.band.name} now.` : `${name} walks with you now${r.placed === "line" ? `, in the line. You can bring ${r.places} forward, and closeness is what earns a named place` : ""}.` };
     }
+    const later = (out?.later || []).find(p => String(p.npcId) === a.npcId);   // CCODE-848 (F254): a not yet, with when
+    if (later && !no) return { ...said, answer: "later", line: `${name} will ${a.band ? `stand in ${a.band.name}` : "come with you"} ${later.when.replace(/[.\s]+$/, "")}.` };
     if (no) {
       if (a.band && rec?.wontCome) rec.wontCome.band = a.band.name;
       return { ...said, answer: "no", line: `${name} won't ${a.band ? `stand in ${a.band.name}` : "come with you"} for now.${no.why ? ` ${asSentence(no.why, name)}` : ""}` };

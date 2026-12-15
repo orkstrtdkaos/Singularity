@@ -1226,7 +1226,7 @@ Klimt's gold-and-blue mosaic stays Aevi's own. If a people wants it, Erik decide
 
 Erik, on Usnea's news: "people are dying and getting replaced - that's as designed, but I am not seeing the death battle scenes. It seems like legends and others dying should be a bigger deal (even though they can be brought back)."
 
-**Why he saw no scene.** The news line offers "⚔ see the battle" only when pictures are on (`imagesEnabled()`) and the player has met the person who died (`known(victimId)`), so a legend Usnea never met dies in one plain line. On that device pictures were off for playtesting at Erik's own word (12-14). The fall of the Nine-Year Master read the same as a price change.
+**Why he saw no scene.** The news line offers "⚔ see the battle" only when pictures are on (`imagesEnabled()`) and the dead person is on the world's roster (`known(victimId)`, app.js 8303). On that device pictures were off for playtesting at Erik's own word (12-14), so every death came through as one plain line. The fall of the Nine-Year Master read the same as a price change.
 
 **What a death should be:**
 1. **Its own card, first in the news.** It says who fell, who killed them, where, and how (the craft), in more than one line:
@@ -1235,7 +1235,7 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
    - the epithet the killer earns.
 
    A legend's death heads "While you were away", above clashes and names.
-2. **One picture, the same for everyone.** A legend's death is drawn once, from the two fighters' approved sheets (§25b), and kept in world canon so every player sees the same scene. It's drawn when the death happens, if pictures are on anywhere in the world, not when one player opens it. Knowing the person is no longer needed to see it: a legend's death is public. When pictures are off, the card still reads as an event.
+2. **One picture, the same for everyone.** A legend's death is drawn once, from the two fighters' approved sheets (§25b), and kept in world canon so every player sees the same scene. It's drawn when the death happens, if pictures are on anywhere in the world, not when one player opens it. When pictures are off, the card still reads as an event, and the scene waits to be drawn when they're on.
 3. **The world reacts.**
    - The people who knew them, and the peoples who honoured or feared them, react in the next tellings that touch them: mourning, relief, a feast, a feud.
    - Word spreads by distance, as news nearness already does.

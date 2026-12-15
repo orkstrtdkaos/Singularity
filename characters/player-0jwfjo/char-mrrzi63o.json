@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 130,
+  "xp": 132,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -64,7 +64,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 103,
+  "energy": 98,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -224,43 +224,37 @@
         "degree": "partial",
         "at": "2026-12-15T23:24:05.615Z",
         "day": 4
+      },
+      {
+        "player": "Walk back toward the Marchward fire-pits and look for Ragnar where the Redline men gather after dark",
+        "summary": "Brynjar searched the Marchward fire-pits after dark for Ragnar and found nothing but shrugs and one spat refusal.",
+        "narration": "You turn back toward the Marchward along the lane and the walk costs you more than it should. The amber has gone out of the light. The fire-pits are lit when you reach them, three rings of low flame with men and women crouched around each, and every Redline face you pass is a stranger's. You circle the first pit and the second. At the third, a woman with a split lip looks up as you stand over her, says she has not seen any jawbone necklace tonight, and goes back to her bowl.\n\nYou ask two more pits. The answers are shrugs, and one man spits to the side and says Redline men do not keep company with anyone who asks after them by name. Freki stays tight against your leg through all of it, ears forward, nose working the smoke and finding nothing he knows.\n\nWhat you have is dark coming down, a cold ache in your thighs from the day's walking, and the Marchward's fires giving you nothing back. Ragnar is not here, or he is here and not to be found by a man who walks in asking.",
+        "degree": "failure",
+        "at": "2026-12-15T23:25:06.997Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "The fencing halls give you less than the chalk-board did. The first is shut for the evening, a boy sweeping sawdust toward the door who has never heard of anyone with a jawbone necklace. In the second, a master with a bad shoulder looks you up and down and says a Redline man did drill here two mornings back, one of the hard-built ones who walk like they are carrying a plank on each arm. He paid for a bout and a bowl of broth and did not give a name. You do not know it was Ragnar, and neither does he.\n\nOut in the yard the light has gone amber and long. Practice blades knock against each other behind a wall, and someone is calling a count in a flat voice. Freki sits at your heel and watches the lane in both directions, in no hurry. The yard-keeper, wiping his hands, tells you the Redline men tend to drift back toward the Marchward fire-pits after dark, where the wind drops and nobody asks questions.\n\nYou have the afternoon's whole result: one maybe, a bowl of broth, a direction. The street is already filling with evening trade, and the lamps along the Drill Ward are being lit one at a time.",
-      "sceneSummary": "Brynjar searched the Drill Ward's fencing halls for Ragnar and got only a maybe: a Redline man drilled there two mornings ago, name unknown, and the Redline men drift back to the Marchward fire-pits after dark.",
+      "narration": "You turn back toward the Marchward along the lane and the walk costs you more than it should. The amber has gone out of the light. The fire-pits are lit when you reach them, three rings of low flame with men and women crouched around each, and every Redline face you pass is a stranger's. You circle the first pit and the second. At the third, a woman with a split lip looks up as you stand over her, says she has not seen any jawbone necklace tonight, and goes back to her bowl.\n\nYou ask two more pits. The answers are shrugs, and one man spits to the side and says Redline men do not keep company with anyone who asks after them by name. Freki stays tight against your leg through all of it, ears forward, nose working the smoke and finding nothing he knows.\n\nWhat you have is dark coming down, a cold ache in your thighs from the day's walking, and the Marchward's fires giving you nothing back. Ragnar is not here, or he is here and not to be found by a man who walks in asking.",
+      "sceneSummary": "Brynjar searched the Marchward fire-pits after dark for Ragnar and found nothing but shrugs and one spat refusal.",
       "choices": [
         {
-          "label": "Walk back toward the Marchward fire-pits and look for Ragnar where the Redline men gather after dark",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "scout"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Go back to the Crow and Thistle, eat, and ask Doss who has been through the common room asking after you",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Walk back to the Hub Hall and check the chalk-board column once more before the lamps burn low",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -272,18 +266,21 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 1
+          "_n": 0
         },
         {
-          "label": "Settle the road north tonight: find a carter or a ship's factor and book passage for Mudrun or Longshore, whoever turns up",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
+          "label": "Take the fire-pits one at a time and stand your ground, naming Ragnar and the Redline until someone gives you a straight answer",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": -0.2
+          },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "travel"
+            "persuade",
+            "lead",
+            "risky"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -294,23 +291,49 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Let Freki work the street and see whether he finds a scent worth following",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Let Freki work the fire-pit edges and the lane beyond for Ragnar's scent while you hold the line of the road",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "study"
+            "help"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          },
+          "says": "A low whine, a look at the dark between the pits, and a tug at your sleeve toward the lane the Redline men keep leaving by."
+        },
+        {
+          "label": "Go back to the Crow and Thistle and ask Doss to carry a word for Ragnar if he walks in tonight",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -327,15 +350,17 @@
       },
       "ledgerEvents": [],
       "questUpdates": [],
-      "npcUpdates": [],
-      "factUpdates": [],
       "scene": {
-        "setting": "The Drill Ward at the Crossing, early evening. The light is amber and low, practice blades knock behind a yard wall, and lamplighters are working down the lane.",
+        "setting": "The Marchward fire-pits at the Crossing, full dark. Three rings of low flame, cold air, smoke drifting across the packed earth.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "Sitting at Brynjar's heel, watching both ends of the lane."
+            "state": "Pressed against Brynjar's leg, nose working the smoke, watching the dark between pits."
+          },
+          {
+            "name": "the woman with the split lip",
+            "state": "Eating from a bowl at the third fire-pit, no longer interested in Brynjar."
           }
         ],
         "objects": [
@@ -350,19 +375,36 @@
           "Maret's whereabouts"
         ]
       },
+      "npcUpdates": [],
       "timeOps": {
         "hoursPassed": 1,
-        "why": "an hour of asking through the fencing halls as the day wore into evening"
+        "why": "the walk back to the Marchward and a round of the fire-pits"
       },
-      "sceneEnded": false
+      "moveTo": {
+        "location": "The Crossing",
+        "why": "walked back to the Marchward fire-pits within the Crossing"
+      },
+      "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
     },
     "sceneState": {
-      "setting": "The Drill Ward at the Crossing, early evening. The light is amber and low, practice blades knock behind a yard wall, and lamplighters are working down the lane.",
+      "setting": "The Marchward fire-pits at the Crossing, full dark. Three rings of low flame, cold air, smoke drifting across the packed earth.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "Sitting at Brynjar's heel, watching both ends of the lane."
+          "state": "Pressed against Brynjar's leg, nose working the smoke, watching the dark between pits."
+        },
+        {
+          "name": "the woman with the split lip",
+          "state": "Eating from a bowl at the third fire-pit, no longer interested in Brynjar."
         }
       ],
       "objects": [
@@ -377,13 +419,13 @@
         "Maret's whereabouts"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 4,
-    "hour": 20,
+    "hour": 21,
     "realAnchor": null
   },
   "companions": [
@@ -659,7 +701,10 @@
       "craftsAsked": {
         "tactical assessment": 168,
         "tactical ground-reading": 168,
-        "intelligence analysis": 168
+        "intelligence analysis": 168,
+        "exit-mapping": 168,
+        "crowd-reading": 168,
+        "structural reading of a covert mechanism": 168
       },
       "ownCrafts": {
         "own-fighter-s-read": {
@@ -720,6 +765,66 @@
           ],
           "effectTags": [],
           "observedAs": "intelligence analysis",
+          "gainedDay": 168
+        },
+        "own-exit-mapping": {
+          "id": "own-exit-mapping",
+          "name": "Exit Mapping",
+          "description": "Ragnar reads any space for its ways in and out, noting which routes are clear, which are watched, and which will close under pressure. Works on any interior or open ground he can physically observe; cannot map what he has not seen.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot open routes, remove obstacles, or predict exits in spaces he has not entered or observed directly.",
+          "narrationHints": "Ragnar reads any space for its ways in and out, noting which routes are clear, which are watched, and which will close under pressure. Works on any interior or open ground he can physically observe…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "exit-mapping",
+          "gainedDay": 168
+        },
+        "own-crowd-reading": {
+          "id": "own-crowd-reading",
+          "name": "Crowd Reading",
+          "description": "Ragnar watches a gathering and pulls out its shape — who is nervous, who is armed, where tension is pooling, and when it is about to break. Works on groups in his line of sight; impressions grow less reliable the larger or more scattered the crowd.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot influence a crowd, conceal himself within one, or read individuals he cannot see.",
+          "narrationHints": "Ragnar watches a gathering and pulls out its shape — who is nervous, who is armed, where tension is pooling, and when it is about to break. Works on groups in his line of sight; impressions grow…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "foresee"
+          ],
+          "effectTags": [],
+          "observedAs": "crowd-reading",
+          "gainedDay": 168
+        },
+        "own-mechanism-reading": {
+          "id": "own-mechanism-reading",
+          "name": "Mechanism Reading",
+          "description": "Ragnar studies a lock, latch, hidden catch, or similar covert device and works out how it is meant to move and where it can be made to fail. Covers reading and understanding only; a separate hand or tool is needed to act on what he learns.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot by itself defeat or operate a mechanism, nor read mechanisms that are magical rather than physical in their workings.",
+          "narrationHints": "Ragnar studies a lock, latch, hidden catch, or similar covert device and works out how it is meant to move and where it can be made to fail. Covers reading and understanding only; a separate hand or…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "open"
+          ],
+          "effectTags": [],
+          "observedAs": "structural reading of a covert mechanism",
           "gainedDay": 168
         }
       }
@@ -1327,7 +1432,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 4,
+    "turnsSinceOffer": 5,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9452,21 +9557,21 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.077672248949812,
-    "cerebral": 10.441472320263617,
-    "strategic": 10.170593088600802,
-    "ruthless": 1.0568997831629328,
-    "social": 8.879780788810708,
-    "cautious": 8.74360259712779,
-    "generous": 1.892187650635571,
-    "patient": 1.3525695691992894
+    "leadership": 3.000730442726067,
+    "cerebral": 10.180435512257027,
+    "strategic": 10.91632826138578,
+    "ruthless": 1.0304772885838593,
+    "social": 8.65778626909044,
+    "cautious": 8.525012532199595,
+    "generous": 1.8448829593696818,
+    "patient": 1.318755329969307
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "banner"
   ],
-  "actionCount": 66,
+  "actionCount": 67,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10604,8 +10709,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377045615,
-  "rev": 333,
+  "updatedAt": 1797377106997,
+  "rev": 337,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11087,7 +11192,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 32,
+    "the_center": 33,
     "the_palelands": 3
   },
   "practice": {
@@ -11210,14 +11315,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:24:05.470Z",
+      "lastAt": "2026-12-15T23:25:06.990Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 2
+      "beats": 3
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797376990293,
+  "syncedAt": 1797377045615,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -11229,26 +11334,26 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 63,
-    "choices": 63,
-    "scene": 63,
+    "sceneSummary": 64,
+    "choices": 64,
+    "scene": 64,
     "npcUpdates": 56,
     "placeUpdates": 8,
     "generateRequest": 4,
-    "moveTo": 7,
-    "timeOps": 55,
+    "moveTo": 8,
+    "timeOps": 56,
     "codexUpdates": 46,
-    "sceneEnded": 20,
-    "characterDeltas": 24,
+    "sceneEnded": 21,
+    "characterDeltas": 25,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
     "questUpdates": 5,
     "stageOps": 2,
     "factUpdates": 2,
-    "names": 1
+    "names": 2
   },
-  "_opTurns": 63,
+  "_opTurns": 64,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11359,10 +11464,10 @@
     "guard": 1,
     "sustain": 2,
     "study": 9,
-    "travel": 12,
+    "travel": 13,
     "ask": 2,
     "lead": 1,
-    "scout": 7,
+    "scout": 8,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
@@ -12018,10 +12123,20 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 2,
+    "acts": 3,
     "sent": {
-      "scene": 2
-    }
+      "scene": 2,
+      "journey": 1
+    },
+    "missed": 1,
+    "last": [
+      {
+        "day": 4,
+        "sent": "journey",
+        "was": "scene",
+        "said": "Walk back toward the Marchward fire-pits and look for Ragnar where the Redline men gather after dark"
+      }
+    ]
   },
   "_regard": {
     "quests": {
@@ -12029,31 +12144,32 @@
         "n": 2
       }
     },
-    "n": 2
+    "n": 3
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 2,
-    "choices": 7,
-    "fitting": 4,
+    "turns": 3,
+    "choices": 10,
+    "fitting": 5,
     "hardestFits": 1,
-    "hard": 1,
-    "withCompany": 2,
-    "theirs": 0,
+    "hard": 2,
+    "withCompany": 3,
+    "theirs": 1,
     "reach": 0
   },
   "_choiceLed": [
+    "",
     "",
     ""
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 2,
+    "read": 3,
     "found": 0,
     "last": []
   },
-  "_sincePair": 7,
+  "_sincePair": 8,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12068,7 +12184,7 @@
         "Ragnar's answer (or silence) on the Hub Hall chalk-board"
       ],
       "day": 4,
-      "beats": 1,
+      "beats": 2,
       "at": "the_crossing",
       "on": true,
       "seen": 4,
@@ -12111,7 +12227,7 @@
         "The road north: Mudrun or Longshore"
       ],
       "day": 4,
-      "beats": 1,
+      "beats": 2,
       "at": "the_crossing",
       "on": true,
       "seen": 4,

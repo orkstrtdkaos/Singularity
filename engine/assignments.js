@@ -89,7 +89,7 @@ export function chargedWith(character, holdId, purpose) {
 
 /** Record a delegation. Keyed by npcId + charge so re-delegating the same charge UPDATES rather than
  *  duplicating (idempotent). A charge with no person, or no charge, is not an assignment. */
-export function addAssignment(worldState, { character = null, npcId, npcName, charge, targetEventId = null, kind = null, destination = null, stake = null, bandId = null } = {}, worldCount = null) {
+export function addAssignment(worldState, { character = null, npcId, npcName, charge, targetEventId = null, kind = null, destination = null, stake = null, bandId = null, forBand = null, ask = null, want = null } = {}, worldCount = null) {
   // ⛔ CCODE-453: a BAND may carry a charge as a band — the assignment names it instead of a person, and the dice roll its people as a team
   if ((!npcId && !bandId) || !charge) return null;
   const a = ensureAssignments(worldState);
@@ -123,7 +123,7 @@ export function addAssignment(worldState, { character = null, npcId, npcName, ch
     // `walkingDays` makes the time real; `stake` is what went out with them and is the first thing a `problem`
     // costs. ⚠️ `charge` stays free text and stays the thing the PLAYER writes — the kind is the mechanism,
     // the charge is the sentence.
-    kind: (kind && MISSION_KINDS[String(kind).toLowerCase()]) ? String(kind).toLowerCase() : (prev?.kind || null),
+    kind: (kind && MISSION_KINDS[String(kind).toLowerCase()]) ? String(kind).toLowerCase() : (prev?.kind || (findsPeople(charge) ? "recruit" : null)),
     destination: destination || prev?.destination || null,
     stake: stake ? smartClamp(String(stake), 60) : (prev?.stake || null),
     progress: prev?.progress || 0,
@@ -132,6 +132,11 @@ export function addAssignment(worldState, { character = null, npcId, npcName, ch
     lastMovedWorldCount: worldCount,
     // ✅ AND WHAT IT IS ABOUT, so a hold's own job can count the person charged with it rather than asking the text again
     ...(about ? { holdId: about.holdId, purpose: about.purpose } : {}),
+    // ✅ CCODE-844: who they are finding people FOR, how many hands, and somebody they are to carry your question to
+    ...(forBand?.id ? { forBand: { id: String(forBand.id), name: String(forBand.name || forBand.id).slice(0, 60) } } : prev?.forBand ? { forBand: prev.forBand } : {}),
+    ...(ask?.npcId ? { ask: { npcId: String(ask.npcId), name: String(ask.name || ask.npcId).slice(0, 60), ...(ask.band ? { band: true } : {}) } } : prev?.ask ? { ask: prev.ask } : {}),
+    ...(want != null && Number.isFinite(Number(want)) ? { want: Math.max(0, Math.min(RECRUIT_MOST, Math.round(Number(want)))) } : prev?.want != null ? { want: prev.want } : {}),
+    ...(prev?.brought ? { brought: prev.brought } : {}),
   };
   return a[id];
 }
@@ -254,7 +259,15 @@ export const MISSION_KINDS = {
   seek:    { label: "Seek",         wants: "KNOW",     also: "MOVE",      verb: "seeking" },
   work:    { label: "Work a place", wants: "SHAPE",    also: "RESTORE",   verb: "working" },
   treat:   { label: "Treat with",   wants: "INFLUENCE", also: null,       verb: "treating" },
+  // ✅ CCODE-844 · ERIK, 2026-12-15: *"Don't forget that you can delegate actions to people... so in theory you could ask someone to recruit people for you. That would need
+  // to work."* Somebody who can talk people round, or can feed and pay them, goes out and finds hands for a band of yours, and can carry your question to a person by name.
+  recruit: { label: "Find people",  wants: "INFLUENCE", also: "SUSTAIN", verb: "finding people for you" },
 };
+/** The most hands one errand brings back. */
+export const RECRUIT_MOST = 12;
+const FINDS_PEOPLE = /\b(?:recruit\w*|enlist\w*|muster\w*|(?:raise|find|gather|round up|hire|sign up|bring back)\s+(?:me\s+|us\s+)?(?:some\s+|more\s+|a few\s+|new\s+|\w+\s+)?(?:hands|men|women|fighters|people|recruits|swords|spears|soldiers|troops|guards|volunteers))\b/i;
+/** Whether a charge's own words say to find people ("raise some hands", "recruit for the Plain Account"): then it is that errand, whoever wrote it. Pure. */
+export const findsPeople = charge => FINDS_PEOPLE.test(String(charge || ""));
 export const MISSION_KIND_IDS = Object.keys(MISSION_KINDS);
 
 /** ⛑ THE FAMILIES A PERSON ACTUALLY CARRIES, read off the same `does` the roster row prints. Accepts a
@@ -346,6 +359,8 @@ export function problemCost(assignment, { rng = Math.random } = {}) {
       line: `The work at ${where || "the place"} was done wrong. Undoing it will cost more than doing it would have.` };
     case "treat":   return { kind: "treat", standing: -2,
       line: `${who} spoke for you and gave offence${where ? ` at ${where}` : ""}. You cannot take it back, because it was said in your name.` };
+    case "recruit": return { kind: "recruit", debt: true, standing: 0,
+      line: `${who} promised pay in your name to people who never came${where ? ` at ${where}` : ""}. They will want it all the same.` };
     case "trade":   return { kind: "trade", debt: true, standing: 0,
       line: `${who} paid a price that was a lie rather than come home empty. It is the price now.` };
     default: return null;

@@ -747,7 +747,7 @@ export function settleDueJobs(character, { nowHours = 0, rng = Math.random, cont
  *  caps the rolls one tick makes for a long absence, and `outcome` is what each of the five degrees does to the charge. */
 export const ERRAND_DEFAULTS = {
   level: 10, perStage: 5, maxRolls: 10,
-  steps: { word: 1, escort: 2, trade: 2, treat: 2, watch: 3, seek: 3, work: 3 },
+  steps: { word: 1, escort: 2, trade: 2, treat: 2, watch: 3, seek: 3, work: 3, recruit: 2 },
   outcome: { crit_success: "progress", success: "progress", partial: "progress", failure: "stall", crit_failure: "problem" },
   bandTroubleTide: -0.5,   // ⛔ CCODE-453: a band whose mission goes wrong bleeds as after a clash lost by this much (melee's tide)
 };
@@ -912,6 +912,29 @@ export function bandMissionOutcome(character, assignment, outcome, { content = {
   return lines;
 }
 
+/** ✅ CCODE-844 — WHAT FINDING PEOPLE BRINGS BACK, on each roll of headway (`sequence`): a hand for the band it was for (a band sent finding people keeps them itself),
+ *  and when it is finished the rest of what was asked (`want`, four unless said); and once it is done, the question it carried to somebody by name, whose answer comes back with the one who carried it
+ *  (`askAlong`, `via`: the GM tells it with whatever the player does next). Hands, never people: nobody is made up. Changes `character`; returns the lines for the news. */
+export function recruitOutcome(character, assignment, sequence = [], { askAlong = null } = {}) {
+  const a = assignment; if (a?.kind !== "recruit") return [];
+  const seq = [sequence].flat(), ahead = seq.filter(o => o === "progress" || o === "done").length, lines = [];
+  const who = a.bandId ? ((character.bands || []).find(b => b && String(b.id) === String(a.bandId))?.name || "The band") : (a.npcName || "They");
+  const bandId = a.bandId || a.forBand?.id || null;
+  const band = (character.bands || []).find(b => b && (bandId ? String(b.id) === String(bandId) : !(Array.isArray(b.formedFrom) && b.formedFrom.length)));
+  const want = a.want != null ? num(a.want, 0) : 4, room = Math.max(0, want - num(a.brought, 0)), n = seq.includes("done") ? room : Math.min(room, ahead);   // finished, they come back with all they found
+  if (n > 0) {
+    const r = band ? addContingent(band, { n, quality: 1, does: ["HARM", "MARTIAL"], what: `found by ${who}`, from: "errand" }) : null;
+    if (r?.ok) { a.brought = num(a.brought, 0) + n; lines.push(`${who} found ${n} ${n === 1 ? "hand" : "hands"} for ${band.name}.`); }
+    else lines.push(`${who} found ${n} willing to come, but there is no band of yours to take them.`);
+  }
+  if (seq.includes("done") && a.ask?.npcId && !a.askCarried) {
+    a.askCarried = true;
+    const asked = askAlong?.(character, a.ask.npcId, { at: null, band: a.ask.band && band ? { id: band.id, name: band.name } : null, via: { npcId: a.npcId || null, name: who } });
+    lines.push(asked ? `${who} carried your question to ${a.ask.name}. You'll hear the answer with what you do next.` : `${who} couldn't put your question to ${a.ask.name}.`);
+  }
+  return lines;
+}
+
 /** ⛔ CCODE-428 — AN ERRAND IS A ONE-NEED JOB for the one person carrying it, rolled on the job's own dice (`planJob`). A MISSION's need
  *  is its kind's family, or the kind's second one; a STANDING charge's (most of them) is the family its own words name, read by the
  *  stems that tell what a person is good for. Someone with no craft for it — or whom the sheet cannot build — works by plain effort.
@@ -937,6 +960,15 @@ export function errandOdds(character, assignment, ctx = {}) {
   if (kind) {
     // a MISSION: its kind's family or its second — and a kind they carry neither of is rolled as a need nobody covers (near-certain to fail)
     const pick = bestOf([kind.wants, kind.also].filter(Boolean));
+    // ⛔ CCODE-844 — WHAT THE ERRAND SCREEN SAYS THEY DO, THE DICE BELIEVE. Somebody the story made has no crafts on a sheet, so every errand of theirs rolled as a need
+    // nobody covers, at no headway at all, while the screen that sent them said they were exactly who to send. ⚑ Measured on Vell's: Dray, Dren and Corv, every kind.
+    // Who carries the family (their band's word for what they do, or their own record's) does it their own way, at their level, on the attribute it is done with.
+    const own = !pick ? [kind.wants, kind.also].filter(Boolean).find(f => familiesOfPerson(character, assignment?.npcId).has(f)) : null;
+    if (own) {
+      const R = jobRules(rules), rank = 1 + Math.floor(num(person.level, 1) / 10);
+      const { odds } = craftOdds(person.sheet || {}, { attribute: R.unitAttribute?.[own] || "practical", rank, name: "their own way with it" }, { rules, opposed, location, source: "the errand" });
+      return { dist: odds, shares: sharesOf(odds, E), level, family: own, craft: null, how: "own", person, steps };
+    }
     const plan = planJob(jobFor(pick?.f || kind.wants), [person], { rules, fnIndex, location });
     return { dist: plan.dist, shares: sharesOf(plan.dist, E), level, family: pick?.f || kind.wants, craft: pick?.c?.name || null,
       how: pick ? "craft" : "uncovered", person, steps };
@@ -950,6 +982,15 @@ export function errandOdds(character, assignment, ctx = {}) {
   if (!pick) { const d = effort(person.sheet); return { dist: d, shares: sharesOf(d, E), level, family: named[0] || null, craft: null, how: "effort", person, steps }; }
   const plan = planJob(jobFor(pick.f), [person], { rules, fnIndex, location });
   return { dist: plan.dist, shares: sharesOf(plan.dist, E), level, family: pick.f, craft: pick.c.name || null, how: "craft", person, steps };
+}
+
+/** CCODE-844: what a person does, as the errand screen reads it: their band's word for it, and their own record's. Pure. */
+function familiesOfPerson(character, id) {
+  const out = new Set(); if (!id) return out;
+  for (const b of character?.bands || []) for (const c of contingentsOf(b)) if (String(c.npcId) === String(id)) for (const f of c.does || []) out.add(String(f).toUpperCase());
+  const rec = character?.npcRegistry?.[id] || null;
+  for (const f of [...(Array.isArray(rec?.does) ? rec.does : []), ...(rec ? familiesFromEvidence(rec) : [])]) out.add(String(f).toUpperCase());
+  return out;
 }
 
 /** The line a person's record carries after the dice — what moved, true to the rolls, and nothing the dice did not decide. Pure. */

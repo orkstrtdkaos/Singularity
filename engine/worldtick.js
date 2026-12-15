@@ -18,7 +18,7 @@ import { applyNpcUpdates } from "./npcs.js";
 import { movedBecause } from "./npcgrown.js";   // CCODE-838
 import { presentOf } from "./witness.js";   // CCODE-812: who is here
 import { awayOnJob } from "./jobstate.js";
-import { activeCompany } from "./company.js";   // SNG-358: a holding's keeper must still be with you
+import { activeCompany, askAlong } from "./company.js";   // CCODE-844: a question carried by somebody you sent · SNG-358: a holding's keeper must still be with you
 import { queueFeatureOffers, advanceHolding, holdingNews, unstewardedHoldings, takeHoldingEvents, CONDITIONS, tickStore, storeNews, advanceDebts, growHolding, holdingGround, holdingMeaningAura, healingAt, chargeQuartering } from "./holdings.js";
 import { tickArmory } from "./armory.js";   // CCODE-445: the forge works the order, a pass at a time
 import { tickCaravans, runStandingRoutes , divertToRuns } from "./caravan.js";
@@ -67,7 +67,7 @@ import { localsMendPass, mapThingOf, learnMapEvents, knownStateOf, ladderOf, MAP
 import { postMendingJobs, reckoningPass, postHuntJobs, holdHitsPass, holdDebtPass, closeDamages } from "./mending.js";   // ✅ SNG-679 Part R · R6: mending is a job on the job list · R3: the reckoning
 import { voyageTick, whereaboutsOf } from "./carriage.js";   // ⛔ B6b: a voyage arrives on world time, and where she is now is where she can be raided
 import { advanceAssignment, progressAgainst, problemCost, chargesOf } from "./assignments.js"; // SNG-191 §4: the world advances delegated work
-import { rollErrands, workCraftsOf, workDayChance, workHeads, bandMissionOutcome } from "./jobs.js";   // ⛔ CCODE-428: …by the job's own dice · CCODE-450: standing work
+import { rollErrands, workCraftsOf, workDayChance, workHeads, bandMissionOutcome, recruitOutcome } from "./jobs.js";   // ⛔ CCODE-428: …by the job's own dice · CCODE-450: standing work
 import { tickWork, workMods, workTable, workersAt } from "./holdwork.js";   // ⛔ CCODE-450
 import { payAt, saidPaid } from "./money.js";   // ⛔ CCODE-450: those at standing work are paid, in the money of the hold's place
 import { buildFunctionIndex } from "./functions.js";     // the verb → family index the dice read a person's crafts through
@@ -440,6 +440,7 @@ export async function advanceDelegatedWork({ character, content, advanceAssignme
       }
       // ⛔ CCODE-453 — A BAND ON A MISSION: home when it is done; in trouble it bleeds, and stays out
       if (a.bandId) bandNews.push(...bandMissionOutcome(character, a, outcome, { content }));
+      if (a.kind === "recruit") bandNews.push(...recruitOutcome(character, a, seq, { askAlong }));   // CCODE-844: what finding people brought back
       moved.push({ a, outcome, note: adv.note, cost, rolled: !!adv.rolled });
       noteOnce(a.npcId, adv.note, adv.rolled ? (NOTE_RANK[outcome] || 1) : 6);
     }

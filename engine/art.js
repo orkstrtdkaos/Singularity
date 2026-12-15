@@ -459,6 +459,15 @@ const KIND_TONE = {
   item:     "clean even light, plain ground, the object alone"
 };
 
+// ✅ CCODE-844 · ERIK, 2026-12-15: *"Don't stop the image service from making glamor images per se. We just need to update the image context flow so it doesn't
+// default to glam images."* ⛔ A painter given "a woman in her thirties, character portrait" draws a model in a photo shoot, whatever the words go on to say,
+// so a person's picture now says how to see them: as they are, on an ordinary day. ⛑ AND IT STEPS ASIDE WHEN THE PICTURE ASKS FOR IT. A gown at the ball, finery,
+// a seductive look at R: the words that asked for it are the picture, and nothing of this is added (`glamourAsked`).
+const ORDINARY = { character: "true to life, unposed, as on an ordinary day", npc: "true to life, unposed, as on an ordinary day", moment: "everyone in it true to life" };
+const GLAM_ASKED = /\b(?:glamou?r\w*|alluring|seductive|sultry|sensual|erotic|lingerie|pin-?ups?|gowns?|ballgowns?|finery|jewell?ed|jewell?ery|make-?up|cosmetics|beautiful|beauty|gorgeous|stunning|elegant|fashion\w*|posing|posed|dressed up|best clothes|silks|courtesan|bathing|undress\w*|nude|naked)\b/i;
+/** PURE. Whether a picture's own words ask for glamour, finery or allure: then that is what is drawn, and the ordinary default stays out of it. */
+export function glamourAsked(words) { return GLAM_ASKED.test(String(words || "")); }
+
 // CCODE-174: everything the floors can APPEND, so a later pass can take its own output back off before
 // working. ⚠️ The tail is matched from its stable head to its stable end rather than by exact string,
 // because a prompt that has already been double-sanitised carries a CORRUPTED copy ("no ," where "no
@@ -470,7 +479,7 @@ const escRe174 = t => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // matches at every position, so `,?\s*(?:…|)` matched every run of whitespace and the strip deleted every
 // space in the prompt: "Surgery using Light as a scalpel" came out "SurgeryusingLightasascalpel".
 // ⚠️ Caught only because the verification PRINTED the real output instead of asserting a boolean about it.
-const TONE_RE = new RegExp(",?\\s*(?:" + [...CEILING_TONE.slice(0, 2).map(t => `${t}, ${CLOTHED}`), ...CEILING_TONE, MINOR_TONE, ...RETIRED_TONES, ...Object.values(KIND_TONE)].filter(Boolean).map(escRe174).join("|") + ")", "gi");
+const TONE_RE = new RegExp(",?\\s*(?:" + [...CEILING_TONE.slice(0, 2).map(t => `${t}, ${CLOTHED}`), ...CEILING_TONE, MINOR_TONE, ...RETIRED_TONES, ...Object.values(KIND_TONE), ...new Set(Object.values(ORDINARY))].filter(Boolean).map(escRe174).join("|") + ")", "gi");
 
 /** PURE. A prompt with the floors' own appended tone + safety tail removed — the DESCRIPTION, as written.
  *  Used to make `sanitizeImagePrompt` idempotent, and to keep the likeness vote counting what a picture
@@ -648,7 +657,9 @@ export function sanitizeImagePrompt(prompt, { ratingLevel = 2, isMinor = false, 
   // ADDITIVE is both safer and stronger. The words are present and unmissable; the picture is still a
   // picture. The ceiling is already clamped to PG for a minor a line above, which is the real protection —
   // this clause is the explicit statement of it, not a replacement for having a scene at all.
-  const tone = [CEILING_TONE[level], level <= 1 && !isMinor && !beast && SOMEBODY_IN_IT.has(kind) ? CLOTHED : null, KIND_TONE[kind], isMinor ? MINOR_TONE : null].filter(Boolean).join(", ");
+  // CCODE-844: a person as they are, unless the picture's own words asked for more than that
+  const plain = !beast && ORDINARY[kind] && !glamourAsked(p) ? ORDINARY[kind] : null;
+  const tone = [CEILING_TONE[level], level <= 1 && !isMinor && !beast && SOMEBODY_IN_IT.has(kind) ? CLOTHED : null, KIND_TONE[kind], plain, isMinor ? MINOR_TONE : null].filter(Boolean).join(", ");
   return [p, tone].filter(Boolean).join(", ");
 }
 

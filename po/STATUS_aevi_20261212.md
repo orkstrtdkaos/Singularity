@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–52; last 2026-12-15 11:27 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–52; last 2026-12-15 11:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,7 +209,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
-| main (no bump) | PR #37: the act box grows with the act (F305). PR #38: the people opposite aren't "closed" in creation or on the wheel (F306) | ✅ #37 live, S52 (638 px). #38: looked at headless at 1264 and 390 px; merged 11:20, the live page not re-read yet |
+| main (no bump) | PR #37: the act box grows with the act (F305). PR #38: the people opposite aren't "closed" in creation or on the wheel (F306) | ✅ #37 live, S52 (638 px). #38: looked at headless at 1264 and 390 px, merged 11:14, and the circle read live at 638 px |
 | 2.39.7 | CCODE-862 (one list §2.1): Power looks on the Author page | ✅ Live session, 10:40: seven drawn, none approved. ✅ S52: the section at 1264 and 390 px. F303 (light powers on dark ground), U60, U61 |
 | 2.39.6 | CCODE-858 to 861 (one list §1.6): Afterlings without a cocoon; Redo picks a new primary; three crafts spare your own; two docs | ✅ Redo in creation, S52 (sandbox): it asks for a primary and takes another people. ⬜ Afterlings: nobody has one. The craft words are in the build, not read in play |
 | 2.39.5 | CCODE-855 to 857 (one list §1.8 to §1.10): recipes that resolve; the island's rim names; Level Up after a strip | **F272 ✅ S51**, live, 1519 and 390 px. ⬜ A recipe used in play. ⬜ Level Up after a Repair strip (needs Erik's word to strip a craft) |

@@ -230,6 +230,86 @@
       },
       "tradition": "horizon",
       "homeland": "the_long_span"
+    },
+    "person-38142c095a11e40d": {
+      "id": "person-38142c095a11e40d",
+      "name": "Dain Garrick the Scarred",
+      "epithet": "the one who outlived The Nine-Year Master",
+      "provisional": false,
+      "tier": "riffraff",
+      "weight": 3,
+      "wants": "to be worth the one who did not come back",
+      "originKind": "casualty_survivor",
+      "region": "the_great_coliseum",
+      "arcAffinity": {
+        "arcId": "arc_manifestation_storm",
+        "dir": 1
+      },
+      "arcAffinities": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "wantArcId": "arc_manifestation_storm",
+      "personalVerbs": [
+        "asking after the ones who did not",
+        "visiting where it happened"
+      ],
+      "mintedWorldDay": 168,
+      "origin": "of the Great Coliseum; survived the fighting that killed The Nine-Year Master",
+      "legend": {
+        "tier": "riffraff",
+        "weight": 3
+      },
+      "tradition": "marcher",
+      "homeland": "the_great_coliseum"
+    },
+    "person-d64cc46f179b367f": {
+      "id": "person-d64cc46f179b367f",
+      "name": "Torv Dray the Unbroken Line",
+      "epithet": "the one who took The Nine-Year Master's place",
+      "provisional": false,
+      "tier": "notable",
+      "weight": 10,
+      "wants": "to be more than the one they settled for",
+      "originKind": "faction_leaderless",
+      "region": "the_great_coliseum",
+      "arcAffinity": {
+        "arcId": "arc_manifestation_storm",
+        "dir": 1
+      },
+      "arcAffinities": [
+        {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1,
+          "weight": 2
+        },
+        {
+          "arcId": "arc_what_wakes_beneath",
+          "dir": -1,
+          "weight": 1
+        }
+      ],
+      "wantArcId": "arc_manifestation_storm",
+      "personalVerbs": [
+        "learning what the old one knew",
+        "waiting for someone who is not coming"
+      ],
+      "mintedWorldDay": 168,
+      "origin": "sent by the Great Coliseum to take up what The Nine-Year Master left unfinished",
+      "legend": {
+        "tier": "notable",
+        "weight": 10
+      },
+      "tradition": "marcher",
+      "homeland": "the_great_coliseum"
     }
   },
   "lives": {
@@ -1848,16 +1928,16 @@
       }
     },
     "halvex_coil": {
-      "status": "stopped",
-      "woundedUntilDay": 77,
-      "woundedBy": "the_appetite",
+      "status": "wounded",
+      "woundedUntilDay": 176,
+      "woundedBy": "the_long_grudge",
       "sinceWorldDay": 168,
       "stoppedUntilDay": 171,
       "stoppedBy": "the_long_grudge",
       "atWorldDay": 168,
       "fateBy": {
-        "characterId": "char-mxlhmu68",
-        "name": "Test — describe 2026-12-13"
+        "characterId": "char-mxkh6igz",
+        "name": "Vell Saumblau"
       }
     },
     "sunwrack_valen": {
@@ -1883,13 +1963,13 @@
     },
     "the_cogitant_ninefold": {
       "status": "stopped",
-      "sinceWorldDay": 79,
-      "stoppedUntilDay": 82,
-      "stoppedBy": "the_unbodied_choir_master",
-      "atWorldDay": 79,
+      "sinceWorldDay": 168,
+      "stoppedUntilDay": 171,
+      "stoppedBy": "sunwrack_valen",
+      "atWorldDay": 168,
       "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
+        "characterId": "char-mxkh6igz",
+        "name": "Vell Saumblau"
       }
     },
     "harrow_the_hollowing": {
@@ -2052,13 +2132,13 @@
     },
     "the_last_seraph": {
       "status": "stopped",
-      "stoppedUntilDay": 92,
-      "stoppedBy": "the_burning_certainty",
-      "sinceWorldDay": 89,
-      "atWorldDay": 89,
+      "stoppedUntilDay": 171,
+      "stoppedBy": "sunwrack_valen",
+      "sinceWorldDay": 168,
+      "atWorldDay": 168,
       "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
+        "characterId": "char-mxkh6igz",
+        "name": "Vell Saumblau"
       }
     },
     "the_burning_certainty": {
@@ -2117,13 +2197,23 @@
       }
     },
     "the_nine_year_master": {
-      "status": "stopped",
+      "status": "dead",
       "stoppedUntilDay": 78,
       "stoppedBy": "the_clockmother",
-      "atWorldDay": 75,
+      "sinceWorldDay": 168,
+      "diedWorldDay": 168,
+      "killedBy": "the_still_lattice",
+      "deathState": {
+        "diedDay": 168,
+        "bodyStatus": "intact",
+        "sealed": false,
+        "depthOverride": null,
+        "cause": "killed by The Still Lattice"
+      },
+      "atWorldDay": 168,
       "fateBy": {
-        "characterId": "char-msgpisca",
-        "name": "Splarf"
+        "characterId": "char-mxkh6igz",
+        "name": "Vell Saumblau"
       }
     },
     "the_edge_seeker": {

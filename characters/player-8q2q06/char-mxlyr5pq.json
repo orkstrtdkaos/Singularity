@@ -95,7 +95,7 @@
     },
     {
       "abilityId": "the_attended_end",
-      "level": 1
+      "level": 2
     }
   ],
   "alignment": {
@@ -169,7 +169,9 @@
         "care"
       ],
       "weight": 2,
-      "spread": [],
+      "spread": [
+        "threnodist.griefhouse"
+      ],
       "_bonusApplied": 0.15,
       "day": 4,
       "worldDay": 168
@@ -1852,7 +1854,7 @@
   },
   "worldState": {
     "schemaVersion": 1,
-    "lastTickDay": 6,
+    "lastTickDay": 7,
     "eventStages": {
       "water_crisis": {
         "stage": 2,
@@ -1889,24 +1891,6 @@
       "falsehood_truth": -0.05
     },
     "news": [
-      {
-        "day": 3,
-        "worldDay": 168,
-        "text": "Maren Ossitide, Who Buried the Drowned Year has not been seen at home in a long while — whatever is happening has all of them.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "the_quiet_ground"
-      },
-      {
-        "day": 3,
-        "worldDay": 168,
-        "text": "Bram the Scarred: Bram took the dawn watch no one else wanted and stood it through without complaint, a small thing done in the absent one's name.",
-        "tier": "ambient",
-        "section": "world",
-        "figureId": "person-617fc1f9d32fdabd",
-        "locationId": "the_great_coliseum",
-        "placedBy": "figureId"
-      },
       {
         "day": 3,
         "worldDay": 168,
@@ -2088,10 +2072,32 @@
         "outcome": "stopped",
         "locationId": "the_wayhouse",
         "placedBy": "winnerId"
+      },
+      {
+        "day": 7,
+        "worldDay": 168,
+        "text": "As far as griefhouse: Took only the fear off an ancient held patience and asked it, without pressing, what it wanted",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "the_feeling_coast",
+        "communityId": "threnodist.griefhouse"
+      },
+      {
+        "day": 7,
+        "worldDay": 168,
+        "text": "The Thornmother of the Closing Wood held The One Who Called the First Moot. Neither will call it a defeat, and both know what it was. The One's design is stalled, not stopped.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "thornmother_sealed",
+        "loserId": "the_first_moot",
+        "outcome": "stopped",
+        "locationId": "the_heartroot",
+        "placedBy": "winnerId"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.39.13",
+    "updatesToldTo": "2.39.16",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -2114,7 +2120,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4050,
+    "lastGenCount": 4051,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -2170,7 +2176,7 @@
         "valley.sunken_choir"
       ]
     },
-    "lastSharedReadAt": "2026-12-15T18:50:34.944Z",
+    "lastSharedReadAt": "2026-12-15T19:00:14.355Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2578,15 +2584,15 @@
         }
       },
       "the_first_moot": {
-        "status": "wounded",
+        "status": "stopped",
         "woundedUntilDay": 100,
         "woundedBy": "the_starless",
-        "sinceWorldDay": 92,
-        "stoppedUntilDay": 86,
-        "stoppedBy": "the_starless",
+        "sinceWorldDay": 168,
+        "stoppedUntilDay": 171,
+        "stoppedBy": "thornmother_sealed",
         "fateBy": {
-          "characterId": "char-msgpisca",
-          "name": "Splarf"
+          "characterId": "char-mxlhmu68",
+          "name": "Test — describe 2026-12-13"
         }
       },
       "the_apostate_choir": {
@@ -3130,7 +3136,23 @@
     "lastTickWorldDay": 168,
     "lastCanonWorldDay": 168,
     "heldAbroad": [],
-    "pressureQueue": [],
+    "pressureQueue": [
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_pale_reader",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a pale reader has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_pale_reader",
+          "name": "a pale reader"
+        },
+        "addedDay": 7,
+        "locationId": "wellspring"
+      }
+    ],
     "newsLog": [
       {
         "day": 1,
@@ -3761,6 +3783,38 @@
         "worldDay": 168,
         "text": "The game was updated to v2.39.13 — 3 fixed, 5 changed.",
         "loggedAt": "2026-12-15T18:50:41.259Z"
+      },
+      {
+        "day": 7,
+        "worldDay": 168,
+        "text": "As far as griefhouse: Took only the fear off an ancient held patience and asked it, without pressing, what it wanted",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "the_feeling_coast",
+        "communityId": "threnodist.griefhouse",
+        "loggedAt": "2026-12-15T19:00:22.124Z"
+      },
+      {
+        "day": 7,
+        "worldDay": 168,
+        "text": "The Thornmother of the Closing Wood held The One Who Called the First Moot. Neither will call it a defeat, and both know what it was. The One's design is stalled, not stopped.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "thornmother_sealed",
+        "loserId": "the_first_moot",
+        "outcome": "stopped",
+        "locationId": "the_heartroot",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-15T19:00:22.124Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.16",
+        "worldDay": 168,
+        "text": "The game was updated to v2.39.16 — 1 fixed, 2 changed.",
+        "loggedAt": "2026-12-15T19:00:22.124Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -8044,11 +8098,6 @@
         "label": "The Thin Door",
         "kind": "mystery",
         "facts": [
-          "[d6] Aubade Rondel says Ysenkar stood on the far apron looking up the middle track toward the water end, not toward the salt-works road.",
-          "[d6] The middle track above the far landing is walked in single file, steady and unbroken, and its bends turn further toward the water end with each arc in the same wind as the rings; it was walked by someone who knew where it ended.",
-          "[d6] The middle track from the far landing ends at a stone-cut basin at the water end, where the closed ring is laid in cord-wound stones and Ysenkar's coat and a finished tally-cord lie at the rim; she took the shut count to the place the rings point and stayed to keep what is held.",
-          "[d6] The basin at the water end carries the same held pressure as the closed ring and the opened seam; sitting a vigil at its rim, it neither answers nor refuses, and Ysenkar's folded coat reads as left for someone who would sit.",
-          "[d6] The tally-cord is a record against the winding: each band carries a thread-width of slack, and the slacks sum to the shut count, which the rings alone could not give. The last knot hides the final turns of that slack, so the count Maren can read is partial.",
           "[d6] The partial shut count read from Ysenkar's tally-cord agrees with Sol Tidewell's own count up to the fourth band, where hers has always stopped; the rest is hidden under the last knot.",
           "[d6] Motet and Sol agreed to keep the incomplete shut count together as it stands: Sol counts to the fourth band, Motet reads the sill, and the silence is left where Ysenkar left it.",
           "[d6] Maren has asked the keepers of the Brine Stair whether another unmapped door exists; Motet points to Corvane Ledgerlow's pre-hall pages as the nearest lead.",
@@ -8072,15 +8121,10 @@
         "createdDay": 1,
         "entityId": "the-thin-door",
         "updatedDay": 7,
-        "summary": "A soundless gap lies at the far end of Wellspring's arcade, lit at the same wrong angle as the landing spiral, and the amplified grief falls away at its edge with a metallic taste in the air. No Threnodist or story in the halls describes it, and Numen-Sense cannot read it, though it is not empty. Under the third piling below the netting sheds lies a banded spiral made thing whose unclosed gap matches the Tide Steps spiral; the rings form a system of open outlets and a closed seal, with the closed ring under the net-menders' shed and the water-facing gaps bleeding its pressure. The hillside seam opens onto a stone passage holding a held, patient presence that Marrow says is made and slow…",
+        "summary": "No song, story, or account in Wellspring describes the soundless gap, children are kept from it, and no one is known to have entered and returned. A direct reading of the gap fails at its lip, and the gap is felt as not empty but gives back no feeling of its own. Maren's Writing Case and the copied spiral were taken by a salt-coated stranger who fears the gap, though whether he is a tool or the hand behind events is unresolved. Maren has found a banded, spiral-wound made thing under the third piling below the netting sheds, tilted to pull the eye away, whose last band is left one cord short; it matches the spiral on the Tide Steps landing, and the stone gap and cord gap face the arcade and…",
         "summarisedAt": 8,
-        "summaryDay": 6,
+        "summaryDay": 7,
         "archive": [
-          "[d1] The halls of Wellspring have no song or story about the soundless gap; children are kept to the benches and wandering grievers are walked back before they reach it, and nobody is known to have entered and returned to tell of it.",
-          "[d1] A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's grief drowns the reading and the gap returns no feeling of its own, though it is not empty.",
-          "[d1] A salt-coated stranger who fears the soundless gap took Maren's Writing Case and the copied spiral at the gap's lip; someone sent him, and he was after whatever she took from the Tide Steps.",
-          "[d2] Marrow places something made and slow under the pilings below the netting sheds, low and left of the third post, which Maren means to look at by lamp at first light.",
-          "[d2] Maren's Pattern-Sense finds one family in the landing spiral, the soundless gap, the borrowed fear and the made thing under the pilings: each turns attention away from a place. She cannot name the maker, and the salt-coated man, who is afraid of the gap, may be a tool and not the hand.",
           "[d2] A banded, spiral-wound made thing sits under the third piling below the netting sheds, tilted to pull the eye off the post; its unclosed spiral matches the one on the Tide Steps landing.",
           "[d2] Maren told Carol Lyall about the banded made thing under the third post; Carol has tied off to that post for eleven years without once looking at it twice, which is how the thing's eye-turning works.",
           "[d2] The made thing's spiral turns the attention of anyone trying to recall or draw it from memory; it cannot be copied unseen, only worked from the thing itself.",
@@ -8123,7 +8167,12 @@
           "[d4] Maren will go after Ysenkar for the shut count, but returns first to ask the held patience at first light; Sol Tidewell will keep the daily asking at the sill while she is gone.",
           "[d4] Ysenkar's four rumored destinations are the salt-works, the chain-ferry landing, the old counting-house, and down toward the water end; Sol's count stops at the fourth.",
           "[d4] Aubade Rondel at the chain-ferry landing says a woman in tide-grey crossed alone after the ring was tied and took the far road that bends back toward the water end.",
-          "[d4] Maren promised whatever crosses the chain-ferry channel after dark that she will return at dusk tomorrow with one question; there was no answer."
+          "[d4] Maren promised whatever crosses the chain-ferry channel after dark that she will return at dusk tomorrow with one question; there was no answer.",
+          "[d6] Aubade Rondel says Ysenkar stood on the far apron looking up the middle track toward the water end, not toward the salt-works road.",
+          "[d6] The middle track above the far landing is walked in single file, steady and unbroken, and its bends turn further toward the water end with each arc in the same wind as the rings; it was walked by someone who knew where it ended.",
+          "[d6] The middle track from the far landing ends at a stone-cut basin at the water end, where the closed ring is laid in cord-wound stones and Ysenkar's coat and a finished tally-cord lie at the rim; she took the shut count to the place the rings point and stayed to keep what is held.",
+          "[d6] The basin at the water end carries the same held pressure as the closed ring and the opened seam; sitting a vigil at its rim, it neither answers nor refuses, and Ysenkar's folded coat reads as left for someone who would sit.",
+          "[d6] The tally-cord is a record against the winding: each band carries a thread-width of slack, and the slacks sum to the shut count, which the rings alone could not give. The last knot hides the final turns of that slack, so the count Maren can read is partial."
         ]
       },
       "motet-tidewell-brine-stair": {
@@ -8306,10 +8355,10 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tribute",
-      "lastVerbDay": 6,
-      "wins": 1,
-      "winHow": null,
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 23,
       "grewDay": 2
     },
@@ -8318,24 +8367,24 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "smuggle",
-      "lastVerbDay": 6
+      "lastVerb": "extort",
+      "lastVerbDay": 7
     },
     "power_echo_bridge": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6
+      "lastVerb": "toll",
+      "lastVerbDay": 7
     },
     "power_ender_host": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "feud",
-      "lastVerbDay": 6,
+      "lastVerb": "raid",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "expand"
     },
@@ -8344,8 +8393,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 6,
+      "lastVerb": "tax",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "expand",
       "grownHeads": 32,
@@ -8356,8 +8405,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 6,
+      "lastVerb": "patrol",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "expand",
       "grownHeads": 28,
@@ -8368,8 +8417,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
@@ -8380,10 +8429,10 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
+      "lastVerb": "quest",
+      "lastVerbDay": 7,
       "wins": 0,
-      "winHow": "quest",
+      "winHow": null,
       "grownHeads": 28,
       "grewDay": 1,
       "lossFrom": null,
@@ -8396,13 +8445,13 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
+      "lastVerb": "tax",
+      "lastVerbDay": 7,
       "wins": 0,
       "winHow": null,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_deepwood_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "heldDay": 4
     },
     "power_scaffold_court": {
@@ -8413,8 +8462,8 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "expand",
+      "lastVerbDay": 7,
       "lost": {
         "0": 30
       },
@@ -8430,16 +8479,16 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6
+      "lastVerb": "levy",
+      "lastVerbDay": 7
     },
     "power_cairnhold_wardens": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -8455,21 +8504,21 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "crusade",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "wins": 0,
       "winHow": null,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0
+      "lossFrom": "power_the_scouring",
+      "lossHow": "feud",
+      "losses": 1
     },
     "power_grand_lattice": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 6,
+      "lastVerb": "patrol",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "expand"
     },
@@ -8478,8 +8527,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "wins": 0,
       "winHow": null,
       "grownHeads": 30,
@@ -8497,10 +8546,10 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "levy",
-      "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "expand",
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 0,
+      "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
     },
@@ -8509,11 +8558,11 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lastVerb": "feud",
+      "lastVerbDay": 7,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -8525,8 +8574,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "tax",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "quest",
       "grownHeads": 24,
@@ -8537,8 +8586,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "patrol",
+      "lastVerbDay": 7,
       "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
@@ -8549,16 +8598,16 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6
+      "lastVerb": "levy",
+      "lastVerbDay": 7
     },
     "power_halls_of_wellspring": {
       "known": {
         "how": "home",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "quest",
       "grownHeads": 30,
@@ -8569,8 +8618,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "tax",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "expand",
       "grownHeads": 26,
@@ -8581,18 +8630,18 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6
+      "lastVerb": "inform",
+      "lastVerbDay": 7
     },
     "power_the_ones_called": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
-      "wins": 1,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
     },
@@ -8601,8 +8650,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 6,
+      "lastVerb": "inform",
+      "lastVerbDay": 7,
       "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
@@ -8613,8 +8662,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "tax",
+      "lastVerbDay": 7,
       "wins": 0,
       "winHow": "recruit"
     },
@@ -8623,64 +8672,64 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6
+      "lastVerb": "inform",
+      "lastVerbDay": 7
     },
     "power_greyspire": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6
+      "lastVerb": "patrol",
+      "lastVerbDay": 7
     },
     "power_deepmark": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_undermere": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6
+      "lastVerb": "smuggle",
+      "lastVerbDay": 7
     },
     "power_evenwood": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6
+      "lastVerb": "patrol",
+      "lastVerbDay": 7
     },
     "power_silverbough": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_highmere": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6
+      "lastVerb": "inform",
+      "lastVerbDay": 7
     },
     "power_windspire": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "patrol",
+      "lastVerbDay": 7,
       "wins": 0,
       "winHow": "recruit",
       "grownHeads": 22,
@@ -8691,32 +8740,32 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_saltmarch": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 6
+      "lastVerb": "smuggle",
+      "lastVerbDay": 7
     },
     "power_greywater_kin": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_tidewrought": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
@@ -8727,36 +8776,36 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_leviathan_road": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "feud",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_hanging_weather": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_switchback_tollmen": {
-      "lastVerb": "toll",
-      "lastVerbDay": 6
+      "lastVerb": "raid",
+      "lastVerbDay": 7
     },
     "power_edge_riders": {
-      "lastVerb": "extort",
-      "lastVerbDay": 6
+      "lastVerb": "raid",
+      "lastVerbDay": 7
     },
     "power_keelmouth_slip": {
-      "lastVerb": "quest",
-      "lastVerbDay": 6,
+      "lastVerb": "patrol",
+      "lastVerbDay": 7,
       "wins": 1,
       "winHow": "quest",
       "lossFrom": null,
@@ -8766,8 +8815,8 @@
       "grewDay": 4
     },
     "power_firstsight_barony": {
-      "lastVerb": "feud",
-      "lastVerbDay": 6,
+      "lastVerb": "toll",
+      "lastVerbDay": 7,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -8779,9 +8828,9 @@
       "winHow": null
     },
     "power_blaze_unshadowed": {
-      "lastVerb": "expand",
-      "lastVerbDay": 6,
-      "wins": 2,
+      "lastVerb": "feud",
+      "lastVerbDay": 7,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
@@ -8795,24 +8844,24 @@
       "heldDay": 3
     },
     "power_flesh_temple": {
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
-      "wins": 0,
-      "winHow": "recruit",
+      "lastVerb": "quest",
+      "lastVerbDay": 7,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 1
     },
     "power_vacated_custody": {
-      "lastVerb": "protect",
-      "lastVerbDay": 6,
+      "lastVerb": "levy",
+      "lastVerbDay": 7,
       "wins": 0,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
     },
     "power_the_ceaseless": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 6,
+      "lastVerb": "feud",
+      "lastVerbDay": 7,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -8820,24 +8869,24 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
     },
     "power_long_choir": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 6,
-      "wins": 1,
-      "winHow": "recruit",
+      "lastVerb": "expand",
+      "lastVerbDay": 7,
+      "wins": 2,
+      "winHow": "expand",
       "grownHeads": 12,
       "grewDay": 1
     },
     "power_harvest_hand": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
-      "wins": 0,
-      "winHow": null,
+      "lastVerb": "expand",
+      "lastVerbDay": 7,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 12,
       "grewDay": 1,
       "lossFrom": null,
@@ -8852,10 +8901,10 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "lastVerb": "expand",
-      "lastVerbDay": 6,
-      "wins": 1,
-      "winHow": "expand",
+      "lastVerb": "feud",
+      "lastVerbDay": 7,
+      "wins": 0,
+      "winHow": null,
       "grownHeads": 16,
       "grewDay": 2,
       "lost": {
@@ -8864,45 +8913,45 @@
       "shrankDay": 3
     },
     "power_harborward": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
-      "wins": 0,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 14,
       "grewDay": 1
     },
     "power_hand_of_the_open_figure": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 6,
+      "lastVerb": "protect",
+      "lastVerbDay": 7,
       "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
     },
     "power_the_bloodless_hold": {
-      "lastVerb": "expand",
-      "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "expand",
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 0,
+      "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
     },
     "power_keepers_of_the_told_ground": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 6,
-      "wins": 0,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 1
     },
     "power_council_of_mavens": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 6
+      "lastVerb": "protect",
+      "lastVerbDay": 7
     },
     "power_sunfold": {
-      "lastVerb": "tax",
-      "lastVerbDay": 6,
-      "wins": 1,
+      "lastVerb": "recruit",
+      "lastVerbDay": 7,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
@@ -9232,8 +9281,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797361029118,
-  "rev": 589,
+  "updatedAt": 1797361222124,
+  "rev": 593,
   "corrections": [
     {
       "kind": "purse",
@@ -9643,7 +9692,7 @@
     "creature": {},
     "item": {}
   },
-  "_lastProjectDay": 6,
+  "_lastProjectDay": 7,
   "holdings": [],
   "featureOffers": [],
   "jobs": {
@@ -16377,7 +16426,33 @@
       "at": "wellspring",
       "on": true,
       "seen": 7,
-      "tries": 1
+      "is": "mystery",
+      "answer": "The cairn count was built incomplete to match the rings' unfinished pattern—six stones, four stones, six stones, the fourth place left empty. It is a walking recitation of the same count, meant to be climbed while reciting, the gap crossed at the rhythm of the words. Whoever built it understood what the rings mean and left the path as a kind of key: walk it aloud and you know…. The count is itself a performance, a yearly visit that reminds what is held that it is tended. The cairns are the same kind of work: a path that must be walked and spoken, not merely read. They were built to teach the…",
+      "clues": [
+        {
+          "what": "Whether the groove in the floor of the notch is worn by one thing passing many times, or by the keeper's body moving in one place, held still.",
+          "where": "The stone floor of the notch itself, in the shallow channel that runs down the middle."
+        },
+        {
+          "what": "What lies at the far end of the notch, and whether the floor's groove leads there or ends before it.",
+          "where": "By walking forward into the cut, hand on the wall, as far as the light and the air allow."
+        },
+        {
+          "what": "Whether the architecture of the notch echoes the architecture of the rings: wound, held, and pointing to a still place at the center.",
+          "where": "In the shape of the cleft itself and the direction the floor's groove runs, read against the pattern of the spiral."
+        }
+      ],
+      "why": "It opens what the notch is: a place where the count is answered, where the wound spirals and the held patience meet their purpose. The cairns lead there by making the walker speak the pattern aloud before they enter.",
+      "herring": "That the cairns are a trail to be followed, a path to somewhere else. They are a performance, not a destination: the climbing and the reciting are the work.",
+      "end": "Maren walks the notch to its end and finds what the keeper held, still held in the same form as the pressure at the water end, the held patience in the opened seam, and the still point at the basin's center. The count is complete when it is witnessed.",
+      "left": {
+        "how": "somebody",
+        "what": "Sol Tidewell works it out from Maren's notebook and the partial shut count, and understands what the fourth place is for. She carries the count forward the way Ysenkar taught her: a yearly visit to a place that cannot ask, a standing reminder that it is tended.",
+        "who": "Sol Tidewell",
+        "days": 8
+      },
+      "since": 7,
+      "filed": 32
     }
   ],
   "_caseNo": 58,
@@ -16476,10 +16551,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 41,
+    "asked": 42,
     "failed": 0,
     "cut": 4,
-    "mystery": 32,
+    "mystery": 33,
     "back": 19,
     "owed": 4,
     "mood": 5,
@@ -16491,17 +16566,10 @@
     "left": 0,
     "cold": 0,
     "moved": 6,
-    "ms": 905110,
-    "read": 246297,
-    "wrote": 75287,
+    "ms": 922540,
+    "read": 252237,
+    "wrote": 76701,
     "log": [
-      {
-        "day": 4,
-        "id": "m45",
-        "ask": "the morning question at the sill, which Sol will keep",
-        "is": "bent",
-        "to": "The Thin Door"
-      },
       {
         "day": 5,
         "id": "m43",
@@ -16733,6 +16801,14 @@
         "is": "over",
         "by": "told",
         "beats": 0
+      },
+      {
+        "day": 7,
+        "id": "m58",
+        "ask": "The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short",
+        "is": "mystery",
+        "to": null,
+        "why": "It opens what the notch is: a place where the count is answered, where the wound spirals and the held patience meet their purpose. The cairns lead there by making the walker speak the pattern aloud before they enter."
       }
     ],
     "bent": 15

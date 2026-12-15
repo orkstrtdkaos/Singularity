@@ -8192,6 +8192,7 @@ function renderNewsTab() {
     </div>
   </div>`);
   wireCharacterTabs();
+  sheetBack("news-back");
   wireBattleNews(app);
   for (const b of app.querySelectorAll("[data-news-filter]")) b.onclick = () => { _newsUi.filter = b.dataset.newsFilter; _newsUi.shown = 60; renderNewsTab(); };
   const more = document.getElementById("news-more");
@@ -23774,6 +23775,15 @@ function wireCharacterTabs() {
   go("tab-world", () => renderWorldTab());
   go("tab-news", () => renderNewsTab());   // CCODE-439
 }
+/** Aevi's F251 (S44): Party, Legion, The World and News drew no Back, so the sticky "← Back" (which mirrors a screen's
+ *  own Back) hid too, and a player there had to open another tab to leave. One Back at the foot, as Work has it. */
+function sheetBack(id) {
+  const screen = app.querySelector(".screen");
+  if (!screen || document.getElementById(id)) return;
+  screen.insertAdjacentHTML("beforeend", `<button class="btn secondary" id="${id}" style="margin-top:14px">Back</button>`);
+  document.getElementById(id).onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
+  refreshStickyBack();
+}
 /** ✅ AEVI item 11 — CAPACITY AND PERSONNEL, composed once and shown on PARTY.
  *  ⛔ They lived at the bottom of the Holdings tab. Holdings is a page about PLACES; how many people can walk with you,
  *  who runs work in your name, and who is actually at your side is a page about PEOPLE. Erik read them there and asked
@@ -28180,6 +28190,7 @@ function renderPartyTab() {
     ${(() => { try { return deathWishesHtml(); } catch { return ""; } })()}
   </div>`);
   wireCharacterTabs();
+  sheetBack("party-back");
   const again = () => renderPartyTab();
   wireObFoe(again);
   // ✅ ERIK 2026-10-01 — THE ASK, WIRED WHERE ITS BUTTON ACTUALLY RENDERS. ⚠️ IT DOES NOT MAKE THE PROMISE: it seeds
@@ -28301,6 +28312,7 @@ function renderLegionTab() {
         ${free.length ? `<h4 class="ob-sub">Your ${free.length === 1 ? "band" : "bands"}, each by its own stance</h4>${matrix(free.map(u => bandById(u.id)).filter(Boolean).map(rowOf), free.length > 1 ? "Together" : null)}` : ""}</div>`}
   </div>`);
   wireCharacterTabs();
+  sheetBack("legion-back");
   const again = () => renderLegionTab();
   wireObFoe(again);
   wireBandStance(again);
@@ -28660,6 +28672,7 @@ function renderWorldTab() {
     name: character.name,
   }));
   wireCharacterTabs();
+  sheetBack("world-back");
 }
 function renderChronicle() {
   bannerFrom("events");   // CCODE-355

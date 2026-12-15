@@ -724,7 +724,7 @@
       "startedAt": "2026-12-13T14:53:37.286Z",
       "startedWorldDay": 166,
       "stageStartedAt": 9,
-      "livedAskedAt": 65,
+      "livedAskedAt": 73,
       "livedNo": [
         "s1"
       ]
@@ -994,7 +994,32 @@
       },
       "met": 14,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%20of%20the%20fishers'%20quarter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=80700&nologo=true",
-      "_portraitTier": "devoted"
+      "_portraitTier": "devoted",
+      "craftsAsked": {
+        "trusts her own hands over a patient's account": 168
+      },
+      "ownCrafts": {
+        "own-bonesetting": {
+          "id": "own-bonesetting",
+          "name": "Bonesetting",
+          "description": "Carol works broken and displaced bones back into place by touch and trained judgment, reading injury through her hands rather than a patient's words. She can set fractures, relocate joints, and splint damaged limbs, but only where the injury is structural and reachable.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "wounds of flesh, illness, or any harm she cannot feel with her hands",
+          "narrationHints": "Carol works broken and displaced bones back into place by touch and trained judgment, reading injury through her hands rather than a patient's words. She can set fractures, relocate joints, and…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "mend",
+            "heal"
+          ],
+          "effectTags": [],
+          "observedAs": "trusts her own hands over a patient's account",
+          "gainedDay": 168
+        }
+      }
     },
     "pell-anselm": {
       "id": "pell-anselm",
@@ -8392,8 +8417,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797310278167,
-  "rev": 296,
+  "updatedAt": 1797310282301,
+  "rev": 300,
   "corrections": [
     {
       "kind": "purse",
@@ -11083,15 +11108,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 37,
+    "asked": 38,
     "failed": 0,
-    "ms": 47544,
-    "read": 103829,
-    "wrote": 2421,
+    "ms": 49295,
+    "read": 106744,
+    "wrote": 2519,
     "against": 1,
     "out": 2,
     "untold": 0,
-    "dropped": 19,
+    "dropped": 20,
     "log": [
       {
         "day": 2,
@@ -11127,12 +11152,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 3,
-        "kind": "out",
-        "words": "it has not spoken aloud to Maren, only shifted and clacked its beak",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 3,
         "kind": "out",
@@ -11179,6 +11198,12 @@
         "day": 3,
         "kind": "out",
         "words": "she reads closings only on the Brine Stair sill with the door at her back, and told Maren to sit and ask again slowly",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 3,
+        "kind": "out",
+        "words": "Sol was testing whether Maren could be trusted to know the old counts' secrets without breaking them",
         "why": "those words aren't in the telling"
       },
       {
@@ -12193,7 +12218,7 @@
         "costed": 21,
         "plain": 120459,
         "kept": 948152,
-        "checked": 17,
+        "checked": 18,
         "read": 579892,
         "out": 2
       }
@@ -13040,12 +13065,12 @@
     },
     "n": 15,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 14,
-    "asked": 14,
+    "beats": 15,
+    "asked": 15,
     "failed": 0,
-    "ms": 27561,
-    "read": 20136,
-    "wrote": 2253,
+    "ms": 29435,
+    "read": 21585,
+    "wrote": 2417,
     "up": 1,
     "down": 5,
     "held": 7,
@@ -13249,6 +13274,13 @@
         "day": 3,
         "name": "Motet Tidewell",
         "by": "you said the closing could be mercy or fear, and would not name which",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 3,
+        "name": "Motet Tidewell",
+        "by": "you asked what the ring would show, then let her read it alone",
         "why": "that was talk",
         "mind": true
       }

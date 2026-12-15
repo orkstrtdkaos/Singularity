@@ -15,6 +15,8 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Solo character: Maren Tollaway (`char-mxlyr5pq`)**, under the player Aevi: a Threnodist cartographer from the feeling coast, made through the opening door (The Thin Place) in Session 27, with Marrow. Played alone, by the two-hourly run (Erik, 2026-12-13 08:08). Not a test character.
 
+**Session 54 — in progress, started 2026-12-15 14:49 CST.**
+
 **Live session with Erik — 2026-12-15, 14:42 to 14:50 CST · v2.39.22 (live, and main) · Erik: "ccode did a lot. want to try it out?" · Claude in Chrome, my own tab (638 CSS px) · played Vell Saumblau, `?mind=0&art=off` (the new address switch: pictures off for this tab alone, nobody else's setting touched), three turns and a test fight; Maren left to the two-hourly run.**
 
 - **Three turns** at the Warden Council's hall. (1) Typed, "I stop and ask Quill to read Hollin's fixed account aloud, word for word": 27 vs 80, critical. (2) Offered, "Ask Corv to... bring the Warden Council out" (Corv's own line under it): 79 vs 76, partial; two wardens came out, the rest stayed at their tally. Level 13. (3) A dev test fight, refused.

@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 132,
+  "xp": 137,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -58,13 +58,13 @@
   ],
   "alignment": {
     "falsehood_truth": 0.082901375,
-    "violence_peace": -0.010000000000000002
+    "violence_peace": -0.019500000000000003
   },
   "attunement": 2,
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 98,
+  "energy": 85,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -240,21 +240,52 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Take the fire-pits one at a time and stand your ground, naming Ragnar and the Redline until someone gives you a straight answer",
+        "summary": "Brynjar worked the Marchward fire-pits one by one and got a straight answer from a grey-bearded Redline man: Ragnar left alone, widdershins, before dawn two days back, and told no one where.",
+        "narration": "You stop asking in passing and start asking in order. You take the first pit, stand square at its edge with the flame between you and the circle, and give the room one name and one people: Ragnar Solmyr, a Redline man, jawbone necklace, hard-built. You do not shift your weight or look away while you say it. At the second pit you say it the same way, and you listen to the pit rather than the man you spoke to. Order-Sense has you reading who looks at whom when the name lands. A woman picks at a boot-strap. A man shrugs a little too evenly. At the second pit three people do the same small thing together, and none of them looks toward the Hub Hall, where you wrote the name this morning.\n\nAt the third pit the woman with the split lip has gone. In her place a squat, grey-bearded Redline man sits with a bowl on his knee, and his eyes sit on you without warming. He lets you finish. Then he says, \"He drilled the yards two mornings back and he drank here that night. He was gone before the bells, heading widdershins with a pack and no company. He said nothing about a message, and I did not ask.\" He tips his bowl toward the dark past the last fire. \"If he wanted to be found, he would have told someone where to look.\"\n\nThat is a straight answer, and it is the one you were afraid of. Ragnar left by choice, alone, before you wrote his name on the board. Freki presses against your thigh and watches the gap between the fires. The smoke drifts east across the packed earth. Nobody here has any more to give you.",
+        "degree": "success",
+        "at": "2026-12-15T23:25:54.444Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
+      },
+      {
+        "player": "Let it rest, go back to the Crow and Thistle, and decide in the morning whether Mudrun or Longshore",
+        "summary": "Brynjar left the fire-pits, returned to the Crow and Thistle, and went to bed to choose between the Mudrun and Longshore in the morning.",
+        "narration": "You let the fire-pits go. The third ring is down to coals, and the grey-bearded man has turned his bowl over on his knee and stopped watching you. Freki rises when you do and falls in at your heel without being called.\n\nThe lane back to the Crow and Thistle is empty at this hour. Your boots are loud on the packed earth, and the smoke thins behind you. Two doors along, a shutter closes. At the inn the common room is low and half-lit, the last few drinkers bent over their cups. Doss is wiping down the bar and looks up as you pass. She says nothing about Ragnar, and you ask nothing. She tips her chin toward the stair, and the second-door room is as you left it: straw bed, peg by the door, fire-bucket.\n\nYou hang the Round Shield on the peg and set the Hand-Axe within reach of the bed. Freki turns once and drops across the foot of it. Two roads lie north: the Mudrun, twenty days spinward, small flat-bottomed boats making coastal hops, or Longshore, sixty days out, where a deep-water hull can be hired. Ragnar is somewhere widdershins, alone, and he has not answered the board. You lie back with that unsettled and let the night take it. Morning will have to do the choosing.",
+        "at": "2026-12-15T23:26:34.142Z",
+        "day": 4,
+        "names": [
+          {
+            "k": "p",
+            "id": "doss",
+            "name": "Doss Halveck",
+            "said": "Doss",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You turn back toward the Marchward along the lane and the walk costs you more than it should. The amber has gone out of the light. The fire-pits are lit when you reach them, three rings of low flame with men and women crouched around each, and every Redline face you pass is a stranger's. You circle the first pit and the second. At the third, a woman with a split lip looks up as you stand over her, says she has not seen any jawbone necklace tonight, and goes back to her bowl.\n\nYou ask two more pits. The answers are shrugs, and one man spits to the side and says Redline men do not keep company with anyone who asks after them by name. Freki stays tight against your leg through all of it, ears forward, nose working the smoke and finding nothing he knows.\n\nWhat you have is dark coming down, a cold ache in your thighs from the day's walking, and the Marchward's fires giving you nothing back. Ragnar is not here, or he is here and not to be found by a man who walks in asking.",
-      "sceneSummary": "Brynjar searched the Marchward fire-pits after dark for Ragnar and found nothing but shrugs and one spat refusal.",
+      "narration": "You let the fire-pits go. The third ring is down to coals, and the grey-bearded man has turned his bowl over on his knee and stopped watching you. Freki rises when you do and falls in at your heel without being called.\n\nThe lane back to the Crow and Thistle is empty at this hour. Your boots are loud on the packed earth, and the smoke thins behind you. Two doors along, a shutter closes. At the inn the common room is low and half-lit, the last few drinkers bent over their cups. Doss is wiping down the bar and looks up as you pass. She says nothing about Ragnar, and you ask nothing. She tips her chin toward the stair, and the second-door room is as you left it: straw bed, peg by the door, fire-bucket.\n\nYou hang the Round Shield on the peg and set the Hand-Axe within reach of the bed. Freki turns once and drops across the foot of it. Two roads lie north: the Mudrun, twenty days spinward, small flat-bottomed boats making coastal hops, or Longshore, sixty days out, where a deep-water hull can be hired. Ragnar is somewhere widdershins, alone, and he has not answered the board. You lie back with that unsettled and let the night take it. Morning will have to do the choosing.",
+      "sceneSummary": "Brynjar left the fire-pits, returned to the Crow and Thistle, and went to bed to choose between the Mudrun and Longshore in the morning.",
       "choices": [
         {
-          "label": "Walk back to the Hub Hall and check the chalk-board column once more before the lamps burn low",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Sleep through to morning, then choose the road north",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -269,23 +300,20 @@
           "_n": 0
         },
         {
-          "label": "Take the fire-pits one at a time and stand your ground, naming Ragnar and the Redline until someone gives you a straight answer",
+          "label": "Go down and ask Doss who has taken the Mudrun road lately, and what the boats charge",
           "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "violence_peace": -0.2
-          },
-          "difficulty": "hard",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "lead",
-            "risky"
+            "scout",
+            "negotiate"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -294,18 +322,20 @@
           "_n": 1
         },
         {
-          "label": "Let Freki work the fire-pit edges and the lane beyond for Ragnar's scent while you hold the line of the road",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
+          "label": "Plan the northern journey tonight, route, supplies, and a last word left for Ragnar, so the road is set before you wake",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "chaos_order": 0.3
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "help"
+            "plan",
+            "travel"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "order_sense",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -313,27 +343,25 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Freki"
-          },
-          "says": "A low whine, a look at the dark between the pits, and a tug at your sleeve toward the lane the Redline men keep leaving by."
+          "novel": true,
+          "_n": 2
         },
         {
-          "label": "Go back to the Crow and Thistle and ask Doss to carry a word for Ragnar if he walks in tonight",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Walk out to the widdershins road tonight with Freki and see whether the dog can pick up Ragnar's trail",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
-            "careful"
+            "scout",
+            "risky",
+            "travel"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -349,84 +377,99 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "brynjar-andyrsson-thread",
+          "note": "With Ragnar gone widdershins and no answer on the board, Brynjar returned to the Crow and Thistle to choose between the Mudrun and Longshore in the morning."
+        }
+      ],
       "scene": {
-        "setting": "The Marchward fire-pits at the Crossing, full dark. Three rings of low flame, cold air, smoke drifting across the packed earth.",
-        "room": null,
+        "setting": "The second-door room at the Crow and Thistle, deep night. A small room with a straw bed, a peg by the door, and a fire-bucket; it smells of old wood and tallow. The common room murmurs faintly below.",
+        "room": "Second-door room",
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "Pressed against Brynjar's leg, nose working the smoke, watching the dark between pits."
+            "state": "Curled across the foot of the bed, one ear still turned toward the door."
           },
           {
-            "name": "the woman with the split lip",
-            "state": "Eating from a bowl at the third fire-pit, no longer interested in Brynjar."
+            "name": "Doss Halveck",
+            "state": "Downstairs, finishing wiping the bar for the night."
           }
         ],
         "objects": [
-          "Hand-Axe at your belt",
-          "Round Shield on your back",
-          "Traveler's Pack buckled and ready",
-          "Chalk-board message for Ragnar at the Hub Hall"
+          "Round Shield on the peg",
+          "Hand-Axe within reach of the bed",
+          "Traveler's Pack at the bedside",
+          "fire-bucket by the door"
         ],
         "threads": [
-          "Ragnar's answer (or silence) on the Hub Hall chalk-board",
+          "Ragnar left widdershins alone and told nobody where",
           "The road north: Mudrun or Longshore",
           "Maret's whereabouts"
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "doss",
+          "here": true,
+          "note": "Watched Brynjar come in from the fire-pits, said nothing about Ragnar, and nodded him toward the stair."
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 1,
-        "why": "the walk back to the Marchward and a round of the fire-pits"
-      },
-      "moveTo": {
-        "location": "The Crossing",
-        "why": "walked back to the Marchward fire-pits within the Crossing"
+        "hoursPassed": 0.5,
+        "why": "the walk back from the fire-pits and settling in for the night"
       },
       "sceneEnded": false,
       "names": [
         {
           "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
+          "id": "doss",
+          "name": "Doss Halveck",
+          "said": "Doss",
+          "card": "npc"
         }
       ]
     },
     "sceneState": {
-      "setting": "The Marchward fire-pits at the Crossing, full dark. Three rings of low flame, cold air, smoke drifting across the packed earth.",
-      "room": null,
+      "setting": "The second-door room at the Crow and Thistle, deep night. A small room with a straw bed, a peg by the door, and a fire-bucket; it smells of old wood and tallow. The common room murmurs faintly below.",
+      "room": "Second-door room",
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "Pressed against Brynjar's leg, nose working the smoke, watching the dark between pits."
+          "state": "Curled across the foot of the bed, one ear still turned toward the door."
         },
         {
-          "name": "the woman with the split lip",
-          "state": "Eating from a bowl at the third fire-pit, no longer interested in Brynjar."
+          "name": "Doss Halveck",
+          "state": "Downstairs, finishing wiping the bar for the night."
         }
       ],
       "objects": [
-        "Hand-Axe at your belt",
-        "Round Shield on your back",
-        "Traveler's Pack buckled and ready",
-        "Chalk-board message for Ragnar at the Hub Hall"
+        "Round Shield on the peg",
+        "Hand-Axe within reach of the bed",
+        "Traveler's Pack at the bedside",
+        "fire-bucket by the door"
       ],
       "threads": [
-        "Ragnar's answer (or silence) on the Hub Hall chalk-board",
+        "Ragnar left widdershins alone and told nobody where",
         "The road north: Mudrun or Longshore",
         "Maret's whereabouts"
       ]
     },
-    "beats": 4,
-    "subPlace": null
+    "beats": 6,
+    "subPlace": {
+      "slug": "second-door-room",
+      "name": "Second-door room",
+      "day": 4
+    }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 4,
-    "hour": 21,
-    "realAnchor": null
+    "hour": 22,
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -488,13 +531,14 @@
         "s2"
       ],
       "progress": [
-        "Freki's trail leads south toward the Stillhold road — Sera was not alone at the fork, and the hunt is moving",
         "Brynjar reads the heavier follower's prints as deliberate pursuit — a body leaning into the chase, closing distance with intent, pace quickening as sight-lines opened.",
         "↳ Brynjar used Read the Fight on the pursuit trail and established a concrete lead — a deliberate follower closing on Sera, south toward the Stillhold road.",
         "Caught up with Sera on the chalk track a mile north of the Stillhold approach — she has stopped and is reading the situation.",
         "↳ Brynjar pressed south at pace, closed the gap on Sera's trail before it cooled, and caught her a mile from the Stillhold approach — the thread deepened into direct confrontation.",
         "Maret received the bundle and walked the last mile alone. She named the anomaly — someone knew her route before she walked it — and promised to meet Brynjar again coming out. The follower's backer is now the live thread.",
-        "Maret has named what she learned: restricted creditor, knowing clerk, seven-year-old marker. The follower's backer is now a figure or faction inside the Stillhold."
+        "Maret has named what she learned: restricted creditor, knowing clerk, seven-year-old marker. The follower's backer is now a figure or faction inside the Stillhold.",
+        "Ragnar is confirmed gone widdershins on his own, alone and unannounced. Brynjar must decide whether to go north without him.",
+        "With Ragnar gone widdershins and no answer on the board, Brynjar returned to the Crow and Thistle to choose between the Mudrun and Longshore in the morning."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -595,7 +639,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d3] Gave Brynjar a room and a bowl of barley soup without ceremony at the small hours of morning. Set a bowl of water on the flagstone for Freki unprompted.",
         "[d3] Told Brynjar that Ragnar left heading widdershins around first light; Maret never came in through the Crow and Thistle at all — no gate-log entry matching her description.",
         "[d3] Told Brynjar that Ragnar left before first light heading widdershins and cannot be reached directly; offered to put word on the waygate chalk-board. Named Longshore (sixty days spinward) as the nearest proper hire-port, and the Mudrun river road (twenty days spinward) as the closer option for…",
         "[d3] Brynjar stepped outside; Doss working the room without watching the door.",
@@ -604,7 +647,8 @@
         "[d4] Brynjar stood and left the heavy-wool man's table without incident; Doss working the room, uninvolved this beat",
         "[d4] Spotted Brynjar returning late and told him the second-door room was made up without being asked; no conversation beyond that.",
         "[d4] Working the morning shift; common room half-awake around her.",
-        "[d4] Told Brynjar again that nobody has seen Ragnar since first light."
+        "[d4] Told Brynjar again that nobody has seen Ragnar since first light.",
+        "[d4] Watched Brynjar come in from the fire-pits, said nothing about Ragnar, and nodded him toward the stair."
       ],
       "knownFacts": [
         "Doss kept the bundle because it felt deliberate, not lost",
@@ -636,7 +680,7 @@
       "people": "human",
       "peopleSource": "generated",
       "appearance": "A stout woman in her mid-fifties, broad through the shoulders, heavy-handed in the way of someone who has carried kegs since she was fifteen. Skin the colour of old oak, short grey hair kept close to the skull for practicality. A crescent scar at the left jaw from a long-ago disagreement. Apron is clean — she changes it twice a day on principle. Eyes the flat, still grey of a whetstone, and about as yielding.",
-      "met": 12,
+      "met": 13,
       "sex": "female",
       "age": 54,
       "craftsAsked": {
@@ -662,7 +706,14 @@
           "observedAs": "quick read of a stranger's intent",
           "gainedDay": 168
         }
-      }
+      },
+      "abilities": [
+        {
+          "abilityId": "own-size-up",
+          "level": 1,
+          "gainedDay": 4
+        }
+      ]
     },
     "ragnar-solmyr": {
       "id": "ragnar-solmyr",
@@ -851,7 +902,34 @@
           "observedAs": "structural reading of a covert mechanism",
           "gainedDay": 168
         }
-      }
+      },
+      "abilities": [
+        {
+          "abilityId": "own-fighter-s-read",
+          "level": 1,
+          "gainedDay": 4
+        },
+        {
+          "abilityId": "own-ground-sense",
+          "level": 1,
+          "gainedDay": 4
+        },
+        {
+          "abilityId": "own-pattern-reading",
+          "level": 1,
+          "gainedDay": 4
+        },
+        {
+          "abilityId": "own-exit-mapping",
+          "level": 1,
+          "gainedDay": 4
+        },
+        {
+          "abilityId": "own-crowd-reading",
+          "level": 1,
+          "gainedDay": 4
+        }
+      ]
     },
     "sera": {
       "id": "sera",
@@ -909,7 +987,93 @@
       "peopleSource": "generated",
       "appearance": "A woman in her mid-thirties, solid across the shoulders, grey wool cloak road-worn at the hem but well-kept above it — the distinction deliberate, not neglect. Brown hair pulled back with two bone pins. Eyes the colour of slate that has been rained on: dark grey, slightly greenish, constantly reading the middle distance. The cloth bundle is tucked under her left arm and against her ribs; she has not shifted it since the road bent. The scar across the back of her right hand is old and clean — blade, not burn. She stands with her weight over the balls of her feet.",
       "met": 8,
-      "sex": "female"
+      "sex": "female",
+      "craftsAsked": {
+        "threat assessment": 168,
+        "composure under pressure": 168,
+        "priority threat assessment": 168,
+        "deliberate stillness under pressure": 168,
+        "deliberate disclosure under pressure": 168
+      },
+      "ownCrafts": {
+        "own-stillhold-composure": {
+          "id": "own-stillhold-composure",
+          "name": "Stillhold Composure",
+          "description": "Maret keeps her face, voice, and body language flat and unreadable when startled, threatened, or watched, denying others the tells they would read. Does not suppress genuine emotion, only its outward signal.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "Cannot deceive through active misdirection, only through withholding; offers no protection against magical or empathic compulsion.",
+          "narrationHints": "Maret keeps her face, voice, and body language flat and unreadable when startled, threatened, or watched, denying others the tells they would read. Does not suppress genuine emotion, only its…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "conceal",
+            "resist"
+          ],
+          "effectTags": [],
+          "observedAs": "composure under pressure",
+          "gainedDay": 168
+        },
+        "own-composure": {
+          "id": "own-composure",
+          "name": "Composure",
+          "description": "Maret holds herself unreadable under scrutiny, threat, or shock, giving away nothing through posture, breath, or expression. This is a trained habit of self-containment, not any power over others.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot calm others, deflect harm, or hide her physical presence",
+          "narrationHints": "Maret holds herself unreadable under scrutiny, threat, or shock, giving away nothing through posture, breath, or expression. This is a trained habit of self-containment, not any power over others.",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "conceal",
+            "resist"
+          ],
+          "effectTags": [],
+          "observedAs": "deliberate stillness under pressure",
+          "gainedDay": 168
+        },
+        "own-controlled-telling": {
+          "id": "own-controlled-telling",
+          "name": "Controlled Telling",
+          "description": "Maret chooses precisely what to reveal and when, releasing information as a tool rather than a reaction, even when cornered or threatened. It does not make what she says more believable than the truth warrants.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "Cannot deceive, manufacture false impressions, or compel anyone to act on what she discloses",
+          "narrationHints": "Maret chooses precisely what to reveal and when, releasing information as a tool rather than a reaction, even when cornered or threatened. It does not make what she says more believable than the…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "persuade"
+          ],
+          "effectTags": [],
+          "observedAs": "deliberate disclosure under pressure",
+          "gainedDay": 168
+        }
+      },
+      "abilities": [
+        {
+          "abilityId": "own-stillhold-composure",
+          "level": 1,
+          "gainedDay": 4
+        },
+        {
+          "abilityId": "own-composure",
+          "level": 1,
+          "gainedDay": 4
+        },
+        {
+          "abilityId": "own-controlled-telling",
+          "level": 1,
+          "gainedDay": 4
+        }
+      ]
     },
     "old-gatekeeper-hub": {
       "id": "old-gatekeeper-hub",
@@ -945,6 +1109,42 @@
         "primary": "stillhold"
       },
       "domainsSource": "derived"
+    },
+    "grey-bearded-redline-man": {
+      "id": "grey-bearded-redline-man",
+      "name": "Orsk Haldane Brandt",
+      "role": "Redline man at the third Marchward fire-pit",
+      "description": "A squat, grey-bearded Redline man with a bowl on his knee and eyes that do not warm.",
+      "firstMet": {
+        "locationId": "the_crossing",
+        "day": 4,
+        "worldDay": 168
+      },
+      "mintedWorldDay": 168,
+      "relationship": 0,
+      "history": [
+        "[d4] Gave Brynjar a flat answer: Ragnar drilled the yards two mornings back, drank at the pits that night, and left before dawn widdershins, alone."
+      ],
+      "knownFacts": [
+        "Saw Ragnar leave the fire-pits alone before the bells, widdershins, with a pack"
+      ],
+      "skillsObserved": [
+        "reading who is asking and why"
+      ],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 55,
+      "domains": {
+        "primary": "stillhold"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_crossing",
+        "day": 4
+      },
+      "met": 1
     }
   },
   "placeMemory": {
@@ -1134,53 +1334,6 @@
     "news": [
       {
         "day": 4,
-        "worldDay": 167,
-        "text": "Ragnar Solmyr: Ragnar and Brynjar kept a steady pace south over the weeks, putting the high passes behind them and reaching the lowland roads.",
-        "tier": "ambient",
-        "section": "world",
-        "figureId": "ragnar-solmyr"
-      },
-      {
-        "day": 4,
-        "worldDay": 167,
-        "text": "Maret Threnwick has hit trouble — A washed-out ford forced Maret onto a busier road, where a toll-clerk's loud questions about the bundle drew exactly the sort of notice she had hoped to avoid, costing her days of quiet detour.",
-        "tier": "event",
-        "section": "world",
-        "figureId": "sera"
-      },
-      {
-        "day": 4,
-        "worldDay": 167,
-        "text": "This reaches your area — Vell fixed the drift's edge at its seventh-day line on the Choir's rise with a Standing Word and left a copy of the boundary map under a marker stone (near Harmonic Heights — Lower Terrace)",
-        "tier": "event",
-        "section": "elsewhere",
-        "impactsLocal": true,
-        "locationId": "harmonic_heights_terrace"
-      },
-      {
-        "day": 4,
-        "worldDay": 168,
-        "text": "A new name is being spoken of — Dain Garrick the Scarred, of the Great Coliseum; survived the fighting that killed The Nine-Year Master.",
-        "tier": "murmur",
-        "section": "world",
-        "kind": "birth",
-        "figureId": "person-38142c095a11e40d",
-        "locationId": "the_great_coliseum",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 4,
-        "worldDay": 168,
-        "text": "A new name is being spoken of — Torv Dray the Unbroken Line, sent by the Great Coliseum to take up what The Nine-Year Master left unfinished.",
-        "tier": "murmur",
-        "section": "world",
-        "kind": "birth",
-        "figureId": "person-d64cc46f179b367f",
-        "locationId": "the_great_coliseum",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 4,
         "worldDay": 168,
         "text": "The Still Lattice killed The Nine-Year Master. They had never met. The Nine-Year Master is not coming back.",
         "tier": "event",
@@ -1351,10 +1504,45 @@
         "figureId": "person-617fc1f9d32fdabd",
         "locationId": "the_great_coliseum",
         "placedBy": "figureId"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "The Scouring Hand has finished what they started — and found The Last Mercy standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Cinder Vael, the Wright Who Would Not Stop has finished what they started — and found The Last Mercy standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Doss Halveck has taken up Size Up — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Ragnar Solmyr has taken up Fighter's Read — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Ragnar Solmyr has taken up Ground Sense — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-15T23:21:38.054Z",
+    "lastSharedReadAt": "2026-12-15T23:27:23.197Z",
     "lastTickWorldDay": 168,
     "lastCanonWorldDay": 168,
     "lastGenCount": 4055,
@@ -1456,7 +1644,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 5,
+    "turnsSinceOffer": 7,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -7761,7 +7949,7 @@
         "untilDay": 348
       }
     },
-    "updatesToldTo": "2.39.28",
+    "updatesToldTo": "2.39.29",
     "newsLog": [
       {
         "day": 4,
@@ -8518,6 +8706,54 @@
         "worldDay": 168,
         "text": "The game was updated to v2.39.28 — 13 new, 62 fixed, 20 changed.",
         "loggedAt": "2026-12-15T23:21:49.184Z"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "The Scouring Hand has finished what they started — and found The Last Mercy standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-15T23:27:15.914Z"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Cinder Vael, the Wright Who Would Not Stop has finished what they started — and found The Last Mercy standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-15T23:27:15.914Z"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Doss Halveck has taken up Size Up — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-15T23:27:15.914Z"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Ragnar Solmyr has taken up Fighter's Read — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-15T23:27:15.914Z"
+      },
+      {
+        "day": 4,
+        "worldDay": 168,
+        "text": "Ragnar Solmyr has taken up Ground Sense — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-15T23:27:15.914Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.29",
+        "worldDay": 168,
+        "text": "The game was updated to v2.39.29 — 6 fixed.",
+        "loggedAt": "2026-12-15T23:27:15.914Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -8540,10 +8776,18 @@
         "target": "neth_the_stayed",
         "since": 112,
         "why": "Neth, Who Has Buried More Than She Has Known is still in the way"
+      },
+      "Breaking / Building": {
+        "by": "cinder_vael",
+        "target": "the_last_mercy",
+        "since": 168,
+        "why": "The Last Mercy is still in the way"
       }
     },
     "seatsSaid": [
-      "Life / Death|morvane_the_harvest|presses"
+      "Life / Death|morvane_the_harvest|presses",
+      "Breaking / Building|the_scouring_hand|presses",
+      "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
     "tierLossLog": [
@@ -8816,7 +9060,8 @@
           "[d1] [while away] Ragnar and Brynjar have covered ground, crossing into the first southern stretch of the Marchward and making camp at a waystone — still far from wherever they're bound, but their boots are worn and the miles are real.",
           "[d3] Left the Crow and Thistle heading widdershins around first light on day 3, after eating and paying. No word left for Brynjar.",
           "[d3] Left before first light heading widdershins — no stated destination. Doss offered the waygate chalk-board as the only realistic way to pass him a message.",
-          "[d4] [while away] Ragnar and Brynjar kept a steady pace south over the weeks, putting the high passes behind them and reaching the lowland roads."
+          "[d4] [while away] Ragnar and Brynjar kept a steady pace south over the weeks, putting the high passes behind them and reaching the lowland roads.",
+          "[d4] A Redline man at the Marchward fire-pits says Ragnar left alone, widdershins, before dawn two days back, and told nobody where he was going."
         ],
         "links": [
           "sera-of-the-stillhold",
@@ -9465,6 +9710,19 @@
         "createdDay": 4,
         "entityId": "halvex-coil",
         "updatedDay": 4
+      },
+      "grey-bearded-redline-man": {
+        "id": "grey-bearded-redline-man",
+        "label": "Orsk Haldane Brandt",
+        "kind": "person",
+        "facts": [
+          "[d4] Redline man at the third Marchward fire-pit"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 4,
+        "entityId": "grey-bearded-redline-man",
+        "updatedDay": 4
       }
     },
     "mergeUndo": [
@@ -9581,21 +9839,22 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.000730442726067,
-    "cerebral": 10.180435512257027,
-    "strategic": 10.91632826138578,
-    "ruthless": 1.0304772885838593,
-    "social": 8.65778626909044,
-    "cautious": 8.525012532199595,
-    "generous": 1.8448829593696818,
-    "patient": 1.318755329969307
+    "leadership": 3.8275693771164674,
+    "cerebral": 9.677776508839337,
+    "strategic": 10.377334553479857,
+    "ruthless": 0.9795974724600311,
+    "social": 9.205308072054098,
+    "cautious": 9.104090038422239,
+    "generous": 1.7537918632508038,
+    "patient": 1.2536417855520725,
+    "risky": 0.975
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "banner"
   ],
-  "actionCount": 67,
+  "actionCount": 69,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10733,8 +10992,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377111764,
-  "rev": 338,
+  "updatedAt": 1797377248399,
+  "rev": 349,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -10877,8 +11136,8 @@
           "entityId": "doss-halveck",
           "type": "npc",
           "birthWeight": 2,
-          "engagementScore": 2,
-          "tier": "fresh",
+          "engagementScore": 4,
+          "tier": "established",
           "rating": "R+",
           "provenance": {
             "playerKey": "player-7bxzzd",
@@ -10890,6 +11149,10 @@
             "why": "Doss is a named, established NPC the fiction has introduced as a central information source for the Sera thread and road"
           },
           "attentionHistory": [
+            {
+              "kind": "interact",
+              "day": 4
+            },
             {
               "kind": "interact",
               "day": 4
@@ -10906,11 +11169,14 @@
               "outcome": "progress"
             }
           ],
-          "lastAttentionDay": 4
+          "lastAttentionDay": 4,
+          "depthTier": "established"
         },
         "peopleSource": "generated",
         "domainsSource": "generated",
-        "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20stout%20woman%20in%20her%20mid-fifties%2C%20broad%20through%20the%20shoulders%2C%20heavy-handed%20in%20the%20way%20of%20someone%20who%20has%20carried%20kegs%20since%20she%20was%20fifteen.%20Skin%20the%20colour%20of%20old%20oak%2C%20short%20grey%20hair%20kept%20close%20to%20%2C%20character%20portrait%2C%20named%20Doss%20Halveck%2C%20Innkeep%20of%20the%20Crow%20and%20Thistle%20%E2%80%94%20she%20has%20outlasted%20three%20wars%20and%20two%20owners%2C%20and%20the%20place%20is%20hers%2C%20Unhurried%20and%20direct%20%E2%80%94%20speaks%20the%20way%20she%20sets%20a%20plate%20down%2C%20no%20wasted%20motion.%20Does%20not%20soften%20thing%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=512&height=640&seed=21992&nologo=true"
+        "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20stout%20woman%20in%20her%20mid-fifties%2C%20broad%20through%20the%20shoulders%2C%20heavy-handed%20in%20the%20way%20of%20someone%20who%20has%20carried%20kegs%20since%20she%20was%20fifteen.%20Skin%20the%20colour%20of%20old%20oak%2C%20short%20grey%20hair%20kept%20close%20to%20%2C%20character%20portrait%2C%20named%20Doss%20Halveck%2C%20Innkeep%20of%20the%20Crow%20and%20Thistle%20%E2%80%94%20she%20has%20outlasted%20three%20wars%20and%20two%20owners%2C%20and%20the%20place%20is%20hers%2C%20Unhurried%20and%20direct%20%E2%80%94%20speaks%20the%20way%20she%20sets%20a%20plate%20down%2C%20no%20wasted%20motion.%20Does%20not%20soften%20thing%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=512&height=640&seed=21992&nologo=true",
+        "history": "Doss came to the Crow and Thistle at nineteen as a scullion, when the place still belonged to Aubin Varrick, who drank and gambled and let the cellar rot. She was there the winter the garrison from Tessel Gate came through half-frozen and paid in forged marks, and she was the one who noticed the marks were forged and quietly swapped them for a barrel of the good ale before Aubin could make a…",
+        "relationships": "Corin's sister, Imra Tarsk, runs the forge two streets over and sends her the cheapest iron for the kitchen blades; they quarrel every time they meet and neither would miss it. Doss pays a retired sergeant named Hobb Vell, who lost a leg at Tessel Gate, to sit the common room on bad nights and keep the drunks from the stairs; she does not pay him much, and he has never once asked for more. She…"
       },
       "sera": {
         "schemaVersion": 1,
@@ -11216,13 +11482,13 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 33,
+    "the_center": 35,
     "the_palelands": 3
   },
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "order_sense": 4,
+      "order_sense": 5,
       "read_the_fight": 7
     },
     "coActivations": {},
@@ -11239,8 +11505,13 @@
       }
     ],
     "lastUsed": {
-      "order_sense": 71,
+      "order_sense": 168,
       "read_the_fight": 71
+    },
+    "grounds": {
+      "order_sense": [
+        "waygate"
+      ]
     }
   },
   "customAbilities": {},
@@ -11265,6 +11536,18 @@
       "text": "Maret Threnwick was the debt cord's named debtor — a seven-year-old personal debt with a restricted creditor inside the Stillhold, filed under mechanisms that kept the other name invisible from outside inquiry.",
       "day": 1,
       "subjectId": "maret-threnwick"
+    },
+    {
+      "id": "f4",
+      "text": "Ragnar Solmyr drilled the Drill Ward yards and drank at the Marchward fire-pits two nights ago, then left before dawn widdershins, alone, with a pack. The grey-bearded Redline man at the third pit saw him go, and Ragnar left no word about where.",
+      "day": 4,
+      "subjectId": null,
+      "by": "Ragnar Solmyr",
+      "at": "the Marchward fire-pits",
+      "saw": [
+        "ragnar-solmyr",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -11339,14 +11622,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:25:06.990Z",
+      "lastAt": "2026-12-15T23:26:34.128Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 3
+      "beats": 5
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797377045615,
+  "syncedAt": 1797377111764,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -11358,29 +11641,35 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 64,
-    "choices": 64,
-    "scene": 64,
-    "npcUpdates": 56,
+    "sceneSummary": 66,
+    "choices": 66,
+    "scene": 66,
+    "npcUpdates": 58,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 8,
-    "timeOps": 56,
-    "codexUpdates": 46,
-    "sceneEnded": 21,
-    "characterDeltas": 25,
+    "timeOps": 57,
+    "codexUpdates": 47,
+    "sceneEnded": 23,
+    "characterDeltas": 27,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
-    "questUpdates": 5,
+    "questUpdates": 7,
     "stageOps": 2,
-    "factUpdates": 2,
-    "names": 2
+    "factUpdates": 3,
+    "names": 4,
+    "threadOps": 1
   },
-  "_opTurns": 64,
+  "_opTurns": 66,
   "_opLedger": {
     "offer": {
       "applied": 10,
+      "rejected": 0,
+      "lastWhy": null
+    },
+    "threadOps": {
+      "applied": 1,
       "rejected": 0,
       "lastWhy": null
     }
@@ -11482,22 +11771,23 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 11,
-    "careful": 10,
+    "careful": 11,
     "help": 3,
     "plan": 3,
     "guard": 1,
     "sustain": 2,
     "study": 9,
-    "travel": 13,
+    "travel": 14,
     "ask": 2,
-    "lead": 1,
+    "lead": 2,
     "scout": 8,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
     "investigate": 1,
     "analyze": 1,
-    "persuade": 1
+    "persuade": 2,
+    "risky": 1
   },
   "aptitudeEarnCount": {
     "banner": 1,
@@ -11774,7 +12064,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 4
@@ -11902,7 +12192,7 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 9,
       "grewDay": 4
@@ -11966,7 +12256,7 @@
     "power_wayhouse_compact": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 4
@@ -11978,7 +12268,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 4
@@ -11986,7 +12276,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 4
@@ -12014,7 +12304,7 @@
     "power_the_ones_called": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 4
@@ -12022,7 +12312,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 4
@@ -12090,7 +12380,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_hanging_weather": {
@@ -12147,9 +12437,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 3,
+    "acts": 4,
     "sent": {
-      "scene": 2,
+      "scene": 3,
       "journey": 1
     },
     "missed": 1,
@@ -12168,17 +12458,38 @@
         "n": 2
       }
     },
-    "n": 3
+    "n": 5,
+    "since": "2026-12-15T23:26:35.639Z",
+    "beats": 1,
+    "asked": 1,
+    "failed": 0,
+    "ms": 1489,
+    "read": 1259,
+    "wrote": 69,
+    "up": 0,
+    "down": 0,
+    "held": 0,
+    "talk": 0,
+    "moves": [],
+    "refused": [
+      {
+        "day": 4,
+        "name": "Doss Halveck",
+        "by": "you asked nothing about Ragnar, passed through without drawing notice",
+        "why": "that was talk",
+        "mind": true
+      }
+    ]
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 3,
-    "choices": 10,
-    "fitting": 5,
+    "turns": 5,
+    "choices": 18,
+    "fitting": 10,
     "hardestFits": 1,
-    "hard": 2,
-    "withCompany": 3,
+    "hard": 4,
+    "withCompany": 5,
     "theirs": 1,
     "reach": 0
   },
@@ -12189,11 +12500,11 @@
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 3,
+    "read": 5,
     "found": 0,
     "last": []
   },
-  "_sincePair": 8,
+  "_sincePair": 10,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12210,7 +12521,7 @@
       "day": 4,
       "beats": 2,
       "at": "the_crossing",
-      "on": true,
+      "on": false,
       "seen": 4,
       "is": "mystery",
       "answer": "Ragnar left before first light deliberately, moving widdershins away from the north road. He read what the record-hall debt meant—a leash held by someone in power—and chose to draw that attention away from Brynjar's path. He owed Brynjar a clean road forward, and saw that his presence would bring pursuit.",
@@ -12221,7 +12532,8 @@
         },
         {
           "what": "Word from a traveller or a warden's report: a hard-built man with a jawbone necklace, moving through settlements widdershins, three days north",
-          "where": "The Crow and Thistle common room talk, or a Marcher posting at the Marchward yards"
+          "where": "The Crow and Thistle common room talk, or a Marcher posting at the Marchward yards",
+          "found": 4
         },
         {
           "what": "A cache left at a known meeting point—spare coin, a map, supplies—with a mark only Brynjar would read",
@@ -12251,7 +12563,7 @@
         "The road north: Mudrun or Longshore"
       ],
       "day": 4,
-      "beats": 2,
+      "beats": 4,
       "at": "the_crossing",
       "on": true,
       "seen": 4,
@@ -12300,9 +12612,61 @@
       "on": true,
       "seen": 4,
       "is": "mood"
+    },
+    {
+      "id": "m4",
+      "ask": "Ragnar left widdershins alone and told nobody where",
+      "asks": [
+        "Ragnar left widdershins alone and told nobody where"
+      ],
+      "day": 4,
+      "beats": 1,
+      "at": "the_crossing",
+      "on": true,
+      "seen": 4,
+      "is": "mystery",
+      "answer": "Ragnar read the debt-record and saw the leash would pull Brynjar into open pursuit. He left widdershins alone to draw the creditor's attention away from the northern road, keeping Brynjar's path clean. He owed Brynjar a debt of his own—one that ran deeper than the written one—and saw that his staying would make Brynjar's flight a hunted thing.",
+      "clues": [
+        {
+          "what": "Ragnar's jaw settled and confirmed in shape when Maret spoke the record-hall finding, the same way he processes a fight's tell—he knew what the debt meant before she finished",
+          "where": "The fire-pits on day 1, in the moment after Maret's hard stop"
+        },
+        {
+          "what": "Ragnar drilled the yards and drank at the pits the night before he left—the last things a man does when he is saying goodbye without words",
+          "where": "The Drill Ward and the Marchward fire-pits, two nights before dawn"
+        },
+        {
+          "what": "He paid for his broth and left before the bells, with a pack, no destination named, moving widdershins away from the north road Brynjar wrote on the board",
+          "where": "The Marchward, first light, confirmed by Doss Halveck and Orsk Haldane Brandt"
+        },
+        {
+          "what": "The grey-bearded man at the third pit says Ragnar said nothing about a message and that if he wanted to be found, he would have told someone where to look",
+          "where": "The third fire-pit, the Marchward, spoken to Brynjar standing over the flame"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "brynjar-andyrsson-thread",
+        "name": "Brynjar Andyrsson's Question"
+      },
+      "why": "What one person owes another is not always written down, and sometimes it costs more to pay than to stay silent. Ragnar paid it in silence.",
+      "herring": "Ragnar left before Brynjar wrote his name on the Hub Hall chalk-board, so it appears he never saw the message.",
+      "really": "Ragnar knew the creditor would come looking. He drew that hunt widdershins and down, away from the northern port-roads where Brynjar means to sail. What Brynjar owes the record-hall is now Ragnar's problem to carry, and Ragnar chose that…",
+      "end": "The widdershins trail runs long and winds through places where the Redline knows how to disappear. Without Ragnar to follow or question, Brynjar has only the grey-bearded man's words: a direction that leads nowhere, and silence that is complete.",
+      "ending": "cold",
+      "left": {
+        "how": "cold",
+        "what": "Four days on, the trail cools past following. Ragnar wanted distance between himself and the northern road, and by then he will have it. No word comes back.",
+        "days": 4
+      },
+      "by": [
+        "Ragnar Solmyr"
+      ],
+      "since": 4,
+      "filed": 3
     }
   ],
-  "_caseNo": 3,
+  "_caseNo": 4,
   "storyBefore": [],
   "_ends": {
     "days": [
@@ -12314,5 +12678,28 @@
         "told": 0
       }
     ]
+  },
+  "_cases": {
+    "since": "2026-12-15T23:25:54.444Z",
+    "asked": 0,
+    "failed": 0,
+    "cut": 0,
+    "mystery": 0,
+    "back": 0,
+    "owed": 0,
+    "mood": 0,
+    "same": 0,
+    "bent": 0,
+    "clues": 1,
+    "loose": 0,
+    "answered": 0,
+    "letGo": 0,
+    "left": 0,
+    "cold": 0,
+    "moved": 0,
+    "ms": 0,
+    "read": 0,
+    "wrote": 0,
+    "log": []
   }
 }

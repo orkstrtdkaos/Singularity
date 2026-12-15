@@ -6500,8 +6500,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797368170126,
-  "rev": 90,
+  "updatedAt": 1797368182020,
+  "rev": 92,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -7544,8 +7544,8 @@
   "_opTurns": 21,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
-    "at": "2026-12-15T18:58:49.628Z",
-    "build": "2.39.13",
+    "at": "2026-12-15T20:56:11.160Z",
+    "build": "2.39.22",
     "results": [
       {
         "op": "jobOps",
@@ -7734,7 +7734,9 @@
       "type": "duel",
       "status": "active",
       "round": 1,
-      "log": [],
+      "log": [
+        "r1, the look: you don't look vs reveal → momentum 0"
+      ],
       "opponentHealth": 6,
       "opponentYieldAt": 2,
       "opponentMaxHealth": 6,
@@ -7781,12 +7783,14 @@
         "synthesized": true
       },
       "momentum": 0,
-      "opponentEnergy": 94,
+      "opponentEnergy": 89,
       "turn": {
-        "phase": "sense",
+        "phase": "action",
         "sel": {
           "sense": [],
-          "action": [],
+          "action": [
+            3
+          ],
           "bonus": []
         },
         "text": {
@@ -7794,11 +7798,141 @@
           "action": "",
           "bonus": ""
         },
-        "setupBonus": 0,
+        "setupBonus": -8,
         "bonusEarned": false,
-        "foeBonusEarned": false,
-        "senseDone": false,
-        "senseLine": ""
+        "foeBonusEarned": true,
+        "senseDone": true,
+        "senseLine": "You did not look. They read you first (-8 to your action). They read you well enough to take a bonus action."
+      },
+      "effects": [
+        {
+          "kind": "insight",
+          "label": "you have their measure",
+          "value": 3,
+          "roundsLeft": 2,
+          "applies": "always",
+          "side": "opponent",
+          "rank": 1,
+          "source": "sizes you up",
+          "from": "opponent"
+        }
+      ],
+      "pressure": {
+        "player": 0,
+        "opponent": 0
+      },
+      "spent": {
+        "player": false,
+        "opponent": false
+      },
+      "lastOppFn": "reveal",
+      "breakAt": {
+        "opponent": 10,
+        "player": null
+      },
+      "foeReadTier": 3,
+      "theatres": [
+        {
+          "scale": "individual",
+          "who": "the aggressor",
+          "why": null
+        }
+      ],
+      "yourScale": "party",
+      "overmatch": null,
+      "outweighed": null,
+      "lastOppReceipt": {
+        "roll": 6,
+        "chance": 45,
+        "degree": "success",
+        "action": {
+          "attribute": "mental",
+          "abilityLevel": 1,
+          "label": "sizes you up",
+          "axes": {}
+        },
+        "breakdown": {
+          "components": [
+            {
+              "label": "mental 4",
+              "value": 40
+            },
+            {
+              "label": "training",
+              "value": 0,
+              "zero": true
+            },
+            {
+              "label": "ability rank 1",
+              "value": 5
+            },
+            {
+              "label": "equipment",
+              "value": 0,
+              "zero": true
+            }
+          ],
+          "total": 45,
+          "clampedFrom": null,
+          "base": "mental",
+          "opposed": null
+        },
+        "critRoll": 12,
+        "crit": {
+          "successChance": 8,
+          "failChance": 11,
+          "successComponents": [
+            {
+              "label": "base",
+              "value": 5
+            },
+            {
+              "label": "ability rank 1",
+              "value": 3
+            }
+          ],
+          "failComponents": [
+            {
+              "label": "base",
+              "value": 12
+            },
+            {
+              "label": "ability rank 1",
+              "value": -1
+            }
+          ],
+          "successClampedFrom": null,
+          "failClampedFrom": null
+        },
+        "rawChance": 45,
+        "margin": 39,
+        "matchup": 0,
+        "intensity": "standard",
+        "tier": 1,
+        "function": "reveal",
+        "name": "sizes you up",
+        "effectMods": [],
+        "woven": null,
+        "targetChoice": {
+          "policy": "threat",
+          "why": "Test — describe 2026-12-13 is doing it the most harm",
+          "target": {
+            "id": "char-mxlhmu68",
+            "name": "Test — describe 2026-12-13",
+            "kind": "player",
+            "isPlayer": true,
+            "present": true,
+            "canAct": true,
+            "downed": null
+          }
+        }
+      },
+      "lastReadWasSense": true,
+      "senseTierEarned": 0,
+      "senseResist": {
+        "value": 12,
+        "label": "their natural guardedness",
+        "from": "passive"
       }
     }
   },

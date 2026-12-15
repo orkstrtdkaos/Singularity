@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 177,
+  "xp": 187,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -65,7 +65,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 84,
+  "energy": 87,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -127,42 +127,6 @@
         ]
       },
       "pinned": true
-    },
-    {
-      "id": null,
-      "name": "Marsh Duck",
-      "kind": "consumable",
-      "qty": 1,
-      "description": "A fat marsh duck, brought down with the hand-axe in the Mudrun reeds at dusk. Still warm.",
-      "effects": {
-        "energy": 15
-      },
-      "consumable": true,
-      "_contract": {
-        "verdict": "reject",
-        "missing": [
-          "id"
-        ],
-        "vague": []
-      }
-    },
-    {
-      "id": null,
-      "name": "Coot",
-      "kind": "consumable",
-      "qty": 1,
-      "description": "A plump coot taken in the Mudrun reeds, lean but good eating.",
-      "effects": {
-        "energy": 10
-      },
-      "consumable": true,
-      "_contract": {
-        "verdict": "reject",
-        "missing": [
-          "id"
-        ],
-        "vague": []
-      }
     }
   ],
   "deeds": [
@@ -198,6 +162,20 @@
       "spread": [],
       "day": 1,
       "worldDay": 23
+    },
+    {
+      "at": "2026-12-15T23:40:39.716Z",
+      "locationId": "gen-the-coast-road-toward-the-mudrun",
+      "communityId": null,
+      "description": "Fed the whole Mudrun boat-yard from his own kill after being turned away for passage",
+      "tags": [
+        "generosity",
+        "road"
+      ],
+      "weight": 1,
+      "spread": [],
+      "day": 7,
+      "worldDay": 168
     }
   ],
   "relationships": {},
@@ -327,17 +305,42 @@
         "degree": "success",
         "at": "2026-12-15T23:39:43.462Z",
         "day": 7
+      },
+      {
+        "player": "Pluck and spit the birds yourself, and offer the crews a hot meal before dark for a word at first light",
+        "summary": "Brynjar fed the Mudrun crews with the duck and coot he took; the woman with the mallet pointed him to the grey keel, a brother's boat that sails north at first light. Ragnar's trail stays cold.",
+        "narration": "You sit on an upturned bucket in the last of the light and pluck the marsh duck and the coot where the whole yard can see you do it. Feathers drift down across the mud, and Freki snaps at the ones that blow back toward him. You gut the birds clean, and when the hand-axe splits the breastbones the smell carries down the bank. The stooped man looks over from his lamp, and the girl at the prop stops what she is doing and does not pretend otherwise.\n\nThe woman with the mallet lets you set the birds on a green spit at her fire, but she does not take the meal for herself. She calls the other crews over and the whole bank comes, eight or nine of them with bowls and tarred hands, and the fat starts spitting in the coals. Nobody thanks you. The stooped man holds his bowl out first, and the girl takes a leg and eats it standing, one eye on the hound. The woman wipes her fingers on her apron. \"A hull is a hull. I can't put you on mine.\" She tips her head at the stooped man. \"His second boat goes north at first light, crewed by his brother, who owes him nothing. Say it to the brother at the grey keel, with a bird in your hand and your name on it. He won't turn down a meal.\"\n\nYou eat what is left, the dark meat off the coot's back, and give the bones to Freki. The grey keel sits apart at the end of the mudbank with a lamp already lit inside it. Of Ragnar there has been nothing since the fire-pits at the Marchward. The Redline knows how to be unfollowed, and a trail that goes widdershins alone and says nothing does not get shorter by asking the mud about it. Whatever he went to do, he did not want you in it. You are done chasing his back across the Marches. What was sworn on your father's name is waiting where it was left, past the water.\n\n*− Marsh Duck — taken from you.*\n*− Coot — taken from you.*",
+        "degree": "success",
+        "at": "2026-12-15T23:40:39.753Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          },
+          {
+            "k": "p",
+            "id": "ragnar-solmyr",
+            "name": "Ragnar Solmyr",
+            "said": "Ragnar",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You take the hand-axe and go into the reeds while the light is still orange, leaving the waterskin and the pack against a hull-prop where the woman with the mallet can see them. Freki follows at your knee. The mud sucks at your boots, and you stay on the stems that hold. A hundred paces in, he stops dead with his nose pointed at a channel of black standing water, and you lower yourself behind a clump of bulrush and wait.\n\nThe heron-flock comes in low as the light goes grey. You take the throw from a kneeling crouch, flat and quick, the way you were taught to throw for a rabbit in a hedge. The axe turns once and takes a fat marsh duck across the neck. It thrashes, and Freki is on it before the reeds settle. You come back with two more birds than you went in for. The second was a fool of a coot that stood and watched you.\n\nThe mudbank has gone grey by the time you walk out of the reeds. Woodsmoke still hangs past the last hull, and the mallet has stopped. The woman looks up from the fire and counts the birds in your hand, then looks at your face. She says nothing yet. The crews are lighting lamps, and the boats leave at first light.\n\n*✦ Marsh Duck — added to your pack.*\n*✦ Coot — added to your pack.*",
-      "sceneSummary": "Brynjar hunted the Mudrun reeds at dusk with the hand-axe and came back with a marsh duck and a coot to trade for a berth.",
+      "narration": "You sit on an upturned bucket in the last of the light and pluck the marsh duck and the coot where the whole yard can see you do it. Feathers drift down across the mud, and Freki snaps at the ones that blow back toward him. You gut the birds clean, and when the hand-axe splits the breastbones the smell carries down the bank. The stooped man looks over from his lamp, and the girl at the prop stops what she is doing and does not pretend otherwise.\n\nThe woman with the mallet lets you set the birds on a green spit at her fire, but she does not take the meal for herself. She calls the other crews over and the whole bank comes, eight or nine of them with bowls and tarred hands, and the fat starts spitting in the coals. Nobody thanks you. The stooped man holds his bowl out first, and the girl takes a leg and eats it standing, one eye on the hound. The woman wipes her fingers on her apron. \"A hull is a hull. I can't put you on mine.\" She tips her head at the stooped man. \"His second boat goes north at first light, crewed by his brother, who owes him nothing. Say it to the brother at the grey keel, with a bird in your hand and your name on it. He won't turn down a meal.\"\n\nYou eat what is left, the dark meat off the coot's back, and give the bones to Freki. The grey keel sits apart at the end of the mudbank with a lamp already lit inside it. Of Ragnar there has been nothing since the fire-pits at the Marchward. The Redline knows how to be unfollowed, and a trail that goes widdershins alone and says nothing does not get shorter by asking the mud about it. Whatever he went to do, he did not want you in it. You are done chasing his back across the Marches. What was sworn on your father's name is waiting where it was left, past the water.\n\n*− Marsh Duck — taken from you.*\n*− Coot — taken from you.*",
+      "sceneSummary": "Brynjar fed the Mudrun crews with the duck and coot he took; the woman with the mallet pointed him to the grey keel, a brother's boat that sails north at first light. Ragnar's trail stays cold.",
       "choices": [
         {
-          "label": "Lay the birds at the woman's fire and ask what they are worth to her crew",
+          "label": "Carry a roasted bird down to the grey keel and put your name to the brother",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "violence_peace": 0.2
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
@@ -356,37 +359,17 @@
           "_n": 0
         },
         {
-          "label": "Pluck and spit the birds yourself, and offer the crews a hot meal before dark for a word at first light",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "craft",
-            "negotiate"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Offer the whole catch and your watch through the night to the stooped man's crew, and say you will not leave the bank until they find you a place on a hull",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
+          "label": "Offer to haul and reset every keel on the bank at first light for the whole crew's goodwill, and a berth with it",
+          "attribute": "physical",
+          "subAttribute": "strength",
+          "axes": {
+            "destruction_creation": 0.2
+          },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "risky"
+            "lead",
+            "sustain"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -395,156 +378,279 @@
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
-          "askInDoubt": true,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Read the crews around the fire and learn which of them truly decides who rides north",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "chaos_order": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "order_sense",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
           "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Cook the catch at the free fire, eat, and let Freki have his share before you turn in",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "very easy",
+          "label": "Let Ragnar go and turn your mind to Javiksholm and the Jarl who burned it",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {
+            "violence_peace": -0.3
+          },
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "sustain"
+            "plan"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": true,
-          "ownWork": "routine",
+          "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          }
         }
       ],
-      "deeds": [],
+      "deeds": [
+        {
+          "description": "Fed the whole Mudrun boat-yard from his own kill after being turned away for passage",
+          "tags": [
+            "generosity",
+            "road"
+          ],
+          "weight": 1,
+          "communityId": null
+        }
+      ],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
-        "inventoryAdd": [
-          {
-            "name": "Marsh Duck",
-            "kind": "consumable",
-            "description": "A fat marsh duck, brought down with the hand-axe in the Mudrun reeds at dusk. Still warm.",
-            "consumable": true,
-            "effects": {
-              "energy": 15
-            }
-          },
-          {
-            "name": "Coot",
-            "kind": "consumable",
-            "description": "A plump coot taken in the Mudrun reeds, lean but good eating.",
-            "consumable": true,
-            "effects": {
-              "energy": 10
-            }
-          }
+        "energy": 8,
+        "inventoryRemove": [
+          "Marsh Duck",
+          "Coot"
         ],
         "xp": 5
       },
       "ledgerEvents": [],
-      "questUpdates": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "brynjar-andyrsson-thread",
+          "title": "Brynjar Andyrsson's Question",
+          "summary": "",
+          "giver": "",
+          "note": "The Mudrun crews were fed from the hunt; one brother's boat sails north at first light, the grey keel.",
+          "xpReward": 0
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "mudrun-mallet-woman",
+          "here": true,
+          "name": "Tamsin Reedwright",
+          "role": "boat-wright, Mudrun yard",
+          "age": 48,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A weathered boat-wright with a mallet in her hand and tar to the elbow, who speaks without unkindness.",
+          "note": "Ate with you at the fire and pointed you to her neighbour's brother at the grey keel.",
+          "learned": [
+            "knows every crew on the Mudrun bank"
+          ],
+          "skillsObserved": [
+            "boat-wrighting"
+          ]
+        },
+        {
+          "op": "meet",
+          "npcId": "mudrun-stooped-man",
+          "here": true,
+          "name": "Aldous Fenwick",
+          "role": "boat owner, Mudrun yard",
+          "age": 61,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "A stooped man who lights his lamp and watches the hound twice.",
+          "note": "Took the first bowl at the fire; his brother's boat leaves north at first light.",
+          "learned": [
+            "owns a second boat sailing north"
+          ],
+          "skillsObserved": []
+        },
+        {
+          "op": "meet",
+          "npcId": "mudrun-prop-girl",
+          "here": true,
+          "name": "Wren Fenwick",
+          "role": "boat hand, Mudrun yard",
+          "age": 17,
+          "sex": "female",
+          "gender": "girl",
+          "pronouns": "she/her",
+          "description": "A girl who works the hull props with her shoulder and does not look up.",
+          "note": "Ate a drumstick standing, one eye on Freki.",
+          "learned": [],
+          "skillsObserved": [
+            "hull-propping"
+          ]
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Brynjar fed the Mudrun boat crews from the marsh duck and coot he hunted; the crews still refused him a berth, but the woman with the mallet sent him to the grey keel, whose crew sails north at first light.",
+          "by": "Brynjar",
+          "at": "the Mudrun mudbank"
+        },
+        {
+          "op": "add",
+          "text": "The trail Ragnar left widdershins has gone cold: no word, no trace, and no one on the road who saw him go beyond the grey-bearded man at the fire-pits.",
+          "subjectId": "ragnar-solmyr",
+          "seenBy": [
+            "Brynjar"
+          ]
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "closed",
+          "id": "m4",
+          "how": "The widdershins trail runs cold; Ragnar left no word and Brynjar lets him go."
+        }
+      ],
       "scene": {
-        "setting": "Outdoors on the Mudrun's mudbank at dusk, coming out of the reeds into the last grey light among the tarred flat-bottomed boats propped on their keels. Woodsmoke hangs past the last hull, and the wind off the water is cooling.",
+        "setting": "Outdoors on the Mudrun's mudbank in the last of the dusk, at a fire past the last hull. The tarred flat-bottomed boats stand on their props; the grey keel at the far end of the bank has a lamp lit inside it. The wind off the water is cool.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "at your knee, muddy to the shoulder, still smelling of duck"
+            "state": "at your knee, gnawing the coot's bones"
           },
           {
             "name": "the woman with the mallet",
-            "state": "at her fire, looking from the birds to your face"
+            "state": "at her fire, wiping her hands, done with the matter"
           },
           {
             "name": "the stooped man",
-            "state": "at his hull, lighting a lamp"
+            "state": "eating from his bowl at the fire"
           },
           {
             "name": "the girl at the prop",
-            "state": "stowing tools under the hull, glancing at the birds"
+            "state": "eating a drumstick standing"
+          },
+          {
+            "name": "the other crews",
+            "state": "eight or nine of them around the fire with bowls"
           }
         ],
         "objects": [
+          "the fire with the spit and the bones",
           "tarred flat-bottomed boats on props",
-          "Waterskin, full",
+          "Waterskin",
           "Traveler's Pack",
           "Hand-Axe",
           "Round Shield",
-          "a marsh duck and a coot",
-          "the carters' fire past the last hull"
+          "the grey keel at the end of the bank, lamp lit"
         ],
         "threads": [
           "no berth on a northbound boat, which leave at first light",
-          "Ragnar left widdershins alone and told nobody where",
           "your hunger after a day on short rations"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "gen-the-coast-road-toward-the-mudrun",
-          "here": false
-        }
-      ],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
       "timeOps": {
-        "hoursPassed": 1.5,
-        "why": "an hour or so in the reeds, hunting till dusk"
+        "hoursPassed": 1,
+        "why": "plucking, gutting and roasting the birds, then the crews eating together"
       },
-      "sceneEnded": false
+      "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        },
+        {
+          "k": "p",
+          "id": "ragnar-solmyr",
+          "name": "Ragnar Solmyr",
+          "said": "Ragnar",
+          "card": "npc"
+        }
+      ]
     },
     "sceneState": {
-      "setting": "Outdoors on the Mudrun's mudbank at dusk, coming out of the reeds into the last grey light among the tarred flat-bottomed boats propped on their keels. Woodsmoke hangs past the last hull, and the wind off the water is cooling.",
+      "setting": "Outdoors on the Mudrun's mudbank in the last of the dusk, at a fire past the last hull. The tarred flat-bottomed boats stand on their props; the grey keel at the far end of the bank has a lamp lit inside it. The wind off the water is cool.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "at your knee, muddy to the shoulder, still smelling of duck"
+          "state": "at your knee, gnawing the coot's bones"
         },
         {
           "name": "the woman with the mallet",
-          "state": "at her fire, looking from the birds to your face"
+          "state": "at her fire, wiping her hands, done with the matter"
         },
         {
           "name": "the stooped man",
-          "state": "at his hull, lighting a lamp"
+          "state": "eating from his bowl at the fire"
         },
         {
           "name": "the girl at the prop",
-          "state": "stowing tools under the hull, glancing at the birds"
+          "state": "eating a drumstick standing"
+        },
+        {
+          "name": "the other crews",
+          "state": "eight or nine of them around the fire with bowls"
         }
       ],
       "objects": [
+        "the fire with the spit and the bones",
         "tarred flat-bottomed boats on props",
-        "Waterskin, full",
+        "Waterskin",
         "Traveler's Pack",
         "Hand-Axe",
         "Round Shield",
-        "a marsh duck and a coot",
-        "the carters' fire past the last hull"
+        "the grey keel at the end of the bank, lamp lit"
       ],
       "threads": [
         "no berth on a northbound boat, which leave at first light",
-        "Ragnar left widdershins alone and told nobody where",
         "your hunger after a day on short rations"
       ]
     },
-    "beats": 9,
+    "beats": 10,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
-    "day": 7,
-    "hour": 8,
-    "realAnchor": null
+    "day": 8,
+    "hour": 6,
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -606,14 +712,14 @@
         "s2"
       ],
       "progress": [
-        "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north.",
         "Brynjar fed himself and Freki at a carters' fire-ring on the coast road, bound for the Mudrun.",
         "Brynjar rested at the carters' fire and weighed what Ragnar's silence means and where he might have gone.",
         "Brynjar left the carters' fire and pressed on up the coast road toward the Mudrun and a northbound boat.",
         "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight.",
         "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats.",
         "Turned away by every Mudrun crew; the boats leave at first light and Brynjar has no berth yet.",
-        "Offered to guard every hull on the Mudrun mudbank through the night for a berth; refused by the crews. Still no passage north, and the boats leave at first light."
+        "Offered to guard every hull on the Mudrun mudbank through the night for a berth; refused by the crews. Still no passage north, and the boats leave at first light.",
+        "The Mudrun crews were fed from the hunt; one brother's boat sails north at first light, the grey keel."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1236,6 +1342,114 @@
         "day": 4
       },
       "met": 1
+    },
+    "mudrun-mallet-woman": {
+      "id": "mudrun-mallet-woman",
+      "name": "Tamsin Reedwright",
+      "role": "boat-wright, Mudrun yard",
+      "description": "A weathered boat-wright with a mallet in her hand and tar to the elbow, who speaks without unkindness.",
+      "firstMet": {
+        "locationId": "gen-the-coast-road-toward-the-mudrun",
+        "day": 7,
+        "worldDay": 168
+      },
+      "mintedWorldDay": 168,
+      "relationship": 0,
+      "history": [
+        "[d7] Ate with you at the fire and pointed you to her neighbour's brother at the grey keel."
+      ],
+      "knownFacts": [
+        "knows every crew on the Mudrun bank"
+      ],
+      "skillsObserved": [
+        "boat-wrighting"
+      ],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 48,
+      "domains": {
+        "primary": "wright"
+      },
+      "domainsSource": "role",
+      "lastSeen": {
+        "locationId": "gen-the-coast-road-toward-the-mudrun",
+        "day": 7
+      },
+      "met": 1
+    },
+    "mudrun-stooped-man": {
+      "id": "mudrun-stooped-man",
+      "name": "Aldous Fenwick",
+      "role": "boat owner, Mudrun yard",
+      "description": "A stooped man who lights his lamp and watches the hound twice.",
+      "firstMet": {
+        "locationId": "gen-the-coast-road-toward-the-mudrun",
+        "day": 7,
+        "worldDay": 168
+      },
+      "mintedWorldDay": 168,
+      "relationship": 0,
+      "history": [
+        "[d7] Took the first bowl at the fire; his brother's boat leaves north at first light."
+      ],
+      "knownFacts": [
+        "owns a second boat sailing north"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 61,
+      "domains": {
+        "primary": "stillhold"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "gen-the-coast-road-toward-the-mudrun",
+        "day": 7
+      },
+      "met": 1
+    },
+    "mudrun-prop-girl": {
+      "id": "mudrun-prop-girl",
+      "name": "Wren Fenwick",
+      "role": "boat hand, Mudrun yard",
+      "description": "A girl who works the hull props with her shoulder and does not look up.",
+      "firstMet": {
+        "locationId": "gen-the-coast-road-toward-the-mudrun",
+        "day": 7,
+        "worldDay": 168
+      },
+      "mintedWorldDay": 168,
+      "relationship": 0,
+      "history": [
+        "[d7] Ate a drumstick standing, one eye on Freki."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [
+        "hull-propping"
+      ],
+      "status": "active",
+      "sex": "female",
+      "gender": "girl",
+      "pronouns": "she/her",
+      "age": 17,
+      "isMinor": true,
+      "_gen": {
+        "romanceEligible": false
+      },
+      "domains": {
+        "primary": "stillhold"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "gen-the-coast-road-toward-the-mudrun",
+        "day": 7
+      },
+      "met": 1
     }
   },
   "placeMemory": {
@@ -1397,7 +1611,7 @@
       "flags": {},
       "lastVisit": 6,
       "vectorsKnown": [],
-      "seen": 7
+      "seen": 8
     }
   },
   "worldState": {
@@ -1740,7 +1954,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 18,
+    "turnsSinceOffer": 19,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9833,6 +10047,45 @@
         "createdDay": 3,
         "updatedDay": 6,
         "entityId": "gen-the-coast-road-toward-the-mudrun"
+      },
+      "mudrun-mallet-woman": {
+        "id": "mudrun-mallet-woman",
+        "label": "Tamsin Reedwright",
+        "kind": "person",
+        "facts": [
+          "[d7] boat-wright, Mudrun yard"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 7,
+        "entityId": "mudrun-mallet-woman",
+        "updatedDay": 7
+      },
+      "mudrun-stooped-man": {
+        "id": "mudrun-stooped-man",
+        "label": "Aldous Fenwick",
+        "kind": "person",
+        "facts": [
+          "[d7] boat owner, Mudrun yard"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 7,
+        "entityId": "mudrun-stooped-man",
+        "updatedDay": 7
+      },
+      "mudrun-prop-girl": {
+        "id": "mudrun-prop-girl",
+        "label": "Wren Fenwick",
+        "kind": "person",
+        "facts": [
+          "[d7] boat hand, Mudrun yard"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 7,
+        "entityId": "mudrun-prop-girl",
+        "updatedDay": 7
       }
     },
     "mergeUndo": [
@@ -9949,17 +10202,17 @@
     ]
   },
   "tendencies": {
-    "leadership": 2.971455483338538,
-    "cerebral": 8.372212868865972,
-    "strategic": 9.056232199403427,
-    "ruthless": 0.7604905343868205,
-    "social": 9.07197832544446,
-    "cautious": 13.384721536351678,
-    "generous": 1.361520572258602,
-    "patient": 1.810830845567184,
-    "risky": 0.7569213803350267,
-    "craft": 0.8375915934997556,
-    "carousing": 1.950625
+    "leadership": 2.8971690962550745,
+    "cerebral": 8.162907547144323,
+    "strategic": 8.82982639441834,
+    "ruthless": 0.7414782710271499,
+    "social": 9.845178867308348,
+    "cautious": 13.050103497942887,
+    "generous": 1.3274825579521368,
+    "patient": 1.7655600744280044,
+    "risky": 0.7379983458266509,
+    "craft": 1.8166518036622619,
+    "carousing": 1.901859375
   },
   "aptitudes": [
     "silver_tongue",
@@ -9967,7 +10220,7 @@
     "stalwart",
     "banner"
   ],
-  "actionCount": 79,
+  "actionCount": 80,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11121,8 +11374,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377986330,
-  "rev": 369,
+  "updatedAt": 1797378039753,
+  "rev": 370,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11701,7 +11954,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 46,
+    "the_center": 47,
     "the_palelands": 3
   },
   "practice": {
@@ -11750,7 +12003,7 @@
   },
   "customAbilities": {},
   "companionBonds": {
-    "bristle": 1.25
+    "bristle": 1.75
   },
   "establishedFacts": [
     {
@@ -11782,6 +12035,25 @@
         "ragnar-solmyr",
         "bristle"
       ]
+    },
+    {
+      "id": "f5",
+      "text": "Brynjar fed the Mudrun boat crews from the marsh duck and coot he hunted; the crews still refused him a berth, but the woman with the mallet sent him to the grey keel, whose crew sails north at first light.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Brynjar",
+      "at": "the Mudrun mudbank",
+      "saw": [
+        "bristle"
+      ]
+    },
+    {
+      "id": "ragnar-solmyr",
+      "text": "The trail Ragnar left widdershins has gone cold: no word, no trace, and no one on the road who saw him go beyond the grey-bearded man at the fire-pits.",
+      "day": 8,
+      "subjectId": "ragnar-solmyr",
+      "at": "The Coast Road Toward The Mudrun",
+      "saw": []
     }
   ],
   "teachers": {},
@@ -11856,14 +12128,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:39:43.314Z",
+      "lastAt": "2026-12-15T23:40:39.716Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 16
+      "beats": 17
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797377801857,
+  "syncedAt": 1797377983462,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -11875,28 +12147,28 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 77,
-    "choices": 77,
-    "scene": 77,
-    "npcUpdates": 62,
+    "sceneSummary": 78,
+    "choices": 78,
+    "scene": 78,
+    "npcUpdates": 63,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 68,
+    "timeOps": 69,
     "codexUpdates": 47,
-    "sceneEnded": 31,
-    "characterDeltas": 38,
+    "sceneEnded": 32,
+    "characterDeltas": 39,
     "offer": 9,
-    "deeds": 1,
+    "deeds": 2,
     "standingOps": 1,
-    "questUpdates": 17,
+    "questUpdates": 18,
     "stageOps": 2,
-    "factUpdates": 3,
-    "names": 11,
-    "threadOps": 1,
+    "factUpdates": 4,
+    "names": 12,
+    "threadOps": 2,
     "_drains": 1
   },
-  "_opTurns": 77,
+  "_opTurns": 78,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11904,7 +12176,7 @@
       "lastWhy": null
     },
     "threadOps": {
-      "applied": 1,
+      "applied": 2,
       "rejected": 0,
       "lastWhy": null
     },
@@ -11920,6 +12192,11 @@
         "text": "Approached a Redline Warrior as a peer, named the task plainly, and earned his name and his company",
         "weight": 1,
         "day": 1
+      },
+      {
+        "text": "Fed the whole Mudrun boat-yard from his own kill after being turned away for passage",
+        "weight": 1,
+        "day": 7
       }
     ]
   },
@@ -12013,7 +12290,7 @@
   "_applyFailures": null,
   "_debtReceipts": [],
   "skillUses": {
-    "negotiate": 12,
+    "negotiate": 13,
     "careful": 16,
     "help": 3,
     "plan": 3,
@@ -12031,7 +12308,7 @@
     "analyze": 1,
     "persuade": 3,
     "risky": 1,
-    "craft": 1,
+    "craft": 2,
     "gamble": 2,
     "defend": 1
   },
@@ -12703,9 +12980,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 9,
+    "acts": 10,
     "sent": {
-      "scene": 8,
+      "scene": 9,
       "journey": 1
     },
     "missed": 1,
@@ -12729,7 +13006,7 @@
         "over": true
       }
     },
-    "n": 16,
+    "n": 17,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 2,
     "asked": 2,
@@ -12752,16 +13029,16 @@
       }
     ]
   },
-  "_ideaAgo": 3,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 16,
-    "choices": 57,
-    "fitting": 36,
-    "hardestFits": 8,
-    "hard": 14,
-    "withCompany": 16,
-    "theirs": 4,
+    "turns": 17,
+    "choices": 60,
+    "fitting": 39,
+    "hardestFits": 9,
+    "hard": 15,
+    "withCompany": 17,
+    "theirs": 5,
     "reach": 2
   },
   "_choiceLed": [
@@ -12771,11 +13048,11 @@
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 16,
+    "read": 17,
     "found": 0,
     "last": []
   },
-  "_sincePair": 21,
+  "_sincePair": 22,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12898,7 +13175,7 @@
       "day": 4,
       "beats": 12,
       "at": "the_crossing",
-      "on": true,
+      "on": false,
       "seen": 7,
       "is": "mystery",
       "answer": "Ragnar read the debt-record and saw the leash would pull Brynjar into open pursuit. He left widdershins alone to draw the creditor's attention away from the northern road, keeping Brynjar's path clean. He owed Brynjar a debt of his own—one that ran deeper than the written one—and saw that his staying would make Brynjar's flight a hunted thing.",
@@ -12939,7 +13216,9 @@
         "Ragnar Solmyr"
       ],
       "since": 4,
-      "filed": 3
+      "filed": 3,
+      "cold": 8,
+      "coldHow": "The widdershins trail runs long and winds through places where the Redline knows how to disappear. Without Ragnar to follow or question, Brynjar has only the grey-bearded man's words: a direction that leads nowhere, and silence that is complete."
     },
     {
       "id": "m5",
@@ -12948,10 +13227,10 @@
         "your hunger after a day on short rations"
       ],
       "day": 6,
-      "beats": 5,
+      "beats": 6,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 7,
+      "seen": 8,
       "is": "mystery",
       "answer": "Your belly is hollow because you rationed hard yesterday to make the supplies stretch. You ate half-portions to keep the pack weight down and the pace fast, knowing Ragnar drew pursuit away but not knowing how long the leash would stay drawn. It is a choice, not a deprivation. You move faster on short rations than on a full belly; fear reads the math the same way hunger does.",
       "clues": [
@@ -13027,10 +13306,10 @@
         "no berth on a northbound boat, which leave at first light"
       ],
       "day": 6,
-      "beats": 2,
+      "beats": 3,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 7,
+      "seen": 8,
       "is": "mystery",
       "answer": "No berth is open because the boats are full with cargo and crew, and you arrived at the wrong hour—after hiring is done for the day. First light brings departure; the work is finished now. The mudbank operates on the rhythm of tidal and daylight work. Passage north costs coin or labor, and both are settled in daylight hours. You have neither coin nor time before the boats leave.",
       "clues": [
@@ -13062,22 +13341,6 @@
   ],
   "_caseNo": 7,
   "storyBefore": [
-    {
-      "player": "Let it rest, go back to the Crow and Thistle, and decide in the morning whether Mudrun or Longshore",
-      "summary": "Brynjar left the fire-pits, returned to the Crow and Thistle, and went to bed to choose between the Mudrun and Longshore in the morning.",
-      "narration": "You let the fire-pits go. The third ring is down to coals, and the grey-bearded man has turned his bowl over on his knee and stopped watching you. Freki rises when you do and falls in at your heel without being called.\n\nThe lane back to the Crow and Thistle is empty at this hour. Your boots are loud on the packed earth, and the smoke thins behind you. Two doors along, a shutter closes. At the inn the common room is low and half-lit, the last few drinkers bent over their cups. Doss is wiping down the bar and looks up as you pass. She says nothing about Ragnar, and you ask nothing. She tips her chin toward the stair, and the second-door room is as you left it: straw bed, peg by the door, fire-bucket.\n\nYou hang the Round Shield on the peg and set the Hand-Axe within reach of the bed. Freki turns once and drops across the foot of it. Two roads lie north: the Mudrun, twenty days spinward, small flat-bottomed boats making coastal hops, or Longshore, sixty days out, where a deep-water hull can be hired. Ragnar is somewhere widdershins, alone, and he has not answered the board. You lie back with that unsettled and let the night take it. Morning will have to do the choosing.",
-      "at": "2026-12-15T23:26:34.142Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "doss",
-          "name": "Doss Halveck",
-          "said": "Doss",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Sleep through to morning, then choose the road north",
       "summary": "Brynjar slept through the night at the Crow and Thistle and woke in grey morning, ready to choose between the Mudrun and Longshore for the road north.",
@@ -13147,6 +13410,13 @@
         "plans": 0,
         "closed": 0,
         "told": 0
+      },
+      {
+        "day": 8,
+        "open": 0,
+        "plans": 0,
+        "closed": 0,
+        "told": 0
       }
     ]
   },
@@ -13166,7 +13436,7 @@
     "answered": 1,
     "letGo": 0,
     "left": 0,
-    "cold": 0,
+    "cold": 1,
     "moved": 0,
     "ms": 0,
     "read": 0,
@@ -13178,6 +13448,14 @@
         "ask": "the road north by the Mudrun to a coastal cargo boat",
         "is": "over",
         "by": "told",
+        "beats": 12
+      },
+      {
+        "day": 8,
+        "id": "m4",
+        "ask": "Ragnar left widdershins alone and told nobody where",
+        "is": "over",
+        "by": "cold",
         "beats": 12
       }
     ]
@@ -13253,10 +13531,18 @@
       "day": 6,
       "worldDay": 168,
       "actionCount": 77
+    },
+    {
+      "companionId": "bristle",
+      "kind": "deed",
+      "delta": 0.5,
+      "day": 7,
+      "worldDay": 168,
+      "actionCount": 79
     }
   ],
   "_framesTold": {
-    "warned": 1,
+    "warned": 2,
     "again": 0,
     "last": []
   }

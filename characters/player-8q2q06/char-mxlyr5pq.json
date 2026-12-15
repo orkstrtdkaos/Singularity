@@ -1075,7 +1075,7 @@
         "days": [
           3
         ],
-        "big": 1,
+        "big": 2,
         "log": [
           {
             "day": 3,
@@ -1098,6 +1098,19 @@
             "how": "you laid out all four drawings in order, showing the pattern you found",
             "want": "to know the full extent of what you have mapped before opening the ledgers",
             "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 3,
+            "scene": "5:3",
+            "turn": 5,
+            "did": "served",
+            "by": 0,
+            "how": "you swore to leave the rings whole and named only the keeper",
+            "want": "trust that you will not break the sealed boundary",
+            "from": "mind",
+            "cost": "you gave up asking the shed guardians and risked Sol's judgment",
+            "big": true,
             "held": "one scene moves them once"
           }
         ]
@@ -8168,8 +8181,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797296037616,
-  "rev": 245,
+  "updatedAt": 1797296051895,
+  "rev": 248,
   "corrections": [
     {
       "kind": "purse",
@@ -10614,11 +10627,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 29,
+    "asked": 30,
     "failed": 0,
-    "ms": 35463,
-    "read": 79396,
-    "wrote": 1707,
+    "ms": 36373,
+    "read": 82756,
+    "wrote": 1724,
     "against": 1,
     "out": 2,
     "untold": 0,
@@ -11572,7 +11585,7 @@
         "costed": 11,
         "plain": 60074,
         "kept": 504915,
-        "checked": 9,
+        "checked": 10,
         "read": 288245,
         "out": 2
       }
@@ -12026,7 +12039,50 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Motet Tidewell was taught the old counts by the hand that tied the closed ring and reads closing paths at the Brine Stair. The keeper of the shut count left before the Threnodist halls were built, and Motet holds what that keeper held: the knowledge of how the rings were bound and why. Motet Tidewell was chosen as the third student of the hand that tied the closed ring to carry the keeper's work forward when the keeper took the shut count and left the quarter.",
+      "clues": [
+        {
+          "what": "Whether Motet Tidewell will speak of the hand that tied the closed ring and what the keeper of the shut count was bound to guard",
+          "where": "Motet Tidewell at the Brine Stair"
+        },
+        {
+          "what": "What the closed ring closes over, and why it was made to stay shut",
+          "where": "Motet Tidewell's reading of the old counts"
+        },
+        {
+          "what": "Whether the thin door's closing path matches the closed ring's wind",
+          "where": "Motet Tidewell's work with closing paths at the Brine Stair"
+        },
+        {
+          "what": "The sign the keeper of the shut count used to mark their work",
+          "where": "Sol Tidewell's ledger, now matched against Motet's records"
+        },
+        {
+          "what": "Whether Motet Tidewell will teach Maren to read closing paths before the thin door shuts",
+          "where": "Motet Tidewell's choice, given what Sol has told her"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "why": "The thin door's logic runs on closing paths. Motet Tidewell reads them and keeps the door at the Brine Stair. If Maren means to find the way out before the thin place closes on someone else, she must learn from the one…",
+      "herring": "Sol Tidewell guards the old counts and the closed ring's page, and might seem to hold the full answer. She holds only the record. Motet Tidewell holds the living practice of reading closing paths, which is what Maren needs.",
+      "end": "Motet Tidewell will recognize in Maren the same reading gift that the keeper of the shut count had, and will tell her what hand tied the rings and what path closes behind her.",
+      "left": {
+        "how": "somebody",
+        "what": "Sol Tidewell will tell Carol Lyall and Pell Anselm that Maren walked to the Brine Stair and spoke plainly of leaving the rings whole. Carol will know the oath held, and Pell will know Maren kept her promise to the shed floor.",
+        "who": "Sol Tidewell",
+        "days": 3
+      },
+      "by": [
+        "Motet Tidewell"
+      ],
+      "since": 3,
+      "filed": 12
     }
   ],
   "_caseNo": 15,
@@ -12058,11 +12114,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 8,
+    "asked": 9,
     "failed": 0,
     "cut": 1,
-    "mystery": 11,
-    "back": 6,
+    "mystery": 12,
+    "back": 7,
     "owed": 2,
     "mood": 2,
     "same": 3,
@@ -12073,9 +12129,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 182708,
-    "read": 44375,
-    "wrote": 14820,
+    "ms": 196968,
+    "read": 50631,
+    "wrote": 16071,
     "log": [
       {
         "day": 2,
@@ -12215,6 +12271,15 @@
         "to": "The Thin Door",
         "bigger": true,
         "why": "What Maren learns will show her whether she has been called to guard the held thing or to find a way to release it—and Sol cannot open the counts until she knows which one Maren has chosen."
+      },
+      {
+        "day": 3,
+        "id": "m15",
+        "ask": "Sol will walk Maren down to Motet Tidewell at the Brine Stair",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The thin door's logic runs on closing paths. Motet Tidewell reads them and keeps the door at the Brine Stair. If Maren means to find the way out before the thin place closes on someone else, she must learn from the one…"
       }
     ],
     "bent": 0
@@ -12245,15 +12310,15 @@
     },
     "n": 5,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 4,
-    "asked": 4,
+    "beats": 5,
+    "asked": 5,
     "failed": 0,
-    "ms": 8041,
-    "read": 5702,
-    "wrote": 673,
+    "ms": 10397,
+    "read": 7304,
+    "wrote": 863,
     "up": 1,
     "down": 1,
-    "held": 1,
+    "held": 2,
     "talk": 0,
     "moves": [
       {
@@ -12292,6 +12357,19 @@
         "how": "you laid out all four drawings in order, showing the pattern you found",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 3,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": 2,
+        "by": 0,
+        "now": 2,
+        "want": "trust that you will not break the sealed boundary",
+        "how": "you swore to leave the rings whole and named only the keeper",
+        "held": "one scene moves them once",
+        "from": "mind",
+        "cost": "you gave up asking the shed guardians and risked Sol's judgment"
       }
     ],
     "refused": [

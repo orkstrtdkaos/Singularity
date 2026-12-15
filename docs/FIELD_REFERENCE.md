@@ -39,7 +39,7 @@ file is replaced.**
 
 | bucket | n | means |
 |---|---|---|
-| ✅ **READ** | **104** | a play-path file names it outside a comment |
+| ✅ **READ** | **105** | a play-path file names it outside a comment |
 | ⛔ **DARK** | **14** | **no literal reader anywhere** — see the four lies below |
 | ⚠️ **CI-ONLY** | **2** | the only consumer is a test. **That is a real consumer for correctness and not one for play** |
 | ⚠️ **COLLISION** | **0** | the name is live, but on a *different owner* |
@@ -709,6 +709,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `subAttribute` | 27 | `root`×27 | ✅ READ | `affinities.js`, `battle_turn.js`, `choosing.js` |
 | `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `atwork.js`, `battle_turn.js`, `cityplan.js` |
 | `push` | 26 | `mechanic`×26 | ✅ READ | `affinities.js`, `arceffects.js`, `armory.js` |
+| `powerLook` | 24 | `root`×24 | ✅ READ | `battlescene.js`, `sheets.js`, `app.js` |
 | `backlash` | 23 | `root`×23 | ✅ READ | `gm.js`, `app.js` |
 | `conserveSuppresses` | 23 | `root`×23 | ✅ READ | `app.js` |
 | `imposes` | 21 | `tree`×21 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `melee.js` |

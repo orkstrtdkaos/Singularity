@@ -26791,13 +26791,14 @@ async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
   if (r.ok) {
     saveCharacter(character);
     const say = a => a.type === "world_event" ? "a ripple spreads through the world"
-      : a.type === "disposition" ? `${String(a.people).replace(/_/g, " ")} feel ${a.delta >= 0 ? "warmer" : "colder"} toward you`
+      : a.type === "disposition" ? `${traditionLabel(a.people).replace(/^The /, "the ")} feel ${a.delta >= 0 ? "warmer" : "colder"} toward you`
       : a.type === "npc_state" ? `${String(a.npc).replace(/_/g, " ")} is ${a.state}`
       : a.type === "ally" ? `${String(a.npc).replace(/_/g, " ")} stands with you`
       : a.type === "location_state" ? "a place changes"
       : a.type === "quest_seed" ? "a new thread opens"
-      : a.type === "codex_fact" ? "the record remembers" : null;
-    const changes = [...new Set((r.applied || []).map(say).filter(Boolean))];
+      : a.type === "codex_fact" && !learned.length ? "the record remembers" : null;
+    const learned = (o.effects || []).filter(e => e?.type === "codex_fact" && !e.secret && typeof e.text === "string" && e.text.trim()).map(e => `your Codex now says “${e.text.trim().replace(/\.$/, "")}”`);   // F283: say what it remembers
+    const changes = [...new Set([...learned, ...(r.applied || []).map(say).filter(Boolean)])];
     if (onDone) onDone(r, q, o, changes);
     else renderPlay(character.activeScene?.lastTurn || null, { aside: `${q.title} — ${o.name} (+${r.xp} xp).${changes.length ? "\n\nWhat changed: " + changes.join("; ") + "." : ""}` });
   } else alert(r.why || "Couldn't resolve.");
@@ -26805,7 +26806,7 @@ async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
 
 function renderStructuredQuestDetail(q) {
   const resolved = q.status !== "active";
-  const routes = routesForCharacter(q, character);
+  const routes = resolved ? [] : routesForCharacter(q, character);   // F284: nobody needs the ways through a story that is over
   // CCODE-16: the decision opens when every stage is behind you — derived from the stages themselves, not
   // only from the persisted awaitingResolution flag. A save hand-completed through the "Mark this stage met"
   // button never got that flag written (fixed at the engine now, but old saves already lack it), so keying the
@@ -26875,8 +26876,10 @@ function renderStructuredQuestDetail(q) {
         // the ending's own summary and the open facts it wrote into the Codex.
         const oc = q.outcomes.find(o => o.id === q.outcomeId) || {};
         const list = (x) => (Array.isArray(x) ? x : []).filter(v => typeof v === "string" && v.trim());
+        // F284: a story of your own has no written ending, so what closed each of its parts comes first, and the plan's own words after
+        const own = list(q.progress).filter(x => x.startsWith("↳ ")).map(x => x.slice(2));
         const lines = list(oc.narration).length ? list(oc.narration) : list(oc.consequences).length ? list(oc.consequences)
-          : list([oc.summary, ...(Array.isArray(oc.effects) ? oc.effects : []).filter(e => e && e.type === "codex_fact" && !e.secret).map(e => e.text)]);
+          : list([...own, oc.summary, ...(Array.isArray(oc.effects) ? oc.effects : []).filter(e => e && e.type === "codex_fact" && !e.secret).map(e => e.text)]);
         return lines.map(c => `<div class="codex-fact">${esc(c)}</div>`).join("");
       })()}`}
     <button class="btn secondary" id="sq-back" style="margin-top:16px">Back</button>
@@ -32315,8 +32318,8 @@ function renderPlay(turn, opts = {}) {
       const decs = questsAtDecision();
       if (!decs.length) return "";
       const q = decs[0]; // the primary decision; any others are noted below and remain on the Quests screen
-      const roads = (q.outcomes || []).map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(endingHint(q, o) || o.name || "")}">
-        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(smartClamp(endingHint(q, o), 96))}</span>` : ""}</button>`).join("");
+      const roads = outcomeAvailability(q).open.map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(endingHint(q, o) || o.name || "")}">
+        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(endingHint(q, o))}</span>` : ""}</button>`).join("");
       const more = decs.length > 1 ? `<div class="dec-more">＋ ${decs.length - 1} other decision${decs.length - 1 > 1 ? "s are" : " is"} also ready — on the Quests screen</div>` : "";
       return `<div class="enc-frame enc-strip enc-frame-decision">
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>

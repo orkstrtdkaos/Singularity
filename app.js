@@ -8379,7 +8379,8 @@ function offerNewBuild(info) {
   const v = String(info?.deployed || "");
   if (!v || _newBuild || _buildOffer === v) return;
   _buildOffer = v;
-  try { if (character) renderPlay(character.activeScene?.lastTurn || null, {}); else console.log(`[build] v${v} is out — reload when you like`); } catch { /* the banner is a courtesy */ }
+  // Aevi's F314: it drew the play screen wherever the player was, so a plan half written or the sheet closed under them. Elsewhere the offer waits for the next look at the story.
+  try { if (character && onPlayScreen()) renderPlay(character.activeScene?.lastTurn || null, {}); else console.log(`[build] v${v} is out — reload when you like`); } catch { /* the banner is a courtesy */ }
 }
 
 /** ⛔ CCODE-439 — AN UPDATE IS NEWS TOO (Erik, of the notes: "maybe a popup from a news item"). The first time a character comes into play

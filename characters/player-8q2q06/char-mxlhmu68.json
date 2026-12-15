@@ -551,7 +551,7 @@
         "locationId": "bedrock",
         "day": 1
       },
-      "relationship": 2,
+      "relationship": 3,
       "history": [
         "[d2] Read the dragged spoil for you: a single wheel-wide pull, laid back over by hand, sitting too high over something still beneath it. She will not lift it unmeasured.",
         "[d2] She pulled you back half a step when the knocking answered your call, her hand tight on your sleeve.",
@@ -592,7 +592,70 @@
         "day": 2
       },
       "met": 27,
-      "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
+      "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone.",
+      "regard": {
+        "days": [
+          2
+        ],
+        "log": [
+          {
+            "day": 2,
+            "scene": "2:2",
+            "turn": 1,
+            "did": "served",
+            "by": 1,
+            "how": "you checked the mortar and found the lifted stone",
+            "want": "truth about what happened to the causeway and the slab",
+            "from": "mind"
+          }
+        ]
+      },
+      "craftsAsked": {
+        "flood-mark surveying with plumb-line and brass rule": 168,
+        "reading disturbed stone and spoil with the brass rule": 168
+      },
+      "ownCrafts": {
+        "own-flood-survey": {
+          "id": "own-flood-survey",
+          "name": "Flood Survey",
+          "description": "Measures water-rise and structural stress at quays and embankments using plumb-line and brass rule, producing reliable readings of current and past flood levels. Cannot predict future floods, only record and interpret what water has already done.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "forecasting floods yet to come or assessing damage not caused by water",
+          "narrationHints": "Measures water-rise and structural stress at quays and embankments using plumb-line and brass rule, producing reliable readings of current and past flood levels. Cannot predict future floods, only…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "flood-mark surveying with plumb-line and brass rule",
+          "gainedDay": 168
+        },
+        "own-mason-s-eye": {
+          "id": "own-mason-s-eye",
+          "name": "Mason's Eye",
+          "description": "Examines displaced stone, shifted foundations, and disturbed spoil to determine how and when structural damage occurred. Limited to physical evidence in masonry and earthwork; cannot read timber, metal, or causes beyond water and ground movement.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "diagnosing damage in materials other than stone and compacted earth, or inferring causes beyond water and settling ground",
+          "narrationHints": "Examines displaced stone, shifted foundations, and disturbed spoil to determine how and when structural damage occurred. Limited to physical evidence in masonry and earthwork; cannot read timber…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "reading disturbed stone and spoil with the brass rule",
+          "gainedDay": 168
+        }
+      }
     },
     "gate-yard-clerk": {
       "id": "gate-yard-clerk",
@@ -668,7 +731,8 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 3
+      "met": 3,
+      "regard": {}
     }
   },
   "placeMemory": {
@@ -6412,8 +6476,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797361130136,
-  "rev": 81,
+  "updatedAt": 1797361136155,
+  "rev": 83,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -8290,7 +8354,33 @@
         "n": 1
       }
     },
-    "n": 1
+    "n": 1,
+    "since": "2026-12-15T18:58:51.597Z",
+    "beats": 1,
+    "asked": 1,
+    "failed": 0,
+    "ms": 2162,
+    "read": 1375,
+    "wrote": 159,
+    "up": 1,
+    "down": 0,
+    "held": 0,
+    "talk": 0,
+    "moves": [
+      {
+        "day": 2,
+        "id": "ysolt-brandreth",
+        "name": "Ysolt Brandreth",
+        "was": 2,
+        "by": 1,
+        "now": 3,
+        "want": "truth about what happened to the causeway and the slab",
+        "how": "you checked the mortar and found the lifted stone",
+        "held": "",
+        "from": "mind"
+      }
+    ],
+    "refused": []
   },
   "_safeFor": 0,
   "_choiceLed": [

@@ -33,12 +33,12 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 - **The R21 ceilings** (D32). The code gives acquired 1, secondary 3, tertiary 2 and far uncapped. The ruling is acquired 2, secondary 4, tertiary 3 and far 2. The code moves to the ruling. (CCode #2, checked.)
 - **Novel use lowers the chance** (D15, R7). The ruling says it never does. Move the cost to energy and the crit band by stretch tier, which also unblocks Wits 4/10. (CCode #3.)
 - **The forced sense pick** (D1). HOW_IT_WORKS §1b promises it, and creation has no such step. Build sense, a danger response and 2 chosen. (CCode #4.)
-- **Redoing creation can't change the primary** (SNG-067). A commit says it was fixed, but the line is still there. Fix it and add the gate. (CCode #7.)
-- **Six crafts' prose still harms allies** (C25): `grey_ground`, `reaping_sickle`, `slow_cup` and three more. This is content. (CCode #6.)
+- **Redoing creation can't change the primary** (SNG-067). ✅ **2.39.6** (CCODE-859). A commit says it was fixed, but the line is still there. Fix it and add the gate. (CCode #7.)
+- **Six crafts' prose still harms allies** (C25): ✅ **2.39.6** (CCODE-860). `grey_ground`, `reaping_sickle`, `slow_cup` and three more. This is content. (CCode #6.)
 - **`last_gift`** (C37) is marked fixed but is still a magnitude-6 bolster. Make the action grant mechanical.
-- **Afterlings and cocoons** (B10). The doc says an Afterling has no cocoon, but the code ages every kind through cocoon phases. Make the code match the doc.
-- **Lash-out** (B24). SYSTEM_SPEC §48.10 says built, but no fight path resolves the strike. Mark the doc "not built" now; the strike waits on Erik's death rulings (§6.4).
-- **`SPEC_npc_level_balance`** says built in its header, but its §2d floor has no code. Fix the header now; the floor waits on Erik's N (§6.2).
+- **Afterlings and cocoons** (B10). ✅ **2.39.6** (CCODE-858). The doc says an Afterling has no cocoon, but the code ages every kind through cocoon phases. Make the code match the doc.
+- **Lash-out** (B24). ✅ doc marked **2.39.6** (CCODE-861). SYSTEM_SPEC §48.10 says built, but no fight path resolves the strike. Mark the doc "not built" now; the strike waits on Erik's death rulings (§6.4).
+- **`SPEC_npc_level_balance`** ✅ header fixed **2.39.6** (CCODE-861). It says built in its header, but its §2d floor has no code. Fix the header now; the floor waits on Erik's N (§6.2).
 - **"2.0 is this cluster, whole"** (25.7). Strike the claim, or list what's left. My lean is to strike it (§6.6).
 
 **1.7 Instructions the GM gets twice.** ✅ **2.39.2** (CCODE-849, rule 8 and the recovery guide); the alias stays, see `po/CCODE_20261215_one_list_2.md`. Rule 8 and the recovery guide still tell the GM to report time in `timeAdvanceHours`, and the app reads that only as an old alias. Point both at `timeOps` and retire the alias. (CCode #1, checked.)

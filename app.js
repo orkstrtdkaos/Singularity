@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.5";
+const APP_VERSION = "2.39.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -11347,7 +11347,7 @@ function renderCreate() {
     document.getElementById("c-name").oninput = e => { state.name = e.target.value; document.getElementById("c-done").disabled = !(state.name.trim() && left === 0); document.getElementById("c-why").textContent = nextWhy(left); };
     document.getElementById("c-form").oninput = e => { state.form = e.target.value; };
     document.getElementById("c-sex").onchange = e => { state.sex = e.target.value; };
-    document.getElementById("c-origin").onchange = e => { state.origin = e.target.value; state.domains = { primary: null, secondary: null, tertiary: null }; state.startingLocation = defaultStart(state.origin); draw(); };
+    document.getElementById("c-origin").onchange = e => { state.origin = e.target.value; state.domains = { primary: null, secondary: null, tertiary: null }; state.domainSeedOff = false; state.startingLocation = defaultStart(state.origin); draw(); };
     const slSel = document.getElementById("c-startloc"); if (slSel) slSel.onchange = e => { state.startingLocation = e.target.value; draw(); };
     document.getElementById("c-bg").onchange = e => { state.background = e.target.value; draw(); };
     // CCODE-749 (F40): points the player moved here are their word on it, and are not asked for again; untouched ones still are (R2)
@@ -11520,7 +11520,9 @@ function renderCreate() {
     // SNG-063: origin SEEDS the circle — a pole-people's native tradition pre-fills the primary
     // (the player can Redo to change it); folk origins stay open (no seed).
     const nativeT = (ORIGINS().find(o => o.id === state.origin) || {}).nativeTradition;
-    if (!d.primary && nativeT && !isFolkTradition(nativeT, idx) && idx.byId?.[nativeT]) d.primary = nativeT;
+    // ⛔ CCODE-859 (the one list §1.6, SNG-067): Redo and the prologue's Adjust cleared the domains and this line put the origin's people straight back, so a
+    // pole-people origin could never pick another primary, whatever the commit that called it fixed said. The seed is offered once per origin; Redo means "let me choose".
+    if (!d.primary && !state.domainSeedOff && nativeT && !isFolkTradition(nativeT, idx) && idx.byId?.[nativeT]) d.primary = nativeT;
     const phase = !d.primary ? "primary" : !d.secondary ? "secondary" : !d.tertiary ? "tertiary" : "done";
     const antiP = d.primary ? antipodeOf(d.primary, idx) : null;
     const antiS = d.secondary ? antipodeOf(d.secondary, idx) : null;
@@ -11558,7 +11560,7 @@ function renderCreate() {
       else if (phase === "tertiary") d.tertiary = t;
       renderDomainStep();
     };
-    document.getElementById("dom-reset").onclick = () => { state.domains = { primary: null, secondary: null, tertiary: null }; renderDomainStep(); };
+    document.getElementById("dom-reset").onclick = () => { state.domains = { primary: null, secondary: null, tertiary: null }; state.domainSeedOff = true; renderDomainStep(); };
     // SNG-062: prologue-adjust confirms → finish; SNG-063: quick-start goes to abilities (AFTER domains)
     document.getElementById("dom-done").onclick = () => { if (state.domainReturn === "prologue") { state.domainReturn = null; finishPrologue(); } else renderAbilityStep(); };
   }
@@ -12128,7 +12130,7 @@ function renderCreate() {
         <button class="btn" id="reveal-confirm">Yes — this is who I am</button>
       </div>
     </div>`);
-    document.getElementById("reveal-adjust").onclick = () => { state.domainReturn = "prologue"; state.domains = { primary: null, secondary: null, tertiary: null }; renderDomainStep(); };
+    document.getElementById("reveal-adjust").onclick = () => { state.domainReturn = "prologue"; state.domains = { primary: null, secondary: null, tertiary: null }; state.domainSeedOff = true; renderDomainStep(); };
     const rbg = document.getElementById("reveal-bg");
     if (rbg) rbg.onchange = e => { state.background = e.target.value; const h = document.getElementById("reveal-bg-hint"); if (h) h.textContent = backgroundById(state.background)?.description || ""; };
     document.getElementById("reveal-confirm").onclick = () => { if (rbg) state.background = rbg.value; finishPrologue(); };

@@ -4510,19 +4510,19 @@
    ],
    "description": "Mark ground and let it do the work. Everything living standing on it comes apart a little every moment it stays — not struck, worn. It is not a blast and it does not care how fast you are: the only defence is to not be there, and the ground does not move.",
    "narrationHints": "The grass goes first, in a ring, and then people notice their hands. ⚠️ NOBODY DIES IN THE FIRST MOMENT. That is what makes it work — they think they have time, and they spend it deciding.",
-   "notFor": "Suddenness. It kills nobody quickly and anyone who leaves is fine. The unliving: a raised crew, a construct or a mechanism walks it untouched, and an undead near emergence is mended by standing in it. And it does not follow anyone — your own people wear down at exactly the same rate.",
-   "plainly": "A fight/defend action. Mark an area and every living thing in it takes 2d6 decay at the end of each round it remains — 1d6 at rank 1's smaller reach, 3d6 at rank 3. It lasts about four rounds and stays where you put it. It does not sort friend from foe, and the unliving are untouched.",
+   "notFor": "Suddenness. It kills nobody quickly and anyone who leaves is fine. The unliving: a raised crew, a construct or a mechanism walks it untouched, and an undead near emergence is mended by standing in it. And it does not follow anyone, and it spares your own.",
+   "plainly": "A fight/defend action. Mark an area and every living thing in it takes 2d6 decay at the end of each round it remains — 1d6 at rank 1's smaller reach, 3d6 at rank 3. It lasts about four rounds and stays where you put it. It spares you and your companions, and the unliving are untouched.",
    "intensity": {
     "conserve": "a smaller circle — half the ground, and it goes quiet sooner",
     "surge": "double the ground; YOU WILL NOT BE ABLE TO CROSS IT EITHER"
    },
    "bounds": [
     {
-     "text": "⛔ IT DOES NOT MOVE. You mark ground, and ground stays marked — including under you",
+     "text": "⛔ IT DOES NOT MOVE. You mark ground, and ground stays marked",
      "class": "hard"
     },
     {
-     "text": "⛔ IT DOES NOT SORT. Everything living in it wears down, allies included, at the same rate",
+     "text": "⛔ IT SPARES YOUR OWN. You and your companions stand in it unharmed; every other living thing in it wears down at the same rate",
      "class": "hard"
     },
     {
@@ -4576,7 +4576,7 @@
       "scope"
      ],
      "grants": "A real Field — a room, a yard, a bridge — at 2d6 a round, and the wearing slows what crosses it: everything living in the ground moves as though the air were thicker.",
-     "cannot": "It Still does not sort. Your own line takes it too, and a corridor you have denied is denied to you."
+     "cannot": "It still does not move, and it still kills nobody quickly: a corridor you have denied stays where you laid it."
     },
     {
      "rank": 3,
@@ -4594,7 +4594,7 @@
       "duration"
      ],
      "grants": "Take a piece of the Field Out of the Fight — a courtyard, a breach, a whole approach — at 3d6 a round for as long as it holds. Armies go around. That is usually the point: this craft wins ground by making ground unusable, and it is why the Palelands have never been successfully besieged from the south.",
-     "cannot": "What you deny, you deny to everyone. And it will still be there after the fight is over, quietly, until it stops.",
+     "cannot": "What you deny stays denied to everyone but your own. And it will still be there after the fight is over, quietly, until it stops.",
      "_axisFix": "⚠️ `area` was not one of the nine gain axes — I reached for the craft's `mechanic.area` field name while authoring a gainAxis. Corrected to `scope`. Same class as the rankDeltas/mechanic `axis` collision, one rank deep."
     }
    ],
@@ -4880,7 +4880,7 @@
    "description": "Conjure the sickle and swing it. A scythe of cold dark metal that was not there a moment ago, taken in both hands and reaped through everything standing within its arc. It is not subtle, it is not deniable, and it is the only thing this tradition does that looks like what people already think it looks like.",
    "narrationHints": "The blade arrives already moving, as though it had been swung somewhere else first. ⚠️ IT MAKES NO SOUND GOING THROUGH — the sound comes afterwards, from the people.",
    "notFor": "Reach — it is a melee weapon and a wide one, and it does nothing at distance. Precision: it takes everything in the arc, including what you would rather it did not. And it cannot be put down and picked up — it exists while you swing it and not otherwise.",
-   "plainly": "A fight/duel action. Conjure a scythe and sweep it: 3d6 physical to everything in the arc — two adjacent at rank 1, four at rank 2, everything within reach at rank 3, and at rank 3 it also stops them closing again. Melee only, and the arc does not sort.",
+   "plainly": "A fight/duel action. Conjure a scythe and sweep it: 3d6 physical to everything in the arc — two adjacent at rank 1, four at rank 2, everything within reach at rank 3, and at rank 3 it also stops them closing again. Melee only, and the arc passes through your companions.",
    "intensity": {
     "conserve": "a short cut — half the arc, and only what is directly in front of you",
     "surge": "the full sweep; YOU WILL FINISH THE SWING WHATEVER IS IN THE WAY"
@@ -4891,7 +4891,7 @@
      "class": "hard"
     },
     {
-     "text": "⛔ THE ARC DOES NOT SORT — everything standing in it is reaped, and you choose where to swing, not what it finds",
+     "text": "⛔ THE ARC SPARES YOUR OWN — it passes through your companions, and everyone else standing in it is reaped",
      "class": "hard"
     },
     {
@@ -4912,7 +4912,7 @@
      "success": "The arc comes round further than it should and takes one more than you meant.",
      "failure": "It arrives half-formed and you swing a shape of cold air, hard, in front of everyone."
     },
-    "note": "⛔ DEATH'S ONLY CONJURED WEAPON AND ITS ONLY WIDE MELEE. `physical` damage, so ordinary armour answers it. ⚠️ THE ARC DOES NOT SORT — same rule as `killing_field`: the indiscriminate part is a property of the SWEEP, not of a craft aimed at people, per Erik's ruling on Necrotic Strike. ⛔ It cannot be disarmed because it does not persist: there is no object between swings.",
+    "note": "⛔ DEATH'S ONLY CONJURED WEAPON AND ITS ONLY WIDE MELEE. `physical` damage, so ordinary armour answers it. ⚠️ THE ARC SPARES YOUR OWN, as Killing Field (`grey_ground`) does: Erik 2026-08-30, 'you will not harm your own'. The friendly-fire version waits in `po/BACKLOG.md` as a possible future feature (CCODE-860). ⛔ It cannot be disarmed because it does not persist: there is no object between swings.",
     "meaning": "none",
     "_meaningWhy": "⛔ `mechanic.meaning: \"none\"` — R38b's OPT-OUT, authored 2026-09-06. The reader was built and NOTHING AUTHORED IT: `substrate.js:617` — 'a craft may opt out with `mechanic.meaning: \"none\"` (a body craft under a metaphysical source — Aevi's ki_wield case) — reader before field.' ⚠️ MEASURED: `meaning.appliesTo` is `[\"metaphysical\"]`, and THIRTY-ONE crafts are `powerSystem: metaphysical` with `attribute: physical`. ⛔ SO A SHRINE MADE THEM STRONGER AND AN EMPTY ROOM CAPPED THEM — a crossbow shot, a shield-wall, a thrown stone. ⚑ THE `body` SOURCE ALREADY EXISTS WITH `band: null, floor: true` ('never at a loss anywhere') AND DOES NOT COVER THIS, because these crafts are not body-sourced — they are metaphysical crafts that a TRAINED BODY performs. ⚠️ R38b's ceiling is for craft that reaches for MEANING; a body doing what it was drilled to do reaches for nothing. ⬜ NOT applied to metaphysical crafts with a mental or social attribute — those read meaning correctly."
    },
@@ -4943,7 +4943,7 @@
       "scope"
      ],
      "grants": "The full scythe, in both hands — a sweep that strikes four, and anything it touches is left staggering, footing wrong afterwards.",
-     "cannot": "The arc does not sort. Your own people standing in it are reaped with everyone else."
+     "cannot": "The arc is narrow at this rank, two people side by side, and you must be close enough to swing."
     },
     {
      "rank": 3,
@@ -4960,7 +4960,7 @@
       "conditions"
      ],
      "grants": "Everything within reach, Struck in one sweep — and the ground behind the blade is bad footing: what you cut cannot close with you again this round.",
-     "cannot": "Still melee, still unsorted. And you have to be standing in the middle of it to do it."
+     "cannot": "Still melee. And you have to be standing in the middle of it to do it."
     }
    ],
    "_authored": "⛔ ERIK 2026-08-24: 'REAPING SICKLE could be a MULTI-TARGET MELEE ATTACK that uses a CONJURED METAL SCYTHE.' ⚠️ DEATH'S ONLY CONJURED WEAPON AND ONLY WIDE MELEE — the tradition had strike, damage and hobble but nothing that swept. ⛔ `physical` type, so armour answers it plainly; the arc DOES NOT SORT, which follows Erik's Necrotic Strike ruling (indiscriminate is a property of the SWEEP, not of a craft aimed at allies). ⚠️ AND IT CANNOT BE DISARMED because it does not persist between swings, which is a defensive property nothing else has.",

@@ -139,6 +139,10 @@ export function enterUndeath(entity, { kind = "mindless", day = null, by = null,
 export function cocoonPhase(entity, currentDay = null, rules = {}) {
   const u = undeathOf(entity);
   if (!u) return { phase: null, idx: -1, days: null, why: "not undead" };
+  // ⛔ CCODE-858 (the one list §1.6, audit B10): HOW_IT_WORKS §6, "An AFTERLING is an undead person… No cocoon, nothing grew, nothing emerged — they are simply
+  // still here." The clock aged every kind alike, so an Afterling was breaching and able to lash at day 40, and Wither "freed" one at day 200 and called it the
+  // birth of an Afterling. An Afterling has no shell to wear.
+  if (String(u.kind) === "afterling") return { phase: null, idx: -1, days: null, afterling: true, why: "an Afterling has no cocoon: nothing grew, nothing emerged; they are simply still here" };
   const cfg = cfgOf(rules);
   const wear = u.shellWear;
   // ⛔ `wear == null` IS TESTED FIRST AND THAT IS NOT DEFENSIVE PADDING — IT IS THE BUG THIS LINE HAD.
@@ -242,6 +246,7 @@ export function undeadAffinity(entity, { currentDay = null, rules = {}, kind = n
   // all: its phase is unknown, and guessing `vulnerable` would quietly make every barrow wight rottable
   // while guessing `absorb` would quietly make them all un-rottable. Silence is the honest answer.
   if (ph.phase && cfg.decayByPhase?.[ph.phase]) floor.decay = cfg.decayByPhase[ph.phase];
+  else if (ph.afterling) floor.decay = cfg.decayByPhase?.emerged || "absorb";   // CCODE-858: §6, "healing harms all three, decay mends them"; with no shell, it is the person decay reaches
   // §6 — the mindless are untouched by anything aimed at a self. An Afterling is a self.
   if (k === "mindless") Object.assign(floor, cfg.mindlessSelfProof || {});
   const added = {};
@@ -268,6 +273,8 @@ export function witherOutcome(entity, { currentDay = null, rules = {} } = {}) {
   const cls = String(entity?.class || "");
   if (!u && cls !== "narrowed_dead") return { ok: false, why: "not undead — Wither is rotting material, and that is all it is doing here" };
   const ph = cocoonPhase(entity, currentDay, rules);
+  // CCODE-858: an Afterling has no cocoon to destroy or to free; Wither is decay, and decay mends it (§6)
+  if (ph.afterling) return { ok: true, phase: null, outcome: "mended", chosen: false, freed: false, why: "an Afterling has no cocoon for it to destroy or free: Wither is decay, and decay mends the undead", warning: null };
   const phase = ph.phase || "set";
   const outcome = phase === "emerged" ? "freed" : phase === "breaching" ? "vulnerable" : "destroyed";
   return {
@@ -390,7 +397,7 @@ export function lashOut(entity, { currentDay = null, rules = {} } = {}) {
   const phases = Array.isArray(cfg.lashPhases) ? cfg.lashPhases : ["breaching"];
   if (!phases.includes(ph.phase)) {
     return { ok: false, phase: ph.phase,
-      why: ph.idx <= 0 ? "the occupant is dormant, or there is nothing in there yet" : "it is out — it does not need to strike from inside a shell it has shed" };
+      why: ph.afterling ? "an Afterling has no shell to strike from inside: it fights as the person it is" : ph.idx <= 0 ? "the occupant is dormant, or there is nothing in there yet" : "it is out — it does not need to strike from inside a shell it has shed" };
   }
   const type = entity.lashType || u.lashType || null;
   return {

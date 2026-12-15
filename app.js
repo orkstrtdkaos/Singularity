@@ -19,7 +19,8 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";   // CCODE-834: the look is kept as a picture
+import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";
+import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
 import { giverRegistryId, applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
@@ -176,7 +177,7 @@ import { featureLevel, levelEffectOf, raiseQuote, postRaise, returnRaiseGoods, f
 import { homeOf, isHome, makeHome } from "./engine/home.js";   // CCODE-369: a home is a place that is yours   // CCODE-360: an invitation carried by someone you both know
 import { runWakeGeneration } from "./engine/wake.js"; // SNG-204 Phase 2: open wakes generate the next thread
 import { chargesOf, chargesAbout } from "./engine/assignments.js";   // ✅ Aevi item 14: one record, read on the person and on the place
-import { addAssignment, delegationRefusal, activeDelegates, MISSION_KINDS, MISSION_KIND_IDS, canSendOn, sayFamilies, endBandMission } from "./engine/assignments.js"; // SNG-191 §4: the world honours delegated work
+import { addAssignment, delegationRefusal, activeDelegates, MISSION_KINDS, MISSION_KIND_IDS, canSendOn, sayFamilies, endBandMission, RECRUIT_MOST } from "./engine/assignments.js"; // SNG-191 §4: the world honours delegated work
 import { setArcFate } from "./engine/latentarcs.js"; // SNG-191 §7: the player closing a surfaced arc (the handled/resolved fate)
 import { parseGambitSteps, assessGambit, adaptationPointsFor, executeGambit, rerollStep, gambitResolutionForGM } from "./engine/gambit.js";
 import { spectrumIdsOf, cleanAxes, driftAlignment } from "./engine/spectrum.js";   // CCODE-436: the twelve, and the one door into the fingerprint
@@ -247,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.38.1";
+const APP_VERSION = "2.38.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1752,7 +1753,7 @@ function fightOf(item) {
 async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sheets = false } = {}) {
   const made = await composeBattle(fight, { key, cache: (character.promptCompositions = character.promptCompositions || {}) });
   const floor = w => sanitizeImagePrompt(w, { ratingLevel: viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) }), scene = beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene;
-  if (sheets) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
+  if (sheets && hasFeature(profile, "likeness")) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
   const prompt = floor(again || beat ? battleWords(scene, made.facts, { again }) : made.prompt);
   return { url: imageURLFor("battle", prompt, attempt ? `${key}#r${attempt}` : key), prompt, made };
 }
@@ -1777,7 +1778,7 @@ function sheetTries(key = null, n = 0) {
 const SHEET_SAID = { show: "The portrait", sheet: "Just the figure, for fights", power: "Their power" };
 /** A legend's three pictures: the portrait their page shows, the figure and the power fights are drawn from, the one that waits for a yes, and the doors. Nothing at all for a player, and nothing is drawn until Draw is pressed. */
 function sheetsHtml(fig) {
-  if (!isDev() || !fig?.id || !fig.look) return "";
+  if (!isDev() || !fig?.id || !fig.look || !hasFeature(profile, "likeness")) return "";   // CCODE-844: the full app's
   if (isMinorSubject(fig)) return `<div class="sheets hint">No reference pictures: the record doesn't say this is a grown person. An age on it would settle that.</div>`;
   const tries = sheetTries(), from = filedSheet("show", fig.id)?.image || null, shot = (url, kind, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${fig.name}: ${SHEET_SAID[kind].toLowerCase()}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${esc(under)}</figcaption></figure>`;
   return `<div class="sheets" data-sheets="${esc(fig.id)}"><div class="cs-label">Reference pictures <span class="dev-badge">DEV</span></div><div class="sheet-row">${["show", "sheet", "power"].map(kind => {
@@ -5090,6 +5091,11 @@ function renderSettings(note = "") {
         <option value="rich" ${profile.narrationTier === "rich" ? "selected" : ""}>Rich — Sonnet, fuller + more vivid every beat</option>
       </select>
       <div class="hint">${usingFamilyKey() ? "<strong>You are playing on the family key, so the family models page has the last word on which model answers.</strong> This still chooses between its quick telling and its normal one, and how full the telling is. " : ""}Which model tells each beat. <strong>Fast</strong> = Haiku (cheaper &amp; faster — try it and see if the telling holds up for you). <strong>Standard</strong> = Sonnet. <strong>Rich</strong> = Sonnet, told fuller. Whatever you choose here, <strong>✦ Rich</strong> beside the box you type in makes the next turn a richer one. <strong>✦ Tell it again, richer</strong>, on any turn, tells that one over: the same events, in fuller words. So: cheap by default, beautiful where it matters.</div></div>
+    ${/* ✅ CCODE-844 (Erik): the full app's parts, open to everybody while the game is free, and a way to play the basic app to see how it holds up */""}
+    <div class="field"><label>The full app</label>
+      <div class="hint" style="margin-bottom:4px">${SELLING ? "What this profile has unlocked:" : "All of this is open while the game is free. The basic app plays without it."}</div>
+      ${PREMIUM.map(f => `<div class="hint">${hasFeature(profile, f.id) ? "✓" : "·"} <strong>${esc(f.label)}</strong>: ${esc(f.what)}</div>`).join("")}
+      <label class="rating-check" style="margin-top:6px"><input type="checkbox" id="set-basic" ${planOf(profile) === "basic" ? "checked" : ""}> Play this profile as the basic app</label></div>
     <div class="field"><label>Developer mode</label>
       <label class="rating-check"><input type="checkbox" id="set-dev" ${(() => { try { return localStorage.getItem("singularity.devPersist") === "1"; } catch { return false; } })() ? "checked" : ""}> Show developer tools (the 🧪 Legs panel, test-encounter buttons, the scenario runner)</label>
       <div class="hint">Off by default — normal play never shows dev tools. ${isDevMode() ? `<strong>Dev mode is currently ON</strong>${(() => { try { return new URLSearchParams(location.search).get("dev") === "1"; } catch { return false; } })() ? " for this URL (reload without <code>?dev=1</code> for a clean player view)" : /^(localhost|127\\.0\\.0\\.1)/.test(location.hostname) ? " because this is a local dev host" : ""}. ` : ""}Ticking this box is a deliberate, persistent opt-in on this browser; untick + Save to turn it fully off.</div></div>
@@ -5170,6 +5176,7 @@ function renderSettings(note = "") {
     profile.bluntness = document.getElementById("set-bluntness").value; // SNG-144: narration bluntness dial (rating-capped)
     profile.contentGenerator = document.getElementById("set-contentgen").checked; // SNG-134 P4: canon-author toggle (SNG-132 engine reads it)
     profile.narrationTier = (v => ["fast", "standard", "rich"].includes(v) ? v : "standard")(document.getElementById("set-narrationtier").value); // SNG-242 §5: default telling tier (fast=Haiku)
+    { const b = document.getElementById("set-basic"); if (b) { profile.plan = { ...(profile.plan || {}) }; if (b.checked) profile.plan.basic = true; else delete profile.plan.basic; if (!Object.keys(profile.plan).length) delete profile.plan; } }   // CCODE-844
     saveProfile(profile);
     setApiKey(document.getElementById("set-key").value);
     setArtMode(document.getElementById("set-art").value);
@@ -12602,7 +12609,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   if (env.location?.regionId) { character.regionsKnown = character.regionsKnown || {}; character.regionsKnown[env.location.regionId] = (character.regionsKnown[env.location.regionId] || 0) + 1; }
   // SNG-242 §5: the quality tier for THIS beat — the per-turn "richer telling" toggle wins, else the player's
   // default from Settings (profile.narrationTier). The toggle is one-shot: consumed here so it doesn't stick.
-  const tier = _richNextTurn ? "rich" : (["fast", "standard", "rich"].includes(profile?.narrationTier) ? profile.narrationTier : "standard");
+  const tier = tellingFor(profile, _richNextTurn ? "rich" : (["fast", "standard", "rich"].includes(profile?.narrationTier) ? profile.narrationTier : "standard"));   // CCODE-844: the basic app tells with the quick one
   _richNextTurn = false;
   // ⛑ SNG-559: the prompt-row tally rides IN on the env and `assembleGMContext` fills it at its one choke point,
   // so no builder reports itself and no row can be forgotten. Dev-only: a player build passes no tally and counts nothing.
@@ -12769,10 +12776,10 @@ async function mindTry(does) {
  * two can be read side by side. Their sheets grow by rule (`npcgrown.js`; Erik: "I can't give a sayso, the system we built must"), every line is logged, and any of them can be taken off again. */
 let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
 let _mindMissed = [];   // who was asked for this turn and gave no answer, so the page can say so
-const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
+const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return isDevMode() && hasFeature(profile, "minds") && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
 /* ── CCODE-798 · THE CANON KEEPER ── Developer play too, with its own switch (Machine, Model & cost, or `?keeper=0`). `truth.js` reads the whole record and makes the short list; one small, cheap call points at
  * the ones that bear on this moment; the GM is handed them in the record's own words and tells the turn from them and from the minds. With it off a turn is sent exactly as it was. */
-const keeperOn = () => { try { const now = new URLSearchParams(location.search).get("keeper"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.canonKeeper") !== "0"); } catch { return false; } };
+const keeperOn = () => { try { const now = new URLSearchParams(location.search).get("keeper"); return isDevMode() && hasFeature(profile, "keeper") && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.canonKeeper") !== "0"); } catch { return false; } };
 async function truthsForThis({ resolution = null, words = "" }) {
   try {
     waitingSays("Looking up what is already so…");
@@ -12793,7 +12800,7 @@ function keptHTML(k) {
 }
 /* ── CCODE-819 · A TELLING IS HELD AGAINST THE RECORD (§4, §12i; `continuity.js`) ── Afterwards, by a small model, and ⛔ LOGGED ONLY: the player is already reading it, nobody waits, nothing is told again and no fact moves.
  * Machine and the test report show what it found, and whether the GM had been told the line it went against. */
-const checkOn = () => { try { const now = new URLSearchParams(location.search).get("check"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.continuity") !== "0"); } catch { return false; } };
+const checkOn = () => { try { const now = new URLSearchParams(location.search).get("check"); return isDevMode() && hasFeature(profile, "check") && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.continuity") !== "0"); } catch { return false; } };
 function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
   try {
     if (!checkOn() || !getApiKey() || !turn?.narration || activeEnc() || tableOn()) return;
@@ -15219,7 +15226,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       // player watched themselves give that then does not exist is the worst of both.
       const refusal = delegationRefusal(character.worldState, d.npcId, { ladder: CONTENT.rules?.subAttributeLadder || null, character });
       if (refusal) { refusals.push(refusal.note); logOpOutcome("delegateOps", "refused-capacity"); continue; }
-      const a = addAssignment(character.worldState, { character, npcId: d.npcId, npcName, charge: d.charge, targetEventId }, worldCount());
+      // ✅ CCODE-844: finding people, said in the story: for a band of theirs (by name or id), how many hands, and somebody to ask by name
+      const band844 = d.forBand ? (character.bands || []).find(b => b?.id && (String(b.id) === String(d.forBand) || String(b.name || "").toLowerCase() === String(d.forBand).toLowerCase())) : null;
+      const ask844 = d.ask && character.npcRegistry?.[d.ask] ? { npcId: String(d.ask), name: character.npcRegistry[d.ask].name || String(d.ask), band: !!band844 && !!d.askToBand } : null;
+      const a = addAssignment(character.worldState, { character, npcId: d.npcId, npcName, charge: d.charge, targetEventId,
+        ...(MISSION_KINDS[String(d.kind || "").toLowerCase()] ? { kind: String(d.kind).toLowerCase() } : {}),
+        ...(band844 ? { forBand: { id: band844.id, name: band844.name } } : {}), ...(ask844 ? { ask: ask844 } : {}), ...(d.want != null ? { want: d.want } : {}) }, worldCount());
       if (a) { n++; logOpOutcome("delegateOps", "applied"); }
     }
     if (n) turn.narration = (turn.narration || "") + `\n\n*✦ The charge is set — the work goes on while you are away, and you'll hear how it fared when you return.*`;
@@ -26958,6 +26970,12 @@ function showErrandPicker(npcId) {
     .filter(([id]) => id && id !== character.currentLocationId)
     .map(([id, l]) => ({ id, name: l?.name || id })).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 200);   // prose-cap-ok: a list of PLACES, not a string — an errand may be sent anywhere the player knows
 
+  // CCODE-844: who they could find people for, and who they could carry your question to (not somebody with you, not somebody who said no)
+  const bands844 = (character.bands || []).filter(b => b?.id && !(Array.isArray(b.formedFrom) && b.formedFrom.length));
+  const with844 = new Set(activeCompany(character).map(m => String(m.npcId)));
+  const askable844 = Object.entries(character.npcRegistry || {})
+    .filter(([id, n]) => id !== String(npcId) && !with844.has(String(id)) && !heardOnly(n) && isRecruitable({ ...n, id }) && !turnedYouDown(n, day))
+    .map(([id, n]) => ({ id, name: n.name || id })).sort((x, y) => x.name.localeCompare(y.name)).slice(0, 60);
   const pop = document.createElement("div");
   pop.id = "help-pop"; pop.className = "help-overlay";
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Send ${esc(who.npcName)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
@@ -26978,6 +26996,14 @@ function showErrandPicker(npcId) {
       <input id="errand-charge" type="text" placeholder="say what they are to do" style="width:100%" autocomplete="off">
       <div class="hint" style="margin:10px 0 4px">What goes with them <span class="hint">(optional — and the first thing lost if it goes wrong)</span></div>
       <input id="errand-stake" type="text" placeholder="eleven crystal, the sealed letter…" style="width:100%" autocomplete="off">
+      ${/* ✅ CCODE-844 (Erik: "you could ask someone to recruit people for you"): only read when they are sent to Find people */""}
+      <div class="hint" style="margin:12px 0 4px">If they are to find people</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:baseline">
+        ${bands844.length ? `<label class="hint">for <select id="errand-band">${bands844.map(b => `<option value="${esc(b.id)}">${esc(b.name || b.id)}</option>`).join("")}</select></label>
+        <label class="hint">how many hands <input id="errand-want" type="number" min="0" max="${RECRUIT_MOST}" value="4" style="width:58px"></label>` : `<span class="hint">You have no band for hands to stand in, so they can only carry a question.</span>`}
+      </div>
+      <label class="hint" style="display:block;margin-top:6px">and ask <select id="errand-ask"><option value="">nobody by name</option>${askable844.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select>
+        ${bands844.length ? `<select id="errand-ask-how"><option value="walk">to walk with you</option><option value="band">to stand in the band</option></select>` : ""}</label>
     </div>
     <div class="help-foot" style="flex:0 0 auto">
       <span class="hint" id="errand-hint">Pick what they are to do.</span>
@@ -26989,14 +27015,23 @@ function showErrandPicker(npcId) {
   document.getElementById("help-close").onclick = close;
   for (const el of pop.querySelectorAll("[data-errand]")) el.onclick = () => {
     const kind = el.dataset.errand;
-    const charge = String(document.getElementById("errand-charge")?.value || "").trim();
+    // ✅ CCODE-844: finding people says who for, how many, and who to ask; the charge writes itself when the player leaves it empty
+    const finding = kind === "recruit";
+    const band844 = finding ? bands844.find(b => b.id === document.getElementById("errand-band")?.value) || null : null;
+    const askId = finding ? document.getElementById("errand-ask")?.value || "" : "";
+    const ask844 = askId ? { npcId: askId, name: askable844.find(p => p.id === askId)?.name || askId, band: !!band844 && document.getElementById("errand-ask-how")?.value === "band" } : null;
+    const want844 = finding && band844 ? Math.max(0, Math.min(RECRUIT_MOST, Number(document.getElementById("errand-want")?.value) || 0)) : 0;
+    if (finding && !want844 && !ask844) { document.getElementById("errand-hint").textContent = "Say how many hands to find, or who to ask, or both."; return; }
+    const charge = String(document.getElementById("errand-charge")?.value || "").trim()
+      || (finding ? [want844 ? `find ${want844} ${want844 === 1 ? "hand" : "hands"} for ${band844.name}` : "", ask844 ? `ask ${ask844.name} ${ask844.band ? `to stand in ${band844.name}` : "to come"}` : ""].filter(Boolean).join(", and ") : "");
     if (!charge) { document.getElementById("errand-hint").textContent = "Say what they are to do — the charge is yours to write."; return; }
     const destination = document.getElementById("errand-where")?.value || null;
     const stake = String(document.getElementById("errand-stake")?.value || "").trim() || null;
     // ⛔ ONE GESTURE: they leave the company first, because they cannot be here and there.
     if (atSide && row?.id) partCompany(character, row.id, { day, why: "sent on an errand" });
     character.worldState = character.worldState || {};
-    const made = addAssignment(character.worldState, { character, npcId, npcName: who.npcName, charge, kind, destination, stake }, worldCount());
+    const made = addAssignment(character.worldState, { character, npcId, npcName: who.npcName, charge, kind, destination, stake,
+      ...(finding ? { forBand: band844 ? { id: band844.id, name: band844.name } : null, ask: ask844, want: want844 } : {}) }, worldCount());
     close();
     saveCharacter(character);
     renderBandsTab();
@@ -27167,11 +27202,12 @@ function toggleAsk(id) {
 /** The line over the box: who is about to be asked. Nothing while the question is already on its way. */
 function askAlongHTML() {
   const l = askMode || activeEnc() ? [] : asksNow(character, character.currentLocationId).filter(a => !a.sent);
-  return l.map(a => `<div class="ask-along" role="status"><span>You'll ask <strong>${esc(a.name)}</strong> to ${a.band ? `stand in ${esc(a.band.name)}` : "walk with you"}, along with what you do next.</span> <button type="button" class="company-action" data-ask-off="${esc(a.npcId)}" aria-label="Don't ask ${esc(a.name)}">Don't ask</button></div>`).join("");
+  // ✅ CCODE-844: an answer somebody you sent is bringing back is not yours to call off
+  return l.map(a => a.via ? `<div class="ask-along" role="status"><span><strong>${esc(a.via.name)}</strong> is back with <strong>${esc(a.name)}</strong>'s answer. You'll hear it with what you do next.</span></div>` : `<div class="ask-along" role="status"><span>You'll ask <strong>${esc(a.name)}</strong> to ${a.band ? `stand in ${esc(a.band.name)}` : "walk with you"}, along with what you do next.</span> <button type="button" class="company-action" data-ask-off="${esc(a.npcId)}" aria-label="Don't ask ${esc(a.name)}">Don't ask</button></div>`).join("");
 }
 /** Nothing else to do: the question is the act. */
 function askThemNow() {
-  const l = asksNow(character, character.currentLocationId).filter(a => !a.sent); if (!l.length || busy || activeEnc()) return false;
+  const l = asksNow(character, character.currentLocationId).filter(a => !a.sent && !a.via); if (!l.length || busy || activeEnc()) return false;
   const words = withAsk("", l).replace(/^I wait, and /, "");
   for (const a of l) a.alone = true;
   onChoice({ label: `Ask ${l.map(a => a.name).join(", ")}${l.some(a => a.band) ? "" : " to walk with you"}`, attribute: "social", intentTags: ["talk"], trivial: true, exactWords: `${words}.` }).finally(() => { for (const a of l) if (!a.sent) delete a.alone; });

@@ -1115,3 +1115,78 @@ Vell's gallery shows it: her face changes in every picture, and two moments drif
 - **The GM still writes how it feels,** and may suggest a move; the mind or the rule decides it, and Machine shows "why" (which want was served or crossed) beside each change.
 
 **Done when:** over twenty tellings with Vell, nobody moves up from talk alone; the thin man's people never rise while she works the rope; and each change on a person's page names the want behind it. Existing standings are left as they are (root cause, not save edits: Erik, 08:09); they settle on the new rule from here.
+
+## 27 · The energy map: the crafts drawn where their energy lives (Erik, 2026-12-14 18:47 to 22:44)
+
+Erik asked for a 3D skill map like IIWII's, then turned it into this (21:00): "a thematic energy map... things that are angelic and light are up in the air (higher the higher the tier), darkness is underground, chaos is an area with fantasy creatures and wild stuff, unmakers have stuff constantly being taken apart and disappearing... a map of the skills laid over the energies and how they're expressed." At 21:01 he added: "we could even show the skills being used... little animations that highlight what they look like (mostly for battle skills, but perhaps for others)." And at 22:44: "if we pair that with the skill energy images this is going to be amazing... take the next step of making it more refined and real. we don't need it to be Vell's perspective."
+
+**Who came up with what.**
+- [E] Erik: the idea, the vertical rule (light and the angelic up, the dark below, higher or deeper by tier), the Churnfolk wilds, the Unmakers coming apart, crafts shown in use, pairing it with the energy images, and a world view rather than one character's.
+- [A] Aevi: the floating island, the motifs for the other twenty traditions, the hearth at the centre, the eight in-use families.
+- Two prototypes are in `po/ref/`. The first is `skill_globe_prototype.html`. **`energy_map_prototype.html` is the reference:** it shows the look and the ideas, but its code is a sketch, not a design to port.
+
+**What it is.** It's a second way to see the crafts, beside the skill wheel, not a replacement unless Erik says so. It is the world's map of all 432 crafts, the same for everyone. When a character is open, it can also show that character's own crafts.
+
+**1. Where things are lives in content, not code.**
+- A new `content/packs/core/rules/energy_map.json` gives each of the 24 traditions:
+  - its **layer**: sky, floating, surface or under;
+  - its base height and its rise or depth per tier;
+  - its **motif**: a named effect plus its settings, such as `{ "motif": "flame_column", "colour": … }`;
+  - and a one-line `expresses` saying what the energy looks like, in plain words.
+- It also places the crafts open to all (the hearth) and the precursor arts.
+- Packs can add traditions without code.
+- **A craft's place is worked out from the catalog, never stored, and never moved by a simulation**, which is the wheel's rule. The same craft sits in the same spot for every player on every visit. Ring order and tradition angles come from `ringOrder` and the wheel's geometry, so the antipodes still face each other: Light up in the sky stands opposite the Dark under the rock.
+
+**2. Each tradition's corner expresses its energy.** The prototype's 24 motifs are the starting list. CCode may rework any of them, but each one has to read at a glance as its pole (light, falsehood, the demonic, chaos and so on). Erik will judge them by eye, one domain at a time. Keep them cheap: a phone draws the whole island at 60 frames a second, and with reduced motion on, nothing moves.
+
+**3. The energy images (§25b, §25c).**
+- Every craft gets a `powerLook`: one line, made of the effect alone, its colour, its shape and how it moves. Right now none of the 432 has one.
+- **Aevi writes them**, a tradition at a time, starting with the battle crafts. Erik approves them in batches, the way the sheets are approved.
+- Each craft's power sheet is drawn by `singularity-art` on the klein-4b route, alone on dark ground. That's about $0.002 a picture, so about $1 for the whole catalog.
+- In the map: the craft's card leads with its picture, and when you zoom into a region, each craft shows its own picture as a small glowing tile in place of the dot.
+- A craft with no approved picture keeps its dot.
+
+**4. Crafts shown in use.**
+- First pass: the prototype's eight families (strike, shield, mend, move, sway, reveal, reshape, hold), keyed by the craft's own functions and coloured by its tradition.
+- Second pass, battle crafts first: each craft's in-use effect comes from data on the craft:
+  - its shape (bolt, beam, wave, burst, wall, aura, chain or swarm);
+  - where it starts and where it lands;
+  - its colour, taken from the power look;
+  - and its timing.
+- Where a power sheet exists, the effect may carry its image.
+- The same data can later drive the battle pictures (§25) and any battle animation, so one description serves all three.
+
+**5. A world view, with a lens.**
+- The default view is the world: every craft, no character.
+- With a character open, a **"Mine" lens** lights that character's crafts. It also lights what they could learn now, using the engine's real learn gate (level, domain access, standing, whatever the wheel uses), never the prototype's guess. What stays dim is what's later.
+- Filters by domain, by what a craft does, and a search box, as in the prototype.
+- Tap a craft for its card, with Learn where the wheel would offer it.
+
+**6. Three distances.**
+- **The world:** the whole island turns slowly, showing tradition and domain names at the rim.
+- **A region:** one tradition's corner fills the screen, its motif in full and its crafts' names shown.
+- **A craft:** its card, its picture and its in-use effect playing.
+- Tapping a domain chip or a rim name flies to its region. Tapping a craft flies to it and frames it, sky crafts included.
+
+**7. What the prototype got wrong, to fix in the real one.**
+- The front gets crowded: Masons' pillars and Rootkin trees cover their neighbours. Fix it with spacing per layer and by fading what's in front of the focus.
+- The underground showed faintly through the rock from the far side.
+- Small effects (the shield) need the region distance to read.
+- Labels collide, so keep the prototype's "front first, only where there's room" rule.
+
+**Ask Erik before building:** whether it sits beside the wheel as its own screen, or becomes the wheel's 3D mode (a toggle on the same screen). Aevi recommends the toggle: one place to learn crafts, two ways to see them.
+
+**Order:**
+1. `energy_map.json` plus the world view with the motifs, and no character.
+2. The Mine lens with the real learn gate.
+3. The in-use families.
+4. Aevi's `powerLook` lines, battle crafts first, then pictures as Erik approves them.
+5. Per-craft in-use data.
+
+Steps 1 to 3 need nothing from Erik except his eye. Step 4 runs alongside, at Aevi's pace.
+
+**Done when:**
+- Erik can open the map with no character, turn it and recognise every domain by its corner before reading a name.
+- With Vell open, the lit crafts match what her wheel says she can learn.
+- Every battle craft shows its picture and plays its own effect.
+- It holds 60 frames a second on Erik's phone.

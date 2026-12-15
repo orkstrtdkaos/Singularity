@@ -1491,7 +1491,7 @@ Intent tags: plan, scout, prepare, attack, climb, force, persuade, charm, negoti
 Use "travel" (and set travelTo to the destination) whenever the player is trying to GO/HEAD/JOURNEY/SET OUT to another place ("head to the edge district", "travel to Millbrook", "let's go back to the mill") — not for moving around within the current location, and NOT when they are only TALKING ABOUT a journey. A label whose governing verb is a speech verb — announce, tell, confide, discuss, propose, plan, promise, ask — is DISCUSSING travel, not doing it: "announce travel plans to Cairnhold" or "tell Veth I mean to leave" is a speech act, so travelTo stays null however many places it names. ⛔ AND REACHING SOMEONE WHO IS ELSEWHERE IS NOT TRAVEL EITHER — this is the third case and it is NOT covered by the two above. This world has communication at a distance: shadow-slates and shadow-sheets, letters, couriers, birds, the Hub relay. "Write to Coll", "update the warden on the water crisis", "send word to Mara", "brief the council", "report what I found" are MESSAGES — the character stays exactly where they are and travelTo is null, even though the recipient is somewhere else entirely. Do not turn a person into a destination: wanting to reach someone is never the same as going to them. Ignore any light wrapper in front of the real verb ("take the opportunity to update X", "try to write to Y") — classify the verb it wraps. Set travelTo ONLY when the character's own body actually DEPARTS this place in this action.
 Use "romantic"/"flirt" when the action is attraction language, a flirtatious gesture, physical contact in a social/romantic (non-combat) context, or advancing a romantic thread with an NPC. Do NOT tag combat contact, a gesture with a plain non-romantic reading, or an NPC the player has no relationship thread with.
 ⛔ THE LISTS BELOW ARE PARTIAL. The character's possessions, history and named things are only partly shown. If you cannot find a thing the player names, it is UNKNOWN, not absent — set feasible:true and carry the name through in the label so the GM can ask what they mean. NEVER return feasible:false because something was not in the lists. feasible:false requires a POSITIVE CONTRADICTION from world knowledge (walking through a mountain, breathing water unaided), not a failure to match.
-abilityId must be the bracketed [id] of an ability the character HAS — match the player's words to the ability's NAME (they invoke a craft by its name, e.g. "Ashen Meridian", not its id) — or null if no owned ability fits. novelUse=true when an ability is being pushed OUTSIDE its normal envelope (per its description) or two abilities are braided together — this is allowed and interesting, not infeasible. Mark infeasible only if impossible in-world (not merely hard).
+abilityId must be the bracketed [id] of an ability the character HAS — match the player's words to the ability's NAME (they invoke a craft by its name, e.g. "Ashen Meridian", not its id) — or null unless their words name it or plainly do its own work (laying things out, looking, asking: null). novelUse=true when an ability is being pushed OUTSIDE its normal envelope (per its description) or two abilities are braided together — this is allowed and interesting, not infeasible. Mark infeasible only if impossible in-world (not merely hard).
 spend: how hard they lean on the craft. "conserve" when their words hold it back (lightly, a touch, just enough) or it is a small, idle use. "surge" ONLY when the player's own words give it everything (with all I have, I push it as far as it goes, holding nothing back): it can hurt them, so never infer it from drama. Otherwise "standard".`;
   // SNG bug (Ashen Meridian): the parser was fed abilities BY ID only, so a braid/discovery invoked by its
   // NAME (its id is "braid_order_sense_palework", the player says "Ashen Meridian") could never resolve → the
@@ -1518,10 +1518,32 @@ spend: how hard they lean on the craft. "conserve" when their words hold it back
     `Player action: "${playerText}"`;
   try {
     const raw = await callClaudeJSON([{ role: "user", content }], { task: "intent-parse", system: sys });
-    return sanitizeIntent(raw, character, playerText, { spectrumIds });
+    return craftsSaid(sanitizeIntent(raw, character, playerText, { spectrumIds }), playerText, character, cat);   // ⛔ CCODE-848 (F255)
   } catch {
     return { label: smartClamp(playerText, 60), playerWords: String(playerText || ""), attribute: "practical", subAttribute: null, axes: {}, difficulty: 0, intentTags: [], abilityId: null, comboAbilities: [], novelUse: false, noveltyHint: "", feasible: true };
   }
+}
+
+/** ⛔ CCODE-848 (Aevi's F255) — A TYPED ACT USES THE CRAFT THE PLAYER NAMES. "I unfold the closed ring and lay out each band in the order I drew it… No meanings, only the order" was read as Named Exclusion, a ward: 55 in a
+ *  hundred, 4 energy and 28 points of substrate, where the same act on the list rolled with no craft at 95. A craft the parser picked is kept when the words name it (its name, or a rank of it) or say its own work plainly (its
+ *  verb: "ward", "bind"); otherwise the act rolls as itself. Changes and returns the intent; `craftsUnsaid` says what was let go. Pure. */
+const EVERYDAY = new Set(["make", "move", "know", "see", "read", "find", "show", "sense", "give", "take", "hold", "change", "open", "ask", "speak", "tell", "call", "carry", "keep", "learn", "go", "reach", "touch", "feel", "use", "help", "work", "watch", "listen", "look", "walk", "follow", "set", "draw", "lay", "order", "mark", "name", "count", "read", "study"]);
+const flat = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/^(?:the|a|an) /, "").trim();
+export function craftsSaid(intent, words, character, catalog = {}) {
+  if (!intent || (!intent.abilityId && !(intent.comboAbilities || []).length)) return intent;
+  const w = ` ${flat(words)} `, list = x => (Array.isArray(x) ? x : []);
+  const says = id => {
+    const def = catalog?.[id] || character?.customAbilities?.[id] || null, own = (character?.abilities || []).find(a => a.abilityId === id);
+    const names = [def?.name, own?.customName, ...list(def?.aliases), ...list(def?.tree).map(t => t?.name)].map(flat).filter(n => n.length > 2), big = n => n.split(" ").filter(x => x.length > 3);
+    if (names.some(n => w.includes(` ${n} `) || (big(n).length > 1 && big(n).every(x => w.includes(` ${x} `))))) return true;
+    return [...list(def?.functions), def?.shape].map(flat).filter(v => v && !EVERYDAY.has(v)).some(v => new RegExp(` ${v}(?:s|es|ed|d|ing)? `).test(w));
+  };
+  const was = [intent.abilityId, ...(intent.comboAbilities || [])].filter(Boolean);
+  if (intent.abilityId && !says(intent.abilityId)) intent.abilityId = null;
+  intent.comboAbilities = (intent.comboAbilities || []).filter(says);
+  const gone = was.filter(id => id !== intent.abilityId && !intent.comboAbilities.includes(id));
+  if (gone.length) { intent.craftsUnsaid = [...new Set(gone)]; if (!intent.abilityId && !intent.comboAbilities.length) { intent.novelUse = false; intent.noveltyHint = ""; } }
+  return intent;
 }
 
 /** Validate/clamp a parsed intent so malformed model output can never poison the

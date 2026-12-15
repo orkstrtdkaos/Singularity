@@ -45,7 +45,10 @@ export function whenIs(words, now) {
   if (/^(?:when|once|if|as soon as|unless|whenever|the moment)\b/.test(w) && !/^(?:when|once|as soon as) (?:the |it s |it is )?(?:sun|dark|night|dawn|day|light|evening|morning)\b(?: \w+){0,2}$/.test(w)) return null;
   if (/\b(?:second|third|fourth|fifth|last|next but one) (?:night|day|morning|evening|dawn)\b/.test(w)) return null;
   const day = Math.floor(now / 24), hour = now - day * 24, part = PARTS.find(([re]) => re.test(w)), span = SPAN.exec(w), named = DAY.exec(w);
-  const limit = /\b(?:by|before|within|inside|no later than|until|till)\b/.test(w), after = /\bafter\b/.test(w) && !/\bday after tomorrow\b/.test(w) && !span, before = /\bbefore\b/.test(w);
+  const limit = /\b(?:by|before|within|inside|no later than|until|till)\b/.test(w), before = /\bbefore\b/.test(w), pm = part ? part[0].exec(w) : null;
+  // ⛔ CCODE-848 (Aevi's F253): "after" steps over a part of the day only when it is said of that part ("after midday"). With "after" anywhere in the words, Motet's "after the last bell tonight" was put down for first light, five
+  // hours gone, and the GM was told so. What comes after something else ("the last bell") is in the part named; and "after dark" is the dark itself.
+  const after = !!pm && !span && /\bafter (?:the |a )?$/.test(w.slice(0, pm.index)) && !/^(?:dark|night ?fall|grey ?dark|full dark)$/.test(pm[0]);
   if (/\bwithin the hour\b/.test(w)) return { from: now, till: now + 1, by: true };
   const n = span ? (Number(span[1]) || NUM[span[1]] || 1) : 0, unit = span?.[2];
   if (span && unit === "hour") { const at = now + n; return limit ? { from: now, till: at, by: true } : { from: at - 0.25, till: at + Math.max(1, n / 4) }; }
@@ -59,6 +62,21 @@ export function whenIs(words, now) {
   // "at dawn", said at noon, is the next one; "tonight", said in the small hours, is this night
   const tries = said === null ? [0, 1] : said === 0 && small && part?.[3] === "night" && !/\btomorrow\b/.test(w) ? [-1] : said < 0 ? [] : [said];
   return tries.map(on).find(x => x.till > now && (said !== null || limit || x.from > now - 0.01 || x.till - now >= 2)) || null;
+}
+/** ⛔ CCODE-848 (Aevi's F256) — A WAIT TO A NAMED HOUR ENDS AT THAT HOUR. "Through the day until the last bell", chosen at ten, was given six hours and stopped in the afternoon, and the same wait was offered again.
+ *  `words`: the act, or why the hours passed. The hour is read from the words ("until dusk"), or from a thing to come that names it ("after the last bell tonight"). Only a wait of the character's own: "ask her to stay until
+ *  morning" moves no clock. → the hour it ends, on the same count as `now`, or null. Pure. */
+const WAITS = /\b(?:wait|waits|waited|waiting|rest|rests|rested|resting|sit|sits|sat|sitting|stay|stays|stayed|staying|bide|bides|biding|linger|lingers|lingering|remain|remains|remained|keep watch|keeps watch|kept watch|watch|watches|watched|sleep|sleeps|slept|doze|dozes|dozed|idle|pass the|passes the|spend the|spends the|spent the|through the (?:day|afternoon|evening|night|morning))\b/;
+const NOT_MINE = /\b(?:ask|asks|asked|asking|tell|tells|told|telling|beg|begs|begged|have|has|had|let|lets|get|gets|got|make|makes|made|order|orders|ordered|bid|bids|urge|urges|urged|want|wants|wanted|need|needs|needed)\s+(?:\w+\s+){0,3}?to\s+$|\b(?:let|lets|make|makes|have|has)\s+\w+\s+$/;
+export function waitsUntil(words, now, coming = []) {
+  const w = plain(words), m = /\b(?:until|till|til|up to)\s+(?:the\s+)?(.+)$/.exec(w); if (!m || !Number.isFinite(now)) return null;
+  const lead = w.slice(0, m.index), verb = [...lead.matchAll(new RegExp(WAITS.source, "g"))].at(-1); if (!verb || NOT_MINE.test(lead.slice(0, verb.index))) return null;
+  const what = m[1].split(/ (?:and|then|so|while|before|when|with) /)[0].trim(), ok = h => h != null && h > now + 0.01 && h - now <= 24; if (!what) return null;
+  const at = whenIs(what, now); if (at && !at.by && ok(at.from)) return at.from;
+  if (at && !at.by && at.part && !/\b(?:today|tonight|this)\b/.test(what) && ok(at.from + 24)) return at.from + 24;   // "until morning", said in the day, is tomorrow's
+  const keys = what.split(" ").filter(x => x.length > 2 && !/^(?:the|tonight|today|tomorrow|this|that|comes|come|falls|rings|rung|sounds|again|has|have|is)$/.test(x)); if (!keys.length) return null;
+  const e = arr(coming).filter(x => x && !x.came && x.from != null && ok(x.from)).find(x => { const d = ` ${plain(x.due)} `; return keys.every(k => d.includes(` ${k} `)); });
+  return e ? e.from : null;
 }
 const partAt = h => { const x = h % 24; return x < 5 ? "night" : x < 8 ? "first light" : x < 12 ? "morning" : x < 14 ? "midday" : x < 18 ? "afternoon" : x < 20 ? "evening" : "night"; };
 const IN = { "first light": "at first light", midnight: "at midnight", midday: "at midday", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening", night: "at night" };

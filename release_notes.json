@@ -16,6 +16,42 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.1",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Promised hours read as they were said",
+          "summary": "\"After the last bell tonight\" is tonight now, not the next morning, and so is \"after dark\". A wait until a named hour ends at that hour."
+        },
+        {
+          "kind": "fix",
+          "title": "A \"not yet\" is not a no",
+          "summary": "Someone who says they will come later is kept as a promise with its hour. Once they have come, nothing on their record says they refused."
+        },
+        {
+          "kind": "fix",
+          "title": "Walking to a spot in the scene is a walk",
+          "summary": "Going to a place the story just showed you, or one an open promise names, no longer asks whether you want to set out on a journey."
+        },
+        {
+          "kind": "fix",
+          "title": "Typed acts use the skill you name",
+          "summary": "A typed act uses a skill only when your words name it or plainly do its work. Otherwise it rolls on its own, with no energy spent."
+        },
+        {
+          "kind": "fix",
+          "title": "Wanting a say is not working against you",
+          "summary": "People are only counted against your quest when they want it to fail. A promise they keep for it takes that off, and your help with what they want counts again."
+        },
+        {
+          "kind": "fix",
+          "title": "Companions finish their sentences",
+          "summary": "What a companion says beside a choice stops at the end of a sentence, not partway through one."
+        }
+      ]
+    },
+    {
       "version": "2.39.0",
       "date": "2026-12-15",
       "entries": [

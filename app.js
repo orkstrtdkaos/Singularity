@@ -53,7 +53,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -127,7 +127,7 @@ import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbidd
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
-import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead } from "./engine/company.js";
+import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
 import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, rosterLine, levelOfPerson } from "./engine/fellowship.js";
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
@@ -248,7 +248,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.0";
+const APP_VERSION = "2.39.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6799,6 +6799,8 @@ function hoursOfTurn(turn, act = "") {
   // a sane floor of a quarter-hour so a beat still ticks; there is no ceiling (SNG-191)
   let hours = declared ? Math.max(0.25, Number(turn.timeOps.hoursPassed)) : (turn.sceneEnded ? ADVANCE.sceneEnd : ADVANCE.beat) + extraHours;
   if (declared) hours = toldHours(character.clock, hours, { act, why: turn.timeOps.why, narration: turn.narration });   // CCODE-836: a night told to first light ends there
+  { const now = storyHour() + (Number(character.clock?.part) || 0), end = turn.newEncounter ? null : waitsUntil(act, now, stillToCome(character)) ?? (declared ? waitsUntil(turn.timeOps.why, now, stillToCome(character)) : null);
+    if (end != null) hours = Math.max(0.25, Math.round((end - now) * 100) / 100); }   // ⛔ CCODE-848 (Aevi's F256): a wait to a named hour ends at that hour, whatever the telling counted
   if (turn._round && !turn._leads) hours = 0;   // CCODE-776: a round's hours are the leader's to count, once; the party's clock brings them here
   if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
   return hours;
@@ -14590,6 +14592,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       if (unread846.length) readAnswersAfter(unread846, turn.narration || "");   // ⛔ CCODE-846 (F249): no op came for them; what the telling says is read, after the beat
       asksTidied(character, character.currentLocationId);   // the place or the person is behind you
     } }
+  // ⛔ CCODE-848 (Aevi's F254): a not yet that says when is their word to come, kept with what is to come; and once somebody has come, their no is gone
+  if (!ask) applyStep("partyOps", () => { for (const l of partyResult.later || []) { const r = addComing(character, { text: `${l.name} will come with ${character.name || "you"} ${l.when.replace(/[.\s]+$/, "")}`, due: l.when, by: l.npcId, to: "you" }, { now: endsAt.now, day: endsAt.day, present }); if (r?.entry) r.entry.along = true; } cameAnyway(character); });
   if (partyResult.proposed?.length) character.pendingCompanyOffers = partyResult.proposed;
   // ✅ ERIK 2026-09-12 (§172): a REFUSED join was computed and shown to nobody — Maren accepted the road and the company was full, and
   // the note saying so went into `out.notes` with no reader. A state change nobody can see is worse than one that did not happen.
@@ -15355,7 +15359,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const subParent = findSubPlaceParent(character, moveRef);
     // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
     const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
-      && isNearStep(moveRef, `${resolution?.action?.label || ""} ${resolution?.action?.exactWords || ""}`, `${turn.narration || ""} ${sceneState?.setting || ""}`, whoIsHereNamed());
+      && isNearStep(moveRef, ownWords(resolution?.action), `${turn.narration || ""}\n${sceneShown()}`, whoIsHereNamed());
     if (doorstep) {
       applyPlaceUpdates(character, character.currentLocationId, [{ subPlace: { name: moveRef, visited: true } }], { day: readClock(character.clock).day, resolveLocationId, locations: CONTENT.locations });
       const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
@@ -16879,6 +16883,10 @@ function farQuestPlace(action) {
   if (!p || p.id === here || (p.alsoAt || []).includes(here) || isSpeechAct(said) || isRemoteContact(said)) return null;
   const days = daysTo(p.id); return days >= 0.5 ? { ...p, days } : null;
 }
+/** ⛔ CCODE-848 (Aevi's F257) — "WALK TO THE LANDING" IS A WALK. The landing was in the last three tellings, in Motet's open promise and ninety steps up, and the act raised "Set out for The Landing?… hours on the road".
+ *  What the scene has shown is its last three tellings, its setting, and where the promises still open stand; and what makes it far is what the player said, not how the parser restated it ("travel to the landing"). */
+const sceneShown = () => [...sceneTurns.slice(-3).map(t => t?.narration || ""), sceneState?.setting || "", ...stillToCome(character).filter(e => !e.hidden).map(e => `${String(e.text || "").replace(/[.\s]+$/, "")}${e.at ? `, at ${e.at}` : ""}.`)].filter(Boolean).join("\n");
+const ownWords = (action) => String(action?.exactWords || action?.label || "");
 /** Everybody the scene has in it, by name. */
 const whoIsHereNamed = () => (sceneState?.npcsPresent || []).map(p => (typeof p === "string" ? p : p?.name)).filter(Boolean);
 /** CCODE-839: a step of a quest done in a telling that stands in its place says it can be met from here. `before`: the stage each quest stood at. */
@@ -16943,7 +16951,7 @@ function travelIntentOf(action) {
     const person = personDestination(ref, action, { npcRegistry: character.npcRegistry, locations: CONTENT.locations });
     if (person.isPerson) return person.destId ? { ref: CONTENT.locations[person.destId].name, name: CONTENT.locations[person.destId].name, destId: person.destId } : null;
     placeNoted("flag", ref);
-    if (isNearStep(ref, contactText, `${sceneTurns.at(-1)?.narration || ""} ${sceneState?.setting || ""}`, whoIsHereNamed())) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
+    if (isNearStep(ref, ownWords(action), sceneShown(), whoIsHereNamed())) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
     return { ref, name: titleize(ref), destId: null }; // a genuinely new PLACE — mint on arrival (SNG-117)
   }
   // (2) a GUESS from tag/phrase — must resolve to a real place to be trusted as a destination

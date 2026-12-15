@@ -9455,8 +9455,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375213256,
-  "rev": 646,
+  "updatedAt": 1797375264280,
+  "rev": 651,
   "corrections": [
     {
       "kind": "purse",
@@ -13758,15 +13758,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 107,
+    "asked": 108,
     "failed": 0,
-    "ms": 147187,
-    "read": 311226,
-    "wrote": 7469,
+    "ms": 149221,
+    "read": 314418,
+    "wrote": 7581,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 55,
+    "dropped": 56,
     "log": [
       {
         "day": 2,
@@ -13869,12 +13869,6 @@
       {
         "day": 6,
         "kind": "out",
-        "words": "Every band has a small slack in its turn, a thread-width of give. You add the gives together and the sum is a number.",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 6,
-        "kind": "out",
         "words": "Her count has always run out at the end of the long band of the closed ring, and she now thinks it was meant to.",
         "why": "those words aren't in the telling"
       },
@@ -13924,6 +13918,12 @@
         "day": 7,
         "kind": "out",
         "words": "Corvane Ledgerlow taught someone to ask what the count is for nineteen years ago. That person was Ysenkar.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "He taught someone to ask what the count is for, nineteen years ago; that person sat quietly at his desk the same way",
         "why": "those words aren't in the telling"
       }
     ]
@@ -15195,7 +15195,7 @@
         "costed": 34,
         "plain": 726845,
         "kept": 651414,
-        "checked": 33,
+        "checked": 34,
         "read": 1448592,
         "out": 1
       }
@@ -17130,7 +17130,41 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "Ysenkar asked Corvane what the count was for, not what it held—asking the purpose, not the contents. She wrote down everything but refused the last word because she understood it was a rule that the kept thing must never be told it is alone. She chose not to know it written, so she could not accidentally break that silence by speaking it aloud. She was bound by the same rule the second keeper kept: that the kept thing is tended in silence, never addressed, never told. To hear the word 'told' spoken would be to break the keeping. She needed Corvane to…",
+      "clues": [
+        {
+          "what": "Whether Ysenkar wrote anything else down after Corvane stopped reading—a note, a mark, anything that shows what she chose to do with the incomplete answer",
+          "where": "Among Ysenkar's things at the basin, or in a fold of her coat, or in something she left at the halls"
+        },
+        {
+          "what": "What Corvane did with the loose sheet after Ysenkar left that day: whether he sealed it, hid it, or left it where someone else would find it",
+          "where": "In Corvane's ledger or in his memory of that afternoon"
+        },
+        {
+          "what": "Whether Ysenkar ever came back to ask Corvane why she had refused the last word, or whether she sent word to him through someone else",
+          "where": "In what Corvane has not yet said to Maren, or in what Motet knows about Ysenkar's choices"
+        },
+        {
+          "what": "Ysenkar's tally-cord, and whether the last knot she tied contains a pattern that matches the place where the broken word cuts off—a knot that shows she understood the rule and chose to keep it",
+          "where": "Rewound beside her coat at the rim of the basin"
+        }
+      ],
+      "why": "What the count is for and what it holds are not the same question. One asks purpose; the other asks contents. The rule is not about what is kept, but about how it is kept: in silence, by company given without speech…",
+      "herring": "That Ysenkar did not understand the last word and therefore could not write it—the broken stroke and her silence look like confusion, when they are actually consent.",
+      "end": "Maren discovers that Ysenkar returned to Corvane before she took the shut count to the basin, and left word that she had chosen the silence, and that he was to keep it faithfully.",
+      "left": {
+        "how": "somebody",
+        "what": "Motet Tidewell works it out from what Ysenkar told her about the keeping, and writes it into a margin of her own count so it will not be lost.",
+        "who": "Motet Tidewell",
+        "days": 8
+      },
+      "by": [
+        "Ysenkar Vael"
+      ],
+      "since": 7,
+      "filed": 37
     }
   ],
   "_caseNo": 66,
@@ -17496,10 +17530,10 @@
     "names": 6
   },
   "_routes": {
-    "acts": 73,
+    "acts": 74,
     "sent": {
       "scene": 69,
-      "journey": 4
+      "journey": 5
     },
     "unasked": 1
   },
@@ -17530,12 +17564,12 @@
     },
     "n": 88,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 89,
-    "asked": 87,
+    "beats": 90,
+    "asked": 88,
     "failed": 0,
-    "ms": 151479,
-    "read": 121304,
-    "wrote": 11415,
+    "ms": 153178,
+    "read": 122678,
+    "wrote": 11569,
     "up": 15,
     "down": 25,
     "held": 29,
@@ -18038,13 +18072,6 @@
       {
         "day": 4,
         "name": "Motet Tidewell",
-        "by": "you asked what the shut count was for",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 4,
-        "name": "Motet Tidewell",
         "by": "you promised to return and ask again at first light",
         "why": "that was talk",
         "mind": true
@@ -18172,6 +18199,13 @@
         "day": 7,
         "name": "Corvane Ledgerlow",
         "by": "you asked Marrow whether the kept one can be told, and learned it cannot be",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 7,
+        "name": "Corvane Ledgerlow",
+        "by": "you asked Marrow to read the keeping, showing you seek the truth it holds",
         "why": "that was talk",
         "mind": true
       }

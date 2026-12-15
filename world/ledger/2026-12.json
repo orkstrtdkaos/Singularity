@@ -569,5 +569,49 @@
     "visibility": "witnessed",
     "impactsLocal": false,
     "people": []
+  },
+  {
+    "schemaVersion": 1,
+    "at": "2026-12-15T20:44:21.188Z",
+    "worldDay": 168,
+    "who": "char-mxkh6igz",
+    "playerKey": "player-8q2q06",
+    "where": "harmonic_heights_terrace",
+    "what": "Quill read Hollin Marsk's fixed account naming Ilse Corvane Hathe aloud, word for word, at the foot of the Warden Council's hall steps, with Ilse, Corv and Hollin present.",
+    "tags": [
+      "witnessed",
+      "account"
+    ],
+    "spectrumDeltas": {
+      "falsehood_truth": 0.1
+    },
+    "visibility": "witnessed",
+    "impactsLocal": false,
+    "people": [
+      {
+        "id": "quill",
+        "name": "Quill",
+        "role": "companion",
+        "why": "named"
+      },
+      {
+        "id": "ilse-corvane-hathe",
+        "name": "Ilse Corvane Hathe",
+        "role": "Cantor of the Lower Terrace",
+        "why": "named"
+      },
+      {
+        "id": "thin-man-grey-coat",
+        "name": "Hollin Marsk",
+        "role": "man in a grey coat who came for the parcel",
+        "why": "named"
+      },
+      {
+        "id": "corv-lead-man",
+        "name": "Corv Quarrie",
+        "role": "Dray Pell's lead man",
+        "why": "present"
+      }
+    ]
   }
 ]

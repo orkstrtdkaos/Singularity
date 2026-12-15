@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 9,
-  "xp": 823,
+  "xp": 836,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -102,7 +102,7 @@
   ],
   "alignment": {
     "emotional_logical": 0.04330073977443363,
-    "falsehood_truth": 0.2729367321335922,
+    "falsehood_truth": 0.26928989552691257,
     "concrete_abstract": 0.02743095672921851,
     "death_life": 0.07515357677044548,
     "violence_peace": 0.048401178391015626,
@@ -116,7 +116,7 @@
   "maxHealth": 78,
   "health": 78,
   "maxEnergy": 164,
-  "energy": 152,
+  "energy": 138,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -334,21 +334,78 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "Speak to the kept one directly, not reading but in your own voice: tell it who counted, who stopped counting, and that someone is still here — and then wait for whatever answers, however slowly",
+        "summary": "Maren spoke to the kept one in her own voice in the chamber, named who counted and who stopped, and waited; the room took the naming and held it, though nothing spoke.",
+        "narration": "You stay in the worn hollow, feet where the old wear sits, and you do not read this time. You speak, low, to the mouth of the pit and the oldest mark. You tell it that a hand cut that hook once, whole, and left it set. You tell it that a second hand came after and stood here, counting one short, year on year, and that the hand has stopped; the cord lies finished at the water end beside a folded coat. You tell it that you came, and that you are still here.\n\nYou push the craft as far as it will go, and it takes more than it ever has. Under what you say you listen for what each word does to the room, the way you would listen to a person's face while you told them news. The first names pass through the chamber like water through a net. The second, Ysenkar and the stopped count, snag. The cold air that has flowed past your ankles since you stepped in slows against your shins, and the salt smell thickens. When you give it the plainest fact, that nobody is coming to take your place at the count, something under the stone does what a held breath does when it is allowed out a little. It is not an answer. It is the room agreeing that the thing you named is so.\n\nYou wait, as you said you would. Marrow stands on the lip of the hollow with its back still turned, and its feathers lie flat against its body. The light in the cleft goes from brown to grey. Nothing speaks. But the groove down the floor is a shade damper than it was when you came in, and you feel what you named settle into the place with the weight of a fact told in company. It cannot be taken back out of the room.",
+        "degree": "success",
+        "at": "2026-12-15T22:57:06.974Z",
+        "day": 7,
+        "names": [
+          {
+            "k": "p",
+            "id": "ysenkar-vael",
+            "name": "Ysenkar Vael",
+            "said": "Ysenkar",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You hold your place in the worn hollow, feet where the old wear sits, and ask Marrow to read the keeping from here, with its own sense for endings. The bird shifts on your shoulder, claws pricking through the cloth, and for a moment it does as asked: the grey head tilts toward the oldest mark and the clean pit at its end, and the eye goes flat and far.\n\nThen it stops. Marrow clacks its beak once, hard, a sound that rings in the round room, and turns its eye on you instead of the wall. It will not read this. It says so in the only way it has, by lifting off your shoulder to the lip of the hollow and standing there with its back to the pit. The silence it leaves is long and timed, and the timing is a comment. Whatever the asking cost it, you do not get the answer, and you cannot tell whether it cannot hear anything or does not want to say.\n\nThe light in the cleft has gone from grey to the dull brown of evening, and the cold flowing out past your ankles has not changed. The sheet is still in your hands, 'told' written in Corvane's careful letters. Nothing in the chamber has answered the words you read, and nothing has refused them either.",
-      "sceneSummary": "Maren asked Marrow to read the keeping from the chamber for any shift since the line was read aloud; Marrow refused and turned its back on the pit.",
+      "narration": "You stay in the worn hollow, feet where the old wear sits, and you do not read this time. You speak, low, to the mouth of the pit and the oldest mark. You tell it that a hand cut that hook once, whole, and left it set. You tell it that a second hand came after and stood here, counting one short, year on year, and that the hand has stopped; the cord lies finished at the water end beside a folded coat. You tell it that you came, and that you are still here.\n\nYou push the craft as far as it will go, and it takes more than it ever has. Under what you say you listen for what each word does to the room, the way you would listen to a person's face while you told them news. The first names pass through the chamber like water through a net. The second, Ysenkar and the stopped count, snag. The cold air that has flowed past your ankles since you stepped in slows against your shins, and the salt smell thickens. When you give it the plainest fact, that nobody is coming to take your place at the count, something under the stone does what a held breath does when it is allowed out a little. It is not an answer. It is the room agreeing that the thing you named is so.\n\nYou wait, as you said you would. Marrow stands on the lip of the hollow with its back still turned, and its feathers lie flat against its body. The light in the cleft goes from brown to grey. Nothing speaks. But the groove down the floor is a shade damper than it was when you came in, and you feel what you named settle into the place with the weight of a fact told in company. It cannot be taken back out of the room.",
+      "sceneSummary": "Maren spoke to the kept one in her own voice in the chamber, named who counted and who stopped, and waited; the room took the naming and held it, though nothing spoke.",
       "choices": [
         {
-          "label": "Say nothing more to Marrow, and sit down in the hollow with the sheet, keeping company with the kept one the way the worn stone suggests",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Leave the chamber and go back down the cairns to tell Sol and Motet what was said and what the room did",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
           "difficulty": "easy",
           "intentTags": [
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true,
+          "_n": 3
+        },
+        {
+          "label": "Ask Marrow, with its back to the pit, whether it will say what it heard when the name was spoken",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "normal",
+          "intentTags": [
+            "persuade"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "trivial": false,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Not here. Not yet. Ask me on the road."
+        },
+        {
+          "label": "Say nothing more and keep the quiet with it, standing in the hollow until the light is gone",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "violence_peace": 0.3
+          },
+          "difficulty": "easy",
+          "intentTags": [
             "careful",
-            "devote"
+            "sustain"
           ],
           "abilityId": "long_watch",
           "spend": "standard",
@@ -356,53 +413,19 @@
           "_n": 0
         },
         {
-          "label": "Ask Marrow, quietly, why it will not read it, and wait for the answer without pressing",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": true,
-          "_n": 3
-        },
-        {
-          "label": "Put your hand flat on the floor of the hollow and use Attended End yourself, since Marrow will not, to read whether anything in the keeping has moved",
+          "label": "Read the hollow and the pit again with Attended End, to see what the telling changed in the keeping",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "death_life": 0.2
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_attended_end",
-          "spend": "standard",
-          "trivial": false,
-          "_n": 1
-        },
-        {
-          "label": "Speak to the kept one directly, not reading but in your own voice: tell it who counted, who stopped counting, and that someone is still here — and then wait for whatever answers, however slowly",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
+            "death_life": -0.2
           },
           "difficulty": "hard",
           "intentTags": [
-            "comfort",
-            "calm"
+            "study"
           ],
-          "abilityId": "shared_grief",
+          "abilityId": "the_attended_end",
           "spend": "surge",
           "trivial": false,
-          "novel": true,
           "_n": 2
         }
       ],
@@ -412,28 +435,40 @@
         "energy": 0,
         "xp": 0
       },
-      "ledgerEvents": [],
-      "questUpdates": [],
+      "ledgerEvents": [
+        {
+          "what": "Maren spoke aloud to the kept one in the chamber above the salt-works, naming who counted, who stopped, and that someone is still here",
+          "tags": [
+            "keeping",
+            "speech",
+            "vigil"
+          ],
+          "visibility": "witnessed",
+          "spectrumDeltas": {},
+          "impactsLocal": false
+        }
+      ],
       "scene": {
-        "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Evening now; the light from the cleft is thin and brown, and cold air still flows out past her smelling of wet stone and old salt.",
+        "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Evening now; the light from the cleft is thin and grey-brown, and the cold air still flows out past her smelling of wet stone and old salt, slower than before.",
         "room": "The Chamber Above the Salt-Works",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "standing on the lip of the hollow with its back to the pit, refusing to read the keeping"
+            "state": "standing on the lip of the hollow with its back to the pit, feathers flat, silent"
           }
         ],
         "objects": [
-          "the pre-hall sheet, unfolded in Maren's hands, 'told' written in by Corvane",
+          "the pre-hall sheet, folded in Maren's notebook, 'told' written in by Corvane",
           "Maren's notebook with the drawing of the hook and the pit",
           "the oldest mark: level groove, inward hook, clean round pit",
+          "the groove in the floor, a shade damper than before",
           "the Storm-Glass in the pack"
         ],
         "threads": [
-          "whether the kept one hears and answers now that the line has been read aloud in its chamber with the word written in as 'told'",
+          "whether the kept one hears and answers now that it has been told, aloud, in its own chamber",
           "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not",
           "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
-          "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'"
+          "Corvane has written 'told' in, but it is his reading and not the old hand's"
         ]
       },
       "npcUpdates": [
@@ -441,18 +476,18 @@
           "op": "update",
           "npcId": "marrow",
           "here": true,
-          "note": "Declined to read the keeping from inside the chamber; turned its back on the pit and stood on the lip of the hollow in a long, timed silence."
+          "note": "Stood with its back to the pit and its feathers flat through the whole telling; would not turn."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Marrow, asked in the chamber above the salt-works to read the keeping for any shift since the sheet was read aloud, would not: it started, stopped, struck its beak once, and stood on the lip of the hollow with its back to the pit.",
-          "by": "Marrow",
-          "to": "the keeping in the chamber above the salt-works",
+          "text": "Maren spoke aloud to the kept one in the chamber above the salt-works, in her own voice and not from the sheet, naming who counted, who stopped counting, and that someone is still here; the room took the naming, the cold air slowed, and nothing answered in words.",
+          "by": "Maren Tollaway",
+          "to": "the kept one in the chamber above the salt-works",
           "at": "The Chamber Above the Salt-Works",
           "seenBy": [
-            "Maren Tollaway"
+            "Marrow"
           ]
         }
       ],
@@ -461,18 +496,34 @@
           "topic": "the-thin-door",
           "label": "The Thin Door",
           "kind": "mystery",
-          "fact": "Inside the chamber, Marrow would not read whether the keeping had shifted after the sheet was read aloud; it started, stopped, and turned its back on the pit, so whether it cannot or will not is not known.",
+          "fact": "[d7] Maren told the kept one aloud, in her own words, that someone is still counting; the chamber took the naming without a spoken answer, and the cold air slowed.",
           "links": [
             "wellspring",
             "ysenkar-vael"
           ]
         }
       ],
+      "placeUpdates": [
+        {
+          "note": "Maren spoke to the kept one aloud in the chamber on day 7 evening; the groove in the floor was damper afterward and the airflow from the cleft slowed.",
+          "flag": {
+            "kept_one_told_aloud_in_chamber": true
+          }
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short wait in the hollow while Marrow tried and refused"
+        "hoursPassed": 0.5,
+        "why": "speaking, then waiting out the answer"
       },
+      "sceneEnded": false,
       "names": [
+        {
+          "k": "p",
+          "id": "ysenkar-vael",
+          "name": "Ysenkar Vael",
+          "said": "Ysenkar",
+          "card": "npc"
+        },
         {
           "k": "p",
           "id": "marrow",
@@ -482,37 +533,36 @@
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 1,
+        "tagged": 2,
         "said": 2,
-        "bare": [
-          "Corvane"
-        ],
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Evening now; the light from the cleft is thin and brown, and cold air still flows out past her smelling of wet stone and old salt.",
+      "setting": "Indoors, in the round chamber at the end of the notch above the salt-works, standing in the worn hollow facing the mouth of the cut. Evening now; the light from the cleft is thin and grey-brown, and the cold air still flows out past her smelling of wet stone and old salt, slower than before.",
       "room": "The Chamber Above the Salt-Works",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "standing on the lip of the hollow with its back to the pit, refusing to read the keeping"
+          "state": "standing on the lip of the hollow with its back to the pit, feathers flat, silent"
         }
       ],
       "objects": [
-        "the pre-hall sheet, unfolded in Maren's hands, 'told' written in by Corvane",
+        "the pre-hall sheet, folded in Maren's notebook, 'told' written in by Corvane",
         "Maren's notebook with the drawing of the hook and the pit",
         "the oldest mark: level groove, inward hook, clean round pit",
+        "the groove in the floor, a shade damper than before",
         "the Storm-Glass in the pack"
       ],
       "threads": [
-        "whether the kept one hears and answers now that the line has been read aloud in its chamber with the word written in as 'told'",
+        "whether the kept one hears and answers now that it has been told, aloud, in its own chamber",
         "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not",
         "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
-        "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'"
+        "Corvane has written 'told' in, but it is his reading and not the old hand's"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-chamber-above-the-salt-works",
       "name": "The Chamber Above the Salt-Works",
@@ -522,9 +572,9 @@
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 18,
+    "hour": 19,
     "realAnchor": null,
-    "part": 0.75
+    "part": 0.25
   },
   "companions": [
     "marrow"
@@ -1416,29 +1466,8 @@
           6,
           7
         ],
-        "big": 9,
+        "big": 10,
         "log": [
-          {
-            "day": 6,
-            "scene": "12:6",
-            "turn": 66,
-            "did": "served",
-            "by": 1,
-            "how": "you showed her the count was left that way on purpose",
-            "want": "to know the silence was not her failure, but a threshold",
-            "from": "mind"
-          },
-          {
-            "day": 6,
-            "scene": "12:6",
-            "turn": 67,
-            "did": "served",
-            "by": 0,
-            "how": "you copied the rings and count true, without guessing past the slack",
-            "want": "to know the rings are faithfully held and the count kept right",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 6,
             "scene": "12:6",
@@ -1546,6 +1575,28 @@
             "how": "you took the sheet to the chamber and read it aloud where it could hear",
             "want": "to know what the leaf-stone drawing means and what it says",
             "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "14:7",
+            "turn": 91,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked Marrow to read the keeping, but it refused and turned away",
+            "want": "to know what the keeping reveals about the stone gap and endings",
+            "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "14:7",
+            "turn": 92,
+            "did": "served",
+            "by": 1,
+            "how": "you spoke to it directly and named what was counted, what stopped, and that you remain",
+            "want": "to be witnessed and acknowledged as the keeper of a true count",
+            "from": "mind",
+            "cost": "you bound yourself to the place by speaking it aloud where it cannot be unspoken",
+            "big": true
           }
         ],
         "against": {
@@ -1816,7 +1867,6 @@
     "wellspring": {
       "visits": 2,
       "notes": [
-        "[d3] The ledger-keepers' desks stand on the quiet wall of the Public Arcade, past the soundless gap, under shuttered lamps.",
         "[d3] The Brine Stair door in the foot of the east stair wall has a worn pale lintel; Motet Tidewell sits on its sill.",
         "[d4] The chain-ferry landing past the east stair is a plank apron, winch-post and latched hut run by Aubade Rondel; three roads leave the far landing.",
         "[d5] Maren spent the day of day 5 working at the chain-ferry landing with Aubade Rondel: a rotted apron plank replaced with a sound one, pulley oiled, chain scrubbed of salt-rime.",
@@ -1827,7 +1877,8 @@
         "[d6] Maren copied the torn pre-hall closing entry for the high seam above the salt-works from Corvane's ledger into her notebook; Corvane keeps the loose pre-hall sheet until she returns.",
         "[d7] The oldest mark in the chamber above the salt-works is found and copied into Maren's notebook: a deep level groove with one inward hook, ending in a clean pit, cut before every other mark on the wall.",
         "[d7] Marrow read the pit at the end of the oldest mark as set, finished and kept; Maren drew the mark with the pit's depth into her notebook.",
-        "[d7] Maren read the pre-hall sheet aloud in the chamber on day 7, standing in the worn hollow, with Corvane's written-in 'told'."
+        "[d7] Maren read the pre-hall sheet aloud in the chamber on day 7, standing in the worn hollow, with Corvane's written-in 'told'.",
+        "[d7] Maren spoke to the kept one aloud in the chamber on day 7 evening; the groove in the floor was damper afterward and the airflow from the cleft slowed."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -3974,7 +4025,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 22,
+    "turnsSinceOffer": 23,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8261,7 +8312,8 @@
           "[d7] The pre-hall sheet's broken last word reads as 'told' in the writer's own letter-habits: the second keeper's charge is to stay and count one short so the kept one is never told it is alone. Corvane judged the break deliberate.",
           "[d7] Marrow reads the one kept in the chamber as tended in two places but never spoken to: nobody has said a word meant for it in a long time, so the count's 'never told it is alone' may have been kept as silence.",
           "[d7] Corvane wrote the broken word of the pre-hall sheet in as 'told' (his reading, in the old hand's habit): the second keeper's work is to stay and count one short so the kept one is 'never told' it is alone. With Marrow's word that nobody has spoken to it, Corvane doubted the silence was a kindness.",
-          "[d7] Inside the chamber, Marrow would not read whether the keeping had shifted after the sheet was read aloud; it started, stopped, and turned its back on the pit, so whether it cannot or will not is not known."
+          "[d7] Inside the chamber, Marrow would not read whether the keeping had shifted after the sheet was read aloud; it started, stopped, and turned its back on the pit, so whether it cannot or will not is not known.",
+          "[d7] Maren told the kept one aloud, in her own words, that someone is still counting; the chamber took the naming without a spoken answer, and the cold air slowed."
         ],
         "links": [
           "pell-anselm",
@@ -9121,18 +9173,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.49135369470631,
-    "risky": 2.148964509034408,
-    "social": 22.09278238980871,
-    "cautious": 19.703161538723666,
-    "strategic": 8.831491991639266,
-    "generous": 10.139338682208136,
-    "craft": 0.07292188527399551,
-    "carousing": 0.21330657502233905,
-    "patient": 2.148151290778042,
-    "devotion": 0.6545341945336148,
-    "amorous": 1.2959228381684162,
-    "physical": 0.6669201684248254
+    "cerebral": 30.70406985233865,
+    "risky": 2.0952403963085477,
+    "social": 22.540462830063493,
+    "cautious": 19.210582500255573,
+    "strategic": 8.610704691848285,
+    "generous": 9.885855215152931,
+    "craft": 0.07109883814214563,
+    "carousing": 0.20797391064678056,
+    "patient": 2.094447508508591,
+    "devotion": 0.6381708396702744,
+    "amorous": 1.2635247672142058,
+    "physical": 0.6502471642142047
   },
   "aptitudes": [
     "strategist",
@@ -9144,7 +9196,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 149,
+  "actionCount": 150,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9446,8 +9498,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375365113,
-  "rev": 659,
+  "updatedAt": 1797375428808,
+  "rev": 665,
   "corrections": [
     {
       "kind": "purse",
@@ -11773,566 +11825,578 @@
       "to": "the keeping in the chamber above the salt-works",
       "at": "The Chamber Above the Salt-Works",
       "saw": []
+    },
+    {
+      "id": "f141",
+      "text": "Maren spoke aloud to the kept one in the chamber above the salt-works, in her own voice and not from the sheet, naming who counted, who stopped counting, and that someone is still here; the room took the naming, the cold air slowed, and nothing answered in words.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the kept one in the chamber above the salt-works",
+      "at": "The Chamber Above the Salt-Works",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 158
+    "the_feeling_coast": 159
   },
   "_promptRows": {
     "character": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "location": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "region": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "mapHere": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "groundDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "seats": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "lore": {
-      "reached": 158,
-      "produced": 127
+      "reached": 159,
+      "produced": 128
     },
     "traditionMotiveDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "sheetsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 110
     },
     "rules": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "recentTurns": {
-      "reached": 158,
-      "produced": 150
+      "reached": 159,
+      "produced": 151
     },
     "timeLabel": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "npcRegistryDetail": {
-      "reached": 158,
-      "produced": 157
+      "reached": 159,
+      "produced": 158
     },
     "mintedUnmetDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 158,
-      "produced": 94
+      "reached": 159,
+      "produced": 95
     },
     "traditionVocab": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "standingDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "recalledDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 6
     },
     "bearingsDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "caravansDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "presenceDetail": {
-      "reached": 158,
-      "produced": 62
+      "reached": 159,
+      "produced": 63
     },
     "worthHereDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "sceneState": {
-      "reached": 158,
-      "produced": 150
+      "reached": 159,
+      "produced": 151
     },
     "holdingsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "archDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "debtsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "questsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 107
     },
     "structuredQuestsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 107
     },
     "traditionArcDetail": {
-      "reached": 158,
-      "produced": 15
+      "reached": 159,
+      "produced": 16
     },
     "npcErrandsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "companionsDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "placeMemoryDetail": {
-      "reached": 158,
-      "produced": 147
+      "reached": 159,
+      "produced": 148
     },
     "agesMissingDetail": {
-      "reached": 158,
-      "produced": 32
+      "reached": 159,
+      "produced": 33
     },
     "newsDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "worldArcsDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "legendsPursuableDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "reachableDeadDetail": {
-      "reached": 158,
-      "produced": 32
+      "reached": 159,
+      "produced": 33
     },
     "undeadDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "resolution": {
-      "reached": 158,
-      "produced": 149
+      "reached": 159,
+      "produced": 150
     },
     "playerInput": {
-      "reached": 158,
+      "reached": 159,
       "produced": 9
     },
     "exactWords": {
-      "reached": 158,
+      "reached": 159,
       "produced": 48
     },
     "travelDirective": {
-      "reached": 158,
+      "reached": 159,
       "produced": 3
     },
     "itemAdvance": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 12
     },
     "encounterOfferDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 12
     },
     "fightFramingDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 158,
-      "produced": 45
+      "reached": 159,
+      "produced": 46
     },
     "teacherOfferDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 158,
-      "produced": 49
+      "reached": 159,
+      "produced": 50
     },
     "pairDetail": {
-      "reached": 158,
-      "produced": 122
+      "reached": 159,
+      "produced": 123
     },
     "heldDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 7
     },
     "placeSlipDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 2
     },
     "factsDetail": {
-      "reached": 158,
-      "produced": 147
+      "reached": 159,
+      "produced": 148
     },
     "claimsDetail": {
-      "reached": 158,
-      "produced": 123
+      "reached": 159,
+      "produced": 124
     },
     "evolvedItemsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "perilNote": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 158,
-      "produced": 57
+      "reached": 159,
+      "produced": 58
     },
     "bookkeepingRestate": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 158,
-      "produced": 157
+      "reached": 159,
+      "produced": 158
     },
     "heldMeetDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 158,
-      "produced": 15
+      "reached": 159,
+      "produced": 16
     },
     "repairPanelDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "teacherDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "availableEncounters": {
-      "reached": 158,
-      "produced": 152
+      "reached": 159,
+      "produced": 153
     },
     "partyDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "registerDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "legendDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 158,
-      "produced": 103
+      "reached": 159,
+      "produced": 104
     },
     "assignmentsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "schoolsDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "sharedCanonDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "wishesDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 158,
-      "produced": 127
+      "reached": 159,
+      "produced": 128
     },
     "benchDetail": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "housesHereDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 158,
-      "produced": 158
+      "reached": 159,
+      "produced": 159
     },
     "jobsDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 158,
+      "reached": 159,
       "produced": 53
     },
     "lastSceneDetail": {
-      "reached": 150,
+      "reached": 151,
       "produced": 7
     },
     "npcMindDetail": {
-      "reached": 150,
+      "reached": 151,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 150,
-      "produced": 150
+      "reached": 151,
+      "produced": 151
     },
     "askAlongDetail": {
-      "reached": 150,
+      "reached": 151,
       "produced": 5
     },
     "truthsDetail": {
-      "reached": 143,
-      "produced": 132
+      "reached": 144,
+      "produced": 133
     },
     "choiceWaysDetail": {
-      "reached": 135,
-      "produced": 135
+      "reached": 136,
+      "produced": 136
     },
     "mindHeldDetail": {
-      "reached": 135,
+      "reached": 136,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 130,
+      "reached": 131,
       "produced": 1
     },
     "framesUsedDetail": {
-      "reached": 130,
+      "reached": 131,
       "produced": 3
     },
     "notSeenDetail": {
-      "reached": 130,
-      "produced": 125
+      "reached": 131,
+      "produced": 126
     },
     "comingDetail": {
-      "reached": 125,
-      "produced": 124
+      "reached": 126,
+      "produced": 125
     },
     "foeMindDetail": {
-      "reached": 125,
+      "reached": 126,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 125,
+      "reached": 126,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 122,
+      "reached": 123,
       "produced": 3
     },
     "whichOneDetail": {
-      "reached": 104,
+      "reached": 105,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 100,
+      "reached": 101,
       "produced": 5
     },
     "caseDetail": {
-      "reached": 100,
-      "produced": 99
+      "reached": 101,
+      "produced": 100
     },
     "caseNewsDetail": {
-      "reached": 100,
+      "reached": 101,
       "produced": 9
     },
     "backDetail": {
-      "reached": 100,
+      "reached": 101,
       "produced": 2
     },
     "waresDetail": {
-      "reached": 100,
+      "reached": 101,
       "produced": 11
     },
     "caseEndDetail": {
-      "reached": 100,
+      "reached": 101,
       "produced": 26
     }
   },
@@ -12462,13 +12526,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T22:56:04.887Z",
+      "lastAt": "2026-12-15T22:57:06.776Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 158
+      "beats": 159
     }
   ],
-  "_sincePair": 19,
+  "_sincePair": 20,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -12477,22 +12541,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I ask Marrow to read the pit at the end of the hook, with its own sense for endings: what was set there, and is it finished? I keep my hands to myself and draw.",
-      "summary": "At the oldest mark in the chamber above the salt-works, Marrow read the pit for endings and said what was set there is finished and kept, while Maren drew the groove, hook and pit.",
-      "narration": "Marrow comes down the wall to the pit without being asked twice. It lowers its head over the hole and goes still, the way it does at a bedside, and you keep your hands in your lap and your pencil moving. The page fills with the groove: level for a hand's length, the single hook inward, the pit round and clean at the end of it. You draw the depth as Marrow's beak shows it, a finger-joint down and no more.\n\nThen Marrow speaks, two words in the voice of a cold hinge. \"Set. Finished.\" It lifts its head and looks at you, which it does not do while it works, and adds a third. \"Kept.\" Something was set in the pit once, and the setting is complete; nothing here is mid-way or waiting on a last stroke. What it puts there is not an ending but a keeping, done by one hand at the very start. The hollow behind you and the groove under your boots are what came after, a second keeper's long answer to a thing a first keeper left whole.\n\nMarrow will not say more, and you do not press. You close the notebook on the finished page. The pit is empty of salt, empty of dust, and it holds the same quiet the worn hollow does, the quiet of a place that was meant to be stood beside.",
-      "degree": "success",
-      "at": "2026-12-15T20:52:27.886Z",
-      "day": 7,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Lay your hand flat near the pit and read, with Numen-Sense, what the first keeper's setting still carries",
       "summary": "Maren laid her hand near the pit and reached for the first keeper's setting with Numen-Sense; the stone gave nothing back, and she took her hand away with a dull ache and no new answer.",
@@ -12607,20 +12655,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 151,
-    "choices": 150,
-    "characterDeltas": 134,
-    "scene": 150,
-    "npcUpdates": 127,
-    "codexUpdates": 80,
-    "placeUpdates": 36,
-    "timeOps": 126,
-    "sceneEnded": 133,
+    "sceneSummary": 152,
+    "choices": 151,
+    "characterDeltas": 135,
+    "scene": 151,
+    "npcUpdates": 128,
+    "codexUpdates": 81,
+    "placeUpdates": 37,
+    "timeOps": 127,
+    "sceneEnded": 134,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 6,
-    "factUpdates": 116,
+    "factUpdates": 117,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -12629,11 +12677,11 @@
     "moveTo": 16,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 104,
-    "ledgerEvents": 2,
+    "_tags": 105,
+    "ledgerEvents": 3,
     "_beats": 10,
-    "_order": 100,
-    "names": 78,
+    "_order": 101,
+    "names": 79,
     "debtOps": 1,
     "threadOps": 24,
     "_suggest": 14,
@@ -12641,7 +12689,7 @@
     "deeds": 1,
     "offer": 1
   },
-  "_opTurns": 151,
+  "_opTurns": 152,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T22:51:08.876Z",
@@ -12762,7 +12810,7 @@
     "craft": 2,
     "plan": 17,
     "obey": 1,
-    "calm": 1,
+    "calm": 2,
     "defend": 1,
     "negotiate": 15,
     "heal": 2,
@@ -12775,7 +12823,7 @@
     "analyze": 6,
     "sustain": 3,
     "endure": 3,
-    "comfort": 14,
+    "comfort": 15,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -12795,7 +12843,7 @@
       "solved_route": 8,
       "spoken-tally": 2,
       "the_true_figure": 3,
-      "shared_grief": 6,
+      "shared_grief": 7,
       "quiet_the_room": 1,
       "long_watch": 2,
       "the_true_feeling": 1,
@@ -13043,7 +13091,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 154,
+    "read": 155,
     "found": 2,
     "last": [
       {
@@ -13119,37 +13167,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 132,
+    "asked": 133,
     "failed": 0,
-    "ms": 140623,
-    "read": 447732,
-    "wrote": 5755,
-    "gave": 783,
-    "untold": 60,
+    "ms": 141921,
+    "read": 451630,
+    "wrote": 5824,
+    "gave": 790,
+    "untold": 61,
     "over": 8,
     "last": [
-      {
-        "at": "2026-12-15T22:52:12.012Z",
-        "ms": 1135,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Corvane Ledgerlow: The one kept in the chamber may never have been told it is not alone"
-          },
-          {
-            "text": "Corvane Ledgerlow, reading the pre-hall hand's habit of closing a word's bowl before its tail, read the broken last…"
-          },
-          {
-            "text": "The pre-hall sheet, read aloud, says the keeping was done once, whole, by one hand at a place with a hook and a pit; a…"
-          },
-          {
-            "text": "About Corvane Ledgerlow: He taught someone to ask what the count is for, nineteen years ago; that person sat quietly…"
-          },
-          {
-            "text": "Corvane Ledgerlow said: \"The old count is not a tally but a performance: made to be done once a year by whoever holds…"
-          }
-        ]
-      },
       {
         "at": "2026-12-15T22:52:44.679Z",
         "ms": 1075,
@@ -13280,6 +13306,35 @@
             "text": "Maren read the worn hollow with Attended End: what is ending here is a long keeping, one presence tended in two places…"
           }
         ]
+      },
+      {
+        "at": "2026-12-15T22:56:49.456Z",
+        "ms": 1298,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Marrow, asked whether the one kept in the chamber can be told anything, said it is tended in two places and has only…"
+          },
+          {
+            "text": "Maren asked Marrow whether the one kept in the chamber can be told anything; Marrow answered that it is tended in two…"
+          },
+          {
+            "text": "About Corvane Ledgerlow: The one kept in the chamber may never have been told it is not alone",
+            "untold": true
+          },
+          {
+            "text": "Corvane Ledgerlow wrote the broken last word of the pre-hall sheet in as 'told', closing the letter's bowl from the…"
+          },
+          {
+            "text": "The pre-hall sheet, read aloud, says the keeping was done once, whole, by one hand at a place with a hook and a pit; a…"
+          },
+          {
+            "text": "Maren read the worn hollow with Attended End: what is ending here is a long keeping, one presence tended in two places…"
+          },
+          {
+            "text": "About Sol Tidewell: Knows now that the stopped count was left unfinished on purpose, and that Ysenkar is not coming back"
+          }
+        ]
       }
     ]
   },
@@ -13287,22 +13342,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 6,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 131,
-    "choices": 492,
-    "fitting": 302,
-    "hardestFits": 106,
-    "hard": 122,
-    "withCompany": 131,
-    "theirs": 35,
+    "turns": 132,
+    "choices": 495,
+    "fitting": 304,
+    "hardestFits": 107,
+    "hard": 123,
+    "withCompany": 132,
+    "theirs": 36,
     "reach": 4
   },
   "_choiceLed": [
-    "",
     "the_attended_end",
-    "long_watch"
+    "long_watch",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -13733,11 +13788,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 110,
+    "asked": 112,
     "failed": 0,
-    "ms": 152038,
-    "read": 320430,
-    "wrote": 7723,
+    "ms": 154141,
+    "read": 326762,
+    "wrote": 7763,
     "against": 3,
     "out": 6,
     "untold": 0,
@@ -13916,12 +13971,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 104,
+    "turns": 105,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 3,
         "came": 0,
         "chars": 521,
@@ -13929,8 +13984,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -13938,8 +13993,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 2,
         "came": 0,
         "chars": 905,
@@ -13947,8 +14002,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -13956,8 +14011,8 @@
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "world",
-        "sent": 73,
-        "against": 54,
+        "sent": 74,
+        "against": 55,
         "changed": 0,
         "came": 1,
         "chars": 260,
@@ -13965,8 +14020,8 @@
       },
       "WHO IS AROUND TODAY": {
         "tier": "world",
-        "sent": 42,
-        "against": 30,
+        "sent": 43,
+        "against": 31,
         "changed": 1,
         "came": 1,
         "chars": 828,
@@ -13974,8 +14029,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1087,
@@ -13983,8 +14038,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 4,
         "came": 0,
         "chars": 687,
@@ -13992,8 +14047,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 73,
-        "against": 54,
+        "sent": 74,
+        "against": 55,
         "changed": 0,
         "came": 1,
         "chars": 241,
@@ -14001,8 +14056,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 4,
         "came": 0,
         "chars": 573,
@@ -14010,8 +14065,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1681,
@@ -14019,8 +14074,8 @@
       },
       "LORE": {
         "tier": "world",
-        "sent": 73,
-        "against": 54,
+        "sent": 74,
+        "against": 55,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -14028,8 +14083,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -14037,8 +14092,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -14046,8 +14101,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 2,
         "came": 0,
         "chars": 1295,
@@ -14055,8 +14110,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 2109,
@@ -14064,8 +14119,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 676,
@@ -14073,8 +14128,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 253,
@@ -14082,8 +14137,8 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 2,
         "came": 0,
         "chars": 303,
@@ -14091,8 +14146,8 @@
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 5,
         "came": 0,
         "chars": 12655,
@@ -14100,8 +14155,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 73,
-        "against": 54,
+        "sent": 74,
+        "against": 55,
         "changed": 0,
         "came": 1,
         "chars": 1178,
@@ -14109,8 +14164,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 5,
         "came": 0,
         "chars": 1283,
@@ -14118,8 +14173,8 @@
       },
       "THE PEOPLES": {
         "tier": "rules",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -14127,8 +14182,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 2,
         "came": 0,
         "chars": 247,
@@ -14136,35 +14191,35 @@
       },
       "KNOWN PEOPLE": {
         "tier": "now",
-        "sent": 104,
-        "against": 82,
-        "changed": 69,
+        "sent": 105,
+        "against": 83,
+        "changed": 70,
         "came": 0,
-        "chars": 7873,
+        "chars": 7876,
         "row": "npcRegistryDetail"
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "now",
-        "sent": 104,
-        "against": 82,
-        "changed": 73,
+        "sent": 105,
+        "against": 83,
+        "changed": 74,
         "came": 0,
-        "chars": 1333,
+        "chars": 1287,
         "row": "couldBeHereDetail"
       },
       "CODEX": {
         "tier": "now",
-        "sent": 104,
-        "against": 82,
-        "changed": 66,
+        "sent": 105,
+        "against": 83,
+        "changed": 67,
         "came": 0,
-        "chars": 3716,
+        "chars": 3713,
         "row": "codexDetail"
       },
       "LIVING WORLD": {
         "tier": "world",
-        "sent": 73,
-        "against": 54,
+        "sent": 74,
+        "against": 55,
         "changed": 4,
         "came": 1,
         "chars": 513,
@@ -14172,8 +14227,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -14181,8 +14236,8 @@
       },
       "PLACE HISTORY": {
         "tier": "now",
-        "sent": 94,
-        "against": 72,
+        "sent": 95,
+        "against": 73,
         "changed": 30,
         "came": 1,
         "chars": 3976,
@@ -14190,8 +14245,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 2,
         "came": 0,
         "chars": 95,
@@ -14199,8 +14254,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 1,
         "came": 0,
         "chars": 1675,
@@ -14208,11 +14263,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 99,
-        "against": 74,
-        "changed": 73,
+        "sent": 100,
+        "against": 75,
+        "changed": 74,
         "came": 4,
-        "chars": 1291,
+        "chars": 1437,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -14226,8 +14281,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 4,
         "came": 0,
         "chars": 2451,
@@ -14235,8 +14290,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 475,
@@ -14253,8 +14308,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "rules",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -14271,8 +14326,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "rules",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -14280,8 +14335,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 6,
         "came": 0,
         "chars": 927,
@@ -14289,17 +14344,17 @@
       },
       "THE SUBSTRATE": {
         "tier": "scene",
-        "sent": 33,
+        "sent": 34,
         "against": 9,
         "changed": 4,
-        "came": 16,
-        "chars": 361,
+        "came": 17,
+        "chars": 302,
         "row": "substrateDetail"
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -14307,17 +14362,17 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "now",
-        "sent": 104,
-        "against": 82,
-        "changed": 60,
+        "sent": 105,
+        "against": 83,
+        "changed": 61,
         "came": 0,
-        "chars": 13697,
+        "chars": 13703,
         "row": "factsDetail"
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "now",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 17,
         "came": 0,
         "chars": 5574,
@@ -14325,17 +14380,17 @@
       },
       "CHARACTER": {
         "tier": "now",
-        "sent": 104,
-        "against": 82,
-        "changed": 80,
+        "sent": 105,
+        "against": 83,
+        "changed": 81,
         "came": 0,
-        "chars": 1614,
+        "chars": 1613,
         "row": "character"
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 8,
         "came": 0,
         "chars": 2635,
@@ -14343,17 +14398,17 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 99,
-        "against": 74,
-        "changed": 74,
+        "sent": 100,
+        "against": 75,
+        "changed": 75,
         "came": 4,
-        "chars": 4746,
+        "chars": 4519,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 19,
         "came": 0,
         "chars": 682,
@@ -14361,16 +14416,16 @@
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 104,
-        "against": 82,
-        "changed": 82,
+        "sent": 105,
+        "against": 83,
+        "changed": 83,
         "came": 0,
-        "chars": 711
+        "chars": 1245
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 61,
         "came": 0,
         "chars": 525,
@@ -14378,17 +14433,17 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 97,
-        "against": 72,
-        "changed": 72,
+        "sent": 98,
+        "against": 73,
+        "changed": 73,
         "came": 3,
-        "chars": 1964,
+        "chars": 2166,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 104,
-        "against": 82,
+        "sent": 105,
+        "against": 83,
         "changed": 20,
         "came": 0,
         "chars": 1146,
@@ -14396,26 +14451,26 @@
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 104,
-        "against": 82,
-        "changed": 57,
+        "sent": 105,
+        "against": 83,
+        "changed": 58,
         "came": 0,
-        "chars": 1822,
+        "chars": 1771,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 104,
-        "against": 82,
-        "changed": 64,
+        "sent": 105,
+        "against": 83,
+        "changed": 65,
         "came": 0,
-        "chars": 1964,
+        "chars": 1970,
         "row": "choiceWaysDetail"
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 79,
-        "against": 58,
+        "sent": 80,
+        "against": 59,
         "changed": 0,
         "came": 3,
         "chars": 406,
@@ -14441,8 +14496,8 @@
       },
       "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW": {
         "tier": "world",
-        "sent": 32,
-        "against": 24,
+        "sent": 33,
+        "against": 25,
         "changed": 0,
         "came": 1,
         "chars": 670,
@@ -14477,11 +14532,11 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
-        "sent": 99,
-        "against": 78,
-        "changed": 58,
+        "sent": 100,
+        "against": 79,
+        "changed": 59,
         "came": 1,
-        "chars": 4766,
+        "chars": 4957,
         "row": "caseDetail"
       },
       "RECALLED": {
@@ -14504,10 +14559,10 @@
       },
       "THERE IS ROOM IN THIS BEAT": {
         "tier": "now",
-        "sent": 33,
+        "sent": 34,
         "against": 12,
         "changed": 0,
-        "came": 19,
+        "came": 20,
         "chars": 1029,
         "row": "offerDetail"
       },
@@ -14620,8 +14675,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 57,
-        "against": 45,
+        "sent": 58,
+        "against": 46,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -14656,8 +14711,8 @@
       },
       "THE DEAD WHO ARE NOT GONE": {
         "tier": "world",
-        "sent": 32,
-        "against": 24,
+        "sent": 33,
+        "against": 25,
         "changed": 0,
         "came": 0,
         "chars": 542,
@@ -14665,8 +14720,8 @@
       },
       "TRADITION ARC": {
         "tier": "scene",
-        "sent": 15,
-        "against": 12,
+        "sent": 16,
+        "against": 13,
         "changed": 0,
         "came": 0,
         "chars": 1096,
@@ -14674,8 +14729,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "scene",
-        "sent": 15,
-        "against": 12,
+        "sent": 16,
+        "against": 13,
         "changed": 1,
         "came": 0,
         "chars": 381,
@@ -14683,11 +14738,6 @@
       }
     },
     "runs": [
-      {
-        "chars": 98299,
-        "same": 32584,
-        "first": "HOW YOU ARE REGARDED"
-      },
       {
         "chars": 100585,
         "same": 249,
@@ -14882,6 +14932,11 @@
         "chars": 120957,
         "same": 61868,
         "first": "KNOWN PEOPLE"
+      },
+      {
+        "chars": 121762,
+        "same": 58201,
+        "first": "THE SUBSTRATE"
       }
     ]
   },
@@ -14896,11 +14951,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 0,
-      "said": 0,
-      "bad": 0
-    },
     {
       "tagged": 2,
       "said": 2,
@@ -15147,6 +15197,11 @@
       "bare": [
         "Corvane"
       ]
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -15172,12 +15227,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 37,
-        "costed": 37,
-        "plain": 796399,
-        "kept": 651414,
-        "checked": 36,
-        "read": 1641348,
+        "turns": 38,
+        "costed": 38,
+        "plain": 818664,
+        "kept": 654938,
+        "checked": 38,
+        "read": 1702186,
         "out": 1
       }
     },
@@ -15438,16 +15493,16 @@
     },
     {
       "id": "m10",
-      "ask": "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'",
+      "ask": "Corvane has written 'told' in, but it is his reading and not the old hand's",
       "asks": [
-        "Corvane has laid out the loose pre-hall sheet but has not yet read it aloud; he cannot say whether one hand made both the hook and the page",
-        "the pit and hook were cut before the halls, and nobody has said who set what was kept there",
         "nobody has said who set what was kept at the pit",
         "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything",
         "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
         "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'; nobody has said whether the kept one has ever b",
         "whether the kept one hears and answers now that the line has been read aloud in its chamber with the word written in as 'told'",
-        "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'"
+        "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'",
+        "whether the kept one hears and answers now that it has been told, aloud, in its own chamber",
+        "Corvane has written 'told' in, but it is his reading and not the old hand's"
       ],
       "day": 3,
       "beats": 0,
@@ -17108,7 +17163,7 @@
         "whether to read the line aloud in the chamber herself, and whether to tell Sol and Motet first"
       ],
       "day": 7,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
@@ -17156,16 +17211,42 @@
         "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not"
       ],
       "day": 7,
-      "beats": 0,
+      "beats": 1,
       "at": "wellspring",
       "room": "The Chamber Above the Salt-Works",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "Marrow will not read the keeping because what was set in the pit has already responded to Maren's speaking—silently, inward, in a way only Marrow's sense for endings can perceive. Marrow refuses to name it because naming it would break the rule the keeping was built to hold: that the kept thing is never told it is not alone. To read and report would be to speak of it. Marrow is bound by the architecture of the keeping itself. To witness an ending is not to announce it. The kept thing has heard itself addressed; that is enough. Saying so would undo the work of silence.",
+      "clues": [
+        {
+          "what": "A change in the pit itself—the stillness of the stone, the way the air moves, or does not move, in the chamber after the words were spoken",
+          "where": "in the round chamber, at the pit's edge, in the moments after Maren reads the sheet aloud"
+        },
+        {
+          "what": "What Marrow does, or does not do, the next time Maren returns to the hollow and asks it to read without asking it to speak",
+          "where": "in the worn hollow above the salt-works, on a later day"
+        },
+        {
+          "what": "Whether the kept patience at the opened seam shifts when Maren returns there, or whether it has already let go of its wanting to know",
+          "where": "in the opened seam on the hillside, where the held thing waits"
+        }
+      ],
+      "why": "Marrow's refusal is the final stroke of the keeping—the bird's silence answers the second keeper's silence, and both answer the first keeper's work. The rule holds: what is kept is never told it is tended.",
+      "herring": "Marrow's refusal seems like a failure to hear or read, as though the distance or the stone had broken the bird's gift. It is not. Marrow heard perfectly. It is refusing to speak what it heard.",
+      "end": "Marrow will not refuse a second time, but will not answer directly either—it will perform the keeping by its own silence, until Maren understands that some answers are kept not by hiding but by not being named.",
+      "left": {
+        "how": "obvious",
+        "what": "The kept thing will show its answer in time, in the way it holds or releases what Maren promised to tend—the held patience will know it was heard, and that knowing will change what it can do.",
+        "days": 7
+      },
+      "since": 7,
+      "filed": 38
     }
   ],
   "_caseNo": 68,
   "_wordsTold": {
-    "tellings": 100,
+    "tellings": 101,
     "said": 6,
     "bare": 6,
     "words": {
@@ -17526,14 +17607,14 @@
     "names": 6
   },
   "_routes": {
-    "acts": 77,
+    "acts": 78,
     "sent": {
-      "scene": 72,
+      "scene": 73,
       "journey": 5
     },
     "unasked": 1
   },
-  "syncedAt": 1797375340924,
+  "syncedAt": 1797375428808,
   "_opLedger": {
     "threadOps": {
       "applied": 27,
@@ -17558,44 +17639,19 @@
         "over": true
       }
     },
-    "n": 91,
+    "n": 92,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 92,
-    "asked": 90,
+    "beats": 94,
+    "asked": 92,
     "failed": 0,
-    "ms": 156657,
-    "read": 125170,
-    "wrote": 11833,
-    "up": 16,
-    "down": 26,
+    "ms": 159920,
+    "read": 127628,
+    "wrote": 12058,
+    "up": 17,
+    "down": 27,
     "held": 29,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -3,
-        "by": 2,
-        "now": -1,
-        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-        "how": "you asked her to name the hand before the door she trusts",
-        "held": "",
-        "from": "mind",
-        "cost": "the name itself, carried long"
-      },
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -6,
-        "by": -1,
-        "now": -7,
-        "want": "keep the record unbroken and the boundary held",
-        "how": "you drew her into naming what she guards in front of Motet",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -18060,6 +18116,31 @@
         "how": "you took the sheet to the chamber and read it aloud where it could hear",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": -1,
+        "now": -4,
+        "want": "to know what the keeping reveals about the stone gap and endings",
+        "how": "you asked Marrow to read the keeping, but it refused and turned away",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -4,
+        "by": 1,
+        "now": -3,
+        "want": "to be witnessed and acknowledged as the keeper of a true count",
+        "how": "you spoke to it directly and named what was counted, what stopped, and that you remain",
+        "held": "",
+        "from": "mind",
+        "cost": "you bound yourself to the place by speaking it aloud where it cannot be unspoken"
       }
     ],
     "refused": [
@@ -18209,11 +18290,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "The Strand Road"
@@ -18312,6 +18388,11 @@
       "odd": [
         "The Chamber Above the Salt-Works"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,

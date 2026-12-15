@@ -1391,20 +1391,8 @@
           3,
           4
         ],
-        "big": 5,
+        "big": 6,
         "log": [
-          {
-            "day": 4,
-            "scene": "7:4",
-            "turn": 23,
-            "did": "served",
-            "by": 2,
-            "how": "you asked what she wanted instead of deciding alone",
-            "want": "to speak true about the sealed thing without breaking her oath",
-            "from": "mind",
-            "cost": "you risked her refusal to guide you",
-            "big": true
-          },
           {
             "day": 4,
             "scene": "7:4",
@@ -1528,6 +1516,19 @@
             "want": "to know if Maren can be trusted with the full count",
             "from": "mind",
             "cost": "your hope of finding the number in the rings",
+            "big": true,
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 4,
+            "scene": "9:4",
+            "turn": 45,
+            "did": "served",
+            "by": 0,
+            "how": "you asked Sol to stand at the sill and ask each morning",
+            "want": "to know you can be trusted with what she guards",
+            "from": "mind",
+            "cost": "your promise to return and ask it yourself",
             "big": true,
             "held": "one scene moves them once"
           }
@@ -8871,8 +8872,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797339059048,
-  "rev": 447,
+  "updatedAt": 1797339060925,
+  "rev": 449,
   "corrections": [
     {
       "kind": "purse",
@@ -12028,11 +12029,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 64,
+    "asked": 65,
     "failed": 0,
-    "ms": 88529,
-    "read": 183260,
-    "wrote": 4858,
+    "ms": 89423,
+    "read": 186438,
+    "wrote": 4881,
     "against": 1,
     "out": 6,
     "untold": 0,
@@ -13380,7 +13381,7 @@
         "costed": 34,
         "plain": 195459,
         "kept": 1470299,
-        "checked": 27,
+        "checked": 28,
         "read": 996936,
         "out": 2
       },
@@ -14692,15 +14693,15 @@
     },
     "n": 45,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 46,
-    "asked": 44,
+    "beats": 47,
+    "asked": 45,
     "failed": 0,
-    "ms": 74662,
-    "read": 62585,
-    "wrote": 5760,
+    "ms": 76527,
+    "read": 64230,
+    "wrote": 5886,
     "up": 4,
     "down": 20,
-    "held": 11,
+    "held": 12,
     "talk": 3,
     "moves": [
       {
@@ -15157,6 +15158,19 @@
         "held": "one scene moves them once",
         "from": "mind",
         "cost": "your hope of finding the number in the rings"
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -8,
+        "by": 0,
+        "now": -8,
+        "want": "to know you can be trusted with what she guards",
+        "how": "you asked Sol to stand at the sill and ask each morning",
+        "held": "one scene moves them once",
+        "from": "mind",
+        "cost": "your promise to return and ask it yourself"
       }
     ],
     "refused": [
@@ -15227,6 +15241,13 @@
         "day": 4,
         "name": "Motet Tidewell",
         "by": "you asked what the shut count was for",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 4,
+        "name": "Motet Tidewell",
+        "by": "you promised to return and ask again at first light",
         "why": "that was talk",
         "mind": true
       }

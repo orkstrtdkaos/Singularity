@@ -901,12 +901,25 @@
             "how": "you read her breath and form without asking first",
             "want": "to know her own will from the lattice's conditioning",
             "from": "mind"
+          },
+          {
+            "day": 5,
+            "scene": "7:5",
+            "turn": 7,
+            "did": "served",
+            "by": 0,
+            "how": "you told her she was free to choose, and meant it",
+            "want": "to choose freely, without fear or constraint",
+            "from": "mind",
+            "cost": "your own will, held back",
+            "big": true,
+            "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)"
           }
         ],
         "days": [
           5
         ],
-        "big": 2
+        "big": 3
       },
       "craftsAsked": {
         "the ability to release precision without losing presence": 168,
@@ -1109,7 +1122,9 @@
       "craftsAsked": {
         "capability to cross sealed boundaries when readiness is esta": 168,
         "ability to locate and address the intended recipient across": 168,
-        "knowledge of precursor-era administrative structures and the": 168
+        "knowledge of precursor-era administrative structures and the": 168,
+        "capability to hold the voided document intact across a seale": 168,
+        "ability to communicate the cost of crossing through gesture": 168
       },
       "ownCrafts": {
         "own-threshold-crossing": {
@@ -1170,6 +1185,46 @@
           ],
           "effectTags": [],
           "observedAs": "knowledge of precursor-era administrative structures and the",
+          "gainedDay": 168
+        },
+        "own-sealed-carriage": {
+          "id": "own-sealed-carriage",
+          "name": "Sealed Carriage",
+          "description": "The Messenger can carry a document, object, or message across a boundary, seal, or warded threshold without the carried thing being altered, voided, or consumed by the crossing. It cannot protect the item from harm once delivered, nor does it grant passage to anything other than what it was given to carry.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "Cannot protect the carried item after delivery, cannot carry living beings, cannot breach a seal—only cross one without breaking what is carried",
+          "narrationHints": "The Messenger can carry a document, object, or message across a boundary, seal, or warded threshold without the carried thing being altered, voided, or consumed by the crossing. It cannot protect…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "sustain",
+            "resist"
+          ],
+          "effectTags": [],
+          "observedAs": "capability to hold the voided document intact across a seale",
+          "gainedDay": 168
+        },
+        "own-toll-telling": {
+          "id": "own-toll-telling",
+          "name": "Toll-Telling",
+          "description": "Through a precise sequence of inhuman gestures, the Messenger conveys the exact terms, price, or consequence of a crossing or threshold to any observer who watches—wordlessly and without ambiguity. It cannot negotiate, reduce, or alter the cost, only make it known.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "Cannot change or bargain the cost, cannot communicate anything beyond what the crossing itself demands, cannot be used to deceive about the terms",
+          "narrationHints": "Through a precise sequence of inhuman gestures, the Messenger conveys the exact terms, price, or consequence of a crossing or threshold to any observer who watches—wordlessly and without ambiguity…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "persuade"
+          ],
+          "effectTags": [],
+          "observedAs": "ability to communicate the cost of crossing through gesture",
           "gainedDay": 168
         }
       }
@@ -12471,8 +12526,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797358596492,
-  "rev": 402,
+  "updatedAt": 1797358604062,
+  "rev": 404,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -15387,15 +15442,15 @@
     },
     "n": 7,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 6,
-    "asked": 6,
+    "beats": 7,
+    "asked": 7,
     "failed": 0,
-    "ms": 10303,
-    "read": 6029,
-    "wrote": 490,
+    "ms": 12326,
+    "read": 7055,
+    "wrote": 591,
     "up": 0,
     "down": 2,
-    "held": 2,
+    "held": 3,
     "talk": 1,
     "moves": [
       {
@@ -15447,6 +15502,19 @@
         "how": "you read her breath and form without asking first",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 5,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "to choose freely, without fear or constraint",
+        "how": "you told her she was free to choose, and meant it",
+        "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)",
+        "from": "mind",
+        "cost": "your own will, held back"
       }
     ],
     "refused": [

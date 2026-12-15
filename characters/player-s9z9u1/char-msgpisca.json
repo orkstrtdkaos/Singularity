@@ -794,6 +794,73 @@
             "from": "mind"
           }
         ]
+      },
+      "craftsAsked": {
+        "the ability to release precision without losing presence": 168,
+        "the ability to recognize when the form can release without b": 168,
+        "the capacity to yield to rest and touch, at least with this": 168
+      },
+      "ownCrafts": {
+        "own-held-stillness": {
+          "id": "own-held-stillness",
+          "name": "Held Stillness",
+          "description": "The practitioner eases the rigid structure of lattice-discipline without dissolving awareness, remaining fully present while relaxing exacting control. This applies only to the self; it cannot extend calm or presence to others.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot be used to calm another person, suppress external threat, or maintain precise action while relaxed",
+          "narrationHints": "The practitioner eases the rigid structure of lattice-discipline without dissolving awareness, remaining fully present while relaxing exacting control. This applies only to the self; it cannot…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "sustain",
+            "soothe"
+          ],
+          "effectTags": [],
+          "observedAs": "the ability to release precision without losing presence",
+          "gainedDay": 168
+        },
+        "own-structure-reading": {
+          "id": "own-structure-reading",
+          "name": "Structure Reading",
+          "description": "The practitioner reads a form, pattern, or situation to judge the precise moment tension may safely yield without breaking what holds it together. It identifies threshold and timing only; it does not act on what it finds.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot enact the release itself, repair broken structure, or read living emotional states in others",
+          "narrationHints": "The practitioner reads a form, pattern, or situation to judge the precise moment tension may safely yield without breaking what holds it together. It identifies threshold and timing only; it does…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "foresee"
+          ],
+          "effectTags": [],
+          "observedAs": "the ability to recognize when the form can release without b",
+          "gainedDay": 168
+        },
+        "own-yielding-presence": {
+          "id": "own-yielding-presence",
+          "name": "Yielding Presence",
+          "description": "The practitioner allows physical contact and stillness where lattice-discipline would ordinarily hold the body closed and guarded, permitting genuine rest or touch in a bounded context. This is fragile and conditional; it does not generalise beyond the specific relationship or setting.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "Cannot be extended to strangers or stressful conditions, and does not grant the practitioner warmth or ease in any active social situation",
+          "narrationHints": "The practitioner allows physical contact and stillness where lattice-discipline would ordinarily hold the body closed and guarded, permitting genuine rest or touch in a bounded context. This is…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "soothe",
+            "sustain"
+          ],
+          "effectTags": [],
+          "observedAs": "the capacity to yield to rest and touch, at least with this",
+          "gainedDay": 168
+        }
       }
     },
     "the-messenger": {
@@ -12061,8 +12128,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797358025519,
-  "rev": 373,
+  "updatedAt": 1797358034542,
+  "rev": 375,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14680,7 +14747,37 @@
       "beats": 0,
       "at": "the_thinning",
       "on": true,
-      "seen": 5
+      "seen": 5,
+      "is": "mystery",
+      "answer": "Cevaine will begin when she has tested the boundary between fear and care in her form—moving closer through touch, sensation, and presence, naming each step aloud as she discovers whether desire tightens or opens her. She will offer herself as she learns what she can hold. She was taught that wanting breaks the lattice's discipline; she is learning it does not, and she needs to prove it to herself through her own body, slowly, with Splarf present and witnessing.",
+      "clues": [
+        {
+          "what": "A moment when Cevaine's breathing changes and she names what she felt—reaching, tightening, opening, or some other sensation in her form.",
+          "where": "During touch, in the overhang or after, when she is close enough to feel the boundary shift."
+        },
+        {
+          "what": "Cevaine speaking plainly about what the lattice taught her versus what her own form now permits—a direct comparison between the law she learned and the law she is writing.",
+          "where": "In conversation with Splarf, likely before or after a point of closeness."
+        },
+        {
+          "what": "A touch or movement Cevaine initiates herself—her hand moving from loose to purposeful, or her body shifting closer in a way that is her choice, not a response.",
+          "where": "In the overhang or on the path, when she has decided the step is hers to take."
+        },
+        {
+          "what": "Cevaine announcing what she is about to do—naming the touch, the closeness, or the sensation before she does it, so that the knowing and the doing arrive together.",
+          "where": "Spoken to Splarf, low and deliberate, the moment before her initiation begins."
+        }
+      ],
+      "why": "The form relearns itself through sensation and speech; she will not move faster than she can speak what she discovers, and she will not move at all until she has claimed the choice as hers.",
+      "herring": "The stopping when she drew back after the kiss might suggest she is afraid or uncertain; it is neither. It is her discipline—the lattice's true work—turning inward to audit what she felt, so she can choose again with her whole self behind…",
+      "end": "Cevaine will tell Splarf when she is ready, and will begin with her own words and her own hands. The story will show what she discovers about her form and what she chooses to offer.",
+      "left": {
+        "how": "obvious",
+        "what": "If Splarf leaves the overhang or the path without waiting, Cevaine will follow or will wait for the next threshold where she can reach them. The form does not stop wanting once it has named desire; it only waits for the person to be ready.",
+        "days": 7
+      },
+      "since": 5,
+      "filed": 1
     }
   ],
   "_caseNo": 1,
@@ -14821,5 +14918,37 @@
     "dropped": 0,
     "log": [],
     "refused": []
+  },
+  "_cases": {
+    "since": "2026-12-15T18:07:13.543Z",
+    "asked": 1,
+    "failed": 0,
+    "cut": 0,
+    "mystery": 1,
+    "back": 0,
+    "owed": 0,
+    "mood": 0,
+    "same": 0,
+    "bent": 0,
+    "clues": 0,
+    "loose": 0,
+    "answered": 0,
+    "letGo": 0,
+    "left": 0,
+    "cold": 0,
+    "moved": 0,
+    "ms": 9936,
+    "read": 4235,
+    "wrote": 753,
+    "log": [
+      {
+        "day": 5,
+        "id": "m1",
+        "ask": "When Cevaine will begin, and what she is ready to offer",
+        "is": "mystery",
+        "to": null,
+        "why": "The form relearns itself through sensation and speech; she will not move faster than she can speak what she discovers, and she will not move at all until she has claimed the choice as hers."
+      }
+    ]
   }
 }

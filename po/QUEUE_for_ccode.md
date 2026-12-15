@@ -9,6 +9,10 @@
 
 ## ⛔ OPEN
 
+### 🧪 2026-12-15 15:05 · LIVE PLAYTEST OF 2.39.22 (Erik asked): CCODE-872, 874, 875, 876 ✅; two small ones
+- **F318 (P2). A helper's roll is explained as the player's.** "Why this number?" says "YOUR ROLL... your base" when Corv's or Quill's sheet rolled (CCODE-874), and Quill's reading carried "agility (defence) +12". Name the helper in the receipt and on the live roll line ("Corv's roll: his reason 7...").
+- **F319 (P3). The pre-fight card measures two ways and prints "407".** The band sizes the foe against the group (CCODE-876); "Their craft / physical prowess a match for you" are against the player alone. Say which, or size all of it against the group, and drop the bare number. Details: `po/PLAYTEST_aevi.md`, the live session at 14:42.
+
 ### 🎨 2026-12-15 11:30 · A POWER IN ITS WORLD (spec §31). Erik: "each skill should have a backdrop of its tradition... add subjects" · ✅ 2.39.10 (CCODE-865)
 Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, written by Aevi (24 lines; all tests pass). Build:
 - an optional `powerSubjects` line on crafts;

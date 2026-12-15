@@ -9,6 +9,11 @@
 
 ## ⛔ OPEN
 
+### ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
+Spec §30. People move for one reason today, deeds that serve their wants, and since 2.37.6 that mostly holds them still: of 24 good deeds on the saves 16 moved nothing, while all 14 bad ones did. Erik's ruling: **four things kept apart (trust, fear, attraction, duty), one overall reading, and somebody can tip over and leave even while they fear you.** Duty covers the sworn and the hired, and is as strong as that person's own reasons and values. The player's character has a draw of their own, told as a feeling and never as an act. The attraction part is `SPEC_SNG-NPC-ATTRACTION.md` (August), never built, now promoted.
+
+**Yours:** when it goes in, how it's stored, the numbers, and the pieces. Please write back what you choose and why. **Not up for change:** what's marked [E], and the lines in 30d. **Worth doing early, whatever you decide about the rest:** the scene cap working both ways (30a), and `romanceable()` being called by the game at all (30e: today only its tests run it, and 0 of 176 people on the saves could pass).
+
 ### ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
 Spec §29. Today a legend's death is one line, and its scene shows only where pictures are on, each player drawing their own. It should be a card first in the news, one scene drawn once from the fighters' approved sheets and kept in world canon for everyone, reactions in the next tellings, a marker where they fell, a Fallen section, and the road back named. Erik approved six legends' sheets this morning, so the scenes can use them. After §28.1.
 

@@ -1252,15 +1252,19 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 - The place where it happened shows on the map.
 - The next telling near anyone who knew them carries the reaction.
 
-## 30 · Trust, fear and love: three reasons somebody moves (PROPOSAL, 2026-12-15)
+## 30 · Trust, fear, love and duty: four reasons somebody stays, and what makes them go (Erik, 2026-12-15) · **RULED; CCode decides when and how**
 
 > "right now we've limited peoples relationships moving too much perhaps. we should also allow them to move based on other things such as fear or love/attraction.. the attraction part is likely something I specced up a long time ago in the romance spec." (Erik, 2026-12-15)
+
+> "we might want to add duty... that would take care of a sworn person or a hireling as well. their sense of duty would be as strong as their own reasons and values. and they should stay separate but likely culminate in an overall score so that eventually someone might tip over the edge and leave you even if they fear you. Keep how drawn your character is to them. This is as much a generative AI game as it is a player's choice. player choices can go a different direction, but there should be something their character feels regardless. let ccode decide when and how to bring this in." (Erik, 2026-12-15, the same morning)
+
+**What's ruled [E]:** trust, fear, attraction and duty are kept apart; they come together in one overall reading; somebody can tip over and leave even while they fear you; duty is as strong as that person's own reasons and values; the player's character has a draw of their own; CCode decides when and how. **The rest is mine [A]:** a starting shape, with the numbers as guesses to be tuned. Where the code wants another shape, take it, and keep the ruled part, 30d's lines and the "done when".
 
 **He's right, and here is the size of it.** Since §26 shipped (2.37.6), the saves hold 38 weighed moments. All 14 that cut against somebody moved them. Of the 24 that served somebody, **16 moved nothing**: 6 stopped by the scene cap, 6 because the person was marked as on the other side, 3 by the ally gate, 1 already at ten. Good deeds are mostly held and bad ones never are.
 
 **Where the attraction part is.** `po/SPEC_SNG-NPC-ATTRACTION.md` (2026-08-31, two additions 09-01): a hidden draw at first meeting, one-sided pulls, the people of each tradition showing it their own way, similarity or contrast. It was held for one gap (no sex on record), which R24 closed on 2026-09-01, and **it was never promoted**. Nothing of it is in the code. The relationship stages it sits on (SNG-108: courting, together, committed, partner) are built, but they read the one score, so since §26 a courtship can only be earned with favours.
 
-**[A] The shape: three numbers, because they're three different things.** A frightened man can obey you and hate you. Somebody can want you and not trust you. One number can't hold either.
+**The shape: four, kept apart, because they're different things.** A frightened man can obey you and hate you. Somebody can want you and not trust you. A soldier can stand by a captain he can't stand. One number can't hold any of them.
 
 ### 30a · Trust (the number we have)
 
@@ -1282,9 +1286,37 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 - **Here talk counts.** Flirting, attention, being seen at your best: these move attraction where there's a draw, and do little or nothing where there isn't. That's the exception to §26, and it can't leak, because attraction doesn't raise trust.
 - **They can start it.** Today the romance guidance loads only when the player flirts. A drawn person notices first, in their own people's way.
 - **It can be one-sided, and it can fade or sour.**
-- **Love isn't a fourth number.** It's attraction and trust together, over time. So the stages read both: *courting* needs attraction on their side, and the player's own choice; *together*, *committed* and *partner* need attraction and the trust floors they have now (4, 6, 8).
+- **Love isn't a number of its own.** It's attraction and trust together, over time. So the stages read both: *courting* needs attraction on their side, and the player's own choice; *together*, *committed* and *partner* need attraction and the trust floors they have now (4, 6, 8).
 - **It buys nothing.** Somebody drawn to you keeps their secrets, their side and their price. What it changes is how they look at you, what they risk, and what it costs them to be against you.
-- **[A] One change to the August spec:** it also rolls how drawn *the player's character* is. I'd drop that. How your character feels is yours to say.
+- **The player's character is drawn too, or isn't [E].** The August spec's second roll stays: it's made at the same meeting, and it's the character's, not the player's. I had wanted to drop it; Erik's reason for keeping it is the better one: the story can feel something the player didn't pick.
+  - **It's told as a feeling, never as an act.** "You notice her hands, and that you've noticed." It may colour one of the four choices (§14: the choices are the character's own thinking). It never speaks, touches or promises for them.
+  - **The player can go another way,** and nothing is taken from them for it. Acting against a pull can be told as costing something; it isn't a penalty on the dice.
+  - It moves with what happens, like anybody's: it can deepen, cool, or turn out to be wrong.
+
+### 30c2 · Duty (new, 0 to 10) · that it exists, whom it covers and where its strength comes from [E]; the rest [A]
+
+- **What it is:** what somebody holds they owe you. An oath, a wage, a post, a debt, kinship, a life saved. It's always *to* something, so the record names it: "sworn at Cairnhold, day 12", "hired by the week".
+- **How strong it is comes from them, not from the oath.** The same wage holds an old soldier and barely touches a man who's in it for coin. It's read from what's already on their sheet: their reasons, what they want, what they won't do. Two people who swear the same words don't hold them the same.
+- **What feeds it:** paying on time, keeping your half, being worth following by *their* lights.
+- **What breaks it:** wages missed, your half of the oath broken, being asked to do what their own values won't have. The last is the sharpest: **duty and values are the same strength in them, so when you set one against the other, one of them breaks.**
+- **What it does:** they do the work, stand the watch and tell you the truth when they don't like you. Duty ends cleanly when what it was for ends: the job done, the term served, the oath released.
+- **Who it covers that nothing does today:** a sworn person joins at once whatever they think of you (`engine/company.js` 46), and after that nothing asks whether they'd still keep the oath. A hireling's loyalty is read off the trust score (`engine/jobs.js` 420), so a paid stranger counts as having none.
+
+### 30c3 · What it comes to: do they stay? · one overall reading, and tipping over despite fear [E]; the rest [A]
+
+- **One overall reading, made from the four and never in place of them.** On one side is what holds them: trust, duty, attraction, and fear. On the other is **strain**: wants crossed, wages missed, values stepped on, promises broken.
+- **Fear holds, and it costs.** It keeps somebody where they are today and adds strain every day it's all that's keeping them. That's how somebody leaves you *because* they fear you, not in spite of it.
+- **When strain passes what holds them, they go,** and how they go says which thread was the last:
+  - fear: gone in the night, perhaps with something of yours, perhaps to somebody who can protect them;
+  - duty: to your face, with notice, the keys on the table;
+  - trust: a quarrel, with the reasons;
+  - attraction: it hurts, and it's told that way.
+- **Nobody goes without a sign.** At least two tellings before, it shows: short answers, a pack half packed, a question about the pay. The player can mend it: pay, apologise, let them off the thing they won't do, or let them go well.
+- **It's told, never ticked.** A leaving happens in a telling, or as news with a person's name on it if they were away from you. Never as a line in a receipt.
+- **Short of leaving,** the same reading says whether they'd refuse an order, hold back what they know, or stand between you and a blade.
+- **It isn't only followers.** Anybody on record has the reading; for most it just says how they'd act when asked for something.
+- **On their page: words, not four bars.** "Trusts you. Sworn, and means it. Afraid of what you did at the ford. *Wearing thin.*" Machine shows the numbers.
+- **Never on another player's character.** Nobody's score decides what a player does. **Bonded companions** (Marrow, Quill) have a bond of their own; whether they come under this is CCode's to propose.
 
 ### 30d · The lines that don't move
 
@@ -1294,14 +1326,15 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 ### 30e · What has to be fixed first
 
 - **The gate is built and nothing calls it.** `romanceable()` (`engine/npcs.js` 317) is only ever run by its tests; `advanceBond` refuses a minor and checks nothing else.
-- **The people in play can't pass it.** Across every save: 176 people, **none** carry `romanceEligible`, 119 have a sex, 53 an age. And only 3 of 19 characters have a sex on record; Usnea, Splarf, Silas, Loki and Vell have none, so a rule that needs both sides can't answer for them until they're asked. The flag is authored on 67 records in the content and doesn't reach the copy in a save.
+- **The people in play can't pass it.** (Both draws need it: no gate passed, no draw on either side.) Across every save: 176 people, **none** carry `romanceEligible`, 119 have a sex, 53 an age. And only 3 of 19 characters have a sex on record; Usnea, Splarf, Silas, Loki and Vell have none, so a rule that needs both sides can't answer for them until they're asked. The flag is authored on 67 records in the content and doesn't reach the copy in a save.
 
-### 30f · Build order
+### 30f · An order that would work (CCode's to change)
 
 1. 30a's two repairs (small, `engine/regard.js`).
 2. The gate called, and its data carried onto people in play (30e).
 3. Fear: one more answer from the same small call that already weighs trust, so no new cost per beat; then words on the page and a line for the GM.
-4. Attraction: the draw, the same call, the stages reading both; the guidance loading when *they* are drawn.
+4. Duty, from what the saves already hold (`sworn`, `kin`, jobs and wages, debts), then the overall reading and the leaving. Fear and duty are enough for it to work; it doesn't wait for attraction.
+5. Attraction: both draws, the same call, the stages reading attraction and trust; the guidance loading when *they* are drawn, or the character is.
 
 **Done when:**
 - Over twenty tellings no scene cools anybody by more than 2, short of a betrayal, and a held kindness counts the next day.
@@ -1309,5 +1342,8 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 - Somebody drawn to a character shows it before the player has flirted, and a flirt with somebody who isn't drawn gets a kind no and moves nothing.
 - A courtship reaches *together* without a single favour being counted as romance.
 - A person who can't pass the gate never gets a draw, and a check pins it.
+- A sworn person asked for something their own values won't have shows it, then refuses or goes; a hireling unpaid past their term leaves, and says why.
+- Somebody held by fear alone leaves within days of story, after at least two signs, and the telling makes the reason plain.
+- The player's character feels a draw the player didn't choose; the player walks away from it, and nothing is done or said in the character's name.
 
-**Waiting on Erik:** three numbers or one; whether the hidden draw on the player's side goes; and whether this comes before the rest of the one list, where romance sits sixth in the long arc (§4.6).
+**Decided by Erik (2026-12-15):** four, kept apart, with one overall reading; the character's own draw stays. **CCode's to decide:** when it fits among the one list, how it's stored, the numbers, and whether it ships in one piece or five. **30d is not his to trade.**

@@ -116,7 +116,7 @@ Fold these into the 2-hourly playtest's checklist.
 3. **The social contest** (SNG-027): a meter, approaches, fit and patience over several beats, using `pole_signatures`.
 4. **Tradition arcs for the other 23 traditions** (25.2). Only Ashwarden has one. Either a generation contract or authored arcs; my lean is to author four by hand first and generate from those.
 5. **Downtime** (SNG-029): train toward a craft, tend a relationship.
-6. **Romance** (SNG-018): a slow-contest meter beyond the bond. Players have asked; Usnea wanted one with Vell.
+6. **Romance** (SNG-018): now part of **spec §30** (trust, fear, love and duty; Erik, 2026-12-15). **Not fixed at this place in the order: CCode decides when and how.**
 7. **The substrate on the map** (SNG-090). Now that the energy map exists, a map-wide substrate overlay fits beside it.
 8. **Generated types** (SNG-020, 25.1): companions, methods, jewels, cyclical events. Waits on §6.5.
 9. **Methods, Inscription and innate talents.** Talents wait on §6.5.

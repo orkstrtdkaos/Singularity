@@ -2,7 +2,7 @@
 
 **Author:** Aevi (PO)
 **Date:** 2026-08-31
-**Status:** draft — for Erik review before promotion
+**Status:** ✅ promoted 2026-12-15 (Erik), as the attraction part of `SPEC_aevi_agent_architecture.md` §30c. Both draws stay. Where the two differ, §30 wins; the gate is R24 as corrected (`RULING_sex_set_at_generation.md`)
 
 ---
 

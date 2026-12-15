@@ -1100,7 +1100,74 @@
       },
       "met": 3,
       "trueName": "Sennet Thackeray",
-      "nameUnknown": true
+      "nameUnknown": true,
+      "craftsAsked": {
+        "capability to cross sealed boundaries when readiness is esta": 168,
+        "ability to locate and address the intended recipient across": 168,
+        "knowledge of precursor-era administrative structures and the": 168
+      },
+      "ownCrafts": {
+        "own-threshold-crossing": {
+          "id": "own-threshold-crossing",
+          "name": "Threshold Crossing",
+          "description": "The Messenger passes through sealed, warded, or locked boundaries by pressing its not-quite-fitting form through the gap between what is closed and what merely appears so. It cannot force open a boundary that has never had a threshold at all.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "Cannot destroy or permanently remove barriers; cannot carry others through without their own readiness",
+          "narrationHints": "The Messenger passes through sealed, warded, or locked boundaries by pressing its not-quite-fitting form through the gap between what is closed and what merely appears so. It cannot force open a…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "open",
+            "travel"
+          ],
+          "effectTags": [],
+          "observedAs": "capability to cross sealed boundaries when readiness is esta",
+          "gainedDay": 168
+        },
+        "own-recipient-finding": {
+          "id": "own-recipient-finding",
+          "name": "Recipient Finding",
+          "description": "The Messenger tracks and closes on its designated recipient regardless of distance or concealment, knowing them by the authority of the charge it carries rather than by sight or name. It cannot locate those for whom no delivery has been assigned.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot find persons outside its current charge; cannot locate the unaddressed or the unchosen",
+          "narrationHints": "The Messenger tracks and closes on its designated recipient regardless of distance or concealment, knowing them by the authority of the charge it carries rather than by sight or name. It cannot…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "track",
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "ability to locate and address the intended recipient across",
+          "gainedDay": 168
+        },
+        "own-precursor-protocols": {
+          "id": "own-precursor-protocols",
+          "name": "Precursor Protocols",
+          "description": "The Messenger holds working knowledge of the bureaucratic forms, hierarchies, seals, and titles of precursor-era institutions, allowing it to navigate, invoke, or satisfy their surviving procedural requirements. It knows the old rules but cannot enforce them where the authority behind them is gone.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot restore collapsed institutions or compel obedience from those who no longer recognise precursor authority",
+          "narrationHints": "The Messenger holds working knowledge of the bureaucratic forms, hierarchies, seals, and titles of precursor-era institutions, allowing it to navigate, invoke, or satisfy their surviving procedural…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "bargain",
+            "open"
+          ],
+          "effectTags": [],
+          "observedAs": "knowledge of precursor-era administrative structures and the",
+          "gainedDay": 168
+        }
+      }
     },
     "waystation-caretaker": {
       "id": "waystation-caretaker",
@@ -12399,8 +12466,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797358509723,
-  "rev": 398,
+  "updatedAt": 1797358518191,
+  "rev": 399,
   "generated": {
     "schemaVersion": 1,
     "npc": {

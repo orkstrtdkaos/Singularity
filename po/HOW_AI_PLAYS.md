@@ -49,6 +49,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 
 - **Element refs go stale fast.** The page re-renders. Use a fresh `find` right before a click, or click by text in JavaScript (`[...document.querySelectorAll('button.choice')].find(b => b.innerText.startsWith('…')).click()`), then confirm something changed.
 - **Browser dialogs freeze the extension.** Before a click that may raise `confirm`/`prompt`, override them for that one click, then put them back.
+- **Open a character by name, once.** Never press "Play" in a loop or take the first one on the page: while Maren's button read "Loading…", the next "Play" was Vell's, and the one after was the test character's (Session 50). Find the row with her name in it, press its button one time, then only wait. Opening a character writes its save.
 - **Never click a box and type into it in the same breath.** A click by a stale ref fails, and the typing then goes to the page, where a key can be a shortcut (Session 40: it only scrolled, but it could have pressed something). Click by a fresh ref, check `document.activeElement` is the box, then type, then check the box's value before Do it.
 - **Read a long telling in slices** with JavaScript (`main.innerText`, from the act's text onward). Page-text reads get cut off.
 - **Time each turn**, click to full telling. It's playtest data.

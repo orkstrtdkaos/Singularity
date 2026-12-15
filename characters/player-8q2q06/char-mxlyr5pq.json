@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 9,
-  "xp": 812,
+  "xp": 814,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -101,13 +101,13 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.01656427725824528,
+    "emotional_logical": 0.01926393660466698,
     "falsehood_truth": 0.2729367321335922,
     "concrete_abstract": 0.024300229062846,
-    "death_life": 0.010588805097472483,
+    "death_life": 0.04005936484259886,
     "violence_peace": 0.048401178391015626,
     "body_mind": -0.02299724687500001,
-    "dark_light": 0.03516437500000001,
+    "dark_light": 0.05840615625000001,
     "mechanical_spiritual": 0.09747947359604239,
     "chaos_order": 0.16343571229490145,
     "space_time": 0.0668125
@@ -249,98 +249,49 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "I turn the stool so I face the arcade's mouth, the way the hollow faced the mouth of the cut, and say it out loud, to the one that is kept: You are not alone. Somebody has been counting all this time. Then I ask Marrow to read the keeping again from here, and tell me if anything in it has changed.",
+        "summary": "Maren spoke to the kept one from the arcade, Marrow could not hear the keeping from so far, and Corvane owned that Ysenkar sat at his desk nineteen years ago and asked what the count was for.",
+        "narration": "You turn the stool until it faces the arcade's mouth, feet set the way the worn hollow faced the cut, and you say it to the dim hall as plainly as you would say it to a person: you are not alone, somebody has been counting all this time. The words go out and come back thin off the far pillars. Nothing in the arcade answers them. Corvane has not moved his hands from the desk.\n\nYou ask Marrow to read the keeping again from here. The bird hops from the sheet to the desk's lip, settles, and holds its calm eye on nothing for longer than it ever has. It tries. You can see it try, a tightening along the grey shoulders, the head turning a little left, a little right. Then it clacks its beak once, short. \"Too far,\" it says, the cold hinge of its voice. \"Cannot hear it from here.\" It does not claim to have heard no change, only that it could not hear at all, and it says nothing more about it.\n\nIt is Corvane who breaks the quiet, and he does it slowly, without looking up from the page. \"Nineteen years ago someone sat where you are sitting,\" he says. \"Same stool, near enough. She asked me what the count was for, not what it held, the way you asked it of Motet's door. I took out this sheet and read it to her as I read it to you.\" His finger rests beside the word he wrote in. \"Ysenkar. She wrote it down while I spoke, and she never asked me for the last word. I thought then it was only that she could not read it. I think now she was not asking to be told, she was asking to be shown who had to do the staying.\"",
+        "degree": "failure",
+        "at": "2026-12-15T22:53:33.256Z",
+        "day": 7,
+        "names": [
+          {
+            "k": "p",
+            "id": "corvane-ledgerlow",
+            "name": "Corvane Ledgerlow",
+            "said": "Corvane",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "Corvane looks at the broken stroke a while longer, then draws the sheet toward him and picks up the pen he set down. He does not ask whether you are sure. He dips, wipes the nib twice on the blotter, and closes the bowl of the last letter from the inside, the way the old hand did, so the tail comes down where the tear cuts it off. Four letters stand where the sheet had stopped. He sets the pen down again, parallel to the page.\n\nHe reads the line through once, low, from its beginning: a second hand will come, and its work is to stay and count one short, so that the one kept is never told it is alone. Then he stops and is quiet longer than the arcade's dim light needs. \"It says never,\" he says. \"I took that for a mercy, and it may only be a rule.\" His ink-stained fingers rest flat on the page, not quite touching the new letters. Marrow has not moved from the torn edge, and it has not looked away from the word either.\n\nYou can write it into your notebook now, in his hand and in the gap between the stroke and the tear, and you have what Marrow said to set beside it: a thing that is kept, and tended in two places, and spoken to by nobody.",
-      "sceneSummary": "At the Ledger Desks, Corvane wrote the broken last word in as 'told' and read the line whole, and he doubted that the second keeper's silence was a kindness.",
+      "narration": "You turn the stool until it faces the arcade's mouth, feet set the way the worn hollow faced the cut, and you say it to the dim hall as plainly as you would say it to a person: you are not alone, somebody has been counting all this time. The words go out and come back thin off the far pillars. Nothing in the arcade answers them. Corvane has not moved his hands from the desk.\n\nYou ask Marrow to read the keeping again from here. The bird hops from the sheet to the desk's lip, settles, and holds its calm eye on nothing for longer than it ever has. It tries. You can see it try, a tightening along the grey shoulders, the head turning a little left, a little right. Then it clacks its beak once, short. \"Too far,\" it says, the cold hinge of its voice. \"Cannot hear it from here.\" It does not claim to have heard no change, only that it could not hear at all, and it says nothing more about it.\n\nIt is Corvane who breaks the quiet, and he does it slowly, without looking up from the page. \"Nineteen years ago someone sat where you are sitting,\" he says. \"Same stool, near enough. She asked me what the count was for, not what it held, the way you asked it of Motet's door. I took out this sheet and read it to her as I read it to you.\" His finger rests beside the word he wrote in. \"Ysenkar. She wrote it down while I spoke, and she never asked me for the last word. I thought then it was only that she could not read it. I think now she was not asking to be told, she was asking to be shown who had to do the staying.\"",
+      "sceneSummary": "Maren spoke to the kept one from the arcade, Marrow could not hear the keeping from so far, and Corvane owned that Ysenkar sat at his desk nineteen years ago and asked what the count was for.",
       "choices": [
         {
-          "label": "Quiet the arcade's lamps and the three of you with Quiet the Room, then speak aloud to the one kept as if it were in the room",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "emotional_logical": -0.3,
-            "violence_peace": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "calm",
-            "comfort"
-          ],
-          "abilityId": "quiet_the_room",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 3
-        },
-        {
-          "label": "Ask Corvane who sat at this desk nineteen years ago and asked what the count was for, and whether she came back to tell him what she did",
+          "label": "Read what Corvane is feeling now with Feeling-Sense, before you answer him",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "emotional_logical": -0.4
           },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "study"
-          ],
-          "abilityId": "the_true_feeling",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Copy the line with Corvane's four letters into your notebook, marked plainly as his reading and not the old hand's",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "craft",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Lay every page you hold side by side (the sheet, the cairn count, the hook and pit, the four rings) and see whether anything in them says what a spoken word would have to be",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.3
-          },
-          "difficulty": "hard",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "plan"
+            "careful"
           ],
-          "abilityId": "pattern_sense",
+          "abilityId": "the_true_feeling",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -350,6 +301,76 @@
           "askInDoubt": false,
           "emergenceId": null,
           "_n": 2
+        },
+        {
+          "label": "Ask Corvane what Ysenkar said when she had read the sheet to the end",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Tell Corvane that Ysenkar has left her coat and her finished cord at the basin, and that she did not come back over",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "comfort",
+            "help"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Lay the cord's partial shut count and your four rings beside the sheet and the hook drawing, and work out together whether the keeping and the count answer each other",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "study"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": "trade",
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
@@ -361,16 +382,16 @@
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "Indoors in the Public Arcade, at the Ledger Desks on the quiet wall under shuttered lamps. Afternoon; the arcade is dim and cool, the soundless gap far down the hall.",
+        "setting": "Indoors in the Public Arcade, at the Ledger Desks on the quiet wall under shuttered lamps. Afternoon; the arcade is dim and cool, the soundless gap far down the hall. Maren sits turned on her stool to face the arcade's mouth.",
         "room": "The Ledger Desks",
         "npcsPresent": [
           {
             "name": "Corvane Ledgerlow",
-            "state": "seated at his desk, pen laid parallel to the page, hands flat beside the newly written word, quiet"
+            "state": "seated at his desk, hands flat beside the written word, having just told Maren that Ysenkar once sat here and asked the same question"
           },
           {
             "name": "Marrow",
-            "state": "on the desk with one foot on the sheet's torn edge, eye on the word"
+            "state": "on the desk's lip, quiet, having failed to hear the keeping from this far"
           }
         ],
         "objects": [
@@ -380,9 +401,8 @@
           "the Storm-Glass in the pack"
         ],
         "threads": [
-          "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'",
-          "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
-          "who sat at Corvane's desk nineteen years ago and asked what the count was for"
+          "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'; nobody has said whether the kept one has ever been spoken to",
+          "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word"
         ]
       },
       "npcUpdates": [
@@ -390,30 +410,67 @@
           "op": "update",
           "npcId": "corvane-ledgerlow",
           "here": true,
-          "note": "Wrote the broken last word in as 'told' at Maren's asking, read the line whole, and doubted that the second keeper's silence was a kindness.",
+          "note": "Owned that Ysenkar sat at his desk nineteen years ago, asked what the count was for, and heard the sheet read.",
           "learned": [
-            "The line says the kept one is 'never told it is alone', and he took that for mercy and now thinks it may be only a rule"
+            "taught Ysenkar to ask what the count is for nineteen years ago",
+            "she wrote the sheet down while he read it and never asked for the last word"
           ]
         },
         {
           "op": "update",
           "npcId": "marrow",
           "here": true,
-          "note": "Stayed with its foot on the sheet's torn edge and watched the word go in."
+          "note": "Tried to read the keeping from the arcade and could not hear it from so far."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Corvane Ledgerlow wrote the broken last word of the pre-hall sheet in as 'told', closing the letter's bowl from the inside as the old hand did; the written word is his reading, and the line now reads that the one kept is never told it is alone.",
-          "by": "Corvane Ledgerlow",
-          "to": "the loose pre-hall sheet",
+          "text": "Maren turned to face the arcade's mouth and said aloud to the kept one, 'You are not alone. Somebody has been counting all this time.'; nothing answered in the arcade.",
+          "by": "Maren Tollaway",
+          "to": "the one kept in the chamber above the salt-works",
           "at": "The Ledger Desks",
           "seenBy": [
             "Maren Tollaway",
             "Corvane Ledgerlow",
             "Marrow"
           ]
+        },
+        {
+          "op": "add",
+          "text": "Marrow tried to read the keeping again from the Ledger Desks and could not hear it from so far.",
+          "by": "Marrow",
+          "to": "the keeping in the chamber above the salt-works",
+          "at": "The Ledger Desks",
+          "seenBy": [
+            "Maren Tollaway",
+            "Corvane Ledgerlow",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "add",
+          "text": "Corvane Ledgerlow told Maren that nineteen years ago Ysenkar Vael sat at his desk and asked what the count was for; he read her the loose pre-hall sheet, she wrote it down as he read, and she never asked for the last word.",
+          "by": "Corvane Ledgerlow",
+          "to": "Maren Tollaway",
+          "at": "The Ledger Desks",
+          "seenBy": [
+            "Maren Tollaway",
+            "Corvane Ledgerlow",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "resolve",
+          "text": "Corvane Ledgerlow, reading the pre-hall hand's habit of closing a word's bowl before its tail, read the broken last word as 'told' (the line reading: the one kept is never told it is alone); he would not write it in, and judged the break deliberate.",
+          "how": "Corvane later wrote 'told' in at Maren's asking, so the sheet now carries his reading."
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "answered",
+          "id": "m56",
+          "how": "Corvane owned that Ysenkar sat at his desk nineteen years ago, asked what the count was for, and heard the pre-hall sheet read; she never asked for the last word."
         }
       ],
       "codexUpdates": [
@@ -421,8 +478,8 @@
           "topic": "the-thin-door",
           "label": "The Thin Door",
           "kind": "mystery",
-          "entityId": "the-thin-door",
-          "fact": "Corvane wrote the broken word of the pre-hall sheet in as 'told' (his reading, in the old hand's habit): the second keeper's work is to stay and count one short so the kept one is 'never told' it is alone. With Marrow's word that nobody has spoken to it, Corvane doubted the silence was a kindness.",
+          "entityId": "ysenkar-vael",
+          "fact": "Ysenkar Vael sat at Corvane Ledgerlow's desk nineteen years ago, asked what the count was for, and had the pre-hall sheet read to her; she wrote it down and never asked for the last word.",
           "links": [
             "corvane-ledgerlow",
             "wellspring"
@@ -431,7 +488,7 @@
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet quarter-hour at the desk"
+        "why": "a short exchange at the desk"
       },
       "sceneEnded": false,
       "names": [
@@ -452,22 +509,25 @@
       "_order": "cheap",
       "_tags": {
         "tagged": 2,
-        "said": 2,
-        "bare": [],
+        "said": 4,
+        "bare": [
+          "Ysenkar",
+          "Motet"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Indoors in the Public Arcade, at the Ledger Desks on the quiet wall under shuttered lamps. Afternoon; the arcade is dim and cool, the soundless gap far down the hall.",
+      "setting": "Indoors in the Public Arcade, at the Ledger Desks on the quiet wall under shuttered lamps. Afternoon; the arcade is dim and cool, the soundless gap far down the hall. Maren sits turned on her stool to face the arcade's mouth.",
       "room": "The Ledger Desks",
       "npcsPresent": [
         {
           "name": "Corvane Ledgerlow",
-          "state": "seated at his desk, pen laid parallel to the page, hands flat beside the newly written word, quiet"
+          "state": "seated at his desk, hands flat beside the written word, having just told Maren that Ysenkar once sat here and asked the "
         },
         {
           "name": "Marrow",
-          "state": "on the desk with one foot on the sheet's torn edge, eye on the word"
+          "state": "on the desk's lip, quiet, having failed to hear the keeping from this far"
         }
       ],
       "objects": [
@@ -477,12 +537,11 @@
         "the Storm-Glass in the pack"
       ],
       "threads": [
-        "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'",
-        "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
-        "who sat at Corvane's desk nineteen years ago and asked what the count was for"
+        "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'; nobody has said whether the kept one has ever b",
+        "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-ledger-desks",
       "name": "The Ledger Desks",
@@ -492,9 +551,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 15,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 16,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -1104,7 +1162,6 @@
       },
       "relationship": -1,
       "history": [
-        "[d6] Maren came to him with the question Motet sent her: what the old count is for, not what it holds. He stopped writing and said nobody asks it that way.",
         "[d6] Answered Maren's question after she held the silence: the old count is a yearly performed visit, not a record, and he drew out a loose sheet from before the halls.",
         "[d6] Chose a page of closed paths for Maren at her request, gave her the torn entry for the high seam above the salt-works, and kept the loose sheet back until she returns.",
         "[d6] Watched Maren leave the sheet with him and send a drawn figure down the arcade; asked nothing about it.",
@@ -1113,17 +1170,18 @@
         "[d7] Read the pre-hall sheet aloud while Maren wrote it down; he stopped before the unfinished last word.",
         "[d7] Read the broken last word from the writer's letter-habits as 'told'; refused to write it in; judged the break deliberate.",
         "[d7] Heard Marrow's answer, set down his pen, and began to doubt that the second keeper's silence was a kindness.",
-        "[d7] Wrote the broken last word in as 'told' at Maren's asking, read the line whole, and doubted that the second keeper's silence was a kindness."
+        "[d7] Wrote the broken last word in as 'told' at Maren's asking, read the line whole, and doubted that the second keeper's silence was a kindness.",
+        "[d7] Owned that Ysenkar sat at his desk nineteen years ago, asked what the count was for, and heard the sheet read."
       ],
       "knownFacts": [
-        "says Threnodist counts run the opposite way round to the rings' wind",
-        "He taught someone to ask what the count is for, nineteen years ago; that person sat quietly at his desk the same way",
         "The torn entry predates the halls and nobody has ever learned what it closes",
         "will not claim a match he cannot prove",
         "The sheet names a keeping done once, whole, by one hand, and a second hand meant to stay and count one short",
         "The one kept in the chamber may never have been told it is not alone",
         "The one kept in the chamber has been tended in two places and never spoken to; the rule to count one short may have been a rule about silence.",
-        "The line says the kept one is 'never told it is alone', and he took that for mercy and now thinks it may be only a rule"
+        "The line says the kept one is 'never told it is alone', and he took that for mercy and now thinks it may be only a rule",
+        "taught Ysenkar to ask what the count is for nineteen years ago",
+        "she wrote the sheet down while he read it and never asked for the last word"
       ],
       "skillsObserved": [
         "reads a stranger's injuries and pack at a glance",
@@ -1143,7 +1201,7 @@
         "locationId": "wellspring",
         "day": 7
       },
-      "met": 15,
+      "met": 16,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -3224,23 +3282,7 @@
     "lastTickWorldDay": 168,
     "lastCanonWorldDay": 168,
     "heldAbroad": [],
-    "pressureQueue": [
-      {
-        "source": "threat-attack",
-        "kind": "threat-attack",
-        "subjectId": "beast_pale_reader",
-        "aimedAtPlayer": true,
-        "urgency": 3,
-        "oneLineHook": "A a pale reader has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
-        "becomes": {
-          "type": "encounter",
-          "encounterId": "beast_pale_reader",
-          "name": "a pale reader"
-        },
-        "addedDay": 7,
-        "locationId": "wellspring"
-      }
-    ],
+    "pressureQueue": [],
     "newsLog": [
       {
         "day": 1,
@@ -3942,7 +3984,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 18,
+    "turnsSinceOffer": 19,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8462,13 +8504,17 @@
         "label": "Ysenkar Vael",
         "kind": "person",
         "facts": [
-          "[d6] met in play"
+          "[d6] met in play",
+          "[d7] Ysenkar Vael sat at Corvane Ledgerlow's desk nineteen years ago, asked what the count was for, and had the pre-hall sheet read to her; she wrote it down and never asked for the last word."
         ],
-        "links": [],
+        "links": [
+          "corvane-ledgerlow",
+          "wellspring"
+        ],
         "aliases": [],
         "createdDay": 6,
         "entityId": "ysenkar-vael",
-        "updatedDay": 6
+        "updatedDay": 7
       }
     }
   },
@@ -9084,18 +9130,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.50222826449784,
-    "risky": 1.2990818193021063,
-    "social": 21.344137550043556,
-    "cautious": 21.80306026353496,
-    "strategic": 9.772723617588055,
-    "generous": 10.194315319237807,
-    "craft": 0.08069366208233904,
-    "carousing": 0.23604009441225776,
-    "patient": 2.3770942524109273,
-    "devotion": 0.7242923152161883,
-    "amorous": 0.3820985560950746,
-    "physical": 0.7379983458266509
+    "cerebral": 30.739672557885395,
+    "risky": 1.2666047738195536,
+    "social": 22.810534111292466,
+    "cautious": 21.257983756946587,
+    "strategic": 9.528405527148353,
+    "generous": 10.939457436256863,
+    "craft": 0.07867632053028056,
+    "carousing": 0.23013909205195132,
+    "patient": 2.317666896100654,
+    "devotion": 0.7061850073357836,
+    "amorous": 0.37254609219269774,
+    "physical": 0.7195483871809846
   },
   "aptitudes": [
     "strategist",
@@ -9107,7 +9153,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 145,
+  "actionCount": 146,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9409,8 +9455,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375201253,
-  "rev": 645,
+  "updatedAt": 1797375213256,
+  "rev": 646,
   "corrections": [
     {
       "kind": "purse",
@@ -11626,7 +11672,16 @@
       "saw": [
         "marrow",
         "corvane-ledgerlow"
-      ]
+      ],
+      "ended": {
+        "day": 7,
+        "how": "Corvane later wrote 'told' in at Maren's asking, so the sheet now carries his reading.",
+        "saw": [
+          "corvane-ledgerlow",
+          "marrow",
+          "sol-tidewell-old-counts"
+        ]
+      }
     },
     {
       "id": "f133",
@@ -11647,6 +11702,45 @@
       "subjectId": null,
       "by": "Corvane Ledgerlow",
       "to": "the loose pre-hall sheet",
+      "at": "The Ledger Desks",
+      "saw": [
+        "corvane-ledgerlow",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f135",
+      "text": "Maren turned to face the arcade's mouth and said aloud to the kept one, 'You are not alone. Somebody has been counting all this time.'; nothing answered in the arcade.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the one kept in the chamber above the salt-works",
+      "at": "The Ledger Desks",
+      "saw": [
+        "corvane-ledgerlow",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f136",
+      "text": "Marrow tried to read the keeping again from the Ledger Desks and could not hear it from so far.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Marrow",
+      "to": "the keeping in the chamber above the salt-works",
+      "at": "The Ledger Desks",
+      "saw": [
+        "corvane-ledgerlow",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f137",
+      "text": "Corvane Ledgerlow told Maren that nineteen years ago Ysenkar Vael sat at his desk and asked what the count was for; he read her the loose pre-hall sheet, she wrote it down as he read, and she never asked for the last word.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Corvane Ledgerlow",
+      "to": "Maren Tollaway",
       "at": "The Ledger Desks",
       "saw": [
         "corvane-ledgerlow",
@@ -12341,13 +12435,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T22:53:00.748Z",
+      "lastAt": "2026-12-15T22:53:33.036Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 154
+      "beats": 155
     }
   ],
-  "_sincePair": 15,
+  "_sincePair": 16,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -12356,22 +12450,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Draw the cairn count and the notch's cut into your notebook, then step across with the count recited under your breath",
-      "summary": "Maren drew the cairn count and the notch into her notebook, recited the count across the missing fourth cairn, and stepped into the mouth of the cut above the salt-works.",
-      "narration": "You draw it fast, standing on the last good footing below the cut. The notebook rests on your forearm and the pencil goes down in short strokes: three stacks, then four, then three more, the fourth place left empty and marked with a ring. Then you draw the notch itself. It is a straight-sided cleft in the rock, too regular for weather, one stone wide at the base and tapering upward. The cold air coming out of it is steady, not a gust, and it smells of wet stone and old salt. The ribs at your side pull each time you lean to the page, and you let them.\n\nThen you recite. Six, four, six, under your breath, in the wind the rings turn. At the sixth word you lift your foot over the place where the fourth cairn should stand, and the rhythm of the count carries you across the gap instead of stopping at it. The shingle underfoot gives way to bare rock, cold through your boot soles. You stand in the mouth of the cut.\n\nMarrow comes up from the last cairn in two low hops, lands on the rock beside your boot and looks in. It makes no sound. Ahead, the cleft runs back into the hill in a straight line, the floor worn in a shallow groove down the middle by something that has passed here many times, over many years. Behind you the tide is a long way down. Whatever happens next, you are in it, and the notebook in your hand is open to a count that is one stack short.",
-      "degree": "success",
-      "at": "2026-12-15T18:57:07.636Z",
-      "day": 7,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Walk the groove in the cut's floor inward, counting each step against the bands",
       "summary": "Maren walked the groove inward through the cut above the salt-works, counting against the bands, and came to a round chamber whose groove ends at a worn hollow in the center.",
@@ -12542,20 +12620,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 147,
-    "choices": 146,
-    "characterDeltas": 130,
-    "scene": 146,
-    "npcUpdates": 123,
-    "codexUpdates": 78,
+    "sceneSummary": 148,
+    "choices": 147,
+    "characterDeltas": 131,
+    "scene": 147,
+    "npcUpdates": 124,
+    "codexUpdates": 79,
     "placeUpdates": 35,
-    "timeOps": 123,
-    "sceneEnded": 130,
+    "timeOps": 124,
+    "sceneEnded": 131,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 6,
-    "factUpdates": 112,
+    "factUpdates": 113,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -12564,19 +12642,19 @@
     "moveTo": 15,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 100,
+    "_tags": 101,
     "ledgerEvents": 2,
     "_beats": 10,
-    "_order": 96,
-    "names": 74,
+    "_order": 97,
+    "names": 75,
     "debtOps": 1,
-    "threadOps": 22,
+    "threadOps": 23,
     "_suggest": 14,
     "gambitApt": 2,
     "deeds": 1,
     "offer": 1
   },
-  "_opTurns": 147,
+  "_opTurns": 148,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T22:51:08.876Z",
@@ -12689,11 +12767,11 @@
   "skillUses": {
     "persuade": 37,
     "careful": 79,
-    "study": 59,
+    "study": 60,
     "scout": 17,
     "travel": 28,
-    "help": 26,
-    "rapport": 17,
+    "help": 27,
+    "rapport": 18,
     "craft": 2,
     "plan": 17,
     "obey": 1,
@@ -12710,7 +12788,7 @@
     "analyze": 5,
     "sustain": 3,
     "endure": 3,
-    "comfort": 13,
+    "comfort": 14,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -12978,7 +13056,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 150,
+    "read": 151,
     "found": 2,
     "last": [
       {
@@ -13234,22 +13312,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 3,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 127,
-    "choices": 476,
-    "fitting": 290,
-    "hardestFits": 103,
-    "hard": 119,
-    "withCompany": 127,
+    "turns": 128,
+    "choices": 480,
+    "fitting": 293,
+    "hardestFits": 104,
+    "hard": 120,
+    "withCompany": 128,
     "theirs": 35,
     "reach": 4
   },
   "_choiceLed": [
     "",
-    "",
-    "quiet_the_room"
+    "quiet_the_room",
+    "the_true_feeling"
   ],
   "lean": {
     "lead": "new",
@@ -14854,11 +14932,6 @@
       "bad": 0
     },
     {
-      "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
-    {
       "tagged": 3,
       "said": 3,
       "bad": 0
@@ -15084,6 +15157,15 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 2,
+      "said": 4,
+      "bad": 0,
+      "bare": [
+        "Ysenkar",
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -15109,12 +15191,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 33,
-        "costed": 33,
-        "plain": 703694,
+        "turns": 34,
+        "costed": 34,
+        "plain": 726845,
         "kept": 651414,
         "checked": 33,
-        "read": 1384340,
+        "read": 1448592,
         "out": 1
       }
     },
@@ -15375,16 +15457,16 @@
     },
     {
       "id": "m10",
-      "ask": "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
+      "ask": "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'; nobody has said whether the kept one has ever b",
       "asks": [
-        "The torn pre-hall entry names a closing at the high seam, and Maren stands at the lip of what lies at its heart",
         "The torn pre-hall entry names a closing at the high seam, and Maren stands in the chamber at its heart",
         "Corvane has not yet drawn out the loose pre-hall sheet he promised",
         "Corvane has laid out the loose pre-hall sheet but has not yet read it aloud; he cannot say whether one hand made both the hook and the page",
         "the pit and hook were cut before the halls, and nobody has said who set what was kept there",
         "nobody has said who set what was kept at the pit",
         "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything",
-        "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to"
+        "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
+        "Corvane has written 'told' in, but it is his reading and not the old hand's, and the line now says 'never told'; nobody has said whether the kept one has ever b"
       ],
       "day": 3,
       "beats": 0,
@@ -16690,7 +16772,7 @@
       "beats": 6,
       "at": "wellspring",
       "room": "The Ledger Desks",
-      "on": true,
+      "on": false,
       "seen": 7,
       "is": "mystery",
       "answer": "Corvane Ledgerlow taught someone to ask what the count is for nineteen years ago. That person was Ysenkar. She sat at his desk as Maren sits now, asked the same question in the same way, and he showed her the loose sheet—the old count's purpose. It shaped what she chose to do. Corvane recognized in Ysenkar someone who needed to understand the architecture of what she would tend: that the count is not record-keeping but a yearly act of witness, a visit that reminds what is held that it is…",
@@ -16721,7 +16803,12 @@
         "Corvane Ledgerlow"
       ],
       "since": 6,
-      "filed": 30
+      "filed": 30,
+      "over": {
+        "day": 7,
+        "by": "told",
+        "how": "Corvane owned that Ysenkar sat at his desk nineteen years ago, asked what the count was for, and heard the pre-hall sheet read; she never asked for the last word."
+      }
     },
     {
       "id": "m57",
@@ -16998,7 +17085,7 @@
       "beats": 2,
       "at": "wellspring",
       "room": "The Ledger Desks",
-      "on": true,
+      "on": false,
       "seen": 7,
       "is": "mystery",
       "answer": "The first keeper set a presence—an ending, a held thing—in the pit before the halls were built. The second keeper stood in the hollow answering that setting with yearly company: the count performed, not written. Corvane's sheet breaks mid-word because it was never finished. Someone else wrote what comes after, or the keeper who tended the hollow knew the rest by heart and…. The first keeper's act was complete. The second keeper's work was to witness, not to record—to stand and count one short so what was held would know it was not forgotten.",
@@ -17031,11 +17118,24 @@
       ],
       "since": 7,
       "filed": 36
+    },
+    {
+      "id": "m66",
+      "ask": "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
+      "asks": [
+        "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word"
+      ],
+      "day": 7,
+      "beats": 0,
+      "at": "wellspring",
+      "room": "The Ledger Desks",
+      "on": true,
+      "seen": 7
     }
   ],
-  "_caseNo": 65,
+  "_caseNo": 66,
   "_wordsTold": {
-    "tellings": 96,
+    "tellings": 97,
     "said": 6,
     "bare": 6,
     "words": {
@@ -17139,7 +17239,7 @@
     "same": 13,
     "clues": 18,
     "loose": 0,
-    "answered": 13,
+    "answered": 14,
     "letGo": 2,
     "left": 0,
     "cold": 0,
@@ -17148,14 +17248,6 @@
     "read": 282385,
     "wrote": 85053,
     "log": [
-      {
-        "day": 6,
-        "id": "m45",
-        "ask": "the held patience still asks to be kept company and asked again",
-        "is": "over",
-        "by": "told",
-        "beats": 6
-      },
       {
         "day": 6,
         "id": "m49",
@@ -17388,6 +17480,14 @@
         "ask": "who sat at Corvane's desk nineteen years ago and asked what the count was for",
         "is": "same",
         "to": "m56"
+      },
+      {
+        "day": 7,
+        "id": "m56",
+        "ask": "who sat at Corvane's desk nineteen years ago and asked what the count was for",
+        "is": "over",
+        "by": "told",
+        "beats": 6
       }
     ],
     "bent": 16
@@ -17403,10 +17503,10 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797375104402,
+  "syncedAt": 1797375201253,
   "_opLedger": {
     "threadOps": {
-      "applied": 25,
+      "applied": 26,
       "rejected": 0,
       "lastWhy": null
     },
@@ -17428,7 +17528,7 @@
         "over": true
       }
     },
-    "n": 87,
+    "n": 88,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 89,
     "asked": 87,
@@ -18101,11 +18201,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "The Strand Road"
@@ -18158,6 +18253,11 @@
       "odd": [
         "Corvane at the Ledger Desks"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -18257,11 +18357,5 @@
   "levelRefill": {
     "level": 9,
     "beat": 143
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

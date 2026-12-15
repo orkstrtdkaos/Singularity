@@ -1278,17 +1278,6 @@
         "log": [
           {
             "day": 4,
-            "scene": "8:4",
-            "turn": 39,
-            "did": "crossed",
-            "by": -1,
-            "how": "you asked the bird aloud what the slot was cut for",
-            "want": "keep the secret sealed and unread",
-            "from": "mind",
-            "secret": true
-          },
-          {
-            "day": 4,
             "scene": "9:4",
             "turn": 41,
             "did": "crossed",
@@ -1411,6 +1400,17 @@
             "how": "you read the ruts and reeds to learn who went before",
             "want": "knowledge of who passed this way and their state",
             "from": "mind"
+          },
+          {
+            "day": 6,
+            "scene": "11:6",
+            "turn": 60,
+            "did": "served",
+            "by": 0,
+            "how": "you followed the ruts to the water end and saw what she left",
+            "want": "to know what happened to Ysenkar Vael and bear witness to it rightly",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -9202,8 +9202,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797346850662,
-  "rev": 513,
+  "updatedAt": 1797346871813,
+  "rev": 516,
   "corrections": [
     {
       "kind": "purse",
@@ -12957,15 +12957,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 79,
+    "asked": 80,
     "failed": 0,
-    "ms": 109134,
-    "read": 227449,
-    "wrote": 5798,
+    "ms": 111150,
+    "read": 230430,
+    "wrote": 5909,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 44,
+    "dropped": 45,
     "log": [
       {
         "day": 2,
@@ -13048,12 +13048,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "The stranger who passed through ahead of Maren chose to go on past the turn, deeper into the passage and further from the light.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "The shut count is the tally of the closing: a number for each band wound and the cord left unwound at the end.",
         "why": "those words aren't in the telling"
       },
@@ -13103,6 +13097,12 @@
         "day": 6,
         "kind": "out",
         "words": "a man who does not impose his knowing, who lets her choose what is true",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "out",
+        "words": "Whoever holds it can tune how much of what is held leaks; Ysenkar took it so no frightened hand could.",
         "why": "those words aren't in the telling"
       }
     ]
@@ -14324,7 +14324,7 @@
         "costed": 45,
         "plain": 263344,
         "kept": 1894248,
-        "checked": 38,
+        "checked": 39,
         "read": 1414329,
         "out": 2
       },
@@ -15621,7 +15621,44 @@
       "at": "wellspring",
       "room": "The Water End Basin",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "Ysenkar wound the tally-cord complete and laid it at the basin's rim beside her folded coat. She walked into the stone-cut water and did not walk back out. She finished the count before she went in. The held patience could not set down what it carried while she lived and held the knowing of how to tend it. She was the one hand that could keep it balanced. Ysenkar chose to end her holding so the thing held could…",
+      "clues": [
+        {
+          "what": "Whether the basin's water is cold or warm to the touch, and whether it tastes of salt or of the deep stone",
+          "where": "The stone rim where Ysenkar's coat lies"
+        },
+        {
+          "what": "Whether Motet Tidewell will confirm that the finished tally-cord matches the bands of the closed ring, with no gaps left unwound",
+          "where": "Motet's answer at the Brine Stair sill"
+        },
+        {
+          "what": "Sol Tidewell's thumb on the stone at the first sill, and whether it moved once or twice or not again after day 5",
+          "where": "Sol's own count, in her voice"
+        },
+        {
+          "what": "What the held patience says when asked if it has stopped pressing, or if it is lighter, or if it has set down any part of its weight",
+          "where": "The opened seam, at first light when Maren returns"
+        },
+        {
+          "what": "Marrow's silence at the basin's rim, and what it has seen in the water's still face",
+          "where": "Marrow's posture and the shape of its settling"
+        }
+      ],
+      "why": "The shut count is now complete and finished. No frightened hand can alter how much leaks out. What was held by one person's will is now held by the stone's answer and the rings' own language, which Motet reads and…",
+      "herring": "The tally-cord lying complete at the rim seems to mark an ending that has just occurred. It is not recent. Ysenkar came here when she took the shut count, and the cord was wound slowly, band by band, perhaps over seasons, in the keeping…",
+      "end": "Sol Tidewell will tell Maren what her thumb recorded in the stone each day. The held patience will answer whether it feels the change. Motet will read what the finished cord means against the spiral's bands and will walk up the hillside at last, now that the keeper's work is…",
+      "left": {
+        "how": "obvious",
+        "what": "The city's figurists will come to the water end asking what lies in the stone-cut basin. Carol Lyall will guard the shed as she has always done. The closed ring will stay laid in the shingle, read by those who know its language, until the stone itself wears into a new shape.",
+        "days": 8
+      },
+      "by": [
+        "Ysenkar Vael"
+      ],
+      "since": 6,
+      "filed": 25
     },
     {
       "id": "m51",
@@ -15634,7 +15671,43 @@
       "at": "wellspring",
       "room": "The Water End Basin",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "The basin holds what the closed ring was always meant to hold: the kept thing that the keeper held, that the held patience holds in the opened seam, that the stone spiral and its bands were wound to tend. It is the same in all three places—the pressure that was held at the water end of the rings, now held at the place where the rings point. Ysenkar took the shut count to the place where the architecture of holding was always completed. The basin is the destination of the spiral's wind, the still point at the center. Putting the finished count at its rim…",
+      "clues": [
+        {
+          "what": "The exact fit of Maren's stone gap against the opened seam's lower edge, and whether the same gap would fit against the basin's rim",
+          "where": "Measuring the stone's angles and the water's edge"
+        },
+        {
+          "what": "Whether the spiral of the closed ring, laid in shingle, makes the same wind pattern as the spiral that Maren read in the cord and stone of the kept place",
+          "where": "Drawing or measuring the closed ring against the opened seam's shape"
+        },
+        {
+          "what": "Motet's answer to whether the keeper who first tied the closed ring also cut the basin's stone, or whether the hand that tied the rings knew only that the basin was waiting",
+          "where": "Motet's counting at the Brine Stair"
+        },
+        {
+          "what": "What Marrow saw in the still water's face—whether it shows the same held thing that rests in the opened seam, or a different kind of weight",
+          "where": "Marrow's silence and the direction of its gaze into the basin"
+        }
+      ],
+      "why": "The stone-cut basin is part of the same system as the closed ring and the opened seam—the architecture that holds what cannot be named directly. What is in the water is what has been held all along, now resting in the…",
+      "herring": "The water in the basin looks still and clear and cold, the kind of water that holds nothing but its own depth. It is not the kind of place that seems to hold something kept. That is the stone's work—to seem still and simple while it holds…",
+      "end": "Maren will understand what the basin holds by understanding what the held patience in the opened seam is holding, and by measuring how the two places speak the same geometry in stone and water and cord. The answer will not come from looking into the basin, but from remembering…",
+      "left": {
+        "how": "somebody",
+        "what": "Carol Lyall will eventually tell someone—perhaps not Maren—what lies in both places and why the oath was kept. Or Motet Tidewell will teach the spiral's language to a third student, and that student will know without being told.",
+        "who": "Carol Lyall or Motet Tidewell",
+        "days": 12
+      },
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 6,
+      "filed": 26
     }
   ],
   "_caseNo": 51,
@@ -15711,11 +15784,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 34,
+    "asked": 35,
     "failed": 0,
     "cut": 4,
-    "mystery": 25,
-    "back": 15,
+    "mystery": 27,
+    "back": 16,
     "owed": 4,
     "mood": 5,
     "same": 11,
@@ -15726,26 +15799,10 @@
     "left": 0,
     "cold": 0,
     "moved": 4,
-    "ms": 763578,
-    "read": 206392,
-    "wrote": 63631,
+    "ms": 784670,
+    "read": 212114,
+    "wrote": 65308,
     "log": [
-      {
-        "day": 4,
-        "id": "m34",
-        "ask": "what wore the trough into the floor",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": null
-      },
-      {
-        "day": 4,
-        "id": "m35",
-        "ask": "whether Maren will promise to come back and ask again",
-        "is": "same",
-        "to": "m29"
-      },
       {
         "day": 4,
         "id": "m30",
@@ -15964,6 +16021,23 @@
         "is": "over",
         "by": "told",
         "beats": 1
+      },
+      {
+        "day": 6,
+        "id": "m50",
+        "ask": "what Ysenkar's finished tally-cord holds",
+        "is": "mystery",
+        "to": null,
+        "why": "The shut count is now complete and finished. No frightened hand can alter how much leaks out. What was held by one person's will is now held by the stone's answer and the rings' own language, which Motet reads and…"
+      },
+      {
+        "day": 6,
+        "id": "m51",
+        "ask": "what is held in the basin",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The stone-cut basin is part of the same system as the closed ring and the opened seam—the architecture that holds what cannot be named directly. What is in the water is what has been held all along, now resting in the…"
       }
     ],
     "bent": 12
@@ -16001,30 +16075,17 @@
     },
     "n": 60,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 61,
-    "asked": 59,
+    "beats": 62,
+    "asked": 60,
     "failed": 0,
-    "ms": 102993,
-    "read": 84064,
-    "wrote": 7894,
+    "ms": 104363,
+    "read": 85266,
+    "wrote": 8001,
     "up": 8,
     "down": 23,
-    "held": 15,
+    "held": 16,
     "talk": 4,
     "moves": [
-      {
-        "day": 3,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": 2,
-        "by": -1,
-        "now": 1,
-        "want": "to decide whether Maren can be trusted with the sealed secret",
-        "how": "you revealed the ring's nature through Sol before Motet could question you",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 3,
         "id": "motet-tidewell-brine-stair",
@@ -16526,6 +16587,18 @@
         "want": "knowledge of who passed this way and their state",
         "how": "you read the ruts and reeds to learn who went before",
         "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -7,
+        "by": 0,
+        "now": -7,
+        "want": "to know what happened to Ysenkar Vael and bear witness to it rightly",
+        "how": "you followed the ruts to the water end and saw what she left",
+        "held": "one scene moves them once",
         "from": "mind"
       }
     ],

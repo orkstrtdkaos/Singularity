@@ -1218,7 +1218,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d7] Ate with you at the fire and pointed you to her neighbour's brother at the grey keel.",
         "[d8] Down at her own hull as the lines come off; does not look up.",
@@ -1258,6 +1258,16 @@
             "by": 1,
             "how": "you fixed your mind on the boats and their northward road",
             "want": "work to begin, boats ready to launch",
+            "from": "mind"
+          },
+          {
+            "day": 8,
+            "scene": "7:8",
+            "turn": 22,
+            "did": "served",
+            "by": 1,
+            "how": "you steadied the crew and held the line so they could heave as one",
+            "want": "to see her hull float free and know her work holds",
             "from": "mind"
           }
         ]
@@ -1299,7 +1309,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": -1,
+      "relationship": 0,
       "history": [
         "[d7] Took the first bowl at the fire; his brother's boat leaves north at first light.",
         "[d8] Watching from his lamp as the keel casts off.",
@@ -1359,6 +1369,16 @@
             "want": "the boat freed before the swell makes it impossible",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 8,
+            "scene": "7:8",
+            "turn": 22,
+            "did": "served",
+            "by": 1,
+            "how": "you steadied the crew and held the line so they could heave as one",
+            "want": "to see his boat float and be ready to sail",
+            "from": "mind"
           }
         ]
       }
@@ -1374,7 +1394,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d7] Ate a drumstick standing, one eye on Freki.",
         "[d8] Hauling a prop and watching Freki.",
@@ -1426,6 +1446,23 @@
           "observedAs": "hull-propping",
           "gainedDay": 168
         }
+      },
+      "regard": {
+        "days": [
+          8
+        ],
+        "log": [
+          {
+            "day": 8,
+            "scene": "7:8",
+            "turn": 22,
+            "did": "served",
+            "by": 1,
+            "how": "you steadied the crew and held the line so they could heave as one",
+            "want": "to know the work could be done and she belonged here",
+            "from": "mind"
+          }
+        ]
       }
     },
     "grey-keel-elder": {
@@ -1466,7 +1503,32 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 3
+      "met": 3,
+      "craftsAsked": {
+        "leadership under pressure": 168
+      },
+      "ownCrafts": {
+        "own-steady-hand": {
+          "id": "own-steady-hand",
+          "name": "Steady Hand",
+          "description": "Keeps a crew or group focused and functional when circumstances turn against them, using calm authority earned over long years at hard work. Cannot inspire heroics or manufacture loyalty where none exists.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "provoking boldness, commanding strangers, or replacing trust that was never built",
+          "narrationHints": "Keeps a crew or group focused and functional when circumstances turn against them, using calm authority earned over long years at hard work. Cannot inspire heroics or manufacture loyalty where none…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "soothe",
+            "sustain"
+          ],
+          "effectTags": [],
+          "observedAs": "leadership under pressure",
+          "gainedDay": 168
+        }
+      }
     }
   },
   "placeMemory": {
@@ -11425,8 +11487,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797378383208,
-  "rev": 384,
+  "updatedAt": 1797378387275,
+  "rev": 386,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12262,7 +12324,7 @@
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797378323400,
+  "syncedAt": 1797378383208,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13146,13 +13208,13 @@
     },
     "n": 22,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 6,
-    "asked": 6,
+    "beats": 7,
+    "asked": 7,
     "failed": 0,
-    "ms": 12295,
-    "read": 7858,
-    "wrote": 948,
-    "up": 2,
+    "ms": 15392,
+    "read": 9353,
+    "wrote": 1210,
+    "up": 5,
     "down": 2,
     "held": 0,
     "talk": 0,
@@ -13205,6 +13267,42 @@
         "held": "",
         "from": "mind",
         "secret": true
+      },
+      {
+        "day": 8,
+        "id": "mudrun-mallet-woman",
+        "name": "Tamsin Reedwright",
+        "was": 1,
+        "by": 1,
+        "now": 2,
+        "want": "to see her hull float free and know her work holds",
+        "how": "you steadied the crew and held the line so they could heave as one",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "mudrun-stooped-man",
+        "name": "Aldous Fenwick",
+        "was": -1,
+        "by": 1,
+        "now": 0,
+        "want": "to see his boat float and be ready to sail",
+        "how": "you steadied the crew and held the line so they could heave as one",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "mudrun-prop-girl",
+        "name": "Wren Fenwick",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "to know the work could be done and she belonged here",
+        "how": "you steadied the crew and held the line so they could heave as one",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [

@@ -64,7 +64,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 101,
+  "energy": 103,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -244,25 +244,47 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Walk down to the water, take the waterskin to the clean side of the bank and fill it, then sit a minute and let Freki drink before you go in among strangers",
+        "summary": "Brynjar filled the waterskin at a clean run by the Mudrun's mouth and let Freki drink before approaching the boat-yard.",
+        "narration": "You pick your way down off the road by a path of packed clay and trodden reed, and the wind drops the moment the bank closes round you. The Mudrun comes into the estuary in a wide brown cut, slow and thick, with a long mudbank on the far side and low flat-bottomed boats pulled up on it, tarred black, tilted on their keels. Woodsmoke hangs low beyond the bend, and somewhere a mallet taps against wood, patient and in no hurry.\n\nThe water at the road's foot is silty, and you walk along the bank until you find a stretch where a small run comes down clear over stones before it meets the brown. You kneel on a flat rock and push the waterskin under until the bubbles stop, then cap it and set it by your knee. Freki goes in to the shoulders a little way upstream and drinks for a long time, ribs showing faint through his wet coat. When he is done he shakes and comes to stand against your leg.\n\nYou stay there a minute. The light has gone yellow and low, and the boats on the bank throw long shadows over the mud. Men are working near the nearest hulls, and one of them has glanced up at you and the dog and gone back to his work. You wipe the cold from your hands, drink from the skin, and look the place over the way you would any ground you mean to walk into: where the boats lie, which of them have cargo stacked beside them, and where the smoke is coming from.",
+        "at": "2026-12-15T23:35:17.106Z",
+        "day": 6,
+        "names": [
+          {
+            "k": "o",
+            "id": "Waterskin",
+            "name": "Waterskin",
+            "said": "waterskin",
+            "card": "thing"
+          },
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You leave the fork behind you at a walk and keep the water on your right hand, the way Doss said. The wind off the estuary comes steady against your left cheek, and the road settles into one long rut-and-puddle rhythm. You fall into the Hard Mile pace without thinking about it: short steps, loose shoulders, breath through the nose. The pack sits heavy where it has sat for two days, and the sea-beet in your belly has stopped being a meal and become only a fact.\n\nFreki stays at your knee for the first hundred paces, then lets the alders go. Behind you the knocking carries a while on the wind, wood on wood, uneven, and then the marsh grass closes over it. He looks back once. You don't. The afternoon wears down toward evening in the plain way it does on a road with nothing on it: the sun a hand lower, the shadows of the reed-stalks stretching across the clay, a line of geese going over low and loud toward the flats.\n\nBy the time the light turns yellow you have put a good many miles of wet clay under you and your thighs have gone from complaint to a dull, even ache that you recognise and can carry. A mile ahead the road drops toward a cut of brown water where a second track comes down from the high ground to meet it, and the estuary reeds give way to a wide mudbank with the shapes of low boats pulled up on it. The Mudrun is close enough to smell: river silt, tar, and woodsmoke from somewhere past the bend.",
-      "sceneSummary": "Brynjar left the fork and walked the coast road on to the Mudrun's mouth at evening, the Hard Mile pace carrying him the whole way.",
+      "narration": "You pick your way down off the road by a path of packed clay and trodden reed, and the wind drops the moment the bank closes round you. The Mudrun comes into the estuary in a wide brown cut, slow and thick, with a long mudbank on the far side and low flat-bottomed boats pulled up on it, tarred black, tilted on their keels. Woodsmoke hangs low beyond the bend, and somewhere a mallet taps against wood, patient and in no hurry.\n\nThe water at the road's foot is silty, and you walk along the bank until you find a stretch where a small run comes down clear over stones before it meets the brown. You kneel on a flat rock and push the waterskin under until the bubbles stop, then cap it and set it by your knee. Freki goes in to the shoulders a little way upstream and drinks for a long time, ribs showing faint through his wet coat. When he is done he shakes and comes to stand against your leg.\n\nYou stay there a minute. The light has gone yellow and low, and the boats on the bank throw long shadows over the mud. Men are working near the nearest hulls, and one of them has glanced up at you and the dog and gone back to his work. You wipe the cold from your hands, drink from the skin, and look the place over the way you would any ground you mean to walk into: where the boats lie, which of them have cargo stacked beside them, and where the smoke is coming from.",
+      "sceneSummary": "Brynjar filled the waterskin at a clean run by the Mudrun's mouth and let Freki drink before approaching the boat-yard.",
       "choices": [
         {
-          "label": "Go down to the mudbank at the river mouth and ask whoever is working the boats which one runs north",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Walk along the mudbank and watch who is loading which boat before you speak to anyone",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
-            "negotiate"
+            "scout",
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "standard",
+          "abilityId": "order_sense",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -273,23 +295,21 @@
           "_n": 0
         },
         {
-          "label": "Stop on the rise above the bend and read the landing first: who is there, who is armed, who is watching the road",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "violence_peace": -0.2
-          },
-          "difficulty": "normal",
+          "label": "Walk straight up to the men at the hulls and ask which boat is going north and what it costs",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "negotiate",
+            "travel"
           ],
-          "abilityId": "read_the_fight",
-          "spend": "conserve",
+          "abilityId": null,
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
-          "ownWork": null,
+          "ownWork": "trade",
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
@@ -297,16 +317,16 @@
           "_n": 1
         },
         {
-          "label": "Offer your hands and your axe to a boat's master in exchange for a berth north tonight, and take the first boat that will have you",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Offer your hand and your axe to the first crew short a man, and work your passage north before dark settles",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
             "negotiate",
-            "lead"
+            "gamble",
+            "travel"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -320,13 +340,14 @@
           "_n": 2
         },
         {
-          "label": "Walk down to the water, take the waterskin to the clean side of the bank and fill it, then sit a minute and let Freki drink before you go in among strangers",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Watch where Freki looks; he reads these places faster than you do",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
+            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -338,13 +359,16 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          }
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
+        "energy": 2,
         "xp": 0
       },
       "ledgerEvents": [],
@@ -352,24 +376,29 @@
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight."
+          "note": "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats."
         }
       ],
       "scene": {
-        "setting": "Outdoors on the coast road above the mouth of the Mudrun, early evening, the light going yellow. Cold wind off the estuary. Below the road a brown river cut meets the estuary, with a wide mudbank, low boats pulled up on it, and woodsmoke beyond the bend.",
-        "room": null,
+        "setting": "Outdoors at the foot of the coast road above the Mudrun's mouth, early evening, yellow low light. Brynjar kneels on a flat rock beside a small clear run that meets the brown river. Beyond are a wide mudbank, tarred flat-bottomed boats pulled up on it, and woodsmoke past the bend. The wind is cut by the bank.",
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "at your knee, nose up toward the river smells"
+            "state": "standing wet against Brynjar's leg after drinking, ribs showing faintly"
+          },
+          {
+            "name": "the boat-yard men",
+            "state": "working near the nearest hulls; one glanced up at you and went back to work"
           }
         ],
         "objects": [
-          "rutted clay road",
-          "reed marsh",
-          "mudbank with pulled-up boats",
+          "flat rock at the clear run",
+          "Waterskin, freshly filled",
           "Traveler's Pack",
-          "Waterskin"
+          "Hand-Axe",
+          "Round Shield",
+          "tarred flat-bottomed boats on the mudbank",
+          "woodsmoke beyond the bend"
         ],
         "threads": [
           "the road north by the Mudrun to a coastal cargo boat",
@@ -377,15 +406,20 @@
           "your hunger after a day on short rations"
         ]
       },
+      "npcUpdates": [],
       "timeOps": {
-        "hoursPassed": 4,
-        "why": "the rest of the afternoon on the coast road, walked at a steady pace"
+        "hoursPassed": 0.25,
+        "why": "a short pause at the water"
       },
-      "moveTo": {
-        "location": "The Mudrun",
-        "why": "walked the coast road on to the river's mouth by evening"
-      },
+      "sceneEnded": false,
       "names": [
+        {
+          "k": "o",
+          "id": "Waterskin",
+          "name": "Waterskin",
+          "said": "waterskin",
+          "card": "thing"
+        },
         {
           "k": "p",
           "id": "bristle",
@@ -395,20 +429,25 @@
       ]
     },
     "sceneState": {
-      "setting": "Outdoors on the coast road above the mouth of the Mudrun, early evening, the light going yellow. Cold wind off the estuary. Below the road a brown river cut meets the estuary, with a wide mudbank, low boats pulled up on it, and woodsmoke beyond the bend.",
-      "room": null,
+      "setting": "Outdoors at the foot of the coast road above the Mudrun's mouth, early evening, yellow low light. Brynjar kneels on a flat rock beside a small clear run that meets the brown river. Beyond are a wide mudbank, tarred flat-bottomed boats pulled up on it, and woodsmoke past the bend. The wind is cut by the bank.",
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "at your knee, nose up toward the river smells"
+          "state": "standing wet against Brynjar's leg after drinking, ribs showing faintly"
+        },
+        {
+          "name": "the boat-yard men",
+          "state": "working near the nearest hulls; one glanced up at you and went back to work"
         }
       ],
       "objects": [
-        "rutted clay road",
-        "reed marsh",
-        "mudbank with pulled-up boats",
+        "flat rock at the clear run",
+        "Waterskin, freshly filled",
         "Traveler's Pack",
-        "Waterskin"
+        "Hand-Axe",
+        "Round Shield",
+        "tarred flat-bottomed boats on the mudbank",
+        "woodsmoke beyond the bend"
       ],
       "threads": [
         "the road north by the Mudrun to a coastal cargo boat",
@@ -416,15 +455,14 @@
         "your hunger after a day on short rations"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 18,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 19,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -486,14 +524,14 @@
         "s2"
       ],
       "progress": [
-        "With Ragnar gone widdershins and no answer on the board, Brynjar returned to the Crow and Thistle to choose between the Mudrun and Longshore in the morning.",
         "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north.",
         "Brynjar left the Marchward at dawn and set out on the coast road for the Mudrun, to ride a coastal cargo boat north.",
         "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north.",
         "Brynjar fed himself and Freki at a carters' fire-ring on the coast road, bound for the Mudrun.",
         "Brynjar rested at the carters' fire and weighed what Ragnar's silence means and where he might have gone.",
         "Brynjar left the carters' fire and pressed on up the coast road toward the Mudrun and a northbound boat.",
-        "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight."
+        "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight.",
+        "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1620,7 +1658,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 14,
+    "turnsSinceOffer": 15,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9829,16 +9867,16 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.288143521856256,
-    "cerebral": 9.264496023152045,
-    "strategic": 8.91483916403002,
-    "ruthless": 0.8415411363550056,
-    "social": 7.907988365874828,
-    "cautious": 11.62775585504895,
-    "generous": 1.5066269963150223,
-    "patient": 2.003823293808656,
-    "risky": 0.8375915934997556,
-    "craft": 0.9268593749999999
+    "leadership": 3.2059399338098493,
+    "cerebral": 9.032883622573245,
+    "strategic": 8.69196818492927,
+    "ruthless": 0.8205026079461304,
+    "social": 7.710288656727957,
+    "cautious": 12.337061958672725,
+    "generous": 1.4689613214071466,
+    "patient": 1.9537277114634397,
+    "risky": 0.8166518036622618,
+    "craft": 0.9036878906249999
   },
   "aptitudes": [
     "silver_tongue",
@@ -9846,7 +9884,7 @@
     "stalwart",
     "banner"
   ],
-  "actionCount": 75,
+  "actionCount": 76,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11000,8 +11038,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377676350,
-  "rev": 363,
+  "updatedAt": 1797377717106,
+  "rev": 364,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11577,7 +11615,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 42,
+    "the_center": 43,
     "the_palelands": 3
   },
   "practice": {
@@ -11722,10 +11760,10 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:34:36.202Z",
+      "lastAt": "2026-12-15T23:35:17.077Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 12
+      "beats": 13
     }
   ],
   "_pendingArrival": null,
@@ -11741,28 +11779,28 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 73,
-    "choices": 73,
-    "scene": 73,
+    "sceneSummary": 74,
+    "choices": 74,
+    "scene": 74,
     "npcUpdates": 61,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 64,
+    "timeOps": 65,
     "codexUpdates": 47,
-    "sceneEnded": 28,
-    "characterDeltas": 34,
+    "sceneEnded": 29,
+    "characterDeltas": 35,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
-    "questUpdates": 14,
+    "questUpdates": 15,
     "stageOps": 2,
     "factUpdates": 3,
-    "names": 10,
+    "names": 11,
     "threadOps": 1,
     "_drains": 1
   },
-  "_opTurns": 73,
+  "_opTurns": 74,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11880,7 +11918,7 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 11,
-    "careful": 15,
+    "careful": 16,
     "help": 3,
     "plan": 3,
     "guard": 1,
@@ -12593,7 +12631,7 @@
         "over": true
       }
     },
-    "n": 12,
+    "n": 13,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 2,
     "asked": 2,
@@ -12616,30 +12654,30 @@
       }
     ]
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 12,
-    "choices": 42,
-    "fitting": 27,
-    "hardestFits": 6,
-    "hard": 10,
-    "withCompany": 12,
-    "theirs": 3,
+    "turns": 13,
+    "choices": 45,
+    "fitting": 30,
+    "hardestFits": 7,
+    "hard": 11,
+    "withCompany": 13,
+    "theirs": 4,
     "reach": 2
   },
   "_choiceLed": [
-    "",
     "order_sense",
-    ""
+    "",
+    "order_sense"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 12,
+    "read": 13,
     "found": 0,
     "last": []
   },
-  "_sincePair": 17,
+  "_sincePair": 18,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12699,7 +12737,7 @@
         "the road north by the Mudrun to a coastal cargo boat"
       ],
       "day": 4,
-      "beats": 11,
+      "beats": 12,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12756,7 +12794,7 @@
         "Ragnar left widdershins alone and told nobody where"
       ],
       "day": 4,
-      "beats": 8,
+      "beats": 9,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12808,7 +12846,7 @@
         "your hunger after a day on short rations"
       ],
       "day": 6,
-      "beats": 1,
+      "beats": 2,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 6,
@@ -12883,43 +12921,6 @@
   ],
   "_caseNo": 6,
   "storyBefore": [
-    {
-      "player": "I’m going to gather Ragnar Solmyr as well as any other companions I may have with me or I know of and prepare to make a journey to the closest Coastal city or town.",
-      "summary": "Brynjar spent the afternoon searching the Crossing for Ragnar and Maret to gather them for the northern journey. Neither could be found, and he went on with only Freki.",
-      "narration": "You settle the bill with Doss, shoulder the Traveler's Pack, and go looking for the people you mean to take north. The Hub Hall is the first stop. The chalk-board is the same column you wrote on that morning, and under your own line there is nothing in Ragnar's hand. You ask two lamplighters and a woman selling pins at the arch. Nobody remembers a hard-built man with a jawbone necklace. One of them says a lot of men like that pass through before noon, and none of them leave a name.\n\nThe afternoon thins out. You walk the Drill Ward's edge, ask at a fencing hall, and try the common room at the Crow and Thistle a second time, where Doss only shakes her head without looking up from her taps. Nobody has seen him since first light. Maret is no easier to find. She was at the Marchward fire-pit last you knew, and a woman in grey wool who keeps quiet on purpose does not turn up because you want her to. You come out of the last door with the road half-planned and nobody beside you but Freki, who has been at your heel all afternoon and sits down the moment you stop.\n\nYour pack is ready and the light is going amber. The name on the chalk-board will have to do the asking for you. You can wait on it, you can go and look where the Marchers keep their yards, or you can stop looking and go north on your own.",
-      "degree": "failure",
-      "at": "2026-12-15T23:23:10.292Z",
-      "day": 4,
-      "names": [
-        {
-          "k": "p",
-          "id": "doss",
-          "name": "Doss Halveck",
-          "said": "Doss",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "ragnar-solmyr",
-          "name": "Ragnar Solmyr",
-          "said": "Ragnar",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "sera",
-          "name": "Maret Threnwick",
-          "said": "Maret",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        }
-      ]
-    },
     {
       "player": "Walk the Drill Ward yards and ask the fencing halls for Ragnar by name",
       "summary": "Brynjar searched the Drill Ward's fencing halls for Ragnar and got only a maybe: a Redline man drilled there two mornings ago, name unknown, and the Redline men drift back to the Marchward fire-pits after dark.",

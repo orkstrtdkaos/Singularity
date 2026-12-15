@@ -65,7 +65,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 87,
+  "energy": 82,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1255,7 +1255,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d7] Ate with you at the fire and pointed you to her neighbour's brother at the grey keel."
       ],
@@ -1278,7 +1278,24 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 7
       },
-      "met": 1
+      "met": 1,
+      "regard": {
+        "days": [
+          8
+        ],
+        "log": [
+          {
+            "day": 8,
+            "scene": "6:8",
+            "turn": 18,
+            "did": "served",
+            "by": 1,
+            "how": "you fixed your mind on the boats and their northward road",
+            "want": "work to begin, boats ready to launch",
+            "from": "mind"
+          }
+        ]
+      }
     },
     "mudrun-stooped-man": {
       "id": "mudrun-stooped-man",
@@ -11275,8 +11292,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797378134964,
-  "rev": 371,
+  "updatedAt": 1797378137254,
+  "rev": 372,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11855,7 +11872,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 48,
+    "the_center": 49,
     "the_palelands": 3
   },
   "practice": {
@@ -12881,9 +12898,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 10,
+    "acts": 11,
     "sent": {
-      "scene": 9,
+      "scene": 10,
       "journey": 1
     },
     "missed": 1,
@@ -12909,17 +12926,30 @@
     },
     "n": 18,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 2,
-    "asked": 2,
+    "beats": 3,
+    "asked": 3,
     "failed": 0,
-    "ms": 2635,
-    "read": 2493,
-    "wrote": 141,
-    "up": 0,
+    "ms": 4915,
+    "read": 3916,
+    "wrote": 339,
+    "up": 1,
     "down": 0,
     "held": 0,
     "talk": 0,
-    "moves": [],
+    "moves": [
+      {
+        "day": 8,
+        "id": "mudrun-mallet-woman",
+        "name": "Tamsin Reedwright",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "work to begin, boats ready to launch",
+        "how": "you fixed your mind on the boats and their northward road",
+        "held": "",
+        "from": "mind"
+      }
+    ],
     "refused": [
       {
         "day": 4,
@@ -13444,5 +13474,11 @@
     "warned": 2,
     "again": 0,
     "last": []
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
   }
 }

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 9,
-  "xp": 802,
+  "xp": 807,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -104,7 +104,7 @@
     "emotional_logical": -0.01656427725824528,
     "falsehood_truth": 0.26624919171957073,
     "concrete_abstract": 0.024300229062846,
-    "death_life": 0.0058829527341815605,
+    "death_life": 0.010588805097472483,
     "violence_peace": 0.048401178391015626,
     "body_mind": -0.02299724687500001,
     "dark_light": 0.03516437500000001,
@@ -219,255 +219,24 @@
     "Maren helped Aubade coil the ferry chain and watched the far track until dusk; nobody came down it.",
     "Maren ate bread with Aubade in silence at the chain-ferry apron, then slept beside the winch-post so she would be first at the chain when he ferries her over at first light.",
     "At the Brine Stair, Maren asked Motet what she would do with a count that stops at the fourth band. Motet gave the cord to Sol, and the two agreed to keep the incomplete count together, Sol counting to the fourth band and Motet reading the sill, leaving the silence where Ysenkar left it.",
-    "Maren rested against a pillar on the quiet wall of the arcade through the night and rose at first grey, the copied entry for the high seam in her notebook."
+    "Maren rested against a pillar on the quiet wall of the arcade through the night and rose at first grey, the copied entry for the high seam in her notebook.",
+    "Maren asked Marrow whether the one kept in the chamber can be told anything; Marrow answered that it is tended in two places and has only been heard, never spoken to, and Corvane, hearing it, set down his pen and said the count may have been a rule about silence all along."
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
   "activeScene": {
     "locationId": "wellspring",
-    "turns": [
-      {
-        "player": "Take the east stair down and follow the strand road toward the salt-works at once",
-        "summary": "At first grey Maren left the Public Arcade, passed the chain-ferry landing, and set out along the strand road toward the salt-works, Marrow ahead of her.",
-        "at": "2026-12-15T18:55:11.494Z",
-        "day": 7
-      },
-      {
-        "player": "Keep to the shingle edge and walk steadily toward the salt-works",
-        "summary": "Maren follows the strand road at first grey and sights the salt-works and a line of cairns climbing toward a dark notch in the hillside.",
-        "narration": "The strand road is packed shingle and crushed shell, and it holds your weight without complaint. The tide runs on your right, low and slack in the early rains, leaving a dark wet margin where the stones are slick and green. You keep to the dry crown of the road, a body-length from the water, and the ribs at your side settle into the pace. Ahead of you the headland comes up out of the grey: a long white smear that resolves, as the light thickens, into flat pans and low drying-sheds, with a rise of bare hillside behind them.\n\nMarrow works the tide line a few hops ahead, turning over weed with its beak, never farther from you than a stone's throw. The grief of the halls has dropped behind you entirely; out here there is only the slop of small waves and the crunch of your own boots. Wellspring's amplified quiet is gone, and the plain quiet that replaces it is stranger than you expected.\n\nWhere the road bends round a shoulder of rock, you see what the copied entry could not have told you: a line of old cairns climbing the hillside above the salt-works, each one a little higher than the last, and at the top of them a dark notch in the slope, too regular to be weather. The road forks ahead, one track dropping to the pans, the other keeping the shingle toward a cut in the headland. You are a long half-hour from either.",
-        "at": "2026-12-15T18:55:52.176Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "GAMBIT — Reach the notch above the salt-works knowing what the cairns are for before I stand in it",
-        "summary": "Maren read the cairns above the salt-works as a counted path in the rings' own wind, and climbed beside them to stand one step below the notch.",
-        "narration": "You walk on along the shingle to the fork, Marrow a few hops ahead. One track bears left to the white pans; the other keeps the crown of the road toward a cut in the headland. You take neither yet. The hillside above the salt-works is close now, and the cairns on it stand in the first plain light.\n\nYou read them with Pattern-Sense, and the pattern names itself outright. They are not a trail. Each stack is built to the same count of stones, and the spacing climbs in the same unevenness as the bands of the closed ring: six, four, six, and then a gap where a fourth cairn should be and is not. The count runs in the same wind as the rings, and the line points up at the notch the way the rings point at the water end. Corvane's torn entry had no path recorded because this is the path, laid out as a count and left in plain sight. Whoever walks it is meant to be reciting as they climb.\n\nYou leave the road and climb beside the cairns, not between them, keeping your boots off the line the count runs along. The ribs pull at the steep places and the shingle gives way to turf and then bare rock. Marrow goes up on the wing and lands on the last stack. You stop one short of the notch, with the stones of the final cairn under your hand and the dark cut above you, too regular to be weather. The air out of it is cold and still, and it smells of wet stone and old salt. You know now what these stones are for, and you have not yet put a foot inside.",
-        "degree": "completed",
-        "at": "2026-12-15T18:56:37.474Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "corvane-ledgerlow",
-            "name": "Corvane Ledgerlow",
-            "said": "Corvane",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Draw the cairn count and the notch's cut into your notebook, then step across with the count recited under your breath",
-        "summary": "Maren drew the cairn count and the notch into her notebook, recited the count across the missing fourth cairn, and stepped into the mouth of the cut above the salt-works.",
-        "narration": "You draw it fast, standing on the last good footing below the cut. The notebook rests on your forearm and the pencil goes down in short strokes: three stacks, then four, then three more, the fourth place left empty and marked with a ring. Then you draw the notch itself. It is a straight-sided cleft in the rock, too regular for weather, one stone wide at the base and tapering upward. The cold air coming out of it is steady, not a gust, and it smells of wet stone and old salt. The ribs at your side pull each time you lean to the page, and you let them.\n\nThen you recite. Six, four, six, under your breath, in the wind the rings turn. At the sixth word you lift your foot over the place where the fourth cairn should stand, and the rhythm of the count carries you across the gap instead of stopping at it. The shingle underfoot gives way to bare rock, cold through your boot soles. You stand in the mouth of the cut.\n\nMarrow comes up from the last cairn in two low hops, lands on the rock beside your boot and looks in. It makes no sound. Ahead, the cleft runs back into the hill in a straight line, the floor worn in a shallow groove down the middle by something that has passed here many times, over many years. Behind you the tide is a long way down. Whatever happens next, you are in it, and the notebook in your hand is open to a count that is one stack short.",
-        "degree": "success",
-        "at": "2026-12-15T18:57:07.636Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "Walk the groove in the cut's floor inward, counting each step against the bands",
-        "summary": "Maren walked the groove inward through the cut above the salt-works, counting against the bands, and came to a round chamber whose groove ends at a worn hollow in the center.",
-        "narration": "You step off the shingle and onto the floor of the cut, and the groove takes your left boot as if it had been waiting for it. It is a shallow channel, a hand wide, worn smooth down the middle of the stone. You walk it inward, counting under your breath against the bands: six steps, and the walls close until your shoulders brush rock on both sides. Four steps, and the light from the hillside thins to grey. The cold air comes against your face the whole way and carries wet stone and old salt.\n\nThe groove does not wander. It runs straight, then bends once, a long curve that turns a little further each step, and you know the wind of it before you finish the second six. Where you press your palm to the wall, the stone is dry and slightly warm, the way a doorframe is warm where hands have rested. Marrow comes in behind you on the floor, hopping along the groove's edge and never in it. Once it stops where the channel is deepest and does not go on until you do. You take that as a mark worth keeping and put it in the notebook with a scratch of pencil.\n\nAt the end of the last six the walls open without warning. You stand at the lip of a round chamber no wider than a shed, and the groove runs on across its floor to the exact center and stops. Nothing is built there and nothing is set into the stone. The floor of the chamber is clean, and it holds a faint pale light that comes from no slot you can find. A body's length of floor at the center is worn a little lower than the rest, hollowed the way a step is hollowed. The air coming out of the cut is thick here, and under the smell of salt there is something like attention.",
-        "degree": "success",
-        "at": "2026-12-15T19:02:31.385Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "Lay your attention on what is ending here, and what holds it from ending",
-        "summary": "Maren knelt at the worn hollow in the chamber above the salt-works and read what is ending there: a long keeping, one presence tended in two places, held by someone who stood and kept company with it rather than barring it.",
-        "narration": "You kneel at the lip of the hollow and let Attended End go quiet in you, the way you learned to at bedsides. The chamber is cold and clean and holds no dust, and what is ending here is not a body or a breath. It is a long keeping. The worn place in the floor is the shape of someone who stood, year on year, in one spot and kept a count with their whole weight. The groove you walked is the same hand's pacing, worn down by feet that never once broke the wind of the rings.\n\nThen you feel what holds it from ending. It is not a seal and not a door. It is a presence the hollow was made to keep company, the same patience you knelt beside in the seam, and the same pressure you sat with at the water end. It is one thing, tended in two places, and the keeper's habit was to be present rather than to bar it. Marrow stays where she stopped, a body's length behind the lip, and she does not look at the hollow. She looks at you, and her silence is timed to the moment you understand.\n\nThe pale light with no source shows the floor of the hollow plainly. At its exact center the stone is worn smoothest, in the shape of two feet set side by side and a little turned in. Someone stood here facing the groove's mouth, toward the cut and the hillside and the road back. A watcher stands that way. A prisoner would face the other wall.",
-        "degree": "success",
-        "at": "2026-12-15T20:51:07.288Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "This place is older than Ysenkar; Corvane's page says it was here before the halls. I ask Marrow to go round the foot of the wall and find the oldest mark on it, the one under all the others. I stay at the lip with the pencil and write down what Marrow finds.",
-        "summary": "At the lip of the round chamber, Maren sent Marrow round the foot of the wall; it found the oldest mark, a deep level groove with a single inward hook, and Maren recorded it in her notebook.",
-        "narration": "Marrow doesn't answer. It drops from the lip, walks the curve of the chamber with its head low, and begins at the foot of the wall where it meets the floor. You stay at the lip with the pencil and the notebook open on your forearm, the cut's cold air at your back. Marrow's claws tick on clean stone. It reads the wall the way it reads a body, slowly, and the marks it passes are few and shallow: faint scratches, a smudge of old tallow, one set of parallel nicks at a height only a standing person could reach.\n\nAt the far side, a third of the way round, it stops. It does not call. It turns its head and holds the stance it takes over something finished. You go down to the edge of the hollow, keeping out of the worn place, and look along the line of its eye. Low on the wall, at the join with the floor, a mark is cut into the stone itself rather than scratched on it: a single groove, shallow and straight, running level for a hand's length and then hooking inward in the wind of the rings. Newer marks cross it twice and have worn it smooth in places, so it sits under them like a floor under a floor. It is cut deeper than any of them, and the tool that made it was not a cord or a nail. It left no ridge at the edges.\n\nYou write it down plainly: the height, the level run, the single hook, the wind. You mark which two newer marks cross it and which one does not. The hook ends in a small round pit, and the pit is empty of salt and dust, as clean as the floor.",
-        "degree": "success",
-        "at": "2026-12-15T20:51:44.377Z",
-        "day": 7
-      },
-      {
-        "player": "I ask Marrow to read the pit at the end of the hook, with its own sense for endings: what was set there, and is it finished? I keep my hands to myself and draw.",
-        "summary": "At the oldest mark in the chamber above the salt-works, Marrow read the pit for endings and said what was set there is finished and kept, while Maren drew the groove, hook and pit.",
-        "narration": "Marrow comes down the wall to the pit without being asked twice. It lowers its head over the hole and goes still, the way it does at a bedside, and you keep your hands in your lap and your pencil moving. The page fills with the groove: level for a hand's length, the single hook inward, the pit round and clean at the end of it. You draw the depth as Marrow's beak shows it, a finger-joint down and no more.\n\nThen Marrow speaks, two words in the voice of a cold hinge. \"Set. Finished.\" It lifts its head and looks at you, which it does not do while it works, and adds a third. \"Kept.\" Something was set in the pit once, and the setting is complete; nothing here is mid-way or waiting on a last stroke. What it puts there is not an ending but a keeping, done by one hand at the very start. The hollow behind you and the groove under your boots are what came after, a second keeper's long answer to a thing a first keeper left whole.\n\nMarrow will not say more, and you do not press. You close the notebook on the finished page. The pit is empty of salt, empty of dust, and it holds the same quiet the worn hollow does, the quiet of a place that was meant to be stood beside.",
-        "degree": "success",
-        "at": "2026-12-15T20:52:27.886Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "Lay your hand flat near the pit and read, with Numen-Sense, what the first keeper's setting still carries",
-        "summary": "Maren laid her hand near the pit and reached for the first keeper's setting with Numen-Sense; the stone gave nothing back, and she took her hand away with a dull ache and no new answer.",
-        "narration": "You lay your palm flat on the cold stone beside the pit and open Numen-Sense toward it, the way you would feel for a pulse. Nothing answers. The stone is cold and dry under your hand, and whatever was set here has gone so quiet that your reaching slides off it like a thumb off glass. You press harder, and that is the mistake: the more you strain, the less there is to find, and a dull ache gathers behind your eyes. You take your hand back and flex the fingers. Whatever the first keeper left, it is not yours to feel this way, not today.\n\nMarrow watches you from the lip of the pit without moving, one eye on your hand and one on the hollow. It has said what it can say here. When you sit back on your heels, it gives a short, dry click, the sound it makes when a patient has stopped asking for what cannot be given.\n\nYou are no worse off than before. The notebook lies open on your knee with the groove, the hook and the pit drawn in it, and nobody has yet said who stood in the hollow all those years. The salt-works, Corvane's page and the Brine Stair all point back toward that one question.",
-        "degree": "failure",
-        "at": "2026-12-15T20:52:55.156Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "I finish the plan of the chamber and thank the place. Then back out by the groove and down the cairns, and I don't stop until I'm standing in front of Corvane with the page open between us, the hook and the empty pit. \"Somebody set this before anyone kept a count. You promised me the loose sheet.\"",
-        "summary": "Maren finished her plan of the chamber above the salt-works, thanked the place, came back down the cairns and strand road, and put the oldest mark's drawing before Corvane Ledgerlow, asking for the loose pre-hall sheet he promised.",
-        "narration": "You finish the plan on the page: the round chamber, the worn hollow at its center, the groove running out to the cut, the oldest mark with its single hook and the pit a finger-joint deep. You hold the pencil over it a moment, then lay your palm on the cold wall near the mark and say, quietly, \"Thank you.\" The stone gives nothing back, and that seems like the right answer. You close the notebook on the page and stand. Marrow is already at the lip, one eye on you and one on the hollow.\n\nYou walk the groove back out, counting the bands the other way, and the cold air of the cut turns to plain morning at the notch. The cairns go down ahead of you, six, four, six, with the fourth place left bare, and you step across it without slowing. At the salt-works the strand road is wet and empty, and you take it at a pace that has Marrow flapping low and silent beside you until the arcade's lamps come into view.\n\nCorvane is at his desk on the quiet wall, a thin shape in tide-grey with ink on his fingertips. He looks up when your shadow reaches the ledger. You open the notebook flat between you, the hook and the empty pit facing him, and say it as you said it in the chamber: \"Somebody set this before anyone kept a count. You promised me the loose sheet.\" His eyes go to the drawing and stay there. His hand moves toward the back pages of the ledger and stops an inch from them, as if it needs a second to agree.",
-        "degree": "success",
-        "at": "2026-12-15T20:54:12.981Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "I ask Corvane to set the loose sheet beside my drawing and compare the two hands, stroke by stroke: is the one who cut the hook the one who wrote that page?",
-        "summary": "Corvane laid the loose pre-hall sheet beside Maren's drawing and could not say whether one hand made both the hook and the page; he offered instead to read aloud what the page is for.",
-        "narration": "Corvane draws the loose sheet from between the back pages and lays it flat beside your open notebook. He puts a finger on the hook of your drawing, then on the first line of the sheet, and his eyes go back and forth between them. His lips move around the beginning of an answer. \"The hook turns inward in the rings' wind, and the page leans the same way,\" he says. \"Or it leans the way I want it to lean.\" He tries the other end, a loop of the sheet's script against the pit's round, and stops. \"Stone is cut slow and ink is written quick. I can set two things side by side, but I can't say one hand made both. I would be telling you what you hoped to hear.\"\n\nHe takes his finger off the page. The sheet is a single leaf, brown at the folds, the ink gone the color of tea, and across the top runs a short line in a script that is not the halls' tally-hand. Marrow hops down from the desk's edge and walks along the sheet's margin without touching the ink, head cocked. It stops at the line, makes a small sound in its throat, and looks at you. It has no word for this, only the look.\n\nCorvane squares the sheet to the desk edge with both hands. \"I won't say it matches, and I won't say it doesn't. What I can tell you is what the page is for.\" He looks up at you. \"That, I'll read aloud, if you'll sit.\"",
-        "degree": "failure",
-        "at": "2026-12-15T20:54:36.996Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "Sit at the desk and let Corvane read the page aloud, writing as he speaks",
-        "summary": "Maren sat at the Ledger Desks and wrote as Corvane read the pre-hall sheet aloud: a keeping done whole by a first hand, a second hand meant to stay and count one short, and a last word cut off unfinished.",
-        "narration": "You pull the stool in to the desk and open the notebook to a clean page beside the drawing of the hook and the pit. Corvane sets the browned sheet square between you, squares it again with one finger, and reads the short headline first, slowly, in a voice pitched low for the dim arcade. The script is not the halls' tally-hand, and he stops twice to say a word two ways before choosing one. You write as he speaks, leaving a space wherever he hesitates.\n\nHe gives you the sheet's body in pieces. It is not a tally. It names a thing that is kept, and it says the keeping was done once, whole, by one hand, at a place with a hook and a pit. Then it says that a second hand will come after, and that the second hand should not finish what the first did. Its work is to stay. The line he reads after that is the one he plainly does not like. \"It says the keeper stands facing the mouth of the cut, and counts one short, so the thing is never told it is alone.\" He glances at your notebook, at the feet-shaped wear you drew in the hollow, and looks away again.\n\nMarrow has hopped from the sheet's margin onto the corner of your notebook and sits with its head turned toward the page. It makes no sound. When Corvane reaches the line about the second hand, the bird shifts its weight once and is still. At the bottom of the sheet the ink breaks off mid-word. Corvane holds his reading there, one finger resting under the last unfinished stroke, and waits to see what you will do with it.",
-        "at": "2026-12-15T20:55:04.067Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "corvane-ledgerlow",
-            "name": "Corvane Ledgerlow",
-            "said": "Corvane",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "I put the pencil down and tell Corvane plainly what is out there, because he asked to be told: the round chamber, the hollow worn by somebody standing, the hook cut in the wall and the pit at its end with nothing in it. Then I ask Corvane to finish the broken last word for me, from the way this hand makes its letters.",
-        "summary": "Maren told Corvane what lies in the chamber above the salt-works and asked him to finish the broken last word of the pre-hall sheet; he read it as 'told', declined to write it in, and judged the break deliberate.",
-        "narration": "You put the pencil down and tell him plainly, the way you would walk a stranger through a house: the cut in the hillside with the cold air coming out of it, the groove in its floor, the round chamber no wider than a shed. The hollow worn by someone standing, feet toward the mouth. The hook in the wall and the pit at the end of it, clean, with nothing in it. Corvane listens without writing. When you reach the pit his finger stops on the sheet, and stays there.\n\nThen you ask him to finish the last word. He draws the sheet nearer and looks at the broken stroke a long while, at how the hand lifts its pen and where it leans before the stroke goes. \"This hand closes its words from the inside,\" he says. \"The bowl first, then the tail. Here it stopped with the bowl open.\" He sets his nib a hair above the paper, not touching. \"It begins like the word for *alone*. And it has the long tail of the word for *told*. I'd put it at *told*, and I won't write it in. I think the writer was breaking off on purpose: *the one kept is never told it is alone.*\"\n\nHe lays the sheet down beside your drawing of the hook, where the open bowl of the last letter sits near the open end of the line you copied from the wall. Marrow hops from the notebook's corner to the desk, looks at the broken word, then at the pit on your page, and clacks its beak once, softly. Corvane doesn't look up. \"Somebody has kept this a very long time,\" he says. \"I'd like to know whether anybody has told them.\"\n\n*You feel it settle into you — a new steadiness. (Level 9: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and a skill point.)*",
-        "degree": "success",
-        "at": "2026-12-15T22:51:08.584Z",
-        "day": 7,
-        "names": [
-          {
-            "k": "p",
-            "id": "corvane-ledgerlow",
-            "name": "Corvane Ledgerlow",
-            "said": "Corvane",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You put the pencil down and tell him plainly, the way you would walk a stranger through a house: the cut in the hillside with the cold air coming out of it, the groove in its floor, the round chamber no wider than a shed. The hollow worn by someone standing, feet toward the mouth. The hook in the wall and the pit at the end of it, clean, with nothing in it. Corvane listens without writing. When you reach the pit his finger stops on the sheet, and stays there.\n\nThen you ask him to finish the last word. He draws the sheet nearer and looks at the broken stroke a long while, at how the hand lifts its pen and where it leans before the stroke goes. \"This hand closes its words from the inside,\" he says. \"The bowl first, then the tail. Here it stopped with the bowl open.\" He sets his nib a hair above the paper, not touching. \"It begins like the word for *alone*. And it has the long tail of the word for *told*. I'd put it at *told*, and I won't write it in. I think the writer was breaking off on purpose: *the one kept is never told it is alone.*\"\n\nHe lays the sheet down beside your drawing of the hook, where the open bowl of the last letter sits near the open end of the line you copied from the wall. Marrow hops from the notebook's corner to the desk, looks at the broken word, then at the pit on your page, and clacks its beak once, softly. Corvane doesn't look up. \"Somebody has kept this a very long time,\" he says. \"I'd like to know whether anybody has told them.\"\n\n*You feel it settle into you — a new steadiness. (Level 9: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and a skill point.)*",
-      "sceneSummary": "Maren told Corvane what lies in the chamber above the salt-works and asked him to finish the broken last word of the pre-hall sheet; he read it as 'told', declined to write it in, and judged the break deliberate.",
+      "narration": "You ask the question narrowly, the way Marrow would want it: not whether the one kept is lonely, only whether it can be told anything at all. Marrow's head comes round to the pit on your drawing, then down to the page beside it, and the grey eye stays on the broken word a long while.\n\n\"Told,\" it says, a door on a cold hinge, and goes quiet again. You wait. When it speaks the second time it is as flat as before. \"Heard. Not told.\" It lifts one foot and sets it down on the sheet's torn edge, careful of the ink. \"Something is tended in two places. Nobody has said one word to it in a long time. Nobody has said a word to it that was meant for it.\" Then it will give you nothing more about the ending itself, and turns its back on the question the way it turns from births.\n\nCorvane has not moved his nib from above the sheet. He heard the word and he did not look at the bird, which is its own kind of looking. \"The second keeper counts one short so the kept one is never told it is alone,\" he says slowly, to the page. \"I read that as a kindness. If it has only ever been tended and never spoken to, then it was a rule about silence all along, and we kept it faithfully.\" He sets the nib down on the blotter, which is the first time since you sat that his hand has been empty.",
+      "sceneSummary": "Maren asked Marrow whether the one kept in the chamber can be told anything; Marrow answered that it is tended in two places and has only been heard, never spoken to, and Corvane, hearing it, set down his pen and said the count may have been a rule about silence all along.",
       "choices": [
         {
-          "label": "Take the sheet and your drawing to Sol Tidewell at the Brine Stair and read her the second keeper's charge",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Ask Corvane who sat at this desk nineteen years ago and asked what the count was for",
+          "label": "Ask Corvane to write the broken word in as 'told', now that Marrow has said nobody has spoken to the kept one",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.4
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -475,7 +244,7 @@
             "persuade",
             "careful"
           ],
-          "abilityId": "shared_grief",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -487,44 +256,68 @@
           "_n": 0
         },
         {
-          "label": "Set the sheet, the hook drawing and your four ring copies in one line and read them as a single figure, to see whether the whole of it can be named at once",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.3
-          },
-          "difficulty": "hard",
+          "label": "Close the notebook and tell Corvane you will take the sheet's reading back to Sol and Motet at the Brine Stair before anyone writes anything down",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
+            "careful",
             "plan"
           ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
+          "abilityId": null,
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
+          "trivial": true,
+          "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "_n": 3
         },
         {
-          "label": "Ask Marrow whether the one kept in the chamber can be told anything, or only tended",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Corvane who sat at this desk nineteen years ago and asked what the count was for, and whether she ever came back to say what she did",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "death_life": 0.1
+            "falsehood_truth": 0.3
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
+            "persuade"
           ],
-          "abilityId": "the_attended_end",
+          "abilityId": "shared_grief",
           "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Lay out all three records at once (the loose sheet, your drawing of the hook and pit, and the partial shut count) and work out together what the whole keeping asks of the next hand to stand there",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.3,
+            "chaos_order": 0.3
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "study",
+            "risky"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -532,11 +325,7 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "Not for me to say it is lonely. Ask what it has been told, by whom, and when the last telling was."
+          "_n": 2
         }
       ],
       "deeds": [],
@@ -546,13 +335,40 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "standingOps": [],
-      "threadOps": [
+      "factUpdates": [
         {
-          "op": "clue",
-          "id": "m63",
-          "clue": 1
+          "op": "add",
+          "text": "Marrow, asked whether the one kept in the chamber can be told anything, said it is tended in two places and has only been heard, never told: nobody has said a word to it that was meant for it in a long time.",
+          "by": "Marrow",
+          "to": "the one kept in the chamber above the salt-works",
+          "at": "The Ledger Desks",
+          "seenBy": [
+            "Maren Tollaway",
+            "Corvane Ledgerlow"
+          ]
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Marrow reads the one kept in the chamber as tended in two places but never spoken to: nobody has said a word meant for it in a long time, so the count's 'never told it is alone' may have been kept as silence.",
+          "links": [
+            "corvane-ledgerlow",
+            "wellspring"
+          ]
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "corvane-ledgerlow",
+          "here": true,
+          "note": "Heard Marrow's answer, set down his pen, and began to doubt that the second keeper's silence was a kindness.",
+          "learned": [
+            "The one kept in the chamber has been tended in two places and never spoken to; the rule to count one short may have been a rule about silence."
+          ]
         }
       ],
       "scene": {
@@ -561,11 +377,11 @@
         "npcsPresent": [
           {
             "name": "Corvane Ledgerlow",
-            "state": "seated at his desk, nib held above the sheet, not writing the last word"
+            "state": "seated at his desk, pen set down on the blotter, looking at the sheet with his hands empty"
           },
           {
             "name": "Marrow",
-            "state": "on the desk beside the sheet, head turned toward the pit on Maren's drawing"
+            "state": "on the desk with one foot on the sheet's torn edge, head turned away from the question"
           }
         ],
         "objects": [
@@ -576,67 +392,15 @@
         ],
         "threads": [
           "Corvane reads the broken word as 'told' but will not write it in",
-          "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything",
+          "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
           "who sat at Corvane's desk nineteen years ago and asked what the count was for"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "corvane-ledgerlow",
-          "here": true,
-          "note": "Read the broken last word from the writer's letter-habits as 'told'; refused to write it in; judged the break deliberate.",
-          "learned": [
-            "The one kept in the chamber may never have been told it is not alone"
-          ],
-          "skillsObserved": [
-            "reads a hand by how it closes its letters"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Looked from the broken word to the pit on Maren's page and clacked once."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Corvane Ledgerlow, reading the pre-hall hand's habit of closing a word's bowl before its tail, read the broken last word as 'told' (the line reading: the one kept is never told it is alone); he would not write it in, and judged the break deliberate.",
-          "by": "Corvane Ledgerlow",
-          "to": "the loose pre-hall sheet",
-          "at": "The Ledger Desks",
-          "seenBy": [
-            "Maren Tollaway",
-            "Marrow"
-          ]
-        },
-        {
-          "op": "tell",
-          "text": "The chamber above the salt-works is round, with a hollow worn by someone standing, feet toward the mouth, and a hooked mark with a clean empty pit at its end.",
-          "seenBy": [
-            "Corvane Ledgerlow"
-          ]
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "The pre-hall sheet's broken last word reads as 'told' in the writer's own letter-habits: the second keeper's charge is to stay and count one short so the kept one is never told it is alone. Corvane judged the break deliberate.",
-          "links": [
-            "corvane-ledgerlow",
-            "wellspring"
-          ]
-        }
-      ],
       "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "a short telling and a reading at the desk"
+        "hoursPassed": 0.25,
+        "why": "a short exchange at the desk"
       },
-      "sceneEnded": false,
+      "sceneEnded": true,
       "names": [
         {
           "k": "p",
@@ -644,21 +408,17 @@
           "name": "Corvane Ledgerlow",
           "said": "Corvane",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
         }
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 2,
-        "said": 2,
+        "tagged": 1,
+        "said": 1,
         "bare": [],
         "bad": 0
-      }
+      },
+      "_beats": 14,
+      "_engineClosedScene": 14
     },
     "sceneState": {
       "setting": "Indoors in the Public Arcade, at the Ledger Desks on the quiet wall under shuttered lamps. Afternoon; the arcade is dim and cool, the soundless gap far down the hall.",
@@ -666,11 +426,11 @@
       "npcsPresent": [
         {
           "name": "Corvane Ledgerlow",
-          "state": "seated at his desk, nib held above the sheet, not writing the last word"
+          "state": "seated at his desk, pen set down on the blotter, looking at the sheet with his hands empty"
         },
         {
           "name": "Marrow",
-          "state": "on the desk beside the sheet, head turned toward the pit on Maren's drawing"
+          "state": "on the desk with one foot on the sheet's torn edge, head turned away from the question"
         }
       ],
       "objects": [
@@ -681,11 +441,11 @@
       ],
       "threads": [
         "Corvane reads the broken word as 'told' but will not write it in",
-        "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything",
+        "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
         "who sat at Corvane's desk nineteen years ago and asked what the count was for"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": {
       "slug": "the-ledger-desks",
       "name": "The Ledger Desks",
@@ -697,7 +457,7 @@
     "day": 7,
     "hour": 15,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -1307,7 +1067,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d3] Stayed at his desk as Maren and Sol left, sleeve taut, eyes on his ledger.",
         "[d6] Named by Motet as the one person in the quarter who has read the pages from before the halls.",
         "[d6] Maren came to him with the question Motet sent her: what the old count is for, not what it holds. He stopped writing and said nobody asks it that way.",
         "[d6] Answered Maren's question after she held the silence: the old count is a yearly performed visit, not a record, and he drew out a loose sheet from before the halls.",
@@ -1316,17 +1075,18 @@
         "[d7] Looked at the drawing of the hook and the pit and reached toward the back pages of his ledger, then paused.",
         "[d7] Laid the sheet beside the drawing, compared hook and script, and honestly could not say one hand made both; offered to read the page aloud instead.",
         "[d7] Read the pre-hall sheet aloud while Maren wrote it down; he stopped before the unfinished last word.",
-        "[d7] Read the broken last word from the writer's letter-habits as 'told'; refused to write it in; judged the break deliberate."
+        "[d7] Read the broken last word from the writer's letter-habits as 'told'; refused to write it in; judged the break deliberate.",
+        "[d7] Heard Marrow's answer, set down his pen, and began to doubt that the second keeper's silence was a kindness."
       ],
       "knownFacts": [
-        "wants to know what a stranger carries, not what they feel",
         "knows closing paths are read from the old counts",
         "says Threnodist counts run the opposite way round to the rings' wind",
         "He taught someone to ask what the count is for, nineteen years ago; that person sat quietly at his desk the same way",
         "The torn entry predates the halls and nobody has ever learned what it closes",
         "will not claim a match he cannot prove",
         "The sheet names a keeping done once, whole, by one hand, and a second hand meant to stay and count one short",
-        "The one kept in the chamber may never have been told it is not alone"
+        "The one kept in the chamber may never have been told it is not alone",
+        "The one kept in the chamber has been tended in two places and never spoken to; the rule to count one short may have been a rule about silence."
       ],
       "skillsObserved": [
         "reads a stranger's injuries and pack at a glance",
@@ -1346,7 +1106,7 @@
         "locationId": "wellspring",
         "day": 7
       },
-      "met": 13,
+      "met": 14,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -4135,7 +3895,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 16,
+    "turnsSinceOffer": 17,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8419,7 +8179,8 @@
           "[d7] The chamber above the salt-works holds an oldest mark at the foot of its far wall: a deep level groove with a single inward hook in the rings' own wind, ending in a clean round pit. It is cut into the stone, older than every scratched or tallowed mark crossing it.",
           "[d7] At the high seam above the salt-works, Marrow reads the pit at the end of the oldest mark as set, finished and kept: a keeping completed whole by a first hand, with the worn hollow and groove a later keeper's answer to it.",
           "[d7] The pre-hall sheet at the Ledger Desks says a keeping was done once and whole by one hand, and that a second hand should stay and count one short so the kept thing is never told it is alone; it ends mid-word.",
-          "[d7] The pre-hall sheet's broken last word reads as 'told' in the writer's own letter-habits: the second keeper's charge is to stay and count one short so the kept one is never told it is alone. Corvane judged the break deliberate."
+          "[d7] The pre-hall sheet's broken last word reads as 'told' in the writer's own letter-habits: the second keeper's charge is to stay and count one short so the kept one is never told it is alone. Corvane judged the break deliberate.",
+          "[d7] Marrow reads the one kept in the chamber as tended in two places but never spoken to: nobody has said a word meant for it in a long time, so the count's 'never told it is alone' may have been kept as silence."
         ],
         "links": [
           "pell-anselm",
@@ -9275,18 +9036,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.060858134908976,
-    "risky": 1.3665554969647404,
-    "social": 21.400802156521824,
-    "cautious": 20.857920066834936,
-    "strategic": 10.280314127640294,
-    "generous": 10.723803097160086,
-    "craft": 0.08488485163165185,
-    "carousing": 0.24829990207732572,
-    "patient": 2.5005593713724417,
-    "devotion": 0.7619117056843533,
-    "amorous": 0.40194456919928956,
-    "physical": 0.7763296208564376
+    "cerebral": 31.28433668153625,
+    "risky": 1.3323916095406219,
+    "social": 20.865782102608776,
+    "cautious": 21.336472065164063,
+    "strategic": 10.023306274449286,
+    "generous": 10.455708019731084,
+    "craft": 0.08276273034086055,
+    "carousing": 0.24209240452539257,
+    "patient": 2.4380453870881307,
+    "devotion": 0.7428639130422444,
+    "amorous": 0.3918959549693073,
+    "physical": 0.7569213803350267
   },
   "aptitudes": [
     "strategist",
@@ -9298,7 +9059,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 143,
+  "actionCount": 144,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9600,8 +9361,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375104402,
-  "rev": 638,
+  "updatedAt": 1797375149136,
+  "rev": 639,
   "corrections": [
     {
       "kind": "purse",
@@ -11818,6 +11579,18 @@
         "marrow",
         "corvane-ledgerlow"
       ]
+    },
+    {
+      "id": "f133",
+      "text": "Marrow, asked whether the one kept in the chamber can be told anything, said it is tended in two places and has only been heard, never told: nobody has said a word to it that was meant for it in a long time.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Marrow",
+      "to": "the one kept in the chamber above the salt-works",
+      "at": "The Ledger Desks",
+      "saw": [
+        "corvane-ledgerlow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -12507,13 +12280,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T22:51:08.323Z",
+      "lastAt": "2026-12-15T22:52:28.904Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 152
+      "beats": 153
     }
   ],
-  "_sincePair": 13,
+  "_sincePair": 14,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -12521,35 +12294,243 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "GAMBIT — Reach the notch above the salt-works knowing what the cairns are for before I stand in it",
+      "summary": "Maren read the cairns above the salt-works as a counted path in the rings' own wind, and climbed beside them to stand one step below the notch.",
+      "narration": "You walk on along the shingle to the fork, Marrow a few hops ahead. One track bears left to the white pans; the other keeps the crown of the road toward a cut in the headland. You take neither yet. The hillside above the salt-works is close now, and the cairns on it stand in the first plain light.\n\nYou read them with Pattern-Sense, and the pattern names itself outright. They are not a trail. Each stack is built to the same count of stones, and the spacing climbs in the same unevenness as the bands of the closed ring: six, four, six, and then a gap where a fourth cairn should be and is not. The count runs in the same wind as the rings, and the line points up at the notch the way the rings point at the water end. Corvane's torn entry had no path recorded because this is the path, laid out as a count and left in plain sight. Whoever walks it is meant to be reciting as they climb.\n\nYou leave the road and climb beside the cairns, not between them, keeping your boots off the line the count runs along. The ribs pull at the steep places and the shingle gives way to turf and then bare rock. Marrow goes up on the wing and lands on the last stack. You stop one short of the notch, with the stones of the final cairn under your hand and the dark cut above you, too regular to be weather. The air out of it is cold and still, and it smells of wet stone and old salt. You know now what these stones are for, and you have not yet put a foot inside.",
+      "degree": "completed",
+      "at": "2026-12-15T18:56:37.474Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Draw the cairn count and the notch's cut into your notebook, then step across with the count recited under your breath",
+      "summary": "Maren drew the cairn count and the notch into her notebook, recited the count across the missing fourth cairn, and stepped into the mouth of the cut above the salt-works.",
+      "narration": "You draw it fast, standing on the last good footing below the cut. The notebook rests on your forearm and the pencil goes down in short strokes: three stacks, then four, then three more, the fourth place left empty and marked with a ring. Then you draw the notch itself. It is a straight-sided cleft in the rock, too regular for weather, one stone wide at the base and tapering upward. The cold air coming out of it is steady, not a gust, and it smells of wet stone and old salt. The ribs at your side pull each time you lean to the page, and you let them.\n\nThen you recite. Six, four, six, under your breath, in the wind the rings turn. At the sixth word you lift your foot over the place where the fourth cairn should stand, and the rhythm of the count carries you across the gap instead of stopping at it. The shingle underfoot gives way to bare rock, cold through your boot soles. You stand in the mouth of the cut.\n\nMarrow comes up from the last cairn in two low hops, lands on the rock beside your boot and looks in. It makes no sound. Ahead, the cleft runs back into the hill in a straight line, the floor worn in a shallow groove down the middle by something that has passed here many times, over many years. Behind you the tide is a long way down. Whatever happens next, you are in it, and the notebook in your hand is open to a count that is one stack short.",
+      "degree": "success",
+      "at": "2026-12-15T18:57:07.636Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Walk the groove in the cut's floor inward, counting each step against the bands",
+      "summary": "Maren walked the groove inward through the cut above the salt-works, counting against the bands, and came to a round chamber whose groove ends at a worn hollow in the center.",
+      "narration": "You step off the shingle and onto the floor of the cut, and the groove takes your left boot as if it had been waiting for it. It is a shallow channel, a hand wide, worn smooth down the middle of the stone. You walk it inward, counting under your breath against the bands: six steps, and the walls close until your shoulders brush rock on both sides. Four steps, and the light from the hillside thins to grey. The cold air comes against your face the whole way and carries wet stone and old salt.\n\nThe groove does not wander. It runs straight, then bends once, a long curve that turns a little further each step, and you know the wind of it before you finish the second six. Where you press your palm to the wall, the stone is dry and slightly warm, the way a doorframe is warm where hands have rested. Marrow comes in behind you on the floor, hopping along the groove's edge and never in it. Once it stops where the channel is deepest and does not go on until you do. You take that as a mark worth keeping and put it in the notebook with a scratch of pencil.\n\nAt the end of the last six the walls open without warning. You stand at the lip of a round chamber no wider than a shed, and the groove runs on across its floor to the exact center and stops. Nothing is built there and nothing is set into the stone. The floor of the chamber is clean, and it holds a faint pale light that comes from no slot you can find. A body's length of floor at the center is worn a little lower than the rest, hollowed the way a step is hollowed. The air coming out of the cut is thick here, and under the smell of salt there is something like attention.",
+      "degree": "success",
+      "at": "2026-12-15T19:02:31.385Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Lay your attention on what is ending here, and what holds it from ending",
+      "summary": "Maren knelt at the worn hollow in the chamber above the salt-works and read what is ending there: a long keeping, one presence tended in two places, held by someone who stood and kept company with it rather than barring it.",
+      "narration": "You kneel at the lip of the hollow and let Attended End go quiet in you, the way you learned to at bedsides. The chamber is cold and clean and holds no dust, and what is ending here is not a body or a breath. It is a long keeping. The worn place in the floor is the shape of someone who stood, year on year, in one spot and kept a count with their whole weight. The groove you walked is the same hand's pacing, worn down by feet that never once broke the wind of the rings.\n\nThen you feel what holds it from ending. It is not a seal and not a door. It is a presence the hollow was made to keep company, the same patience you knelt beside in the seam, and the same pressure you sat with at the water end. It is one thing, tended in two places, and the keeper's habit was to be present rather than to bar it. Marrow stays where she stopped, a body's length behind the lip, and she does not look at the hollow. She looks at you, and her silence is timed to the moment you understand.\n\nThe pale light with no source shows the floor of the hollow plainly. At its exact center the stone is worn smoothest, in the shape of two feet set side by side and a little turned in. Someone stood here facing the groove's mouth, toward the cut and the hillside and the road back. A watcher stands that way. A prisoner would face the other wall.",
+      "degree": "success",
+      "at": "2026-12-15T20:51:07.288Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "This place is older than Ysenkar; Corvane's page says it was here before the halls. I ask Marrow to go round the foot of the wall and find the oldest mark on it, the one under all the others. I stay at the lip with the pencil and write down what Marrow finds.",
+      "summary": "At the lip of the round chamber, Maren sent Marrow round the foot of the wall; it found the oldest mark, a deep level groove with a single inward hook, and Maren recorded it in her notebook.",
+      "narration": "Marrow doesn't answer. It drops from the lip, walks the curve of the chamber with its head low, and begins at the foot of the wall where it meets the floor. You stay at the lip with the pencil and the notebook open on your forearm, the cut's cold air at your back. Marrow's claws tick on clean stone. It reads the wall the way it reads a body, slowly, and the marks it passes are few and shallow: faint scratches, a smudge of old tallow, one set of parallel nicks at a height only a standing person could reach.\n\nAt the far side, a third of the way round, it stops. It does not call. It turns its head and holds the stance it takes over something finished. You go down to the edge of the hollow, keeping out of the worn place, and look along the line of its eye. Low on the wall, at the join with the floor, a mark is cut into the stone itself rather than scratched on it: a single groove, shallow and straight, running level for a hand's length and then hooking inward in the wind of the rings. Newer marks cross it twice and have worn it smooth in places, so it sits under them like a floor under a floor. It is cut deeper than any of them, and the tool that made it was not a cord or a nail. It left no ridge at the edges.\n\nYou write it down plainly: the height, the level run, the single hook, the wind. You mark which two newer marks cross it and which one does not. The hook ends in a small round pit, and the pit is empty of salt and dust, as clean as the floor.",
+      "degree": "success",
+      "at": "2026-12-15T20:51:44.377Z",
+      "day": 7
+    },
+    {
+      "player": "I ask Marrow to read the pit at the end of the hook, with its own sense for endings: what was set there, and is it finished? I keep my hands to myself and draw.",
+      "summary": "At the oldest mark in the chamber above the salt-works, Marrow read the pit for endings and said what was set there is finished and kept, while Maren drew the groove, hook and pit.",
+      "narration": "Marrow comes down the wall to the pit without being asked twice. It lowers its head over the hole and goes still, the way it does at a bedside, and you keep your hands in your lap and your pencil moving. The page fills with the groove: level for a hand's length, the single hook inward, the pit round and clean at the end of it. You draw the depth as Marrow's beak shows it, a finger-joint down and no more.\n\nThen Marrow speaks, two words in the voice of a cold hinge. \"Set. Finished.\" It lifts its head and looks at you, which it does not do while it works, and adds a third. \"Kept.\" Something was set in the pit once, and the setting is complete; nothing here is mid-way or waiting on a last stroke. What it puts there is not an ending but a keeping, done by one hand at the very start. The hollow behind you and the groove under your boots are what came after, a second keeper's long answer to a thing a first keeper left whole.\n\nMarrow will not say more, and you do not press. You close the notebook on the finished page. The pit is empty of salt, empty of dust, and it holds the same quiet the worn hollow does, the quiet of a place that was meant to be stood beside.",
+      "degree": "success",
+      "at": "2026-12-15T20:52:27.886Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Lay your hand flat near the pit and read, with Numen-Sense, what the first keeper's setting still carries",
+      "summary": "Maren laid her hand near the pit and reached for the first keeper's setting with Numen-Sense; the stone gave nothing back, and she took her hand away with a dull ache and no new answer.",
+      "narration": "You lay your palm flat on the cold stone beside the pit and open Numen-Sense toward it, the way you would feel for a pulse. Nothing answers. The stone is cold and dry under your hand, and whatever was set here has gone so quiet that your reaching slides off it like a thumb off glass. You press harder, and that is the mistake: the more you strain, the less there is to find, and a dull ache gathers behind your eyes. You take your hand back and flex the fingers. Whatever the first keeper left, it is not yours to feel this way, not today.\n\nMarrow watches you from the lip of the pit without moving, one eye on your hand and one on the hollow. It has said what it can say here. When you sit back on your heels, it gives a short, dry click, the sound it makes when a patient has stopped asking for what cannot be given.\n\nYou are no worse off than before. The notebook lies open on your knee with the groove, the hook and the pit drawn in it, and nobody has yet said who stood in the hollow all those years. The salt-works, Corvane's page and the Brine Stair all point back toward that one question.",
+      "degree": "failure",
+      "at": "2026-12-15T20:52:55.156Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "I finish the plan of the chamber and thank the place. Then back out by the groove and down the cairns, and I don't stop until I'm standing in front of Corvane with the page open between us, the hook and the empty pit. \"Somebody set this before anyone kept a count. You promised me the loose sheet.\"",
+      "summary": "Maren finished her plan of the chamber above the salt-works, thanked the place, came back down the cairns and strand road, and put the oldest mark's drawing before Corvane Ledgerlow, asking for the loose pre-hall sheet he promised.",
+      "narration": "You finish the plan on the page: the round chamber, the worn hollow at its center, the groove running out to the cut, the oldest mark with its single hook and the pit a finger-joint deep. You hold the pencil over it a moment, then lay your palm on the cold wall near the mark and say, quietly, \"Thank you.\" The stone gives nothing back, and that seems like the right answer. You close the notebook on the page and stand. Marrow is already at the lip, one eye on you and one on the hollow.\n\nYou walk the groove back out, counting the bands the other way, and the cold air of the cut turns to plain morning at the notch. The cairns go down ahead of you, six, four, six, with the fourth place left bare, and you step across it without slowing. At the salt-works the strand road is wet and empty, and you take it at a pace that has Marrow flapping low and silent beside you until the arcade's lamps come into view.\n\nCorvane is at his desk on the quiet wall, a thin shape in tide-grey with ink on his fingertips. He looks up when your shadow reaches the ledger. You open the notebook flat between you, the hook and the empty pit facing him, and say it as you said it in the chamber: \"Somebody set this before anyone kept a count. You promised me the loose sheet.\" His eyes go to the drawing and stay there. His hand moves toward the back pages of the ledger and stops an inch from them, as if it needs a second to agree.",
+      "degree": "success",
+      "at": "2026-12-15T20:54:12.981Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "I ask Corvane to set the loose sheet beside my drawing and compare the two hands, stroke by stroke: is the one who cut the hook the one who wrote that page?",
+      "summary": "Corvane laid the loose pre-hall sheet beside Maren's drawing and could not say whether one hand made both the hook and the page; he offered instead to read aloud what the page is for.",
+      "narration": "Corvane draws the loose sheet from between the back pages and lays it flat beside your open notebook. He puts a finger on the hook of your drawing, then on the first line of the sheet, and his eyes go back and forth between them. His lips move around the beginning of an answer. \"The hook turns inward in the rings' wind, and the page leans the same way,\" he says. \"Or it leans the way I want it to lean.\" He tries the other end, a loop of the sheet's script against the pit's round, and stops. \"Stone is cut slow and ink is written quick. I can set two things side by side, but I can't say one hand made both. I would be telling you what you hoped to hear.\"\n\nHe takes his finger off the page. The sheet is a single leaf, brown at the folds, the ink gone the color of tea, and across the top runs a short line in a script that is not the halls' tally-hand. Marrow hops down from the desk's edge and walks along the sheet's margin without touching the ink, head cocked. It stops at the line, makes a small sound in its throat, and looks at you. It has no word for this, only the look.\n\nCorvane squares the sheet to the desk edge with both hands. \"I won't say it matches, and I won't say it doesn't. What I can tell you is what the page is for.\" He looks up at you. \"That, I'll read aloud, if you'll sit.\"",
+      "degree": "failure",
+      "at": "2026-12-15T20:54:36.996Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Sit at the desk and let Corvane read the page aloud, writing as he speaks",
+      "summary": "Maren sat at the Ledger Desks and wrote as Corvane read the pre-hall sheet aloud: a keeping done whole by a first hand, a second hand meant to stay and count one short, and a last word cut off unfinished.",
+      "narration": "You pull the stool in to the desk and open the notebook to a clean page beside the drawing of the hook and the pit. Corvane sets the browned sheet square between you, squares it again with one finger, and reads the short headline first, slowly, in a voice pitched low for the dim arcade. The script is not the halls' tally-hand, and he stops twice to say a word two ways before choosing one. You write as he speaks, leaving a space wherever he hesitates.\n\nHe gives you the sheet's body in pieces. It is not a tally. It names a thing that is kept, and it says the keeping was done once, whole, by one hand, at a place with a hook and a pit. Then it says that a second hand will come after, and that the second hand should not finish what the first did. Its work is to stay. The line he reads after that is the one he plainly does not like. \"It says the keeper stands facing the mouth of the cut, and counts one short, so the thing is never told it is alone.\" He glances at your notebook, at the feet-shaped wear you drew in the hollow, and looks away again.\n\nMarrow has hopped from the sheet's margin onto the corner of your notebook and sits with its head turned toward the page. It makes no sound. When Corvane reaches the line about the second hand, the bird shifts its weight once and is still. At the bottom of the sheet the ink breaks off mid-word. Corvane holds his reading there, one finger resting under the last unfinished stroke, and waits to see what you will do with it.",
+      "at": "2026-12-15T20:55:04.067Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "I put the pencil down and tell Corvane plainly what is out there, because he asked to be told: the round chamber, the hollow worn by somebody standing, the hook cut in the wall and the pit at its end with nothing in it. Then I ask Corvane to finish the broken last word for me, from the way this hand makes its letters.",
+      "summary": "Maren told Corvane what lies in the chamber above the salt-works and asked him to finish the broken last word of the pre-hall sheet; he read it as 'told', declined to write it in, and judged the break deliberate.",
+      "narration": "You put the pencil down and tell him plainly, the way you would walk a stranger through a house: the cut in the hillside with the cold air coming out of it, the groove in its floor, the round chamber no wider than a shed. The hollow worn by someone standing, feet toward the mouth. The hook in the wall and the pit at the end of it, clean, with nothing in it. Corvane listens without writing. When you reach the pit his finger stops on the sheet, and stays there.\n\nThen you ask him to finish the last word. He draws the sheet nearer and looks at the broken stroke a long while, at how the hand lifts its pen and where it leans before the stroke goes. \"This hand closes its words from the inside,\" he says. \"The bowl first, then the tail. Here it stopped with the bowl open.\" He sets his nib a hair above the paper, not touching. \"It begins like the word for *alone*. And it has the long tail of the word for *told*. I'd put it at *told*, and I won't write it in. I think the writer was breaking off on purpose: *the one kept is never told it is alone.*\"\n\nHe lays the sheet down beside your drawing of the hook, where the open bowl of the last letter sits near the open end of the line you copied from the wall. Marrow hops from the notebook's corner to the desk, looks at the broken word, then at the pit on your page, and clacks its beak once, softly. Corvane doesn't look up. \"Somebody has kept this a very long time,\" he says. \"I'd like to know whether anybody has told them.\"\n\n*You feel it settle into you — a new steadiness. (Level 9: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and a skill point.)*",
+      "degree": "success",
+      "at": "2026-12-15T22:51:08.584Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Ask Marrow whether the one kept in the chamber can be told anything, or only tended",
+      "summary": "Maren asked Marrow whether the one kept in the chamber can be told anything; Marrow answered that it is tended in two places and has only been heard, never spoken to, and Corvane, hearing it, set down his pen and said the count may have been a rule about silence all along.",
+      "narration": "You ask the question narrowly, the way Marrow would want it: not whether the one kept is lonely, only whether it can be told anything at all. Marrow's head comes round to the pit on your drawing, then down to the page beside it, and the grey eye stays on the broken word a long while.\n\n\"Told,\" it says, a door on a cold hinge, and goes quiet again. You wait. When it speaks the second time it is as flat as before. \"Heard. Not told.\" It lifts one foot and sets it down on the sheet's torn edge, careful of the ink. \"Something is tended in two places. Nobody has said one word to it in a long time. Nobody has said a word to it that was meant for it.\" Then it will give you nothing more about the ending itself, and turns its back on the question the way it turns from births.\n\nCorvane has not moved his nib from above the sheet. He heard the word and he did not look at the bird, which is its own kind of looking. \"The second keeper counts one short so the kept one is never told it is alone,\" he says slowly, to the page. \"I read that as a kindness. If it has only ever been tended and never spoken to, then it was a rule about silence all along, and we kept it faithfully.\" He sets the nib down on the blotter, which is the first time since you sat that his hand has been empty.",
+      "degree": "success",
+      "at": "2026-12-15T22:52:29.136Z",
+      "day": 7,
+      "names": [
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        }
+      ],
+      "over": "Wellspring",
+      "cut": true
+    }
+  ],
   "_opEmitted": {
-    "sceneSummary": 145,
-    "choices": 144,
-    "characterDeltas": 128,
-    "scene": 144,
-    "npcUpdates": 121,
-    "codexUpdates": 76,
+    "sceneSummary": 146,
+    "choices": 145,
+    "characterDeltas": 129,
+    "scene": 145,
+    "npcUpdates": 122,
+    "codexUpdates": 77,
     "placeUpdates": 35,
-    "timeOps": 121,
-    "sceneEnded": 128,
+    "timeOps": 122,
+    "sceneEnded": 129,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 6,
-    "factUpdates": 110,
+    "factUpdates": 111,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
-    "_engineClosedScene": 5,
+    "_engineClosedScene": 6,
     "moveTo": 15,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 98,
+    "_tags": 99,
     "ledgerEvents": 2,
-    "_beats": 9,
-    "_order": 94,
-    "names": 72,
+    "_beats": 10,
+    "_order": 95,
+    "names": 73,
     "debtOps": 1,
     "threadOps": 22,
     "_suggest": 14,
@@ -12557,7 +12538,7 @@
     "deeds": 1,
     "offer": 1
   },
-  "_opTurns": 145,
+  "_opTurns": 146,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T22:51:08.876Z",
@@ -12669,8 +12650,8 @@
   },
   "skillUses": {
     "persuade": 36,
-    "careful": 77,
-    "study": 58,
+    "careful": 78,
+    "study": 59,
     "scout": 17,
     "travel": 28,
     "help": 26,
@@ -12959,7 +12940,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 148,
+    "read": 149,
     "found": 2,
     "last": [
       {
@@ -13210,15 +13191,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 125,
-    "choices": 468,
-    "fitting": 285,
-    "hardestFits": 101,
-    "hard": 117,
-    "withCompany": 125,
+    "turns": 126,
+    "choices": 472,
+    "fitting": 288,
+    "hardestFits": 102,
+    "hard": 118,
+    "withCompany": 126,
     "theirs": 35,
     "reach": 4
   },
@@ -14820,11 +14801,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
-    {
       "tagged": 1,
       "said": 1,
       "bad": 0
@@ -15060,6 +15036,11 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -15085,10 +15066,10 @@
         "against": 2
       },
       "cheap": {
-        "turns": 31,
-        "costed": 31,
-        "plain": 659100,
-        "kept": 583711,
+        "turns": 32,
+        "costed": 32,
+        "plain": 681550,
+        "kept": 648000,
         "checked": 31,
         "read": 1323502,
         "out": 1
@@ -15351,16 +15332,16 @@
     },
     {
       "id": "m10",
-      "ask": "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything",
+      "ask": "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to",
       "asks": [
-        "The torn pre-hall entry names a closing at the high seam, and Maren now stands in its mouth",
         "The torn pre-hall entry names a closing at the high seam, and Maren stands at the lip of what lies at its heart",
         "The torn pre-hall entry names a closing at the high seam, and Maren stands in the chamber at its heart",
         "Corvane has not yet drawn out the loose pre-hall sheet he promised",
         "Corvane has laid out the loose pre-hall sheet but has not yet read it aloud; he cannot say whether one hand made both the hook and the page",
         "the pit and hook were cut before the halls, and nobody has said who set what was kept there",
         "nobody has said who set what was kept at the pit",
-        "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything"
+        "nobody has said who set what was kept at the pit, or whether the kept one has ever been told anything",
+        "nobody has said who set what was kept at the pit, or whether the kept one has ever been spoken to"
       ],
       "day": 3,
       "beats": 0,
@@ -16657,13 +16638,13 @@
     },
     {
       "id": "m56",
-      "ask": "Who has performed the count each year since Ysenkar left has not been asked",
+      "ask": "who sat at Corvane's desk nineteen years ago and asked what the count was for",
       "asks": [
         "Who has performed the count each year since Ysenkar left has not been asked",
         "who sat at Corvane's desk nineteen years ago and asked what the count was for"
       ],
       "day": 6,
-      "beats": 4,
+      "beats": 5,
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
@@ -16970,7 +16951,7 @@
         "Corvane reads the broken word as 'told' but will not write it in"
       ],
       "day": 7,
-      "beats": 1,
+      "beats": 2,
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
@@ -17010,7 +16991,7 @@
   ],
   "_caseNo": 64,
   "_wordsTold": {
-    "tellings": 94,
+    "tellings": 95,
     "said": 6,
     "bare": 6,
     "words": {
@@ -17378,7 +17359,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797375070761,
+  "syncedAt": 1797375104402,
   "_opLedger": {
     "threadOps": {
       "applied": 25,
@@ -17403,7 +17384,7 @@
         "over": true
       }
     },
-    "n": 85,
+    "n": 86,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 87,
     "asked": 85,
@@ -18087,11 +18068,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "The Strand Road"
@@ -18144,6 +18120,11 @@
       "odd": [
         "Corvane at the Ledger Desks"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -18230,17 +18211,8 @@
   "ladderBonusPaid": {
     "insight": 8
   },
-  "_factNotes": [
-    "\"tell\" did not say which fact: nothing on record reads \"The chamber above the salt-works is round, with a hollow worn by someone…\". Give its own words."
-  ],
   "levelRefill": {
     "level": 9,
     "beat": 143
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

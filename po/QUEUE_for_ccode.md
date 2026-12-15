@@ -9,6 +9,14 @@
 
 ## ⛔ OPEN
 
+### 🎨 2026-12-15 11:30 · A POWER IN ITS WORLD (spec §31). Erik: "each skill should have a backdrop of its tradition... add subjects"
+Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, written by Aevi (24 lines; all tests pass). Build:
+- an optional `powerSubjects` line on crafts;
+- the Power looks section drawing a **showcase** (the line, its subjects, the tradition's backdrop) and, on approval, a **reference** (the effect alone, on plain ground) for fights, the way legends do it in CCODE-842;
+- the painter told "on plain dark ground" only for the reference.
+
+Before §29 if you can, since Erik is approving pictures today.
+
 ### ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
 Spec §30. People move for one reason today, deeds that serve their wants, and since 2.37.6 that mostly holds them still: of 24 good deeds on the saves 16 moved nothing, while all 14 bad ones did. Erik's ruling: **four things kept apart (trust, fear, attraction, duty), one overall reading, and somebody can tip over and leave even while they fear you.** Duty covers the sworn and the hired, and is as strong as that person's own reasons and values. The player's character has a draw of their own, told as a feeling and never as an act. The attraction part is `SPEC_SNG-NPC-ATTRACTION.md` (August), never built, now promoted.
 

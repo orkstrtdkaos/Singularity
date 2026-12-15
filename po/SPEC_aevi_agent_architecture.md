@@ -1357,3 +1357,48 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
   - **Fear of the dead is released.** Somebody who stayed only because they were afraid is suddenly free, and may leave, or may come to you for the first time.
   - A death the player caused is a deed (§26) for everyone who held any of the four toward the dead person.
 - **Ask, don't guess (the blocker in §30e goes first).** Only 3 of 19 player characters have a sex on record, and no person in play carries `romanceEligible`. For player characters, the game asks once, at the table, in the character's own pages, the way it asks a name, and never infers it from a portrait or a pronoun in the telling. For people in play, the record's authored fields are copied over (67 have the flag), and anybody without them stays out of romance until the record says otherwise. This comes before 30c, since without it the draws have nobody to run on.
+
+## 31 · A power is shown in its world: the tradition's backdrop, and subjects where the craft needs them (Erik, 2026-12-15 11:21)
+
+Erik, after the first power pictures: "each skill should have a backdrop of its tradition. that will set the tone and general style. for some skills i think we need to add subjects not just the skill... so there is energy, color, effects, objects, people, etc."
+
+**He's right, and the first draws show why.** On a black ground every power looks like a glowing thing in a void, and True Ground's daylight had nowhere to be. A craft belongs to a people and a place, and the picture should show it there.
+
+**31.1 Each tradition has a backdrop.** It's now in `energy_map.json` as `backdrop` on every tradition [A], written by Aevi: a place, its light and its palette. For example, the Verists have "a bare stone plateau in clear even daylight under a cloudless pale sky, nothing hidden", and the Threnodists have "an empty grey room with steady rain at the window, muted blue, a single lamp". Erik approves or changes them like any canon look. Where Erik rules a people's `paintsLike` (§28.2), the backdrop is drawn in that manner. The backdrop is the same for every craft of the tradition, so a people's powers read as one family.
+
+**31.2 A craft can name its subjects.** A second optional line, `powerSubjects`, names what's in the picture besides the effect:
+- objects: the knife, the gear, the jar;
+- creatures;
+- people.
+
+People are unnamed and of the tradition's own people in their dress. Their faces are turned, shadowed or small, so no picture invents a face that a reference will later contradict. A craft aimed at someone (a strike, a sway, a disarm) shows who it lands on. A craft with no `powerSubjects` shows the effect in its backdrop and nothing else.
+
+**31.3 Two pictures from one draw, as for legends (CCODE-842).**
+- **The showcase:** the power in its backdrop, with its subjects. This is what the card, the energy map's tiles and the craft's page show.
+- **The reference:** the effect alone, on plain ground, made from the approved showcase. It's what fight pictures are handed. §25b's reason for "effect alone" still holds for references, because a painter paints every body it's told of.
+
+The Author page's Power looks section draws the showcase first; approving it makes the reference.
+
+**31.4 What the painter is told,** in this order:
+1. the craft's line;
+2. its subjects;
+3. the tradition's backdrop;
+4. the people's manner, where ruled;
+5. one style line for the whole family of cards.
+
+"On plain dark ground" is only for the reference.
+
+**The first 24 lines and their subjects [A].** These are already in the content, and the subjects come once `powerSubjects` exists:
+- **Need people:**
+  - Disarming Strike: the fighter whose grip fails;
+  - Held Breath: two duellists;
+  - Answered Motion: the hand that threw the knife;
+  - Long Reach: the spear-bearer, small in the distance;
+  - Answered Prayer: the household at the door.
+- **Need objects:** Fault Strike (the machine), Light Well (the jar), Thingcraft (the stone). These are already in their lines.
+- **Effect and backdrop only:** the rest.
+
+**Done when:**
+- Erik can tell a craft's people from its picture before reading its name.
+- True Ground shows daylight.
+- A fight drawn from a craft's reference still shows two fighters and nobody else.

@@ -1118,7 +1118,9 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .ask-along .company-action { font-size: 13px; padding: 5px 10px; }
 .ask-along + .freeform { margin-top: 6px; }
 .freeform { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }   /* 2026-09-06 measured at 375px: nowrap squeezed the Act / Ask GM chips to 2px and pushed ⚙ Plan off the edge */
-.freeform input { flex: 1 1 160px; min-width: 0; }
+.freeform textarea { flex: 1 1 160px; min-width: 0; max-height: 40vh; resize: none; line-height: 1.4; }
+.freeform textarea:placeholder-shown { white-space: nowrap; overflow: hidden; }
+.freeform textarea.long { flex-basis: 100%; }   /* F305: a 400-letter act showed 35 of them in the one-line box */
 .freeform .mode-chips { flex: 0 0 auto; }   /* the chips are the mode — they never shrink to nothing */
 .freeform button, .btn { background: var(--accent); color: #16130c; border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; font-weight: 600; }
 .freeform button:disabled, .btn:disabled { opacity: .5; cursor: default; }

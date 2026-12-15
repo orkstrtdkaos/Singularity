@@ -11,7 +11,7 @@
   "xp": 552,
   "attributes": {
     "physical": 3,
-    "mental": 5,
+    "mental": 6,
     "social": 4,
     "practical": 3
   },
@@ -78,6 +78,10 @@
     },
     {
       "abilityId": "quiet_the_room",
+      "level": 1
+    },
+    {
+      "abilityId": "long_watch",
       "level": 1
     }
   ],
@@ -6903,14 +6907,14 @@
     "strength": 3,
     "agility": 3,
     "reason": 3,
-    "insight": 7,
+    "insight": 8,
     "presence": 3,
     "rapport": 5,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 3,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [
     {
       "key": "pattern_sense:anchoring-pattern-recall",
@@ -8763,8 +8767,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797332144781,
-  "rev": 424,
+  "updatedAt": 1797332250017,
+  "rev": 427,
   "corrections": [
     {
       "kind": "purse",
@@ -11584,30 +11588,30 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 5,
+    "level": 6,
     "picks": [
       {
-        "abilityId": "memory_palace",
-        "why": "Pattern-Sense is your most-used craft by a wide margin and you play cerebral first — Memory-Palace deepens exactly that signature: it sharpens what you are already doing by letting your own accumulated knowledge accelerate a read, and it trains by the same cog unaided method you already use, so it costs you nothing to adopt.",
+        "abilityId": "my_reality",
+        "why": "You already reshape perception with Cutting Figure (which you've never actually used) and read situations with Pattern-Sense at rank 2 — My Reality scales that same insight-8 strength into mass perceptual rewriting, turning your figurist core into something that can flip an entire room's understanding of where it is, which is exactly the kind of large social-cerebral lever your play style reaches for.",
         "fit": "strength"
       },
       {
-        "abilityId": "quiet_the_room",
-        "why": "You are social 23 and play cautious 20, yet your kit has no way to end panic, rage, or a rout in the moment — Quiet the Room closes that gap cleanly, rolls on your insight 7, and costs only 1 point, leaving you the second point free.",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "shielding_word",
-        "why": "Your entire kit is diagnostic and observational — Pattern-Sense, Numen-Sense, Order-Sense — but you have nothing that physically interposes between harm and a person you care about; Shielding Word is your own people's open ward, rolls insight 7, and gives your cautious, generous streak a way to actually protect someone in a crisis moment.",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "mind_read_folk",
-        "why": "You read situations constantly (Pattern-Sense 20 uses) but Cold-Read gives you a second, socially-grounded layer — inferring intent and tells from micro-signals is exactly what a silver-tongue orator-scholar does in conversation, it rolls insight 7, and costs only 1 point, pairing naturally with your high social and cerebral play.",
+        "abilityId": "memory_palace",
+        "why": "You are already the character who reads the world (Pattern-Sense 20 uses, Order-Sense, Numen-Sense) — Memory-Palace is a cogitant craft trained by your own cog unaided school, so it deepens the same discipline you already practice, and it closes the gap between all that observation and actually surfacing what you already know mid-crisis at insight 8.",
         "fit": "synergy"
+      },
+      {
+        "abilityId": "ignore_me",
+        "why": "You are social and cautious but own nothing that lets you simply remove yourself from attention — Ignore Me fills that defensive-exit gap at 1 point and insight 8, giving your high-social, pattern-reading character a way to walk away from a situation that has turned, which your Quiet the Room (used only once) almost never provides.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "force_the_move",
+        "why": "Your kit is built for reading and persuading but has no way to break a stalemate or flush a carefully waiting enemy — Force the Move adds a pressure tool on insight 8 that complements Named Exclusion's lock-out and Solved Route's navigation, and it costs only 2 points against a character whose social-cerebral play style regularly ends up in standoffs they want to end on their own terms.",
+        "fit": "gap"
       }
     ],
-    "note": "Two 1-point crafts are on the table this level — Memory-Palace or Cold-Read for 1pt each lets you pick two; Shielding Word and Quiet the Room each cost more and address the real defensive gap in an otherwise all-read, no-ward kit.",
+    "note": "This level the strongest signal is deepening your figurist-cogitant identity (My Reality, Memory-Palace) while picking up the one defensive-social escape your kit genuinely lacks (Ignore Me) — Force the Move is the aggressive complement if you'd rather end standoffs than slip them.",
     "uses": {
       "pattern_sense": 20,
       "numen_sense": 7,
@@ -11619,7 +11623,8 @@
       "cutting_figure": 0,
       "spoken-tally": 2,
       "the_true_figure": 2,
-      "shared_grief": 5
+      "shared_grief": 5,
+      "quiet_the_room": 1
     }
   },
   "_pendingIntent": null,
@@ -14408,7 +14413,7 @@
       "journey": 2
     }
   },
-  "syncedAt": 1797332077337,
+  "syncedAt": 1797332144781,
   "_opLedger": {
     "threadOps": {
       "applied": 10,
@@ -15025,9 +15030,9 @@
   ],
   "_justLearned": [
     {
-      "abilityId": "quiet_the_room",
-      "cost": 1,
-      "beat": 92,
+      "abilityId": "long_watch",
+      "cost": 2,
+      "beat": 99,
       "uses": 0
     }
   ],

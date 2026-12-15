@@ -169,137 +169,82 @@
       }
     ],
     "lastTurn": {
-      "narration": "You tip your head at Bristle and the hound reads Egan the way he reads everyone, without hurry. The growl has already gone out of him. He lets go of the sleeve, stays planted a stride off with his weight low, and sniffs once at the wrenched knee and once at the empty hand. Then he lies down on the wet slab where he can see both Egan's hands and the road behind him, ears forward and tail still.\n\nEgan watches the dog do it. \"That's the second time something's looked at me like that tonight,\" he says, and the flat edge has gone out of his voice. \"Go on. Ask what you want. I'm not going to stand up and make a liar of myself.\"\n\nYsolt lowers the brass rule a hand's breadth but keeps her feet apart. The river is louder on your right now that nobody is shouting, and the grey over the water has gone from pewter to something thinner. Egan's gaze keeps sliding past you to the reset slab, then jerking back, as if he'd rather it were anywhere else. Under his nails the pale grit has dried to a crust.",
-      "sceneSummary": "Bristle read Egan Rubbelow and settled, finding him honest; Egan, hurt and quiet, offered to answer questions.",
+      "narration": "A hostile meeting that may come to blows — a raider, a desperate soul, a territorial thing. Offered with a clear decline/flee path (SNG-002b); the fight is a choice, and yielding is honored on both sides.",
       "choices": [
         {
-          "label": "Kneel by the reset slab and work the lifted edge, ready to lever it up and see what lies beneath",
+          "label": "⚔ Meet the aggressor — take the fight",
+          "encounterId": "re-re_raider_duel",
           "attribute": "physical",
           "subAttribute": "strength",
-          "axes": {
-            "concrete_abstract": -0.5
-          },
-          "difficulty": "hard",
-          "intentTags": [
-            "study",
-            "risky"
-          ],
-          "spend": "standard",
-          "trivial": false,
-          "_n": 1
-        },
-        {
-          "label": "Ask Egan flatly who paid him to wait on the causeway, and when the coin reached him",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "persuade",
-            "negotiate"
-          ],
-          "spend": "standard",
-          "trivial": false,
-          "_n": 0
-        },
-        {
-          "label": "Take the pale grit from under his nails and match it against the repacked joints with a mason's eye",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "easy",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "spend": "conserve",
-          "trivial": false,
-          "_n": 2
-        },
-        {
-          "label": "Ask Egan which way the cart went when it left this fork",
-          "attribute": "social",
-          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": 0,
           "intentTags": [
-            "persuade"
+            "risky",
+            "commit"
+          ]
+        },
+        {
+          "label": "Back away — refuse the fight",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": 0,
+          "intentTags": [
+            "careful",
+            "retreat"
           ],
-          "spend": "conserve",
-          "trivial": true,
-          "_n": 3
+          "trivial": true
         }
       ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
-      "ledgerEvents": [],
-      "questUpdates": [],
-      "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey of dawn thinning. You stand on the wet slabs beside the dragged spoil strip, the opened crate behind you and the river close and unseen on the right.",
-        "npcsPresent": [
+      "sceneEnded": false,
+      "_appraisal": {
+        "skill": "same",
+        "prowess": "same",
+        "disposition": "out to hurt you",
+        "threat": "modest",
+        "threatScore": 45,
+        "power": 123,
+        "band": {
+          "key": "trivial",
+          "atRatio": 0.45,
+          "label": "modest",
+          "counsel": "You should win this. It can still take a piece out of you if you are careless.",
+          "byForecast": true,
+          "at": {
+            "usual": 0.18,
+            "bad": 0.3,
+            "down": 0
+          },
+          "ratio": 0.37,
+          "power": 123,
+          "threat": 45
+        },
+        "counsel": "You should win this. It can still take a piece out of you if you are careless.",
+        "solo": 62,
+        "group": {
+          "size": 2,
+          "power": 123
+        },
+        "byForecast": true,
+        "byPower": "beneath",
+        "lines": [
           {
-            "name": "Egan Rubbelow",
-            "state": "sitting against the slab holding his wrenched knee, hood fallen back, empty hand open, yielded and waiting to be asked"
+            "label": "how they stand to you",
+            "rel": "trivial",
+            "text": "modest — threat 45 against you and the 1 with you"
           },
           {
-            "name": "Ysolt Brandreth",
-            "state": "standing with the brass rule lowered a hand's breadth, eyes moving between Egan and the club"
+            "label": "craft",
+            "rel": "same",
+            "text": "Against you alone, their craft is a match for yours"
           },
           {
-            "name": "Bristle",
-            "state": "lying on the slab a stride from Egan, watching his hands and the road, ears forward, no longer growling"
+            "label": "prowess",
+            "rel": "same",
+            "text": "Against you alone, their physical prowess is a match for yours"
           }
         ],
-        "objects": [
-          "Egan's iron-shod club, lying near the spoil strip",
-          "the opened oilcloth wrapping and slack drover's cord",
-          "the pale wooden crate with its lid sprung a thumb's width",
-          "the dragged strip of spoil, high in the middle",
-          "two repacked bedding joints under the high middle, a reset slab a finger proud",
-          "the open drop to the river on the right"
-        ],
-        "threads": [
-          "the crate was built to knock, and Egan is what answered it",
-          "a lightless cart took this fork and has not returned",
-          "Egan has not said who sent him",
-          "the causeway ahead bends away from the river"
-        ]
-      },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "hooded-causeway-stranger",
-          "here": true,
-          "note": "Bristle read him and settled; he offered to answer what he is asked and kept glancing at the reset slab."
-        },
-        {
-          "op": "update",
-          "npcId": "ysolt-brandreth",
-          "here": true,
-          "note": "Lowered the brass rule slightly once the hound settled, still watching Egan."
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.1,
-        "why": "a quiet moment of reading him"
-      },
-      "_order": "cheap",
-      "_tags": {
-        "tagged": 0,
-        "said": 2,
-        "bare": [
-          "Ysolt",
-          "Egan"
-        ],
-        "bad": 0
+        "cost": "If you fight it: it usually costs a little of your health (~10 of 56), about a third of your health (~17) when it goes badly, and ~28 energy over 2 exchanges."
       }
     },
     "sceneState": {
@@ -530,7 +475,8 @@
       "description": "A broad, rain-slicked mason in a leather apron, measuring the flood-marks with a brass rule and never quite meeting your eye.",
       "firstMet": {
         "locationId": "bedrock",
-        "day": 1
+        "day": 1,
+        "worldDay": 166
       },
       "relationship": 3,
       "history": [
@@ -657,7 +603,8 @@
       "description": "A narrow, ink-stained clerk with a tolerance gauge at his belt, careful about what he says aloud.",
       "firstMet": {
         "locationId": "bedrock",
-        "day": 1
+        "day": 1,
+        "worldDay": 166
       },
       "relationship": 0,
       "history": [
@@ -697,7 +644,8 @@
       "description": "A hooded figure with an iron-shod club who stepped out of the dark without a word and squared up against whoever opened the crate.",
       "firstMet": {
         "locationId": "bedrock",
-        "day": 2
+        "day": 2,
+        "worldDay": 168
       },
       "relationship": 1,
       "history": [
@@ -1032,7 +980,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.39.22",
+    "updatesToldTo": "2.39.27",
     "quarteredAtCount": 3990,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1063,7 +1011,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4052,
+    "lastGenCount": 4055,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1129,9 +1077,12 @@
       ],
       "char-mxkh6igz::2026-12-15T20:44:21.188Z": [
         "valley.radiant_plateau_edge"
+      ],
+      "char-mxlyr5pq::2026-12-15T22:57:06.979Z": [
+        "threnodist.griefhouse"
       ]
     },
-    "lastSharedReadAt": "2026-12-15T20:55:30.974Z",
+    "lastSharedReadAt": "2026-12-15T23:03:22.668Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2487,6 +2438,14 @@
         "worldDay": 168,
         "text": "The game was updated to v2.39.22 — 1 new, 5 fixed, 8 changed.",
         "loggedAt": "2026-12-15T20:55:36.790Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.27",
+        "worldDay": 168,
+        "text": "The game was updated to v2.39.27 — 8 fixed.",
+        "loggedAt": "2026-12-15T23:03:28.328Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -5808,7 +5767,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -5909,7 +5868,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -6001,7 +5960,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -6013,7 +5972,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -6025,7 +5984,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -6091,7 +6050,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -6127,7 +6086,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -6191,9 +6150,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_glass_assembly",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -6210,7 +6169,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -6225,7 +6184,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
@@ -6233,7 +6192,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -6252,7 +6211,7 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 2
@@ -6268,7 +6227,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -6367,7 +6326,7 @@
     }
   ],
   "nativeGrantsVersion": 2,
-  "reconcileVersion": 102,
+  "reconcileVersion": 104,
   "purse": {
     "crystal": 0,
     "coin": 0,
@@ -6542,8 +6501,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797368261143,
-  "rev": 103,
+  "updatedAt": 1797375817047,
+  "rev": 107,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -8954,5 +8913,5 @@
       }
     ]
   },
-  "syncedAt": 1797368261143
+  "syncedAt": 1797368242250
 }

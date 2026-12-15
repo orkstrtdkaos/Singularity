@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 7,
-  "xp": 608,
+  "xp": 619,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -90,10 +90,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.0006581363788323615,
+    "emotional_logical": -0.01937477044010926,
     "falsehood_truth": 0.18260754156251274,
     "concrete_abstract": 0.056060317600811545,
-    "death_life": 0.083596112802896,
+    "death_life": 0.06941630716275118,
     "violence_peace": 0.0351591351484375,
     "body_mind": -0.02299724687500001,
     "dark_light": 0.03516437500000001,
@@ -337,78 +337,117 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I stand at the edge of the apron with the lamp behind me and say it as it is: \"It isn't a good question, but it's the true one. The one who stopped the count and left: did she mean for somebody to start it again?\" Then I don't fill the quiet. I listen with Feeling-Sense to the water and the track.",
+        "summary": "At dusk on the chain-ferry apron, Maren asked Aubade plainly whether Ysenkar meant for someone to start the stopped count again; Aubade, unguarded under her Feeling-Sense, said he does not know her meaning, only that she tested which road he would correct and he corrected neither.",
+        "narration": "Your question goes out over the black water and nothing answers it. Aubade has stopped with the splice half-pulled, the line slack in his tarred hands. He doesn't look at the channel. He looks at you, and then at his own knuckles. Behind you Marrow shifts on the planks but keeps its head turned to the far bank.\n\nYou hold the quiet and let Feeling-Sense reach out across it. The channel gives you only the cold, flat patience of deep water. The track through the reeds gives you nothing at all, which is its own kind of empty. Then Aubade's feeling comes up through the silence, plain and unguarded, because you have asked him something he has carried alone for years. It is old, tired fear, the dread of a man who has never been asked this and always knew somebody would ask it.\n\n\"I don't know what she meant,\" he says at last, quietly, to the splice. \"I know what she left. She asked me the strand road, and she called it the wrong way and then the right way, like she was testing which one I'd correct.\" He wets the line between his fingers and draws it through. \"I didn't correct either one. I've wondered since if that was the answer she wanted.\" Under the words the fear has loosened, and what stays behind is the relief of a thing finally set down in front of someone. He does not look away from you.",
+        "degree": "success",
+        "at": "2026-12-15T14:52:57.112Z",
+        "day": 5,
+        "names": [
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "Sol doesn't answer. Her hand stays flat on the stone, and her thumb moves once across it, which is as close to a yes as she gives. You leave her the sill and start down the hillside with Marrow walking at your heel. The light is thin and cold and the path is slick where the night's damp hasn't burned off. Your rib complains on the steep part and you let it, taking the stair one step at a time.\n\nAt the chain-ferry landing, Aubade is already at the winch-post with a wet rag, wiping salt-rime off the links. He nods at you the way he did at dusk, hands you the other end of the rag, and says nothing about the night. You scrub chain with him through the morning. You oil the pulley, you haul a rotted plank off the apron and nail a sound one down, and you sit on an upturned crate to splice a frayed guy-line while he does the same on the far side of the post. Two market women cross with baskets and pay in dried fish. A boy poles a skiff past for no reason you can find. The far track through the reeds stays empty each time you look up.\n\nWhat you can't get is the question. You turn it over through every splice and it won't hold one shape. Ask who left the stopping place, and it may be a person or a duty. Ask where she went, and you already half know. By the afternoon you have three versions and trust none of them. Aubade glances at your face once, shrugs, and puts a heel of bread beside you without a word. The light goes copper on the water, then grey. You are still working it out when the first lamp is lit in the hut behind you, and the one question you were allowed is still not ready.",
-      "sceneSummary": "Maren left Sol at the sill, walked down with Marrow to the chain-ferry landing, and worked beside Aubade until dusk. Nobody came down the far track, and she still hasn't settled the one question she means to ask.",
+      "narration": "Your question goes out over the black water and nothing answers it. Aubade has stopped with the splice half-pulled, the line slack in his tarred hands. He doesn't look at the channel. He looks at you, and then at his own knuckles. Behind you Marrow shifts on the planks but keeps its head turned to the far bank.\n\nYou hold the quiet and let Feeling-Sense reach out across it. The channel gives you only the cold, flat patience of deep water. The track through the reeds gives you nothing at all, which is its own kind of empty. Then Aubade's feeling comes up through the silence, plain and unguarded, because you have asked him something he has carried alone for years. It is old, tired fear, the dread of a man who has never been asked this and always knew somebody would ask it.\n\n\"I don't know what she meant,\" he says at last, quietly, to the splice. \"I know what she left. She asked me the strand road, and she called it the wrong way and then the right way, like she was testing which one I'd correct.\" He wets the line between his fingers and draws it through. \"I didn't correct either one. I've wondered since if that was the answer she wanted.\" Under the words the fear has loosened, and what stays behind is the relief of a thing finally set down in front of someone. He does not look away from you.",
+      "sceneSummary": "At dusk on the chain-ferry apron, Maren asked Aubade plainly whether Ysenkar meant for someone to start the stopped count again; Aubade, unguarded under her Feeling-Sense, said he does not know her meaning, only that she tested which road he would correct and he corrected neither.",
       "choices": [
         {
-          "label": "Stand at the apron's edge at dusk and ask the question you have, even though it isn't settled",
+          "label": "Tell Aubade to go in out of the cold, and stay on the apron alone with Marrow to see whether anything crosses in the dark",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": "long_watch",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Tell him the thing you are most afraid he already suspects: that she left the count stopped so that someone like you would come",
           "attribute": "social",
           "subAttribute": "presence",
           "axes": {
             "falsehood_truth": 0.3
           },
-          "difficulty": "normal",
+          "difficulty": "hard",
+          "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "risky"
+            "risky",
+            "negotiate"
           ],
           "abilityId": null,
           "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Ask him gently what he would have said if he had corrected her: which road is the right one?",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "comfort",
+            "careful"
+          ],
+          "abilityId": "the_true_feeling",
+          "spend": "standard",
+          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Ask Aubade what he thinks the question should be, since he has watched this crossing thirty years",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "negotiate",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Say nothing yet. Sit on the planks beside Marrow and wait out the first of the dark with the question still unsettled",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "very easy",
-          "intentTags": [
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 3
-        },
-        {
-          "label": "Quiet your own fear and listen with Feeling-Sense to what the water and the far bank are actually holding as the light goes",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Draw the strand road from his telling in your notebook, and mark where it bends back toward the water end",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "emotional_logical": -0.4
+            "concrete_abstract": 0.2
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
+            "plan",
             "study",
-            "scout"
+            "careful"
           ],
-          "abilityId": "the_true_feeling",
-          "spend": "standard",
+          "abilityId": "pattern_sense",
+          "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
@@ -417,19 +456,17 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "xp": 6
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "On the plank apron of the chain-ferry landing past the east stair in Wellspring, at dusk on day 5. The light has gone from copper to grey over the water, a lamp is lit in the hut behind, the winch-post and chain stand at the edge, and the far track through the reeds is empty.",
-        "room": null,
+        "setting": "On the plank apron of the chain-ferry landing past the east stair in Wellspring, at dusk on day 5. The light has gone grey over the water, a lamp is lit in the hut behind, the winch-post and chain stand at the edge, and the far track through the reeds is empty.",
+        "room": "The Chain-Ferry Landing",
         "npcsPresent": [
           {
             "name": "Aubade Rondel",
-            "state": "at the winch-post finishing a splice, glancing now and then at your face"
+            "state": "standing at the winch-post with a half-drawn splice slack in his hands, looking at you, unguarded"
           },
           {
             "name": "Marrow",
@@ -444,7 +481,6 @@
           "the Storm-Glass in your pack"
         ],
         "threads": [
-          "the one question you are allowed to ask whatever crosses at dusk, still unsettled",
           "whether anything crosses tonight, as you promised to be here for",
           "where Ysenkar went by the far road, and the shut count she carries",
           "Sol's count stops at the same place every time, and may have been stopped on purpose",
@@ -456,66 +492,71 @@
           "op": "update",
           "npcId": "aubade-rondel-ferryman",
           "here": true,
-          "note": "Worked the chain alongside you all day, gave you bread, and left your unsettled question alone."
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Walked down from the sill at your heel and has watched the far bank all day."
-        },
-        {
-          "op": "update",
-          "npcId": "sol-tidewell-old-counts",
-          "here": false,
-          "note": "Left holding the sill alone at your request, with her thumb moving once on the stone."
+          "note": "Asked plainly at dusk whether Ysenkar meant someone to start the count again, he answered that he does not know her meaning, only that she tested which road he would correct and he corrected neither.",
+          "learned": [
+            "has wondered for years whether his silence was the answer she wanted",
+            "has carried the fear of being asked this and is relieved to have been"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "to set down something he has carried alone and be heard without being blamed",
+            "did": "you asked him the true question plainly, left the quiet unfilled, and listened"
+          }
         }
       ],
       "factUpdates": [
         {
-          "op": "add",
-          "text": "Maren left the sill to Sol Tidewell, who agreed to keep the place where her count stops unfilled, and walked down with Marrow to the chain-ferry landing to ask who left it.",
-          "by": "Maren Tollaway",
-          "to": "Sol Tidewell",
-          "at": "The Chain-Ferry Landing",
-          "seenBy": [
-            "Sol Tidewell",
-            "Marrow"
-          ]
+          "op": "read",
+          "who": "Aubade Rondel",
+          "of": "feels",
+          "text": "He carries an old, tired dread of being asked this and has always known someone would; under it, now, a loosening relief at finally saying it aloud."
+        },
+        {
+          "op": "claim",
+          "saidBy": "aubade-rondel-ferryman",
+          "text": "Ysenkar asked the strand road, called it the wrong way and then the right way as if testing which he would correct, and he corrected neither.",
+          "truth": true,
+          "speakerBelieves": true
+        },
+        {
+          "op": "claim",
+          "saidBy": "aubade-rondel-ferryman",
+          "text": "He does not know whether Ysenkar meant for anyone to start the count again.",
+          "truth": true,
+          "speakerBelieves": true
         },
         {
           "op": "add",
-          "text": "Maren worked beside Aubade Rondel at the chain-ferry landing all day on day 5, cleaning chain, nailing a plank and splicing line; nobody came down the far track, and she has not settled the question she means to ask at dusk.",
+          "text": "Maren stood on the chain-ferry apron at dusk on day 5 and asked Aubade Rondel whether Ysenkar meant for someone to start the stopped count again, then held the quiet and listened.",
           "by": "Maren Tollaway",
-          "at": "The Chain-Ferry Landing",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
-        }
-      ],
-      "placeUpdates": [
+          "to": "Aubade Rondel",
+          "at": "The Chain-Ferry Landing"
+        },
         {
-          "note": "Maren spent the day of day 5 working at the chain-ferry landing with Aubade Rondel: a rotted apron plank replaced with a sound one, pulley oiled, chain scrubbed of salt-rime."
+          "op": "came",
+          "id": "due-10",
+          "kept": "kept",
+          "how": "Maren stood on the apron at dusk and put her one question across the water and to the ferryman, and nothing crossed."
         }
       ],
       "timeOps": {
-        "hoursPassed": 12,
-        "why": "walked down from the hillside and worked the chain-ferry landing with Aubade until dusk"
+        "hoursPassed": 0.3,
+        "why": "a question asked and a quiet held at dusk"
       },
+      "sceneEnded": false,
       "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
         {
           "k": "p",
           "id": "aubade-rondel-ferryman",
           "name": "Aubade Rondel",
           "said": "Aubade",
           "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
         }
       ],
       "_order": "today",
@@ -523,16 +564,16 @@
         "tagged": 2,
         "said": 2,
         "bare": [],
-        "bad": 1
+        "bad": 0
       }
     },
     "sceneState": {
-      "setting": "On the plank apron of the chain-ferry landing past the east stair in Wellspring, at dusk on day 5. The light has gone from copper to grey over the water, a lamp is lit in the hut behind, the winch-post and chain stand at the edge, and the far track through the reeds is empty.",
-      "room": null,
+      "setting": "On the plank apron of the chain-ferry landing past the east stair in Wellspring, at dusk on day 5. The light has gone grey over the water, a lamp is lit in the hut behind, the winch-post and chain stand at the edge, and the far track through the reeds is empty.",
+      "room": "The Chain-Ferry Landing",
       "npcsPresent": [
         {
           "name": "Aubade Rondel",
-          "state": "at the winch-post finishing a splice, glancing now and then at your face"
+          "state": "standing at the winch-post with a half-drawn splice slack in his hands, looking at you, unguarded"
         },
         {
           "name": "Marrow",
@@ -553,7 +594,7 @@
         "the held patience still asks to be kept company and asked again"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "the-chain-ferry-landing",
       "name": "The Chain-Ferry Landing",
@@ -564,7 +605,8 @@
     "schemaVersion": 1,
     "day": 5,
     "hour": 18,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.3
   },
   "companions": [
     "marrow"
@@ -1590,12 +1632,15 @@
         "[d4] Gave Maren half his bread, said nothing when she called a promise across the water, and kept to the winch.",
         "[d4] Went into his hut and shut the light out while Maren kept watch on the apron; he left her to it.",
         "[d4] Came out of the hut at first light, said nobody came, told her the one dusk crossing wanted nothing of hers, and lifted two fingers off the winch in farewell.",
-        "[d5] Worked the chain alongside you all day, gave you bread, and left your unsettled question alone."
+        "[d5] Worked the chain alongside you all day, gave you bread, and left your unsettled question alone.",
+        "[d5] Asked plainly at dusk whether Ysenkar meant someone to start the count again, he answered that he does not know her meaning, only that she tested which road he would correct and he corrected neither."
       ],
       "knownFacts": [
         "Remembers the only slow crossing that morning",
         "Knows the far landing has three roads off it",
-        "The crossing after dusk wanted nothing from Maren and carried no passenger"
+        "The crossing after dusk wanted nothing from Maren and carried no passenger",
+        "has wondered for years whether his silence was the answer she wanted",
+        "has carried the fear of being asked this and is relieved to have been"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1611,7 +1656,7 @@
         "locationId": "wellspring",
         "day": 5
       },
-      "met": 5,
+      "met": 6,
       "regard": {
         "days": [
           4,
@@ -1655,7 +1700,15 @@
             "from": "mind"
           }
         ]
-      }
+      },
+      "readIn": [
+        {
+          "of": "feels",
+          "text": "He carries an old, tired dread of being asked this and has always known someone would; under it, now, a loosening relief at finally saying it aloud.",
+          "by": "Feeling-Sense",
+          "day": 5
+        }
+      ]
     }
   },
   "placeMemory": {
@@ -3541,7 +3594,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 121,
+    "turnsSinceOffer": 122,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8651,17 +8704,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.568268024973634,
-    "risky": 2.995602516811766,
-    "social": 28.810565151535997,
-    "cautious": 19.60623677423072,
-    "strategic": 8.545025625638605,
-    "generous": 7.199186503173692,
-    "craft": 0.18607460564298653,
-    "carousing": 0.544293893104982,
-    "patient": 0.5527776974871588,
-    "devotion": 1.6701733871809847,
-    "amorous": 0.8810956933593749
+    "cerebral": 24.00406132434929,
+    "risky": 2.920712453891472,
+    "social": 29.090301022747596,
+    "cautious": 19.11608085487495,
+    "strategic": 8.33139998499764,
+    "generous": 7.019206840594349,
+    "craft": 0.18142274050191187,
+    "carousing": 0.5306865457773574,
+    "patient": 0.5389582550499797,
+    "devotion": 1.6284190525014601,
+    "amorous": 0.8590683010253904
   },
   "aptitudes": [
     "silver_tongue",
@@ -8671,7 +8724,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 112,
+  "actionCount": 113,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8972,8 +9025,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797346357848,
-  "rev": 491,
+  "updatedAt": 1797346377112,
+  "rev": 492,
   "corrections": [
     {
       "kind": "purse",
@@ -10564,6 +10617,54 @@
         "aubade-rondel-ferryman",
         "marrow"
       ]
+    },
+    {
+      "id": "claim-14",
+      "text": "Ysenkar asked the strand road, called it the wrong way and then the right way as if testing which he would correct, and he corrected neither.",
+      "day": 5,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "aubade-rondel-ferryman",
+      "saidByName": "Aubade Rondel",
+      "status": "open",
+      "truth": "true",
+      "speakerBelieves": true,
+      "at": "The Chain-Ferry Landing, Wellspring",
+      "heard": [
+        "marrow",
+        "sol-tidewell-old-counts"
+      ]
+    },
+    {
+      "id": "claim-15",
+      "text": "He does not know whether Ysenkar meant for anyone to start the count again.",
+      "day": 5,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "aubade-rondel-ferryman",
+      "saidByName": "Aubade Rondel",
+      "status": "open",
+      "truth": "true",
+      "speakerBelieves": true,
+      "at": "The Chain-Ferry Landing, Wellspring",
+      "heard": [
+        "marrow",
+        "sol-tidewell-old-counts"
+      ]
+    },
+    {
+      "id": "f101",
+      "text": "Maren stood on the chain-ferry apron at dusk on day 5 and asked Aubade Rondel whether Ysenkar meant for someone to start the stopped count again, then held the quiet and listened.",
+      "day": 5,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Aubade Rondel",
+      "at": "The Chain-Ferry Landing",
+      "saw": [
+        "aubade-rondel-ferryman",
+        "marrow",
+        "sol-tidewell-old-counts"
+      ]
     }
   ],
   "regionsKnown": {
@@ -11253,13 +11354,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T14:52:19.315Z",
+      "lastAt": "2026-12-15T14:52:56.899Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 121
+      "beats": 122
     }
   ],
-  "_sincePair": 3,
+  "_sincePair": 4,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -11268,13 +11369,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Ask her where Ysenkar went, and what the shut count was for",
-      "summary": "At the Brine Stair, Motet told Maren that Ysenkar left by the east stair the morning after the ring was tied, carrying the shut count so no frightened hand could tune the leak.",
-      "narration": "\"Where did Ysenkar go, and what was the shut count for?\" you ask. Motet's cord is still in her lap, and her thumb stops moving on it. She does not look toward the door at her back, and she does not look at Sol.\n\n\"Went out of the quarter by the east stair, the morning after the closed ring was tied,\" she says. \"Nobody walked her to the foot of it. She carried the count in her head and a leaf in her sleeve, and she did not look at the third post going by. As to where she went after the stair, I have only what the tide-gossip says, and the tide-gossip says four different places.\" Her mouth tightens. \"I would not set my name to any of them.\"\n\nThe count itself she hands over in pieces. It was the tally of what the closing kept shut: a number for each band the hand wound, and a number for the cord left unwound at the end. \"The shut count tells you how much is held and how much is let to leak. Whoever has it can tune the leak. Open it a finger, shut it a finger.\" She looks at you now, level. \"Ysenkar took it so no one could. Leave it in the quarter and every frightened hand would have fiddled with it, and called that mercy.\"\n\nSol, on the step beside you, has gone very still. Her own count ran out at the end of the long band, and you can see her place that gap against what Motet has just said. Marrow shifts on the rail and says nothing at all.",
-      "at": "2026-12-15T10:58:50.846Z",
-      "day": 4
-    },
     {
       "player": "Ask whether the count could be rebuilt from the rings themselves",
       "summary": "At the Brine Stair, Maren tried to rebuild the shut count from the four rings and failed; the rings give the winding but not the quantity, and Sol's own count stops at the same point.",
@@ -11416,20 +11510,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 114,
-    "choices": 114,
-    "characterDeltas": 100,
-    "scene": 113,
-    "npcUpdates": 98,
+    "sceneSummary": 115,
+    "choices": 115,
+    "characterDeltas": 101,
+    "scene": 114,
+    "npcUpdates": 99,
     "codexUpdates": 57,
     "placeUpdates": 28,
-    "timeOps": 90,
-    "sceneEnded": 102,
+    "timeOps": 91,
+    "sceneEnded": 103,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 4,
-    "factUpdates": 84,
+    "factUpdates": 85,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -11438,18 +11532,18 @@
     "moveTo": 8,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 67,
+    "_tags": 68,
     "ledgerEvents": 1,
     "_beats": 6,
-    "_order": 63,
-    "names": 48,
+    "_order": 64,
+    "names": 49,
     "debtOps": 1,
     "threadOps": 13,
-    "_suggest": 9,
+    "_suggest": 10,
     "gambitApt": 2,
     "deeds": 1
   },
-  "_opTurns": 114,
+  "_opTurns": 115,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T14:51:41.494Z",
@@ -11559,9 +11653,9 @@
     ]
   },
   "skillUses": {
-    "persuade": 30,
+    "persuade": 31,
     "careful": 60,
-    "study": 43,
+    "study": 44,
     "scout": 13,
     "travel": 18,
     "help": 18,
@@ -11575,7 +11669,7 @@
     "heal": 2,
     "give": 3,
     "rescue": 1,
-    "investigate": 19,
+    "investigate": 20,
     "discipline": 1,
     "gamble": 2,
     "risky": 5,
@@ -11812,7 +11906,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 117,
+    "read": 118,
     "found": 2,
     "last": [
       {
@@ -12047,22 +12141,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
-  "_safeFor": 1,
+  "_ideaAgo": 3,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 95,
-    "choices": 353,
-    "fitting": 204,
+    "turns": 96,
+    "choices": 357,
+    "fitting": 207,
     "hardestFits": 76,
-    "hard": 88,
-    "withCompany": 95,
+    "hard": 89,
+    "withCompany": 96,
     "theirs": 28,
     "reach": 4
   },
   "_choiceLed": [
-    "quiet_the_room",
     "the_true_feeling",
-    ""
+    "",
+    "long_watch"
   ],
   "lean": {
     "lead": "new",
@@ -12422,7 +12516,17 @@
       "saw": [
         "aubade-rondel-ferryman",
         "marrow"
-      ]
+      ],
+      "came": "kept",
+      "on": {
+        "day": 5,
+        "how": "Maren stood on the apron at dusk and put her one question across the water and to the ferryman, and nothing crossed.",
+        "saw": [
+          "aubade-rondel-ferryman",
+          "marrow",
+          "sol-tidewell-old-counts"
+        ]
+      }
     }
   ],
   "_continuity": {
@@ -13540,11 +13644,6 @@
   "_nameTags": [
     {
       "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
-    {
-      "tagged": 3,
       "said": 4,
       "bad": 0,
       "bare": [
@@ -13765,6 +13864,11 @@
       "wrong": [
         "The Chain-Ferry Landing"
       ]
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -13780,12 +13884,12 @@
         "out": 2
       },
       "today": {
-        "turns": 39,
-        "costed": 39,
-        "plain": 226719,
-        "kept": 1685128,
+        "turns": 40,
+        "costed": 40,
+        "plain": 233168,
+        "kept": 1720444,
         "checked": 33,
-        "read": 1163805,
+        "read": 1205559,
         "out": 2
       },
       "cheap": {
@@ -14858,7 +14962,7 @@
         "whether anything crosses tonight, as you promised to be here for"
       ],
       "day": 4,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "on": true,
       "seen": 5,
@@ -14900,7 +15004,7 @@
   ],
   "_caseNo": 46,
   "_wordsTold": {
-    "tellings": 63,
+    "tellings": 64,
     "said": 4,
     "bare": 4,
     "words": {
@@ -14934,11 +15038,10 @@
       },
       {
         "day": 5,
-        "open": 1,
-        "due": 1,
+        "open": 0,
         "plans": 4,
-        "closed": 9,
-        "told": 4
+        "closed": 10,
+        "told": 3
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -15223,7 +15326,7 @@
       "journey": 2
     }
   },
-  "syncedAt": 1797346238396,
+  "syncedAt": 1797346357848,
   "_opLedger": {
     "threadOps": {
       "applied": 14,
@@ -15243,7 +15346,7 @@
         "over": true
       }
     },
-    "n": 54,
+    "n": 55,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 56,
     "asked": 54,
@@ -15939,11 +16042,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -15966,6 +16064,11 @@
         "The Chain-Ferry Landing",
         "chain-ferry landing"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
   ],
   "chronicleCache": {
@@ -16023,11 +16126,5 @@
     ]
   },
   "worldEvents": [],
-  "locationState": {},
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "locationState": {}
 }

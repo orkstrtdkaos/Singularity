@@ -1766,6 +1766,10 @@
             "held": "they can't think more of you than they do"
           }
         ]
+      },
+      "craftsAsked": {
+        "close observation of who enters the hall": 168,
+        "patient, undemonstrative watching": 168
       }
     },
     "the-lawspeaker-of-the-lower-terrace": {
@@ -2008,7 +2012,7 @@
         "locationId": null,
         "day": 5
       },
-      "relationship": 5,
+      "relationship": 4,
       "history": [
         "[d5] Read each line of the first leaf back as Vell set it down and confirmed all three; let the Kept Hunger comparison stand in the record.",
         "[d5] Wrote her own name to the first leaf as witness; wants Corvin to have the leaf before the hall does.",
@@ -2057,6 +2061,17 @@
             "by": -1,
             "how": "you had his account read aloud before he could speak or shape it",
             "want": "that this stays hidden: my hand in sealing both and feeding What Wakes Beneath",
+            "from": "mind",
+            "secret": true
+          },
+          {
+            "day": 7,
+            "scene": "17:7",
+            "turn": 21,
+            "did": "crossed",
+            "by": -1,
+            "how": "you brought her before the Council, forcing her hand on the stair",
+            "want": "to keep what she chose hidden, or shape how it is learned",
             "from": "mind",
             "secret": true
           }
@@ -2421,7 +2436,28 @@
       "nameRevealed": true,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lean%20hauler%20with%20a%20coil%20over%20one%20shoulder%20and%20a%20hand%20resting%20on%20the%20line%2C%20walking%20just%20ahead%20of%20you.%2C%20character%20portrait%2C%20named%20Corv%20Ivar%20Quarrie%2C%20man%2C%20Dray%20Pell's%20lead%20man%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=99950&nologo=true",
       "_portraitTier": "devoted",
-      "fullName": "Corv Ivar Quarrie"
+      "fullName": "Corv Ivar Quarrie",
+      "regard": {
+        "days": [
+          7
+        ],
+        "big": 1,
+        "log": [
+          {
+            "day": 7,
+            "scene": "17:7",
+            "turn": 21,
+            "did": "served",
+            "by": 0,
+            "how": "you asked him to bring the Council, trusting his judgment and his hands",
+            "want": "to be trusted with the hard work, not just the heavy loads",
+            "from": "mind",
+            "cost": "you gave up control of how the moment unfolds",
+            "big": true,
+            "held": "devotion takes ten days of knowing each other (1 so far), and help on four different days (1 so far), and three promises kept, debts paid or risks taken for them (1 so far)"
+          }
+        ]
+      }
     },
     "broad-tuck-brother": {
       "id": "broad-tuck-brother",
@@ -12372,8 +12408,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797367573636,
-  "rev": 588,
+  "updatedAt": 1797367578203,
+  "rev": 591,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -18371,15 +18407,15 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 29,
+    "asked": 30,
     "failed": 0,
-    "ms": 43589,
-    "read": 93910,
-    "wrote": 2026,
+    "ms": 46340,
+    "read": 97469,
+    "wrote": 2134,
     "against": 1,
     "out": 1,
     "untold": 0,
-    "dropped": 14,
+    "dropped": 15,
     "log": [
       {
         "day": 7,
@@ -18403,12 +18439,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 7,
-        "kind": "out",
-        "words": "seeded false witness accounts to hide the deliberate act",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 7,
         "kind": "out",
@@ -18462,6 +18492,12 @@
         "kind": "out",
         "words": "Hessa said a woman in a grey cantor's stole went into the Warden Council's hall unannounced, the door opened for her before she knocked.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "the woman with the slate has already looked past you to Ilse, and her mouth tightens",
+        "why": "that line is no secret"
       }
     ]
   },
@@ -18725,7 +18761,7 @@
         "costed": 2,
         "plain": 55687,
         "kept": 66240,
-        "checked": 1,
+        "checked": 2,
         "read": 66240
       }
     }
@@ -18817,15 +18853,15 @@
     },
     "n": 21,
     "since": "2026-12-14T23:05:27.540Z",
-    "beats": 21,
-    "asked": 20,
+    "beats": 22,
+    "asked": 21,
     "failed": 0,
-    "ms": 35508,
-    "read": 27985,
-    "wrote": 3024,
+    "ms": 39401,
+    "read": 30005,
+    "wrote": 3326,
     "up": 1,
-    "down": 4,
-    "held": 6,
+    "down": 5,
+    "held": 7,
     "talk": 0,
     "moves": [
       {
@@ -18961,6 +18997,32 @@
         "now": 5,
         "want": "that this stays hidden: my hand in sealing both and feeding What Wakes Beneath",
         "how": "you had his account read aloud before he could speak or shape it",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 7,
+        "id": "corv-lead-man",
+        "name": "Corv Quarrie",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "to be trusted with the hard work, not just the heavy loads",
+        "how": "you asked him to bring the Council, trusting his judgment and his hands",
+        "held": "devotion takes ten days of knowing each other (1 so far), and help on four different days (1 so far), and three promises kept, debts paid or risks taken for them (1 so far)",
+        "from": "mind",
+        "cost": "you gave up control of how the moment unfolds"
+      },
+      {
+        "day": 7,
+        "id": "ilse-corvane-hathe",
+        "name": "Ilse Corvane Hathe",
+        "was": 5,
+        "by": -1,
+        "now": 4,
+        "want": "to keep what she chose hidden, or shape how it is learned",
+        "how": "you brought her before the Council, forcing her hand on the stair",
         "held": "",
         "from": "mind",
         "secret": true

@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.23 (CCODE-867 to 878).
+For Aevi. This covers 2.39.12 to 2.39.24 (CCODE-867 to 879).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -89,3 +89,12 @@ So growing a level a season with no play is right: the calendar is the floor eve
 Now both ends are the world's. A meeting is written with the world day too, and the day the person came to be beside it, so somebody first heard of and met later counts from when they were minted. Meetings written before this have only the character's day; each is dated once when its save loads, from the deeds and companion bonds, which carry both days. It takes the last moment of play on that day, so nobody gets more time than the record shows. On Silas, Pell (met on his day 1) is dated world day 14 and Fendt (his day 3) world day 17.
 
 The report now has the calendar as its own column. Across the same 38 people: 16 levels from the calendar, 98 from meetings, 3 from work.
+
+2.39.23 also fixes three save checks that your Session 54 saves had turned red on main. Each was a field a save holds that no schema or ontology declared: `levelRefill` and `ladderBonusPaid` (mine, from 2.39.17 and 2.39.18), and `statusSince` on a person folded in from the shared world's record (CCODE-385). They're declared now, with `ladderPaid`, `statusBy`, `roleBy` and the new `mintedWorldDay`.
+
+## 2.39.24 (CCODE-879): your two from the live playtest
+
+- **F318, a helper's roll.** The roll line now starts with whose roll it is ("Corv Quarrie’s roll — d100: 79 vs 76"), and "Why this number?" explains it in their name: "CORV QUARRIE’S ROLL… Corv Quarrie succeeds on 76 or under… ← Corv Quarrie’s base". When they might refuse and you rolled the asking, that roll is still yours. The "agility (defence) +12" on Quill's reading came from the act's "careful" tag, which counted any careful act as a dodge. It now counts only when the body moves, the same rule gear has followed since F8 (§439). A careful climb still gets it; guarding, blocking and bracing always do.
+- **F319, the pre-fight card.** "407" is gone: it was the group's summed power, nobody's measure. The first line says who the foe is weighed against ("beneath notice — threat 45 against you and the 1 with you"). With company, the next two say they're you alone ("Against you alone, their craft is a match for yours"). Alone, the card reads as before, without the sum. A card already on the page keeps the words it was made with.
+
+I checked both in the browser on the test character: the card from a test fight, and the explanation through the game's own "Why this number?" handler. A real turn with a helper needs the GM, which I can't run here, so the roll line itself is covered by the checks (§565) and not yet seen live.

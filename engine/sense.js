@@ -147,6 +147,8 @@ const APPR_REL = (mine, theirs, tol) => {
   return "same";
 };
 const APPR_WORD = { high: "outmatches you", same: "a match for you", low: "beneath you" };
+// ⛔ CCODE-879 (Aevi's F319): with company, the band weighs the foe against the whole group and these two against the player alone, so say so
+const APPR_ALONE = { high: "better than yours", same: "a match for yours", low: "beneath yours" };
 const apprPeak = (attrs = {}, keys) => Math.max(0, ...keys.map(k => Number(attrs[k]) || 0));
 
 /** What is this opponent AFTER? Read from the def's own tags — never invented. */
@@ -204,7 +206,9 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   return { skill, prowess, disposition: dispositionOf(def, content), threat: band, threatScore: threat,
     power, band: rung, counsel: finalCounsel,
     solo, group: group ? { size: group.size, power } : null,
-    lines: [{ label: "how they stand to you", rel: rung.key, text: `${rung.label} — threat ${threat} against ${group ? `you and the ${group.size - 1} with you, ${power}` : `your ${power}`}` },
-            { label: "craft", rel: skill, text: `Their craft ${APPR_WORD[skill]}` },
-            { label: "prowess", rel: prowess, text: `Their physical prowess ${APPR_WORD[prowess]}` }] };
+    // ⛔ CCODE-879 (Aevi's F319: "'407' is nobody's word"). The power a foe is weighed against is the engine's sum, not anybody's measure, so
+    // the band names WHO it is weighed against and drops the sum; the foe's own threat stays. `power` stays on the result for the code.
+    lines: [{ label: "how they stand to you", rel: rung.key, text: `${rung.label} — threat ${threat} against ${group ? `you and the ${group.size - 1} with you` : "you"}` },
+            { label: "craft", rel: skill, text: group ? `Against you alone, their craft is ${APPR_ALONE[skill]}` : `Their craft ${APPR_WORD[skill]}` },
+            { label: "prowess", rel: prowess, text: group ? `Against you alone, their physical prowess is ${APPR_ALONE[prowess]}` : `Their physical prowess ${APPR_WORD[prowess]}` }] };
 }

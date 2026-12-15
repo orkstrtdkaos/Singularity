@@ -157,7 +157,9 @@ export function successChance(ctx) {
     // aptitude fires rather than banked into a field nothing reads (SNG-356 left these deliberately
     // unwired for exactly that reason).
     const ladder365 = rules.subAttributeLadder;
-    if (ladder365 && hasTag("defend", "guard", "block", "brace", "careful")) {
+    // ⛔ CCODE-879 (Aevi's F318: Quill's reading of a page aloud carried "agility (defence) +12"). "Careful" is a dodge only when the body
+    // moves: the same rule that keeps a road pack from helping you read (F8, §439). Guarding, blocking and bracing are always the body's.
+    if (ladder365 && (hasTag("defend", "guard", "block", "brace") || (hasTag("careful") && action.attribute === "physical"))) {
       const agi = rateValue(ladder365, character, "agility");
       if (agi) add("agility (defence)", agi);
     }

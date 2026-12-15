@@ -19014,7 +19014,7 @@ console.log("\n── §239 · what a number is a number OF ──");
       && !/This roll lands/.test(A239),
     "a percentage that says it is 'a different question' without naming the question is the same omission one level up");
   check("§239 + CCODE-493: …and it knows WHOSE roll it is — one renderer served both and spoke to the player either way",
-    /const who = bd\.who \|\| null;/.test(A239) && /const theirs = who\?\.side === "opponent";/.test(A239)
+    /const who = bd\.who \|\| null;/.test(A239) && /const theirs = who\?\.side === "opponent" \|\| who\?\.side === "helper";/.test(A239)   /* CCODE-879 (F318): a helper's roll is theirs too */
       && /← \$\{possess\} base/.test(A239)
       && /who: side === "you" \? \{ side: "player", name: character\.name \}/.test(A239),
     "Erik: \"It's THEIR roll and it's saying ← 'your base'??? that makes no sense.\"");
@@ -44886,7 +44886,7 @@ console.log("\n── §562 · Who comes for a group (CCODE-876) ──");
   const a1 = SE.appraiseOpponent(me, foe, sheet, C562.rules, sb, sb.appraisal || {});
   const a2 = SE.appraiseOpponent(me, foe, sheet, C562.rules, sb, { ...(sb.appraisal || {}), group: { size: 3, power: solo * 3 } });
   check(`§562: ⛔ THE CARD SIZES THE FOE AGAINST THE GROUP that will fight it: "${a1.band.label}" alone, "${a2.band.label}" with two beside you`,
-    a1.band.key === "hard" && ["trivial", "beneath"].includes(a2.band.key) && /against you and the 2 with you, /.test(a2.lines[0].text) && /against your \d+$/.test(a1.lines[0].text) && a2.solo === solo);
+    a1.band.key === "hard" && ["trivial", "beneath"].includes(a2.band.key) && /against you and the 2 with you$/.test(a2.lines[0].text) && /against you$/.test(a1.lines[0].text)   /* CCODE-879 (F319): no bare sum */ && a2.solo === solo);
 }
 
 /* ═════ §563 — PEOPLE GROW BY THE WEIGHT OF WHAT THEY DID (CCODE-877) ═════ */
@@ -44996,6 +44996,42 @@ console.log("\n── §564 · A person's time runs on the world clock (CCODE-87
     && si.npcRegistry.pell?.firstMet?.worldDay === 14 && si.npcRegistry.fendt?.firstMet?.worldDay === 17 && JSON.stringify(si.npcRegistry) === again);
   check("§564: the trend report reads each save as its next load will, and counts the calendar as its own column",
     /levels from the calendar/.test(rd("tests/balance_sim.mjs")) && /clockNowPair\(s\)/.test(rd("tests/balance_sim.mjs")) && /TIME KNOWN RUNS ON THE WORLD CLOCK AT BOTH ENDS, FROM WHEN THEY WERE MINTED/.test(rd("engine/npcsheet.js")));
+}
+
+/* ═════ §565 — A HELPER'S ROLL IS THEIRS, AND THE CARD SAYS WHO IT WEIGHS (CCODE-879) ═════ */
+// Aevi's live playtest of 2.39.22 with Erik: F318 ("Why this number?" said "YOUR ROLL... your base" when Corv's sheet rolled) and F319 ("407" is nobody's word).
+console.log("\n── §565 · A helper's roll is theirs; the card says who it weighs (CCODE-879) ──");
+{
+  const A = rd("app.js");
+  check("§565: ⛔ A HELPER'S ROLL IS NAMED ON THE LINE AND EXPLAINED IN THEIR NAME — \"Corv Quarrie’s roll — d100: 79 vs 76\", and \"CORV QUARRIE’S ROLL… Corv Quarrie’s base\"; a refusal is the player's own asking, and stays theirs",
+    /const hands879 = r\.doneBy\?\.name && r\.doneBy\.asked !== "refused" \? r\.doneBy\.name : null;/.test(A)
+    && /\.\.\.\(hands879 \? \{ who: \{ side: "helper", name: hands879 \} \} : \{\}\)/.test(A)
+    && /<div class="roll-receipt">\$\{hands879 \? `\$\{esc\(hands879\)\}’s roll — ` : ""\}d100: \$\{r\.roll\} vs \$\{chanceCell\}/.test(A)
+    && /const theirs = who\?\.side === "opponent" \|\| who\?\.side === "helper";/.test(A)
+    && /const title = theirs \? `\$\{nm\.toUpperCase\(\)\}’S ROLL` : "YOUR ROLL";/.test(A) && /const possess = theirs \? `\$\{nm\}’s` : "your";/.test(A));
+  const { loadContentHeadless: lch565 } = await import("./headless_content.mjs");
+  const C565 = await lch565();
+  const { resolveAction } = await import("../engine/resolve.js");
+  const ch = { attributes: { physical: 3, mental: 3, social: 3, practical: 3 }, subAttributes: { agility: 12, reason: 7 }, energy: 100, level: 5 };
+  const labels = (action) => (resolveAction({ character: ch, action: { difficulty: 0, axes: {}, ...action }, location: {}, rules: C565.rules }, () => 0.5).breakdown?.components || []).map(c => String(c.label));
+  const reading = labels({ label: "read the account aloud, word for word", attribute: "mental", subAttribute: "reason", tags: ["careful"] });
+  const climbing = labels({ label: "climb the wall carefully", attribute: "physical", subAttribute: "agility", tags: ["careful"] });
+  const guarding = labels({ label: "guard the door", attribute: "social", tags: ["guard"] });
+  check(`§565: ⛔ CAREFUL IS A DODGE ONLY WHEN THE BODY MOVES: a careful reading takes no "agility (defence)" (${reading.filter(l => /agility/.test(l)).join() || "none"}), a careful climb does, and a guard always does`,
+    !reading.includes("agility (defence)") && climbing.includes("agility (defence)") && guarding.includes("agility (defence)"));
+  const SE = await import("../engine/sense.js"), TH = await import("../engine/threat.js");
+  const sb = C565.skillBattle.engine;
+  const me = { attributes: { physical: 4, mental: 4, social: 4, practical: 4 }, abilities: [{ abilityId: "x", level: 2 }] };
+  const solo = TH.characterPower(me, sb.appraisal?.power || {});
+  const foe = { opponent: { threat: 45 } }, sheet = { attributes: { physical: 4, practical: 4 }, skills: [{ tier: 1 }] };
+  const one = SE.appraiseOpponent(me, foe, sheet, C565.rules, sb, sb.appraisal || {});
+  const four = SE.appraiseOpponent(me, foe, sheet, C565.rules, sb, { ...(sb.appraisal || {}), group: { size: 4, power: solo * 4 } });
+  const texts = (a) => a.lines.map(l => l.text);
+  check(`§565: ⛔ THE CARD SAYS WHO EACH LINE WEIGHS, AND NO BARE SUM: with company "${texts(four).join(" / ")}"; alone "${texts(one).join(" / ")}"`,
+    /^.+ — threat 45 against you and the 3 with you$/.test(four.lines[0].text) && /^Against you alone, their craft is (better than|a match for|beneath) yours$/.test(four.lines[1].text)
+    && /^Against you alone, their physical prowess is (better than|a match for|beneath) yours$/.test(four.lines[2].text)
+    && /^.+ — threat 45 against you$/.test(one.lines[0].text) && /^Their craft (outmatches you|a match for you|beneath you)$/.test(one.lines[1].text)
+    && !texts(four).concat(texts(one)).some(t => new RegExp(`\\b${Math.round(solo * 4)}\\b|\\b${Math.round(solo)}\\b`).test(t)) && four.power === Math.round(solo * 4));
 }
 
 /* ══════════ REPORT ══════════ */

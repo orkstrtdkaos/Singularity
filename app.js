@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.23";
+const APP_VERSION = "2.39.24";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -836,7 +836,8 @@ function showBreakdownPopover(bd) {
   // a side and a name, filled in at the four call sites that know. ⛑ Absent, it reads as the player's, which
   // is what the three non-contest call sites are.
   const who = bd.who || null;
-  const theirs = who?.side === "opponent";
+  // ⛔ CCODE-879 (Aevi's F318): somebody asked to do the work rolled on their own sheet (CCODE-874), so it is their roll, their base
+  const theirs = who?.side === "opponent" || who?.side === "helper";
   const nm = who?.name || (theirs ? "They" : "You");
   const possess = theirs ? `${nm}’s` : "your";
   const lines = comps.map(c => {
@@ -32710,9 +32711,12 @@ function renderPlay(turn, opts = {}) {
       // SNG-084 Ph2: one contextual ⓘ on the roll — why it was hard (novel), suddenly easy (discovery), or the d100-vs-chance basics.
       const rollHelp = r.action?.novel ? infoDot("roll.novel") : (r.usedDiscovery || r.action?.discoveryBonus) ? infoDot("roll.discovery") : infoDot("roll.difficulty");
       // SNG-106: the chance is tappable → the full component breakdown (only when this turn retained one).
-      const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : `${r.chance}`;
+      // ⛔ CCODE-879 (Aevi's F318: "Why this number?" said "YOUR ROLL... your base" when Corv's sheet rolled). A helper's roll is THEIRS: named
+      // on the line, and explained in their name. A refusal is the player's own asking, so it stays the player's.
+      const hands879 = r.doneBy?.name && r.doneBy.asked !== "refused" ? r.doneBy.name : null;
+      const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, ...(hands879 ? { who: { side: "helper", name: hands879 } } : {}), roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : `${r.chance}`;
       _lastRoll = r;   // CCODE-751 (U14): so Ask GM can be asked about it
-      main += `<div class="roll-receipt">d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span> ${rollHelp}${helpers}</div>${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
+      main += `<div class="roll-receipt">${hands879 ? `${esc(hands879)}’s roll — ` : ""}d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span> ${rollHelp}${helpers}</div>${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
       // SNG-246 Fix D: the encounter's mechanical receipt line — the round result SHOWN (not inferred from
       // prose). SNG-252 §2b: it renders here only when the encounter has ENDED. While one is live the ribbon
       // owns it (persisted as state._lastReceipt), because "fold it IN, not floating" is the whole point of

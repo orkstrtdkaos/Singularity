@@ -1335,6 +1335,18 @@
             "want": "maintain control of how much Maren learns and when",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 4,
+            "scene": "6:4",
+            "turn": 18,
+            "did": "served",
+            "by": 0,
+            "how": "you attempted the system and it collapsed before you could read it",
+            "want": "maintain control of how much you learn and when",
+            "from": "mind",
+            "secret": true,
+            "held": "they are on the other side of “The Thin Door”"
           }
         ],
         "against": {
@@ -8555,8 +8567,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797310416697,
-  "rev": 309,
+  "updatedAt": 1797310448712,
+  "rev": 312,
   "corrections": [
     {
       "kind": "purse",
@@ -11194,11 +11206,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 40,
+    "asked": 41,
     "failed": 0,
-    "ms": 51458,
-    "read": 112589,
-    "wrote": 2642,
+    "ms": 52285,
+    "read": 115329,
+    "wrote": 2665,
     "against": 1,
     "out": 2,
     "untold": 0,
@@ -12359,7 +12371,7 @@
         "costed": 24,
         "plain": 138613,
         "kept": 1039537,
-        "checked": 20,
+        "checked": 21,
         "read": 705004,
         "out": 2
       }
@@ -12895,7 +12907,8 @@
       "beats": 0,
       "at": "wellspring_gate_yard",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "bent": 1
     }
   ],
   "_caseNo": 23,
@@ -12935,7 +12948,7 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 14,
+    "asked": 15,
     "failed": 0,
     "cut": 2,
     "mystery": 13,
@@ -12950,9 +12963,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 300098,
-    "read": 78053,
-    "wrote": 24854,
+    "ms": 332069,
+    "read": 84497,
+    "wrote": 27644,
     "log": [
       {
         "day": 2,
@@ -13166,9 +13179,16 @@
         "is": "over",
         "by": "told",
         "beats": 6
+      },
+      {
+        "day": 4,
+        "id": "m23",
+        "ask": "Maren's four-ring drawing will not resolve where a gap would open to the hillside",
+        "is": "bent",
+        "to": "The Thin Door"
       }
     ],
-    "bent": 4
+    "bent": 5
   },
   "_opUnknown": {
     "names": 6
@@ -13201,15 +13221,15 @@
     },
     "n": 18,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 17,
-    "asked": 17,
+    "beats": 18,
+    "asked": 18,
     "failed": 0,
-    "ms": 33290,
-    "read": 24612,
-    "wrote": 2740,
+    "ms": 35071,
+    "read": 26047,
+    "wrote": 2897,
     "up": 1,
     "down": 7,
-    "held": 8,
+    "held": 9,
     "talk": 2,
     "moves": [
       {
@@ -13419,6 +13439,19 @@
         "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
         "how": "you asked her to name the hand that shut the door, pressing for what she guards",
         "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -1,
+        "by": 0,
+        "now": -1,
+        "want": "maintain control of how much you learn and when",
+        "how": "you attempted the system and it collapsed before you could read it",
+        "held": "they are on the other side of “The Thin Door”",
         "from": "mind",
         "secret": true
       }

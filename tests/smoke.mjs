@@ -11189,7 +11189,7 @@ await (async () => {
 
   // §3: the wheel is the browse+highlight surface — suggestion picks lit, standing-locked capstones dimmed as "later".
   check("218 §3: the suggestion's picks populate wheelRecommended (heuristic AND the LLM upgrade)", /wheelRecommended = new Set\(suggestions\.map/.test(appSrc218b) && /wheelRecommended = new Set\(picks\.map/.test(appSrc218b));
-  check("218 §3: buildWheelModel stamps `recommended` + `aspirational` onto each node (§1 flag reused)", /recommended: wheelRecommended\.has\(ab\.id\)/.test(appSrc218b) && /aspirational: !isOwned && !g\.ok && g\.gate === "standing"/.test(appSrc218b));
+  check("218 §3: buildWheelModel stamps `recommended` + `aspirational` onto each node (§1 flag reused)", /recommended: (?:!!sheet && )?wheelRecommended\.has\(ab\.id\)/.test(appSrc218b) && /aspirational: !isOwned && !g\.ok && g\.gate === "standing"/.test(appSrc218b));
   check("218 §3: the wheel node carries recommended/aspirational classes (lit halo / dimmed 'later')", /nd\.recommended && !nd\.owned \? "recommended"/.test(appSrc218b) && /nd\.aspirational \? "aspirational"/.test(appSrc218b));
   check("218 §3: level-up opens the wheel as the browse surface; the wheel returns to level-up (wheelReturnTo)", /wheelReturnTo = "levelup"; wheelLearnMode = true; renderSkillWheel\(\)/.test(appSrc218b) && /rt === "levelup"\) renderLevelUp\(\)/.test(appSrc218b));
   const cssSrc218 = readFileSync(join(root, "style.css"), "utf8");
@@ -20206,7 +20206,7 @@ await (async () => {
       && /dom-done"\)\.onclick[\s\S]{0,200}?renderAbilityStep\(\)/.test(appSrc224));
 
     check("CCODE-224: the create screen and the level-up screen share ONE wheel model (buildWheelModel takes the sheet)",
-      /function buildWheelModel\(sheet = character\)/.test(appSrc224) && /buildWheelModel\(creationSheet\(state\)\)/.test(appSrc224));
+      /function buildWheelModel\(sheet = character(?:, \{ catalog = null \} = \{\})?\)/.test(appSrc224) && /buildWheelModel\(creationSheet\(state\)\)/.test(appSrc224));
   }
 
   // 5q · ⛔ CCODE-227 (Erik backlog 7, step 1) — conditions.js CAN NOW FIRE IN PLAY. It shipped green with

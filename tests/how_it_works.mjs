@@ -34608,7 +34608,7 @@ console.log("\n── §401 · the peoples beside the wheel ──");
     && /if \(nd\.reachable\) cur\.can\+\+; if \(nd\.owned\) cur\.owned\+\+/.test(A401));
   check("§401: ⛔ …and tapping one HOLDS it, through the same set the wheel's own chips use",
     /data-wheel-people="\$\{esc\(s\.traditionId\)\}"/.test(A401)
-    && /wheelSelTrads\.has\(tid\)\) wheelSelTrads\.delete\(tid\); else wheelSelTrads\.add\(tid\)/.test(A401));
+    && /wheelSelTrads\.has\(tid\)\) wheelSelTrads\.delete\(tid\); else \{? ?wheelSelTrads\.add\(tid\)/.test(A401));   // CCODE-850: the add may also fly the island there
 
   /* ---- 3 · ⛔ USABLE WITH NO POINTS, AND IT SAYS WHY ---- */
   // ⛔ A SURFACE THAT LOOKS BROKEN WHEN YOU HAVE NOTHING TO SPEND is the thing this item exists to stop.
@@ -43920,6 +43920,87 @@ console.log("\n── §534 · a save that is its own, a room kept, an hour an a
   check("§534: a person met is no longer \"not yet met\": on their record once met, and to the craft writer", N.metNow("A bonesetter. Named by Ilse; not yet met.") === "A bonesetter. Named by Ilse." && N.metNow("Keeps the old counts. Not yet met.") === "Keeps the old counts." && N.metNow("Has met everyone.") === "Has met everyone."
     && !/not yet met/.test(NS.craftsAskFor({ name: "Carol", met: 14, description: "A bonesetter. Named by Ilse; not yet met." }, ["sets bones"], { verbs: ["mend"] }).user));
   check("§534: …and a person's page shows the crafts they earned, with what they were seen doing", /Crafts of their own/.test(A) && /\$\{\(own => own\.length \?/.test(A) && /ownCraftsShown\(rec\)/.test(A));
+}
+
+/* ═════ §535 — THE ENERGY MAP: THE CRAFTS DRAWN WHERE THEIR ENERGY LIVES (CCODE-850; spec §27, Erik and Aevi, 2026-12-14) ═════ */
+// Erik: "things that are angelic and light are up in the air (higher the higher the tier), darkness is underground, chaos is an area with fantasy creatures and wild
+// stuff, unmakers have stuff constantly being taken apart and disappearing." Decided "Toggle": the wheel's 3D mode, one place to learn crafts, two ways to see them.
+// Steps 1 to 3: energy_map.json and the world view, the Mine lens on the real learn gate, the in-use families.
+console.log("\n── §535 · the energy map (CCODE-850) ──");
+{
+  const A = rd("app.js"), D = rd("engine/energymap_draw.js"), ST = rd("engine/state.js"), E = await import("../engine/energymap.js"), DR = await import("../engine/energymap_draw.js");
+  const { loadContentHeadless: lch535 } = await import("./headless_content.mjs"), TR = await import("../engine/traditions.js");
+  const cfg = JSON.parse(rd("content/packs/core/rules/energy_map.json")), C = await lch535();
+  const ring = (C.traditionIndex.stations || []).slice().sort((a, b) => a.position - b.position).map(s => s.traditionId), n = ring.length, seat = t => ring.indexOf(t);
+  // 1 · where things are lives in content
+  const motifs = new Set([...D.matchAll(/^\s{4}([a-z_]+)\(a, g, p\) \{/gm)].map(m => m[1]));
+  check("§535: every tradition on the ring has a row in energy_map.json: a layer, a height and a rise, a domain, a motif the drawer has, and a plain line of what it looks like",
+    ring.length === 24 && ring.every(t => { const r = cfg.traditions[t]; return r && ["sky", "floating", "surface", "under"].includes(r.layer) && Number.isFinite(r.base) && Number.isFinite(r.perTier) && r.domain && motifs.has(r.motif) && /\w{4,}/.test(r.expresses || ""); }), [...motifs].length);
+  check("§535: ⛔ Erik's vertical rule: light and the angelic stand in the sky and climb with the tier; the dark and the demonic lie under the rock and sink with it",
+    ["blazeborn", "verist", "seraphic"].every(t => cfg.traditions[t].layer === "sky" && cfg.traditions[t].perTier > 0) && ["umbral", "abyssal"].every(t => cfg.traditions[t].layer === "under" && cfg.traditions[t].perTier < 0)
+    && cfg.traditions.churnfolk.motif === "wild_serpents" && cfg.traditions.unmaker.motif === "coming_apart");
+  check("§535: the map is loaded with the other rules, last in the wave (the SNG-648 rule), and handed to the app as rules.energyMap",
+    /nemesisRule, energyMapDoc\] = await Promise\.all\(\[/.test(ST) && /loadRule\("energy_map", null\),\n  \]\);/.test(ST) && /if \(energyMapDoc\) rules\.energyMap = energyMapDoc;/.test(ST) && !!C.rules.energyMap?.traditions?.umbral
+    && rd("content/packs/core/manifest.json").includes('"rules/energy_map.json"'));
+  // a craft's place is worked out, never stored, never moved
+  const crafts = Object.values(C.abilities).map(ab => { const tr = TR.traditionOf(ab, C.traditionIndex), pos = tr && !TR.isFolkTradition(tr, C.traditionIndex) ? seat(tr) : -1; return { id: ab.id, name: ab.name, tier: Math.max(1, Math.min(5, Number(ab.tier ?? ab.levelReq) || 1)), pos, kind: pos >= 0 ? "pole" : "folk" }; });
+  const one = E.placeCrafts(crafts, ring, cfg), two = E.placeCrafts([...crafts].reverse(), ring, cfg), byId = new Map(two.map(c => [c.id, c]));
+  check("§535: ⛔ a craft's place comes from the catalogue and the ring alone: the same spot whatever order the catalogue arrives in, and nothing is written onto the crafts",
+    one.every(c => { const d = byId.get(c.id); return d && d.r === c.r && d.ang === c.ang && d.y === c.y; }) && crafts.every(c => c.r === undefined), `${one.filter(c => c.kind === "pole").length} on the ring`);
+  const poles = one.filter(c => c.kind === "pole");
+  check("§535: the antipodes still face each other: Light up in the sky stands across the island from the Dark under the rock",
+    Math.abs(Math.abs(E.seatAngle(seat("blazeborn"), n) - E.seatAngle(seat("umbral"), n)) - Math.PI) < 1e-9
+    && poles.filter(c => ring[c.pos] === "blazeborn").every(c => c.y > 0) && poles.filter(c => ring[c.pos] === "umbral").every(c => c.y < 0));
+  check("§535: nothing under the ground pokes out through the side of the rock", poles.filter(c => c.y < 0).every(c => c.r <= 0.9 * E.domeR(c.y) + 1e-9), poles.filter(c => c.y < 0).length);
+  const sera = poles.filter(c => ring[c.pos] === "seraphic"), umb = poles.filter(c => ring[c.pos] === "umbral"), hi = (l, t) => l.filter(c => c.tier === t).map(c => c.y);
+  check("§535: higher the higher the tier: a seraphic capstone stands above its tier I crafts, an umbral one lies below its own",
+    Math.min(...hi(sera, Math.max(...sera.map(c => c.tier)))) > Math.max(...hi(sera, 1)) && Math.max(...hi(umb, Math.max(...umb.map(c => c.tier)))) < Math.min(...hi(umb, 1)));
+  const br = E.placeCrafts([{ id: "x", name: "X", tier: 2, pos: -1, kind: "braid", from: [seat("umbral"), seat("blazeborn")] }, { id: "y", name: "Y", tier: 2, pos: -1, kind: "braid", from: [seat("umbral"), seat("veilwright")] }], ring, cfg);
+  check("§535: a braid stands between its two traditions, by the hearth when they are antipodes and out near the rim when they are neighbours", br[0].r < 0.3 && br[1].r > 0.6 && br.every(c => c.layer === "braid"));
+  // 4 · crafts in use, first pass
+  check("§535: a craft in use is shown by the first of the eight families its functions fall in, and one with none holds steady",
+    E.inUseOf(["RESTORE", "HARM"], cfg).family === "HARM" && E.inUseOf(["KNOW"], cfg).says === "reveals" && E.inUseOf([], cfg).family === "SUSTAIN"
+    && cfg.inUse.order.every(f => new RegExp(`\\n    ${f}\\(c, col, k\\) \\{`).test(D)));
+  // 5 · the lens is the wheel's own gate, and the filters are the wheel's own
+  check("§535: ⛔ the Mine lens lights what the wheel's own model says, `reachable` being canLearnAbility, the one gate; with no character every craft is the world's",
+    /lens: !sheet \? "world" : nd\.owned \? "mine" : nd\.reachable \? "now" : "later"/.test(A) && /const g = !sheet \? \{ ok: false, gate: "world" \} : isOwned \? \{ ok: false, gate: "owned" \} : canLearnAbility\(/.test(A));
+  check("§535: …and the island hides exactly what the wheel's filters hide, through the same wheelRejects call, owned crafts dropped when browsing to learn",
+    /const shown = m\.nodes\.filter\(nd => !\(wheelLearnMode && nd\.owned && !nd\.braid\) && !wheelRejects\(nd, \{ fnFilter: wheelFnFilter, suggestOnly: wheelSuggestFilter,\s+buyableOnly: wheelBuyableFilter, selTrads: wheelSelTrads \}\)\)/.test(A));
+  check("§535: the toggle remembers the player's last choice, and the craft's card (with Learn) is the wheel's own card",
+    /const ISLAND_KEY = "singularity\.wheelMode";/.test(A) && /const island = islandOn\(\) && !!islandCfg\(\)\.traditions;/.test(A) && /onPick: n => renderSkillWheel\(n \? n\.id : null, status\)/.test(A)
+    && /data-wheelmode="island"/.test(A));
+  check("§535: the world's map opens from the Library with no character: every authored craft, no gate asked", /renderEnergyMapWorld\(\(\) => renderLibrary\(catIdx, entryId\)\)/.test(A) && /buildWheelModel\(null, \{ catalog: cat \}\)/.test(A));
+  // the drawer: run it headless, on a canvas that only counts
+  const calls = { arc: [], nan: 0 }, ctx = new Proxy({}, { get(_, k) {
+    if (k === "measureText") return () => ({ width: 40 }); if (k === "createLinearGradient") return () => ({ addColorStop() {} });
+    if (k === "getTransform") return () => ({ a: 1, d: 1, e: 0, f: 0 });
+    return (...a) => { if (a.some(v => typeof v === "number" && !Number.isFinite(v))) calls.nan++; if (k === "arc") calls.arc.push(a[0]); };
+  }, set() { return true; } });
+  const frames = []; const g = globalThis;
+  const was = { raf: g.requestAnimationFrame, caf: g.cancelAnimationFrame, win: g.window };
+  g.requestAnimationFrame = f => { frames.push(f); return frames.length; }; g.cancelAnimationFrame = () => {}; g.window = { devicePixelRatio: 1, addEventListener() {}, removeEventListener() {} };
+  const canvas = { isConnected: true, width: 0, height: 0, style: {}, classList: { add() {}, remove() {} }, getContext: () => ctx, getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 }), addEventListener() {}, removeEventListener() {} };
+  const nodes = one.slice(0, 200).map(c => ({ id: c.id, name: c.name, tier: c.tier, pos: c.pos, kind: c.kind, families: [], lens: "world", inUse: E.inUseOf([], cfg) }));
+  const seats = ring.map(t => ({ name: t, domain: cfg.traditions[t].domain }));
+  const run = k => { for (let i = 0; i < k; i++) { const f = frames.shift(); if (f) f(performance.now() + i * 16); } };
+  let api, threw = null;
+  try {
+    api = DR.mountEnergyMap(canvas, { nodes, ring, seats, cfg, reduced: false });
+    run(30); const spread = Math.max(...calls.arc) - Math.min(...calls.arc);
+    api.focusNode(nodes[0]); run(40); api.focusSeat(seat("abyssal")); run(40); api.setFilter({ dom: "Light", q: "a" }); run(5); api.update({ visible: nodes.slice(0, 10).map(c => c.id), selectedId: nodes[3].id }); run(20);
+    canvas.isConnected = false; run(3); const stopped = frames.length === 0; canvas.isConnected = true; api.resize(); const woke = frames.length === 1;
+    check("§535: ⛔ the island draws across the canvas, not in a corner (a comment once swallowed the line that sizes it), with no number that isn't one, through a fly to a craft, a corner and a filter",
+      spread > 400 && calls.nan === 0, `${Math.round(spread)}px wide, ${calls.arc.length} dots`);
+    check("§535: off the page it stops drawing, and put back it starts again", stopped && woke);
+    api.destroy();
+    // reduced motion: nothing moves
+    calls.arc = []; const api2 = DR.mountEnergyMap(canvas, { nodes, ring, seats, cfg, reduced: true }); run(2); const a1 = calls.arc.slice(); calls.arc = []; run(1); const a2 = calls.arc.slice(); api2.destroy();
+    check("§535: ⛑ with reduced motion asked for, the island stands still: two frames apart, every dot in the same place", a1.length > 0 && a1.length === a2.length && a1.every((x, i) => x === a2[i]));
+  } catch (err) { threw = err; } finally { g.requestAnimationFrame = was.raf; g.cancelAnimationFrame = was.caf; g.window = was.win; }
+  check("§535: the drawer ran headless without throwing", !threw, threw?.message);
+  check("§535: §7's faults: a star behind the eye is not drawn, what stands in front of the focus is faded, the under-rock is seen only from the near side, labels go front first where there's room",
+    /if \(q\.z > -5 && q\.z < 2\.5\) dot\(s,/.test(D) && /const fadeFor = \(z, fz\) =>/.test(D) && /if \(UNDER\.has\(p\)\) \{ const al = Math\.max\(0, Math\.min\(1, 0\.15 \+ \(z \+ 0\.05\) \* 1\.6\)\)/.test(D)
+    && /boxes\.some\(b => bx\[0\] < b\[2\]/.test(D));
 }
 
 /* ══════════ REPORT ══════════ */

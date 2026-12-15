@@ -1,0 +1,57 @@
+{
+  "_meta": {
+    "id": "energy_map",
+    "version": "1.0.0",
+    "spec": "po/SPEC_aevi_agent_architecture.md §27 (Erik, 2026-12-14). The skill wheel's 3D mode: every craft set where its energy lives.",
+    "_how": "Each tradition's corner of the floating island: its layer (sky, floating, surface or under), the height its tier I crafts stand at and how far each tier rises or sinks (`base`, `perTier`, in island radii, the rim at 1), the motif drawn around its crafts, and in one plain line what its energy looks like. A craft's place is worked out from the catalogue and the ring every time (engine/energymap.js), never stored and never moved by a simulation, so the same craft is in the same spot for every player. A pack may add a tradition here without code; one with no row stands on the surface with no motif.",
+    "_motifs": "The motif names are the drawer's (engine/energymap_draw.js). Each must read at a glance as its pole, cost little (a phone draws the whole island at 60 frames a second), and stand still when the player has asked for reduced motion. Erik judges them by eye, a domain at a time.",
+    "_authoredBy": "[E] Erik: the vertical rule (light and the angelic up, the dark below, higher or deeper by tier), the Churnfolk wilds, the Unmakers coming apart. [A] Aevi: the floating island, the other motifs, the hearth at the centre (po/ref/energy_map_prototype.html). [C] CCode: this file, from the prototype's numbers.",
+    "_domains": "A domain gathers the traditions whose energy is alike (Light holds the Blazeborn and the Verists). The map's domain chips fly to them, and the rim names them under each tradition. From Aevi's prototype."
+  },
+  "hearth": {
+    "r": 0.1,
+    "y": 0.04,
+    "expresses": "A hearth at the centre: the crafts anybody can learn, round a small fire."
+  },
+  "precursor": {
+    "r": 0.21,
+    "y": 0.02,
+    "expresses": "A ring of old stones round the hearth: the arts older than any people."
+  },
+  "traditions": {
+    "umbral": { "domain": "Dark", "layer": "under", "base": -0.2, "perTier": -0.12, "motif": "shadow_wells", "expresses": "Wells of dark in the rock, with motes of light drawn down into them." },
+    "veilwright": { "domain": "Dark", "layer": "under", "base": -0.03, "perTier": -0.05, "motif": "drifting_veils", "expresses": "Veils of grey mist drifting just under the ground, and lights that are not quite where they seem." },
+    "abyssal": { "domain": "Demonic", "layer": "under", "base": -0.3, "perTier": -0.13, "motif": "pit_fire", "expresses": "A pit of fire deep under the island, embers rising out of it." },
+    "churnfolk": { "domain": "Chaos", "layer": "surface", "base": 0.04, "perTier": 0.05, "motif": "wild_serpents", "expresses": "Wild things writhing up out of the ground, changing colour as they move, with eyes." },
+    "unmaker": { "domain": "Breaking", "layer": "surface", "base": 0.04, "perTier": 0.05, "motif": "coming_apart", "expresses": "Everything here is coming apart: each craft sheds pieces that drift off and are gone." },
+    "ashwarden": { "domain": "Death", "layer": "under", "base": -0.08, "perTier": -0.08, "motif": "grave_ash", "expresses": "Grave markers in a row, and ash falling slowly into the ground." },
+    "marcher": { "domain": "Breaking", "layer": "surface", "base": 0.04, "perTier": 0.05, "motif": "war_banners", "expresses": "Banners on poles, and now and then the flash of steel striking steel." },
+    "somatic": { "domain": "Body", "layer": "surface", "base": 0.04, "perTier": 0.05, "motif": "heartbeat", "expresses": "Rings that beat out from the ground like a pulse." },
+    "mason": { "domain": "Body", "layer": "surface", "base": 0.04, "perTier": 0.08, "motif": "stone_pillars", "expresses": "Each craft stands on a pillar of laid stone, the higher the tier the taller." },
+    "horizon": { "domain": "Span", "layer": "surface", "base": 0.03, "perTier": 0.03, "motif": "long_roads", "expresses": "Roads running out past the rim to the horizon, with lights travelling along them." },
+    "enginewright": { "domain": "Order", "layer": "surface", "base": 0.05, "perTier": 0.08, "motif": "turning_gears", "expresses": "Gears on posts, turning against each other." },
+    "syllogist": { "domain": "Mind", "layer": "floating", "base": 0.16, "perTier": 0.08, "motif": "chain_of_reason", "expresses": "The crafts float joined in a chain, and a spark runs from one to the next, step by step." },
+    "blazeborn": { "domain": "Light", "layer": "sky", "base": 0.3, "perTier": 0.14, "motif": "flame_column", "expresses": "A column of fire standing up into the sky, sparks climbing it." },
+    "verist": { "domain": "Light", "layer": "sky", "base": 0.32, "perTier": 0.14, "motif": "light_shaft", "expresses": "One clear shaft of white light, straight up." },
+    "seraphic": { "domain": "Angelic", "layer": "sky", "base": 0.42, "perTier": 0.16, "motif": "halos", "expresses": "High in the air, the greater crafts wear turning halos, and light falls like feathers." },
+    "lattice": { "domain": "Order", "layer": "surface", "base": 0.04, "perTier": 0.08, "motif": "grid", "expresses": "A grid ruled across the ground and rising in tiers, every line where it should be." },
+    "wright": { "domain": "Building", "layer": "surface", "base": 0.04, "perTier": 0.07, "motif": "new_making", "expresses": "Bright pieces gathering out of the air into new shapes." },
+    "rootkin": { "domain": "Life", "layer": "surface", "base": 0.04, "perTier": 0.1, "motif": "trees", "expresses": "Each craft grows as a tree from the ground, its leaves stirring." },
+    "stillhold": { "domain": "Building", "layer": "surface", "base": 0.03, "perTier": 0.03, "motif": "still_pool", "expresses": "A still pool, with slow rings spreading over it." },
+    "cogitant": { "domain": "Mind", "layer": "floating", "base": 0.18, "perTier": 0.09, "motif": "rising_thoughts", "expresses": "Thoughts rising as rings of pale light and fading." },
+    "figurist": { "domain": "Mind", "layer": "floating", "base": 0.2, "perTier": 0.09, "motif": "turning_figures", "expresses": "Figures of pure shape turning slowly in the air." },
+    "hourkeeper": { "domain": "Span", "layer": "surface", "base": 0.05, "perTier": 0.06, "motif": "clock_face", "expresses": "A clock face laid in the ground, its hands going round." },
+    "numinous": { "domain": "Spirit", "layer": "sky", "base": 0.28, "perTier": 0.12, "motif": "aurora", "expresses": "Curtains of aurora high over the island, and light drifting up to them." },
+    "threnodist": { "domain": "Death", "layer": "under", "base": -0.06, "perTier": -0.07, "motif": "falling_tears", "expresses": "Under the ground, a soft rain that keeps falling, and a cold pool of blue light." }
+  },
+  "inUse": {
+    "_how": "A craft in use, by what it does: the first of these families (engine/functions.js) its functions fall in. Coloured by its tradition. The second pass will read a craft's own shape and timing from data on the craft.",
+    "order": [ "HARM", "PROTECT", "RESTORE", "MOVE", "INFLUENCE", "KNOW", "SHAPE", "SUSTAIN" ],
+    "says": { "HARM": "strikes", "PROTECT": "shields", "RESTORE": "mends", "MOVE": "moves", "INFLUENCE": "sways a mind", "KNOW": "reveals", "SHAPE": "reshapes", "SUSTAIN": "holds steady" }
+  },
+  "braid": {
+    "r": 0.42,
+    "y": 0.08,
+    "expresses": "A braid stands between the two traditions it was made from, nearer the hearth the further apart they are."
+  }
+}

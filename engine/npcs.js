@@ -207,8 +207,21 @@ export function correctKnownNames(text, character, { content = null, introduced 
   return { text: out, fixed };
 }
 
+// ⛔ CCODE-843 (Aevi's F245): "Ansel Orrow's mother" IS NOT ANSEL ORROW. Her id began with his, so the guess by the beginning of an id gave him her role, her age and what she said, and from
+// then on the record was two people. Somebody called by whose kin they are is never the one they are kin to.
+const KIN_OF = "(?:grand|step|foster-?)?(?:mother|father|mum|mam|son|daughter)|wife|husband|widow|widower|sister|brother|cousin|aunt|uncle|niece|nephew|twin|betrothed|in-law";
+const KIN_SAID = new RegExp(`^\\s*(?:the\\s+)?([^,.;()]{2,40}?)(?:['’]s|s['’])\\s+(?:[^\\s,.;]+\\s+){0,3}?(${KIN_OF})\\b`, "i"), KIN_LAST = new RegExp(`\\b(?:${KIN_OF})$`, "i"), KIN_TAIL = new RegExp(`^(?:s-.+|-s-.+|-(?:[a-z]+-){0,2}(?:${KIN_OF}))$`);
+/** Do these words ("Ansel's widowed mother, keeper of the small house") call somebody this person's kin? Pure. */
+export function saysKinOf(words, person) {
+  const whose = slugify(KIN_SAID.exec(String(words || ""))?.[1] || ""); if (!person?.name || whose === "quest") return false;
+  const called = [person.name, person.fullName, person.trueName, ...(person.aliases || [])].filter(a => a && !KIN_SAID.test(a) && !KIN_LAST.test(a));   // somebody known only by whose mother they are is not the one named in it
+  return called.some(a => whose === slugify(a) || whose === slugify(String(a).split(/\s+/)[0]));
+}
+/** One id is the other's with whose kin they are on the end: `ansel-orrow` and `ansel-orrows-mother`. */
+const kinId = (a, b) => { const [short, long] = a.length < b.length ? [a, b] : [b, a]; return long.startsWith(short) && KIN_TAIL.test(long.slice(short.length)); };
+
 export function findExistingNpc(reg, id, name = "") {
-  if (reg[id]) return reg[id];
+  const byId = reg[id]; if (byId && !saysKinOf(name, byId)) return byId;
   const nameNorm = slugify(name);
   const entries = Object.values(reg).filter(Boolean);
   // ⛔ 2026-09-12 (two Corvins, §176): EXACT EVIDENCE FIRST, ACROSS EVERYONE — a name or alias that IS this name, a canon-equal id —
@@ -219,6 +232,7 @@ export function findExistingNpc(reg, id, name = "") {
     // ⛔ CCODE-423: an op for the legend Sable must not land on Loki's Sable — a person marked distinct from that id is not them
     if (id && Array.isArray(n.distinctFrom) && n.distinctFrom.some(d => canonNpcId(d) === canonNpcId(id))) continue;
     if (nameNorm && slugify(n.name) === nameNorm) return n;
+    if (saysKinOf(name, n)) continue;   // CCODE-843: somebody of theirs
     // SNG-199: this module MAINTAINS `aliases` across five write sites (a renamed or re-revealed person
     // keeps their prior names) — but the matcher never READ them, so a person met again under a name the
     // registry already knew as an alias forked a second record. Match the alias ledger that was being
@@ -248,6 +262,7 @@ export function findExistingNpc(reg, id, name = "") {
     // stuck: the GM re-introduced the same character under a fresh name each turn). An id-less entry can't
     // match by id-prefix anyway (its name was already tried above), so guard both sides and skip it here.
     if (!n.id || !id) continue;
+    if (saysKinOf(name, n) || kinId(n.id, id)) continue;   // CCODE-843: somebody of theirs
     const a = n.id.split("-")[0], b = id.split("-")[0];
     if (a === b && (n.id.startsWith(id) || id.startsWith(n.id) || a === id || b === n.id)) return n;
   }
@@ -446,6 +461,30 @@ export function metUnwritten(character, { scene = null, narration = "", notPeopl
 /** …and the GM is asked, on that person's own line, for what only it can say. Somebody in the scene with neither a role nor a description has been put on record by the game. Pure. */
 const thinly = n => (!n.role && !n.description && !heardOnly(n) ? ` ⛔ YOU HAVE NEVER SAID WHO THIS IS. The game put them on record because they were in your telling. Send npcUpdates {op:"update", npcId:"${n.id}"} this beat with their role, a description, gender and pronouns, and age.` : "");
 
+/** CCODE-843: what was written to somebody's record and is about their kin ("Ansel Orrow", role "Ansel's widowed mother, keeper of the small house") is put to a record of that person's own, named by the
+ *  words that were used. An op about nobody's kin comes back as it was. Pure. */
+export function ofTheirKin(reg, u) {
+  if (!u || u.sameAs) return u;
+  const n = reg?.[slugify(u.npcId || u.name || "")]; if (!n) return u;
+  const words = [u.name, u.revealName ? "" : u.role].find(w => saysKinOf(w, n)); if (!words) return u;
+  const [, , kin] = KIN_SAID.exec(words), known = Object.values(reg).find(p => p && p !== n && [p.name, p.role].some(w => saysKinOf(w, n) && KIN_SAID.exec(w)[2].toLowerCase() === kin.toLowerCase()));
+  if (known) return { ...u, npcId: known.id, name: known.name };   // they have a record already, under whatever it calls them
+  const label = KIN_SAID.exec(words)[0].trim(), role = saysKinOf(u.role, n) ? String(u.role).split(/[,;]\s*/).slice(1).join(", ") || String(u.role) : u.role;
+  return { ...u, op: "meet", npcId: label, name: label, ...(role ? { role } : {}) };
+}
+/** …and a record that already carries one gives it up: the role says whose kin they are, and it is their own. An age that came with it goes too where the record still says they are young. Returns who was set
+ *  right. Once done there is nothing left to find. Changes the records. */
+export function repairKinRoles(character) {
+  const fixed = [];
+  for (const n of Object.values(character?.npcRegistry || {})) {
+    if (!n?.role || !saysKinOf(n.role, n)) continue;
+    fixed.push({ id: n.id, name: n.name, role: n.role });
+    n.role = ""; delete n.roleSince;
+    if (Number(n.age) >= 40 && /\b(?:young|youth|boyish|girlish)\b/i.test(n.description || "")) n.age = null;
+  }
+  return fixed;
+}
+
 export function applyNpcUpdates(character, updates = [], ctx = {}) {
   character.npcRegistry = character.npcRegistry || {};
   const reg = character.npcRegistry;
@@ -453,7 +492,8 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
   // each pass, so a question answered stops being asked.
   const ws664 = (character.worldState = character.worldState || {});
   const held664 = [], asked664 = [];
-  for (const u of (updates || []).slice(0, 5)) {
+  for (const written of (updates || []).slice(0, 5)) {
+    const u = ofTheirKin(reg, written);
     let id = u.npcId ? slugify(u.npcId) : slugify(u.name || "");   // ⛔ CCODE-421: `let` — a met authored person takes the authored id
     if (!id) continue;
     // ✅ SNG-664 §2.2 — `sameAs` IS THE GM ANSWERING THE QUESTION, and it outranks the matcher: the model has just

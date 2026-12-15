@@ -28,7 +28,7 @@ export function senseTier({ character, action, location, rules, aptitudeMods = {
 
 /** Render what the character perceives about their odds. Returns { tier, text }.
  *  text is diegetic — a feeling, not a number — until mastery. */
-export function renderSense(trueChance, tier) {
+export function renderSense(trueChance, tier, rules = null) {
   if (tier <= 0) return { tier, text: null }; // no read at all — flying blind
   if (tier === 1) {
     return { tier, text: trueChance >= 50 ? "Something in you settles — this feels doable." : "A prickle of doubt — this feels risky." };
@@ -44,27 +44,32 @@ export function renderSense(trueChance, tier) {
     for (const [min, text] of bands) if (trueChance >= min) return { tier, text };
   }
   // tier 3: near-precise, with the confidence of mastery
-  const approx = sensedChance(trueChance);
+  const approx = sensedChance(trueChance, rules);
   return { tier, text: `Your practiced sense reads this at roughly ${approx} in a hundred.` };
 }
 
 /** ⛔ CCODE-415 — the tier at which a character's sense reads NUMBERS (`senseTiers`: 3 is "precise — close numeric read plus reasons"),
- *  and the number it reads: the true chance rounded to the nearest ten, "roughly 60 in a hundred". One rounding for the words and the bar. */
+ *  and the number it reads: the true chance rounded to the nearest ten, "roughly 60 in a hundred". One rounding for the words and the bar.
+ *  ⛔ CCODE-843 (Erik): the rules let nothing be surer than 95 or more hopeless than 5, and 95 rounded to the nearest ten was "100 in a hundred". What is said
+ *  stops where the roll stops. */
 export const PRECISE_SENSE_TIER = 3;
-export function sensedChance(trueChance) { return Math.round((Number(trueChance) || 0) / 10) * 10; }
+export function sensedChance(trueChance, rules = null) {
+  const least = rules?.d100?.floorChance ?? 5, most = rules?.d100?.ceilingChance ?? 95;
+  return Math.max(least, Math.min(most, Math.round((Number(trueChance) || 0) / 10) * 10));
+}
 
 /** ⛔ CCODE-415 (Erik: "yes, the choice buttons should show the bar when the sense is sharp enough") — THE FIVE WAYS A CHOICE LANDS,
  *  AS THE CHARACTER CAN READ THEM: nothing below the precise tier, and at it the bar is drawn from the SAME rounded chance the words
  *  give, so the picture never tells more than the sense does. The crit dials are the character's own — rank, wits, the craft's own
  *  critical — and ride as they are. Null when the sense does not reach. Pure. */
-export function sensedOdds(trueChance, tier, { crit = null, partialBand = 15 } = {}) {
+export function sensedOdds(trueChance, tier, { crit = null, partialBand = 15, rules = null } = {}) {
   if (!(Number(tier) >= PRECISE_SENSE_TIER)) return null;
-  return outcomeOdds({ chance: sensedChance(trueChance), critSuccess: crit?.successChance || 0, critFail: crit?.failChance || 0, partialBand });
+  return outcomeOdds({ chance: sensedChance(trueChance, rules), critSuccess: crit?.successChance || 0, critFail: crit?.failChance || 0, partialBand });
 }
 
 /** Convenience: full sense pass in one call. */
 export function senseAction(ctx, trueChance) {
-  return renderSense(trueChance, senseTier(ctx));
+  return renderSense(trueChance, senseTier(ctx), ctx?.rules || null);
 }
 
 /** SNG-098: FOG OF WAR against an opponent's skill-battle round. senseTier is a function of the VIEWER

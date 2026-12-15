@@ -480,32 +480,73 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
 
 /** How many days of the world a no stands, unless they come to think better of you first. */
 export const NO_STANDS = 3;
-export const turnedYouDown = (entry, day = null) => {
-  const no = entry?.wontCome; if (!no) return false;
+export const turnedYouDown = (entry, day = null, { band = false } = {}) => {
+  const no = entry?.wontCome; if (!no || !!no.band !== band) return false;   // CCODE-843: not wanting to stand in a band is not a no to the road
   if (day != null && no.day != null && day <= no.day) return true;   // CCODE-806 (P58): a fight watched together made Ilse like her one better, and she was back on the list the same evening. A no holds for its day, whatever else the day brings
   return (Number(entry.relationship) || 0) <= (Number(no.rel) || 0) && (day == null || no.day == null || day - no.day < NO_STANDS);
 };
 /** …as the GM is told it, so that the telling and the choices don't ask again tomorrow's question tonight. "" when there is none. */
-export const noForGM = (entry, me, day = null) => (turnedYouDown(entry, day) ? ` ASKED TO TRAVEL WITH ${me}, THEY SAID NO${entry.wontCome.why ? `: ${smartClamp(entry.wontCome.why, 160).replace(/[.\s]+$/, "")}` : ""}. It still stands: don't offer asking them again.` : "");
-/** Somebody is to be asked along, with the next thing the player does. Changes `character`; returns the ask, or null. */
-export function askAlong(character, npcId, { at = null } = {}) {
-  const who = character?.npcRegistry?.[npcId]; if (!who || !isRecruitable(who)) return null;
-  return (character.askingAlong = { npcId: String(npcId), name: who.name || String(npcId), at });
+export const noForGM = (entry, me, day = null) => (turnedYouDown(entry, day, { band: !!entry?.wontCome?.band }) ? ` ASKED TO ${entry.wontCome.band ? `STAND IN ${me}'S BAND, ${entry.wontCome.band}` : `TRAVEL WITH ${me}`}, THEY SAID NO${entry.wontCome.why ? `: ${smartClamp(entry.wontCome.why, 160).replace(/[.\s]+$/, "")}` : ""}. It still stands: don't offer asking them again.` : "");
+
+// ⛔ CCODE-843 (Aevi's F247, F248): one question could wait, so asking Corv quietly dropped the one to Ilse; a band took anybody in at a tap, strangers too; and what the player asked in words of their own was
+// no ask at all. Up to three wait together now, a band asks through the same door, and the words count.
+/** How many people can be asked in one beat. */
+export const ASKS_AT_ONCE = 3;
+const everyAsk = character => [character?.askingAlong].flat().filter(a => a?.npcId);
+const keepAsks = (character, l) => { if (l.length) character.askingAlong = l; else delete character.askingAlong; };
+/** Somebody is to be asked along, with the next thing the player does: to walk with them, or (`band`: { id, name }) to stand in a band of theirs. `said`: the player's own words ask it. Changes `character`; returns
+ *  the ask, or null when they wouldn't come or three are waiting already. */
+export function askAlong(character, npcId, { at = null, band = null, said = false } = {}) {
+  const who = character?.npcRegistry?.[npcId], id = String(npcId); if (!who || !isRecruitable(who)) return null;
+  const others = everyAsk(character).filter(a => a.npcId !== id && a.at === at); if (others.length >= ASKS_AT_ONCE) return null;
+  const ask = { npcId: id, name: who.name || id, at, ...(band?.id ? { band: { id: String(band.id), name: band.name || String(band.id) } } : {}), ...(said ? { said: true } : {}) };
+  keepAsks(character, [...others, ask]);
+  return ask;
 }
-/** The ask that is waiting, while it still makes sense: in the place it was meant for, to somebody who could come and hasn't. Pure. */
-export function askingNow(character, at = null) {
-  const a = character?.askingAlong, who = a && character.npcRegistry?.[a.npcId];
-  return who && a.at === at && isRecruitable(who) && !activeCompany(character).some(m => String(m.npcId) === a.npcId) ? a : null;
+/** …and left after all. With nobody named, every one that is waiting. Changes `character`. */
+export const askLeft = (character, npcId = null) => keepAsks(character, everyAsk(character).filter(a => a.sent || (npcId != null && a.npcId !== String(npcId))));
+/** The asks that are waiting, while they still make sense: in the place they were meant for, to somebody who could come and hasn't. Pure. */
+export function asksNow(character, at = null) {
+  const withMe = new Set(activeCompany(character).map(m => String(m.npcId)));
+  return everyAsk(character).filter(a => a.at === at && isRecruitable(character.npcRegistry?.[a.npcId]) && (a.band || !withMe.has(a.npcId)));
 }
-/** What the player does, with the ask said beside it. Pure. */
-export const withAsk = (words, ask) => (!ask || ask.alone ? words : `${String(words || "").trim().replace(/[.!,;]+$/, "") || "I wait"}, and I ask ${ask.name} to walk with me`);
-/** The ask, for whoever tells the beat. Pure. */
+/** The asks go with this beat (`how`: `told` alone, `round` at a table), or (null) the telling failed and nobody has heard them: what was only in the player's words goes with the words. Changes `character`. */
+export function asksSent(character, at, how) {
+  if (how) { for (const a of asksNow(character, at)) a.sent = how; return; }
+  for (const a of everyAsk(character)) delete a.sent;
+  keepAsks(character, everyAsk(character).filter(a => !a.said));
+}
+/** What is left once a beat is told: nothing for somebody who isn't here any more, and nothing that was only in words already said. Changes `character`. */
+export const asksTidied = (character, at) => { const l = asksNow(character, at); keepAsks(character, everyAsk(character).filter(a => a.sent || (!a.said && l.includes(a)))); };
+const andAll = l => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}`);
+/** What the player does, with the asks said beside it. One already in the words, or that is the whole act, is not said twice. Pure. */
+export function withAsk(words, asks) {
+  const l = [asks].flat().filter(a => a && !a.alone && !a.said); if (!l.length) return words;
+  const groups = new Map(); for (const a of l) { const what = a.band ? `stand in ${a.band.name}` : "walk with me"; groups.set(what, [...(groups.get(what) || []), a.name]); }
+  return `${String(words || "").trim().replace(/[.!,;]+$/, "") || "I wait"}, and I ask ${[...groups].map(([what, names]) => `${andAll(names)} to ${what}`).join(", and ")}`;
+}
+const ASKS_TO_COME = /\b(?:ask|invite|beg|urge)\w*\b[^.!?]{0,60}?\b(?:to|if|whether)\b[^.!?]{0,30}?\b(?:come(?:s)?(?=\s*(?:$|[.,;!?"”]|with\b|along\b|too\b|and\b))|(?:walk|travel|ride|go|stand)s? (?:along )?with (?:me|us|you)\b|joins? (?:me|us|you)\b)|\b(?:come|walk|travel|ride) (?:along )?with (?:me|us)\b|\bjoin (?:me|us)\b/i;
+const NOT_ASKING = /\b(?:not|never|don['’]t|won['’]t|can['’]t|didn['’]t|without)\s+(?:\w+\s+){0,2}$/i;
+/** Who the player's own words ask to come with them, out of these people: "find Corv Quarrie… and ask if he'll come". The last of them named before the asking. An id, or null. Pure. */
+export function askedInWords(words, people = []) {
+  const w = String(words || ""), m = ASKS_TO_COME.exec(w); if (!m || NOT_ASKING.test(w.slice(0, m.index))) return null;
+  const upTo = w.slice(0, m.index + m[0].length + 40).toLowerCase(), end = m.index + m[0].length; let best = null;
+  for (const p of people) for (const n of [p?.name, String(p?.name || "").split(/\s+/)[0]]) {
+    if (!n || n.length < 3) continue;
+    const re = new RegExp(`(^|[^\\p{L}])${n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "gu");
+    for (const x of upTo.matchAll(re)) { const far = x.index <= end ? end - x.index : 1000 + x.index - end; if (!best || far < best.far) best = { id: p.id, far }; }
+  }
+  return best ? String(best.id) : null;
+}
+/** The asks, for whoever tells the beat. Pure. */
 export function askAlongForGM(character, at = null) {
-  const a = askingNow(character, at); if (!a) return null;
-  const me = character.name || "the character", who = character.npcRegistry[a.npcId], sworn = [who.bondType, who.kin, who.bondStage].includes("sworn");
-  return `${a.alone ? `${me} asks` : `As they do this, ${me} also asks`} ${a.name} (npcId "${a.npcId}") to travel with them: a plain question, said aloud. Nothing was rolled for it.${sworn ? ` ${a.name} is sworn to ${me}.` : ""}
-${a.name} ANSWERS IN THIS TELLING, in words of their own, out of who they are: what they want and fear, what they would be leaving, how things stand with ${me}, and what they have already said in this story. If they turned it down a moment ago they still mean it, unless something has changed. Yes, no, and "not until..." are all good answers.
-Then record it with exactly one op. A yes: "partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}, and the engine seats them at once, so don't tell the player to confirm it. A no or a not yet: {"op":"decline","npcId":"${a.npcId}","why":"their reason, in one short sentence about them"}. If they truly can't be asked just now, show that, and send neither.`;
+  const l = asksNow(character, at); if (!l.length) return null;
+  const me = character.name || "the character", one = l.length === 1 ? l[0].name : null;
+  const asked = a => { const who = character.npcRegistry[a.npcId], sworn = [who.bondType, who.kin, who.bondStage].includes("sworn");
+    return `${a.said ? `In what they do, ${me} asks` : a.alone ? `${me} asks` : `As they do this, ${me} also asks`} ${a.name} (npcId "${a.npcId}") ${a.band ? `to stand in ${a.band.name}, the band that fights under ${me}: to be counted one of them, not to travel at ${me}'s side` : "to travel with them"}${a.said ? "." : ": a plain question, said aloud. Nothing was rolled for it."}${sworn ? ` ${a.name} is sworn to ${me}.` : ""}`; };
+  return `${l.map(asked).join("\n")}
+${one || "EACH OF THEM"} ANSWERS IN THIS TELLING, in words of their own, out of who they are: what they want and fear, what they would be leaving, how things stand with ${me}, and what they have already said in this story. If they turned it down a moment ago they still mean it, unless something has changed. Yes, no, and "not until..." are all good answers.
+Then record it with exactly one op${one ? "" : " for each of them"}. A yes: ${l.map(a => `"partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}`).join(" or ")}, and the engine seats them at once, so don't tell the player to confirm it. A no or a not yet: ${l.map(a => `{"op":"decline","npcId":"${a.npcId}","why":"their reason, in one short sentence about them"}`).join(" or ")}. If they truly can't be asked just now, show that, and send neither.`;
 }
 /** A reason the GM noted down, as a sentence about them: one with nobody in it ("Cannot feel her way there", Aevi's F180) is given them. Pure. */
 export function asSentence(why, name) {
@@ -514,19 +555,26 @@ export function asSentence(why, name) {
   const said = /^(?:can(?:no|')t|cannot|will|won't|would|wouldn't|has|hasn't|had|is|isn't|was|does|doesn't|did|didn't|must|needs|wants|fears|feels|refuses|believes|thinks|knows|owes|prefers|trusts)\b/i.test(w) ? `${who} ${w[0].toLowerCase()}${w.slice(1)}` : w;
   return `${said[0].toUpperCase()}${said.slice(1)}${/[!?"”]$/.test(said) ? "" : "."}`;
 }
-/** The beat is told: what they said is done. `out` is what `applyPartyOps` made of the turn. A yes needs no second yes from the player, who asked. Changes `character` and `out`; returns the answer and the line that says it. */
-export function answerAlong(character, out, { day = null, ladder = null, sheet = null } = {}) {
-  const a = character?.askingAlong; if (!a) return null;
-  delete character.askingAlong;
-  const name = character.npcRegistry?.[a.npcId]?.name || a.name, yes = (out?.proposed || []).find(p => String(p.npcId) === a.npcId), no = (out?.declined || []).find(p => String(p.npcId) === a.npcId);
-  if (yes) {
-    out.proposed = out.proposed.filter(p => p !== yes);
-    out.notes = (out.notes || []).filter(n => !String(n).startsWith(`${yes.name} travels with you`));   // said below, once
-    const r = recruit(character, a.npcId, { roles: offeredRoles(sheet || {}), teaches: sheet?.teaches || null, liaisonFor: sheet?.liaisonFor || null, day, ladder });
-    if (!r.ok) return { answer: null, npcId: a.npcId, line: r.why };
-    delete character.npcRegistry[a.npcId].wontCome;
-    return { answer: "yes", npcId: a.npcId, line: `${name} walks with you now${r.placed === "line" ? `, in the line. You can bring ${r.places} forward, and closeness is what earns a named place` : ""}.` };
-  }
-  if (no) return { answer: "no", npcId: a.npcId, line: `${name} won't come with you for now.${no.why ? ` ${asSentence(no.why, name)}` : ""}` };
-  return { answer: null, npcId: a.npcId, line: `${name} didn't say yes or no. You can ask again.` };
+/** The beat is told: what they said is done, for every ask that went with it (`how`: `told` or `round`). `out` is what `applyPartyOps` made of the turn. A yes needs no second yes from the player, who asked. `sheetOf(id)` is
+ *  their authored sheet, `seat(ask)` puts somebody in the band they were asked into and says how that went. Changes `character` and `out`; returns each answer and the line that says it. */
+export function answerAlong(character, out, { how = null, day = null, ladder = null, sheetOf = () => null, seat = null } = {}) {
+  const heard = everyAsk(character).filter(a => how == null || a.sent === how); if (!heard.length) return [];
+  keepAsks(character, everyAsk(character).filter(a => !heard.includes(a)));
+  return heard.map(a => {
+    const rec = character.npcRegistry?.[a.npcId], name = rec?.name || a.name, yes = (out?.proposed || []).find(p => String(p.npcId) === a.npcId), no = (out?.declined || []).find(p => String(p.npcId) === a.npcId), said = { npcId: a.npcId, ...(a.band ? { band: a.band.id } : {}) };
+    if (yes) {
+      out.proposed = out.proposed.filter(p => p !== yes);
+      out.notes = (out.notes || []).filter(n => !String(n).startsWith(`${yes.name} travels with you`));   // said below, once
+      let r = a.band ? seat?.(a) || { ok: false, why: `${a.band.name} isn't there to stand in.` } : null;
+      if (!r) { const sheet = sheetOf(a.npcId); const got = recruit(character, a.npcId, { roles: offeredRoles(sheet || {}), teaches: sheet?.teaches || null, liaisonFor: sheet?.liaisonFor || null, day, ladder }); if (!got.ok) return { ...said, answer: null, line: got.why }; r = got; }
+      if (!r.ok) return { ...said, answer: null, line: r.why };
+      delete rec.wontCome;
+      return { ...said, answer: "yes", line: a.band ? `${name} stands in ${a.band.name} now.` : `${name} walks with you now${r.placed === "line" ? `, in the line. You can bring ${r.places} forward, and closeness is what earns a named place` : ""}.` };
+    }
+    if (no) {
+      if (a.band && rec?.wontCome) rec.wontCome.band = a.band.name;
+      return { ...said, answer: "no", line: `${name} won't ${a.band ? `stand in ${a.band.name}` : "come with you"} for now.${no.why ? ` ${asSentence(no.why, name)}` : ""}` };
+    }
+    return { ...said, answer: null, line: `${name} didn't say yes or no. You can ask again.` };
+  });
 }

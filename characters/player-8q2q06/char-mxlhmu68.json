@@ -159,153 +159,103 @@
             "said": "Bristle"
           }
         ]
+      },
+      {
+        "player": "Ask Bristle to read him: does the hound still growl, or has he gone quiet and honest?",
+        "summary": "Bristle read Egan Rubbelow and settled, finding him honest; Egan, hurt and quiet, offered to answer questions.",
+        "narration": "You tip your head at Bristle and the hound reads Egan the way he reads everyone, without hurry. The growl has already gone out of him. He lets go of the sleeve, stays planted a stride off with his weight low, and sniffs once at the wrenched knee and once at the empty hand. Then he lies down on the wet slab where he can see both Egan's hands and the road behind him, ears forward and tail still.\n\nEgan watches the dog do it. \"That's the second time something's looked at me like that tonight,\" he says, and the flat edge has gone out of his voice. \"Go on. Ask what you want. I'm not going to stand up and make a liar of myself.\"\n\nYsolt lowers the brass rule a hand's breadth but keeps her feet apart. The river is louder on your right now that nobody is shouting, and the grey over the water has gone from pewter to something thinner. Egan's gaze keeps sliding past you to the reset slab, then jerking back, as if he'd rather it were anywhere else. Under his nails the pale grit has dried to a crust.",
+        "at": "2026-12-15T20:57:39.756Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You step through the circle and the causeway folds under your front foot. A pace of slab slides into the space where Egan's lead knee stood a heartbeat before. The knee goes the wrong way. He drops with a short, flat grunt, the club ringing once on the stone and rolling off toward the spoil strip, and does not try to stand.\n\nHe sits against the wet slab with his hood fallen back, a lean, grey-stubbled man gripping his leg above the joint and breathing through his teeth. Ysolt has the brass rule up and her eyes on the club. Bristle has the cuff of his sleeve in his jaws and is not letting go. \"Enough,\" Egan says, and lifts his open hand off the knee to show it empty. \"Call the dog off. I'm done.\"\n\nThe first light is thick enough now that you can see the fresh grit under his nails, pale and fine, the same colour as the soft mortar in the joints behind you. His eyes go to the slab, not to you, and back again.",
-      "sceneSummary": "You folded the causeway under Egan's knee and he yielded, sitting hurt against the slab with fresh mortar grit under his nails.",
+      "narration": "You tip your head at Bristle and the hound reads Egan the way he reads everyone, without hurry. The growl has already gone out of him. He lets go of the sleeve, stays planted a stride off with his weight low, and sniffs once at the wrenched knee and once at the empty hand. Then he lies down on the wet slab where he can see both Egan's hands and the road behind him, ears forward and tail still.\n\nEgan watches the dog do it. \"That's the second time something's looked at me like that tonight,\" he says, and the flat edge has gone out of his voice. \"Go on. Ask what you want. I'm not going to stand up and make a liar of myself.\"\n\nYsolt lowers the brass rule a hand's breadth but keeps her feet apart. The river is louder on your right now that nobody is shouting, and the grey over the water has gone from pewter to something thinner. Egan's gaze keeps sliding past you to the reset slab, then jerking back, as if he'd rather it were anywhere else. Under his nails the pale grit has dried to a crust.",
+      "sceneSummary": "Bristle read Egan Rubbelow and settled, finding him honest; Egan, hurt and quiet, offered to answer questions.",
       "choices": [
         {
-          "label": "Take his hand and look at the grit under his nails against the fresh mortar in the joints",
-          "attribute": "mental",
-          "subAttribute": "wits",
+          "label": "Kneel by the reset slab and work the lifted edge, ready to lever it up and see what lies beneath",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {
             "concrete_abstract": -0.5
           },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
+          "difficulty": "hard",
           "intentTags": [
             "study",
-            "careful"
+            "risky"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
+          "spend": "standard",
           "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 1
         },
         {
-          "label": "Crouch in front of him and ask who sent him to answer the crate",
+          "label": "Ask Egan flatly who paid him to wait on the causeway, and when the coin reached him",
           "attribute": "social",
           "subAttribute": "presence",
           "axes": {
             "falsehood_truth": 0.3
           },
           "difficulty": "normal",
-          "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "careful"
+            "negotiate"
           ],
-          "abilityId": null,
           "spend": "standard",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Work a pry-bar under the reset slab and lever it up now, with Egan watching, to see what the joints were hiding",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Take the pale grit from under his nails and match it against the repacked joints with a mason's eye",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {
-            "concrete_abstract": -0.6
+            "falsehood_truth": 0.2
           },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
+          "difficulty": "easy",
           "intentTags": [
-            "risky",
-            "study"
+            "study",
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
+          "spend": "conserve",
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Ask Bristle to read him: does the hound still growl, or has he gone quiet and honest?",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Egan which way the cart went when it left this fork",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
-          "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "study"
+            "persuade"
           ],
-          "abilityId": null,
           "spend": "conserve",
-          "energyCost": null,
           "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Bristle"
-          }
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
-      "ledgerEvents": [
-        {
-          "what": "Bested Egan Rubbelow on the left-hand causeway fork and took his yield",
-          "tags": [
-            "combat",
-            "mercy"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": false
-        }
-      ],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "Egan Rubbelow yielded on the causeway; he waits hurt beside the reset slab, still unnamed as to who sent him.",
-          "summary": "",
-          "title": "",
-          "giver": "",
-          "place": "",
-          "xpReward": 0
-        }
-      ],
+      "ledgerEvents": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey of dawn thickening. You stand on the wet slabs beside the dragged spoil strip, the opened crate behind you and the river close and unseen on the right.",
-        "room": null,
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey of dawn thinning. You stand on the wet slabs beside the dragged spoil strip, the opened crate behind you and the river close and unseen on the right.",
         "npcsPresent": [
           {
             "name": "Egan Rubbelow",
-            "state": "sitting against the slab holding his wrenched knee, hood fallen back, empty hand raised, yielded"
+            "state": "sitting against the slab holding his wrenched knee, hood fallen back, empty hand open, yielded and waiting to be asked"
           },
           {
             "name": "Ysolt Brandreth",
-            "state": "standing with the brass rule raised, eyes on the fallen club"
+            "state": "standing with the brass rule lowered a hand's breadth, eyes moving between Egan and the club"
           },
           {
             "name": "Bristle",
-            "state": "gripping the cuff of Egan's sleeve in his jaws, hackles still up"
+            "state": "lying on the slab a stride from Egan, watching his hands and the road, ears forward, no longer growling"
           }
         ],
         "objects": [
@@ -313,8 +263,7 @@
           "the opened oilcloth wrapping and slack drover's cord",
           "the pale wooden crate with its lid sprung a thumb's width",
           "the dragged strip of spoil, high in the middle",
-          "two repacked bedding joints under the high middle",
-          "a reset slab a finger proud",
+          "two repacked bedding joints under the high middle, a reset slab a finger proud",
           "the open drop to the river on the right"
         ],
         "threads": [
@@ -329,90 +278,44 @@
           "op": "update",
           "npcId": "hooded-causeway-stranger",
           "here": true,
-          "note": "Yielded after you folded the causeway under his knee; sits hurt, hand open, eyes drifting to the reset slab.",
-          "learned": [
-            "His knee is wrenched and he cannot stand easily.",
-            "Fresh pale grit is packed under his nails."
-          ],
-          "status": "injured",
-          "statusNote": "Sitting hurt on the causeway after yielding, knee wrenched, held by Bristle."
+          "note": "Bristle read him and settled; he offered to answer what he is asked and kept glancing at the reset slab."
         },
         {
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Kept the brass rule raised and her eyes on the club through the finish, saying nothing.",
-          "learned": [],
-          "relationshipDelta": 0
-        },
-        {
-          "op": "update",
-          "npcId": "bristle",
-          "here": true,
-          "note": "Took Egan's sleeve in his teeth the moment he fell and has not let go.",
-          "learned": []
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Egan Rubbelow yielded on the left-hand causeway fork after Test folded the causeway under his knee; he is hurt and sitting beside the reset slab, and fresh pale grit is under his fingernails.",
-          "by": "you",
-          "to": "Egan Rubbelow",
-          "at": "the left-hand causeway fork beyond the gate yard arch",
-          "seenBy": [
-            "you",
-            "Ysolt Brandreth",
-            "Bristle",
-            "Egan Rubbelow"
-          ]
+          "note": "Lowered the brass rule slightly once the hound settled, still watching Egan."
         }
       ],
       "timeOps": {
         "hoursPassed": 0.1,
-        "why": "a short, hard bout on the causeway"
+        "why": "a quiet moment of reading him"
       },
-      "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "ysolt-brandreth",
-          "name": "Ysolt Brandreth",
-          "said": "Ysolt",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Bristle",
-          "said": "Bristle"
-        }
-      ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 2,
-        "said": 3,
+        "tagged": 0,
+        "said": 2,
         "bare": [
+          "Ysolt",
           "Egan"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey of dawn thickening. You stand on the wet slabs beside the dragged spoil strip, the opened crate behind you and the river close and unseen on the right.",
-      "room": null,
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, first grey of dawn thinning. You stand on the wet slabs beside the dragged spoil strip, the opened crate behind you and the river close and unseen on the right.",
       "npcsPresent": [
         {
           "name": "Egan Rubbelow",
-          "state": "sitting against the slab holding his wrenched knee, hood fallen back, empty hand raised, yielded"
+          "state": "sitting against the slab holding his wrenched knee, hood fallen back, empty hand open, yielded and waiting to be asked"
         },
         {
           "name": "Ysolt Brandreth",
-          "state": "standing with the brass rule raised, eyes on the fallen club"
+          "state": "standing with the brass rule lowered a hand's breadth, eyes moving between Egan and the club"
         },
         {
           "name": "Bristle",
-          "state": "gripping the cuff of Egan's sleeve in his jaws, hackles still up"
+          "state": "lying on the slab a stride from Egan, watching his hands and the road, ears forward, no longer growling"
         }
       ],
       "objects": [
@@ -420,8 +323,7 @@
         "the opened oilcloth wrapping and slack drover's cord",
         "the pale wooden crate with its lid sprung a thumb's width",
         "the dragged strip of spoil, high in the middle",
-        "two repacked bedding joints under the high middle",
-        "a reset slab a finger proud",
+        "two repacked bedding joints under the high middle, a reset slab a finger proud",
         "the open drop to the river on the right"
       ],
       "threads": [
@@ -431,7 +333,7 @@
         "the causeway ahead bends away from the river"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -443,7 +345,7 @@
     "day": 2,
     "hour": 6,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "bristle"
@@ -632,7 +534,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d2] Held your sleeve hard as you read the wrapped shape; she is waiting on you to decide whether to open it or pull back.",
         "[d2] Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to knock.",
         "[d2] Held your sleeve harder when the bar clanged and the answer fell silent.",
         "[d2] She hauled you up by the collar after your stumble and now stands at your shoulder, rule raised, watching the dark.",
@@ -641,7 +542,8 @@
         "[d2] She tightened her grip on the brass rule when you looked down the road.",
         "[d2] She watched you read the bedding and kept her eyes between the joint and Egan, saying nothing.",
         "[d2] Stepped clear of the crate with the brass rule raised as Egan advanced.",
-        "[d2] Kept the brass rule raised and her eyes on the club through the finish, saying nothing."
+        "[d2] Kept the brass rule raised and her eyes on the club through the finish, saying nothing.",
+        "[d2] Lowered the brass rule slightly once the hound settled, still watching Egan."
       ],
       "knownFacts": [
         "She did not know the Weighgate milestone had been dressed off.",
@@ -670,7 +572,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 29,
+      "met": 30,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone.",
       "regard": {
         "days": [
@@ -803,7 +705,8 @@
         "[d2] You yielded the contest; he lowered his club to his shoulder and spoke for the first time, saying the crate was knocked and he was the answer.",
         "[d2] He watched you read the road behind him and did not speak; his stillness shifted when you looked past him.",
         "[d2] Closed on you across the causeway with the club and began to circle, keeping the spoil strip on his left.",
-        "[d2] Yielded after you folded the causeway under his knee; sits hurt, hand open, eyes drifting to the reset slab."
+        "[d2] Yielded after you folded the causeway under his knee; sits hurt, hand open, eyes drifting to the reset slab.",
+        "[d2] Bristle read him and settled; he offered to answer what he is asked and kept glancing at the reset slab."
       ],
       "knownFacts": [
         "He has waited on the causeway through the night and is tired.",
@@ -826,7 +729,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 5,
+      "met": 6,
       "regard": {},
       "statusSince": 168
     }
@@ -2575,7 +2478,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 30,
+    "turnsSinceOffer": 31,
     "lastEpicDeathDay": 168,
     "offscreenCursor": 4,
     "retrievalWanted": [
@@ -6382,22 +6285,22 @@
     }
   },
   "tendencies": {
-    "craft": 7.624981818200222,
-    "risky": 12.836010816978026,
-    "cautious": 7.918327815860212,
-    "cerebral": 11.689628806657607,
-    "social": 7.2118892977800435,
-    "generous": 1.4402792737188557,
-    "strategic": 5.245710092470275,
-    "ruthless": 0.7569213803350267,
-    "physical": 0.9506249999999999
+    "craft": 7.434357272745217,
+    "risky": 12.515110546553576,
+    "cautious": 8.720369620463707,
+    "cerebral": 12.397388086491167,
+    "social": 7.031592065335542,
+    "generous": 1.4042722918758843,
+    "strategic": 5.114567340158517,
+    "ruthless": 0.7379983458266509,
+    "physical": 0.9268593749999999
   },
   "aptitudes": [
     "scholar",
     "daredevil",
     "artisan"
   ],
-  "actionCount": 24,
+  "actionCount": 25,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6623,8 +6526,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797368242250,
-  "rev": 100,
+  "updatedAt": 1797368259756,
+  "rev": 101,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -7495,13 +7398,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-15T18:58:49.203Z",
-      "lastAt": "2026-12-15T20:57:03.560Z",
+      "lastAt": "2026-12-15T20:57:39.577Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 3
+      "beats": 4
     }
   ],
-  "_sincePair": 35,
+  "_sincePair": 36,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -7510,13 +7413,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Ask Ysolt to read the dragged spoil and what it was pulled over",
-      "summary": "Ysolt read the dragged spoil: pulled by a single wheel-wide weight and laid back over by hand, sitting too high over something still beneath, and the knocking now sounds from just past the low shape ahead.",
-      "narration": "You tell Ysolt to read it, and she lets go of your sleeve for the first time since the arch. She crouches at the edge of the strip with the brass rule in her fist and lays it flat across the slabs. \"Dragged by a weight, not swept,\" she says. \"A broom leaves lines. This is one pull, wheel-wide, and the spoil was laid back over it afterward by hand.\" She turns a slab-edge with her thumb. The grit has been pushed into the joints the wrong way, toward the river.\n\nShe works the rule along the strip, then stops, and you hear her breath catch. \"Whatever it was pulled over, it is still down there. The spoil sits too high in the middle.\" She does not say what she thinks it covers. She starts to, then glances at the low dark shape ahead and shuts her mouth. When she speaks again it is slow, the voice of a mason who will not call a thing by a name she cannot weigh. \"I can't tell you more than that without lifting it. And lifting it, I'd want it measured first.\"\n\nThe knock comes again, close enough now that Bristle's growl cuts off mid-breath. It is a dry rap, flat and patient, from the far side of the low shape, and it does not sound like a wheel any longer. The river runs unseen on your right. Ysolt's hand finds your sleeve again.",
-      "degree": "partial",
-      "at": "2026-12-13T11:54:48.943Z"
-    },
     {
       "player": "Call out to whatever is knocking and ask who is there",
       "summary": "You called out to whatever was knocking beyond the dragged spoil; it went quiet, then answered with faster raps, closer, and the party's position is now given away.",
@@ -7635,8 +7531,8 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 4,
-    "careful": 11,
-    "study": 12,
+    "careful": 12,
+    "study": 13,
     "persuade": 7,
     "risky": 7,
     "help": 2,
@@ -7652,13 +7548,13 @@
     "analyze": 1
   },
   "_opEmitted": {
-    "choices": 22,
-    "sceneSummary": 22,
-    "scene": 22,
+    "choices": 23,
+    "sceneSummary": 23,
+    "scene": 23,
     "stageOps": 1,
-    "npcUpdates": 21,
-    "timeOps": 17,
-    "characterDeltas": 17,
+    "npcUpdates": 22,
+    "timeOps": 18,
+    "characterDeltas": 18,
     "sceneEnded": 18,
     "questUpdates": 16,
     "factUpdates": 11,
@@ -7668,12 +7564,12 @@
     "_engineClosedScene": 2,
     "newEncounter": 1,
     "names": 2,
-    "_order": 3,
-    "_tags": 3,
+    "_order": 4,
+    "_tags": 4,
     "_beats": 1,
     "ledgerEvents": 1
   },
-  "_opTurns": 22,
+  "_opTurns": 23,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-15T20:56:11.160Z",
@@ -7873,7 +7769,7 @@
   },
   "_namesTold": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 6,
+    "read": 7,
     "found": 0,
     "last": []
   },
@@ -8030,14 +7926,14 @@
       }
     ]
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_choiceFit": {
-    "turns": 4,
-    "choices": 14,
-    "fitting": 10,
-    "hardestFits": 3,
-    "hard": 3,
-    "withCompany": 4,
+    "turns": 5,
+    "choices": 18,
+    "fitting": 12,
+    "hardestFits": 4,
+    "hard": 4,
+    "withCompany": 5,
     "theirs": 2,
     "reach": 0
   },
@@ -8597,12 +8493,12 @@
     "since": "2026-12-15T18:58:49.166Z",
     "by": {
       "cheap": {
-        "turns": 3,
-        "costed": 3,
-        "plain": 34156,
+        "turns": 4,
+        "costed": 4,
+        "plain": 47183,
         "kept": 132289,
         "checked": 2,
-        "read": 45031,
+        "read": 104414,
         "out": 1
       }
     }
@@ -8613,7 +8509,7 @@
         "n": 1
       }
     },
-    "n": 3,
+    "n": 4,
     "since": "2026-12-15T18:58:51.597Z",
     "beats": 1,
     "asked": 1,
@@ -8669,9 +8565,23 @@
       "bare": [
         "Egan"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Ysolt",
+        "Egan"
+      ]
     }
   ],
   "_placeNames": [
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    },
     {
       "ok": 0,
       "fixed": 0,
@@ -8696,7 +8606,7 @@
         "the crate was built to knock, and Egan is what answered it"
       ],
       "day": 2,
-      "beats": 1,
+      "beats": 2,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -8747,7 +8657,7 @@
         "a lightless cart took this fork and has not returned"
       ],
       "day": 2,
-      "beats": 1,
+      "beats": 2,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -8812,7 +8722,7 @@
         "Egan has not said who sent him"
       ],
       "day": 2,
-      "beats": 0,
+      "beats": 1,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -8846,7 +8756,12 @@
         "Egan Rubbelow"
       ],
       "since": 2,
-      "filed": 3
+      "filed": 3,
+      "back": {
+        "kind": "quest",
+        "id": "the-oar-kept-end-for-end",
+        "name": "The Oar Kept End for End"
+      }
     },
     {
       "id": "m5",
@@ -8855,7 +8770,7 @@
         "the causeway ahead bends away from the river"
       ],
       "day": 2,
-      "beats": 0,
+      "beats": 1,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -8894,7 +8809,7 @@
   ],
   "_caseNo": 5,
   "_wordsTold": {
-    "tellings": 3,
+    "tellings": 4,
     "said": 0,
     "bare": 0,
     "words": {}
@@ -9000,11 +8915,5 @@
       }
     ]
   },
-  "syncedAt": 1797368182020,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "syncedAt": 1797368242250
 }

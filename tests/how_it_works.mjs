@@ -2638,7 +2638,7 @@ console.log("\n── §183 · worldPos is movable off the seats, mintable with 
   check("§183: …and one minted WITHOUT coordinates is placed a day from its parent, as before (the two paths do not fight)", !!derived && derived.derivedFrom != null && Math.abs(WM183.walkingDays(longshore, { worldPos: derived }) - 1) < 0.05);
   const app183 = rd("app.js").replace(/^\s*\/\/.*$/gm, "");
   check("§183: ⛔ the player is shown the distance in miles beside the days — app.js loads scale.json once and the travel card reads milesFor",
-    /fetch\("content\/packs\/core\/world\/scale\.json\?v=" \+ APP_VERSION\)/.test(app183) && /const mi = milesFor\(days, WORLD_SCALE\);/.test(app183) && /\(about \$\{mi\} miles\)/.test(app183));
+    /fetch\("content\/packs\/core\/world\/scale\.json\?v=" \+ APP_VERSION\)/.test(app183) && /const mi = milesFor\(days, WORLD_SCALE\);/.test(app183) && /\(about \$\{mi\} mile\$\{mi === 1 \? "" : "s"\}\)/.test(app183));
 }
 
 

@@ -176,7 +176,9 @@
         "read"
       ],
       "weight": 3,
-      "spread": [],
+      "spread": [
+        "threnodist.griefhouse"
+      ],
       "_bonusApplied": 0.15
     }
   ],
@@ -1474,6 +1476,11 @@
           "abilityId": "own-hand-reading",
           "level": 1,
           "gainedDay": 4
+        },
+        {
+          "abilityId": "own-keeping-the-count",
+          "level": 1,
+          "gainedDay": 5
         }
       ]
     },
@@ -1700,7 +1707,7 @@
   },
   "worldState": {
     "schemaVersion": 1,
-    "lastTickDay": 4,
+    "lastTickDay": 5,
     "eventStages": {
       "water_crisis": {
         "stage": 2,
@@ -1737,20 +1744,6 @@
       "falsehood_truth": -0.05
     },
     "news": [
-      {
-        "day": 2,
-        "worldDay": 167,
-        "text": "The Gralloch Crown is stronger than it was — 23 more under it.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 2,
-        "worldDay": 167,
-        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
-        "tier": "event",
-        "section": "world"
-      },
       {
         "day": 2,
         "worldDay": 167,
@@ -1911,9 +1904,42 @@
         "text": "The Hollow Court has lost people it will not get back — 30 of them, to The Seraphic Orders's crusade.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 5,
+        "worldDay": 168,
+        "text": "Sol Tidewell has taken up Keeping the Count — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 5,
+        "worldDay": 168,
+        "text": "As far as griefhouse: The Thin Door — Read",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "the_feeling_coast",
+        "communityId": "threnodist.griefhouse"
       }
     ],
-    "unseenNews": [],
+    "unseenNews": [
+      {
+        "day": 5,
+        "worldDay": 168,
+        "text": "Sol Tidewell has taken up Keeping the Count — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 5,
+        "worldDay": 168,
+        "text": "As far as griefhouse: The Thin Door — Read",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "the_feeling_coast",
+        "communityId": "threnodist.griefhouse"
+      }
+    ],
     "updatesToldTo": "2.39.3",
     "quarteredAtCount": 3998,
     "seatsTaken": {
@@ -1937,7 +1963,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4044,
+    "lastGenCount": 4045,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1993,7 +2019,7 @@
         "valley.sunken_choir"
       ]
     },
-    "lastSharedReadAt": "2026-12-15T12:53:46.883Z",
+    "lastSharedReadAt": "2026-12-15T13:09:02.672Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -7874,10 +7900,10 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "feud",
-      "lastVerbDay": 4,
-      "wins": 2,
-      "winHow": "expand",
+      "lastVerb": "raid",
+      "lastVerbDay": 5,
+      "wins": 1,
+      "winHow": null,
       "grownHeads": 23,
       "grewDay": 2
     },
@@ -7886,25 +7912,25 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "steal",
-      "lastVerbDay": 4
+      "lastVerb": "fence",
+      "lastVerbDay": 5
     },
     "power_echo_bridge": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "toll",
-      "lastVerbDay": 4
+      "lastVerb": "protect",
+      "lastVerbDay": 5
     },
     "power_ender_host": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "levy",
-      "lastVerbDay": 4,
-      "wins": 0,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -7912,9 +7938,9 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "wins": 0,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -7924,9 +7950,9 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4,
-      "wins": 0,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -7936,8 +7962,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 4,
+      "lastVerb": "protect",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": "quest",
       "grownHeads": 4,
@@ -7948,8 +7974,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 4,
+      "lastVerb": "crusade",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": "quest",
       "grownHeads": 28,
@@ -7964,13 +7990,13 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4,
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": null,
-      "lossFrom": "power_deepwood_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "heldDay": 4
     },
     "power_scaffold_court": {
@@ -7981,8 +8007,8 @@
       "lossFrom": "power_the_ceaseless",
       "lossHow": "feud",
       "losses": 1,
-      "lastVerb": "tax",
-      "lastVerbDay": 4,
+      "lastVerb": "crusade",
+      "lastVerbDay": 5,
       "lost": {
         "0": 30
       },
@@ -7997,31 +8023,33 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 4
+      "lastVerb": "tax",
+      "lastVerbDay": 5
     },
     "power_cairnhold_wardens": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "lossFrom": "power_harvest_hand",
-      "lossHow": "feud",
-      "losses": 1,
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 32
       },
-      "shrankDay": 4
+      "shrankDay": 4,
+      "wins": 0,
+      "winHow": null
     },
     "power_the_scour": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
+      "lastVerb": "tax",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": null,
       "lossFrom": null,
@@ -8033,23 +8061,25 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 4
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_hollow_court": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 4,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
       "wins": 0,
-      "winHow": "expand",
+      "winHow": null,
       "grownHeads": 30,
       "grewDay": 1,
-      "lossFrom": "power_seraphic_orders",
-      "lossHow": "crusade",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 30
       },
@@ -8060,8 +8090,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "crusade",
-      "lastVerbDay": 4,
+      "lastVerb": "patrol",
+      "lastVerbDay": 5,
       "wins": 2,
       "winHow": "expand",
       "grownHeads": 44,
@@ -8072,24 +8102,25 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "feud",
-      "lastVerbDay": 4,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lastVerb": "protect",
+      "lastVerbDay": 5,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
-      "shrankDay": 1
+      "shrankDay": 1,
+      "heldDay": 5
     },
     "power_keepers_of_the_slow_hour": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "wins": 0,
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -8099,10 +8130,10 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 4,
-      "wins": 1,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
     },
@@ -8111,17 +8142,17 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 4
+      "lastVerb": "protect",
+      "lastVerbDay": 5
     },
     "power_halls_of_wellspring": {
       "known": {
         "how": "home",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 4,
-      "wins": 0,
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -8131,9 +8162,9 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "wins": 0,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -8143,18 +8174,18 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_the_ones_called": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "recruit",
-      "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": "recruit",
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
     },
@@ -8163,8 +8194,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 4,
+      "lastVerb": "inform",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": "quest",
       "grownHeads": 5,
@@ -8175,9 +8206,9 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 4,
-      "wins": 2,
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
+      "wins": 0,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -8185,65 +8216,65 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_greyspire": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4
+      "lastVerb": "tax",
+      "lastVerbDay": 5
     },
     "power_deepmark": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_undermere": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "smuggle",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_evenwood": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "patrol",
+      "lastVerbDay": 5
     },
     "power_silverbough": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "patrol",
+      "lastVerbDay": 5
     },
     "power_highmere": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_windspire": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "wins": 2,
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -8253,34 +8284,34 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 4
+      "lastVerb": "protect",
+      "lastVerbDay": 5
     },
     "power_saltmarch": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "smuggle",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_greywater_kin": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 4
+      "lastVerb": "protect",
+      "lastVerbDay": 5
     },
     "power_tidewrought": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "smuggle",
-      "lastVerbDay": 4,
-      "wins": 2,
-      "winHow": "expand",
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
+      "wins": 0,
+      "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
     },
@@ -8289,36 +8320,36 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 4
+      "lastVerb": "protect",
+      "lastVerbDay": 5
     },
     "power_leviathan_road": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "patrol",
+      "lastVerbDay": 5
     },
     "power_hanging_weather": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 4
+      "lastVerb": "protect",
+      "lastVerbDay": 5
     },
     "power_switchback_tollmen": {
-      "lastVerb": "raid",
-      "lastVerbDay": 4
+      "lastVerb": "tribute",
+      "lastVerbDay": 5
     },
     "power_edge_riders": {
-      "lastVerb": "raid",
-      "lastVerbDay": 4
+      "lastVerb": "tribute",
+      "lastVerbDay": 5
     },
     "power_keelmouth_slip": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 4,
+      "lastVerb": "protect",
+      "lastVerbDay": 5,
       "wins": 1,
       "winHow": "recruit",
       "lossFrom": null,
@@ -8328,21 +8359,23 @@
       "grewDay": 4
     },
     "power_firstsight_barony": {
-      "lastVerb": "tax",
-      "lastVerbDay": 4,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
       "lost": {
         "0": 14
       },
-      "shrankDay": 1
+      "shrankDay": 1,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_blaze_unshadowed": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
       "wins": 0,
-      "winHow": "expand",
+      "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
       "lossFrom": null,
@@ -8355,24 +8388,24 @@
       "heldDay": 3
     },
     "power_flesh_temple": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "wins": 2,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
+      "wins": 0,
+      "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
     },
     "power_vacated_custody": {
-      "lastVerb": "levy",
-      "lastVerbDay": 4,
-      "wins": 2,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
     },
     "power_the_ceaseless": {
-      "lastVerb": "feud",
-      "lastVerbDay": 4,
+      "lastVerb": "expand",
+      "lastVerbDay": 5,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -8386,23 +8419,23 @@
       "grewDay": 2
     },
     "power_long_choir": {
-      "lastVerb": "protect",
-      "lastVerbDay": 4,
-      "wins": 1,
-      "winHow": "expand",
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "wins": 2,
+      "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
     },
     "power_harvest_hand": {
-      "lastVerb": "feud",
-      "lastVerbDay": 4,
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": null,
       "grownHeads": 12,
       "grewDay": 1,
-      "lossFrom": "power_cairnhold_wardens",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 12
       },
@@ -8412,10 +8445,10 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "lastVerb": "patrol",
-      "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "lastVerb": "recruit",
+      "lastVerbDay": 5,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 2,
       "lost": {
@@ -8424,44 +8457,44 @@
       "shrankDay": 3
     },
     "power_harborward": {
-      "lastVerb": "protect",
-      "lastVerbDay": 4,
-      "wins": 2,
-      "winHow": "recruit",
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "wins": 0,
+      "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
     },
     "power_hand_of_the_open_figure": {
-      "lastVerb": "quest",
-      "lastVerbDay": 4,
+      "lastVerb": "patrol",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 2
     },
     "power_the_bloodless_hold": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 4,
+      "lastVerb": "levy",
+      "lastVerbDay": 5,
       "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
     },
     "power_keepers_of_the_told_ground": {
-      "lastVerb": "protect",
-      "lastVerbDay": 4,
-      "wins": 2,
-      "winHow": "recruit",
+      "lastVerb": "quest",
+      "lastVerbDay": 5,
+      "wins": 0,
+      "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
     },
     "power_council_of_mavens": {
-      "lastVerb": "protect",
-      "lastVerbDay": 4
+      "lastVerb": "inform",
+      "lastVerbDay": 5
     },
     "power_sunfold": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 4,
+      "lastVerb": "protect",
+      "lastVerbDay": 5,
       "wins": 1,
       "winHow": "recruit"
     }
@@ -8788,8 +8821,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797339448430,
-  "rev": 480,
+  "updatedAt": 1797340142199,
+  "rev": 481,
   "corrections": [
     {
       "kind": "purse",
@@ -9052,7 +9085,7 @@
     "creature": {},
     "item": {}
   },
-  "_lastProjectDay": 4,
+  "_lastProjectDay": 5,
   "holdings": [],
   "featureOffers": [],
   "jobs": {

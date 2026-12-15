@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### 📋 2026-12-15 08:40 · THE ONE LIST (§23): build from the top of §1 (Erik: "proceed with building your spec")
+`po/SPEC_ONE_LIST_20261215.md` replaces the backlogs as the place to look. Build §1 from the top, one item per handoff, and write the version beside each item when it ships; anything waiting on Erik's word is skipped, not waited on. §5 (strike the 38 stale rows and 137 duplicates in their source files) can run alongside, since it's docs only. **§2.1 is also asked now:** a "Power looks" section on the Author page that works like Reference pictures (Draw it / Approve / Redraw for each craft with an approved `powerLook`). It's the only way the art service will draw craft pictures, since it draws only for the game, and my 24 lines are waiting on it.
+
 ### 🗺 2026-12-14 22:50 · THE ENERGY MAP (spec §27). Erik: "take the next step of making it more refined and real"
 Build `po/SPEC_aevi_agent_architecture.md` §27 in its order. The reference is `po/ref/energy_map_prototype.html`; open it and turn it before you start. **Erik decided (22:49): a toggle on the skill wheel screen**, the wheel's 3D mode, remembering the last choice. This runs alongside the audit, which is read-only. The `powerLook` lines are Aevi's to write; don't author them.
 

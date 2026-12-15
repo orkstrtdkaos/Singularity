@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 2,
-  "xp": 147,
+  "xp": 157,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -64,7 +64,7 @@
   "maxHealth": 56,
   "health": 52,
   "maxEnergy": 105,
-  "energy": 75,
+  "energy": 70,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -262,24 +262,55 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Abandon the attempt",
+        "summary": "You abandon the failed attempt and fall back along the spoil strip; the boar's charge falls short and Bristle pulls its attention, leaving it circling at the causeway bend.",
+        "narration": "You let go of the attempt. The boar doesn't. It comes off the causeway lip with its head low, and you stop trying to out-think the ground and fall back the only way left: along the spoil strip, away from the open drop, with the gored thigh dragging a dark line in the grit. The charge comes up short of you by a stride, the tusk sweeping air where your hip was a breath ago.\n\nBristle takes the half-beat you bought. He hits the boar's flank from the side, snarling, and the animal swings round on him instead, hooves skidding on dressed stone. Ysolt has the brass rule up like a bar between the boar and Egan, who has stopped dragging himself toward the slab and is simply watching the road behind the boar, jaw tight. The thigh is hot and wet under your hand, and your breath comes short.\n\nThe boar is turning in a tight, furious circle now, torn between the hound and the standing people, and for the moment it is not charging. The bend beyond it is still blocked. The gate-yard arch is behind you, close. The hemp rope hangs at your hip and the channel pole is still in your fist.",
+        "degree": "success",
+        "at": "2026-12-15T23:06:32.286Z",
+        "day": 2,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Bristle",
+            "said": "Bristle"
+          },
+          {
+            "k": "p",
+            "id": "ysolt-brandreth",
+            "name": "Ysolt Brandreth",
+            "said": "Ysolt",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "hooded-causeway-stranger",
+            "name": "Egan Rubbelow",
+            "said": "Egan",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You throw yourself for the spoil strip and the ground lies to you. The dragged spoil sits high in the middle and sheers loose under your boot, and the tusk-torn thigh gives out under the first real weight you put on it. You go down on one knee in wet grit with the hot line of the gore running to your boot, and the line you meant to take, a hard cut inside the boar's turn toward the gate-yard arch, is gone. The boar has overrun to the lip of the causeway above the river. It is wheeling now, hooves skidding on the dressed edge, head low and steaming, the scarred flank heaving.\n\nBristle is already coming back in from the side, snarling, low and fast, trying to pull its eye off you. Ysolt has not moved from in front of Egan; the brass rule is held out like a bar, and her knuckles are white on it. Egan drags himself another hand's width toward the reset slab, swearing at his knee. Behind you the opened crate sits on the spoil with its lid sprung. Ahead, past the boar, the causeway bends away from the river, and the boar has you boxed against the drop.\n\nYour thigh is pulsing, and you cannot stand quickly on it. Your channel pole lies within a long reach, and the hemp rope is still looped at your hip. The boar's head comes round. It is going to charge again.",
-      "sceneSummary": "Your attempt to read the ground and cut a line failed; the boar gored your thigh, overran to the causeway lip, and is wheeling to charge again.",
+      "narration": "You let go of the attempt. The boar doesn't. It comes off the causeway lip with its head low, and you stop trying to out-think the ground and fall back the only way left: along the spoil strip, away from the open drop, with the gored thigh dragging a dark line in the grit. The charge comes up short of you by a stride, the tusk sweeping air where your hip was a breath ago.\n\nBristle takes the half-beat you bought. He hits the boar's flank from the side, snarling, and the animal swings round on him instead, hooves skidding on dressed stone. Ysolt has the brass rule up like a bar between the boar and Egan, who has stopped dragging himself toward the slab and is simply watching the road behind the boar, jaw tight. The thigh is hot and wet under your hand, and your breath comes short.\n\nThe boar is turning in a tight, furious circle now, torn between the hound and the standing people, and for the moment it is not charging. The bend beyond it is still blocked. The gate-yard arch is behind you, close. The hemp rope hangs at your hip and the channel pole is still in your fist.",
+      "sceneSummary": "You abandon the failed attempt and fall back along the spoil strip; the boar's charge falls short and Bristle pulls its attention, leaving it circling at the causeway bend.",
       "choices": [
         {
-          "label": "Drive the channel pole's iron-shod end into the slab and brace it against the boar's charge",
+          "label": "Go in low with the channel pole and drive the boar back from the lip",
           "attribute": "physical",
           "subAttribute": "strength",
           "axes": {
-            "violence_peace": -0.3
+            "violence_peace": -0.4
           },
           "difficulty": "normal",
-          "opposedDifficulty": null,
+          "opposedDifficulty": 40,
           "intentTags": [
+            "attack",
             "defend",
-            "careful"
+            "risky"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -293,18 +324,19 @@
           "_n": 0
         },
         {
-          "label": "Fold a pace of causeway under the boar's forefeet and drop it on the stone before it can set its charge",
+          "label": "Snap the hemp rope across the boar's path and fold the gap between its forefeet",
           "attribute": "physical",
           "subAttribute": "agility",
           "axes": {
-            "violence_peace": -0.5,
-            "space_time": 0.4
+            "space_time": -0.3,
+            "violence_peace": -0.3
           },
           "difficulty": "hard",
-          "opposedDifficulty": null,
+          "opposedDifficulty": 45,
           "intentTags": [
             "attack",
-            "risky"
+            "risky",
+            "craft"
           ],
           "abilityId": "folded_pace",
           "spend": "standard",
@@ -315,20 +347,48 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
+          "novel": true,
           "_n": 1
         },
         {
-          "label": "Fling the crate's sprung lid at the boar's snout and roll toward the slab and Egan's cover",
-          "attribute": "practical",
+          "label": "Break from the strip and run the boar clear past the bend while Bristle holds it",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "space_time": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": 40,
+          "intentTags": [
+            "travel",
+            "risky",
+            "sneak"
+          ],
+          "abilityId": "road_ahead",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "novel": true,
+          "_n": 2
+        },
+        {
+          "label": "Back toward the arch and call Bristle off, letting the boar choose the road",
+          "attribute": "mental",
           "subAttribute": "wits",
           "axes": {
-            "chaos_order": -0.3
+            "violence_peace": 0.4
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "deceive",
-            "gamble"
+            "defend",
+            "careful",
+            "calm"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -339,31 +399,11 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Whistle Bristle in hard and throw the hemp rope's end across the boar's path to snag its legs",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "violence_peace": -0.2
+          "from": {
+            "id": "bristle",
+            "name": "Bristle"
           },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 3
+          "says": "A low whine, and he plants himself half a step toward the arch, watching you: he wants out of this ground as much as you do."
         }
       ],
       "deeds": [],
@@ -373,25 +413,26 @@
       },
       "ledgerEvents": [],
       "questUpdates": [],
+      "standingOps": [],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, morning, the first grey thinning toward full light. You are down on one knee on the dragged spoil strip, gored across the thigh. The scarred boar has overrun to the lip of the causeway above the river and is wheeling for another charge. The gate-yard arch is behind you, the bend and the road ahead are past the boar, and the river is a sheer drop on the right.",
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, early morning, grey light thinning toward full day. You are on the dragged spoil strip, backed toward the gate-yard arch, gored across the thigh. The scarred boar is wheeling at the causeway bend above the river, now pulled round by Bristle.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Egan Rubbelow",
-            "state": "sitting against the slab with his wrenched knee, dragging himself a hand's width toward the reset stone"
+            "state": "sitting hurt against the reset slab, watching the road behind the boar"
           },
           {
             "name": "Ysolt Brandreth",
-            "state": "standing in front of Egan with the brass rule held out like a bar, watching the boar"
+            "state": "standing in front of Egan with the brass rule raised like a bar"
           },
           {
             "name": "Bristle",
-            "state": "coming back in from the side, snarling, low and fast, to pull the boar's eye off you"
+            "state": "snarling at the boar's flank, circling it"
           },
           {
             "name": "the scarred boar",
-            "state": "wheeling at the causeway lip, head low and steaming, about to charge again"
+            "state": "turning in a tight circle between Bristle and the people, steaming, not charging yet"
           }
         ],
         "objects": [
@@ -399,7 +440,7 @@
           "the opened crate with its lid sprung",
           "the dragged strip of spoil, high in the middle",
           "the reset slab a finger proud",
-          "the open drop to the river on the right",
+          "the open drop to the river",
           "your channel pole",
           "the hemp rope at your hip"
         ],
@@ -411,11 +452,25 @@
           "the boar is blocking the bend, scarred and spooked"
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "ysolt-brandreth",
+          "here": true,
+          "note": "Held the brass rule between the boar and Egan and did not move."
+        },
+        {
+          "op": "update",
+          "npcId": "hooded-causeway-stranger",
+          "here": true,
+          "note": "Stopped dragging himself toward the slab and watched the road behind the boar."
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 0.1,
-        "why": "a few heartbeats as the boar overruns and wheels"
+        "hoursPassed": 0.25,
+        "why": "a few tense moments on the causeway"
       },
+      "sceneEnded": false,
       "names": [
         {
           "k": "p",
@@ -447,24 +502,24 @@
       }
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, morning, the first grey thinning toward full light. You are down on one knee on the dragged spoil strip, gored across the thigh. The scarred boar has overrun to the lip of the causeway above the river and is wheeling for another charge. The gate-yard arch is behind you, the bend and the road ahead are past the boar…",
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, early morning, grey light thinning toward full day. You are on the dragged spoil strip, backed toward the gate-yard arch, gored across the thigh. The scarred boar is wheeling at the causeway bend above the river, now pulled round by Bristle.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Egan Rubbelow",
-          "state": "sitting against the slab with his wrenched knee, dragging himself a hand's width toward the reset stone"
+          "state": "sitting hurt against the reset slab, watching the road behind the boar"
         },
         {
           "name": "Ysolt Brandreth",
-          "state": "standing in front of Egan with the brass rule held out like a bar, watching the boar"
+          "state": "standing in front of Egan with the brass rule raised like a bar"
         },
         {
           "name": "Bristle",
-          "state": "coming back in from the side, snarling, low and fast, to pull the boar's eye off you"
+          "state": "snarling at the boar's flank, circling it"
         },
         {
           "name": "the scarred boar",
-          "state": "wheeling at the causeway lip, head low and steaming, about to charge again"
+          "state": "turning in a tight circle between Bristle and the people, steaming, not charging yet"
         }
       ],
       "objects": [
@@ -472,7 +527,7 @@
         "the opened crate with its lid sprung",
         "the dragged strip of spoil, high in the middle",
         "the reset slab a finger proud",
-        "the open drop to the river on the right",
+        "the open drop to the river",
         "your channel pole",
         "the hemp rope at your hip"
       ],
@@ -484,7 +539,7 @@
         "the boar is blocking the bend, scarred and spooked"
       ]
     },
-    "beats": 7,
+    "beats": 8,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -495,7 +550,8 @@
     "schemaVersion": 1,
     "day": 2,
     "hour": 10,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "bristle"
@@ -685,7 +741,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d2] Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to knock.",
         "[d2] Held your sleeve harder when the bar clanged and the answer fell silent.",
         "[d2] She hauled you up by the collar after your stumble and now stands at your shoulder, rule raised, watching the dark.",
         "[d2] Hauled you upright and kept watch on the opened crate while the stranger closed on the causeway.",
@@ -694,7 +749,8 @@
         "[d2] She watched you read the bedding and kept her eyes between the joint and Egan, saying nothing.",
         "[d2] Stepped clear of the crate with the brass rule raised as Egan advanced.",
         "[d2] Kept the brass rule raised and her eyes on the club through the finish, saying nothing.",
-        "[d2] Lowered the brass rule slightly once the hound settled, still watching Egan."
+        "[d2] Lowered the brass rule slightly once the hound settled, still watching Egan.",
+        "[d2] Held the brass rule between the boar and Egan and did not move."
       ],
       "knownFacts": [
         "She did not know the Weighgate milestone had been dressed off.",
@@ -723,7 +779,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 30,
+      "met": 31,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone.",
       "regard": {
         "days": [
@@ -859,7 +915,8 @@
         "[d2] He watched you read the road behind him and did not speak; his stillness shifted when you looked past him.",
         "[d2] Closed on you across the causeway with the club and began to circle, keeping the spoil strip on his left.",
         "[d2] Yielded after you folded the causeway under his knee; sits hurt, hand open, eyes drifting to the reset slab.",
-        "[d2] Bristle read him and settled; he offered to answer what he is asked and kept glancing at the reset slab."
+        "[d2] Bristle read him and settled; he offered to answer what he is asked and kept glancing at the reset slab.",
+        "[d2] Stopped dragging himself toward the slab and watched the road behind the boar."
       ],
       "knownFacts": [
         "He has waited on the causeway through the night and is tired.",
@@ -882,7 +939,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 6,
+      "met": 7,
       "regard": {
         "days": [
           2
@@ -2669,7 +2726,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 35,
+    "turnsSinceOffer": 36,
     "lastEpicDeathDay": 168,
     "offscreenCursor": 4,
     "retrievalWanted": [
@@ -6476,15 +6533,15 @@
     }
   },
   "tendencies": {
-    "craft": 6.890603735343336,
-    "risky": 12.599747539234555,
-    "cautious": 10.958806336191978,
-    "cerebral": 11.49063537347765,
-    "social": 7.492297026931859,
-    "generous": 1.3015629387778995,
-    "strategic": 4.740484688294735,
-    "ruthless": 0.6840206855639235,
-    "physical": 0.8590683010253904
+    "craft": 6.718338641959752,
+    "risky": 12.28475385075369,
+    "cautious": 12.68483617778718,
+    "cerebral": 11.203369489140709,
+    "social": 7.304989601258563,
+    "generous": 1.269023865308452,
+    "strategic": 4.621972571087367,
+    "ruthless": 0.6669201684248254,
+    "physical": 0.8375915934997556
   },
   "aptitudes": [
     "scholar",
@@ -6492,7 +6549,7 @@
     "stalwart",
     "artisan"
   ],
-  "actionCount": 28,
+  "actionCount": 29,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6719,8 +6776,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375968202,
-  "rev": 118,
+  "updatedAt": 1797375992286,
+  "rev": 120,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -6942,563 +6999,563 @@
     }
   ],
   "regionsKnown": {
-    "the_given_land": 35
+    "the_given_land": 36
   },
   "_promptRows": {
     "character": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "location": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "region": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "mapHere": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "groundDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "seats": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "lore": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "traditionMotiveDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "sheetsDetail": {
-      "reached": 35,
-      "produced": 32
+      "reached": 36,
+      "produced": 33
     },
     "rules": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "recentTurns": {
-      "reached": 35,
-      "produced": 32
+      "reached": 36,
+      "produced": 33
     },
     "timeLabel": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "npcRegistryDetail": {
-      "reached": 35,
-      "produced": 34
+      "reached": 36,
+      "produced": 35
     },
     "mintedUnmetDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "standingDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "recalledDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 2
     },
     "bearingsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "caravansDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "presenceDetail": {
-      "reached": 35,
-      "produced": 23
+      "reached": 36,
+      "produced": 24
     },
     "worthHereDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "sceneState": {
-      "reached": 35,
-      "produced": 32
+      "reached": 36,
+      "produced": 33
     },
     "holdingsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "archDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "debtsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "questsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "structuredQuestsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "traditionArcDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "companionsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "placeMemoryDetail": {
-      "reached": 35,
-      "produced": 34
+      "reached": 36,
+      "produced": 35
     },
     "agesMissingDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "worldArcsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "legendsPursuableDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "reachableDeadDetail": {
-      "reached": 35,
-      "produced": 8
+      "reached": 36,
+      "produced": 9
     },
     "undeadDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "resolution": {
-      "reached": 35,
-      "produced": 28
+      "reached": 36,
+      "produced": 29
     },
     "playerInput": {
-      "reached": 35,
+      "reached": 36,
       "produced": 7
     },
     "exactWords": {
-      "reached": 35,
+      "reached": 36,
       "produced": 1
     },
     "travelDirective": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 6
     },
     "teacherOfferDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 10
     },
     "pairDetail": {
-      "reached": 35,
-      "produced": 30
+      "reached": 36,
+      "produced": 31
     },
     "heldDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 35,
-      "produced": 30
-    },
-    "claimsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 31
     },
+    "claimsDetail": {
+      "reached": 36,
+      "produced": 32
+    },
     "evolvedItemsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "perilNote": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 35,
-      "produced": 5
+      "reached": 36,
+      "produced": 6
     },
     "masteryDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 35,
-      "produced": 34
+      "reached": 36,
+      "produced": 35
     },
     "heldMeetDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "teacherDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "availableEncounters": {
-      "reached": 35,
-      "produced": 30
+      "reached": 36,
+      "produced": 31
     },
     "partyDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "registerDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "legendDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "schoolsDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "sharedCanonDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "wishesDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "benchDetail": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "housesHereDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 35,
-      "produced": 35
+      "reached": 36,
+      "produced": 36
     },
     "jobsDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 13
     },
     "lastSceneDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 11,
-      "produced": 6
+      "reached": 12,
+      "produced": 7
     },
     "npcMindDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 11,
-      "produced": 11
+      "reached": 12,
+      "produced": 12
     },
     "askAlongDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "choiceWaysDetail": {
-      "reached": 9,
-      "produced": 8
+      "reached": 10,
+      "produced": 9
     },
     "ideaDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 2
     },
     "moneyToldDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "mindHeldDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "comingDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "caseDetail": {
-      "reached": 8,
-      "produced": 3
+      "reached": 9,
+      "produced": 4
     },
     "caseNewsDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "backDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "caseEndDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 8,
-      "produced": 7
+      "reached": 9,
+      "produced": 8
     },
     "foeMindDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     }
   },
@@ -7591,13 +7648,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-15T18:58:49.203Z",
-      "lastAt": "2026-12-15T23:06:08.196Z",
+      "lastAt": "2026-12-15T23:06:32.071Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 8
+      "beats": 9
     }
   ],
-  "_sincePair": 40,
+  "_sincePair": 41,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -7606,13 +7663,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Spend a burst of stride to put the crate behind you and meet whatever is coming head on",
-      "summary": "You burst forward from the opened crate to meet what was knocking, slipped on the dragged spoil and went down, leaving yourself exposed and the answering sound silent in the dark.",
-      "narration": "You throw yourself off the crate and into the dark, and the stride goes wrong from the first step. The reach you meant to close never comes. Your lead foot lands on the wet slab, slides on the putty-slick of the dragged spoil, and the whole run folds under you. You catch yourself on one hand, knee cracking against the kerb, and the causeway rings up through your wrist.\n\nBehind you the iron bar in the crate gives a dull clank from your own jolt. Ahead there is nothing to meet, and that is worse. The single rap that came close has stopped. You have gone forward with all your weight into a gap in the dark where nothing stands, and you are down on the slabs with your head low, a long breath from the crate and the knocking it was built to answer.\n\nYsolt's boots scrape as she comes to your shoulder, brass rule gripped like a club, and her free hand finds your collar and hauls. Bristle has not followed you out. The hound is back at the crate, stiff-legged and silent, nose pointed down the causeway where the dark is thickest. You pick yourself up slowly. Your knee burns, and the river sound on the right seems to have drawn nearer. Whatever knocked is not far, and it has heard you fall.",
-      "degree": "failure",
-      "at": "2026-12-13T13:51:44.754Z"
-    },
     {
       "player": null,
       "summary": "A hooded stranger stepped out of the dark onto the causeway and squared up against you, club raised, while Ysolt hauled you upright and Bristle moved to your side.",
@@ -7666,7 +7716,7 @@
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "bristle": 3.25
+    "bristle": 4.75
   },
   "bondLogFrom": 0,
   "practice": {
@@ -7696,7 +7746,7 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 4,
-    "careful": 14,
+    "careful": 15,
     "study": 13,
     "persuade": 8,
     "risky": 8,
@@ -7711,18 +7761,18 @@
     "comfort": 1,
     "attack": 1,
     "analyze": 1,
-    "retreat": 1,
+    "retreat": 2,
     "calm": 1
   },
   "_opEmitted": {
-    "choices": 27,
-    "sceneSummary": 27,
-    "scene": 27,
+    "choices": 28,
+    "sceneSummary": 28,
+    "scene": 28,
     "stageOps": 1,
-    "npcUpdates": 22,
-    "timeOps": 19,
-    "characterDeltas": 21,
-    "sceneEnded": 21,
+    "npcUpdates": 23,
+    "timeOps": 20,
+    "characterDeltas": 22,
+    "sceneEnded": 22,
     "questUpdates": 16,
     "factUpdates": 11,
     "placeUpdates": 6,
@@ -7730,13 +7780,13 @@
     "moveTo": 1,
     "_engineClosedScene": 2,
     "newEncounter": 1,
-    "names": 5,
-    "_order": 8,
-    "_tags": 8,
+    "names": 6,
+    "_order": 9,
+    "_tags": 9,
     "_beats": 1,
     "ledgerEvents": 1
   },
-  "_opTurns": 27,
+  "_opTurns": 28,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-15T23:04:46.964Z",
@@ -7872,6 +7922,14 @@
       "day": 2,
       "worldDay": 168,
       "actionCount": 24
+    },
+    {
+      "companionId": "bristle",
+      "kind": "encounter",
+      "delta": 1.5,
+      "day": 2,
+      "worldDay": 168,
+      "actionCount": 28
     }
   ],
   "abilityImages": {
@@ -7965,80 +8023,29 @@
       "danger": 2
     }
   },
-  "activeEncounter": {
-    "defId": "re-re_creature_chase",
-    "state": {
-      "schemaVersion": 1,
-      "encounterId": "re-re_creature_chase",
-      "type": "challenge",
-      "status": "active",
-      "round": 3,
-      "log": [
-        "r1: failure @ Read the ground and pick a line → Stage holds you back: Read the ground and pick a line — it costs you, but you can try again.",
-        "r2: failure @ Read the ground and pick a line → Stage holds you back: Read the ground and pick a line — it costs you, but you can try again."
-      ],
-      "stageIndex": 0,
-      "stagesDone": [],
-      "_lastReceipt": "🏃 ✕ failure · no ground this beat · ground 0→0 · you −4 en · they're gaining"
-    }
-  },
+  "activeEncounter": null,
   "legendGovernor": {
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
   "_namesTold": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 11,
+    "read": 12,
     "found": 0,
     "last": []
   },
   "_exchangeReceipts": [],
   "_keeperTrial": {
     "since": "2026-12-13T20:56:17.791Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
-    "ms": 6622,
-    "read": 18709,
-    "wrote": 287,
-    "gave": 41,
+    "ms": 7580,
+    "read": 21892,
+    "wrote": 330,
+    "gave": 48,
     "untold": 2,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-13T20:56:17.791Z",
-        "ms": 977,
-        "of": 44,
-        "gave": [
-          {
-            "text": "Egan Rubbelow: Came out of the dark after the crate was opened and now stands three strides off with a club held low…"
-          },
-          {
-            "text": "A hooded stranger carrying an iron-shod club has stepped onto the left-hand causeway fork in the first grey of morning…"
-          },
-          {
-            "text": "Ysolt Brandreth: Hauled you upright and kept watch on the opened crate while the stranger closed on the causeway."
-          },
-          {
-            "text": "Ysolt Brandreth: She hauled you up by the collar after your stumble and now stands at your shoulder, rule raised…"
-          },
-          {
-            "text": "Ysolt Brandreth: She pulled you back half a step when the knocking answered your call, her hand tight on your sleeve.",
-            "untold": true
-          },
-          {
-            "text": "Ysolt Brandreth: Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to…"
-          },
-          {
-            "text": "About Ysolt Brandreth: She did not take her eyes off the crate even when the stranger came out of the dark."
-          },
-          {
-            "text": "The wrapped shape on the left-hand causeway fork is a lidded wooden crate with an iron bar wired inside the lid that…"
-          },
-          {
-            "text": "The raked spoil on the left-hand causeway cut, which was clear when you came through, has been pulled back across the…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T21:19:08.901Z",
         "ms": 1090,
@@ -8170,18 +8177,46 @@
             "text": "Two bedding joints under the high middle of the dragged spoil strip on the left-hand causeway fork have been picked…"
           }
         ]
+      },
+      {
+        "at": "2026-12-15T23:06:17.177Z",
+        "ms": 958,
+        "of": 48,
+        "gave": [
+          {
+            "text": "You inspected the causeway bedding and found two joints under the high middle of the spoil strip picked out and…"
+          },
+          {
+            "text": "Two bedding joints under the high middle of the dragged spoil strip on the left-hand causeway fork have been picked…"
+          },
+          {
+            "text": "The raked spoil on the left-hand causeway fork was pulled flat by a single wheel-wide weight and then laid back over…"
+          },
+          {
+            "text": "The low shape under the dragged spoil on the left-hand causeway fork is a long, oilcloth-wrapped bundle tied with a…"
+          },
+          {
+            "text": "Egan Rubbelow yielded on the left-hand causeway fork after Test folded the causeway under his knee; he is hurt and…"
+          },
+          {
+            "text": "Egan Rubbelow: He watched you read the road behind him and did not speak; his stillness shifted when you looked past…"
+          },
+          {
+            "text": "Way-Sense bearing from the left-hand causeway fork: the road bends away from the river and does not return to it for a…"
+          }
+        ]
       }
     ]
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_choiceFit": {
-    "turns": 9,
-    "choices": 33,
-    "fitting": 25,
-    "hardestFits": 8,
-    "hard": 8,
-    "withCompany": 9,
-    "theirs": 3,
+    "turns": 10,
+    "choices": 36,
+    "fitting": 28,
+    "hardestFits": 9,
+    "hard": 9,
+    "withCompany": 10,
+    "theirs": 4,
     "reach": 0
   },
   "_routes": {
@@ -8191,12 +8226,12 @@
     }
   },
   "_promptBlocks": {
-    "turns": 8,
+    "turns": 9,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 521,
@@ -8204,8 +8239,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -8213,8 +8248,8 @@
       },
       "THE PEOPLES": {
         "tier": "rules",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -8222,8 +8257,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "rules",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -8231,8 +8266,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "rules",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -8240,8 +8275,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 885,
@@ -8249,8 +8284,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -8258,8 +8293,8 @@
       },
       "WHO IS AROUND TODAY": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 780,
@@ -8267,8 +8302,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1087,
@@ -8276,8 +8311,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 686,
@@ -8285,8 +8320,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 273,
@@ -8294,8 +8329,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 467,
@@ -8303,8 +8338,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -8312,8 +8347,8 @@
       },
       "LORE": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 7968,
@@ -8321,8 +8356,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1656,
@@ -8330,8 +8365,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -8339,8 +8374,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1552,
@@ -8348,8 +8383,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 2116,
@@ -8357,8 +8392,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 687,
@@ -8366,8 +8401,8 @@
       },
       "THE DEAD WHO ARE NOT GONE": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 603,
@@ -8375,8 +8410,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 253,
@@ -8384,8 +8419,8 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 295,
@@ -8393,8 +8428,8 @@
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 4820,
@@ -8402,8 +8437,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1310,
@@ -8411,8 +8446,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1199,
@@ -8420,8 +8455,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 201,
@@ -8429,8 +8464,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -8438,8 +8473,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 55,
@@ -8447,26 +8482,26 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 4,
+        "sent": 5,
         "against": 1,
         "changed": 0,
-        "came": 1,
+        "came": 2,
         "chars": 1675,
         "row": "availableEncounters"
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 8,
-        "against": 5,
-        "changed": 1,
+        "sent": 9,
+        "against": 6,
+        "changed": 2,
         "came": 0,
         "chars": 2043,
         "row": "companionsDetail"
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 602,
@@ -8474,8 +8509,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 1,
         "came": 0,
         "chars": 963,
@@ -8483,8 +8518,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 1009,
@@ -8492,8 +8527,8 @@
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 447,
@@ -8501,8 +8536,8 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 1,
         "came": 0,
         "chars": 381,
@@ -8510,8 +8545,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 2,
         "came": 0,
         "chars": 3613,
@@ -8519,17 +8554,17 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
-        "changed": 3,
+        "sent": 9,
+        "against": 6,
+        "changed": 4,
         "came": 0,
-        "chars": 722,
+        "chars": 768,
         "row": "couldBeHereDetail"
       },
       "CODEX": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 2606,
@@ -8537,8 +8572,8 @@
       },
       "PLACE HISTORY": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 2146,
@@ -8546,11 +8581,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
-        "changed": 5,
+        "sent": 9,
+        "against": 6,
+        "changed": 6,
         "came": 0,
-        "chars": 1768,
+        "chars": 1824,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -8564,8 +8599,8 @@
       },
       "ACTIVE QUESTS": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 2,
         "came": 0,
         "chars": 360,
@@ -8573,17 +8608,17 @@
       },
       "STRUCTURED QUESTS": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
-        "changed": 2,
+        "sent": 9,
+        "against": 6,
+        "changed": 3,
         "came": 0,
         "chars": 3405,
         "row": "structuredQuestsDetail"
       },
       "ESTABLISHED FACTS": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 1,
         "came": 0,
         "chars": 3532,
@@ -8591,8 +8626,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 2128,
@@ -8600,26 +8635,26 @@
       },
       "CHARACTER": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
-        "changed": 3,
+        "sent": 9,
+        "against": 6,
+        "changed": 4,
         "came": 0,
         "chars": 1247,
         "row": "character"
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 8,
-        "against": 5,
-        "changed": 5,
+        "sent": 9,
+        "against": 6,
+        "changed": 6,
         "came": 0,
-        "chars": 3308,
+        "chars": 3392,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 1,
         "came": 0,
         "chars": 665,
@@ -8627,8 +8662,8 @@
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 8,
-        "against": 5,
+        "sent": 9,
+        "against": 6,
         "changed": 2,
         "came": 0,
         "chars": 477,
@@ -8636,36 +8671,36 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 4,
-        "against": 1,
-        "changed": 1,
-        "came": 1,
-        "chars": 1531,
-        "row": "truthsDetail"
-      },
-      "RESOLUTION": {
-        "tier": "player",
         "sent": 5,
         "against": 1,
         "changed": 1,
         "came": 2,
-        "chars": 577
+        "chars": 2142,
+        "row": "truthsDetail"
+      },
+      "RESOLUTION": {
+        "tier": "player",
+        "sent": 6,
+        "against": 2,
+        "changed": 2,
+        "came": 2,
+        "chars": 558
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 7,
-        "against": 4,
-        "changed": 3,
+        "sent": 8,
+        "against": 5,
+        "changed": 4,
         "came": 1,
-        "chars": 1341,
+        "chars": 1385,
         "row": "choiceWaysDetail"
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 4,
+        "sent": 5,
         "against": 1,
         "changed": 0,
-        "came": 1,
+        "came": 2,
         "chars": 406,
         "row": "pairDetail"
       },
@@ -8680,17 +8715,17 @@
       },
       "ACTIVE ENCOUNTER": {
         "tier": "now",
-        "sent": 4,
-        "against": 2,
-        "changed": 2,
+        "sent": 5,
+        "against": 3,
+        "changed": 3,
         "came": 1,
-        "chars": 492,
+        "chars": 444,
         "row": "encounterDetail"
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 7,
-        "against": 5,
+        "sent": 8,
+        "against": 6,
         "changed": 0,
         "came": 0,
         "chars": 601,
@@ -8707,11 +8742,11 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
-        "sent": 3,
+        "sent": 4,
         "against": 1,
         "changed": 1,
-        "came": 1,
-        "chars": 4459,
+        "came": 2,
+        "chars": 4471,
         "row": "caseDetail"
       },
       "WHOSE IDEA THIS WAS": {
@@ -8748,6 +8783,11 @@
         "chars": 76417,
         "same": 51162,
         "first": "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE"
+      },
+      {
+        "chars": 85274,
+        "same": 41987,
+        "first": "AVAILABLE ENCOUNTERS at this location"
       }
     ]
   },
@@ -8755,12 +8795,12 @@
     "since": "2026-12-15T18:58:49.166Z",
     "by": {
       "cheap": {
-        "turns": 8,
-        "costed": 8,
-        "plain": 93927,
-        "kept": 205387,
+        "turns": 9,
+        "costed": 9,
+        "plain": 107692,
+        "kept": 207244,
         "checked": 4,
-        "read": 266937,
+        "read": 324463,
         "out": 2
       }
     }
@@ -8771,7 +8811,7 @@
         "n": 1
       }
     },
-    "n": 8,
+    "n": 9,
     "since": "2026-12-15T18:58:51.597Z",
     "beats": 3,
     "asked": 3,
@@ -8884,9 +8924,19 @@
       "tagged": 3,
       "said": 3,
       "bad": 0
+    },
+    {
+      "tagged": 3,
+      "said": 3,
+      "bad": 0
     }
   ],
   "_placeNames": [
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    },
     {
       "ok": 0,
       "fixed": 0,
@@ -8936,7 +8986,7 @@
         "the crate was built to knock, and Egan is what answered it"
       ],
       "day": 2,
-      "beats": 3,
+      "beats": 4,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -8992,7 +9042,7 @@
         "a lightless cart took this fork and has not returned"
       ],
       "day": 2,
-      "beats": 3,
+      "beats": 4,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -9057,7 +9107,7 @@
         "Egan has not said who sent him"
       ],
       "day": 2,
-      "beats": 2,
+      "beats": 3,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -9105,7 +9155,7 @@
         "the causeway ahead bends away from the river"
       ],
       "day": 2,
-      "beats": 2,
+      "beats": 3,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -9140,11 +9190,24 @@
       },
       "since": 2,
       "filed": 4
+    },
+    {
+      "id": "m6",
+      "ask": "the boar is blocking the bend, scarred and spooked",
+      "asks": [
+        "the boar is blocking the bend, scarred and spooked"
+      ],
+      "day": 2,
+      "beats": 0,
+      "at": "bedrock",
+      "room": "Weighmaster's gate yard",
+      "on": true,
+      "seen": 2
     }
   ],
-  "_caseNo": 5,
+  "_caseNo": 6,
   "_wordsTold": {
-    "tellings": 8,
+    "tellings": 9,
     "said": 0,
     "bare": 0,
     "words": {}

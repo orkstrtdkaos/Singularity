@@ -45217,6 +45217,73 @@ console.log("\n── §570 · A craft offered for what it doesn't do is a new u
     A.split("map(a => a.abilityId)); stretchedOffers(").length - 1 === 2 && /familyOfTag: t => FN_INDEX\.verbToFamily\?\.\[t\] \|\| tagFam\.get\(t\) \|\| null/.test(A));
 }
 
+/* ═════ §571 — WHAT POINTS THE WRONG WAY ISN'T TOLD WHAT IT REALLY IS (CCODE-886) ═════ */
+// Aevi's P107/F295: "line 175 asks for a herring 'that points the wrong way, and what it really is', and casesForGM sends it whole. All nine of Maren's files say the truth there."
+console.log("\n── §571 · What points the wrong way isn't told what it really is (CCODE-886) ──");
+{
+  const K = await import("../engine/casefile.js");
+  // six of Maren's, as they were written (rev 628)
+  const hers = ["Carol's rib-binding that sits wrong and must be reset reads as injury and care, but it teaches Maren the language of incomplete closure—it is a lesson Carol is writing into Maren's body, not a medical truth.",
+    "The warning sounds like Carol is afraid Maren will slip and mention the shed by accident. It is instead Carol's trust: she is warning Maren because she believes Maren has already read the shape of the secret.",
+    "Motet said 'the held thing is the reason she never came back,' which sounds like Ysenkar is dead or trapped. The truth is simpler and darker: Ysenkar cannot come back while the stranger is still lost.",
+    "The far landing stays empty because nothing comes down the track—Aubade's plain word. What it really is: the crossing that matters does not arrive on the far bank or walk a path.",
+    "That Aubade was testing Maren by correcting neither—really he was testing whether he was a man who corrects, and found out he was not.",
+    "That the rings and the old counts are the same thing, or that they track the same work. They do not: the counts run opposite, and that opposition is itself the answer to what they were each made for."];
+  const cut = hers.map(K.seemingOf);
+  check(`§571: ⛔ A FILE WRITTEN BEFORE IS CUT WHERE IT TURNS TO THE TRUTH: "${cut[0]}" · "${cut[2]}" · "${cut[3]}"`,
+    cut.every((s, i) => s.length > 20 && s.length < hers[i].length && !/\b(?:really|truth|in fact|instead|lesson|trust|opposite|crossing that matters|it is a|they do not)\b/i.test(s)) && K.seemingOf("Aske's cuff-threads.") === "Aske's cuff-threads.");
+  const file = (found) => ({ name: "Maren Tollaway", caseFiles: [{ id: "m1", ask: "why Carol bound the rib one cord short", asks: [], is: "mystery", on: true, beats: 1, since: 3, answer: "Carol bound it short to teach Maren what an open closure is.", clues: [{ what: "The hoop Carol mends stops one cord short", where: "Carol's bench", ...(found ? { found: 4 } : {}) }, { what: "Carol checked the binding at first light and found it holding—meaning it was bound to stay short", where: "the house", ...(found ? { found: 4 } : {}) }], herring: hers[0] }] });
+  const before = K.casesForGM(file(false), { quests: [] }), after = K.casesForGM(file(true), { quests: [] });
+  check("§571: …so until every clue is in, the storyteller hears only how it seems, and a clue still to find says what is there and not what it means",
+    /POINTS THE WRONG WAY: Carol's rib-binding that sits wrong and must be reset reads as injury and care\.\n?/.test(before) && !/language of incomplete closure|lesson/.test(before)
+    && /found it holding \[the house\]/.test(before) && !/meaning it was bound/.test(before) && /language of incomplete closure/.test(after));
+  const rows = [{ ask: "why Carol bound the rib one cord short", asks: [] }], reply = (h, r) => K.readCases(JSON.stringify({ cases: [{ n: 1, is: "mystery", to: null, answer: "Carol bound it short to teach Maren what an open closure is.", because: "She cannot say it aloud.", by: ["Carol"], why: "Its own.", clues: [{ what: "The hoop Carol mends stops one cord short", where: "Carol's bench" }, { what: "A second hoop under the bench, also short", where: "Carol's bench" }], herring: h, ...(r ? { really: r } : {}) }] }), rows, [])[0];
+  const apart = reply("The binding reads as injury and care.", "It is a lesson written into Maren's body."), whole = reply(hers[0]);
+  check(`§571: …a file written now keeps the two apart ("${apart?.herring}" / "${apart?.really}"), and one sent whole is parted as it comes`,
+    apart?.herring === "The binding reads as injury and care." && /lesson/.test(apart?.really || "") && whole?.herring === cut[0] && whole?.really === hers[0]);
+  const src = rd("engine/casefile.js");
+  check("§571: and the call asks for it that way: how it seems, what it really is apart, and clues as what is there, never what they prove or a question",
+    /"herring": one thing already told or close by that points the wrong way: only how it seems/.test(src) && /"really": what that thing really is/.test(src) && /never as what it means or proves, and never as a question/.test(src) && /"herring": "…", "really": "…"/.test(src));
+}
+
+/* ═════ §572 — A CLUE IS FOUND WHEN THE TELLING SHOWS IT (CCODE-887) ═════ */
+// Aevi's P108/F296: "m45 clue 1, 'a second voice at the sill… also counting', found on day 5 by the telling where Sol says 'That isn't a voice'."
+console.log("\n── §572 · A clue is found when the telling shows it (CCODE-887) ──");
+{
+  const K = await import("../engine/casefile.js");
+  const VOICE = "a second voice at the sill, also counting";
+  const no = "You kneel at the sill and listen. Something answers the count, low and even. Sol shakes her head. \"That isn't a voice. It's the water in the seam.\"";
+  const yes = "At the sill a second voice joins yours, counting one behind, and stops when you stop.";
+  const m = () => ({ name: "Maren Tollaway", caseFiles: [{ id: "m45", ask: "whether anything crosses tonight", asks: [], is: "mystery", on: true, beats: 1, answer: "Nothing crosses; the count is Ysenkar's own, kept.", clues: [{ what: VOICE, where: "the sill" }, { what: "The tally-cord at the rim", where: "the basin" }] }] });
+  const d = K.shownIn(VOICE, no), c1 = m(), r1 = K.settleCase(c1, { op: "clue", id: "m45", clue: 1 }, { day: 5, told: no });
+  check(`§572: ⛔ A TELLING THAT SAYS IT ISN'T SO DOESN'T FIND IT: refused, and the storyteller hears why: "${r1.refused}"`,
+    d.denied && !d.shown && /That isn't a voice/.test(d.said) && r1.unshown && c1.caseFiles[0].clues[0].found == null && /the telling said it wasn't so \("That isn't a voice\./.test(r1.refused));
+  const c2 = m(), r2 = K.settleCase(c2, { op: "clue", id: "m45", clue: 1 }, { day: 5, told: yes }), c3 = m(), r3 = K.settleCase(c3, { op: "clue", id: "m45", clue: 1 }, { day: 5, told: "Corvane reads the page aloud while you write." }), c4 = m(), r4 = K.settleCase(c4, { op: "clue", id: "m45", clue: 1 }, { day: 5 });
+  check("§572: …a telling that shows it finds it; one that never comes near it doesn't, and says so; with no telling to hold it against, the storyteller's word stands as before",
+    !!r2.clue && c2.caseFiles[0].clues[0].found === 5 && r3.unshown && /didn't show it/.test(r3.refused) && c3.caseFiles[0].clues[0].found == null && !!r4.clue);
+  check("§572: …a clue asked as \"whether\" is shown by an answer either way, and a word the clue itself says isn't so is no word of it",
+    K.shownIn("Whether the trough shows footprints—heel marks, or the sideways scuff of weight", "You crouch over the trough. There are no footprints, no heel marks: only the smooth curve.").shown
+    && K.shownIn("Motet's hand loosening, not tightening, when the truth is spoken aloud", "When you say it aloud, Motet's hand loosens on the rail. It does not tighten.").shown
+    && K.shownIn("the tiredness in the quiet under Motet's silence—old, settled, known", "Motet says nothing. She looks tired, the old tiredness of someone who has settled into waiting.").shown);
+  const A = rd("app.js");
+  check("§572: the telling of the beat is what the op is held against, and a refusal is counted as its own",
+    /settleCase\(character, u, \{ day, told: typeof turn\.narration === "string" \? turn\.narration : null \}\)/.test(A) && /if \(no\) logOpOutcome\("threadOps", unshown \? "rejected-not-shown" : "rejected-no-file"\); else logOpOutcome\("threadOps", "applied"\);/.test(A));
+}
+
+/* ═════ §573 — A CHOICE THAT ASKS THEM DOESN'T CARRY THEIR ANSWER (CCODE-888) ═════ */
+// Aevi's P112/F302: "'Ask Marrow… whether the one who tended it is still there', with 'Not gone. She is here, Maren, and she is tired.' under it."
+console.log("\n── §573 · A choice that asks them doesn't carry their answer (CCODE-888) ──");
+{
+  const CH = await import("../engine/choosing.js");
+  const cases = [["Ask Marrow… whether the one who tended it is still there", "Marrow", true], ["Ask Hessa what the mark means", "Hessa Vane", true], ["Ask Marrow, quietly, if it has seen this before", "Marrow", true],
+    ["Ask Marrow to look where it falls", "Marrow", false], ["Have Marrow fly ahead and look", "Marrow", false], ["Ask Carol whether the hoop is finished", "Marrow", false]];
+  check("§573: ⛔ a label that puts a question to them by name is asking them; one that asks them to do something, or asks somebody else, isn't", cases.every(([l, n, w]) => CH.asksThem(l, n) === w));
+  const ask = [{ label: cases[0][0], from: "marrow", says: "Not gone. She is here, Maren, and she is tired." }], go = [{ label: cases[3][0], from: "marrow", says: "Look at where it falls." }];
+  CH.cleanFrom(ask, [{ id: "marrow", name: "Marrow" }]); CH.cleanFrom(go, [{ id: "marrow", name: "Marrow" }]);
+  check("§573: …so Aevi's button keeps whose idea it is and loses the reply, and a companion's reason to try something stays", ask[0].from?.name === "Marrow" && !("says" in ask[0]) && go[0].says === "Look at where it falls.");
+  check("§573: and the storyteller is told so", /nor with its answer: when the choice asks them something, leave "says" out, for what they answer is the telling's/.test(rd("engine/gm.js")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

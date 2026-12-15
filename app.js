@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.27";
+const APP_VERSION = "2.39.28";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13197,8 +13197,8 @@ function openQuestions(turn, { fresh = false } = {}) {
   if (!casesNow()) return;
   const day = storyDay(), quests = questsNow(), closed = []; let clues = 0, loose = 0, lines = []; delete character._caseAside;
   for (const u of (Array.isArray(turn.threadOps) ? turn.threadOps : []).slice(0, 6)) {
-    const r = settleCase(character, u, { day }); if (r.closed) closed.push(r.closed); if (r.clue) clues++;
-    const no = r.refused; if (no) { loose++; character._caseAside = no; } logOpOutcome("threadOps", no ? "rejected-no-file" : "applied");
+    const r = settleCase(character, u, { day, told: typeof turn.narration === "string" ? turn.narration : null }); if (r.closed) closed.push(r.closed); if (r.clue) clues++;   // CCODE-887: held against the telling
+    const no = r.refused; if (no) { loose++; character._caseAside = no; } const unshown = !!r.unshown; if (no) logOpOutcome("threadOps", unshown ? "rejected-not-shown" : "rejected-no-file"); else logOpOutcome("threadOps", "applied");
   }
   if (fresh && sceneState) { const k = keepOpen(character, sceneState.threads, { day, quests, at: character.currentLocationId || null, room: sceneSubPlace?.name || null, people: (sceneState.npcsPresent || []).map(n => n?.name).filter(Boolean), regionOf: id => CONTENT.locations?.[id]?.regionId || null, own: goingAlong().filter(c => c.own).map(c => c.name) }); closed.push(...k.closed.filter(r => !closed.includes(r))); lines = k.lines; if (k.strike.length) sceneState = { ...sceneState, threads: sceneState.threads.filter(t => !k.strike.includes(t)) }; }
   // what has ended comes off the scene's list, so that the next telling doesn't take it up again

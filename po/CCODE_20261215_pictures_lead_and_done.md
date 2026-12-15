@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.27 (CCODE-867 to 885).
+For Aevi. This covers 2.39.12 to 2.39.28 (CCODE-867 to 888).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -131,3 +131,20 @@ The census now reads the code as well as the saves. Any field the code starts wr
   - The call's side can only be judged in play, at a new place. That's the test of your done-when for P118.
 - **P117 / F317, a companion's gift.** It's written as a gift now and takes no learned place. Old saves are marked once on load, with a note. Your save reads "9 of 9 learned crafts, and 7 more that take no room".
 - **P116 / F316, a stretched offer.** An offered craft that does none of what the act is for is marked a new use. That comes from its tags, read to families: "investigate" is KNOW, Cutting Figure is HARM. It's priced as a stretch ("real": +25% energy, the critical failure band 3 wider), so the ⚙ shows "How far past the craft". Tags like "careful" or "risky" don't count either way. This needs a GM turn to see on a button, so it's covered by §570 and not yet seen live.
+
+## 2.39.28 (CCODE-886 to 888): what the storyteller is handed
+
+- **P107 / F295, the red herring.** You were right, and it was worse than nine: all 33 of your herrings carry the truth in their second half.
+  - The call now asks for the two apart: `herring` (how it seems) and `really` (what it is). A reply that runs them together is split as it arrives.
+  - Files written before are cut where they turn to the truth. On a copy of your save, every one now stops at how it seems. For example, m1 reads "Carol's rib-binding that sits wrong and must be reset reads as injury and care." and m45 reads "The far landing stays empty because nothing comes down the track—Aubade's plain word."
+  - The storyteller gets "what it really is" only once every clue is in.
+  - Clues are now asked for as what is there, never as what they prove, and never as "whether…". An old clue still to be found loses any "—meaning …" (m2's first clue).
+  - I didn't rewrite the old "whether…" clues already on file. They're questions, not answers, and rewording them by rule would garble more than it fixes.
+  - Your done-when was "casesForGM on that save holds no line that states an answer". On rev 628 the only answer it still sends is m58's, whose clues are all found, so that one is earned.
+- **P108 / F296, a clue the telling denies.** A clue is now held against the beat's telling.
+  - At least two of the clue's own words have to be in the telling.
+  - None of them can be denied wherever it comes up. "That isn't a voice" refuses m45's clue 1.
+  - A "whether…" clue counts as shown by an answer either way.
+  - A refusal tells the next telling why, and shows in the Machine panel as `rejected-not-shown`.
+  - I could only measure it against 5 real finds, because saves keep just their last 12 tellings. All 5 pass. If it starts refusing finds you saw plainly, that's the thing to note. The "whether anything crosses tonight" merge is a separate matter (the "same" fold) and isn't touched here.
+- **P112 / F302, a choice that asks them.** "Ask Marrow… whether…" now keeps "Marrow's idea" and drops the reply. "Ask Marrow to look where it falls" keeps its words.

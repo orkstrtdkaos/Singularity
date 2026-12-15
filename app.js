@@ -22998,20 +22998,28 @@ function islandBarHtml() {
   const doms = [...new Set(Object.values(islandCfg().traditions || {}).map(r => r.domain).filter(Boolean))];
   return `<div class="island-bar">
     <input class="island-q" id="island-q" type="search" placeholder="Find a craft" aria-label="Find a craft by name" value="${esc(f.said || "")}">
+    <span class="island-none" id="island-none" role="status"></span>
     <div class="island-doms" role="group" aria-label="Domains">
       <button class="island-dom ${!f.dom ? "on" : ""}" data-islanddom="" aria-pressed="${!f.dom}">All</button>
       ${doms.map(d => `<button class="island-dom ${f.dom === d ? "on" : ""}" data-islanddom="${esc(d)}" aria-pressed="${f.dom === d}">${esc(d)}</button>`).join("")}
     </div></div>`;
 }
-function wireIslandBar(api, onOne = () => {}) {
+function wireIslandBar(api, onOne = () => {}, onEnter = onOne) {
+  const light = (dom) => { for (const x of app.querySelectorAll("[data-islanddom]")) { const on = (x.dataset.islanddom || null) === dom; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); } };
+  const none = () => { const el = document.getElementById("island-none"); if (el) el.textContent = api.getFilter().q && !api.matches().length ? "No craft by that name here." : ""; };
   for (const b of app.querySelectorAll("[data-islanddom]")) b.onclick = () => {
     const d = b.dataset.islanddom || null, cur = api.getFilter().dom || null, next = d === cur ? null : d;
-    api.setFilter({ dom: next });
-    for (const x of app.querySelectorAll("[data-islanddom]")) { const on = (x.dataset.islanddom || null) === next; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); }
+    api.setFilter({ dom: next }); light(next); none();
     api.focusSeat(next ? api.seatOfDomain(next) : null);
   };
   const q = document.getElementById("island-q");
-  if (q) q.oninput = () => { api.setFilter({ q: q.value }); const hits = q.value.trim() ? api.matches() : []; if (hits.length === 1) { api.focusNode(hits[0]); onOne(hits[0]); } };
+  // Aevi's F271: a search looks over the whole island. With a domain's chip still lit, "pattern-sense" found nothing and said nothing.
+  const find = () => { if (q.value.trim() && api.getFilter().dom) { api.setFilter({ dom: null }); light(null); } api.setFilter({ q: q.value }); none(); return q.value.trim() ? api.matches() : []; };
+  if (q) {
+    q.oninput = () => { const hits = find(); if (hits.length === 1) { api.focusNode(hits[0]); onOne(hits[0]); } };
+    q.onkeydown = (e) => { if (e.key !== "Enter") return; const hits = find(); if (hits.length === 1) onEnter(hits[0]); };   // …and Enter opens its card, so the keyboard can
+  }
+  none();
 }
 /** On the island, one line on what a craft's corner looks like and what it shows in use. */
 function islandLine(abilityId) {
@@ -23375,7 +23383,7 @@ function renderSkillWheel(selectedId = null, status = "") {
       buyableOnly: wheelBuyableFilter, selTrads: wheelSelTrads })).map(nd => nd.id);
     const api = placeIsland(document.getElementById("graph-wrap"), { m, sheet: character, cat: fullCatalog(), visible: shown.length < m.nodes.length ? shown : null,
       selectedId, onPick: n => renderSkillWheel(n ? n.id : null, status) });
-    wireIslandBar(api);
+    wireIslandBar(api, undefined, n => renderSkillWheel(n.id, status));
     if (_islandFlyTo != null) { const at = m.posOf(_islandFlyTo); if (at >= 0) api.focusSeat(at); _islandFlyTo = null; }
   } else dropIsland();
   for (const b of app.querySelectorAll("[data-wheelmode]")) b.onclick = () => { const on = b.dataset.wheelmode === "island"; if (on === island) return; setIslandOn(on); if (!on) dropIsland(); renderSkillWheel(selectedId, status); };

@@ -408,7 +408,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .dec-road { display: block; width: 100%; text-align: left; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; cursor: pointer; font-family: var(--font-ui); transition: border-color .15s, background .15s; }
 .dec-road:hover { border-color: #e0b25a; background: rgba(212,162,74,0.10); }
 .dec-road-name { display: block; font-size: 13px; color: var(--ink); }
-.dec-road-hint { display: block; font-size: 11px; color: var(--ink-dim); margin-top: 2px; line-height: 1.35; }
+.dec-road-hint { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 2px; line-height: 1.35; }
 .dec-more { margin-top: 8px; font-size: 11px; color: var(--ink-dim); }
 /* SNG-243 §4: the gate-network panel on the map — fold direct to any known gate, hub-and-spoke, for a hop cost. */
 .net-panel { border: 1px solid #345a72; border-radius: 10px; background: linear-gradient(180deg, rgba(90,140,200,0.10), var(--panel)); padding: 10px 12px; margin: 12px 0; }

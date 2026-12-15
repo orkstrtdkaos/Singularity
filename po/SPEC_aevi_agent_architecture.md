@@ -1251,3 +1251,63 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 - Erik opens Usnea's game after a legend's death and sees the card first, with the scene drawn from the sheets he approved this morning.
 - The place where it happened shows on the map.
 - The next telling near anyone who knew them carries the reaction.
+
+## 30 · Trust, fear and love: three reasons somebody moves (PROPOSAL, 2026-12-15)
+
+> "right now we've limited peoples relationships moving too much perhaps. we should also allow them to move based on other things such as fear or love/attraction.. the attraction part is likely something I specced up a long time ago in the romance spec." (Erik, 2026-12-15)
+
+**He's right, and here is the size of it.** Since §26 shipped (2.37.6), the saves hold 38 weighed moments. All 14 that cut against somebody moved them. Of the 24 that served somebody, **16 moved nothing**: 6 stopped by the scene cap, 6 because the person was marked as on the other side, 3 by the ally gate, 1 already at ten. Good deeds are mostly held and bad ones never are.
+
+**Where the attraction part is.** `po/SPEC_SNG-NPC-ATTRACTION.md` (2026-08-31, two additions 09-01): a hidden draw at first meeting, one-sided pulls, the people of each tradition showing it their own way, similarity or contrast. It was held for one gap (no sex on record), which R24 closed on 2026-09-01, and **it was never promoted**. Nothing of it is in the code. The relationship stages it sits on (SNG-108: courting, together, committed, partner) are built, but they read the one score, so since §26 a courtship can only be earned with favours.
+
+**[A] The shape: three numbers, because they're three different things.** A frightened man can obey you and hate you. Somebody can want you and not trust you. One number can't hold either.
+
+### 30a · Trust (the number we have)
+
+§26 stands: deeds for somebody's wants, slow at the top, talk doesn't buy it. Two repairs:
+- **The scene cap works both ways.** One scene cools somebody by at most 2, as it warms them by at most 1 or 2. A broken promise or a real betrayal still counts in full.
+- **Good that was held isn't lost.** A second real service in a scene is carried, and counts on the next day they meet. It never jumps the ally or devoted gates.
+
+### 30b · Fear (new, 0 to 10)
+
+- **What raises it:** what they saw you do or reliably heard (§12b's witnesses): violence in front of them, a threat that came off, a craft beyond anything they can answer, a name that arrived before you. **A threat counts here even though it's talk**, if it was believed: that's its roll.
+- **Who it works on:** weighed against who they are. A legend isn't afraid of a level 3; somebody brave or with a child behind them may harden instead.
+- **What lowers it:** days without a new reason (§19's clocks), mercy when you could have hurt them, a promise kept.
+- **What it does:** they comply, pay, talk, step aside. Then they leave, lie, warn others, or wait for their chance. **Fear never raises trust**, and above 4 it holds trust where it is until it fades.
+- **It shows** as words on their page: "wary of you · afraid of what you did at the ford".
+
+### 30c · Attraction, and love (from the August spec)
+
+- **The draw** is made once, hidden, at a first real meeting, as the August spec says. Its numbers make about four people in ten drawn to you; [A] I'd make it nearer two, so it means something.
+- **Here talk counts.** Flirting, attention, being seen at your best: these move attraction where there's a draw, and do little or nothing where there isn't. That's the exception to §26, and it can't leak, because attraction doesn't raise trust.
+- **They can start it.** Today the romance guidance loads only when the player flirts. A drawn person notices first, in their own people's way.
+- **It can be one-sided, and it can fade or sour.**
+- **Love isn't a fourth number.** It's attraction and trust together, over time. So the stages read both: *courting* needs attraction on their side, and the player's own choice; *together*, *committed* and *partner* need attraction and the trust floors they have now (4, 6, 8).
+- **It buys nothing.** Somebody drawn to you keeps their secrets, their side and their price. What it changes is how they look at you, what they risk, and what it costs them to be against you.
+- **[A] One change to the August spec:** it also rolls how drawn *the player's character* is. I'd drop that. How your character feels is yours to say.
+
+### 30d · The lines that don't move
+
+- Adults only, on the record: nobody under age, nobody whose age is in doubt, no family, and nothing on a minor's profile. Opposite-sex romance only, by R24. The player's rating sets how it's told; at G there is none.
+- **A craft can't make it.** Fear or longing put there by a craft (§15) is the craft's, and ends with it. It never writes to these numbers, except that somebody who learns what you did has a real reason to fear you. Intimacy that isn't freely chosen is never on the page.
+
+### 30e · What has to be fixed first
+
+- **The gate is built and nothing calls it.** `romanceable()` (`engine/npcs.js` 317) is only ever run by its tests; `advanceBond` refuses a minor and checks nothing else.
+- **The people in play can't pass it.** Across every save: 176 people, **none** carry `romanceEligible`, 119 have a sex, 53 an age. And only 3 of 19 characters have a sex on record; Usnea, Splarf, Silas, Loki and Vell have none, so a rule that needs both sides can't answer for them until they're asked. The flag is authored on 67 records in the content and doesn't reach the copy in a save.
+
+### 30f · Build order
+
+1. 30a's two repairs (small, `engine/regard.js`).
+2. The gate called, and its data carried onto people in play (30e).
+3. Fear: one more answer from the same small call that already weighs trust, so no new cost per beat; then words on the page and a line for the GM.
+4. Attraction: the draw, the same call, the stages reading both; the guidance loading when *they* are drawn.
+
+**Done when:**
+- Over twenty tellings no scene cools anybody by more than 2, short of a betrayal, and a held kindness counts the next day.
+- Somebody Vell threatens and means it does what she says, is written down as afraid, isn't any warmer, and has acted on it a day later.
+- Somebody drawn to a character shows it before the player has flirted, and a flirt with somebody who isn't drawn gets a kind no and moves nothing.
+- A courtship reaches *together* without a single favour being counted as romance.
+- A person who can't pass the gate never gets a draw, and a check pins it.
+
+**Waiting on Erik:** three numbers or one; whether the hidden draw on the player's side goes; and whether this comes before the rest of the one list, where romance sits sixth in the long arc (§4.6).

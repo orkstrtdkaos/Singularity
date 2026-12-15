@@ -17605,8 +17605,8 @@ console.log("\n── §224 · an errand that can go wrong ──");
   // ⚠️ NO NEW TAXONOMY. `does` is authored and live on every contingent in Silas's save, and is exactly the
   // field Erik asked to see on the roster — so the panel's most useful column becomes its eligibility rule for
   // free, and there is no second list to keep in step with the first.
-  check("§224: ⛑ there are seven errands, and every one wants a family a contingent already carries",
-    AS224.MISSION_KIND_IDS.length === 7
+  check("§224: ⛑ there are eight errands (CCODE-844 added finding people), and every one wants a family a contingent already carries",
+    AS224.MISSION_KIND_IDS.length === 8
     && AS224.MISSION_KIND_IDS.every(k => /^(SHAPE|HARM|PROTECT|KNOW|RESTORE|MOVE|INFLUENCE|SUSTAIN)$/.test(AS224.MISSION_KINDS[k].wants)),
     AS224.MISSION_KIND_IDS.join(", "));
   // ⛔ EVERY FAMILY HAS A DOOR — asserted over the eight rather than spot-checked, because her point is that
@@ -24616,7 +24616,7 @@ console.log("\n── §307 · errands by the job's roll — a charge is a one-n
   const bare307 = J307.errandOdds(who307, { id: "x", npcId: "nobody-at-all", npcName: "X", charge: "keep the ledgers", status: "working" }, { content: CT307, fnIndex: fn307 });
   const mission307 = odds307.find(({ o }) => o.person) ? J307.errandOdds(silas307, { ...odds307.find(({ o }) => o.person).a, kind: "word" }, { content: CT307, fnIndex: fn307 }) : null;
   check("§307: …someone the sheet cannot build does it by plain effort, and a MISSION rolls on its kind's family — or, carrying neither, as a need nobody covers",
-    bare307.how === "effort" && bare307.person === null && !!mission307 && ["MOVE"].includes(mission307.family) && ["craft", "uncovered"].includes(mission307.how)
+    bare307.how === "effort" && bare307.person === null && !!mission307 && ["MOVE"].includes(mission307.family) && ["craft", "uncovered", "own"].includes(mission307.how)
     && mission307.steps === 1);
   const crisis307 = J307.errandOdds({ worldState: { eventStages: { w: { stage: 3 } } }, npcRegistry: {} }, { id: "y", npcId: "n", npcName: "Y", charge: "hold the crews", targetEventId: "w" }, { content: CT307, fnIndex: fn307 });
   check("§307: …at the errand level — ordinary work 10, and a charge set against a crisis opposes at five more per stage it has reached",
@@ -40644,7 +40644,7 @@ console.log("\n── §476 · the party can spread out: each group plays its ow
   check("§477: the dev report carries it", buildDevReport({ _mindTrial: log }).minds.asked === 15 && buildDevReport({}).minds === null);
 
   const A = readFileSync(join(root, "app.js"), "utf8");
-  check("§477: ⛔ developer play only, and never in a fight, on the road, or in a party's round", /const mindOn = \(\) => \{ try \{[^\n]*return isDevMode\(\) && \(/.test(A) && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\),/.test(A) && /helped && mindOn\(\) \? await mindsOfWhoIsHere/.test(A) && !/askMind\(/.test(A) && (A.match(/askThem\(/g) || []).length === 1);
+  check("§477: ⛔ developer play only, and never in a fight, on the road, or in a party's round", /const mindOn = \(\) => \{ try \{[^\n]*return isDevMode\(\) && (?:hasFeature\(profile, "minds"\) && )?\(/.test(A) && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\),/.test(A) && /helped && mindOn\(\) \? await mindsOfWhoIsHere/.test(A) && !/askMind\(/.test(A) && (A.match(/askThem\(/g) || []).length === 1);
   check("§477: ⛔ the same turn told without it changes nothing: its telling is shown and filed, and no op of it is applied", (() => { const w = A.slice(A.indexOf("function wireMind()"), A.indexOf("/** A telling that came back, lived")); return /\{ ctx: before793 \} = m;/.test(w) && /gmTurn\(before793,/.test(w) && !/landTurn|applyTurn|runGM|renderPlay/.test(w); })() && /\{ \.\.\.turnCtx354, npcMindDetail: null, foeMindDetail: null, \.\.\.structuredClone\(asWas\) \}/.test(A) && /const asWas = \{ character: turnCtx354\.character/.test(A));
 }
 
@@ -40950,7 +40950,7 @@ console.log("\n── §482 · before a turn is told, the keeper points at what 
   check("§482: ⛔ …and what was asked reaches the rows that look things up by name, which it never did", /assembleGMContext\("ask", gmEnv\(\{ asked: text \}\)\)/.test(A) && /env\.asked \|\| ""/.test(rd("engine/gm_registry.js")));
   const ctx = { character: { name: "Vell", attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, abilities: [], level: 1, health: 1, energy: 1 }, location: { name: "x" }, region: {}, rules: {}, recentTurns: [], playerInput: "hello" }, off = buildTiers({ ...ctx }), on = buildTiers({ ...ctx, truthsDetail: pack, npcMindDetail: "Dray Pell wants to be gone." });
   check("§482: ⛔ with none, a turn is sent as it was; with one, only the part after the last cache point is different, and it stands right beside the minds", ["rules", "world", "scene", "state"].every(k => on[k] === off[k]) && /WHAT IS ALREADY SO, AND BEARS ON THIS[\s\S]*THE MIND OF SOMEBODY HERE/.test(on.player) && !/WHAT IS ALREADY SO/.test(off.player));
-  check("§482: it is asked while the minds are, never in a fight or on the road, in developer play only, and can be left off", /const keeping = helped && keeperOn\(\)/.test(A) && A.indexOf("const keeping = helped") < A.indexOf("await mindsOfWhoIsHere(") && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\)/.test(A) && /const keeperOn = [^\n]*isDevMode\(\) && \(now === "0" \? false/.test(A) && A.includes('id="mach-keeper-toggle"'));
+  check("§482: it is asked while the minds are, never in a fight or on the road, in developer play only, and can be left off", /const keeping = helped && keeperOn\(\)/.test(A) && A.indexOf("const keeping = helped") < A.indexOf("await mindsOfWhoIsHere(") && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\)/.test(A) && /const keeperOn = [^\n]*isDevMode\(\) && (?:hasFeature\(profile, "keeper"\) && )?\(now === "0" \? false/.test(A) && A.includes('id="mach-keeper-toggle"'));
   let log = T.noteKeeper(null, { ...ok, truths: [{ text: "a", told: false }, { text: "b", told: true }], over: over.over }, "t"); log = T.noteKeeper(log, { ...bad, truths: [] }, "t");
   check("§482: the dev report says how often, how long, what it cost, and how many of them the GM would never have been told", log.asked === 2 && log.failed === 1 && log.gave === 2 && log.untold === 1 && log.over === 1 && log.last.length === 2 && DR.buildDevReport({ _keeperTrial: log }).keeper.untold === 1 && DR.buildDevReport({}).keeper === null);
   check("§482: the page shows the list it handed over, and counts what only the GM may know without saying it", /k\.truths\.filter\(t => !t\.secret\)\.map/.test(A) && /that only the GM may know/.test(A) && /\$\{missed\}\$\{keptHTML\(m\.kept\)\}/.test(A));
@@ -42109,7 +42109,7 @@ console.log("\n── §504 · a telling is held against the record once it is t
   // in play
   { const f = A.slice(A.indexOf("function checkTelling("), A.indexOf("/** Machine's page of it. What a line marked")), run = A.slice(A.indexOf("async function runGM("));
     check("§504: ⛔ nobody waits for it, and it changes nothing: it is read before the beat is lived, not awaited, and all it writes is its own log", run.indexOf("checkTelling(result.turn") > 0 && run.indexOf("checkTelling(result.turn") < run.indexOf("await landTurn(result") && !/await checkTelling/.test(A) && !/\bawait\b/.test(f) && !/renderPlay|applyStep|landTurn|applyFactUpdates|gmTurn/.test(f) && (A.match(/checkTelling\(/g) || []).length === 2);
-    check("§504: ⛔ developer play only, with a switch of its own and ?check=0; never in a fight or at a party's table", /const checkOn = \(\) => \{ try \{[^\n]*return isDevMode\(\) && \(now === "0" \? false/.test(A) && /!checkOn\(\) \|\| !getApiKey\(\)[^\n]*activeEnc\(\) \|\| tableOn\(\)\) return;/.test(f) && /id="mach-check-toggle"/.test(A));
+    check("§504: ⛔ developer play only, with a switch of its own and ?check=0; never in a fight or at a party's table", /const checkOn = \(\) => \{ try \{[^\n]*return isDevMode\(\) && (?:hasFeature\(profile, "check"\) && )?\(now === "0" \? false/.test(A) && /!checkOn\(\) \|\| !getApiKey\(\)[^\n]*activeEnc\(\) \|\| tableOn\(\)\) return;/.test(f) && /id="mach-check-toggle"/.test(A));
     check("§504: ⛔ Machine doesn't give away a secret the telling kept", /f\.secret && f\.kind !== "out" \? "something only the GM may know"/.test(A)); }
 
   // F211: the world's own tag, and a line that only starts a longer one over
@@ -42859,7 +42859,7 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
   check("§514: the player's own words change the moment, and who the two are stays", /beat: describe \|\| ""/.test(redraw) && /beat: inLooks\(beat, made\.facts\)/.test(fn("drawFight")));
   check("§514: ⛔ the first picture is never taken away (CCODE-198): the second goes in beside it, and one the player kept is nobody's to judge", /keepsFor\(\{ kind: "battle", subjectId: key \}\)\.length\) return;/.test(over) && /rec\.other = better \? \{ url: rec\.url, prompt: rec\.prompt \}/.test(over) && !/forgetImageUrl|swapImageUrl|discard/.test(over));
   check("§514: one more go and no more", (over.match(/drawFight\(/g) || []).length === 1 && /rec\.looked\b/.test(over) && /_lookingOver\.has\(key\)/.test(over));
-  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets\) return fightFromSheets\([^;]*, floor \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn
+  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn
   check("§514: the GM's own pictures of a fight are one instant too", /A fight is one instant of it: who does what to whom, where it lands, and what the power looks like\./.test(gm));
 }
 
@@ -43148,7 +43148,7 @@ console.log("\n── §519 · reference pictures: a look kept, approved, and dr
   check("§519: ⛔ an approved sheet is kept beside how somebody looks and never in its place, even for somebody the world has taken in", put.where === "look" && put.store.looks[`sheet:${king.id}`].image === url && put.store.entities[king.id].image === "face.png" && K.applyCanonLook(store, { entityId: king.id, kind: "person", authored: true }, made).where === "entity");
   const rec = put.store.looks[`sheet:${king.id}`];
   check("§519: it says who approved it, keeps standing while another try waits, and says so when the record has changed", (s => s.approved === url && s.by === "erik" && !s.stale && s.waits === S.sheetURL("sheet", king, 2, hall))(S.sheetStands("sheet", king, { filed: rec, go: 2, from: hall })) && S.sheetStands("sheet", king, { filed: rec, go: 1, from: hall }).waits === null && S.sheetStands("show", { ...king, look: "a short man in a red hat" }, { filed: { image: hall } }).stale && !S.sheetStands("show", king, { filed: { image: hall } }).stale && S.refOf(url) === "a".repeat(40) && S.refOf("https://x/prompt/y?w=1") === "https://x/prompt/y?w=1");
-  check("§519: ⛔ only a developer sees any of it, nothing is drawn until Draw is pressed, and no other picture stands in for a sheet", /function sheetsHtml\(fig\) \{\n  if \(!isDev\(\) \|\| !fig\?\.id \|\| !fig\.look\) return "";/.test(A) && /const fight = killer && isDev\(\) \? fightOf\(item\) : null, from = fight \? await drawFight\(fight, img\.key, \{ sheets: true \}\) : null;/.test(A) && /if \(!devEnabled\(\) \|\| !character\) \{ renderRoster\(\); return; \}/.test(A) && /the picture service has not been updated for this yet/.test(A));
+  check("§519: ⛔ only a developer sees any of it, nothing is drawn until Draw is pressed, and no other picture stands in for a sheet", /function sheetsHtml\(fig\) \{\n  if \(!isDev\(\) \|\| !fig\?\.id \|\| !fig\.look(?: \|\| !hasFeature\(profile, "likeness"\))?\) return "";/.test(A) && /const fight = killer && isDev\(\) \? fightOf\(item\) : null, from = fight \? await drawFight\(fight, img\.key, \{ sheets: true \}\) : null;/.test(A) && /if \(!devEnabled\(\) \|\| !character\) \{ renderRoster\(\); return; \}/.test(A) && /the picture service has not been updated for this yet/.test(A));
 }
 
 /* ═════ §520 — EVERY LEGEND SAYS WHAT THEY ARE (CCODE-835) ═════ */
@@ -43677,6 +43677,65 @@ console.log("\n── §528 · the odds stop where the roll does, kin are their 
 
   const ps = rj("schemas/person.schema.json").properties, cs = rj("schemas/character.schema.json").properties, keep = me(); C.askAlong(keep, "dray", { ...at, band, said: true }); C.asksSent(keep, "hall", "told"); keep.askingAlong[0].alone = true;
   check("§528: ⛔ all it keeps on a save is declared", Object.keys(keep.askingAlong[0]).every(x => cs.askingAlong.items.properties[x]) && Object.keys(dray.wontCome).every(x => ps.wontCome.properties[x]) && cs.askingAlong.type.includes("array") && RS.outcomeOdds({ chance: 95 }).chance === 95);
+}
+
+/* ═════ §529 — A PERSON AS THEY ARE, PEOPLE FOUND FOR YOU, AND THE FULL APP (CCODE-844; Erik, 12-15) ═════ */
+// Erik: pictures should not default to glamour, though they may still be glamorous; somebody can be sent to recruit for you, and that has to work; and the image work, the
+// thinking people and the larger models are the paid app's, unlockable, with a basic app that still plays.
+console.log("\n── §529 · a person as they are, people found for you, and the full app (CCODE-844) ──");
+{
+  const loadHeadless844 = async () => (await import("./headless_content.mjs")).loadContentHeadless(), E = f => import(`../engine/${f}.js`), A = rd("app.js"), ART = await E("art"), AS = await E("assignments"), J = await E("jobs"), C = await E("company"), P = await E("plans"), GM = rd("engine/gm.js"), W = rd("engine/worldtick.js");
+
+  // ── glamour is asked for, never the default ──
+  const plain = ["npc", "character"].map(k => ART.sanitizeImagePrompt("a stout woman in her fifties, character portrait, named Bree", { ratingLevel: 4, kind: k }));
+  check("§529: ⛔ a person's picture says to see them as they are, on an ordinary day, at every rating", plain.every(p => /true to life, unposed, as on an ordinary day$/.test(p)) && /true to life/.test(ART.sanitizeImagePrompt("a man, character portrait", { ratingLevel: 0, kind: "npc" })), plain.join(" | "));
+  const asked = ["Ilse in her best gown at the harvest ball", "a sultry look over the shoulder, candlelight", "an elegant courtesan in silks", "a beautiful singer"].map(w => ART.sanitizeImagePrompt(w, { ratingLevel: 4, kind: "npc" }));
+  check("§529: ⛔ …and steps aside when the picture's own words ask for glamour, finery or allure: glamour is still drawn when asked", asked.every(p => !/true to life/.test(p)), asked.join(" | "));
+  const moment = ART.sanitizeImagePrompt("She lifts the cracked stone out of the bread crock", { ratingLevel: 2, kind: "moment" }), beast = ART.sanitizeImagePrompt("a towering treefolk", { ratingLevel: 2, kind: "beast", beast: true });
+  check("§529: a moment says everyone in it is true to life; a beast, a place and a thing are left alone", /everyone in it true to life$/.test(moment) && !/true to life/.test(beast) && !/true to life/.test(ART.sanitizeImagePrompt("a ruined tower", { ratingLevel: 2, kind: "location" })), `${moment} | ${beast}`);
+  const once = ART.sanitizeImagePrompt("a stout woman, character portrait", { ratingLevel: 1, kind: "npc" });
+  check("§529: ⛑ the floors still take their own words back off, so running them twice is running them once", ART.sanitizeImagePrompt(once, { ratingLevel: 1, kind: "npc" }) === once && ART.bareImagePrompt(once) === "a stout woman, character portrait", once);
+  check("§529: the storyteller is told the same: people look as they would that day, unless how they look is the beat", /People in it look as they would on that day, dressed for what they are doing, unless how somebody looks is what the beat is about/.test(GM));
+
+  // ── somebody finds people for you ──
+  const band = { id: "band-plain", name: "The Plain Account", count: 3, quality: 1, contingents: [{ n: 3, quality: 1, does: ["HARM", "MARTIAL"] }] };
+  const reg = { corv: { id: "corv", name: "Corv Quarrie", status: "active", met: 3, relationship: 3, history: [], knownFacts: [] }, hollin: { id: "hollin", name: "Hollin Marsk", status: "active", met: 2, relationship: 1, history: [], knownFacts: [] } };
+  const mk = () => ({ name: "Vell", bands: [structuredClone(band)], npcRegistry: structuredClone(reg), worldState: {}, company: [] });
+  const fit = AS.canSendOn({ npcName: "Corv", does: ["INFLUENCE"] }, "recruit"), fit2 = AS.canSendOn({ npcName: "Mara", does: ["SUSTAIN"] }, "recruit"), no = AS.canSendOn({ npcName: "Pell", does: ["SHAPE"] }, "recruit");
+  check("§529: ⛔ finding people is an errand like the others: whoever can talk people round goes first, whoever can feed and pay them second, and a mason says no in their own terms", fit.fit === "apt" && fit2.fit === "second" && !no.ok && /will not take that on/.test(no.why), `${fit.why} | ${fit2.why} | ${no.why}`);
+  check("§529: …and charges said in the story are it too, by their words", ["raise some hands for the Plain Account", "recruit for the band", "find me fighters", "hire some guards"].every(AS.findsPeople) && !["watch the gate", "find the key", "raise the bridge"].some(AS.findsPeople));
+  const c = mk(), a = AS.addAssignment(c.worldState, { character: c, npcId: "corv", npcName: "Corv Quarrie", charge: "find hands", kind: "recruit", forBand: { id: "band-plain", name: "The Plain Account" }, want: 3, ask: { npcId: "hollin", name: "Hollin Marsk", band: true } }, 4);
+  const story = AS.addAssignment(c.worldState, { character: c, npcId: "hollin", npcName: "Hollin", charge: "raise some hands for us" }, 4);
+  check("§529: the errand keeps who it is for, how many, and who to ask; one given in the story without a kind becomes it by its words", a.kind === "recruit" && a.forBand.id === "band-plain" && a.want === 3 && a.ask.band === true && story.kind === "recruit");
+  const heads = () => c.bands[0].contingents.reduce((s, x) => s + (x.n || 0), 0), h0 = heads();
+  const l1 = J.recruitOutcome(c, a, ["progress"], { askAlong: C.askAlong }), l2 = J.recruitOutcome(c, a, ["progress", "done"], { askAlong: C.askAlong }), l3 = J.recruitOutcome(c, a, ["progress"], { askAlong: C.askAlong });
+  check("§529: ⛔ each step of headway brings a hand into the band it was for, finishing brings the rest of what was asked, and never more", heads() - h0 === 3 && a.brought === 3 && l3.length === 0 && /found 1 hand for The Plain Account/.test(l1[0]) && /found 2 hands/.test(l2[0]), [...l1, ...l2].join(" | "));
+  check("§529: ⛔ …and when it is done, the question goes to the person named, through the one who carried it", /carried your question to Hollin Marsk/.test(l2[1]) && C.asksNow(c, "anywhere-else")[0]?.via?.name === "Corv Quarrie" && J.recruitOutcome(c, a, ["done"], { askAlong: C.askAlong }).every(l => !/question/.test(l)), l2.join(" | "));
+  const told = C.askAlongForGM(c, "anywhere-else");
+  check("§529: the storyteller hears it as an answer coming back, wherever the player is, and the player's words don't claim to ask it", /Corv Quarrie comes back from carrying Vell's question to Hollin Marsk \(npcId "hollin"\): will they stand in The Plain Account/.test(told) && /"op":"join","npcId":"hollin"/.test(told) && C.withAsk("I walk on", C.asksNow(c, "anywhere-else")) === "I walk on", told.split("\n")[0]);
+  C.asksSent(c, "anywhere-else", "told");
+  const said = C.answerAlong(c, { proposed: [{ npcId: "hollin", name: "Hollin Marsk" }], declined: [], notes: [] }, { how: "told", day: 9, seat: () => ({ ok: true }) });
+  check("§529: …and their yes seats them", said[0]?.answer === "yes" && /Hollin Marsk stands in The Plain Account now/.test(said[0].line), JSON.stringify(said));
+  const c2 = mk(); c2.bands = []; const lone = AS.addAssignment(c2.worldState, { character: c2, npcId: "corv", npcName: "Corv", charge: "find hands", kind: "recruit", want: 2 }, 1);
+  check("§529: with no band to take them, it says so and makes nobody up", /no band of yours to take them/.test(J.recruitOutcome(c2, lone, ["progress"])[0] || "") && !c2.bands.length);
+  const plan844 = (await E("jobs")).errandOdds({ name: "V", bands: [{ id: "b", name: "B", contingents: [{ npcId: "dren", n: 1, quality: 1, does: ["INFLUENCE", "HARM"] }] }], npcRegistry: { dren: { id: "dren", name: "Dren Marr", role: "registry clerk", description: "A registry clerk who reads as you read.", skillsObserved: ["registry copying", "guarded speech under pressure"], domains: { primary: "verist" }, domainsSource: "derived", met: 18, relationship: 1, status: "active", sex: "male", age: 38, history: [], knownFacts: [] } } },
+    { npcId: "dren", npcName: "Dren Marr", kind: "recruit", charge: "find hands" }, { content: await loadHeadless844() });
+  check("§529: ⛔ what the errand screen says somebody does, the dice believe: a person the story made, with no crafts written down, does it their own way at their level, never as a need nobody covers", plan844.how === "own" && plan844.family === "INFLUENCE" && plan844.shares.headway > 0.3, JSON.stringify({ how: plan844.how, shares: plan844.shares }));
+  check("§529: it can go wrong like the others, and the tick pays out what it found", /promised pay in your name/.test(AS.problemCost({ kind: "recruit", npcName: "Corv" })?.line || "") && J.ERRAND_DEFAULTS.steps.recruit === 2
+    && /if \(a\.kind === "recruit"\) bandNews\.push\(\.\.\.recruitOutcome\(character, a, seq, \{ askAlong \}\)\)/.test(W));
+  check("§529: the errand screen asks who for, how many and who to ask; the storyteller's charge op carries the same", /id="errand-band"/.test(A) && /id="errand-want"/.test(A) && /id="errand-ask"/.test(A) && /forBand: band844 \? \{ id: band844\.id, name: band844\.name \} : null, ask: ask844, want: want844/.test(A)
+    && /"kind": "recruit, only when they are sent to find people/.test(GM) && /kind "recruit", with the band it is for/.test(GM) && /is back with <strong>\$\{esc\(a\.name\)\}<\/strong>'s answer/.test(A));
+
+  // ── the full app ──
+  const free = {}, basic = { plan: { basic: true } };
+  check("§529: ⛔ while the game is free every profile has the whole of the full app, and nothing is taken away", P.SELLING === false && P.PREMIUM.every(f => P.hasFeature(free, f.id)) && P.planOf(free) === "full" && P.tellingFor(free, "rich") === "rich");
+  check("§529: …a profile can play the basic app instead: the quick telling, and none of the five", P.planOf(basic) === "basic" && P.PREMIUM.every(f => !P.hasFeature(basic, f.id)) && P.tellingFor(basic, "rich") === "fast" && P.hasFeature(basic, "anything-else"));
+  const one = { plan: {} }; P.unlock(one, "minds");
+  check("§529: …and unlocking, the whole of it or one part, is ready for when it is sold", JSON.stringify(one.plan) === '{"unlocked":["minds"]}' && P.unlock(basic) && basic.plan.full === true && !basic.plan.basic && ["telling", "minds", "keeper", "check", "likeness"].every(id => P.PREMIUM.some(f => f.id === id)));
+  check("§529: ⛔ one place decides: the telling, the minds, the keeper, the check and the pictures drawn from references all ask `hasFeature`",
+    /const tier = tellingFor\(profile, /.test(A) && /isDevMode\(\) && hasFeature\(profile, "minds"\)/.test(A) && /isDevMode\(\) && hasFeature\(profile, "keeper"\)/.test(A) && /isDevMode\(\) && hasFeature\(profile, "check"\)/.test(A)
+    && /!hasFeature\(profile, "likeness"\)\) return ""/.test(A) && /if \(sheets && hasFeature\(profile, "likeness"\)\) return fightFromSheets/.test(A) && !/profile\.plan\.(?:full|unlocked)/.test(A));
+  check("§529: Settings lists what the full app adds and can switch this profile to the basic app; the plan is declared on the profile", /id="set-basic"/.test(A) && /PREMIUM\.map\(f => /.test(A) && !!rj("schemas/player_profile.schema.json").properties.plan?.properties?.basic);
 }
 
 /* ══════════ REPORT ══════════ */

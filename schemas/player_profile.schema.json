@@ -8,6 +8,7 @@
     "schemaVersion": { "type": "integer" },
     "playerKey": { "type": "string" },
     "displayName": { "type": "string" },
+    "plan": { "type": "object", "description": "CCODE-844 (`plans.js`): the full app or the basic one. `basic`: this profile chose to play the basic app; `full`: the full app is unlocked; `unlocked`: the parts of it unlocked one by one. Nothing here is read while the game is free, except `basic`.", "properties": { "basic": { "type": "boolean" }, "full": { "type": "boolean" }, "unlocked": { "type": "array", "items": { "type": "string" } } } },
     "tendencies": {
       "type": "object",
       "description": "tendencyId -> running score. Incremented when actions carry matching intent tags; slow decay keeps it current-behavior-weighted. Core tendencies: strategic, physical, social, cerebral, carousing, risky, cautious, generous, ruthless.",

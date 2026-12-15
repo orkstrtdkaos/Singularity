@@ -16085,6 +16085,10 @@ function choiceRoll(c = {}) {
 /** ⛔ THE CHANCE A CHOICE'S BUTTON SAYS, in one place: the button reads it, and so does whatever puts the list in order (CCODE-809: a pair of crafts was offered by what each lands at alone, and led the list at under 20 in 100).
  *  `action` already carries the roll, the novelty and the crit terms. */
 function chanceOnCard(c, action, { location, rules, mods, sp }) {
+  // ⛔ CCODE-874 (U55): a choice that asks someone here to do the work shows THEIR odds, the ones the beat will roll. Here, so the button and the order
+  // read it alike (Aevi's F324: it sat in `cardChance` alone, and the button went on showing the player's 95 for Corvane's 70).
+  const helper = sp.crafts.length ? null : workerFor(c, { ...action, intentTags: c.intentTags || [] });
+  if (helper) return successChance({ character: helper.body, action: helper.action, location, rules, aptitudeMods: {} });
   const equip = equipmentBonus(character, action.tags, rules, action.attribute);
   const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character, aimWords(c));
   const aff = affinityFor(action, location);
@@ -16113,9 +16117,6 @@ function cardChance(c) {
   const location = CONTENT.locations?.[character.currentLocationId], rules = CONTENT.rules; if (!c || !location) return null;
   const sp = spendOf(c), action = { label: c.label || "", attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, ownWork: c.ownWork || null, tags: c.intentTags || [], abilityLevel: sp.crafts.length ? sp.level : 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
   Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
-  // ⛔ CCODE-874 (U55): a choice that asks someone here to do the work shows THEIR odds, the ones the beat will roll
-  const helper = sp.crafts.length ? null : workerFor(c, { ...action, intentTags: c.intentTags || [] });
-  if (helper) return successChance({ character: helper.body, action: helper.action, location, rules, aptitudeMods: {} });
   return chanceOnCard(c, action, { location, rules, mods: aptitudeMods(character, rules.playerAptitudes), sp });
 }
 
@@ -32887,7 +32888,10 @@ function renderPlay(turn, opts = {}) {
       const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, ownWork: c.ownWork || null, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
       const sp = spendOf(c);
       const plainCost = !sp.crafts.length && !(c.trivial && !c.abilityId) && !c.encounterId && !c.championNote ? (c.energyCost ?? sp.energy) : 0;
-      if (plainCost > 0) abilityHtml = `<span class="spend-tag" title="What a rolled act with no craft in it takes."> · ${plainCost} energy</span>`;   // ⛔ CCODE-849 (Aevi's F269): it took 5 and said nothing, beside crafted ones that said 2
+      // Aevi's F324: whose roll this is, and that it takes none of the player's energy (the button said 5). A refusal, when it is in doubt, still costs the asking.
+      const helper = sp.crafts.length || c.trivial || c.encounterId || c.championNote ? null : workerFor(c, { ...action, ...choiceRoll(c), ...noveltyOf(c), ...choiceCritTerms(c), intentTags: c.intentTags || [] });
+      if (helper) abilityHtml = `<span class="spend-tag" title="${esc(helper.short)} does this on their own skill, so it takes none of your energy.${c.askInDoubt ? " They might say no: then only your asking is rolled, and it costs what a plain act does." : ""}"> · ${esc(helper.short)}’s roll, ${c.askInDoubt ? `${plainCost} energy if it’s a no` : "no energy of yours"}</span>`;
+      else if (plainCost > 0) abilityHtml = `<span class="spend-tag" title="What a rolled act with no craft in it takes."> · ${plainCost} energy</span>`;   // ⛔ CCODE-849 (Aevi's F269): it took 5 and said nothing, beside crafted ones that said 2
       if (sp.crafts.length) {
         abilityHtml = `<span class="ability-tag"> ✦ ${sp.crafts.map(x => esc(x.name)).join(" + ")}</span>`
           + `<span class="spend-tag intensity-${sp.key}" title="${esc([sp.options.find(o => o.key === sp.key)?.says, sp.note && `What is happening in the world (${sp.note.reasons.map(r => r.arcName).join(", ")}) makes it ${Math.abs(sp.note.delta)} energy ${sp.note.delta > 0 ? "dearer" : "cheaper"} for now.`].filter(Boolean).join(" "))}"> · ${sp.key === "standard" ? "" : `${sp.key}, `}${sp.energy} energy${sp.key === "surge" ? " ⚠" : ""}</span>`;
@@ -32919,7 +32923,7 @@ function renderPlay(turn, opts = {}) {
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
         // ways it lands, drawn from the same rounded chance the words give (`sensedOdds`); below it, nothing more than the words.
-        const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile({ rules, action, character, aptitudeMods: mods }), partialBand: rules.d100?.partialBand, rules });
+        const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: rules.d100?.partialBand, rules });
         if (sensed) senseHtml += oddsBarHtml(sensed, { wide: true });
       }
       // SNG-015 Part B: fast tap = auto intensity + default ability; ⚙ expand-to-tune
@@ -32933,7 +32937,7 @@ function renderPlay(turn, opts = {}) {
           .concat(owned.map(ab => `<button class="tune-ab ${sel === ab.id ? "sel" : ""}" aria-pressed="${sel === ab.id}" data-tuneab="${esc(ab.id)}">${esc(ab.name)}</button>`)).join("");
         // a craft its author says cannot be held back (or pushed) does not offer it, and without a craft there is nothing to lean on
         const no = set.crafts.flatMap(x => refusedIntensities(fullCatalog()[x.id], x.level));
-        const intBtns = !set.crafts.length ? `<span class="hint">An action without a craft always costs ${set.energy} energy.</span>` : set.options.filter(o => !no.includes(o.key)).map(o =>
+        const intBtns = !set.crafts.length ? `<span class="hint">${helper ? `${esc(helper.short)} does this on their own skill. Pick a craft to do it yourself.` : `An action without a craft always costs ${set.energy} energy.`}</span>` : set.options.filter(o => !no.includes(o.key)).map(o =>
           `<button class="tune-int intensity-${o.key} ${set.key === o.key ? "sel" : ""}" aria-pressed="${set.key === o.key}" data-tunint="${o.key}" title="${esc(o.says)}">${o.label} · ${o.energy} energy${o.warn ? " ⚠" : ""}</button>`).join("");
         const isNew = noveltyOf(tuned(c)).novel;
         // what the dial does, then what it means for THIS craft, in its author's words
@@ -32950,7 +32954,7 @@ function renderPlay(turn, opts = {}) {
           `<div class="tune-row"><span class="tune-lbl">How hard</span>${intBtns}</div>` +
           (strBtns ? `<div class="tune-row"><span class="tune-lbl">How far past the craft</span>${strBtns}</div><div class="hint">${esc(farSays)}</div>` : "") +
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
-          `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
+          `<button class="tune-commit" data-tunecommit="${i}">Do it — ${!set.crafts.length && helper ? `${esc(helper.short)}’s roll` : `${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy`}</button></div>`;
       }
       return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${farHtml(c)}${mindTagHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;

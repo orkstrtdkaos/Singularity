@@ -12546,7 +12546,7 @@ console.log("\n── §127 · a select never exceeds its container; a grid colu
   check("§127: ⛔ A GRID ITEM MAY SHRINK BELOW ITS WIDEST CONTENT — the stacked play column no longer takes the banner's intrinsic width",
     /\.layout > \* \{ min-width: 0; \}/.test(css) && /\.layout \{ display: grid; grid-template-columns: 280px 1fr;/.test(css));
   check("§127: …the play input row WRAPS on a phone, and the Act / Ask GM chips never shrink to nothing",
-    /\.freeform \{ display: flex; flex-wrap: wrap;/.test(css) && /\.freeform \.mode-chips \{ flex: 0 0 auto; \}/.test(css) && /\.freeform input \{ flex: 1 1 160px; min-width: 0; \}/.test(css));
+    /\.freeform \{ display: flex; flex-wrap: wrap;/.test(css) && /\.freeform \.mode-chips \{ flex: 0 0 auto; \}/.test(css) && /\.freeform textarea \{ flex: 1 1 160px; min-width: 0; /.test(css));
   check("§127: …and the banner keeps its bleed — the fix was the column, not a cap on the picture",
     /\.scene-banner \{ width: calc\(100% \+ 48px\);/.test(css) && !/^img \{[^}]*max-width/m.test(css));
 }
@@ -40884,7 +40884,8 @@ console.log("\n── §481 · the ＋ asks, with the next thing the player does
   const handler = A.slice(A.indexOf('for (const btn of app.querySelectorAll("[data-recruit]"))'), A.indexOf('for (const btn of app.querySelectorAll("[data-partally]"))'));
   check("§481: ⛔ the button only asks, on the play page and in the party tab for anybody who is here", /toggleAsk\(btn\.dataset\.recruit\)/.test(handler) && !/recruit\(character/.test(handler) && /if \(here797\.has\(id\) && !activeEnc\(\)\) \{ if \(!askAlong\(character, id/.test(A) && /!turnedYouDown\(character\.npcRegistry\?\.\[p\.id\], absoluteWorldDay\(\)\)/.test(A));
   check("§481: ⛔ alone it is answered by the next telling, at the table by the round it went with, and a telling that failed leaves it waiting", /asksSent\(character, character\.currentLocationId, tableOn\(\) && !solo \? "round" : "told"\)/.test(A) && /const how = turn\._round \? "round" : "told"/.test(A) && /if \(!result\.ok && character\.askingAlong\) asksSent\(character, null, null\);/.test(A));
-  check("§481: with nothing else to do, the empty box asks; and it can be left", /ff\.value\.trim\(\) \|\| !askThemNow\(\) \? onFreeform\(ff\.value\)/.test(A) && /data-ask-off="[^>]*>Don't ask</.test(A));
+  check("F305: the act box shows the whole act, sends on Enter (Shift+Enter is a new line), and an act is still one line", /<textarea id="freeform-input"/.test(A) && /e\.key === "Enter" && !e\.shiftKey && !e\.isComposing/.test(A) && /ff\.oninput = \(\) => fitAct\(ff\)/.test(A) && /const said = \(\) => ff\.value\.replace\(/.test(A));
+  check("§481: with nothing else to do, the empty box asks; and it can be left", /ff\.value\.trim\(\) \|\| !askThemNow\(\) \? onFreeform\(said\(\)\)/.test(A) && /data-ask-off="[^>]*>Don't ask</.test(A));
   const ps = JSON.parse(rd("schemas/person.schema.json")).properties, cs = JSON.parse(rd("schemas/character.schema.json")).properties;
   check("§481: …and what it keeps is in the schemas", Object.keys(no.c.npcRegistry.ilse.wontCome).every(k => ps.wontCome.properties[k]) && ["npcId", "name", "at", "sent", "alone"].every(k => cs.askingAlong.properties[k] && cs.askingAlong.items.properties[k]));
 

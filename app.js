@@ -7824,13 +7824,21 @@ function tableHolds() {
   if (l && !l.called) return "You have chosen. The round is told when everybody has.";   // chosen on another screen, and this save has not heard of it
   return l && l.called !== "fight" ? "The party is going on without your choice this round. The next one is yours again." : null;
 }
+/** F305: the box shows the whole act. It stays one line beside its buttons until the words need more; then it takes its own row and grows with them. */
+function fitAct(ff) {
+  if (!ff) return;
+  ff.style.height = "";
+  if (!ff.value) return ff.classList.remove("long");
+  if (ff.scrollHeight > ff.clientHeight + 2) ff.classList.add("long");
+  if (ff.classList.contains("long")) ff.style.height = `${ff.scrollHeight + ff.offsetHeight - ff.clientHeight}px`;
+}
 /** The page again as it stands, with whatever is half-typed kept where it was. */
 function redrawPlay(turn = character.activeScene?.lastTurn || null, opts = {}) {
   const ff = document.getElementById("freeform-input"), text = ff?.value || "", on = !!ff && document.activeElement === ff, at = ff?.selectionStart;
   renderPlay(turn, opts);
   const now = document.getElementById("freeform-input");
   if (!now || now.value) return;
-  now.value = text;
+  now.value = text; fitAct(now);
   if (on && !now.disabled) { now.focus({ preventScroll: true }); now.setSelectionRange(at ?? text.length, at ?? text.length); }
 }
 /** A write of the scene for the table: kept out of the list of open scenes, and forgotten if I have left or changed character meanwhile. */
@@ -28510,7 +28518,7 @@ function renderPartyTab() {
     // ⚠️ `focus()` ALONE, AND NO `scrollIntoView`. §238 holds the page to exactly one self-scroll — the waiting
     // line — because Erik once read a silence as a crash when the panel moved out from under him. A focus brings the
     // field into view in every browser anyway, so obeying the rule costs nothing here.
-    if (ff) { ff.value = ask; ff.focus(); }
+    if (ff) { ff.value = ask; fitAct(ff); ff.focus(); }
   };
   { const b = document.getElementById("party-add"); if (b) b.onclick = () => showPartyAddPicker(); }
   { const b = document.getElementById("party-goto-bands"); if (b) b.onclick = () => renderBandsTab(); }
@@ -32692,7 +32700,7 @@ function renderPlay(turn, opts = {}) {
         <button id="mode-act" class="mode-chip ${askMode ? "" : "active"}" title="Act in the scene">Act</button>
         <button id="mode-ask" class="mode-chip ${askMode ? "active" : ""}" title="Ask the GM out-of-character — context, rules, what your character would know. Never advances the story.">Ask GM</button>
       </div>
-      ${shut ? `<p class="mind-tell">${esc(mindHold(character)?.told === false ? NOTHING_ELSE : "There is nothing else you can do.")}</p></div>` : `<input id="freeform-input" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : asksNow(character, character.currentLocationId).some(a => !a.sent) ? "Add what you do, or only ask…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
+      ${shut ? `<p class="mind-tell">${esc(mindHold(character)?.told === false ? NOTHING_ELSE : "There is nothing else you can do.")}</p></div>` : `<textarea id="freeform-input" rows="1" enterkeyhint="send" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : asksNow(character, character.currentLocationId).some(a => !a.sent) ? "Add what you do, or only ask…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}></textarea>
       <button id="freeform-go" ${busy ? "disabled" : ""}>${askMode ? "Ask" : "Do it"}</button>
       ${activeEnc() && activeEnc().state?.mode !== "skill_battle" ? `<button id="moves-open" class="mode-toggle ${movesOpen ? "apt" : ""}" title="Encounter moves — grouped by family (ward / sense / strike …) + the ways out. Rules enforced." ${busy ? "disabled" : ""}>⚙ Moves</button>` : ""}
       ${/* ⛔ CCODE-493 (ERIK, 2026-09-25): "you can remove the 'Rich' button from this bar. the Retell with more
@@ -33000,7 +33008,7 @@ function renderPlay(turn, opts = {}) {
     const val = ff?.value || "";
     renderPlay(turn || character.activeScene?.lastTurn || null, { ...opts, thinking: null });
     const ff2 = document.getElementById("freeform-input");
-    if (ff2) { ff2.value = val; ff2.focus(); }
+    if (ff2) { ff2.value = val; fitAct(ff2); ff2.focus(); }
   };
   const actBtn = document.getElementById("mode-act");
   const askBtn = document.getElementById("mode-ask");
@@ -33008,9 +33016,11 @@ function renderPlay(turn, opts = {}) {
   if (askBtn) askBtn.onclick = () => setMode(true);
   if (ff && go) {
     if (opts.typed || (opts.error && lastPlayerText)) ff.value = opts.typed || lastPlayerText; // never lose what they wrote · CCODE-821: nor when it was the road, the reading or the energy that stopped it
-    const submit = () => askMode ? onAsk(ff.value) : ff.value.trim() || !askThemNow() ? onFreeform(ff.value) : null;
+    const said = () => ff.value.replace(/\s*\n\s*/g, " ");   // one act, one line, as it was when the box was a single line
+    const submit = () => askMode ? onAsk(said()) : ff.value.trim() || !askThemNow() ? onFreeform(said()) : null;
     go.onclick = submit;
-    ff.onkeydown = e => { if (e.key === "Enter") submit(); };
+    ff.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } };
+    ff.oninput = () => fitAct(ff); fitAct(ff);
   }
   for (const b of app.querySelectorAll("[data-grow]")) b.onclick = () => growButton(b, b.dataset.grow, () => {
     if (spendSubPoint(character, b.dataset.grow, CONTENT.rules)) { saveCharacter(character); renderPlay(turn || character.activeScene?.lastTurn || null, {}); }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-15T23:44:35.557Z",
+  "at": "2026-12-15T23:46:30.303Z",
   "build": "2.39.29",
   "field": null,
   "character": {
@@ -9,9 +9,9 @@
     "name": "Splarf",
     "playerKey": "player-s9z9u1",
     "level": 3,
-    "rev": 415,
+    "rev": 419,
     "day": 5,
-    "turns": 88,
+    "turns": 89,
     "countingSince": "2026-09-30T02:56:49.559Z",
     "countsCoverWholeLife": false
   },
@@ -45,7 +45,7 @@
   },
   "names": {
     "since": "2026-12-15T18:07:03.405Z",
-    "read": 8,
+    "read": 9,
     "found": 0,
     "last": []
   },
@@ -372,11 +372,11 @@
   },
   "continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 8,
+    "asked": 9,
     "failed": 0,
-    "ms": 8687,
-    "read": 17708,
-    "wrote": 154,
+    "ms": 9404,
+    "read": 19908,
+    "wrote": 171,
     "against": 0,
     "out": 0,
     "untold": 0,
@@ -397,15 +397,15 @@
   },
   "regard": {
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 8,
-    "asked": 8,
+    "beats": 9,
+    "asked": 9,
     "failed": 0,
-    "ms": 14682,
-    "read": 8118,
-    "wrote": 711,
+    "ms": 16177,
+    "read": 9114,
+    "wrote": 810,
     "up": 0,
     "down": 2,
-    "held": 4,
+    "held": 5,
     "talk": 1,
     "moves": [
       {
@@ -483,6 +483,19 @@
         "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)",
         "from": "mind",
         "cost": "you spoke what mattered to you, risking she might turn away"
+      },
+      {
+        "day": 5,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "space to find her own pace without pressure",
+        "how": "you waited quietly and held her hand steady",
+        "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)",
+        "from": "mind",
+        "cost": "your own need to know what troubles her"
       }
     ],
     "refused": [
@@ -541,7 +554,7 @@
     "money": null,
     "short": null,
     "words": {
-      "tellings": 8,
+      "tellings": 9,
       "said": 1,
       "bare": 0,
       "words": {}
@@ -550,23 +563,23 @@
   "sheets": [],
   "ops": {
     "emitted": {
-      "sceneSummary": 88,
-      "scene": 87,
-      "choices": 88,
+      "sceneSummary": 89,
+      "scene": 88,
+      "choices": 89,
       "offer": 34,
       "codexUpdates": 38,
       "imagePrompt": 32,
       "gambitApt": 55,
-      "sceneEnded": 85,
-      "characterDeltas": 74,
+      "sceneEnded": 86,
+      "characterDeltas": 75,
       "arcOps": 1,
-      "factUpdates": 13,
+      "factUpdates": 14,
       "placeUpdates": 19,
-      "timeOps": 58,
+      "timeOps": 59,
       "deeds": 13,
       "ledgerEvents": 4,
       "questUpdates": 18,
-      "npcUpdates": 77,
+      "npcUpdates": 78,
       "generateRequest": 2,
       "newEncounter": 1,
       "encounterOps": 1,
@@ -576,11 +589,12 @@
       "stageOps": 4,
       "standingOps": 1,
       "moveTo": 1,
-      "_order": 8,
-      "_tags": 8,
-      "_suggest": 4,
+      "_order": 9,
+      "_tags": 9,
+      "_suggest": 5,
       "threadOps": 1,
-      "_beats": 1
+      "_beats": 1,
+      "names": 1
     },
     "outcomes": {
       "offer": {
@@ -615,7 +629,6 @@
       "mapOps",
       "markTeacher",
       "mindOps",
-      "names",
       "newAbility",
       "offerAcquisition",
       "offerIntent",
@@ -629,7 +642,7 @@
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 31,
+    "neverCount": 30,
     "knownCount": 56,
     "unknown": {
       "sceneSummary": 19
@@ -668,14 +681,15 @@
     }
   },
   "fireTests": {
-    "at": "2026-12-15T18:07:03.801Z",
-    "build": "2.39.9",
+    "at": "2026-12-15T23:44:38.900Z",
+    "build": "2.39.29",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
-          "jobs"
+          "jobs",
+          "storyBefore"
         ],
         "why": null
       },
@@ -683,43 +697,43 @@
         "op": "debtOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "projectOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "deathOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "markTeacher",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "deriveItem",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "unlockSubstrate",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "unlockPrecursor",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "arcOps",
@@ -731,19 +745,19 @@
         "op": "offerPromotion",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "offerAcquisition",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "offerIntent",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "holdingOps",
@@ -757,19 +771,19 @@
         "op": "bandOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "adoptSchool",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       },
       {
         "op": "newAbility",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
       }
     ]
   },
@@ -1970,13 +1984,29 @@
           "without": 0,
           "same": 0
         }
+      },
+      {
+        "order": "cheap",
+        "turns": 1,
+        "fromCache": 0,
+        "cost": 134949,
+        "checked": 1,
+        "against": 0,
+        "out": 0,
+        "again": 0,
+        "money": 0,
+        "list": {
+          "with": 0,
+          "without": 0,
+          "same": 0
+        }
       }
     ],
     "better": null,
     "pairs": []
   },
   "placeNames": {
-    "turns": 8,
+    "turns": 9,
     "ok": 0,
     "fixed": 0,
     "flag": 0,
@@ -1984,10 +2014,10 @@
     "odd": []
   },
   "nameTags": {
-    "turns": 8,
-    "said": 7,
-    "tagged": 0,
-    "share": 0,
+    "turns": 9,
+    "said": 9,
+    "tagged": 2,
+    "share": 22,
     "bad": 0,
     "missed": [
       {

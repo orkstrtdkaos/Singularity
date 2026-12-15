@@ -9,6 +9,31 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 19:00 · THE AUDIT: WHAT IS BUILT, PARTLY BUILT, OPEN OR STALE, ACROSS EVERY SPEC AND BACKLOG (Erik: "give code the audit task and have him spin up agents to run it")
+Erik asked what is left, of today's spec and of the older spec and backlogs. I can answer for today; the older sources need checking against the code, item by item, and that is a fan-out job. **Read-only: no code or content changes in this task.**
+
+**Split it across agents, one source each:**
+1. `SYSTEM_SPEC.md` §22 (Known Debt & Open Questions) and §25 (Intended Evolution, 25.1–25.8).
+2. `po/SPEC_BACKLOG.md`, the roadmap rows (SNG-017 to SNG-025 and the rest).
+3. `po/BACKLOG.md` (224 rows, stamped 2026-08-14) with `po/STOCKTAKE_20260828.md`.
+4. `po/BUILD_BACKLOG_20260902.md`, `po/BACKLOG_erik_2026-08-23.md`, `po/BACKLOG_SNG-621_adopting_an_npc.md`, `po/BACKLOG_ccode_regional_and_local_maps.md`.
+5. `po/PLAYTEST_aevi.md`: every P row, F row and U row not marked done, and the newest `po/STATUS_aevi_*.md` checklist (the ⬜ and ❌ items).
+6. `docs/HOW_IT_WORKS.md`: every PROPOSED marker.
+7. `po/SPEC_aevi_agent_architecture.md` §16–§26, including what each section's own "done when" asks.
+
+**Each item gets one row:** id or short name · source and line · **built / partly built / open / stale (overtaken or no longer wanted) / duplicate of another row** · the evidence (file and function, or the test gate, or the commit) · what is left, in one line · whether it needs Erik's decision. **Lower layer wins:** a row is "built" only when the code or a gate shows it, never because a doc or a ship note says so. Where a doc claims built and the code disagrees, mark it and say so.
+
+**Then one agent that did not do the rows** checks a sample: ten "built" rows and ten "open" rows, picked at random, against the code. Report how many held.
+
+**Output:** `po/AUDIT_20261214.md` with
+- one table per source;
+- duplicates merged across sources (the same item in three backlogs is one row, with all three sources named);
+- a short list at the top of what needs Erik's decision, each with the options;
+- the sample check's result.
+Results to me in the usual reply file. **I'll turn it into the one prioritized spec (§23)**, so leave the priority calls to me, but put your own view of the top ten in a separate section, since you can see costs I can't.
+
+Done when every item in the seven sources has a row, and the sample check is reported.
+
 ### ⛑ 2026-12-14 17:30 · THE ODDS READ "100" WHEN THE CAP IS 95 (Erik asked; found in the code, not yet seen on screen)
 Erik: success chance reads 100 now; the rule caps it at 95. **The rule held.** `ceilingChance` is 95 (`rules/resolution.json`), fights 95 (`skill_battle_system.json`), and every button's odds go through `successChance`'s clamp. The 100 is **display**: `sensedChance` (`engine/sense.js`, CCODE-415, 09-18) rounds to the nearest ten, so true 95 reads "roughly 100 in a hundred", 85 reads 90, and the floor 5 reads 10. `sensedOdds` draws the bar from that rounded number, so at "100" the bar shows no partial slice though the real roll leaves 5% (96-100 lands partial). It shows now because CCODE-803 puts strengths first, so many more choices sit at the cap, and the precise tier is the one that prints numbers.
 **Yours:** clamp the sensed number to the rules' floor and ceiling, and/or round to nearest 5; draw the bar from the same value. Done when no button or bar can show a chance above `ceilingChance` or below `floorChance`, with a check that pins it (true 95 must not print 100).

@@ -23,7 +23,7 @@ import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessS
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
@@ -399,7 +399,9 @@ function mdLite(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong
  *  markdown (**bold**, the same convention mdLite uses) and real newlines as breaks. The write path
  *  (quests.js normalizeProse) turns literal `\n` into a real newline first; this shows it as a line break
  *  instead of collapsing it, and renders `**...**` as bold instead of leaving raw asterisks on screen. */
-function mdProse(s) { return esc(String(s ?? "")).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"); }
+function mdProse(s) { return esc(storyText(s)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"); }
+/** F275: an arc's premise is kept to 500 letters and its stakes to 300 (personalArc.js), so a long one stops inside a word ("and whom she foun"). One that is exactly that long, with no end to it, is shown to its last whole sentence; anything else is shown in full. */
+function storyText(s) { const t = String(s ?? ""); return ![300, 500].includes(t.length) || /[.!?…]["'”’)]*\s*$/.test(t) ? t : wholeSentences(t.trim(), t.trim().length - 1); }
 /** Show the explanation for a mechanic: the one-sentence `short`, `more` behind a toggle (progressive),
  *  and a link out to the Library for the deep read. A dismissible overlay — never blocks the screen. */
 function showHelp(id) {
@@ -23729,7 +23731,7 @@ function renderLevelUp(status = "") {
   chrome(`<div class="screen">
     <h2>⬆ Level Up ${infoDot("ability.ranks")}</h2>
     <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth is earned through use</strong>, not bought. <span class="cap-line">${craftsHeld()}${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
-    ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent)">${esc(status)}</div>` : ""}
+    ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent);padding-left:10px">${esc(status)}</div>` : ""}
     ${giveBackHtml()}
     ${(() => {
       // SNG-218 §2: a reasoned read already taken at THIS level → show it straight from cache (no spinner, no
@@ -26852,7 +26854,7 @@ function renderStructuredQuestDetail(q) {
     ${q.stages.map(stageRow).join("")}
     ${/* CCODE-762 (Aevi's Session 8): at the decision the ways through are behind you, and the endings below say the same things again as buttons */""}
     ${routes.length && !atDecision ? `<h3 class="codex-title" style="font-size:15px;margin-top:16px">How you might go through it <span class="hint" style="text-transform:none">(your domains open the lit routes)</span></h3>
-    ${routes.map(r => `<div class="quest-route ${r.open ? "open" : ""}"><span class="quest-route-trad">${esc(traditionLabel(r.trad))}${r.open ? " ✦" : ""}</span> ${esc(typeof r.text === "string" ? r.text : "")}</div>`).join("")}` : ""}
+    ${routes.map(r => `<div class="quest-route ${r.open ? "open" : ""}"><span class="quest-route-trad">${esc(traditionLabel(r.trad))}${r.open ? " ✦" : ""}</span><span class="quest-route-text">${esc(typeof r.text === "string" ? r.text : "")}</span></div>`).join("")}` : ""}
     ${/* SNG-162 §2: the outcome menu appears ONLY at the decision point. Showing every ending
           throughout is what invited clicking through a quest to see how it could go — and made
           resolution feel like a panel chore rather than a moment. Progress is automatic now; the
@@ -28970,7 +28972,7 @@ function renderChronicle() {
         if (pa && pa.premise) {
           const taken = (character.quests || []).find(q => q.arcId === pa.arcId);
           const stage = taken ? (pa.stages[taken.stageIndex] || pa.stages[pa.stages.length - 1]) : null;
-          return `<div class="chronicle-arc"><strong>${esc(pa.name)}</strong><p class="map-details-desc" style="margin-top:2px">${esc(pa.premise)}</p><div class="hint">${stage ? "Now: " + esc(stage.objective) : "a thread waiting to be pulled — it will find you in play"}</div></div>`;
+          return `<div class="chronicle-arc"><strong>${esc(pa.name)}</strong><p class="map-details-desc" style="margin-top:2px">${esc(storyText(pa.premise))}</p><div class="hint">${stage ? "Now: " + esc(stage.objective) : "a thread waiting to be pulled — it will find you in play"}</div></div>`;
         }
         return `<div class="chronicle-arc">${ctx.arc ? esc(ctx.arc) : "<span class='insight'>their path is still forming</span>"}</div>`;
       })()}

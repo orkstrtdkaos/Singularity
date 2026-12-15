@@ -699,7 +699,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d2] Came out of the dark after the crate was opened and now stands three strides off with a club held low, waiting.",
         "[d2] You yielded the contest; he lowered his club to his shoulder and spoke for the first time, saying the crate was knocked and he was the answer.",
@@ -730,7 +730,23 @@
         "day": 2
       },
       "met": 6,
-      "regard": {},
+      "regard": {
+        "days": [
+          2
+        ],
+        "log": [
+          {
+            "day": 2,
+            "scene": "2:2",
+            "turn": 4,
+            "did": "served",
+            "by": 1,
+            "how": "you had the hound read him without threat or anger",
+            "want": "to be read as honest, not dangerous",
+            "from": "mind"
+          }
+        ]
+      },
       "statusSince": 168
     }
   },
@@ -6526,8 +6542,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797368259756,
-  "rev": 101,
+  "updatedAt": 1797368261143,
+  "rev": 103,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -8497,9 +8513,9 @@
         "costed": 4,
         "plain": 47183,
         "kept": 132289,
-        "checked": 2,
+        "checked": 3,
         "read": 104414,
-        "out": 1
+        "out": 2
       }
     }
   },
@@ -8511,13 +8527,13 @@
     },
     "n": 4,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 1,
-    "asked": 1,
+    "beats": 2,
+    "asked": 2,
     "failed": 0,
-    "ms": 2162,
-    "read": 1375,
-    "wrote": 159,
-    "up": 1,
+    "ms": 3544,
+    "read": 2839,
+    "wrote": 259,
+    "up": 2,
     "down": 0,
     "held": 0,
     "talk": 0,
@@ -8531,6 +8547,18 @@
         "now": 3,
         "want": "truth about what happened to the causeway and the slab",
         "how": "you checked the mortar and found the lifted stone",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "to be read as honest, not dangerous",
+        "how": "you had the hound read him without threat or anger",
         "held": "",
         "from": "mind"
       }
@@ -8827,13 +8855,13 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 0,
-    "ms": 2971,
-    "read": 4873,
-    "wrote": 135,
+    "ms": 4543,
+    "read": 7453,
+    "wrote": 234,
     "against": 0,
-    "out": 1,
+    "out": 2,
     "untold": 0,
     "dropped": 0,
     "log": [
@@ -8844,6 +8872,17 @@
         "words": "fresh grit under his nails, pale and fine, the same colour as the soft mortar in the joints",
         "so": "What lies behind \"the crate was built to knock, and Egan is what answered it\", and Test — describe 2026-12-13 doesn't know: A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived. Egan was sent to guard it and answer the knock; the crate's contents were bait or a signal. The slab was reset with fresh mortar recently enough that it still crumbles, but the original…",
         "why": "The telling reveals what lies beneath the slab—Egan has been digging there, handling the fresh mortar; the cache or passage is now shown, not hidden.",
+        "of": 2,
+        "secret": true,
+        "told": true
+      },
+      {
+        "day": 2,
+        "at": "2026-12-15T20:57:41.130Z",
+        "kind": "out",
+        "words": "The growl has already gone out of him",
+        "so": "What lies behind \"the crate was built to knock, and Egan is what answered it\", and Test — describe 2026-12-13 doesn't know: A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived. Egan was sent to guard it and answer the knock; the crate's contents were bait or a signal. The slab was reset with fresh mortar recently enough that it still crumbles, but the original…",
+        "why": "Line 1 is SECRET. The telling states what it says—Bristle's growl is gone, Egan is honest now—which reveals the concealed content.",
         "of": 2,
         "secret": true,
         "told": true

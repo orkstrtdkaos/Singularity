@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 2,
-  "xp": 161,
+  "xp": 165,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -64,7 +64,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 103,
+  "energy": 95,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -266,27 +266,35 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Offer your hand and your axe to the first crew short a man, and work your passage north before dark settles",
+        "summary": "Brynjar offered his hand and axe to the Mudrun boat crews and was turned away by every one; the boats leave at first light.",
+        "narration": "You step up to the first crew on the mudbank, a stooped man and a girl hauling a hull upright against its props, and offer your hand and your axe to whichever of them is short. The man looks you over once, the hound twice, and the shake of his head comes before you finish the sentence. \"Hull's full. Hull's always full by this hour.\" The girl is already back at the prop, shoulder to the tarred planking, and does not look up.\n\nYou try the next crew along, and the next. The answer changes only in its wording. One tells you they have kin enough, another that a stranger on the boards is a stranger on the cargo. You plant your feet and say it plain and steady, a worker's price and a worker's hands, and it slides off them the way rain slides off tar. Your shoulders ache from the surge you put into asking, and you have nothing to show for it. At the far hull a woman with a mallet says, not unkindly, that the boats go out at first light and that she has no place to put you before then.\n\nThe light has gone orange and low, and smoke is lifting from a fire past the last hull. Freki leans against your leg, damp and warm. Nobody has put you off the mudbank, and nobody has made room on it either.",
+        "degree": "failure",
+        "at": "2026-12-15T23:36:33.414Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You pick your way down off the road by a path of packed clay and trodden reed, and the wind drops the moment the bank closes round you. The Mudrun comes into the estuary in a wide brown cut, slow and thick, with a long mudbank on the far side and low flat-bottomed boats pulled up on it, tarred black, tilted on their keels. Woodsmoke hangs low beyond the bend, and somewhere a mallet taps against wood, patient and in no hurry.\n\nThe water at the road's foot is silty, and you walk along the bank until you find a stretch where a small run comes down clear over stones before it meets the brown. You kneel on a flat rock and push the waterskin under until the bubbles stop, then cap it and set it by your knee. Freki goes in to the shoulders a little way upstream and drinks for a long time, ribs showing faint through his wet coat. When he is done he shakes and comes to stand against your leg.\n\nYou stay there a minute. The light has gone yellow and low, and the boats on the bank throw long shadows over the mud. Men are working near the nearest hulls, and one of them has glanced up at you and the dog and gone back to his work. You wipe the cold from your hands, drink from the skin, and look the place over the way you would any ground you mean to walk into: where the boats lie, which of them have cargo stacked beside them, and where the smoke is coming from.",
-      "sceneSummary": "Brynjar filled the waterskin at a clean run by the Mudrun's mouth and let Freki drink before approaching the boat-yard.",
+      "narration": "You step up to the first crew on the mudbank, a stooped man and a girl hauling a hull upright against its props, and offer your hand and your axe to whichever of them is short. The man looks you over once, the hound twice, and the shake of his head comes before you finish the sentence. \"Hull's full. Hull's always full by this hour.\" The girl is already back at the prop, shoulder to the tarred planking, and does not look up.\n\nYou try the next crew along, and the next. The answer changes only in its wording. One tells you they have kin enough, another that a stranger on the boards is a stranger on the cargo. You plant your feet and say it plain and steady, a worker's price and a worker's hands, and it slides off them the way rain slides off tar. Your shoulders ache from the surge you put into asking, and you have nothing to show for it. At the far hull a woman with a mallet says, not unkindly, that the boats go out at first light and that she has no place to put you before then.\n\nThe light has gone orange and low, and smoke is lifting from a fire past the last hull. Freki leans against your leg, damp and warm. Nobody has put you off the mudbank, and nobody has made room on it either.",
+      "sceneSummary": "Brynjar offered his hand and axe to the Mudrun boat crews and was turned away by every one; the boats leave at first light.",
       "choices": [
         {
-          "label": "Walk along the mudbank and watch who is loading which boat before you speak to anyone",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Walk up to the woodsmoke past the last hull and see who keeps that fire",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "travel",
             "careful"
           ],
-          "abilityId": "order_sense",
-          "spend": "conserve",
+          "abilityId": null,
+          "spend": "standard",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -295,38 +303,17 @@
           "_n": 0
         },
         {
-          "label": "Walk straight up to the men at the hulls and ask which boat is going north and what it costs",
+          "label": "Go back to the woman with the mallet and ask what the crews do want in a stranger, and what would earn their trust before first light",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
-            "travel"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Offer your hand and your axe to the first crew short a man, and work your passage north before dark settles",
-          "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
-            "gamble",
-            "travel"
+            "persuade",
+            "negotiate"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -337,132 +324,152 @@
           "doneBy": null,
           "askInDoubt": true,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Watch where Freki looks; he reads these places faster than you do",
+          "label": "Read the yard as a fight: find which crew is shorthanded, which is nervous, and which men are weighing a stranger's axe",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "study",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "read_the_fight",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Freki"
-          }
+          "_n": 2
+        },
+        {
+          "label": "Strike a bargain for the whole yard: offer to guard every hull on the mudbank through the night in return for a berth at first light",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "chaos_order": 0.3
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "defend",
+            "guard"
+          ],
+          "abilityId": "stand",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 2,
-        "xp": 0
+        "xp": 2
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats."
+          "note": "Turned away by every Mudrun crew; the boats leave at first light and Brynjar has no berth yet."
         }
       ],
       "scene": {
-        "setting": "Outdoors at the foot of the coast road above the Mudrun's mouth, early evening, yellow low light. Brynjar kneels on a flat rock beside a small clear run that meets the brown river. Beyond are a wide mudbank, tarred flat-bottomed boats pulled up on it, and woodsmoke past the bend. The wind is cut by the bank.",
+        "setting": "Outdoors on the Mudrun's mudbank at early evening, orange low light, among the tarred flat-bottomed boats propped on their keels. Woodsmoke rises from a fire past the last hull. The wind is cut by the bank.",
+        "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "standing wet against Brynjar's leg after drinking, ribs showing faintly"
+            "state": "standing against Brynjar's leg, damp and warm"
           },
           {
-            "name": "the boat-yard men",
-            "state": "working near the nearest hulls; one glanced up at you and went back to work"
+            "name": "the stooped man",
+            "state": "hauling a hull upright against its props, turned away from you"
+          },
+          {
+            "name": "the girl at the prop",
+            "state": "shoulder to the planking, not looking up"
+          },
+          {
+            "name": "the woman with the mallet",
+            "state": "at the far hull, told you the boats go out at first light"
           }
         ],
         "objects": [
-          "flat rock at the clear run",
-          "Waterskin, freshly filled",
+          "tarred flat-bottomed boats on props",
+          "Waterskin, full",
           "Traveler's Pack",
           "Hand-Axe",
           "Round Shield",
-          "tarred flat-bottomed boats on the mudbank",
-          "woodsmoke beyond the bend"
+          "woodsmoke past the last hull"
         ],
         "threads": [
-          "the road north by the Mudrun to a coastal cargo boat",
+          "no berth on a northbound boat, which leave at first light",
           "Ragnar left widdershins alone and told nobody where",
           "your hunger after a day on short rations"
         ]
       },
-      "npcUpdates": [],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short pause at the water"
-      },
-      "sceneEnded": false,
-      "names": [
-        {
-          "k": "o",
-          "id": "Waterskin",
-          "name": "Waterskin",
-          "said": "waterskin",
-          "card": "thing"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        }
-      ]
+        "hoursPassed": 0.5,
+        "why": "working down the mudbank from crew to crew"
+      }
     },
     "sceneState": {
-      "setting": "Outdoors at the foot of the coast road above the Mudrun's mouth, early evening, yellow low light. Brynjar kneels on a flat rock beside a small clear run that meets the brown river. Beyond are a wide mudbank, tarred flat-bottomed boats pulled up on it, and woodsmoke past the bend. The wind is cut by the bank.",
+      "setting": "Outdoors on the Mudrun's mudbank at early evening, orange low light, among the tarred flat-bottomed boats propped on their keels. Woodsmoke rises from a fire past the last hull. The wind is cut by the bank.",
+      "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "standing wet against Brynjar's leg after drinking, ribs showing faintly"
+          "state": "standing against Brynjar's leg, damp and warm"
         },
         {
-          "name": "the boat-yard men",
-          "state": "working near the nearest hulls; one glanced up at you and went back to work"
+          "name": "the stooped man",
+          "state": "hauling a hull upright against its props, turned away from you"
+        },
+        {
+          "name": "the girl at the prop",
+          "state": "shoulder to the planking, not looking up"
+        },
+        {
+          "name": "the woman with the mallet",
+          "state": "at the far hull, told you the boats go out at first light"
         }
       ],
       "objects": [
-        "flat rock at the clear run",
-        "Waterskin, freshly filled",
+        "tarred flat-bottomed boats on props",
+        "Waterskin, full",
         "Traveler's Pack",
         "Hand-Axe",
         "Round Shield",
-        "tarred flat-bottomed boats on the mudbank",
-        "woodsmoke beyond the bend"
+        "woodsmoke past the last hull"
       ],
       "threads": [
-        "the road north by the Mudrun to a coastal cargo boat",
+        "no berth on a northbound boat, which leave at first light",
         "Ragnar left widdershins alone and told nobody where",
         "your hunger after a day on short rations"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
     "hour": 19,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -524,14 +531,14 @@
         "s2"
       ],
       "progress": [
-        "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north.",
         "Brynjar left the Marchward at dawn and set out on the coast road for the Mudrun, to ride a coastal cargo boat north.",
         "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north.",
         "Brynjar fed himself and Freki at a carters' fire-ring on the coast road, bound for the Mudrun.",
         "Brynjar rested at the carters' fire and weighed what Ragnar's silence means and where he might have gone.",
         "Brynjar left the carters' fire and pressed on up the coast road toward the Mudrun and a northbound boat.",
         "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight.",
-        "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats."
+        "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats.",
+        "Turned away by every Mudrun crew; the boats leave at first light and Brynjar has no berth yet."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1658,7 +1665,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 15,
+    "turnsSinceOffer": 16,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9867,16 +9874,17 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.2059399338098493,
-    "cerebral": 9.032883622573245,
-    "strategic": 8.69196818492927,
-    "ruthless": 0.8205026079461304,
-    "social": 7.710288656727957,
-    "cautious": 12.337061958672725,
-    "generous": 1.4689613214071466,
-    "patient": 1.9537277114634397,
-    "risky": 0.8166518036622618,
-    "craft": 0.9036878906249999
+    "leadership": 3.125791435464603,
+    "cerebral": 8.807061532008913,
+    "strategic": 8.474668980306037,
+    "ruthless": 0.7999900427474771,
+    "social": 8.517531440309757,
+    "cautious": 12.028635409705908,
+    "generous": 1.4322372883719678,
+    "patient": 1.9048845186768537,
+    "risky": 0.7962355085707052,
+    "craft": 0.8810956933593749,
+    "carousing": 1
   },
   "aptitudes": [
     "silver_tongue",
@@ -9884,7 +9892,7 @@
     "stalwart",
     "banner"
   ],
-  "actionCount": 76,
+  "actionCount": 77,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11038,8 +11046,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377717106,
-  "rev": 364,
+  "updatedAt": 1797377793414,
+  "rev": 365,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11615,7 +11623,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 43,
+    "the_center": 44,
     "the_palelands": 3
   },
   "practice": {
@@ -11623,31 +11631,36 @@
     "uses": {
       "order_sense": 5,
       "read_the_fight": 7,
-      "long_road": 1
+      "long_road": 1,
+      "stand": 1
     },
     "coActivations": {},
     "aspirations": [
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 4
+        "progress": 5
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 4
+        "progress": 5
       }
     ],
     "lastUsed": {
       "order_sense": 168,
       "read_the_fight": 71,
-      "long_road": 168
+      "long_road": 168,
+      "stand": 168
     },
     "grounds": {
       "order_sense": [
         "waygate"
       ],
       "long_road": [
+        "village"
+      ],
+      "stand": [
         "village"
       ]
     }
@@ -11760,14 +11773,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:35:17.077Z",
+      "lastAt": "2026-12-15T23:36:33.264Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 13
+      "beats": 14
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797377601637,
+  "syncedAt": 1797377717106,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -11779,28 +11792,28 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 74,
-    "choices": 74,
-    "scene": 74,
+    "sceneSummary": 75,
+    "choices": 75,
+    "scene": 75,
     "npcUpdates": 61,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 65,
+    "timeOps": 66,
     "codexUpdates": 47,
     "sceneEnded": 29,
-    "characterDeltas": 35,
+    "characterDeltas": 36,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
-    "questUpdates": 15,
+    "questUpdates": 16,
     "stageOps": 2,
     "factUpdates": 3,
     "names": 11,
     "threadOps": 1,
     "_drains": 1
   },
-  "_opTurns": 74,
+  "_opTurns": 75,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11917,14 +11930,14 @@
   "_applyFailures": null,
   "_debtReceipts": [],
   "skillUses": {
-    "negotiate": 11,
+    "negotiate": 12,
     "careful": 16,
     "help": 3,
     "plan": 3,
     "guard": 1,
     "sustain": 3,
     "study": 10,
-    "travel": 17,
+    "travel": 18,
     "ask": 2,
     "lead": 2,
     "scout": 8,
@@ -11935,7 +11948,8 @@
     "analyze": 1,
     "persuade": 2,
     "risky": 1,
-    "craft": 1
+    "craft": 1,
+    "gamble": 1
   },
   "aptitudeEarnCount": {
     "banner": 1,
@@ -12605,9 +12619,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 6,
+    "acts": 7,
     "sent": {
-      "scene": 5,
+      "scene": 6,
       "journey": 1
     },
     "missed": 1,
@@ -12631,7 +12645,7 @@
         "over": true
       }
     },
-    "n": 13,
+    "n": 14,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 2,
     "asked": 2,
@@ -12654,30 +12668,30 @@
       }
     ]
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 13,
-    "choices": 45,
-    "fitting": 30,
+    "turns": 14,
+    "choices": 49,
+    "fitting": 33,
     "hardestFits": 7,
-    "hard": 11,
-    "withCompany": 13,
+    "hard": 12,
+    "withCompany": 14,
     "theirs": 4,
     "reach": 2
   },
   "_choiceLed": [
-    "order_sense",
     "",
-    "order_sense"
+    "order_sense",
+    ""
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 13,
+    "read": 14,
     "found": 0,
     "last": []
   },
-  "_sincePair": 18,
+  "_sincePair": 19,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12739,7 +12753,7 @@
       "day": 4,
       "beats": 12,
       "at": "the_crossing",
-      "on": true,
+      "on": false,
       "seen": 6,
       "is": "mystery",
       "answer": "Maret is at the Marchward yards, waiting in the yards where the Marchers keep their horses and hired stock. She went there after the fire-pit, and she is staying clear of the common rooms to avoid being found by the person who sent the pursuit on day 1. She knows the leash is still active. The record-hall confirmed it. She is positioning herself to ride out if the creditor's hand closes.",
@@ -12772,7 +12786,11 @@
         "days": 2
       },
       "since": 4,
-      "filed": 2
+      "filed": 2,
+      "over": {
+        "day": 6,
+        "by": "told"
+      }
     },
     {
       "id": "m3",
@@ -12794,7 +12812,7 @@
         "Ragnar left widdershins alone and told nobody where"
       ],
       "day": 4,
-      "beats": 9,
+      "beats": 10,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12846,7 +12864,7 @@
         "your hunger after a day on short rations"
       ],
       "day": 6,
-      "beats": 2,
+      "beats": 3,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 6,
@@ -12917,18 +12935,22 @@
       },
       "since": 6,
       "filed": 5
+    },
+    {
+      "id": "m7",
+      "ask": "no berth on a northbound boat, which leave at first light",
+      "asks": [
+        "no berth on a northbound boat, which leave at first light"
+      ],
+      "day": 6,
+      "beats": 0,
+      "at": "gen-the-coast-road-toward-the-mudrun",
+      "on": true,
+      "seen": 6
     }
   ],
-  "_caseNo": 6,
+  "_caseNo": 7,
   "storyBefore": [
-    {
-      "player": "Walk the Drill Ward yards and ask the fencing halls for Ragnar by name",
-      "summary": "Brynjar searched the Drill Ward's fencing halls for Ragnar and got only a maybe: a Redline man drilled there two mornings ago, name unknown, and the Redline men drift back to the Marchward fire-pits after dark.",
-      "narration": "The fencing halls give you less than the chalk-board did. The first is shut for the evening, a boy sweeping sawdust toward the door who has never heard of anyone with a jawbone necklace. In the second, a master with a bad shoulder looks you up and down and says a Redline man did drill here two mornings back, one of the hard-built ones who walk like they are carrying a plank on each arm. He paid for a bout and a bowl of broth and did not give a name. You do not know it was Ragnar, and neither does he.\n\nOut in the yard the light has gone amber and long. Practice blades knock against each other behind a wall, and someone is calling a count in a flat voice. Freki sits at your heel and watches the lane in both directions, in no hurry. The yard-keeper, wiping his hands, tells you the Redline men tend to drift back toward the Marchward fire-pits after dark, where the wind drops and nobody asks questions.\n\nYou have the afternoon's whole result: one maybe, a bowl of broth, a direction. The street is already filling with evening trade, and the lamps along the Drill Ward are being lit one at a time.",
-      "degree": "partial",
-      "at": "2026-12-15T23:24:05.615Z",
-      "day": 4
-    },
     {
       "player": "Walk back toward the Marchward fire-pits and look for Ragnar where the Redline men gather after dark",
       "summary": "Brynjar searched the Marchward fire-pits after dark for Ragnar and found nothing but shrugs and one spat refusal.",
@@ -13055,7 +13077,7 @@
     "bent": 0,
     "clues": 1,
     "loose": 0,
-    "answered": 0,
+    "answered": 1,
     "letGo": 0,
     "left": 0,
     "cold": 0,
@@ -13063,7 +13085,16 @@
     "ms": 0,
     "read": 0,
     "wrote": 0,
-    "log": []
+    "log": [
+      {
+        "day": 6,
+        "id": "m2",
+        "ask": "the road north by the Mudrun to a coastal cargo boat",
+        "is": "over",
+        "by": "told",
+        "beats": 12
+      }
+    ]
   },
   "worldRevision": 1,
   "journey": null,

@@ -1076,7 +1076,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -3,
+      "relationship": -2,
       "history": [
         "[d4] Was already at the sill at first light, counting the lightest of the slot's light before the asking; answered Maren's arrival with a single word and did not break her count.",
         "[d5] Waited at the sill through the asking, counting steady, and gave Maren her nod to go ahead.",
@@ -1130,17 +1130,6 @@
         ],
         "big": 10,
         "log": [
-          {
-            "day": 6,
-            "scene": "12:6",
-            "turn": 69,
-            "did": "served",
-            "by": 0,
-            "how": "you held silence and openness, showing readiness to learn the work",
-            "want": "the count kept alive through someone who grasps its true purpose",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 6,
             "scene": "12:6",
@@ -1259,6 +1248,16 @@
             "from": "mind",
             "cost": "you bound yourself to the place by speaking it aloud where it cannot be unspoken",
             "big": true
+          },
+          {
+            "day": 7,
+            "scene": "15:7",
+            "turn": 93,
+            "did": "served",
+            "by": 1,
+            "how": "you came down and stood before them ready to tell",
+            "want": "to know what the stone chamber revealed and what it means for the counts",
+            "from": "mind"
           }
         ],
         "against": {
@@ -9179,8 +9178,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797376067604,
-  "rev": 669,
+  "updatedAt": 1797376069079,
+  "rev": 671,
   "corrections": [
     {
       "kind": "purse",
@@ -13611,15 +13610,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 112,
+    "asked": 113,
     "failed": 0,
-    "ms": 154141,
-    "read": 326762,
-    "wrote": 7763,
+    "ms": 155991,
+    "read": 329987,
+    "wrote": 7888,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 57,
+    "dropped": 58,
     "log": [
       {
         "day": 2,
@@ -13720,12 +13719,6 @@
     ],
     "refused": [
       {
-        "day": 6,
-        "kind": "out",
-        "words": "can say why the old counts run opposite the rings, if asked what the count is for rather than what it holds",
-        "why": "those words aren't in the telling"
-      },
-      {
         "day": 7,
         "kind": "out",
         "words": "Read the thin place to its final meaning, decode the symbol, and walk back out along the path it reveals",
@@ -13778,6 +13771,12 @@
         "kind": "out",
         "words": "he wrote the broken last word of the pre-hall sheet in as 'told', closing the letter's bowl from the inside as the old hand did",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "In the cleft the cold air is slower than it was this morning. It still smells of wet stone and old salt, but it no longer pushes against your face",
+        "why": "that line is no secret"
       }
     ]
   },
@@ -15054,7 +15053,7 @@
         "costed": 39,
         "plain": 840005,
         "kept": 674158,
-        "checked": 38,
+        "checked": 39,
         "read": 1747217,
         "out": 1
       }
@@ -17464,29 +17463,17 @@
     },
     "n": 93,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 94,
-    "asked": 92,
+    "beats": 95,
+    "asked": 93,
     "failed": 0,
-    "ms": 159920,
-    "read": 127628,
-    "wrote": 12058,
-    "up": 17,
+    "ms": 161251,
+    "read": 128798,
+    "wrote": 12130,
+    "up": 18,
     "down": 27,
     "held": 29,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -7,
-        "by": -1,
-        "now": -8,
-        "want": "to hold the boundary between kept and told",
-        "how": "you drew the secret into the open air",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -17964,6 +17951,18 @@
         "held": "",
         "from": "mind",
         "cost": "you bound yourself to the place by speaking it aloud where it cannot be unspoken"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": 1,
+        "now": -2,
+        "want": "to know what the stone chamber revealed and what it means for the counts",
+        "how": "you came down and stood before them ready to tell",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [

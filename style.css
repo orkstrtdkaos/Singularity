@@ -721,6 +721,9 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 /* SNG-246 Fix D: the encounter's mechanical receipt line — the round result shown beside the prose, distinct
    from it (mono-ish, dim) so it reads as the mechanical truth, not narration. */
 .enc-receipt { font-family: var(--font-ui); font-size: 12px; color: var(--accent2, #7a9); margin: 2px 0 6px; letter-spacing: 0.2px; }
+/* CCODE-898 (Aevi's P127/F328): a failed beat was drawn in the good colour */
+.enc-receipt.deg-partial { color: var(--warn, #e0b25a); }
+.enc-receipt.deg-failure, .enc-receipt.deg-crit_failure { color: var(--danger, #c05b4d); }
 /* CCODE-32: a failed image leaves a retryable PLACEHOLDER tile (never a hidden gap) — so a gallery of 48 that
    pollinations flaked on doesn't look like 3. The img keeps its 4:5 box (visibility, not display) so the tile
    holds its place; a dashed outline + a centered ⟳ retry read as "this one didn't load." */

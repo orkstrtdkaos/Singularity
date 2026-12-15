@@ -51,9 +51,34 @@ export function spreadDeeds(bearer, { communitiesByRegion = {}, regionOfCommunit
     if (!pool.length) continue;
     const to = pool[Math.floor(rng() * pool.length)];
     d.spread.push(to);
-    hops.push({ to, weight: d.weight, description: d.description });
+    hops.push({ to, weight: d.weight, description: d.description, tags: d.tags || [] });   // CCODE-901: what kind of deed it is travels with it
   }
   return hops;
+}
+/** ⛔ CCODE-901 (Aevi's P110/F298) — A STORY SEEN THROUGH, AS PEOPLE WOULD SAY IT. It travelled as "The Thin Door — Read": the title and the outcome's one-word name.
+ *  The outcome's own summary says what was chosen, as an instruction ("Read the thin place to its final meaning, decode the symbol…"), so its first clause follows "chose to",
+ *  told of somebody else. ⛔ The outcome's NAME still travels (SNG-280/282: what spreads is what happened, not a judgement of it): said by the words, or after them.
+ *  ⛔ A FAILED ENDING IS NOT "SAW IT THROUGH" (HIW §336's "Too Late"): it is told as tried, and how it ended. Pure. */
+export function questDeedWords(title, outcome) {
+  const t = String(title || "a matter").trim(), name = String(outcome?.name || outcome?.id || "").trim();
+  if (outcome?.failure) return `Tried to see ${t} through, and it ended${name ? `: ${name}` : " badly"}`;
+  // "chose to" only where the summary is the choice itself, opening on the ending's own verb ("Read" · "Read the thin place…"). Most authored summaries tell what
+  //  happened instead ("The…", "You…", a name), and those are said by the ending's name.
+  const first = String(outcome?.summary || "").split(/[,;:.](?:\s|$)| — /)[0].trim(), verb = (name.split(/\s+/)[0] || "").toLowerCase();
+  const chose = !!first && !!verb && !/(?:ed|en)$/.test(verb) && first.toLowerCase().split(/\s+/)[0] === verb && first.split(/\s+/).length > 1;
+  if (!chose) return `Saw ${t} through${name ? `: ${name}` : ""}`;
+  const clause = first.replace(/\byourself\b/gi, "themself").replace(/\byours\b/gi, "theirs").replace(/\byour\b/gi, "their").replace(/\byou\b/gi, "them");
+  return `Saw ${t} through, and chose to ${clause.charAt(0).toLowerCase()}${clause.slice(1)}`;
+}
+/** What a deed travels as: its own words, or, for a finished story kept the old way ("The Thin Door — Read"), what people would say of it, read off the story's own outcome. ⛔ The save is
+ *  not rewritten (a retcon is not a migration). Pure. */
+export function deedSaid(d, character = null, { who = null } = {}) {
+  const s = String(d?.description || "").trim(), tags = Array.isArray(d?.tags) ? d.tags : [];
+  const m = tags.includes("quest") ? /^(.+?) — ([^—]+)$/.exec(s) : null;
+  const q = m ? (character?.quests || []).find(x => (x?.title || x?.name) === m[1]) : null, o = m ? (q?.outcomes || []).find(x => tags.includes(x?.id)) || (q?.outcomes || []).find(x => x?.name === m[2]) : null;
+  const said = m && o ? questDeedWords(m[1], o) : s;   // an ending that can't be found keeps its own words: it isn't said to have been seen through
+  const lead = /^(Saw|Tried) /.exec(said);
+  return who && tags.includes("quest") && lead ? `${who} ${lead[1].toLowerCase()}${said.slice(lead[1].length)}` : said;   // somebody else telling it says whose story it was
 }
 /** Record a deed on a BEARER (append-only). Returns the deed as stored.
  *

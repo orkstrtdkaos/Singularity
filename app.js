@@ -20,7 +20,7 @@ import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, 
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
-import { PREMIUM, SELLING, hasFeature, planOf, tellingFor } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
+import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
 import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
@@ -210,7 +210,7 @@ import { rollTrigger, pickEncounter, buildOffer, rollNarrativeTime, classifyNarr
 import { renownScore, bandForRenown, challengersForBand, findPrestigeArc, challengerPoolFor, pickChallenger, challengerToDuelEntry, challengeDeedWeight, challengeLossWeight, shouldFireChallenger, challengeCooldown } from "./engine/recurrence.js";
 import { isEventfulTurn, pressureTier, pressureDirective, drivenPressureDirective, roomForAnOffer, roomForATeacherOffer, tenderIntent, roomForAnInvitation, invitationDirective } from "./engine/pacing.js";
 import { ensurePressureQueue, enqueuePressure, pullTopPressure, npcWantPressures, threatAttackPressure, invitationPressures, pressureApplies, nextInvitation, invitationSaid } from "./engine/pressure.js"; // SNG-245: the pressure queue — the world DRIVES
-import { lethalOfferClamp, isLethalEncounter, sanitizeNewEncounter, encounterArrival, startEncounter, encounterDifficulty, duelRound, skillBattleRound, challengeStage, puzzleAttempt, puzzleHints, puzzleUnlocks, checkIncapacitation, encounterReceiptForGM, sanitizeEncounterOps, applyEncounterOps, contestSheetFor as engineContestSheetFor, withKind } from "./engine/encounters.js";
+import { lethalOfferClamp, beatCost, isLethalEncounter, sanitizeNewEncounter, encounterArrival, startEncounter, encounterDifficulty, duelRound, skillBattleRound, challengeStage, puzzleAttempt, puzzleHints, puzzleUnlocks, checkIncapacitation, encounterReceiptForGM, sanitizeEncounterOps, applyEncounterOps, contestSheetFor as engineContestSheetFor, withKind } from "./engine/encounters.js";
 // ⛔ CCODE-227 (Erik backlog 7, step 1): conditions.js was built, gated, shipped — and imported by NOTHING.
 // Six exports reachable only from smoke.mjs. A rest cleared nothing because the module that decides what a
 // rest clears was never in the room. Wired at `rest()`, which is the one door both kinds of rest go through.
@@ -239,7 +239,7 @@ import { championsFor, resolveChampion, creditChampion, championLine, sendingIsG
 import { commandSlots, bringForward, lineSplit, canRaiseBand, bandReady, raiseBand, bandStrength, bandThreat, bloodBand, recoverBand, legionClash, addContingent, musteredFrom, unitComposition, bandGaps, formLegion, disbandLegion, callCostOf, callUnit, standDown, setUnitPosture, bloodUnit, resolvedUnit, UNIT_POSTURES, setUnitLeader, leaderBonusOf, editContingent, splitContingent, combineContingents, combineCost, unitLabel, handsLine, kitSummary, bandDialsOf, onMissionWith, MELEE_TIERS } from "./engine/melee.js"; // CCODE-276: the forward pick is a UI control, per Erik's ruling
 import { groupCapability, loadBearing } from "./engine/group.js";   // CCODE-317/322: what your line covers, and who holds it alone
 import { characterPower, threatBand } from "./engine/threat.js"; // CCODE-52: built power sets the mean the encounter pool revolves around
-import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
+import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
 
 // CCODE-07: MUST match index.html's `?v=` cache stamp — tests/wiring_audit.mjs fails the build on
 // drift. It had silently sat at 1.8.104 across five ships, and it is what stamps `appVersion` on
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.30";
+const APP_VERSION = "2.39.31";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5336,7 +5336,7 @@ function renderSettings(note = "") {
     ${/* ✅ CCODE-844 (Erik): the full app's parts, open to everybody while the game is free, and a way to play the basic app to see how it holds up */""}
     <div class="field"><label>The full app</label>
       <div class="hint" style="margin-bottom:4px">${SELLING ? "What this profile has unlocked:" : "All of this is open while the game is free. The basic app plays without it."}</div>
-      ${PREMIUM.map(f => { const trying = f.trial && !isDevMode(); return `<div class="hint">${hasFeature(profile, f.id) && !trying ? "✓" : "·"} <strong>${esc(f.label)}</strong>: ${esc(f.what)}${trying ? " <em>On trial, and not yet in play: for now it runs only in developer play.</em>" : ""}</div>`; }).join("")}
+      ${PREMIUM.map(f => { const trying = f.trial && !inPlay(profile, f.id, { dev: isDevMode() }); return `<div class="hint">${hasFeature(profile, f.id) && !trying ? "✓" : "·"} <strong>${esc(f.label)}</strong>: ${esc(f.what)}${trying ? " <em>On trial, and not yet in play: for now it runs only in developer play.</em>" : ""}</div>`; }).join("")}
       <label class="rating-check" style="margin-top:6px"><input type="checkbox" id="set-basic" ${planOf(profile) === "basic" ? "checked" : ""}> Play this profile as the basic app</label></div>
     <div class="field"><label>Developer mode</label>
       <label class="rating-check"><input type="checkbox" id="set-dev" ${(() => { try { return localStorage.getItem("singularity.devPersist") === "1"; } catch { return false; } })() ? "checked" : ""}> Show developer tools (the 🧪 Legs panel, test-encounter buttons, the scenario runner)</label>
@@ -13072,10 +13072,10 @@ async function mindTry(does) {
  * two can be read side by side. Their sheets grow by rule (`npcgrown.js`; Erik: "I can't give a sayso, the system we built must"), every line is logged, and any of them can be taken off again. */
 let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
 let _mindMissed = [];   // who was asked for this turn and gave no answer, so the page can say so
-const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return isDevMode() && hasFeature(profile, "minds") && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
+const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return inPlay(profile, "minds", { dev: isDevMode() }) && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
 /* ── CCODE-798 · THE CANON KEEPER ── Developer play too, with its own switch (Machine, Model & cost, or `?keeper=0`). `truth.js` reads the whole record and makes the short list; one small, cheap call points at
  * the ones that bear on this moment; the GM is handed them in the record's own words and tells the turn from them and from the minds. With it off a turn is sent exactly as it was. */
-const keeperOn = () => { try { const now = new URLSearchParams(location.search).get("keeper"); return isDevMode() && hasFeature(profile, "keeper") && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.canonKeeper") !== "0"); } catch { return false; } };
+const keeperOn = () => { try { const now = new URLSearchParams(location.search).get("keeper"); return inPlay(profile, "keeper", { dev: isDevMode() }) && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.canonKeeper") !== "0"); } catch { return false; } };
 async function truthsForThis({ resolution = null, words = "" }) {
   try {
     waitingSays("Looking up what is already so…");
@@ -13096,7 +13096,7 @@ function keptHTML(k) {
 }
 /* ── CCODE-819 · A TELLING IS HELD AGAINST THE RECORD (§4, §12i; `continuity.js`) ── Afterwards, by a small model, and ⛔ LOGGED ONLY: the player is already reading it, nobody waits, nothing is told again and no fact moves.
  * Machine and the test report show what it found, and whether the GM had been told the line it went against. */
-const checkOn = () => { try { const now = new URLSearchParams(location.search).get("check"); return isDevMode() && hasFeature(profile, "check") && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.continuity") !== "0"); } catch { return false; } };
+const checkOn = () => { try { const now = new URLSearchParams(location.search).get("check"); return inPlay(profile, "check", { dev: isDevMode() }) && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.continuity") !== "0"); } catch { return false; } };
 function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
   try {
     if (!checkOn() || !getApiKey() || !turn?.narration || activeEnc() || tableOn()) return;
@@ -16324,6 +16324,21 @@ function showAsked() {
   el.classList.remove("look"); void el.offsetWidth; el.classList.add("look");
   el.querySelector("[data-intentopt]")?.focus({ preventScroll: true });
 }
+/** ⛔ CCODE-898 (Aevi's P127) — what letting an encounter go is called, and what the telling is told of it. Pure but for the kind. */
+/** ⛔ CCODE-898 (Aevi's P127/F328) — "LOSING COSTS BREATH, NOT BLOOD", AND EACH LOST BEAT TOOK 2 HEALTH. A staged chase charges its stage's cost, health and all; whether a beast's
+ *  chase may draw blood is Erik's to rule, so until he does the line says what it costs. A contest chase (out of a fight) costs wind, and keeps Aevi's line. */
+function subtitleFor(kind, d, st, copy = CONTENT.ribbonCopy || {}) {
+  const said = copy.subtitle?.byKind?.[kind] || "";
+  if (kind !== "chase" || d?.type !== "challenge") return said;
+  const c = beatCost(d, st, CONTENT.rules); if (!c?.health) return said;
+  const dir = chaseDirection(d), win = dir === "pursuing" ? "close the gap to win" : dir === "fleeing" ? "break contact to win" : "break contact or run them down to win";
+  return `wind and ground, and it can draw blood: a lost beat costs ${c.health} health${c.energy ? ` and ${c.energy} energy` : ""}; ${win}`;
+}
+function letGoLabel(def) { const k = encounterKind(def); return k === "chase" ? (chaseDirection(def) === "pursuing" ? "Let them go" : "Break off the chase") : k === "puzzle" ? "Walk away from the puzzle" : "Abandon the attempt"; }
+function letGoSaid(def, name = "The character") {
+  const k = encounterKind(def), who = name || "The character";
+  return `IT IS OVER, AND NOTHING WAS ROLLED: ${who} ${k === "chase" ? (chaseDirection(def) === "pursuing" ? "let them go" : "broke off the chase") : "let it go"}. Tell how it ends in one beat; it does not start again.`;
+}
 async function onChoice(choice) {
   if (busy) return;
   { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776
@@ -16343,6 +16358,20 @@ async function onChoice(choice) {
     if (kindT === "fight" && choice.encounterAction === "flee") { await beginChaseFromFight(encT.def); return; }
     if (kindT === "chase" && encT.def._chainedFrom?.kind === "fight"
         && ["flee", "yield", "abandon"].includes(choice.encounterAction)) { await beginFightFromChase(encT.def); return; } }
+  // ⛔ CCODE-898 (Aevi's P127/F328) — LETTING IT GO TAKES NO ROLL. Break off was a rolled act ("Abandon the attempt", 5 energy), though `challengeStage` ends it whatever the
+  //  dice say; its line read "success · no ground this beat · they're gaining", and the telling wasn't told it had ended. Now it ends in one press, costs nothing, and the GM hears who let go.
+  { const e = activeEnc();
+    if (e && e.state?.mode !== "skill_battle" && ((choice.encounterAction === "abandon" && e.def.type === "challenge") || (choice.encounterAction === "walkAway" && e.def.type === "puzzle"))) {
+      const resolution = { action: { label: choice.label, attribute: choice.attribute || "practical", intentTags: choice.intentTags || [] }, degree: "auto", roll: null, chance: null };
+      const rr = e.def.type === "challenge" ? challengeStage(e.state, e.def, resolution, CONTENT.rules, { abandon: true }) : puzzleAttempt(e.state, e.def, resolution, CONTENT.rules, { walkAway: true });
+      character.activeEncounter = { defId: e.def.id, state: rr.state };
+      resolution.encounterReceipt = `${encounterReceiptForGM(rr.state, e.def, resolution, { ...rr, outcome: rr.outcome || "abandoned" })}\n${letGoSaid(e.def, character.name)}`;
+      endEncounter(rr.outcome || "abandoned");
+      renderPlay(null, { thinking: "…", playerBeat: { label: choice.label } });   // no dice, so none drawn: the no-roll path's card
+      const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null, solo: true, settled: settledHere() || "losses" });
+      if (result) renderPlay(result.turn, { playerBeat: { label: choice.label }, degraded: result.degraded });
+      return;
+    } }
   let itemsAdvanced = [];
   const location = hereNow();
   const mods = aptitudeMods(character, CONTENT.rules.playerAptitudes);
@@ -16825,14 +16854,14 @@ async function onChoice(choice) {
           const to = isPuz ? (after.hintsRevealed ?? from) : (after.stagesDone?.length ?? from);
           bag.meterFrom = from; bag.meterTo = to;
           bag.actorEffect = to > from ? (isPuz ? "a piece falls into place" : "you make ground") : "no ground this beat";
-          const hk = STAGE_HINTS[kind] || STAGE_HINTS.puzzle;
+          const hk = kind === "chase" && chaseDirection(enc.def) === "pursuing" ? ["near_caught_up", "closing", "slipping"] : STAGE_HINTS[kind] || STAGE_HINTS.puzzle;   // CCODE-898: a pursuer's lost beat is them getting away
           bag.finishHint = to >= total && total > 0 ? hk[0] : to > from ? hk[1] : hk[2];
         }
         resolution.encReceiptLine = playerReceiptLine(kind, bag, CONTENT.receiptLine);
         // SNG-252 §2b: the receipt also PERSISTS on the encounter state, so the ribbon can show where you
         // stand for as long as you stand there. Printed once beside its roll, it scrolled away with the
         // narration and the player lost the readout the moment the next beat arrived.
-        if (resolution.encReceiptLine && rr.state) rr.state._lastReceipt = resolution.encReceiptLine;
+        if (resolution.encReceiptLine && rr.state) { rr.state._lastReceipt = resolution.encReceiptLine; rr.state._lastDegree = resolution.degree || null; }   // CCODE-898: and how it went, for its colour
       } catch (e) { /* the receipt is a convenience — never block the round */ }
       if (outcome) endEncounter(outcome); else saveCharacter(character);
     }
@@ -27809,13 +27838,14 @@ async function growOwnCraftsAfter() {
   const check = (def) => { const rep = checkBorn(def, "skill", CONTENT.consumerContract, { vocabs: genContractDeps().vocabs }); if (rep.gated && rep.verdict !== "clean") console.warn(`[born-contract] ${owing.n.name}'s craft ${describeBorn(rep)}`); };
   let raw = null;
   try {
-    const { system, user } = craftsAskFor(owing.n, owing.owed, { verbs });
+    const { system, user } = craftsAskFor(owing.n, owing.owed, { verbs, catalog: CONTENT.abilities || {} });   // CCODE-899: shown what they have
     raw = await callClaudeJSON([{ role: "user", content: user }], { task: "person-crafts", system });
   } catch (err) { console.warn("[people] their crafts were not written:", err?.message); }
   finally { _ownCraftsBusy = false; }
   if (character !== me) return;
-  const kept = keepOwnCrafts(owing.n, raw, owing.owed, { verbs, day, check });
+  const practised = [], kept = keepOwnCrafts(owing.n, raw, owing.owed, { verbs, day, check, catalog: CONTENT.abilities || {}, cfg: CONTENT.rules?.npcStanding || {}, practised });
   if (kept.length) console.log(`[people] ${owing.n.name} has ${kept.map(k => k.name).join(", ")} now`);
+  if (practised.length) console.log(`[people] ${owing.n.name} practised ${practised.map(p => `${p.name} (rank ${p.rank})`).join(", ")}`);   // CCODE-899: the same craft seen again
   saveCharacter(character);
 }
 
@@ -32625,11 +32655,11 @@ function renderPlay(turn, opts = {}) {
       // fast path: its frame is the slimmest, so the share of the encounter living outside the border is
       // largest. §2a as specced was a no-op; §2b is the fix.
       const copy252 = CONTENT.ribbonCopy || {};
-      const subtitle = copy252.subtitle?.byKind?.[fm.kind] || "";
+      const subtitle = subtitleFor(fm.kind, d, st, copy252);   // CCODE-898 (P127): what it says losing costs is what losing costs
       const subtitleHtml = subtitle ? `<div class="enc-frame-sub">${esc(subtitle)}</div>` : "";
       // The receipt is the last round's mechanical readout, kept on the encounter state so it PERSISTS in the
       // ribbon ("where you stand") instead of scrolling away with the narration it was printed beside.
-      const receiptHtml = st._lastReceipt ? `<div class="enc-receipt enc-frame-receipt">${esc(st._lastReceipt)}</div>` : "";
+      const receiptHtml = st._lastReceipt ? `<div class="enc-receipt enc-frame-receipt${st._lastDegree ? ` deg-${esc(st._lastDegree)}` : ""}">${esc(st._lastReceipt)}</div>` : "";   // CCODE-898 (P127): a lost beat isn't drawn in the good colour
       // ⛔ SNG-661 §3.2 — THE TALE, ONCE IT IS THEIRS. It stays on the ribbon rather than scrolling away with
       // the beat that taught it, for the same reason the receipt does: it is where you stand, not what happened.
       const tale = (d?.storyRule && st.storyRuleKnown) ? String(d.storyRule) : "";
@@ -32779,7 +32809,7 @@ function renderPlay(turn, opts = {}) {
       // prose). SNG-252 §2b: it renders here only when the encounter has ENDED. While one is live the ribbon
       // owns it (persisted as state._lastReceipt), because "fold it IN, not floating" is the whole point of
       // the one container — printing it in both places would put the same readout inside and outside the box.
-      if (r.encReceiptLine && !activeEnc()) main += `<div class="enc-receipt">${esc(r.encReceiptLine)}</div>`;
+      if (r.encReceiptLine && !activeEnc()) main += `<div class="enc-receipt${r.degree ? ` deg-${esc(r.degree)}` : ""}">${esc(r.encReceiptLine)}</div>`;
     } else if (turn?._drains?.length) main += drainLineHtml(turn._drains);   // CCODE-889
   }
   if (opts.itemsAdvanced?.length) main += opts.itemsAdvanced.map(a => `<div class="beat item-woke">✦ ${esc(a.itemName)} stirs — <em>${esc(a.stageName)}</em></div>`).join("");
@@ -33132,7 +33162,7 @@ function renderPlay(turn, opts = {}) {
       const d = e.def, act = btn.dataset.encact;
       if (act === "flee") onChoice({ label: "Break away and flee", attribute: "physical", subAttribute: "agility", axes: {}, difficulty: 0, intentTags: ["retreat", "risky"], encounterAction: "flee" });
       else if (act === "yield") onChoice({ label: "Yield", trivial: false, attribute: "social", subAttribute: "presence", axes: {}, difficulty: 0, intentTags: ["careful"], encounterAction: "yield" });
-      else if (act === "abandon") onChoice({ label: "Abandon the attempt", attribute: "practical", subAttribute: "wits", axes: {}, difficulty: 0, intentTags: ["retreat", "careful"], encounterAction: "abandon" });
+      else if (act === "abandon") onChoice({ label: letGoLabel(d), attribute: "practical", subAttribute: "wits", axes: {}, difficulty: 0, intentTags: ["retreat", "careful"], encounterAction: "abandon" });   // CCODE-898: says what it is
       else if (act === "walkAway") onChoice({ label: "Walk away from the puzzle", attribute: "mental", subAttribute: "reason", axes: {}, difficulty: 0, intentTags: ["careful"], encounterAction: "walkAway" });
       else if (act === "stage") { const st = d.stages[e.state.stageIndex]; onChoice({ label: `Attempt: ${st.name}`, attribute: st.attribute, subAttribute: st.subAttribute, axes: st.axes || {}, difficulty: 0, intentTags: ["risky"] }); }
       else if (act === "attempt") onChoice({ label: "Work the mechanism", attribute: d.attribute || "mental", subAttribute: d.subAttribute, axes: d.axes || {}, difficulty: 0, intentTags: ["study", "analyze"] });

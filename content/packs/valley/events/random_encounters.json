@@ -116,6 +116,7 @@
   },
   {
    "id": "re_rockfall_hazard",
+   "telling": "Stones tick down the slope above you, then more of them. The way across is coming apart, and there is still a way across it.",
    "flavor": "dangerous",
    "weight": 2,
    "minDanger": 2,
@@ -189,6 +190,8 @@
   },
   {
    "id": "re_pursuit_flee",
+   "telling": "Footsteps behind you have quickened to match yours. Whoever it is means to catch you.",
+   "direction": "fleeing",
    "flavor": "chase",
    "weight": 2,
    "minDanger": 2,
@@ -208,6 +211,8 @@
   },
   {
    "id": "re_creature_chase",
+   "telling": "Something in the brush has your scent. It breaks cover, low and fast, and comes after you.",
+   "direction": "fleeing",
    "flavor": "chase",
    "weight": 1,
    "minDanger": 2,
@@ -228,6 +233,7 @@
   },
   {
    "id": "re_raider_duel",
+   "telling": "Someone steps into the way ahead with a weapon out, and doesn’t stand aside. You can meet them, or go round.",
    "flavor": "fight",
    "weight": 2,
    "minDanger": 3,
@@ -251,6 +257,7 @@
   },
   {
    "id": "re_zone_hostile",
+   "telling": "The ground here is fought over, and something on it has seen you. It is coming, unless you are gone first.",
    "flavor": "fight",
    "weight": 1,
    "minDanger": 4,
@@ -883,6 +890,8 @@
   },
   {
    "id": "re_urgent_courier",
+   "telling": "A runner comes through fast and is past you before you can ask. If you want what they carry, you will have to keep pace.",
+   "direction": "pursuing",
    "flavor": "chase",
    "weight": 2,
    "minDanger": 0,

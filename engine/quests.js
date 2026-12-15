@@ -15,7 +15,7 @@ import { traditionOf } from "./traditions.js";
 import { createWake } from "./wake.js"; // SNG-204: a significant outcome leaves a wake the world continues from
 import { addHolding } from "./holdings.js";              // ⛔ SNG-579: an ending that says "you own a ship" has to hand one over
 import { carriageOf, CARRIAGE_KINDS } from "./carriage.js"; // …and a hold that moves is validated, never taken on trust
-import { recordDeed } from "./reputation.js";   // SNG-282: a resolved quest is a deed, and deeds travel
+import { recordDeed, questDeedWords } from "./reputation.js";   // SNG-282: a resolved quest is a deed, and deeds travel
 import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
 import { whereForGM, whereShort } from "./questplace.js";   // CCODE-837
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: a giver grows by the weight of what was done for them
@@ -1533,7 +1533,7 @@ export function resolveStructuredQuest(character, questId, outcomeId, ctx = {}) 
   try {
     const scale = Math.max(0, Math.min(60, Number(xpHint(outcome, ctx)) || 0));
     recordDeed(character, {
-      description: `${q.title || q.name || "a matter"} — ${outcome.name || outcome.id}`,
+      description: questDeedWords(q.title || q.name || "a matter", outcome),   // ⛔ CCODE-901 (Aevi's P110): "Saw The Thin Door through, and chose to read…", not "The Thin Door — Read"
       weight: scale >= 45 ? 3 : scale >= 20 ? 2 : 1,
       communityId: ctx.communityId ?? null,
       locationId: ctx.locationId ?? null,

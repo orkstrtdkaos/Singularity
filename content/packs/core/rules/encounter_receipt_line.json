@@ -27,12 +27,14 @@
   "chase": {
    "meterLabel": "ground",
    "icon": "🏃",
-   "line": "🏃 {degree} · {actorEffect} · ground {meterFrom}→{meterTo} · you {energyDelta} en · {finishHint}",
+   "line": "🏃 {degree} · {actorEffect} · ground {meterFrom}→{meterTo} · you {energyDelta} en{healthTaken} · {finishHint}",
    "finishHints": {
     "near_escape": "nearly clear",
     "near_caught": "they're on you",
     "closing": "you're gaining",
-    "losing": "they're gaining"
+    "losing": "they're gaining",
+    "near_caught_up": "nearly on them",
+    "slipping": "they're pulling away"
    },
    "note": "actorEffect = 'you gain ground' / 'you stumble'. The meter is distance, not hp - the receipt reflects the RIGHT meter per kind (that's why per-kind formats matter)."
   },

@@ -30,7 +30,7 @@ import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: �
 import { levelOfPerson } from "./fellowship.js";           // …against the person who did it
 import { bearersOf } from "./npcs.js";           // ✅ R45c: what other people carry
 import { refreshEvolvingItems } from "./evolution.js";   // ✅ R45c: "so it evolves itself when the time comes"
-import { spreadDeeds } from "./reputation.js";
+import { spreadDeeds, deedSaid } from "./reputation.js";
 import { titleFor } from "./titles.js";   // SNG-287: a name from the material, not from a menu   // SNG-281: news travels, and that is a promotion source
 import { applyCodexUpdates } from "./codex.js";
 import { tierRank, tierBirthWeight } from "./legends.js";
@@ -1085,9 +1085,10 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   //    same size. ⚠️ Existing saves keep their over-spread deeds — rewriting a player's history to match a
   //    new model is a retcon, not a migration.
   {
-    const commsByRegion = {}, regionOfComm = {};
+    const commsByRegion = {}, regionOfComm = {}, commName = {};
     for (const loc of Object.values(content.locations || {})) {
       const c = loc?.communityId, r = loc?.regionId || loc?.region || (loc?.communityId ? String(loc.communityId).split(".")[0] : null);
+      if (c && loc?.name && !commName[c]) commName[c] = loc.name;   // CCODE-901: a community is called by its first place's name
       if (!c || !r) continue;
       (commsByRegion[r] ||= []).includes(c) || commsByRegion[r].push(c);
       regionOfComm[c] = r;
@@ -1117,7 +1118,8 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
       // ⛔ CCODE-398: THE SENTENCE NAMES THE PLACE AND THE RECORD DROPPED IT. `h.to` is the community word reached — the strongest place
       // in the whole pass, because the spread model computed it — and it was being printed into prose and thrown away. A community is
       // several places, so it is carried AS a community (`newsNearness` will not claim a measured distance from one) plus its region.
-      news.push({ text: `As far as ${String(h.to).split(".").pop()}: ${h.description}`, section: "elsewhere",
+      // ⛔ CCODE-901 (Aevi's P110/F298): it printed a piece of the id ("As far as griefhouse", "deep", "tier7"). The first place in that community is its name, and what is said is quoted.
+      news.push({ text: `As far as ${commName[h.to] || "word goes"}, they are saying: “${deedSaid({ description: h.description, tags: h.tags }, character, { who: character?.name || null }).replace(/[.\s]+$/, "")}.”`, section: "elsewhere",
         communityId: h.to || null, regionId: regionOfComm[h.to] || null });
     }
     if (hops.length > shown) {

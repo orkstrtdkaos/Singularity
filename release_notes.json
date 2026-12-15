@@ -16,6 +16,47 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.31",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Breaking off a chase is one press",
+          "summary": "Letting a chase go, or walking away from a puzzle, now ends it at once, with no roll and no energy spent, and the story is told it's over."
+        },
+        {
+          "kind": "fix",
+          "title": "A chase says who is running",
+          "summary": "The chase panel now knows whether you're running or chasing, and its goal and buttons say so."
+        },
+        {
+          "kind": "fix",
+          "title": "The chase panel tells the truth",
+          "summary": "The panel now says what losing a beat really costs, including health, and a lost beat is no longer drawn in the good colour. The offer before an encounter is now written to you, not to the storyteller."
+        },
+        {
+          "kind": "fix",
+          "title": "People grow better at what they do",
+          "summary": "When someone is seen doing a craft they already have, it now counts as practice and their skill grows, rather than giving them a second copy under another name."
+        },
+        {
+          "kind": "fix",
+          "title": "A promise kept in two parts now closes",
+          "summary": "A promise that waited on you coming back and telling someone something now closes once you have done both."
+        },
+        {
+          "kind": "fix",
+          "title": "News names real places",
+          "summary": "News of what you did now names the places it reached, and says a finished story the way people would tell it."
+        },
+        {
+          "kind": "change",
+          "title": "New features for more players",
+          "summary": "The newest features, still on trial, can now be turned on for a player without developer mode."
+        }
+      ]
+    },
+    {
       "version": "2.39.30",
       "date": "2026-12-15",
       "entries": [

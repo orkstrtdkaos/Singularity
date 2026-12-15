@@ -119,7 +119,9 @@ export function clashLine({ templates, outcome, winner, loser, place = null, pow
   if (!block) return null;
   const variant = relationshipOf(winner, loser);
   const usePower = !!power && block._power && pickIndex(`${winner?.id}|${loser?.id}|${outcome}`, 3) === 0;
-  const tpl = usePower ? block._power : (block[variant] || block.stranger);
+  // ⛔ CCODE-901 (Aevi's P110): a slot may hold several lines; one is picked per fight, so the same fight is told the same way every time it is read
+  const pick = t => (Array.isArray(t) ? t.filter(x => typeof x === "string" && x)[pickIndex(`${winner?.id}|${loser?.id}|${outcome}|line`, t.filter(x => typeof x === "string" && x).length)] : t);
+  const tpl = pick(usePower ? block._power : (block[variant] || block.stranger));
   if (!tpl) return null;
   return fillTemplate(tpl, { W: winner?.name || "someone", L: loser?.name || "someone", place, power });
 }

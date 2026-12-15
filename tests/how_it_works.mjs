@@ -40646,7 +40646,7 @@ console.log("\n── §476 · the party can spread out: each group plays its ow
   check("§477: the dev report carries it", buildDevReport({ _mindTrial: log }).minds.asked === 15 && buildDevReport({}).minds === null);
 
   const A = readFileSync(join(root, "app.js"), "utf8");
-  check("§477: ⛔ developer play only, and never in a fight, on the road, or in a party's round", /const mindOn = \(\) => \{ try \{[^\n]*return isDevMode\(\) && (?:hasFeature\(profile, "minds"\) && )?\(/.test(A) && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\),/.test(A) && /helped && mindOn\(\) \? await mindsOfWhoIsHere/.test(A) && !/askMind\(/.test(A) && (A.match(/askThem\(/g) || []).length === 1);
+  check("§477: ⛔ developer play only, and never in a fight, on the road, or in a party's round", /const mindOn = \(\) => \{ try \{[^\n]*return (?:isDevMode\(\) && (?:hasFeature\(profile, "minds"\) && )?|inPlay\(profile, "minds", \{ dev: isDevMode\(\) \}\) && )\(/.test(A) && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\),/.test(A) && /helped && mindOn\(\) \? await mindsOfWhoIsHere/.test(A) && !/askMind\(/.test(A) && (A.match(/askThem\(/g) || []).length === 1);
   check("§477: ⛔ the same turn told without it changes nothing: its telling is shown and filed, and no op of it is applied", (() => { const w = A.slice(A.indexOf("function wireMind()"), A.indexOf("/** A telling that came back, lived")); return /\{ ctx: before793 \} = m;/.test(w) && /gmTurn\(before793,/.test(w) && !/landTurn|applyTurn|runGM|renderPlay/.test(w); })() && /\{ \.\.\.turnCtx354, npcMindDetail: null, foeMindDetail: null, \.\.\.structuredClone\(asWas\) \}/.test(A) && /const asWas = \{ character: turnCtx354\.character/.test(A));
 }
 
@@ -40954,7 +40954,7 @@ console.log("\n── §482 · before a turn is told, the keeper points at what 
   check("§482: ⛔ …and what was asked reaches the rows that look things up by name, which it never did", /assembleGMContext\("ask", gmEnv\(\{ asked: text \}\)\)/.test(A) && /env\.asked \|\| ""/.test(rd("engine/gm_registry.js")));
   const ctx = { character: { name: "Vell", attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, abilities: [], level: 1, health: 1, energy: 1 }, location: { name: "x" }, region: {}, rules: {}, recentTurns: [], playerInput: "hello" }, off = buildTiers({ ...ctx }), on = buildTiers({ ...ctx, truthsDetail: pack, npcMindDetail: "Dray Pell wants to be gone." });
   check("§482: ⛔ with none, a turn is sent as it was; with one, only the part after the last cache point is different, and it stands right beside the minds", ["rules", "world", "scene", "state"].every(k => on[k] === off[k]) && /WHAT IS ALREADY SO, AND BEARS ON THIS[\s\S]*THE MIND OF SOMEBODY HERE/.test(on.player) && !/WHAT IS ALREADY SO/.test(off.player));
-  check("§482: it is asked while the minds are, never in a fight or on the road, in developer play only, and can be left off", /const keeping = helped && keeperOn\(\)/.test(A) && A.indexOf("const keeping = helped") < A.indexOf("await mindsOfWhoIsHere(") && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\)/.test(A) && /const keeperOn = [^\n]*isDevMode\(\) && (?:hasFeature\(profile, "keeper"\) && )?\(now === "0" \? false/.test(A) && A.includes('id="mach-keeper-toggle"'));
+  check("§482: it is asked while the minds are, never in a fight or on the road, in developer play only, and can be left off", /const keeping = helped && keeperOn\(\)/.test(A) && A.indexOf("const keeping = helped") < A.indexOf("await mindsOfWhoIsHere(") && /const helped = !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\)/.test(A) && /const keeperOn = [^\n]*(?:isDevMode\(\) && (?:hasFeature\(profile, "keeper"\) && )?|inPlay\(profile, "keeper", \{ dev: isDevMode\(\) \}\) && )\(now === "0" \? false/.test(A) && A.includes('id="mach-keeper-toggle"'));
   let log = T.noteKeeper(null, { ...ok, truths: [{ text: "a", told: false }, { text: "b", told: true }], over: over.over }, "t"); log = T.noteKeeper(log, { ...bad, truths: [] }, "t");
   check("§482: the dev report says how often, how long, what it cost, and how many of them the GM would never have been told", log.asked === 2 && log.failed === 1 && log.gave === 2 && log.untold === 1 && log.over === 1 && log.last.length === 2 && DR.buildDevReport({ _keeperTrial: log }).keeper.untold === 1 && DR.buildDevReport({}).keeper === null);
   check("§482: the page shows the list it handed over, and counts what only the GM may know without saying it", /k\.truths\.filter\(t => !t\.secret\)\.map/.test(A) && /that only the GM may know/.test(A) && /\$\{missed\}\$\{keptHTML\(m\.kept\)\}/.test(A));
@@ -42113,7 +42113,7 @@ console.log("\n── §504 · a telling is held against the record once it is t
   // in play
   { const f = A.slice(A.indexOf("function checkTelling("), A.indexOf("/** Machine's page of it. What a line marked")), run = A.slice(A.indexOf("async function runGM("));
     check("§504: ⛔ nobody waits for it, and it changes nothing: it is read before the beat is lived, not awaited, and all it writes is its own log", run.indexOf("checkTelling(result.turn") > 0 && run.indexOf("checkTelling(result.turn") < run.indexOf("await landTurn(result") && !/await checkTelling/.test(A) && !/\bawait\b/.test(f) && !/renderPlay|applyStep|landTurn|applyFactUpdates|gmTurn/.test(f) && (A.match(/checkTelling\(/g) || []).length === 2);
-    check("§504: ⛔ developer play only, with a switch of its own and ?check=0; never in a fight or at a party's table", /const checkOn = \(\) => \{ try \{[^\n]*return isDevMode\(\) && (?:hasFeature\(profile, "check"\) && )?\(now === "0" \? false/.test(A) && /!checkOn\(\) \|\| !getApiKey\(\)[^\n]*activeEnc\(\) \|\| tableOn\(\)\) return;/.test(f) && /id="mach-check-toggle"/.test(A));
+    check("§504: ⛔ developer play only, with a switch of its own and ?check=0; never in a fight or at a party's table", /const checkOn = \(\) => \{ try \{[^\n]*return (?:isDevMode\(\) && (?:hasFeature\(profile, "check"\) && )?|inPlay\(profile, "check", \{ dev: isDevMode\(\) \}\) && )\(now === "0" \? false/.test(A) && /!checkOn\(\) \|\| !getApiKey\(\)[^\n]*activeEnc\(\) \|\| tableOn\(\)\) return;/.test(f) && /id="mach-check-toggle"/.test(A));
     check("§504: ⛔ Machine doesn't give away a secret the telling kept", /f\.secret && f\.kind !== "out" \? "something only the GM may know"/.test(A)); }
 
   // F211: the world's own tag, and a line that only starts a longer one over
@@ -43740,7 +43740,7 @@ console.log("\n── §529 · a person as they are, people found for you, and t
   const one = { plan: {} }; P.unlock(one, "minds");
   check("§529: …and unlocking, the whole of it or one part, is ready for when it is sold", JSON.stringify(one.plan) === '{"unlocked":["minds"]}' && P.unlock(basic) && basic.plan.full === true && !basic.plan.basic && ["telling", "minds", "keeper", "check", "likeness"].every(id => P.PREMIUM.some(f => f.id === id)));
   check("§529: ⛔ one place decides: the telling, the minds, the keeper, the check and the pictures drawn from references all ask `hasFeature`",
-    /const tier = tellingFor\(profile, /.test(A) && /isDevMode\(\) && hasFeature\(profile, "minds"\)/.test(A) && /isDevMode\(\) && hasFeature\(profile, "keeper"\)/.test(A) && /isDevMode\(\) && hasFeature\(profile, "check"\)/.test(A)
+    /const tier = tellingFor\(profile, /.test(A) && ["minds", "keeper", "check"].every(id => new RegExp(`(?:isDevMode\\(\\) && hasFeature|inPlay)\\(profile, "${id}"`).test(A)) && /if \(!hasFeature\(profile, id\)\) return false;/.test(rd("engine/plans.js"))
     && /!hasFeature\(profile, "likeness"\)\) return ""/.test(A) && /if \(sheets && hasFeature\(profile, "likeness"\)\) return fightFromSheets/.test(A) && !/profile\.plan\.(?:full|unlocked)/.test(A));
   check("§529: Settings lists what the full app adds and can switch this profile to the basic app; the plan is declared on the profile", /id="set-basic"/.test(A) && /PREMIUM\.map\(f => /.test(A) && !!rj("schemas/player_profile.schema.json").properties.plan?.properties?.basic);
 }
@@ -43921,7 +43921,7 @@ console.log("\n── §534 · a save that is its own, a room kept, an hour an a
   check("§534: ⛔ F268 a plural power is a they and owns with a bare apostrophe; a singular one is unchanged", P.pluralName("The Wardens of Cairnhold") && P.pluralName("The Switchback Tollmen") && !P.pluralName("The Radiant Council") && !P.pluralName("The Glass Assembly") && P.whoseName("The Seraphic Orders") === "The Seraphic Orders'" && P.whoseName("The Radiant Council") === "The Radiant Council's"
     && /\$\{g\.has\} lost people \$\{g\.it\} will not get back/.test(rd("engine/powers.js")) && /to \$\{whoseName\(by\)\} crusade/.test(rd("engine/powers.js")));
   // F261
-  check("§534: ⛔ F261 Settings doesn't tick what only developer play has: the three on trial say so", ["minds", "keeper", "check"].every(id => Pl.PREMIUM.find(f => f.id === id)?.trial === true) && !Pl.PREMIUM.find(f => f.id === "telling").trial && /const trying = f\.trial && !isDevMode\(\)/.test(A));
+  check("§534: ⛔ F261 Settings doesn't tick what only developer play has: the three on trial say so", ["minds", "keeper", "check"].every(id => Pl.PREMIUM.find(f => f.id === id)?.trial === true) && !Pl.PREMIUM.find(f => f.id === "telling").trial && /const trying = f\.trial && !(?:isDevMode\(\)|inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\))/.test(A));
   // CCODE-847's two loose ends
   check("§534: a person met is no longer \"not yet met\": on their record once met, and to the craft writer", N.metNow("A bonesetter. Named by Ilse; not yet met.") === "A bonesetter. Named by Ilse." && N.metNow("Keeps the old counts. Not yet met.") === "Keeps the old counts." && N.metNow("Has met everyone.") === "Has met everyone."
     && !/not yet met/.test(NS.craftsAskFor({ name: "Carol", met: 14, description: "A bonesetter. Named by Ilse; not yet met." }, ["sets bones"], { verbs: ["mend"] }).user));
@@ -45464,6 +45464,205 @@ console.log("\n── §582 · Power looks: daylight, a still page, a name for e
     /if \(!cell\.querySelector\("\.sheet-waits"\)\) \{[^}]*sheet-await[^}]*doors\.before\(f\); \}/.test(A) && /ed\.hidden = true; doors\.hidden = false;/.test(A) && /back\(\) \{ f\?\.remove\(\); ed\.hidden = false; doors\.hidden = true; \}/.test(A)
     && /const room = holdPictureRoom\(cell\); return doing\("Drawing…", async \(\) => \{[^\n]*if \(typeof why === "string"\) room\.back\(\); return why; \}\);/.test(A)
     && /\.sheet-await-box \{ width: 100%; aspect-ratio: 1 \/ 1; max-height: 300px;/.test(css) && /\.sheet-show \.sheet-await-box \{ max-height: min\(72vh, 1024px\); \}/.test(css) && /\.sheet-show \.sheet-shot img \{ max-height: min\(72vh, 1024px\); \}/.test(css));
+}
+
+/* ═════ §583 — A CHASE SAYS WHAT IT DOES (CCODE-898) ═════ */
+// Aevi's P127 (F328, S55): a boar on the causeway, two rounds, then Break off. "losing costs breath, not blood", and each lost beat took 2 health; "Break off" rolled a d100 under the name
+// "Abandon the attempt", took 5 energy, and answered "success · no ground this beat · they're gaining" as the panel vanished; the goal was "Break contact, or run them down" for something
+// running at her; the offer printed the GM's note; a failed beat was drawn in the good colour. "Done when Break off ends it in one press and no line on the panel is untrue."
+// Whether a beast's chase may draw blood at all is Erik's: until he rules, the line says what it costs.
+console.log("\n── §583 · A chase says what it does (CCODE-898) ──");
+{
+  const F = await import("../engine/encounterFrame.js"), E = await import("../engine/encounters.js"), RE = await import("../engine/random_encounters.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), css = rd("style.css").replace(/\r\n/g, "\n");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless();
+  const entries = (() => { const j = JSON.parse(rd("content/packs/valley/events/random_encounters.json")); return j.encounters || j.events || Object.values(j).find(Array.isArray); })();
+  const boar = entries.find(e => e.id === "re_creature_chase"), courier = entries.find(e => e.id === "re_urgent_courier");
+  const kinds = C.frameKinds || JSON.parse(rd("content/packs/core/rules/encounter_frame_kinds.json")).frameKinds;
+
+  // (3) who is running
+  const prey = RE.synthesizeChallengeDef(boar), hunt = RE.synthesizeChallengeDef(courier), plain = RE.synthesizeChallengeDef({ ...boar, direction: undefined });
+  const fromFight = F.chaseFromFight({ id: "f1", opponent: { name: "the raider", threat: 30, health: 5 } });
+  check(`§583: ⛔ A CHASE SAYS WHO IS RUNNING: the boar runs at you (${F.chaseDirection(prey)}), the courier is run down (${F.chaseDirection(hunt)}), one out of a fight you broke off is you running (${F.chaseDirection(fromFight)}), and nothing said is nothing guessed`,
+    F.chaseDirection(prey) === "fleeing" && F.chaseDirection(hunt) === "pursuing" && F.chaseDirection(fromFight) === "fleeing" && F.chaseDirection(plain) === null);
+  const st = { stageIndex: 0, stagesDone: [], round: 1, log: [] };
+  const fp = F.frameModel(prey, st, null, kinds), fh = F.frameModel(hunt, st, null, kinds), f0 = F.frameModel(plain, st, null, kinds);
+  const fleeOf = fm => fm.exits.find(x => x.role === "flee")?.label;
+  check(`§583: …and the panel takes \`byDirection\`'s words: prey is told "${fp.winCondition}" and its way out is "${fleeOf(fp)}", a pursuer "${fh.winCondition}" and "${fleeOf(fh)}"; with no direction, "${f0.winCondition}"`,
+    fp.winCondition === kinds.chase.byDirection.fleeing.winCondition && fh.winCondition === kinds.chase.byDirection.pursuing.winCondition && f0.winCondition === kinds.chase.winCondition
+    && fleeOf(fp) === kinds.chase.exits.flee && fleeOf(fh) === kinds.chase.byDirection.pursuing.exits.flee && !/pursuit/i.test(fleeOf(fp)));
+
+  // (4) the offer is told to the player
+  const ch = { id: "t", name: "Tester", abilities: [] };
+  const offers = entries.filter(e => e.routing === "challenge" || e.routing === "duel").map(e => ({ e, o: RE.buildOffer(e, ch, {}, {}) }));
+  check(`§583: ⛔ AN OFFER IS NEVER THE GM'S NOTE: all ${offers.length} engine-built offers read a line of their own ("${offers.find(x => x.e.id === "re_creature_chase")?.o.narration}"), and one without falls to a plain line for its kind`,
+    offers.length >= 6 && offers.every(({ e, o }) => o.narration && o.narration !== e.seed && !/Beastfriend|GM|staged chase|SNG-/.test(o.narration))
+    && RE.buildOffer({ ...boar, telling: undefined }, ch, {}, {}).narration === RE.offerLine(boar) && RE.offerLine(boar) !== boar.seed);
+
+  // (1) no line on the panel is untrue
+  const R = C.rules, cost = E.beatCost(prey, st, R), lost = E.challengeStage(st, prey, { degree: "failure" }, R);
+  check(`§583: the cost the panel names is the cost charged: a lost beat costs ${cost.health} health and ${cost.energy} energy, and challengeStage took ${-lost.deltas.health} and ${-lost.deltas.energy}`,
+    cost.health === -lost.deltas.health && cost.energy === -lost.deltas.energy && E.beatCost(prey, { stageIndex: 9 }, R) === null);
+  const slice = (name) => { const i = A.indexOf(`function ${name}(`); let d = 0, j = A.indexOf(") {\n", i) + 2; for (let k = j; k < A.length; k++) { if (A[k] === "{") d++; else if (A[k] === "}" && --d === 0) return A.slice(i, k + 1); } };
+  const sub = new Function("CONTENT", "beatCost", "chaseDirection", `${slice("subtitleFor")}; return subtitleFor;`)({ rules: R, ribbonCopy: C.ribbonCopy }, E.beatCost, F.chaseDirection);
+  const said = C.ribbonCopy?.subtitle?.byKind?.chase || "";
+  const bloodless = { ...prey, stages: prey.stages.map(s => ({ ...s, failureCost: { health: 0, energy: 4, hours: 0 } })) };
+  const duelChase = fromFight;
+  check(`§583: ⛔ "LOSING COSTS BREATH, NOT BLOOD" IS SAID ONLY WHERE IT IS TRUE: the boar's line reads "${sub("chase", prey, st)}"; a chase that takes no health, and one out of a fight (wind, not hits), keep Aevi's line`,
+    /costs 2 health and 4 energy; break contact to win/.test(sub("chase", prey, st)) && !/not blood/.test(sub("chase", prey, st)) && /close the gap to win/.test(sub("chase", hunt, st))
+    && sub("chase", bloodless, st) === said && sub("chase", duelChase, {}) === said && sub("fight", prey, st) === (C.ribbonCopy?.subtitle?.byKind?.fight || "") && /subtitleFor\(fm\.kind, d, st, copy252\)/.test(A));
+  const line = F.playerReceiptLine("chase", { degree: "failure", energyDelta: -4, healthDelta: -2, meterFrom: 0, meterTo: 0, actorEffect: "no ground this beat", finishHint: "losing" }, C.receiptLine);
+  const theirs = F.playerReceiptLine("chase", { degree: "failure", energyDelta: -4, healthDelta: 0, meterFrom: 0, meterTo: 0, actorEffect: "no ground this beat", finishHint: "slipping" }, C.receiptLine);
+  check(`§583: …the beat's line names the health it took ("${line}"), and a pursuer who loses a beat is told "${theirs.split(" · ").pop()}", not "they're gaining"`,
+    /you −2 hp/.test(line) && /they're pulling away$/.test(theirs) && /chaseDirection\(enc\.def\) === "pursuing" \? \["near_caught_up", "closing", "slipping"\]/.test(A));
+
+  // (2) Break off takes no roll
+  const nr = A.slice(A.indexOf("// ⛔ CCODE-898 (Aevi's P127/F328) — LETTING IT GO TAKES NO ROLL"), A.indexOf("let itemsAdvanced = [];"));
+  check("§583: ⛔ BREAK OFF ENDS IT IN ONE PRESS: before any roll, gate or spend, a staged chase let go (or a puzzle walked away from) is ended by the engine's own abandon, nothing is charged, and the GM is told it is over and who let go",
+    nr.length > 200 && nr.length < 2200 && /challengeStage\(e\.state, e\.def, resolution, CONTENT\.rules, \{ abandon: true \}\)/.test(nr) && /puzzleAttempt\(e\.state, e\.def, resolution, CONTENT\.rules, \{ walkAway: true \}\)/.test(nr)
+    && /degree: "auto", roll: null, chance: null/.test(nr) && /endEncounter\(rr\.outcome \|\| "abandoned"\)/.test(nr) && /letGoSaid\(e\.def, character\.name\)/.test(nr)
+    && !/resolveAction|spendEnergy|applyDeltas|rr\.deltas|character\.energy/.test(nr) && A.indexOf("LETTING IT GO TAKES NO ROLL") < A.indexOf("if (choice.trivial && !choice.abilityId"));
+  const fns = new Function("encounterKind", "chaseDirection", `${slice("letGoLabel")}; ${slice("letGoSaid")}; return { letGoLabel, letGoSaid };`)(F.encounterKind, F.chaseDirection);
+  check(`§583: …and the button says what it is: "${fns.letGoLabel(prey)}", "${fns.letGoLabel(hunt)}"; the telling hears "${fns.letGoSaid(prey, "Tess")}"`,
+    fns.letGoLabel(prey) === "Break off the chase" && fns.letGoLabel(hunt) === "Let them go" && /IT IS OVER, AND NOTHING WAS ROLLED: Tess broke off the chase/.test(fns.letGoSaid(prey, "Tess"))
+    && /does not start again/.test(fns.letGoSaid(hunt, "Tess")) && /label: letGoLabel\(d\), attribute: "practical"/.test(A));
+
+  // (5) the colour of how it went
+  check("§583: a lost beat isn't drawn in the good colour: both receipts carry how it went, and a failure is drawn in the danger colour",
+    /enc-frame-receipt\$\{st\._lastDegree \? ` deg-\$\{esc\(st\._lastDegree\)\}` : ""\}/.test(A) && /rr\.state\._lastDegree = resolution\.degree \|\| null;/.test(A)
+    && /<div class="enc-receipt\$\{r\.degree \? ` deg-\$\{esc\(r\.degree\)\}` : ""\}">/.test(A)
+    && /\.enc-receipt\.deg-failure, \.enc-receipt\.deg-crit_failure \{ color: var\(--danger/.test(css) && /\.enc-receipt\.deg-partial \{ color: var\(--warn/.test(css));
+  const F583 = await import("../engine/encounterFrame.js"), ex583 = d => Object.fromEntries(F583.frameExits("chase", d, { stageIndex: 0 }).map(x => [x.role, x]));
+  const prey583 = ex583({ type: "challenge", stages: [{}], direction: "fleeing" }), hunter583 = ex583({ type: "challenge", stages: [{}], direction: "pursuing" }), fromFight583 = ex583(F583.chaseFromFight({ id: "f", opponent: { name: "x" } }));
+  check(`§583: each way out says what it does in THIS chase: prey583 isn't told "Let them go" ("${prey583.flee.means}"), a lost beat "${prey583.fail.means}", and only a chase out of a fight goes back to it`,
+    prey583.flee.means === "Stop running, and it ends here." && hunter583.flee.means === "Let them go." && /you go again/.test(prey583.fail.means) && ![prey583, hunter583].some(e => Object.values(e).some(x => x.chainTo))
+    && fromFight583.flee.chainTo === "fight" && fromFight583.fail.chainTo === "fight" && !fromFight583.defeat.chainTo && /the fight starts again/.test(fromFight583.flee.means)
+    && F583.frameExits("fight", {}, {})[1].chainTo === "chase");
+}
+
+/* ═════ §584 — THE SAME CRAFT, SEEN AGAIN, IS PRACTICE AT IT (CCODE-899) ═════ */
+// Aevi's P128 (F330, S55): "Corvane now has the same craft twice: 'Handwriting Analysis' and 'Handwriting Reading', a few turns apart." The ask that writes a person's own
+// crafts never saw the ones they had. "Done when Corvane's second observation ranks up the first." Erik (12-15): people grow on the world clock, "but if they accelerate
+// through player story that is fine".
+console.log("\n── §584 · the same craft, seen again, is practice at it (CCODE-899) ──");
+{
+  const A = rd("app.js").replace(/\r\n/g, "\n"), N = await import("../engine/npcsheet.js");
+  const CT = await (await import("./headless_content.mjs")).loadContentHeadless(), FN = await import("../engine/functions.js");
+  const fn = FN.buildFunctionIndex(CT.functionVocabulary), verbs = Object.values(fn.byFamily || {}).flat(), cfg = CT.rules?.npcStanding || {};
+  const corvane = () => ({ id: "corvane", name: "Corvane Esk", role: "registrar of the Ledger Desks", description: "Keeps the ledgers.", skillsObserved: ["careful comparison of hands"], domains: { primary: "verist" }, met: 12, relationship: 2, status: "active" });
+  const c = corvane();
+  N.keepOwnCrafts(c, { crafts: [{ for: "careful comparison of hands", name: "Handwriting Analysis", description: "Compares two hands stroke by stroke and says whether one wrote both.", attribute: "mental", functions: ["reveal"] }] }, ["careful comparison of hands"], { verbs, day: 10 });
+  const own = Object.values(c.ownCrafts || {})[0];
+  N.commitGrowth(c, CT.abilities, { day: 11, cfg });
+  const row = () => (c.abilities || []).find(a => a.abilityId === own?.id);
+  c.skillsObserved.push("reads a hand by how it closes its letters");
+  const owedNow = N.craftsOwed(c, CT.abilities, { day: 20 });
+  const ask = N.craftsAskFor(c, owedNow, { verbs, catalog: CT.abilities });
+  check(`§584: ⛔ THE ASK IS SHOWN WHAT THEY HAVE: "${(ask.user.match(/THE CRAFTS THEY ALREADY HAVE: [^\n]{0,60}/) || [""])[0]}…", and may answer "same" rather than write it again`,
+    own && row()?.level === 1 && JSON.stringify(owedNow) === JSON.stringify(["reads a hand by how it closes its letters"]) && /THE CRAFTS THEY ALREADY HAVE: Handwriting Analysis \(Compares two hands/.test(ask.user)
+    && /"same": "the name of the craft they have, as listed"/.test(ask.system) && /practice at the craft they have/.test(ask.system)
+    && !/ALREADY HAVE/.test(N.craftsAskFor(corvane(), ["careful comparison of hands"], { verbs, catalog: CT.abilities }).user + N.craftsAskFor(corvane(), ["careful comparison of hands"], { verbs, catalog: CT.abilities }).system));
+  const practised = [], kept = N.keepOwnCrafts(c, { crafts: [{ for: "reads a hand by how it closes its letters", same: "Handwriting Analysis" }] }, owedNow, { verbs, day: 20, catalog: CT.abilities, cfg, practised });
+  check(`§584: ⛔ CORVANE'S SECOND SIGHTING RANKS UP THE FIRST: no second craft (${Object.keys(c.ownCrafts).length} of his own), "${own?.name}" is rank ${row()?.level}, and the new words are that craft from now on`,
+    kept.length === 0 && Object.keys(c.ownCrafts).length === 1 && row()?.level === 2 && practised[0]?.id === own.id && practised[0]?.rank === 2
+    && c.seenAs?.["reads a hand by how it closes its letters"] === own.id && N.craftsOwed(c, CT.abilities, { day: 40 }).length === 0
+    && N.craftsOf(c, CT.abilities, { limit: 9 }).crafts.filter(x => x.id === own.id).length === 1);
+  for (const w of ["sets one ledger hand against another", "names a forger by the slope of a stroke", "knows a clerk by their sevens"]) { c.skillsObserved.push(w); N.keepOwnCrafts(c, { crafts: [{ for: w, same: own.name }] }, [w], { verbs, day: 30, catalog: CT.abilities, cfg }); }
+  check(`§584: …practice stops at rank ${cfg.practisedRankCap} (${c.practised[own.id]} sightings), as the player's ladder does`, row()?.level === cfg.practisedRankCap && c.practised[own.id] === 4 && cfg.sightingsPerRank === 1);
+  const d = corvane(); d.skillsObserved.push("rope work");
+  N.keepOwnCrafts(d, { crafts: [{ for: "rope work", same: "Knot Lore" }] }, ["rope work"], { verbs, day: 10, catalog: CT.abilities, cfg });
+  check("§584: …while \"the same\" as a craft they don't have is nothing: no craft, no practice, and the words wait to be asked again",
+    !d.ownCrafts && !d.practised && !d.seenAs && Number.isFinite(d.craftsAsked?.["rope work"]) && N.craftsOwed(d, CT.abilities, { day: 20 }).includes("rope work"));
+  const e = corvane();
+  N.keepOwnCrafts(e, { crafts: [{ for: "careful comparison of hands", name: "Handwriting Analysis", description: "Compares two hands.", attribute: "mental", functions: ["reveal"] }] }, ["careful comparison of hands"], { verbs, day: 10 });
+  e.skillsObserved.push("reads a hand by how it closes its letters");
+  N.keepOwnCrafts(e, { crafts: [{ for: "reads a hand by how it closes its letters", same: "Handwriting Analysis" }] }, ["reads a hand by how it closes its letters"], { verbs, day: 10, catalog: CT.abilities, cfg });
+  N.commitGrowth(e, CT.abilities, { day: 11, cfg });
+  check("§584: …seen again before the tick wrote the craft onto the sheet, it is written at the rank practised", (e.abilities || []).find(a => a.abilityId === Object.keys(e.ownCrafts)[0])?.level === 2);
+  const S = JSON.parse(rd("schemas/person.schema.json"));
+  check("§584: the play reads it: the ask is given the catalogue, the keep the rules and a list of what was practised; a person's record declares both new fields",
+    /craftsAskFor\(owing\.n, owing\.owed, \{ verbs, catalog: CONTENT\.abilities \|\| \{\} \}\)/.test(A) && /keepOwnCrafts\(owing\.n, raw, owing\.owed, \{ verbs, day, check, catalog: CONTENT\.abilities \|\| \{\}, cfg: CONTENT\.rules\?\.npcStanding \|\| \{\}, practised \}\)/.test(A)
+    && !!(S.properties || S).seenAs && !!(S.properties || S).practised);
+}
+
+/* ═════ §585 — A PROMISE KEPT IN TWO HALVES CLOSES (CCODE-900) ═════ */
+// Aevi's P126 (F327, S55): due-12, "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam above the salt-works and tells him what she found", due "when
+// Maren returns from the high seam above the salt-works". She came back to his desk, told him, and left with the sheet; Still to come kept it. A thing that waits was read again only when a
+// telling spoke of what it waits on, with every name in it, and the name in it was hers, which no telling has: it says "you". "Done when due-12 closes as kept on a beat like Session 55's first."
+console.log("\n── §585 · a promise kept in two halves closes (CCODE-900) ──");
+{
+  const EN = await import("../engine/ends.js");
+  const maren = () => ({ name: "Maren Tollaway", clock: { day: 7, hour: 9 }, toCome: [{ id: "due-12", text: "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam above the salt-works and tells him what she found.",
+    due: "when Maren returns from the high seam above the salt-works", day: 6, owes: { id: "corvane-ledgerlow", name: "Corvane Ledgerlow" }, to: { id: "you", name: "Maren Tollaway" }, at: "The Ledger Desks", saw: ["corvane-ledgerlow", "marrow"] }] });
+  const now = 7 * 24 + 9, ids = (c, told) => EN.atAnEnd(c, now, { told, day: 7 }).map(x => `${x.e?.id}:${x.why}`);
+  const s55 = "You come down the cairns with the plan of the chamber under your arm and set the oldest mark's drawing on Corvane's desk. \"The loose sheet,\" you say. \"You promised it.\" He slides the pre-hall sheet across without a word.";
+  check(`§585: ⛔ A BEAT LIKE SESSION 55'S FIRST READS IT AGAIN: Corvane and the sheet are in it, and Maren is "you" (${ids(maren(), s55).join() || "nothing read"})`, ids(maren(), s55).join() === "due-12:trigger");
+  check("§585: …and so does a telling of what it waits on, without her name, since none has it",
+    ids(maren(), "You climb down from the high seam above the salt-works as the light goes, the cord wet in your hands.").join() === "due-12:trigger");
+  check("§585: …but not Corvane at his ledgers with no sheet in it, nor a sheet with nobody it is between, nor a beat elsewhere",
+    !ids(maren(), "Corvane writes in his ledger and does not look up.").length && !ids(maren(), "The loose pre-hall sheet lies forgotten in a drawer somewhere.").length
+    && !ids(maren(), "Sol and Motet sit on the Brine Stair with the cord between them.").length);
+  const c = maren(), items = EN.atAnEnd(c, now, { told: s55, day: 7 }), record = [{ day: 7, text: "Maren put the oldest mark's drawing before Corvane Ledgerlow, told him what she found at the seam, and took the loose pre-hall sheet from his desk." }];
+  const read = EN.readEnds(JSON.stringify({ ends: [{ n: 1, came: "yes", line: 1, words: "told him what she found at the seam", how: "Maren came back and told Corvane what she found, and he gave her the sheet." }] }), items, record, { told: s55 });
+  EN.closeEnds(c, items, read.ends, { now, day: 7 });
+  check(`§585: …and the reading closes it as kept (${c.toCome[0].came}, "${c.toCome[0].on?.how}")`, c.toCome[0].came === "kept" && c.toCome[0].on?.day === 7);
+  const many = maren(); many.toCome[0].looks = EN.ENDS.looks;
+  check(`§585: it is still read at most ${EN.ENDS.looks} times for what it waits on`, !ids(many, s55).length);
+}
+
+/* ═════ §586 — WORD TRAVELS AS PEOPLE WOULD SAY IT, TO A PLACE WITH A NAME (CCODE-901) ═════ */
+// Aevi's P110 (F298, S52): the news named a place by a piece of its id ("As far as deep", "griefhouse", "tier7"), and a finished story travelled as "The Thin Door — Read". And a fight
+// turned back between strangers had one line for every one. "Done when a hop reads as a sentence with a real name in it."
+console.log("\n── §586 · word travels as people would say it, to a place with a name (CCODE-901) ──");
+{
+  const R = await import("../engine/reputation.js"), WT = await import("../engine/worldtick.js"), NV = await import("../engine/newsvoice.js");
+  const C = await (await import("./headless_content.mjs")).loadContentHeadless();
+  const door = { id: "door", title: "The Thin Door", outcomes: [{ id: "read", name: "Read", summary: "Read the thin place to its final meaning, decode the symbol, and walk back out along the path it reveals." },
+    { id: "cross", name: "Cross", summary: "Cross into the stranger's stillness and answer the door with your own feeling spoken aloud." }] };
+  check(`§586: ⛔ A STORY SEEN THROUGH IS SAID AS PEOPLE WOULD SAY IT: "${R.questDeedWords(door.title, door.outcomes[0])}", told of somebody else ("…${R.questDeedWords(door.title, door.outcomes[1]).slice(-44)}"); its ending's name still travels, and a failed one is told as tried`,
+    R.questDeedWords(door.title, door.outcomes[0]) === "Saw The Thin Door through, and chose to read the thin place to its final meaning"
+    && /answer the door with their own feeling spoken aloud$/.test(R.questDeedWords(door.title, door.outcomes[1])) && R.questDeedWords("The Ash Road", { name: "Turned Back" }) === "Saw The Ash Road through: Turned Back"
+    && R.questDeedWords("The Ash Road", { name: "Mercy", summary: "The riders pass, and nobody draws." }) === "Saw The Ash Road through: Mercy"
+    && R.questDeedWords("The Ash Road", { name: "Sealed", summary: "Sealed it behind them." }) === "Saw The Ash Road through: Sealed"
+    && R.questDeedWords("The Fever", { id: "he_dies", name: "Too Late", summary: "He dies.", failure: true }) === "Tried to see The Fever through, and it ended: Too Late"
+    && /description: questDeedWords\(q\.title \|\| q\.name \|\| "a matter", outcome\)/.test(rd("engine/quests.js")));
+  const maren = { name: "Maren Tollaway", quests: [door] }, old = { description: "The Thin Door — Read", tags: ["quest", "resolution", "read"] };
+  check(`§586: …and a deed kept the old way travels the same, read off the story's own outcome, without rewriting the save: "${R.deedSaid(old, maren, { who: maren.name })}"`,
+    R.deedSaid(old, maren, { who: maren.name }) === "Maren Tollaway saw The Thin Door through, and chose to read the thin place to its final meaning" && old.description === "The Thin Door — Read"
+    && R.deedSaid({ description: "Took only the fear off an ancient held patience", tags: [] }, maren, { who: maren.name }) === "Took only the fear off an ancient held patience"
+    && R.deedSaid({ description: "The Lost Bell — Rung", tags: ["quest", "resolution", "rung"] }, maren, { who: maren.name }) === "The Lost Bell — Rung");
+  const c = { id: "pc", name: "Maren Tollaway", clock: { day: 40 }, worldState: { lastTickDay: 39, news: [], unseenNews: [] }, holdings: [], company: [], npcRegistry: {}, quests: [door],
+    deeds: [{ description: "The Thin Door — Read", tags: ["quest", "resolution", "read"], weight: 3, day: 1, communityId: "salt.wellspring", spread: [] }] };
+  const content = { locations: { well: { id: "well", name: "Wellspring", communityId: "salt.wellspring", regionId: "salt" }, grief: { id: "grief", name: "The Grief House", communityId: "salt.griefhouse", regionId: "salt" },
+      grief2: { id: "grief2", name: "The Grief House Cellars", communityId: "salt.griefhouse", regionId: "salt" } },
+    rules: { arcResponse: { deedSpreadRate: 1, deedSpreadLinesPerPass: 2 } }, npcs: {}, items: {}, abilities: {}, region: { activeEvents: [] }, events: {} };
+  const out = await WT.runWorldTick({ character: c, content, currentDay: 40, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.01 });
+  const hop = (out.news || []).find(n => /^As far as /.test(n.text));
+  check(`§586: ⛔ THE HOP NAMES THE PLACE AND SAYS IT AS A SENTENCE: "${hop?.text}"`,
+    hop?.text === "As far as The Grief House, they are saying: “Maren Tollaway saw The Thin Door through, and chose to read the thin place to its final meaning.”" && hop.communityId === "salt.griefhouse"
+    && !/griefhouse|salt\./.test(hop.text));
+  const T = C.rules?.newsTemplates?.templates, A = { id: "a", name: "Orrin Vale" }, pairs = [["b", "Tess Morrow"], ["c", "Halvex Coil"], ["d", "Ilse Brann"], ["e", "Sable Wren"], ["f", "Corin Ashe"], ["g", "Pell Dray"]];
+  const said = pairs.map(([id, name]) => NV.clashLine({ templates: T, outcome: "stopped", winner: A, loser: { id, name }, place: "The Salt Stair" }));
+  const lit = t => t.split(/\{[a-zA-Z]+\}/).map(x => x.trim()).sort((a, b) => b.length - a.length)[0];
+  const forms = new Set(said.map(s => (T?.checked?.stranger || []).findIndex(t => s.includes(lit(t))))), again = NV.clashLine({ templates: T, outcome: "stopped", winner: A, loser: { id: "b", name: "Tess Morrow" }, place: "The Salt Stair" });
+  check(`§586: a fight turned back between strangers has ${T?.checked?.stranger?.length} lines, not one (${forms.size} told over six fights), and the same fight is told the same way every time it is read`,
+    Array.isArray(T?.checked?.stranger) && T.checked.stranger.length >= 4 && forms.size >= 2 && !forms.has(-1) && again === said[0] && said.every(s => s && s.includes("Orrin") && s.includes("The Salt Stair")));
+}
+
+/* ═════ §587 — THE TRIALS, FOR A PLAYER GIVEN THEM, WITHOUT DEVELOPER MODE (CCODE-902) ═════ */
+// Erik, 2026-12-15: "please have all the new features on even if developer mode isn't enabled on his settings." The three on trial (people who think for themselves,
+// the Canon keeper, each telling checked) ran only in developer play, which lives in a browser, not a profile. A player given the trials has them without it.
+console.log("\n── §587 · the trials, for a player given them, without developer mode (CCODE-902) ──");
+{
+  const Pl = await import("../engine/plans.js"), A587 = rd("app.js");
+  const given = { playerKey: [...Pl.TRIAL_PLAYERS][0] }, other = { playerKey: "player-zzzzzz" }, basic = { playerKey: given.playerKey, plan: { basic: true } };
+  check(`§587: ⛔ a player given the trials has all three without developer mode; anybody else has them in developer play only, and "telling" is everybody's as before`,
+    Pl.TRIAL_PLAYERS.size >= 1 && ["minds", "keeper", "check"].every(id => Pl.inPlay(given, id) && !Pl.inPlay(other, id) && Pl.inPlay(other, id, { dev: true }))
+    && Pl.inPlay(other, "telling") && Pl.inPlay(other, "likeness") && [...Pl.TRIAL_PLAYERS].every(k => /^player-[a-z0-9]{6}$/.test(k)));
+  check("§587: …and the basic app still has none of it, given or not, in developer play or not", ["minds", "keeper", "check", "telling"].every(id => !Pl.inPlay(basic, id) && !Pl.inPlay(basic, id, { dev: true })));
+  check("§587: all three switches, and Settings' tick, ask the one question (inPlay), so none of them can drift from the others",
+    ["minds", "keeper", "check"].every(id => A587.includes(`return inPlay(profile, "${id}", { dev: isDevMode() }) && (now === "0"`))
+    && /const trying = f\.trial && !inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\);/.test(A587) && !/isDevMode\(\) && hasFeature\(profile, "(?:minds|keeper|check)"\)/.test(A587));
 }
 
 /* ══════════ REPORT ══════════ */

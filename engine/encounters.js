@@ -751,6 +751,12 @@ export function checkIncapacitation(character) {
 
 // ---------- challenge ----------
 
+/** ⛔ CCODE-898 (Aevi's P127) — WHAT LOSING THIS BEAT COSTS, from the same sum `challengeStage` charges, so the panel can say it. null for no stage. Pure. */
+export function beatCost(def, state, rules) {
+  const stage = def?.stages?.[state?.stageIndex ?? 0]; if (!stage) return null;
+  const c = { ...(rules?.encounters?.challenge?.defaultFailureCost || {}), ...(stage.failureCost || {}) };
+  return { health: c.health || 0, energy: c.energy || 0, hours: c.hours || 0 };
+}
 export function challengeStage(state, def, resolution, rules, opts = {}) {
   const cfg = rules.encounters?.challenge || {};
   const stage = def.stages[state.stageIndex];

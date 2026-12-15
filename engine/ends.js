@@ -34,19 +34,29 @@ const plansDone = (character, day) => shownFacts(character).filter(f => !f.over 
 // ── WHAT HAS COME TO ITS END ──
 const WAITS = /\b(?:when|once|if|as soon as|unless|until|till|after|the (?:day|moment|hour) (?:that )?)\b/i;
 /** How much of what it waits for is in these words: every name in it, and half of the rest (all of it, where it is only a word or two). */
-function spokenOf(due, told) {
-  const want = stems(String(due || "").replace(WAITS, " ")); if (!want.length) return false;
-  const have = new Set(stems(told)), names = (String(due || "").replace(/^\s*\S+/, "").match(/\p{Lu}[\p{L}'’-]{2,}/gu) || []).flatMap(n => stems(n));
+// ⛔ CCODE-900 (Aevi's P126/F327): …but never the character's own name ("when Maren returns"): every telling calls them "you", so it could never be found
+function spokenOf(due, told, me = new Set()) {
+  const want = stems(String(due || "").replace(WAITS, " "), me); if (!want.length) return false;
+  const have = new Set(stems(told)), names = (String(due || "").replace(/^\s*\S+/, "").match(/\p{Lu}[\p{L}'’-]{2,}/gu) || []).flatMap(n => stems(n)).filter(n => !me.has(n));
   return names.every(n => have.has(n)) && want.filter(w => have.has(w)).length >= (want.length < 3 ? want.length : Math.ceil(want.length / 2));
+}
+/** ⛔ CCODE-900 (Aevi's P126/F327) — …OR THE TELLING HAS ITS PEOPLE AND ITS THING. "Corvane is keeping the loose pre-hall sheet until Maren returns from the seam… and tells him what she
+ *  found": she came back to his desk, told him, and left with the sheet, and no beat said "returns from the high seam". A thing that waits is read again on a beat that names everybody it is
+ *  between (the character is "you" in every telling, so always there) and the thing itself: two of its own words that aren't its condition's, or all of them when it has fewer. Pure. */
+function peopleAndThing(e, told, me = new Set()) {
+  const have = new Set(stems(told)), others = [e.owes, e.to].filter(p => p && p.id !== "you" && p.name);
+  if (!others.length || !others.every(p => stems(String(p.name).split(/\s+/)[0]).some(w => have.has(w)))) return false;
+  const not = new Set([...me, ...others.flatMap(p => stems(p.name)), ...stems(String(e.due || "").replace(WAITS, " "))]), thing = stems(e.text, not);
+  return thing.length > 0 && thing.filter(w => have.has(w)).length >= Math.min(2, thing.length);
 }
 /** EVERYTHING THAT WANTS READING NOW: an hour that went by (once when it has, and once more before it is let go), a plan whose days are up, and a thing that waits on something this telling speaks of. `[{ e | f, why }]`, the oldest first. Pure. */
 export function atAnEnd(character, now, { told = "", day = null } = {}) {
-  const out = [];
+  const out = [], me = new Set(stems(character?.name || ""));
   for (const e of stillToCome(character)) {
     if (e.fixed || e.untrue) continue;   // those come as they were seen, and never
     const s = stateOf(e, now), nag = Number(e.nag) || 0, looks = Number(e.looks) || 0;
     if (s === "past" && (nag === 1 || nag === COMING.nags)) out.push({ e, why: "clock" });
-    else if (s === "waits" && told && looks < ENDS.looks && spokenOf(e.due, told)) out.push({ e, why: "trigger" });
+    else if (s === "waits" && told && looks < ENDS.looks && (spokenOf(e.due, told, me) || peopleAndThing(e, told, me))) out.push({ e, why: "trigger" });   // CCODE-900
   }
   if (day != null) for (const f of plansDone(character, day)) out.push({ f, why: "plan" });
   return out.slice(0, ENDS.ask);

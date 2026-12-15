@@ -22,6 +22,20 @@ export const PREMIUM = [
 ];
 const IDS = new Set(PREMIUM.map(f => f.id));
 
+/** ✅ ERIK, 2026-12-15, for a player of the family's: *"please have all the new features on even if developer mode isn't enabled on his settings."* The players who play the
+ *  features still on trial (`trial: true` above) without turning developer mode on. By player key, the folder their profile syncs to (`players/<key>/`), never by a
+ *  name. Add a key to give a player the trials; take it out and they are back to developer play only. */
+export const TRIAL_PLAYERS = new Set([
+  "player-0jwfjo",   // Erik, 2026-12-15
+]);
+
+/** Whether this part of the full app is in play for this profile now: what `hasFeature` says, and a part on trial only in developer play (`dev`) or for a player
+ *  given the trials. ⛔ The basic app still has none of it. Pure. */
+export function inPlay(profile, id, { dev = false } = {}) {
+  if (!hasFeature(profile, id)) return false;
+  return !PREMIUM.find(f => f.id === id)?.trial || !!dev || TRIAL_PLAYERS.has(String(profile?.playerKey || ""));
+}
+
 /** "basic" or "full", for this profile. */
 export function planOf(profile) {
   const p = profile?.plan || {};

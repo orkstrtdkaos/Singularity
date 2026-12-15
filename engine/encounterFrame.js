@@ -136,6 +136,7 @@ export function chaseFromFight(fightDef) {
       notes: "Runs you down for what breaking off cost them — gives up when the ground and their wind run out." },
     // the fight to fall back into if caught (the def stays in customEncounters; the pursuer's name for narration)
     _chainedFrom: { kind: "fight", fightDefId: fightDef?.id || null, opponentName: oppName },
+    direction: "fleeing",   // CCODE-898: you broke off, and they come after you
   };
 }
 
@@ -347,6 +348,12 @@ export function frameExits(kind, def, state, exitLabels = null) {
   const fail = kind === "fight"
     ? { label: "Yield", action: "yield", means: "Give up — you're overcome." }
     : { label: null,    action: null,    means: "Lose the stages and it takes its toll." };
+  // ⛔ CCODE-898 (Aevi's P127): what each way out MEANS is true of this chase. Prey isn't told "Let them go"; a staged chase never ends on a lost beat (it costs, and you
+  //  go again), and only a chase out of a fight drops back into it: caught, or stopping, and the fight starts again.
+  const chained = kind === "chase" && def?._chainedFrom?.kind === "fight", dir = kind === "chase" ? chaseDirection(def) : null;
+  if (chained) flee.means = "Stop running, and the fight starts again.";
+  else if (dir === "fleeing") flee.means = "Stop running, and it ends here.";
+  if (def?.type === "challenge" && fail.label == null) fail.means = "A lost beat takes its toll, and you go again.";
   const exits = [
     { role: "defeat", ...defeat },
     { role: "flee", ...flee },
@@ -367,7 +374,7 @@ export function frameExits(kind, def, state, exitLabels = null) {
   // chain before choosing it. This is the legibility half of §6a; the behavior wiring (actually starting the
   // chained encounter) is the next slice — the graph + this surface are what it builds on.
   for (const ex of exits) {
-    const to = frameTransition(kind, ex.role);
+    const to = kind === "chase" ? (chained && ex.role !== "defeat" ? "fight" : null) : frameTransition(kind, ex.role);   // CCODE-898: a staged chase becomes nothing; one out of a fight becomes it again when you stop or are caught
     if (to) { ex.chainTo = to; ex.means = `${ex.means} → it becomes ${FRAME_KINDS[to]?.title || to}.`; }
   }
   return exits;
@@ -390,13 +397,21 @@ export function frameSize(def, state = {}) {
 
 /** The full frame descriptor the UI renders — the one object the render (Erik) and content (Aevi) build against.
  *  Returns null when the encounter isn't framed. Pure. */
+/** Who is running in a chase: "fleeing" (you are) or "pursuing" (you run them down); null when nothing says. A chase out of a fight you broke off is you running. Pure. */
+export function chaseDirection(def) {
+  const d = def?.direction; if (d === "fleeing" || d === "pursuing") return d;
+  return def?._chainedFrom?.kind === "fight" ? "fleeing" : null;
+}
 export function frameModel(def, state = {}, entry = null, kinds = null) {
   const kind = encounterKind(def, entry);
   if (!kind) return null;
   // Aevi's per-kind framing copy (title/icon/winCondition/meterLabel/exits/failStakes) overrides the placeholder
   // FRAME_KINDS defaults when supplied; absent it, the defaults hold.
   const base = FRAME_KINDS[kind] || {};
-  const a = kinds?.[kind] || null;
+  // ⛔ CCODE-898 (Aevi's P127/F328): a chase says who is running. `byDirection` was authored and never read, so prey was told to "run them down"
+  const a0 = kinds?.[kind] || null, dir = kind === "chase" ? chaseDirection(def) : null, by = dir ? a0?.byDirection?.[dir] : null;
+  // a "—" in the direction's exits is a slot it has no word for: the chase's own word stands, not the engine's "Give up the pursuit" (prey isn't pursuing)
+  const a = by ? { ...a0, ...by, exits: { ...(a0.exits || {}), ...Object.fromEntries(Object.entries(by.exits || {}).filter(([, v]) => v && v !== "—")) } } : a0;
   const theme = { icon: a?.icon || base.icon, title: a?.title || base.title, win: a?.winCondition || base.win, meterLabel: a?.meterLabel || base.meterLabel };
   const staged = kind === "chase" || kind === "hazard" || kind === "standoff";
   const meter = frameMeter(kind, def, state);

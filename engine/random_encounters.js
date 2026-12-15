@@ -648,7 +648,7 @@ export function synthesizeChallengeDef(entry) {
   }));
   return {
     schemaVersion: 1, id: "re-" + entry.id, type: "challenge", name: titleFromFlavor(entry),
-    setup: entry.seed, fromRandom: true, flavor: entry.flavor, stages
+    setup: entry.seed, fromRandom: true, flavor: entry.flavor, stages, ...(entry.direction === "fleeing" || entry.direction === "pursuing" ? { direction: entry.direction } : {})   // CCODE-898: who is running
   };
 }
 
@@ -659,6 +659,10 @@ export function synthesizeChallengeDef(entry) {
  *  - challenge / duel     → { routing, def, narration, choices } (engine-built OFFER with
  *    a guaranteed decline path BEFORE engagement, plus any peaceful-out the player owns).
  */
+/** ⛔ CCODE-898 (Aevi's P127/F328) — AN OFFER IS TOLD TO THE PLAYER, NEVER IN THE GM'S NOTE. All six engine-built offers printed `seed` ("A wary predator or spooked beast — a chase that
+ *  Beastfriend can END instead of win…"), which is written to the GM. An entry's own `telling` is what the player reads; without one, a plain line for its kind. Pure. */
+const OFFER_LINES = { chase: "Something is moving fast, and the gap between you is the whole question.", fight: "Someone stands in your way, and doesn't mean to stand aside.", dangerous: "The way ahead has turned on you. It can be crossed, or gone round.", default: "Something here wants an answer from you." };
+export function offerLine(entry) { return OFFER_LINES[entry?.flavor] || OFFER_LINES.default; }
 export function buildOffer(entry, character, catalog = {}, rules = {}, opts = {}) {
   const owns = id => (character?.abilities || []).some(a => a.abilityId === id);
   if (entry.routing === "narrative" || entry.routing === "opposed") {
@@ -723,7 +727,7 @@ export function buildOffer(entry, character, catalog = {}, rules = {}, opts = {}
       intentTags: ["parley", "careful"], noveltyHint: "defuse before it starts"
     });
   }
-  return { routing: entry.routing, flavor: entry.flavor, def, narration: entry.telling || entry.seed, choices, avoidable: true };
+  return { routing: entry.routing, flavor: entry.flavor, def, narration: entry.telling || offerLine(entry), choices, avoidable: true };   // CCODE-898 (P127): never the GM's note
 }
 
 /** True if this entry can incapacitate — used to assert the avoid-path guarantee. */

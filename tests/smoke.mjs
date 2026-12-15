@@ -15089,7 +15089,7 @@ await (async () => {
     // spread makes it take TIME, which is what makes "word reaches you" a true sentence.
     const tickSrc363 = readFileSync(join(root, "engine/worldtick.js"), "utf8");
     check("363: the news gate CALLS spreadDeeds rather than reimplementing the spread",
-      /import \{ spreadDeeds \}/.test(tickSrc363) && /spreadDeeds\(carrier,/.test(tickSrc363));
+      /import \{[^}]*\bspreadDeeds\b[^}]*\} from "\.\/reputation\.js"/.test(tickSrc363) && /spreadDeeds\(carrier,/.test(tickSrc363));   // CCODE-901: it imports deedSaid beside it
     check("363: …and no invented distance thresholds survive", !/thresholds\.sameRegion|t\.adjacent|t\.far/.test(tickSrc363));
 
     // The band is 1/2/3 — the same scale a deed's weight uses, not a scale of mine.

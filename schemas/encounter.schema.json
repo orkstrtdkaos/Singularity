@@ -112,6 +112,11 @@
   "lethalNote": {
    "type": "string",
    "description": "present on 2 of 23"
+  },
+  "direction": {
+   "type": "string",
+   "enum": ["fleeing", "pursuing"],
+   "description": "CCODE-898 (Aevi's P127): in a chase, who is running: fleeing (you are) or pursuing (you run them down). The panel takes its words from frameKinds.chase.byDirection."
   }
  },
  "patternProperties": {

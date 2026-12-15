@@ -19,7 +19,13 @@
   "checked": {
    "rival": "{W} held {L} at {place}. Neither will call it a defeat, and both know what it was. {l}'s design is stalled, not stopped.",
    "mutual": "{W} and {L} met at {place} and nothing was settled — which suits {w} and does not suit {l}.",
-   "stranger": "{W} turned {L} back at {place}. {l} learned something, which is worse for everyone else.",
+   "stranger": [
+    "{W} turned {L} back at {place}. {l} learned something, which is worse for everyone else.",
+    "{W} turned {L} back at {place}. Nobody there knew either of them, and now everybody there does.",
+    "{L} came at {W} at {place} and went home the long way. {l} will be back, and wiser for it.",
+    "At {place}, {W} stood in {L}'s road, and {L} gave ground. {l} has not said where to."
+   ],
+   "_strangerLines": "CCODE-901 (Aevi's P110/F298): a slot may hold several lines. One is picked per fight, from who and what, so the same fight reads the same every time. The three new ones are CCode's: rewrite them as you like.",
    "_power": "{W} held {L} at {place} — {power} — and {l}'s design is stalled, not stopped."
   },
   "stalemate": {

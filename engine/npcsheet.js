@@ -22,7 +22,7 @@
 // exists it is the truth and this file fills nothing in. Derivation is for the ones nobody wrote down.
 
 import { abilityTier } from "./skilltree.js";
-import { normName } from "./namematch.js";              // SNG-572: the registry-to-authored join matches on normalised names
+import { normName, smartClamp } from "./namematch.js";              // SNG-572: the registry-to-authored join matches on normalised names
 import { freeFloorVerbs } from "./capabilities.js";   // R47/R50: a kit whose free floor HARMS needs no bare strike
 import { pcBodyAt, SUB_OF, craftSubAttribute, sanitizeNewAbility } from "./progression.js";   // ✅ Erik 2026-09-11: a person carries a player's body
 import { describedNow } from "./npcs.js";   // CCODE-815
@@ -636,6 +636,8 @@ export function craftsOf(entry, catalog = {}, { limit = 8 } = {}) {
     if (ab.name && !byName[String(ab.name).toLowerCase()]) byName[String(ab.name).toLowerCase()] = ab;
     for (const w of [].concat(ab.observedAs || [])) if (w) byObs[String(w).toLowerCase().trim()] = ab;
   }
+  // ⛔ CCODE-899 (Aevi's P128): words answered as "the same" as a craft they have are that craft from then on, catalogue or their own
+  for (const [w, id] of Object.entries(entry?.seenAs && typeof entry.seenAs === "object" ? entry.seenAs : {})) { const ab = byId[String(id).toLowerCase()]; if (ab && w) byObs[String(w).toLowerCase().trim()] = ab; }
   const matched = [], unmatched = [];
   for (const s of seen) {
     const key = s.replace(/[\s'’-]+/g, "_");
@@ -674,17 +676,27 @@ export function craftsOwed(entry, catalog = {}, { day = null, at = 3, retryDays 
 
 /** ⛔ CCODE-847 — THE JSON CREATION STEP for a person's own crafts: the same shape the GM's `newAbility` writes, verbs only from the
  *  game's list, so each comes out a craft the rules can resolve. Ordinary learned skill at its first rank, not a power. Pure. */
-export function craftsAskFor(entry, owed = [], { verbs = [] } = {}) {
+/** ⛔ CCODE-899 (Aevi's P128/F330) — THE CRAFTS A PERSON ALREADY HAS, as the ask is shown them: their own, and the catalogue's on their sheet. `key` is what a "same" answer may name. Pure. */
+export function craftsHeld(entry, catalog = {}) {
+  const out = [], seen = new Set();
+  for (const c of ownCraftsOf(entry)) if (!seen.has(c.id)) { seen.add(c.id); out.push({ id: c.id, name: c.name || c.id, description: smartClamp(String(c.description || ""), 140) }); }
+  for (const a of abilityListOf(entry)) { const id = a?.abilityId || a; const ab = id && catalog?.[id]; if (ab && !seen.has(id)) { seen.add(id); out.push({ id, name: ab.name || id, description: smartClamp(String(ab.description || ""), 140) }); } }
+  return out;
+}
+export function craftsAskFor(entry, owed = [], { verbs = [], catalog = {} } = {}) {
+  const held = craftsHeld(entry, catalog);
   const system = [
     "You write the crafts a person in a narrative RPG has, from what the story has shown them doing. The game resolves a craft by its verbs, so each must be a real craft the rules can use, written the way every craft in the game is.",
     "A craft here is ordinary learned skill: a trade, a knack, a practised habit, at its first rank. It is not a power unless what they were seen doing plainly was one.",
     `Each craft's "functions" are 1 to 3 verbs, ONLY from this list: ${(verbs || []).join(" ")}. Choose the verbs that say what the craft does in the world.`,
+    ...(held.length ? ['When something they were seen doing is a craft they ALREADY HAVE under other words (the same work, the same skill), do not write it again: answer { "for": "the exact words", "same": "the name of the craft they have, as listed" }. That is practice at the craft they have. Write a new craft only for work none of theirs does.'] : []),
     'Output ONE JSON object and nothing else: { "crafts": [ { "for": "the exact words it answers, copied from the list given", "name": "a short plain name", "description": "what it does and its limits, in one or two sentences", "attribute": "physical|mental|social|practical", "energyCost": 4, "functions": ["verb"], "notFor": "what it cannot do" } ] }. One craft for each thing listed. Leave a thing out only if it is no skill at all.',
   ].join("\n\n");
   const said = String(entry?.description || "").replace(Number(entry?.met) > 0 ? /(?:\s*[;,.:—–-]\s*|\s+)(?:and\s+|but\s+)?not (?:yet )?met(?: in person)?\.?\s*$/i : /$^/, ".").slice(0, 300);   // CCODE-849: met is met
   const user = [
     `WHO: ${entry?.name || "someone"}${entry?.role ? `, ${entry.role}` : ""}.`,
     said ? `AS THE STORY DESCRIBES THEM: ${said}` : "",
+    held.length ? `THE CRAFTS THEY ALREADY HAVE: ${held.map(h => `${h.name}${h.description ? ` (${h.description})` : ""}`).join("; ")}.` : "",
     `WHAT THE STORY HAS SHOWN THEM DOING: ${(owed || []).map(s => `"${s}"`).join("; ")}.`,
     "Write their crafts now.",
   ].filter(Boolean).join("\n");
@@ -696,7 +708,23 @@ export function craftsAskFor(entry, owed = [], { verbs = [] } = {}) {
  *  and the tick's `commitGrowth` writes it onto their sheet. Every word asked is marked asked (`craftsAsked`), answered or not, so a
  *  miss waits `OWN_CRAFT_RETRY_DAYS` rather than asking every beat. `check(def)` is the born-whole contract; false refuses. Returns what
  *  was kept. */
-export function keepOwnCrafts(entry, raw, owed = [], { verbs = null, day = null, check = null } = {}) {
+/** ⛔ CCODE-899 (Aevi's P128/F330) — THE SAME CRAFT, SEEN AGAIN, IS PRACTICE AT IT. Corvane took up "Handwriting Analysis" and, a few turns later, "Handwriting Reading". An answer
+ *  of "same" names a craft they have: the words are that craft's from now on (`seenAs`), and each such sighting is practice (`practised`), a rank every `sightingsPerRank`, up to
+ *  `practisedRankCap` (Erik, 2026-12-15: people grow on the world clock, "but if they accelerate through player story that is fine"). Returns the craft practised, or null. */
+export function practiseCraft(entry, sameName, words, { catalog = {}, cfg = {} } = {}) {
+  const want = String(sameName || "").toLowerCase().trim(); if (!want || !entry) return null;
+  const hit = craftsHeld(entry, catalog).find(h => [h.id, h.name, String(h.id).replace(/^own-/, "")].some(x => String(x || "").toLowerCase().trim() === want));
+  if (!hit) return null;
+  const w = String(words || "").toLowerCase().trim();
+  if (w) entry.seenAs = { ...(entry.seenAs && typeof entry.seenAs === "object" ? entry.seenAs : {}), [w]: hit.id };
+  const n = (Number(entry.practised?.[hit.id]) || 0) + 1;
+  entry.practised = { ...(entry.practised && typeof entry.practised === "object" ? entry.practised : {}), [hit.id]: n };
+  const per = Math.max(1, num(cfg.sightingsPerRank, 1)), cap = Math.max(1, num(cfg.practisedRankCap, 3));
+  const row = abilityListOf(entry).find(a => (a?.abilityId || a) === hit.id && typeof a === "object");
+  if (row && n % per === 0 && (Number(row.level) || 1) < cap) row.level = (Number(row.level) || 1) + 1;
+  return { ...hit, practised: n, rank: row ? Number(row.level) || 1 : Math.min(cap, 1 + Math.floor(n / per)) };
+}
+export function keepOwnCrafts(entry, raw, owed = [], { verbs = null, day = null, check = null, catalog = {}, cfg = {}, practised = null } = {}) {
   if (!entry || typeof entry !== "object") return [];
   const asked = { ...(entry.craftsAsked && typeof entry.craftsAsked === "object" ? entry.craftsAsked : {}) };
   for (const s of owed || []) asked[String(s).toLowerCase().trim()] = Number.isFinite(Number(day)) ? Number(day) : 0;
@@ -706,7 +734,9 @@ export function keepOwnCrafts(entry, raw, owed = [], { verbs = null, day = null,
   const kept = [];
   for (const c of list.slice(0, want.size + 2)) {
     const forWhat = String(c?.for || "").toLowerCase().trim();
-    if (!want.has(forWhat) || !c?.name) continue;
+    if (!want.has(forWhat)) continue;
+    if (c?.same) { const p = practiseCraft(entry, c.same, forWhat, { catalog, cfg }); if (p) { want.delete(forWhat); if (Array.isArray(practised)) practised.push(p); } continue; }
+    if (!c?.name) continue;
     const def = sanitizeNewAbility({ ...c, id: `own-${c.name}`, taughtBy: null }, { verbVocab: verbs });
     if (!def || !def.functions.length) continue;
     if (typeof check === "function" && check(def) === false) continue;
@@ -744,7 +774,8 @@ export function commitGrowth(entry, catalog = {}, { day = null, cfg = {} } = {})
   for (const c of g.crafts || []) {
     const id = String(c?.id || "").toLowerCase();
     if (!id || have.has(id) || closed.has(id)) continue;
-    entry.abilities = [...(entry.abilities || []), { abilityId: c.id, level: 1, gainedDay: day }];
+    const p899 = Number(entry.practised?.[c.id]) || 0;   // CCODE-899: seen again before the tick wrote it, it starts at the rank practised
+    entry.abilities = [...(entry.abilities || []), { abilityId: c.id, level: Math.min(Math.max(1, num(cfg.practisedRankCap, 3)), 1 + Math.floor(p899 / Math.max(1, num(cfg.sightingsPerRank, 1)))), gainedDay: day }];
     have.add(id);
     gained.push(c);
   }

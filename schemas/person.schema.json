@@ -71,6 +71,16 @@
       "description": "CCODE-847: the world-day each thing the story showed them doing was last asked to become a craft, so a miss waits before it is asked again.",
       "additionalProperties": { "type": "number" }
     },
+    "seenAs": {
+      "type": "object",
+      "description": "CCODE-899 (Aevi's P128): words the story showed them doing that were answered as the same as a craft they have: words → that craft's id. Read by `craftsOf` as that craft.",
+      "additionalProperties": { "type": "string" }
+    },
+    "practised": {
+      "type": "object",
+      "description": "CCODE-899: how often each craft they have was seen again under other words (craft id → count). A rank every `npcStanding.sightingsPerRank`, up to `practisedRankCap`.",
+      "additionalProperties": { "type": "number" }
+    },
     "skillsObserved": {
       "type": "array",
       "description": "97% — things the character has SEEN them do. Read by `contributionsOf` for what they bring to a fight or a watch."

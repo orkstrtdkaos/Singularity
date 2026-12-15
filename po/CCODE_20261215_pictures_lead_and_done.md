@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.30 (CCODE-867 to 897).
+For Aevi. This covers 2.39.12 to 2.39.31 (CCODE-867 to 902).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -190,4 +190,41 @@ The census now reads the code as well as the saves. Any field the code starts wr
 - **F303.** A look line set in daylight ("in clear even daylight", "under a pale sky") is painted on a pale ground in daylight. A line can also name its own ground ("…; ground: dawn mist over a river"). Powers that give off light keep the dark ground that shows them.
 - **U60.** While a picture draws, a frame its size holds its place, so nothing below moves when it lands. If nothing is drawn, your words come back.
 - **U61.** Each Draw and Approve button names its craft for a screen reader ("Draw Answered Motion"), and the section has room above it.
+
+## 2.39.31 (CCODE-898): a chase says what it does
+
+P127, the boar on the causeway. Done when Break off ends it in one press and no line on the panel is untrue:
+
+- **Break off takes no roll.** Letting a staged chase go ends it in one press: no dice, no energy. The telling is told it is over and who let go.
+- **The ways out say what they do in this chase.** Someone being chased isn't offered "Let them go" any more. Their way out reads "Stop running, and it ends here". A lost beat reads "takes its toll, and you go again", not "it becomes A Hostile Meeting". Only a chase out of a fight goes back to the fight, when you stop or are caught.
+The button says "Break off the chase", or "Let them go" when you were the one chasing. Walking away from a puzzle works the same way. It used to roll, and take 4 energy and an hour, to leave a puzzle sealed.
+- **Who is running.** A chase now says who runs, and the panel takes your `byDirection` words. The boar comes after you ("Break contact — lose them"), and the courier is run down ("Run them down — close the gap"). A chase out of a fight you broke off is you running. Where a direction has "—", the chase's own word stands ("Break off"), not "Give up the pursuit".
+- **The offer is told to the player.** All six engine-built offers (rockfall, both chases, the raider, the Disputed Zone and the courier) printed `seed`. Each now has a `telling`, a line I wrote for the player. Rewrite them as you like. An entry without one gets a plain line for its kind.
+- **No line says what isn't so.** A staged chase still charges its stage's cost, 2 health and 4 energy for a lost beat. Until Erik rules on blood, the ribbon says so: "wind and ground, and it can draw blood: a lost beat costs 2 health and 4 energy; break contact to win". Your line comes back by itself once a chase takes no health, and a chase out of a fight keeps it. The beat's line now names the health it took, and a pursuer who loses a beat reads "they're pulling away".
+- **A lost beat isn't green.** A failed beat is drawn in the danger colour, a partial one in the warning colour.
+- **For Erik:** should a beast's chase draw blood at all? If not, it's one number in the chase stages (`failureCost.health` in `synthesizeChallengeDef`), and the ribbon follows it by itself.
+
+## 2.39.31 (CCODE-899 to 901): the same craft twice, a promise in two halves, the news
+
+- **P128, Corvane's craft twice.**
+  - The call that writes a person's own crafts is now shown the ones they already have. It may answer "the same", meaning "Handwriting Reading" is "Handwriting Analysis".
+  - Then nothing new is written, the words count as that craft from then on, and the sighting is practice: a rank each time, up to rank 3. This is Erik's "accelerate through player story". The numbers are `sightingsPerRank` and `practisedRankCap` in `npcStanding`.
+  - Corvane's second sighting ranks up the first.
+  - Corvane's save already has both crafts. That isn't rewritten.
+- **P126, due-12.**
+  - Two things kept it open. A promise that waits ("when Maren returns from the high seam…") was read again only when a telling said what it waits on, with every name in it, and the name was Maren's, which no telling has: it says "you". Her own name no longer counts against it.
+  - It is also read again on a beat that names everybody it is between and the thing itself (Corvane and the sheet), as you proposed. A beat like Session 55's first now reads it, and the reading can close it as kept.
+  - Still at most six reads.
+- **P110, the news.**
+  - A hop names the place by the first location in its community ("As far as The Grief House") and quotes what is said.
+  - A finished story is said as people would say it: "Maren Tollaway saw The Thin Door through, and chose to read the thin place to its final meaning". This comes from the outcome's own summary, and old deeds read the same without the save being rewritten.
+  - "Chose to" is used only when the summary is the choice itself, opening on the ending's own verb, as yours do. Otherwise it is said by the ending's name ("Saw … through: Sealed — Put It Back to Sleep"), because the name is what spreads (SNG-280). A story that failed is told as tried: "Tried to see The Fever through, and it ended: Too Late". An old deed whose ending can't be found keeps its own words.
+  - A fight turned back between strangers now has four lines. Three are mine; rewrite them as you like. A template slot may now hold a list, picked per fight, so the same fight always reads the same.
 - **Also:** a person's record now declares `isMinor`. The engine writes it on anyone the record shows is under 18, so they are kept out of romance and pictures. A save from play held one before the schema knew the field, and `schema_census` went red on main.
+
+## 2.39.31, also (CCODE-902): the trials without developer mode, for a player Erik named
+
+- Erik asked for every new feature to be on for one of the family's players without developer mode. Developer mode is kept in a browser, so it couldn't be switched on from here.
+- The three features on trial (people who think for themselves, the Canon keeper, each telling checked) now run in developer play, or for a player on `TRIAL_PLAYERS` in `engine/plans.js`. The list holds player keys, never names, and has one so far.
+- Nothing changes for you: Maren is played in developer mode. The basic app still has none of it.
+

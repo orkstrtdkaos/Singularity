@@ -792,6 +792,20 @@
             "cost": "you risked showing her you understand more than you have said",
             "big": true,
             "held": "they are on the other side of “The Thin Door”"
+          },
+          {
+            "day": 3,
+            "scene": "6:3",
+            "turn": 11,
+            "did": "served",
+            "by": 0,
+            "how": "you waited until evening, then went to the Tide Steps with her consent",
+            "want": "to choose how and when knowledge of the rings is revealed",
+            "from": "mind",
+            "secret": true,
+            "cost": "you delayed your quest",
+            "big": true,
+            "held": "they are on the other side of “The Thin Door”"
           }
         ]
       },
@@ -1088,6 +1102,20 @@
             "want": "to control the pace and terms of what Maren learns",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 3,
+            "scene": "6:3",
+            "turn": 11,
+            "did": "served",
+            "by": 0,
+            "how": "you waited for her timing, let her lead you up after the singers slept",
+            "want": "to set the pace and terms of what you learn of the old counts",
+            "from": "mind",
+            "secret": true,
+            "cost": "you spent the day waiting",
+            "big": true,
+            "held": "they are on the other side of “The Thin Door”"
           }
         ],
         "against": {
@@ -8199,8 +8227,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797303314868,
-  "rev": 276,
+  "updatedAt": 1797303348947,
+  "rev": 279,
   "corrections": [
     {
       "kind": "purse",
@@ -10627,36 +10655,41 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 3,
+    "level": 4,
     "picks": [
       {
-        "abilityId": "memory_palace",
-        "why": "It trains exactly the way they already train cogitants — cog unaided, the same method as Pattern-Sense and Order-Sense — and for a character who reads every situation before acting, the ability to sharpen focus by searching their own memory is a natural deepening of that cerebral signature rather than any new direction at all.",
+        "abilityId": "my_reality",
+        "why": "This character already leans on Pattern-Sense and Solved Route to read and shape situations from the inside — My Reality is the natural escalation: where those crafts let them understand a space, this one rewrites what everyone else sees when they enter it, and it rolls on their insight 7 at a cost of only 2pt from their own people.",
         "fit": "strength"
       },
       {
-        "abilityId": "walking_figure",
-        "why": "They own Cutting Figure and have never once used it; Walking Figure is their own figurist people's craft and gives that dormant line a function — sending a made figure to act in a place they are not fills a genuine gap for a cautious character who avoids direct confrontation, and adds a protective reach their kit currently lacks entirely.",
+        "abilityId": "ignore_me",
+        "why": "Cerebral and cautious by play-style, they read every room but have no way to simply exit one unseen — Ignore Me fills that gap at 1pt, rolls insight 7, and gives their calculating, risk-aware character a silent withdrawal option that neither Solved Route nor any other owned craft provides.",
         "fit": "gap"
       },
       {
-        "abilityId": "scholars_margin",
-        "why": "Scholar and sage are already how the world recognises them, and Physician's Tome plus Solved Route show they reach for reference and planning constantly — Scholar's Margin formalises that into a chosen-people's KNOW craft that rewards exactly the lore-and-history questions a cerebral, generous healer-navigator keeps running into.",
-        "fit": "strength"
+        "abilityId": "quiet_the_room",
+        "why": "With silver tongue, orator, and high social play the character already commands attention, but Cutting Figure has never been used and they have no owned craft that stops a situation from collapsing into chaos — Quiet the Room ends fear, rage, or panic as a condition, rolls insight 7, costs only 1pt, and is the precise social-control tool missing from an otherwise articulate kit.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "prism_ward",
+        "why": "Pattern-Sense and Order-Sense together say this character watches for hidden structure — Prism Ward is the standing extension of that instinct, stringing a lattice that reports anything crossing it; it rolls insight 7, costs 4pt as an outside-their-peoples reach, but nothing in their own pool offers passive environmental surveillance to match how they already play.",
+        "fit": "synergy"
       }
     ],
-    "note": "Three natural picks this level — one exact-school deepening of the cerebral core, one that finally activates the figurist line they carry but haven't touched, one that names on the sheet what the world already calls them.",
+    "note": "No aspirations are declared, so the shape of this level is entirely about who they have already become: a cerebral, cautious figure who reads spaces and people. The two 1-2pt picks (Ignore Me, Quiet the Room) are efficient and immediately usable; My Reality and Prism Ward are bigger investments that deepen the same signature.",
     "uses": {
-      "pattern_sense": 10,
+      "pattern_sense": 16,
       "numen_sense": 6,
       "order_sense": 7,
       "formcraft": 4,
       "physicians_tome": 9,
-      "named_exclusion": 4,
+      "named_exclusion": 5,
       "solved_route": 8,
       "cutting_figure": 0,
       "spoken-tally": 2,
-      "the_true_figure": 0
+      "the_true_figure": 2
     }
   },
   "_pendingIntent": null,
@@ -10869,11 +10902,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 35,
+    "asked": 36,
     "failed": 0,
-    "ms": 44702,
-    "read": 98068,
-    "wrote": 2304,
+    "ms": 45485,
+    "read": 101078,
+    "wrote": 2321,
     "against": 1,
     "out": 2,
     "untold": 0,
@@ -11898,7 +11931,7 @@
         "costed": 17,
         "plain": 94460,
         "kept": 744513,
-        "checked": 15,
+        "checked": 16,
         "read": 496484,
         "out": 2
       }
@@ -12735,15 +12768,15 @@
     },
     "n": 11,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 10,
-    "asked": 10,
+    "beats": 11,
+    "asked": 11,
     "failed": 0,
-    "ms": 19568,
-    "read": 14676,
-    "wrote": 1612,
+    "ms": 21788,
+    "read": 16197,
+    "wrote": 1799,
     "up": 1,
     "down": 4,
-    "held": 4,
+    "held": 6,
     "talk": 1,
     "moves": [
       {
@@ -12861,6 +12894,34 @@
         "how": "you spoke the closing plainly without asking Sol's leave first",
         "held": "",
         "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 3,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -1,
+        "by": 0,
+        "now": -1,
+        "want": "to choose how and when knowledge of the rings is revealed",
+        "how": "you waited until evening, then went to the Tide Steps with her consent",
+        "held": "they are on the other side of “The Thin Door”",
+        "from": "mind",
+        "cost": "you delayed your quest",
+        "secret": true
+      },
+      {
+        "day": 3,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": 0,
+        "by": 0,
+        "now": 0,
+        "want": "to set the pace and terms of what you learn of the old counts",
+        "how": "you waited for her timing, let her lead you up after the singers slept",
+        "held": "they are on the other side of “The Thin Door”",
+        "from": "mind",
+        "cost": "you spent the day waiting",
         "secret": true
       }
     ],

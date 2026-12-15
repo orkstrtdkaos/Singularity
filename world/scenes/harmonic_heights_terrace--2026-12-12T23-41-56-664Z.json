@@ -385,7 +385,7 @@
             "seen": "No direct exchange"
           }
         },
-        "at": "2026-12-15T23:42:35.573Z",
+        "at": "2026-12-15T23:42:35.723Z",
         "state": "stopped on the wall above, still holding the crowd's attention by not moving"
       },
       "corvin-aldertide": {
@@ -400,7 +400,7 @@
         "from": "char-mr6eq1a5",
         "toward": {
           "char-mxkoc96u": {
-            "r": 0,
+            "r": 1,
             "seen": "Corvin has not yet looked at Halvard since the admission. He is waiting for what comes next."
           },
           "char-mr6eq1a5": {
@@ -408,7 +408,7 @@
             "seen": "He answered Usnea because the question was gentle and because Aevi's quiet presence made it easier to speak than to guard."
           }
         },
-        "at": "2026-12-15T23:42:35.573Z",
+        "at": "2026-12-15T23:42:35.723Z",
         "state": "standing on the steps, bundle gripped tight, the admission still settling on his face"
       },
       "woman-on-the-steps": {
@@ -428,7 +428,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:42:35.573Z"
+        "at": "2026-12-15T23:42:35.723Z"
       },
       "dozen-terrace-folk": {
         "id": "dozen-terrace-folk",
@@ -447,7 +447,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:42:35.573Z"
+        "at": "2026-12-15T23:42:35.723Z"
       },
       "marrow": {
         "id": "marrow",
@@ -467,7 +467,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:42:35.573Z",
+        "at": "2026-12-15T23:42:35.723Z",
         "state": "on the wall above, watching Halvard with the timing of a remark"
       },
       "ilse-corvane-hathe": {
@@ -488,7 +488,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-15T23:41:00.360Z",
+        "at": "2026-12-15T23:42:35.723Z",
         "state": "not visible from here — above, somewhere on or near the terrace"
       },
       "tobiah-orrin": {
@@ -505,7 +505,7 @@
             "seen": "Told Halvard the household wants the mast shored first and decided later, not by shouting; keeps shutters closed on the mast side tonight."
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.723Z"
       },
       "pell-anders": {
         "id": "pell-anders",
@@ -527,7 +527,7 @@
             "seen": "Watched her daughter tap the rhythm with a settled expression — door-right still technically held but the posture has changed; the arithmetic completed into this."
           }
         },
-        "at": "2026-12-15T23:42:35.573Z"
+        "at": "2026-12-15T23:42:35.723Z"
       },
       "edda-orrin": {
         "id": "edda-orrin",
@@ -543,7 +543,7 @@
             "seen": "Gave Halvard a small nod of her own agreeing with Tobiah's answer."
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.723Z"
       },
       "orsolo-venn-harrow": {
         "id": "orsolo-venn-harrow",
@@ -559,7 +559,7 @@
             "seen": "Wrote the ending into the ledger as a breaking with the flaw named, and had Halvard sign beneath it."
           }
         },
-        "at": "2026-12-15T23:41:00.360Z"
+        "at": "2026-12-15T23:42:35.723Z"
       },
       "woman-with-a-water-yoke": {
         "id": "woman-with-a-water-yoke",
@@ -590,9 +590,12 @@
           "char-mr6eq1a5": {
             "r": 0,
             "seen": "She did what she was needed for. She is satisfied."
+          },
+          "char-mxkoc96u": {
+            "r": 0
           }
         },
-        "at": "2026-12-15T23:42:35.573Z",
+        "at": "2026-12-15T23:42:35.723Z",
         "state": "dimming slowly back to baseline after drifting close to Corvin"
       },
       "orla": {
@@ -630,7 +633,7 @@
             "seen": "Registered that Halvard found the fault she was circling"
           }
         },
-        "at": "2026-12-15T23:42:35.573Z"
+        "at": "2026-12-15T23:42:35.723Z"
       }
     },
     "facts": [
@@ -1200,38 +1203,7 @@
             }
           ]
         },
-        "ops": {
-          "char-mxkoc96u": {
-            "characterDeltas": {
-              "health": 0,
-              "energy": 0,
-              "xp": 0
-            },
-            "codexUpdates": [
-              {
-                "topic": "corvin",
-                "label": "Corvin Aldertide",
-                "kind": "person",
-                "entityId": "corvin",
-                "fact": "Corvin opened the bundle himself two weeks before the rains to check the stones. He returned after the first night of rain to find it retied. He did not ask who. He chose not to know.",
-                "links": [
-                  "cantor-ilse-hathe",
-                  "harmonic-heights-terrace"
-                ]
-              },
-              {
-                "topic": "bundle-closure",
-                "label": "The Bundle's Closure",
-                "kind": "mystery",
-                "fact": "Fault-Sense reads the corner knot as a cantor's habit-knot — not the original Unmaker's seal-work. The closure does not know what it holds. A seal that does not know what it closes is not a seal; it is a lid. The keystone: whoever retied this bundle made themselves responsible for what it now contains.",
-                "links": [
-                  "corvin",
-                  "cantor-ilse-hathe"
-                ]
-              }
-            ]
-          }
-        },
+        "ops": {},
         "world": {
           "scene": {
             "setting": "On the wet stone steps below the lawspeaker's bench, below the Warden Council's hall on the lower terrace of Harmonic Heights. Morning mist has thinned but not gone. The hall door is a shape above, visible but not close. The mouth of the drainage cut is thirty paces behind the group.",
@@ -1391,7 +1363,7 @@
     ],
     "took": {
       "char-mr6eq1a5": 3,
-      "char-mxkoc96u": 2
+      "char-mxkoc96u": 3
     },
     "sheets": {
       "char-mxkoc96u": "Halvard Ness — unmaker origin, lawspeaker, level 4. Attributes: strength 3, agility 4, reason 4, insight 4, presence 4, rapport 4, craft 2, wits 4. Health 53/53, energy 118/131. Abilities: found_fault (rank 1), given_way (rank 1), fault_sense (rank 2), ended_burden (rank 1), palework (rank 1), ended_threat (rank 1), clean_taking (rank 1). Spectrum fingerprint: {\"destruction_creation\":-0.8303295882812501,\"concrete_abstract\":0.24905550566406248,\"death_life\":-0.055816558046875006,\"chaos_order\":0.1598688463125,\"emotional_logical\":-0.063138875,\"falsehood_truth\":0.21313265388007388,\"violence_peace\":-0.019500000000000003,\"dark_light\":-0.015,\"mechanical_spiritual\":0.075825}\nCOMPANIONS (traveling with the character — present in this scene)\n### Marrow [marrow] — Companion — an Ashwarden-touched carrion bird that attends endings, including yours\nSpoken of as: it, its. Never she or he, in the telling or in anybody's mouth: whatever else is true of Marrow is not known yet, and the reader must not learn it from a word\nAppearance: A big grey-black corvid, ragged and unbothered, with an eye that is far too calm. Sits where it can see the whole situation. Has been present at more deaths than…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.)\nACTIVE QUESTS\n- [what-the-water-remembers] What the Water Remembers: The near stakes: the river is dying, and Millbrook's guards and the Radiant leadership are one bad morning from open conflict over water neither side controls. The deep stakes: this is the first tremor of What Wakes Beneath — the facility is not just a machine but a dormant PRECURSOR presence stirring, and the Valley's poisoned water is the nearest and least of what its waking could mean. What you decide here decides whether it sleeps again…\nSTRUCTURED QUESTS (authored — honor the STAKES and the current stage; weave the routes this character's domains open.\nNEVER resolve a quest or hand out a branch, effect or XP yourself — the engine does that. But DO REPORT PROGRESS: when the character's actions this beat satisfy the CURRENT stage's condition, emit \"stageOps\" naming that stage id with one sentence of evidence. You are OBSERVING, not adjudicating — the engine decides whether it counts, and it may only ever be the CURRENT stage. Omitting this is how…",

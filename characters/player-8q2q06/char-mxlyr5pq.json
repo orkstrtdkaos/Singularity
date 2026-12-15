@@ -1228,18 +1228,6 @@
           {
             "day": 4,
             "scene": "9:4",
-            "turn": 41,
-            "did": "served",
-            "by": 2,
-            "how": "you promised to ask again, showing patient respect for the boundary",
-            "want": "to know if the ring's secret can be safely shared",
-            "from": "mind",
-            "cost": "your certainty and speed toward the answer",
-            "big": true
-          },
-          {
-            "day": 4,
-            "scene": "9:4",
             "turn": 42,
             "did": "crossed",
             "by": -1,
@@ -1360,6 +1348,17 @@
             "from": "mind",
             "cost": "your comfort and time, sitting hurt and stiff for hours",
             "big": true
+          },
+          {
+            "day": 6,
+            "scene": "11:6",
+            "turn": 62,
+            "did": "served",
+            "by": 0,
+            "how": "you laid out the cord and counted its bands against the rings",
+            "want": "to know what the tally-cord truly says",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -9161,8 +9160,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797353463152,
-  "rev": 526,
+  "updatedAt": 1797353465337,
+  "rev": 528,
   "corrections": [
     {
       "kind": "purse",
@@ -12894,15 +12893,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 81,
+    "asked": 82,
     "failed": 0,
-    "ms": 111900,
-    "read": 233713,
-    "wrote": 5926,
-    "against": 1,
+    "ms": 114334,
+    "read": 236618,
+    "wrote": 6112,
+    "against": 2,
     "out": 6,
     "untold": 0,
-    "dropped": 45,
+    "dropped": 46,
     "log": [
       {
         "day": 2,
@@ -12979,15 +12978,19 @@
         "of": 4,
         "secret": true,
         "told": true
+      },
+      {
+        "day": 6,
+        "at": "2026-12-15T16:51:05.337Z",
+        "kind": "against",
+        "words": "the cord is not a record of the winding but a record against it",
+        "so": "The shut count is the tally of the closing: a number for each band wound and the cord left unwound at the end. Whoever holds it can tune how much of what is held leaks; Ysenkar took it so no frightened hand could.",
+        "why": "Line 2 says the shut count is held in the cord itself to prevent misuse; the telling shows it's encoded in slack, not obvious",
+        "of": 4,
+        "told": true
       }
     ],
     "refused": [
-      {
-        "day": 4,
-        "kind": "out",
-        "words": "The shut count is the tally of the closing: a number for each band wound and the cord left unwound at the end.",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 4,
         "kind": "out",
@@ -13041,6 +13044,12 @@
         "kind": "out",
         "words": "Whoever holds it can tune how much of what is held leaks; Ysenkar took it so no frightened hand could.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 6,
+        "kind": "out",
+        "words": "Every band has a small slack in its turn, a thread-width of give. You add the gives together and the sum is a number.",
+        "why": "that line is no secret"
       }
     ]
   },
@@ -14259,9 +14268,10 @@
         "costed": 47,
         "plain": 274499,
         "kept": 2007188,
-        "checked": 40,
+        "checked": 41,
         "read": 1456083,
-        "out": 2
+        "out": 2,
+        "against": 1
       },
       "cheap": {
         "turns": 14,
@@ -16016,30 +16026,17 @@
     },
     "n": 62,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 63,
-    "asked": 61,
+    "beats": 64,
+    "asked": 62,
     "failed": 0,
-    "ms": 105957,
-    "read": 86576,
-    "wrote": 8113,
+    "ms": 107139,
+    "read": 87812,
+    "wrote": 8183,
     "up": 9,
     "down": 23,
-    "held": 16,
+    "held": 17,
     "talk": 4,
     "moves": [
-      {
-        "day": 3,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": 1,
-        "by": -1,
-        "now": 0,
-        "want": "to control the pace and terms of what Maren learns",
-        "how": "you spoke the closing plainly without asking Sol's leave first",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 3,
         "id": "motet-tidewell-brine-stair",
@@ -16540,6 +16537,18 @@
         "held": "",
         "from": "mind",
         "cost": "your comfort and time, sitting hurt and stiff for hours"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -6,
+        "by": 0,
+        "now": -6,
+        "want": "to know what the tally-cord truly says",
+        "how": "you laid out the cord and counted its bands against the rings",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": [

@@ -6476,8 +6476,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797361136155,
-  "rev": 83,
+  "updatedAt": 1797361148357,
+  "rev": 84,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -8412,7 +8412,45 @@
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mystery",
+      "answer": "A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived. Egan was sent to guard it and answer the knock; the crate's contents were bait or a signal. The slab was reset with fresh mortar recently enough that it still crumbles, but the original work is days old. Whoever moved the slab wanted it hidden from routine inspection; whoever sent Egan wanted to control who learned of it and when. The crate's knock draws attention to the spoil, not the slab beneath.",
+      "clues": [
+        {
+          "what": "Fresh mortar dust or fragments on the causeway slabs or Egan's clothes, or on tools left nearby",
+          "where": "The high middle of the spoil strip, or Egan's hands and sleeves"
+        },
+        {
+          "what": "A record of who had cause to work the causeway bedding in the days before the crate arrived",
+          "where": "The Weighmaster's records, or Hale Ostrander's accounting of work done"
+        },
+        {
+          "what": "The underside of the lifted slab—marks, wear, or something lodged beneath it that could not be moved",
+          "where": "Beneath the reset slab, if you lever it up"
+        },
+        {
+          "what": "Who owns or controls the left-hand causeway fork and who has standing to order work on it",
+          "where": "The Assize ledgers, or Ysolt Brandreth, if she will answer directly"
+        },
+        {
+          "what": "Whether the crate was placed before or after the slab was reset—fibre, straw, or dust patterns in the mortar joints",
+          "where": "The joint itself, under close inspection by daylight"
+        }
+      ],
+      "why": "Egan is the answer, not the questioner—he waits where he was placed. The slab's reburial speaks to someone with access to the causeway and knowledge of masonry.",
+      "herring": "The crate's knock draws you toward the slab, but the knock is a message, not a secret—Egan was waiting for someone to find it. The slab is the secret; the crate is the announcement.",
+      "end": "If you stay on the causeway and press Egan or lever the slab, he will either stop you or step aside. Either way, what lies beneath will be named.",
+      "left": {
+        "how": "somebody",
+        "what": "Hale Ostrander or one of the Weighgate staff will eventually describe the slab-work to someone asking the right question, or Ysolt Brandreth will admit what she knows.",
+        "who": "Ysolt Brandreth",
+        "days": 3
+      },
+      "by": [
+        "Egan Rubbelow"
+      ],
+      "since": 2,
+      "filed": 1
     },
     {
       "id": "m2",
@@ -8425,7 +8463,45 @@
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mystery",
+      "answer": "The lightless cart carried something to the causeway and was sent away empty or with a signal that its task was done. Hale Ostrander saw it depart toward the left-hand fork after last bell. It has not returned because it was never meant to: it delivered, and the delivery was the slab's purpose. Whatever moves through or under the causeway is too sensitive to travel by day or in ordinary light. The cart was part of a chain: it brought the thing, it was dismissed, and the crate was left as a marker or a trap to…",
+      "clues": [
+        {
+          "what": "The direction the cart was headed when it left the left-hand causeway fork—did it turn back or go on?",
+          "where": "Hale Ostrander's account, or by reading the causeway ruts past where you stand now"
+        },
+        {
+          "what": "Descriptions of the cart's cargo, its weight distribution, or unusual smell or sound",
+          "where": "Hale Ostrander, or anyone else who saw it at the arch or gate-yard"
+        },
+        {
+          "what": "Whether any part of the cart's cargo remains near the slab or the crate—rope, cloth, wood shavings, or spillage",
+          "where": "The spoil strip, the crate's interior, or the slab's bedding joints"
+        },
+        {
+          "what": "Who had authority to wave the cart through without weighing it at the arch",
+          "where": "The Weighmaster's seal-holder, or Ysolt Brandreth, if she will name them"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-oar-kept-end-for-end",
+        "name": "The Oar Kept End for End"
+      },
+      "why": "The cart and the crate are linked; the slab connects them. Whoever sent the cart knew the slab's location and had it prepared. The cart did not return because its work was finished—it left behind what needed hiding.",
+      "herring": "Hale Ostrander's phrase 'wheels ran loaded wrong' might mean the cargo was unevenly distributed—not that it was light or heavy, but that it was deliberately shifted to avoid detection. That detail draws suspicion to the driver's care, not…",
+      "end": "The cart's route and destination will be traced through Hale's account and by following the ruts on the causeway beyond the slab.",
+      "left": {
+        "how": "cold",
+        "what": "If the cart has reached wherever it was going and been hidden or broken up, the trail will grow too old to follow within days.",
+        "days": 5
+      },
+      "by": [
+        "The cart's driver"
+      ],
+      "since": 2,
+      "filed": 2
     },
     {
       "id": "m3",
@@ -8438,7 +8514,8 @@
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mood"
     },
     {
       "id": "m4",
@@ -8498,5 +8575,53 @@
     "dropped": 0,
     "log": [],
     "refused": []
-  }
+  },
+  "_cases": {
+    "since": "2026-12-15T18:59:08.357Z",
+    "asked": 1,
+    "failed": 0,
+    "cut": 0,
+    "mystery": 2,
+    "back": 1,
+    "owed": 0,
+    "mood": 1,
+    "same": 0,
+    "bent": 0,
+    "clues": 0,
+    "loose": 0,
+    "answered": 0,
+    "letGo": 0,
+    "left": 0,
+    "cold": 0,
+    "moved": 0,
+    "ms": 18915,
+    "read": 5298,
+    "wrote": 1671,
+    "log": [
+      {
+        "day": 2,
+        "id": "m1",
+        "ask": "the crate was built to knock, and Egan is what answered it",
+        "is": "mystery",
+        "to": null,
+        "why": "Egan is the answer, not the questioner—he waits where he was placed. The slab's reburial speaks to someone with access to the causeway and knowledge of masonry."
+      },
+      {
+        "day": 2,
+        "id": "m2",
+        "ask": "a lightless cart took this fork and has not returned",
+        "is": "mystery",
+        "to": "The Oar Kept End for End",
+        "bigger": true,
+        "why": "The cart and the crate are linked; the slab connects them. Whoever sent the cart knew the slab's location and had it prepared. The cart did not return because its work was finished—it left behind what needed hiding."
+      },
+      {
+        "day": 2,
+        "id": "m3",
+        "ask": "what rolls loose inside the crate is still unseen",
+        "is": "mood"
+      }
+    ]
+  },
+  "syncedAt": 1797361136155
 }

@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–53; last 2026-12-15 13:35 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–54; last 2026-12-15 15:10 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,9 +209,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
-| 2.39.19 | CCODE-874: the helper's own sheet rolls the work (U55) | ⬜ Ask somebody present to do something they're good at; the card should show their odds and take none of Maren's energy |
+| 2.39.23 | CCODE-878: a person's time runs on the world clock | ⬜ Not opened on it yet: Maren's people should keep their levels when she loads. ✅ CI green again (**P123**) |
+| main (no bump) | PR #41: the fight's review card says which move; a finisher is named once (F322) | ✅ Merged, S54: smoke, how_it_works (6885 ok) and CI green on the tree merged with 2.39.23; looked at headless at 1264, 768 and 390 px. ⬜ Not yet seen live |
+| 2.39.22 | CCODE-877: people grow by the weight of what they did | ⬜ Needs a season of work: Silas's people, or a band |
+| 2.39.21 | CCODE-876: who comes for a group | ◐ The card sizes the foe against the group ✅ (live session; S54). ⬜ How often they come, on a road with company |
+| 2.39.20 | CCODE-875: a modest fight, softened and priced | ◐ The price line ✅ (live session; S54). One fight: forecast ~10 health and ~28 energy, real 0 and 7. ❌ The words over it still argue with it: "you should win this" over "3 times in 10, it puts you down" (**F321 → P122**) |
+| 2.39.19 | CCODE-874: the helper's own sheet rolls the work (U55) | ◐ A person ✅ (the live session's Corv; S54's Corvane, 40 in 100, no energy). ❌ A companion: all nine roll on the player (**F320 → P121**). The roll doesn't say whose it is (**F318 → P120**) |
 | 2.39.18 | CCODE-873: Insight pays a skill point at 7 and 14 | ✅ S53, Maren's save in a local copy: 1 point on load. But nowhere to spend it (**F317 → P117**) |
-| 2.39.17 | CCODE-872: "This is done" asks the GM; a level fills the bars and the wound stays | ⬜ Needs a story of hers to end, and a level with a wound |
+| 2.39.17 | CCODE-872: "This is done" asks the GM; a level fills the bars and the wound stays | ◐ The level line ✅ (live session, Vell to 13). ⬜ "This is done" needs a story to end; ⬜ a level with a wound |
 | 2.39.14 to 2.39.16 | CCODE-867, 870, 871: the words box filled in; every picture the Author page's way | ⬜ Pictures are off for the runs. Erik's or the live session's |
 | 2.39.13 | CCODE-869: the cached order for everybody | ◐ S53: nine turns, 15 to 28 s, nothing against the record that I saw. The dev line doesn't say how much was read back |
 | 2.39.12 | CCODE-868: a lead handed over is taken; one picture for a place | ✅ S53, twice, in the same beat. ⬜ the picture (off here) |
@@ -293,6 +298,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 54 and the live session (2.39.22); details in the log, rows P120 to P122:**
+- ~~**P123 / F323** (CI red on main from 14:46)~~ ✅ 2.39.23. Third time (P84, P85): a test that a new saved field is declared before a real save holds it would end it.
+- *Fixed on PR #41:* F322.
+- **P121 / F320 (P2; whose dice):** ask a companion to do something and it rolls on you, for your energy. Done when "ask Marrow to read the pit" is Marrow's roll.
+- **P122 / F321, F319 (P2; the fight card):** "you should win this" over "3 times in 10, it puts you down". Done when the words come from the forecast.
+- **P120 / F318 (P2; the roll explained):** a helper's roll says "your roll". Done when it names them.
+- **P109, P118, P102, P97, P112, P56 again,** one line each in the log.
 
 **From Session 53 (2.39.13 and 2.39.16, Maren); details in the log, rows P116 to P118:**
 - **P118, with P113 (P1; case files; first):** she has found the next door, and two of the three new questions there are already answered with Ysenkar, whose story is over. Done when somewhere new is answered from somewhere new.

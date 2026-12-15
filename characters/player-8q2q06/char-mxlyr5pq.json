@@ -845,7 +845,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -2,
+      "relationship": -3,
       "history": [
         "[d3] Heard Maren tell how the way in shut behind her; softened toward a slow reading on the sill, but marked that Sol named the ring first.",
         "[d3] Heard the closed ring laid out in drawn order with no meaning attached; agreed to read it with Maren on the landing after the last bell, but would not leave the Brine Stair by day.",
@@ -965,6 +965,17 @@
             "from": "mind",
             "secret": true,
             "held": "they are on the other side of “The Thin Door”"
+          },
+          {
+            "day": 4,
+            "scene": "6:4",
+            "turn": 17,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked her to name the hand that shut the door, pressing for what she guards",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind",
+            "secret": true
           }
         ]
       },
@@ -1184,6 +1195,30 @@
             "secret": true
           }
         ]
+      },
+      "craftsAsked": {
+        "reads a stranger's injuries and pack at a glance": 168
+      },
+      "ownCrafts": {
+        "own-ledger-eye": {
+          "id": "own-ledger-eye",
+          "name": "Ledger-Eye",
+          "description": "A practised habit of rapid visual assessment, reading a person's visible injuries, burdens, and carried goods from posture, wear, and stain alone. Works only on what can be seen; tells nothing of hidden cargo or inner wounds.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "concealed items, emotional states, or anything not visible to a careful eye",
+          "narrationHints": "A practised habit of rapid visual assessment, reading a person's visible injuries, burdens, and carried goods from posture, wear, and stain alone. Works only on what can be seen; tells nothing of…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "reads a stranger's injuries and pack at a glance",
+          "gainedDay": 168
+        }
       }
     },
     "sol-tidewell-old-counts": {
@@ -8561,8 +8596,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797310370721,
-  "rev": 306,
+  "updatedAt": 1797310373881,
+  "rev": 308,
   "corrections": [
     {
       "kind": "purse",
@@ -13213,14 +13248,14 @@
     },
     "n": 17,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 16,
-    "asked": 16,
+    "beats": 17,
+    "asked": 17,
     "failed": 0,
-    "ms": 31378,
-    "read": 23092,
-    "wrote": 2576,
+    "ms": 33290,
+    "read": 24612,
+    "wrote": 2740,
     "up": 1,
-    "down": 6,
+    "down": 7,
     "held": 8,
     "talk": 2,
     "moves": [
@@ -13417,6 +13452,19 @@
         "now": -1,
         "want": "maintain control of how much Maren learns and when",
         "how": "you spoke the order Sol meant to withhold from you",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 4,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -2,
+        "by": -1,
+        "now": -3,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you asked her to name the hand that shut the door, pressing for what she guards",
         "held": "",
         "from": "mind",
         "secret": true

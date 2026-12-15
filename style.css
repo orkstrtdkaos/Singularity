@@ -777,7 +777,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .wheel-people:hover { border-color: var(--accent); }
 .wheel-people.on { border-color: var(--accent); background: var(--panel); }
 .wheel-people.mine .wp-name { color: var(--accent); }
-.wheel-people.shut .wp-name { text-decoration: line-through; color: var(--ink-dim); }
+.wheel-people.shut .wp-name { color: var(--ink-dim); }   /* F306: opposite, not shut: it was struck through for a rule that is gone */
 .wp-n { color: var(--ink-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wp-n b { color: var(--accent); }
 .wp-n em { color: var(--ok); font-style: italic; }

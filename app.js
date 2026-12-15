@@ -11594,10 +11594,10 @@ function renderCreate() {
     const slot = (label, t) => `<div class="dom-slot"><span class="dom-slot-label">${label}</span> ${t ? `<strong>${esc(traditionLabel(t))}</strong>` : "<em>—</em>"}</div>`;
     chrome(`<div class="screen">
       <h2>Your place on the Great Circle</h2>
-      <p class="hint" style="margin-bottom:8px">Twenty-four peoples stand in a ring, each across from the one most unlike it. Your <strong>primary</strong> is who you are, and you can master all of it. Your <strong>secondary</strong> is <em>one of the peoples beside it</em>, and goes to tier III. Your <strong>tertiary</strong> may be <em>anybody on the ring</em>, and goes to tier II. The people <strong>opposite</strong> your first two are the hardest for you. You may learn their crafts and use them. They cost more while nearly all your crafts are from your own side, and less as you carry some of theirs.</p>
+      <p class="hint" style="margin-bottom:8px">Twenty-four peoples stand in a ring, each across from the one most unlike it. Your <strong>primary</strong> is who you are, and you can master all of it. Your <strong>secondary</strong> is <em>one of the peoples beside it</em>, and goes to tier III. Your <strong>tertiary</strong> may be <em>anybody else, except the people opposite those two</em>, and goes to tier II. The people <strong>opposite</strong> your first two are the hardest for you. You may learn their crafts and use them. They cost more while nearly all your crafts are from your own side, and less as you carry some of theirs.</p>
       ${svg}
       <div class="dom-slots">${slot("Primary", d.primary)}${slot("Secondary", d.secondary)}${slot("Tertiary", d.tertiary)}</div>
-      ${closed.size ? `<div class="hint">Closed to you: ${[...closed].map(t => esc(traditionLabel(t))).join(", ")}</div>` : ""}
+      ${closed.size ? `<div class="hint">Opposite you, so not one of your three: ${[...closed].map(t => esc(traditionLabel(t))).join(", ")}. You can still learn their crafts.</div>` : ""}
       <div style="display:flex; gap:8px; margin-top:12px">
         <button class="btn secondary" id="dom-reset">↺ Redo</button>
         <button class="btn" id="dom-done" ${phase === "done" ? "" : "disabled"}>${state.domainReturn === "prologue" ? "Confirm — this is who I am" : "Next: what have you learned"}</button>
@@ -12006,7 +12006,7 @@ function renderCreate() {
       return `<div class="cs-block" style="margin:6px 0">
         <div><span class="dom-slot-label">${label}</span> — <strong>${esc(traditionLabel(slot))}</strong></div>
         ${modelSlot?.why ? `<div class="hint" style="margin-top:4px">${esc(modelSlot.why)}</div>` : ""}
-        <div class="hint" style="margin-top:4px">Closes <strong>${esc(traditionLabel(anti))}</strong>${modelSlot?.cost ? ` — ${esc(modelSlot.cost)}` : "."}</div>
+        ${slot === d.tertiary ? "" : `<div class="hint" style="margin-top:4px">Opposite: <strong>${esc(traditionLabel(anti))}</strong>${modelSlot?.cost ? ` — ${esc(modelSlot.cost)}` : ". The hardest crafts for you, and you can still learn them."}</div>`}
       </div>`;
     };
     const folk = Array.isArray(sug.folk) ? sug.folk.filter(f => f?.name) : [];
@@ -22880,7 +22880,7 @@ function creationWheelSvg(state, grantSet, picked) {
     ${ringNodes.filter(r => r.closed).map(rn => { const opp = wheelPt(rn.ang, S.rNode + 18);
       return `<line x1="${S.cx}" y1="${S.cy}" x2="${opp.x}" y2="${opp.y}" class="wheel-strike"/>`; }).join("")}
     ${ringNodes.map(rn => { const lp = wheelPt(rn.ang, S.rNode + 30); const poleLbl = String(rn.pole).slice(0, 12);
-      return `<g class="wheel-trad ${rn.closed ? "closed" : rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : ""}"><title>${esc(traditionLabel(rn.t))}${rn.closed ? " — your antipode: closed to you, and only a braid crosses" : rn.isPrimary ? " — your people" : ""}</title>
+      return `<g class="wheel-trad ${rn.closed ? "closed" : rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : ""}"><title>${esc(traditionLabel(rn.t))}${rn.closed ? " — opposite you: their crafts are the hardest for you, and you can still learn them" : rn.isPrimary ? " — your people" : ""}</title>
         <circle cx="${rn.x}" cy="${rn.y}" r="7" fill="${rn.closed ? "transparent" : traditionColor(rn.t)}" stroke="${traditionColor(rn.t)}"/>
         <text x="${lp.x}" y="${lp.y + 3}" text-anchor="middle" class="wheel-pole-label">${esc(poleLbl)}</text></g>`; }).join("")}
     ${/* ⚠️ EVERY CRAFT IS DRAWN, NOT ONLY THE PICKABLE ONES. The spoke running out to its capstone is what
@@ -23415,7 +23415,7 @@ function renderSkillWheel(selectedId = null, status = "") {
         const c = reach3.get(s.traditionId) || { all: 0, can: 0, owned: 0 };
         const mine = s.traditionId === primary || s.traditionId === secondary || s.traditionId === domains.tertiary;
         const shut = s.traditionId === antiP || s.traditionId === antiS;
-        const why = shut ? " · your antipode: closed to you" : c.can ? `, ${c.can} you could take now` : ", none you can take right now";
+        const why = shut ? ` · opposite you: the hardest for you, ${c.can ? `and ${c.can} you could take now` : "and none you can take right now"}` : c.can ? `, ${c.can} you could take now` : ", none you can take right now";
         return `<button class="wheel-people${mine ? " mine" : ""}${shut ? " shut" : ""}${wheelSelTrads.has(s.traditionId) ? " on" : ""}" data-wheel-people="${esc(s.traditionId)}" title="${esc(`${label3(s.traditionId)} — ${c.all} craft${c.all === 1 ? "" : "s"}${c.owned ? `, ${c.owned} yours` : ""}${why}. Tap to hold it on the wheel.`)}"><span class="wp-name">${esc(label3(s.traditionId))}</span><span class="wp-n">${c.owned ? `<b>${c.owned}</b>/` : ""}${c.all}${c.can ? ` · <em>${c.can}</em>` : ""}</span></button>`;
       };
       return `<aside class="wheel-peoples" aria-label="The peoples, by axis">

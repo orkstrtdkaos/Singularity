@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.12";
+const APP_VERSION = "2.39.13";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12801,7 +12801,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const asWas = { character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null };
   const before793 = minded || foeMinded ? { ...turnCtx354, npcMindDetail: null, foeMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
   const order827 = orderNow();   // CCODE-827: today's, unless a developer's address says otherwise
-  const before827 = order827 === "today" ? null : { ...turnCtx354, ...structuredClone(asWas) };
+  const before827 = order827 === "today" || !orderAsked() ? null : { ...turnCtx354, ...structuredClone(asWas) };   // CCODE-869: only when an order was asked for, or every turn would copy the whole save
   if (isDevMode()) try { const sent = tierParts(turnCtx354, order827), parts = promptParts(order827 === "cheap" ? { ...sent, ...byChange(sent, turnCtx354, GM_CONTEXT) } : sent, t => rowFor(t, turnCtx354, GM_CONTEXT)), mine = _promptWas?.id === character.id && _promptWas.order === order827 ? _promptWas.parts : null; countPrompt(character._promptBlocks = character._promptBlocks || {}, parts, mine); _promptWas = { id: character.id, order: order827, parts }; } catch (err) { console.warn("[prompt log]", err?.message); }   // CCODE-821
   const result = await gmTurn(turnCtx354, { tier, order: order827 });
   if (isDevMode()) toldInOrder(result, order827, before827, tier);
@@ -13324,7 +13324,7 @@ function wireMind() {
   const other = el.querySelector("[data-mind-other]"), { ctx: before793 } = m;
   if (other) other.onclick = async () => {
     const mine = character; m.asking = true; m.failed = null; paintMind();
-    const r = await gmTurn(before793, { tier: m.tier, order: m.turn?._order || "today" }).catch(err => ({ ok: false, error: err?.message }));
+    const r = await gmTurn(before793, { tier: m.tier, order: m.turn?._order || "cheap" }).catch(err => ({ ok: false, error: err?.message }));
     m.asking = false;
     if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(trialOf(m), { who: m.minds.map(x => x.who).join(" and ") || "the Canon keeper", mind: m.minds.length > 1 ? m.minds.map(x => ({ who: x.who, ...x.mind })) : m.minds[0]?.mind || m.kept.truths.map(t => smartClamp(t.text, 160)), withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
     else m.failed = r.error || "the reply came back empty";
@@ -13337,9 +13337,15 @@ function wireMind() {
   };
 }
 /* ── CCODE-827 · THE GM'S PROMPT IN FIXED PLACES (Aevi's architecture §17; `slots.js`) ── Erik, 12-14: "deliver that back in pieces that are the same type of pieces in the same locations."
+ * ⛔ CCODE-869 (Erik, 2026-12-15, after Splarf's talk ran slow: "if you need to restructure the prompt to make cachine effective please do so") — THE CACHED ORDER IS
+ * EVERYBODY'S NOW. In today's order six rows that change nearly every turn (KNOWN PEOPLE, CODEX, RECALLED…) stood in the world's part, so it and all after it were read
+ * fresh every beat: about 55,000 of the 91,000 characters of Splarf's context changed only with the scene and were never read back. A developer's `?slots=0` tells a
+ * turn as it was, `?slots=1` in fixed slots alone, and either one opens the side by side. Before:
  * ⛔ NOBODY PLAYS WITH IT UNASKED: without `?slots=` in a developer's address every prompt is what it was, letter for letter. `?slots=1`: the part sent fresh every turn stands in fixed places. `?slots=2`: that, and what changes every turn
  * comes out of the cached part. At a party's table it stays as it was. Every telling in developer play is counted under its order, so the two can be held side by side. */
-const orderNow = () => { try { const n = new URLSearchParams(location.search).get("slots"); return isDevMode() && !tableOn() ? { 1: "slots", 2: "cheap" }[n] || "today" : "today"; } catch { return "today"; } };
+const orderNow = () => { try { const n = new URLSearchParams(location.search).get("slots"); return isDevMode() && !tableOn() ? { 0: "today", 1: "slots" }[n] || "cheap" : "cheap"; } catch { return "cheap"; } };
+/** Whether a developer's address asked for an order, which is when a turn can be told the old way beside it. */
+const orderAsked = () => { try { return isDevMode() && !tableOn() && new URLSearchParams(location.search).has("slots"); } catch { return false; } };
 let _orderTold = null;   // the last turn told in another order, for the side by side: never saved
 const countOrder = (order, found, who = character) => { if (order && who) who._orderTrial = noteOrder(who._orderTrial, order, found); };
 function toldInOrder(result, order, ctx, tier) {
@@ -13359,7 +13365,7 @@ function wireOrder() {
   const other = el.querySelector("[data-order-other]"), { ctx: before827 } = m;
   if (other) other.onclick = async () => {
     const mine = character; m.asking = true; m.failed = null; paintOrder();
-    const r = await gmTurn(before827, { tier: m.tier }).catch(err => ({ ok: false, error: err?.message }));
+    const r = await gmTurn(before827, { tier: m.tier, order: "today" }).catch(err => ({ ok: false, error: err?.message }));
     m.asking = false;
     if (r.ok && r.turn?.narration && character === mine) { mine._orderTrial = mine._orderTrial || noteOrder(null, m.order); m.pair = notePair(mine._orderTrial, { who: m.order, mind: null, withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(mine); }
     else m.failed = r.error || "the reply came back empty";

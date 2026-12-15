@@ -5,8 +5,9 @@
  * Every row of the registry says which slot it belongs in (`slot`) and how often it changes (`changes`). A row that is part of what is sent fresh every turn also
  * says its own words (`say`), so a new piece of context is a new row and never a line added by hand in gm.js.
  *
- * ⛔ TODAY'S ORDER STAYS THE DEFAULT, word for word, until the two have been compared on the real GM and Erik has said so. A developer's page turns the others on:
- * `?slots=1` puts the last part in slot order and leaves everything else alone; `?slots=2` does that too, and takes what changes every turn out of the cached part.
+ * ⛔ CCODE-869 — ERIK HAS SAID SO (2026-12-15: "if you need to restructure the prompt to make cachine effective please do so"): `cheap` is every game's order. A developer's
+ * page still tells a turn the other ways: `?slots=0` as it was ("today"), `?slots=1` with the last part in slot order and nothing else moved.
+ * Before: TODAY'S ORDER STAYS THE DEFAULT, word for word, until the two have been compared on the real GM and Erik has said so.
  * This file has no imports, and nothing in it reaches the GM but the order.
  */
 

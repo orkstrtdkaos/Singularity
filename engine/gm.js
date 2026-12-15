@@ -950,7 +950,7 @@ export function emptyClaim(turn) {
 
 const PROSE_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG in the Valley of Echoes. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state provided. Reply with PROSE ONLY — no JSON, no lists, no headers.`;
 
-export async function gmTurn(ctx, { tier = "standard", order = "today" } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`)
+export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`); CCODE-869: the cached one unless asked
   const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
@@ -1050,8 +1050,8 @@ export async function finishTelling(turn, { raw = "", userContent = "", opts = {
  *  It is asked a second time only for a reply that cannot be read, or one told to "you" where everybody reads it. Throws when there is no telling to be had: the
  *  choices stand, and the table says so. Returns `{ result, calls }`. */
 export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {}) {
-  const t = buildTiers({ ...ctx, partyDetail: null }), ask = roundMessage(scene, opts);   // the party block is for a telling that has one reader
-  const systemBlocks = [{ text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") }, { text: t.world }, { text: t.scene }, { text: t.state }].filter(b => b.text && b.text.trim());
+  const t = buildTiers({ ...ctx, partyDetail: null }, "cheap"), ask = roundMessage(scene, opts);   // the party block is for a telling that has one reader; CCODE-869: in the cached order
+  const systemBlocks = [{ text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") }, { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }].filter(b => b.text && b.text.trim());
   let calls = 0, meta = null;
   const send = async (messages, task = "party-round", more = {}) => { calls++; return call(messages, { task, systemBlocks, cacheKey: "singularity-runtime", ...more, onMeta: m => { meta = m; } }); };
   const read = (raw) => readRound(untagTurn(parseLooseJSON(raw)), scene);

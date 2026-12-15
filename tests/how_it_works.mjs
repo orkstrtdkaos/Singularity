@@ -42688,9 +42688,10 @@ console.log("\n── §512 · the GM's prompt in fixed slots, behind a switch (
   { let l = S.noteOrder(null, "today", { turns: 1, ...S.costOf({ input_tokens: 1000, cache_read_input_tokens: 10000, cache_creation_input_tokens: 20000 }) }); l = S.noteOrder(l, "slots", { turns: 1, ...S.costOf(null), checked: 1, against: 1 }); S.noteOrder(l, "cheap", { turns: 1, again: 1, money: 0 }); S.noteOrder(l, "somewhere", { turns: 9 });
     const r = S.ordersSaid(l).rows, by = k => r.find(x => x.order === k);
     check("§512: each order has its own count: what a telling cost to read, how much of it was kept, and what went wrong", r.length === 3 && by("today").cost === 42000 && by("today").fromCache === 32 && by("slots").cost === null && by("slots").against === 1 && by("cheap").again === 1 && S.ordersSaid(null) === null, r); }
-  check("§512: ⛔ nobody plays in another order unasked: it takes a developer's page and the address, and never a party's table", /const orderNow = \(\) => \{ try \{ const n = new URLSearchParams\(location\.search\)\.get\("slots"\); return isDevMode\(\) && !tableOn\(\) \? \{ 1: "slots", 2: "cheap" \}\[n\] \|\| "today" : "today"; \} catch \{ return "today"; \} \};/.test(A) && /async function gmTurn\(ctx, \{ tier = "standard", order = "today" \} = \{\}\)/.test(GS) && /const t = buildTiers\(\{ \.\.\.ctx, partyDetail: null \}\), ask = roundMessage/.test(GS));
-  check("§512: the same turn can be told as it is today, from where it stood, and the vote is kept", /const before827 = order827 === "today" \? null : \{ \.\.\.turnCtx354, \.\.\.structuredClone\(asWas\) \};/.test(A) && /await gmTurn\(before827, \{ tier: m\.tier \}\)/.test(A) && /noteBetter\(character\._orderTrial, m\.pair, b\.dataset\.mindBetter\)/.test(A) && /main \+= orderHTML\(turn\?\.narration, turn\);/.test(A) && /wireMind\(\); wireOrder\(\);/.test(A));
-  check("§512: …and a turn told without its minds is told in the order it was played in, so only one thing is different", /await gmTurn\(before793, \{ tier: m\.tier, order: m\.turn\?\._order \|\| "today" \}\)/.test(A));
+  // CCODE-869 (Erik: "if you need to restructure the prompt to make cachine effective please do so"): the cached order is everybody's, the party's round too, and a developer's address tells the others
+  check("§512: ⛔ every game is told in the cached order; the others take a developer's page and the address, and never a party's table", /const orderNow = \(\) => \{ try \{ const n = new URLSearchParams\(location\.search\)\.get\("slots"\); return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots" \}\[n\] \|\| "cheap" : "cheap"; \} catch \{ return "cheap"; \} \};/.test(A) && /async function gmTurn\(ctx, \{ tier = "standard", order = "cheap" \} = \{\}\)/.test(GS) && /const t = buildTiers\(\{ \.\.\.ctx, partyDetail: null \}, "cheap"\), ask = roundMessage/.test(GS) && /\{ text: t\.state \}, \{ text: t\.now, now: true \}\]\.filter\(b => b\.text && b\.text\.trim\(\)\);\n  let calls = 0/.test(GS));
+  check("§512: the same turn can be told as it is today, from where it stood, and the vote is kept", /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null : \{ \.\.\.turnCtx354, \.\.\.structuredClone\(asWas\) \};/.test(A) && /await gmTurn\(before827, \{ tier: m\.tier, order: "today" \}\)/.test(A) && /noteBetter\(character\._orderTrial, m\.pair, b\.dataset\.mindBetter\)/.test(A) && /main \+= orderHTML\(turn\?\.narration, turn\);/.test(A) && /wireMind\(\); wireOrder\(\);/.test(A));
+  check("§512: …and a turn told without its minds is told in the order it was played in, so only one thing is different", /await gmTurn\(before793, \{ tier: m\.tier, order: m\.turn\?\._order \|\| "cheap" \}\)/.test(A));
   check("§512: what went wrong is counted for the order it was told in, and the report has it", (A.match(/countOrder\((?:m\.)?turn\??\._order, \{/g) || []).length === 4 && /orders: ordersSaid\(character\?\._orderTrial\),/.test(A) && /orders: orders \|\| null/.test(rd("engine/devreport.js")), A.match(/countOrder\([^)]{0,60}/g));
 }
 
@@ -44567,6 +44568,33 @@ console.log("\n── §554 · a lead handed over is taken; one picture for a pl
     && /const banner = placeShot \? sceneImage\(location, sceneState, \{ ratingLevel: viewerRatingLevel\(\), who: character, existing: placeShot \}\)/.test(A));
   check("§554: …and a place the game keeps no record for is drawn once a scene, and a new scene starts over",
     /if \(sceneBanner868\?\.at === at && sceneBanner868\.url\) return sceneBanner868\.url;/.test(A) && /sceneBanner868 = null;       \/\/ CCODE-868: and a new scene may have its own picture at the top/.test(A));
+}
+
+/* ═════ §555 — THE CACHED ORDER IS EVERYBODY'S (CCODE-869) ═════ */
+// Erik, 2026-12-15, after Splarf's talk with Cevaine ran slow: "if you need to restructure the prompt to make cachine effective please do so".
+// Splarf's dev report: 91,000 characters of context a beat, half the read from cache, because six rows that change nearly every turn stood in the world's part.
+console.log("\n── §555 · the cached order is everybody's (CCODE-869) ──");
+{
+  const G = await import("../engine/gm.js"), { GM_CONTEXT } = await import("../engine/gm_registry.js"), A = rd("app.js"), GS = rd("engine/gm.js");
+  // the same probe §512 uses: the rows that are lists or records get them, every other row its own words
+  const own = { character: { name: "Ash", origin: "valley", background: "medic", level: 3, attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, health: 10, maxHealth: 10, energy: 10, maxEnergy: 10, abilities: [], alignment: {}, chronicle: ["Ash came to the mill."] }, location: { name: "Millbrook", descriptionSeed: "a mill", spectrum: {}, questSeeds: ["the weir"] }, rules: { recovery: rj("content/packs/core/rules/resolution.json").recovery },
+    region: { activeEvents: [{ summaryForGM: "a fair" }] }, threatToPlayer: { marked: true, known: [], unseen: 1, scenes: [] }, guardiansDetail: { marked: true, note: "nobody came", guardians: [] }, reachableDeadDetail: [], undeadDetail: { undead: [], couldContinue: [] }, arcMoodDetail: ["low"], benchDetail: { onTheCard: [] }, housesHereDetail: { houses: [] },
+    bookkeepingRestate: { instruction: "LAST BEAT'S BOOKKEEPING DID NOT LAND" }, ideaDetail: { name: "Quill", says: "Try the back door" } };
+  const moving = (n) => ({ recentTurns: [{ narration: `n${n}`, summary: `s${n}`, player: `p${n}` }], sceneState: { npcsPresent: [{ name: "Pell", state: `beat ${n}` }] }, resolution: { degree: "success", roll: 10 + n, chance: 60, crafts: [], action: { label: `Press Corvin ${n}`, idea: { name: "Quill", says: "Try the back door" } } } });
+  // two beats of one scene: every row that says it changes every turn says something new, and nothing else moves
+  const beat = (n) => { const c = { ...own, ...moving(n) }; for (const r of GM_CONTEXT) if (!(r.key in c)) c[r.key] = r.changes === "turn" ? `what ${r.key} says in beat ${n}` : `what ${r.key} says`; return c; };
+  const one = G.buildTiers(beat(1), "cheap"), two = G.buildTiers(beat(2), "cheap"), was1 = G.buildTiers(beat(1), "today"), was2 = G.buildTiers(beat(2), "today");
+  check("§555: ⛔ IN THE CACHED ORDER THE CACHED PART IS THE SAME FROM ONE BEAT TO THE NEXT: the rules, the world, the scene and what came before",
+    one.rules === two.rules && one.world === two.world && one.scene === two.scene && one.state === two.state && one.now !== two.now);
+  check("§555: …where in the old order the world's part was different every beat, and so was all that came after it", was1.world !== was2.world && was1.scene !== was2.scene && was1.state !== was2.state);
+  check("§555: …the six that changed it are after the cached part now", ["KNOWN PEOPLE", "CODEX", "RECALLED", "PEOPLE THIS CHARACTER ALREADY KNOWS", "WHAT THESE PEOPLE CAN DO", "PLACE HISTORY"].every(h => !one.world.includes(`## ${h}`)),
+    ["KNOWN PEOPLE", "CODEX", "RECALLED", "PEOPLE THIS CHARACTER ALREADY KNOWS", "WHAT THESE PEOPLE CAN DO", "PLACE HISTORY"].filter(h => one.world.includes(`## ${h}`)));
+  check("§555: …and nothing the GM is told is lost", [one.rules, one.world, one.scene, one.state, one.now, one.player].join("\n\n").length === [was1.rules, was1.world, was1.scene, was1.state, was1.player].join("\n\n").length);
+  check("§555: ⛔ EVERY GAME IS TOLD THIS WAY, a party's round too, which now sends what changes every turn after its cached part",
+    /return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots" \}\[n\] \|\| "cheap" : "cheap";/.test(A) && /order = "cheap" \} = \{\}\) \{   \/\/ `order`: CCODE-827/.test(GS)
+    && /buildTiers\(\{ \.\.\.ctx, partyDetail: null \}, "cheap"\)/.test(GS) && /\{ text: t\.now, now: true \}\]\.filter\(b => b\.text && b\.text\.trim\(\)\);\n  let calls = 0/.test(GS));
+  check("§555: …a turn is copied for the side by side only when a developer's address asked for an order, never every turn",
+    /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null :/.test(A) && /const orderAsked = \(\) => \{ try \{ return isDevMode\(\) && !tableOn\(\) && new URLSearchParams\(location\.search\)\.has\("slots"\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

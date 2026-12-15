@@ -44149,6 +44149,76 @@ console.log("\n── §542 · Level Up asks again after a strip (CCODE-857) ─
   check("§542: …with no cached read, the screen asks afresh rather than showing nothing", /if \(useCachedSuggest\) return; \/\/ a reasoned read for THIS level is already shown from cache/.test(A));
 }
 
+/* ═════ §543 — AN AFTERLING HAS NO COCOON (CCODE-858; the one list §1.6, audit B10) ═════ */
+// HOW_IT_WORKS §6: "An AFTERLING is an undead person… No cocoon, nothing grew, nothing emerged — they are simply still here", and "healing harms all three, decay
+// mends them". The cocoon clock aged every kind alike: a probe on an Afterling gave breaching and able to lash at day 40, and Wither at day 200 "freed" one and
+// called that the birth of an Afterling.
+console.log("\n── §543 · an Afterling has no cocoon (CCODE-858) ──");
+{
+  const U = await import("../engine/undeath.js");
+  const { loadContentHeadless: lch543 } = await import("./headless_content.mjs"), C = await lch543(), rules = C.rules;
+  const aft = U.enterUndeath({ id: "a543", name: "Orsolya" }, { kind: "afterling", day: 0 });
+  const crew = U.enterUndeath({ id: "m543" }, { kind: "mindless", day: 0 });
+  const at = d => ({ currentDay: d, rules });
+  check("§543: ⛔ B10 an Afterling has no cocoon phase on any day, and says why",
+    [0, 40, 200].every(d => U.cocoonPhase(aft, d, rules).phase === null) && /no cocoon/.test(U.cocoonPhase(aft, 200, rules).why));
+  check("§543: …so it never strikes from inside a shell, at day 40 or any other",
+    [0, 40, 200].every(d => U.lashOut(aft, at(d)).ok === false) && /no shell/.test(U.lashOut(aft, at(40)).why));
+  check("§543: …and Wither neither destroys nor frees it: decay mends it, and nobody is told an Afterling was just born",
+    [0, 40, 200].every(d => { const w = U.witherOutcome(aft, at(d)); return w.ok && w.outcome === "mended" && w.freed === false && w.warning === null; }));
+  check("§543: …its decay affinity is §6's 'decay mends them' on every day, not the cocoon's by-phase table",
+    [0, 40, 200].every(d => U.undeadAffinity(aft, at(d)).affinity.decay === "absorb"));
+  check("§543: ⛑ a mindless crew still wears through set, breaching and emerged, and Wither still follows its phase",
+    U.cocoonPhase(crew, 0, rules).phase === "set" && U.cocoonPhase(crew, 40, rules).phase === "breaching" && U.cocoonPhase(crew, 200, rules).phase === "emerged"
+    && U.lashOut(crew, at(40)).ok === true && U.witherOutcome(crew, at(0)).outcome === "destroyed" && U.witherOutcome(crew, at(200)).outcome === "freed");
+  check("§543: ⛑ Deathsense still reads an Afterling as inverted life, and still does not say which kind it is",
+    (() => { const s = U.deathsenseRead(aft, at(40)); return s.felt && s.reads === "inverted" && s.tells === false && !("kind" in s); })());
+  check("§543: ⛑ the GM's block tells the truth about it: no shell, mended by Wither, no lash",
+    (() => { const b = U.undeadForGM({ name: "Silas", npcRegistry: { a543: aft } }, C, 40, rules); const r = b?.undead?.[0];
+      return !!r && r.kind === "afterling" && r.phase === null && /no cocoon/.test(r.shell) && r.witherWouldLeave === "mended" && r.canLashFromInside === false; })());
+}
+
+/* ═════ §544 — REDOING CREATION CAN CHANGE THE PRIMARY (CCODE-859; the one list §1.6, SNG-067) ═════ */
+// A commit said SNG-067 was "already fixed by SNG-063", but the line that seeds the primary from the origin's people ran again the moment Redo or the
+// prologue's Adjust cleared the domains, so a character from a pole people could never choose another primary. No gate tested it; this is the gate.
+console.log("\n── §544 · Redo can change the primary (CCODE-859) ──");
+{
+  const A = rd("app.js");
+  const step = A.slice(A.indexOf("function renderDomainStep() {"), A.indexOf("function renderDomainStep() {") + 9000);
+  check("§544: ⛔ SNG-067 the origin's people seed the primary only while the player has not asked to choose",
+    /if \(!d\.primary && !state\.domainSeedOff && nativeT && !isFolkTradition\(nativeT, idx\) && idx\.byId\?\.\[nativeT\]\) d\.primary = nativeT;/.test(step));
+  check("§544: …Redo clears the domains and turns the seed off",
+    /getElementById\("dom-reset"\)\.onclick = \(\) => \{ state\.domains = \{ primary: null, secondary: null, tertiary: null \}; state\.domainSeedOff = true; renderDomainStep\(\); \};/.test(step));
+  check("§544: …the prologue's Adjust does the same",
+    /getElementById\("reveal-adjust"\)\.onclick = \(\) => \{ state\.domainReturn = "prologue"; state\.domains = \{ primary: null, secondary: null, tertiary: null \}; state\.domainSeedOff = true; renderDomainStep\(\); \};/.test(A));
+  check("§544: …and picking another origin offers its own people again",
+    /getElementById\("c-origin"\)\.onchange = e => \{ state\.origin = e\.target\.value; state\.domains = \{ primary: null, secondary: null, tertiary: null \}; state\.domainSeedOff = false;/.test(A));
+  // Run the seed line itself: a pole-people origin seeds once, and after Redo the primary stays open for the player.
+  const seedLine = /if \(!d\.primary && !state\.domainSeedOff[^\n]*/.exec(step)?.[0] || "";
+  const seed = new Function("d", "state", "nativeT", "isFolkTradition", "idx", seedLine + "; return d.primary;");
+  const idx544 = { byId: { radiant: {} } }, notFolk = () => false;
+  check("§544: …driven: the first visit seeds the origin's people, and after Redo the primary is the player's to pick",
+    seed({ primary: null }, {}, "radiant", notFolk, idx544) === "radiant" && seed({ primary: null }, { domainSeedOff: true }, "radiant", notFolk, idx544) === null);
+}
+
+/* ═════ §545 — NO CRAFT'S WORDS PROMISE HARM TO YOUR OWN (CCODE-860; the one list §1.6, audit C25) ═════ */
+// Erik 2026-08-30: "You will not harm your own." Six crafts were marked "REMOVED HERE", and three still told the player in their own words that they reap,
+// rot or poison allies: Killing Field, Reaping Sickle and Slow Cup. In the Way stays able to target allies by Erik's ruling, and Edge waits on evaluation.
+console.log("\n── §545 · no craft's words promise harm to your own (CCODE-860) ──");
+{
+  const { loadContentHeadless: lch545 } = await import("./headless_content.mjs"), C = await lch545();
+  const ALL = Array.isArray(C.abilities) ? C.abilities : Object.values(C.abilities || {}), byId = id => ALL.find(a => a.id === id);
+  const words = a => { const out = []; const v = (o, k) => { if (typeof o === "string") { if (!String(k).startsWith("_")) out.push(o); } else if (o && typeof o === "object") for (const [kk, vv] of Object.entries(o)) if (!String(kk).startsWith("_")) v(vv, kk); }; v(a, ""); return out.join("\n"); };
+  const HARMS_OWN = /does not sort|unsorted|allies included|your own (?:people|line) (?:wear|take|standing)|reaped with everyone|denied to you|whoever drinks, drinks/i;
+  const marked = ALL.filter(a => a._friendlyFire_20260830 && /REMOVED HERE/.test(a._friendlyFire_20260830));
+  check("§545: ⛔ C25 every craft marked 'REMOVED HERE' says nothing in its player words about harming your own",
+    marked.length >= 4 && marked.every(a => !HARMS_OWN.test(words(a))), marked.filter(a => HARMS_OWN.test(words(a))).map(a => a.id).join(", "));
+  check("§545: …and each of the three says plainly that it spares your own",
+    ["grey_ground", "reaping_sickle", "slow_cup"].every(id => /spares (?:you|your own)|never harms your own|passes through your companions/i.test(byId(id)?.plainly || "")));
+  check("§545: ⛑ In the Way is untouched — Erik kept it able to target allies",
+    /ally|allies|friend/i.test(words(byId("in_the_way")) || ""));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

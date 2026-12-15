@@ -1364,7 +1364,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -3,
+      "relationship": -4,
       "history": [
         "[d4] Observed aloud that the fourth place, down toward the water end, is where her own count stops.",
         "[d4] Was already at the sill at first light, counting the lightest of the slot's light before the asking; answered Maren's arrival with a single word and did not break her count.",
@@ -1418,16 +1418,6 @@
         ],
         "big": 9,
         "log": [
-          {
-            "day": 6,
-            "scene": "12:6",
-            "turn": 66,
-            "did": "served",
-            "by": 1,
-            "how": "you showed her the count was left that way on purpose",
-            "want": "to know the silence was not her failure, but a threshold",
-            "from": "mind"
-          },
           {
             "day": 6,
             "scene": "12:6",
@@ -1545,6 +1535,16 @@
             "by": 1,
             "how": "you took the sheet to the chamber and read it aloud where it could hear",
             "want": "to know what the leaf-stone drawing means and what it says",
+            "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "14:7",
+            "turn": 91,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked Marrow to read the keeping, but it refused and turned away",
+            "want": "to know what the keeping reveals about the stone gap and endings",
             "from": "mind"
           }
         ],
@@ -9446,8 +9446,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375365113,
-  "rev": 659,
+  "updatedAt": 1797375373992,
+  "rev": 662,
   "corrections": [
     {
       "kind": "purse",
@@ -13733,11 +13733,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 110,
+    "asked": 111,
     "failed": 0,
-    "ms": 152038,
-    "read": 320430,
-    "wrote": 7723,
+    "ms": 152828,
+    "read": 323473,
+    "wrote": 7746,
     "against": 3,
     "out": 6,
     "untold": 0,
@@ -15176,7 +15176,7 @@
         "costed": 37,
         "plain": 796399,
         "kept": 651414,
-        "checked": 36,
+        "checked": 37,
         "read": 1641348,
         "out": 1
       }
@@ -17160,7 +17160,33 @@
       "at": "wellspring",
       "room": "The Chamber Above the Salt-Works",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "Marrow will not read the keeping because what was set in the pit has already responded to Maren's speaking—silently, inward, in a way only Marrow's sense for endings can perceive. Marrow refuses to name it because naming it would break the rule the keeping was built to hold: that the kept thing is never told it is not alone. To read and report would be to speak of it. Marrow is bound by the architecture of the keeping itself. To witness an ending is not to announce it. The kept thing has heard itself addressed; that is enough. Saying so would undo the work of silence.",
+      "clues": [
+        {
+          "what": "A change in the pit itself—the stillness of the stone, the way the air moves, or does not move, in the chamber after the words were spoken",
+          "where": "in the round chamber, at the pit's edge, in the moments after Maren reads the sheet aloud"
+        },
+        {
+          "what": "What Marrow does, or does not do, the next time Maren returns to the hollow and asks it to read without asking it to speak",
+          "where": "in the worn hollow above the salt-works, on a later day"
+        },
+        {
+          "what": "Whether the kept patience at the opened seam shifts when Maren returns there, or whether it has already let go of its wanting to know",
+          "where": "in the opened seam on the hillside, where the held thing waits"
+        }
+      ],
+      "why": "Marrow's refusal is the final stroke of the keeping—the bird's silence answers the second keeper's silence, and both answer the first keeper's work. The rule holds: what is kept is never told it is tended.",
+      "herring": "Marrow's refusal seems like a failure to hear or read, as though the distance or the stone had broken the bird's gift. It is not. Marrow heard perfectly. It is refusing to speak what it heard.",
+      "end": "Marrow will not refuse a second time, but will not answer directly either—it will perform the keeping by its own silence, until Maren understands that some answers are kept not by hiding but by not being named.",
+      "left": {
+        "how": "obvious",
+        "what": "The kept thing will show its answer in time, in the way it holds or releases what Maren promised to tend—the held patience will know it was heard, and that knowing will change what it can do.",
+        "days": 7
+      },
+      "since": 7,
+      "filed": 38
     }
   ],
   "_caseNo": 68,
@@ -17560,30 +17586,17 @@
     },
     "n": 91,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 92,
-    "asked": 90,
+    "beats": 93,
+    "asked": 91,
     "failed": 0,
-    "ms": 156657,
-    "read": 125170,
-    "wrote": 11833,
+    "ms": 158097,
+    "read": 126347,
+    "wrote": 11935,
     "up": 16,
-    "down": 26,
+    "down": 27,
     "held": 29,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -3,
-        "by": 2,
-        "now": -1,
-        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-        "how": "you asked her to name the hand before the door she trusts",
-        "held": "",
-        "from": "mind",
-        "cost": "the name itself, carried long"
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -18058,6 +18071,18 @@
         "now": -3,
         "want": "to know what the leaf-stone drawing means and what it says",
         "how": "you took the sheet to the chamber and read it aloud where it could hear",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": -1,
+        "now": -4,
+        "want": "to know what the keeping reveals about the stone gap and endings",
+        "how": "you asked Marrow to read the keeping, but it refused and turned away",
         "held": "",
         "from": "mind"
       }

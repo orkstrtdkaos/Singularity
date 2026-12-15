@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.4",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The header keeps the room you're in",
+          "summary": "Going inside a place, like through the sealed slot, no longer drops its name from the header, and it no longer flickers while you stay in one spot. A room the story names while you're outdoors is kept too."
+        },
+        {
+          "kind": "fix",
+          "title": "Opinions move only for a real reason",
+          "summary": "Someone's opinion of you no longer changes on a reason that was only a letter or a quest's name."
+        },
+        {
+          "kind": "change",
+          "title": "Mysteries are proved through their clues",
+          "summary": "The storyteller no longer knows the answer to an open mystery until you have found every clue, so it can't let it slip. A right guess before then stays a guess until the clues confirm it."
+        },
+        {
+          "kind": "fix",
+          "title": "The world's news follows your content setting",
+          "summary": "The lines about how the world's great events stand, on the map, the World tab and in the news, now follow your content rating like everything else shared."
+        }
+      ]
+    },
+    {
       "version": "2.39.3",
       "date": "2026-12-15",
       "entries": [

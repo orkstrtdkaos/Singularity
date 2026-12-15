@@ -21349,7 +21349,7 @@ console.log("\n── §266 · a legend's fate is the world's ──");
     back.status === "active" && back.returnedFromDeath?.day === 44 && !back.fateBy);
 
   const A266 = rd("app.js").replace(/\r\n/g, "\n");
-  const tick = A266.slice(A266.indexOf("await syncSharedWorld({ character, content: CONTENT });"), A266.indexOf("const canon = await syncSharedCanon("));
+  const tick = A266.slice(A266.indexOf("await syncSharedWorld({ character, content: CONTENT, profile });"), A266.indexOf("const canon = await syncSharedCanon("));
   const readAt = tick.indexOf("await syncSharedFates({ character, content: CONTENT, publish: false });");
   const passAt = tick.indexOf("await advanceGeneratedOffscreen(");
   const publishAt = tick.indexOf("await syncSharedFates({ character, content: CONTENT });");
@@ -42506,7 +42506,7 @@ console.log("\n── §509 · an open question knows its own answer (CCODE-824)
 
   // what the GM is told, and what it may do
   { const c = vell(); filed(c, [ROPE], [answer()]); const told = K.casesForGM(c, { quests: c.quests });
-    check("§509: the GM has the answer, what is left to find and where, what points the wrong way, where it leads, and how long it has", /THE ANSWER: Ansel Orrow/.test(told) && /STILL TO BE FOUND: 1\) A pledge chit in Ansel's name \[the box beside the tally-board\]/.test(told) && /POINTS THE WRONG WAY/.test(told) && /it leads to: The Lawspeaker's Seal · 12 tellings left/.test(told), told);
+    check("§509: the GM has what is left to find and where, what points the wrong way, where it leads, and how long it has (and, CCODE-853, not the answer, which is earned)", !/Ansel Orrow/.test(told) && /STILL TO BE FOUND: 1\) A pledge chit in Ansel's name \[the box beside the tally-board\]/.test(told) && /POINTS THE WRONG WAY/.test(told) && /it leads to: The Lawspeaker's Seal · 12 tellings left/.test(told), told);
     const ok = K.settleCase(c, { op: "clue", id: "m1", clue: 2 }, { day: 7 }), no = K.settleCase(c, { op: "clue", id: "m1", clue: 9 }, { day: 7 }), who = K.settleCase(c, { op: "clue", id: "m7", clue: 1 }, { day: 7 });
     check("§509: ⛔ a clue told is one that is on the file, and one that isn't proves nothing, and the GM hears it", ok.clue && c.caseFiles[0].clues[1].found === 7 && /isn't one of them/.test(no.refused) && /named no question/.test(who.refused) && /^⛔ m1 has clues 1 to 3/.test(K.casesForGM(c, { aside: no.refused })) && /FOUND: 2\) Upper-store hemp/.test(K.casesForGM(c)));
     const done = K.settleCase(c, { op: "answered", id: "m1", how: "Ansel owned up at the gate." }, { day: 8 });
@@ -44001,6 +44001,92 @@ console.log("\n── §535 · the energy map (CCODE-850) ──");
   check("§535: §7's faults: a star behind the eye is not drawn, what stands in front of the focus is faded, the under-rock is seen only from the near side, labels go front first where there's room",
     /if \(q\.z > -5 && q\.z < 2\.5\) dot\(s,/.test(D) && /const fadeFor = \(z, fz\) =>/.test(D) && /if \(UNDER\.has\(p\)\) \{ const al = Math\.max\(0, Math\.min\(1, 0\.15 \+ \(z \+ 0\.05\) \* 1\.6\)\)/.test(D)
     && /boxes\.some\(b => bx\[0\] < b\[2\]/.test(D));
+}
+
+/* ═════ §536 — THE HEADER KEEPS THE ROOM: INSIDE IT, AND WHEN THE GM NAMES IT (CCODE-851; the one list §1.2, Aevi's F273, P91) ═════ */
+// Maren went through the sealed slot and the header said "Tide Steps": the GM sent `room: null` over "Indoors, thirty paces inside the opened seam…", and no room
+// was read as the open. Over seven beats in one spot it flickered between the slot and the town. In S50 the GM named "The Chain-Ferry Landing" over "Outdoors on
+// the chain-ferry apron…", and the outdoors test cleared it before anybody read her word.
+console.log("\n── §536 · the header keeps the room (CCODE-851) ──");
+{
+  const A = rd("app.js"), I = await import("../engine/intent.js");
+  const slot = { slug: "the-sealed-slot-on-the-hillside", name: "the sealed slot on the hillside" }, known = [slot], at = (s, room, said) => I.roomNow(s, room, known, said)?.slug || null;
+  check("§536: ⛔ F273 indoors, \"no room\" is not the open: thirty paces inside the seam beneath the hillside is still the sealed slot",
+    at("Indoors, thirty paces inside the opened seam beneath the hillside above Tide Steps, just before dawn, cold stone close on both sides.", slot, null) === slot.slug);
+  check("§536: …and it holds, beat after beat, in the same spot (the flicker)", ["Indoors, in the opened seam.", "Indoors, in the opened seam, kneeling at the cut.", "Inside the opened seam, the lamp low."].every(s => at(s, slot, null) === slot.slug));
+  check("§536: ⛔ walking back out onto the hillside still lets go of it",
+    at("Outdoors on the hillside above Tide Steps, the slot behind her.", slot, null) === null && at("Outdoors on the hillside above Tide Steps.", slot, null) === null);
+  check("§536: …indoors somewhere else lets go too: the inn's common room is not Pell's tar kettle",
+    I.roomNow("Indoors, in the inn’s common room, the fire banked.", { slug: "kettle", name: "Pell’s Tar Kettle" }, [], null) === null);
+  check("§536: …\"just outside\" is not inside", at("Outdoors, just outside the inn, the street wet.", { slug: "kettle", name: "Pell’s Tar Kettle" }, null) === null);
+  check("§536: ⛔ S50 a room the GM names over an outdoors setting is the room she is in", I.leftTheRoom("Outdoors on the chain-ferry apron, wind off the water.", "The Chain-Ferry Landing")
+    && I.roomNow("Outdoors on the chain-ferry apron, wind off the water.", { slug: "landing", name: "The Chain-Ferry Landing" }, [], "The Chain-Ferry Landing")?.slug === "landing");
+  check("§536: …and the turn reads her word before the outdoors test can clear it",
+    /const named = !entered && turn\.scene\?\.room && turn\.scene\?\.setting \? roomHere\(turn\.scene\.setting, turn\.scene\.room\) : null;\n\s+if \(entered\) sceneSubPlace = entered;\n\s+else if \(named\) sceneSubPlace = named;\n\s+else if \(sceneSubPlace && leftTheRoom\(/.test(A));
+}
+
+/* ═════ §537 — A WANT IS WORDS ABOUT THEM, NOT A LETTER (CCODE-852; the one list §1.3, Aevi's F270, P92) ═════ */
+// Sol's page: "Cooler on day 4: you drew the stone gap and walked it up the hillside… (it went against what they want: "A")". The judge put the quest's letter
+// where the want goes, `readRegard` took any words that weren't a number, and it cost a real point.
+console.log("\n── §537 · a want is words about them (CCODE-852) ──");
+{
+  const R = await import("../engine/regard.js"), sol = { id: "sol", name: "Sol" }, rows = [{ person: sol, wants: [{ text: "the gap left shut" }] }];
+  const qs = [{ id: "stone", title: "The Stone Gap" }], read = want => R.readRegard(JSON.stringify({ people: [{ n: 1, it: "crossed", want, did: "you drew the stone gap and walked it up the hillside", against: "" }] }), rows, { quests: qs });
+  check("§537: ⛔ F270 the quest's letter where the want goes is no want: nothing is moved, and the reason is kept", ["A", "a.", "B)"].every(w => { const r = read(w); return r.found[0] === null && r.dropped[0]?.why === "it named nothing they want"; }));
+  check("§537: …nor is a quest's own name, a bare word for nothing, or a mark with no word in it", ["The Stone Gap", "stone", "none", "n/a", "—", "??"].every(w => read(w).found[0] === null));
+  check("§537: …while words about them are still taken, and a want by its number still reads from their list",
+    read("to keep the valley's water clean").found[0]?.want === "to keep the valley's water clean" && read(1).found[0]?.want === "the gap left shut" && read("rest").found[0]?.want === "rest");
+}
+
+/* ═════ §538 — THE CASE FILE HANDS THE GM WHAT HAS BEEN EARNED, NOT THE ANSWER (CCODE-853; the one list §1.4, spec §18) ═════ */
+// Spec §18: "The player never sees it. The Canon keeper can hand the GM the parts the player has earned." `casesForGM` handed over THE ANSWER whole, for open
+// questions, ones left lying and ones gone cold, and a GM that holds the answer leaks it. It keeps what it needs to place the clues; the answer is earned.
+console.log("\n── §538 · the case file hands the GM what has been earned (CCODE-853) ──");
+{
+  const K = await import("../engine/casefile.js"), ROPE = "who retied the tuck and sawed the line";
+  const quests = () => [{ id: "seal", title: "The Lawspeaker's Seal", status: "active", summary: "A lawspeaker in Harmonic Heights wants his seal read.", progress: ["Set out."], startedAt: "2026-12-12" }];
+  const vell = () => ({ id: "v", name: "Vell Saumblau", quests: quests(), npcRegistry: {}, establishedFacts: [], toCome: [] });
+  const ANS = "Ansel Orrow sawed the sledge line and retied the tuck";
+  const file = { n: 1, is: "mystery", to: 1, answer: ANS + ".", because: "He was paid.", by: ["Ansel Orrow"], why: "The crates were for the lawspeaker.",
+    clues: [{ what: "A pledge chit in his name", where: "the box beside the tally-board" }, { what: "Upper-store hemp in the cut end", where: "the third sledge" }], herring: "Aske's cuff-threads.", end: "Berrin names his brother." };
+  const c = vell(), { fresh } = K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }); K.fileCases(c, fresh, K.readCases(JSON.stringify({ cases: [file] }), fresh, K.actingOn(c, { quests: c.quests })), { day: 7 });
+  const id = c.caseFiles[0].id, told = () => K.casesForGM(c, { quests: c.quests }) || "";
+  check("§538: ⛔ an open question: the GM has what is still to be found and where, what points the wrong way and where it leads, and not the answer",
+    !told().includes(ANS) && /STILL TO BE FOUND: 1\) A pledge chit in his name \[the box beside the tally-board\]/.test(told()) && /POINTS THE WRONG WAY/.test(told()) && /it leads to: The Lawspeaker's Seal/.test(told()), told());
+  K.settleCase(c, { op: "clue", id, clue: 1 }, { day: 8 });
+  check("§538: …one clue found is told as found, and still no answer", /FOUND: 1\) A pledge chit/.test(told()) && !told().includes(ANS));
+  K.settleCase(c, { op: "clue", id, clue: 2 }, { day: 8 });
+  check("§538: …every clue found, and the answer is theirs: the GM has it now", told().includes(ANS) && /every clue found now shows/.test(told()), told());
+  // left lying, and cold
+  const d = vell(), k2 = K.keepOpen(d, [ROPE], { day: 7, quests: d.quests }); K.fileCases(d, k2.fresh, K.readCases(JSON.stringify({ cases: [file] }), k2.fresh, K.actingOn(d, { quests: d.quests })), { day: 7 });
+  const r = d.caseFiles[0]; r.on = false; r.at = "terrace"; r.seen = 7;
+  const far = K.casesForGM(d, { at: "far" }) || "";
+  check("§538: ⛔ left lying elsewhere, the GM has the question and not the answer", /left lying/.test(far) && !far.includes(ANS), far);
+  r.cold = 11; r.heard = K.CASE.heard; const cold = K.casesForGM(d, { at: "terrace" }) || "";
+  check("§538: ⛔ gone cold, nobody has the answer, the GM included; it knows what would open it again", /cold since day 11/.test(cold) && !cold.includes(ANS) && /WHAT WOULD OPEN IT AGAIN/.test(cold), cold);
+  check("§538: …and a case whose end is to go cold is closed without the answer handed over, while one that comes out has it",
+    /\$\{r\.ending === "cold" \? "" : `THE ANSWER: \$\{r\.answer\}\\n`\}/.test(rd("engine/casefile.js")));
+}
+
+/* ═════ §539 — THE WORLD'S PUBLIC FACE, THROUGH THE VIEWER'S RATING LENS (CCODE-854; the one list §1.5, SYSTEM_SPEC 25.3) ═════ */
+// 25.3: every table sees the arcs' public face, "always through the rating lens (§17)". Nothing rated it: it is authored, filled with names, read through masks,
+// and a generated arc's line was never looked at. Family tables can see it, so this is a safety row.
+console.log("\n── §539 · the public face through the rating lens (CCODE-854) ──");
+{
+  const CN = await import("../engine/canon.js"), WT = await import("../engine/worldtick.js"), WI = await import("../engine/whois.js"), A = rd("app.js");
+  const at = (preset, isMinor = false) => ({ rating: { preset, isMinor } }), plain = "The river folk are leaving the low banks before the rains.";
+  const gore = "The ferrymen were butchered on the landing and left for the tide.", lewd = "The Lantern House has become a brothel for the garrison.";
+  check("§539: an ordinary line is shown as it is, at every rating, and with no viewer nothing is lensed", ["G", "PG", "PG-13", "R"].every(p => CN.lensLine(plain, at(p)) === plain) && CN.lensLine(lewd, null) === lewd);
+  check("§539: ⛔ a line with gore in it is dialed down to its gist below PG-13, shown as it is at PG-13 and up",
+    CN.lensLine(gore, at("PG")) !== gore && /harsher than shown here/.test(CN.lensLine(gore, at("G"))) && !/butcher/i.test(CN.lensLine(gore, at("PG"))) && CN.lensLine(gore, at("PG-13")) === gore && CN.lensLine(gore, at("R")) === gore);
+  check("§539: ⛔ a line with sexual words in it is left out below R, minors included, and shown at R", CN.lensLine(lewd, at("PG-13")) === "" && CN.lensLine(lewd, at("PG-13", true)) === "" && CN.lensLine(lewd, at("R")) === lewd);
+  const content = { greaterArcs: [{ id: "tide", name: "The Turning Tide", currentStage: 1, stages: [{ stage: 1, name: "First Signs", publicFace: lewd }, { stage: 2, name: "Second", publicFace: plain }] }] }, ch = { worldState: { arcStageSeen: { tide: 1 } } };
+  const pub = (p) => WT.worldArcsPublic(content, ch, { profile: p })[0]?.publicFace;
+  check("§539: ⛔ the world's arcs, the state-of-the-world panel and the World tab, give the public face through this viewer's lens", pub(at("PG-13")) === "" && pub(at("R")) === lewd && pub(null) === lewd
+    && /worldArcsPublic\(CONTENT, character, \{ profile \}\)/.test(A) && /arcPeopleView\(character, CONTENT, \{ profile \}\)/.test(A) && /return worldArcsPublic\(content, character, \{ profile \}\)\.map/.test(rd("engine/worldtick.js")));
+  const card = WI.whoIs("tide", "arc", { ws: ch.worldState, content, character: ch, profile: at("PG-13") });
+  check("§539: …and so does the popup that says what an arc is, and the news of an arc moving", !(card?.lines || []).some(l => /brothel/.test(l)) && /roster: worldRoster\(ws, CONTENT\), faced: creaturesFaced\(\), profile \}/.test(A)
+    && /\$\{lensLine\(def\.publicFace \|\| "", profile\)\}/.test(rd("engine/worldtick.js")) && /await syncSharedWorld\(\{ character, content: CONTENT, profile \}\)/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

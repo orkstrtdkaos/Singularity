@@ -10510,7 +10510,7 @@ await (async () => {
   const wtSrc203 = readFileSync(join(root, "engine/worldtick.js"), "utf8");
   check("203P2 §3: the shared arc clock is a per-actor net vector via pushMergedFile (world/arcs), not forward-only", /world\/arcs\/valley\.json/.test(wtSrc203) && /pushMergedFile/.test(wtSrc203) && /byActor/.test(wtSrc203));
   const appSrc203 = readFileSync(join(root, "app.js"), "utf8");
-  check("203P2 §3: the world map renders the arc readout with direction (advanced/receded/contested)", /worldArcsPublic\(CONTENT, character\)/.test(appSrc203) && /class="world-arcs"/.test(appSrc203) && /receded/.test(appSrc203) && /contested/.test(appSrc203));
+  check("203P2 §3: the world map renders the arc readout with direction (advanced/receded/contested)", /worldArcsPublic\(CONTENT, character(?:, \{ profile \})?\)/.test(appSrc203) && /class="world-arcs"/.test(appSrc203) && /receded/.test(appSrc203) && /contested/.test(appSrc203));
 }
 
 // ---- SNG-207 Phase 1a: the GM knows the Repair panel's EXACT capability — no hallucinated / deflected fixes ----

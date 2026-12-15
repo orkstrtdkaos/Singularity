@@ -402,6 +402,17 @@ function softGist(text) {
   return first ? `${first} (the rest runs harsher than shown here)` : "carries an intensity dialed down for you";
 }
 
+/** ⛔ CCODE-854 (the one list §1.5; SYSTEM_SPEC 25.3: the public face, "always through the rating lens") — ONE LINE OF THE SHARED WORLD, AS THIS VIEWER MAY READ IT.
+ *  An arc's public face is the same at every table, family tables too, and nothing rated it: it is authored, then filled with names and read through masks,
+ *  and a generated arc's line was never looked at. Unrated, a line is judged by what it says: one with sexual words stands at R, one with gore at PG-13,
+ *  and `lensDecision` does the rest as it does for canon: shown, dialed down to its gist, or left out ("" ). No profile, no lens. Pure. */
+export function lensLine(text, profile = null) {
+  const t = String(text ?? ""); if (!t.trim() || !profile) return t;
+  const rated = SEXUAL_MARKERS.test(t) ? "R" : HARD_INTENSITY_MARKERS.test(t) ? "PG-13" : null;
+  const d = lensDecision(rated, ratingLevel(profile), t, { viewerIsMinor: isMinorProfile(profile) });
+  return d === "filter" ? "" : d === "adapt" ? softGist(t) : t;
+}
+
 /** The viewer's slice of the shared world: every canonical entity resolved through the rating-
  *  lens. 'show' → as-is; 'adapt' → re-narrated down (injected adaptFn(record,targetRating) if
  *  given, else the pure adaptView); 'filter' → dropped (absent). Returns

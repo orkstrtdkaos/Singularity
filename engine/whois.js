@@ -20,7 +20,8 @@ import { isDescriptiveNotName } from "./state.js";
 import { tierRank } from "./legends.js";
 import { peopleSaid } from "./affiliation.js";
 import { factParts, fullerFacts } from "./codex.js";
-import { givenNameAlias } from "./namematch.js";   // CCODE-400: the first name a narrator writes
+import { givenNameAlias } from "./namematch.js";
+import { lensLine } from "./canon.js";   // CCODE-854: an arc's public face, through the viewer's rating lens   // CCODE-400: the first name a narrator writes
 
 const TIER_MEANING = {
   mythic: "mythic — the world has a story about them, and only a handful ever get one",
@@ -213,7 +214,7 @@ export function thingIs(id, { character = {} } = {}) {
 }
 
 /** Answer for one id. Returns { label, kind, lines[], codexId } or NULL when the world knows nothing. */
-export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster = [], faced = [] } = {}) {
+export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster = [], faced = [], profile = null } = {}) {
   // ⛔ CCODE-395: the three kinds that had no answer — asked of the same records the rest of this module reads
   if (kind === "place") return placeIs(id, { content, character });
   if (kind === "creature") return creatureIs(id, { content, faced });
@@ -231,8 +232,8 @@ export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster 
     const lines = [];
     if (def?.name) lines.push(`${def.name} — stage ${stage} of ${(arc.stages || []).length}`);
     // ⛔ publicFace only. The arc's `truth` is sealed and is not the player's to read from a popup.
-    if (def?.publicFace) lines.push(def.publicFace);
-    else if (arc.tendency) lines.push(arc.tendency);
+    const face = lensLine(def?.publicFace || arc.tendency || "", profile);
+    if (face) lines.push(face);
     return lines.length ? { label: arc.name, kind: "arc", lines, codexId: null } : null;
   }
 

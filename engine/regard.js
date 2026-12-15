@@ -192,6 +192,14 @@ Reply with one JSON object and nothing else, one line for each person: {"people"
     counted.length ? `COUNTED ALREADY, so don't count it again:\n${counted.map(c => `- ${c}`).join("\n")}` : null].filter(Boolean).join("\n\n");
   return { system, user };
 }
+/** ⛔ CCODE-852 (Aevi's F270, P92; the one list §1.3) — A WANT IS WORDS ABOUT THEM. Sol's page said she was crossed against what she wants: "A". The judge put
+ *  the quest's letter where the want goes, any words were taken, and it cost a real point. A letter, a quest's own name, or nothing with a real word in it is no want. Pure. */
+function wantWords(s, quests = []) {
+  const t = String(s || "").trim(), plain = t.toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim();
+  if (!/\p{L}{3,}/u.test(t) || /^[a-j][.)]?$/i.test(t) || /^(?:none|nothing|no one|nobody|unknown|null|n a|same|neither|served|crossed)$/.test(plain)) return "";
+  if ((quests || []).some(q => [q?.title, q?.id].some(n => n && String(n).toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim() === plain))) return "";
+  return t;
+}
 /** The answer, bounded and held against the same rules: `rows[i].found` as a verdict for `stand`, or null for "neither"; `sides` is the quest each is against, "" for somebody who has turned, or null when it says nothing new; `dropped` is what it said that wasn't taken. Null when there is no answer in it. Pure. */
 export function readRegard(raw, rows, { quests = [], you = "", character = null } = {}) {
   let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
@@ -201,7 +209,7 @@ export function readRegard(raw, rows, { quests = [], you = "", character = null 
     const i = Number(x?.n) - 1, row = rows[i]; if (!row || sides[i] !== undefined) continue;
     const q = quests["ABCDEFGHIJ".indexOf(String(x.against || "").trim().charAt(0).toUpperCase() || "?")] || null; sides[i] = /^turned\b/i.test(say(x.against)) ? "" : /^[a-j]\.?$/i.test(String(x.against || "").trim()) && q ? q.id : null; fails[i] = say(x.fails, 120);
     const did = low(x.it); if (did !== "served" && did !== "crossed") continue;
-    const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : say(x.want, 120)), by = say(x.did, 140), sacrifice = realCost(x.cost, you), no = why => dropped.push({ name: row.person.name, did, by, why });
+    const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : wantWords(say(x.want, 120), quests)), by = say(x.did, 140), sacrifice = realCost(x.cost, you), no = why => dropped.push({ name: row.person.name, did, by, why });
     if (!want) { no("it named nothing they want"); continue; }
     if (!by) { no("it didn't say what was done"); continue; }
     if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }

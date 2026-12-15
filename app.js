@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.3";
+const APP_VERSION = "2.39.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -496,7 +496,7 @@ function showStandingHere(communityId) {
 function whoIsCtx() {
   const ws = character?.worldState || {};
   // CCODE-395: `faced` is what a creature's card rests on — this character's own encounter records, and nothing else
-  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced() };
+  return { ws, content: CONTENT, character, roster: worldRoster(ws, CONTENT), faced: creaturesFaced(), profile };   // CCODE-854: the viewer, for the rating lens
 }
 
 /** The popup itself. Deliberately shaped like the roll breakdown: what it is, what is known, and a way
@@ -8755,7 +8755,7 @@ async function maybeTick() {
   } catch (e) { console.warn("[wake-gen] skipped:", e?.message); }
   // ⛑ CCODE-728: a hinge person the arc's birth minted is live this session, as a person the GM asked for is
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
-  await syncSharedWorld({ character, content: CONTENT }); // one valley for everyone (no-op without sync)
+  await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });
   const offscreen = await advanceGeneratedOffscreen({ character, content: CONTENT, model: worldTickModel() }); // SNG-BATCH-9 Phase 2 + SNG-198B: your grown world AND the people/great figures you know moved on while away (SNG-242: in-play world-tick model switch)
@@ -14331,7 +14331,11 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // road. ⛑ A new scene that opens in the room it closed in says so in its setting, and that is the one time the memory answers.
   { const entered = enteredThisBeat(character, location.id, enteredBefore)
       || (!sceneSubPlace && enteredBefore && String(turn.scene?.setting || "").toLowerCase().includes(enteredBefore.name.toLowerCase()) ? enteredBefore : null);
+    // ⛔ CCODE-851 (Aevi's F273, P91, S50): the GM named the room, "The Chain-Ferry Landing", over "Outdoors on the chain-ferry apron…", and the outdoors test
+    // cleared it before anybody read what she sent. The room the GM names, when it is one we know, wins.
+    const named = !entered && turn.scene?.room && turn.scene?.setting ? roomHere(turn.scene.setting, turn.scene.room) : null;
     if (entered) sceneSubPlace = entered;
+    else if (named) sceneSubPlace = named;
     else if (sceneSubPlace && leftTheRoom(turn.scene?.setting, sceneSubPlace.name) && !leftTheRoom(sceneState?.setting, sceneSubPlace.name)) sceneSubPlace = null;
     else if (turn.scene?.setting && !leftTheRoom(sceneState?.setting, sceneSubPlace?.name)) sceneSubPlace = roomHere(turn.scene.setting, turn.scene.room); }   // CCODE-837 (F48): …and one shed is left by going into another
   /* ⛔ SNG-681 F3 — A MEETING OR AN ARRIVAL OPENS A FILM, and this is the one beat that knows both happened.
@@ -20631,7 +20635,7 @@ function renderMapWorld() {
   // The arcs' hidden direction stays sealed; only the current stage's public face shows. An arc can be pushed
   // BOTH ways: ⤴ advanced, ⤵ receded (pulled back — a feature of a shared world, not a bug), ⚔ contested
   // (this world and the rest of the valley pulling opposite ways).
-  const arcs = worldArcsPublic(CONTENT, character);
+  const arcs = worldArcsPublic(CONTENT, character, { profile });   // CCODE-854: the public face through this viewer's rating lens
   const arcMark = a => a.contested ? "⚔" : a.direction === "advanced" ? "⤴" : a.direction === "receded" ? "⤵" : "";
   const arcCls = a => a.contested ? "contested" : a.direction === "advanced" ? "advanced" : a.direction === "receded" ? "receded" : "";
   const arcPanel = arcs.length ? `<div class="world-arcs">
@@ -28916,7 +28920,7 @@ function renderBandsTab() {
 function renderWorldTab() {
   bannerFrom("events");   // CCODE-355: the world tab shows what happened in it
   chrome(worldTabHtml({
-    arcs: arcPeopleView(character, CONTENT),
+    arcs: arcPeopleView(character, CONTENT, { profile }),   // CCODE-854: through this viewer's rating lens
     foot: worldPeopleFooter(character, CONTENT),
     effects: effectsInPlainWords(arcEffectsNow()),   // SNG-273: what the world is doing, in plain words
     name: character.name,

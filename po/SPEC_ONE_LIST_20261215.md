@@ -18,15 +18,15 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 
 ## 1 · Where the game says something that isn't true
 
-**1.1 Settings ticks three things a player doesn't have** (F261). The page shows "People who think for themselves", "The Canon keeper" and "Each telling checked" as switched on, but minds run only in developer play. Show what's actually on for this player. This is first because a player reads it as a promise.
+**1.1 Settings ticks three things a player doesn't have** (F261). ✅ **2.39.2** (CCODE-849). The page shows "People who think for themselves", "The Canon keeper" and "Each telling checked" as switched on, but minds run only in developer play. Show what's actually on for this player. This is first because a player reads it as a promise.
 
-**1.2 The header forgets the room** (F273, P91; F266, P90). The GM names the room and the header drops it on the next beat, or flickers between "Tide Steps" and "the sealed slot" while the character kneels in one spot. The fix is: the GM's named room wins, and an absent `room` keeps the last one.
+**1.2 The header forgets the room** (F273, P91; F266, P90). ✅ **2.39.4** (CCODE-851; F266 in 2.39.2). The GM names the room and the header drops it on the next beat, or flickers between "Tide Steps" and "the sealed slot" while the character kneels in one spot. The fix is: the GM's named room wins, and an absent `room` keeps the last one.
 
-**1.3 A want that is only a letter** (F270, P92). The regard judge stored a quest's letter "A" as what someone wants, and `readRegard` accepts any words. Reject a want that isn't words about the person.
+**1.3 A want that is only a letter** (F270, P92). ✅ **2.39.4** (CCODE-852). The regard judge stored a quest's letter "A" as what someone wants, and `readRegard` accepts any words. Reject a want that isn't words about the person.
 
-**1.4 The case file gives the GM the whole answer** (§18, audit 7). `casesForGM` hands over the answer whole, not just the parts earned through the keeper. Spec §18 is why the answer is hidden: a GM that holds it leaks it. Pass only what's been earned.
+**1.4 The case file gives the GM the whole answer** (§18, audit 7). ✅ **2.39.4** (CCODE-853). `casesForGM` hands over the answer whole, not just the parts earned through the keeper. Spec §18 is why the answer is hidden: a GM that holds it leaks it. Pass only what's been earned.
 
-**1.5 The public face isn't read through the rating lens** (25.3, audit 1). The shared world shows a `publicFace` that was never passed through the rating lens. Family tables can see it, so this is a safety row.
+**1.5 The public face isn't read through the rating lens** (25.3, audit 1). ✅ **2.39.4** (CCODE-854). The shared world shows a `publicFace` that was never passed through the rating lens. Family tables can see it, so this is a safety row.
 
 **1.6 Docs that say "built" where the code disagrees** (audit, "Where a doc says built"):
 - **Each return costs more** (B25). A successful retrieval never raises `priorRaisings`. Make `resolveRetrieval` raise it, as HOW_IT_WORKS §6 says. (CCode #5, checked.)
@@ -49,7 +49,7 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 
 **1.10 The island's names overprint on a phone** (F272, P93). At 390 px the rim names pile up on the left. Apply the prototype's "only where there's room" rule to the rim names too.
 
-**1.11 Small truths in the text.** The GM's voice leaks a rank name (F267). Plurals in the news: "The Seraphic Orders's" and "has lost" (F268). "Go back to The Thin Door" is offered inside The Thin Door (F260).
+**1.11 Small truths in the text.** The GM's voice leaks a rank name (F267). Plurals in the news: "The Seraphic Orders's" and "has lost" (F268, ✅ **2.39.2**). "Go back to The Thin Door" is offered inside The Thin Door (F260, ✅ **2.39.2**).
 
 ## 2 · Finish what's half built
 

@@ -301,6 +301,8 @@ export function leftTheRoom(setting, room) {
   return /^(?:outdoors|outside|out of doors|in the open|on the (?:[\w'’-]+\s+){0,3}(?:road|path|trail|track))\b/.test(s);
 }
 
+/** A setting that puts them under a roof: it opens "Indoors" or "Inside", or is inside something without opening out of doors. */
+const INDOORS = /^(?:indoors|inside|within)\b|^(?!outdoors|outside|out of doors|in the open)[^.]*\binside\b/i;
 const roomPlain = (s) => String(s || "").toLowerCase().replace(/[’']s\b|[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "");
 /** A room's own words: "Pell's Tar Kettle" is its tar kettle, whoever has it. */
 const roomWords = (name) => { const s = String(name || ""), own = roomPlain(s.replace(/\b\p{Lu}[\p{L}]*[’']s\b/gu, " ")).split(" ").filter(w => w.length > 2 && !/^(?:the|and|of|in|at|on)$/.test(w)); return own.length ? own : roomPlain(s).split(" ").filter(w => w.length > 2); };
@@ -310,6 +312,9 @@ const A_SPOT = /\b(?:house|home|cottage|room|kitchen|yard|garden|stable|barn|cel
  *  GM was told she was inside it, with the kettle three sheds off ticking beside her. → the room to show (one of `known`, or `room` itself), or null for the place with no room.
  *  `said`: what the reply calls the spot, null for the open, undefined when it didn't say. ⛑ Without it the setting answers: the room it names; else the one on the header, until the setting opens in some other building. Pure. */
 export function roomNow(setting, room, known = [], said = undefined) {
+  // ⛔ CCODE-851 (Aevi's F273, P91): "no room" was read as "in the open", so going through the sealed slot lost it under "Indoors, thirty paces inside the opened seam
+  // beneath the hillside…", and the header flickered between the slot and Tide Steps with Maren kneeling in one spot. Indoors, the setting answers instead.
+  if (!said && said !== undefined && INDOORS.test(String(setting || "").trim())) said = undefined;
   const list = (known || []).filter(r => r?.name), text = ` ${roomPlain(setting)} `, inText = (w) => text.includes(` ${w} `);
   const of = (name) => { const n = roomPlain(name), w = roomWords(name); return list.find(r => roomPlain(r.name) === n) || list.find(r => { const x = roomWords(r.name); return x.length && w.length && (x.every(y => w.includes(y)) || w.every(y => x.includes(y))); }) || null; };
   // ⛔ CCODE-849 (Aevi's P90, F266, F48's family): "in the open" kept the room only when its whole name stood in the setting word for word, so "…at the foot of the sealed
@@ -322,7 +327,7 @@ export function roomNow(setting, room, known = [], said = undefined) {
   if (roomWords(room.name).some(w => w.length > 3 && !A_SPOT.test(w) && inText(w))) return room;   // CCODE-839 (F48 again): "the quiet wall of the Public Arcade… a row of low desks" is still the Ledger Desks, and a reload said the arcade
   const other = list.filter(r => r.slug !== room.slug && roomWords(r.name).length > 1 && roomWords(r.name).every(inText)).sort((a, b) => roomWords(b.name).length - roomWords(a.name).length)[0];
   if (other) return other;
-  const opens = ` ${roomPlain(String(setting).split(/[,.;:—]/)[0])} `;
+  const opens = ` ${roomPlain(String(setting).replace(/^\s*(?:indoors|inside)\s*[,.;:—]\s*/i, "").split(/[,.;:—]/)[0])} `;   // CCODE-851: "Indoors, in the inn's common room" opens in the inn
   return A_SPOT.test(opens) && !roomWords(room.name).some(w => opens.includes(` ${w} `)) ? null : room;
 }
 

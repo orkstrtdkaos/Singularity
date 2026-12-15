@@ -671,7 +671,7 @@ export const GM_CONTEXT = [
     reachedBy: "a factUpdates line with \"due\", or one that binds somebody to an hour", spec: "CCODE-811 (Aevi's architecture §12b)", views: ["turn"],
     say: v => `## WHAT IS STILL TO COME (HARD, see DUE)\n${v}`,
     build: (env) => comingForGM(env.character, hoursAt(env.time)) },
-  { key: "caseDetail", slot: "so", changes: "turn", builder: "casefile.casesForGM", carries: ["what lies behind each question the scene has open: its answer, what is still to be found and where, what points the wrong way, where it leads, and how many tellings it has left", "a line for each one left lying"],
+  { key: "caseDetail", slot: "so", changes: "turn", builder: "casefile.casesForGM", carries: ["what lies behind each question the scene has open: what is still to be found and where, what has been found, its answer only once every clue is, what points the wrong way, where it leads, and how many tellings it has left", "a line for each one left lying"],
     reachedBy: "the scene's own `threads`, once the case-file call has answered for them", spec: "CCODE-824 (Aevi's architecture §18)", views: ["turn"],   // ⛔ never when the player asks the GM: they are the one listening
     say: v => `## WHAT LIES BEHIND THE OPEN QUESTIONS (HARD, for you alone, see BEHIND)\n${v}`,
     build: (env) => env.app.casesNow?.() ? casesForGM(env.character, { quests: questsForGMView(env.character, env.CONTENT.quests), aside: env.character._caseAside || null, ...whoAndWhere(env) }) : null },

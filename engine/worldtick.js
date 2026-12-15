@@ -72,7 +72,7 @@ import { tickWork, workMods, workTable, workersAt } from "./holdwork.js";   // �
 import { payAt, saidPaid } from "./money.js";   // ⛔ CCODE-450: those at standing work are paid, in the money of the hold's place
 import { buildFunctionIndex } from "./functions.js";     // the verb → family index the dice read a person's crafts through
 import { seedArc, fomentArc, surfaceableArcs, markSurfaced, seasonalPressure } from "./latentarcs.js"; // SNG-191 §7: the world's own agenda
-import { ensureCanonStore, promotionCandidates, promoteInto, canonForViewer, applyCanonLook } from "./canon.js";   // CCODE-422: where a look lands
+import { ensureCanonStore, promotionCandidates, promoteInto, canonForViewer, applyCanonLook, lensLine } from "./canon.js";   // CCODE-422: where a look lands
 import { heldToSend, foldHeld, takeHeld } from "./held_world.js";   // CCODE-769: what a craft made a whole people believe
 
 const NEWS_CAP = 20;
@@ -137,7 +137,7 @@ export function arcStageNow(content, character, arcId) {
  *  DIRECTION the world has moved (advanced / receded / held) and whether it is CONTESTED (this actor and the
  *  rest of the valley pushing opposite ways) — a receding or contested arc is a feature of a shared world,
  *  not a bug. Structured data reused by the GM block and the player-facing world-map readout. */
-export function worldArcsPublic(content, character) {
+export function worldArcsPublic(content, character, { profile = null } = {}) {   // CCODE-854: `profile`, the viewer, whose rating lens the public face goes through
   return (content?.greaterArcs || []).map(arc => {
     const base = arc.currentStage ?? 1;
     const total = (arc.stages || []).length || 1;
@@ -186,7 +186,7 @@ export function worldArcsPublic(content, character) {
       // this character has unlocked and applies the mask, so a line that would name Lucifer names Eosphor until
       // the save knows him. ⛑ `lineKnown`/`power` come from SNG-641's mark confirmation, which is the next item:
       // until it lands they are false and null, and the reading is exactly the `publicFace` it always was.
-      publicFace: (reading?.lines || []).map(l => l.text).join(" ") || def?.publicFace || arc.tendency || "", // tendency is the authored fallback surface line (not the sealed truth)
+      publicFace: lensLine((reading?.lines || []).map(l => l.text).join(" ") || def?.publicFace || arc.tendency || "", profile), // tendency is the authored fallback surface line (not the sealed truth)
       reading: reading ? { stageName: reading.stageName, layers: reading.lines.map(l => l.layer) } : null,
       moved: stageNum !== base, direction, contested,
     };
@@ -218,7 +218,7 @@ export function attentionWord(weight) {
   return w >= 4 ? "consumed by" : w >= 3 ? "focused on" : w >= 2 ? "attending to" : "aware of";
 }
 
-export function arcPeopleView(character, content = {}) {
+export function arcPeopleView(character, content = {}, { profile = null } = {}) {
   const ws = character?.worldState || {};
   const roster = worldRoster(ws, content);
   const byId = new Map(roster.map(f => [f.id, f]));
@@ -259,7 +259,7 @@ export function arcPeopleView(character, content = {}) {
   // ⛔ SNG-597 §3: someone travelling with the player is marked on this tab, so a line about them reads as a person you know
   const withYou = new Map(boundFigures(character, { content, roster }).map(b => [b.figureId, b.companionName]));
 
-  return worldArcsPublic(content, character).map(arc => {
+  return worldArcsPublic(content, character, { profile }).map(arc => {
     const raw = Object.entries(ws.epicArcPushes || {})
       .filter(([, r]) => r?.arcId === arc.arcId && Number(r.push))
       .map(([id, r]) => ({ ...who(id), push: Number(r.push), dir: Number(r.push) > 0 ? 1 : -1 }))
@@ -1301,7 +1301,7 @@ export function collapseLedgerEvents(entries = [], { withinMinutes = 20, overlap
   return out;
 }
 
-export async function syncSharedWorld({ character, content }) {
+export async function syncSharedWorld({ character, content, profile = null }) {   // CCODE-854: `profile`, so an arc's news is read through the viewer's lens
   if (!syncEnabled() || !character.worldState) return { synced: false };
   const ws = character.worldState;
   const news = [];
@@ -1462,7 +1462,7 @@ export async function syncSharedWorld({ character, content }) {
           const arc = findGreaterArc(content, arcId);
           const def = arc && (arc.stages || []).find(s => s.stage === after);
           const verb = after > before ? "moved forward to" : "was pushed back to";
-          if (arc && def) news.push({ text: `Across the valley, ${arc.name} ${verb} ${def.name || `stage ${after}`}: ${def.publicFace || ""}`.trim(), worldDay: absoluteWorldDay() });
+          if (arc && def) news.push({ text: `Across the valley, ${arc.name} ${verb} ${def.name || `stage ${after}`}: ${lensLine(def.publicFace || "", profile)}`.trim(), worldDay: absoluteWorldDay() });
         }
       }
     }

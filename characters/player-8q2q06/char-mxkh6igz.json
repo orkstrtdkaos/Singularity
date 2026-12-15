@@ -1823,6 +1823,30 @@
             "because": "read in them by Cold-Read"
           }
         ]
+      },
+      "craftsAsked": {
+        "steady exact reading aloud under pressure": 168
+      },
+      "ownCrafts": {
+        "own-composed-recitation": {
+          "id": "own-composed-recitation",
+          "name": "Composed Recitation",
+          "description": "Quill can read written text aloud with clarity and precision even in stressful or chaotic conditions, rendering inscriptions, documents, or instructions accurately without stumbling. Works only on text that is physically present and legible.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "deciphering unknown languages, interpreting meaning, or recalling text from memory",
+          "narrationHints": "Quill can read written text aloud with clarity and precision even in stressful or chaotic conditions, rendering inscriptions, documents, or instructions accurately without stumbling. Works only on…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "steady exact reading aloud under pressure",
+          "gainedDay": 168
+        }
       }
     },
     "the-woman-on-the-steps": {
@@ -1921,7 +1945,7 @@
         "locationId": null,
         "day": 5
       },
-      "relationship": 6,
+      "relationship": 5,
       "history": [
         "[d5] Read each line of the first leaf back as Vell set it down and confirmed all three; let the Kept Hunger comparison stand in the record.",
         "[d5] Wrote her own name to the first leaf as witness; wants Corvin to have the leaf before the hall does.",
@@ -1959,7 +1983,22 @@
         "primary": "verist"
       },
       "domainsSource": "derived",
-      "roleSince": 166
+      "roleSince": 166,
+      "regard": {
+        "log": [
+          {
+            "day": 7,
+            "scene": "17:7",
+            "turn": 20,
+            "did": "crossed",
+            "by": -1,
+            "how": "you had his account read aloud before he could speak or shape it",
+            "want": "that this stays hidden: my hand in sealing both and feeding What Wakes Beneath",
+            "from": "mind",
+            "secret": true
+          }
+        ]
+      }
     },
     "dray-pell": {
       "id": "dray-pell",
@@ -12202,8 +12241,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797367461183,
-  "rev": 584,
+  "updatedAt": 1797367464984,
+  "rev": 587,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -15681,8 +15720,8 @@
     }
   },
   "_fireTests": {
-    "at": "2026-12-14T23:05:26.861Z",
-    "build": "2.37.8",
+    "at": "2026-12-15T20:44:22.537Z",
+    "build": "2.39.22",
     "results": [
       {
         "op": "jobOps",
@@ -18179,11 +18218,11 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 28,
+    "asked": 29,
     "failed": 0,
-    "ms": 42469,
-    "read": 90705,
-    "wrote": 2009,
+    "ms": 43589,
+    "read": 93910,
+    "wrote": 2026,
     "against": 1,
     "out": 1,
     "untold": 0,
@@ -18524,7 +18563,8 @@
         "turns": 1,
         "costed": 1,
         "plain": 27252,
-        "kept": 66240
+        "kept": 66240,
+        "checked": 1
       }
     }
   },
@@ -18615,14 +18655,14 @@
     },
     "n": 20,
     "since": "2026-12-14T23:05:27.540Z",
-    "beats": 20,
-    "asked": 19,
+    "beats": 21,
+    "asked": 20,
     "failed": 0,
-    "ms": 32027,
-    "read": 26061,
-    "wrote": 2724,
+    "ms": 35508,
+    "read": 27985,
+    "wrote": 3024,
     "up": 1,
-    "down": 3,
+    "down": 4,
     "held": 6,
     "talk": 0,
     "moves": [
@@ -18749,6 +18789,19 @@
         "held": "",
         "from": "mind",
         "secret": true
+      },
+      {
+        "day": 7,
+        "id": "ilse-corvane-hathe",
+        "name": "Ilse Corvane Hathe",
+        "was": 6,
+        "by": -1,
+        "now": 5,
+        "want": "that this stays hidden: my hand in sealing both and feeding What Wakes Beneath",
+        "how": "you had his account read aloud before he could speak or shape it",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [
@@ -18770,6 +18823,13 @@
         "day": 7,
         "name": "Corv Quarrie",
         "by": "you asked him plainly to stay at your back, and trusted him with it",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 7,
+        "name": "Corv Quarrie",
+        "by": "you asked for his account read exact, not helpful, before anything else",
         "why": "that was talk",
         "mind": true
       }

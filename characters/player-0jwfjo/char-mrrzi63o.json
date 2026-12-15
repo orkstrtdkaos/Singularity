@@ -64,7 +64,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 100,
+  "energy": 95,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -10923,8 +10923,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377427611,
-  "rev": 356,
+  "updatedAt": 1797377443346,
+  "rev": 357,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11500,7 +11500,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 38,
+    "the_center": 39,
     "the_palelands": 3
   },
   "practice": {
@@ -12483,9 +12483,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 4,
+    "acts": 5,
     "sent": {
-      "scene": 3,
+      "scene": 4,
       "journey": 1
     },
     "missed": 1,
@@ -12727,7 +12727,35 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "Your belly is hollow because you rationed hard yesterday to make the supplies stretch. You ate half-portions to keep the pack weight down and the pace fast, knowing Ragnar drew pursuit away but not knowing how long the leash would stay drawn. It is a choice, not a deprivation. You move faster on short rations than on a full belly; fear reads the math the same way hunger does.",
+      "clues": [
+        {
+          "what": "The pack sits heavier in the shoulders than it should, the way it does when what is in it has not moved in days.",
+          "where": "On your back, where you have been carrying it since the Crossing."
+        },
+        {
+          "what": "A piece of bread wrapped in cloth, half the size of what Doss Halveck gave you yesterday, gnawed down to the crust.",
+          "where": "In the outer pocket of the Traveler's Pack, if you reach for it now."
+        },
+        {
+          "what": "Freki's ribs showing faint through his coat, the same as yours—a hound does not eat better than the hand that holds him.",
+          "where": "Visible when he shifts his weight on the verge, waiting for you to decide about the cairn."
+        }
+      ],
+      "why": "An ordinary body doing what sense demands when the creditor's hand is still closing. It will pass when the road allows it.",
+      "herring": "The road is empty and peaceful, the sun is clear, and a resting place has appeared exactly when a weary walker needs one. It seems like the journey might ease now.",
+      "really": "It will not. The road ahead is twenty days. You have made perhaps one of them, and the pace will break if the rations do not stretch further than they have. This calm is the kind that comes before the work gets harder.",
+      "end": "By the time you reach the Mudrun, your body will have made the shortage plain. Someone there will remark on how thin you have drawn, or Maret will read it in your face without being told.",
+      "ending": "obvious",
+      "left": {
+        "how": "obvious",
+        "what": "If you turn back now, the shortage becomes common knowledge in the Crossing within two days. If you push on, it becomes a thing you learn to live with.",
+        "days": 3
+      },
+      "since": 6,
+      "filed": 4
     }
   ],
   "_caseNo": 5,
@@ -12984,5 +13012,11 @@
   "_placeSlip": {
     "id": "the_crossing",
     "name": "The Crossing"
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
   }
 }

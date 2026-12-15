@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–54; last 2026-12-15 15:10 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–55; last 2026-12-15 17:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,20 +209,26 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
-| 2.39.23 | CCODE-878: a person's time runs on the world clock | ⬜ Not opened on it yet: Maren's people should keep their levels when she loads. ✅ CI green again (**P123**) |
+| main (no bump) | PR #43: the chase panel's small print; "Hide moves" 24 px; FAIL and Read aloud readable (F329) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px, the fight panel with it. ⬜ Not yet seen live |
+| main (no bump) | PR #42: a choice that asks somebody to do the work shows their odds and "…'s roll" (F324) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px with the save it went wrong on (70, the number the live roll used). ⬜ Not yet seen live (no such choice came) |
+| 2.39.27 | CCODE-883 to 885: a finished story lets its questions go; a gift takes no room; a stretched offer says so | ✅ **S55, live, Maren:** six files let go, and the pit's questions stay open and aren't Ysenkar's; "9 of 9… and 7 more that take no room"; Under-Song priced as "Well past it". Look again at a wholly new place |
+| 2.39.26 | CCODE-882: the census reads the code | ✅ In CI (P123's last line). Nothing to see in play |
+| 2.39.25 | CCODE-880, 881: the fight card's word from the forecast; a companion's own roll | ✅ **S55:** "modest" over ~10 of 56, ~17 at worst; "Marrow's roll — 87 vs 48", no energy. Left over: which dice, and Marrow's own craft (**F325 → P124**) |
+| 2.39.24 | CCODE-879: a helper's roll is theirs; the card says who it weighs | ✅ **S55:** "Corvane Ledgerlow's roll", and the box behind "why?" in his name. But an invitation counts as his work (**F326 → P125**) |
+| 2.39.23 | CCODE-878: a person's time runs on the world clock | ◐ S55: Maren opened cleanly and nobody came a level up; her people's records hold no dated level to compare. ✅ CI green again (**P123**) |
 | main (no bump) | PR #41: the fight's review card says which move; a finisher is named once (F322) | ✅ Merged, S54: smoke, how_it_works (6885 ok) and CI green on the tree merged with 2.39.23; looked at headless at 1264, 768 and 390 px. ⬜ Not yet seen live |
 | 2.39.22 | CCODE-877: people grow by the weight of what they did | ⬜ Needs a season of work: Silas's people, or a band |
 | 2.39.21 | CCODE-876: who comes for a group | ◐ The card sizes the foe against the group ✅ (live session; S54). ⬜ How often they come, on a road with company |
-| 2.39.20 | CCODE-875: a modest fight, softened and priced | ◐ The price line ✅ (live session; S54). One fight: forecast ~10 health and ~28 energy, real 0 and 7. ❌ The words over it still argue with it: "you should win this" over "3 times in 10, it puts you down" (**F321 → P122**) |
-| 2.39.19 | CCODE-874: the helper's own sheet rolls the work (U55) | ◐ A person ✅ (the live session's Corv; S54's Corvane, 40 in 100, no energy). ❌ A companion: all nine roll on the player (**F320 → P121**). The roll doesn't say whose it is (**F318 → P120**) |
-| 2.39.18 | CCODE-873: Insight pays a skill point at 7 and 14 | ✅ S53, Maren's save in a local copy: 1 point on load. But nowhere to spend it (**F317 → P117**) |
+| 2.39.20 | CCODE-875: a modest fight, softened and priced | ◐ The price line ✅ (live session; S54). One fight: forecast ~10 health and ~28 energy, real 0 and 7. ✅ The words agree since 2.39.25 (S55) |
+| 2.39.19 | CCODE-874: the helper's own sheet rolls the work (U55) | ◐ A person ✅ (the live session's Corv; S54's Corvane, 40 in 100, no energy). ✅ A companion, and whose roll it is, since 2.39.25 (S55) |
+| 2.39.18 | CCODE-873: Insight pays a skill point at 7 and 14 | ✅ S53, Maren's save in a local copy: 1 point on load. Room for it since 2.39.27 (P117) |
 | 2.39.17 | CCODE-872: "This is done" asks the GM; a level fills the bars and the wound stays | ◐ The level line ✅ (live session, Vell to 13). ⬜ "This is done" needs a story to end; ⬜ a level with a wound |
 | 2.39.14 to 2.39.16 | CCODE-867, 870, 871: the words box filled in; every picture the Author page's way | ⬜ Pictures are off for the runs. Erik's or the live session's |
 | 2.39.13 | CCODE-869: the cached order for everybody | ◐ S53: nine turns, 15 to 28 s, nothing against the record that I saw. The dev line doesn't say how much was read back |
 | 2.39.12 | CCODE-868: a lead handed over is taken; one picture for a place | ✅ S53, twice, in the same beat. ⬜ the picture (off here) |
 | 2.39.11 | CCODE-866: easy is easy; one's own work; the gut read; free plan steps; road gear | ✅ S53: a free step in a plan; one's own work ("very easy: your own work +30"). ⬜ The floor and the gut read need somebody green; ⬜ road gear on a long leg |
 | 2.39.10 | CCODE-865: a power in its world | ⬜ Pictures (Erik's) |
-| 2.39.9 | CCODE-864: a new use costs energy and risk; the ceilings; each return | ◐ S53: the ⚙ shows the three prices ✅ (its words fixed, F311); an offered single craft isn't marked new (**F316 → P116**). ⬜ Ceilings, returns |
+| 2.39.9 | CCODE-864: a new use costs energy and risk; the ceilings; each return | ◐ S53: the ⚙ shows the three prices ✅ (its words fixed, F311); an offered single craft is marked since 2.39.27 ✅ (S55). ⬜ Ceilings, returns |
 | main (no bump) | PR #39: the ⚙ folds with its turn; a plan says all the energy it took; a stretched craft says so (F310–F312). PR #40: a new version's offer doesn't close the screen you're on, and reads as a sentence (F314, F315) | ✅ Merged, S53: smoke, how_it_works and CI green on the merged trees; looked at headless at 1264, 768 and 390 px. ✅ Both live on the site, S53 |
 | main (no bump) | PR #37: the act box grows with the act (F305). PR #38: the people opposite aren't "closed" in creation or on the wheel (F306) | ✅ #37 live, S52 (638 px). #38: looked at headless at 1264 and 390 px, merged 11:14, and the circle read live at 638 px |
 | 2.39.7 | CCODE-862 (one list §2.1): Power looks on the Author page | ✅ Live session, 10:40: seven drawn, none approved. ✅ S52: the section at 1264 and 390 px. F303 (light powers on dark ground), U60, U61 |
@@ -294,29 +300,40 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U57 (Session 44): "you can bring 1 forward" when nobody can.** The Party tab and the telling say it, but Sol's bond doesn't allow forward and her card says only "closeness is what earns". Wording: name the rung it takes ("comes forward at ally; she's friendly")? Your words, then CCode.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
-- **U62 (Session 53): almost nothing is in doubt at level 8.** 20 of 31 choices with odds read 90 or 95; two read under 50. Should an unknown place, or a first time, count as harder than easy? Or is that what level 8 feels like?
+- **U63 (Session 55): a Threnodist pays the far price for the Threnodists' crafts** (Made Elegy 4 points, a Cogitant's Ignore Me 1), because her crafts are Figurist. Right by the wheel; should her own people count as near?
+- **P127, one line of it (Session 55): should a beast's chase draw blood?** The panel says "breath, not blood"; a lost beat takes health.
+- **U62 (Session 53; S55 the same, 21 of 30 at 90 or 95): almost nothing is in doubt at level 8.** 20 of 31 choices with odds read 90 or 95; two read under 50. Should an unknown place, or a first time, count as harder than easy? Or is that what level 8 feels like?
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 55 (2.39.27, Maren); details in the log, rows P124 to P128:**
+- **P124 / F325 (P2; whose dice; first):** one question to Marrow rolled three ways: my craft, its plain hands, my asking at "hard". Done when all three are Marrow's, with Attended End.
+- **P125 / F326 (P2; whose dice):** inviting Corvane rolled his sheet, so he refused because he failed. Done when an invitation is the player's asking.
+- **P127 / F328 (P2; a chase):** "Break off" rolls, costs 5 and says "they're gaining"; "breath, not blood" takes health; the offer prints the author's note. Done when no line on the panel is untrue.
+- **P126 / F327 (P3; promises):** Corvane still "keeps the sheet until she returns", and she has it.
+- **P128 / F330 (P3; people's crafts):** Corvane has "Handwriting Analysis" and "Handwriting Reading".
+- *Fixed on PRs #42 and #43:* F324, F329.
+- **P109, P115, P38, P102 again,** one line each in the log.
+
 **From Session 54 and the live session (2.39.22); details in the log, rows P120 to P122:**
 - ~~**P123 / F323** (CI red on main from 14:46)~~ ✅ 2.39.23. Third time (P84, P85): a test that a new saved field is declared before a real save holds it would end it.
 - *Fixed on PR #41:* F322.
-- **P121 / F320 (P2; whose dice):** ask a companion to do something and it rolls on you, for your energy. Done when "ask Marrow to read the pit" is Marrow's roll.
-- **P122 / F321, F319 (P2; the fight card):** "you should win this" over "3 times in 10, it puts you down". Done when the words come from the forecast.
-- **P120 / F318 (P2; the roll explained):** a helper's roll says "your roll". Done when it names them.
+- ✅ *2.39.25, seen S55.* **P121 / F320:** ask a companion to do something and it rolls on you, for your energy. Done when "ask Marrow to read the pit" is Marrow's roll.
+- ✅ *2.39.25, seen S55.* **P122 / F321, F319:** "you should win this" over "3 times in 10, it puts you down". Done when the words come from the forecast.
+- ✅ *2.39.24, seen S55.* **P120 / F318:** a helper's roll says "your roll". Done when it names them.
 - **P109, P118, P102, P97, P112, P56 again,** one line each in the log.
 
 **From Session 53 (2.39.13 and 2.39.16, Maren); details in the log, rows P116 to P118:**
-- **P118, with P113 (P1; case files; first):** she has found the next door, and two of the three new questions there are already answered with Ysenkar, whose story is over. Done when somewhere new is answered from somewhere new.
-- **P109 / F297, the other half (P1; places):** Stay, and the story walks her out of town anyway; the header, the ground and who's here are Wellspring's inside a hill an hour away. Done when the place goes with the telling.
-- **P117 / F317 (P2; crafts):** a craft a companion gives takes one of her nine places ("10 of 9"). Done when it takes no room.
-- **P116 / F316 (P3; choices):** an offered craft used for what it doesn't do isn't marked new, so it costs nothing extra.
+- ✅ *2.39.27, seen S55.* **P118, with P113:** she has found the next door, and two of the three new questions there are already answered with Ysenkar, whose story is over. Done when somewhere new is answered from somewhere new.
+- ◐ *S55: the header followed her into the chamber.* **P109 / F297, the other half (P1; places):** Stay, and the story walks her out of town anyway; the header, the ground and who's here are Wellspring's inside a hill an hour away. Done when the place goes with the telling.
+- ✅ *2.39.27, seen S55.* **P117 / F317:** a craft a companion gives takes one of her nine places ("10 of 9"). Done when it takes no room.
+- ✅ *2.39.27, seen S55.* **P116 / F316:** an offered craft used for what it doesn't do isn't marked new, so it costs nothing extra.
 - **P97, P38, P99, P110, P115, P103 again,** one line each in the log.
 - *Fixed on PRs #39 and #40:* F310, F311, F312, F314, F315.
 
 **From Session 52 (2.39.7, Maren); details in the log, rows P113 to P115:**
-- **P113 / F307 (P1; case files; first):** every new question in Maren's town is tied to her finished quest and ended one telling later. "Where is the next unmapped door?" was gone in one beat. Done when a file can't hang on a quest that has ended.
+- ✅ *2.39.27, seen S55.* **P113 / F307:** every new question in Maren's town is tied to her finished quest and ended one telling later. "Where is the next unmapped door?" was gone in one beat. Done when a file can't hang on a quest that has ended.
 - **P109 / F297 again (P1; journeys):** the twin of the far landing now catches the player's own words too.
 - **P114 / F306 (P3; the reading's prompt):** still asks what each people "closes". The wheel's red seats need Erik.
 - **P115 / F308 (P3; header):** a closed scene's header forgets the room.

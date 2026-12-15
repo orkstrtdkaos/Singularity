@@ -1192,3 +1192,32 @@ Steps 1 to 3 need nothing from Erik except his eye. Step 4 runs alongside, at Ae
 - With Vell open, the lit crafts match what her wheel says she can learn.
 - Every battle craft shows its picture and plays its own effect.
 - It holds 60 frames a second on Erik's phone.
+
+## 28 · Pictures: your own words before drawing, and peoples who paint like their masters (Erik, 2026-12-15 08:55)
+
+Erik drew and approved six legends' pictures in the game this morning: Sister Alder, Loki, Halvex Coil, the Long Grudge, the Undefeated and the Lidded Calm (show, sheet and power each). He said: "that is quite fun, but I would want a way to add or alter the prompt... a couple things needed a slight tweak even though they were pretty good." And: "the Klimt style magic is really really stunning... we should probably incorporate styles like that into our images where they make sense... some of the peoples might really appreciate art (the cogitants perhaps or the numinous) and would express their favorite painter's style in their powers."
+
+**28.1 Edit the words, then draw.** On the Author page, every Draw it and Redraw opens the words it will send (the record's look, power look or sheet style) in a box Erik can change. A change can be kept two ways:
+- **For this picture only.** The words are stored with that picture and nothing else changes.
+- **As the record's look from now on.** This writes to the record, which is world canon and is Erik's to approve. Kept the same way canon looks are kept now, with who changed it and when.
+
+Redraw keeps the edited words. Done when Erik can tweak a sheet's words, redraw, approve, and see the new words on the record.
+
+**28.2 Peoples who paint like their masters.** A people can carry a `paintsLike`: one painter's manner that their powers and their places are drawn in. It goes into the power line and the place's sheet style, never into a person's face, so a person's reference still holds. Only painters long dead, named by manner (Klimt's gold mosaic, Turner's burning light), never a living artist. Not every people gets one; a plain people stays plain.
+
+Aevi's first suggestions [A], for Erik to ratify, change or cut:
+
+| People | Paints like | Why |
+|---|---|---|
+| Cogitants | Hilma af Klint | thought drawn as diagrams of spirit |
+| Numinous | William Blake | visions as plain fact |
+| Blazeborn | Turner | light that burns |
+| Seraphic Orders | gold-ground icons (Fra Angelico) | the holy as gold |
+| Abyssal Choir | Hieronymus Bosch | the infernal, crowded and specific |
+| Stillhold | Hiroshige | stillness and weather |
+| Horizon-Walkers | Caspar David Friedrich | a figure before a great distance |
+| Threnodists | Hammershøi | grief as an empty grey room |
+
+Klimt's gold-and-blue mosaic stays Aevi's own. If a people wants it, Erik decides.
+
+**28.3 Order:** 28.1 first, because it's the tool Erik is using now; then 28.2, once he has marked the table.

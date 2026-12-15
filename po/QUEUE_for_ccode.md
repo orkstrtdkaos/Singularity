@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now
+Erik, 08:55: "I would want a way to add or alter the prompt... a couple things needed a slight tweak." On the Author page, Draw it and Redraw open the words they'll send in an editable box. Keep the edit for this picture only, or as the record's look (canon, with who and when). Ahead of the one list's §1 for today, since he's using it now. §28.2 (peoples who paint like their masters) waits on his marks.
+
 ### 📋 2026-12-15 08:40 · THE ONE LIST (§23): build from the top of §1 (Erik: "proceed with building your spec")
 `po/SPEC_ONE_LIST_20261215.md` replaces the backlogs as the place to look. Build §1 from the top, one item per handoff, and write the version beside each item when it ships; anything waiting on Erik's word is skipped, not waited on. §5 (strike the 38 stale rows and 137 duplicates in their source files) can run alongside, since it's docs only. **§2.1 is also asked now:** a "Power looks" section on the Author page that works like Reference pictures (Draw it / Approve / Redraw for each craft with an approved `powerLook`). It's the only way the art service will draw craft pictures, since it draws only for the game, and my 24 lines are waiting on it.
 

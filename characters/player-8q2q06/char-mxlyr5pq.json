@@ -9051,8 +9051,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797346409367,
-  "rev": 495,
+  "updatedAt": 1797346425214,
+  "rev": 498,
   "corrections": [
     {
       "kind": "purse",
@@ -12554,15 +12554,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 75,
+    "asked": 76,
     "failed": 0,
-    "ms": 102242,
-    "read": 215388,
-    "wrote": 5381,
+    "ms": 104164,
+    "read": 218335,
+    "wrote": 5494,
     "against": 1,
     "out": 6,
     "untold": 0,
-    "dropped": 40,
+    "dropped": 41,
     "log": [
       {
         "day": 2,
@@ -12645,12 +12645,6 @@
       {
         "day": 4,
         "kind": "out",
-        "words": "The hand that tied the closed ring sealed itself in the opened seam before the Threnodist halls were built, choosing to hold the made thing's ending patience rather than let it loose or bind it shut…",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 4,
-        "kind": "out",
         "words": "it was cut on purpose so that what is held here does not sit in the dark",
         "why": "those words aren't in the telling"
       },
@@ -12700,6 +12694,12 @@
         "day": 5,
         "kind": "out",
         "words": "she returns to the threshold to listen for the question the held patience cannot ask itself",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 5,
+        "kind": "out",
+        "words": "Ysenkar asked the strand road, called it the wrong way and then the right way as if testing which he would correct, and he corrected neither.",
         "why": "those words aren't in the telling"
       }
     ]
@@ -13908,7 +13908,7 @@
         "costed": 41,
         "plain": 238466,
         "kept": 1755694,
-        "checked": 34,
+        "checked": 35,
         "read": 1247313,
         "out": 2
       },
@@ -15033,7 +15033,33 @@
       "at": "wellspring",
       "room": "The Chain-Ferry Landing",
       "on": true,
-      "seen": 5
+      "seen": 5,
+      "is": "mystery",
+      "answer": "Aubade let Ysenkar test him because he recognized what she was doing: asking whether he would name the right road aloud, making it real and witnessed. He corrected neither because that was her answer—a man who does not impose his knowing, who lets her choose what is true. Aubade has carried the weight of that crossing alone, the fear that he was complicit in something he didn't understand. Maren's question—asked plainly, asked twice—gave him permission to set it down and be known.",
+      "clues": [
+        {
+          "what": "Aubade's answer to whether Ysenkar meant for someone to start the count again",
+          "where": "the chain-ferry apron at dusk on day 5, in his refusal to know her meaning and his certainty about what she left"
+        },
+        {
+          "what": "the particular way he let both roads stand, uncorrected",
+          "where": "in the splice half-pulled in his hands and the relief when he finally speaks it"
+        },
+        {
+          "what": "what he does not say at the end, the rest of what Aubade holds",
+          "where": "in the lamp he reaches for to trim, and the crossing he promises anyway"
+        }
+      ],
+      "why": "It settles nothing about Ysenkar's road or her meaning, but it closes the small wound in Aubade himself. The crossing stands. The choice was hers.",
+      "herring": "That Aubade was testing Maren by correcting neither—really he was testing whether he was a man who corrects, and found out he was not.",
+      "end": "Aubade tells Maren plainly what he knows and what he doesn't, and lets her go across at first light with the question settled between them.",
+      "left": {
+        "how": "cold",
+        "what": "Aubade keeps the secret of that crossing and what he let stand, and it stays his alone.",
+        "days": 7
+      },
+      "since": 5,
+      "filed": 22
     },
     {
       "id": "m48",
@@ -15046,7 +15072,41 @@
       "at": "wellspring",
       "room": "The Chain-Ferry Landing",
       "on": true,
-      "seen": 5
+      "seen": 5,
+      "is": "mystery",
+      "answer": "Ysenkar took the strand road to the salt-works. She crossed at dusk carrying the shut count, tested which road Aubade would name as right, and took the far road that bends back toward the water end because the strand road to the salt-works was the right way, and she needed Aubade to know he had not corrected her. She needed witness that she had chosen rightly. The strand road leads to the salt-works, where the keeper's work continues in a form that answers no one. Ysenkar took the shut count there to tend what cannot ask.",
+      "clues": [
+        {
+          "what": "What lies at the end of the strand road toward the salt-works, past the far landing",
+          "where": "the three roads that leave the far landing, one of which Ysenkar took"
+        },
+        {
+          "what": "The connection between the salt-works, the water end, and where Motet reads closings",
+          "where": "Sol's count that ends at a place she now suspects was left that way on purpose"
+        },
+        {
+          "what": "What form Ysenkar took when she left, and why she can keep company with the held patience without breaking her oath",
+          "where": "in the shut count she carries and what it means to 'carry in her head and a leaf in her sleeve'"
+        },
+        {
+          "what": "Whether the strand road and the far road that bends back toward the water end are the same road, or whether Ysenkar walked one and then circled",
+          "where": "in what Aubade knows of the three roads and where they lead"
+        }
+      ],
+      "why": "The shut count is kept where the held patience is kept, in forms and places the oath still binds. The four roads Motet named are all tide-gossip; only Aubade knows the truth.",
+      "herring": "That Ysenkar meant to start the count again, or that she was testing Aubade's character—really she was testing whether he would let the right road stand named without correction, as a man who does not need to be known as a corrector.",
+      "end": "Maren crosses at first light, follows the strand road to the water end or the salt-works, and finds the place where Ysenkar tended the held patience with the shut count, or the form she took to remain.",
+      "left": {
+        "how": "somebody",
+        "what": "Sol Tidewell works it out from her count's stopping place and the daily asking at the sill; she walks the strand road herself and finds Ysenkar, or the work Ysenkar left to be done.",
+        "who": "Sol Tidewell",
+        "days": 8
+      },
+      "by": [
+        "Ysenkar"
+      ],
+      "since": 5,
+      "filed": 23
     }
   ],
   "_caseNo": 48,
@@ -15116,10 +15176,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 32,
+    "asked": 33,
     "failed": 0,
     "cut": 4,
-    "mystery": 22,
+    "mystery": 24,
     "back": 14,
     "owed": 4,
     "mood": 5,
@@ -15131,23 +15191,10 @@
     "left": 0,
     "cold": 0,
     "moved": 1,
-    "ms": 730236,
-    "read": 194990,
-    "wrote": 60873,
+    "ms": 746039,
+    "read": 201605,
+    "wrote": 62161,
     "log": [
-      {
-        "day": 4,
-        "id": "m26",
-        "ask": "Motet will be asked again once the way is open",
-        "is": "bent",
-        "to": "The Thin Door"
-      },
-      {
-        "day": 4,
-        "id": "m27",
-        "ask": "Sol has given two answers about going through and committed to neither",
-        "is": "mood"
-      },
       {
         "day": 4,
         "id": "m29",
@@ -15360,6 +15407,22 @@
         "ask": "whether anything crosses tonight, as you promised to be here for",
         "is": "same",
         "to": "m45"
+      },
+      {
+        "day": 5,
+        "id": "m47",
+        "ask": "Aubade will ferry you over at first light if you are here; he will not carry you back",
+        "is": "mystery",
+        "to": null,
+        "why": "It settles nothing about Ysenkar's road or her meaning, but it closes the small wound in Aubade himself. The crossing stands. The choice was hers."
+      },
+      {
+        "day": 5,
+        "id": "m48",
+        "ask": "what Aubade is holding back about Ysenkar's road",
+        "is": "mystery",
+        "to": null,
+        "why": "The shut count is kept where the held patience is kept, in forms and places the oath still binds. The four roads Motet named are all tide-gossip; only Aubade knows the truth."
       }
     ],
     "bent": 12
@@ -15396,12 +15459,12 @@
     },
     "n": 56,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 57,
-    "asked": 55,
+    "beats": 58,
+    "asked": 56,
     "failed": 0,
-    "ms": 95634,
-    "read": 78542,
-    "wrote": 7327,
+    "ms": 97588,
+    "read": 80034,
+    "wrote": 7486,
     "up": 7,
     "down": 23,
     "held": 14,
@@ -16022,6 +16085,13 @@
         "day": 5,
         "name": "Aubade Rondel",
         "by": "you asked him what he had never been asked, and listened without judgment",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 5,
+        "name": "Aubade Rondel",
+        "by": "you asked him which way was right, letting him show what he chooses",
         "why": "that was talk",
         "mind": true
       }

@@ -1092,7 +1092,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -1,
+      "relationship": -2,
       "history": [
         "[d6] Chose a page of closed paths for Maren at her request, gave her the torn entry for the high seam above the salt-works, and kept the loose sheet back until she returns.",
         "[d6] Watched Maren leave the sheet with him and send a drawn figure down the arcade; asked nothing about it.",
@@ -1217,6 +1217,16 @@
             "by": -1,
             "how": "you asked him to write 'told' and close the gap",
             "want": "to teach someone to understand what the count is for",
+            "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "14:7",
+            "turn": 89,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked him to leave his desk and carry a message into the dark",
+            "want": "to stay within the bounds he has set for himself; not to be drawn past the salt-works road",
             "from": "mind"
           }
         ],
@@ -9387,8 +9397,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797375291803,
-  "rev": 652,
+  "updatedAt": 1797375310559,
+  "rev": 655,
   "corrections": [
     {
       "kind": "purse",
@@ -13679,15 +13689,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 108,
+    "asked": 109,
     "failed": 0,
-    "ms": 149221,
-    "read": 314418,
-    "wrote": 7581,
+    "ms": 151252,
+    "read": 317401,
+    "wrote": 7706,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 56,
+    "dropped": 57,
     "log": [
       {
         "day": 2,
@@ -13790,12 +13800,6 @@
       {
         "day": 6,
         "kind": "out",
-        "words": "Her count has always run out at the end of the long band of the closed ring, and she now thinks it was meant to.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 6,
-        "kind": "out",
         "words": "can say why the old counts run opposite the rings, if asked what the count is for rather than what it holds",
         "why": "those words aren't in the telling"
       },
@@ -13845,6 +13849,12 @@
         "day": 7,
         "kind": "out",
         "words": "He taught someone to ask what the count is for, nineteen years ago; that person sat quietly at his desk the same way",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "he wrote the broken last word of the pre-hall sheet in as 'told', closing the letter's bowl from the inside as the old hand did",
         "why": "those words aren't in the telling"
       }
     ]
@@ -15119,7 +15129,7 @@
         "costed": 35,
         "plain": 751834,
         "kept": 651414,
-        "checked": 34,
+        "checked": 35,
         "read": 1512844,
         "out": 1
       }
@@ -17047,7 +17057,8 @@
       "id": "m66",
       "ask": "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
       "asks": [
-        "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word"
+        "what Ysenkar made of the sheet nineteen years ago, and why she never asked for the last word",
+        "whether to read the line aloud in the chamber herself, and whether to tell Sol and Motet first"
       ],
       "day": 7,
       "beats": 1,
@@ -17089,19 +17100,6 @@
       ],
       "since": 7,
       "filed": 37
-    },
-    {
-      "id": "m67",
-      "ask": "whether to read the line aloud in the chamber herself, and whether to tell Sol and Motet first",
-      "asks": [
-        "whether to read the line aloud in the chamber herself, and whether to tell Sol and Motet first"
-      ],
-      "day": 7,
-      "beats": 0,
-      "at": "wellspring",
-      "room": "The Ledger Desks",
-      "on": true,
-      "seen": 7
     }
   ],
   "_caseNo": 67,
@@ -17501,30 +17499,17 @@
     },
     "n": 89,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 90,
-    "asked": 88,
+    "beats": 91,
+    "asked": 89,
     "failed": 0,
-    "ms": 153178,
-    "read": 122678,
-    "wrote": 11569,
+    "ms": 155225,
+    "read": 123955,
+    "wrote": 11730,
     "up": 15,
-    "down": 25,
+    "down": 26,
     "held": 29,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -7,
-        "by": -1,
-        "now": -8,
-        "want": "Maren turns back without crossing through",
-        "how": "you saw “The Thin Door” through",
-        "held": "",
-        "from": "record",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -18001,6 +17986,18 @@
         "now": -1,
         "want": "to teach someone to understand what the count is for",
         "how": "you asked him to write 'told' and close the gap",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "corvane-ledgerlow",
+        "name": "Corvane Ledgerlow",
+        "was": -1,
+        "by": -1,
+        "now": -2,
+        "want": "to stay within the bounds he has set for himself; not to be drawn past the salt-works road",
+        "how": "you asked him to leave his desk and carry a message into the dark",
         "held": "",
         "from": "mind"
       }

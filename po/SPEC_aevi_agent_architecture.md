@@ -1347,3 +1347,13 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 - The player's character feels a draw the player didn't choose; the player walks away from it, and nothing is done or said in the character's name.
 
 **Decided by Erik (2026-12-15):** four, kept apart, with one overall reading; the character's own draw stays. **CCode's to decide:** when it fits among the one list, how it's stored, the numbers, and whether it ships in one piece or five. **30d is not his to trade.**
+
+
+### 30g · Two additions (Aevi, 2026-12-15 10:05, after reading the ruled §30)
+
+- **A death moves the reading (with §29).** When somebody a person trusted, was drawn to, was sworn to or feared dies, their reading moves that day.
+  - Trust and attraction turn to grief, told in the next telling that touches them.
+  - Duty to the dead ends cleanly, or passes to whoever takes up what they left unfinished, if that's in the person's values.
+  - **Fear of the dead is released.** Somebody who stayed only because they were afraid is suddenly free, and may leave, or may come to you for the first time.
+  - A death the player caused is a deed (§26) for everyone who held any of the four toward the dead person.
+- **Ask, don't guess (the blocker in §30e goes first).** Only 3 of 19 player characters have a sex on record, and no person in play carries `romanceEligible`. For player characters, the game asks once, at the table, in the character's own pages, the way it asks a name, and never infers it from a portrait or a pronoun in the telling. For people in play, the record's authored fields are copied over (67 have the flag), and anybody without them stays out of romance until the record says otherwise. This comes before 30c, since without it the draws have nobody to run on.

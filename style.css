@@ -373,7 +373,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .enc-frame-morph .morph-said { color: var(--ink-dim); font-style: italic; }
 .enc-frame-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .enc-frame-title { font-family: var(--font); font-size: 15px; color: var(--accent); letter-spacing: 1px; }
-.enc-frame-kind { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-dim); }
+.enc-frame-kind { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-dim); }
 .enc-frame-win { font-size: 13px; color: var(--ink); font-style: italic; margin: 3px 0 8px; }
 .enc-frame-meter { position: relative; height: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel2); overflow: hidden; margin-bottom: 4px; }
 .enc-frame-meter-fill { height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--enc-hue, var(--danger)) 45%, var(--panel2)), var(--enc-hue, var(--danger))); transition: width .25s; }
@@ -381,10 +381,10 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .enc-frame-stage em { color: var(--ink); font-style: italic; }
 .enc-frame-exits { display: flex; flex-direction: column; gap: 3px; }
 .enc-exit { font-size: 12px; color: var(--ink-dim); }
-.enc-exit b { display: inline-block; min-width: 52px; text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-weight: normal; }
+.enc-exit b { display: inline-block; min-width: 58px; text-transform: uppercase; letter-spacing: 1px; font-size: 11px; font-weight: normal; }
 .enc-exit-defeat b { color: var(--accent); }
 .enc-exit-flee b { color: var(--accent2, #7a9); }
-.enc-exit-fail b { color: var(--danger); }
+.enc-exit-fail b { color: var(--bad); }
 /* SNG-230 Phase 1b: the TAKEOVER card — a weighty encounter takes the surface (buttons inside) vs. the small banner */
 .enc-frame-takeover { border-width: 2px; padding: 16px 16px 14px; margin: 14px 0; box-shadow: 0 6px 28px rgba(0,0,0,0.45), 0 0 0 4px color-mix(in srgb, var(--enc-hue, var(--danger)) 8%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--enc-hue, var(--danger)) 18%, transparent), var(--panel)); }
 .enc-frame-takeover .enc-frame-title { font-size: 19px; }
@@ -447,7 +447,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .moves-hint.dim { opacity: .8; margin: 4px 0 0; }
 .moves-group { margin-bottom: 8px; }
 .moves-group:last-child { margin-bottom: 0; }
-.moves-group-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-dim); margin-bottom: 5px; }
+.moves-group-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--ink-dim); margin-bottom: 5px; }
 .moves-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .move-btn { font-family: var(--font-ui); font-size: 12px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel2); color: var(--ink); cursor: pointer; }
 .move-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(201,162,39,0.10); }
@@ -477,8 +477,8 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
   border-left: 2px solid color-mix(in srgb, var(--accent, var(--ink-dim)) 50%, transparent); }
 /* the ⚙ that collapses the moves in place. Small and quiet — the moves are shown by default, so this is an
    escape hatch for space, not the way in. */
-.enc-frame-movetoggle { float: right; font-family: var(--font-ui); font-size: 10.5px; letter-spacing: .5px;
-  padding: 2px 7px; margin-top: 6px; border: 1px solid var(--border); border-radius: 5px;
+.enc-frame-movetoggle { float: right; min-height: 24px; margin: 0 0 4px 8px; font-family: var(--font-ui); font-size: 11px; letter-spacing: .5px;
+  padding: 2px 7px; margin-top: 12px; border: 1px solid var(--border); border-radius: 5px;
   background: transparent; color: var(--ink-dim); cursor: pointer; }
 .enc-frame-movetoggle:hover { border-color: var(--enc-hue, var(--accent)); color: var(--ink); }
 /* SNG-252b §2c: THE HIERARCHY. 252 put everything in one box at one visual weight — which is exactly why Erik
@@ -507,11 +507,11 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .sb-detail-sum:hover { color: var(--ink); }
 .sb-detail[open] .sb-detail-sum { margin-bottom: 5px; }
 /* the exits go quiet — the least-used control in the ribbon, and it was reading as loud as the win line */
-.enc-frame .enc-frame-exits { margin-top: 8px; padding-top: 7px; opacity: .82; font-size: 11.5px;
+.enc-frame .enc-frame-exits { margin-top: 8px; padding-top: 7px; opacity: .92; font-size: 11.5px;
   border-top: 1px solid color-mix(in srgb, var(--enc-hue, var(--danger)) 18%, transparent); }
 /* a family the kind cannot spend meaningfully — still CLICKABLE (moves are shortcuts, not a cage), just marked */
-.moves-group-hint { text-transform: none; letter-spacing: 0; font-size: 10.5px; font-style: italic; opacity: .85; margin-left: 6px; }
-.moves-group-hint.weak { opacity: .6; }
+.moves-group-hint { text-transform: none; letter-spacing: 0; font-size: 11px; font-style: italic; margin-left: 6px; }
+.moves-group-hint.weak { opacity: .92; }
 .move-weak { opacity: .72; border-style: dashed; }
 /* SNG-230 §7b: a WARDED move reads closed-with-reason instead of being offered and then refused */
 .move-warded { opacity: .5; cursor: not-allowed; text-decoration: line-through; border-style: dotted; }
@@ -1100,10 +1100,10 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
   font-family: var(--font-ui); font-size: 12px; line-height: 1.6;
   color: var(--ink-dim); background: transparent;
   border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
-  opacity: .55; transition: opacity .15s ease, color .15s ease, border-color .15s ease;
+  opacity: .92; transition: opacity .15s ease, color .15s ease, border-color .15s ease;
 }
 .beat-speak:hover, .beat-speak:focus-visible { opacity: 1; color: var(--accent); border-color: var(--accent); }
-@media (max-width: 600px) { .beat-speak { opacity: .85; } } /* no hover on touch — keep it findable */
+@media (max-width: 600px) { .beat-speak { opacity: 1; } } /* no hover on touch — keep it findable */
 .beat.player-action { color: var(--accent); font-style: italic; }
 .beat .roll-receipt { font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); border-left: 2px solid var(--border); padding-left: 10px; margin: 6px 0; }
 .roll-receipt .crit_success { color: var(--accent); } .roll-receipt .success { color: var(--ok); }
@@ -2419,7 +2419,7 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 
 /* CCODE-493 — the win condition is authored content; the LABEL says what the phrase is, so it stops
    reading as a title wedged between the round header and the opponent's name (Erik, 2026-09-25). */
-.enc-frame-winlbl { font-size: .72em; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-right: .4em; font-style: normal; font-weight: 400; }
+.enc-frame-winlbl { font-size: .88em; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-right: .4em; font-style: normal; font-weight: 400; }
 
 /* SNG-653 · WHO COMES FOR YOU — three groups, and per depth a can/can't rather than a number the engine
    does not roll. The depth chips read as EARNED when they are lit and as absent when they are not, which is

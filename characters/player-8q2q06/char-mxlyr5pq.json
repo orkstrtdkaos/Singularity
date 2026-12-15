@@ -1340,7 +1340,7 @@
           "quest": "the-thin-door",
           "title": "The Thin Door",
           "day": 3,
-          "want": "the door remains sealed, its contents unknown to you"
+          "want": "you leave the door sealed and unread"
         }
       },
       "roleSince": 168,
@@ -8676,8 +8676,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797318071948,
-  "rev": 354,
+  "updatedAt": 1797318092835,
+  "rev": 357,
   "corrections": [
     {
       "kind": "purse",
@@ -11562,15 +11562,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 46,
+    "asked": 47,
     "failed": 0,
-    "ms": 57198,
-    "read": 128692,
-    "wrote": 2828,
+    "ms": 58895,
+    "read": 131410,
+    "wrote": 2933,
     "against": 1,
     "out": 2,
     "untold": 0,
-    "dropped": 22,
+    "dropped": 23,
     "log": [
       {
         "day": 2,
@@ -11606,12 +11606,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 3,
-        "kind": "out",
-        "words": "Corvane's glance toward the shed side: what he already knows about it",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 3,
         "kind": "out",
@@ -11665,6 +11659,12 @@
         "kind": "out",
         "words": "she begins to count the wind of the last band, the long one, then the short one",
         "why": "that line is no secret"
+      },
+      {
+        "day": 4,
+        "kind": "out",
+        "words": "the hand that tied them taught that order to three people, two of whom were now on the landing",
+        "why": "those words aren't in the telling"
       }
     ]
   },
@@ -12826,7 +12826,7 @@
         "costed": 33,
         "plain": 188633,
         "kept": 1394472,
-        "checked": 26,
+        "checked": 27,
         "read": 996936,
         "out": 2
       }
@@ -13425,7 +13425,45 @@
       "room": "the sealed slot on the hillside",
       "on": true,
       "seen": 4,
-      "bent": 1
+      "is": "mystery",
+      "answer": "The hand that tied the closed ring sealed itself in the opened seam before the Threnodist halls were built, choosing to hold the made thing's ending patience rather than let it loose or bind it shut forever. It waits still, worn smooth by centuries of choice held in suspension—to release or to endure—unable to decide, and Sol Tidewell's count carries the boundary of that…. The keeper bound itself to the held thing so that neither would drift into decision alone; to serve as witness and weight, keeping the balance until someone walked in who could read what the rings meant and choose for…",
+      "clues": [
+        {
+          "what": "A marking or shape on the stone floor ahead, worn into the smooth rock by long, slow movement in one place",
+          "where": "On the smooth stone floor past where the light turns wrong"
+        },
+        {
+          "what": "A second ledger or count-keeping, written not in cord or spiral but in stone-worn marks, naming days or seasons in a hand older than writing",
+          "where": "Carved or worn into the passage wall where the grey light thins"
+        },
+        {
+          "what": "Sol's voice breaking or changing when she reaches the end of her count—hesitation, grief, or recognition—that shows whether she knew what lay ahead",
+          "where": "In Sol's counting voice as it reaches the place where the passage ends"
+        },
+        {
+          "what": "A threshold or shape in the dark ahead that is neither stone nor absence, but something that has worn itself thin by existing in both states",
+          "where": "At the point where the grey light stops and the dark begins, ten or twenty paces ahead"
+        }
+      ],
+      "why": "The thin place answers the thin door Maren walked through: both are thresholds where a self may change, and both were left open by a hand that believed the one who came through would be the one who finally decides.",
+      "herring": "The made thing under the third post, which turns the eye away and shares the spiral—it is a vent for slowness and release, not the held thing itself. The spirals teach the shape of the boundary, but the boundary holds something far older…",
+      "end": "Sol reaches the end of her count at the threshold where the keeper waits, and either confirms what she was taught in the old ledgers or speaks her own name and chooses to hold the boundary herself.",
+      "left": {
+        "how": "somebody",
+        "what": "Motet walks up the hillside on day 5 or 6 and enters the seam after Maren does not return, following the stone spiral's reading to the place where the hand that taught her waits, and she chooses to continue the vigil.",
+        "who": "Motet Tidewell",
+        "days": 6
+      },
+      "by": [
+        "The hand that tied the closed ring"
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 4,
+      "filed": 14
     },
     {
       "id": "m30",
@@ -13439,7 +13477,8 @@
       "room": "the sealed slot on the hillside",
       "on": true,
       "seen": 4,
-      "tries": 1
+      "tries": 1,
+      "bent": 1
     },
     {
       "id": "m32",
@@ -13465,7 +13504,8 @@
       "beats": 0,
       "at": "wellspring_gate_yard",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "is": "mood"
     }
   ],
   "_caseNo": 33,
@@ -13506,13 +13546,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 20,
+    "asked": 21,
     "failed": 0,
     "cut": 3,
-    "mystery": 14,
-    "back": 9,
+    "mystery": 15,
+    "back": 10,
     "owed": 3,
-    "mood": 4,
+    "mood": 5,
     "same": 5,
     "clues": 5,
     "loose": 0,
@@ -13521,34 +13561,10 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 438663,
-    "read": 116290,
-    "wrote": 36469,
+    "ms": 459521,
+    "read": 122756,
+    "wrote": 38137,
     "log": [
-      {
-        "day": 3,
-        "id": "m7",
-        "ask": "Carol's binding and the hoop both stop one cord short of closing",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "What the ledger-keepers read, the city learns. The quarter's compact holds only while the held thing stays hidden from the figurists and cogitants who serve powers outside the nets and tar."
-      },
-      {
-        "day": 3,
-        "id": "m8",
-        "ask": "Carol warned Maren to ask nothing about the shed",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "It is the same bond that keeps the nets mended one cord short and the rib bound firm before it is set: knowledge held in the hands, not in words, so that it cannot be spoken away or overheard by those who have no right…"
-      },
-      {
-        "day": 3,
-        "id": "m9",
-        "ask": "the Threnodists' ledger-keepers who might read closing paths are up in the Public Arcade",
-        "is": "mood"
-      },
       {
         "day": 3,
         "id": "m10",
@@ -13746,9 +13762,31 @@
         "id": "m32",
         "ask": "what Marrow says is made, held and ending ahead, and whether it is a person",
         "is": "mood"
+      },
+      {
+        "day": 4,
+        "id": "m29",
+        "ask": "whether to go on past where the light turns",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The thin place answers the thin door Maren walked through: both are thresholds where a self may change, and both were left open by a hand that believed the one who came through would be the one who finally decides."
+      },
+      {
+        "day": 4,
+        "id": "m30",
+        "ask": "what the wrong-angled light is falling from",
+        "is": "bent",
+        "to": "The Thin Door"
+      },
+      {
+        "day": 4,
+        "id": "m33",
+        "ask": "what the patience ahead wants",
+        "is": "mood"
       }
     ],
-    "bent": 9
+    "bent": 10
   },
   "_opUnknown": {
     "names": 6
@@ -13781,12 +13819,12 @@
     },
     "n": 27,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 26,
-    "asked": 26,
+    "beats": 27,
+    "asked": 27,
     "failed": 0,
-    "ms": 47003,
-    "read": 36811,
-    "wrote": 3789,
+    "ms": 48412,
+    "read": 38177,
+    "wrote": 3895,
     "up": 2,
     "down": 12,
     "held": 9,

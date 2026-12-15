@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 7,
-  "xp": 641,
+  "xp": 656,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -90,10 +90,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.03601426967780139,
-    "falsehood_truth": 0.19347716448438712,
+    "emotional_logical": 0.019213556193911324,
+    "falsehood_truth": 0.22380330626016776,
     "concrete_abstract": 0.04325730172077096,
-    "death_life": 0.05594549180461362,
+    "death_life": 0.03314821721438293,
     "violence_peace": 0.0351591351484375,
     "body_mind": -0.02299724687500001,
     "dark_light": 0.03516437500000001,
@@ -295,132 +295,195 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "I don't undo her knot. It was set to stay. I write down the count as far as it goes, and beside it, in plain words, \"the rest is in the last knot, and she tied it shut on purpose.\" Then I wind the cord back the way I found it and leave it by the coat, where she put them. I go back down the middle track to Aubade and his chain, and when he asks what I found, I tell him the truth: she isn't coming back over.",
+        "summary": "Maren recorded the shut count as far as it reads, left Ysenkar's coat and cord untouched at the basin, walked back to the far landing and told Aubade Rondel that Ysenkar will not return.",
+        "narration": "You write the count down as far as it runs: six, four, six, and the slack of each band set beside its number, down to the fourth, where the figures stop. Under the last line you add it in plain words: *the rest is in the last knot, and she tied it shut on purpose.* You do not touch the knot. You wind the cord back band by band, in the order it came off, and lay it on the flat stone beside the folded coat. The pebble goes back on the sleeve. Marrow watches the whole of it without a sound.\n\nOn the way up the shingle you stop once and look at the basin. It is as flat as it was. Then you take the middle track back, and your own prints from the morning lie in the ruts beside hers.\n\nAt the far landing Aubade already has the chain slack across the water, and he looks up at you and does not ask. You say it before he can: she isn't coming back over. You tell him about the basin, the coat and the cord, and that you left them where they lay. He nods slowly, once. He turns the winch-handle a quarter and stops. \"Then I'll keep the chain tight for you,\" he says. \"Not for her.\" He puts the handle down and goes to see to the lamp.",
+        "degree": "success",
+        "at": "2026-12-15T16:52:32.352Z",
+        "day": 6,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You kneel at the flat stone and lay the tally-cord out along it, band by band, smoothing each wound turn with your thumb so it lies true. Marrow shifts its feet on the shingle but does not come closer. You take out the leaves you copied and set them beside the cord: the stone spiral's drawing, the cord ring, the buried ring, the closed one. The grey light is level and kind to ink.\n\nThe bands come clear as you count them off. Six, then four, then six, exactly as the rings gave them, and the last knotted off one cord short of where a stranger's eye would stop. For a moment the shape under it all lifts into view, the way the odd stone in a wall does once you have seen it: the cord is not a record of the winding but a record against it. Every band has a small slack in its turn, a thread-width of give. You add the gives together and the sum is a number. It is not a number the rings could have told you, and you hold it carefully, because you can see how a frightened hand might use it.\n\nThen it slips. Past the fourth band the slack stops being even. You count it twice and get two sums, and a third pass tires you without settling it. The cord is finished, every band tied off, but the tying hides the last turns, and a true reading would mean loosening a knot that was set to stay. Beside you the basin lies flat and unanswering. You have most of the count, and you can tell exactly where the rest is hidden.",
-      "sceneSummary": "At the basin's rim Maren spread Ysenkar's finished tally-cord beside her copied rings and read most of the shut count from it, stopped where the last knot hides the final turns.",
+      "narration": "You write the count down as far as it runs: six, four, six, and the slack of each band set beside its number, down to the fourth, where the figures stop. Under the last line you add it in plain words: *the rest is in the last knot, and she tied it shut on purpose.* You do not touch the knot. You wind the cord back band by band, in the order it came off, and lay it on the flat stone beside the folded coat. The pebble goes back on the sleeve. Marrow watches the whole of it without a sound.\n\nOn the way up the shingle you stop once and look at the basin. It is as flat as it was. Then you take the middle track back, and your own prints from the morning lie in the ruts beside hers.\n\nAt the far landing Aubade already has the chain slack across the water, and he looks up at you and does not ask. You say it before he can: she isn't coming back over. You tell him about the basin, the coat and the cord, and that you left them where they lay. He nods slowly, once. He turns the winch-handle a quarter and stops. \"Then I'll keep the chain tight for you,\" he says. \"Not for her.\" He puts the handle down and goes to see to the lamp.",
+      "sceneSummary": "Maren recorded the shut count as far as it reads, left Ysenkar's coat and cord untouched at the basin, walked back to the far landing and told Aubade Rondel that Ysenkar will not return.",
       "choices": [
         {
-          "label": "Lay your hand flat on the shingle beside the coat and feel what the basin holds against the count you have read",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Sit with Aubade at the apron a while and hear whatever he has been holding since that morning",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "mechanical_spiritual": 0.3
+            "emotional_logical": -0.5
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "comfort",
+            "comfort"
           ],
-          "abilityId": "numen_sense",
+          "abilityId": "shared_grief",
           "spend": "standard",
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 3
         },
         {
-          "label": "Leave the knot as it is and ask Marrow what the cord's finishing means",
+          "label": "Ask Aubade whether she once told him what the count was for",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "death_life": 0.2
+            "emotional_logical": -0.4
           },
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "persuade",
+            "comfort"
           ],
           "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "_n": 1
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
         },
         {
-          "label": "Take the count you have to Sol at the sill and ask her what her thumb has been recording there",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Take the winch-handle yourself and haul the ferry across in silence beside him",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {
-            "death_life": 0.1
+            "violence_peace": 0.2
           },
-          "difficulty": "easy",
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "travel",
-            "negotiate"
+            "help",
+            "travel"
           ],
           "abilityId": null,
           "spend": "conserve",
+          "energyCost": null,
           "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Loosen the last knot a little at a time, feeling for the turns it hides, and finish the count",
+          "label": "Cross back and carry the partial count to Sol Tidewell and Motet Tidewell, laid out so they can read it beside the rings",
           "attribute": "mental",
-          "subAttribute": "insight",
+          "subAttribute": "reason",
           "axes": {
-            "falsehood_truth": 0.4
+            "chaos_order": 0.3
           },
           "difficulty": "hard",
+          "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful",
-            "risky"
+            "plan",
+            "study"
           ],
-          "abilityId": "the_true_figure",
+          "abilityId": "pattern_sense",
           "spend": "standard",
+          "energyCost": null,
           "trivial": false,
-          "_n": 0
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 10
+      },
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "A shelf of grey packed shingle at the end of the middle track, early-rains morning, level grey light. Maren kneels at the flat stone a little back from the rim of the still stone-cut basin, the tally-cord spread along the stone with her copied leaves beside it.",
-        "room": "The Water End Basin",
+        "setting": "The far apron of the chain-ferry at midday in the early rains, level grey light, the chain slack across the channel and the three tracks leaving the landing into the reeds behind.",
+        "room": null,
         "npcsPresent": [
           {
+            "name": "Aubade Rondel",
+            "state": "standing at the winch-post, handle set down, having heard that Ysenkar will not return"
+          },
+          {
             "name": "Marrow",
-            "state": "on the shingle by the folded coat, watching the water, not coming closer"
+            "state": "perched on the apron rail, still, watching the water"
           }
         ],
         "objects": [
-          "the closed ring laid in the shingle, shut all the way round",
-          "a tide-grey coat folded on a flat stone, weighted with a pebble",
-          "the tally-cord spread band by band along the stone, last knot still tied",
-          "Maren's copied leaves of the four rings laid beside it",
-          "the pale heel-drag scuff crossing the shelf to the rim",
-          "the still stone-cut basin"
+          "the chain across the channel",
+          "the winch-handle",
+          "the lamp on its hook",
+          "the middle track behind you"
         ],
         "threads": [
-          "what Ysenkar's finished tally-cord holds"
+          "whether to carry the partial count back to Sol and Motet"
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "aubade-rondel-ferryman",
+          "here": true,
+          "note": "Maren told him Ysenkar is not coming back over; he took it quietly and offered to keep the chain tight for Maren, not for her.",
+          "learned": [
+            "knows Ysenkar will not return"
+          ],
+          "status": "active",
+          "statusNote": "at the far landing, told that Ysenkar will not return"
+        }
+      ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren spread Ysenkar's finished tally-cord beside her four copied rings and read from the slack in each band most of the shut count; past the fourth band the slack turns uneven and the final turns are hidden under the last knot, so the count is not complete.",
+          "text": "Maren wrote down the shut count as far as the tally-cord reads, noting in plain words that the rest is in the last knot and that Ysenkar tied it shut on purpose; she left the cord rewound beside Ysenkar's coat at the basin.",
           "by": "Maren Tollaway",
           "to": "Ysenkar's tally-cord",
-          "at": "The Water End Basin"
-        }
-      ],
-      "codexUpdates": [
+          "at": "The Water End Basin",
+          "seenBy": [
+            "Marrow"
+          ]
+        },
         {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "The tally-cord is a record against the winding: each band carries a thread-width of slack, and the slacks sum to the shut count, which the rings alone could not give. The last knot hides the final turns of that slack, so the count Maren can read is partial.",
-          "links": [
-            "ysenkar-vael",
-            "wellspring"
+          "op": "add",
+          "text": "Maren told Aubade Rondel at the far landing that Ysenkar is not coming back over.",
+          "by": "Maren Tollaway",
+          "to": "Aubade Rondel",
+          "at": "The Far Landing",
+          "seenBy": [
+            "Marrow",
+            "Aubade Rondel"
           ]
         }
       ],
+      "threadOps": [],
       "timeOps": {
-        "hoursPassed": 1,
-        "why": "counting and comparing the cord against the rings"
+        "hoursPassed": 1.5,
+        "why": "the walk back down the middle track from the basin to the far landing"
+      },
+      "moveTo": {
+        "location": "The Far Landing",
+        "why": "walked back down the middle track from the basin"
       },
       "sceneEnded": false,
       "names": [
@@ -429,50 +492,59 @@
           "id": "marrow",
           "name": "Marrow",
           "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "aubade-rondel-ferryman",
+          "name": "Aubade Rondel",
+          "said": "Aubade",
+          "card": "npc"
         }
       ],
       "_order": "today",
       "_tags": {
-        "tagged": 1,
-        "said": 1,
+        "tagged": 2,
+        "said": 2,
         "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "A shelf of grey packed shingle at the end of the middle track, early-rains morning, level grey light. Maren kneels at the flat stone a little back from the rim of the still stone-cut basin, the tally-cord spread along the stone with her copied leaves beside it.",
-      "room": "The Water End Basin",
+      "setting": "The far apron of the chain-ferry at midday in the early rains, level grey light, the chain slack across the channel and the three tracks leaving the landing into the reeds behind.",
+      "room": null,
       "npcsPresent": [
         {
+          "name": "Aubade Rondel",
+          "state": "standing at the winch-post, handle set down, having heard that Ysenkar will not return"
+        },
+        {
           "name": "Marrow",
-          "state": "on the shingle by the folded coat, watching the water, not coming closer"
+          "state": "perched on the apron rail, still, watching the water"
         }
       ],
       "objects": [
-        "the closed ring laid in the shingle, shut all the way round",
-        "a tide-grey coat folded on a flat stone, weighted with a pebble",
-        "the tally-cord spread band by band along the stone, last knot still tied",
-        "Maren's copied leaves of the four rings laid beside it",
-        "the pale heel-drag scuff crossing the shelf to the rim",
-        "the still stone-cut basin"
+        "the chain across the channel",
+        "the winch-handle",
+        "the lamp on its hook",
+        "the middle track behind you"
       ],
       "threads": [
-        "what Ysenkar's finished tally-cord holds"
+        "whether to carry the partial count back to Sol and Motet"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
-      "slug": "the-water-end-basin",
-      "name": "The Water End Basin",
+      "slug": "the-far-landing",
+      "name": "The Far Landing",
       "day": 6
     }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 12,
+    "hour": 14,
     "realAnchor": null,
-    "part": 0.8
+    "part": 0.3
   },
   "companions": [
     "marrow"
@@ -1492,7 +1564,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d4] Told Maren a woman in tide-grey crossed alone after the ring was tied and took the far road the ferrymen do not use.",
         "[d4] Let Maren coil the chain beside him through the afternoon, then offered her half his bread at dusk.",
         "[d4] Gave Maren half his bread, said nothing when she called a promise across the water, and kept to the winch.",
         "[d4] Went into his hut and shut the light out while Maren kept watch on the apron; he left her to it.",
@@ -1501,17 +1572,18 @@
         "[d5] Asked plainly at dusk whether Ysenkar meant someone to start the count again, he answered that he does not know her meaning, only that she tested which road he would correct and he corrected neither.",
         "[d5] Told you the strand road is the right one; she called it wrong first and then right and he let her; agreed to ferry you across at first light, holding back what he knows of her road.",
         "[d5] Shared his bread in silence, left you a sailcloth, and went in to sleep; he asked nothing and you asked nothing more.",
-        "[d6] Hauled the chain across with you at first light and told you Ysenkar looked up the middle track, toward the water end. He would not say what he did not see, and pushed off again as soon as you stood on the far apron."
+        "[d6] Hauled the chain across with you at first light and told you Ysenkar looked up the middle track, toward the water end. He would not say what he did not see, and pushed off again as soon as you stood on the far apron.",
+        "[d6] Maren told him Ysenkar is not coming back over; he took it quietly and offered to keep the chain tight for Maren, not for her."
       ],
       "knownFacts": [
-        "Remembers the only slow crossing that morning",
         "Knows the far landing has three roads off it",
         "The crossing after dusk wanted nothing from Maren and carried no passenger",
         "has wondered for years whether his silence was the answer she wanted",
         "has carried the fear of being asked this and is relieved to have been",
         "he let Ysenkar call the road wrong and then right and corrected neither, and thinks she was learning whether he corrects",
         "Watched Ysenkar stand on the far apron a long while and did not see her face",
-        "Will not invent what he did not see"
+        "Will not invent what he did not see",
+        "knows Ysenkar will not return"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1527,7 +1599,7 @@
         "locationId": "wellspring",
         "day": 6
       },
-      "met": 9,
+      "met": 10,
       "regard": {
         "days": [
           4,
@@ -1593,7 +1665,8 @@
           "by": "Feeling-Sense",
           "day": 5
         }
-      ]
+      ],
+      "statusNote": "at the far landing, told that Ysenkar will not return"
     },
     "ysenkar-vael": {
       "id": "ysenkar-vael",
@@ -1746,8 +1819,8 @@
         }
       },
       "lastEntered": {
-        "slug": "the-water-end-basin",
-        "name": "The Water End Basin",
+        "slug": "the-far-landing",
+        "name": "The Far Landing",
         "day": 6
       },
       "vectorsKnown": [
@@ -3710,7 +3783,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 129,
+    "turnsSinceOffer": 130,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8839,17 +8912,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.79521554177797,
-    "risky": 2.4463641984095394,
-    "social": 26.987616081706513,
-    "cautious": 19.745048693064255,
-    "strategic": 8.905169964518013,
-    "generous": 6.782916533342808,
-    "craft": 0.15195816231408907,
-    "carousing": 0.44449858952653787,
-    "patient": 3.2825225970365355,
-    "devotion": 1.3639501090700603,
-    "amorous": 0.7195483871809846
+    "cerebral": 24.20033515323352,
+    "risky": 2.3852050934493008,
+    "social": 27.31292567966385,
+    "cautious": 20.251422475737648,
+    "strategic": 8.682540715405063,
+    "generous": 7.613343620009238,
+    "craft": 0.14815920825623685,
+    "carousing": 0.4333861247883744,
+    "patient": 3.200459532110622,
+    "devotion": 1.3298513563433088,
+    "amorous": 0.70155967750146
   },
   "aptitudes": [
     "silver_tongue",
@@ -8859,7 +8932,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 120,
+  "actionCount": 121,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9160,8 +9233,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797353524117,
-  "rev": 530,
+  "updatedAt": 1797353552352,
+  "rev": 531,
   "corrections": [
     {
       "kind": "purse",
@@ -10951,6 +11024,31 @@
         "marrow",
         "sol-tidewell-old-counts"
       ]
+    },
+    {
+      "id": "f108",
+      "text": "Maren wrote down the shut count as far as the tally-cord reads, noting in plain words that the rest is in the last knot and that Ysenkar tied it shut on purpose; she left the cord rewound beside Ysenkar's coat at the basin.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Ysenkar's tally-cord",
+      "at": "The Water End Basin",
+      "saw": [
+        "marrow"
+      ]
+    },
+    {
+      "id": "f109",
+      "text": "Maren told Aubade Rondel at the far landing that Ysenkar is not coming back over.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Aubade Rondel",
+      "at": "The Far Landing",
+      "saw": [
+        "marrow",
+        "aubade-rondel-ferryman"
+      ]
     }
   ],
   "regionsKnown": {
@@ -11640,13 +11738,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T16:51:02.939Z",
+      "lastAt": "2026-12-15T16:52:32.057Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 129
+      "beats": 130
     }
   ],
-  "_sincePair": 10,
+  "_sincePair": 11,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -11655,35 +11753,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Keep the watch to first light, then walk back up the east stair to the sill",
-      "summary": "Maren kept the watch on the chain-ferry apron through the night; nothing crossed, Aubade said only that the one dusk crossing wanted nothing of hers, and at first light she climbed back to the sill where Sol waited to begin the morning asking.",
-      "narration": "You keep the watch. The cold comes up through the planks into your hips and the small of your back, and the rib eases from a complaint to a steady ache you can ignore. Marrow sits at your shoulder the whole night and never once turns its head from the far bank. Nothing comes down the track. A long way off a night bird calls twice. Once something heavy rolls in the water beyond the pilings and settles, and the chain gives a single slack tick against the post. Toward the small hours you realise you have not been looking for a woman in tide-grey for some time. You have been looking at the place where the track meets the reeds, and it has stayed only that.\n\nThe far bank greys before the near one does. The reeds come up as a rough line, then separate into stems. The latch drops inside the hut and Aubade comes out rubbing his face with a wet sleeve. He looks at the empty far landing, then at you, then checks the pawl a fourth time. \"Nobody,\" he says. He does not make it a question. He tells you the one crossing after dusk came and went with no boat to carry it. He tells you it did not want anything you had, and he is plainly done with the subject. You thank him for the bread and the planks. He lifts two fingers off the winch handle, which is as near as he comes to goodbye.\n\nYou get up in pieces and walk back up the road past the sheds, Marrow going ahead from post to post. At the east stair the Threnodists are already out, sweeping the night's salt off the lowest steps. Nobody stops you. The hall hums faintly through the wall as you pass it, a note too low to name, and you let it go by. The slope behind the city is wet and the path is dark with it. When you reach the sill the grey light is already lying down the smooth floor of the opened seam, thrown back toward the doorway the way the slot was cut to throw it. Sol is there, standing where she said she would, one hand flat on the stone beside the opening, her lips moving in a count. She does not look round. \"Not yet,\" she says. \"Let it come to the lightest.\"",
-      "at": "2026-12-15T12:55:27.404Z",
-      "day": 5,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Wait at the sill with Sol until the slot's light is at its lightest, then kneel and ask the held patience what it wants today",
       "summary": "At the turn of the light Maren knelt in the trough and asked the held patience what it wanted; it asked only that she stay and watch the light with it, and let her.",
@@ -11794,40 +11863,40 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 122,
-    "choices": 121,
-    "characterDeltas": 106,
-    "scene": 121,
-    "npcUpdates": 103,
+    "sceneSummary": 123,
+    "choices": 122,
+    "characterDeltas": 107,
+    "scene": 122,
+    "npcUpdates": 104,
     "codexUpdates": 62,
     "placeUpdates": 31,
-    "timeOps": 98,
-    "sceneEnded": 110,
+    "timeOps": 99,
+    "sceneEnded": 111,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 4,
-    "factUpdates": 91,
+    "factUpdates": 92,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 5,
-    "moveTo": 10,
+    "moveTo": 11,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 75,
+    "_tags": 76,
     "ledgerEvents": 2,
     "_beats": 7,
-    "_order": 71,
-    "names": 54,
+    "_order": 72,
+    "names": 55,
     "debtOps": 1,
     "threadOps": 15,
     "_suggest": 11,
     "gambitApt": 2,
     "deeds": 1
   },
-  "_opTurns": 122,
+  "_opTurns": 123,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T16:51:03.404Z",
@@ -11938,12 +12007,12 @@
   },
   "skillUses": {
     "persuade": 32,
-    "careful": 64,
-    "study": 46,
+    "careful": 65,
+    "study": 47,
     "scout": 14,
     "travel": 21,
-    "help": 19,
-    "rapport": 15,
+    "help": 20,
+    "rapport": 16,
     "craft": 2,
     "plan": 14,
     "obey": 1,
@@ -12198,7 +12267,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 125,
+    "read": 126,
     "found": 2,
     "last": [
       {
@@ -12462,22 +12531,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 3,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 102,
-    "choices": 380,
-    "fitting": 222,
+    "turns": 103,
+    "choices": 384,
+    "fitting": 224,
     "hardestFits": 80,
-    "hard": 95,
-    "withCompany": 102,
+    "hard": 96,
+    "withCompany": 103,
     "theirs": 30,
     "reach": 4
   },
   "_choiceLed": [
-    "the_true_feeling",
     "quiet_the_room",
-    "numen_sense"
+    "numen_sense",
+    "shared_grief"
   ],
   "lean": {
     "lead": "new",
@@ -14027,11 +14096,6 @@
       "bad": 0
     },
     {
-      "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 0,
       "bad": 0
@@ -14242,6 +14306,11 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -14257,12 +14326,12 @@
         "out": 2
       },
       "today": {
-        "turns": 47,
-        "costed": 47,
-        "plain": 274499,
-        "kept": 2007188,
+        "turns": 48,
+        "costed": 48,
+        "plain": 280227,
+        "kept": 2043251,
         "checked": 41,
-        "read": 1456083,
+        "read": 1497837,
         "out": 2,
         "against": 1
       },
@@ -14533,7 +14602,7 @@
     },
     {
       "id": "m10",
-      "ask": "Sol's count stops at the same place every time, and may have been stopped on purpose",
+      "ask": "whether to carry the partial count back to Sol and Motet",
       "asks": [
         "the keeper will name who holds the old counts, and what she will want to see first",
         "what Sol will do with the old counts now",
@@ -14541,13 +14610,14 @@
         "whether the shut count can be rebuilt from the rings",
         "whether the shut count can be learned from anyone but Ysenkar",
         "where Ysenkar went by the far road, and the shut count she carries",
-        "Sol's count stops at the same place every time, and may have been stopped on purpose"
+        "Sol's count stops at the same place every time, and may have been stopped on purpose",
+        "whether to carry the partial count back to Sol and Motet"
       ],
       "day": 3,
       "beats": 0,
       "at": "wellspring",
       "room": "The Ledger Desks",
-      "on": false,
+      "on": true,
       "seen": 6,
       "is": "owed"
     },
@@ -15558,7 +15628,7 @@
       "beats": 2,
       "at": "wellspring",
       "room": "The Water End Basin",
-      "on": true,
+      "on": false,
       "seen": 6,
       "is": "mystery",
       "answer": "Ysenkar wound the tally-cord complete and laid it at the basin's rim beside her folded coat. She walked into the stone-cut water and did not walk back out. She finished the count before she went in. The held patience could not set down what it carried while she lived and held the knowing of how to tend it. She was the one hand that could keep it balanced. Ysenkar chose to end her holding so the thing held could…",
@@ -15602,7 +15672,11 @@
         "id": "the-thin-door",
         "name": "The Thin Door"
       },
-      "nag": 2
+      "nag": 2,
+      "over": {
+        "day": 6,
+        "by": "told"
+      }
     },
     {
       "id": "m51",
@@ -15656,7 +15730,7 @@
   ],
   "_caseNo": 51,
   "_wordsTold": {
-    "tellings": 71,
+    "tellings": 72,
     "said": 4,
     "bare": 4,
     "words": {
@@ -15738,7 +15812,7 @@
     "same": 11,
     "clues": 10,
     "loose": 0,
-    "answered": 8,
+    "answered": 9,
     "letGo": 1,
     "left": 0,
     "cold": 0,
@@ -15747,14 +15821,6 @@
     "read": 212114,
     "wrote": 65308,
     "log": [
-      {
-        "day": 4,
-        "id": "m30",
-        "ask": "what the wrong-angled light is falling from",
-        "is": "over",
-        "by": "told",
-        "beats": 7
-      },
       {
         "day": 4,
         "id": "m36",
@@ -15982,6 +16048,14 @@
         "to": "The Thin Door",
         "bigger": true,
         "why": "The stone-cut basin is part of the same system as the closed ring and the opened seam—the architecture that holds what cannot be named directly. What is in the water is what has been held all along, now resting in the…"
+      },
+      {
+        "day": 6,
+        "id": "m50",
+        "ask": "what Ysenkar's finished tally-cord holds",
+        "is": "over",
+        "by": "told",
+        "beats": 2
       }
     ],
     "bent": 12
@@ -15997,7 +16071,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797353465337,
+  "syncedAt": 1797353524117,
   "_opLedger": {
     "threadOps": {
       "applied": 16,
@@ -16017,7 +16091,7 @@
         "over": true
       }
     },
-    "n": 62,
+    "n": 63,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 64,
     "asked": 62,
@@ -16696,11 +16770,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -16764,6 +16833,11 @@
     },
     {
       "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    },
+    {
+      "ok": 1,
       "fixed": 0,
       "flag": 0
     }
@@ -16831,11 +16905,5 @@
       "gen-the-far-landing-of-the-chain-ferry"
     ]
   },
-  "journey": null,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "journey": null
 }

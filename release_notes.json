@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.25",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The fight card's word matches its price",
+          "summary": "Before a fight, the card's word for the danger and its advice now come from the fight played out, the same run that gives its price. A card can no longer say \"Not a fight\" over a third of your health, or \"You should win this\" when it often puts you down."
+        },
+        {
+          "kind": "fix",
+          "title": "Companions can do the work you ask of them",
+          "summary": "Ask a companion to do something and it is now their roll, on their own skills, not yours. \"Ask Marrow to go round the wall and find the oldest mark\" is read as the finding, not the going."
+        }
+      ]
+    },
+    {
       "version": "2.39.24",
       "date": "2026-12-15",
       "entries": [

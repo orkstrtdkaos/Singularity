@@ -20,7 +20,7 @@
 import { successChance, critProfile, outcomeOdds } from "./resolve.js";
 import { familyOfVerb } from "./functions.js";
 import { battleSkillsForCharacter, personOpponentFor, personThreatForLevel } from "./battle_turn.js";
-import { personRecordFor } from "./npcsheet.js";
+import { personRecordFor, sheetFor as personSheetFor } from "./npcsheet.js";   // CCODE-881: a companion's working body
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: work is weighed against who did it
 import { levelOfPerson, poolRows, atSideRows, wherePerson } from "./fellowship.js";
 import { activeCompany } from "./company.js";
@@ -384,6 +384,35 @@ export function jobDirective(job, degree, fx, cover, team = [], { whereName = nu
  *  `levelOfPerson`, where they stand, their wayfaring wits and the crafts that carry a road. Null when they have nothing to act with.
  *  `ctx`: { content, abilityCatalog, day, worldDay, sheetOf? } — `sheetOf(rec)` defaults to `personOpponentFor` with the content's own
  *  dials. ⚠️ `abilityCatalog` is the CRAFTS; the item catalog is a different bag and never passes through here. */
+/** ⛔ CCODE-881 (Aevi's P121/F320: "No companion can do the work." Asked twice to read the pit, Marrow rolled on Maren: `personOpponentFor`
+ *  finds no craft on a companion's record, so `jobPersonFor` answers null for all nine). A COMPANION AT WORK: their own body at the character's
+ *  level or their own, whichever is higher (a travelling companion is never below the one they travel with, CCODE-408), and as crafts what the
+ *  companion record already says they bring: the crafts they teach (`companionId` in the catalogue, and the one their `bondGrants` names), by their functions, and their
+ *  `assistTags`, which are the act-tag words their help already answers to (`companions.js`); Marrow: reveal, foresee, track, empower, deathsense,
+ *  scout, watch, tend. Rank 1: what they bring, not a trained rank. For
+ *  `workerFor` only, so somebody asked here rolls on their own hands; jobs, pools and pricing are untouched. Null for anyone not a companion. Pure. */
+export function companionWorkerFor(character, id, ctx = {}) {
+  const { content = {}, abilityCatalog = content.abilities || {}, worldDay = null } = ctx;
+  const comp = id != null ? content.companions?.[id] : null;
+  if (!character || !comp) return null;
+  const known = (() => { try { return num(levelOfPerson(character, id, { content, worldDay }), 0); } catch { return 0; } })();
+  const level = Math.max(num(character.level, 1), known);
+  let sheet = null;
+  try { sheet = personSheetFor({ ...comp, id }, { day: worldDay, cfg: content.rules?.npcStanding || {}, levelOverride: level }); } catch { sheet = null; }
+  if (!sheet?.attributes) return null;
+  const skills = [];
+  // their own crafts: what the catalogue says they teach (`companionId`), and the one their bond grants, however its id is spelled
+  const gid = comp.bondGrants?.id ? String(comp.bondGrants.id) : null;
+  const defs = Object.values(abilityCatalog || {}).filter(d => d && d.companionId === String(id));
+  const granted = gid ? (abilityCatalog[gid] || abilityCatalog[gid.replace(/-/g, "_")] || null) : null;
+  if (granted && !defs.includes(granted)) defs.push(granted);
+  for (const def of defs) for (const fn of def.functions || []) skills.push({ id: def.id, function: String(fn).toLowerCase(), name: def.name || def.id, rank: 1, attribute: def.attribute || "mental" });
+  for (const t of comp.assistTags || []) if (t) skills.push({ id: `assist:${t}`, function: String(t).toLowerCase(), name: String(t).replace(/[-_]+/g, " "), rank: 1 });
+  const name = comp.name || String(id);
+  return { id: String(id), name, short: String(name).split(" (")[0].split(",")[0], isYou: false, companion: true, level,
+    sheet: { attributes: sheet.attributes || {}, subAttributes: sheet.subAttributes || {} }, skills };
+}
+
 export function jobPersonFor(character, id, ctx = {}) {
   const { content = {}, abilityCatalog = content.abilities || {}, day = null, worldDay = null } = ctx;
   const rules = content.rules || {};

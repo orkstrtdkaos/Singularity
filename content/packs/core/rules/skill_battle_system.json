@@ -558,6 +558,15 @@
     "coward": "looking for a way out already",
     "guardian": "out to stop you passing — no more than that"
    },
+   "forecastRungs": [
+    { "key": "flee", "down": 0.75 },
+    { "key": "dire", "down": 0.4 },
+    { "key": "hard", "down": 0.15, "usual": 0.42 },
+    { "key": "even", "usual": 0.18, "bad": 0.42 },
+    { "key": "trivial", "usual": 0.05, "bad": 0.18 },
+    { "key": "beneath" }
+   ],
+   "_forecastRungs": "CCODE-880 (Aevi's P122/F321, under Erik's U53: 'make the card honest'). Where the fight is played out (`forecastFight`), its numbers choose the rung and the power ratio is only the fallback: the first rung whose any bar is met, as a share of your health (`usual` the median cost, `bad` the bad case) or of the runs that put you down (`down`). Set so no card says 'Not a fight' over a bad case past a scratch (0.18), or 'You should win this' over half your health (0.42) or a knockdown in seven (0.15). The keys name the threatBands above, whose labels and counsel are said.",
    "_threatBandsAuthored_20260914": "⛔ SNG-586, on CCode's handoff. WAS FIVE RUNGS OF ABSOLUTE THREAT — `{at: 80, label: 'deadly'}` — written before Erik's CCODE-52 ruling made the rung RELATIVE: 'your level sets the mean about which the encounters revolve'. ⚠️ `threatBand()` reads `atRatio`; not one rung had one, so `?? 0` matched the FIRST rung against every ratio and `find` returned the HARDEST. **Loki at power 104 was told a threat-30 Churn-Revel was 'deadly' — a foe he outclasses three to one.** ⛑ NOW SIX RUNGS ON THREAT ÷ POWER, hardest first. Keys are CCode's — they already have their chip colours in style.css and they must never be the label, because `appraise-beneath notice` is two class names and neither exists. ⛔ THE COUNSEL IS THE POINT OF THE ROW: it is the sentence that has to stop someone walking into a death, and — since SNG-586 — the one that says 'not a fight' at the bottom, where the old ladder had nothing to say at all."
   },
   "items": {

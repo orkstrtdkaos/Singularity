@@ -143,7 +143,7 @@ import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml }
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
-import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
+import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
 import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.24";
+const APP_VERSION = "2.39.25";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15255,9 +15255,10 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         if (nd.type === "duel" && nd.opponent) {
           try {
             const sheet586 = contestSheetFor(nd) || synthesizeOpponentSheet(withKind(nd.opponent, nd), CONTENT.skillBattle?.engine || {});   // CCODE-875: the fight's own sheet
+            const fc880 = fightForecast(nd, sheet586);   // ⛔ CCODE-880 (Aevi's P122): the fight played out chooses the card's word as well as its price
             turn._appraisal = appraiseOpponent(character, nd, sheet586, CONTENT.rules,
-              CONTENT.skillBattle?.engine || {}, { ...(CONTENT.skillBattle?.engine?.appraisal || {}), group: groupNow() });   // CCODE-876: sized against the group
-            turn._appraisal.cost = forecastLine(fightForecast(nd, sheet586));
+              CONTENT.skillBattle?.engine || {}, { ...(CONTENT.skillBattle?.engine?.appraisal || {}), group: groupNow(), forecast: fc880 });   // CCODE-876: sized against the group
+            turn._appraisal.cost = forecastLine(fc880);
           } catch { /* a read is a grace, never a blocker on the offer — same rule as the offer path */ }
         }
       } else {
@@ -16096,6 +16097,8 @@ function workerFor(choice, action) {
   if (!who?.id) return null;
   let person = null;
   try { person = jobPersonFor(character, who.id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { person = null; }
+  // ⛔ CCODE-881 (Aevi's P121): a companion has no crafts on record for that to find; they work on their own body, with what they bring
+  if (!person) { try { person = companionWorkerFor(character, who.id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { person = null; } }
   if (!person || person.isYou) return null;
   return { id: person.id, name: person.name, short: person.short, body: { attributes: person.sheet.attributes, subAttributes: person.sheet.subAttributes, energy: 100, level: person.level },
     action: helperAction(person, action, { verbs: [who.verb, ...String(choice?.label || "").toLowerCase().match(/[a-z]+/g) || []] }) };
@@ -16929,8 +16932,9 @@ async function fireEncounter(entryOrFlavor, { dev = false, news = [], aggressor 
   if (offer.def?.type === "duel" && offer.def.opponent) {
     try {
       const _sheet = contestSheetFor(offer.def) || synthesizeOpponentSheet(withKind(offer.def.opponent, offer.def), CONTENT.skillBattle?.engine || {});   // CCODE-875: the fight's own sheet
-      offerTurn._appraisal = appraiseOpponent(character, offer.def, _sheet, CONTENT.rules, CONTENT.skillBattle?.engine || {}, { ...(CONTENT.skillBattle?.engine?.appraisal || {}), group: groupNow() });   // CCODE-876: sized against the group
-      offerTurn._appraisal.cost = forecastLine(fightForecast(offer.def, _sheet));
+      const fc880 = fightForecast(offer.def, _sheet);   // ⛔ CCODE-880 (Aevi's P122): the fight played out chooses the card's word as well as its price
+      offerTurn._appraisal = appraiseOpponent(character, offer.def, _sheet, CONTENT.rules, CONTENT.skillBattle?.engine || {}, { ...(CONTENT.skillBattle?.engine?.appraisal || {}), group: groupNow(), forecast: fc880 });   // CCODE-876: sized against the group
+      offerTurn._appraisal.cost = forecastLine(fc880);
     } catch { /* a read is a grace, never a blocker on the offer */ }
   }
   if (character.activeScene) { character.activeScene.lastTurn = offerTurn; saveCharacter(character); }

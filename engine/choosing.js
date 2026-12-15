@@ -209,6 +209,22 @@ const NOT_WORK = new Set(["tell", "say", "speak", "talk", "explain", "describe",
   "walk", "wait", "stay", "go", "leave", "sit", "rest", "listen", "be", "let", "give", "decide", "choose", "lead", "begin", "start", "meet", "stop",
   "what", "whether", "if", "about", "why", "how", "who", "where", "when", "for", "which", "me", "us", "you", "him", "her", "them", "it", "and", "or", "but"]);
 const escRx = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// ⛔ CCODE-881 (Aevi's F320: "ask Marrow to go round the wall and find the oldest mark" was not read at all, because "go" is not work and the
+// reader stopped there). Going, waiting or staying is how a person gets to the work: read on in the same clause to the verb joined by "and",
+// "to" or "then". Not past a full stop, and never a word that only points ("to the river"); "come along" or "walk with me and talk" stays no work.
+const MOVE_THEN = new Set(["go", "walk", "come", "follow", "leave", "wait", "stay", "sit", "lead"]);
+const NOT_A_VERB = new Set(["the", "a", "an", "my", "his", "her", "their", "our", "its", "this", "that", "these", "those", "some", "any", "every", "each", "one", "two", "three", "there", "here",
+  // and a direction is still the going ("there and back", "out and around"), not the work
+  "back", "ahead", "along", "round", "around", "about", "out", "in", "up", "down", "over", "home", "away", "off", "on", "again", "forth"]);
+const workAfterGoing = (rest) => {
+  const clause = String(rest || "").split(/[.;!?]/)[0];
+  for (const m of clause.matchAll(/\b(?:and|to|then)\s+(?:then\s+)?([a-z]+)/gi)) {
+    const v = m[1].toLowerCase();
+    if (m[1][0] !== v[0]) continue;   // a capital is a name or a place ("to Vell and back"), never the work
+    if (!NOT_A_VERB.has(v) && !NOT_WORK.has(v)) return v;
+  }
+  return null;
+};
 /** The present person an act asks to do the work — "ask Carol to set the rib", "have Ilse read the wall", "let Marrow take the oars" — or null. A
  *  question ("ask Carol what…", "ask her whether…") and a favour of words or company ("ask Carol to tell me", "to come along") are not work: those stay the
  *  player's plain ask (U48). `people`: `{ id, name, aliases }`. Pure. */
@@ -222,6 +238,8 @@ export function askedToDo(words, people = []) {
       const m = new RegExp(`\\b(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(n)}\\b(?:,[^,.;]{1,40},)?\\s+(?:[a-z]+ly\\s+)?(?:to\\s+)?([a-z]+)`, "i").exec(s);
       if (!m) continue;
       if (!NOT_WORK.has(m[1].toLowerCase())) return { id: p.id || null, name: p.name, verb: m[1].toLowerCase() };
+      const then = MOVE_THEN.has(m[1].toLowerCase()) ? workAfterGoing(s.slice(m.index + m[0].length)) : null;   // CCODE-881
+      if (then) return { id: p.id || null, name: p.name, verb: then };
       break;
     }
   }

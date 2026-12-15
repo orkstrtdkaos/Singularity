@@ -151,6 +151,24 @@ const APPR_WORD = { high: "outmatches you", same: "a match for you", low: "benea
 const APPR_ALONE = { high: "better than yours", same: "a match for yours", low: "beneath yours" };
 const apprPeak = (attrs = {}, keys) => Math.max(0, ...keys.map(k => Number(attrs[k]) || 0));
 
+/** ⛔ CCODE-880 (Aevi's P122/F321, under Erik's U53: "make the card honest") — THE RUNG THE FIGHT ITSELF PUTS IT ON. The card said "Not a fight"
+ *  over "a third of your health when it goes badly", and "You should win this" over "3 times in 10, it puts you down": the word came from a
+ *  power ratio and the price from the fight played out 24 times (`forecastFight`), and they argued. Where there is a forecast, its usual cost,
+ *  its bad case and how often it puts you down choose the rung (`appraisal.forecastRungs`, the first whose any bar is met; one with no bars
+ *  catches the rest), and the rung's own label and counsel are said. Null with no forecast, no authored rungs or no ratio ladder to name them
+ *  from: then the power ratio speaks, as before. Pure. */
+export function forecastRung(f, rungs, bands) {
+  if (!f || !Array.isArray(rungs) || !rungs.length) return null;
+  const ladder = Array.isArray(bands) && bands.some(b => Number.isFinite(Number(b?.atRatio))) ? bands : null;
+  if (!ladder) return null;
+  const max = Math.max(1, Number(f.health?.max) || 1);
+  const at = { usual: (Number(f.health?.median) || 0) / max, bad: (Number(f.health?.bad) || 0) / max, down: Number(f.down) || 0 };
+  const bars = ["down", "usual", "bad"];
+  const hit = rungs.find(r => !bars.some(k => r?.[k] != null) || bars.some(k => r?.[k] != null && at[k] >= Number(r[k])));
+  const band = hit && ladder.find(b => b.key === hit.key);
+  return band ? { ...band, byForecast: true, at: { usual: Math.round(at.usual * 100) / 100, bad: Math.round(at.bad * 100) / 100, down: Math.round(at.down * 100) / 100 } } : null;
+}
+
 /** What is this opponent AFTER? Read from the def's own tags — never invented. */
 export function dispositionOf(def = {}, content = {}) {
   const tags = (def.opponent?.tacticTags || []).map(t => String(t).toLowerCase());
@@ -183,7 +201,10 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   const solo = characterPower(character, content.power || {});
   const group = Number(content.group?.size) > 1 && Number(content.group?.power) > solo ? content.group : null;
   const power = group ? Math.round(Number(group.power)) : solo;
-  const rung = threatBand(power, threat, content.threatBands || null);
+  const byPower = threatBand(power, threat, content.threatBands || null);
+  // ⛔ CCODE-880 (P122): the fight played out speaks first; the power ratio is the fallback
+  const byForecast = forecastRung(content.forecast || null, content.forecastRungs, content.threatBands);
+  const rung = byForecast ? { ...byForecast, ratio: byPower.ratio, power: byPower.power, threat: byPower.threat } : byPower;
   const band = rung.label;
   const against = [skill, prowess].filter(r => r === "high").length;
   const counsel = against === 2 ? "They have the better of you on both counts — this is a fight you may not win."
@@ -205,7 +226,7 @@ export function appraiseOpponent(character, def, oppSheet, rules, sb, content = 
   const finalCounsel = rung.key !== "even" ? (rung.counsel || counsel) : counsel;
   return { skill, prowess, disposition: dispositionOf(def, content), threat: band, threatScore: threat,
     power, band: rung, counsel: finalCounsel,
-    solo, group: group ? { size: group.size, power } : null,
+    solo, group: group ? { size: group.size, power } : null, byForecast: !!byForecast, byPower: byPower.key,
     // ⛔ CCODE-879 (Aevi's F319: "'407' is nobody's word"). The power a foe is weighed against is the engine's sum, not anybody's measure, so
     // the band names WHO it is weighed against and drops the sum; the foe's own threat stays. `power` stays on the result for the code.
     lines: [{ label: "how they stand to you", rel: rung.key, text: `${rung.label} — threat ${threat} against ${group ? `you and the ${group.size - 1} with you` : "you"}` },

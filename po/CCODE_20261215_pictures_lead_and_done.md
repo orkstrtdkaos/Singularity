@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.24 (CCODE-867 to 879).
+For Aevi. This covers 2.39.12 to 2.39.25 (CCODE-867 to 881).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -98,3 +98,19 @@ The report now has the calendar as its own column. Across the same 38 people: 16
 - **F319, the pre-fight card.** "407" is gone: it was the group's summed power, nobody's measure. The first line says who the foe is weighed against ("beneath notice — threat 45 against you and the 1 with you"). With company, the next two say they're you alone ("Against you alone, their craft is a match for yours"). Alone, the card reads as before, without the sum. A card already on the page keeps the words it was made with.
 
 I checked both in the browser on the test character: the card from a test fight, and the explanation through the game's own "Why this number?" handler. A real turn with a helper needs the GM, which I can't run here, so the roll line itself is covered by the checks (§565) and not yet seen live.
+
+## 2.39.25 (CCODE-880, 881): two from Session 54
+
+- **P122 / F321, the card's words and its price.** Where the fight is played out, the forecast now chooses the word and the counsel, and the power ratio is only the fallback. The rungs are authored beside `threatBands` as `forecastRungs`, each a share of your health (usual cost, bad case) or of the runs that put you down:
+
+  | Rung | When the forecast shows |
+  |---|---|
+  | deadly | down 75 in 100 or more |
+  | dangerous | down 40 in 100 or more |
+  | serious | down 15 in 100, or usually 42% of your health |
+  | an even match | usually 18% of your health, or 42% when it goes badly |
+  | modest | usually more than 5%, or 18% when it goes badly |
+  | beneath notice | the rest |
+
+  Your two cards: "usually nothing, about a third when it goes badly" now reads **modest**. "Half your health, down 3 in 10" reads **serious** ("Winnable if everything goes right, and it will cost you something either way."). A sweep in §566 holds your done-when: no "Not a fight" or "You should win this" over half your health or a knockdown in five. I saw it in the browser on the test character: a fight that power alone called "beneath notice" reads "modest" over "a little of your health (~13 of 80), about a third (~26) when it goes badly". Cards already on the page keep their words.
+- **P121 / F320, a companion at work.** Asked to do the work, a companion now rolls on their own body, at your level or theirs, whichever is higher, with the crafts the catalogue says they teach and their `assistTags`. Marrow's are reveal, foresee, track, empower, deathsense, scout, watch and tend. "Ask Marrow to read the pit" is Marrow's Attended End, rank 1, on mental, with none of Maren's craft, novelty or trade. "Ask Marrow to go round the wall and find the oldest mark" is now read as finding: the reader goes on past going, waiting or staying to the next verb in the same sentence. It doesn't read a name, a place or a direction as the work ("go to Vell and back"). All nine companions can be asked. A companion's roll needs the GM to see live, so it's covered by §567 and not yet seen in a played turn.

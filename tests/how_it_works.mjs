@@ -44837,7 +44837,7 @@ console.log("\n── §561 · A modest fight, softened and priced honestly (CCO
     && / About 5 times in 10, it puts you down\.$/.test(L({ health: { max: 30, median: 26, bad: 30 }, energy: { median: 31 }, exchanges: { median: 4 }, down: 0.46 })) && L(null) === null);
   const A = rd("app.js");
   check("§561: ⛔ BOTH DOORS TO A FIGHT CARRY IT, read off the fight's own sheet, and the card shows it under the counsel",
-    (A.match(/\._appraisal\.cost = forecastLine\(fightForecast\(/g) || []).length === 2
+    (A.match(/const fc880 = fightForecast\((nd, sheet586|offer\.def, _sheet)\);/g) || []).length === 2 && (A.match(/\._appraisal\.cost = forecastLine\(fc880\);/g) || []).length === 2   /* CCODE-880 */
     && /const sheet586 = contestSheetFor\(nd\) \|\|/.test(A) && /const _sheet = contestSheetFor\(offer\.def\) \|\|/.test(A)
     && /\$\{_a\.cost \? `<div class="appraise-line appraise-cost">\$\{esc\(_a\.cost\)\}<\/div>` : ""\}/.test(A)
     && /return forecastFight\(character, def, \{ content: CONTENT,[\s\S]{0,200}oppSheet, ground: sbGround\(\), day: absoluteWorldDay\(\), runs: 24, seed \}\);/.test(A));
@@ -44875,7 +44875,7 @@ console.log("\n── §562 · Who comes for a group (CCODE-876) ──");
   check("§562: …and every door uses it: the three rolls on the road, the pool the GM is offered, and both pre-fight cards",
     (A.match(/arcBias: encounterBias\(arcEffectsNow\(\)\), group: groupNow\(\) \}\)/g) || []).length === 3
     && /eligibleEncountersFor\(encounterTable\(\), loc, \{ power: groupNow\(\)\.power,/.test(A)
-    && (A.match(/group: groupNow\(\) \}\);   \/\/ CCODE-876: sized against the group/g) || []).length === 2);
+    && (A.match(/group: groupNow\(\), forecast: fc880 \}\);   \/\/ CCODE-876: sized against the group/g) || []).length === 2);   /* CCODE-880: and the forecast rides in */
   const { loadContentHeadless: lch562 } = await import("./headless_content.mjs");
   const C562 = await lch562();
   const SE = await import("../engine/sense.js"), TH = await import("../engine/threat.js");
@@ -45032,6 +45032,89 @@ console.log("\n── §565 · A helper's roll is theirs; the card says who it w
     && /^Against you alone, their physical prowess is (better than|a match for|beneath) yours$/.test(four.lines[2].text)
     && /^.+ — threat 45 against you$/.test(one.lines[0].text) && /^Their craft (outmatches you|a match for you|beneath you)$/.test(one.lines[1].text)
     && !texts(four).concat(texts(one)).some(t => new RegExp(`\\b${Math.round(solo * 4)}\\b|\\b${Math.round(solo)}\\b`).test(t)) && four.power === Math.round(solo * 4));
+}
+
+/* ═════ §566 — THE FIGHT CARD'S WORD COMES FROM THE FIGHT (CCODE-880) ═════ */
+// Aevi's P122/F321 under Erik's U53 ("make the card honest"): "BENEATH NOTICE… Not a fight" over "a third of your health when it goes badly";
+// "MODEST… You should win this" over "3 times in 10, it puts you down".
+console.log("\n── §566 · The fight card's word comes from the fight (CCODE-880) ──");
+{
+  const { loadContentHeadless: lch566 } = await import("./headless_content.mjs");
+  const C566 = await lch566();
+  const SE = await import("../engine/sense.js"), TH = await import("../engine/threat.js");
+  const sb = C566.skillBattle.engine, ap = sb.appraisal;
+  check("§566: the rungs are authored beside the ladder they name, every key on it, with a catch-all last",
+    Array.isArray(ap.forecastRungs) && ap.forecastRungs.every(r => ap.threatBands.some(b => b.key === r.key)) && !Object.keys(ap.forecastRungs.at(-1)).some(k => k !== "key")
+    && /P122/.test(ap._forecastRungs || ""));
+  const F = (max, median, bad, down) => ({ health: { max, median, bad }, energy: { median: 10 }, exchanges: { median: 2 }, down, won: 1 - down });
+  const R = (f) => SE.forecastRung(f, ap.forecastRungs, ap.threatBands)?.key;
+  const card1 = F(56, 0, 17, 0), card2 = F(38, 19, 38, 0.3);
+  check(`§566: ⛔ AEVI'S TWO CARDS: usually nothing but a third when it goes badly reads "${SE.forecastRung(card1, ap.forecastRungs, ap.threatBands)?.label}"; half your health and down 3 in 10 reads "${SE.forecastRung(card2, ap.forecastRungs, ap.threatBands)?.label}"`,
+    R(card1) === "trivial" && R(card2) === "hard");
+  check("§566: …and the ladder from the fight: a scratch is beneath notice, a third usually is even, down 4 in 10 is dangerous, 8 in 10 deadly",
+    R(F(50, 0, 3, 0)) === "beneath" && R(F(50, 10, 15, 0)) === "even" && R(F(50, 30, 50, 0.4)) === "dire" && R(F(50, 50, 50, 0.8)) === "flee"
+    && SE.forecastRung(null, ap.forecastRungs, ap.threatBands) === null && SE.forecastRung(card1, null, ap.threatBands) === null);
+  // Aevi's done-when, swept: no "not a fight" or "you should win this" over half your health or a knockdown in five
+  let worst = null;
+  for (let m = 0; m <= 40; m += 2) for (let b = m; b <= 40; b += 2) for (const d of [0, 0.1, 0.2, 0.3, 0.5]) {
+    const k = R(F(40, m, b, d)); const easy = k === "beneath" || k === "trivial";
+    if (easy && (m / 40 >= 0.42 || d >= 0.2)) worst = worst || { m, b, d, k };
+    if (k === "beneath" && b / 40 >= 0.18) worst = worst || { m, b, d, k };
+  }
+  check(`§566: ⛔ NO CARD SAYS "NOT A FIGHT" OR "YOU SHOULD WIN THIS" over half your health or a knockdown in five, nor "not a fight" over a bad case past a scratch${worst ? ` — ${JSON.stringify(worst)}` : ""}`, worst === null);
+  const me = { attributes: { physical: 4, mental: 4, social: 4, practical: 4 }, abilities: [{ abilityId: "x", level: 2 }] };
+  const solo = TH.characterPower(me, ap.power || {});
+  const foe = { opponent: { threat: Math.round(solo * 0.2) } }, sheet = { attributes: { physical: 4, practical: 4 }, skills: [{ tier: 1 }] };
+  const plain = SE.appraiseOpponent(me, foe, sheet, C566.rules, sb, ap), told = SE.appraiseOpponent(me, foe, sheet, C566.rules, sb, { ...ap, forecast: card2 });
+  check(`§566: ⛔ THE CARD SAYS WHAT THE FIGHT SAYS: by power alone "${plain.band.label}: ${plain.counsel}"; played out, "${told.band.label}: ${told.counsel}"`,
+    plain.band.key === "beneath" && !plain.byForecast && told.band.key === "hard" && told.byForecast && told.byPower === "beneath" && told.counsel === told.band.counsel
+    && told.lines[0].text.startsWith(`${told.band.label} — threat`) && told.threat === told.band.label);
+  const evenTold = SE.appraiseOpponent(me, foe, sheet, C566.rules, sb, { ...ap, forecast: F(40, 10, 16, 0) });
+  check("§566: …and where the fight says it is even, the craft-and-body compare is still the counsel (CCODE-875)", evenTold.band.key === "even" && evenTold.counsel !== evenTold.band.counsel);
+  const A = rd("app.js");
+  check("§566: both doors to a fight hand the forecast in, and say its price from the same run",
+    (A.match(/const fc880 = fightForecast\((nd, sheet586|offer\.def, _sheet)\);/g) || []).length === 2 && (A.match(/forecast: fc880 \}\)/g) || []).length === 2
+    && (A.match(/\._appraisal\.cost = forecastLine\(fc880\);/g) || []).length === 2);
+}
+
+/* ═════ §567 — A COMPANION ASKED TO DO THE WORK ROLLS IT (CCODE-881) ═════ */
+// Aevi's P121/F320: "Both times I asked Marrow, it rolled on Maren… All nine companions come back null." And "ask Marrow to go round the wall
+// and find the oldest mark" was not read at all.
+console.log("\n── §567 · A companion asked to do the work rolls it (CCODE-881) ──");
+{
+  const { loadContentHeadless: lch567 } = await import("./headless_content.mjs");
+  const C567 = await lch567();
+  const { askedToDo, helperAction } = await import("../engine/choosing.js");
+  const { companionWorkerFor, jobPersonFor } = await import("../engine/jobs.js");
+  const P = [{ id: "marrow", name: "Marrow" }, { id: "carol", name: "Carol Lyall" }];
+  const read = w => { const r = askedToDo(w, P); return r ? `${r.id}:${r.verb}` : null; };
+  check(`§567: ⛔ GOING IS HOW THEY GET TO THE WORK: "${read("ask Marrow to go round the wall and find the oldest mark")}", "${read("Ask Marrow to stay and watch the road")}", "${read("have Carol go back then mend the net")}"`,
+    read("ask Marrow to go round the wall and find the oldest mark") === "marrow:find" && read("Ask Marrow to stay and watch the road") === "marrow:watch"
+    && read("have Carol go back then mend the net") === "carol:mend" && read("ask Marrow to read the pit") === "marrow:read");
+  check("§567: …and going alone is still no work: a place, a full stop, company, words",
+    [read("Ask Marrow to go to the river"), read("ask Marrow to go to Vell and back"), read("Ask Marrow to go ahead. Find the mark myself."),
+     read("Ask Carol to come along"), read("ask Marrow to walk with me and talk"), read("Ask Marrow to wait here")].every(x => x === null));
+  const ch = { id: "char-t567", name: "Tester", level: 4, attributes: { physical: 3, mental: 3, social: 3, practical: 3 }, companions: ["marrow"] };
+  const cat = C567.abilities || {};
+  const m = companionWorkerFor(ch, "marrow", { content: C567, abilityCatalog: cat, worldDay: 30 });
+  const fns = new Set((m?.skills || []).map(s => s.function));
+  check(`§567: ⛔ MARROW AT WORK: their own body at level ${m?.level}, with ${[...fns].join(", ")}`,
+    !!m && !m.isYou && m.companion && m.level >= 4 && Object.keys(m.sheet.attributes || {}).length >= 4
+    && ["reveal", "foresee", "track", "empower", "deathsense", "scout", "watch", "tend"].every(f => fns.has(f)));
+  const ids = Object.keys(C567.companions || {});
+  const workers = ids.map(id => companionWorkerFor(ch, id, { content: C567, abilityCatalog: cat, worldDay: 30 }));
+  check(`§567: …ALL ${ids.length} COMPANIONS can be asked (Aevi: "All nine companions come back null"), each with a craft of their own`,
+    ids.length >= 9 && workers.every(w => w && w.skills.some(s => !String(s.id).startsWith("assist:"))));
+  check("§567: …and nobody who is not a companion is made one: a person, the player and an unknown id stay where they were",
+    companionWorkerFor(ch, "carol", { content: C567 }) === null && companionWorkerFor(ch, "player", { content: C567 }) === null && companionWorkerFor(null, "marrow", { content: C567 }) === null);
+  const act = { label: "Ask Marrow to read the pit", attribute: "practical", subAttribute: "craft", intentTags: ["reveal"], abilityLevel: 3, abilityId: "my_craft", novel: true, ownWork: "trade" };
+  const a = helperAction(m, act, { verbs: ["read"] });
+  check(`§567: ⛔ "ASK MARROW TO READ THE PIT" IS MARROW'S ROLL: ${a.craft?.name}, rank ${a.abilityLevel}, on ${a.attribute} — none of the player's craft, novelty or trade`,
+    a.craft?.id === "the_attended_end" && a.abilityLevel === 1 && a.attribute === "mental" && a.abilityId === null && a.novel === false && a.ownWork === null);
+  const A = rd("app.js");
+  check("§567: the card and the beat both ask for a companion when no person's record answers",
+    /if \(!person\) \{ try \{ person = companionWorkerFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\); \} catch \{ person = null; \} \}/.test(A)
+    && (A.match(/workerFor\(/g) || []).length >= 3);
 }
 
 /* ══════════ REPORT ══════════ */

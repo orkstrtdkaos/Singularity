@@ -1351,19 +1351,6 @@
           {
             "day": 4,
             "scene": "9:4",
-            "turn": 44,
-            "did": "served",
-            "by": 0,
-            "how": "you showed your work plainly and accepted the answer",
-            "want": "to know if Maren can be trusted with the full count",
-            "from": "mind",
-            "cost": "your hope of finding the number in the rings",
-            "big": true,
-            "held": "one scene moves them once"
-          },
-          {
-            "day": 4,
-            "scene": "9:4",
             "turn": 45,
             "did": "served",
             "by": 0,
@@ -1482,6 +1469,17 @@
             "by": 0,
             "how": "you brought her the partial count laid beside the rings",
             "want": "to know how far the count reaches and what lies beyond",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 6,
+            "scene": "11:6",
+            "turn": 65,
+            "did": "served",
+            "by": 0,
+            "how": "you named the unfinished count as hers to carry, not a flaw",
+            "want": "to know her count's stopping place has a reason and a shape",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -9273,8 +9271,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797353602522,
-  "rev": 538,
+  "updatedAt": 1797353605079,
+  "rev": 540,
   "corrections": [
     {
       "kind": "purse",
@@ -12977,11 +12975,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 84,
+    "asked": 85,
     "failed": 0,
-    "ms": 117094,
-    "read": 242412,
-    "wrote": 6158,
+    "ms": 118328,
+    "read": 244977,
+    "wrote": 6181,
     "against": 2,
     "out": 6,
     "untold": 0,
@@ -14356,7 +14354,7 @@
         "costed": 50,
         "plain": 291155,
         "kept": 2116941,
-        "checked": 43,
+        "checked": 44,
         "read": 1581345,
         "out": 2,
         "against": 1
@@ -16145,30 +16143,17 @@
     },
     "n": 65,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 66,
-    "asked": 64,
+    "beats": 67,
+    "asked": 65,
     "failed": 0,
-    "ms": 111216,
-    "read": 90530,
-    "wrote": 8518,
+    "ms": 113765,
+    "read": 91882,
+    "wrote": 8693,
     "up": 10,
     "down": 23,
-    "held": 19,
+    "held": 20,
     "talk": 4,
     "moves": [
-      {
-        "day": 3,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -1,
-        "by": -1,
-        "now": -2,
-        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-        "how": "you asked her to believe your word on what the closing means",
-        "held": "",
-        "from": "mind",
-        "secret": true
-      },
       {
         "day": 4,
         "id": "motet-tidewell-brine-stair",
@@ -16663,6 +16648,18 @@
         "how": "you brought her the partial count laid beside the rings",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -6,
+        "by": 0,
+        "now": -6,
+        "want": "to know her count's stopping place has a reason and a shape",
+        "how": "you named the unfinished count as hers to carry, not a flaw",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -16782,6 +16779,13 @@
         "day": 6,
         "name": "Aubade Rondel",
         "by": "you told him plainly she isn't coming back over",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 6,
+        "name": "Motet Tidewell",
+        "by": "you told her plainly Ysenkar chose to leave, not feared it",
         "why": "that was talk",
         "mind": true
       }

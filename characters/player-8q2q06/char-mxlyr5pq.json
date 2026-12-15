@@ -1117,7 +1117,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": -3,
+      "relationship": -4,
       "history": [
         "[d3] Lowered her ledger a finger's width and kept silent while Motet spoke.",
         "[d3] Told Maren the rings themselves showed her the order, and that she has spoken it to the other two students of the hand that tied them.",
@@ -1167,19 +1167,6 @@
         ],
         "big": 3,
         "log": [
-          {
-            "day": 3,
-            "scene": "5:3",
-            "turn": 5,
-            "did": "served",
-            "by": 0,
-            "how": "you swore to leave the rings whole and named only the keeper",
-            "want": "trust that you will not break the sealed boundary",
-            "from": "mind",
-            "cost": "you gave up asking the shed guardians and risked Sol's judgment",
-            "big": true,
-            "held": "one scene moves them once"
-          },
           {
             "day": 3,
             "scene": "6:3",
@@ -1306,6 +1293,17 @@
             "by": -1,
             "how": "you went past the threshold into the sealed place",
             "want": "the thin door left sealed, its secrets unread",
+            "from": "mind",
+            "secret": true
+          },
+          {
+            "day": 4,
+            "scene": "7:4",
+            "turn": 26,
+            "did": "crossed",
+            "by": -1,
+            "how": "you asked Marrow what is ending ahead, drawing toward the sealed thing",
+            "want": "the door remains sealed, its contents unknown to you",
             "from": "mind",
             "secret": true
           }
@@ -8649,8 +8647,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797317923695,
-  "rev": 350,
+  "updatedAt": 1797317934931,
+  "rev": 353,
   "corrections": [
     {
       "kind": "purse",
@@ -11545,11 +11543,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 45,
+    "asked": 46,
     "failed": 0,
-    "ms": 56376,
-    "read": 126157,
-    "wrote": 2811,
+    "ms": 57198,
+    "read": 128692,
+    "wrote": 2828,
     "against": 1,
     "out": 2,
     "untold": 0,
@@ -12799,7 +12797,7 @@
         "costed": 32,
         "plain": 182523,
         "kept": 1363985,
-        "checked": 25,
+        "checked": 26,
         "read": 955231,
         "out": 2
       }
@@ -13397,7 +13395,8 @@
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "bent": 1
     },
     {
       "id": "m30",
@@ -13410,7 +13409,8 @@
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "tries": 1
     },
     {
       "id": "m32",
@@ -13423,7 +13423,8 @@
       "at": "wellspring_gate_yard",
       "room": "the sealed slot on the hillside",
       "on": true,
-      "seen": 4
+      "seen": 4,
+      "is": "mood"
     }
   ],
   "_caseNo": 32,
@@ -13464,13 +13465,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 19,
+    "asked": 20,
     "failed": 0,
     "cut": 3,
     "mystery": 14,
     "back": 9,
     "owed": 3,
-    "mood": 3,
+    "mood": 4,
     "same": 5,
     "clues": 5,
     "loose": 0,
@@ -13479,27 +13480,10 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 427457,
-    "read": 109844,
-    "wrote": 35573,
+    "ms": 438663,
+    "read": 116290,
+    "wrote": 36469,
     "log": [
-      {
-        "day": 2,
-        "id": "m5",
-        "ask": "where in Wellspring a figurist or cogitant who reads closing paths can be found",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "Marrow's presence answers where the figurist is: not in a street or a stair, but here, keeping watch over what is held. It leads to what Maren must ask it, not what it will freely tell."
-      },
-      {
-        "day": 3,
-        "id": "m6",
-        "ask": "what Pell's mother meant to leave through the open corner",
-        "is": "mystery",
-        "to": null,
-        "why": "It is part of the same system as the closed ring and the open gaps: one held thing, many slow outlets, an oath kept in the work of hands across years."
-      },
       {
         "day": 3,
         "id": "m7",
@@ -13708,9 +13692,22 @@
         "id": "m27",
         "ask": "Sol has given two answers about going through and committed to neither",
         "is": "mood"
+      },
+      {
+        "day": 4,
+        "id": "m29",
+        "ask": "whether to go on past where the light turns",
+        "is": "bent",
+        "to": "The Thin Door"
+      },
+      {
+        "day": 4,
+        "id": "m32",
+        "ask": "what Marrow says is made, held and ending ahead, and whether it is a person",
+        "is": "mood"
       }
     ],
-    "bent": 8
+    "bent": 9
   },
   "_opUnknown": {
     "names": 6
@@ -13743,14 +13740,14 @@
     },
     "n": 26,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 25,
-    "asked": 25,
+    "beats": 26,
+    "asked": 26,
     "failed": 0,
-    "ms": 45691,
-    "read": 35510,
-    "wrote": 3677,
+    "ms": 47003,
+    "read": 36811,
+    "wrote": 3789,
     "up": 2,
-    "down": 11,
+    "down": 12,
     "held": 9,
     "talk": 3,
     "moves": [
@@ -14038,6 +14035,19 @@
         "now": -3,
         "want": "the thin door left sealed, its secrets unread",
         "how": "you went past the threshold into the sealed place",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 4,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": -1,
+        "now": -4,
+        "want": "the door remains sealed, its contents unknown to you",
+        "how": "you asked Marrow what is ending ahead, drawing toward the sealed thing",
         "held": "",
         "from": "mind",
         "secret": true

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 8,
-  "xp": 711,
+  "xp": 743,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -110,7 +110,7 @@
   "maxHealth": 73,
   "health": 73,
   "maxEnergy": 159,
-  "energy": 157,
+  "energy": 147,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -239,45 +239,71 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "GAMBIT — Reach the notch above the salt-works knowing what the cairns are for before I stand in it",
+        "summary": "Maren read the cairns above the salt-works as a counted path in the rings' own wind, and climbed beside them to stand one step below the notch.",
+        "narration": "You walk on along the shingle to the fork, Marrow a few hops ahead. One track bears left to the white pans; the other keeps the crown of the road toward a cut in the headland. You take neither yet. The hillside above the salt-works is close now, and the cairns on it stand in the first plain light.\n\nYou read them with Pattern-Sense, and the pattern names itself outright. They are not a trail. Each stack is built to the same count of stones, and the spacing climbs in the same unevenness as the bands of the closed ring: six, four, six, and then a gap where a fourth cairn should be and is not. The count runs in the same wind as the rings, and the line points up at the notch the way the rings point at the water end. Corvane's torn entry had no path recorded because this is the path, laid out as a count and left in plain sight. Whoever walks it is meant to be reciting as they climb.\n\nYou leave the road and climb beside the cairns, not between them, keeping your boots off the line the count runs along. The ribs pull at the steep places and the shingle gives way to turf and then bare rock. Marrow goes up on the wing and lands on the last stack. You stop one short of the notch, with the stones of the final cairn under your hand and the dark cut above you, too regular to be weather. The air out of it is cold and still, and it smells of wet stone and old salt. You know now what these stones are for, and you have not yet put a foot inside.",
+        "degree": "completed",
+        "at": "2026-12-15T18:56:37.474Z",
+        "day": 7,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "corvane-ledgerlow",
+            "name": "Corvane Ledgerlow",
+            "said": "Corvane",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "The strand road is packed shingle and crushed shell, and it holds your weight without complaint. The tide runs on your right, low and slack in the early rains, leaving a dark wet margin where the stones are slick and green. You keep to the dry crown of the road, a body-length from the water, and the ribs at your side settle into the pace. Ahead of you the headland comes up out of the grey: a long white smear that resolves, as the light thickens, into flat pans and low drying-sheds, with a rise of bare hillside behind them.\n\nMarrow works the tide line a few hops ahead, turning over weed with its beak, never farther from you than a stone's throw. The grief of the halls has dropped behind you entirely; out here there is only the slop of small waves and the crunch of your own boots. Wellspring's amplified quiet is gone, and the plain quiet that replaces it is stranger than you expected.\n\nWhere the road bends round a shoulder of rock, you see what the copied entry could not have told you: a line of old cairns climbing the hillside above the salt-works, each one a little higher than the last, and at the top of them a dark notch in the slope, too regular to be weather. The road forks ahead, one track dropping to the pans, the other keeping the shingle toward a cut in the headland. You are a long half-hour from either.",
-      "sceneSummary": "Maren follows the strand road at first grey and sights the salt-works and a line of cairns climbing toward a dark notch in the hillside.",
+      "narration": "You walk on along the shingle to the fork, Marrow a few hops ahead. One track bears left to the white pans; the other keeps the crown of the road toward a cut in the headland. You take neither yet. The hillside above the salt-works is close now, and the cairns on it stand in the first plain light.\n\nYou read them with Pattern-Sense, and the pattern names itself outright. They are not a trail. Each stack is built to the same count of stones, and the spacing climbs in the same unevenness as the bands of the closed ring: six, four, six, and then a gap where a fourth cairn should be and is not. The count runs in the same wind as the rings, and the line points up at the notch the way the rings point at the water end. Corvane's torn entry had no path recorded because this is the path, laid out as a count and left in plain sight. Whoever walks it is meant to be reciting as they climb.\n\nYou leave the road and climb beside the cairns, not between them, keeping your boots off the line the count runs along. The ribs pull at the steep places and the shingle gives way to turf and then bare rock. Marrow goes up on the wing and lands on the last stack. You stop one short of the notch, with the stones of the final cairn under your hand and the dark cut above you, too regular to be weather. The air out of it is cold and still, and it smells of wet stone and old salt. You know now what these stones are for, and you have not yet put a foot inside.",
+      "sceneSummary": "Maren read the cairns above the salt-works as a counted path in the rings' own wind, and climbed beside them to stand one step below the notch.",
       "choices": [
         {
-          "label": "Walk on to the fork and take the track that climbs along the cairns",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "easy",
+          "label": "Kneel at the threshold and ask whatever lies in the notch what it wants, before you cross",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": 0.3
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
+            "calm",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "the_true_feeling",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Stop at the shoulder of rock and map the cairn line and the road's forks in your notebook before going further",
+          "label": "Draw the cairn count and the notch's cut into your notebook, then step across with the count recited under your breath",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "chaos_order": 0.3
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "plan",
+            "scout",
             "careful"
           ],
-          "abilityId": "pattern_sense",
+          "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
@@ -287,155 +313,163 @@
           "_n": 1
         },
         {
-          "label": "Send a Walking Figure ahead to the dark notch to see what is there before you climb to it",
+          "label": "Ask Marrow what it sees waiting past the notch",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Lay out the whole closing at once: set the missing fourth cairn yourself and read the notch's seal start to finish before anyone can say what it holds",
           "attribute": "mental",
           "subAttribute": "reason",
-          "axes": {},
+          "axes": {
+            "chaos_order": 0.5,
+            "falsehood_truth": 0.3
+          },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
             "plan",
-            "risky"
+            "gamble",
+            "study"
           ],
-          "abilityId": "walking_figure",
-          "spend": "standard",
+          "abilityId": "pattern_sense",
+          "spend": "surge",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "emergenceId": null,
           "_n": 2
-        },
-        {
-          "label": "Let Marrow's habit of crowding the tide line guide you: ask it what it makes of the notch",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "Slow, not cruel. Made. Look before you climb."
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "energy": -4,
+        "energyWhy": "the steep climb on cracked ribs after a night against a pillar",
+        "xp": 10
       },
       "ledgerEvents": [],
-      "questUpdates": [],
       "scene": {
-        "setting": "Outdoors on the strand road east of Wellspring's chain-ferry landing, at first grey of day 7. Packed shingle and shell underfoot, the slack tide on the right hand, a shoulder of rock just ahead where the road bends. The salt-works pans lie below on the headland, and a line of cairns climbs the hillside above them toward a dark notch. Cool, damp air, no rain.",
+        "setting": "Outdoors on the bare hillside above the salt-works at first light on day 7, one step below the dark, too-regular notch, standing beside the last cairn of the line. Cold, damp air with no rain, and the tide audible far below. Cold still air comes out of the cut and smells of wet stone and old salt.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "working the tide line a few hops ahead, turning over weed, watching the road"
+            "state": "perched on the last cairn, looking into the notch, unhurried"
           }
         ],
         "objects": [
-          "the strand road of shingle and shell",
-          "the slack tide line on the right",
-          "the white pans and drying-sheds of the salt-works",
-          "a line of cairns climbing the hillside",
-          "a dark regular notch at the top of the cairns",
-          "the notebook with Corvane's copied entry"
+          "the line of cairns, built to the rings' count with the fourth gap left",
+          "the dark regular notch just above",
+          "the notebook with Corvane's copied entry",
+          "the pans and drying-sheds far below"
         ],
         "threads": [
-          "The torn pre-hall entry names a closing at the high seam above the salt-works, and Maren is walking toward it",
+          "The torn pre-hall entry names a closing at the high seam, and Maren is one step below the notch",
           "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam",
-          "The road forks ahead: one track to the pans, one keeping the shingle toward a cut in the headland"
+          "The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short"
         ]
       },
-      "npcUpdates": [
+      "npcUpdates": [],
+      "factUpdates": [
         {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Worked the tide line ahead of Maren on the strand road at first grey, never far from her."
+          "op": "add",
+          "text": "The cairns climbing from the salt-works to the notch are a counted path, built to the same band counts as the rings (six, four, six) with the fourth cairn left unbuilt, in the same wind as the rings; they were made to be walked reciting.",
+          "by": "unknown maker",
+          "to": "the hillside above the salt-works",
+          "at": "the hillside above the salt-works"
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "a steady half-hour's walk along the strand road at first grey"
-      },
+      "threadOps": [
+        {
+          "op": "clue",
+          "id": "m57",
+          "clue": 1
+        }
+      ],
       "codexUpdates": [
         {
           "topic": "the-thin-door",
           "label": "The Thin Door",
           "kind": "mystery",
-          "fact": "[d7] Above the salt-works on the strand road a line of old cairns climbs the hillside toward a dark, too-regular notch, which is where Corvane's torn pre-hall entry places the high seam.",
+          "entityId": "the-thin-door",
+          "fact": "The cairns above the salt-works are a counted path laid in the rings' own wind (six, four, six, with the fourth stack left unbuilt), a recited climb to the notch where Corvane's torn pre-hall entry places the high seam.",
           "links": [
             "wellspring",
             "corvane-ledgerlow"
           ]
         }
       ],
-      "placeUpdates": [],
+      "timeOps": {
+        "hoursPassed": 1,
+        "why": "the walk to the fork and the climb up the cairn line at first light"
+      },
+      "imagePrompt": "A line of counted stone cairns climbing a bare grey hillside above white salt pans at dawn, toward a dark, too-regular notch in the rock; a lean woman in her thirties in a salt-stiff grey coat stands one step below it with a notebook, a ragged grey-black bird on the last cairn. The lean woman in her thirties in a salt-stiff grey coat: ink on her fingertips, hair tied back with fishing twine, a listening face",
       "names": [
         {
           "k": "p",
           "id": "marrow",
           "name": "Marrow",
           "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
         }
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 1,
+        "tagged": 2,
         "said": 2,
-        "bare": [
-          "Wellspring"
-        ],
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Outdoors on the strand road east of Wellspring's chain-ferry landing, at first grey of day 7. Packed shingle and shell underfoot, the slack tide on the right hand, a shoulder of rock just ahead where the road bends. The salt-works pans lie below on the headland, and a line of cairns climbs the hillside above them toward a dark notch. Cool, damp air, no rain.",
+      "setting": "Outdoors on the bare hillside above the salt-works at first light on day 7, one step below the dark, too-regular notch, standing beside the last cairn of the line. Cold, damp air with no rain, and the tide audible far below. Cold still air comes out of the cut and smells of wet stone and old salt.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "working the tide line a few hops ahead, turning over weed, watching the road"
+          "state": "perched on the last cairn, looking into the notch, unhurried"
         }
       ],
       "objects": [
-        "the strand road of shingle and shell",
-        "the slack tide line on the right",
-        "the white pans and drying-sheds of the salt-works",
-        "a line of cairns climbing the hillside",
-        "a dark regular notch at the top of the cairns",
-        "the notebook with Corvane's copied entry"
+        "the line of cairns, built to the rings' count with the fourth gap left",
+        "the dark regular notch just above",
+        "the notebook with Corvane's copied entry",
+        "the pans and drying-sheds far below"
       ],
       "threads": [
-        "The torn pre-hall entry names a closing at the high seam above the salt-works, and Maren is walking toward it",
+        "The torn pre-hall entry names a closing at the high seam, and Maren is one step below the notch",
         "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam",
-        "The road forks ahead: one track to the pans, one keeping the shingle toward a cut in the headland"
+        "The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 7,
+    "hour": 8,
     "realAnchor": null,
     "part": 0.5
   },
@@ -1234,16 +1268,6 @@
           {
             "day": 6,
             "scene": "11:6",
-            "turn": 59,
-            "did": "served",
-            "by": 1,
-            "how": "you read the ruts and reeds to learn who went before",
-            "want": "knowledge of who passed this way and their state",
-            "from": "mind"
-          },
-          {
-            "day": 6,
-            "scene": "11:6",
             "turn": 60,
             "did": "served",
             "by": 0,
@@ -1360,6 +1384,17 @@
             "how": "you rested beside them and showed the copied entry in your notebook",
             "want": "to know what you have learned and where you will go",
             "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "13:7",
+            "turn": 75,
+            "did": "served",
+            "by": 0,
+            "how": "you read the cairns and learned their pattern before entering",
+            "want": "to understand the old counts and their meaning",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -3726,7 +3761,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 5,
+    "turnsSinceOffer": 6,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8012,7 +8047,8 @@
           "[d6] Maren has asked the keepers of the Brine Stair whether another unmapped door exists; Motet points to Corvane Ledgerlow's pre-hall pages as the nearest lead.",
           "[d6] Corvane Ledgerlow says the old count is a yearly performed visit by its keeper, winding the bands and stopping one short, so the held thing knows someone is still counting; the Threnodists' reading of it as a record is a later misreading.",
           "[d6] Corvane Ledgerlow's ledger holds an older, torn entry for a closing at the high seam above the salt-works on the strand road, entered before the halls were built, with no path and no ring, and it names the one place Ysenkar's gossip trail and the rings both point toward.",
-          "[d7] Above the salt-works on the strand road a line of old cairns climbs the hillside toward a dark, too-regular notch, which is where Corvane's torn pre-hall entry places the high seam."
+          "[d7] Above the salt-works on the strand road a line of old cairns climbs the hillside toward a dark, too-regular notch, which is where Corvane's torn pre-hall entry places the high seam.",
+          "[d7] The cairns above the salt-works are a counted path laid in the rings' own wind (six, four, six, with the fourth stack left unbuilt), a recited climb to the notch where Corvane's torn pre-hall entry places the high seam."
         ],
         "links": [
           "pell-anselm",
@@ -8863,19 +8899,21 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.458879463262125,
-    "risky": 1.805412731715781,
-    "social": 25.727827601992583,
-    "cautious": 20.81117545213015,
-    "strategic": 7.348330323975906,
-    "generous": 9.291604498821771,
-    "craft": 0.11214487242265549,
-    "carousing": 0.3280392237928645,
-    "patient": 3.3035919401109406,
-    "devotion": 1.0065929242837848,
-    "amorous": 0.5310255194818012
+    "cerebral": 25.87240747668057,
+    "risky": 1.7602774134228865,
+    "social": 25.08463191194277,
+    "cautious": 21.290896065826896,
+    "strategic": 11.164622065876507,
+    "generous": 9.059314386351227,
+    "craft": 0.1093412506120891,
+    "carousing": 0.3198382431980429,
+    "patient": 3.221002141608167,
+    "devotion": 0.9814281011766901,
+    "amorous": 0.5177498814947562,
+    "physical": 1
   },
   "aptitudes": [
+    "strategist",
     "silver_tongue",
     "scholar",
     "daredevil",
@@ -8884,7 +8922,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 132,
+  "actionCount": 133,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8901,7 +8939,8 @@
     "good_samaritan": 2,
     "sage": 1,
     "silver_tongue": 1,
-    "orator": 1
+    "orator": 1,
+    "strategist": 1
   },
   "peopleDisposition": {
     "figurist": 4,
@@ -9185,8 +9224,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797360953388,
-  "rev": 580,
+  "updatedAt": 1797360998994,
+  "rev": 584,
   "corrections": [
     {
       "kind": "purse",
@@ -11207,567 +11246,580 @@
         "sol-tidewell-old-counts",
         "motet-tidewell-brine-stair"
       ]
+    },
+    {
+      "id": "f118",
+      "text": "The cairns climbing from the salt-works to the notch are a counted path, built to the same band counts as the rings (six, four, six) with the fourth cairn left unbuilt, in the same wind as the rings; they were made to be walked reciting.",
+      "day": 7,
+      "subjectId": null,
+      "by": "unknown maker",
+      "to": "the hillside above the salt-works",
+      "at": "the hillside above the salt-works",
+      "saw": [
+        "marrow",
+        "sol-tidewell-old-counts"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 141
+    "the_feeling_coast": 142
   },
   "_promptRows": {
     "character": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "location": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "region": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "mapHere": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "groundDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "seats": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "lore": {
-      "reached": 141,
-      "produced": 110
+      "reached": 142,
+      "produced": 111
     },
     "traditionMotiveDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "sheetsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 102
     },
     "rules": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "recentTurns": {
-      "reached": 141,
-      "produced": 133
+      "reached": 142,
+      "produced": 134
     },
     "timeLabel": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "npcRegistryDetail": {
-      "reached": 141,
-      "produced": 140
+      "reached": 142,
+      "produced": 141
     },
     "mintedUnmetDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 141,
-      "produced": 77
+      "reached": 142,
+      "produced": 78
     },
     "traditionVocab": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "standingDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "recalledDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 6
     },
     "bearingsDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "caravansDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "presenceDetail": {
-      "reached": 141,
-      "produced": 45
+      "reached": 142,
+      "produced": 46
     },
     "worthHereDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "sceneState": {
-      "reached": 141,
-      "produced": 133
+      "reached": 142,
+      "produced": 134
     },
     "holdingsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "archDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "debtsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "questsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 107
     },
     "structuredQuestsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 107
     },
     "traditionArcDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "companionsDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "placeMemoryDetail": {
-      "reached": 141,
-      "produced": 130
+      "reached": 142,
+      "produced": 131
     },
     "agesMissingDetail": {
-      "reached": 141,
-      "produced": 15
+      "reached": 142,
+      "produced": 16
     },
     "newsDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "worldArcsDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "legendsPursuableDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "reachableDeadDetail": {
-      "reached": 141,
-      "produced": 15
+      "reached": 142,
+      "produced": 16
     },
     "undeadDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "resolution": {
-      "reached": 141,
-      "produced": 132
+      "reached": 142,
+      "produced": 133
     },
     "playerInput": {
-      "reached": 141,
+      "reached": 142,
       "produced": 9
     },
     "exactWords": {
-      "reached": 141,
+      "reached": 142,
       "produced": 40
     },
     "travelDirective": {
-      "reached": 141,
+      "reached": 142,
       "produced": 2
     },
     "itemAdvance": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 9
     },
     "encounterOfferDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 10
     },
     "fightFramingDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 141,
-      "produced": 36
+      "reached": 142,
+      "produced": 37
     },
     "teacherOfferDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 46
     },
     "pairDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 108
     },
     "heldDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 7
     },
     "placeSlipDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 1
     },
     "factsDetail": {
-      "reached": 141,
-      "produced": 130
+      "reached": 142,
+      "produced": 131
     },
     "claimsDetail": {
-      "reached": 141,
-      "produced": 106
+      "reached": 142,
+      "produced": 107
     },
     "evolvedItemsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "perilNote": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 141,
-      "produced": 40
+      "reached": 142,
+      "produced": 41
     },
     "bookkeepingRestate": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 141,
-      "produced": 140
+      "reached": 142,
+      "produced": 141
     },
     "heldMeetDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "teacherDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "availableEncounters": {
-      "reached": 141,
-      "produced": 135
+      "reached": 142,
+      "produced": 136
     },
     "partyDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "registerDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "legendDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 141,
-      "produced": 86
+      "reached": 142,
+      "produced": 87
     },
     "assignmentsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "schoolsDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "sharedCanonDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "wishesDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 141,
-      "produced": 110
+      "reached": 142,
+      "produced": 111
     },
     "benchDetail": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "housesHereDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 141,
-      "produced": 141
+      "reached": 142,
+      "produced": 142
     },
     "jobsDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 141,
+      "reached": 142,
       "produced": 46
     },
     "lastSceneDetail": {
-      "reached": 133,
+      "reached": 134,
       "produced": 7
     },
     "npcMindDetail": {
-      "reached": 133,
+      "reached": 134,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 133,
-      "produced": 133
+      "reached": 134,
+      "produced": 134
     },
     "askAlongDetail": {
-      "reached": 133,
+      "reached": 134,
       "produced": 5
     },
     "truthsDetail": {
-      "reached": 126,
-      "produced": 116
+      "reached": 127,
+      "produced": 117
     },
     "choiceWaysDetail": {
-      "reached": 118,
-      "produced": 118
+      "reached": 119,
+      "produced": 119
     },
     "mindHeldDetail": {
-      "reached": 118,
+      "reached": 119,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 113,
+      "reached": 114,
       "produced": 1
     },
     "framesUsedDetail": {
-      "reached": 113,
+      "reached": 114,
       "produced": 3
     },
     "notSeenDetail": {
-      "reached": 113,
-      "produced": 108
+      "reached": 114,
+      "produced": 109
     },
     "comingDetail": {
-      "reached": 108,
-      "produced": 107
+      "reached": 109,
+      "produced": 108
     },
     "foeMindDetail": {
-      "reached": 108,
+      "reached": 109,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 108,
+      "reached": 109,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 105,
+      "reached": 106,
       "produced": 3
     },
     "whichOneDetail": {
-      "reached": 87,
+      "reached": 88,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 83,
+      "reached": 84,
       "produced": 4
     },
     "caseDetail": {
-      "reached": 83,
-      "produced": 82
+      "reached": 84,
+      "produced": 83
     },
     "caseNewsDetail": {
-      "reached": 83,
-      "produced": 8
+      "reached": 84,
+      "produced": 9
     },
     "backDetail": {
-      "reached": 83,
+      "reached": 84,
       "produced": 2
     },
     "waresDetail": {
-      "reached": 83,
+      "reached": 84,
       "produced": 11
     },
     "caseEndDetail": {
-      "reached": 83,
-      "produced": 21
+      "reached": 84,
+      "produced": 22
     }
   },
   "localLayouts": {
@@ -11896,13 +11948,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T18:55:51.970Z",
+      "lastAt": "2026-12-15T18:56:37.271Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 141
+      "beats": 142
     }
   ],
-  "_sincePair": 2,
+  "_sincePair": 3,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -11911,29 +11963,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I don't undo her knot. It was set to stay. I write down the count as far as it goes, and beside it, in plain words, \"the rest is in the last knot, and she tied it shut on purpose.\" Then I wind the cord back the way I found it and leave it by the coat, where she put them. I go back down the middle track to Aubade and his chain, and when he asks what I found, I tell him the truth: she isn't coming back over.",
-      "summary": "Maren recorded the shut count as far as it reads, left Ysenkar's coat and cord untouched at the basin, walked back to the far landing and told Aubade Rondel that Ysenkar will not return.",
-      "narration": "You write the count down as far as it runs: six, four, six, and the slack of each band set beside its number, down to the fourth, where the figures stop. Under the last line you add it in plain words: *the rest is in the last knot, and she tied it shut on purpose.* You do not touch the knot. You wind the cord back band by band, in the order it came off, and lay it on the flat stone beside the folded coat. The pebble goes back on the sleeve. Marrow watches the whole of it without a sound.\n\nOn the way up the shingle you stop once and look at the basin. It is as flat as it was. Then you take the middle track back, and your own prints from the morning lie in the ruts beside hers.\n\nAt the far landing Aubade already has the chain slack across the water, and he looks up at you and does not ask. You say it before he can: she isn't coming back over. You tell him about the basin, the coat and the cord, and that you left them where they lay. He nods slowly, once. He turns the winch-handle a quarter and stops. \"Then I'll keep the chain tight for you,\" he says. \"Not for her.\" He puts the handle down and goes to see to the lamp.",
-      "degree": "success",
-      "at": "2026-12-15T16:52:32.352Z",
-      "day": 6,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Cross back and carry the partial count to Sol Tidewell and Motet Tidewell, laid out so they can read it beside the rings",
       "summary": "Maren crossed back and laid the partial shut count beside the four rings for Sol Tidewell and Motet Tidewell at the Brine Stair, and they read it to the place where it stops.",
@@ -12134,20 +12163,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 134,
-    "choices": 133,
-    "characterDeltas": 118,
-    "scene": 133,
+    "sceneSummary": 135,
+    "choices": 134,
+    "characterDeltas": 119,
+    "scene": 134,
     "npcUpdates": 114,
-    "codexUpdates": 68,
+    "codexUpdates": 69,
     "placeUpdates": 33,
-    "timeOps": 110,
+    "timeOps": 111,
     "sceneEnded": 119,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
-    "imagePrompt": 4,
-    "factUpdates": 100,
+    "imagePrompt": 5,
+    "factUpdates": 101,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -12156,19 +12185,19 @@
     "moveTo": 14,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 87,
+    "_tags": 88,
     "ledgerEvents": 2,
     "_beats": 9,
-    "_order": 83,
-    "names": 62,
+    "_order": 84,
+    "names": 63,
     "debtOps": 1,
-    "threadOps": 19,
+    "threadOps": 20,
     "_suggest": 14,
     "gambitApt": 2,
     "deeds": 1,
     "offer": 1
   },
-  "_opTurns": 134,
+  "_opTurns": 135,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T18:51:17.980Z",
@@ -12279,14 +12308,14 @@
   },
   "skillUses": {
     "persuade": 34,
-    "careful": 71,
-    "study": 50,
-    "scout": 14,
+    "careful": 72,
+    "study": 51,
+    "scout": 15,
     "travel": 26,
     "help": 22,
     "rapport": 17,
     "craft": 2,
-    "plan": 15,
+    "plan": 17,
     "obey": 1,
     "calm": 1,
     "defend": 1,
@@ -12294,23 +12323,25 @@
     "heal": 2,
     "give": 5,
     "rescue": 1,
-    "investigate": 25,
+    "investigate": 26,
     "discipline": 1,
     "gamble": 2,
     "risky": 5,
-    "analyze": 3,
+    "analyze": 4,
     "sustain": 3,
     "endure": 3,
     "comfort": 13,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
-    "romantic": 1
+    "romantic": 1,
+    "prepare": 1,
+    "climb": 1
   },
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "pattern_sense": 23,
+      "pattern_sense": 24,
       "numen_sense": 7,
       "order_sense": 7,
       "formcraft": 4,
@@ -12545,7 +12576,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 137,
+    "read": 138,
     "found": 2,
     "last": [
       {
@@ -12621,39 +12652,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 116,
+    "asked": 117,
     "failed": 0,
-    "ms": 123358,
-    "read": 386931,
-    "wrote": 5051,
-    "gave": 682,
-    "untold": 56,
+    "ms": 124395,
+    "read": 390871,
+    "wrote": 5097,
+    "gave": 690,
+    "untold": 57,
     "over": 7,
     "last": [
-      {
-        "at": "2026-12-15T18:50:57.911Z",
-        "ms": 1271,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Corvane Ledgerlow: Maren came to him with the question Motet sent her: what the old count is for, not what it holds…"
-          },
-          {
-            "text": "Corvane Ledgerlow judged the wind of the buried ring and the stone spiral older than the Threnodist halls, whose…"
-          },
-          {
-            "text": "A thin Threnodist ledger-keeper, Corvane Ledgerlow, keeps a desk on the quiet wall of the Public Arcade; closing paths…"
-          },
-          {
-            "text": "Corvane Ledgerlow: Questioned Maren about what she carries; glanced toward the shed side of the arcade at the mention…",
-            "untold": true
-          },
-          {
-            "text": "About Aubade Rondel: has wondered for years whether his silence was the answer she wanted",
-            "untold": true
-          }
-        ]
-      },
       {
         "at": "2026-12-15T18:52:49.097Z",
         "ms": 1180,
@@ -12791,6 +12798,38 @@
             "text": "Maren left the sill to Sol Tidewell, who agreed to keep the place where her count stops unfilled, and walked down with…"
           }
         ]
+      },
+      {
+        "at": "2026-12-15T18:56:20.544Z",
+        "ms": 1037,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Corvane Ledgerlow chose a page of unmapped closed paths for Maren: a closing entered before the halls, scored through…"
+          },
+          {
+            "text": "Maren copied the torn pre-hall closing entry for the high seam above the salt-works from Corvane's ledger into her…"
+          },
+          {
+            "text": "Maren left the loose pre-hall sheet with Corvane Ledgerlow and sent a Walking Figure to Sol Tidewell and Motet…"
+          },
+          {
+            "text": "Maren rested against a pillar on the quiet wall of the arcade through the night and rose at first grey, the copied…"
+          },
+          {
+            "text": "Corvane Ledgerlow judged the wind of the buried ring and the stone spiral older than the Threnodist halls, whose…"
+          },
+          {
+            "text": "Maren laid all four drawings (the stone spiral, the cord spiral, Pell's buried ring and the closed ring) before Sol…",
+            "untold": true
+          },
+          {
+            "text": "The middle track above the far landing ends at a stone-cut basin at the water end; Ysenkar's folded coat and finished…"
+          },
+          {
+            "text": "The middle track ends at a stone-cut basin on a shelf of shingle where the closed ring is laid in cord-wound stones…"
+          }
+        ]
       }
     ]
   },
@@ -12798,22 +12837,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 114,
-    "choices": 425,
-    "fitting": 255,
-    "hardestFits": 90,
-    "hard": 106,
-    "withCompany": 114,
+    "turns": 115,
+    "choices": 429,
+    "fitting": 258,
+    "hardestFits": 91,
+    "hard": 107,
+    "withCompany": 115,
     "theirs": 33,
     "reach": 4
   },
   "_choiceLed": [
-    "quiet_the_room",
     "numen_sense",
-    ""
+    "",
+    "the_true_feeling"
   ],
   "lean": {
     "lead": "new",
@@ -13425,12 +13464,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 87,
+    "turns": 88,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 2,
         "came": 0,
         "chars": 521,
@@ -13438,8 +13477,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -13447,8 +13486,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 2,
         "came": 0,
         "chars": 905,
@@ -13456,8 +13495,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -13465,8 +13504,8 @@
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "world",
-        "sent": 56,
-        "against": 40,
+        "sent": 57,
+        "against": 41,
         "changed": 0,
         "came": 1,
         "chars": 260,
@@ -13474,8 +13513,8 @@
       },
       "WHO IS AROUND TODAY": {
         "tier": "world",
-        "sent": 25,
-        "against": 16,
+        "sent": 26,
+        "against": 17,
         "changed": 1,
         "came": 1,
         "chars": 828,
@@ -13483,8 +13522,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1087,
@@ -13492,8 +13531,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 4,
         "came": 0,
         "chars": 687,
@@ -13501,8 +13540,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 56,
-        "against": 40,
+        "sent": 57,
+        "against": 41,
         "changed": 0,
         "came": 1,
         "chars": 241,
@@ -13510,8 +13549,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 4,
         "came": 0,
         "chars": 573,
@@ -13519,8 +13558,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1681,
@@ -13528,8 +13567,8 @@
       },
       "LORE": {
         "tier": "world",
-        "sent": 56,
-        "against": 40,
+        "sent": 57,
+        "against": 41,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -13537,8 +13576,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -13546,8 +13585,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -13555,8 +13594,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 2,
         "came": 0,
         "chars": 1240,
@@ -13564,8 +13603,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 2109,
@@ -13573,8 +13612,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 676,
@@ -13582,8 +13621,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 253,
@@ -13591,8 +13630,8 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 2,
         "came": 0,
         "chars": 303,
@@ -13600,8 +13639,8 @@
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 4,
         "came": 0,
         "chars": 11342,
@@ -13609,8 +13648,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 56,
-        "against": 40,
+        "sent": 57,
+        "against": 41,
         "changed": 0,
         "came": 1,
         "chars": 1178,
@@ -13618,8 +13657,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 5,
         "came": 0,
         "chars": 1283,
@@ -13627,8 +13666,8 @@
       },
       "THE PEOPLES": {
         "tier": "rules",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -13636,8 +13675,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 2,
         "came": 0,
         "chars": 247,
@@ -13645,8 +13684,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "now",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 61,
         "came": 0,
         "chars": 7804,
@@ -13654,26 +13693,26 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "now",
-        "sent": 87,
-        "against": 68,
-        "changed": 60,
+        "sent": 88,
+        "against": 69,
+        "changed": 61,
         "came": 0,
-        "chars": 1333,
+        "chars": 1241,
         "row": "couldBeHereDetail"
       },
       "CODEX": {
         "tier": "now",
-        "sent": 87,
-        "against": 68,
-        "changed": 52,
+        "sent": 88,
+        "against": 69,
+        "changed": 53,
         "came": 0,
-        "chars": 3549,
+        "chars": 3428,
         "row": "codexDetail"
       },
       "LIVING WORLD": {
         "tier": "world",
-        "sent": 56,
-        "against": 40,
+        "sent": 57,
+        "against": 41,
         "changed": 4,
         "came": 1,
         "chars": 513,
@@ -13681,8 +13720,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -13690,8 +13729,8 @@
       },
       "PLACE HISTORY": {
         "tier": "now",
-        "sent": 77,
-        "against": 58,
+        "sent": 78,
+        "against": 59,
         "changed": 26,
         "came": 1,
         "chars": 3582,
@@ -13699,8 +13738,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 2,
         "came": 0,
         "chars": 95,
@@ -13708,8 +13747,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 1,
         "came": 0,
         "chars": 1675,
@@ -13717,11 +13756,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 82,
-        "against": 60,
-        "changed": 59,
+        "sent": 83,
+        "against": 61,
+        "changed": 60,
         "came": 4,
-        "chars": 1087,
+        "chars": 1410,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -13735,8 +13774,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 4,
         "came": 0,
         "chars": 2452,
@@ -13744,8 +13783,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 475,
@@ -13762,8 +13801,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "rules",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -13780,8 +13819,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "rules",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -13789,8 +13828,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 6,
         "came": 0,
         "chars": 927,
@@ -13807,8 +13846,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -13816,8 +13855,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "now",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 48,
         "came": 0,
         "chars": 13426,
@@ -13825,8 +13864,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "now",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 15,
         "came": 0,
         "chars": 5574,
@@ -13834,17 +13873,17 @@
       },
       "CHARACTER": {
         "tier": "now",
-        "sent": 87,
-        "against": 68,
-        "changed": 66,
+        "sent": 88,
+        "against": 69,
+        "changed": 67,
         "came": 0,
         "chars": 1585,
         "row": "character"
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 7,
         "came": 0,
         "chars": 2361,
@@ -13852,17 +13891,17 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 82,
-        "against": 60,
-        "changed": 60,
+        "sent": 83,
+        "against": 61,
+        "changed": 61,
         "came": 4,
-        "chars": 1123,
+        "chars": 2064,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 16,
         "came": 0,
         "chars": 679,
@@ -13870,16 +13909,16 @@
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 87,
-        "against": 68,
-        "changed": 68,
+        "sent": 88,
+        "against": 69,
+        "changed": 69,
         "came": 0,
-        "chars": 192
+        "chars": 449
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 54,
         "came": 0,
         "chars": 530,
@@ -13887,17 +13926,17 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 81,
-        "against": 60,
-        "changed": 60,
+        "sent": 82,
+        "against": 61,
+        "changed": 61,
         "came": 2,
-        "chars": 1570,
+        "chars": 2528,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 20,
         "came": 0,
         "chars": 1146,
@@ -13905,8 +13944,8 @@
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 87,
-        "against": 68,
+        "sent": 88,
+        "against": 69,
         "changed": 47,
         "came": 0,
         "chars": 1985,
@@ -13914,11 +13953,11 @@
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 87,
-        "against": 68,
-        "changed": 54,
+        "sent": 88,
+        "against": 69,
+        "changed": 55,
         "came": 0,
-        "chars": 1962,
+        "chars": 1930,
         "row": "choiceWaysDetail"
       },
       "TWO CRAFTS TOGETHER": {
@@ -13950,8 +13989,8 @@
       },
       "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW": {
         "tier": "world",
-        "sent": 15,
-        "against": 10,
+        "sent": 16,
+        "against": 11,
         "changed": 0,
         "came": 1,
         "chars": 670,
@@ -13986,8 +14025,8 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
-        "sent": 82,
-        "against": 64,
+        "sent": 83,
+        "against": 65,
         "changed": 52,
         "came": 1,
         "chars": 4661,
@@ -14012,11 +14051,11 @@
         "row": "heldMeetDetail"
       },
       "THERE IS ROOM IN THIS BEAT": {
-        "tier": "scene",
-        "sent": 24,
+        "tier": "now",
+        "sent": 25,
         "against": 9,
         "changed": 0,
-        "came": 13,
+        "came": 14,
         "chars": 1029,
         "row": "offerDetail"
       },
@@ -14094,11 +14133,11 @@
       },
       "THIS ONE ENDS NOW": {
         "tier": "player",
-        "sent": 21,
+        "sent": 22,
         "against": 10,
         "changed": 5,
-        "came": 5,
-        "chars": 1238,
+        "came": 6,
+        "chars": 1279,
         "row": "caseEndDetail"
       },
       "SOMETHING HAPPENS": {
@@ -14129,8 +14168,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 40,
-        "against": 31,
+        "sent": 41,
+        "against": 32,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -14156,8 +14195,8 @@
       },
       "WHAT BECAME OF WHAT THEY LEFT": {
         "tier": "player",
-        "sent": 8,
-        "against": 3,
+        "sent": 9,
+        "against": 4,
         "changed": 0,
         "came": 3,
         "chars": 1163,
@@ -14165,8 +14204,8 @@
       },
       "THE DEAD WHO ARE NOT GONE": {
         "tier": "world",
-        "sent": 15,
-        "against": 10,
+        "sent": 16,
+        "against": 11,
         "changed": 0,
         "came": 0,
         "chars": 542,
@@ -14174,11 +14213,6 @@
       }
     },
     "runs": [
-      {
-        "chars": 98068,
-        "same": 27451,
-        "first": "KNOWN PEOPLE"
-      },
       {
         "chars": 98216,
         "same": 27300,
@@ -14373,6 +14407,11 @@
         "chars": 112546,
         "same": 13584,
         "first": "WHICH WAY THINGS LIE FROM HERE"
+      },
+      {
+        "chars": 116240,
+        "same": 66671,
+        "first": "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE"
       }
     ]
   },
@@ -14387,11 +14426,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
     {
       "tagged": 0,
       "said": 0,
@@ -14628,6 +14662,11 @@
       "bare": [
         "Wellspring"
       ]
+    },
+    {
+      "tagged": 2,
+      "said": 2,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -14653,12 +14692,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 20,
-        "costed": 20,
-        "plain": 424416,
+        "turns": 21,
+        "costed": 21,
+        "plain": 445859,
         "kept": 410221,
         "checked": 20,
-        "read": 793458,
+        "read": 856437,
         "out": 1
       }
     },
@@ -14921,14 +14960,14 @@
       "id": "m10",
       "ask": "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam",
       "asks": [
-        "who carries the partial count now",
         "Maren asked Corvane what the old count was made for, not what it holds; he has not yet answered",
         "Corvane has told Maren what the old count is for and is holding the loose pre-hall sheet where she can see it",
         "Corvane has named one page, the torn entry for the high seam above the salt-works, and is keeping the loose pre-hall sheet until Maren returns",
         "The high seam above the salt-works on the strand road waits to be found",
         "Corvane is keeping the loose pre-hall sheet until Maren returns",
         "The torn pre-hall entry names a closing at the high seam above the salt-works, and Maren is walking toward it",
-        "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam"
+        "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam",
+        "The torn pre-hall entry names a closing at the high seam, and Maren is one step below the notch"
       ],
       "day": 3,
       "beats": 0,
@@ -15228,7 +15267,7 @@
       ],
       "since": 3,
       "filed": 12,
-      "heard": 2,
+      "heard": 3,
       "over": {
         "day": 7,
         "by": "somebody",
@@ -16270,13 +16309,73 @@
       "day": 7,
       "beats": 0,
       "at": "wellspring",
+      "on": false,
+      "seen": 7,
+      "is": "mystery",
+      "answer": "Ysenkar walked the middle track to the basin knowing what lay there—the still point the keeper had held and tended for centuries. She laid the finished count at its rim as a final witness, and then she walked into the basin itself, into the held thing, choosing to become part of what she had been asked to tend. The keeper's work did not end; it changed form. She understood from Corvane's loose sheet and from years of asking the held patience what the count meant: that she was not a keeper of records but a keeper of a burden. The basin was the only place where that burden…",
+      "clues": [
+        {
+          "what": "Whether the stone-cut basin has a floor, or whether it goes down into something the spiral was wound to reach",
+          "where": "At the basin itself, where Ysenkar's coat lies at the rim",
+          "found": 7
+        },
+        {
+          "what": "What the loose sheet from Corvane's ledger says about the count's purpose, and whether it names what the keeper holds",
+          "where": "In Corvane Ledgerlow's ledger, the page he is holding for Maren to see"
+        },
+        {
+          "what": "Whether the held patience in the opened seam knows what Ysenkar chose, and what it felt when she stepped away",
+          "where": "In the sill, where Maren has been asking it what it wants"
+        },
+        {
+          "what": "The heel-drag scuff Aubade saw: whether Ysenkar's step changed, grew slower or faster or stopped, before she reached the basin's rim",
+          "where": "On the shelf of shingle, in the marks of her passage"
+        },
+        {
+          "what": "What the closed ring looks like when you open it: whether it was ever sealed to keep something in, or to mark where something was given",
+          "where": "Lying in cord-wound stones at the basin's rim"
+        }
+      ],
+      "why": "What Ysenkar chose to do at the basin is complete and answers itself; it does not lead elsewhere, only deeper into what the keeper's work has always been—a gift that asks for a witness, and sometimes for a companion.",
+      "herring": "Aubade's reluctance to say what he did not see, and his silence about Ysenkar's choice, may seem like he is hiding the fact of her death—but he is not hiding that she is gone. He is protecting her choice from being named as tragedy by…",
+      "end": "Maren opens the closed ring or reads the loose sheet and understands that the count is a yearly act of asking what the held thing needs, and that Ysenkar's absence from the return side is not a loss but an answer. The kept thing is kept still, and now it is kept by one who…",
+      "left": {
+        "how": "somebody",
+        "what": "Sol and Motet, keeping the count between them at the sill, will come to understand what Ysenkar chose by the evidence of what the held patience becomes after Maren leaves. The asking will change. The answer will grow quieter.",
+        "who": "Motet Tidewell",
+        "days": 8
+      },
+      "by": [
+        "Ysenkar"
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "since": 7,
+      "filed": 31,
+      "over": {
+        "day": 7,
+        "by": "told"
+      }
+    },
+    {
+      "id": "m58",
+      "ask": "The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short",
+      "asks": [
+        "The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short"
+      ],
+      "day": 7,
+      "beats": 0,
+      "at": "wellspring",
       "on": true,
       "seen": 7
     }
   ],
-  "_caseNo": 57,
+  "_caseNo": 58,
   "_wordsTold": {
-    "tellings": 83,
+    "tellings": 84,
     "said": 5,
     "bare": 5,
     "words": {
@@ -16370,40 +16469,25 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 39,
+    "asked": 40,
     "failed": 0,
     "cut": 4,
-    "mystery": 31,
-    "back": 18,
+    "mystery": 32,
+    "back": 19,
     "owed": 4,
     "mood": 5,
     "same": 11,
-    "clues": 13,
+    "clues": 14,
     "loose": 0,
-    "answered": 11,
+    "answered": 12,
     "letGo": 1,
     "left": 0,
     "cold": 0,
     "moved": 6,
-    "ms": 865145,
-    "read": 235342,
-    "wrote": 71976,
+    "ms": 889395,
+    "read": 240441,
+    "wrote": 74039,
     "log": [
-      {
-        "day": 4,
-        "id": "m44",
-        "ask": "the promise to be back here at dusk tomorrow",
-        "is": "owed"
-      },
-      {
-        "day": 4,
-        "id": "m43",
-        "ask": "what crosses the channel after dusk",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "The shut count is not a ledger but a name: the quantity of what the held thing holds, and what it costs to hold it. Ysenkar took it into her body and walked away so the quarter could not be forced to open the seam. She…"
-      },
       {
         "day": 4,
         "id": "m45",
@@ -16625,6 +16709,23 @@
         "is": "over",
         "by": "obvious",
         "beats": 0
+      },
+      {
+        "day": 7,
+        "id": "m57",
+        "ask": "The road forks ahead: one track to the pans, one keeping the shingle toward a cut in the headland",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "What Ysenkar chose to do at the basin is complete and answers itself; it does not lead elsewhere, only deeper into what the keeper's work has always been—a gift that asks for a witness, and sometimes for a companion."
+      },
+      {
+        "day": 7,
+        "id": "m57",
+        "ask": "The road forks ahead: one track to the pans, one keeping the shingle toward a cut in the headland",
+        "is": "over",
+        "by": "told",
+        "beats": 0
       }
     ],
     "bent": 15
@@ -16640,10 +16741,10 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797360871064,
+  "syncedAt": 1797360953388,
   "_opLedger": {
     "threadOps": {
-      "applied": 20,
+      "applied": 21,
       "rejected": 0,
       "lastWhy": null
     },
@@ -16665,32 +16766,19 @@
         "over": true
       }
     },
-    "n": 74,
+    "n": 75,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 76,
-    "asked": 74,
+    "beats": 77,
+    "asked": 75,
     "failed": 0,
-    "ms": 130981,
-    "read": 104233,
-    "wrote": 9894,
+    "ms": 132490,
+    "read": 105472,
+    "wrote": 9987,
     "up": 13,
     "down": 24,
-    "held": 23,
+    "held": 24,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -4,
-        "by": 2,
-        "now": -2,
-        "want": "to speak true about the sealed thing without breaking her oath",
-        "how": "you asked what she wanted instead of deciding alone",
-        "held": "",
-        "from": "mind",
-        "cost": "you risked her refusal to guide you"
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -17177,6 +17265,18 @@
         "how": "you rested beside them and showed the copied entry in your notebook",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -4,
+        "by": 0,
+        "now": -4,
+        "want": "to understand the old counts and their meaning",
+        "how": "you read the cairns and learned their pattern before entering",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -17336,11 +17436,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "The far landing of the chain-ferry"
@@ -17423,6 +17518,11 @@
       "odd": [
         "The Strand Road"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,

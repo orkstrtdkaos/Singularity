@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-15T14:53:41.228Z",
+  "at": "2026-12-15T14:53:49.892Z",
   "build": "2.39.4",
   "field": null,
   "character": {
@@ -9,7 +9,7 @@
     "name": "Maren Tollaway",
     "playerKey": "player-8q2q06",
     "level": 7,
-    "rev": 497,
+    "rev": 498,
     "day": 5,
     "turns": 116,
     "countingSince": "2026-12-13T14:53:53.764Z",
@@ -1059,10 +1059,10 @@
   },
   "cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 32,
+    "asked": 33,
     "failed": 0,
     "cut": 4,
-    "mystery": 22,
+    "mystery": 24,
     "back": 14,
     "owed": 4,
     "mood": 5,
@@ -1074,23 +1074,10 @@
     "left": 0,
     "cold": 0,
     "moved": 1,
-    "ms": 730236,
-    "read": 194990,
-    "wrote": 60873,
+    "ms": 746039,
+    "read": 201605,
+    "wrote": 62161,
     "log": [
-      {
-        "day": 4,
-        "id": "m26",
-        "ask": "Motet will be asked again once the way is open",
-        "is": "bent",
-        "to": "The Thin Door"
-      },
-      {
-        "day": 4,
-        "id": "m27",
-        "ask": "Sol has given two answers about going through and committed to neither",
-        "is": "mood"
-      },
       {
         "day": 4,
         "id": "m29",
@@ -1303,6 +1290,22 @@
         "ask": "whether anything crosses tonight, as you promised to be here for",
         "is": "same",
         "to": "m45"
+      },
+      {
+        "day": 5,
+        "id": "m47",
+        "ask": "Aubade will ferry you over at first light if you are here; he will not carry you back",
+        "is": "mystery",
+        "to": null,
+        "why": "It settles nothing about Ysenkar's road or her meaning, but it closes the small wound in Aubade himself. The crossing stands. The choice was hers."
+      },
+      {
+        "day": 5,
+        "id": "m48",
+        "ask": "what Aubade is holding back about Ysenkar's road",
+        "is": "mystery",
+        "to": null,
+        "why": "The shut count is kept where the held patience is kept, in forms and places the oath still binds. The four roads Motet named are all tide-gossip; only Aubade knows the truth."
       }
     ],
     "bent": 12

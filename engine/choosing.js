@@ -93,7 +93,7 @@ export const tiredLead = (character) => { const last = (Array.isArray(character?
 
 /** The crafts they hold, could land here, and haven't reached for: never used, not for a week, or not in a place of this kind. At most four, the longest left first. Pure. */
 export const QUIET_DAYS = 7, FAIR_CHANCE = 25;
-/** ⛔ CCODE-809 (Aevi's F198): two crafts that each clear the floor are ONE act when joined, rolled at the surcharge a new use pays, and that led the list at under 20 in 100. "Could go either way" is the least that may
+/** ⛔ CCODE-809 (Aevi's F198): two crafts that each clear the floor are ONE act when joined, rolled as a new use (once at −15, R7 moved that cost to energy and risk in CCODE-864), and that led the list at under 20 in 100. "Could go either way" is the least that may
  *  open it: what is new is meant to be worth trying. */
 export const EVEN_CHANCE = 40;
 export function freshFrom(crafts, character, { day = null, kind = null } = {}) {

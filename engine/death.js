@@ -1,7 +1,7 @@
 // engine/death.js — SNG-209: death is a STATE, not a terminus.
 
 import { smartClamp } from "./namematch.js";   // SNG-653: the GM's own words about a pledge, clamped at a word boundary
-import { raisingPenalty } from "./undeath.js";   // §48.7: each return costs more than the last, and eventually it cannot be paid
+import { raisingPenalty, priorRaisingsOf } from "./undeath.js";   // §48.7: each return costs more than the last, and eventually it cannot be paid
 //
 // A dead entity is not removed from the world — it is IN THE DEATH STATE at a DEPTH, still on the board,
 // potentially retrievable. Depth grades the wall (0 the threshold · 1 the near dark · 2 the deep dark ·
@@ -295,10 +295,14 @@ export function resolveRetrieval(entity, outcome, { currentDay = null, changed =
   if (ds.sealed) return { ok: false, why: "sealed — beyond any road back" };
   if (outcome === "return") {
     entity.status = "active";
+    // ⛔ B25 (CCODE-864): EACH RETURN COSTS MORE, AND NOTHING COUNTED A RETURN. The toll (`raisingPenalty`) read `priorRaisings` and only a
+    // RAISING ever wrote it, so someone brought back five times paid what a first-timer pays. A road back walked is a road back counted, here, on
+    // the record itself; an undead body keeps its own count on `undeath` and reads the larger.
+    entity.priorRaisings = priorRaisingsOf(entity) + 1;
     entity.returnedFromDeath = { day: currentDay, changed: changed || null }; // §4: return can change them
     delete entity.fateBy;   // ⛔ CCODE-381: the return is the world that made it — not the one whose record of the death this was
     delete entity.deathState;
-    return { ok: true, outcome: "return", changed: changed || null };
+    return { ok: true, outcome: "return", changed: changed || null, priorRaisings: entity.priorRaisings };
   }
   if (outcome === "seal") { ds.sealed = true; return { ok: true, outcome: "seal" }; }
   // fail → sinks deeper; a failed retrieval at the deep dark seals them (the risk, §4).

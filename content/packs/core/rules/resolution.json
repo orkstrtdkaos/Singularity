@@ -228,7 +228,8 @@
  "acquisition": {
   "minReputation": 8,
   "requiresTeacherOrTome": true,
-  "startingCeiling": 1
+  "_startingCeiling": "⛔ R21 (Erik, confirmed in September; built CCODE-864): an acquired people is reached to tier II. It was 1.",
+  "startingCeiling": 2
  },
  "recoveryFractions": {
   "sleep": 0.32,
@@ -391,11 +392,17 @@
   "_skillPointPerLevel": "⛔ SNG-351 — ERIK RATIFIED 2026-08-07: 1 → 2. NOT a free tuning; the measurement is in skill_capacity._bindingConstraint. Points bind IFF skillPointPerLevel < average craft cost (2.511) — level does not enter it, both curves are linear, so the ratio settles at s/2.511 and holds forever. At 1 a character could reach 40% of their own breadth cap at EVERY level, permanently: not tuned scarcity, a system shadowing another by 60% since ability-arch v2 removed the depth branch of the broad-vs-deep fork. At 2 that becomes 80% — points still bind (deliberately: choosing is the game), but capacity comes into view and the 'at capacity' copy stops describing a state a paying character never occupies. 2.5 is parity and was REJECTED: both ceilings exhaust together and the player never learns which one stopped them. 3+ flips capacity to binding from level 2 and retires points as a decision. Aevi's earlier 'crossover near level 16' claim was FALSE and is corrected in po/SPEC_SNG-350 §3."
  },
  "novel": {
-  "difficultySurcharge": 15,
-  "critFailWiden": 3,
+  "_R7": "⛔ R7 (Erik, 2026-09-01), built CCODE-864 (2026-12-15, when Erik opened difficulty): A NEW USE COSTS ENERGY AND A WIDER CRITICAL FAILURE, NEVER THE CHANCE. 'Your odds are your odds.' What it costs scales with how far the craft is stretched, not with who stretches it, so a level-1 doing something small and clever pays almost nothing. The intent parser names the stretch; an offered choice that doesn't say is read by `defaultStretch`. Wits 4 halves both, 10 removes them, and 14 makes a new use cheaper than the usual one (`sub_attribute_ladder.json`, wits `milestoneEffects`). The old −15 to the chance (`difficultySurcharge`) is gone.",
+  "stretch": {
+   "adjacent": { "energy": 0.1, "critFailWiden": 0, "said": "within the craft's spirit, outside what it is declared to do" },
+   "real": { "energy": 0.25, "critFailWiden": 3, "said": "outside what the craft does" },
+   "against": { "energy": 0.5, "critFailWiden": 6, "said": "against what the craft is not for" }
+  },
+  "defaultStretch": { "solo": "real", "together": "adjacent" },
   "backlashHealth": 4,
   "backlashEnergy": 10,
-  "discoveryBonus": 20,
+  "_discoveryBonus": "✅ Erik, 2026-12-15: '+15, one band.' Every difficulty band is 15 apart, so a technique you found reads as exactly one band easier. It was 20.",
+  "discoveryBonus": 15,
   "harmRungOrder": [
    "none",
    "damaging",

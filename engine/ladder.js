@@ -213,6 +213,12 @@ export function serviceStates(ladder, character) {
   const live = milestoneEffects(ladder, character).live;
   return { householdEndures: !!live.householdEndures, loyaltyUnbought: !!live.loyaltyUnbought };
 }
+/** ⛔ R7 (CCODE-864) — WHAT WITS LEAVES OF A NEW USE'S COST: 1 untouched, ½ at wits 4, 0 at 10, and below 0 at 14, where a new use costs
+ *  less than the usual one. The highest rank reached wins, as for every milestone. */
+export function novelShare(ladder, character) {
+  const e = milestoneEffects(ladder, character).live.novelPenalty;
+  return e && Number.isFinite(Number(e.share)) ? Number(e.share) : 1;
+}
 /** ⛔ HOW MANY RUNGS LIGHTER A BLOW LANDS. agility 7: "a blow that would incapacitate lands one rung
  *  lighter." agility 14: "a second rung. What kills others wounds you." */
 export function harmRungDrop(ladder, character) {

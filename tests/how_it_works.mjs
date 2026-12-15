@@ -38905,8 +38905,8 @@ console.log("\n── §442 · what the screen says, to whoever is reading it �
   const ink = (css.match(/--ink-dim: (#\w{6})/) || [])[1], on = (css.match(/--panel2: (#\w{6})/) || [])[1];
   check("§442: the small grey text can be read on the lightest panel (F2)", (lum(ink) + 0.05) / (lum(on) + 0.05) >= 4.5, `${ink} on ${on}`);
 
-  const rules = JSON.parse(rd("content/packs/core/rules/resolution.json")), told = RT.rulesForAsk({ rules, intensity: JSON.parse(rd("content/packs/core/rules/intensity_scaling.json")), help: { "roll.novel": { short: "You are **reaching**." } }, roll: { roll: 32, chance: 33, degree: "success", intensity: "standard", energyTaken: 7, action: { label: "read the house" }, breakdown: { components: [{ label: "agility 3", value: 30 }, { label: "novel use (surcharge)", value: -15 }] } } });
-  check("§442: ⛔ ASK GM KNOWS THE RULES THE ENGINE APPLIES (U14) — the surcharge it said did not exist, and the roll it was asked about", told.includes(`−${rules.novel.difficultySurcharge}`) && /novel use \(surcharge\) -15/.test(told) && /rolled 32 against 33 \(success\)/.test(told) && /- roll novel: You are reaching\./.test(told), told.slice(0, 200));
+  const rules = JSON.parse(rd("content/packs/core/rules/resolution.json")), told = RT.rulesForAsk({ rules, intensity: JSON.parse(rd("content/packs/core/rules/intensity_scaling.json")), help: { "roll.novel": { short: "You are **reaching**." } }, roll: { roll: 32, chance: 33, degree: "success", intensity: "standard", energyTaken: 7, action: { label: "read the house" }, breakdown: { components: [{ label: "agility 3", value: 30 }, { label: "discovered technique", value: 15 }] } } });
+  check("§442: ⛔ ASK GM KNOWS THE RULES THE ENGINE APPLIES (U14) — the surcharge it said did not exist, and the roll it was asked about", /A NEW USE .* NEVER LOWERS THE CHANCE/.test(told) && Object.keys(rules.novel.stretch).every(k => told.includes(`${k} (`)) && /discovered technique \+15/.test(told) && /rolled 32 against 33 \(success\)/.test(told) && /- roll novel: You are reaching\./.test(told), told.slice(0, 200));
   const row = RG.GM_CONTEXT.find(r => r.key === "diceRulesDetail");
   check("§442: …and only Ask GM is sent them; a turn is not", row?.views.join() === "ask" && /^## HOW THE DICE WORK HERE/.test(row.say(told)) && !/undefined|NaN/.test(told));
 
@@ -39046,10 +39046,10 @@ console.log("\n── §446 · your description carries forward, your trade is i
   check("§446: one clock in the line a player reads (F16); the GM still has the world-day", !/world-day/.test(TV.travelerHereLine(who, { now: 7200000, days: false })) && /since world-day 165/.test(TV.travelerHereLine(who, { now: 7200000 })) && /travelerHereLine\(c, \{ days: false \}\)/.test(app));
   check("§446: ⛔ A SCREEN THAT CAN HOLD FOCUS IS NOT A BUTTON (U2): tabindex -1 no longer stops a tap from explaining", /\[tabindex\]:not\(\[tabindex='-1'\]\)/.test(app) && /<div tabindex="-1" class="play/.test(app));
   const rules446 = JSON.parse(rd("content/packs/core/rules/resolution.json"));
-  const nov = new Function("CONTENT", "esc", app.slice(app.indexOf("function noveltyLineHtml(r)"), app.indexOf("function choiceRoll(")) + "; return noveltyLineHtml;")({ rules: rules446 }, s => s);
+  const nov = new Function("CONTENT", "esc", "shortName", "novelStretch", app.slice(app.indexOf("function noveltyLineHtml(r)"), app.indexOf("function choiceRoll(")) + "; return noveltyLineHtml;")({ rules: rules446 }, s => s, s => s, (await import("../engine/resolve.js")).novelStretch);   // CCODE-864: the line reads the stretch
   const duo = nov({ action: { novel: true, abilityId: "a", comboAbilities: ["a", "b"] } }), solo = nov({ action: { novel: true } });
   check("§446: a new use says what it costs AND what it pays, with the rules' own numbers; two crafts are called two crafts; the why-popover says it too (U11)",
-    duo.includes("Two crafts joined") && solo.includes("Something you haven't done before") && [duo, solo].every(s => s.includes(`${rules446.novel.difficultySurcharge} harder to land`) && s.includes(`${rules446.xp.novelBonus} more experience`) && s.includes(`${rules446.novel.discoveryBonus} easier every time after`)) && nov({ action: {} }) === "" && /New ground costs, and it pays\. \$\{noveltyPays\(\)\}/.test(app), duo);
+    duo.includes("Two crafts joined") && solo.includes("Something you haven't done before") && [duo, solo].every(s => /the chance is your own/.test(s) && !/harder to land/.test(s) && s.includes(`${rules446.xp.novelBonus} more experience`) && s.includes(`${rules446.novel.discoveryBonus} easier every time after`)) && nov({ action: {} }) === "" && /New ground costs, and it pays\. \$\{noveltyPays\(\)\}/.test(app), duo);
   check("§446: somebody whose story opens here has not been away (P5)", /newborn \? "What people are talking about" : "While you were away…"/.test(app));
   check("§446: the map calls the lattice what the place chips call it; a source on a place wears no second name; a count says more (U20)", F.KIND_LABEL.precursor === "Precursor lattice" && /drawnHere\.has\(s\.id\) \? \(well \? "well" : "sink"\) : s\.name/.test(app) && (app.match(/ \+\$\{(?:by\[m\.id\]|more0|more)\} more`/g) || []).length === 3);
   check("§446: a people missing from the craft list is accounted for (U7), and Settings says who has the last word on the model (U21)", /ownPeoplesMissing\(byTrad, learnable\)\.map/.test(app) && /family models page has the last word/.test(app));
@@ -40691,10 +40691,11 @@ console.log("\n── §478 · a newborn owes nothing, Marrow keeps its secret, 
   { const i = A.indexOf("const endsAt = (() =>"), j = A.indexOf('applyStep("factUpdates"'); check("§478: a claim is dated by the hour and the room the beat ends in, and the clock is moved by the same reckoning", i > 0 && j > i && j - i < 500 && A.indexOf("if (entered) sceneSubPlace = entered;") < i && /applyFactUpdates\(character, turn\.factUpdates \|\| \[\], \{ \.\.\.memCtx, \.\.\.endsAt,/.test(A) && /advanceClock\(k, hoursOfTurn\((turn, playerWords \|\| resolution\?\.action\?\.label)\)\);[\s\S]*const hours = hoursOfTurn\(\1\);\n  advanceClock\(character\.clock, hours\);/.test(A) && (A.match(/function hoursOfTurn\(/g) || []).length === 1); }
   const { feedForViewer } = await E("feed"), soft = feedForViewer({ posts: [{ id: "a", characterName: "Silas", rating: "R", narration: "He strikes the wolverine down, blood on the snow.", location: "The wolverine's flesh has been eased away; the skeletal frame…", worldDay: 25 }] }, { rating: "PG-13" });
   check("§478: ⛔ a softened post shows who and when, and none of the poster's own prose", soft.every(p => !p.lensed || (p.location === null && p.narration.startsWith("⌁") && p.characterName === "Silas" && p.worldDay === 25)) && /location: null \}\)/.test(rd("engine/feed.js")));
-  { const sky = Object.values(C.abilities).find(a => a.name === "Skydancer"), tid = TR.traditionOf(sky, C.traditionIndex), ring = Object.entries(C.traditionIndex.ringPos).sort((a, b) => a[1] - b[1]).map(e => e[0]), i = ring.indexOf(tid);
+  // ⛔ CCODE-864 (R21): a tertiary reaches tier III now, so Skydancer (III) is within it; the example is a tier-IV craft of a pole people
+  { const sky = Object.values(C.abilities).find(a => a.nativeOrCombination !== "combination" && Number(a.tier) === 4 && C.traditionIndex.ringPos?.[TR.traditionOf(a, C.traditionIndex)] != null), tid = TR.traditionOf(sky, C.traditionIndex), ring = Object.entries(C.traditionIndex.ringPos).sort((a, b) => a[1] - b[1]).map(e => e[0]), i = ring.indexOf(tid);
     const c = { level: 9, skillPoints: 9, abilities: [], domains: { primary: ring[(i + 3) % ring.length], secondary: ring[(i + 1) % ring.length], tertiary: tid } };
     const v = PR.domainGateFor(sky, c, C.traditionIndex), g = PR.canLearnAbility(c, sky.id, C.abilities, C.rules, { traditionIndex: C.traditionIndex, attributeGates: C.attributeGates, skillCapacity: C.skillCapacity });
-    check("§478: one craft, one lock: a third people's craft above its tier says the same at the head of its card and at the foot", i >= 0 && v.band === "tertiary" && !g.ok && g.why === "your tertiary tops out at Tier II" && /your tertiary tops out at Tier II/.test(A), JSON.stringify([v, g])); }
+    check("§478: one craft, one lock: a third people's craft above its tier says the same at the head of its card and at the foot", i >= 0 && v.band === "tertiary" && !g.ok && g.why === "your tertiary tops out at Tier III" && /🔒 your tertiary tops out at Tier \$\{selTier\}/.test(A), JSON.stringify([v, g])); }
 
   // an ending of their own (Erik, 12-12)
   const pays = (tier, amount) => { const c = { xp: 0, level: 1, quests: [], npcRegistry: {}, worldState: {} }, def = { id: "arc", name: "The Copy", stakes: "s", tier, stages: [{ id: "s1", objective: "o" }], outcomes: [{ id: "a", name: "A", effects: [{ type: "xp", amount }] }] };
@@ -44295,6 +44296,123 @@ console.log("\n── §547 · edit the words before drawing (CCODE-863) ──"
     /sharedCanonRead = true;\n\s+applyRecordWords\(\);/.test(A) && /sharedCanonLooks\[lookKey\(kind, r\.entityId\)\] = r\.look; applyRecordWords\(\);/.test(A)
     && /if \(line\) fig\.look = line;/.test(A) && /ab\.powerLook = line/.test(A));
   check("§547: ⛑ the worker of the world's looks carries the new fields through", /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords \}\)/.test(rd("engine/worldtick.js")));
+}
+
+/* ═════ §548 — A NEW USE COSTS ENERGY AND RISK, NEVER THE CHANCE (CCODE-864; R7, D15) ═════ */
+// R7 (Erik, 2026-09-01), built when he opened difficulty on 2026-12-15: "your odds are your odds." A new use of a craft costs more energy and a wider
+// critical failure, by how far it stretches the craft (adjacent, real, against what it is not for), and Wits 4 / 10 / 14 halve it, remove it, and make it
+// cheaper than the usual use. A found technique is one band easier (+15, Erik 2026-12-15).
+console.log("\n── §548 · a new use costs energy and risk, never the chance (CCODE-864) ──");
+{
+  const R = await import("../engine/resolve.js"), L = await import("../engine/ladder.js"), GM = await import("../engine/gm.js"), RT = await import("../engine/rulestalk.js");
+  const rules = JSON.parse(rd("content/packs/core/rules/resolution.json")), lad = JSON.parse(rd("content/packs/core/rules/sub_attribute_ladder.json")), A = rd("app.js");
+  const nv = rules.novel, st = nv.stretch || {};
+  check("§548: the rules carry three stretches, each dearer than the last, and no surcharge on the chance; a found technique is +15",
+    !("difficultySurcharge" in nv) && st.adjacent?.energy < st.real?.energy && st.real.energy < st.against?.energy
+    && st.adjacent.critFailWiden < st.real.critFailWiden && st.real.critFailWiden < st.against.critFailWiden && nv.discoveryBonus === 15, JSON.stringify(st));
+  const hero = { id: "h548", name: "H", level: 1, attributes: { practical: 3, physical: 3, mental: 3, social: 3 }, subAttributes: {}, alignment: {}, health: 30, maxHealth: 30, energy: 30, maxEnergy: 30, abilities: [] };
+  const act = (o = {}) => ({ attribute: "practical", subAttribute: "craft", axes: {}, difficulty: 0, ...o });
+  const chance = a => R.successChance({ character: hero, action: a, location: { spectrum: {} }, rules });
+  const plain = chance(act());
+  check("§548: ⛔ 'YOUR ODDS ARE YOUR ODDS' — every stretch rolls at exactly the plain chance",
+    ["adjacent", "real", "against"].every(s => chance(act({ novel: true, stretch: s })) === plain) && chance(act({ novel: true })) === plain, `${plain}`);
+  const fail = a => R.critProfile({ character: hero, action: a, location: { spectrum: {} }, rules }).failChance;
+  const f0 = fail(act()), fa = fail(act({ novel: true, stretch: "adjacent" })), fr = fail(act({ novel: true, stretch: "real" })), fx = fail(act({ novel: true, stretch: "against" }));
+  check("§548: the risk is the critical failure, by stretch: adjacent adds nothing, real some, against the most",
+    fa === f0 && fr > f0 && fx > fr, `${f0} / ${fa} / ${fr} / ${fx}`);
+  check("§548: a technique already found pays none of it",
+    fail(act({ novel: true, stretch: "against", discoveryBonus: 15 })) === f0 && chance(act({ novel: true, discoveryBonus: 15 })) === Math.min(rules.d100.ceilingChance, plain + 15));
+  const ns = (o) => R.novelStretch(o, rules);
+  check("§548: no word from the parser reads a single craft as a real stretch and two together as adjacent",
+    ns({}).tier === "real" && ns({ comboAbilities: ["a", "b"] }).tier === "adjacent" && ns({ stretch: "against" }).tier === "against" && ns({ stretch: "nonsense" }).tier === "real");
+  const w = n => L.novelShare(lad, { subAttributes: { wits: n } });
+  check("§548: Wits 4 halves it, 10 removes it, 14 makes it cheaper than the usual use (R7), the highest reached winning",
+    w(0) === 1 && w(3) === 1 && w(4) === 0.5 && w(9) === 0.5 && w(10) === 0 && w(14) === -0.5 && w(20) === -0.5, [0, 4, 10, 14].map(w).join("/"));
+  check("§548: …so the energy follows the share, and the critical band never narrows below the craft's own",
+    ns({ stretch: "against", witsShare: 0.5 }).energy === st.against.energy / 2 && ns({ stretch: "against", witsShare: 0 }).energy === 0 && ns({ stretch: "against", witsShare: 0 }).widen === 0
+    && ns({ stretch: "real", witsShare: -0.5 }).energy < 0 && ns({ stretch: "real", witsShare: -0.5 }).widen === 0
+    && fail(act({ novel: true, stretch: "against", witsShare: -0.5 })) === f0);
+  check("§548: the milestones that waited for a burden to relieve are live now, and the ladder's words say what they do",
+    ["4", "10", "14"].every(k => lad.subs.wits.milestoneEffects[k]?.kind === "novelPenalty" && !lad.subs.wits.milestoneEffects[k].blocked)
+    && /costs you half/.test(lad.subs.wits.milestones["4"]) && /costs you less than the usual one/.test(lad.subs.wits.milestones["14"]));
+  const who = { abilities: [{ abilityId: "x", level: 1 }] };
+  check("§548: the GM names the stretch; a word it does not know, or a stretch on an act that is not new, is dropped",
+    GM.sanitizeIntent({ novelUse: true, stretch: "against" }, who, "x").stretch === "against" && GM.sanitizeIntent({ novelUse: true, stretch: "very" }, who, "x").stretch === null
+    && GM.sanitizeIntent({ novelUse: false, stretch: "against" }, who, "x").stretch === null && /"stretch": "adjacent\|real\|against, only if novelUse"/.test(rd("engine/gm.js")));
+  check("§548: the energy is on the button before it is pressed: spendOf prices the stretch, and the roll carries it and the Wits share to the dice",
+    /const nv = noveltyOf\(choice\), stretch = nv\.novel \? novelStretch\(\{ \.\.\.choice, \.\.\.nv \}, CONTENT\.rules\) : null;/.test(A)
+    && /witsShare: novelShare\(CONTENT\.rules\?\.subAttributeLadder, character\)/.test(A) && /if \(nv\.novel\) \{ action\.stretch = nv\.stretch; action\.witsShare = nv\.witsShare; \}/.test(A)
+    && /stretch: intent\.stretch \|\| null/.test(A) && !/discoveryBonus \?\? 10/.test(A));
+  check("§548: ⛔ TOO TIRED TO BE CLEVER — when only the new ground is out of reach, the player is told so, and that the usual use still is not",
+    /Too tired to be clever: a new use of a craft costs more than you have left\. Use it as it is meant, or rest first\./.test(A) && /spend\.novelExtra > 0 && character\.energy >= energyCost - spend\.novelExtra/.test(A));
+  const nov = new Function("CONTENT", "esc", "shortName", "novelStretch", A.slice(A.indexOf("function noveltyLineHtml(r)"), A.indexOf("function choiceRoll(")) + "; return noveltyLineHtml;")({ rules: { ...rules, xp: { novelBonus: 8 } } }, s => s, s => s, R.novelStretch);
+  const dear = nov({ action: { novel: true, stretch: "against" }, novelExtra: 4 }), quick = nov({ action: { novel: true, stretch: "real", witsShare: -0.5 }, novelExtra: -2 });
+  check("§548: the receipt says what it cost, and that the chance was the player's own",
+    /4 more energy, and a critical failure 6 likelier; the chance is your own/.test(dear) && /2 less energy, for a quick mind; the chance is your own/.test(quick) && !/harder to land/.test(dear + quick), dear);
+  check("§548: the stretch can be set in the ⚙ beside Conserve and Surge, for a new use only, each with what it costs (R7: 'orthogonal to them')",
+    /const isNew = noveltyOf\(tuned\(c\)\)\.novel/.test(A) && /data-tunstretch="\$\{k\}"/.test(A) && /tuneSel\.stretch = btn\.dataset\.tunstretch/.test(A)
+    && /\.\.\.\(tuneSel\.stretch \? \{ stretch: tuneSel\.stretch \} : \{\}\)/.test(A) && /How far past the craft/.test(A));
+  const told = RT.rulesForAsk({ rules, intensity: {}, help: {} });
+  check("§548: Ask GM is told the rule as it stands, every stretch with its price",
+    /NEVER LOWERS THE CHANCE/.test(told) && /against \(against what the craft is not for\): 50% more energy and a critical failure 6 likelier/.test(told) && /pays \+15/.test(told));
+  check("§548: the help page says it too, with no −15 left in it",
+    !/−15/.test(rd("content/packs/core/rules/helper_text.json").match(/"surface": "an action flagged NOVEL[^\n]*\n[^\n]*\n[^\n]*/)?.[0] || "x") && /never lowers your chance/.test(rd("content/packs/core/rules/helper_text.json")));
+}
+
+/* ═════ §549 — HOW DEEP EACH STANDING REACHES: THE R21 CEILINGS (CCODE-864; D32) ═════ */
+// The ruling (R10, R21) has been secondary 4, tertiary 3, adjacent 3, acquired 2, far 2 since September, and HOW_IT_WORKS printed it; the code kept
+// secondary 3, tertiary 2, acquired 1 and far uncapped. One table now, `STATION_CEILING`, and every reader takes it.
+console.log("\n── §549 · the R21 ceilings (CCODE-864) ──");
+{
+  const TR = await import("../engine/traditions.js"), PR = await import("../engine/progression.js"), A = rd("app.js");
+  const idx = TR.buildTraditionIndex(JSON.parse(rd("content/packs/core/rules/traditions.json")));
+  check("§549: one table, as ruled: primary 5, secondary 4, tertiary 3, adjacent 3, acquired 2, far 2",
+    JSON.stringify(TR.STATION_CEILING) === JSON.stringify({ primary: 5, secondary: 4, tertiary: 3, adjacent: 3, acquired: 2, far: 2 }));
+  const poles = Object.keys(idx.byId).filter(t => !TR.isFolkTradition(t, idx) && TR.ringDistance(t, "umbral", idx) != null);
+  const primary = "umbral", secondary = poles.find(t => TR.ringDistance(t, primary, idx) === 1);
+  const tertiary = poles.find(t => t !== secondary && TR.ringDistance(t, primary, idx) === 3);
+  const doms = { primary, secondary, tertiary }, anti = [TR.antipodeOf(primary, idx), TR.antipodeOf(secondary, idx)];
+  const far = poles.find(t => ![primary, secondary, tertiary, ...anti].includes(t) && [primary, secondary, tertiary].every(d => (TR.ringDistance(t, d, idx) ?? 99) >= 2));
+  const acq = poles.find(t => ![primary, secondary, tertiary, far, ...anti].includes(t) && [primary, secondary, tertiary].every(d => (TR.ringDistance(t, d, idx) ?? 99) >= 2));
+  const reach = (trad, opts = {}) => [1, 2, 3, 4, 5].filter(T => TR.domainAccess({ id: "x", tradition: trad }, T, doms, idx, opts).allowed).length;
+  check("§549: each station reaches exactly its ceiling — primary, secondary, tertiary, far, acquired",
+    reach(primary) === 5 && reach(secondary) === 4 && reach(tertiary) === 3 && reach(far) === 2 && reach(acq, { domainsAcquired: [acq] }) === 2,
+    `${primary} ${reach(primary)} · ${secondary} ${reach(secondary)} · ${tertiary} ${reach(tertiary)} · ${far} ${reach(far)} · ${acq} ${reach(acq, { domainsAcquired: [acq] })}`);
+  const no = TR.domainAccess({ id: "x", tradition: far }, 3, doms, idx);
+  check("§549: ⛔ FAR GROUND STOPS AT TIER II, and says why and what goes deeper", no.allowed === false && no.band === "far" && /Tier II\. Join them to go deeper/.test(no.reason), no.reason);
+  check("§549: …a ceiling a people has been raised to still wins over its station's", reach(far, { domainCeilings: { [far]: 4 } }) === 4 && reach(secondary, { domainCeilings: { [secondary]: 5 } }) === 5);
+  const ch = { domains: { ...doms }, domainCeilings: {}, abilities: [] }, rules = JSON.parse(rd("content/packs/core/rules/resolution.json"));
+  const up = PR.promote(ch, "tertiary", rules, { force: true, traditionIndex: idx });
+  const joined = PR.acquireDomain(ch, acq, rules, { force: true, traditionIndex: idx });
+  check("§549: a tertiary promoted to secondary reaches tier IV, and a people joined mid-play reaches tier II",
+    up.ok && up.newCeiling === 4 && ch.domainCeilings[tertiary] === 4 && joined.ok && ch.domainCeilings[acq] === 2 && rules.acquisition.startingCeiling === 2);
+  const e = PR.promotionEligible({ domains: { ...doms }, abilities: [], teachers: {}, regionsKnown: {} }, "secondary", rules, { catalog: {}, traditionIndex: idx });
+  check("§549: 'exhausted what your secondary allows' is the secondary's own ceiling now, tier IV", e.missing.some(m => /Tier-IV craft mastered to rank 2 \(you've not yet exhausted what your secondary allows\)/.test(m)), e.missing.join(" | "));
+  check("§549: the domain sheet and the promotion box read the same table", /\["primary", "secondary", "tertiary"\]\.map\(k => \[k, STATION_CEILING\[k\]\]\)/.test(A)
+    && /ROM\[ceilOf\(t, STATION_CEILING\.acquired\)\]/.test(A) && /const newCeiling = STATION_CEILING\[e\.to\];/.test(A) && !/\["secondary", 3\]/.test(A));
+}
+
+/* ═════ §550 — EACH RETURN COSTS MORE (CCODE-864; B25) ═════ */
+// §48.7: the road back costs more each time it is walked. The toll read `priorRaisings` and only a raising wrote it, so a retrieval never counted.
+console.log("\n── §550 · each return costs more (CCODE-864) ──");
+{
+  const D = await import("../engine/death.js"), U = await import("../engine/undeath.js");
+  const who = { id: "p550", name: "Wren", status: "dead", deathState: { diedDay: 10, bodyStatus: "intact", sealed: false } };
+  const first = U.raisingPenalty(who, { to: "living" }).penalty;
+  const r1 = D.resolveRetrieval(who, "return", { currentDay: 11 });
+  check("§550: a return is counted on the record, and the next road back costs more than the first",
+    r1.ok && who.priorRaisings === 1 && r1.priorRaisings === 1 && first === 0 && U.raisingPenalty(who, { to: "living" }).penalty > first);
+  who.status = "dead"; who.deathState = { diedDay: 20, bodyStatus: "intact", sealed: false };
+  D.resolveRetrieval(who, "return", { currentDay: 21 });
+  check("§550: …and climbs again on the second", who.priorRaisings === 2 && U.priorRaisingsOf(who) === 2);
+  const failed = { id: "q550", status: "dead", deathState: { diedDay: 1, bodyStatus: "intact", sealed: false } };
+  D.resolveRetrieval(failed, "fail", { currentDay: 2 });
+  check("§550: a road back that failed is not a return, and counts nothing", !failed.priorRaisings && U.priorRaisingsOf(failed) === 0);
+  const raised = { id: "r550", priorRaisings: 2 };
+  U.enterUndeath(raised, { kind: "mindless", day: 30 });
+  check("§550: a body brought back twice and then raised carries both into its undeath", raised.undeath.priorRaisings === 2 && U.priorRaisingsOf(raised) === 2);
+  const plain = {}; U.enterUndeath(plain, { kind: "mindless", day: 1 });
+  check("§550: …and a first raising of someone never brought back is still 0 prior ones", plain.undeath.priorRaisings === 0);
 }
 
 /* ══════════ REPORT ══════════ */

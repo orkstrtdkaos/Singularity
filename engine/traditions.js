@@ -216,6 +216,11 @@ export function ringOrder(index) {
 }
 
 const CAPSTONE_TIER = 4; // tier IV–V are the single-mastery capstones
+/** ⛔ R10 + R21 (D32, built CCODE-864) — HOW DEEP EACH STANDING REACHES, the one table every reader takes it from. The code had kept an older one
+ *  (secondary 3, tertiary 2, acquired 1, far without any) while HOW_IT_WORKS printed the ruling; the domain sheet, the promotion and the gate now
+ *  read this. `adjacent` is the capstone rule below (all but tier IV and V), which is already 3. A promotion, or an acquired people raised by
+ *  standing, still lifts a people's own ceiling past its station's (`domainCeilings`). */
+export const STATION_CEILING = Object.freeze({ primary: 5, secondary: 4, tertiary: 3, adjacent: CAPSTONE_TIER - 1, acquired: 2, far: 2 });
 
 /** The access verdict for an ability of numeric tier T (1–5) given the character's chosen domains.
  *  Returns { allowed, penalty (skill-point multiplier), band, reason }. Pure. */
@@ -317,16 +322,17 @@ function domainAccessInner(ability, tier, domains, index, opts = {}) {
   if (trad === primary) return T <= cap(5)
     ? { allowed: true, penalty: 1, band: "primary", reason: "your primary domain — all tiers" }
     : { allowed: false, penalty: 1, band: "primary", reason: "beyond this domain's ceiling" };
-  if (trad === secondary) return T <= cap(3)
-    ? { allowed: true, penalty: 1, band: "secondary", reason: `secondary domain — to tier ${cap(3)}` }
-    : { allowed: false, penalty: 1, band: "secondary", reason: `your secondary tops out at Tier ${romanTier(cap(3))}` };
-  if (trad === tertiary) return T <= cap(2)
-    ? { allowed: true, penalty: 1, band: "tertiary", reason: `tertiary domain — to tier ${cap(2)}` }
-    : { allowed: false, penalty: 1, band: "tertiary", reason: `your tertiary tops out at Tier ${romanTier(cap(2))}` };
-  // SNG-102: an acquired domain — a people you joined mid-play, entering at Tier I, promotable like any other
-  if (acquired.includes(trad)) return T <= cap(1)
-    ? { allowed: true, penalty: 1, band: "acquired", reason: `an acquired people — to tier ${cap(1)}` }
-    : { allowed: false, penalty: 1, band: "acquired", reason: `you are still a novice of this acquired people (tier ${cap(1)})` };
+  const SC = STATION_CEILING;   // ⛔ R21 (CCODE-864)
+  if (trad === secondary) return T <= cap(SC.secondary)
+    ? { allowed: true, penalty: 1, band: "secondary", reason: `secondary domain — to tier ${cap(SC.secondary)}` }
+    : { allowed: false, penalty: 1, band: "secondary", reason: `your secondary tops out at Tier ${romanTier(cap(SC.secondary))}` };
+  if (trad === tertiary) return T <= cap(SC.tertiary)
+    ? { allowed: true, penalty: 1, band: "tertiary", reason: `tertiary domain — to tier ${cap(SC.tertiary)}` }
+    : { allowed: false, penalty: 1, band: "tertiary", reason: `your tertiary tops out at Tier ${romanTier(cap(SC.tertiary))}` };
+  // SNG-102: an acquired domain — a people you joined mid-play, promotable like any other. ⛔ R21: it enters to tier II, not I.
+  if (acquired.includes(trad)) return T <= cap(SC.acquired)
+    ? { allowed: true, penalty: 1, band: "acquired", reason: `an acquired people — to tier ${cap(SC.acquired)}` }
+    : { allowed: false, penalty: 1, band: "acquired", reason: `you are still new to this acquired people (to tier ${cap(SC.acquired)})` };
 
   // adjacent to primary (kin): free, but not the capstones
   if (ringDistance(trad, primary, index) === 1) return T < CAPSTONE_TIER
@@ -362,7 +368,12 @@ function domainAccessInner(ability, tier, domains, index, opts = {}) {
       : { allowed: false, penalty, band: "antipode", lean, leanSurcharge: surcharge,
           reason: `the people opposite your own: with the crafts you carry now you reach tier ${ceiling} of theirs, not ${T}. Carry more of theirs and you go deeper` };
   }
-  return { allowed: true, penalty, band: "far", reason: `${Number.isFinite(steps) ? steps : "many"} steps from your nearest domain — costs more` };
+  // ⛔ R10 (D32, CCODE-864): FAR GROUND REACHES TO TIER II. It fell through uncapped, so a people across the circle could be learned to their capstones
+  // at a price; the ruling has been "far 2" since September. Joining them (acquiring) is how to go deeper.
+  const far = cap(STATION_CEILING.far);
+  return T <= far
+    ? { allowed: true, penalty, band: "far", reason: `${Number.isFinite(steps) ? steps : "many"} steps from your nearest domain — costs more, to tier ${far}` }
+    : { allowed: false, penalty, band: "far", reason: `a people ${Number.isFinite(steps) ? steps : "many"} steps from yours: their crafts reach you to Tier ${romanTier(far)}. Join them to go deeper` };
 }
 
 /** SNG-062 + SNG-125: crystallize domains from the tradition-tags a player ACCRUED by how they played

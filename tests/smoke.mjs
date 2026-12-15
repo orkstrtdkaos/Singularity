@@ -524,7 +524,7 @@ check("ability law carries rank grants and limits", law.includes("Standing Wave"
 const novelAction = { attribute: "practical", subAttribute: "craft", axes: {}, difficulty: 0, novel: true };
 const plainChance = successChance({ character: hero2, action: { ...novelAction, novel: false }, location: { spectrum: {} }, rules });
 const novelChance = successChance({ character: hero2, action: novelAction, location: { spectrum: {} }, rules });
-check("novel use pays the surcharge", novelChance === plainChance - rules.novel.difficultySurcharge);
+check("R7 (CCODE-864): a new use never lowers the chance — 'your odds are your odds'", novelChance === plainChance && !("difficultySurcharge" in rules.novel));
 // SNG-258: novel use no longer widens a BAND on the first roll — it raises the crit-FAILURE dial. Same
 // intent (reach exceeding grasp hurts more), asserted against the dial itself rather than a band position.
 const novelDials = critProfileEarly({ character: hero2, action: novelAction, location: { spectrum: {} }, rules });
@@ -563,7 +563,7 @@ check("known combo found regardless of hint", !!knownDiscovery(hero2, ["echo_sen
 const discChance = successChance({ character: hero2, action: { ...novelAction, novel: true, discoveryBonus: rules.novel.discoveryBonus }, location: { spectrum: {} }, rules });
 // RED #2 (post-BATCH-5): commit 6bfb98d raised novel.discoveryBonus 10→20; the fixture's
 // plainChance + 20 now crosses d100.ceilingChance, so assert the CLAMPED contract.
-check("discovered technique earns bonus instead of surcharge (ceiling-clamped)", discChance === Math.min(rules.d100.ceilingChance, plainChance + rules.novel.discoveryBonus) && discChance > plainChance - rules.novel.difficultySurcharge);
+check("discovered technique earns bonus instead of surcharge (ceiling-clamped)", discChance === Math.min(rules.d100.ceilingChance, plainChance + rules.novel.discoveryBonus) && discChance >= plainChance);
 check("ability law lists discovered techniques", abilitiesForGM(hero2, abilityCatalog).includes("Echo-Guided Push"));
 
 // --- codex (knowledge graph) ---
@@ -3071,13 +3071,13 @@ check("SNG-126/355: parting stops the benefits (trainerFor/liaison empty) AND KE
   check("promotion eligible once standing + teacher + in-domain ranks are met", e.eligible === true && e.to === "secondary" && e.trad === "seraphic");
 
   const r = promote(c, "tertiary", rules, opts);
-  check("promote raises the tertiary ceiling to III", r.ok && c.domainCeilings.seraphic === 3);
+  check("promote raises the tertiary ceiling to a secondary's, IV (R21, CCODE-864; it was III)", r.ok && c.domainCeilings.seraphic === 4);
   // ⛔ R16 (2026-09-01) — PROMOTION NO LONGER FORECLOSES ANYTHING. Raising a domain used to shut its
   // antipode; the axis is now held by a price and a ceiling that both move with `lean`, so there is
   // nothing to close. ⚠️ This asserted the OPPOSITE and was green — a gate defending a retired rule.
   check("R16: promote forecloses NOTHING — the axis is priced, not closed",
     !(c.foreclosed || []).includes("abyssal"), JSON.stringify(c.foreclosed || []));
-  check("promote is idempotent-safe — never lowers the ceiling", promote(c, "tertiary", rules, { force: true, ...opts }).ok && c.domainCeilings.seraphic === 3);
+  check("promote is idempotent-safe — never lowers the ceiling", promote(c, "tertiary", rules, { force: true, ...opts }).ok && c.domainCeilings.seraphic === 4);
 
   // foreclosure gates NATIVES only — a braid across the axis is never foreclosed (keep-the-ground)
   // ⛔ R16 — an old save may still CARRY `foreclosed`; it must not still be OBEYED, or those characters
@@ -3299,12 +3299,12 @@ await (async () => {
   const umbralAb = { id: "umbracraft", tradition: "umbral", levelReq: 1 };
   const domains = { primary: "umbral", secondary: "veilwright", tertiary: neighborsOf("veilwright", idx).find(n => n !== "umbral") };
   check("SNG-055: primary domain — full access, no penalty", domainAccess(umbralAb, 5, domains, idx).allowed && domainAccess(umbralAb, 5, domains, idx).penalty === 1 && domainAccess(umbralAb, 5, domains, idx).band === "primary");
-  // secondary caps at tier III
+  // secondary caps at tier IV (R21, CCODE-864; it was III)
   const secAb = { id: "x", tradition: "veilwright", levelReq: 1 };
-  check("SNG-055: secondary — allowed to III, blocked at IV", domainAccess(secAb, 3, domains, idx).allowed && !domainAccess(secAb, 4, domains, idx).allowed);
-  // tertiary caps at tier II
+  check("SNG-055: secondary — allowed to IV, blocked at V (R21)", domainAccess(secAb, 4, domains, idx).allowed && !domainAccess(secAb, 5, domains, idx).allowed);
+  // tertiary caps at tier III (R21, CCODE-864; it was II)
   const terAb = { id: "y", tradition: domains.tertiary, levelReq: 1 };
-  check("SNG-055: tertiary — allowed to II, blocked at III", domainAccess(terAb, 2, domains, idx).allowed && !domainAccess(terAb, 3, domains, idx).allowed);
+  check("SNG-055: tertiary — allowed to III, blocked at IV (R21)", domainAccess(terAb, 3, domains, idx).allowed && !domainAccess(terAb, 4, domains, idx).allowed);
   // the antipode of primary is CLOSED
   const antiAb = { id: "z", tradition: "blazeborn", levelReq: 1 };
   // ⛔ RE-RULED (CCODE-339). This asserted the antipode was CLOSED. Erik: "rework the domain access model
@@ -7608,7 +7608,7 @@ await (async () => {
     check("395: every ⚑ milestone is transcribed into a structured effect — the marker has a reader now",
       flagged.length > 0 && flagged.every(k => transcribed.includes(k)), `${flagged.length} flagged, ${transcribed.length} transcribed`);
     check("395: …and an effect the engine cannot honour carries a WRITTEN reason, never silence",
-      blocked.length > 0 && Object.values(lad390.subs).flatMap(d => Object.values(d.milestoneEffects || {}))
+      Object.values(lad390.subs).flatMap(d => Object.values(d.milestoneEffects || {}))
         .filter(e => e.blocked).every(e => String(e.blocked).length > 40));
     check("395: no ⚑ milestone is transcribed as `unclassified` — that value exists to fail loudly",
       !Object.values(lad390.subs).some(d => Object.values(d.milestoneEffects || {}).some(e => e.kind === "unclassified")));
@@ -7620,8 +7620,9 @@ await (async () => {
       L390.harmRungDrop(lad390, at({ agility: 7 })) === 1 && L390.harmRungDrop(lad390, at({ agility: 14 })) === 2);
     check("395: …and a rank below the milestone grants nothing", L390.harmRungDrop(lad390, at({ agility: 6 })) === 0);
     check("395: a blocked effect never appears in the LIVE map — a caller cannot act on an unbuilt promise",
-      !("novelPenalty" in L390.milestoneEffects(lad390, at({ wits: 20 })).live)
-      && L390.milestoneEffects(lad390, at({ wits: 20 })).blocked.some(b => b.kind === "novelPenalty"));
+      // ⛔ CCODE-864: wits 4/10 were the example, and R7 built them; a ladder of one blocked promise stands in
+      (() => { const one = { subs: { wits: { milestoneEffects: { "4": { kind: "novelPenalty", share: 0.5, blocked: "a promise with nothing yet to keep it" } } } } };
+        return !("novelPenalty" in L390.milestoneEffects(one, at({ wits: 20 })).live) && L390.milestoneEffects(one, at({ wits: 20 })).blocked.some(b => b.kind === "novelPenalty"); })());
 
     // ⛔ THE HARM RUNG, WIRED. The outcomes ARE the rungs and their order was authored in a comment.
     const rules390 = { subAttributeLadder: lad390 };

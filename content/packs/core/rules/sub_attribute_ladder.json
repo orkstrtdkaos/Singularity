@@ -641,10 +641,10 @@
    },
    "milestones": {
     "1": "You can improvise without it going badly.",
-    "4": "⚑ NOVEL: the untried-action penalty is halved for you.",
+    "4": "⚑ NOVEL: a new use of a craft costs you half the extra energy and risk.",
     "7": "Your best outcomes are better than your average ones by a real margin.",
-    "10": "⚑ NOVEL: the untried-action penalty no longer applies.",
-    "14": "The unplanned answer is often the right one.",
+    "10": "⚑ NOVEL: a new use of a craft costs you nothing extra.",
+    "14": "The unplanned answer is often the right one. ⚑ NOVEL: a new use of a craft costs you less than the usual one.",
     "18": "You are dangerous specifically when things go wrong.",
     "20": "Chaos is a surface you work on."
    },
@@ -652,12 +652,16 @@
     "4": {
      "kind": "novelPenalty",
      "share": 0.5,
-     "blocked": "⛔ THERE IS NO UNTRIED-ACTION PENALTY IN THE ENGINE — measured, nothing anywhere applies one. This milestone promises RELIEF FROM A BURDEN THE PLAYER HAS NEVER CARRIED. Building the penalty so the milestone can remove it would make the game worse to satisfy a line of prose; whether experimentation should cost anything is Erik's design call, not a wiring gap."
+     "_built": "CCODE-864: R7 put the cost of a new use in energy and the critical-failure band, so there is now a burden for this to halve."
     },
     "10": {
      "kind": "novelPenalty",
-     "share": 0,
-     "blocked": "⛔ Same as wits 4 — the penalty does not exist."
+     "share": 0
+    },
+    "14": {
+     "kind": "novelPenalty",
+     "share": -0.5,
+     "_ruled": "R7: rank 14 makes a new use CHEAPER than the usual one. A negative share takes energy off; it never narrows the critical failure below the craft's own."
     }
    }
   }

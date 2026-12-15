@@ -87,9 +87,9 @@ export function isUndead(entity) { return !!undeathOf(entity); }
 /** How many times this entity has been raised OR retrieved before — §48.7's axis. ⛑ Counted on the record
  *  so a body raised, destroyed and raised again carries its own history, and reads 0 for anything living. */
 export function priorRaisingsOf(entity) {
+  // ⛔ B25 (CCODE-864): a living return writes the record's own count, so a body retrieved and later raised carries both: the larger is the history
   const u = undeathOf(entity);
-  if (u) return Math.max(0, num(u.priorRaisings, 0));
-  return Math.max(0, num(entity?.priorRaisings, 0));
+  return Math.max(0, num(u?.priorRaisings, 0), num(entity?.priorRaisings, 0));
 }
 
 /** ⛔ THE WRITE DOOR. A raising puts power into a vessel; this records it.
@@ -110,7 +110,7 @@ export function enterUndeath(entity, { kind = "mindless", day = null, by = null,
     raisedBy: prev.raisedBy ?? by,
     body: prev.body === undefined ? !!body : prev.body,
     // ⛔ THE COUNT CLIMBS ON EVERY RAISING, INCLUDING THIS ONE. A first raising is 0 prior ones.
-    priorRaisings: Math.max(0, num(prev.priorRaisings, -1) + 1),
+    priorRaisings: Math.max(0, num(prev.priorRaisings, num(entity.priorRaisings, 0) - 1) + 1),   // ⛔ B25: a first raising after returns to life starts from those returns
     purposeGiven: purposeGiven ?? prev.purposeGiven ?? null,
     attended: attended ?? prev.attended ?? null,
     nameKept: nameKept ?? prev.nameKept ?? null,

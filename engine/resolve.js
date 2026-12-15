@@ -50,6 +50,17 @@ export function normalizeDifficulty(raw) {
   return Math.max(0, Math.min(70, Math.round(n)));            // an opposed threat — stays a penalty
 }
 
+/** ⛔ R7 (Erik, 2026-09-01; CCODE-864) — WHAT A NEW USE COSTS: energy (a share of the craft's own) and a wider critical failure, by how far
+ *  it stretches the craft (`rules.novel.stretch`: adjacent, real, against), never the chance. `action.stretch` is the parser's word for it;
+ *  without one, a single craft reads `defaultStretch.solo` and two together `defaultStretch.together`. `action.witsShare` is what the
+ *  character's Wits leaves of it (`ladder.novelShare`): 1, ½, 0, or below 0, which takes energy off and never narrows the band. Pure. */
+export function novelStretch(action = {}, rules = {}) {
+  const nv = rules?.novel || {}, tiers = nv.stretch || {}, together = (action?.comboAbilities || []).filter(Boolean).length > 1;
+  const tier = tiers[action?.stretch] ? action.stretch : (together ? nv.defaultStretch?.together : nv.defaultStretch?.solo) || "real";
+  const t = tiers[tier] || {}, share = Number.isFinite(Number(action?.witsShare)) ? Number(action.witsShare) : 1;
+  return { tier, energy: (Number(t.energy) || 0) * share, widen: Math.round((Number(t.critFailWiden) || 0) * Math.max(0, share)), share };
+}
+
 export function successChance(ctx) {
   const { character, action, location, rules, aptitudeMods = {}, equipmentBonus = 0, skillBonus = 0, substratePenalty = 0 } = ctx;
   const bc = rules.baseChance;
@@ -183,9 +194,9 @@ export function successChance(ctx) {
   addAlways("equipment", equipmentBonus - helps.reduce((n, h) => n + h.value, 0));
   for (const h of helps) add(h.label, h.value);
 
-  // Novel/combined ability use is harder — unless it's a technique the character already DISCOVERED.
+  // A technique the character already DISCOVERED is easier. ⛔ R7 (CCODE-864): a NEW use costs energy and a wider critical failure
+  // (`novelStretch`, below and in the app's `spendOf`), and never the chance: "your odds are your odds."
   if (action.discoveryBonus) add("discovered technique", action.discoveryBonus);
-  else if (action.novel) add("novel use (surcharge)", -(rules.novel?.difficultySurcharge ?? 15));
 
   // SNG-090: the substrate penalty — a SEPARATE, already-clamped environmental term (never folded into spectral).
   if (substratePenalty) add("substrate (the lattice here)", -substratePenalty);
@@ -297,9 +308,9 @@ export function critProfile(ctx) {
     addS("wild current", rules.wild?.critSuccessWiden ?? 6);
     addF("wild current", rules.wild?.critFailWiden ?? 3);
   }
-  // Novel use is volatile: reach exceeding grasp can HURT. Same dial as before (rules.novel.critFailWiden),
+  // Novel use is volatile: reach exceeding grasp can HURT. ⛔ R7 (CCODE-864): by how far the craft is stretched, and less for the quick-witted;
   // still cancelled by a technique the character actually discovered.
-  if (action.novel && !action.discoveryBonus) addF("novel use", rules.novel?.critFailWiden ?? 3);
+  if (action.novel && !action.discoveryBonus) { const st = novelStretch(action, rules); if (st.widen) addF(`new ground (${st.tier})`, st.widen); }
 
   // CCODE-76 — WHAT THIS CRAFT'S CRITICAL LOOKS LIKE, authored on the craft (see craftmechanics.critFor).
   // A combo takes the STRONGEST contributing craft per side, never the sum — same rule deriveMechanic uses for

@@ -2240,7 +2240,8 @@ for (const pack of PACKS) {
   const ac = r.acquisition;
   check("acquisition names minReputation + startingCeiling", ac && typeof ac.minReputation === "number" && typeof ac.startingCeiling === "number",
     "acquirable/acquireDomain read these — absent ⇒ acquisition never surfaces or enters at the wrong tier");
-  if (ac) check("acquired domains start at Tier I", ac.startingCeiling === 1, "the pilgrimage is walked, not skipped — a joined people begins at Tier I");
+  // ⛔ R21 (Erik, September; built CCODE-864): an acquired people is reached to Tier II — "that's ok since we have other ways to increase tier access and upgrade poles". It was I.
+  if (ac) check("acquired domains start at Tier II (R21)", ac.startingCeiling === 2, "R21: a joined people begins at Tier II, and promotion or standing takes it deeper");
 }
 
 // (4) location connectivity: dangling connections, one-way edges, unreachable locations

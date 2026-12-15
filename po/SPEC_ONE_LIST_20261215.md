@@ -29,9 +29,9 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 **1.5 The public face isn't read through the rating lens** (25.3, audit 1). ✅ **2.39.4** (CCODE-854). The shared world shows a `publicFace` that was never passed through the rating lens. Family tables can see it, so this is a safety row.
 
 **1.6 Docs that say "built" where the code disagrees** (audit, "Where a doc says built"):
-- **Each return costs more** (B25). A successful retrieval never raises `priorRaisings`. Make `resolveRetrieval` raise it, as HOW_IT_WORKS §6 says. (CCode #5, checked.)
-- **The R21 ceilings** (D32). The code gives acquired 1, secondary 3, tertiary 2 and far uncapped. The ruling is acquired 2, secondary 4, tertiary 3 and far 2. The code moves to the ruling. (CCode #2, checked.)
-- **Novel use lowers the chance** (D15, R7). The ruling says it never does. Move the cost to energy and the crit band by stretch tier, which also unblocks Wits 4/10. (CCode #3.)
+- **Each return costs more** (B25). ✅ **2.39.9** (CCODE-864). A successful retrieval never raises `priorRaisings`. Make `resolveRetrieval` raise it, as HOW_IT_WORKS §6 says. (CCode #5, checked.)
+- **The R21 ceilings** (D32). ✅ **2.39.9** (CCODE-864). The code gives acquired 1, secondary 3, tertiary 2 and far uncapped. The ruling is acquired 2, secondary 4, tertiary 3 and far 2. The code moves to the ruling. (CCode #2, checked.)
+- **Novel use lowers the chance** (D15, R7). ✅ **2.39.9** (CCODE-864). The ruling says it never does. Move the cost to energy and the crit band by stretch tier, which also unblocks Wits 4/10. (CCode #3.)
 - **The forced sense pick** (D1). HOW_IT_WORKS §1b promises it, and creation has no such step. Build sense, a danger response and 2 chosen. (CCode #4.)
 - **Redoing creation can't change the primary** (SNG-067). ✅ **2.39.6** (CCODE-859). A commit says it was fixed, but the line is still there. Fix it and add the gate. (CCode #7.)
 - **Six crafts' prose still harms allies** (C25): ✅ **2.39.6** (CCODE-860). `grey_ground`, `reaping_sickle`, `slow_cup` and three more. This is content. (CCode #6.)

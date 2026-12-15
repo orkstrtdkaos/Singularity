@@ -5,7 +5,7 @@ import { grantMartialKit } from "./engine/martial.js";
 import { takeGate, releaseGate, gatesHeldBy, gateHoldReadout, isLatticeGate, GATE_ACTS } from "./engine/gatehold.js";   // ✅ SNG-663 §2c: the 26 inherited arches, and what holding one costs
 import { loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, getPlayerKey, listPlayers, listCharacters, saveCharacter as persistCharacter, loadCharacter, deleteCharacter, saveProfile, loadProfile, exportSave, importSave, adoptRemoteCharacter, preserveRecovery, findProfileByName, choosePlayer, charactersForPlayer, repairOwnership, lastPlayerKey, resolveLocationId, canTravelBetween, locationRefToString, isCoercedObjectName } from "./engine/state.js";
 import { mergeRecovery, mergeReceiptLine } from "./engine/recovery.js";   // the door to the snapshots the sync kept and nobody could reach
-import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
+import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds, novelStretch } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
 import { senseAction, senseTier, senseOpponent, appraiseOpponent, sensedOdds } from "./engine/sense.js"; // CCODE-44: size a fight up BEFORE taking it · CCODE-415: the bar, as the character can read it
 import { foeChose, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
 import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine/reputation.js";
@@ -102,9 +102,9 @@ import { localLayoutFor, localFrame, localModel, paintLocalMap, enlargementFor, 
 import { bakeEarthRGB, earthCityLights, EARTH_BAKE } from "./engine/earth.js";   // ⛔ SNG-680: the first world the film shows IS Earth   // SNG-409 §4: a pole must never read as a town   // SNG-390: the globe, read-only
 import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels, placesUnder } from "./engine/worldmap.js";
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
-import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
+import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
-import { applyLadderGrants, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
+import { applyLadderGrants, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
 import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.8";
+const APP_VERSION = "2.39.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -852,7 +852,7 @@ function showBreakdownPopover(bd) {
       ? `\nNo opposed roll here — "difficulty" is the task's own hardness, set by the GM from the fiction.`
       : "";
   const foot = `   ────────────\n   total   ${bd.total}`;
-  const pays = !theirs && comps.some(c => /^novel use/.test(String(c.label))) ? `\n\nNew ground costs, and it pays. ${noveltyPays()}` : "";   // CCODE-758 (U11)
+  const pays = !theirs && comps.some(c => /^new ground/.test(String(c.label))) ? `\n\nNew ground costs, and it pays. ${noveltyPays()}` : "";   // CCODE-758 (U11)
   // SNG-258 §4/§4b + §9 — THE SECOND ROLL, SHOWN. Crits stopped being a position on the first roll (1-5 /
   // 96+) and became their own roll with their own dials, which made them INVISIBLE: the player could see the
   // chance they had to beat and had no way to learn that a master crits harder and fumbles softer. §9 asks for
@@ -1051,7 +1051,7 @@ let _lightboxWired = false; // SNG-053: one-time lightbox click delegation (refe
 let tuneOpen = null;             // SNG-015 Part B: index of the choice whose tune panel is open
 let tuneSel = { abilityId: undefined, intensity: "standard" }; // current tune selection
 /** The choice as the panel has it set. One craft picked stands alone; none picked keeps a two-craft choice's pair. */
-const tuned = c => ({ ...c, abilityId: tuneSel.abilityId || null, intensity: tuneSel.intensity, comboAbilities: tuneSel.abilityId ? [] : (c.comboAbilities || []), energyCost: tuneSel.abilityId === c.abilityId ? c.energyCost : null });
+const tuned = c => ({ ...c, abilityId: tuneSel.abilityId || null, intensity: tuneSel.intensity, comboAbilities: tuneSel.abilityId ? [] : (c.comboAbilities || []), energyCost: tuneSel.abilityId === c.abilityId ? c.energyCost : null, ...(tuneSel.stretch ? { stretch: tuneSel.stretch } : {}) });   // ⛔ R7 (CCODE-864): how far, set in the gear
 let movesOpen = false;           // SNG-252b §2a: COLLAPSED by default. SNG-252 opened them (Erik's earlier ask); seeing it built he reversed it — ~5 full-width cards ate the screen before he had chosen to look. The collapsed affordance SUMMARISES what is behind it, so nothing is lost by folding it away.
 let _richNextTurn = false;       // SNG-242 §5: armed by the "✦ Rich" toggle — the NEXT turn is told at the flagship tier, then cleared
 let npcGroupsClosed = new Set(); // explicitly collapsed (overrides current-location default)
@@ -7948,7 +7948,7 @@ async function goWith(how, id = null, craftId = null) {
   const { cost, ...put } = mine || {}, into = mine ? tableOf(sharedScene).locks[id]?.uses?.id : null;   // CCODE-783: already chosen, and still open to a craft
   claimReading = null; lieMaking = null; foreseeing = null; lookedInto = null;
   await lockForTable(assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} })),
-    { label: { back: `Back ${who} up`, join: `Join ${who} with ${mine?.name}`, cover: `Cover ${who}`, hold: "Hold, and watch" }[how], together: { how, ...(id ? { with: id } : {}), ...(mine ? { craft: put, die: 1 + Math.floor(Math.random() * 100), known: into && knownDiscovery(character, [mine.id, into], "", { together: true }) ? CONTENT.rules.novel?.discoveryBonus ?? 10 : 0 } : {}) }, taken: had - character.energy });
+    { label: { back: `Back ${who} up`, join: `Join ${who} with ${mine?.name}`, cover: `Cover ${who}`, hold: "Hold, and watch" }[how], together: { how, ...(id ? { with: id } : {}), ...(mine ? { craft: put, die: 1 + Math.floor(Math.random() * 100), known: into && knownDiscovery(character, [mine.id, into], "", { together: true }) ? CONTENT.rules.novel?.discoveryBonus ?? 15 : 0 } : {}) }, taken: had - character.energy });
 }
 /** The GM plays me until I choose for myself again, or I say I am back. */
 async function stepAway(away) {
@@ -8121,7 +8121,7 @@ function withTheOthers(row, mine) {
   for (const [id, d] of Object.entries(row.did)) if (d.how === "cover" && d.with === me && d.took) notes.push(`${short(id)} took ${d.took} that was meant for you.`);
   if (did.found) {
     const f = did.found, minted = recordDiscovery(character, { name: f.name, description: f.description, abilityIds: f.ids, names: f.names, together: f.with, day: readClock(character.clock).day });
-    if (minted) { notes.push(`*✦ New technique, found together with ${f.with}: **${minted.name}**. Whenever one of you joins the other with these two crafts, it is ${CONTENT.rules.novel?.discoveryBonus ?? 10} easier.*`); queueDiscoveryMoment(minted, character); setTimeout(flushBraidMoments, 450); }
+    if (minted) { notes.push(`*✦ New technique, found together with ${f.with}: **${minted.name}**. Whenever one of you joins the other with these two crafts, it is ${CONTENT.rules.novel?.discoveryBonus ?? 15} easier.*`); queueDiscoveryMoment(minted, character); setTimeout(flushBraidMoments, 450); }
   }
   return notes;
 }
@@ -15863,13 +15863,15 @@ function jointOf(choice = {}) {
 const modsWith = (mods, joint) => (joint && mods.soloPenalty ? { ...mods, soloPenalty: 0 } : mods);
 
 /** ⛔ CCODE-415 — ONE ANSWER TO "IS THIS NOVEL, OR A TECHNIQUE ALREADY FOUND?", for the roll and the preview alike. ⚑ The preview never
- *  asked: a novel choice's "how hard" was read without the novelty surcharge the roll pays (−15, and a wider critical failure) — and
+ *  asked: a novel choice's "how hard" was read without the novelty surcharge the roll paid (−15 then; since R7, CCODE-864, energy and a wider critical failure, never the chance) — and
  *  with the bar drawing numbers now, the gap would have been a number on the button the dice then contradicted. */
 function noveltyOf(choice) {
-  const ids = [choice?.abilityId, ...(choice?.comboAbilities || [])].filter(Boolean), known = { novel: false, discoveryBonus: CONTENT.rules.novel?.discoveryBonus ?? 10 };
-  const own = !choice?.novel ? { novel: false } : knownDiscovery(character, ids, choice.noveltyHint || "") ? known : { novel: true };
+  const ids = [choice?.abilityId, ...(choice?.comboAbilities || [])].filter(Boolean), known = { novel: false, discoveryBonus: CONTENT.rules.novel?.discoveryBonus ?? 15 };
+  // ⛔ R7 (CCODE-864): a new use carries how far it stretches and what the character's Wits leaves of its cost, for the energy (`spendOf`) and the critical band (`novelStretch`)
+  const fresh = { novel: true, stretch: choice?.stretch || null, witsShare: novelShare(CONTENT.rules?.subAttributeLadder, character) };
+  const own = !choice?.novel ? { novel: false } : knownDiscovery(character, ids, choice.noveltyHint || "") ? known : fresh;
   const joint = jointOf(choice); if (!joint) return own;
-  return own.novel || !knownDiscovery(character, joint.pair, "", { together: true }) ? { novel: true } : known;   // CCODE-777: a pair is new until it has been found, whoever holds the halves
+  return own.novel || !knownDiscovery(character, joint.pair, "", { together: true }) ? fresh : known;   // CCODE-777: a pair is new until it has been found, whoever holds the halves
 }
 
 /** ⛔ CCODE-746 — WHAT A CHOICE SPENDS: the crafts it uses, how hard, and the energy that takes. ⚑ The roll, the button and the tune panel each
@@ -15881,10 +15883,12 @@ function spendOf(choice = {}) {
   const crafts = ids.map(id => ({ id, name: cat[id]?.name || id, level: owned(id).level || 1, cost: (ids.length === 1 && Number.isFinite(choice.energyCost) && choice.energyCost > 0) ? choice.energyCost : effectiveEnergyCost(cat[id], character, CONTENT.rules) }));
   if (!crafts.length) return { crafts, key: "standard", by: "craft", energy: CONTENT.rules.energy?.defaultActionCost ?? 5, mod: 0, level: 0 };
   const refused = crafts.flatMap(c => refusedIntensities(cat[c.id], c.level)), base = crafts.reduce((n, c) => n + c.cost, 0);
+  // ⛔ R7 (CCODE-864): A NEW USE IS PAID IN ENERGY, by how far it stretches the craft, and the button says so before it is pressed
+  const nv = noveltyOf(choice), stretch = nv.novel ? novelStretch({ ...choice, ...nv }, CONTENT.rules) : null;
   // ⛔ CCODE-821 (Aevi's F216): THE BUTTON SAID THREE AND THE WORLD TOOK FOUR. A great arc that makes crafts cost more or less was put on the bill when it was paid and nowhere before. Every price asked for here has it on now, with the
   // arc's name, so the button, the panel, the roll and "have you got it to spend" are one number. `crossDomain`: the poles pulling apart make another people's craft dearer (SNG-273). ⛔ CCODE-337: effects go by PEOPLE, never by power system.
   const first = choice.abilityId ? cat[choice.abilityId] : null, fx = arcEffectsNow(), whose = { tradition: first ? abilityTradition(first) : null, crossDomain: first ? isCrossClass(first, character) : false };
-  const billed = k => { const energy = scaledEnergy(base, k, CONTENT.intensity), note = craftCostNote(energy, fx, whose); return { energy: note?.adjusted ?? energy, note }; };
+  const billed = k => { const energy = scaledEnergy(base, k, CONTENT.intensity), note = craftCostNote(energy, fx, whose), plain = note?.adjusted ?? energy, cost = stretch?.energy ? Math.max(0, Math.round(plain * (1 + stretch.energy))) : plain; return { energy: cost, note, novelExtra: cost - plain }; };
   let { key, by } = spendFor(choice, { refused });
   // a character too tired for it as written still has the held-back version, unless they set it themselves
   if (by !== "you" && key !== "conserve" && !refused.includes("conserve") && billed(key).energy > character.energy && billed("conserve").energy <= character.energy) { key = "conserve"; by = "tired"; }
@@ -15908,7 +15912,11 @@ function energyLineHtml(r) {
 /** …and what a new use of a craft paid for being new (P24): both are on the dice already, and neither was ever said. */
 function noveltyLineHtml(r) {
   const n = CONTENT.rules?.novel;
-  return r?.action?.novel && !r.usedDiscovery && n ? `<div class="roll-energy">${r.joined?.fresh ? `${esc(r.joined.mine.name)} and ${esc(shortName(r.joined.name) || r.joined.name)}'s ${esc(r.joined.craft.name)}, joined in a way that is new to you both` : (r.action.comboAbilities || []).length > 1 ? "Two crafts joined in a way that is new to you" : "Something you haven't done before"}: ${n.difficultySurcharge} harder to land, and a critical failure ${n.critFailWiden} likelier. ${noveltyPays()}</div>` : "";
+  if (!(r?.action?.novel && !r.usedDiscovery && n)) return "";
+  // ⛔ R7 (CCODE-864): never harder to land; it costs energy and risk, by how far it stretched the craft
+  const st = novelStretch(r.action, CONTENT.rules), extra = Number(r.novelExtra) || 0;
+  const cost = [extra > 0 ? `${extra} more energy` : extra < 0 ? `${-extra} less energy, for a quick mind` : null, st.widen ? `a critical failure ${st.widen} likelier` : null].filter(Boolean);
+  return `<div class="roll-energy">${r.joined?.fresh ? `${esc(r.joined.mine.name)} and ${esc(shortName(r.joined.name) || r.joined.name)}'s ${esc(r.joined.craft.name)}, joined in a way that is new to you both` : (r.action.comboAbilities || []).length > 1 ? "Two crafts joined in a way that is new to you" : "Something you haven't done before"}: ${cost.length ? `${cost.join(", and ")}; the chance is your own` : "it costs you nothing extra, and the chance is your own"}. ${noveltyPays()}</div>`;
 }
 /** CCODE-758 (Aevi's U11: "a second craft in a combo shows up only as a penalty") — and what it pays, which nothing on the screen ever said. */
 function noveltyPays() {
@@ -16126,7 +16134,7 @@ async function onChoice(choice) {
   // SNG-273 — THE WORLD IS ON THE BILL. Erik: "a player should never have to visit a tab to learn why something got harder", so the arc's name
   // rides the cost at the moment it is paid. CCODE-821: the sum is `spendOf`'s, and was on the button already.
   if (usesAbility) pendingArcCostNote = spend.note || null;
-  if (energyCost && character.energy < energyCost) { alert("Not enough energy — rest first."); if (choice.exactWords) renderPlay(character.activeScene?.lastTurn || null, { typed: choice.exactWords }); return; }   // CCODE-821: a typed act left the page on "Reading your intent…", with nothing to press
+  if (energyCost && character.energy < energyCost) { alert(spend.novelExtra > 0 && character.energy >= energyCost - spend.novelExtra ? "Too tired to be clever: a new use of a craft costs more than you have left. Use it as it is meant, or rest first." : "Not enough energy — rest first."); if (choice.exactWords) renderPlay(character.activeScene?.lastTurn || null, { typed: choice.exactWords }); return; }   // CCODE-821: a typed act left the page on "Reading your intent…", with nothing to press
   // SNG-090: the substrate — can this CRAFT run here? A weapon/attribute action is unaffected. At the
   // extreme (the lattice is nearly gone for a high-dependency craft), the ability won't answer at all —
   // a hard, explained gate (steel and wit still work; carry charge or find denser ground).
@@ -16267,6 +16275,7 @@ async function onChoice(choice) {
   // ⛔ CCODE-415: `noveltyOf`, the one answer the preview gives too
   const nv = noveltyOf(choice), joint = jointOf(choice);   // CCODE-777: somebody's craft may be in this with mine
   action.novel = nv.novel; if (nv.discoveryBonus) action.discoveryBonus = nv.discoveryBonus;
+  if (nv.novel) { action.stretch = nv.stretch; action.witsShare = nv.witsShare; }   // ⛔ R7 (CCODE-864): the critical band reads them
   // ⛔ CCODE-424 — THE TECHNIQUE ITSELF, for the receipt below (`resolution.usedDiscovery`). CCODE-415 moved "is this novel?" into
   // `noveltyOf` and took this declaration with the old block; its reader stayed, so EVERY rolled action threw "disc is not defined"
   // after the intent parse and before the GM was called. Erik: "The game seems to be having trouble with the GM". `noveltyOf` answers
@@ -16457,6 +16466,7 @@ async function onChoice(choice) {
   { const before = Number(character.energy) || 0;
     character.energy = applyEnergyCost(character, usesAbility ? energyCost : undefined, CONTENT.rules);
     resolution.energyTaken = before - character.energy;
+    if (usesAbility && action.novel && spend.novelExtra) resolution.novelExtra = spend.novelExtra;   // ⛔ R7 (CCODE-864): what the new ground cost, for the receipt's line
     if (usesAbility && pendingArcCostNote?.text) resolution.energyArc = pendingArcCostNote.text; }
   // SNG-010: practice ledger — the single counting site
   {
@@ -16644,7 +16654,7 @@ async function onFreeform(text) {
     abilityId: intent.abilityId, energyCost: null, spend: intent.spend || null, spendBy: "words",
     novel: !!intent.novelUse || (intent.comboAbilities || []).length > 1,
     comboAbilities: (intent.comboAbilities || []).filter(id => character.abilities.some(a => a.abilityId === id)),
-    noveltyHint: intent.noveltyHint || "",
+    noveltyHint: intent.noveltyHint || "", stretch: intent.stretch || null,   // ⛔ R7 (CCODE-864)
     trivial: !!intent.trivial,
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
@@ -23344,13 +23354,17 @@ function renderSkillWheel(selectedId = null, status = "") {
   // SNG-223: the craft's image — generate-once on this first meaningful contact (the player opened its detail),
   // cached thereafter; a closed antipode never generates. Glyph fallback if art is off / gen fails.
   const selImg = selAb && !sel.closed ? ensureAbilityImage(selAb) : null;
+  // ⛔ R21 (CCODE-864): the card said "up to Tier III" and "Tier II" in words of its own, which is how it stayed on the old ceilings; it reads the one table now, and a people's raised ceiling
+  const selCeil = sel ? (character.domainCeilings?.[selAb ? traditionOf(selAb, CONTENT.traditionIndex) : null] ?? STATION_CEILING[sel.band] ?? null) : null, selTier = ["", "I", "II", "III", "IV", "V"][selCeil] || selCeil;
   const gateLine = sel ? (sel.closed ? "🚫 CLOSED — your antipode; only a cross-pole braid crosses it"
     : sel.band === "primary" ? "✦ your primary domain — all tiers, no penalty"
     : sel.band === "adjacent" ? (sel.allowed ? "free: a people beside your own (all but their highest crafts)" : "🔒 their highest crafts are for their own, and you only stand beside them")
-    : sel.band === "secondary" ? (sel.allowed ? "your secondary — up to Tier III" : "🔒 your secondary tops out at Tier III")
-    : sel.band === "tertiary" ? (sel.allowed ? "your tertiary — up to Tier II" : "🔒 your tertiary tops out at Tier II")
+    : sel.band === "secondary" ? (sel.allowed ? `your secondary — up to Tier ${selTier}` : `🔒 your secondary tops out at Tier ${selTier}`)
+    : sel.band === "tertiary" ? (sel.allowed ? `your tertiary — up to Tier ${selTier}` : `🔒 your tertiary tops out at Tier ${selTier}`)
+    : sel.band === "acquired" ? (sel.allowed ? `a people you joined — up to Tier ${selTier}` : `🔒 a people you joined reaches you to Tier ${selTier} so far`)
+    : sel.band === "far" && !sel.allowed ? `🔒 a far people's crafts reach you to Tier ${selTier}. Join them to go deeper`
     : sel.band === "folk" ? "open — a folk craft of the Valley"
-    : sel.band === "far" ? `costs more — +${CONTENT.skillCapacity?.bandCost?.far ?? 2} skill points, ${Math.max(2, sel.penalty)} steps out`
+    : sel.band === "far" ? `costs more — +${CONTENT.skillCapacity?.bandCost?.far ?? 2} skill points, ${Math.max(2, sel.penalty)} steps out, up to Tier ${selTier}`
     : "learnable") : "";
   const sealedSel = sel && sel.isPrecursor && !sel.precursorUnlocked; // SNG-129: narrative-locked precursor
   const details = sel ? `<div class="map-details" id="craft-card">
@@ -26077,7 +26091,7 @@ function renderCharacterScreen() {
       // SNG-101/102: the great-circle domains you hold — station, ceiling, promotions, foreclosures.
       const ROM = ["", "I", "II", "III", "IV", "V"];
       const ceilOf = (t, def) => character.domainCeilings?.[t] ?? def;
-      const rows = [["primary", 5], ["secondary", 3], ["tertiary", 2]].filter(([k]) => character.domains?.[k]).map(([k, def]) => {
+      const rows = ["primary", "secondary", "tertiary"].map(k => [k, STATION_CEILING[k]]).filter(([k]) => character.domains?.[k]).map(([k, def]) => {
         const t = character.domains[k]; const c = ceilOf(t, def); const promoted = character.domainCeilings?.[t] != null && c > def;
         // ⛔ ERIK 2026-09-12: "Domains need to match the latest domain structure and access rulings." A station is a TRADITION
         // and it sits in a DOMAIN — the thirteen the craft list above now groups by — and the sheet named only the tradition, so
@@ -26086,7 +26100,7 @@ function renderCharacterScreen() {
         return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — ${k}${promoted ? " · <em>promoted</em>" : ""}, to Tier ${ROM[c]}</div>`;
       }).join("");
       const acq = (character.domainsAcquired || []).map(t => { const dom = CONTENT.traditionIndex?.domainOfTrad?.[t] || null;
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — acquired, to Tier ${ROM[ceilOf(t, 1)]}</div>`; }).join("");
+        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — acquired, to Tier ${ROM[ceilOf(t, STATION_CEILING.acquired)]}</div>`; }).join("");
       // ⛔ THE ACCESS RULING AS IT STANDS — AND I HAVE NOW PRINTED TWO RETIRED ONES HERE IN A DAY. This sheet told Silas his two
       // foreclosed poles were "reachable only as a braid" (R9/R16 had removed foreclosure); I replaced that with CCODE-339's
       // "learnable, never castable" — and within the hour ERIK RULED: "It's both learnable and castable. Update those out of date
@@ -32709,8 +32723,14 @@ function renderPlay(turn, opts = {}) {
         // what the dial does, then what it means for THIS craft, in its author's words
         const setSays = set.crafts.length ? [set.options.find(o => o.key === set.key)?.says, set.note && `${Math.abs(set.note.delta)} energy ${set.note.delta > 0 ? "dearer" : "cheaper"} for now, for what is happening in the world (${set.note.reasons.map(r => r.arcName).join(", ")})`,
           ...set.crafts.map(x => intensitySays(fullCatalog()[x.id], set.key, x.level).says).filter(Boolean).map(s => playerText(s))].filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1).replace(/[.]$/, "")).join(". ") : "";
+        // ⛔ R7 (CCODE-864): "Stretch lives in the gear-shaped configure control beside conserve and surge, and is orthogonal to them." Only for a new use;
+        // each says what it costs at the effort chosen. It never moves the chance, so nothing here is "harder".
+        const isNew = noveltyOf(tuned(c)).novel, stretches = CONTENT.rules?.novel?.stretch || {};
+        const strBtns = isNew && set.crafts.length ? Object.entries(stretches).map(([k, s]) => { const p = spendOf({ ...tuned(c), stretch: k });
+          return `<button class="tune-int ${(tuned(c).stretch || novelStretch(tuned(c), CONTENT.rules).tier) === k ? "sel" : ""}" data-tunstretch="${k}" title="${esc(s.said)}">${{ adjacent: "A little", real: "Well past it", against: "Against its grain" }[k] || k} · ${p.energy} energy</button>`; }).join("") : "";
         panel = `<div class="tune-panel"><div class="tune-row"><span class="tune-lbl">Apply</span>${abChips}</div>` +
           `<div class="tune-row"><span class="tune-lbl">How hard</span>${intBtns}</div>` +
+          (strBtns ? `<div class="tune-row"><span class="tune-lbl">How far past the craft</span>${strBtns}</div>` : "") +
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
@@ -32825,11 +32845,12 @@ function renderPlay(turn, opts = {}) {
       e.stopPropagation();
       const i = parseInt(btn.dataset.tune);
       if (tuneOpen === i) { tuneOpen = null; }
-      else { tuneOpen = i; const c = turn.choices[i]; tuneSel = { abilityId: c.abilityId || undefined, intensity: spendOf(c).key }; }
+      else { tuneOpen = i; const c = turn.choices[i]; tuneSel = { abilityId: c.abilityId || undefined, intensity: spendOf(c).key, stretch: c.stretch || undefined }; }
       renderPlay(turn, opts);
     };
     for (const btn of app.querySelectorAll("[data-tuneab]")) btn.onclick = () => { tuneSel.abilityId = btn.dataset.tuneab || undefined; renderPlay(turn, opts); };
     for (const btn of app.querySelectorAll("[data-tunint]")) btn.onclick = () => { tuneSel.intensity = btn.dataset.tunint; renderPlay(turn, opts); };
+    for (const btn of app.querySelectorAll("[data-tunstretch]")) btn.onclick = () => { tuneSel.stretch = btn.dataset.tunstretch; renderPlay(turn, opts); };   // ⛔ R7 (CCODE-864)
     for (const btn of app.querySelectorAll("[data-tunecommit]")) btn.onclick = () => {
       const merged = tuned(turn.choices[parseInt(btn.dataset.tunecommit)]);
       tuneOpen = null;
@@ -33204,7 +33225,7 @@ function renderPromotionModal(domainKey) {
   const e = promotionEligible(character, domainKey, CONTENT.rules, { catalog: fullCatalog(), traditionIndex: CONTENT.traditionIndex });
   if (!e.eligible) { renderCharacterScreen(); return; }
   const ROM = ["", "I", "II", "III", "IV", "V"];
-  const newCeiling = e.to === "primary" ? 5 : 3;
+  const newCeiling = STATION_CEILING[e.to];   // ⛔ R21 (CCODE-864)
   const anti = antipodeOf(e.trad, CONTENT.traditionIndex);
   document.getElementById("promote-modal")?.remove();
   const el = document.createElement("div");

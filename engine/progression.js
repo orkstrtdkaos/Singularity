@@ -10,7 +10,7 @@
 import { applyLadderGrants } from "./ladder.js";
 import { slugify } from "./quests.js";
 import { meetsLearnGate, meetsRank3Gate, atCapacity, skillPointCost, learnPointCost, rankExpression, forkPending, abilityTier, tierPrice, isPrecursorArt } from "./skilltree.js";
-import { domainAccess, traditionOf, isFolkTradition, antipodeOf, isPoleTradition } from "./traditions.js";
+import { domainAccess, traditionOf, isFolkTradition, antipodeOf, isPoleTradition, STATION_CEILING } from "./traditions.js";
 import { standingWithPeople } from "./reputation.js";
 import { trainerFor } from "./company.js";
 import { smartClamp } from "./namematch.js"; // SNG-152
@@ -717,8 +717,10 @@ export function promotionEligible(character, domainKey, rules, opts = {}) {
     missing.push(`more of their craft practiced (${inDomainRanks(character, trad, opts.catalog, opts.traditionIndex)}/${p.minInDomainRanks} ranks)`);
   if (p.requiresRegionStanding) { const total = Object.values(character?.regionsKnown || {}).reduce((a, b) => a + b, 0); if (total < (p.minRegionTurns ?? 12)) missing.push("more time spent among their people (region presence)"); }
   if (p.requiresCeilingExhausted && opts.catalog && opts.traditionIndex) {
-    const owned = (character.abilities || []).filter(o => { const ab = opts.catalog[o.abilityId]; return ab && traditionOf(ab, opts.traditionIndex) === trad && (ab.levelReq || 1) >= 3; });
-    if (!owned.length || owned.some(o => o.level < 2)) missing.push("their Tier-III craft mastered to rank 2 (you've not yet exhausted what secondary allows)");
+    // ⛔ R21 (CCODE-864): "exhausted" is the station's own ceiling, which is tier IV for a secondary now; it read a fixed III, and by levelReq, which stopped being the tier in CCODE-340
+    const ceil = character.domainCeilings?.[trad] ?? STATION_CEILING[domainKey], roman = ["", "I", "II", "III", "IV", "V"][ceil] || String(ceil);
+    const owned = (character.abilities || []).filter(o => { const ab = opts.catalog[o.abilityId]; return ab && traditionOf(ab, opts.traditionIndex) === trad && abilityTier(ab) >= ceil; });
+    if (!owned.length || owned.some(o => o.level < 2)) missing.push(`their Tier-${roman} craft mastered to rank 2 (you've not yet exhausted what your ${domainKey} allows)`);
   }
   return { eligible: missing.length === 0, to, trad, missing };
 }
@@ -732,9 +734,9 @@ export function promote(character, domainKey, rules, opts = {}) {
   const to = domainKey === "tertiary" ? "secondary" : domainKey === "secondary" ? "primary" : null;
   if (!trad || !to) return { ok: false, why: "not a promotable domain" };
   if (!opts.force) { const e = promotionEligible(character, domainKey, rules, opts); if (!e.eligible) return { ok: false, why: e.missing.join("; ") }; }
-  const newCeiling = to === "primary" ? 5 : 3;
+  const newCeiling = STATION_CEILING[to];   // ⛔ R21 (CCODE-864): primary 5, secondary 4
   character.domainCeilings = character.domainCeilings || {};
-  const cur = character.domainCeilings[trad] ?? (domainKey === "tertiary" ? 2 : 3);
+  const cur = character.domainCeilings[trad] ?? STATION_CEILING[domainKey];
   if (newCeiling < cur) throw new Error("a promotion must never lower a ceiling");
   character.domainCeilings[trad] = Math.max(cur, newCeiling);
   // foreclose the antipode (directional — closes new native learning/ranking; owned ground & braids stay)
@@ -778,7 +780,7 @@ export function acquireDomain(character, traditionId, rules, opts = {}) {
   character.domainsAcquired = character.domainsAcquired || [];
   if (!character.domainsAcquired.includes(traditionId)) character.domainsAcquired.push(traditionId);
   character.domainCeilings = character.domainCeilings || {};
-  if (character.domainCeilings[traditionId] == null) character.domainCeilings[traditionId] = rules?.acquisition?.startingCeiling ?? 1;
+  if (character.domainCeilings[traditionId] == null) character.domainCeilings[traditionId] = rules?.acquisition?.startingCeiling ?? STATION_CEILING.acquired;
   const anti = opts.traditionIndex ? antipodeOf(traditionId, opts.traditionIndex) : null;
   let foreclosedAntipode = null;
   // ⛔ R9/R16 — NOTHING FORECLOSES ANY MORE. Raising a domain used to shut its antipode; the axis is

@@ -1221,3 +1221,33 @@ Aevi's first suggestions [A], for Erik to ratify, change or cut:
 Klimt's gold-and-blue mosaic stays Aevi's own. If a people wants it, Erik decides.
 
 **28.3 Order:** 28.1 first, because it's the tool Erik is using now; then 28.2, once he has marked the table.
+
+## 29 · A death is an event (Erik, 2026-12-15 09:23)
+
+Erik, on Usnea's news: "people are dying and getting replaced - that's as designed, but I am not seeing the death battle scenes. It seems like legends and others dying should be a bigger deal (even though they can be brought back)."
+
+**Why he saw no scene.** The news line offers "⚔ see the battle" only when pictures are on (`imagesEnabled()`) and the player has met the person who died (`known(victimId)`), so a legend Usnea never met dies in one plain line. On that device pictures were off for playtesting at Erik's own word (12-14). The fall of the Nine-Year Master read the same as a price change.
+
+**What a death should be:**
+1. **Its own card, first in the news.** It says who fell, who killed them, where, and how (the craft), in more than one line:
+   - what they leave unfinished;
+   - who rises to take it up (the news already says "sent to take up what The Nine-Year Master left unfinished");
+   - the epithet the killer earns.
+
+   A legend's death heads "While you were away", above clashes and names.
+2. **One picture, the same for everyone.** A legend's death is drawn once, from the two fighters' approved sheets (§25b), and kept in world canon so every player sees the same scene. It's drawn when the death happens, if pictures are on anywhere in the world, not when one player opens it. Knowing the person is no longer needed to see it: a legend's death is public. When pictures are off, the card still reads as an event.
+3. **The world reacts.**
+   - The people who knew them, and the peoples who honoured or feared them, react in the next tellings that touch them: mourning, relief, a feast, a feud.
+   - Word spreads by distance, as news nearness already does.
+   - Their followers and their unfinished business become questions in places (§19b).
+4. **A place remembers.**
+   - Where they fell gets a marker on the map and a line in the place's record, and it can be visited.
+   - The Legends codex keeps them in a Fallen section, with the day and the cause.
+5. **Coming back is a road, not a reset.** Because they can be brought back, the death card names the road: the retrieval ladder, who might attempt it, and what it would cost. That's a quest seed for any player who cares. When one comes back, that's news of the same weight.
+
+**Not changed:** how often people die, which is as designed.
+
+**Done when:**
+- Erik opens Usnea's game after a legend's death and sees the card first, with the scene drawn from the sheets he approved this morning.
+- The place where it happened shows on the map.
+- The next telling near anyone who knew them carries the reaction.

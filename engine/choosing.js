@@ -192,6 +192,12 @@ export function theirOwnWords(label, says, name) {
   if (s.includes(` ${first} `) && !/\b(?:I|I['’]m|my name)\b/.test(String(says))) return false;
   return !(/^(?:ask|have|get|let|turn|go|say|put)\b/.test(l) && ` ${l} `.includes(` ${first} `) && /\?\s*$/.test(String(says).trim()) && !/\bI\b/.test(String(says)));
 }
+/** ⛔ CCODE-888 (Aevi's P112/F302) — A CHOICE THAT ASKS THEM DOESN'T CARRY THEIR ANSWER. "Ask Marrow… whether the one who tended it is still there" came with "Not gone. She is here, Maren, and she is tired." under it: the
+ *  reply was on the button before the question was put. What they say to it is the telling's. True when the label puts a question to them by name; "Ask Marrow to look where it falls" is not one. Pure. */
+export function asksThem(label, name) {
+  const first = plain(String(name || "").split(/\s+/)[0]); if (!first) return false;
+  return new RegExp(`(?:^| )(?:ask|question|put (?:it|this|that) to|check with) ${first}(?: (?!to\\b)[a-z]+){0,2} (?:whether|what|who|whom|whose|where|why|how|if|about|which|when|is|are|was|were|does|did|do|can|could|would|will|has|have)\\b`).test(plain(label));
+}
 /** Whose idea each choice is, made sure of: "reach", or somebody who is there (by id or by name) with what they say. Anything else is the character's own, and has no mark. `due`: whether an idea of theirs was asked for; one
  *  that comes anyway stays on the list as the character's own (it came on 12 lists of 17, and about one in three was meant). Changes the choices; returns how many are somebody else's and how many a reach. */
 export function cleanFrom(choices, beside = [], { due = true } = {}) {
@@ -199,7 +205,7 @@ export function cleanFrom(choices, beside = [], { due = true } = {}) {
   for (const c of arr(choices)) {
     const f = plain(c.from), who = f ? arr(beside).find(b => [b.id, b.name, String(b.name).split(/\s+/)[0]].some(x => plain(x) === f)) : null, says = sentencesOf(c.says, 140).replace(/^["“”]+|["“”]+$/g, "");
     delete c.from; delete c.says;
-    if (who) { if (due && !theirs) { c.from = { id: who.id, name: who.name }; if (says && theirOwnWords(c.label, says, who.name)) c.says = says; theirs++; } } else if (f === "reach") { c.from = "reach"; reach++; }
+    if (who) { if (due && !theirs) { c.from = { id: who.id, name: who.name }; if (says && theirOwnWords(c.label, says, who.name) && !asksThem(c.label, who.name)) c.says = says; theirs++; } } else if (f === "reach") { c.from = "reach"; reach++; }
   }
   return { theirs, reach };
 }

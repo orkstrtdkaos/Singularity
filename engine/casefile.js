@@ -135,7 +135,7 @@ export function keepOpen(character, threads, { day = null, quests = null, at = n
 }
 /** WHAT IS ON FILE, PUT RIGHT (CCODE-841), for files written before there was a rule: a promise is no mystery; a companion is nobody's hidden stranger, so that one is looked into again; one whose answer another holds goes into the older; what somebody has asked of the character is no mystery, and one that is about the plot says so (CCODE-842). ⛔ One that has had a clue found stays as it was told. Changes the character; returns a line for each. */
 export function foldSame(character, { own = [], quests = null } = {}) {
-  const names = nameStems(character), lines = [], bare = (r, is) => { for (const k of ["answer", "by", "why", "back", "clues", "herring", "end", "ending", "endWho", "left", "since", "filed", "is"]) delete r[k]; r.beats = 0; if (is) r.is = is; }, told = r => arr(r.clues).some(c => c.found != null);
+  const names = nameStems(character), lines = [], bare = (r, is) => { for (const k of ["answer", "by", "why", "back", "clues", "herring", "really", "end", "ending", "endWho", "left", "since", "filed", "is"]) delete r[k]; r.beats = 0; if (is) r.is = is; }, told = r => arr(r.clues).some(c => c.found != null);
   for (const r of openCases(character)) {
     if (told(r)) continue;
     if (plainlyOwed(r.ask) || arr(r.asks).every(a => plainlyOwed(a) || askedOfThem(a, youOf(character)))) { bare(r, "owed"); lines.push({ id: r.id, ask: r.ask, is: "owed" }); continue; }
@@ -200,11 +200,12 @@ For a mystery:
 - "because": why they did it: what they gain, fear or owe. One sentence. A deed with no reason is no answer.
 - "by": the names of those who did it and of those who keep it hidden, as the record spells them, at most three. Empty if nobody did.
 - "why": why it leads where it leads, or why it is its own. One line. Name nobody in it who isn't in the question, in your answer or in the thing it leads to.
-- "clues": three to five things still to be found, in the order that brings the answer nearer. "what" is something ${you} could see, hear or be told, and "where" is the place, the thing or the person it is with: near enough to reach. None of them has been told yet, and each points at your answer. The last one settles it.
-- "herring": one thing already told or close by that points the wrong way, and what it really is. Null if there is none.
+- "clues": three to five things still to be found, in the order that brings the answer nearer. "what" is something ${you} could see, hear or be told, and "where" is the place, the thing or the person it is with: near enough to reach. None of them has been told yet, and each points at your answer. The last one settles it. ⛔ Each is written as what is there, never as what it means or proves, and never as a question ("whether it shows…" gives your answer away).
+- "herring": one thing already told or close by that points the wrong way: only how it seems, as ${you} would take it. Null if there is none.
+- "really": what that thing really is. The storyteller hears it only once every clue is in.
 - "end": what becomes of it when ${you} has worked on it for a while and not found the answer, from what the world would do. "how" is one of: "found" (${you} gets the answer after all: somebody owns up, it is overheard, it turns up), "cold" (nobody finds out now, and the trail stops there), "overtaken" (something happens that makes it matter no more), "obvious" (it comes out by itself, in front of everybody), "somebody" (another person works it out, and "who" is their name, from the record). "what" is how, in one sentence. It leaves ${you} facing what it leads to, or free to go on. Most are "found".${lean.short >= 2 ? ` The last ones came to nothing much, so this one is "found" unless it plainly can't be.` : lean.short === 0 ? " The last three were all found, so another way may suit this one." : ""}
 - "left": the same, for when ${you} goes away and nobody works on it: "cold", "overtaken", "obvious" or "somebody", with "what", "who", and "days": after how many days, from 2 to 30. A small thing is over in two to four. Something big people work at takes ten or more. The world doesn't wait for ${you}.${company.length ? `\n⛔ ${company.map(c => c.name).join(", ")}: ${company.length > 1 ? "they go" : "goes"} with ${you}, who knows them. No answer makes a stranger of one of them, or puts one somewhere else.${company.some(c => c.own) ? ` ${company.filter(c => c.own).map(c => c.name).join(", ")} ${company.filter(c => c.own).length > 1 ? "have" : "has"} no part in any answer, and never in "by".` : ""}` : ""}${others.length ? `\n⛔ ${others.join(", ")}: played by other people, who decide what they do. Never put one of them in an answer, a clue, "by", "end" or "left", and never as the one who works it out.` : ""}${ratingLine ? `\n${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
-Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery", "to": 2, "answer": "…", "because": "…", "by": ["…"], "why": "…", "clues": [{"what": "…", "where": "…"}], "herring": "…", "end": {"how": "found", "what": "…", "who": null}, "left": {"how": "somebody", "what": "…", "who": "…", "days": 4}}, {"n": 2, "is": "same", "as": 1}, {"n": 3, "is": "mood"}, {"n": 4, "is": "later"}]}`;
+Reply with one JSON object and nothing else: {"cases": [{"n": 1, "is": "mystery", "to": 2, "answer": "…", "because": "…", "by": ["…"], "why": "…", "clues": [{"what": "…", "where": "…"}], "herring": "…", "really": "…", "end": {"how": "found", "what": "…", "who": null}, "left": {"how": "somebody", "what": "…", "who": "…", "days": 4}}, {"n": 2, "is": "same", "as": 1}, {"n": 3, "is": "mood"}, {"n": 4, "is": "later"}]}`;
   const told = arr(beats).filter(b => b?.summary || b?.narration), full = new Set(told.filter(b => b.narration).slice(-3));
   const user = [`${day != null ? `IT IS day ${day}. ` : ""}${place ? `${you} is here: ${line(place, 300)}` : ""}`,
     `\nTHE OPEN QUESTIONS, as the storyteller wrote them down:\n${rows.map((r, i) => `${i + 1}. ${r.ask}${r.asks.length > 1 ? ` (before that: ${r.asks.filter(a => a !== r.ask).slice(-2).join("; ")})` : ""}`).join("\n")}`,
@@ -273,7 +274,7 @@ export function readCases(raw, rows, acting, { you = null, others = [], people =
     const at = acting[Number(x.to) - 1] || null, by = [].concat(x.by || []).filter(n => typeof n === "string" && n.trim() && !/^(?:null|none|nobody|no one)$/i.test(n.trim())).map(n => line(n, 80)).slice(0, 3), to = at?.kind === "want" && by.some(n => sameName(at.who, n)) ? null : at, s = (k, n) => (typeof x[k] === "string" && x[k].trim() && !/^(?:null|none|nothing)\.?$/i.test(x[k].trim()) ? { [k]: line(x[k], n) } : {});
     // whoever did it doesn't work it out: they own up, and it is out
     const ownsUp = w => (!w || theirs(`${w.what || ""} ${w.who || ""}`) ? null : w.how === "somebody" && by.some(n => sameName(n, w.who)) ? { ...w, how: "obvious", who: undefined } : w), ends = ownsUp(readWay(x.end, { you })), left = ownsUp(readWay(x.left, { away: true, you }));
-    out[i] = { is: "mystery", answer, clues, ...(to ? { back: { kind: to.kind, id: to.id, name: to.name } } : {}), ...(strangerIn(x.why, [rows[i].ask, ...rows[i].asks, answer, ...by, at?.name, at?.text, ...clues.map(c => `${c.what} ${c.where || ""}`)].join(" . "), people) ? {} : s("why", 220)), ...(theirs(x.herring) ? {} : s("herring", 240)), ...(ends?.what ? { end: ends.what } : {}), ...(ends && ends.how !== "found" ? { ending: ends.how, ...(ends.who ? { endWho: ends.who } : {}) } : {}), ...(left ? { left } : {}), ...(by.length ? { by } : {}) };
+    out[i] = { is: "mystery", answer, clues, ...(to ? { back: { kind: to.kind, id: to.id, name: to.name } } : {}), ...(strangerIn(x.why, [rows[i].ask, ...rows[i].asks, answer, ...by, at?.name, at?.text, ...clues.map(c => `${c.what} ${c.where || ""}`)].join(" . "), people) ? {} : s("why", 220)), ...(theirs(x.herring) ? {} : herringOf(s("herring", 240).herring, theirs(x.really) ? "" : s("really", 240).really)), ...(ends?.what ? { end: ends.what } : {}), ...(ends && ends.how !== "found" ? { ending: ends.how, ...(ends.who ? { endWho: ends.who } : {}) } : {}), ...(left ? { left } : {}), ...(by.length ? { by } : {}) };
   }
   return out;
 }
@@ -303,7 +304,7 @@ export function fileCases(character, rows, cases, { day = null, quests = null } 
 }
 
 // ── WHAT THE GM IS TOLD ──
-const clueLine = (r, found) => r.clues.map((c, i) => [c, i + 1]).filter(([c]) => !!c.found === found).map(([c, n]) => `${n}) ${bare(c.what)}${c.where ? ` [${bare(c.where)}]` : ""}`).join("; ");
+const clueLine = (r, found) => r.clues.map((c, i) => [c, i + 1]).filter(([c]) => !!c.found === found).map(([c, n]) => `${n}) ${bare(found ? c.what : seenOnly(c.what))}${c.where ? ` [${bare(c.where)}]` : ""}`).join("; ");
 /** ⛔ CCODE-853 (the one list §1.4; spec §18: "the keeper can hand the GM the parts the player has earned") — A GM THAT HOLDS THE ANSWER LEAKS IT. The GM is
  *  given what it needs to place the clues: what is still to be found and where, what has been, what points the wrong way, where it leads. The answer itself is
  *  earned when every clue has been found, or comes out with the case's own end (`closeForGM`). Pure. */
@@ -314,7 +315,7 @@ export const closingNow = (character, { quests = null } = {}) => openCases(chara
 /** WHAT LIES BEHIND THE OPEN QUESTIONS, for the GM alone. The scene's own first, with the ones that belong here (`at`, `people`); then a line each for ones left lying elsewhere, and for those whose trail went cold here. Null when there are none. Pure. */
 export function casesForGM(character, { quests = null, aside = null, at = null, people = [] } = {}) {
   const ends = closingNow(character, { quests }), open = openCases(character).filter(r => r !== ends), held = r => heldHere(r, { at, people }), on = open.filter(r => r.on), back = open.filter(r => !r.on && held(r)), here = [...on, ...back].slice(0, CASE.told), away = open.filter(r => !r.on && !held(r)).slice(-CASE.aside), cold = coldCases(character).filter(r => held(r) && !(r.heard < CASE.heard)).slice(-CASE.aside); if (!here.length && !away.length && !cold.length) return null;
-  return [aside && `⛔ ${aside}`, ...here.map(r => [`- ${r.id} · ${r.on ? "" : `left ${r.at === at ? "here" : "open"}${r.seen != null ? ` on day ${r.seen}` : ""}, and nobody has found out since · `}"${r.ask}" · ${r.back ? `it leads to: ${r.back.name}` : "it is its own, and small"} · ${leftOf(r) === 1 ? "one telling" : `${leftOf(r)} tellings`} left`, answerLine(r), clueLine(r, false) && `  STILL TO BE FOUND: ${clueLine(r, false)}`, clueLine(r, true) && `  FOUND: ${clueLine(r, true)}`, r.herring && `  POINTS THE WRONG WAY: ${r.herring}`].filter(Boolean).join("\n")),
+  return [aside && `⛔ ${aside}`, ...here.map(r => [`- ${r.id} · ${r.on ? "" : `left ${r.at === at ? "here" : "open"}${r.seen != null ? ` on day ${r.seen}` : ""}, and nobody has found out since · `}"${r.ask}" · ${r.back ? `it leads to: ${r.back.name}` : "it is its own, and small"} · ${leftOf(r) === 1 ? "one telling" : `${leftOf(r)} tellings`} left`, answerLine(r), clueLine(r, false) && `  STILL TO BE FOUND: ${clueLine(r, false)}`, clueLine(r, true) && `  FOUND: ${clueLine(r, true)}`, r.herring && `  POINTS THE WRONG WAY: ${earned(r) ? `${r.herring}${r.really ? ` What it really is: ${r.really}` : ""}` : seemingOf(r.herring)}`].filter(Boolean).join("\n")),
     ...away.map(r => `- ${r.id} · left lying: "${r.ask}".${answerLine(r, " THE ANSWER, which every clue found shows") || ""}`),
     ...cold.map(r => `- ${r.id} · cold since day ${r.cold}: "${r.ask}". Nobody has the answer, and you don't make one up.${clueLine(r, false) ? ` WHAT WOULD OPEN IT AGAIN, if they look there: ${clueLine(r, false)}` : ""}`)].filter(Boolean).join("\n");
 }
@@ -344,7 +345,7 @@ export const caseOf = (character, person) => [...openCases(character), ...coldCa
 
 // ── WHAT THE TELLING DID WITH IT ──
 /** A clue was shown, or the answer came out. ⛔ A clue that isn't on the file is refused, and the GM hears why: it can be told, and it proves nothing. Changes the character; returns `{note}` or `{refused}`. */
-export function settleCase(character, u, { day = null } = {}) {
+export function settleCase(character, u, { day = null, told = null } = {}) {
   const op = String(u?.op || "").toLowerCase(), id = String(u?.id || "").trim().toLowerCase(), r = arr(character?.caseFiles).find(x => x.id === id && x.is === "mystery") || null;
   if (!r) return { refused: `threadOps "${op || "?"}" named no question that has a file${id ? ` (there is no ${line(id, 12)})` : ""}. Use an id from WHAT LIES BEHIND THE OPEN QUESTIONS, or send nothing.` };
   const untold = r.heard != null && r.heard < CASE.heard, ends = /^(?:answered|answer|solved|closed?|resolved?)$/.test(op);
@@ -355,9 +356,43 @@ export function settleCase(character, u, { day = null } = {}) {
   if (op !== "clue") return { refused: `threadOps has "clue", "answered" and "closed", and not "${line(op, 20)}".` };
   const c = r.clues[Number(u.clue) - 1]; if (!c) return { refused: `${r.id} has clues 1 to ${r.clues.length}, and what you told isn't one of them. It stays in the telling and proves nothing. Next time show one that is on the file.` };
   if (c.found != null) return { note: `found already: ${c.what}` };
+  const seen = typeof told === "string" && told.trim() ? shownIn(c.what, told) : { shown: true };   // CCODE-887
+  if (!seen.shown) return { unshown: true, refused: `${r.id} clue ${Number(u.clue)} is still to be found: ${seen.denied ? `the telling said it wasn't so ("${line(seen.said, 140).replace(/^["“]+|["”]+$/g, "")}")` : "the telling didn't show it"}. It is found when a telling shows it as it is, and not before.` };
   if (r.cold != null) takeUp(r), r.on = true;
   c.found = day ?? 0; return { note: `found: ${c.what}`, clue: c };
 }
+/** ⛔ CCODE-887 (Aevi's P108/F296) — A CLUE IS FOUND WHEN THE TELLING SHOWS IT. m45's "a second voice at the sill… also counting" was marked found on day 5 by the telling in which Sol says "That isn't a voice": the
+ *  storyteller's word was the whole of it. Now its words have to be in the telling: at least two of them, or all it has if fewer (a name doesn't count, nor a small word), and none of them said not to be so wherever it comes. A clue
+ *  written as "whether…" is shown by an answer either way. `{shown, denied, said}`. Pure. */
+const NOT_WORD = /^(?:not|no|never|nothing|none|nobody|neither|nor|without|isn['’]t|wasn['’]t|aren['’]t|weren['’]t|doesn['’]t|didn['’]t|don['’]t|can['’]t|cannot|couldn['’]t|won['’]t|hasn['’]t|hadn['’]t|haven['’]t)$/i;
+const SMALL_WORDS = new Set("whether what which where when while with without from into onto upon about that this these those there their theirs them they have been being were does done would could should will some more most much many each every other same just very even like such here your yours only also still then than again before after under over once ever never across along something someone anything".split(" "));
+const wordsOf = s => String(s || "").split(/[^\p{L}'’-]+/u).filter(Boolean), lowOf = w => w.replace(/['’]s$/i, "").replace(/['’]/g, "").toLowerCase(), notBefore = (ws, i) => ws.slice(Math.max(0, i - 3), i).some(p => NOT_WORD.test(p));
+const keysOf = s => { const ws = wordsOf(s); return [...new Set(ws.map((w, i) => { const x = w.replace(/['’]s$/i, ""); return x.length < 4 || SMALL_WORDS.has(lowOf(x)) || /^\p{Lu}/u.test(x) || notBefore(ws, i) ? null : lowOf(x).slice(0, 5); }).filter(Boolean))]; };
+export function shownIn(clue, told) {
+  const keys = keysOf(clue), either = /\b(?:whether|if)\b|\?\s*$/i.test(String(clue || "")); if (!keys.length) return { shown: true };
+  const seen = new Map(); let said = null;   // each of its words: true while every time it is told it is said not to be so
+  for (const sen of String(told || "").split(/(?<=[.!?]["”’']?)\s+|\n+/)) {
+    const ws = wordsOf(sen);
+    ws.forEach((w, i) => { const lo = lowOf(w), k = lo.length >= 4 && keys.find(k => lo.startsWith(k)); if (!k) return; const no = notBefore(ws, i); if (no && !said) said = sen.trim(); seen.set(k, (seen.get(k) ?? true) && no); });
+  }
+  const yes = [...seen.values()].filter(no => either || !no).length, no = either ? 0 : [...seen.values()].filter(Boolean).length, denied = no > 0;
+  return { shown: !denied && yes >= Math.min(2, keys.length), denied, said: denied ? said : null };
+}
+/** ⛔ CCODE-886 (Aevi's P107/F295) — WHAT POINTS THE WRONG WAY, AND NOT WHAT IT REALLY IS. CCODE-853 took THE ANSWER out of what the storyteller is told, and the herring brought it back: all nine of Maren's
+ *  ("…reads as injury and care, but it teaches Maren the language of incomplete closure"). A file written now keeps the two apart (`herring`, `really`); one written before is cut where it turns to the truth.
+ *  Until every clue is in, the storyteller hears only how it seems. Pure. */
+const TRUTH_STARTS = /^(?:the truth|in truth|in fact|truly|really|what (?:it|they|this|that) really|what matters|it is|it was|it['’]s|they are|they were|they do|they did|that is|this is|she (?:is|was|holds|knows)|he (?:is|was|holds|knows)|not\b|neither\b|instead\b)/i;
+const TRUTH_TURN = /\s*(?:[,;:]\s*|\s*[—–]\s*|\s+-\s+)(?:but|yet|when|whereas|while|though)\s+(?:it|its|they|he|she|this|that|the|in|what)\b|\s*[—–]\s*(?:but\b|really\b|in fact\b|instead\b|(?:it|they|he|she) (?:is|are|was|were)\b)|\s*\b(?:really|truly|in truth|in fact|instead)\b/i;
+export function seemingOf(text) {
+  const s = String(text || "").trim(), kept = []; if (!s) return "";
+  for (const sen of s.split(/(?<=[.!?]["”’']?)\s+(?=["“]?\p{Lu})/u)) { if (kept.length && TRUTH_STARTS.test(sen.trim().replace(/^["“]/, ""))) break; kept.push(sen); }
+  let out = kept.join(" "); const m = TRUTH_TURN.exec(out); if (m && m.index > 12) out = out.slice(0, m.index);
+  return out.replace(/[\s,;:—–-]+$/, "").replace(/([^.!?"”’'])$/, "$1.");
+}
+/** …and one the storyteller sent whole is parted here. */
+const herringOf = (h, really = "") => { if (!h) return {}; const seems = seemingOf(h); return { herring: seems, ...(really ? { really } : seems.length < h.length - 8 ? { really: h } : {}) }; };
+/** A clue still to be found is what is there; "—meaning it was bound to stay one cord short" is the answer. Pure. */
+export const seenOnly = w => String(w || "").replace(/\s*(?:[,;]|[—–])\s*(?:meaning|which means|which shows|showing that|proving|which proves|that proves)\b[^.;]*/gi, "");
 /** THE WAY BACK: the quest an answered question led to, or the one they were on. Pure. */
 export function wayBack(quests, r = null) {
   const live = arr(quests).filter(q => q?.status === "active" && q.kind !== "journey" && q.title), q = live.find(q => r?.back?.kind === "quest" && q.id === r.back.id) || [...live].filter(q => arr(q.progress).length).sort((a, b) => String(b.startedAt || "").localeCompare(String(a.startedAt || "")))[0] || live[0]; if (!q) return null;

@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.17",
+      "date": "2026-12-15",
+      "entries": [
+        {
+          "kind": "change",
+          "title": "\"This is done\" asks the GM",
+          "summary": "Marking a story done no longer pays on its own. The GM settles it on your next turn: if the story has finished it, it closes and pays what a close pays; if something still stands, the telling shows you what."
+        },
+        {
+          "kind": "fix",
+          "title": "A level-up no longer heals a wound",
+          "summary": "Gaining a level still fills both bars once the beat is told, but a wound the story gave you stands until the story mends it, and the GM is told so."
+        }
+      ]
+    },
+    {
       "version": "2.39.16",
       "date": "2026-12-15",
       "entries": [

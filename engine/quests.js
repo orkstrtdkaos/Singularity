@@ -574,7 +574,7 @@ export function questsForGM(character, defs = null, where = null) {
   if (!active.length) return null;
   return active.map(q =>
     // a structured quest has no `summary`, and the GM was reading the word "undefined" in its place
-    `- [${q.id}] ${q.title}: ${q.summary || q.stakes || q.premise || "(see its stages)"}${q.giver ? ` (from ${q.giver})` : ""}${q.progress?.length ? ` | latest: ${q.progress[q.progress.length - 1]}` : ""}${where ? whereShort(q, { ...where, hereId: character.currentLocationId || null }) : ""}${questOverlong(character, q) ? " | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other" : ""}`
+    `- [${q.id}] ${q.title}: ${q.summary || q.stakes || q.premise || "(see its stages)"}${q.giver ? ` (from ${q.giver})` : ""}${q.progress?.length ? ` | latest: ${q.progress[q.progress.length - 1]}` : ""}${where ? whereShort(q, { ...where, hereId: character.currentLocationId || null }) : ""}${questOverlong(character, q) ? " | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other" : ""}${q.doneAsked ? " | ⛔ THE PLAYER SAYS THIS IS DONE: settle it in this beat. If the story has finished it, close it (questUpdates \"complete\" with what it is worth; for a quest with endings, bring its ending to the player). If something still stands, show in the telling what it is, and it stays open" : ""}`
   ).join("\n");
 }
 

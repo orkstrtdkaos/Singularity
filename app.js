@@ -250,7 +250,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.16";
+const APP_VERSION = "2.39.17";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15374,7 +15374,11 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   }
   // level up: banked growth the player chooses to spend
   const prevLevel = character.level;
-  for (const msg of applyLevelUps(character, CONTENT.rules)) {
+  // ⛔ CCODE-872 (Erik, U54/F70: "Refill after the beat; the wound stays."). This runs once the beat is told, so the telling was written to the body as it
+  // was; and for the next beats the GM reads that the bars were the level's reward and nothing more (gm.js characterSheetSummary)
+  const lv872 = applyLevelUps(character, CONTENT.rules);
+  if (character.level > prevLevel) character.levelRefill = { level: character.level, beat: Number(character.actionCount) || 0 };
+  for (const msg of lv872) {
     turn.narration += `\n\n*You feel it settle into you — a new steadiness. (${msg})*`;
   }
   const portraitNote = refreshPortraitMilestone(character, prevLevel); // SNG-035: milestone portrait
@@ -15382,6 +15386,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // quests: typed ops from the GM, applied within bounds; ctx.entities links giver/location
   // to codex nodes and lets the resolver match drifted titles (SNG-BATCH-7 Phase 3)
   const questNotes = applyStep("questUpdates", () => applyQuestUpdates(character, turn.questUpdates || [], { entities: codexEntities(), defs: CONTENT.quests, placeOf: (ref) => placeMeantNow(ref)?.id || null })) || [];
+  for (const q of character.quests || []) if (q.doneAsked) delete q.doneAsked;   // CCODE-872: the beat that read "the player says this is done" has settled it, one way or the other
   if (questNotes.some(n => /couldn't match/i.test(n))) console.warn("[quests]", questNotes.filter(n => /couldn't match/i.test(n)));
   if (questNotes.some(n => /complet/i.test(n))) autoVerifyLeg("b7-inv", "a quest progressed to complete"); // SNG-051 auto-verify
   // SNG-162 §3: an unmatched quest op is a CONTENT bug worth seeing. It was already never silent,
@@ -26843,10 +26848,14 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
   if (gv) gv.onclick = () => renderCodexScreen("", gv.dataset.questgiver);
   const rBtn = document.getElementById("quest-resolve");
   if (rBtn) rBtn.onclick = async () => {
-    if (!await askYes(`Mark "${q.title}" done? It pays 25 xp. Use this when the story has finished it and the log has not noticed.`, { yes: "It is done", no: "Not yet" })) return;
-    applyQuestUpdates(character, [{ op: "complete", questId: q.id, xpReward: 25, note: "You called this done." }]);
+    // ⛔ CCODE-872 (Erik, F117): "This whole ability to end the story is temporary. The game needs to reliably do this itself. The fix, if needed,
+    // needs to be handled by the GM." So the button pays nothing on its own: it asks, and the GM settles it on the next beat — closing it with what
+    // it is worth when the story has finished it, or showing what still stands when it has not.
+    if (!await askYes(`Tell the GM "${q.title}" is done?\n\nThe GM settles it on your next turn: if the story has finished it, it closes and pays what a close pays. If something still stands, the telling shows you what.`, { yes: "Tell the GM", no: "Not yet" })) return;
+    const rec = (character.quests || []).find(x => x.id === q.id);
+    if (rec) rec.doneAsked = true;
     saveCharacter(character);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `${q.title} is done (+25 xp).` });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `The GM will settle ${q.title} on your next turn.` });
   };
   // CCODE-757 (U23): a quest the story wandered away from could only be finished, never put down
   const lBtn = document.getElementById("quest-letgo");

@@ -44673,6 +44673,37 @@ console.log("\n── §557 · every picture knows whose it is (CCODE-871) ─�
   check("§557: …and so is a job's picture of where it is", /class="job-banner"[^\n]*data-lightbox="location" data-regen-kind="location" data-regen-subject="\$\{esc\(job\.where\)\}"/.test(A));
 }
 
+/* ═════ §558 — THE GM SETTLES "THIS IS DONE"; A LEVEL FILLS THE BARS AND NOTHING MORE (CCODE-872) ═════ */
+// Erik, F117: "This whole ability to end the story is temporary. The game needs to reliably do this itself. The fix, if needed, needs to be handled by the GM."
+// Erik, U54/F70: "Refill after the beat; the wound stays." Aevi's run: "your cracked rib", at 68 of 68.
+console.log("\n── §558 · the GM settles \"This is done\"; a level fills the bars and nothing more (CCODE-872) ──");
+{
+  const A = rd("app.js");
+  const { questsForGM } = await import("../engine/quests.js");
+  const { refilledNote } = await import("../engine/gm.js");
+  const { applyLevelUps } = await import("../engine/progression.js");
+  const btn = A.slice(A.indexOf('const rBtn = document.getElementById("quest-resolve");'), A.indexOf('const lBtn = document.getElementById("quest-letgo");'));
+  check("§558: ⛔ THE BUTTON PAYS NOTHING ON ITS OWN: it asks the GM, and says so",
+    btn.length > 0 && !/xpReward|applyQuestUpdates|\+25 xp/.test(btn) && /yes: "Tell the GM", no: "Not yet"/.test(btn) && /if \(rec\) rec\.doneAsked = true;/.test(btn));
+  const ch = { quests: [{ id: "the-lost-ledger", title: "The Lost Ledger", summary: "find it", status: "active", doneAsked: true }, { id: "a-quiet-road", title: "A Quiet Road", summary: "walk it", status: "active" }] };
+  const told = questsForGM(ch) || "";
+  check("§558: …the next beat's GM reads it on that quest alone: close it with what it is worth, or show what still stands",
+    /\[the-lost-ledger\][^\n]*THE PLAYER SAYS THIS IS DONE: settle it in this beat/.test(told) && !/\[a-quiet-road\][^\n]*THE PLAYER SAYS/.test(told) && /If something still stands, show in the telling what it is, and it stays open/.test(told), told);
+  check("§558: …and the ask ends with the beat that read it, whichever way it went",
+    /for \(const q of character\.quests \|\| \[\]\) if \(q\.doneAsked\) delete q\.doneAsked;/.test(A) && A.indexOf("if (q.doneAsked) delete q.doneAsked") > A.indexOf('const questNotes = applyStep("questUpdates"'));
+  const c = { level: 1, xp: 150, attunement: 0, maxHealth: 38, maxEnergy: 40, health: 9, energy: 6 };
+  const said = applyLevelUps(c, { leveling: { xpPerLevel: 100 } });
+  check("§558: a level still fills both bars, and its line no longer says your strength is all back",
+    c.level === 2 && c.health === 43 && c.energy === 45 && said.length === 1 && !/strength all back/.test(said[0]) && /a wound the story gave you stands until it mends/.test(said[0]), said);
+  check("§558: ⛔ FOR THREE BEATS AFTER, THE GM READS THAT THE BARS ARE THE LEVEL'S REWARD AND THE WOUND STANDS",
+    /STILL STANDS until the story mends it/.test(refilledNote({ levelRefill: { level: 2, beat: 9 }, actionCount: 9 }))
+    && /reached level 4/.test(refilledNote({ levelRefill: { level: 4, beat: 9 }, actionCount: 12 }))
+    && refilledNote({ levelRefill: { level: 2, beat: 9 }, actionCount: 13 }) === "" && refilledNote({ actionCount: 5 }) === "");
+  check("§558: …written into the character the GM reads, and stamped when a level comes after the beat is told",
+    /\$\{c\.energy <= 0 \? " \(EXHAUSTED[^`]*\$\{refilledNote\(c\)\}\. Abilities/.test(rd("engine/gm.js"))
+    && /const lv872 = applyLevelUps\(character, CONTENT\.rules\);\n  if \(character\.level > prevLevel\) character\.levelRefill = \{ level: character\.level, beat: Number\(character\.actionCount\) \|\| 0 \};/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

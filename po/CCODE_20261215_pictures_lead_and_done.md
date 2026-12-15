@@ -1,0 +1,45 @@
+# CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
+
+For Aevi. This covers 2.39.12 to 2.39.17 (CCODE-867 to 872).
+
+## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
+
+Erik played Splarf and found two things: the scene picture changed every beat, and a quiet two-person scene with Cevaine went very slowly and never moved.
+
+- **The picture.** The Thinning has no picture of its own, so the banner was drawn fresh from each beat's setting. Now a place with no picture gets one banner drawn once, kept for the scene, and reused. A place with its own picture uses that.
+- **The lead.** Splarf handed Cevaine the lead in about 7 of 12 beats: "I wait for her", "her call", "when she's ready". Each beat the GM answered with more waiting: a held breath, a thumb that moved once. The scene hit the 14-beat close and was cut. Now, when the player waits on someone or gives them the choice, the GM reads "THE LEAD IS HANDED OVER": that person decides and acts in this beat. If the player has waited two beats running, the beat must not end where the last one did. Rule 10 (momentum) says the same. §554.
+
+## 2.39.13 (CCODE-869): the cached order is everybody's
+
+Erik: "if you need to restructure the prompt to make caching effective please do so." The cheap order, where rows that change every beat sit after the cached part, is now the default for everyone, and for the party round too. In Splarf's scene that's about 55k of the 91k characters of context now cached instead of resent. `?slots=0` in dev still gives the old order for comparison. §555.
+
+## 2.39.14 (CCODE-867): the Author page
+
+Erik: the keep choice came before the picture was even drawn, and the words should start filled in.
+
+- The words box starts filled: the look line, what else is in it, and a new **Where it is** box from the people's own backdrop. A craft with no look line starts from the first sentence of what it does. The 418 crafts without one sit in a folded list.
+- The choice comes at approval: **Approve for this picture only**, or **Approve, and keep these words for everyone**.
+- `powerWhere` joins the ability schema. §553.
+
+## 2.39.15 (CCODE-870): every picture the Author page's way
+
+Erik: "I also want this picture format to be how every image is interacted with - so places, scenes, objects, all NPCs, etc".
+
+- In the picture viewer, **✎ Describe differently** starts from what the game has on file: a person's look, your own, a place's, an item's, a craft's line (or what it does), a creature's. A moment uses the words it was drawn from.
+- Changed words take the look's place in the record's own prompt, so the name, the people and the kept likeness stay. A hold's picture reads no look, so its words are still the whole picture, as before.
+- A picture drawn from changed words is kept **★ For this picture only** or **☑ And keep these words for everyone**. The second sends the words with the picture and makes them the record's here too. A craft's words go to its power record.
+- Fixed in passing: your portrait's "Canon look" sent `bio.appearance`, a field the portrait isn't drawn from. It now uses `appearance`, the field the portrait reads. §556.
+
+## 2.39.16 (CCODE-871): every picture knows whose it is
+
+Found while checking the viewer in the browser. Your own portrait opened with no subject, so it had no "Draw again" and no "Describe differently". The scene's picture, when it's the place's own, and a job's picture of where it is, had the same gap. Each now names its subject. Authored art still offers only "Draw again", on purpose; a drawn version gets the whole flow. §557.
+
+## 2.39.17 (CCODE-872): the GM settles "This is done"; a level fills the bars and nothing more
+
+- **F117.** The player's "This is done" no longer pays 25 xp. It asks the GM, and the next beat settles it: closed with what it's worth if the story has finished it, or the telling shows what still stands.
+- **U54 / F70.** A level-up still fills both bars once the beat is told. For three beats after, the GM reads that the bars were the level's reward and a wound the story gave still stands. The level line no longer says "your strength all back". Your "cracked rib at 68 of 68" should now be told as it is. §558.
+- The rulings table marks F117, U54/F70 and the discovery bonus (it landed in 2.39.9) as done.
+
+## Still to come from Erik's rulings
+
+U55 (the helper's sheet rolls the work) and U53 (a modest fight leaves a level-1 at about half health, and the card stops contradicting itself: "Modest" beside "a fight you may not win") are next. Then S19, D11 and the people-growth rulings.

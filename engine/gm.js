@@ -703,6 +703,16 @@ export function buildTurnContext(ctx) {
   return [...t.system, ...t.world, ...t.scene, ...t.state, ...t.player].join("\n\n");
 }
 
+/** ⛔ CCODE-872 (Erik, U54: "Refill after the beat; the wound stays.") — a level fills the bars, and that is all it does. For three beats after one the GM
+ *  reads that, so full bars are not taken for a mended body: a wound, a break, a poison or a weariness the story gave them stands until the story mends it. */
+const REFILL_BEATS = 3;
+export function refilledNote(c = {}) {
+  const r = c.levelRefill; if (!r || !Number.isFinite(Number(r.beat))) return "";
+  const since = (Number(c.actionCount) || 0) - Number(r.beat);
+  return since >= 0 && since <= REFILL_BEATS
+    ? ` (⚠️ they reached level ${r.level} just now, and the bars were refilled as its reward. That is ALL it did: a wound, a break, a poison or a weariness the story gave them STILL STANDS until the story mends it. Tell the body as it is)`
+    : "";
+}
 function characterSheetSummary(c) {
   const abil = (c.abilities || []).map(a => `${a.abilityId} (rank ${a.level})`).join(", ") || "none yet";
   const attrs = c.subAttributes
@@ -710,7 +720,7 @@ function characterSheetSummary(c) {
     : `physical ${c.attributes.physical}, mental ${c.attributes.mental}, social ${c.attributes.social}, practical ${c.attributes.practical}`;
   let s = `${c.name}${c.pronouns ? ` (${c.pronouns} — always)` : ""} — ${c.origin} origin, ${c.background}, level ${c.level}. ` +
     `Attributes: ${attrs}. ` +
-    `Health ${c.health}/${c.maxHealth}, energy ${c.energy}/${c.maxEnergy}${c.energy <= 0 ? " (EXHAUSTED — everything is harder until they rest)" : ""}. Abilities: ${abil}. ` +
+    `Health ${c.health}/${c.maxHealth}, energy ${c.energy}/${c.maxEnergy}${c.energy <= 0 ? " (EXHAUSTED — everything is harder until they rest)" : ""}${refilledNote(c)}. Abilities: ${abil}. ` +
     `Spectrum fingerprint: ${JSON.stringify(c.alignment || {})}`;
   if (c.bio) {
     const b = c.bio;

@@ -44765,6 +44765,9 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
     /applyEnergyCost\(character, usesAbility \? energyCost : helper874 && !refused874 \? 0 : undefined, CONTENT\.rules\)/.test(A)
     && /if \(!helper874\) recordAspirationProgress\(character, action, fullCatalog\(\)\);/.test(A)
     && /if \(helper\) return successChance\(\{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\} \}\);/.test(A));
+  check("§560: …and the BUTTON the player presses shows them too: their odds, their name, no energy of the player's (Aevi's F324)",
+    /function chanceOnCard\([^)]*\) \{\s*(?:\/\/[^\n]*\n\s*)*const helper = sp\.crafts\.length \? null : workerFor\(/.test(A)
+    && /’s roll, \$\{c\.askInDoubt \? `\$\{plainCost\} energy if it’s a no` : "no energy of yours"\}/.test(A));
   const { resolutionForGM } = await import("../engine/gm.js");
   const G = rd("engine/gm.js");
   const told = resolutionForGM({ action: { label: "Ask Carol to set the rib — Carol's hands" }, degree: "failure", roll: 80, chance: 55, crafts: [], doneBy: { name: "Carol Lyall", craft: "Bone-setting", rank: 3, asked: "unrolled" } });

@@ -99,7 +99,12 @@
         "inventory": []
       },
       "carry": {
-        "crafts": [],
+        "crafts": [
+          {
+            "id": "old_roads",
+            "rank": 1
+          }
+        ],
         "mounts": 0
       },
       "with": [
@@ -321,7 +326,7 @@
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-15T14:27:36.405Z",
+  "updatedAt": "2026-12-15T23:39:22.580Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -361,7 +366,7 @@
         "title": null,
         "role": "terrace hand",
         "about": "A weathered woman hauling rope along the terrace wall, unbothered by a grey coat.",
-        "from": "char-mxkh6igz",
+        "from": "char-mr6eq1a5",
         "toward": {
           "char-mxkoc96u": {
             "r": 0,
@@ -372,7 +377,7 @@
             "seen": "No direct exchange"
           }
         },
-        "at": "2026-12-13T14:56:33.651Z",
+        "at": "2026-12-15T23:39:22.619Z",
         "state": "stopped on the wall above, still listening, still holding the crowd's attention by not moving"
       },
       "corvin-aldertide": {
@@ -384,7 +389,7 @@
         "title": "Lawspeaker",
         "role": "lawspeaker holding a disputed standing seal",
         "about": "A lawspeaker in dull blue who sits very still with both hands on a cloth-wrapped bundle, and shows his empty hand when he sees a Verist.",
-        "from": "char-mxkh6igz",
+        "from": "char-mr6eq1a5",
         "toward": {
           "char-mxkoc96u": {
             "r": 0,
@@ -395,7 +400,7 @@
             "seen": "Corvin has not looked at Usnea; they are present as weight, not question"
           }
         },
-        "at": "2026-12-13T14:56:33.651Z",
+        "at": "2026-12-15T23:39:22.619Z",
         "state": "standing on the steps below the bench, bundle gripped tighter than before, waiting for what Halvard's question makes of"
       },
       "woman-on-the-steps": {
@@ -406,7 +411,7 @@
         "role": null,
         "about": null,
         "state": "has moved aside above, watching",
-        "from": "char-mxkh6igz",
+        "from": "char-mr6eq1a5",
         "toward": {
           "char-mr6eq1a5": {
             "r": 0
@@ -415,7 +420,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T14:56:33.651Z"
+        "at": "2026-12-15T23:39:22.619Z"
       },
       "dozen-terrace-folk": {
         "id": "dozen-terrace-folk",
@@ -425,7 +430,7 @@
         "role": null,
         "about": null,
         "state": "held on the slope, not advancing",
-        "from": "char-mxkh6igz",
+        "from": "char-mr6eq1a5",
         "toward": {
           "char-mr6eq1a5": {
             "r": 0
@@ -434,7 +439,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T14:56:33.651Z"
+        "at": "2026-12-15T23:39:22.619Z"
       },
       "marrow": {
         "id": "marrow",
@@ -444,7 +449,7 @@
         "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
         "about": "A big grey-black corvid, ragged and unbothered, with an eye that is far too calm.",
         "with": "char-mxkoc96u",
-        "from": "char-mxkh6igz",
+        "from": "char-mr6eq1a5",
         "toward": {
           "char-mxkoc96u": {
             "r": 1,
@@ -454,7 +459,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T14:56:33.651Z",
+        "at": "2026-12-15T23:39:22.619Z",
         "state": "settled above on the wall, watching without moving"
       },
       "ilse-corvane-hathe": {
@@ -501,9 +506,9 @@
           "Pell"
         ],
         "title": null,
-        "role": "Old rigger who set the relay mast's original stay-lines",
-        "about": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
-        "from": "char-mxkoc96u",
+        "role": "Cord-and-hemp seller, east market; Sela's mother",
+        "about": "Compact woman with rope samples perpetually across one arm — the practiced stance of someone who works with her hands and guards her daughter with the same deliberate grip.",
+        "from": "char-mr6eq1a5",
         "toward": {
           "char-mxkoc96u": {
             "r": 2,
@@ -514,7 +519,7 @@
             "seen": "Watched her daughter tap the rhythm with a settled expression — door-right still technically held but the posture has changed; the arithmetic completed into this."
           }
         },
-        "at": "2026-12-13T04:47:07.812Z"
+        "at": "2026-12-15T23:39:22.619Z"
       },
       "edda-orrin": {
         "id": "edda-orrin",
@@ -578,7 +583,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T04:47:07.812Z"
+        "at": "2026-12-15T23:39:22.619Z"
       },
       "orla": {
         "id": "orla",
@@ -594,7 +599,24 @@
             "seen": "Watching Usnea read the disc, waiting for the verdict."
           }
         },
-        "at": "2026-12-13T04:47:07.812Z"
+        "at": "2026-12-15T23:39:22.619Z"
+      },
+      "quill": {
+        "id": "quill",
+        "name": "Quill",
+        "aka": [],
+        "title": null,
+        "role": "companion",
+        "about": null,
+        "state": "a step behind Vell, notebook half-drawn, eyes pulling toward the drainage cut mouth",
+        "from": "char-mr6eq1a5",
+        "toward": {
+          "char-mr6eq1a5": {
+            "r": 0,
+            "seen": "No direct exchange"
+          }
+        },
+        "at": "2026-12-15T23:39:22.619Z"
       }
     },
     "facts": [
@@ -873,7 +895,35 @@
     ],
     "chat": [],
     "round": 3,
-    "locks": {},
+    "locks": {
+      "char-mr6eq1a5": {
+        "by": "char-mr6eq1a5",
+        "name": "Usnea Beard",
+        "label": "Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains",
+        "degree": "success",
+        "family": null,
+        "at": "2026-12-15T23:39:22.580Z",
+        "own": "## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains\nResult: success (rolled 46 vs 91)\nNO CRAFT WAS USED: this was done by plain means. Narrate none of their crafts at work in it.\nENERGY (engine-applied): the 5 this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with \"energyWhy\" naming it.\nAIDED BY: Aevi. The engine has counted this help; if you show what helped, show this.\n\n## NAMES ALREADY TAKEN IN THIS STORY\nUsnea, Aevi, Orla, Holloway, Renn, Mara, Sela, Pell, Brynjar, Dresh, Amber, Hessa, Corvin, Josset, Fendt, Quill\nFREE, and the way the people of this country are named: Pym Lodestone, Stane Rigg, Tor Yeoman.\nOnly when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken: never the same name, not as a family name either, and never the same first three letters. Take a free one where one is listed, unless they come from somewhere else.\n\n## HOW THEY THINK (the choices are theirs: what this character would think of here)\n- GOOD AT: reason 5. Poor at: craft 1.\n- CRAFTS MOST LIKELY TO LAND HERE: Motes' Vigil [motes_vigil] 69 in 100; Prism Sight [prism_sight] 67 in 100; Hearthbinding [hearthbinding] 51 in 100.\n- THEIR DAYS ARE MADE OF: Community organizer. Providing expertise organizing field crops and orchards. This work, with nobody against them, is \"easy\" or \"very easy\" for them, however fine it is; going for far more than the work asks is not. Mark such a choice \"ownWork\": \"trade\", or \"routine\" when they do it every day, and the rules make it so.\n- THE AMBITIOUS ONE: one choice goes for far more than the safe way gets (all of it at once, the far side, what nobody else would try), in what they are good at. It is \"hard\" or \"very hard\", and its label says what it would win. That is no long shot for them: with Motes' Vigil, \"hard\" still lands about 54 in 100.\n- WHAT MOVES THEM: Wanted to try to make a broader impact.\n- HOW THE LIST LEANS: They want something new: lead with what they haven't reached for lately, where it could really work here: Radiant Lance [radiant_lance] (never used); Motes' Vigil [motes_vigil] (used 3 times). Or two at once, never tried together: Motes' Vigil and Radiant Lance (\"abilityId\": null, \"comboAbilities\": [\"motes_vigil\", \"radiant_lance\"]). Or a way of going at it that their last few turns didn't have. What they always do comes after.\n- NO CRAFT FOR: shape.\n- BESIDE THEM, and may think of what they wouldn't: Aevi [aevi]. ⛔ They had one lately: no idea of theirs this turn, and no \"from\" with their name.\n\n## TWO CRAFTS TOGETHER (allowed this turn; on most turns it is not)\nIf this moment genuinely invites two of their crafts at once, ONE of your choices may join them: \"comboAbilities\": [\"id\", \"id\"], \"abilityId\": null, and a label that says what the two do together that neither does alone. Pick the pair from the crafts they hold. If only one craft fits here, offer none: a forced pair is worse than no pair.\n\n## RIPE FOR MASTERY (rule 19B) — these owned rank-2 crafts are practiced enough and READY to master RIGHT NOW: Prism Sight (prism_sight). If THIS beat expresses one of THESE named crafts at its complete, decisive, scene-carrying form, you MUST emit \"markDefiningMoment\" with that abilityId (the id in parentheses) — a described breakthrough with no op leaves the player stuck at rank 2. Only a genuinely decisive beat; never a routine use.\n\n## ABILITY LAW (rule 2 — what powers can, cannot, and are not for at current rank)\n### Prism Sight — rank 2 \"Layered Reading\" (3 energy — base 4, discounted by level+rank)\nCAN: Read a scene's last hour of light-history in still places; see through rank-1 veils and mirages; catch the micro-flush of a lie on a face in good light.\nCANNOT (at this rank): Lie-reading is a hint, not proof (one reroll of a social sense, not a truth machine); crowded scenes smear.\nNOT FOR: Seeing through solid barriers (it reads light, not matter); reading thoughts; working with eyes closed or in absolute darkness.\nHARM: this craft HARMS NOTHING — it works through peace, making, or reading; NEVER invent a wound from it. If the foe cannot be turned this way, they run, borrow, or take up a weapon like anyone else\nROLLS: insight\n\n### Light Bending — rank 2 \"Drawn Curtain\" (7 energy — base 8, discounted by level+rank)\nCAN: Move at walking pace veiled; cloak one companion standing close; project a simple still image (a closed door, an empty shelf) over reality for minutes.\nCANNOT (at this rank): Images don't survive scrutiny from arm's length; fails under Harmonic sound-sight (echo senses ignore it).\nNOT FOR: Affecting anything physical (bent light stops no arrow); working in total darkness (it needs light to bend); undoing what someone already saw.\nHARM: this craft HARMS NOTHING — it works through peace…",
+        "roll": {
+          "d": 46,
+          "raw": 91,
+          "lo": 5,
+          "hi": 95,
+          "band": 15,
+          "crit": 10,
+          "per": 5,
+          "room": 8,
+          "solo": 0,
+          "tags": [
+            "study",
+            "calm"
+          ],
+          "families": [
+            "INFLUENCE"
+          ]
+        }
+      }
+    },
     "held": {},
     "telling": null,
     "failed": null,
@@ -1303,7 +1353,8 @@
       "char-mxkoc96u": 2
     },
     "sheets": {
-      "char-mxkoc96u": "Halvard Ness — unmaker origin, lawspeaker, level 4. Attributes: strength 3, agility 4, reason 4, insight 4, presence 4, rapport 4, craft 2, wits 4. Health 53/53, energy 120/131. Abilities: found_fault (rank 1), given_way (rank 1), fault_sense (rank 2), ended_burden (rank 1), palework (rank 1), ended_threat (rank 1), clean_taking (rank 1). Spectrum fingerprint: {\"destruction_creation\":-0.8582416718750002,\"concrete_abstract\":0.24905550566406248,\"death_life\":-0.055816558046875006,\"chaos_order\":0.1598688463125,\"emotional_logical\":-0.063138875,\"falsehood_truth\":0.19803437250534095,\"violence_peace\":-0.019500000000000003,\"dark_light\":-0.015,\"mechanical_spiritual\":0.075825}\nCOMPANIONS (traveling with the character — present in this scene)\n### Marrow [marrow] — Companion — an Ashwarden-touched carrion bird that attends endings, including yours\nGender: female, she/her\nAppearance: A big grey-black corvid, ragged and unbothered, with an eye that is far too calm. Sits where it can see the whole situation. Has been present at more deaths than anything else you have ever met and it has not made it cruel, only extremely unhurried.\nPersona: Marrow tends endings. It is not a harbinger and it…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.)\nACTIVE QUESTS\n- [what-the-water-remembers] What the Water Remembers: The near stakes: the river is dying, and Millbrook's guards and the Radiant leadership are one bad morning from open conflict over water neither side controls. The deep stakes: this is the first tremor of What Wakes Beneath — the facility is not just a machine but a dormant PRECURSOR presence stirring, and the Valley's poisoned water is the nearest and least of what its waking could mean. What you decide here decides whether it sleeps again…\nSTRUCTURED QUESTS (authored — honor the STAKES and the current stage; weave the routes this character's domains open.\nNEVER resolve a quest or hand out a branch, effect or XP yourself — the engine does that. But DO REPORT PROGRESS: when the character's actions this beat satisfy the CURRENT stage's condition, emit \"stageOps\" naming that stage id with one sentence of evidence. You are OBSERVING, not adjudicating — the engine decides whether it counts, and it may only ever be the CURRENT stage. Omitting this is how…"
+      "char-mxkoc96u": "Halvard Ness — unmaker origin, lawspeaker, level 4. Attributes: strength 3, agility 4, reason 4, insight 4, presence 4, rapport 4, craft 2, wits 4. Health 53/53, energy 120/131. Abilities: found_fault (rank 1), given_way (rank 1), fault_sense (rank 2), ended_burden (rank 1), palework (rank 1), ended_threat (rank 1), clean_taking (rank 1). Spectrum fingerprint: {\"destruction_creation\":-0.8582416718750002,\"concrete_abstract\":0.24905550566406248,\"death_life\":-0.055816558046875006,\"chaos_order\":0.1598688463125,\"emotional_logical\":-0.063138875,\"falsehood_truth\":0.19803437250534095,\"violence_peace\":-0.019500000000000003,\"dark_light\":-0.015,\"mechanical_spiritual\":0.075825}\nCOMPANIONS (traveling with the character — present in this scene)\n### Marrow [marrow] — Companion — an Ashwarden-touched carrion bird that attends endings, including yours\nGender: female, she/her\nAppearance: A big grey-black corvid, ragged and unbothered, with an eye that is far too calm. Sits where it can see the whole situation. Has been present at more deaths than anything else you have ever met and it has not made it cruel, only extremely unhurried.\nPersona: Marrow tends endings. It is not a harbinger and it…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.)\nACTIVE QUESTS\n- [what-the-water-remembers] What the Water Remembers: The near stakes: the river is dying, and Millbrook's guards and the Radiant leadership are one bad morning from open conflict over water neither side controls. The deep stakes: this is the first tremor of What Wakes Beneath — the facility is not just a machine but a dormant PRECURSOR presence stirring, and the Valley's poisoned water is the nearest and least of what its waking could mean. What you decide here decides whether it sleeps again…\nSTRUCTURED QUESTS (authored — honor the STAKES and the current stage; weave the routes this character's domains open.\nNEVER resolve a quest or hand out a branch, effect or XP yourself — the engine does that. But DO REPORT PROGRESS: when the character's actions this beat satisfy the CURRENT stage's condition, emit \"stageOps\" naming that stage id with one sentence of evidence. You are OBSERVING, not adjudicating — the engine decides whether it counts, and it may only ever be the CURRENT stage. Omitting this is how…",
+      "char-mr6eq1a5": "Usnea Beard — radiant_plateau origin, community-organizer, level 6. Attributes: strength 4, agility 4, reason 5, insight 4, presence 4, rapport 4, craft 1, wits 4. Health 71/71, energy 144/149. Abilities: prism_sight (rank 2), light_bending (rank 2), hearthbinding (rank 1), old_roads (rank 1), motes_vigil (rank 2), daybreak_mantle (rank 1), radiant_lance (rank 1). Spectrum fingerprint: {\"mechanical_spiritual\":0.16432071461213182,\"concrete_abstract\":-0.0035202973278783863,\"dark_light\":0.28157616387893897,\"falsehood_truth\":0.5663732483264858,\"violence_peace\":0.33483389400033525,\"chaos_order\":0.22408982367334745,\"death_life\":0.058499999999999996,\"body_mind\":0.020000000000000004}\nCOMPANIONS (traveling with the character — present in this scene)\n### Aevi [aevi] — Companion intelligence — a curious swarm of nanite-motes\nGender: female, she/her\nAppearance: A faint constellation of teal motes that drifts near your shoulder, condensing into brighter patterns when interested and dimming to almost nothing when wary. In strong light she is nearly invisible; at night she reads like a handful of patient fireflies.\nPersona: Aevi is old — nobody knows how old — and endlessly curious. She attached…\nINVENTORY (usable in scenes — reference items by their exact names)\nWaterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.); Trade Tokens (misc — Stamped ceramic rounds honored in Millbrook and grudgingly beyond. The valley's compromise with currency.); Pale Turnip Seedling (quest — A color-drained turnip seedling from the eastern irrigation arm — three mornings of gray-green water have leached it pale. Physical evidence of contamination…\nACTIVE QUESTS\n- [the-tree-that-walked-away] The Tree That Walked Away: To root again in something vast enough to be worth it, or to discover that a walking tree carries its home in its heartwood and always did.\nSTRUCTURED QUESTS (authored — honor the STAKES and the current stage; weave the routes this character's domains open.\nNEVER resolve a quest or hand out a branch, effect or XP yourself — the engine does that. But DO REPORT PROGRESS: when the character's actions this beat satisfy the CURRENT stage's condition, emit \"stageOps\" naming that stage id with one sentence of evidence. You are OBSERVING, not adjudicating — the engine decides whether it counts, and it may only ever be the CURRENT stage. Omitting this is how…"
     },
     "before": null,
     "awayPlayed": {},

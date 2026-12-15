@@ -64,7 +64,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 113,
-  "energy": 108,
+  "energy": 105,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -213,47 +213,40 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Bank the fire, shoulder the pack, and keep on up the coast road toward the Mudrun",
+        "summary": "Brynjar banked the carters' fire and walked on up the coast road toward the Mudrun, coming to a fork where Freki caught something in the alders.",
+        "narration": "You kick the coals apart and stamp them flat, then pour the dregs of the mess tin over what still glows until the hiss stops. Freki is already on his feet and facing up the road before you have the pack's straps cinched.\n\nThe coast road runs on past the cairn through marsh grass bent flat by the wind, rutted clay with standing water in the low wheel-tracks. The estuary shows between the reeds as a long grey shine, and the wind off it brings mud, weed and a thin salt cold. You walk the Hard Mile pace again, steady and unlovely, with your belly quieter than it was this morning. The sea-beet is doing its work, and the road feels shorter for it. A mile on, the first heron you have seen lifts out of a ditch and flaps off low over the water. Freki watches it go and does not give chase.\n\nBy the time the sun has climbed past its midmorning slant, the road forks around a broken post. One rut bends left toward a stand of black alder, where the ground smells wetter and there is a low, regular knocking you cannot place. The other keeps straight along the water. Freki stops at the fork with one forepaw lifted, nose working toward the alder.",
+        "at": "2026-12-15T23:33:13.211Z",
+        "day": 6,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You sit with your back against the cairn and your boots toward the fire. Freki shifts until his chin is on your boot again. The wind off the estuary keeps pulling the smoke sideways, and you let it.\n\nThere are three ways to count it. Ragnar left before dawn widdershins, alone, with a pack, two nights after he drilled the yards and drank at the pits. A man who means to come back says where he is going, or he leaves his pack behind. A man who is only angry goes loud, and Ragnar was never loud. He heard Maret say the debt had a hidden creditor, and his jaw set the way it does when he has read a fight's tell. You think he went to find out who the creditor was. Widdershins from the Marchward is the Crossing and the roads beyond it, so he has either gone into the thick of the world or round the long way to somewhere quiet. The chalk-board at the Hub Hall only reached him if he looked at it, and he left before you wrote it.\n\nThe fire is down to coals. The sun has climbed clear of the hills and the mud-flats are shining. If Ragnar wants to be found, he will leave a mark where you would think to look. If he does not, you have the Mudrun twenty days ahead and a boat that goes north whether or not he is aboard.",
-      "sceneSummary": "Brynjar sat at the carters' fire turning over Ragnar's silence and where a man might go widdershins alone.",
+      "narration": "You kick the coals apart and stamp them flat, then pour the dregs of the mess tin over what still glows until the hiss stops. Freki is already on his feet and facing up the road before you have the pack's straps cinched.\n\nThe coast road runs on past the cairn through marsh grass bent flat by the wind, rutted clay with standing water in the low wheel-tracks. The estuary shows between the reeds as a long grey shine, and the wind off it brings mud, weed and a thin salt cold. You walk the Hard Mile pace again, steady and unlovely, with your belly quieter than it was this morning. The sea-beet is doing its work, and the road feels shorter for it. A mile on, the first heron you have seen lifts out of a ditch and flaps off low over the water. Freki watches it go and does not give chase.\n\nBy the time the sun has climbed past its midmorning slant, the road forks around a broken post. One rut bends left toward a stand of black alder, where the ground smells wetter and there is a low, regular knocking you cannot place. The other keeps straight along the water. Freki stops at the fork with one forepaw lifted, nose working toward the alder.",
+      "sceneSummary": "Brynjar banked the carters' fire and walked on up the coast road toward the Mudrun, coming to a fork where Freki caught something in the alders.",
       "choices": [
         {
-          "label": "Bank the fire, shoulder the pack, and keep on up the coast road toward the Mudrun",
-          "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": "routine",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Use Order-Sense to weigh Ragnar's silence as a structure: what he left in order, and what he left undone",
+          "label": "Follow Freki's nose into the alders and find what is knocking",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "plan"
+            "scout",
+            "careful"
           ],
           "abilityId": "order_sense",
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -261,10 +254,33 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Keep to the water road and hold the pace until the Mudrun",
+          "attribute": "physical",
+          "subAttribute": "strength",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "careful"
+          ],
+          "abilityId": "long_road",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": "routine",
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "novel": true,
           "_n": 1
         },
         {
-          "label": "Turn back to the Crossing and take the widdershins road yourself, to run Ragnar down before the trail is cold",
+          "label": "Climb the broken post's bank for a long look at both roads and the water, and see where the Mudrun meets the coast",
           "attribute": "practical",
           "subAttribute": "wits",
           "axes": {},
@@ -272,10 +288,9 @@
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "travel",
-            "risky"
+            "plan"
           ],
-          "abilityId": null,
+          "abilityId": "read_the_fight",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -287,15 +302,15 @@
           "_n": 2
         },
         {
-          "label": "Look hard at what Freki is doing: he has not settled all the way, and his nose keeps going back to the south verge",
+          "label": "Crouch by the post and read what has passed here lately: wheel-marks, hoof-prints, boot-prints",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
+            "scout"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -306,69 +321,62 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Freki"
-          }
+          "from": "reach"
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 3
+        "energy": -3,
+        "energyWhy": "a long steady stretch of road on a day's thin rations"
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Brynjar rested at the carters' fire and weighed what Ragnar's silence means and where he might have gone."
+          "note": "Brynjar left the carters' fire and pressed on up the coast road toward the Mudrun and a northbound boat."
         }
       ],
       "scene": {
-        "setting": "Outdoors at the carters' resting place on the coast road, a day's walk out of the Crossing, on a low rise beside a fire-ring and stone cairn. Mid-morning, clear, a cold wind off the estuary smelling of mud and weed. The small fire has burned down to coals.",
+        "setting": "Outdoors on the coast road, a few miles on from the carters' fire-ring. Midmorning, clear, a cold wind off the estuary. A broken post marks a fork: one rut bends left toward a stand of black alder where something is knocking, the other runs straight along the water.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "lying with his chin on your boot, head lifted slightly toward the south verge"
+            "state": "stopped at the fork with a forepaw lifted, nose toward the alders"
           }
         ],
         "objects": [
-          "stone cairn",
-          "old fire-ring with banked coals",
-          "worn milestone in the ditch",
+          "broken post at the fork",
+          "black alder stand",
+          "rutted clay road",
           "Traveler's Pack",
-          "Waterskin",
-          "mess tin"
+          "Waterskin"
         ],
         "threads": [
           "the road north by the Mudrun to a coastal cargo boat",
-          "Ragnar left widdershins alone and told nobody where"
+          "Ragnar left widdershins alone and told nobody where",
+          "something is knocking in the alders"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "ragnar-solmyr",
-          "here": false,
-          "note": "Brynjar worked through why Ragnar left widdershins alone and unannounced.",
-          "learned": [
-            "Ragnar likely went to run down the hidden creditor on Maret's debt, or has withdrawn to think it over alone."
-          ]
+          "npcId": "freki",
+          "here": true,
+          "note": "Walked the coast road at your heel and stopped at the fork, drawn toward the alders.",
+          "gender": "male",
+          "pronouns": "he/him"
         }
       ],
+      "timeOps": {
+        "hoursPassed": 3,
+        "why": "banked the fire and walked on up the coast road until the sun stood past mid-morning"
+      },
       "moveTo": {
         "location": "gen-the-coast-road-toward-the-mudrun",
-        "why": "already on the coast road past the Crossing, at the carters' resting place"
+        "why": "walked on up the coast road from the carters' resting place"
       },
-      "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "a short rest at the fire"
-      },
-      "factUpdates": [],
-      "codexUpdates": [],
-      "placeUpdates": [],
       "sceneEnded": false,
       "names": [
         {
@@ -380,34 +388,34 @@
       ]
     },
     "sceneState": {
-      "setting": "Outdoors at the carters' resting place on the coast road, a day's walk out of the Crossing, on a low rise beside a fire-ring and stone cairn. Mid-morning, clear, a cold wind off the estuary smelling of mud and weed. The small fire has burned down to coals.",
+      "setting": "Outdoors on the coast road, a few miles on from the carters' fire-ring. Midmorning, clear, a cold wind off the estuary. A broken post marks a fork: one rut bends left toward a stand of black alder where something is knocking, the other runs straight along the water.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "lying with his chin on your boot, head lifted slightly toward the south verge"
+          "state": "stopped at the fork with a forepaw lifted, nose toward the alders"
         }
       ],
       "objects": [
-        "stone cairn",
-        "old fire-ring with banked coals",
-        "worn milestone in the ditch",
+        "broken post at the fork",
+        "black alder stand",
+        "rutted clay road",
         "Traveler's Pack",
-        "Waterskin",
-        "mess tin"
+        "Waterskin"
       ],
       "threads": [
         "the road north by the Mudrun to a coastal cargo boat",
-        "Ragnar left widdershins alone and told nobody where"
+        "Ragnar left widdershins alone and told nobody where",
+        "something is knocking in the alders"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 11,
+    "hour": 14,
     "realAnchor": null,
     "part": 0.75
   },
@@ -471,14 +479,14 @@
         "s2"
       ],
       "progress": [
-        "Maret has named what she learned: restricted creditor, knowing clerk, seven-year-old marker. The follower's backer is now a figure or faction inside the Stillhold.",
         "Ragnar is confirmed gone widdershins on his own, alone and unannounced. Brynjar must decide whether to go north without him.",
         "With Ragnar gone widdershins and no answer on the board, Brynjar returned to the Crow and Thistle to choose between the Mudrun and Longshore in the morning.",
         "Rested at the Crow and Thistle; with Ragnar gone and no answer yet, Brynjar weighs the Mudrun against Longshore for the road north.",
         "Brynjar left the Marchward at dawn and set out on the coast road for the Mudrun, to ride a coastal cargo boat north.",
         "Brynjar left the Crossing on the coast road, bound for the Mudrun and a coastal cargo boat north.",
         "Brynjar fed himself and Freki at a carters' fire-ring on the coast road, bound for the Mudrun.",
-        "Brynjar rested at the carters' fire and weighed what Ragnar's silence means and where he might have gone."
+        "Brynjar rested at the carters' fire and weighed what Ragnar's silence means and where he might have gone.",
+        "Brynjar left the carters' fire and pressed on up the coast road toward the Mudrun and a northbound boat."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1605,7 +1613,7 @@
         "lastOutcome": "stall"
       }
     },
-    "turnsSinceOffer": 12,
+    "turnsSinceOffer": 13,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -9814,23 +9822,23 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.4589280966272256,
-    "cerebral": 9.745689439213196,
-    "strategic": 9.377871572944137,
-    "ruthless": 0.885250373548987,
-    "social": 8.318725434187854,
-    "cautious": 10.154115297881868,
-    "generous": 1.5848804694964074,
-    "patient": 2.1079009007849114,
-    "risky": 0.8810956933593749,
-    "craft": 0.975
+    "leadership": 3.3724548942115447,
+    "cerebral": 9.502047203232866,
+    "strategic": 9.143424783620533,
+    "ruthless": 0.8631191142102622,
+    "social": 8.110757298333157,
+    "cautious": 10.90026241543482,
+    "generous": 1.5452584577589972,
+    "patient": 2.0552033782652885,
+    "risky": 0.8590683010253904,
+    "craft": 0.9506249999999999
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "banner"
   ],
-  "actionCount": 73,
+  "actionCount": 74,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10984,8 +10992,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797377559598,
-  "rev": 360,
+  "updatedAt": 1797377593211,
+  "rev": 361,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11561,7 +11569,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 40,
+    "the_center": 41,
     "the_palelands": 3
   },
   "practice": {
@@ -11701,10 +11709,10 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:32:39.581Z",
+      "lastAt": "2026-12-15T23:33:13.064Z",
       "startDay": 168,
       "endDay": 168,
-      "beats": 10
+      "beats": 11
     }
   ],
   "_pendingArrival": null,
@@ -11720,28 +11728,28 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 71,
-    "choices": 71,
-    "scene": 71,
-    "npcUpdates": 60,
+    "sceneSummary": 72,
+    "choices": 72,
+    "scene": 72,
+    "npcUpdates": 61,
     "placeUpdates": 8,
     "generateRequest": 4,
-    "moveTo": 11,
-    "timeOps": 62,
+    "moveTo": 12,
+    "timeOps": 63,
     "codexUpdates": 47,
-    "sceneEnded": 27,
-    "characterDeltas": 32,
+    "sceneEnded": 28,
+    "characterDeltas": 33,
     "offer": 9,
     "deeds": 1,
     "standingOps": 1,
-    "questUpdates": 12,
+    "questUpdates": 13,
     "stageOps": 2,
     "factUpdates": 3,
-    "names": 8,
+    "names": 9,
     "threadOps": 1,
     "_drains": 1
   },
-  "_opTurns": 71,
+  "_opTurns": 72,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -11859,13 +11867,13 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 11,
-    "careful": 13,
+    "careful": 14,
     "help": 3,
     "plan": 3,
     "guard": 1,
     "sustain": 3,
     "study": 10,
-    "travel": 15,
+    "travel": 16,
     "ask": 2,
     "lead": 2,
     "scout": 8,
@@ -12571,7 +12579,7 @@
         "over": true
       }
     },
-    "n": 10,
+    "n": 11,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 2,
     "asked": 2,
@@ -12594,30 +12602,30 @@
       }
     ]
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 10,
-    "choices": 35,
-    "fitting": 22,
-    "hardestFits": 5,
-    "hard": 8,
-    "withCompany": 10,
+    "turns": 11,
+    "choices": 38,
+    "fitting": 25,
+    "hardestFits": 6,
+    "hard": 9,
+    "withCompany": 11,
     "theirs": 3,
-    "reach": 1
+    "reach": 2
   },
   "_choiceLed": [
     "",
     "",
-    ""
+    "order_sense"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 10,
+    "read": 11,
     "found": 0,
     "last": []
   },
-  "_sincePair": 15,
+  "_sincePair": 16,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -12677,7 +12685,7 @@
         "the road north by the Mudrun to a coastal cargo boat"
       ],
       "day": 4,
-      "beats": 9,
+      "beats": 10,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12734,7 +12742,7 @@
         "Ragnar left widdershins alone and told nobody where"
       ],
       "day": 4,
-      "beats": 6,
+      "beats": 7,
       "at": "the_crossing",
       "on": true,
       "seen": 6,
@@ -12818,9 +12826,21 @@
       },
       "since": 6,
       "filed": 4
+    },
+    {
+      "id": "m6",
+      "ask": "something is knocking in the alders",
+      "asks": [
+        "something is knocking in the alders"
+      ],
+      "day": 6,
+      "beats": 0,
+      "at": "gen-the-coast-road-toward-the-mudrun",
+      "on": true,
+      "seen": 6
     }
   ],
-  "_caseNo": 5,
+  "_caseNo": 6,
   "storyBefore": [
     {
       "player": null,
@@ -13070,9 +13090,5 @@
       "kind": "village",
       "placeId": "gen-the-coast-road-toward-the-mudrun"
     }
-  },
-  "_placeSlip": {
-    "id": "the_crossing",
-    "name": "The Crossing"
   }
 }

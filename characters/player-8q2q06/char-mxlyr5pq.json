@@ -110,7 +110,7 @@
   "maxHealth": 73,
   "health": 73,
   "maxEnergy": 159,
-  "energy": 159,
+  "energy": 157,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -215,11 +215,191 @@
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "wellspring",
+    "turns": [
+      {
+        "player": "Take the east stair down and follow the strand road toward the salt-works at once",
+        "summary": "At first grey Maren left the Public Arcade, passed the chain-ferry landing, and set out along the strand road toward the salt-works, Marrow ahead of her.",
+        "narration": "You leave the quiet wall at first grey, the notebook buttoned inside your coat with Corvane's torn entry copied in your own hand. The arcade is nearly empty. A keeper is snuffing the shuttered lamps down the far end, and the grief from the halls reaches you as a low hum through the stone. Marrow drops from the lintel and takes the lead, a few hops ahead of you down the eastern tilt.\n\nThe floor leans toward the water, as Ilse said it would, and the nets come to you before you see them: wet rope, tar, and a slap of tide against pilings. The ribs at your side pull on every step down. At the east landing you pass the chain-ferry apron and Aubade's winch-post. The hut is latched and the chain hangs slack. Past it the road turns to packed shingle and shell, running east along the shore with the tide on your right hand, and the strand road starts there.\n\nIt is a plain road. The light comes up grey and then pale, and the salt-works shows as a low smear of white on the headland, a long walk off. Marrow keeps pace on the shingle, one eye on you and one on the water. Behind you the singers are only a murmur now. Somewhere ahead, above those white pans, is a seam in the hillside that was closed before the halls had a name.",
+        "at": "2026-12-15T18:55:11.494Z",
+        "day": 7
+      }
+    ],
+    "lastTurn": {
+      "narration": "You leave the quiet wall at first grey, the notebook buttoned inside your coat with Corvane's torn entry copied in your own hand. The arcade is nearly empty. A keeper is snuffing the shuttered lamps down the far end, and the grief from the halls reaches you as a low hum through the stone. Marrow drops from the lintel and takes the lead, a few hops ahead of you down the eastern tilt.\n\nThe floor leans toward the water, as Ilse said it would, and the nets come to you before you see them: wet rope, tar, and a slap of tide against pilings. The ribs at your side pull on every step down. At the east landing you pass the chain-ferry apron and Aubade's winch-post. The hut is latched and the chain hangs slack. Past it the road turns to packed shingle and shell, running east along the shore with the tide on your right hand, and the strand road starts there.\n\nIt is a plain road. The light comes up grey and then pale, and the salt-works shows as a low smear of white on the headland, a long walk off. Marrow keeps pace on the shingle, one eye on you and one on the water. Behind you the singers are only a murmur now. Somewhere ahead, above those white pans, is a seam in the hillside that was closed before the halls had a name.",
+      "sceneSummary": "At first grey Maren left the Public Arcade, passed the chain-ferry landing, and set out along the strand road toward the salt-works, Marrow ahead of her.",
+      "choices": [
+        {
+          "label": "Open your Numen-Sense along the road and feel where the world is thin between here and the pans",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "mechanical_spiritual": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "numen_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Keep to the shingle edge and walk steadily toward the salt-works",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Read the road and the headland ahead, and pick out where the high seam would sit above the pans",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": "trade",
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Bind your cracked rib properly on the road, then push on at a hard pace to reach the works before midday",
+          "attribute": "physical",
+          "subAttribute": "strength",
+          "axes": {
+            "body_mind": -0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "risky"
+          ],
+          "abilityId": "physicians_tome",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": -2,
+        "energyWhy": "the first hours of walking on a cracked rib and a short night"
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "scene": {
+        "setting": "Outdoors on the strand road east of Wellspring's chain-ferry landing, at first grey. Packed shingle and shell underfoot, the tide on the right hand, the salt-works a white smear on the headland ahead. Cool, damp air, no rain.",
+        "room": null,
+        "npcsPresent": [
+          {
+            "name": "Marrow",
+            "state": "hopping a few steps ahead on the shingle, watching the road and the water"
+          }
+        ],
+        "objects": [
+          "the strand road of shingle and shell",
+          "the tide line on the right",
+          "the distant white pans of the salt-works on the headland",
+          "the notebook with Corvane's copied entry"
+        ],
+        "threads": [
+          "The torn pre-hall entry names a closing at the high seam above the salt-works, and Maren is walking toward it",
+          "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Went ahead of Maren down the strand road, pacing her along the shingle."
+        }
+      ],
+      "moveTo": {
+        "location": "The Strand Road",
+        "why": "walking east along the shore from the chain-ferry landing toward the salt-works"
+      },
+      "timeOps": {
+        "hoursPassed": 1,
+        "why": "the first stretch of the walk out along the strand road in the early light"
+      },
+      "_order": "cheap",
+      "_tags": {
+        "tagged": 0,
+        "said": 3,
+        "bare": [
+          "Corvane",
+          "Aubade",
+          "Ilse"
+        ],
+        "bad": 0
+      }
+    },
+    "sceneState": {
+      "setting": "Outdoors on the strand road east of Wellspring's chain-ferry landing, at first grey. Packed shingle and shell underfoot, the tide on the right hand, the salt-works a white smear on the headland ahead. Cool, damp air, no rain.",
+      "room": null,
+      "npcsPresent": [
+        {
+          "name": "Marrow",
+          "state": "hopping a few steps ahead on the shingle, watching the road and the water"
+        }
+      ],
+      "objects": [
+        "the strand road of shingle and shell",
+        "the tide line on the right",
+        "the distant white pans of the salt-works on the headland",
+        "the notebook with Corvane's copied entry"
+      ],
+      "threads": [
+        "The torn pre-hall entry names a closing at the high seam above the salt-works, and Maren is walking toward it",
+        "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam"
+      ]
+    },
+    "beats": 1,
+    "subPlace": null
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 6,
+    "hour": 7,
     "realAnchor": null
   },
   "companions": [
@@ -409,6 +589,19 @@
       "outcomeName": "Read",
       "resolvedAt": "2026-12-15T10:55:14.317Z",
       "resolvedWorldDay": 168
+    },
+    {
+      "id": "journey-gen-the-strand-road-168",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to The Strand Road",
+      "summary": "about 1.3 days on foot · 1 ration for the road — you carry 0 (1 short) · 1 night in the open · the worst of the road: The Strand Road (dangerous) · with Marrow and Sol Tidewell · What Wakes Beneath makes every road about 1.3 times as long: the ground is restless on the old roads. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-15T18:55:11.487Z",
+      "startedAtDay": 7,
+      "journeyDestId": "gen-the-strand-road"
     }
   ],
   "npcRegistry": {
@@ -3509,7 +3702,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 3,
+    "turnsSinceOffer": 4,
     "offscreenCursor": 8,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -8645,17 +8838,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 24.677322249322422,
-    "risky": 1.8991849906280407,
-    "social": 27.064118450485296,
-    "cautious": 19.81451724089957,
-    "strategic": 7.729999025878666,
-    "generous": 9.774205915920339,
-    "craft": 0.11796962253533778,
-    "carousing": 0.34507742147835846,
-    "patient": 3.4751788982100624,
-    "devotion": 1.0588748710414566,
-    "amorous": 0.558606726608075
+    "cerebral": 24.06038919308936,
+    "risky": 1.8517053658623397,
+    "social": 26.387515489223162,
+    "cautious": 20.319154309877078,
+    "strategic": 7.536749050231699,
+    "generous": 9.52985076802233,
+    "craft": 0.11502038197195434,
+    "carousing": 0.3364504859413995,
+    "patient": 3.388299425754811,
+    "devotion": 1.0324029992654202,
+    "amorous": 0.5446415584428731
   },
   "aptitudes": [
     "silver_tongue",
@@ -8666,7 +8859,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 130,
+  "actionCount": 131,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8967,8 +9160,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797360871064,
-  "rev": 573,
+  "updatedAt": 1797360912875,
+  "rev": 576,
   "corrections": [
     {
       "kind": "purse",
@@ -9260,6 +9453,79 @@
         "worldPos": {
           "colatitude": 81.997,
           "longitude": 339.539,
+          "depth": 0,
+          "derivedFrom": "wellspring"
+        },
+        "spectrum": {
+          "emotional_logical": -0.7,
+          "death_life": 0.3,
+          "falsehood_truth": 0.2
+        },
+        "axisVector": [
+          -0.7,
+          0.2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.3,
+          0,
+          0,
+          0
+        ],
+        "axisVectorNote": "Derived from the spectrum against world_node_atlas.axisOrder. Disposition — what this place IS. Distinct from where it is.",
+        "poleIntensity": {
+          "emotional": 0.7,
+          "life": 0.3,
+          "truth": 0.2
+        },
+        "tier": "settlement",
+        "substrateDensity": 0.4880277840279073,
+        "role": "waypoint",
+        "loreRefs": [
+          "the_twelve_reaches"
+        ],
+        "_seedDerived": true,
+        "map": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "gen-the-strand-road": {
+        "id": "gen-the-strand-road",
+        "name": "The Strand Road",
+        "regionId": "the_feeling_coast",
+        "descriptionSeed": "A stopping place on the road out of Wellspring.",
+        "appearance": "",
+        "tags": [
+          "transitional"
+        ],
+        "connections": [
+          "wellspring"
+        ],
+        "_mintedAs": "transit",
+        "dangerLevel": 2,
+        "_gen": {
+          "type": "location",
+          "tier": "fresh",
+          "engagementScore": 0,
+          "birthWeight": 1,
+          "rating": null,
+          "attentionHistory": [],
+          "createdDay": 7,
+          "provenance": {
+            "playerKey": "player-8q2q06",
+            "characterId": "char-mxlyr5pq",
+            "locationId": "wellspring",
+            "day": null,
+            "hint": "transit"
+          }
+        },
+        "worldPos": {
+          "colatitude": 81.979,
+          "longitude": 339.442,
           "depth": 0,
           "derivedFrom": "wellspring"
         },
@@ -11605,13 +11871,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-15T18:54:28.352Z",
+      "lastAt": "2026-12-15T18:55:11.238Z",
       "startDay": 166,
       "endDay": 168,
-      "beats": 139
+      "beats": 140
     }
   ],
-  "_sincePair": 0,
+  "_sincePair": 1,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -11620,22 +11886,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Leave the cord and coat untouched, sit at the rim, and keep the vigil Ysenkar kept, to see whether the bowl answers a patient presence",
-      "summary": "At the water end, Maren left Ysenkar's coat and cord untouched and kept the vigil at the basin's rim; the bowl neither answered nor refused her, and she understood that it holds the same pressure as the ring and the opened seam.",
-      "narration": "You set the pack down well back from the rim and leave the coat and the cord exactly as they lie. Then you sit on the shingle beside the flat stone, close enough to see your own breath over the water, and keep the stillness she kept. The grey light doesn't change. The basin lies flat and even-rimmed, with no ripple and no sound but the small settling of pebbles under you. Marrow folds its wings beside the coat and stares at the water without blinking.\n\nPatience comes easier than you feared. You let the hours pass over you without reaching for any of them, and somewhere in the long middle of the morning your breathing slows to the same count as the cord's last band. The basin gives you nothing you could carry away. It makes no sound, shows no shape and shifts nothing at the rim. But the quiet here is not the quiet of an empty place. It is the quiet of a held one, the same worn, even weight you knelt in under the hillside, thinner and further off and plainly of one kind with it. When you turn your head the pressure doesn't brace, and it doesn't lean in either. It lets you stay. You can't say the bowl answers you. You can say it does not refuse.\n\nYou haven't asked it anything, and you notice that you don't want to. The question was never about what the basin holds. It is the same thing the patience holds under the hill, and the ring holds, and the cord was wound to tend: one pressure, kept in three places, and a hand that carried the count to where the three meet. The coat is folded because she meant to be found by someone who would sit. At the edge of your sight Marrow tips its head once toward the water and settles. You're stiff, your rib is sore, and the light has only crept a little along the shingle, but nothing here is hurrying you out.",
-      "degree": "partial",
-      "at": "2026-12-15T15:10:59.979Z",
-      "day": 6,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Spread the tally-cord on the flat stone and count its bands against the rings you copied, to see whether the shut count can be read from it",
       "summary": "At the basin's rim Maren spread Ysenkar's finished tally-cord beside her copied rings and read most of the shut count from it, stopped where the last knot hides the final turns.",
@@ -11875,14 +12125,14 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 132,
-    "choices": 131,
-    "characterDeltas": 116,
-    "scene": 131,
-    "npcUpdates": 112,
+    "sceneSummary": 133,
+    "choices": 132,
+    "characterDeltas": 117,
+    "scene": 132,
+    "npcUpdates": 113,
     "codexUpdates": 67,
     "placeUpdates": 33,
-    "timeOps": 108,
+    "timeOps": 109,
     "sceneEnded": 119,
     "questUpdates": 74,
     "partyOps": 3,
@@ -11894,13 +12144,13 @@
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 5,
-    "moveTo": 13,
+    "moveTo": 14,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 85,
+    "_tags": 86,
     "ledgerEvents": 2,
     "_beats": 9,
-    "_order": 81,
+    "_order": 82,
     "names": 61,
     "debtOps": 1,
     "threadOps": 19,
@@ -11909,7 +12159,7 @@
     "deeds": 1,
     "offer": 1
   },
-  "_opTurns": 132,
+  "_opTurns": 133,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-15T18:51:17.980Z",
@@ -12020,10 +12270,10 @@
   },
   "skillUses": {
     "persuade": 34,
-    "careful": 69,
+    "careful": 70,
     "study": 50,
     "scout": 14,
-    "travel": 24,
+    "travel": 25,
     "help": 22,
     "rapport": 17,
     "craft": 2,
@@ -12286,7 +12536,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 135,
+    "read": 136,
     "found": 2,
     "last": [
       {
@@ -12535,22 +12785,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 4,
+  "_ideaAgo": 5,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 112,
-    "choices": 418,
-    "fitting": 251,
-    "hardestFits": 88,
-    "hard": 104,
-    "withCompany": 112,
+    "turns": 113,
+    "choices": 422,
+    "fitting": 253,
+    "hardestFits": 89,
+    "hard": 105,
+    "withCompany": 113,
     "theirs": 32,
     "reach": 4
   },
   "_choiceLed": [
-    "cutting_figure",
     "",
-    "quiet_the_room"
+    "quiet_the_room",
+    "numen_sense"
   ],
   "lean": {
     "lead": "new",
@@ -12979,11 +13229,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 92,
+    "asked": 93,
     "failed": 0,
-    "ms": 127963,
-    "read": 266239,
-    "wrote": 6582,
+    "ms": 128965,
+    "read": 269117,
+    "wrote": 6599,
     "against": 3,
     "out": 6,
     "untold": 0,
@@ -14125,11 +14375,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 1,
-      "said": 1,
-      "bad": 0
-    },
-    {
       "tagged": 2,
       "said": 2,
       "bad": 0
@@ -14357,6 +14602,16 @@
         "Tide Steps",
         "Corvane"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 3,
+      "bad": 0,
+      "bare": [
+        "Corvane",
+        "Aubade",
+        "Ilse"
+      ]
     }
   ],
   "_orderTrial": {
@@ -14382,12 +14637,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 18,
-        "costed": 18,
-        "plain": 385186,
-        "kept": 373552,
-        "checked": 18,
-        "read": 703716,
+        "turns": 19,
+        "costed": 19,
+        "plain": 404311,
+        "kept": 392113,
+        "checked": 19,
+        "read": 748587,
         "out": 1
       }
     },
@@ -14648,16 +14903,16 @@
     },
     {
       "id": "m10",
-      "ask": "Corvane is keeping the loose pre-hall sheet until Maren returns",
+      "ask": "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam",
       "asks": [
-        "Sol's count stops at the same place every time, and may have been stopped on purpose",
-        "whether to carry the partial count back to Sol and Motet",
         "who carries the partial count now",
         "Maren asked Corvane what the old count was made for, not what it holds; he has not yet answered",
         "Corvane has told Maren what the old count is for and is holding the loose pre-hall sheet where she can see it",
         "Corvane has named one page, the torn entry for the high seam above the salt-works, and is keeping the loose pre-hall sheet until Maren returns",
         "The high seam above the salt-works on the strand road waits to be found",
-        "Corvane is keeping the loose pre-hall sheet until Maren returns"
+        "Corvane is keeping the loose pre-hall sheet until Maren returns",
+        "The torn pre-hall entry names a closing at the high seam above the salt-works, and Maren is walking toward it",
+        "Corvane Ledgerlow is keeping the loose pre-hall sheet until Maren returns from the seam"
       ],
       "day": 3,
       "beats": 0,
@@ -14957,7 +15212,7 @@
       ],
       "since": 3,
       "filed": 12,
-      "heard": 0,
+      "heard": 1,
       "over": {
         "day": 7,
         "by": "somebody",
@@ -15957,7 +16212,7 @@
       "beats": 3,
       "at": "wellspring",
       "room": "The Ledger Desks",
-      "on": true,
+      "on": false,
       "seen": 7,
       "is": "mystery",
       "answer": "Corvane Ledgerlow taught someone to ask what the count is for nineteen years ago. That person was Ysenkar. She sat at his desk as Maren sits now, asked the same question in the same way, and he showed her the loose sheet—the old count's purpose. It shaped what she chose to do. Corvane recognized in Ysenkar someone who needed to understand the architecture of what she would tend: that the count is not record-keeping but a yearly act of witness, a visit that reminds what is held that it is…",
@@ -15993,7 +16248,7 @@
   ],
   "_caseNo": 56,
   "_wordsTold": {
-    "tellings": 81,
+    "tellings": 82,
     "said": 5,
     "bare": 5,
     "words": {
@@ -16045,8 +16300,8 @@
         "day": 7,
         "open": 1,
         "waits": 1,
-        "plans": 5,
-        "closed": 11,
+        "plans": 4,
+        "closed": 12,
         "told": 4
       }
     ],
@@ -16357,7 +16612,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797360795107,
+  "syncedAt": 1797360871064,
   "_opLedger": {
     "threadOps": {
       "applied": 20,
@@ -16366,7 +16621,7 @@
     },
     "moveTo": {
       "applied": 2,
-      "rejected": 1,
+      "rejected": 2,
       "lastWhy": "journey-planned"
     },
     "offer": {
@@ -16380,16 +16635,19 @@
       "the-thin-door": {
         "n": 3,
         "over": true
+      },
+      "journey-gen-the-strand-road-168": {
+        "n": 0
       }
     },
-    "n": 72,
+    "n": 73,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 74,
-    "asked": 72,
+    "beats": 75,
+    "asked": 73,
     "failed": 0,
-    "ms": 128406,
-    "read": 101767,
-    "wrote": 9750,
+    "ms": 129777,
+    "read": 103041,
+    "wrote": 9822,
     "up": 13,
     "down": 24,
     "held": 23,
@@ -17043,11 +17301,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 2,
       "odd": [
         "The Chain-Ferry Landing",
@@ -17146,6 +17399,14 @@
       "ok": 0,
       "fixed": 0,
       "flag": 0
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
+        "The Strand Road"
+      ]
     }
   ],
   "chronicleCache": {
@@ -17156,7 +17417,8 @@
   "knownPlaces": [
     "wellspring_gate_yard",
     "wellspring",
-    "gen-the-far-landing-of-the-chain-ferry"
+    "gen-the-far-landing-of-the-chain-ferry",
+    "gen-the-strand-road"
   ],
   "_justLearned": [
     {
@@ -17205,200 +17467,123 @@
   },
   "worldEvents": [],
   "locationState": {},
-  "worldRevision": 1,
+  "worldRevision": 2,
   "placeEdges": {
     "wellspring": [
-      "gen-the-far-landing-of-the-chain-ferry"
+      "gen-the-far-landing-of-the-chain-ferry",
+      "gen-the-strand-road"
     ]
   },
-  "journey": null,
-  "closedOn": {
-    "locationId": "wellspring",
-    "lastTurn": {
-      "narration": "You set your back against the nearest pillar and let the stone take your weight. Down the quiet wall the lamps keep their shutters half-drawn, and the grief from the halls reaches you thinned to a murmur, a voice in the next house. Marrow hops down from the lintel and settles against your boot, one eye on the arcade's mouth. Behind you the ledger desks go dark one by one, and the last pen stops scratching.\n\nYou don't sleep so much as stop. The cut at your ribs ticks with your pulse, and the cold of the pillar climbs into your shoulders. Once, late, a keeper passes with a snuffing-pole and doesn't look at you. Marrow doesn't stir for him, and you take that as a verdict.\n\nGrey comes into the arcade from the east end, before the lamps are needed. You stand and your knees object. The notebook sits where you left it, the torn entry copied in your hand, the high seam named above the salt-works on the strand road. Corvane's desk is bare and his lamp is out; he has the loose sheet with him, wherever he sleeps. Below the arcade the tide is turning, and you can hear it working at the Tide Steps. Three ways out of the arcade lie open to you, and the strand road is only one of them.",
-      "sceneSummary": "Maren rested against a pillar on the quiet wall of the arcade through the night and rose at first grey, the copied entry for the high seam in her notebook.",
-      "choices": [
-        {
-          "label": "Quiet the room's last held breath first, then read what the arcade feels at dawn before you leave it",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "calm",
-            "study"
-          ],
-          "abilityId": null,
-          "comboAbilities": [
-            "quiet_the_room",
-            "the_true_feeling"
-          ],
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 3
+  "journey": {
+    "id": "journey-gen-the-strand-road-168",
+    "destId": "gen-the-strand-road",
+    "destName": "The Strand Road",
+    "fromId": "wellspring",
+    "fromName": "Wellspring",
+    "createdWorldDay": 168,
+    "options": [
+      {
+        "key": "road-0",
+        "kind": "road",
+        "label": "on foot",
+        "days": 1.3,
+        "energy": 0,
+        "path": [
+          "wellspring",
+          "gen-the-strand-road"
+        ],
+        "gate": null,
+        "slowed": true,
+        "worst": {
+          "id": "gen-the-strand-road",
+          "name": "The Strand Road",
+          "level": 2
         },
-        {
-          "label": "Go down the Tide Steps first and set the Tally with Sol, so the count and the seam are read together before you part",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "help",
-            "careful"
-          ],
-          "abilityId": "spoken-tally",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Take the east stair down and follow the strand road toward the salt-works at once",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Chart the strand road from the copied entry and the arcade's own stone before leaving, so you walk it already knowing its bends",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "study"
-          ],
-          "abilityId": "solved_route",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 3,
-        "energy": 12,
-        "xp": 0
-      },
-      "ledgerEvents": [],
-      "questUpdates": [],
-      "scene": {
-        "setting": "The quiet wall of the Public Arcade at first grey of day 7, the lamps still shuttered, the cupped stone carrying the halls' grief faintly; Maren stands by the pillar where she slept.",
-        "room": "The Ledger Desks",
-        "npcsPresent": [
+        "nights": 1,
+        "roofs": 0,
+        "camps": 1,
+        "legs": [
           {
-            "name": "Marrow",
-            "state": "at Maren's boot, watching the arcade's mouth"
+            "i": 0,
+            "fromId": "wellspring",
+            "toId": "gen-the-strand-road",
+            "fromName": "Wellspring",
+            "toName": "The Strand Road",
+            "days": 1.2494499708830964,
+            "danger": 2,
+            "roof": false,
+            "gate": null,
+            "straight": true
           }
-        ],
-        "objects": [
-          "Maren's notebook with the copied entry",
-          "Maren's clean four-ring leaf",
-          "the dark ledger desks",
-          "the half-drawn lamp shutters"
-        ],
-        "threads": [
-          "The high seam above the salt-works on the strand road waits to be found",
-          "Corvane is keeping the loose pre-hall sheet until Maren returns",
-          "Who has performed the count each year since Ysenkar left has not been asked"
         ]
       },
-      "timeOps": {
-        "hoursPassed": 9,
-        "why": "rested through the night against the pillar until first grey"
-      },
-      "factUpdates": [
-        {
-          "op": "tell",
-          "text": "Maren left the loose pre-hall sheet with Corvane Ledgerlow and sent a Walking Figure to Sol Tidewell and Motet Tidewell at the Brine Stair to tell them Corvane has opened a page for her and she is going to the high seam above the salt-works",
-          "seenBy": [
-            "Sol Tidewell",
-            "Motet Tidewell"
-          ]
-        },
-        {
-          "op": "resolve",
-          "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and tell Carol what she finds before anyone else.",
-          "how": "Maren went down to the piling walk at first light with Carol holding the lamp and copied what she found there; the promise was kept."
-        }
-      ],
-      "sceneEnded": true,
-      "_order": "cheap",
-      "_tags": {
-        "tagged": 0,
-        "said": 2,
-        "bare": [
-          "Tide Steps",
-          "Corvane"
+      {
+        "key": "road-1",
+        "kind": "road",
+        "label": "in the saddle",
+        "days": 0.3,
+        "energy": 0,
+        "path": [
+          "wellspring",
+          "gen-the-strand-road"
         ],
-        "bad": 0
-      },
-      "_beats": 6
+        "gate": null,
+        "carrier": {
+          "how": "ride",
+          "way": "road",
+          "speed": 4,
+          "name": "hired horses",
+          "hired": true
+        },
+        "march": 0.75,
+        "slowed": true,
+        "worst": {
+          "id": "gen-the-strand-road",
+          "name": "The Strand Road",
+          "level": 2
+        },
+        "nights": 0,
+        "roofs": 0,
+        "camps": 0,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "wellspring",
+            "toId": "gen-the-strand-road",
+            "fromName": "Wellspring",
+            "toName": "The Strand Road",
+            "days": 0.3123624927207741,
+            "danger": 2,
+            "roof": false,
+            "gate": null,
+            "straight": true
+          }
+        ],
+        "fee": 4,
+        "choice": "Hire 2 horses for 13.34 Feeling Coast scrip"
+      }
+    ],
+    "chosenKey": "road-0",
+    "soleWay": true,
+    "rations": {
+      "needed": 1,
+      "carried": 0
     },
-    "did": "Rest here at the quiet wall until first light, then set out with the lamps coming up",
-    "scene": {
-      "setting": "The quiet wall of the Public Arcade at first grey of day 7, the lamps still shuttered, the cupped stone carrying the halls' grief faintly; Maren stands by the pillar where she slept.",
-      "room": "The Ledger Desks",
-      "npcsPresent": [
-        {
-          "name": "Marrow",
-          "state": "at Maren's boot, watching the arcade's mouth"
-        }
-      ],
-      "objects": [
-        "Maren's notebook with the copied entry",
-        "Maren's clean four-ring leaf",
-        "the dark ledger desks",
-        "the half-drawn lamp shutters"
-      ],
-      "threads": [
-        "The high seam above the salt-works on the strand road waits to be found",
-        "Corvane is keeping the loose pre-hall sheet until Maren returns",
-        "Who has performed the count each year since Ysenkar left has not been asked"
-      ]
+    "company": [
+      "Marrow",
+      "Sol Tidewell"
+    ],
+    "crafts": {},
+    "slow": {
+      "mult": 1.25,
+      "arcName": "What Wakes Beneath",
+      "why": "the ground is restless on the old roads"
+    },
+    "riders": 2,
+    "only": [],
+    "buy": {
+      "count": 2,
+      "value": 40
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

@@ -405,7 +405,8 @@
           ],
           "abilityId": null,
           "spend": "standard",
-          "trivial": false
+          "trivial": false,
+          "_n": 0
         },
         {
           "label": "Ask Corvin, in the gentle way of someone with no stake in the answer, whether Ilse was present when the bundle was first sealed — before the rains",
@@ -421,7 +422,8 @@
           ],
           "abilityId": null,
           "spend": "conserve",
-          "trivial": false
+          "trivial": false,
+          "_n": 1
         },
         {
           "label": "Hold ground at the outer edge of the group and keep the terrace-folk from drifting closer while Halvard finishes the question",
@@ -438,7 +440,8 @@
           ],
           "abilityId": null,
           "spend": "conserve",
-          "trivial": true
+          "trivial": true,
+          "_n": 2
         }
       ],
       "npcUpdates": [
@@ -11276,8 +11279,8 @@
     "peacemaker"
   ],
   "actionCount": 154,
-  "updatedAt": 1797377584364,
-  "rev": 170,
+  "updatedAt": 1797377803087,
+  "rev": 172,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -11702,7 +11705,7 @@
     "_round": 2
   },
   "_opTurns": 7,
-  "syncedAt": 1797377533099,
+  "syncedAt": 1797377584364,
   "placeEdges": {},
   "ladderPaid": {
     "strength": 4,
@@ -13047,5 +13050,12 @@
     "took": 2
   },
   "storyBefore": [],
-  "refPicture": {}
+  "refPicture": {},
+  "lean": {
+    "lead": "best",
+    "stance": "balanced"
+  },
+  "_choiceLed": [
+    ""
+  ]
 }

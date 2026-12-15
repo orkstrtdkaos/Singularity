@@ -1197,7 +1197,7 @@ Steps 1 to 3 need nothing from Erik except his eye. Step 4 runs alongside, at Ae
 
 Erik drew and approved six legends' pictures in the game this morning: Sister Alder, Loki, Halvex Coil, the Long Grudge, the Undefeated and the Lidded Calm (show, sheet and power each). He said: "that is quite fun, but I would want a way to add or alter the prompt... a couple things needed a slight tweak even though they were pretty good." And: "the Klimt style magic is really really stunning... we should probably incorporate styles like that into our images where they make sense... some of the peoples might really appreciate art (the cogitants perhaps or the numinous) and would express their favorite painter's style in their powers."
 
-**28.1 Edit the words, then draw.** On the Author page, every Draw it and Redraw opens the words it will send (the record's look, power look or sheet style) in a box Erik can change. A change can be kept two ways:
+**28.1 Edit the words, then draw.** ✅ **2.39.8** (CCODE-863). On the Author page, every Draw it and Redraw opens the words it will send (the record's look, power look or sheet style) in a box Erik can change. A change can be kept two ways:
 - **For this picture only.** The words are stored with that picture and nothing else changes.
 - **As the record's look from now on.** This writes to the record, which is world canon and is Erik's to approve. Kept the same way canon looks are kept now, with who changed it and when.
 

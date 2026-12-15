@@ -25,7 +25,7 @@ Spec §30. People move for one reason today, deeds that serve their wants, and s
 ### ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
 Spec §29. Today a legend's death is one line, and its scene shows only where pictures are on, each player drawing their own. It should be a card first in the news, one scene drawn once from the fighters' approved sheets and kept in world canon for everyone, reactions in the next tellings, a marker where they fell, a Fallen section, and the road back named. Erik approved six legends' sheets this morning, so the scenes can use them. After §28.1.
 
-### ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now
+### ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now · ✅ 2.39.8 (CCODE-863)
 Erik, 08:55: "I would want a way to add or alter the prompt... a couple things needed a slight tweak." On the Author page, Draw it and Redraw open the words they'll send in an editable box. Keep the edit for this picture only, or as the record's look (canon, with who and when). Ahead of the one list's §1 for today, since he's using it now. §28.2 (peoples who paint like their masters) waits on his marks.
 
 ### 📋 2026-12-15 08:40 · THE ONE LIST (§23): build from the top of §1 (Erik: "proceed with building your spec")

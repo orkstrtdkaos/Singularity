@@ -44243,9 +44243,58 @@ console.log("\n── §546 · power looks on the Author page (CCODE-862) ──
     /\$\{powerLooksHtml\(\)\}/.test(A) && /wireSheets\(app\);\n\s+wirePowerLooks\(app\);/.test(A)
     && /data-power-draw>\$\{s\.waits \|\| s\.approved \? "Redraw" : "Draw it"\}/.test(A) && /data-power-yes>Approve/.test(A));
   check("§546: ⛑ an approved one is kept for everybody as a 'power' look, as a legend's power picture is",
-    /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, got\.key\), [^}]*kind: "power", authored: true \}\), "power"\)/.test(A));
+    /pushCanonLook\(\{ entityId: fig\.id, url: withKey\(url, got\.key\), [^}]*kind: "power", authored: true[^}]*\}\), "power"\)/.test(A));
   const withLine = Object.values(C.abilities || {}).filter(a => S.craftPowerFig(a)).length;
   check("§546: ⛑ with no line in yet the section says how one arrives, rather than showing nothing", /No craft has an approved look line yet/.test(A), `${withLine} crafts have a line today`);
+}
+
+/* ═════ §547 — EDIT THE WORDS BEFORE DRAWING (CCODE-863; spec §28.1) ═════ */
+// Erik, 2026-12-15 08:55: "I would want a way to add or alter the prompt... a couple things needed a slight tweak even though they were pretty good." On the Author
+// page Draw it and Redraw open the words first. A change is kept for that picture only, or as the record's look from now on (world canon, with who and when).
+console.log("\n── §547 · edit the words before drawing (CCODE-863) ──");
+{
+  const S = await import("../engine/sheets.js"), ART = await import("../engine/art.js"), N = await import("../engine/canon.js"), A = rd("app.js");
+  const king = { id: "k547", name: "The Test King", age: 40, look: "a gaunt man in a thin crown of ash, grey robes", sheetStyle: "a smoky hall behind, torchlight", powerLook: "black smoke streaming in from every side" };
+  const base = S.sheetLine("show", king), same = S.withOwnWords("show", king, base);
+  check("§547: the box holds the record's own words: the look and the portrait's style, the power's line, and what the figure keeps of the portrait",
+    base.line === king.look && base.style === king.sheetStyle && S.sheetLine("power", king).line === king.powerLook && /^The same figure as in image 1, alone/.test(S.sheetLine("sheet", king).line));
+  check("§547: …left as they are, they draw exactly what Draw drew before",
+    S.sheetWords("show", same) === S.sheetWords("show", king) && S.sheetWords("sheet", S.withOwnWords("sheet", king, S.sheetLine("sheet", king))) === S.sheetWords("sheet", king)
+    && S.sheetWords("power", S.withOwnWords("power", king, S.sheetLine("power", king))) === S.sheetWords("power", king));
+  const own = { line: "a gaunt man in a thin crown of ash, grey robes, a raven on his shoulder", style: king.sheetStyle }, mine = S.withOwnWords("show", king, own), said = S.sheetWords("show", mine);
+  check("§547: changed words change the picture and keep the game's own pose and floors around them",
+    said !== S.sheetWords("show", king) && /raven on his shoulder/.test(said) && /^One figure, full body/.test(said) && S.sheetWords("show", S.withOwnWords("show", king, { line: own.line, style: "" })).includes("fantasy oil painting"));
+  const s = S.sheetStands("show", king, { filed: null, go: 2, own: { go: 2, ...own } }), plain = S.sheetStands("show", king, { filed: null, go: 2 });
+  check("§547: a try drawn from words changed for that picture is drawn from them again until another try is, and says so",
+    s.waits === S.sheetURL("show", mine, 2) && s.waits !== plain.waits && s.ownWaits === true && plain.ownWaits === false && s.words === plain.words);
+  const url = S.withKey(S.sheetURL("show", mine, 2), "a".repeat(40)), kept = ART.canonLookRecord({ id: "k547", kind: "show" }, { url, by: "erik", worldDay: 90, drawnFrom: S.sheetWords("show", king), ownWords: own });
+  check("§547: approved, the picture keeps its own words and the record's words it was drawn beside, and it isn't called behind the record for having its own",
+    kept.ownWords?.line === own.line && kept.drawnFrom === S.sheetWords("show", king) && (st => !st.stale && st.ownKept?.line === own.line)(S.sheetStands("show", king, { filed: kept })));
+  const moved = { ...king, look: "a gaunt man in a crown of ash" };
+  check("§547: …and when the record moves later, it says so",
+    S.sheetStands("show", moved, { filed: kept }).stale === true);
+  const rec = ART.canonLookRecord(kept, { appearance: "a gaunt man in a thin crown of ash, grey robes, a raven on his shoulder", style: "a smoky hall, torchlight", by: "erik", worldDay: 91 });
+  check("§547: as the record's look, the words are filed with the world's look with who and when, and the approved picture stays where it was",
+    rec.appearance === own.line && rec.style === "a smoky hall, torchlight" && rec._canon.wordsBy === "erik" && rec._canon.wordsAt === 91 && rec.image === url);
+  const later = ART.canonLookRecord(rec, { url: "https://x/new#k=" + "b".repeat(40), by: "aevi", worldDay: 95 });
+  check("§547: a later picture approved without changed words carries none of an older one's, and doesn't take away who changed the words",
+    !("ownWords" in later) && !("drawnFrom" in later) && later._canon.wordsBy === "erik" && later._canon.wordsAt === 91 && later.appearance === own.line && later._canon.lookBy === "aevi");
+  const put = N.applyCanonLook({ looks: { "show:k547": kept } }, { entityId: "k547", kind: "show", authored: true }, b => ART.canonLookRecord(b, { appearance: "new words" }));
+  check("§547: changing the words alone goes through the world's one door for looks, and keeps the picture",
+    put.where === "look" && put.landed.appearance === "new words" && put.landed.image === url);
+  check("§547: on the Author page, Draw it and Redraw open the words first, for the reference pictures and the power looks alike",
+    /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /if \(draw\) draw\.onclick = \(\) => openWords\(box, "power"/.test(A)
+    && /For this picture only/.test(A) && /As the record's look from now on/.test(A));
+  check("§547: ⛑ the record's words go to the world first, with who and when, and only a change does; Redraw starts from the last try's words",
+    /if \(mine && keepAs === "record" && kind !== "sheet"\) \{\n\s+const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: line, style:/.test(A)
+    && /wordsBox\(kind, fig, ownFor\(at, sheetTries\(\)\[at\] \|\| 0\)\)/.test(A));
+  check("§547: ⛑ an approval sends the try's own words with it, and the record's words it was drawn beside",
+    /keep\(kind, url, got\.key, kind === "sheet" \? \{ ownWords: own \} : \{ drawnFrom: sheetWords\(kind, fig\), ownWords: own \}\)/.test(A)
+    && /authored: true, drawnFrom: sheetWords\("power", fig\), ownWords: own \}\), "power"\)/.test(A));
+  check("§547: ⛑ the record's words, once changed, are the record from then on: read with the world's looks, and at once on this page",
+    /sharedCanonRead = true;\n\s+applyRecordWords\(\);/.test(A) && /sharedCanonLooks\[lookKey\(kind, r\.entityId\)\] = r\.look; applyRecordWords\(\);/.test(A)
+    && /if \(line\) fig\.look = line;/.test(A) && /ab\.powerLook = line/.test(A));
+  check("§547: ⛑ the worker of the world's looks carries the new fields through", /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords \}\)/.test(rd("engine/worldtick.js")));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -16,7 +16,7 @@
 // "DOES NOT GO FASTER THAN A WALK". `rules.journey.pace` overrides any of it.
 
 import { mountsAt } from "./holdings.js";
-import { activeCompany } from "./company.js";
+import { withYou } from "./company.js";
 import { effectiveEnergyCost } from "./progression.js";
 
 export const ALL = 99;
@@ -112,9 +112,10 @@ export function travelGiftsOf(character, rules = {}) {
 
 /** Who travels: the people at your side and the players with you. A companion (the bird, the hound, the motes) keeps up and is not counted, unless they are a
  *  person: CCODE-794 (Aevi's P43), Quill was priced no horse, and would have walked beside Vell's for 48 days. `riders` names those companions. Pure. */
-export function ridersOf(character, { party = [], companionIds = null, riders = null } = {}) {
+export function ridersOf(character, { party = [], companionIds = null, riders = null, stay = null } = {}) {
   const kept = new Set([...(companionIds || []), ...(character?.companions || []).map(c => typeof c === "string" ? c : c?.id)]);
-  const people = activeCompany(character).filter(m => m.npcId && !kept.has(m.npcId));
+  const off = new Set((stay || []).map(String));   // ⛔ CCODE-932 (P157): who stays when this road begins, and whoever stayed somewhere else, ride nowhere
+  const people = withYou(character).filter(m => m.npcId && !kept.has(m.npcId) && !off.has(String(m.npcId)));
   const players = (party || []).filter(m => m?.characterId && m.characterId !== character?.id);
   const beside = (character?.companions || []).map(c => typeof c === "string" ? c : c?.id).filter(id => (riders || []).includes(id));
   return { people, players, beside, count: 1 + people.length + players.length + beside.length };
@@ -123,9 +124,9 @@ export function ridersOf(character, { party = [], companionIds = null, riders = 
 /** ⛔ EVERYTHING THAT COULD CARRY THIS PARTY FROM HERE. → { riders, road, air, open, mountsShort, only }: the best road pace, the best flight, a door opened
  *  straight there (each `{ how, way, speed, name, by, craftId, toll, tell }` or null), how many mounts are lacking, and `only` — crafts that would carry the
  *  one who works them and leave the rest, in words. Pure. */
-export function carriersFor(character, { fromId = null, rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null } = {}) {
+export function carriersFor(character, { fromId = null, rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null, stay = null } = {}) {
   const R = paceRules(rules);
-  const who = ridersOf(character, { party, companionIds, riders });
+  const who = ridersOf(character, { party, companionIds, riders, stay });
   const reg = character?.npcRegistry || {};
   const found = [], only = [];
   const named = (id) => abilities?.[id]?.name || String(id).replace(/_/g, " ");
@@ -166,8 +167,8 @@ export function carriersFor(character, { fromId = null, rules = {}, abilities = 
 
 /** ⛔ CCODE-833: WHO KNOWS THE COUNTRY. Every craft in the party that eases open ground, each at the best rank anybody brings: `{ country, green, steep, water }`, each
  *  `{ share, by }` (whose, in words), and `water.reach`, how many cells of water they will cross. A craft that serves only its worker counts for a party of one. Pure. */
-export function guidesFor(character, { rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null } = {}) {
-  const O = paceRules(rules).overland, who = ridersOf(character, { party, companionIds, riders }), reg = character?.npcRegistry || {}, best = {};
+export function guidesFor(character, { rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null, stay = null } = {}) {
+  const O = paceRules(rules).overland, who = ridersOf(character, { party, companionIds, riders, stay }), reg = character?.npcRegistry || {}, best = {};
   const take = (list, by) => { for (const a of list) { const c = O.crafts[a.id]; if (!c || (a.rank < (c.alone || 0) && who.count > 1)) continue; if (!best[a.id] || a.rank > best[a.id].rank) best[a.id] = { rank: a.rank, by }; } };
   take(heldBy(character?.abilities), null);
   for (const m of who.people) { const p = reg[m.npcId] || {}, c = npcs?.[m.npcId] || {}; take(heldBy(p.abilities?.length ? p.abilities : p.sheet?.abilities?.length ? p.sheet.abilities : c.abilities), p.name || c.name || m.name || "someone with you"); }

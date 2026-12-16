@@ -131,7 +131,7 @@ import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbidd
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
-import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
+import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
 import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, rosterLine, levelOfPerson } from "./engine/fellowship.js";
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.53";
+const APP_VERSION = "2.39.54";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -8009,10 +8009,10 @@ const peopleHere = (names = (sceneState?.npcsPresent || []).map(n => n?.name)) =
  *  was added to every telling. A person of the company is here when the telling's list has them, or when it has none. A companion goes with you. The party's own seats still read `walkingWithMe`. */
 const companyHere = () => {
   const told = (sceneState?.npcsPresent || []).map(n => String((typeof n === "string" ? n : n?.name) || "").toLowerCase().trim()).filter(Boolean), first = s => s.split(/\s+/)[0];
-  return activeCompany(character).map(m => ({ id: m?.npcId, name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name })).filter(p => p.name && (!told.length || told.some(n => n === p.name.toLowerCase() || first(n) === first(p.name.toLowerCase()))));
+  return withYou(character).map(m => ({ id: m?.npcId, name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name })).filter(p => p.name && (!told.length || told.some(n => n === p.name.toLowerCase() || first(n) === first(p.name.toLowerCase()))));
 };
 const walkingHere = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...companyHere().map(p => p.name)].filter(Boolean);
-const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
+const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...withYou(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
 
 /** CCODE-777: the kinds of help my crafts are, for whoever I go with: the families of what I can do, and anybody with hands can strike. */
 const whatIDo = () => [...new Set([...familiesOfKit(character, fullCatalog(), FN_INDEX), ...contributionsOf(character)])];
@@ -12753,7 +12753,7 @@ const ideaHtml = (c) => (c.from?.name ? `<span class="idea-from">${esc(c.from.na
 const farHtml = (c) => { const p = c?.travelTo ? null : farQuestPlace({ label: c?.label }); return p ? `<span class="idea-from">${esc(p.name)} is about ${esc(daysWords(p.days))} from here: this asks about the road.</span>` : ""; };
 /** CCODE-803 (Aevi's §14): who is beside them and could have the thought they wouldn't: companions, and the people travelling with them. ⛔ Never another player's character: their ideas are their player's. */
 const besideMe = () => [...activeCompanions(character, CONTENT.companions).map(c => ({ id: c.id, name: c.name })),
-  ...activeCompany(character).map(m => ({ id: m.npcId, name: character.npcRegistry?.[m.npcId]?.name || CONTENT.npcs?.[m.npcId]?.name })).filter(p => p.name && (character.npcRegistry?.[p.id]?.status || "active") === "active")].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i);
+  ...withYou(character).map(m => ({ id: m.npcId, name: character.npcRegistry?.[m.npcId]?.name || CONTENT.npcs?.[m.npcId]?.name })).filter(p => p.name && (character.npcRegistry?.[p.id]?.status || "active") === "active")].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i);
 /** The kind of place they stand in, for what a craft has and hasn't been used in. */
 const groundKind = () => (character.currentLocationId ? placeKindOf(character.currentLocationId, { content: CONTENT }) : null);
 /** CCODE-807 (Erik): the list in the order the player's two settings ask for. `again` when they flipped one with the list already on the page. */
@@ -13296,7 +13296,7 @@ const casesOn = () => { try { const now = new URLSearchParams(location.search).g
 const casesNow = () => casesOn() && !!character && !activeEnc() && !tableOn();
 const questsNow = () => questsForGMView(character, CONTENT?.quests || null);
 /** Who goes with them, for whoever decides an answer: the companions are their own, and somebody who joined is a person with a story. */
-const goingAlong = () => [...activeCompanions(character, CONTENT.companions).map(c => ({ name: compName(c), what: String(c.role || "their companion").replace(/^Companion\s+[—-]\s+/, "their companion, ").slice(0, 120), own: true })), ...activeCompany(character).map(m => ({ name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name, what: "who walks with them" }))].filter(c => c.name);
+const goingAlong = () => [...activeCompanions(character, CONTENT.companions).map(c => ({ name: compName(c), what: String(c.role || "their companion").replace(/^Companion\s+[—-]\s+/, "their companion, ").slice(0, 120), own: true })), ...withYou(character).map(m => ({ name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name, what: "who walks with them" }))].filter(c => c.name);
 /** While a turn is applied, with its scene already in place: what it did with the open questions, what is still open, and the way back when one has ended. */
 function openQuestions(turn, { fresh = false } = {}) {
   if (!casesNow()) return;
@@ -14973,12 +14973,13 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
   applyStep("passageOps", () => {
     const said = applyPassageOps(character, turn.passageOps || [], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
-      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders() }).count });
+      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(), stay: character.journey && !character.journey.underway ? character.journey.stay || [] : [] }).count });
     if (!said.length) return;
     character._stepAsides = [...(character._stepAsides || []), ...said].slice(-4);
     replanHere();
   });
   const partyResult = applyStep("partyOps", () => applyPartyOps(character, turn.partyOps || [], { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder })) || { departed: [], proposed: [], notes: [] };
+  try { relayForStays(); } catch (err) { console.warn("[journey] who goes:", err?.message); }   // ⛔ CCODE-932 (P157): a no to the road, or a yes after it, and a planned road is laid again for who goes
   // ✅ CCODE-797 (Erik, 12-13: the ＋ "should somehow ask the person... as part of your next beat and action"): they were asked in this beat, and what they said in it is done
   let did797 = playerWords;
   { const how = turn._round ? "round" : "told";
@@ -18069,11 +18070,37 @@ function journeyPlanFor(destId, said = null, prefer = null) {
     const set833 = character.journey?.destId === destId && chosenWay(character.journey)?.kind === "country" ? "country" : null;
     const reg = character?.npcRegistry || {};
     const nameOf = (id) => reg[id]?.name || CONTENT.npcs?.[id]?.name || null;
+    // ⛔ CCODE-932 (Aevi's P157/F381): who stays when this road begins — the player's ticks, else each one's last word about going — rides nowhere and is fed by nobody
+    const same932 = character.journey?.destId === destId, picked = same932 && !character.journey.underway ? character.journey.picked || null : null;
+    const stay = same932 && character.journey.underway ? [] : roadStays(character, picked, absoluteWorldDay());
     return planJourney({ character, destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
-      worldDay: absoluteWorldDay(), companyNames: [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => nameOf(m?.npcId)).filter(Boolean)],   // CCODE-762: Vell's card said "alone" with Quill beside her
+      worldDay: absoluteWorldDay(), companyNames: [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...withYou(character).filter(m => !stay.includes(String(m?.npcId))).map(m => nameOf(m?.npcId)).filter(Boolean)], stay, picked,   // CCODE-762: Vell's card said "alone" with Quill beside her
       ...carriedBy772(), prefer: prefer || set833,
       said: said || (character.journey?.destId === destId ? character.journey.said : null) || null });   // CCODE-762: the word the player used for it
   } catch (err) { console.warn("[journey] plan skipped:", err?.message); return null; }
+}
+
+const and932 = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs.join("");
+/** ⛔ CCODE-932 (Aevi's P157/F381) — WHO GOES ON THE ROAD. Motet had just said "No. Not this road, and not now", and the card above it read "with Marrow, Sol Tidewell
+ *  and Motet Tidewell", three horses to hire. A planned road is laid again whenever who would go has changed: a no in the telling, a yes after it, or the player's tick.
+ *  The way they chose stays chosen where it is still offered. Returns the new plan, or null when nothing changed. */
+function relayForStays() {
+  const j = character?.journey; if (!j || j.underway) return null;
+  const now = roadStays(character, j.picked || null, absoluteWorldDay()), was = (j.stay || []).map(String);
+  if (now.length === was.length && now.every(id => was.includes(id))) return null;
+  const again = journeyPlanFor(j.destId);
+  if (!again) return null;
+  if ((again.options || []).some(o => o.key === j.chosenKey && o.kind === chosenWay(j)?.kind)) chooseWay(again, j.chosenKey, CONTENT.rules);
+  logJourney(again);
+  return again;
+}
+/** The card's row of who goes: everybody walking with them, a tick each. Somebody whose last word about going was no starts unticked, and says so. */
+function whoGoesHtml(j) {
+  const ppl = withYou(character); if (!ppl.length) return "";
+  const stay = new Set((j.stay || []).map(String)), nm = (id) => character.npcRegistry?.[id]?.name || CONTENT.npcs?.[id]?.name || id;
+  const saidNo = (id) => stay.has(id) && !Object.prototype.hasOwnProperty.call(j.picked || {}, id);
+  return `<div class="jc-line jc-who" role="group" aria-label="Who goes on this road"><span class="hint">Who goes:</span> ${ppl.map(m => { const id = String(m.npcId);
+    return `<label class="jc-tick"><input type="checkbox" data-journey-who="${esc(id)}"${stay.has(id) ? "" : " checked"}> ${esc(nm(id))}${saidNo(id) ? ` <span class="hint">(said no to this road)</span>` : ""}</label>`; }).join(" ")}${stay.size ? `<span class="hint jc-who-note">Whoever is unticked stays here, and is still of your company.</span>` : ""}</div>`;
 }
 
 /** Log a journey — the plan on the character, its one-step quest in the log (engine `logJourneyOn`). A new plan replaces the one before. */
@@ -18226,6 +18253,10 @@ async function setOutOnJourney() {
     return;
   }
   ensureLegsOn(plan, { locations: CONTENT.locations, character, rules: CONTENT.rules, abilities: fullCatalog(), content: CONTENT });
+  if (!plan.underway) {   // ⛔ CCODE-932 (P157): somebody said no since the road was laid, or came round — it is laid again for who goes, and looked over before anyone leaves
+    const again = relayForStays();
+    if (again) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, { aside: `Who goes has changed since the road was laid${again.stayNames?.length ? `: ${and932(again.stayNames)} ${again.stayNames.length === 1 ? "stays" : "stay"} here` : ""}. Look it over, then set out.` }); return; }
+  }
   const fresh671 = !plan.underway, way772 = chosenWay(plan);
   if (way772?.fee && !way772.paid) {   // ⛔ CCODE-772: a hired horse is paid for before it is ridden, in the money of the place
     const paid = payAt(character, way772.fee, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
@@ -18233,6 +18264,11 @@ async function setOutOnJourney() {
     way772.paid = saidPaid(paid);
   }
   beginRoadOn(plan, { worldDay: absoluteWorldDay() });
+  if (fresh671) {   // ⛔ CCODE-932 (P157): whoever stays is left here, still of the company; whoever goes walks on, wherever they had stayed before
+    const at932 = CONTENT.locations[character.currentLocationId]?.name || null;
+    const left = leaveBehind(character, plan.stay || [], { day: absoluteWorldDay(), placeName: at932 });
+    if (left.length) { plan.left = left; noteRoadOn(character, plan, `${and932(left)} ${left.length === 1 ? "stays" : "stay"}${at932 ? ` at ${at932}` : " behind"}.`, roadNoteOpts()); }
+  }
   if (fresh671 && way772?.paid) noteRoadOn(character, plan, `Paid ${way772.paid} for ${way772.carrier?.name || "the ride"}.`, roadNoteOpts());
   if (fresh671 && way772?.carrier?.craftId && !way772.carrier.by) recordUse(character, [way772.carrier.craftId], { day: absoluteWorldDay() });   // a craft that carries a road is practised by it
   // ✅ AEVI's words (Erik's ruling 2): the passage is taken at the coastal end — said once, on the road's own record
@@ -18437,6 +18473,7 @@ async function travelTo(locId, { cost } = {}) {
   // SNG-273: a closing world makes the ROADS cost more. ✅ CCODE-772: that is a journey's to count (`planJourney`'s `slow`); the only `cost` given here is a gate's, and a gate is no road
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day); // §2: returning to a grown place keeps it alive
   addKnownPlace(locId); // SNG-117: somewhere you've been is known
+  takeAlongFrom(character, character.currentLocationId);   // ⛔ CCODE-932: whoever stayed here comes along now that you have come back for them
   character.currentLocationId = locId;
   sceneTurns = endOfScene();
   character.activeScene = null;
@@ -32712,7 +32749,7 @@ function renderPlay(turn, opts = {}) {
         return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span></div>`; }).join("")}</div>` : "";
       // CCODE-748 (F26): somebody who would come if asked is not yet an ally, so the two stopped sharing a heading
       const allyBody = (roster.length || recruitable.length) ? `<div class="company-group">${roster.length ? `<div class="sys-label">Allies</div>` : ""}${
-        roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer: while they are with you, you can learn this people's highest crafts (capstones)">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
+        roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}${r.stayedAt ? ` <span class="hint">· stayed at ${esc(CONTENT.locations?.[r.stayedAt.locationId]?.name || r.stayedAt.placeName || "where you left them")}</span>` : ""}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer: while they are with you, you can learn this people's highest crafts (capstones)">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
       }${askable.length ? `<div class="sys-label">Here, and might come if asked</div>` : ""}${askable.map(p => `<div class="company-row" title="${esc(p.label || "at your side")}"><span class="company-name">${esc(p.name)}</span><span class="company-badge hint">${esc(p.label || "at your side")}</span><span class="company-actions"><button class="company-action recruit${asking797.has(p.id) ? " on" : ""}" data-recruit="${esc(p.id)}" aria-pressed="${asking797.has(p.id)}" aria-label="Ask ${esc(p.name)} to walk with you" title="${asking797.has(p.id) ? "You'll ask them with what you do next. Tap to leave it" : "Ask them to walk with you, with what you do next"}">${asking797.has(p.id) ? "asking" : "＋"}</button></span></div>`).join("")}${nearby.length ? `<div class="sys-label">Nearby, not in this scene</div><div class="hint">${nearby.slice(0, 8).map(p => esc(p.name)).join(", ")}${nearby.length > 8 ? ` and ${nearby.length - 8} more` : ""}. Go to them to ask.</div>` : ""}</div>` : "";
       // ⛔ SNG-355 §1d — THOSE WHO TRAVELLED WITH YOU. Departure is a status now, so the roster can say
       // what it never could: who walked with you, and for how long. Aevi: a companion panel that cannot
@@ -33236,6 +33273,7 @@ function renderPlay(turn, opts = {}) {
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
       ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => { const short = !!o.fee && !o.paid && !coversHere(o.fee); return `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}"${short ? " disabled" : ""}>${esc(wayWords(o))}${short ? ": more than you have" : ""}</button>`; }).join("")}</div>` : ""}
       ${j.only?.length ? `<div class="jc-line hint">${esc(j.only.join(". "))}.</div>` : ""}
+      ${whoGoesHtml(j)}
       <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy" ${coversHere(j.buy.value) ? "" : "disabled"}>Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}${coversHere(j.buy.value) ? "" : ": more than you have"}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
     </div>`;
   }
@@ -33665,6 +33703,12 @@ function renderPlay(turn, opts = {}) {
   const journeyFace = document.getElementById("journey-face-leg"); if (journeyFace) journeyFace.onclick = () => faceLegPlan();
   const journeyAround = document.getElementById("journey-around"); if (journeyAround) journeyAround.onclick = () => goAroundDanger();
   const journeyEnd = document.getElementById("journey-end"); if (journeyEnd) journeyEnd.onclick = () => endJourneyHere();
+  for (const b of app.querySelectorAll("[data-journey-who]")) b.onchange = () => {   // ⛔ CCODE-932 (P157): the tick is the player's, and the road is laid again for who goes
+    const j = character.journey; if (!j || j.underway) return;
+    j.picked = { ...(j.picked || {}), [b.dataset.journeyWho]: !!b.checked };
+    relayForStays(); saveCharacter(character);
+    renderPlay(character.activeScene?.lastTurn || null, {});
+  };
   for (const b of app.querySelectorAll("[data-journey-way]")) b.onclick = () => {
     chooseWay(character.journey, b.dataset.journeyWay, CONTENT.rules); refreshJourneyQuest(); saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, {});

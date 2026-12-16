@@ -2169,6 +2169,11 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .journey-card .jc-head { margin-bottom: 4px; }
 .journey-card .jc-line { color: var(--ink); line-height: 1.45; }
 .journey-card .jc-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* CCODE-932 (P157): who goes on the road, a tick each; a tap target of 44px on a phone */
+.journey-card .jc-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; }
+.journey-card .jc-tick { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+.journey-card .jc-tick input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent, #c9a227); }
+.journey-card .jc-who-note { flex-basis: 100%; }
 .journey-card .jc-ways .opt.on { border-color: var(--accent, #c9a227); }
 .journey-card .jc-ways .opt:disabled { opacity: .65; cursor: default; }   /* Aevi U40: a ride the purse can't cover says so and can't be picked */
 .journey-card .jc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

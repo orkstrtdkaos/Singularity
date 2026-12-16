@@ -285,11 +285,11 @@ function stretchesOf(way, toId, { G, f, O, stops, nameFrom, nameTo, locations, u
  *  `avoid` is a kind of ground to keep off (the way round an obstacle). Returns an option as `planJourney` takes one, with `stretches`, `guides` (whose crafts ease it) and
  *  `round` (how many times the straight line the road is), or null. Pure. */
 export function overlandOption({ character, fromId, destId, locations = {}, content = null, ground = content?.openGround || null, rules = {}, abilities = {}, npcs = {}, party = [],
-  companionIds = null, riders = null, roadDays = null, roadPace = 1, carrier = null, march = 0, avoid = null, knows = () => false } = {}) {
+  companionIds = null, riders = null, stay = null, roadDays = null, roadPace = 1, carrier = null, march = 0, avoid = null, knows = () => false } = {}) {
   const O = paceRules(rules).overland, from = locations[fromId], to = locations[destId], G = openGround(ground);
   if (!G || !at(from) || !at(to) || Number(from.worldPos.depth) || Number(to.worldPos.depth)) return null;
   const by = carrier && carrier.how !== "machine" ? carrier : null;   // a machine keeps to the road
-  const guides = guidesFor(character, { rules, abilities, npcs, party, companionIds, riders });
+  const guides = guidesFor(character, { rules, abilities, npcs, party, companionIds, riders, stay });
   const straight = apart(at(from), at(to)) * DAYS_PER_DEGREE, road = Number(roadDays) > 0 ? Number(roadDays) : null, round = road && straight > 0 ? road / straight : null;
   const skilled = Object.values(guides).some(g => g.share > 0);
   if (round != null && round < O.over && !skilled) return null;   // the road is no long way round, and nobody here would sooner leave it

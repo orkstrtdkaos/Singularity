@@ -19,7 +19,7 @@
 // PURE. Every function reads the character and content and returns data; the writers stay `recruit`/`partCompany` in company.js.
 import { contingentsOf, bandCan, bandStrength, resolvedUnit, legionParts, leaderOf, leaderBonusOf, kitSummary, onMissionWith } from "./melee.js";   // CCODE-405/406 · CCODE-445: a legion reads through its parts, and its leader is priced
 import { unitCarriedSubstrate } from "./substrate.js";   // CCODE-408: what it carries that moves the ground
-import { activeCompany, bondAllowsForward } from "./company.js";
+import { activeCompany, bondAllowsForward, withYou, stayedAway } from "./company.js";
 import { companyPlaces } from "./ladder.js";
 import { derivedLevel, authoredFor } from "./npcsheet.js";
 import { walkingDays, bearingBetween } from "./worldmap.js";
@@ -150,7 +150,8 @@ function resolvedContingentsFor(all, b, lopts) {
 function memberRows(character, { content = {}, worldDay = null, cfg = null, includeHands = true } = {}) {
   const npcs = content?.npcs || {};
   const reg = character?.npcRegistry || {};
-  const side = new Set(activeCompany(character).map(m => m.npcId));
+  const side = new Set(withYou(character).map(m => m.npcId));   // ⛔ CCODE-932: somebody who stayed behind is not at your side
+  const stayed = new Map(activeCompany(character).filter(m => stayedAway(m, character?.currentLocationId)).map(m => [String(m.npcId), m.staysAt]));
   // ⛔ THE MERGED BAG, NOT THE RAW SUB-BLOCK. `rules.npcStanding` is where `state.js` merges the authored
   // `tier_signals` table in; `rules.resolution.npcStanding` is the file's own copy and carries `tierFloor`
   // WITHOUT the signals. Reading the wrong one made `tierFromRole` return null for everyone, so every person
@@ -183,7 +184,7 @@ function memberRows(character, { content = {}, worldDay = null, cfg = null, incl
         level: levelOfPerson(character, id, { content, worldDay, cfg: sheetCfg }),   // CCODE-406: the one answer, so no two surfaces disagree
         atSide: side.has(id),
         quality: num(c.quality, u.quality),
-        entry, authored, seatId: u.seatId,
+        entry, authored, seatId: u.seatId, ...(stayed.has(id) ? { stayed: stayed.get(id) } : {}),
       });
     }
   }
@@ -205,7 +206,8 @@ export function atSideRows(character, opts = {}) { return memberRows(character, 
 export function wherePerson(row, { locations = {}, generated = {}, holdings = [], hereId = null, worldDay = null } = {}) {
   if (row?.atSide) return { line: "here, with you", basis: "at your side", locationId: hereId || null, days: 0 };
   const e = row?.entry || {};
-  const pick = e.lastSeen?.locationId ? { id: e.lastSeen.locationId, basis: "last seen", day: num(e.lastSeen.day, null) }
+  const pick = row?.stayed?.locationId ? { id: row.stayed.locationId, basis: "stayed behind", day: num(row.stayed.day, null) }   // ⛔ CCODE-932: where you left them
+    : e.lastSeen?.locationId ? { id: e.lastSeen.locationId, basis: "last seen", day: num(e.lastSeen.day, null) }
     : row?.authored?.homeLocation ? { id: row.authored.homeLocation, basis: "home" }
     : row?.seatId ? { id: row.seatId, basis: "with the band" }
     : e.firstMet?.locationId ? { id: e.firstMet.locationId, basis: "where you met", day: num(e.firstMet.day, null) }
@@ -226,7 +228,7 @@ export function wherePerson(row, { locations = {}, generated = {}, holdings = []
   const bear = from && where.pos ? bearingBetween(from, where.pos) : null;
   const far = days == null ? "" : `, ${dayWord(days)}${bear?.phrase ? ` ${bear.phrase}` : ""}`;
   return {
-    line: `${seat ? "with the band at" : "at"} ${where.name}${far}${stale}`,
+    line: `${seat ? "with the band at" : pick.basis === "stayed behind" ? "stayed at" : "at"} ${where.name}${far}${stale}`,
     basis: pick.basis, locationId: where.id, bearing: bear?.phrase || null,
     days: days == null ? null : Math.round(days * 10) / 10,
   };

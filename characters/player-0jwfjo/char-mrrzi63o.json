@@ -1690,6 +1690,17 @@
             "want": "to hear what the bare-headed man answers, and whether his voice matches what the dog already told me",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 8,
+            "scene": "8:8",
+            "turn": 40,
+            "did": "served",
+            "by": 0,
+            "how": "you called plain across the water, slow, and read the man's answer without rushing",
+            "want": "to know if the bare-headed man is truly alone and what he carries before Brynjar decides anything",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ]
       },
@@ -12280,8 +12291,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797381130547,
-  "rev": 483,
+  "updatedAt": 1797381169614,
+  "rev": 486,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14212,15 +14223,15 @@
     },
     "n": 40,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 24,
-    "asked": 24,
+    "beats": 25,
+    "asked": 25,
     "failed": 0,
-    "ms": 44735,
-    "read": 35734,
-    "wrote": 3133,
+    "ms": 46407,
+    "read": 37447,
+    "wrote": 3231,
     "up": 7,
     "down": 3,
-    "held": 7,
+    "held": 8,
     "talk": 0,
     "moves": [
       {
@@ -14427,6 +14438,18 @@
         "now": 2,
         "want": "to hear what the bare-headed man answers, and whether his voice matches what the dog already told me",
         "how": "you read the boat and the man without shouting, and spoke low to carry",
+        "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 2,
+        "by": 0,
+        "now": 2,
+        "want": "to know if the bare-headed man is truly alone and what he carries before Brynjar decides anything",
+        "how": "you called plain across the water, slow, and read the man's answer without rushing",
         "held": "one scene moves them once",
         "from": "mind"
       }
@@ -15136,7 +15159,50 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Ragnar Solmyr left the Marchward before dawn widdershins to reach the valley by a faster road than the keel's water route, carrying word he could not write on the board. He sent the bare-headed scout north by light boat to intercept Brynjar with instructions: meet him face to face at the first landing north, where he will speak what cannot be spoken across open water. Ragnar…. Ragnar carries knowledge of what waits in the valley and what Brynjar must know before entering it. The cord's debt, Kjotve's reach, the Wardhouse authority—all move on Brynjar now. Ragnar cannot trust the message to…",
+      "clues": [
+        {
+          "what": "The chalk-board at the Hub Hall, with Brynjar's message and any answer Ragnar left after reading it",
+          "where": "The Hub Hall at the Marchward"
+        },
+        {
+          "what": "The grey-bearded Redline man's account of which direction Ragnar took and what he carried when he left at first light",
+          "where": "The fire-pits at the Marchward, with the man who saw Ragnar depart"
+        },
+        {
+          "what": "The bare-headed scout's route: where he put out from the north shore and whether his boat bore any mark or sign that places him",
+          "where": "The north shore slipway where the light boat launched, or in questioning the scout himself"
+        },
+        {
+          "what": "What Ragnar said to Doss Halveck when he paid and left before dawn—whether he named a destination or spoke of waiting ahead",
+          "where": "Doss Halveck at the Mudrun, if Brynjar returns or sends word"
+        },
+        {
+          "what": "The scout's second word, spoken face to face at the first landing: what Ragnar sent him to say, and whether it names the valley or names another place entirely",
+          "where": "The bare-headed man's own mouth, at the first landing where the keel puts in"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "brynjar-andyrsson-thread",
+        "name": "Brynjar Andyrsson's Question"
+      },
+      "why": "Ragnar is in the quest itself—he stands at the edge of what broke Brynjar's world and what might remake it. He cannot send the second word; he must speak it.",
+      "herring": "The two watchers on the north slipway signalled up the bank as the keel passed, and the light boat kept pace astern like a raider's shadow. It seems the Wardhouse authority is hunting Brynjar and laying traps ahead.",
+      "really": "Ragnar and Brynjar are not separated by betrayal or doubt. Ragnar chose the faster road because he needs to reach the valley first, to prepare ground or to meet something that is already moving. He sent the scout not as a hunter but as a…",
+      "end": "The scout tells Brynjar what Ragnar sent him to carry, either at the first landing or when the keel slows. Ragnar's second message is either a warning, a naming, or a direction—something that cannot be overheard or misread at distance.",
+      "left": {
+        "how": "obvious",
+        "what": "Ragnar's trail from the Marchward goes cold as it has gone cold, but if Brynjar does not meet the scout or hear Ragnar's second word within four days, Ragnar will come back down the valley road to find him, carrying the word himself.",
+        "days": 4
+      },
+      "by": [
+        "Ragnar Solmyr"
+      ],
+      "since": 8,
+      "filed": 15
     }
   ],
   "_caseNo": 19,
@@ -15844,15 +15910,15 @@
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 11,
+    "asked": 12,
     "failed": 0,
-    "ms": 19322,
-    "read": 28019,
-    "wrote": 1130,
+    "ms": 21234,
+    "read": 30993,
+    "wrote": 1244,
     "against": 1,
     "out": 8,
     "untold": 0,
-    "dropped": 2,
+    "dropped": 3,
     "log": [
       {
         "day": 8,
@@ -15959,6 +16025,12 @@
         "day": 8,
         "kind": "out",
         "words": "read the two on the slipway as waiting on someone who is no longer coming from the narrows",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "Ragnar left before first light deliberately, moving widdershins away from the north road",
         "why": "those words aren't in the telling"
       }
     ]

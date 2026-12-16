@@ -1578,37 +1578,6 @@
       {
         "day": 5,
         "worldDay": 168,
-        "text": "The Glad Dissolution has stopped spending themselves on The Second Manifestation.",
-        "tier": "murmur",
-        "section": "world",
-        "figureId": "the_glad_dissolution",
-        "arcId": "arc_manifestation_storm",
-        "locationId": "the_churn_edge",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 5,
-        "worldDay": 168,
-        "text": "Cinder the Unshadowed: Cinder the Unshadowed quietly took on a duty the absent one used to carry and kept at it for three days without being asked.",
-        "tier": "ambient",
-        "section": "world",
-        "figureId": "person-daf1562a9d614dae",
-        "locationId": "the_blaze",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 5,
-        "worldDay": 168,
-        "text": "Kirra Bywater the Distance has hit trouble — Kirra Bywater made a small attempt to stand out and was met with an offhand comparison to the one who was wanted first, which stung and set her back.",
-        "tier": "event",
-        "section": "world",
-        "figureId": "person-efeb8943b0a0dd2b",
-        "locationId": "the_long_span",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 5,
-        "worldDay": 168,
         "text": "Cevaine has taken up Yielding Presence — the story showed it, and now it is theirs.",
         "tier": "event",
         "section": "world"
@@ -1774,11 +1743,50 @@
         "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "The Choirmaster Who Would Not Return broke Halcyon, Who Built One Perfect Thing — a stranger, and now an enemy. Halcyon is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_unbodied_choir_master",
+        "loserId": "halcyon_the_finished",
+        "outcome": "wounded",
+        "locationId": "the_thinning",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "The One With a Hundred Faces broke Halvex Coil, the Rewriter — a stranger, and now an enemy. Halvex Coil is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_hundred_faces",
+        "loserId": "halvex_coil",
+        "outcome": "wounded",
+        "locationId": "the_hall_of_mirrors",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "Halvex Coil, the Rewriter broke Maren Ossitide, Who Buried the Drowned Year, and it was personal. Maren Ossitide is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halvex_coil",
+        "loserId": "maren_ossitide",
+        "outcome": "wounded",
+        "locationId": "the_service_ways",
+        "placedBy": "winnerId"
       }
     ],
     "unseenNews": [],
-    "lastGenCount": 4056,
-    "lastSharedReadAt": "2026-12-16T00:17:19.147Z",
+    "lastGenCount": 4057,
+    "lastSharedReadAt": "2026-12-16T01:52:38.599Z",
     "lastTickWorldDay": 169,
     "lastCanonWorldDay": 169,
     "pressureQueue": [
@@ -6945,12 +6953,15 @@
         "sinceWorldDay": 168
       },
       "halcyon_the_finished": {
-        "status": "stopped",
+        "status": "wounded",
         "stoppedUntilDay": 47,
         "stoppedBy": "the_unbodied_choir_master",
+        "sinceWorldDay": 169,
+        "woundedUntilDay": 177,
+        "woundedBy": "the_unbodied_choir_master",
         "fateBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
+          "characterId": "char-mxlyr5pq",
+          "name": "Maren Tollaway"
         }
       },
       "the_unravelled_mind": {
@@ -7019,14 +7030,14 @@
       },
       "halvex_coil": {
         "status": "wounded",
-        "woundedUntilDay": 176,
-        "woundedBy": "the_long_grudge",
-        "sinceWorldDay": 168,
+        "woundedUntilDay": 177,
+        "woundedBy": "the_hundred_faces",
+        "sinceWorldDay": 169,
         "stoppedUntilDay": 171,
         "stoppedBy": "the_long_grudge",
         "fateBy": {
-          "characterId": "char-mxkh6igz",
-          "name": "Vell Saumblau"
+          "characterId": "char-mxlhmu68",
+          "name": "Test — describe 2026-12-13"
         }
       },
       "the_appetite": {
@@ -7339,9 +7350,15 @@
       },
       "maren_ossitide": {
         "status": "wounded",
-        "sinceWorldDay": 82,
-        "woundedUntilDay": 90,
-        "woundedBy": "the_gate_that_gapes"
+        "sinceWorldDay": 169,
+        "woundedUntilDay": 177,
+        "woundedBy": "halvex_coil",
+        "stoppedUntilDay": 172,
+        "stoppedBy": "the_raw_chord",
+        "fateBy": {
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
+        }
       },
       "the_still_lattice": {
         "status": "stopped",
@@ -7355,11 +7372,12 @@
       },
       "the_last_walker": {
         "status": "stopped",
-        "stoppedUntilDay": 42,
-        "stoppedBy": "the_weeping_archive",
+        "stoppedUntilDay": 172,
+        "stoppedBy": "the_starless",
+        "sinceWorldDay": 169,
         "fateBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "the_farwalker": {
@@ -7389,13 +7407,15 @@
         }
       },
       "the_glad_dissolution": {
-        "status": "wounded",
-        "sinceWorldDay": 87,
+        "status": "stopped",
+        "sinceWorldDay": 169,
         "woundedUntilDay": 95,
         "woundedBy": "vessa_truename",
+        "stoppedUntilDay": 172,
+        "stoppedBy": "the_still_lattice",
         "fateBy": {
-          "characterId": "char-mrum8y4d",
-          "name": "Loki"
+          "characterId": "char-mxlyr5pq",
+          "name": "Maren Tollaway"
         }
       },
       "the_archive_that_walks": {
@@ -9447,7 +9467,7 @@
       }
     },
     "fatesReadWorldDay": 169,
-    "updatesToldTo": "2.39.31",
+    "updatesToldTo": "2.39.34",
     "newsLog": [
       {
         "day": 4,
@@ -11020,6 +11040,56 @@
         "worldDay": 169,
         "text": "The game was updated to v2.39.31 — 6 fixed, 1 changed.",
         "loggedAt": "2026-12-16T00:17:24.342Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "The Choirmaster Who Would Not Return broke Halcyon, Who Built One Perfect Thing — a stranger, and now an enemy. Halcyon is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_unbodied_choir_master",
+        "loserId": "halcyon_the_finished",
+        "outcome": "wounded",
+        "locationId": "the_thinning",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-16T01:52:42.861Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "The One With a Hundred Faces broke Halvex Coil, the Rewriter — a stranger, and now an enemy. Halvex Coil is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_hundred_faces",
+        "loserId": "halvex_coil",
+        "outcome": "wounded",
+        "locationId": "the_hall_of_mirrors",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-16T01:52:42.861Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "Halvex Coil, the Rewriter broke Maren Ossitide, Who Buried the Drowned Year, and it was personal. Maren Ossitide is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halvex_coil",
+        "loserId": "maren_ossitide",
+        "outcome": "wounded",
+        "locationId": "the_service_ways",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-16T01:52:42.861Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.34",
+        "worldDay": 169,
+        "text": "The game was updated to v2.39.34 — 3 fixed, 1 changed.",
+        "loggedAt": "2026-12-16T01:52:42.861Z"
       }
     ],
     "seatsTaken": {
@@ -12954,8 +13024,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380244353,
-  "rev": 438,
+  "updatedAt": 1797385962866,
+  "rev": 441,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14153,8 +14223,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 6
     },
@@ -14208,7 +14278,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 5
@@ -14307,18 +14377,24 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 5,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 14
+      },
+      "shrankDay": 6
     },
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "expand",
+      "wins": 0,
+      "winHow": null,
       "lossFrom": null,
       "lossHow": null,
-      "losses": 0
+      "losses": 0,
+      "grownHeads": 14,
+      "grewDay": 6
     },
     "power_flesh_temple": {
       "lastVerb": "protect",
@@ -14342,7 +14418,7 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_harvest_hand": {
@@ -14398,14 +14474,18 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 6
     },
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 6
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "patrol",
@@ -14450,8 +14530,10 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 5,
+      "grewDay": 6
     },
     "power_anvilhall": {
       "lastVerb": "protect",
@@ -14510,7 +14592,7 @@
     "power_tidewrought": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 5

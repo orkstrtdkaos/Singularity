@@ -12435,8 +12435,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382022414,
-  "rev": 558,
+  "updatedAt": 1797382023262,
+  "rev": 559,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13015,7 +13015,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 83,
+    "the_center": 84,
     "the_palelands": 3
   },
   "practice": {
@@ -13587,7 +13587,7 @@
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797381794445,
+  "syncedAt": 1797382022414,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -14480,9 +14480,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 41,
+    "acts": 42,
     "sent": {
-      "scene": 40,
+      "scene": 41,
       "journey": 1
     },
     "missed": 1,
@@ -16153,40 +16153,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 25,
+    "asked": 26,
     "failed": 0,
-    "ms": 29334,
-    "read": 78646,
-    "wrote": 1069,
-    "gave": 136,
+    "ms": 30486,
+    "read": 81993,
+    "wrote": 1120,
+    "gave": 142,
     "untold": 18,
     "over": 5,
     "last": [
-      {
-        "at": "2026-12-16T00:41:31.624Z",
-        "ms": 1093,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Torvald Brannock Heath: Noted aloud that the oarsman named the first landing before and the second now."
-          },
-          {
-            "text": "The bare-headed man in the light boat called back that Ragnar waits north of the narrows at the second landing, not…"
-          },
-          {
-            "text": "Brynjar gave Torvald the plain reason for slowing: the light boat's man carries Ragnar's second word, which names…"
-          },
-          {
-            "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked…"
-          }
-        ],
-        "over": [
-          [
-            "The light boat fell three lengths astern when the keel surged; its man called that Ragnar will be at the first landing.",
-            "The bare-headed man in the light boat called back that Ragnar waits north of the narrows at the second landing, not…"
-          ]
-        ]
-      },
       {
         "at": "2026-12-16T00:42:52.014Z",
         "ms": 1106,
@@ -16310,20 +16285,45 @@
             "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked…"
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:47:19.182Z",
+        "ms": 1152,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About Torvald Brannock Heath: Brynjar's read of the swell matches his own count"
+          },
+          {
+            "text": "Torvald Brannock Heath: counted the same four-and-a-slack rhythm Brynjar read, and now wants a clean count and a name…"
+          },
+          {
+            "text": "Off the second landing the swell comes in sets of four, the fourth steepest, and the smooth run to the right goes…"
+          },
+          {
+            "text": "Ragnar Solmyr left before first light and drew pursuit west on purpose, to keep it off Brynjar's road; he changed the…"
+          },
+          {
+            "text": "The bare-headed man in the light boat says Ragnar is waiting north of the grey keel, and will give Ragnar's second…"
+          },
+          {
+            "text": "Brynjar gave Torvald the plain reason for slowing: the light boat's man carries Ragnar's second word, which names…"
+          }
+        ]
       }
     ]
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 24,
+    "asked": 25,
     "failed": 1,
-    "ms": 46356,
-    "read": 67762,
-    "wrote": 3100,
+    "ms": 48933,
+    "read": 71130,
+    "wrote": 3264,
     "against": 1,
     "out": 13,
     "untold": 0,
-    "dropped": 13,
+    "dropped": 15,
     "log": [
       {
         "day": 8,
@@ -16512,18 +16512,6 @@
       {
         "day": 8,
         "kind": "out",
-        "words": "I want to see how he pitches it — a man who shouts everything doesn't know the value of what he carries.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 8,
-        "kind": "against",
-        "words": "Brynjar's order to ease the sheet and let the light boat come alongside failed; Torvald will not ease it until Brynjar gives him a reason.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 8,
-        "kind": "out",
         "words": "I'm already half-decided the man is clean; I want to hear Brynjar say it first.",
         "why": "those words aren't in the telling"
       },
@@ -16568,6 +16556,18 @@
         "kind": "out",
         "words": "The steep short break close under the landing, and a darker run to the right where the water runs smooth and slick and the swell does not stand up at all.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "I am slower on wet deck than I was ten years ago, and I know it",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "the wet scramble up that stone worries me more than the channel does",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 5,
@@ -16575,24 +16575,12 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 24,
+    "asked": 25,
     "failed": 0,
-    "ms": 119990,
-    "read": 75563,
-    "wrote": 4236,
+    "ms": 124198,
+    "read": 78878,
+    "wrote": 4395,
     "last": [
-      {
-        "at": "2026-12-16T00:38:20.859Z",
-        "who": "Torvald Brannock Heath",
-        "ms": 4710,
-        "wants": "to hear the shape of what waits at the other end, enough to know what I'm putting the keel into",
-        "feels": "satisfied — that is a reason a man can stand on",
-        "fears": "",
-        "refuses": "",
-        "does": "eases the sheet hand over hand, smooth and unhurried, calls the count once to the crew, and lets the light boat close the gap",
-        "says": "That's a reason. Hold your count steady — I'll bring him up.",
-        "hides": "that I was waiting for exactly that; a man who walks in blind is a man who walks the crew in blind"
-      },
       {
         "at": "2026-12-16T00:39:40.521Z",
         "who": "Torvald Brannock Heath",
@@ -16700,6 +16688,18 @@
         "does": "watch Brynjar read the swell; keep the sheet exactly where it is; say nothing yet — the window will speak for itself",
         "says": "\"There. That's the calm between sets. Count now or we wait for the next one.\"",
         "hides": "that I am relieved he read it himself, because I did not want to say it twice"
+      },
+      {
+        "at": "2026-12-16T00:47:22.252Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 4208,
+        "wants": "one clean count and a name before I move anything",
+        "feels": "steady; the water is readable, the man is close but not ready yet",
+        "fears": "",
+        "refuses": "to sheet in without a count and a name for who lands first",
+        "does": "eases the sheet a half-count, lets the keel breathe, eyes fixed on the smooth run",
+        "says": "Half-count. Read it. Then I want your name and your count together, or she stays here.",
+        "hides": "that my hands are slower than my eyes on a wet sheet"
       }
     ],
     "pairs": [],
@@ -16709,18 +16709,11 @@
       "same": 0
     },
     "scenes": {
-      "turns": 24,
-      "people": 24,
-      "ms": 119998,
+      "turns": 25,
+      "people": 25,
+      "ms": 124206,
       "over": 2,
       "last": [
-        {
-          "at": "2026-12-16T00:40:10.012Z",
-          "full": 1,
-          "short": 0,
-          "ms": 4594,
-          "slowest": 4593
-        },
         {
           "at": "2026-12-16T00:41:03.473Z",
           "full": 1,
@@ -16769,6 +16762,13 @@
           "short": 0,
           "ms": 5826,
           "slowest": 5826
+        },
+        {
+          "at": "2026-12-16T00:47:22.252Z",
+          "full": 1,
+          "short": 0,
+          "ms": 4208,
+          "slowest": 4208
         }
       ]
     }
@@ -16863,5 +16863,11 @@
       "beat": 113,
       "uses": 0
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

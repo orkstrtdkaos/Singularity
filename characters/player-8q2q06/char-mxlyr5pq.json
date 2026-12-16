@@ -128,7 +128,7 @@
   "maxHealth": 88,
   "health": 88,
   "maxEnergy": 182,
-  "energy": 149,
+  "energy": 147,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -509,126 +509,137 @@
         "degree": "success",
         "at": "2026-12-16T14:51:55.306Z",
         "day": 9
+      },
+      {
+        "player": "Step ashore with Motet and take the middle track toward the shingle bend",
+        "summary": "Maren and Motet left the chain-ferry's far apron and walked the middle track through the reeds toward the shingle bend, Marrow hopping ahead.",
+        "narration": "You step off the flat onto the far apron, and the planks give way almost at once to wet shingle and reed-mud. Motet comes down beside you, the leaf and strap pinned under her arm, and does not offer a hand or ask for one. Marrow drops from the bow post, flaps twice and lands on a stump at the mouth of the middle track. Behind you Aubade drops the chain-hook into its cradle and stays at the bow, one boot on the rail, watching you go in.\n\nThe track is a pair of old ruts running between walls of reed, the water standing in them grey and cold to the ankle. The reed-heads meet overhead and drip on your shoulders. You walk in single file, because the ruts allow nothing else, and you take the left rut so that Motet has the right. Her lips move once on the count and stop. The ruts bend left in a long arc, then straighter, then left again a little further than before. Marrow goes ahead in short hops, stopping every few lengths to look back at you.\n\nThe reeds thin, and the air changes. It is saltier and flatter, and you hear water working over shingle somewhere ahead, a slow dragging sound that rises and falls. Past the next bend the track opens onto bare stones, and at the edge of the reeds the first cord-wrapped cobble lies in the mud, laid by a hand and left there.",
+        "at": "2026-12-16T14:52:25.633Z",
+        "day": 9,
+        "names": [
+          {
+            "k": "p",
+            "id": "motet-tidewell-brine-stair",
+            "name": "Motet Tidewell",
+            "said": "Motet",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You say it to Motet first, low, and let her take the words without answering. Then you turn your face to the bow. \"You've been keeping something about her road to yourself since last night, and I let you. We're nearly over. What is it?\"\n\nAubade's hands don't stop on the chain. Three links come up dripping, four, and the flat slides on toward the dark seam of the apron. Then the haul slows. He sets his boot against the rail and speaks to the water ahead of him. \"I told you I didn't watch her face. That's so. I watched where she looked.\" Another link. \"She stood on the far apron and looked up the middle track, and she didn't look at the salt-works road once. And I'll say the rest, since you're asking me plain. When the tide's right out, the middle track runs down to a shingle bend where the strand road comes closest to the water. She asked me what hour the tide turns there. Nobody asks that who means to be walking past.\"\n\nMotet has gone very still on the thwart, the leaf pressed flat under her arm. Marrow lifts its head out of its feathers and says nothing. Aubade finally glances back at you, wet-faced, and there is something loosened in how he does it. \"I didn't say it last night because it would have sent you off in the dark. It was a long way, and she isn't hard to find in daylight. She'll be sitting. She always sat, in my hut.\"\n\nThe bow bumps the far apron, and the chain goes slack in its cradle. Ahead of you the middle track goes into the reeds, grey and dripping, toward a bend of shingle you can't see yet.",
-      "sceneSummary": "Maren pressed Aubade on what he held back; he named the shingle bend on the middle track where Ysenkar asked the tide's hour, and the flat reached the far landing.",
+      "narration": "You step off the flat onto the far apron, and the planks give way almost at once to wet shingle and reed-mud. Motet comes down beside you, the leaf and strap pinned under her arm, and does not offer a hand or ask for one. Marrow drops from the bow post, flaps twice and lands on a stump at the mouth of the middle track. Behind you Aubade drops the chain-hook into its cradle and stays at the bow, one boot on the rail, watching you go in.\n\nThe track is a pair of old ruts running between walls of reed, the water standing in them grey and cold to the ankle. The reed-heads meet overhead and drip on your shoulders. You walk in single file, because the ruts allow nothing else, and you take the left rut so that Motet has the right. Her lips move once on the count and stop. The ruts bend left in a long arc, then straighter, then left again a little further than before. Marrow goes ahead in short hops, stopping every few lengths to look back at you.\n\nThe reeds thin, and the air changes. It is saltier and flatter, and you hear water working over shingle somewhere ahead, a slow dragging sound that rises and falls. Past the next bend the track opens onto bare stones, and at the edge of the reeds the first cord-wrapped cobble lies in the mud, laid by a hand and left there.",
+      "sceneSummary": "Maren and Motet left the chain-ferry's far apron and walked the middle track through the reeds toward the shingle bend, Marrow hopping ahead.",
       "choices": [
         {
-          "label": "Step ashore with Motet and take the middle track toward the shingle bend",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
+          "label": "Stop at the edge of the reeds and read the shingle bend before stepping out onto it",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
           "difficulty": "easy",
           "intentTags": [
-            "travel",
+            "scout",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
+          "abilityId": "stone_read",
+          "spend": "conserve",
+          "trivial": false,
+          "ownWork": "trade",
           "_n": 0
         },
         {
-          "label": "Ask Aubade to wait with the flat at the far landing, in case you come back this way with her",
+          "label": "Walk out onto the shingle beside Motet and look for who is sitting there",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "intentTags": [
-            "negotiate"
+            "travel"
           ],
           "abilityId": null,
           "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
+          "trivial": true,
           "_n": 1
         },
         {
-          "label": "Ask Marrow to read the middle track for what is ending along it before you walk it",
+          "label": "Ask Marrow, quietly, whether anything on that shingle is ending",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "death_life": -0.2
+          },
           "difficulty": "easy",
           "intentTags": [
             "scout",
             "careful"
           ],
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Marrow",
-          "askInDoubt": false,
-          "emergenceId": null,
           "doneByCraft": "the_attended_end",
+          "doneBy": "Marrow",
           "_n": 2
         },
         {
-          "label": "Study the far apron and the reed-edge, and map the middle track's line before you commit to it",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "easy",
+          "label": "Let Motet go out first and keep three paces behind her",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "very easy",
           "intentTags": [
-            "scout",
-            "plan"
+            "help",
+            "careful"
           ],
-          "abilityId": "solved_route",
+          "abilityId": null,
           "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
+          "trivial": true,
           "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 3
+        "energy": -2,
+        "energyWhy": "the cold wade through the reed-ruts"
       },
       "ledgerEvents": [],
       "questUpdates": [],
-      "stageOps": [],
       "scene": {
-        "setting": "Outdoors at the far landing of the chain-ferry. The flat has just bumped the far apron in thin grey morning light, the chain slack in its cradle. Reeds close in on the apron, and the middle track enters them, dripping.",
+        "setting": "Outdoors on the middle track from the far landing, at the reeds' edge where the ruts open onto bare shingle. Thin grey morning light, a slow wash of water on stones somewhere ahead, reed-heads dripping overhead.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Motet Tidewell",
-            "state": "seated on the thwart, very still, leaf and strap under her arm, listening"
-          },
-          {
-            "name": "Aubade Rondel",
-            "state": "at the bow, boot braced on the rail, chain gone slack, half-turned toward you"
+            "state": "standing at your shoulder in the right-hand rut, leaf and strap under her arm, looking at the shingle"
           },
           {
             "name": "Marrow",
-            "state": "on the bow post, head out of its feathers"
+            "state": "on a stump at the track's mouth, head up, watching the stones"
+          },
+          {
+            "name": "Aubade Rondel",
+            "state": "back at the bow of the flat on the far apron, out of sight behind you"
           }
         ],
         "objects": [
-          "the ferry flat",
-          "the slack chain in its hook-cradle",
-          "the far apron",
-          "the mouth of the middle track in the reeds",
           "the leaf and strap under Motet's arm",
-          "Maren's shut notebook"
+          "Maren's shut notebook",
+          "a cord-wrapped cobble in the mud at the reeds' edge",
+          "the double ruts running on toward the water"
         ],
         "threads": [
           "whether Ysenkar waits at the shingle bend where the strand road meets the water",
@@ -638,122 +649,102 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "aubade-rondel-ferryman",
+          "npcId": "motet-tidewell-brine-stair",
           "here": true,
-          "note": "Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend.",
-          "learned": [
-            "Ysenkar asked what hour the tide turns at the shingle bend where the strand road comes closest to the water",
-            "Believes she will be sitting there in daylight, as she always sat in his hut"
-          ],
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "He has carried the dread of being asked and wanted to be asked plainly rather than led to it",
-            "did": "you asked him plainly what he was holding back, and let him say it in his own time"
-          }
+          "note": "Walked the middle track beside you through the reeds, silent but for the count on her lips."
         },
         {
           "op": "update",
-          "npcId": "motet-tidewell-brine-stair",
+          "npcId": "marrow",
           "here": true,
-          "note": "Sat still while Maren told her she is allowed to want to ask, and heard Aubade name the shingle bend.",
-          "learned": [
-            "Aubade says Ysenkar asked the tide's hour at the shingle bend on the strand road"
-          ]
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Aubade Rondel told Maren and Motet that Ysenkar asked him what hour the tide turns at the shingle bend where the strand road comes closest to the water, and that when the tide is right out the middle track runs down to that bend; he believes she will be sitting there in daylight.",
-          "by": "Aubade Rondel",
-          "to": "Maren Tollaway",
-          "at": "The Chain-Ferry Landing"
+          "note": "Hopped ahead along the track and perched on a stump at its mouth."
         },
         {
-          "op": "add",
-          "text": "Maren told Motet Tidewell that she is allowed to want to ask Ysenkar more than she has said she will, on the chain-ferry crossing to the far landing.",
-          "by": "Maren Tollaway",
-          "to": "Motet Tidewell",
-          "at": "The Far Landing"
-        },
-        {
-          "op": "tell",
-          "text": "Aubade Rondel told Maren that Ysenkar stood on the far apron looking up the middle track toward the water end, not toward the salt-works road, and that he did not watch her face because he had the chain.",
-          "seenBy": [
-            "Maren Tollaway",
-            "Motet Tidewell",
-            "Aubade Rondel",
-            "Marrow"
-          ]
+          "op": "update",
+          "npcId": "aubade-rondel-ferryman",
+          "here": false,
+          "note": "Stayed with the flat at the far apron as you went up the middle track."
         }
       ],
-      "threadOps": [
-        {
-          "op": "clue",
-          "id": "m47",
-          "clue": 3
-        },
-        {
-          "op": "clue",
-          "id": "m48",
-          "clue": 1
-        }
-      ],
+      "moveTo": {
+        "location": "The Far Landing",
+        "why": "stepped ashore and walked the middle track toward the shingle bend"
+      },
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "the last stretch of the crossing"
+        "hoursPassed": 0.5,
+        "why": "the walk up the middle track through the reeds"
       },
       "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "aubade-rondel-ferryman",
+          "name": "Aubade Rondel",
+          "said": "Aubade",
+          "card": "npc"
+        }
+      ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 0,
-        "said": 2,
-        "bare": [
-          "Aubade",
-          "Motet"
-        ],
+        "tagged": 3,
+        "said": 3,
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Outdoors at the far landing of the chain-ferry. The flat has just bumped the far apron in thin grey morning light, the chain slack in its cradle. Reeds close in on the apron, and the middle track enters them, dripping.",
+      "setting": "Outdoors on the middle track from the far landing, at the reeds' edge where the ruts open onto bare shingle. Thin grey morning light, a slow wash of water on stones somewhere ahead, reed-heads dripping overhead.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Motet Tidewell",
-          "state": "seated on the thwart, very still, leaf and strap under her arm, listening"
-        },
-        {
-          "name": "Aubade Rondel",
-          "state": "at the bow, boot braced on the rail, chain gone slack, half-turned toward you"
+          "state": "standing at your shoulder in the right-hand rut, leaf and strap under her arm, looking at the shingle"
         },
         {
           "name": "Marrow",
-          "state": "on the bow post, head out of its feathers"
+          "state": "on a stump at the track's mouth, head up, watching the stones"
+        },
+        {
+          "name": "Aubade Rondel",
+          "state": "back at the bow of the flat on the far apron, out of sight behind you"
         }
       ],
       "objects": [
-        "the ferry flat",
-        "the slack chain in its hook-cradle",
-        "the far apron",
-        "the mouth of the middle track in the reeds",
         "the leaf and strap under Motet's arm",
-        "Maren's shut notebook"
+        "Maren's shut notebook",
+        "a cord-wrapped cobble in the mud at the reeds' edge",
+        "the double ruts running on toward the water"
       ],
       "threads": [
         "whether Ysenkar waits at the shingle bend where the strand road meets the water",
         "what Motet will say to Ysenkar, and whether she can keep from asking"
       ]
     },
-    "beats": 11,
-    "subPlace": null
+    "beats": 12,
+    "subPlace": {
+      "slug": "the-far-landing",
+      "name": "The Far Landing",
+      "day": 9
+    }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 9,
-    "hour": 10,
-    "realAnchor": null,
-    "part": 0.5
+    "hour": 11,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -1012,7 +1003,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d8] Broke the leaf's fold at the turn of the tide, read Ysenkar's margin line and the first keeper's name aloud to the water, then closed the leaf and set it on the strap under her hand.",
         "[d8] Heard Maren say the first keeper's name back to the water, and asked her to leave it out of the book.",
         "[d8] Heard Maren's promise to keep the name out of the book and her aim to find Ysenkar only to say the leaf was opened right; agreed to walk the strand road with her.",
         "[d8] Settled to rest on the tarpaulin beside the winch, leaf and strap kept in her lap.",
@@ -1021,7 +1011,8 @@
         "[d9] Waits at the winch hut door with the leaf and strap while Maren is gone.",
         "[d9] Waited at the winch hut door and asked after Sol; heard that Sol keeps the sill and the count stays one short.",
         "[d9] Told Maren what she will do if Ysenkar will not hear it: say it was opened where it should have been, name the first keeper, and leave; admitted she cannot promise not to want to ask.",
-        "[d9] Sat still while Maren told her she is allowed to want to ask, and heard Aubade name the shingle bend."
+        "[d9] Sat still while Maren told her she is allowed to want to ask, and heard Aubade name the shingle bend.",
+        "[d9] Walked the middle track beside you through the reeds, silent but for the count on her lips."
       ],
       "knownFacts": [
         "Ysenkar waited at the water until the tide turned after every finished keeping, then walked the strand road out of the city",
@@ -1048,7 +1039,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 58,
+      "met": 59,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -1914,7 +1905,6 @@
       },
       "relationship": 5,
       "history": [
-        "[d5] Shared his bread in silence, left you a sailcloth, and went in to sleep; he asked nothing and you asked nothing more.",
         "[d6] Hauled the chain across with you at first light and told you Ysenkar looked up the middle track, toward the water end. He would not say what he did not see, and pushed off again as soon as you stood on the far apron.",
         "[d6] Maren told him Ysenkar is not coming back over; he took it quietly and offered to keep the chain tight for Maren, not for her.",
         "[d8] Let Maren, Motet and Marrow sleep at the dry end of the winch hut until first light, and pushed a kettle toward the lantern.",
@@ -1923,7 +1913,8 @@
         "[d9] Taking his coat from the latch, readying the chain at the east landing.",
         "[d9] Readied the chain-hook and the flat to cross the three of them at full light.",
         "[d9] Hauling the chain toward the far apron; listened and said nothing.",
-        "[d9] Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend."
+        "[d9] Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend.",
+        "[d9] Stayed with the flat at the far apron as you went up the middle track."
       ],
       "knownFacts": [
         "has carried the fear of being asked this and is relieved to have been",
@@ -2173,7 +2164,7 @@
           "name": "The Far Landing",
           "parentId": "wellspring",
           "day": 6,
-          "lastSeen": 6,
+          "lastSeen": 9,
           "visited": true,
           "note": "The far apron of the chain-ferry, three tracks leaving it into the reeds."
         },
@@ -2236,8 +2227,8 @@
         }
       },
       "lastEntered": {
-        "slug": "the-chain-ferry-landing",
-        "name": "The Chain-Ferry Landing",
+        "slug": "the-far-landing",
+        "name": "The Far Landing",
         "day": 9
       },
       "vectorsKnown": [
@@ -4605,7 +4596,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 70,
+    "turnsSinceOffer": 71,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10479,18 +10470,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.67340305136386,
-    "risky": 1.7200258679618485,
-    "social": 22.059485715107414,
-    "cautious": 13.908184573107988,
-    "strategic": 6.742113561621765,
-    "generous": 9.673043206019733,
-    "craft": 1.0110552111620326,
-    "carousing": 0.06327407369613654,
-    "patient": 0.6372156276425417,
-    "devotion": 0.1941573758672185,
-    "amorous": 1.2010671324358235,
-    "physical": 0.19783148213754234
+    "cerebral": 23.08156797507976,
+    "risky": 1.6770252212628023,
+    "social": 21.507998572229727,
+    "cautious": 14.560479958780288,
+    "strategic": 6.57356072258122,
+    "generous": 9.431217125869239,
+    "craft": 0.9857788308829817,
+    "carousing": 0.061692221853733124,
+    "patient": 0.6212852369514781,
+    "devotion": 0.18930344147053804,
+    "amorous": 1.171040454124928,
+    "physical": 0.19288569508410378
   },
   "aptitudes": [
     "silver_tongue",
@@ -10501,7 +10492,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 197,
+  "actionCount": 198,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10803,8 +10794,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797432717969,
-  "rev": 872,
+  "updatedAt": 1797432745633,
+  "rev": 873,
   "corrections": [
     {
       "kind": "purse",
@@ -14498,13 +14489,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T14:51:55.105Z",
+      "lastAt": "2026-12-16T14:52:25.343Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 206
+      "beats": 207
     }
   ],
-  "_sincePair": 4,
+  "_sincePair": 5,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -14512,49 +14503,17 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [
-    {
-      "player": "I go out to the water with Motet and sit down where she stops. I keep the notebook shut. I don't ask her anything, and I don't count. We wait there until the tide has turned.",
-      "summary": "Maren sat on the shingle with Motet Tidewell and Marrow through the turn of the tide, notebook shut, asking and counting nothing.",
-      "narration": "Motet stops where the strand road gives out onto a shelf of wet shingle, a little short of the line the tide has left, and you sit down a body's length from her. The notebook stays shut in your lap. Neither of you speaks. Motet lowers the strap beside her and keeps one hand on the leaf inside her robe, and her lips stay still.\n\nThe water is flat and dark and close to the top of its reach. It laps the stones at your feet without pushing. Marrow works along the wrack line, picks something over, drops it, and settles on a post-stump with its back to the city. You sit on cold shingle with salt drying in your sleeves. After a long while the lapping slows. A thin line of foam hangs on the stones and does not move, and then it slides a hand's width back down the shingle.\n\nMotet breathes out beside you, long and unsteady. She does not take out the leaf. Her thumb is working at the edge of her sleeve, and she watches the foam line go on down the stones. Behind you the lamps of Wellspring burn along the tide wall, and the road you walked by is empty in both directions.",
-      "at": "2026-12-16T10:53:49.170Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "l",
-          "id": "wellspring",
-          "name": "Wellspring",
-          "said": "Wellspring",
-          "card": "place"
-        }
-      ],
-      "over": "Wellspring",
-      "cut": true
-    }
-  ],
+  "storyBefore": [],
   "_opEmitted": {
-    "sceneSummary": 199,
-    "choices": 198,
-    "characterDeltas": 173,
-    "scene": 198,
-    "npcUpdates": 169,
+    "sceneSummary": 200,
+    "choices": 199,
+    "characterDeltas": 174,
+    "scene": 199,
+    "npcUpdates": 170,
     "codexUpdates": 98,
     "placeUpdates": 49,
-    "timeOps": 170,
-    "sceneEnded": 176,
+    "timeOps": 171,
+    "sceneEnded": 177,
     "questUpdates": 74,
     "partyOps": 4,
     "stageOps": 2,
@@ -14565,14 +14524,14 @@
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 8,
-    "moveTo": 27,
+    "moveTo": 28,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 152,
+    "_tags": 153,
     "ledgerEvents": 5,
     "_beats": 14,
-    "_order": 148,
-    "names": 115,
+    "_order": 149,
+    "names": 116,
     "debtOps": 1,
     "threadOps": 37,
     "_suggest": 25,
@@ -14581,7 +14540,7 @@
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 199,
+  "_opTurns": 200,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T14:50:52.406Z",
@@ -14692,10 +14651,10 @@
   },
   "skillUses": {
     "persuade": 48,
-    "careful": 95,
+    "careful": 96,
     "study": 72,
     "scout": 24,
-    "travel": 44,
+    "travel": 45,
     "help": 35,
     "rapport": 21,
     "craft": 4,
@@ -15050,7 +15009,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 202,
+    "read": 203,
     "found": 2,
     "last": [
       {
@@ -15323,22 +15282,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
-  "_safeFor": 1,
+  "_ideaAgo": 2,
+  "_safeFor": 2,
   "_choiceFit": {
-    "turns": 179,
-    "choices": 676,
-    "fitting": 436,
-    "hardestFits": 144,
+    "turns": 180,
+    "choices": 680,
+    "fitting": 440,
+    "hardestFits": 145,
     "hard": 159,
-    "withCompany": 179,
+    "withCompany": 180,
     "theirs": 44,
     "reach": 6
   },
   "_choiceLed": [
-    "",
     "quiet_the_room",
-    ""
+    "",
+    "stone_read"
   ],
   "lean": {
     "lead": "new",
@@ -17121,11 +17080,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 1,
       "bad": 0,
@@ -17376,6 +17330,11 @@
         "Aubade",
         "Motet"
       ]
+    },
+    {
+      "tagged": 3,
+      "said": 3,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -17401,12 +17360,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 85,
-        "costed": 85,
-        "plain": 1859118,
+        "turns": 86,
+        "costed": 86,
+        "plain": 1881473,
         "kept": 1459899,
         "checked": 85,
-        "read": 3946723,
+        "read": 4011810,
         "out": 3
       }
     },
@@ -19975,7 +19934,7 @@
   ],
   "_caseNo": 81,
   "_wordsTold": {
-    "tellings": 148,
+    "tellings": 149,
     "said": 8,
     "bare": 8,
     "words": {
@@ -20383,7 +20342,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797432677727,
+  "syncedAt": 1797432717969,
   "_opLedger": {
     "threadOps": {
       "applied": 41,
@@ -20408,7 +20367,7 @@
         "over": true
       }
     },
-    "n": 139,
+    "n": 140,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 141,
     "asked": 139,
@@ -21060,11 +21019,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "the high ledge"
@@ -21151,6 +21105,11 @@
       "odd": [
         "Aubade's winch"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -21260,12 +21219,5 @@
         "rolled": 8
       }
     }
-  },
-  "_caseAside": "m47 clue 3 is still to be found: the telling didn't show it. It is found when a telling shows it as it is, and not before.",
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

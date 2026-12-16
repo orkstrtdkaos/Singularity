@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 3,
-  "xp": 232,
+  "xp": 240,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -71,7 +71,7 @@
   "maxHealth": 56,
   "health": 43,
   "maxEnergy": 118,
-  "energy": 98,
+  "energy": 93,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -310,14 +310,68 @@
         "degree": "failure",
         "at": "2026-12-16T00:13:27.586Z",
         "day": 8
+      },
+      {
+        "player": "Stay low and quiet on the bow and watch what Freki does, trusting his read of the shore",
+        "summary": "Brynjar kept low on the bow and followed Freki's gaze to two still figures watching the grey keel from the north shore slipway.",
+        "narration": "You stay low against the rail and keep your hands empty, one palm flat on the wet planking to steady yourself against the roll. You have nothing to fend with and nothing to say. Freki is the only watcher on the bow worth following, and you follow him.\n\nHis head is turned hard toward the north shore, ears forward, the growl a steady rumble you feel through your hip more than hear. The shore here is a grey line of shale and tide-wrack, a slipway cut into the bank, a cluster of black stakes where nets once dried. His eyes do not wander. They go to the slipway and stay. Then his weight shifts forward onto his front paws, and the growl climbs by a hair.\n\nYou look where he is looking. At first it is only the bank. Then something near the slipway resolves out of the grey: two shapes standing too still for rocks, one taller than the other, turned toward the keel. Neither moves as the bow swings past. Freki's hackles stay up all the way through the narrows.",
+        "at": "2026-12-16T00:16:14.360Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
+      },
+      {
+        "player": "Call it aft to the elder: two figures on the north slipway, watching the keel",
+        "summary": "Brynjar called the two watchers on the north slipway aft; the elder had already marked them and ordered the bow held quiet.",
+        "narration": "You get the words out through the burn in your ribs, pitched to carry aft over the wash: \"Two on the north slipway. Standing. Watching us.\"\n\nTorvald does not turn his head at once. His eyes were on the water; they move to the slipway and rest there, the way a man looks at a thing he had already half-counted. A long breath goes by. Then he lifts two fingers off the stern frame and brings them down flat, and the second crewman stops working the rope and straightens beside him.\n\n\"I saw them at the narrows,\" he says. He says it low, to the slipway and not to you. \"Hold the bow. Keep your hands where I can see them and your hound off the rail.\" It is as near to a thank-you as he will give you, and it comes without the weight he put on you at the mud. The keel runs on, the slipway slides toward the quarter, and the two figures have not moved.",
+        "degree": "success",
+        "at": "2026-12-16T00:17:19.274Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "grey-keel-elder",
+            "name": "Torvald Brannock Heath",
+            "said": "Torvald",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You tear the spare boathook off its rack at the base of the mast and drive for the bow, but the keel pitches in the same instant and the deck drops from under your good side. The hook's iron head catches the rail and skids. Instead of biting the water, it clatters across the wet planking and fetches up against your boot. Your cracked ribs lock on the breath, and you are down on one knee again with nothing in your hands but a loose length of ash.\n\nThe gap is behind you now. The swell is easing and the white water is falling astern, but the bow rides bare and nobody is fending it. A mat of reed-wrack slides along the hull and the stem noses through it with a long dragging hiss. Freki has not moved from your hip. He is rigid, the growl a steady thread in his chest, and his yellow-green eyes are fixed on the grey line of the north shore.\n\nAt the stern the elder has turned fully around. He looks at the empty rail, then at you kneeling with the hook beside you, and says nothing at all. The second crewman looks up from his coil of rope, takes in the same picture, and bends back to his work.",
-      "sceneSummary": "Brynjar tried to hold the bow with the spare boathook, fumbled it on the rolling deck, and knelt winded on the bow as the grey keel cleared the estuary gap with Freki growling at the north shore.",
+      "narration": "You get the words out through the burn in your ribs, pitched to carry aft over the wash: \"Two on the north slipway. Standing. Watching us.\"\n\nTorvald does not turn his head at once. His eyes were on the water; they move to the slipway and rest there, the way a man looks at a thing he had already half-counted. A long breath goes by. Then he lifts two fingers off the stern frame and brings them down flat, and the second crewman stops working the rope and straightens beside him.\n\n\"I saw them at the narrows,\" he says. He says it low, to the slipway and not to you. \"Hold the bow. Keep your hands where I can see them and your hound off the rail.\" It is as near to a thank-you as he will give you, and it comes without the weight he put on you at the mud. The keel runs on, the slipway slides toward the quarter, and the two figures have not moved.",
+      "sceneSummary": "Brynjar called the two watchers on the north slipway aft; the elder had already marked them and ordered the bow held quiet.",
       "choices": [
         {
-          "label": "Look hard along the north shore where Freki's eyes are fixed and see what is there",
+          "label": "Go aft along the wet planking and ask the elder who he thinks they are",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Keep low on the bow, hand on Freki's scruff, and study the two figures for how they stand and what they carry",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -336,18 +390,20 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 1
+          "_n": 0
         },
         {
-          "label": "Pick up the boathook, get a boot against the stem, and hold the bow again",
+          "label": "Set your shield on the bow rail and your axe within reach, ready for whatever they send out after the keel",
           "attribute": "physical",
           "subAttribute": "strength",
-          "axes": {},
+          "axes": {
+            "violence_peace": -0.2
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "defend"
+            "defend",
+            "guard"
           ],
           "abilityId": "stand",
           "spend": "standard",
@@ -358,85 +414,92 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Go aft along the planking and tell the elder plainly what you lost and what the hound is growling at",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Torvald Brannock Heath",
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Stay low and quiet on the bow and watch what Freki does, trusting his read of the shore",
-          "attribute": "mental",
-          "subAttribute": "wits",
+          "label": "Lift a hand to the figures on the slipway and see whether they answer, or whether they only watch",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "scout"
+            "risky",
+            "gamble"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Freki"
-          }
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": -3,
-        "energy": 0
+        "xp": 3
       },
       "ledgerEvents": [],
-      "questUpdates": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "brynjar-andyrsson-thread",
+          "note": "Called the two watchers on the north slipway aft to the elder; the keel runs north under watching eyes."
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "grey-keel-elder",
+          "here": true,
+          "note": "Heard your call of the two on the slipway; he had already marked them at the narrows, and ordered the bow held quiet.",
+          "learned": [
+            "marked two figures at the estuary narrows before Brynjar called them"
+          ],
+          "skillsObserved": [
+            "reading a shoreline at a glance"
+          ],
+          "relationshipDelta": 0
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Two figures stand watching the grey keel from the north shore slipway at the estuary mouth. The elder had marked them at the narrows before Brynjar called them aft.",
+          "by": "grey keel elder",
+          "at": "north shore slipway"
+        }
+      ],
       "scene": {
-        "setting": "Outdoors at first light on the bow of the grey keel as she clears the estuary gap into open water. Slate-silver light, the swell easing, white water falling astern. Cold, wet air, spray on the planking, the deck slick.",
+        "setting": "Outdoors at morning on the bow of the grey keel as she clears the estuary gap into open water. Slate-silver light, the swell easing, white water falling astern. Cold wet air, spray on the planking, the deck slick. The north shore slipway slides toward the starboard quarter, two still figures standing near it.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "braced against your hip, soaked, growling low toward the north shore"
+            "state": "braced against your hip, soaked, hackles up, fixed on the north shore slipway"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the stern frame, turned to look forward at you and the empty rail, saying nothing"
+            "state": "at the stern frame, eyes on the slipway, one hand flat on the frame, having ordered the bow held quiet"
           },
           {
             "name": "the grey keel's second crewman",
-            "state": "at the stern, working the coiled rope, glancing forward once"
+            "state": "at the stern, standing beside the elder, rope forgotten for the moment"
+          },
+          {
+            "name": "two figures on the north shore slipway",
+            "state": "standing still, turned toward the keel"
           }
         ],
         "objects": [
           "the grey keel, clearing the gap into open water",
           "the empty rail where the fending-pole was",
-          "the spare boathook, fallen on the planking beside you",
-          "reed-wrack drifting astern and along the hull",
+          "the spare boathook, lying on the planking beside you",
+          "reed-wrack drifting astern along the hull",
           "sacks lashed on the planking",
           "Waterskin",
           "Traveler's Pack",
@@ -444,61 +507,48 @@
           "Round Shield"
         ],
         "threads": [
+          "two figures stand watching the keel from the north shore slipway and Freki is growling at them",
           "you have lost the fending-pole in the gap and the spare boathook has failed you too",
-          "Freki is growling at something along the north shore",
           "the elder has seen the pole go and said nothing"
         ]
       },
-      "npcUpdates": [
+      "sceneEnded": false,
+      "names": [
         {
-          "op": "update",
-          "npcId": "grey-keel-elder",
-          "here": true,
-          "note": "Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water."
-        },
-        {
-          "op": "update",
-          "npcId": "freki",
-          "here": true,
-          "note": "Braced against your hip and still growling toward the north shore."
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
         }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Brynjar fumbled the grey keel's spare boathook on the bow after losing the fending-pole; the bow rides unfended while the keel clears the estuary gap.",
-          "by": "Brynjar",
-          "to": "the spare boathook",
-          "at": "the grey keel, bow"
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "the keel clears the last of the gap into open water"
-      }
+      ]
     },
     "sceneState": {
-      "setting": "Outdoors at first light on the bow of the grey keel as she clears the estuary gap into open water. Slate-silver light, the swell easing, white water falling astern. Cold, wet air, spray on the planking, the deck slick.",
+      "setting": "Outdoors at morning on the bow of the grey keel as she clears the estuary gap into open water. Slate-silver light, the swell easing, white water falling astern. Cold wet air, spray on the planking, the deck slick. The north shore slipway slides toward the starboard quarter, two still figures standing near it.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "braced against your hip, soaked, growling low toward the north shore"
+          "state": "braced against your hip, soaked, hackles up, fixed on the north shore slipway"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the stern frame, turned to look forward at you and the empty rail, saying nothing"
+          "state": "at the stern frame, eyes on the slipway, one hand flat on the frame, having ordered the bow held quiet"
         },
         {
           "name": "the grey keel's second crewman",
-          "state": "at the stern, working the coiled rope, glancing forward once"
+          "state": "at the stern, standing beside the elder, rope forgotten for the moment"
+        },
+        {
+          "name": "two figures on the north shore slipway",
+          "state": "standing still, turned toward the keel"
         }
       ],
       "objects": [
         "the grey keel, clearing the gap into open water",
         "the empty rail where the fending-pole was",
-        "the spare boathook, fallen on the planking beside you",
-        "reed-wrack drifting astern and along the hull",
+        "the spare boathook, lying on the planking beside you",
+        "reed-wrack drifting astern along the hull",
         "sacks lashed on the planking",
         "Waterskin",
         "Traveler's Pack",
@@ -506,19 +556,20 @@
         "Round Shield"
       ],
       "threads": [
+        "two figures stand watching the keel from the north shore slipway and Freki is growling at them",
         "you have lost the fending-pole in the gap and the spare boathook has failed you too",
-        "Freki is growling at something along the north shore",
         "the elder has seen the pole go and said nothing"
       ]
     },
-    "beats": 6,
+    "beats": 8,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 9,
-    "realAnchor": null
+    "hour": 10,
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "bristle"
@@ -580,14 +631,14 @@
         "s2"
       ],
       "progress": [
-        "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight.",
         "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats.",
         "Turned away by every Mudrun crew; the boats leave at first light and Brynjar has no berth yet.",
         "Offered to guard every hull on the Mudrun mudbank through the night for a berth; refused by the crews. Still no passage north, and the boats leave at first light.",
         "The Mudrun crews were fed from the hunt; one brother's boat sails north at first light, the grey keel.",
         "Won deck-room on the grey keel for the northward run from the Mudrun, with no berth and no pay.",
         "Floated the grey keel off the mud and secured deck-room north; the road to Javiksholm opens.",
-        "Aboard the grey keel as she casts off north from the Mudrun; the road toward Javiksholm and Kjotve opens."
+        "Aboard the grey keel as she casts off north from the Mudrun; the road toward Javiksholm and Kjotve opens.",
+        "Called the two watchers on the north slipway aft to the elder; the keel runs north under watching eyes."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1498,7 +1549,6 @@
       "mintedWorldDay": 168,
       "relationship": 1,
       "history": [
-        "[d8] Took the duck and the coot and granted you deck-room, not a berth, to push and bail as ordered.",
         "[d8] Told you to push only on the rock after your first heave failed; short with you, but still giving you the chance.",
         "[d8] Watched your second push fail on the wrong beat; told you not yet, eyes on the estuary and the prop.",
         "[d8] Watched you steady his crew on a single count and float the keel; he looks at you now without weighing you.",
@@ -1506,14 +1556,18 @@
         "[d8] Sent Brynjar to the bow with the fending-pole and told him to call anything wrong and stay low in the swell.",
         "[d8] nodded at your call of the branch and kept his eyes on the estuary mouth",
         "[d8] Turned his head at the stern and saw the pole gone from the bow rail and you on one knee. Said nothing.",
-        "[d8] Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water."
+        "[d8] Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water.",
+        "[d8] Kept his eyes on the estuary mouth from the stern and said nothing about the lost pole.",
+        "[d8] Heard your call of the two on the slipway; he had already marked them at the narrows, and ordered the bow held quiet."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
-        "has quiet authority over a crew"
+        "has quiet authority over a crew",
+        "marked two figures at the estuary narrows before Brynjar called them"
       ],
       "skillsObserved": [
-        "leadership under pressure"
+        "leadership under pressure",
+        "reading a shoreline at a glance"
       ],
       "status": "active",
       "sex": "male",
@@ -1528,7 +1582,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 8,
+      "met": 10,
       "craftsAsked": {
         "leadership under pressure": 168
       },
@@ -1801,27 +1855,6 @@
       {
         "day": 4,
         "worldDay": 168,
-        "text": "Cinder Vael, the Wright Who Would Not Stop has finished what they started — and found The Last Mercy standing where they meant to arrive. Neither of them is going anywhere.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 4,
-        "worldDay": 168,
-        "text": "Doss Halveck has taken up Size Up — the story showed it, and now it is theirs.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 4,
-        "worldDay": 168,
-        "text": "Ragnar Solmyr has taken up Fighter's Read — the story showed it, and now it is theirs.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 4,
-        "worldDay": 168,
         "text": "Ragnar Solmyr has taken up Ground Sense — the story showed it, and now it is theirs.",
         "tier": "event",
         "section": "world"
@@ -1982,10 +2015,37 @@
         "figureId": "person-daf1562a9d614dae",
         "locationId": "the_blaze",
         "placedBy": "figureId"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "The Masters of the Scour are stronger than they were — 28 more under them, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "The Seraphic Orders are stronger than they were — 44 more under them.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "Morvane of the Harvest Hand turned The One Who Stayed Embodied back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "morvane_the_harvest",
+        "loserId": "the_one_who_stayed_embodied",
+        "outcome": "stopped",
+        "locationId": "the_long_grey",
+        "placedBy": "winnerId"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-16T00:05:24.873Z",
+    "lastSharedReadAt": "2026-12-16T00:16:30.397Z",
     "lastTickWorldDay": 169,
     "lastCanonWorldDay": 169,
     "lastGenCount": 4056,
@@ -2099,7 +2159,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 29,
+    "turnsSinceOffer": 31,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -6365,15 +6425,15 @@
         }
       },
       "the_one_who_stayed_embodied": {
-        "status": "wounded",
-        "stoppedUntilDay": 79,
-        "stoppedBy": "the_appetite",
-        "sinceWorldDay": 87,
+        "status": "stopped",
+        "stoppedUntilDay": 172,
+        "stoppedBy": "morvane_the_harvest",
+        "sinceWorldDay": 169,
         "woundedUntilDay": 95,
         "woundedBy": "morvane_the_harvest",
         "fateBy": {
-          "characterId": "char-mr5ns3hh",
-          "name": "Adelheid"
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
         }
       },
       "the_cornerstone": {
@@ -8137,7 +8197,23 @@
         "want": null
       }
     },
-    "pressureQueue": [],
+    "pressureQueue": [
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_pale_reader",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a pale reader has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_pale_reader",
+          "name": "a pale reader"
+        },
+        "addedDay": 8,
+        "locationId": "gen-the-coast-road-toward-the-mudrun"
+      }
+    ],
     "arcTurnings": [
       {
         "arcId": "arc_what_wakes_beneath",
@@ -8749,7 +8825,7 @@
         "untilDay": 349
       }
     },
-    "updatesToldTo": "2.39.30",
+    "updatesToldTo": "2.39.31",
     "newsLog": [
       {
         "day": 4,
@@ -9735,6 +9811,44 @@
         "worldDay": 169,
         "text": "The game was updated to v2.39.30 — 4 fixed.",
         "loggedAt": "2026-12-16T00:01:22.928Z"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "The Masters of the Scour are stronger than they were — 28 more under them, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-16T00:16:36.757Z"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "The Seraphic Orders are stronger than they were — 44 more under them.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-16T00:16:36.757Z"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "Morvane of the Harvest Hand turned The One Who Stayed Embodied back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "morvane_the_harvest",
+        "loserId": "the_one_who_stayed_embodied",
+        "outcome": "stopped",
+        "locationId": "the_long_grey",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-16T00:16:36.757Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.31",
+        "worldDay": 169,
+        "text": "The game was updated to v2.39.31 — 6 fixed, 1 changed.",
+        "loggedAt": "2026-12-16T00:16:36.757Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -10905,24 +11019,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 4.011349572771441,
-    "cerebral": 6.337106921160705,
-    "strategic": 7.6510912855776585,
-    "ruthless": 0.5756315450197942,
-    "social": 9.386615155983565,
-    "cautious": 18.605951170220415,
-    "generous": 4.447563619720924,
-    "patient": 1.3706565831799564,
-    "risky": 0.572929976008282,
-    "craft": 2.314008496590287,
-    "carousing": 1.4764697675160112
+    "leadership": 3.813289187615851,
+    "cerebral": 6.024212266928395,
+    "strategic": 8.24831865335226,
+    "ruthless": 0.5472097374844418,
+    "social": 8.923151032656877,
+    "cautious": 19.66228233119078,
+    "generous": 5.227965165997203,
+    "patient": 1.302980414385446,
+    "risky": 0.5446415584428731,
+    "craft": 2.1997543270711417,
+    "carousing": 1.4035690727449082
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 90,
+  "actionCount": 92,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12084,8 +12198,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380009558,
-  "rev": 417,
+  "updatedAt": 1797380239274,
+  "rev": 423,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12664,7 +12778,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 57,
+    "the_center": 59,
     "the_palelands": 3
   },
   "practice": {
@@ -12879,6 +12993,18 @@
         "grey-keel-elder",
         "bristle"
       ]
+    },
+    {
+      "id": "f12",
+      "text": "Two figures stand watching the grey keel from the north shore slipway at the estuary mouth. The elder had marked them at the narrows before Brynjar called them aft.",
+      "day": 8,
+      "subjectId": null,
+      "by": "grey keel elder",
+      "at": "north shore slipway",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -12953,14 +13079,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:13:27.577Z",
+      "lastAt": "2026-12-16T00:17:19.263Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 27
+      "beats": 29
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797379878104,
+  "syncedAt": 1797380009558,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -12972,25 +13098,25 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 88,
-    "choices": 88,
-    "scene": 88,
-    "npcUpdates": 72,
+    "sceneSummary": 90,
+    "choices": 90,
+    "scene": 90,
+    "npcUpdates": 74,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 79,
+    "timeOps": 80,
     "codexUpdates": 47,
-    "sceneEnded": 36,
-    "characterDeltas": 48,
+    "sceneEnded": 37,
+    "characterDeltas": 50,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
-    "questUpdates": 21,
+    "questUpdates": 22,
     "stageOps": 2,
-    "factUpdates": 9,
-    "names": 18,
-    "threadOps": 6,
+    "factUpdates": 10,
+    "names": 20,
+    "threadOps": 7,
     "_drains": 1,
     "_beats": 1,
     "_engineClosedScene": 1,
@@ -12998,7 +13124,7 @@
     "discovery": 1,
     "_suggest": 1
   },
-  "_opTurns": 88,
+  "_opTurns": 90,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13006,7 +13132,7 @@
       "lastWhy": null
     },
     "threadOps": {
-      "applied": 5,
+      "applied": 6,
       "rejected": 1,
       "lastWhy": "rejected-not-shown"
     },
@@ -13126,8 +13252,8 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 15,
-    "careful": 21,
-    "help": 7,
+    "careful": 23,
+    "help": 8,
     "plan": 4,
     "guard": 4,
     "sustain": 3,
@@ -13135,7 +13261,7 @@
     "travel": 19,
     "ask": 2,
     "lead": 3,
-    "scout": 9,
+    "scout": 10,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
@@ -13428,7 +13554,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 4
@@ -13484,9 +13610,9 @@
       },
       "lastVerb": "crusade",
       "lastVerbDay": 8,
-      "losses": 1,
-      "lossFrom": "power_harvest_hand",
-      "lossHow": "feud",
+      "losses": 0,
+      "lossFrom": null,
+      "lossHow": null,
       "lost": {
         "0": 32
       },
@@ -13499,8 +13625,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 8
     },
     "power_grand_lattice": {
       "known": {
@@ -13532,8 +13660,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 8,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 44,
+      "grewDay": 8
     },
     "power_deepwood_moot": {
       "known": {
@@ -13590,8 +13720,10 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 8,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 6,
+      "grewDay": 8
     },
     "power_the_ceaseless": {
       "lastVerb": "expand",
@@ -13603,8 +13735,10 @@
         "0": 22
       },
       "shrankDay": 4,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 22,
+      "grewDay": 8
     },
     "power_long_choir": {
       "lastVerb": "protect",
@@ -13644,7 +13778,7 @@
     "power_wayhouse_compact": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 4
@@ -13656,7 +13790,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 4
@@ -13692,7 +13826,7 @@
     "power_the_ones_called": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 4
@@ -13700,7 +13834,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 4
@@ -13708,7 +13842,7 @@
     "power_anvilhall": {
       "lastVerb": "recruit",
       "lastVerbDay": 8,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -13742,8 +13876,10 @@
     "power_windspire": {
       "lastVerb": "recruit",
       "lastVerbDay": 8,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 22,
+      "grewDay": 8
     },
     "power_coral_court": {
       "lastVerb": "inform",
@@ -13831,9 +13967,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 18,
+    "acts": 19,
     "sent": {
-      "scene": 17,
+      "scene": 18,
       "journey": 1
     },
     "missed": 1,
@@ -13857,14 +13993,14 @@
         "over": true
       }
     },
-    "n": 27,
+    "n": 29,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 12,
-    "asked": 12,
+    "beats": 13,
+    "asked": 13,
     "failed": 0,
-    "ms": 26476,
-    "read": 16387,
-    "wrote": 1996,
+    "ms": 28028,
+    "read": 17749,
+    "wrote": 2074,
     "up": 6,
     "down": 3,
     "held": 1,
@@ -14004,30 +14140,30 @@
       }
     ]
   },
-  "_ideaAgo": 0,
-  "_safeFor": 2,
+  "_ideaAgo": 2,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 27,
-    "choices": 95,
-    "fitting": 62,
+    "turns": 29,
+    "choices": 103,
+    "fitting": 66,
     "hardestFits": 16,
-    "hard": 22,
-    "withCompany": 27,
+    "hard": 24,
+    "withCompany": 29,
     "theirs": 7,
     "reach": 4
   },
   "_choiceLed": [
-    "",
     "read_the_fight",
-    "read_the_fight"
+    "read_the_fight",
+    ""
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 27,
+    "read": 29,
     "found": 0,
     "last": []
   },
-  "_sincePair": 32,
+  "_sincePair": 34,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14454,7 +14590,7 @@
         "the elder has seen the pole go and said nothing"
       ],
       "day": 8,
-      "beats": 1,
+      "beats": 3,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14463,7 +14599,8 @@
       "clues": [
         {
           "what": "A figure or figures, still and watching, at the narrows of the estuary mouth where the north shore rises",
-          "where": "The grey line of the north shore, where the mouth narrows—the place Freki's eyes are fixed"
+          "where": "The grey line of the north shore, where the mouth narrows—the place Freki's eyes are fixed",
+          "found": 8
         },
         {
           "what": "A horse's track in the mud or shale of the north shore, fresh enough to still hold water",
@@ -14491,9 +14628,11 @@
     },
     {
       "id": "m12",
-      "ask": "Freki is growling at something along the north shore",
+      "ask": "two figures stand watching the keel from the north shore slipway and Freki is growling at them",
       "asks": [
-        "Freki is growling at something along the north shore"
+        "Freki is growling at something along the north shore",
+        "Freki is growling at two still figures on the north shore slipway",
+        "two figures stand watching the keel from the north shore slipway and Freki is growling at them"
       ],
       "day": 8,
       "beats": 0,
@@ -14510,7 +14649,7 @@
         "you have lost the fending-pole in the gap and the spare boathook has failed you too"
       ],
       "day": 8,
-      "beats": 1,
+      "beats": 3,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14546,37 +14685,6 @@
   ],
   "_caseNo": 14,
   "storyBefore": [
-    {
-      "player": "Take the hand-axe and your hunting skill into the reeds before the light goes, and come back with something to trade for a berth",
-      "summary": "Brynjar hunted the Mudrun reeds at dusk with the hand-axe and came back with a marsh duck and a coot to trade for a berth.",
-      "narration": "You take the hand-axe and go into the reeds while the light is still orange, leaving the waterskin and the pack against a hull-prop where the woman with the mallet can see them. Freki follows at your knee. The mud sucks at your boots, and you stay on the stems that hold. A hundred paces in, he stops dead with his nose pointed at a channel of black standing water, and you lower yourself behind a clump of bulrush and wait.\n\nThe heron-flock comes in low as the light goes grey. You take the throw from a kneeling crouch, flat and quick, the way you were taught to throw for a rabbit in a hedge. The axe turns once and takes a fat marsh duck across the neck. It thrashes, and Freki is on it before the reeds settle. You come back with two more birds than you went in for. The second was a fool of a coot that stood and watched you.\n\nThe mudbank has gone grey by the time you walk out of the reeds. Woodsmoke still hangs past the last hull, and the mallet has stopped. The woman looks up from the fire and counts the birds in your hand, then looks at your face. She says nothing yet. The crews are lighting lamps, and the boats leave at first light.\n\n*✦ Marsh Duck — added to your pack.*\n*✦ Coot — added to your pack.*",
-      "degree": "success",
-      "at": "2026-12-15T23:39:43.462Z",
-      "day": 7
-    },
-    {
-      "player": "Pluck and spit the birds yourself, and offer the crews a hot meal before dark for a word at first light",
-      "summary": "Brynjar fed the Mudrun crews with the duck and coot he took; the woman with the mallet pointed him to the grey keel, a brother's boat that sails north at first light. Ragnar's trail stays cold.",
-      "narration": "You sit on an upturned bucket in the last of the light and pluck the marsh duck and the coot where the whole yard can see you do it. Feathers drift down across the mud, and Freki snaps at the ones that blow back toward him. You gut the birds clean, and when the hand-axe splits the breastbones the smell carries down the bank. The stooped man looks over from his lamp, and the girl at the prop stops what she is doing and does not pretend otherwise.\n\nThe woman with the mallet lets you set the birds on a green spit at her fire, but she does not take the meal for herself. She calls the other crews over and the whole bank comes, eight or nine of them with bowls and tarred hands, and the fat starts spitting in the coals. Nobody thanks you. The stooped man holds his bowl out first, and the girl takes a leg and eats it standing, one eye on the hound. The woman wipes her fingers on her apron. \"A hull is a hull. I can't put you on mine.\" She tips her head at the stooped man. \"His second boat goes north at first light, crewed by his brother, who owes him nothing. Say it to the brother at the grey keel, with a bird in your hand and your name on it. He won't turn down a meal.\"\n\nYou eat what is left, the dark meat off the coot's back, and give the bones to Freki. The grey keel sits apart at the end of the mudbank with a lamp already lit inside it. Of Ragnar there has been nothing since the fire-pits at the Marchward. The Redline knows how to be unfollowed, and a trail that goes widdershins alone and says nothing does not get shorter by asking the mud about it. Whatever he went to do, he did not want you in it. You are done chasing his back across the Marches. What was sworn on your father's name is waiting where it was left, past the water.\n\n*− Marsh Duck — taken from you.*\n*− Coot — taken from you.*",
-      "degree": "success",
-      "at": "2026-12-15T23:40:39.753Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        },
-        {
-          "k": "p",
-          "id": "ragnar-solmyr",
-          "name": "Ragnar Solmyr",
-          "said": "Ragnar",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Let Ragnar go and turn your mind to Javiksholm and the Jarl who burned it",
       "summary": "Brynjar let Ragnar's cold trail go at dawn on the Mudrun mudbank and turned his mind to Javiksholm and Kjotve, while the boat crews began to stir toward their first-light departure.",
@@ -14720,7 +14828,7 @@
     "mood": 0,
     "same": 0,
     "bent": 0,
-    "clues": 2,
+    "clues": 3,
     "loose": 1,
     "answered": 3,
     "letGo": 0,
@@ -14902,5 +15010,46 @@
   "lean": {
     "lead": "best",
     "stance": "balanced"
+  },
+  "ownSteps": {
+    "log": [],
+    "days": {}
+  },
+  "_keeperTrial": {
+    "since": "2026-12-16T00:17:03.259Z",
+    "asked": 1,
+    "failed": 0,
+    "ms": 1398,
+    "read": 2772,
+    "wrote": 37,
+    "gave": 5,
+    "untold": 2,
+    "over": 0,
+    "last": [
+      {
+        "at": "2026-12-16T00:17:03.259Z",
+        "ms": 1398,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Brynjar lost the grey keel's fending-pole over the side in the estuary gap and cracked his ribs against the rail; he…"
+          },
+          {
+            "text": "About Torvald Brannock Heath: took the count and the weight of the stern quarter, and held it"
+          },
+          {
+            "text": "Torvald Brannock Heath: Watched you steady his crew on a single count and float the keel; he looks at you now without…",
+            "untold": true
+          },
+          {
+            "text": "Torvald Brannock Heath: Sent Brynjar to the bow with the fending-pole and told him to call anything wrong and stay low…",
+            "untold": true
+          },
+          {
+            "text": "Torvald Brannock Heath: Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing…"
+          }
+        ]
+      }
+    ]
   }
 }

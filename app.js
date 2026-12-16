@@ -33018,6 +33018,7 @@ function renderPlay(turn, opts = {}) {
       const plainCost = !sp.crafts.length && !(c.trivial && !c.abilityId) && !c.encounterId && !c.championNote ? (c.energyCost ?? sp.energy) : 0;
       // Aevi's F324: whose roll this is, and that it takes none of the player's energy (the button said 5). A refusal, when it is in doubt, still costs the asking.
       const helper = sp.crafts.length || c.trivial || c.encounterId || c.championNote ? null : workerFor(c, { ...action, ...choiceRoll(c), ...noveltyOf(c), ...choiceCritTerms(c), intentTags: c.intentTags || [] });
+      if (helper && c.from === "reach") delete c.from;   // Aevi's F332: "A reach: not what you’re best at" stood over Marrow's own craft. A reach is the player's, and these are somebody else's hands
       if (helper) abilityHtml = `<span class="spend-tag" title="${esc(helper.short)} does this on their own skill, so it takes none of your energy.${inDoubt(c, helper) ? " They might say no: then only your asking is rolled, and it costs what a plain act does." : ""}"> · ${esc(helper.short)}’s roll${helper.action.craft ? `, with ${esc(helper.action.craft.name)}` : ""}, ${inDoubt(c, helper) ? `${plainCost} energy if it’s a no` : "no energy of yours"}</span>`;   // CCODE-896 (P124): with what
       else if (plainCost > 0) abilityHtml = `<span class="spend-tag" title="What a rolled act with no craft in it takes."> · ${plainCost} energy</span>`;   // ⛔ CCODE-849 (Aevi's F269): it took 5 and said nothing, beside crafted ones that said 2
       if (sp.crafts.length) {

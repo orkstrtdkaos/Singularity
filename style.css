@@ -1679,6 +1679,10 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .company-row .company-name { flex: 1 1 auto; min-width: min(4.5em, 40%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); } /* F220: the name keeps room; a long badge gives way first */
 .company-badge { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 10px; color: var(--ink-dim); background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 0 5px; white-space: nowrap; }
 .company-row[data-far] .company-badge { flex: 0 0 auto; } /* F341: "135 d" is short and says everything; the place gives way */
+/* …and the place is cut part-way: as a link it is a button, which an ellipsis can only drop whole ("Cellaceron · …", with room to spare) */
+.company-row[data-far] .company-name, .company-row[data-far] .hint:has(.whois) { display: flex; gap: 4px; }
+.company-row[data-far] .hint { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.company-row[data-far] .whois { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .company-badge.on { color: var(--accent2); border-color: var(--accent2); }
 .company-actions { flex: 0 0 auto; display: inline-flex; gap: 3px; }
 .company-action { font-size: 11px; line-height: 1; padding: 2px 5px; background: none; border: 1px solid var(--border); color: var(--ink-dim); border-radius: 5px; }

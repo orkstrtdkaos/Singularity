@@ -240,7 +240,7 @@ import { championsFor, resolveChampion, creditChampion, championLine, sendingIsG
 import { commandSlots, bringForward, lineSplit, canRaiseBand, bandReady, raiseBand, bandStrength, bandThreat, bloodBand, recoverBand, legionClash, addContingent, musteredFrom, unitComposition, bandGaps, formLegion, disbandLegion, callCostOf, callUnit, standDown, setUnitPosture, bloodUnit, resolvedUnit, UNIT_POSTURES, setUnitLeader, leaderBonusOf, editContingent, splitContingent, combineContingents, combineCost, unitLabel, handsLine, kitSummary, bandDialsOf, onMissionWith, MELEE_TIERS } from "./engine/melee.js"; // CCODE-276: the forward pick is a UI control, per Erik's ruling
 import { groupCapability, loadBearing } from "./engine/group.js";   // CCODE-317/322: what your line covers, and who holds it alone
 import { characterPower, threatBand } from "./engine/threat.js"; // CCODE-52: built power sets the mean the encounter pool revolves around
-import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
+import { frameModel, frameSize, chaseFromFight, chaseDirection, overWords, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
 
 // CCODE-07: MUST match index.html's `?v=` cache stamp — tests/wiring_audit.mjs fails the build on
 // drift. It had silently sat at 1.8.104 across five ships, and it is what stamps `appVersion` on
@@ -252,7 +252,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.41";
+const APP_VERSION = "2.39.42";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -16974,6 +16974,13 @@ async function onChoice(choice) {
           bag.actorEffect = to > from ? (isPuz ? "a piece falls into place" : "you make ground") : "no ground this beat";
           const hk = kind === "chase" && chaseDirection(enc.def) === "pursuing" ? ["near_caught_up", "closing", "slipping"] : STAGE_HINTS[kind] || STAGE_HINTS.puzzle;   // CCODE-898: a pursuer's lost beat is them getting away
           bag.finishHint = to >= total && total > 0 ? hk[0] : to > from ? hk[1] : hk[2];
+        }
+        // ⛔ AEVI P135 (F343): a beat that ended it in their favour says so, and its meter reads full: a one-beat win was printed as ground 0→1, "you're gaining"
+        const over = overWords(kind, enc.def, outcome);
+        if (over && (enc.def.type !== "duel" || resolution.collapse?.result === "collapse")) {
+          const isPuz = enc.def.type === "puzzle", total = isPuz ? (enc.def.hintTiers?.length || 0) : (enc.def.stages?.length || 0);
+          if (enc.def.type === "duel") bag.meterTo = 0; else if (total > 0) bag.meterTo = total;
+          bag.actorEffect = over; bag.finishHint = "";
         }
         resolution.encReceiptLine = playerReceiptLine(kind, bag, CONTENT.receiptLine);
         // SNG-252 §2b: the receipt also PERSISTS on the encounter state, so the ribbon can show where you

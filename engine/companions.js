@@ -271,6 +271,9 @@ const SEEN_DOING = /\b(?:hear|hears|heard|let|lets|make|makes|made|help|helps|he
 // what "her" is usually followed by when it means "its": what she has, not what is done to her
 const HERS_THING = /^(?:feathers?|wings?|eyes?|head|beak|claws?|talons?|body|tail|voice|breath|calm|gaze|weight|back|neck|feet|foot|legs?|throat|crest|plumage|shadow|perch|place|own|way|attention|look|stillness|silence|song|call|cry|nest|mark|side|turn|kind|word|answer|watch)\b/i;
 const HER_AS_OBJECT = /^(?:[,.;:!?…)"”’—–-]|$|and\b|or\b|but\b|as\b|to\b|in\b|on\b|at\b|by\b|for\b|from\b|with\b|into\b|onto\b|up\b|down\b|out\b|off\b|over\b|away\b|back\b|again\b|now\b|then\b|go\b|be\b|too\b|alone\b|here\b|there\b|that\b|the\b|a\b|an\b|some\b|this\b|what\b|how\b|where\b|why\b|if\b|when\b|while\b|before\b|after\b|until\b|through\b|across\b|toward\b|towards\b|past\b|around\b|about\b|against\b|along\b|beside\b|behind\b)/i;
+// ⛔ AEVI P134 (F339): what a companion who seems "it" never has. "Its hand has gone flat against the stone" was Motet's hand
+const NO_BODY = /^(?:[\p{L}'’-]+\s+)?(?:hands?|fingers?|fingertips?|palms?|thumbs?|wrists?|knuckles?|boots?|shoes?|sleeves?|coats?|cloaks?|laps?|skirts?|aprons?|hair)\b/iu;
+const SAYS = /^(?:says|said|asks|asked|answers|answered|adds|added|replies|replied|murmurs|murmured|whispers|whispered|mutters|muttered|tells|told|calls|called|offers|offered|goes on|went on)\b/i;
 export function keepItsSeeming(text, { it = [], others = [] } = {}) {
   const s = String(text ?? ""), names = it.filter(Boolean).map(String);
   if (!names.length || !/\b(?:she|her|hers|herself)\b/i.test(s)) return { text: s, fixed: 0 };
@@ -280,9 +283,12 @@ export function keepItsSeeming(text, { it = [], others = [] } = {}) {
   const otherRe = said.length ? new RegExp(`^(?:${said.map(esc).join("|")})$`, "i") : null;
   const sentences = s.split(/(?<=[.!?…]["”’)]?)(\s+)|(\n+)/).filter(x => x !== undefined);
   // `prev`: who the last person spoken of was, and in which sentence; it carries over sentences that speak of nobody, two at most
-  let fixed = 0, idx = -1, prev = { who: null, at: -9 };
+  // ⛔ AEVI P134 (F339): `other` is the last somebody else spoken of, kept beside `prev`, which one sentence about the companion overwrote ("Marrow stopped at the same
+  //  place yesterday. Her hand has gone flat…" was the woman the paragraph is about). With them in the last four sentences or this paragraph, only what is plainly
+  //  the companion's changes, in a sentence that names it. When in doubt it is left: a slip to "her" costs less than giving a person's line to a bird
+  let fixed = 0, idx = -1, para = 0, prev = { who: null, at: -9 }, other = { at: -9, para: -1 };
   const out = sentences.map(part => {
-    if (!part || /^\s+$/.test(part)) return part;
+    if (!part || /^\s+$/.test(part)) { if (/\n/.test(part || "")) para++; return part; }
     idx++;
     // who this sentence speaks of, in order
     const marks = [];
@@ -292,11 +298,15 @@ export function keepItsSeeming(text, { it = [], others = [] } = {}) {
       else if (m[1] || (otherRe && (otherRe.test(w) || otherRe.test(first))) || PERSON_WORD.test(w)) marks.push({ at: m.index, who: "other" });
     }
     const carried = prev.who === "it" && idx - prev.at <= 2 ? "it" : null, afterOther = prev.who === "other" && idx - prev.at <= 2;
+    const near = other.at >= 0 && (idx - other.at <= 4 || other.para === para), namedHere = marks.some(k => k.who === "it");
     if (marks.length) prev = { who: marks[marks.length - 1].who, at: idx };
-    if (marks.some(k => k.who === "other")) return part;
+    if (marks.some(k => k.who === "other")) { other = { at: idx, para }; return part; }
     return part.replace(/\b(she|her|hers|herself)\b/gi, (w, _p, at) => {
       const before = marks.filter(k => k.at < at), who = before.length ? before[before.length - 1].who : carried;
-      const next = part.slice(at + w.length).trimStart();
+      const next = part.slice(at + w.length).trimStart(), lw = w.toLowerCase();
+      if (lw === "her" && NO_BODY.test(next)) return w;
+      if (lw === "she" && !namedHere && /["”]/.test(part.slice(0, at)) && SAYS.test(next)) return w;   // "…," she says: the one speaking
+      if (near && !(namedHere && lw === "her" && HERS_THING.test(next))) return w;
       // the sentence before was about somebody else: "her" may still be hers ("close enough to touch her boot"), so only what is plainly the companion's changes
       if (who !== "it" || (afterOther && !(w.toLowerCase() === "her" && HERS_THING.test(next)))) return w;
       let now = IT_FOR[w.toLowerCase()];

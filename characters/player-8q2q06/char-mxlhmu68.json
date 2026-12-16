@@ -1182,6 +1182,18 @@
             "want": "keep the cache or passage hidden",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 2,
+            "scene": "2:2",
+            "turn": 14,
+            "did": "crossed",
+            "by": 0,
+            "how": "you pressed him to name who paid him",
+            "want": "keep the slab's secret sealed",
+            "from": "mind",
+            "secret": true,
+            "held": "one scene cools them once"
           }
         ],
         "big": 1,
@@ -8618,8 +8630,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797396959308,
-  "rev": 157,
+  "updatedAt": 1797396959829,
+  "rev": 158,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10823,15 +10835,15 @@
     },
     "n": 14,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 6,
-    "asked": 6,
+    "beats": 7,
+    "asked": 7,
     "failed": 0,
-    "ms": 12148,
-    "read": 9052,
-    "wrote": 961,
+    "ms": 13928,
+    "read": 10675,
+    "wrote": 1125,
     "up": 3,
     "down": 2,
-    "held": 3,
+    "held": 4,
     "talk": 0,
     "moves": [
       {
@@ -10933,6 +10945,19 @@
         "how": "you used the reset slab as a barrier to stop the animal",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": 0,
+        "by": 0,
+        "now": 0,
+        "want": "keep the slab's secret sealed",
+        "how": "you pressed him to name who paid him",
+        "held": "one scene cools them once",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": []
@@ -11531,7 +11556,7 @@
       }
     ]
   },
-  "syncedAt": 1797396881897,
+  "syncedAt": 1797396958043,
   "_framesTold": {
     "warned": 1,
     "again": 0,

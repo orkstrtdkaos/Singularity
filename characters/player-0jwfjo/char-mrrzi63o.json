@@ -1648,7 +1648,8 @@
       "met": 27,
       "craftsAsked": {
         "leadership under pressure": 168,
-        "reading a shoreline at a glance": 169
+        "reading a shoreline at a glance": 169,
+        "catching a changed word across the water": 169
       },
       "ownCrafts": {
         "own-steady-hand": {
@@ -1690,6 +1691,26 @@
           "effectTags": [],
           "observedAs": "reading a shoreline at a glance",
           "gainedDay": 169
+        },
+        "own-waterman-s-ear": {
+          "id": "own-waterman-s-ear",
+          "name": "Waterman's Ear",
+          "description": "Picks out a spoken word, a shift in tone, or a telling silence across distance, wind, or noise, reading what someone means as much as what they say. Works only on what can be heard; it draws no conclusion the ear cannot reach.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "Cannot detect lies outright, read intention at range beyond hearing, or replace direct questioning.",
+          "narrationHints": "Picks out a spoken word, a shift in tone, or a telling silence across distance, wind, or noise, reading what someone means as much as what they say. Works only on what can be heard; it draws no…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "catching a changed word across the water",
+          "gainedDay": 169
         }
       },
       "abilities": [
@@ -1710,17 +1731,6 @@
         ],
         "big": 2,
         "log": [
-          {
-            "day": 8,
-            "scene": "7:8",
-            "turn": 25,
-            "did": "served",
-            "by": 0,
-            "how": "you held the bow steady, called clear warnings, read the water true",
-            "want": "to see if you can lead—read rope, tide, and crew without breaking",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 8,
             "scene": "7:8",
@@ -1838,6 +1848,17 @@
             "by": 0,
             "how": "you read the light boat and oarsman for weapons and intent",
             "want": "to hear the shape of what waits at the other end, enough to know what I'm putting the keel into",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 8,
+            "scene": "8:8",
+            "turn": 46,
+            "did": "served",
+            "by": 0,
+            "how": "you called across the water plain, testing if he would change his word",
+            "want": "to watch the man in the light boat before he gets close enough to matter",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -12452,8 +12473,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797381625857,
-  "rev": 517,
+  "updatedAt": 1797381630601,
+  "rev": 520,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14464,15 +14485,15 @@
     },
     "n": 46,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 30,
-    "asked": 30,
+    "beats": 31,
+    "asked": 31,
     "failed": 0,
-    "ms": 53000,
-    "read": 45523,
-    "wrote": 3669,
+    "ms": 54265,
+    "read": 47064,
+    "wrote": 3764,
     "up": 7,
     "down": 4,
-    "held": 9,
+    "held": 10,
     "talk": 1,
     "moves": [
       {
@@ -14716,6 +14737,18 @@
         "now": 1,
         "want": "to hear the shape of what waits at the other end, enough to know what I'm putting the keel into",
         "how": "you read the light boat and oarsman for weapons and intent",
+        "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 1,
+        "by": 0,
+        "now": 1,
+        "want": "to watch the man in the light boat before he gets close enough to matter",
+        "how": "you called across the water plain, testing if he would change his word",
         "held": "one scene moves them once",
         "from": "mind"
       }
@@ -15980,15 +16013,15 @@
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 17,
+    "asked": 18,
     "failed": 0,
-    "ms": 29561,
-    "read": 46340,
-    "wrote": 1756,
+    "ms": 31781,
+    "read": 49848,
+    "wrote": 1921,
     "against": 1,
     "out": 9,
     "untold": 0,
-    "dropped": 6,
+    "dropped": 8,
     "log": [
       {
         "day": 8,
@@ -16128,6 +16161,18 @@
         "day": 8,
         "kind": "out",
         "words": "I'm already half-decided the man is clean; I want to hear Brynjar say it first.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "the bare-headed man in the light boat called back that Ragnar waits north of the narrows at the second landing, not the first",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "new",
+        "words": "Ragnar waits north of the narrows at the second landing, not the first",
         "why": "those words aren't in the telling"
       }
     ]

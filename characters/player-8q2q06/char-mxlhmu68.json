@@ -1234,7 +1234,8 @@
       },
       "statusSince": 169,
       "craftsAsked": {
-        "reading a lie from the way it was told": 169
+        "reading a lie from the way it was told": 169,
+        "running on a knee he had let you think was wrenched": 169
       },
       "ownCrafts": {
         "own-lie-reading": {
@@ -1254,6 +1255,25 @@
           ],
           "effectTags": [],
           "observedAs": "reading a lie from the way it was told",
+          "gainedDay": 169
+        },
+        "own-feigned-limp": {
+          "id": "own-feigned-limp",
+          "name": "Feigned Limp",
+          "description": "Egan can convincingly fake an injury in how he moves, drawing a target's eye and underestimation while he keeps his real strength in reserve. It holds only as long as he can keep moving and speaking in the same false manner.",
+          "energyCost": 4,
+          "attribute": "social",
+          "axes": {},
+          "notFor": "It cannot hide a real wound from someone who examines it closely, and it cannot make a fake injury heal or hold under a close physical check.",
+          "narrationHints": "Egan can convincingly fake an injury in how he moves, drawing a target's eye and underestimation while he keeps his real strength in reserve. It holds only as long as he can keep moving and speaking…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "deceive"
+          ],
+          "effectTags": [],
+          "observedAs": "running on a knee he had let you think was wrenched",
           "gainedDay": 169
         }
       },
@@ -8739,8 +8759,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447632214,
-  "rev": 230,
+  "updatedAt": 1797447664831,
+  "rev": 232,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -12407,7 +12427,55 @@
     }
   ],
   "_lastToldAt": 1797447632011,
-  "_pendingIntent": null,
+  "_pendingIntent": {
+    "kind": "stopRunning",
+    "default": "keep",
+    "resume": {
+      "choice": {
+        "label": "Stop Egan with a pole's length of distance and press him for his paymaster's…",
+        "attribute": "social",
+        "subAttribute": "presence",
+        "axes": {
+          "violence_peace": -0.3,
+          "falsehood_truth": 0.4
+        },
+        "difficulty": "normal",
+        "intentTags": [
+          "threaten",
+          "investigate",
+          "persuade"
+        ],
+        "abilityId": null,
+        "energyCost": null,
+        "spend": "standard",
+        "spendBy": "words",
+        "novel": false,
+        "comboAbilities": [],
+        "noveltyHint": "",
+        "stretch": "adjacent",
+        "trivial": false,
+        "ownWork": null,
+        "against": "Egan Rubbelow",
+        "doneBy": null,
+        "doneByCraft": null,
+        "askInDoubt": false,
+        "travelTo": null,
+        "exactWords": "I stop a pole's length from Egan and ground it. \"Nobody's chasing you now. Tell me who paid you.\" I hold his eye until he does."
+      }
+    },
+    "act": "You're still being chased. Stop running, to do this?",
+    "cost": "Stopping ends the chase where it stands, and costs nothing.",
+    "options": [
+      {
+        "id": "stop",
+        "label": "Stop running, and do it"
+      },
+      {
+        "id": "keep",
+        "label": "Keep running"
+      }
+    ]
+  },
   "toCome": [
     {
       "id": "due-1",

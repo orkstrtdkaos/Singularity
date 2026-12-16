@@ -752,7 +752,9 @@ function nameIndex() {
 function linkifyKnown(root) {
   if (!root || !character) return;
   let index;
-  try { index = nameIndex(); } catch { return; }
+  // F340: your own name is never a guess at a namesake (Maren Tollaway's "Maren" opened Maren Ossitide). A namesake's whole name, or one the telling tagged, still links.
+  const own = new Set(String(character.name || "").split(/\s+/));
+  try { index = nameIndex().filter(e => !((e.kind === "figure" || e.kind === "npc") && own.has(e.name))); } catch { return; }
   const SKIP = new Set(["BUTTON", "A", "INPUT", "TEXTAREA", "SCRIPT", "STYLE", "SELECT", "OPTION", "SUMMARY"]);   // F175: a row that opens is a button already; the names in it are links once it is open
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => {
@@ -32433,7 +32435,7 @@ function renderPlay(turn, opts = {}) {
         // name and place (cut with an ellipsis), the distance as a badge, a compact → to plan the way. Three nearest; the rest counted.
         const short = (d) => d == null ? "" : d < 0.05 ? "here" : d < 1.5 ? "a day" : `${Math.round(d)} d`;
         const place = (c) => c.where.placeName || c.where.settlementName || "somewhere";
-        const row = (c) => `<div class="company-row" title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
+        const row = (c) => `<div class="company-row" data-far title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
         return `<div class="sys-label">Other players</div>${all.slice(0, 3).map(row).join("")}${all.length > 3 ? moreList("players", `+${all.length - 3} more, farther off`, all.slice(3).map(row).join("")) : ""}`;   // CCODE-912: it opens
       })()}`}</div>` : "";
       // SNG-135: ONE tight flex row per member — name · inline badge · compact action. Roster/roles/recruit

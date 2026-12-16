@@ -880,7 +880,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 0,
+      "relationship": -1,
       "history": [
         "[d7] Admitted she was told the first keeper had a name that was deliberately withheld, and chose to give Maren that rather than a guess.",
         "[d7] Tried to place the hook against her memory of her teacher's mark for 'set down', could not, and refused to guess.",
@@ -927,20 +927,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 3,
-            "scene": "6:3",
-            "turn": 11,
-            "did": "served",
-            "by": 0,
-            "how": "you waited until evening, then went to the Tide Steps with her consent",
-            "want": "to choose how and when knowledge of the rings is revealed",
-            "from": "mind",
-            "secret": true,
-            "cost": "you delayed your quest",
-            "big": true,
-            "held": "they are on the other side of “The Thin Door”"
-          },
           {
             "day": 3,
             "scene": "6:3",
@@ -1058,6 +1044,16 @@
             "did": "served",
             "by": 1,
             "how": "you held out your hand, letting her choose to cross alone",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
+          },
+          {
+            "day": 8,
+            "scene": "16:8",
+            "turn": 107,
+            "did": "crossed",
+            "by": -1,
+            "how": "you mapped the closing and walked past where she guards it",
             "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
             "from": "mind"
           }
@@ -10598,8 +10594,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797389690266,
-  "rev": 731,
+  "updatedAt": 1797389692905,
+  "rev": 733,
   "corrections": [
     {
       "kind": "purse",
@@ -15127,15 +15123,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 126,
+    "asked": 127,
     "failed": 0,
-    "ms": 176330,
-    "read": 380472,
-    "wrote": 9303,
+    "ms": 179193,
+    "read": 384396,
+    "wrote": 9550,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 67,
+    "dropped": 68,
     "log": [
       {
         "day": 2,
@@ -15312,15 +15308,25 @@
         "words": "a narrow track of trodden stone leaves the ledge and runs on along the slope, out of sight round the hill",
         "thread": "m34",
         "so": "what wore the trough into the floor"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T02:54:52.905Z",
+        "kind": "new",
+        "words": "a second shelf, wider than the first, with a low cairn of flat stones at its center. The track does not continue past it.",
+        "thread": "m74",
+        "so": "where the walker's track round the hill leads"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T02:54:52.905Z",
+        "kind": "new",
+        "words": "At the cairn's foot, set into a slab, is a third hook-and-pit mark, cut level with the ground, and beside it lies a worn leather strap",
+        "thread": "m74",
+        "so": "where the walker's track round the hill leads"
       }
     ],
     "refused": [
-      {
-        "day": 7,
-        "kind": "out",
-        "words": "In the cleft the cold air is slower than it was this morning. It still smells of wet stone and old salt, but it no longer pushes against your face",
-        "why": "that line is no secret"
-      },
       {
         "day": 7,
         "kind": "out",
@@ -15374,9 +15380,15 @@
         "kind": "new",
         "words": "Not left. Set. Whole. Not for return. Meant to be found. By the next.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "Marrow read the second hook-and-pit mark on the high ledge: set whole, meant to be found by the next to come.",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 10
+    "new": 12
   },
   "braids": [
     {
@@ -16649,7 +16661,7 @@
         "costed": 53,
         "plain": 1138636,
         "kept": 867374,
-        "checked": 52,
+        "checked": 53,
         "read": 2456579,
         "out": 1
       }
@@ -19323,30 +19335,17 @@
     },
     "n": 107,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 108,
-    "asked": 106,
+    "beats": 109,
+    "asked": 107,
     "failed": 0,
-    "ms": 182128,
-    "read": 145761,
-    "wrote": 13730,
+    "ms": 183426,
+    "read": 147044,
+    "wrote": 13822,
     "up": 21,
-    "down": 30,
+    "down": 31,
     "held": 31,
     "talk": 8,
     "moves": [
-      {
-        "day": 5,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -8,
-        "by": 0,
-        "now": -8,
-        "want": "to know if the held thing can be trusted with what Maren knows",
-        "how": "you knelt and asked it what it wants, and listened to its answer",
-        "held": "one scene moves them once",
-        "from": "mind",
-        "cost": "your caution about the boundary"
-      },
       {
         "day": 5,
         "id": "aubade-rondel-ferryman",
@@ -19817,6 +19816,18 @@
         "now": 0,
         "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
         "how": "you held out your hand, letting her choose to cross alone",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 0,
+        "by": -1,
+        "now": -1,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you mapped the closing and walked past where she guards it",
         "held": "",
         "from": "mind"
       }

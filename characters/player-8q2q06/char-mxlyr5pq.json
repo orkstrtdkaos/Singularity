@@ -10497,8 +10497,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797389630803,
-  "rev": 724,
+  "updatedAt": 1797389632866,
+  "rev": 727,
   "corrections": [
     {
       "kind": "purse",
@@ -15040,15 +15040,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 124,
+    "asked": 125,
     "failed": 0,
-    "ms": 172958,
-    "read": 372935,
-    "wrote": 9076,
+    "ms": 175242,
+    "read": 376657,
+    "wrote": 9248,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 65,
+    "dropped": 66,
     "log": [
       {
         "day": 2,
@@ -15217,15 +15217,17 @@
         "words": "Marrow drops from the lip of the hollow and lands at the broken place before you do. It does not read it. It walks it",
         "thread": "m2",
         "so": "the net-mender's mother and the hoop she was handed one cord short"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T02:53:52.866Z",
+        "kind": "new",
+        "words": "a narrow track of trodden stone leaves the ledge and runs on along the slope, out of sight round the hill",
+        "thread": "m34",
+        "so": "what wore the trough into the floor"
       }
     ],
     "refused": [
-      {
-        "day": 7,
-        "kind": "out",
-        "words": "He taught someone to ask what the count is for, nineteen years ago; that person sat quietly at his desk the same way",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 7,
         "kind": "out",
@@ -15279,9 +15281,15 @@
         "kind": "new",
         "words": "the groove in the chamber floor is broken down on its left lip, and a way of cut steps climbs out",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "a way of cut steps climbs out of the notch along the hillside, away from the cairns and the strand road",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 9
+    "new": 10
   },
   "braids": [
     {
@@ -16558,7 +16566,7 @@
         "costed": 51,
         "plain": 1095643,
         "kept": 860209,
-        "checked": 50,
+        "checked": 51,
         "read": 2334639,
         "out": 1
       }
@@ -18725,7 +18733,34 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "The first keeper cut the mark in the chamber whole and walked out by the hidden steps on the cold side of the hill, leaving the keeping in place for those who came after. No death lies in that stone. The keeper lived and went on. The first keeper's work was to set the presence and withdraw—to make the keeping complete before stepping back, so it could stand without them. Walking out was the final act of the work.",
+      "clues": [
+        {
+          "what": "The groove worn deep in the chamber floor runs true until four paces from the mouth, then thins to a scuff where the lip breaks down on the left side",
+          "where": "The notch floor, between the chamber and the mouth"
+        },
+        {
+          "what": "Shallow steps cut into the cleft wall, climbing up along the cold side instead of down toward the cairns and strand road",
+          "where": "The broken place in the groove where the first keeper stepped out sideways"
+        },
+        {
+          "what": "Marrow walks the scuff and the steps without reading them, then stops with its head cocked toward the cleft, acknowledging the way without naming what it means",
+          "where": "The hidden steps themselves"
+        }
+      ],
+      "why": "It answers what the oldest mark means and what path the first keeper took, closing the question of whether they died here or left standing. It does not lead further; it is its own.",
+      "herring": "The thought that the keeper might have died in the chamber, sealed in by the keeping they set—the worn groove and the central hollow seem to hold a death, but Marrow's reading of the mark proves otherwise.",
+      "really": "The first keeper set a finished work and left it in silence, walking out by a way that none of the later keepers used or named. The keeping did not require their presence after the mark was cut.",
+      "end": "Marrow names it plainly: no ending in the stone, and the first keeper walked.",
+      "left": {
+        "how": "obvious",
+        "what": "The hidden steps will be found by others who come to the chamber, and the first keeper's choice to walk out will be known.",
+        "days": 8
+      },
+      "since": 8,
+      "filed": 42
     },
     {
       "id": "m75",
@@ -18738,7 +18773,40 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Motet will not follow onto the hidden way because Ysenkar taught her that the keeping demands silence and witness, not pursuit. To follow would be to break the line of teachers who called the first keeper only by what they did, never by what they became or where they went after. Motet carries the same rule that bound Ysenkar, who bound the keeper before her: the first keeper's absence from the story is itself the keeping. Following that path would be claiming knowledge of them as a person and…",
+      "clues": [
+        {
+          "what": "Motet's lips keep moving on the count—six, four, and nothing—even after she crosses the empty fourth place, as if she is still tending something",
+          "where": "In Motet's breath and jaw, all the way into the chamber"
+        },
+        {
+          "what": "Motet looks at the hidden steps, then at the cairn path you walked in by, and her mouth shuts on whatever she was going to say",
+          "where": "The broken place where the two ways diverge"
+        },
+        {
+          "what": "The leaf closed in Motet's fist—the closed ring, the shut count, the mercy she came to read—stays held and unspoken as she stands at the choice",
+          "where": "Motet's closed hand"
+        },
+        {
+          "what": "Motet does not step onto the new way, and she does not stop you either—she holds both silences at once",
+          "where": "The cleft wall where Motet stands, between the two paths"
+        }
+      ],
+      "why": "It turns on what Motet was taught and why she refuses what her own curiosity might pull her toward. It answers whether she will follow, but it is Motet's own answer, held in silence like everything the keepers hold.",
+      "herring": "The thought that Motet might be stopped by fear or doubt about what the hidden way holds, or that she is waiting for Maren to decide first. Her stillness looks like hesitation.",
+      "really": "Motet is not refusing to go because she is afraid or uncertain. She is honoring a silence older than herself, taught to her by Ysenkar, who was taught it by someone she would not name. The first keeper's name and destination are not…",
+      "end": "If Maren does not ask Motet directly what she means to do, the choice stands unspoken between them, and Motet's refusal becomes another line in the keeping.",
+      "ending": "cold",
+      "left": {
+        "how": "somebody",
+        "what": "Sol Tidewell, who was taught the old counts by Ysenkar and knows what that teaching means, works out why Motet stood at the broken place and would not follow. She speaks it aloud one day after Maren has gone, and Motet hears it named without breaking.",
+        "who": "Sol Tidewell",
+        "days": 6
+      },
+      "since": 8,
+      "filed": 43
     }
   ],
   "_caseNo": 75,
@@ -19171,12 +19239,12 @@
     },
     "n": 105,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 106,
-    "asked": 104,
+    "beats": 107,
+    "asked": 105,
     "failed": 0,
-    "ms": 180189,
-    "read": 143289,
-    "wrote": 13586,
+    "ms": 181162,
+    "read": 144576,
+    "wrote": 13664,
     "up": 21,
     "down": 30,
     "held": 31,

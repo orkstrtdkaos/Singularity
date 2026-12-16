@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 4,
-  "xp": 374,
+  "xp": 379,
   "attributes": {
     "physical": 4,
     "mental": 4,
@@ -74,7 +74,7 @@
   "alignment": {
     "falsehood_truth": 0.14880519063664377,
     "violence_peace": 0.0030827753203125103,
-    "chaos_order": 0.06092305781250001,
+    "chaos_order": 0.06787690492187501,
     "space_time": 0.015
   },
   "attunement": 4,
@@ -279,20 +279,92 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Have Torvald ease the sheet a half-count so you can read the next set once more before you commit — Torvald Brannock Heath's hands",
+        "summary": "Torvald eased the sheet a half-count, confirmed Brynjar's read of the swell and the channel, and the oarsman said Ragnar waits on the rock above the second landing; Torvald now waits on Brynjar's clean count.",
+        "narration": "Torvald eases the sheet a half-count and no more. The keel loses a little of her lean and hangs steadier off the point, and for a few breaths nobody on deck speaks. The fourth set comes in and stands up white under the landing. The slack follows it, and the smooth dark run to the right lies flat as a slate, just as you called it.\n\nHe lets one full cycle go by with his eyes on that run and his thumb walking the rope, then a second, and when he speaks it is to the water. \"Four and a slack. Twice the same.\" He tips his chin at the stern without looking round. \"Your read holds. She'll go down the middle of that channel if she goes at all.\" Freki has not moved from your shin. His nose stays fixed on the same smooth water, and he is quiet.\n\nThe oarsman has been listening from astern with his palms on his knees. He calls across the gap, flat and without hurry. \"Ragnar said you'd be careful with it. He's not at the water's edge. He's on the rock above the landing. Put in on the slack and walk up by the cut, and he'll say the rest himself.\" Torvald marks the word, then looks back at you with the sheet still in his hand. \"Name the count, then,\" he says. \"One clean count, and I take her in on it.\"",
+        "degree": "success",
+        "at": "2026-12-16T00:47:38.139Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "grey-keel-elder",
+            "name": "Torvald Brannock Heath",
+            "said": "Torvald",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You stop trying to read the whole sea and read one stretch of it. Order-Sense lays the surge out in front of you as a design, and you push the read hard enough that the water stops looking like chaos. The swell comes in sets of four, the fourth the steepest, and after it the smooth dark run to the right goes slack and flat for the length of a long breath. The pattern is there, and you do not let yourself make more of it than that.\n\nYou wait out one full set with your hand flat on the stern rope. The first three lift the keel and drop her. The fourth stands up white under the landing, falls apart, and the run to the right goes glassy. \"Next slack,\" you say, loud enough for the bow. \"After the fourth one breaks. Sheet in then, and take her down the middle of the smooth water, close enough to the left edge that the steep stuff stays off your right shoulder.\"\n\nTorvald has not moved the sheet. His eyes are on the same water and his lips move on a count of his own. \"Four and a slack,\" he says. \"I make it the same.\" He glances aft, and for the first time since the first push he seems to be asking something other than a favour. \"Calm window's coming. One clean count from you when it opens, and tell me who goes up that landing first, because I will not sheet in until I have both.\" Beside your shin, Freki has gone still, nose set on the smooth run.",
-      "sceneSummary": "Brynjar read the swell's rhythm off the second landing, found a calm window after every fourth set, and Torvald agreed it matches his own count; he now wants one clean count and the name of who lands first.",
+      "narration": "Torvald eases the sheet a half-count and no more. The keel loses a little of her lean and hangs steadier off the point, and for a few breaths nobody on deck speaks. The fourth set comes in and stands up white under the landing. The slack follows it, and the smooth dark run to the right lies flat as a slate, just as you called it.\n\nHe lets one full cycle go by with his eyes on that run and his thumb walking the rope, then a second, and when he speaks it is to the water. \"Four and a slack. Twice the same.\" He tips his chin at the stern without looking round. \"Your read holds. She'll go down the middle of that channel if she goes at all.\" Freki has not moved from your shin. His nose stays fixed on the same smooth water, and he is quiet.\n\nThe oarsman has been listening from astern with his palms on his knees. He calls across the gap, flat and without hurry. \"Ragnar said you'd be careful with it. He's not at the water's edge. He's on the rock above the landing. Put in on the slack and walk up by the cut, and he'll say the rest himself.\" Torvald marks the word, then looks back at you with the sheet still in his hand. \"Name the count, then,\" he says. \"One clean count, and I take her in on it.\"",
+      "sceneSummary": "Torvald eased the sheet a half-count, confirmed Brynjar's read of the swell and the channel, and the oarsman said Ragnar waits on the rock above the second landing; Torvald now waits on Brynjar's clean count.",
       "choices": [
         {
-          "label": "Give the count on the calm window and sheet her in down the smooth run's middle",
+          "label": "Read the next set once more with Order-Sense, so the count is exact before you give it",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "chaos_order": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "order_sense",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Time the landing and the stern so the keel goes in clean and the rock is covered when you step off",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "violence_peace": -0.1
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "careful",
+            "risky"
+          ],
+          "abilityId": "read_the_fight",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Call the count on the next slack and have Torvald sheet in, taking the keel down the middle of the channel",
           "attribute": "physical",
           "subAttribute": "strength",
           "axes": {
             "chaos_order": 0.3
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "lead",
@@ -312,90 +384,72 @@
           "_n": 0
         },
         {
-          "label": "Name yourself as first up the landing, shield on your arm, and tell Torvald to hold her there until you are ashore",
+          "label": "Ask the oarsman what Ragnar means to say before the keel goes in",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {
-            "violence_peace": 0.1
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "lead",
-            "help",
-            "careful"
-          ],
-          "abilityId": "stand",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 1
-        },
-        {
-          "label": "Have Torvald ease the sheet a half-count so you can read the next set once more before you commit",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "chaos_order": 0.2
+            "falsehood_truth": 0.2
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "study"
-          ],
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Torvald Brannock Heath",
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Let Freki lead the read: watch where he looks as the fourth set breaks and trust the hound over your own count",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "study"
+            "persuade",
+            "careful"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Freki"
-          },
-          "says": "He has turned his nose to the same smooth water twice now, and settled each time the slack opened."
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Read the swell's rhythm off the second landing and found the calm window Torvald needs to commit the keel."
+          "note": "Torvald confirmed the read of the swell and the channel; the oarsman says Ragnar waits on the rock above the second landing."
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "grey-keel-elder",
+          "here": true,
+          "note": "Eased the sheet a half-count, confirmed the four-and-a-slack rhythm twice, and now waits on a clean count from Brynjar."
+        },
+        {
+          "op": "update",
+          "npcId": "ragnar-solmyr",
+          "here": false,
+          "note": "Waits on the rock above the second landing, according to the oarsman."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The oarsman says Ragnar waits on the rock above the second landing; put in on the slack and walk up by the cut.",
+          "by": "the bare-headed man in the light boat",
+          "to": "Brynjar",
+          "at": "open water off the second landing"
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "answered",
+          "id": "m19",
+          "how": "The oarsman said plainly that Ragnar waits on the rock above the second landing and will say the rest himself, face to face."
         }
       ],
       "scene": {
@@ -404,19 +458,19 @@
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "at your shin, nose fixed on the smooth run to the right of the landing, quiet"
+            "state": "at your shin, nose fixed on the smooth run, quiet"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the bow rail, sheet held where it is, counting the sets, waiting on a clean count and a name"
+            "state": "at the bow rail, sheet in hand, waiting on a clean count"
           },
           {
             "name": "the grey keel's second crewman",
-            "state": "holding his line, looking between Torvald and the water"
+            "state": "holding his line, watching Torvald and the water"
           },
           {
             "name": "the bare-headed man in the light boat",
-            "state": "astern, oars shipped, palms on his knees, silent"
+            "state": "astern, oars shipped, palms on his knees"
           }
         ],
         "objects": [
@@ -430,53 +484,13 @@
           "the light boat with its shipped oars"
         ],
         "threads": [
-          "Torvald wants one clean count and the name of who lands first before he sheets in",
-          "the oarsman says Ragnar waits at the second landing and will not wait past the next tide"
+          "Torvald wants one clean count before he sheets in"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "grey-keel-elder",
-          "here": true,
-          "note": "counted the same four-and-a-slack rhythm Brynjar read, and now wants a clean count and a name for who lands first",
-          "learned": [
-            "Brynjar's read of the swell matches his own count"
-          ],
-          "skillsObserved": [
-            "counting swell sets"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "freki",
-          "here": true,
-          "note": "held his nose on the smooth run through the whole set and settled when the slack opened"
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Off the second landing the swell comes in sets of four, the fourth steepest, and the smooth run to the right goes slack for a long breath after it breaks; Brynjar and Torvald both counted the same rhythm.",
-          "by": "Brynjar",
-          "at": "open water off the second landing",
-          "seenBy": [
-            "Brynjar Andyrsson",
-            "Torvald Brannock Heath"
-          ]
-        }
-      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "waited out a full set of swell"
+        "why": "a few sets of swell watched from off the landing"
       },
-      "threadOps": [
-        {
-          "op": "clue",
-          "id": "m19",
-          "clue": 3
-        }
-      ],
       "sceneEnded": false,
       "names": [
         {
@@ -500,19 +514,19 @@
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "at your shin, nose fixed on the smooth run to the right of the landing, quiet"
+          "state": "at your shin, nose fixed on the smooth run, quiet"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the bow rail, sheet held where it is, counting the sets, waiting on a clean count and a name"
+          "state": "at the bow rail, sheet in hand, waiting on a clean count"
         },
         {
           "name": "the grey keel's second crewman",
-          "state": "holding his line, looking between Torvald and the water"
+          "state": "holding his line, watching Torvald and the water"
         },
         {
           "name": "the bare-headed man in the light boat",
-          "state": "astern, oars shipped, palms on his knees, silent"
+          "state": "astern, oars shipped, palms on his knees"
         }
       ],
       "objects": [
@@ -525,12 +539,9 @@
         "Traveler's Pack",
         "the light boat with its shipped oars"
       ],
-      "threads": [
-        "Torvald wants one clean count and the name of who lands first before he sheets in",
-        "the oarsman says Ragnar waits at the second landing and will not wait past the next tide"
-      ]
+      "threads": []
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": null
   },
   "clock": {
@@ -538,7 +549,7 @@
     "day": 8,
     "hour": 16,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "bristle"
@@ -600,14 +611,14 @@
         "s2"
       ],
       "progress": [
-        "Aboard the grey keel as she casts off north from the Mudrun; the road toward Javiksholm and Kjotve opens.",
         "Called the two watchers on the north slipway aft to the elder; the keel runs north under watching eyes.",
         "Read the two on the north slipway as watchers waiting on someone else, set shield and axe at the bow, and asked the elder to travel on; he put the answer off until the keel puts in.",
         "Re-lashed the stern sacks on one count and lifted the keel's stern, quickening her run with the light boat still behind.",
         "Gave Torvald a plain reason, Ragnar's second word and where he is bound, and he eased the sheet so the light boat can close and be heard.",
         "The light boat's man named a second landing instead of the first; the message arrived broken and the meeting place is no longer certain.",
         "Brynjar learned from the light boat's oarsman that Ragnar himself changed the landing and drew pursuit west to clear Brynjar's road, so the second landing is the true meeting.",
-        "Read the swell's rhythm off the second landing and found the calm window Torvald needs to commit the keel."
+        "Read the swell's rhythm off the second landing and found the calm window Torvald needs to commit the keel.",
+        "Torvald confirmed the read of the swell and the channel; the oarsman says Ragnar waits on the rock above the second landing."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -812,7 +823,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] Heard Brynjar's inquiry about the Coliseum; glanced at him once then returned attention to the widdershins threshold.",
         "[d1] Swept the shadows behind the stranger on instinct — found nothing, returned to watching.",
         "[d1] Listened to Maret's account without comment. Present and attentive.",
         "[d1] Jaw settled — confirmed shape, no comment. Still watching the middle distance.",
@@ -821,7 +831,8 @@
         "[d1] Acknowledged Brynjar's departure with a lifted chin — no words needed.",
         "[d4] Brynjar searched the Hub Hall and the Drill Ward for him this afternoon; no sign.",
         "[d6] Brynjar worked through why Ragnar left widdershins alone and unannounced.",
-        "[d8] Learned through the light boat's oarsman that he left before first light and drew pursuit west on purpose, to leave Brynjar a clean road north."
+        "[d8] Learned through the light boat's oarsman that he left before first light and drew pursuit west on purpose, to leave Brynjar a clean road north.",
+        "[d8] Waits on the rock above the second landing, according to the oarsman."
       ],
       "knownFacts": [
         "The nearest way gate is half a morning north of the Marchward Wardhouse, marked by a broken stone with an iron ring",
@@ -1518,7 +1529,6 @@
       "mintedWorldDay": 168,
       "relationship": 1,
       "history": [
-        "[d8] Held the sheet and turned to face Brynjar down the keel, still waiting on his reason before slowing; told him the count was good but the order wrong.",
         "[d8] Heard Brynjar name Ragnar's word and the first landing, but no reason; held the sheet and turned back to the water ahead.",
         "[d8] Heard Brynjar's plain reason, eased the sheet on one count, slowed the keel, and said he will come ashore with him at the first landing.",
         "[d8] Noted aloud that the oarsman named the first landing before and the second now.",
@@ -1527,7 +1537,8 @@
         "[d8] Turned aft at the botched count and held the sheet, asking for the second landing's depth before he commits the keel.",
         "[d8] stood the keel off a length and read the smooth run right of the landing as a channel; will take her only down its middle",
         "[d8] Held the sheet and refused to commit the keel on a bad count; asked who lands first and for one clean count.",
-        "[d8] counted the same four-and-a-slack rhythm Brynjar read, and now wants a clean count and a name for who lands first"
+        "[d8] counted the same four-and-a-slack rhythm Brynjar read, and now wants a clean count and a name for who lands first",
+        "[d8] Eased the sheet a half-count, confirmed the four-and-a-slack rhythm twice, and now waits on a clean count from Brynjar."
       ],
       "knownFacts": [
         "Set the shield at the bow without being told, which he noticed.",
@@ -1558,7 +1569,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 33,
+      "met": 34,
       "craftsAsked": {
         "leadership under pressure": 168,
         "reading a shoreline at a glance": 169,
@@ -1795,7 +1806,7 @@
             "text": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "day": 169,
             "seen": 169,
-            "idle": 23,
+            "idle": 24,
             "times": 1,
             "why": "first"
           }
@@ -1806,7 +1817,7 @@
             "text": "outliving the men I've brought through bad passages, and the day I read a situation wrong",
             "day": 169,
             "seen": 169,
-            "idle": 23,
+            "idle": 24,
             "times": 1,
             "why": "first"
           }
@@ -1817,7 +1828,7 @@
             "text": "to follow a man who mistakes noise for command",
             "day": 169,
             "seen": 169,
-            "idle": 23,
+            "idle": 24,
             "times": 1,
             "why": "first"
           }
@@ -1828,15 +1839,15 @@
             "text": "that I am slower on wet deck than I was ten years ago, and I know it",
             "day": 169,
             "seen": 169,
-            "idle": 5,
+            "idle": 6,
             "times": 7,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "one clean count on the calm window, and to know who goes up the wet scramble first before I move the sheet",
-        "hides": "that I am relieved he read it himself, because I did not want to say it twice",
+        "wants": "one clean count and a name before I move anything",
+        "hides": "that my hands are slower than my eyes on a wet sheet",
         "day": 169,
         "rel": 1,
         "note": ""
@@ -2347,7 +2358,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 55,
+    "turnsSinceOffer": 56,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -11240,24 +11251,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 6.604394093993659,
-    "cerebral": 6.574897672619337,
-    "strategic": 9.833100423935893,
-    "ruthless": 0.2980331642186418,
-    "social": 13.386916127996027,
-    "cautious": 23.752487895464714,
-    "generous": 3.45005477571287,
-    "patient": 0.7096572835114298,
-    "risky": 1.2716344271830815,
-    "craft": 2.43475629021543,
-    "carousing": 0.7644420471620054
+    "leadership": 6.439284241643818,
+    "cerebral": 7.410525230803853,
+    "strategic": 9.587272913337495,
+    "ruthless": 0.2905823351131757,
+    "social": 13.052243224796126,
+    "cautious": 24.158675698078095,
+    "generous": 3.363803406320048,
+    "patient": 0.691915851423644,
+    "risky": 1.2398435665035044,
+    "craft": 2.3738873829600444,
+    "carousing": 0.7453309959829553
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 116,
+  "actionCount": 117,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12435,8 +12446,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382023262,
-  "rev": 559,
+  "updatedAt": 1797382058184,
+  "rev": 561,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13506,6 +13517,19 @@
       "saw": [
         "grey-keel-elder"
       ]
+    },
+    {
+      "id": "f31",
+      "text": "The oarsman says Ragnar waits on the rock above the second landing; put in on the slack and walk up by the cut.",
+      "day": 8,
+      "subjectId": null,
+      "by": "the bare-headed man in the light boat",
+      "to": "Brynjar",
+      "at": "open water off the second landing",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -13580,14 +13604,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:47:00.726Z",
+      "lastAt": "2026-12-16T00:47:38.064Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 53
+      "beats": 54
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797382022414,
+  "syncedAt": 1797382023262,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13599,25 +13623,25 @@
     "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
-    "sceneSummary": 114,
-    "choices": 114,
-    "scene": 114,
-    "npcUpdates": 97,
+    "sceneSummary": 115,
+    "choices": 115,
+    "scene": 115,
+    "npcUpdates": 98,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 104,
+    "timeOps": 105,
     "codexUpdates": 47,
-    "sceneEnded": 55,
-    "characterDeltas": 68,
+    "sceneEnded": 56,
+    "characterDeltas": 69,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
-    "questUpdates": 28,
+    "questUpdates": 29,
     "stageOps": 2,
-    "factUpdates": 27,
-    "names": 38,
-    "threadOps": 17,
+    "factUpdates": 28,
+    "names": 39,
+    "threadOps": 18,
     "_drains": 1,
     "_beats": 3,
     "_engineClosedScene": 3,
@@ -13626,7 +13650,7 @@
     "_suggest": 2,
     "partyOps": 1
   },
-  "_opTurns": 114,
+  "_opTurns": 115,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13634,7 +13658,7 @@
       "lastWhy": null
     },
     "threadOps": {
-      "applied": 17,
+      "applied": 18,
       "rejected": 1,
       "lastWhy": "rejected-not-shown"
     },
@@ -13754,12 +13778,12 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 21,
-    "careful": 37,
+    "careful": 38,
     "help": 9,
     "plan": 7,
     "guard": 6,
     "sustain": 3,
-    "study": 14,
+    "study": 15,
     "travel": 21,
     "ask": 2,
     "lead": 7,
@@ -14506,7 +14530,7 @@
         "over": true
       }
     },
-    "n": 53,
+    "n": 54,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 38,
     "asked": 38,
@@ -14857,7 +14881,7 @@
     ],
     "error": "Load failed"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
     "turns": 42,
@@ -14871,16 +14895,16 @@
   },
   "_choiceLed": [
     "order_sense",
-    "order_sense",
-    "the-single-count"
+    "the-single-count",
+    "order_sense"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 53,
+    "read": 54,
     "found": 0,
     "last": []
   },
-  "_sincePair": 58,
+  "_sincePair": 59,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -15564,7 +15588,7 @@
       "day": 8,
       "beats": 12,
       "at": "gen-the-coast-road-toward-the-mudrun",
-      "on": true,
+      "on": false,
       "seen": 8,
       "is": "mystery",
       "answer": "Ragnar Solmyr left the Marchward before dawn widdershins to reach the valley by a faster road than the keel's water route, carrying word he could not write on the board. He sent the bare-headed scout north by light boat to intercept Brynjar with instructions: meet him face to face at the first landing north, where he will speak what cannot be spoken across open water. Ragnar…. Ragnar carries knowledge of what waits in the valley and what Brynjar must know before entering it. The cord's debt, Kjotve's reach, the Wardhouse authority—all move on Brynjar now. Ragnar cannot trust the message to…",
@@ -15610,7 +15634,12 @@
         "Ragnar Solmyr"
       ],
       "since": 8,
-      "filed": 15
+      "filed": 15,
+      "over": {
+        "day": 8,
+        "by": "told",
+        "how": "The oarsman said plainly that Ragnar waits on the rock above the second landing and will say the rest himself, face to face."
+      }
     },
     {
       "id": "m23",
@@ -15681,29 +15710,6 @@
   ],
   "_caseNo": 24,
   "storyBefore": [
-    {
-      "player": "Set the crew on one count and ease the keel's pace smoothly, bringing the light boat up on your own timing, shield forward",
-      "summary": "Brynjar's attempt to ease the keel on a count slipped against the swell; the keel surged, the light boat fell further astern, and Torvald still waits on his reason before slowing.",
-      "narration": "You set the crew on one count and ease the keel's pace, shield forward, meaning to bring the light boat up on your own timing. The count goes wrong in the saying. A swell lifts the stern half a beat ahead of your voice, the second crewman misses the hand-over and hauls the sheet taut to save his footing, and the keel leaps instead of settling. The light boat drops three lengths further astern, and the white along the crests shows plainly between you.\n\nThe bare-headed man in the light boat does not follow the surge. He stands where he is with his hands lowered, holding station and watching. Freki stays at your shin, ears forward, quiet.\n\nTorvald has not left the bow rail's side. His hand stays off the sheet, and he looks down the keel at you the way he did before. \"Good count. Wrong order,\" he says. \"You gave the word before you read the water. Tell me what we're giving this man before I slow us for him, and I'll bring her down clean.\" He turns fully to face you and waits, with the second crewman watching you over the taut rope.",
-      "degree": "failure",
-      "at": "2026-12-16T00:36:10.398Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        },
-        {
-          "k": "p",
-          "id": "grey-keel-elder",
-          "name": "Torvald Brannock Heath",
-          "said": "Torvald",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Tell Torvald plainly: the man carries Ragnar's word, and you want it face to face at the first landing",
       "summary": "Brynjar told Torvald plainly that the light boat's man carries Ragnar's word for the first landing; the plain statement fell short, and Torvald still holds the sheet, wanting a reason worth the approach.",
@@ -15906,7 +15912,7 @@
     "bent": 0,
     "clues": 10,
     "loose": 1,
-    "answered": 6,
+    "answered": 7,
     "letGo": 0,
     "left": 0,
     "cold": 1,
@@ -15990,6 +15996,14 @@
         "id": "m24",
         "ask": "Torvald has read the smooth run as a channel that will take the keel only down its middle; he has not yet agreed to commit her",
         "is": "owed"
+      },
+      {
+        "day": 8,
+        "id": "m19",
+        "ask": "the oarsman says Ragnar waits at the second landing and will not wait past the next tide",
+        "is": "over",
+        "by": "told",
+        "beats": 12
       }
     ]
   },
@@ -16863,11 +16877,5 @@
       "beat": 113,
       "uses": 0
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

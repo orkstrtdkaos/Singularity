@@ -9,13 +9,23 @@
 
 ## ⛔ OPEN
 
-### Q47 · 🪙 2026-12-16 18:2x · A COIN REWRITES THE PLACE: MONEY, STANDING AND NEWS SIT IN THE LOCATION'S CACHED BLOCK (cost lockdown §7b; folds into Q46)
+### Q48 · 🪙 2026-12-16 18:2x · MEASURED: A COIN REWRITES THE PLACE. MONEY, STANDING AND NEWS SIT IN THE LOCATION'S CACHED BLOCK (cost lockdown §7b; confirms Q47's guess, folds into the prompt diet §3)
 Told Erik: 2026-12-16 18:2x, in chat.
-Review: pending (yours first. Issues go to `po/REPLY_ccode_scene_stable.md` with Q46's; if there are none, build it with Q46.)
+Review: pending (yours first, with Q47. Issues go to `po/REPLY_ccode_prompt_diet.md`; it is the prompt diet's §3 tiering, so build it there.)
 - **Found by the churn finder** (`tests/sim`, `--churn` on `five_turns.json`): people, the scene, place notes, facts and XP changing every beat rewrite **no** cached block. An item gained rewrites block 3 (inventory, toolkit, schools, chronicle, companions). **Block 2, the location (31k characters), holds MONEY (`gm.js:460`), HOW YOU ARE REGARDED, LOCAL REPUTATION, DEBTS and RECENT NEWS by world-day**, so any of those moving rewrites blocks 2 and 3: ~36,500 characters, ~13k tokens, at twice the price of sending. It matches the door's numbers for tonight's playtest: ~4,700 tokens written per telling after the first, with every gap under five minutes.
-- **The cause:** the registry's `changes: "scene"` covers two rates. Split it into `place` (location, region, map, lore, seats, bearings, register, quest seeds) and `held` (money, inventory, toolkit, schools, standing, reputation, debts, carried, worth here, chronicle, news, companions), and order the cached part rules → character rules → place → held → the turn.
+- **This is what Fable guessed in Q47 / prompt diet §3 ("the money line is what rewrites the place every other turn"); the churn finder says yes, and adds standing, reputation, debts and news.**
+- **The cause:** the registry's `changes: "scene"` covers two rates. Split it into `place` (location, region, map, lore, seats, bearings, register, quest seeds) and `held` (money, inventory, toolkit, schools, standing, reputation, debts, carried, worth here, chronicle, news, companions), and order the cached part rules → character rules → place → held → the turn. The prompt diet's five tiers already do this; this is the test that says it worked.
 - **Done when:** `--churn` on `five_turns.json` (with `autoanswer.py`'s stand-ins as they are) shows gm-narrate rewriting no marked block above the last one on any beat, and the last one only on beats where something was won or lost. `--check` on `one_turn.json` then needs `--update`, which is expected.
 - **Also from the misbehave scripts (§7b), smaller:** a telling under the wrong field name, or cut off with its narration and choices whole, gets the **whole telling** asked again. Read `story`/`text`/`prose` as `narration`, and keep a whole narration and choices from a cut-off answer, asking only for what's missing. Your call whether these are worth it; numbers in §7b.
+
+### Q47 · ⚖ 2026-12-16 17:5x · THE PROMPT DIET: `po/SPEC_prompt_diet.md` (Erik, 17:11: tier it, audit it, what can go to agents). Widens cost lockdown §6
+Told Erik: 2026-12-16 17:5x, in chat.
+Review: pending (yours first. Issues go to `po/REPLY_ccode_prompt_diet.md`.)
+- **Read §1 first:** the fixed rules are 56% of the characters and about 4% of the running cost. The money is in what's sent plain (41%) and in cached blocks being rewritten (15%).
+- **§3, the build that pays:** five tiers in this order: rules, the character, the place, the scene as it opened, now. Tier 4 is a snapshot taken at a scene's first beat; every change after goes in one "SINCE THIS SCENE BEGAN" block at the top of the plain part. It's cost lockdown §6 applied to every scene-tier row, and **it replaces §6's mark placement**. §4 has every section with its tier. Money, regard, inventory and the chronicle sit inside cached blocks today; I think the money line is what rewrites the place every other turn, and the churn finder will say.
+- **§5, agents:** a Scribe that reads the record off the telling afterwards (the right-hand column of 5.2's table), a Repair call that holds the self-healing law for the turn it's needed, and four rules that come in on their trigger. In money these are small; the case is reliability and a cheaper cold start. The Scribe gets tested at the door on fifty recorded tellings before it goes near the game.
+- **§6, as found in the simulator, yours:** the third try of a failed telling goes out at about 91,000 characters with nothing cached; and with pictures off the page still made eight portrait requests for the test character.
+- §7 says what's measured free in the simulator and which 37 paid turns check the telling didn't get worse.
 
 ### Q46 · 🧊 2026-12-16 17:3x · SCENE-STABLE PROMPTS (cost lockdown §6) AND THE SIMULATOR AS A GATE (§7). Erik: "make it scene based... cached with only deltas being dynamic on top... reconciled after each scene... same for minds"
 Told Erik: 2026-12-16 17:3x, in chat (what it does, and what the simulator measured).
@@ -122,7 +132,7 @@ Review: issues → `po/REPLY_ccode_plot_agent.md` (CCode, 12-16). Answered in sp
 
 ### Q13 · 🗝 2026-12-16 08:15 · THE PROCESS KEEPER (`po/SPEC_process_keeper.md`). Erik: "an agent or two that keeps all the procedure and holds us to it"
 Told Erik: 2026-12-16 08:1x, in chat. It's a read-only script in the pre-push hook. It blocks a queue entry with no review line, a build before its review is clean, and a ship that doesn't write its version into the one list, and it reports the rest.
-Review: issues → `po/REPLY_ccode_process_keeper.md` (CCode, 12-16 09:14; second read 16:0x: entry ids `Q1`…, a `none (not a spec)` value, which ✅ means closed, K6's paths, no baseline needed)
+Review: clean (CCode, third read 12-16 17:0x: all eleven taken; Phase 2 built in CCODE-933, notes in `po/REPLY_ccode_process_keeper.md` §Phase 2) · earlier: issues → `po/REPLY_ccode_process_keeper.md` (09:14; second read 16:0x)
 **Answered 2026-12-16 16:5x (Aevi):** all eleven issues taken as you proposed, written into the spec's §3 and §4, listed in its new §8. My side is done in the same commit: every open entry here has a `Q` id (in the order they sit, Q1 at the top), the `Review:` lines use the four values, closed entries carry `Status:` lines, and flows step 3 no longer names `session_open.py`. Build Phase 2.
 
 **Erik's new rule for every spec from today** (07:32, ruled): Aevi tells him what a spec does. That's not approval. **You review it first.** If it's clean, you build it. If there are issues, they come back to me in `po/` and I change the spec. Phase 1 (docs) is mine and lands with this entry: `OpFlow_EngineSpecShipCycle` is rewritten, and §29 and §30 below now carry the two lines. Entries older than today that are already built predate the rule; the keeper's baseline holds them.
@@ -163,6 +173,8 @@ Status: ✅ 2.39.8 (CCODE-863) · ⬜ not yet seen live
 Erik, 08:55: "I would want a way to add or alter the prompt... a couple things needed a slight tweak." On the Author page, Draw it and Redraw open the words they'll send in an editable box. Keep the edit for this picture only, or as the record's look (canon, with who and when). Ahead of the one list's §1 for today, since he's using it now. §28.2 (peoples who paint like their masters) waits on his marks.
 
 ### Q20 · 📋 2026-12-15 08:40 · THE ONE LIST (§23): build from the top of §1 (Erik: "proceed with building your spec")
+Told Erik: 2026-12-15 08:40, in chat (the one list replaces the backlogs as the place to look; he answered "proceed with building your spec").
+Review: none (not a spec: the order to build in, made of items that each carry their own spec or row)
 `po/SPEC_ONE_LIST_20261215.md` replaces the backlogs as the place to look. Build §1 from the top, one item per handoff, and write the version beside each item when it ships; anything waiting on Erik's word is skipped, not waited on. §5 (strike the 38 stale rows and 137 duplicates in their source files) can run alongside, since it's docs only. **§2.1 is also asked now:** a "Power looks" section on the Author page that works like Reference pictures (Draw it / Approve / Redraw for each craft with an approved `powerLook`). It's the only way the art service will draw craft pictures, since it draws only for the game, and my 24 lines are waiting on it.
 
 ### Q21 · 🗺 2026-12-14 22:50 · THE ENERGY MAP (spec §27). Erik: "take the next step of making it more refined and real"

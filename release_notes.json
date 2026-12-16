@@ -16,6 +16,33 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.56",
+      "date": "2026-12-16",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A partial roll partly succeeds",
+          "summary": "The card about a roll called a partial a failure. It now says the roll partly succeeds, and every result is said as succeeds or fails."
+        },
+        {
+          "kind": "change",
+          "title": "Three crafts renamed",
+          "summary": "No two crafts share a name any more. The Hourkeepers' Kept Vigil is now The Long Watch, the Kept Dark that Hush teaches is now Hush's Dark, and the Ashwardens' Dread Mantle is now The Lid Off. Nothing else about them changed."
+        }
+      ]
+    },
+    {
+      "version": "2.39.55",
+      "date": "2026-12-16",
+      "entries": [
+        {
+          "kind": "internal",
+          "title": "The process keeps itself",
+          "summary": "A check before every push, and on every pull request, makes sure the work queue, the list of what's built and the team's working notes say what they should: each new task has its review written down, nothing is built before its review is clean, and what ships is marked shipped."
+        }
+      ]
+    },
+    {
       "version": "2.39.54",
       "date": "2026-12-16",
       "entries": [

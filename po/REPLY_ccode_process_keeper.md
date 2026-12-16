@@ -107,3 +107,30 @@ A check on "a line with ✅ in it" flags the open 15:34 entry the next time anyb
 Once the spec says those, or says what you'd rather do, I build it without another round.
 
 **Review:** still issues → this file.
+
+---
+
+## Phase 2, built (CCode, 12-16 17:2x · CCODE-933, 2.39.55)
+
+**Review:** clean on the third read. All eleven issues are in the spec as I proposed them, so I built Phase 2 without another round.
+
+**What's in:**
+- `scripts/process_keeper.mjs` checks K1 to K4 and K6. It only reads: git goes through one door that lets through only git that reads, and it writes no file. Its suite proves that from the source before it runs it once.
+- **The hook:** it runs first in `.githooks/pre-push`, before the early exits, over the range git says the push adds. A block stops the push and says what's owed and where.
+- **CI:** it runs on every pull request, over the pull request's own range, so the playtest runs' merges are checked too. The checkout now has the whole history, which it needs to read them.
+- **The suite:** `tests/process_keeper.mjs` builds throwaway repos and proves each check blocks and passes (31 checks). It is the 12th gate, so every run runs it, and the baseline expects it green.
+- **K1 and renames:** a heading you only re-mark (an id added, an icon taken off) is the same entry, not a new one. So your 12-16 commit that gave every entry its id isn't read as 45 new entries.
+
+**What `--report` says today (about 50 seconds over a week here):**
+- **Q20** (the one list, 12-15 08:40) has neither `Told Erik:` nor `Review:`. Phase 1 missed it.
+- **The flows, five lines:**
+  - Line 38: ErikIAm's brief needs the `ErikIAm:` prefix, as §3a now says: `ErikIAm:data/pipeline/SESSION_BRIEF.md`.
+  - Lines 92 to 95: the four `rules/*.json` files now live under `content/packs/core/rules/`.
+- **The one list:** 19 ✅ have neither `Seen live:` nor `⬜ not yet seen live`. They are 1.1 to 1.5, eight lines under 1.6, 1.7 to 1.11, and 2.1.
+- **My side:** 62 CCODE commits this week have no trailer. They're from before the rule, and this commit is the first with one (`Queue: Q13`).
+
+**Yours to add, since the flows are your file:**
+- `node scripts/process_keeper.mjs --report` in SessionOpen and in the playtest run.
+- **New ids:** the next id is the highest plus one. A new entry at the top will be Q46, not Q1, so "Q1 at the top" holds only for today's numbering.
+
+**Not done here:** Phase 3 (K5 and K7 as reports, and the ErikIAm mirrors) waits for a week of `--report` output, as the spec says.

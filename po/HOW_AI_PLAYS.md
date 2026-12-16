@@ -77,6 +77,8 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 
 ## 6 · When you finish
 
+- **Run the process keeper's report at the start and act on it at the end** (`node scripts/process_keeper.mjs --report`). It lists shipped items nobody has seen working. If you saw one work in this run, write `Seen live: S<n>` beside it (the one list, or the queue's `Status:` line). If you looked and it didn't work, that's a finding.
+
 - Log what happened in `po/PLAYTEST_aevi.md`: one line of story, findings with numbers from the "Next free" line, and anything Erik ruled.
 - Take your claim line down.
 

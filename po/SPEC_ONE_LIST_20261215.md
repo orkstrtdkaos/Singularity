@@ -46,43 +46,43 @@ Neither changes what a player feels yet. Picked up when 1 to 4 are through.
 
 ## 1 · Where the game says something that isn't true
 
-**1.1 Settings ticks three things a player doesn't have** (F261). ✅ **2.39.2** (CCODE-849). The page shows "People who think for themselves", "The Canon keeper" and "Each telling checked" as switched on, but minds run only in developer play. Show what's actually on for this player. This is first because a player reads it as a promise.
+**1.1 Settings ticks three things a player doesn't have** (F261). ✅ **2.39.2** (CCODE-849) · ⬜ not yet seen live (S47: developer play really runs all three, so it couldn't be seen there). The page shows "People who think for themselves", "The Canon keeper" and "Each telling checked" as switched on, but minds run only in developer play. Show what's actually on for this player. This is first because a player reads it as a promise.
 
-**1.2 The header forgets the room** (F273, P91; F266, P90). ✅ **2.39.4** (CCODE-851; F266 in 2.39.2). The GM names the room and the header drops it on the next beat, or flickers between "Tide Steps" and "the sealed slot" while the character kneels in one spot. The fix is: the GM's named room wins, and an absent `room` keeps the last one.
+**1.2 The header forgets the room** (F273, P91; F266, P90). ✅ **2.39.4** (CCODE-851; F266 in 2.39.2) · Seen live: S47 (F266), S51 and S52 (F273, and going inside with a room on the header). The GM names the room and the header drops it on the next beat, or flickers between "Tide Steps" and "the sealed slot" while the character kneels in one spot. The fix is: the GM's named room wins, and an absent `room` keeps the last one.
 
-**1.3 A want that is only a letter** (F270, P92). ✅ **2.39.4** (CCODE-852). The regard judge stored a quest's letter "A" as what someone wants, and `readRegard` accepts any words. Reject a want that isn't words about the person.
+**1.3 A want that is only a letter** (F270, P92). ✅ **2.39.4** (CCODE-852) · ⬜ not yet seen live. The regard judge stored a quest's letter "A" as what someone wants, and `readRegard` accepts any words. Reject a want that isn't words about the person.
 
-**1.4 The case file gives the GM the whole answer** (§18, audit 7). ✅ **2.39.4** (CCODE-853). `casesForGM` hands over the answer whole, not just the parts earned through the keeper. Spec §18 is why the answer is hidden: a GM that holds it leaks it. Pass only what's been earned.
+**1.4 The case file gives the GM the whole answer** (§18, audit 7). ✅ **2.39.4** (CCODE-853) · ⬜ not yet seen live (the answer still reached the GM by the herring until CCODE-886; that's P107). `casesForGM` hands over the answer whole, not just the parts earned through the keeper. Spec §18 is why the answer is hidden: a GM that holds it leaks it. Pass only what's been earned.
 
-**1.5 The public face isn't read through the rating lens** (25.3, audit 1). ✅ **2.39.4** (CCODE-854). The shared world shows a `publicFace` that was never passed through the rating lens. Family tables can see it, so this is a safety row.
+**1.5 The public face isn't read through the rating lens** (25.3, audit 1). ✅ **2.39.4** (CCODE-854) · Seen live: S51 (the World tab at Aevi's rating; nothing needed dialling down, so as far as it can be seen). The shared world shows a `publicFace` that was never passed through the rating lens. Family tables can see it, so this is a safety row.
 
 **1.6 Docs that say "built" where the code disagrees** (audit, "Where a doc says built"):
-- **Each return costs more** (B25). ✅ **2.39.9** (CCODE-864). A successful retrieval never raises `priorRaisings`. Make `resolveRetrieval` raise it, as HOW_IT_WORKS §6 says. (CCode #5, checked.)
-- **The R21 ceilings** (D32). ✅ **2.39.9** (CCODE-864). The code gives acquired 1, secondary 3, tertiary 2 and far uncapped. The ruling is acquired 2, secondary 4, tertiary 3 and far 2. The code moves to the ruling. (CCode #2, checked.)
-- **Novel use lowers the chance** (D15, R7). ✅ **2.39.9** (CCODE-864). The ruling says it never does. Move the cost to energy and the crit band by stretch tier, which also unblocks Wits 4/10. (CCode #3.)
+- **Each return costs more** (B25). ✅ **2.39.9** (CCODE-864) · ⬜ not yet seen live. A successful retrieval never raises `priorRaisings`. Make `resolveRetrieval` raise it, as HOW_IT_WORKS §6 says. (CCode #5, checked.)
+- **The R21 ceilings** (D32). ✅ **2.39.9** (CCODE-864) · ⬜ not yet seen live. The code gives acquired 1, secondary 3, tertiary 2 and far uncapped. The ruling is acquired 2, secondary 4, tertiary 3 and far 2. The code moves to the ruling. (CCode #2, checked.)
+- **Novel use lowers the chance** (D15, R7). ✅ **2.39.9** (CCODE-864) · Seen live: S53 ("How far past the craft" with its three prices; F316 came of it). The ruling says it never does. Move the cost to energy and the crit band by stretch tier, which also unblocks Wits 4/10. (CCode #3.)
 - **The forced sense pick** (D1). HOW_IT_WORKS §1b promises it, and creation has no such step. Build sense, a danger response and 2 chosen. (CCode #4.)
-- **Redoing creation can't change the primary** (SNG-067). ✅ **2.39.6** (CCODE-859). A commit says it was fixed, but the line is still there. Fix it and add the gate. (CCode #7.)
-- **Six crafts' prose still harms allies** (C25): ✅ **2.39.6** (CCODE-860). `grey_ground`, `reaping_sickle`, `slow_cup` and three more. This is content. (CCode #6.)
+- **Redoing creation can't change the primary** (SNG-067). ✅ **2.39.6** (CCODE-859) · Seen live: S52 (in the sandbox, at 1264 and 390 px). A commit says it was fixed, but the line is still there. Fix it and add the gate. (CCode #7.)
+- **Six crafts' prose still harms allies** (C25): ✅ **2.39.6** (CCODE-860) · ⬜ not yet seen live. `grey_ground`, `reaping_sickle`, `slow_cup` and three more. This is content. (CCode #6.)
 - **`last_gift`** (C37) is marked fixed but is still a magnitude-6 bolster. Make the action grant mechanical.
-- **Afterlings and cocoons** (B10). ✅ **2.39.6** (CCODE-858). The doc says an Afterling has no cocoon, but the code ages every kind through cocoon phases. Make the code match the doc.
-- **Lash-out** (B24). ✅ doc marked **2.39.6** (CCODE-861). SYSTEM_SPEC §48.10 says built, but no fight path resolves the strike. Mark the doc "not built" now; the strike waits on Erik's death rulings (§6.4).
-- **`SPEC_npc_level_balance`** ✅ header fixed **2.39.6** (CCODE-861). It says built in its header, but its §2d floor has no code. Fix the header now; the floor waits on Erik's N (§6.2).
+- **Afterlings and cocoons** (B10). ✅ **2.39.6** (CCODE-858) · ⬜ not yet seen live (no Afterling met). The doc says an Afterling has no cocoon, but the code ages every kind through cocoon phases. Make the code match the doc.
+- **Lash-out** (B24). ✅ doc marked **2.39.6** (CCODE-861) · ⬜ not yet seen live (a line in a doc; there's nothing to see in play). SYSTEM_SPEC §48.10 says built, but no fight path resolves the strike. Mark the doc "not built" now; the strike waits on Erik's death rulings (§6.4).
+- **`SPEC_npc_level_balance`** ✅ header fixed **2.39.6** (CCODE-861) · ⬜ not yet seen live (a doc's header; there's nothing to see in play). It says built in its header, but its §2d floor has no code. Fix the header now; the floor waits on Erik's N (§6.2).
 - ~~**"2.0 is this cluster, whole"** (25.7).~~ **Struck: Erik, 2026-12-16 15:34 ("ok" to striking it).**
 
-**1.7 Instructions the GM gets twice.** ✅ **2.39.2** (CCODE-849, rule 8 and the recovery guide); the alias stays, see `po/CCODE_20261215_one_list_2.md`. Rule 8 and the recovery guide still tell the GM to report time in `timeAdvanceHours`, and the app reads that only as an old alias. Point both at `timeOps` and retire the alias. (CCode #1, checked.)
+**1.7 Instructions the GM gets twice.** ✅ **2.39.2** (CCODE-849, rule 8 and the recovery guide) · ⬜ not yet seen live; the alias stays, see `po/CCODE_20261215_one_list_2.md`. Rule 8 and the recovery guide still tell the GM to report time in `timeAdvanceHours`, and the app reads that only as an old alias. Point both at `timeOps` and retire the alias. (CCode #1, checked.)
 
-**1.8 Recipes that name crafts which no longer exist.** ✅ **2.39.5** (CCODE-855). Nine recipes still name `soma`, `noesis`, `logos`, `strike_basic` and others. Fix them, and add the check that every part resolves, which §20 #12 claims already exists. (CCode #8.)
+**1.8 Recipes that name crafts which no longer exist.** ✅ **2.39.5** (CCODE-855) · ⬜ not yet seen live (no recipe used in play yet). Nine recipes still name `soma`, `noesis`, `logos`, `strike_basic` and others. Fix them, and add the check that every part resolves, which §20 #12 claims already exists. (CCode #8.)
 
-**1.9 Level Up offers what Repair took away** (U32). ✅ **2.39.5** (CCODE-857). The cached suggestions survive a Repair strip. (CCode #9.)
+**1.9 Level Up offers what Repair took away** (U32). ✅ **2.39.5** (CCODE-857) · ⬜ not yet seen live (needs a Repair strip). The cached suggestions survive a Repair strip. (CCode #9.)
 
-**1.10 The island's names overprint on a phone** (F272, P93). ✅ **2.39.5** (CCODE-856). At 390 px the rim names pile up on the left. Apply the prototype's "only where there's room" rule to the rim names too.
+**1.10 The island's names overprint on a phone** (F272, P93). ✅ **2.39.5** (CCODE-856) · Seen live: S51 (1519 and 390 px: no two rim names touch, none is cut). At 390 px the rim names pile up on the left. Apply the prototype's "only where there's room" rule to the rim names too.
 
-**1.11 Small truths in the text.** The GM's voice leaks a rank name (F267). Plurals in the news: "The Seraphic Orders's" and "has lost" (F268, ✅ **2.39.2**). "Go back to The Thin Door" is offered inside The Thin Door (F260, ✅ **2.39.2**).
+**1.11 Small truths in the text.** The GM's voice leaks a rank name (F267). Plurals in the news: "The Seraphic Orders's" and "has lost" (F268, ✅ **2.39.2**). "Go back to The Thin Door" is offered inside The Thin Door (F260, ✅ **2.39.2**). Seen live: S47 for F260 (four of five beats wrote a line of The Thin Door, and no "Go back"); F268's plurals ⬜ not yet seen live.
 
 ## 2 · Finish what's half built
 
 **2.1 The energy map, steps 4 and 5** (§27).
-- **Power pictures through the game's own buttons.** ✅ **2.39.7** (CCODE-862). Give the Author page a "Power looks" section that works like "Reference pictures": each craft with an approved line gets Draw it, Approve and Redraw. That's also the only way the art service will draw them, since it draws only for the game.
+- **Power pictures through the game's own buttons.** ✅ **2.39.7** (CCODE-862) · Seen live: S54 (the Author page's Power looks section, read; nothing drawn in that run). Give the Author page a "Power looks" section that works like "Reference pictures": each craft with an approved line gets Draw it, Approve and Redraw. That's also the only way the art service will draw them, since it draws only for the game.
 - **The lines are mine.** 24 are written (`ErikIAm/docs/aevi_writing/power_looks_batch1_20261215.md`); 408 to go, battle crafts first. Erik approves them in batches. I'll move them into the content as a `powerLook` on each craft.
 - **Per-craft in-use data, battle crafts first:** shape, start, landing, colour and timing.
 

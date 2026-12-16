@@ -35,9 +35,9 @@ Before that: 2026-08-31 · Aevi (PO) draft + CCode ROUND 2 (`2deac601`) incorpor
 
 **Trigger:** Every new Aevi session start, before first substantive response.
 
-1. **Orient.** Pull this repo. Read ErikIAm's `data/pipeline/SESSION_BRIEF.md` (the Gist bootstrap and
+1. **Orient.** Pull this repo. Read `ErikIAm:data/pipeline/SESSION_BRIEF.md` (the Gist bootstrap and
    `session_open.py` retired 2026-11-29, S3), then the newest `po/STATUS_aevi_*.md` and `po/SPEC_ONE_LIST_*.md`.
-   Once the process keeper exists, run `node scripts/process_keeper.mjs --report`.
+   Then run `node scripts/process_keeper.mjs --report` (about a minute). Anything it lists under Aevi is fixed before new work, or named to Erik in the first reply.
 2. **Read the handoff.** Check `po/` for the most recent CCode-to-Aevi handoff. This is the
    authoritative current-state document — not memory, not the graph pointer index alone.
 3. **Open the graph.** In aevi-private, read `graph/_index.json` and open the hub entities the session
@@ -89,10 +89,10 @@ Open these files — not recall, open:
 
 | # | File | What to read |
 |---|---|---|
-| 1 | `rules/function_vocabulary.json` → `families` | Closed verb list with definitions |
-| 2 | `rules/consumer_required_subfields.json` → `skill` | Which fields any consumer actually reads |
-| 3 | `rules/craft_mechanics.json` | Fields with engine teeth |
-| 4 | `rules/traditions.json` → target tradition | `craft`, `axis`, `pole`, `aesthetic`, `opposite` |
+| 1 | `content/packs/core/rules/function_vocabulary.json` → `families` | Closed verb list with definitions |
+| 2 | `content/packs/core/rules/consumer_required_subfields.json` → `skill` | Which fields any consumer actually reads |
+| 3 | `content/packs/core/rules/craft_mechanics.json` | Fields with engine teeth |
+| 4 | `content/packs/core/rules/traditions.json` → target tradition | `craft`, `axis`, `pole`, `aesthetic`, `opposite` |
 | 5 | 2–3 sibling abilities in the destination file | Match existing shape |
 | 6 | Destination file's current `ids` | Collision check before, not after |
 
@@ -126,7 +126,7 @@ Run against origin after the write, not only against the draft.
 regressions introduced (`abilitiesMissingHarmRung`, `abilitiesCombatClaimedNotTaught`).
 
 **Live anchors:** `po/AUTHORING_PROCESS_aevi.md`, `po/authoring_gate.py`,
-`rules/function_vocabulary.json`.
+`content/packs/core/rules/function_vocabulary.json`.
 
 ---
 
@@ -438,6 +438,7 @@ normal coder ccode) are the experts"* · *"we should streamline our operational 
 **The rule this flow keeps:** nobody certifies their own work. Aevi may build; she does not get to be the only one
 who checked it.
 
+0. **Before playing, run `node scripts/process_keeper.mjs --report`.** What it lists under Aevi goes at the top of the session's notes. A shipped item it calls unseen is something to look for in this run; when it's seen, write `Seen live: S<n>` beside it in the one list or the queue.
 1. **Play and write it down.** Every screen touched goes in `po/PLAYTEST_aevi.md`: where, what was done, what came
    back, how long it took. Timings come from the clock or the console, not from memory.
 2. **Sort each finding.**

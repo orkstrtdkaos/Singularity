@@ -8316,8 +8316,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797397088632,
-  "rev": 163,
+  "updatedAt": 1797397125211,
+  "rev": 164,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -11378,7 +11378,42 @@
       "room": "Weighmaster's gate yard",
       "on": true,
       "seen": 2,
-      "bent": 1
+      "is": "mystery",
+      "answer": "The boar was driven down the causeway from the bend ahead—its hoofprints come that way, and something spooked or drove it hard at the reset slab. The slab was always the target, not the boar itself. The impact was meant to crack the joint and show what lies beneath. Whoever sent the boar wanted the hiding place opened without their hand on it. The boar does the breaking; the slab's secret spills; they learn what will happen next when someone else goes to look.",
+      "clues": [
+        {
+          "what": "Hoofprints and blood-drops pressed deep into the spoil strip, running toward the slab from the bend of the causeway ahead",
+          "where": "The spoil strip on the left-hand causeway fork, back along the direction the boar came from"
+        },
+        {
+          "what": "A second set of boot-marks or hoof-marks in the mud beyond the bend, where the causeway curves away from sight",
+          "where": "The causeway beyond the bend, where the bend in the stone makes the road disappear from where you crouch"
+        },
+        {
+          "what": "Rope-marks or a drive-pole, or a pen-stake driven into the ground, in the mud or spoil where the boar was turned or loosed",
+          "where": "Along the causeway bend, in the direction of the rope-marks and mud-stir that would show how the animal was sent"
+        },
+        {
+          "what": "The dark seam beneath the slab, now exposed by the crumbled joint: what it contains or what it opens onto",
+          "where": "Under the reset slab, visible now through the gap the boar's impact has cracked open"
+        }
+      ],
+      "why": "The slab's dark seam and what it hides are the reason the lightless cart came and the cache was buried. The boar's charge answers the crate's knock—it is the next signal in the chain, and it has worked.",
+      "herring": "The boar itself—it seems wild and dangerous, an animal loose and rampaging.",
+      "really": "An animal driven hard into place, a tool, nothing more. The person who drove it is still beyond the bend.",
+      "end": "Boot-prints in the mud beyond the bend, still fresh, lead back to a small stone-work or a marker set at the causeway's curve. The person who drove the boar is found waiting there to see if the slab opened, and they are caught in the act of watching.",
+      "left": {
+        "how": "obvious",
+        "what": "The boar is recaptured or killed over the next days; a pen or sty is found upstream or in the marsh, and the marks of its handling are plain. The person who kept it is known within the week.",
+        "days": 7
+      },
+      "back": {
+        "kind": "quest",
+        "id": "the-oar-kept-end-for-end",
+        "name": "The Oar Kept End for End"
+      },
+      "since": 2,
+      "filed": 5
     }
   ],
   "_caseNo": 7,
@@ -11583,7 +11618,7 @@
       }
     ]
   },
-  "syncedAt": 1797397007338,
+  "syncedAt": 1797397088632,
   "_framesTold": {
     "warned": 1,
     "again": 0,

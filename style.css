@@ -1347,7 +1347,7 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .rating-check input { margin-right:6px; vertical-align:middle; }
 
 /* SNG-041: the shared world calendar chip beside the local journey clock */
-.world-day-tag { opacity: 0.7; font-variant-numeric: tabular-nums; }
+.world-day-tag { opacity: 0.95; font-variant-numeric: tabular-nums; }
 
 /* SNG-BATCH-9 Phase 2: grown-entity canon badge + ⭐ keep + nominations */
 .gen-canon { display:flex; align-items:center; gap:10px; margin:8px 0 4px; flex-wrap:wrap; }
@@ -2197,7 +2197,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .src-workable { border-color: var(--border); }
 .src-thin { border-color: #8a7a4f; } .src-thin b { color: #e0cf9a; }
 .src-starved { border-color: #8a5f4f; } .src-starved b { color: #e0b0a0; }
-.src-silent, .src-unsurveyed { opacity: .65; }
+.src-silent, .src-unsurveyed { opacity: .97; }
 
 /* ⛔ ERIK 2026-09-12: the craft list grouped by domain → tradition → tier, each part collapsible. Thirty-nine owned crafts across
    thirteen domains read as a wall in one flat column. The nesting is shown by indent and a left rule, never by a box per level. */

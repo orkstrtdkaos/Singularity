@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 4,
-  "xp": 359,
+  "xp": 362,
   "attributes": {
     "physical": 4,
     "mental": 4,
@@ -70,7 +70,7 @@
   "alignment": {
     "falsehood_truth": 0.14880519063664377,
     "violence_peace": 0.0030827753203125103,
-    "chaos_order": 0.0377875
+    "chaos_order": 0.045898125000000005
   },
   "attunement": 4,
   "maxHealth": 61,
@@ -218,108 +218,101 @@
   "currentLocationId": "gen-the-coast-road-toward-the-mudrun",
   "activeScene": {
     "locationId": "gen-the-coast-road-toward-the-mudrun",
-    "turns": [],
+    "turns": [
+      {
+        "player": "Read the water ahead and the crew's tension, and work out how to put her in short of blind",
+        "summary": "Brynjar read the water off the second landing as steep and shoaling but could not give its depth; Torvald agreed to stand the keel off a length and demanded someone sound the shallows first.",
+        "narration": "You turn from the stern and stop trying to read the oarsman. You read the keel instead: how she rides the swell, where the white breaks, where the water goes dark and slick. Ahead the shore draws in on the left hand, and the swell stands up short and steep along a line you can follow with your eye. Off the second landing the sea has a steep wet slope to it, and you can see how a hull would take it. She would come in beam-on if the count slipped again, and she would not come in gently.\n\nYou pitch your voice to carry to the bow and keep it flat. \"I can't give you a depth. I can tell you what the water shows. The swell stands up short off that point, so it's steep and shoaling near the landing, and there's a darker run to the right where the bottom drops away. Stand off a keel's length and let me or the dog go in by the shallows first. Or put the light boat's man on the sheet beside you and make him name the bottom.\" Freki shifts against your shin and watches the line of the shore with you, ears forward.\n\nTorvald hears the whole of it and does not answer at once. His eyes go to the dark run on the right, then the short steep water, and something in his shoulders shifts. It is not ease. It is a man finding that a thing he feared has a shape. \"Steep and wet,\" he says, as if tasting it. \"Aye. That's the part I didn't like.\" He keeps the sheet exactly where it is. \"You've read the water well enough. You've not read the bottom, and neither has anyone aboard. I'll stand her off a length and no closer. Somebody goes in short of her, or we hold here and the oarsman earns his answer.\" The light boat rides close astern with its oars shipped, and the man in it has not moved.",
+        "degree": "partial",
+        "at": "2026-12-16T00:43:45.637Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "grey-keel-elder",
+            "name": "Torvald Brannock Heath",
+            "said": "Torvald",
+            "card": "npc"
+          }
+        ]
+      }
+    ],
     "lastTurn": {
-      "narration": "You call the order to put in at the second landing, and the count comes out of you wrong. It lands a breath late and a note flat, and the keel hears the gap. The second crewman hauls on the sheet while Torvald is still easing it, the sail snaps half-full, and the bow falls off the line you meant to hold. Freki braces at your shin and the swell slaps the hull hard enough to rattle the Round Shield on your arm.\n\nTorvald does not shout. He turns from the bow rail and looks aft at you with the sheet still held where it was, and he says, flat and level, \"I know the first landing. I do not know the second. Tell me its depth, or find me a man who does, or we anchor short and you go in by the light boat.\" Behind him the grey water runs on toward the narrows, and astern the oarsman sits with his oars shipped and his palms open, watching how you answer.\n\nThe keel is slowing on the swell, not driving in. Nothing is lost yet, but the crew's patience is thinner than it was a moment ago, and the tide will not wait for the argument. You have a plain question to answer, and a boat full of people watching whether you can.",
-      "sceneSummary": "Brynjar called the keel in for the second landing and botched the count; Torvald refused to drive in blind and asked for the landing's depth or a man who knows it.",
+      "narration": "You turn from the stern and stop trying to read the oarsman. You read the keel instead: how she rides the swell, where the white breaks, where the water goes dark and slick. Ahead the shore draws in on the left hand, and the swell stands up short and steep along a line you can follow with your eye. Off the second landing the sea has a steep wet slope to it, and you can see how a hull would take it. She would come in beam-on if the count slipped again, and she would not come in gently.\n\nYou pitch your voice to carry to the bow and keep it flat. \"I can't give you a depth. I can tell you what the water shows. The swell stands up short off that point, so it's steep and shoaling near the landing, and there's a darker run to the right where the bottom drops away. Stand off a keel's length and let me or the dog go in by the shallows first. Or put the light boat's man on the sheet beside you and make him name the bottom.\" Freki shifts against your shin and watches the line of the shore with you, ears forward.\n\nTorvald hears the whole of it and does not answer at once. His eyes go to the dark run on the right, then the short steep water, and something in his shoulders shifts. It is not ease. It is a man finding that a thing he feared has a shape. \"Steep and wet,\" he says, as if tasting it. \"Aye. That's the part I didn't like.\" He keeps the sheet exactly where it is. \"You've read the water well enough. You've not read the bottom, and neither has anyone aboard. I'll stand her off a length and no closer. Somebody goes in short of her, or we hold here and the oarsman earns his answer.\" The light boat rides close astern with its oars shipped, and the man in it has not moved.",
+      "sceneSummary": "Brynjar read the water off the second landing as steep and shoaling but could not give its depth; Torvald agreed to stand the keel off a length and demanded someone sound the shallows first.",
       "choices": [
         {
-          "label": "Read the water ahead and the crew's tension, and work out how to put her in short of blind",
+          "label": "Set the crew to the count and take the keel in by the line you read, staking the landing on your own eye",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "chaos_order": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": "read_the_fight",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Call across to the oarsman: how deep is the second landing, and how does it lie?",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
-            "scout"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Take the light boat in to the second landing yourself while the keel anchors short",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {
-            "violence_peace": 0.1
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "risky",
-            "travel"
-          ],
-          "abilityId": "advance",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Rally the crew on a clean new count and drive her in against the doubt, trusting Ragnar's word",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "chaos_order": 0.3
-          },
+          "axes": {},
           "difficulty": "very hard",
           "opposedDifficulty": null,
           "intentTags": [
             "lead",
-            "rally",
+            "gamble",
             "command"
           ],
-          "abilityId": "the-single-count",
+          "abilityId": "read_the_fight",
           "spend": "surge",
           "energyCost": null,
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "novel": true,
-          "_n": 3
+          "_n": 2
+        },
+        {
+          "label": "Go in short yourself with Freki and sound the shallows by the dark run before the keel commits",
+          "attribute": "physical",
+          "subAttribute": "strength",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "_n": 0
+        },
+        {
+          "label": "Call the oarsman alongside and make him give the landing's bottom and the best line in, plain and loud",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "threaten"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "_n": 1
+        },
+        {
+          "label": "Let Torvald stand her off a length and hold the keel there while you weigh the water longer",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "plan"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          }
         }
       ],
       "deeds": [],
@@ -329,18 +322,17 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [],
       "scene": {
-        "setting": "Outdoors in the afternoon on the grey keel in open water, the north shore slipway far astern. Slate-silver light, a steady swell with white along the crests and a gusting wind. The keel rides slow with her sheet held where it was. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, and the light boat within hailing distance astern with oars shipped.",
+        "setting": "Outdoors in the afternoon on the grey keel in open water, the north shore slipway far astern and the second landing's steep surf off the left hand. Slate-silver light, a short steep swell with white along the crests, gusting wind. The keel rides slow with her sheet held where it was. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, and the light boat within hailing distance astern with oars shipped.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "braced at your shin at the stern rail, ears forward"
+            "state": "braced at your shin at the stern rail, watching the shore line with you"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "turned aft from the bow rail, still holding the sheet, asking about the second landing's depth"
+            "state": "at the bow rail holding the sheet where it is, weighing your read and demanding a sounding"
           },
           {
             "name": "the grey keel's second crewman",
@@ -348,7 +340,7 @@
           },
           {
             "name": "the bare-headed man in the light boat",
-            "state": "oars shipped, palms open on his knees, watching how Brynjar answers"
+            "state": "oars shipped, palms open on his knees, silent and watching"
           }
         ],
         "objects": [
@@ -362,23 +354,50 @@
           "the light boat with its shipped oars"
         ],
         "threads": [
-          "Torvald wants the second landing's depth, or a man who knows it, before he drives the keel in",
+          "Torvald wants the second landing's depth, or someone to sound the shallows, before he drives the keel in",
           "the oarsman says Ragnar waits at the second landing and will not wait past the next tide"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "grey-keel-elder",
+          "npcId": "torvald-brannock-heath",
           "here": true,
-          "note": "Turned aft at the botched count and held the sheet, asking for the second landing's depth before he commits the keel."
+          "note": "Heard Brynjar's read of the steep, shoaling water off the second landing; agreed to stand the keel off a length and demanded the shallows be sounded first.",
+          "learned": [
+            "Brynjar read steep wet water and a dark run to the right off the second landing, and could not give its depth"
+          ]
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Brynjar read the water off the second landing as steep, short and shoaling, with a darker run to the right; he could not give its depth. Torvald will stand the keel off a length and wants the shallows sounded before she commits.",
+          "by": "Brynjar",
+          "to": "the grey keel",
+          "at": "the grey keel, stern"
+        },
+        {
+          "op": "tell",
+          "text": "Ragnar Solmyr left before first light and drew pursuit west on purpose, to keep it off Brynjar's road; he changed the meeting from the first landing to the second and will not wait past the next tide.",
+          "seenBy": [
+            "Brynjar",
+            "Torvald Brannock Heath"
+          ]
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "clue",
+          "id": "m19",
+          "clue": 3
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quick exchange as the keel slows and the order falls flat"
+        "why": "a quick read of the water and a short exchange"
       },
-      "sceneEnded": true,
+      "sceneEnded": false,
       "names": [
         {
           "k": "p",
@@ -387,21 +406,19 @@
           "said": "Torvald",
           "card": "npc"
         }
-      ],
-      "_beats": 14,
-      "_engineClosedScene": 14
+      ]
     },
     "sceneState": {
-      "setting": "Outdoors in the afternoon on the grey keel in open water, the north shore slipway far astern. Slate-silver light, a steady swell with white along the crests and a gusting wind. The keel rides slow with her sheet held where it was. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, and the light boat within hailing distance astern with oars shipped.",
+      "setting": "Outdoors in the afternoon on the grey keel in open water, the north shore slipway far astern and the second landing's steep surf off the left hand. Slate-silver light, a short steep swell with white along the crests, gusting wind. The keel rides slow with her sheet held where it was. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, and the light boat within…",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "braced at your shin at the stern rail, ears forward"
+          "state": "braced at your shin at the stern rail, watching the shore line with you"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "turned aft from the bow rail, still holding the sheet, asking about the second landing's depth"
+          "state": "at the bow rail holding the sheet where it is, weighing your read and demanding a sounding"
         },
         {
           "name": "the grey keel's second crewman",
@@ -409,7 +426,7 @@
         },
         {
           "name": "the bare-headed man in the light boat",
-          "state": "oars shipped, palms open on his knees, watching how Brynjar answers"
+          "state": "oars shipped, palms open on his knees, silent and watching"
         }
       ],
       "objects": [
@@ -423,11 +440,11 @@
         "the light boat with its shipped oars"
       ],
       "threads": [
-        "Torvald wants the second landing's depth, or a man who knows it, before he drives the keel in",
+        "Torvald wants the second landing's depth, or someone to sound the shallows, before he drives the keel in",
         "the oarsman says Ragnar waits at the second landing and will not wait past the next tide"
       ]
     },
-    "beats": 0,
+    "beats": 1,
     "subPlace": null
   },
   "clock": {
@@ -435,7 +452,7 @@
     "day": 8,
     "hour": 15,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "bristle"
@@ -1686,7 +1703,7 @@
             "text": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "day": 169,
             "seen": 169,
-            "idle": 19,
+            "idle": 20,
             "times": 1,
             "why": "first"
           }
@@ -1697,7 +1714,7 @@
             "text": "outliving the men I've brought through bad passages, and the day I read a situation wrong",
             "day": 169,
             "seen": 169,
-            "idle": 19,
+            "idle": 20,
             "times": 1,
             "why": "first"
           }
@@ -1708,7 +1725,7 @@
             "text": "to follow a man who mistakes noise for command",
             "day": 169,
             "seen": 169,
-            "idle": 19,
+            "idle": 20,
             "times": 1,
             "why": "first"
           }
@@ -1719,17 +1736,17 @@
             "text": "that I am slower on wet deck than I was ten years ago, and I know it",
             "day": 169,
             "seen": 169,
-            "idle": 1,
+            "idle": 2,
             "times": 7,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to know what stands in the way before the keel commits to the second landing",
-        "hides": "that my real hesitation is the wet landing approach — if the second is steep and slick I am slower than I should be",
+        "wants": "depth of the second landing before the keel commits — that is not stubbornness, that is seamanship",
+        "hides": "that a steep wet approach at the second landing troubles me more than unknown depth does",
         "day": 169,
-        "rel": 1,
+        "rel": 0,
         "note": ""
       }
     }
@@ -2234,7 +2251,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 51,
+    "turnsSinceOffer": 52,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -11095,24 +11112,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 7.308268886314269,
-    "cerebral": 6.169052092491445,
-    "strategic": 8.803499672252668,
-    "ruthless": 0.32979656727780093,
-    "social": 14.81365000778919,
-    "cautious": 23.09979334350419,
-    "generous": 3.817750366585942,
-    "patient": 0.7852902433168861,
-    "risky": 0.32824875740885057,
-    "craft": 2.69424467836072,
-    "carousing": 0.8459137884799024
+    "leadership": 7.125562164156412,
+    "cerebral": 6.0148257901791595,
+    "strategic": 9.583412180446352,
+    "ruthless": 0.3215516530958559,
+    "social": 14.44330875759446,
+    "cautious": 23.522298509916585,
+    "generous": 3.7223066074212934,
+    "patient": 0.7656579872339639,
+    "risky": 0.3200425384736293,
+    "craft": 2.6268885614017017,
+    "carousing": 0.8247659437679048
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 112,
+  "actionCount": 113,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12290,8 +12307,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797381794445,
-  "rev": 534,
+  "updatedAt": 1797381825656,
+  "rev": 537,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12870,7 +12887,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 79,
+    "the_center": 80,
     "the_palelands": 3
   },
   "practice": {
@@ -13323,6 +13340,19 @@
         "bristle",
         "ragnar-solmyr"
       ]
+    },
+    {
+      "id": "f28",
+      "text": "Brynjar read the water off the second landing as steep, short and shoaling, with a darker run to the right; he could not give its depth. Torvald will stand the keel off a length and wants the shallows sounded before she commits.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Brynjar",
+      "to": "the grey keel",
+      "at": "the grey keel, stern",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -13397,14 +13427,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:43:10.526Z",
+      "lastAt": "2026-12-16T00:43:45.628Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 49
+      "beats": 50
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797381712239,
+  "syncedAt": 1797381794445,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13416,25 +13446,25 @@
     "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
-    "sceneSummary": 110,
-    "choices": 110,
-    "scene": 110,
-    "npcUpdates": 93,
+    "sceneSummary": 111,
+    "choices": 111,
+    "scene": 111,
+    "npcUpdates": 94,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 100,
+    "timeOps": 101,
     "codexUpdates": 47,
-    "sceneEnded": 52,
-    "characterDeltas": 65,
+    "sceneEnded": 53,
+    "characterDeltas": 66,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
     "questUpdates": 27,
     "stageOps": 2,
-    "factUpdates": 24,
-    "names": 36,
-    "threadOps": 14,
+    "factUpdates": 25,
+    "names": 37,
+    "threadOps": 15,
     "_drains": 1,
     "_beats": 3,
     "_engineClosedScene": 3,
@@ -13443,7 +13473,7 @@
     "_suggest": 2,
     "partyOps": 1
   },
-  "_opTurns": 110,
+  "_opTurns": 111,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13451,7 +13481,7 @@
       "lastWhy": null
     },
     "threadOps": {
-      "applied": 14,
+      "applied": 15,
       "rejected": 1,
       "lastWhy": "rejected-not-shown"
     },
@@ -13571,7 +13601,7 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 21,
-    "careful": 34,
+    "careful": 35,
     "help": 9,
     "plan": 6,
     "guard": 6,
@@ -13580,7 +13610,7 @@
     "travel": 20,
     "ask": 2,
     "lead": 7,
-    "scout": 13,
+    "scout": 14,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
@@ -14322,7 +14352,7 @@
         "over": true
       }
     },
-    "n": 49,
+    "n": 50,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 34,
     "asked": 34,
@@ -14648,7 +14678,7 @@
       }
     ]
   },
-  "_ideaAgo": 3,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
     "turns": 42,
@@ -14662,16 +14692,16 @@
   },
   "_choiceLed": [
     "order_sense",
-    "order_sense",
+    "read_the_fight",
     "read_the_fight"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 49,
+    "read": 50,
     "found": 0,
     "last": []
   },
-  "_sincePair": 54,
+  "_sincePair": 55,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -15353,7 +15383,7 @@
         "the oarsman says Ragnar waits at the second landing and will not wait past the next tide"
       ],
       "day": 8,
-      "beats": 8,
+      "beats": 9,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -15405,27 +15435,21 @@
     },
     {
       "id": "m23",
-      "ask": "Torvald wants the second landing's depth, or a man who knows it, before he drives the keel in",
+      "ask": "Torvald wants the second landing's depth, or someone to sound the shallows, before he drives the keel in",
       "asks": [
-        "Torvald wants the second landing's depth, or a man who knows it, before he drives the keel in"
+        "Torvald wants the second landing's depth, or a man who knows it, before he drives the keel in",
+        "Torvald wants the second landing's depth, or someone to sound the shallows, before he drives the keel in"
       ],
       "day": 8,
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "bent": 1
     }
   ],
   "_caseNo": 23,
   "storyBefore": [
-    {
-      "player": "Hail the boat across the water and name your purpose, as you would to any peer who follows you",
-      "summary": "Brynjar hailed the light boat and named his purpose; the bare-headed figure answered with a word that mentioned Ragnar and showed an open hand.",
-      "narration": "You rise from the hound, cup a hand beside your mouth, and send your voice flat across the swell. \"Ho, the light boat! Brynjar Andyrsson, aboard the grey keel, bound north. You've kept our pace since the slipway. State your purpose.\" The shield stays on your arm and the axe stays at your belt. You pitch the hail the way you would across a yard to a man you meant to hear out.\n\nFor a few swells nothing comes back. The bare-headed figure in the stern stands as he has stood, and the little boat keeps its distance. Then his arm lifts, palm open and empty, held there until the water has carried it a while. When he answers, his voice is dry and unhurried, and the wind brings it in pieces. \"...word for the one who wrote on the Hub Hall board... not here to take it from you... Ragnar...\"\n\nFreki's ears come forward at the name and his tail moves once against the planking. At the bow rail Torvald has not turned his head. He lets out a short breath through his nose. \"Said that plain enough,\" he calls aft, \"for a man with no colors.\" The second crewman keeps his level pull on the stern rope and his eyes on his hands. Astern, the light boat holds her distance and waits on what you say next.\n\n*You feel it settle into you — a new steadiness. (Level 4: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "degree": "success",
-      "at": "2026-12-16T00:27:56.682Z",
-      "day": 8
-    },
     {
       "player": "Keep the shield up and read his boat: who is aboard, what he carries, whether he is alone",
       "summary": "Brynjar read the light boat from the stern: one man aboard, riding light, empty-handed, and Torvald confirmed the count from the bow.",
@@ -16302,24 +16326,12 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 20,
+    "asked": 21,
     "failed": 0,
-    "ms": 98430,
-    "read": 62430,
-    "wrote": 3484,
+    "ms": 103145,
+    "read": 65576,
+    "wrote": 3657,
     "last": [
-      {
-        "at": "2026-12-16T00:31:55.007Z",
-        "who": "Torvald Brannock Heath",
-        "ms": 3952,
-        "wants": "to hear the man's word without closing the distance yet",
-        "feels": "watchful, neither easy nor alarmed",
-        "fears": "",
-        "refuses": "",
-        "does": "stays at the bow, eyes on the water ahead, one ear cocked aft",
-        "says": "Wind carries words. If his voice holds, we'll hear him.",
-        "hides": "I want to see how he pitches it — a man who shouts everything doesn't know the value of what he carries"
-      },
       {
         "at": "2026-12-16T00:34:28.916Z",
         "who": "Torvald Brannock Heath",
@@ -16427,6 +16439,18 @@
         "does": "holds the sheet where it is, does not ease further, turns to face Brynjar full",
         "says": "I know the first landing. I do not know the second. Tell me its depth or find me a man who does, or we anchor short and you go in by the light boat.",
         "hides": "that my real hesitation is the wet landing approach — if the second is steep and slick I am slower than I should be"
+      },
+      {
+        "at": "2026-12-16T00:43:28.472Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 4715,
+        "wants": "depth of the second landing before the keel commits — that is not stubbornness, that is seamanship",
+        "feels": "steady; the question stands and I won't move until it's answered",
+        "fears": "",
+        "refuses": "to put the grey keel onto unknown ground on a botched count and a stranger's word",
+        "does": "hold the sheet exactly where it is and keep my eyes on him, waiting",
+        "says": "Second landing's depth. That's all I need. Give it to me or we anchor short.",
+        "hides": "that a steep wet approach at the second landing troubles me more than unknown depth does"
       }
     ],
     "pairs": [],
@@ -16436,18 +16460,11 @@
       "same": 0
     },
     "scenes": {
-      "turns": 20,
-      "people": 20,
-      "ms": 98435,
+      "turns": 21,
+      "people": 21,
+      "ms": 103151,
       "over": 1,
       "last": [
-        {
-          "at": "2026-12-16T00:35:58.013Z",
-          "full": 1,
-          "short": 0,
-          "ms": 5107,
-          "slowest": 5107
-        },
         {
           "at": "2026-12-16T00:37:36.826Z",
           "full": 1,
@@ -16496,6 +16513,13 @@
           "short": 0,
           "ms": 6412,
           "slowest": 6412
+        },
+        {
+          "at": "2026-12-16T00:43:28.472Z",
+          "full": 1,
+          "short": 0,
+          "ms": 4716,
+          "slowest": 4715
         }
       ]
     }
@@ -16590,11 +16614,5 @@
       "beat": 94,
       "uses": 0
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

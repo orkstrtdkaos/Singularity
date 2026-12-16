@@ -24,11 +24,11 @@ So about 162,000 characters are cached and about 45,000 are sent plain every tur
 | | Share |
 |---|---|
 | Plain input (blocks 5 and 6 above) | 41% |
-| Cache writes after the first telling | 33% |
+| Cache writes: the session's first (about 17%) and what's rewritten on later turns (about 15%) | 33% |
 | The telling itself (output) | 21% |
 | Cache reads | 5% |
 
-**Three quarters of a telling is two things: what's sent plain every turn, and what's rewritten to the cache every turn.** Both are questions about the prompt's shape, and the simulator answers those for nothing.
+**More than half of a telling is two things: what's sent plain every turn (41%), and what's rewritten to the cache on later turns (about 15%).** The first write of a session is a third thing, paid once. Both are questions about the prompt's shape, and the simulator answers those for nothing.
 
 **Four things the run found without being asked:**
 1. **The telling's cassette was stale an hour after it was made.** Intent and the Canon keeper were answered; the telling came up pending under a new hash. CCODE-932 (16:42) changed the telling's prompt after the cassettes were committed. That's the design working (a changed prompt is a new hash), but it means every prompt edit strands the cassettes behind it, and nobody was told which block the edit landed in.
@@ -41,9 +41,9 @@ So about 162,000 characters are cached and about 45,000 are sent plain every tur
 ### For cost
 
 **1 · The churn finder: which cached block gets rewritten every turn.** *Highest value.*
-- Today about 10,000 tokens are written to the cache on every telling after a session's first. A cached block should be written once. Something in a marked block changes turn to turn.
+- Today's ten tellings wrote 42,000 tokens at the hour rate, which is about one write of block 1, as it should be. They also wrote 59,500 at the five-minute rate: about 6,000 on every telling. A cached block should be written once, so something in blocks 2 to 4 changes turn to turn. *(Corrected 17:30: I first wrote 10,000 a telling and called it a third of the cost. I'd counted the session's first write as churn.)*
 - A five-turn scenario, and a report that hashes each block on each turn: block 3 changed on turns 2, 3 and 5; block 1 never. Then the fix is moving whatever changed below the last mark.
-- That's the 33% line. The door can see *that* it happens (`first_writes`); only the simulator can see *where*.
+- That's about 15% of every telling. The door can see *that* it happens (`first_writes`); only the simulator can see *where*.
 - **Done when** a five-turn run shows no marked block changing between turns, and the door's after-first writes fall under 3,000 tokens a telling.
 
 **2 · The plain-tail diet: what's in the 45,000 characters, and what earns its place.**
@@ -95,4 +95,4 @@ So about 162,000 characters are cached and about 45,000 are sent plain every tur
 
 ## If I had to pick three
 
-1 (the churn finder), 3 (the prompt gate) and 7 (the model misbehaves on purpose). The first aims at a third of every telling's cost. The second keeps it from coming back. The third is the cheapest regression suite we'll ever get.
+1 (the churn finder), 3 (the prompt gate) and 7 (the model misbehaves on purpose). The first aims at about 15% of every telling's cost and is the quickest to find; use 2 aims at the biggest share (41%) and needs a few paid turns to finish. The second keeps it from coming back. The third is the cheapest regression suite we'll ever get.

@@ -84,7 +84,7 @@ After that: a moment is drawn from its references plus the beat, a missing refer
 
 Fold these into the 2-hourly playtest's checklist.
 
-**2.7 Small finishes.**
+**2.7 Small finishes.** ✅ CCODE-905 to 907 (§20A, §21, §19b, §18; §19's trigger was already built). Marked by Aevi 2026-12-16 from the commit.
 - §19: a trigger closes its items the turn the event is told.
 - §19b: a posted job comes down when someone else takes it.
 - §18: the continuity check reads the prose for clues it invented.
@@ -123,6 +123,8 @@ Fold these into the 2-hourly playtest's checklist.
 10. **An AI player seat** (§23 note). Spec it once §1 is clear (§6.6).
 
 ## 5 · Strike
+
+✅ CCODE-908: all 175 rows struck where they stand. Marked by Aevi 2026-12-16 from the commit.
 
 The audit found 38 stale rows and 137 duplicates. CCode marks each in its source file with a strike and a pointer to its audit row, so nobody works an old row again. No code changes.
 

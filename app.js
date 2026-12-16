@@ -12489,7 +12489,7 @@ function forgetLastCharacter() {
   setTurnModuleState({ sceneTurns: [], sceneBeats: 0, sceneState: null, sceneSubPlace: null, gambitHintCooldown: 0, pendingBraidMoments: [], pendingEncounterOffer: null,
     pendingGambitProposal: null, pendingPressure: null, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
     turnsSinceEncounter: 99, sharedScene: null, seenBeats: 0, setRightSaid: new Set(), _applyPhase: null, _placeNotes: [] });
-  _lastRoll = null; lastPlayerAction = null; gambitDraft = null; _playScroll = null; _codexListY = 0;
+  _lastRoll = null; lastPlayerAction = null; gambitDraft = null; _playScroll = null; _codexListY = 0; _atWork = newTurn();   // F356: "Who worked on this turn" showed the last character's calls
 }
 
 /** CCODE-753 — the character's own story starts by itself (engine/quests.js `takeUpPersonalArc`). It used to wait behind "Take it on"

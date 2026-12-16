@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–62; last 2026-12-16 07:15 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–63; last 2026-12-16 09:15 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -210,6 +210,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
 | main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
+| 2.39.44 | CCODE-920: somebody against you never makes it easier; the button and the roll say when they're no match | ◐ **S63:** a harder contest still decides ✅ live (Aubade, level 8, 55, named from typed words). The ceiling: line and button headless ✅; its "why?" said "NaN over" ❌, fixed on PR #52 (F369). ⬜ Live, against somebody weaker |
+| 2.39.43 | CCODE-919: every suite gets its memory from the runner | Nothing to see in play; CI green on PR #52 |
+| main (no bump) | PR #52: a quiet beat's energy is said (F368); "why?" against somebody outmatched (F369), and no move cards outside a fight (F366 b); Stay is the quiet answer on the journey card (F367) | ✅ Merged, S63: smoke, how_it_works (7075 ok) and CI green on the merged tree; looked at headless at 1264, 768 and 390 px. Served live; none of the four met again live yet |
 | main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S61 |
 | main (no bump) | PR #49: the next character's box opens on Act, not Ask GM (F359) | ✅ Merged, S61: smoke, how_it_works (7063 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ✅ Live, S61, both ways round |
 | main (no bump) | PR #50: no capital after an apostrophe in a place's name (F362) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. Served live; the card itself not met again live |
@@ -227,7 +230,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.32 | CCODE-903 to 907: Level Up's sums; nothing "closed"; jobs come down; the check catches invented clues | ◐ **S56, Maren:** the false sums are gone ✅; "your own people's… a figurist" gone too at level 10 ✅ (S58); "trains by cog unaided" is back at level 11 ❌ (S60, P38); the clue check found three, all real ✅. ⬜ "Describe yourself" read again; ⬜ a posted job coming down |
 | 2.39.31 | CCODE-898 to 902: a chase; the same craft twice; a promise in two halves; the news | ✅ **S56:** the chase lets go in one press; Corvane's sheet closed as kept. Left: **F338** (in P127), **F336 → P133**. ⬜ Corvane's second sighting (P128) |
 | 2.39.30 | CCODE-895 to 897: who helped you; whose hands; Power looks | ◐ **S56:** an offered ask is Marrow's roll with its own craft ✅. Cooling ❌ (**F333 → P130**); questions offered as work ❌ (**F334 → P131**). **S57:** a typed ask ❌ (P124, twice); a typed invitation ✅ (P125). Power looks: pictures, Erik's |
-| 2.39.29 | CCODE-889 to 894: a quiet beat's cost; the ground's words; the room kept; the answer to the question | ◐ **S56:** the room stays when a scene closes ✅; "less power in this ground than Pattern-Sense wants" ✅; "-8 against" ✅. ⬜ "Energy −2: the strain of…" (none met) |
+| 2.39.29 | CCODE-889 to 894: a quiet beat's cost; the ground's words; the room kept; the answer to the question | ◐ **S56:** the room stays when a scene closes ✅; "less power in this ground than Pattern-Sense wants" ✅; "-8 against" ✅. ❌ "Energy −2: the strain of…": met in S63 and not shown, it never could be (F368); fixed on PR #52, ⬜ live |
 | 2.39.28 | CCODE-886 to 888: the herring and the truth apart; a clue held against the telling; a choice that asks | ◐ **S56:** no choice that asked Marrow gave its answer away ✅ (one "Marrow's idea" in words, rightly). Nothing given away by a clue in seven turns ✅. ⬜ A clue refused |
 | main (no bump) | PR #43: the chase panel's small print; "Hide moves" 24 px; FAIL and Read aloud readable (F329) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px, the fight panel with it. ⬜ Not yet seen live |
 | main (no bump) | PR #42: a choice that asks somebody to do the work shows their odds and "…'s roll" (F324) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px with the save it went wrong on (70, the number the live roll used). ⬜ Not yet seen live (no such choice came) |
@@ -320,6 +323,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U57 (Session 44): "you can bring 1 forward" when nobody can.** The Party tab and the telling say it, but Sol's bond doesn't allow forward and her card says only "closeness is what earns". Wording: name the rung it takes ("comes forward at ally; she's friendly")? Your words, then CCode.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
+- **U67 (Session 63): a level for every four beats beside you?** Motet is level 28, up from 21 yesterday, because every turn she's in counts as a "meeting" and the dial is a level per four. Her teacher is 12 and Maren is 11. You ruled that people may grow faster through the player's story; did you mean this fast? Proposed: one meeting a day, or one a scene.
 - **U66 (Session 61): can you make it right with somebody in the same scene?** Today a scene warms them once and cools them once, whichever came first, so Maren's answer to the very thing Motet wants counted for nothing until the scene closed. Proposed: count the scene's net, so a repair can bring them back to where it began, and no higher.
 - **U65 (Session 60): is reading somebody's face a trespass?** Cold-Read calls itself "an ordinary mastery of tells", and a felt one costs you with them like mind-reading; Body-Read and Read the Room never do. Proposed: harmless at ranks 1 and 2, a trespass at rank 3. Or leave it, and say so before somebody buys it.
 - **U63 (Session 55): a Threnodist pays the far price for the Threnodists' crafts** (Made Elegy 4 points, a Cogitant's Ignore Me 1), because her crafts are Figurist. Right by the wheel; should her own people count as near?
@@ -330,11 +334,18 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 63 (2.39.44, Maren); details in the log, rows P150 to P152:**
+- **P152 / F372 (P2; first; pacing, with §33):** an offered wait ("Keep listening…") tells the same moment again, gestures and all; three times on one shingle. The same wait typed with its end in it did the whole scene. And the scene was closed halfway through the walk.
+- **P151 / F371 (P3; words):** a new person's card is cut mid-word at 140 letters, and the list beside it says "neutral" while the card says "friendly".
+- **P150 / F370 (P3; pronouns, after P134):** "Marrow… goes over its head", which was Motet's head.
+- **P131 and P145 again:** "Ask Marrow, low, what it reads at the rock" charged to Maren; Motet offered up to be read once more.
+- *Fixed on PR #52:* F368, F369, F366 (b), F367.
+
 **From Session 62 (2.39.42, Maren); details in the log, rows P147 to P149:**
 - **P109 / F297 (P1; first; places):** the sixth card for a walk inside the town (S52, S53, S57, S61, S62 twice), now on typed words, the last of them for a ferry crossing the story had loaded. It and P147 cost three tries to walk back to a friend. Fold the two ghosts (`gen-the-strand-road`, `gen-the-far-landing-of-the-chain-ferry`) into Wellspring's rooms; a room of the town she's in wins over a place of the same name.
 - **P147 / F364 (P2; places):** "back to Aubade at his winch" is asked about as a journey, with Aubade on the Nearby list. What belongs to somebody in this town is near.
 - **P148 / F365 (P2; the clock):** "I ask whether we can sleep here until first light" moves the clock to dawn, eight hours, and nobody has slept. One line in `waitsUntil`, with the two sentences to test it.
-- **P149 / F366 (P3; words):** "not what you're best at" over a 95; the fight's paragraph in every roll's "why?"; "Set out now" and "Stay here" in the same gold.
+- **P149 / F366 (P3; words):** "not what you're best at" over a 95. *(The fight's paragraph and the two gold buttons: fixed on PR #52.)*
 - **P145 again:** Motet offered up to be read twice more; a ferryman hauling with an emotional ward.
 - *Fixed:* F362 (PR #50), F363 (PR #51).
 

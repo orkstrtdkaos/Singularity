@@ -128,7 +128,7 @@
   "maxHealth": 88,
   "health": 88,
   "maxEnergy": 182,
-  "energy": 157,
+  "energy": 154,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -436,74 +436,54 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I walk back to Aubade's winch, where Motet is waiting.",
+        "summary": "Maren walked back from the Brine Stair to the chain-ferry landing, gave Motet Sol's answer, and the three of them readied to cross.",
+        "narration": "You leave Sol on the sill with the cord across her knees and take the strand road back the way you came. The tide is still far out. The shingle has gone from dark to a dull grey as the light comes up behind the reeds, and the lamps along the city wall are cold. Marrow keeps two hops behind your heels, and neither of you hurries.\n\nThe winch hut door stands propped open with a bucket. Aubade is out on the apron in his coat, working the chain-hook free of its keeper-pin, and the chain has begun to tighten in its trough. Motet stands at the hut door with the leaf and the strap under her arm, exactly where you left her. She sees you come down the last of the road and her eyes go to your face. \"Sol?\" she says.\n\n\"She'll keep the sill,\" you tell her. \"The count stays one short until one of us says otherwise.\" Motet nods once and shifts the leaf to her other arm. Aubade looks up from the hook, glances at the three of you, and jerks his chin toward the ferry flat riding at the apron's edge. \"Mind the cleat,\" he says. \"It's wet.\"",
+        "at": "2026-12-16T13:12:18.127Z",
+        "day": 9,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "motet-tidewell-brine-stair",
+            "name": "Motet Tidewell",
+            "said": "Motet",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You step out of the winch hut into thin grey light. The chain hangs slack in its trough and the reeds stand wet and still beyond the apron. Behind you Aubade is already unhooking his coat from the latch, and Motet stays by the door with the leaf and strap under her arm, watching you go without asking why. Marrow hops down from the winch-post and follows two paces behind your heels.\n\nThe walk back along the strand road to the Brine Stair takes the better part of an hour. The tide has gone far out, the shingle shows dark and ribbed, and the lamps along the city wall are out. Sol is where you left her, on the sill, back against the door-post. The tally-cord lies slack across her knees and her lips move without sound. She stops when she sees you and does not stand.\n\nYou tell her plainly: Motet and you are crossing the chain now, to look for Ysenkar along the strand road, and you mean to tell her only that the leaf was opened where it should have been. Sol takes this in. She turns the cord once over her wrist and says, \"Then I keep the sill.\" She does not say come back, or take care. She says, \"The count stays one short until one of you tells me otherwise.\" Marrow gives a single dry croak from the step below, which she acknowledges with a small nod.",
-      "sceneSummary": "Maren walked back to the Brine Stair at first light and told Sol Tidewell that she and Motet are crossing the chain to find Ysenkar; Sol agreed to keep the sill and the unfinished count.",
+      "narration": "You leave Sol on the sill with the cord across her knees and take the strand road back the way you came. The tide is still far out. The shingle has gone from dark to a dull grey as the light comes up behind the reeds, and the lamps along the city wall are cold. Marrow keeps two hops behind your heels, and neither of you hurries.\n\nThe winch hut door stands propped open with a bucket. Aubade is out on the apron in his coat, working the chain-hook free of its keeper-pin, and the chain has begun to tighten in its trough. Motet stands at the hut door with the leaf and the strap under her arm, exactly where you left her. She sees you come down the last of the road and her eyes go to your face. \"Sol?\" she says.\n\n\"She'll keep the sill,\" you tell her. \"The count stays one short until one of us says otherwise.\" Motet nods once and shifts the leaf to her other arm. Aubade looks up from the hook, glances at the three of you, and jerks his chin toward the ferry flat riding at the apron's edge. \"Mind the cleat,\" he says. \"It's wet.\"",
+      "sceneSummary": "Maren walked back from the Brine Stair to the chain-ferry landing, gave Motet Sol's answer, and the three of them readied to cross.",
       "choices": [
         {
-          "label": "Use Pattern-Sense and Stone-Read together on the sill under Sol, to learn whether anyone before Ysenkar kept the count here",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
-          "intentTags": [
-            "study",
-            "risky"
-          ],
-          "abilityId": null,
-          "comboAbilities": [
-            "pattern_sense",
-            "stone_read"
-          ],
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 3
-        },
-        {
-          "label": "Offer Sol a share of the first keeper's road you found, drawn from memory so she can keep the count with a place to set it",
+          "label": "Step aboard the flat beside Motet and let Aubade take up the chain.",
           "attribute": "practical",
           "subAttribute": "craft",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "very easy",
           "intentTags": [
-            "help",
-            "craft"
-          ],
-          "abilityId": "the_attended_end",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 1
-        },
-        {
-          "label": "Ask Sol whether she has ever heard Ysenkar say where she goes once the strand road runs out",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "persuade",
-            "careful"
+            "travel"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -512,19 +492,64 @@
           "_n": 0
         },
         {
-          "label": "Leave Sol to her sill and walk back to the ferry landing without another word",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Ask Aubade what he has seen of the strand road on the far side, and which of the three tracks bears most use.",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "intentTags": [
-            "travel"
+            "study",
+            "persuade"
           ],
           "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Ask Marrow, quietly, whether anything is ending on the far shingle that you should know before you land.",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": "Marrow",
+          "askInDoubt": false,
+          "emergenceId": null,
+          "doneByCraft": "the_attended_end",
+          "_n": 3
+        },
+        {
+          "label": "Sketch the far landing in your notebook before you cross, so the three tracks are fixed and you can route the strand road when you land.",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "easy",
+          "intentTags": [
+            "plan",
+            "careful"
+          ],
+          "abilityId": "solved_route",
           "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
+          "trivial": false,
+          "ownWork": "trade",
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
@@ -535,28 +560,32 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": -2,
-        "energyWhy": "the walk back along the strand road at first light",
-        "xp": 0
+        "energy": -3,
+        "energyWhy": "an hour's walk back along the strand road on a night's thin sleep"
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "Outdoors at the Brine Stair, a worn stair door at the foot of the east stair wall in Wellspring, at first light. The tide is far out and the shingle shows dark below the city wall. The lamps are out and the light is grey and thin.",
+        "setting": "Outdoors on the apron of the chain-ferry landing at Wellspring, in thin grey morning light. The tide is far out and the chain is being taken up in its trough. The winch hut door stands open behind you.",
         "room": null,
         "npcsPresent": [
           {
-            "name": "Sol Tidewell",
-            "state": "seated on the sill with her back against the door-post, tally-cord across her knees, having just agreed to keep the sill"
+            "name": "Motet Tidewell",
+            "state": "at the winch hut door with the leaf and strap under her arm, watching you"
+          },
+          {
+            "name": "Aubade Rondel",
+            "state": "on the apron freeing the chain-hook from its keeper-pin, the ferry flat riding at the edge"
           },
           {
             "name": "Marrow",
-            "state": "on the step below the sill, having followed Maren back"
+            "state": "on the apron behind Maren's heels"
           }
         ],
         "objects": [
-          "the tally-cord across Sol's knees",
-          "the worn sill",
+          "the ferry flat at the apron's edge",
+          "the chain in its trough",
+          "the leaf and strap under Motet's arm",
           "Maren's shut notebook"
         ],
         "threads": [
@@ -567,53 +596,43 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "sol-tidewell-old-counts",
-          "here": true,
-          "note": "Maren came back to the sill and told her she and Motet are crossing to look for Ysenkar; Sol said she will keep the sill and the count stays one short until one of them says otherwise."
-        },
-        {
-          "op": "update",
           "npcId": "motet-tidewell-brine-stair",
-          "here": false,
-          "note": "Waits at the winch hut door with the leaf and strap while Maren is gone."
+          "here": true,
+          "note": "Waited at the winch hut door and asked after Sol; heard that Sol keeps the sill and the count stays one short."
         },
         {
           "op": "update",
           "npcId": "aubade-rondel-ferryman",
-          "here": false,
-          "note": "Taking his coat from the latch, readying the chain at the east landing."
+          "here": true,
+          "note": "Readied the chain-hook and the flat to cross the three of them at full light."
         }
       ],
       "factUpdates": [
         {
           "op": "tell",
-          "text": "Maren told Motet Tidewell she will look for Ysenkar only to tell her the leaf was opened where it should have been, not to bring her back; Motet agreed to walk the strand road with her.",
-          "seenBy": [
-            "Sol Tidewell"
-          ]
-        },
-        {
-          "op": "add",
           "text": "Maren walked back to the Brine Stair on day 9 at first light and told Sol Tidewell that she and Motet are crossing the chain to look for Ysenkar along the strand road; Sol will keep the sill and the unfinished count.",
-          "by": "Maren Tollaway",
-          "to": "Sol Tidewell",
-          "at": "The Brine Stair",
           "seenBy": [
-            "Sol Tidewell",
-            "Marrow"
+            "Motet Tidewell",
+            "Aubade Rondel"
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 1.5,
-        "why": "the walk back to the Brine Stair along the strand road and the short word with Sol"
+        "hoursPassed": 1,
+        "why": "the walk back along the strand road from the Brine Stair to the chain-ferry landing"
       },
       "moveTo": {
-        "location": "The Brine Stair",
-        "why": "walked back along the strand road to tell Sol"
+        "location": "The Chain-Ferry Landing",
+        "why": "walked the strand road back from the Brine Stair"
       },
       "sceneEnded": false,
       "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
         {
           "k": "p",
           "id": "aubade-rondel-ferryman",
@@ -627,52 +646,37 @@
           "name": "Motet Tidewell",
           "said": "Motet",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "ysenkar-vael",
-          "name": "Ysenkar Vael",
-          "said": "Ysenkar",
-          "card": "npc"
         }
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 5,
-        "said": 5,
+        "tagged": 3,
+        "said": 3,
         "bare": [],
-        "bad": 1
+        "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Outdoors at the Brine Stair, a worn stair door at the foot of the east stair wall in Wellspring, at first light. The tide is far out and the shingle shows dark below the city wall. The lamps are out and the light is grey and thin.",
+      "setting": "Outdoors on the apron of the chain-ferry landing at Wellspring, in thin grey morning light. The tide is far out and the chain is being taken up in its trough. The winch hut door stands open behind you.",
       "room": null,
       "npcsPresent": [
         {
-          "name": "Sol Tidewell",
-          "state": "seated on the sill with her back against the door-post, tally-cord across her knees, having just agreed to keep the sill"
+          "name": "Motet Tidewell",
+          "state": "at the winch hut door with the leaf and strap under her arm, watching you"
+        },
+        {
+          "name": "Aubade Rondel",
+          "state": "on the apron freeing the chain-hook from its keeper-pin, the ferry flat riding at the edge"
         },
         {
           "name": "Marrow",
-          "state": "on the step below the sill, having followed Maren back"
+          "state": "on the apron behind Maren's heels"
         }
       ],
       "objects": [
-        "the tally-cord across Sol's knees",
-        "the worn sill",
+        "the ferry flat at the apron's edge",
+        "the chain in its trough",
+        "the leaf and strap under Motet's arm",
         "Maren's shut notebook"
       ],
       "threads": [
@@ -680,17 +684,17 @@
         "whether Ysenkar waits at the water, or has already gone"
       ]
     },
-    "beats": 7,
+    "beats": 8,
     "subPlace": {
-      "slug": "the-brine-stair",
-      "name": "The Brine Stair",
+      "slug": "the-chain-ferry-landing",
+      "name": "The Chain-Ferry Landing",
       "day": 9
     }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 9,
-    "hour": 8,
+    "hour": 9,
     "realAnchor": null,
     "part": 0.75
   },
@@ -951,7 +955,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d8] Agreed to come down to the water at the turn of the tide with Maren, bringing the strap and the shut leaf; promised to bring the leaf, not to read it there.",
         "[d8] She led the way down the cut steps and onto the strand road, pointing toward the water, without looking back.",
         "[d8] Sat beside Maren on the shingle through the turn of the tide without speaking; kept the leaf shut.",
         "[d8] Broke the leaf's fold at the turn of the tide, read Ysenkar's margin line and the first keeper's name aloud to the water, then closed the leaf and set it on the strap under her hand.",
@@ -960,7 +963,8 @@
         "[d8] Settled to rest on the tarpaulin beside the winch, leaf and strap kept in her lap.",
         "[d9] Went still hearing where Ysenkar sat in the hut.",
         "[d9] Shut her eyes over the kettle and rose stiffly at the call to cross, leaf and strap under her arm.",
-        "[d9] Waits at the winch hut door with the leaf and strap while Maren is gone."
+        "[d9] Waits at the winch hut door with the leaf and strap while Maren is gone.",
+        "[d9] Waited at the winch hut door and asked after Sol; heard that Sol keeps the sill and the count stays one short."
       ],
       "knownFacts": [
         "The first keeper's road ends at a deliberate seal of newer stone with a cord and hook-and-pit left in its joint, and Maren left it shut.",
@@ -987,7 +991,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 55,
+      "met": 56,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -1853,7 +1857,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d5] Worked the chain alongside you all day, gave you bread, and left your unsettled question alone.",
         "[d5] Asked plainly at dusk whether Ysenkar meant someone to start the count again, he answered that he does not know her meaning, only that she tested which road he would correct and he corrected neither.",
         "[d5] Told you the strand road is the right one; she called it wrong first and then right and he let her; agreed to ferry you across at first light, holding back what he knows of her road.",
         "[d5] Shared his bread in silence, left you a sailcloth, and went in to sleep; he asked nothing and you asked nothing more.",
@@ -1862,7 +1865,8 @@
         "[d8] Let Maren, Motet and Marrow sleep at the dry end of the winch hut until first light, and pushed a kettle toward the lantern.",
         "[d9] Answered plainly that Ysenkar waited out weather in the hut twice and never slept.",
         "[d9] Put the kettle on, let the three of you rest, and agreed to ferry you over at full light.",
-        "[d9] Taking his coat from the latch, readying the chain at the east landing."
+        "[d9] Taking his coat from the latch, readying the chain at the east landing.",
+        "[d9] Readied the chain-hook and the flat to cross the three of them at full light."
       ],
       "knownFacts": [
         "The crossing after dusk wanted nothing from Maren and carried no passenger",
@@ -1888,7 +1892,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 13,
+      "met": 14,
       "regard": {
         "days": [
           4,
@@ -2162,8 +2166,8 @@
         }
       },
       "lastEntered": {
-        "slug": "the-brine-stair",
-        "name": "The Brine Stair",
+        "slug": "the-chain-ferry-landing",
+        "name": "The Chain-Ferry Landing",
         "day": 9
       },
       "vectorsKnown": [
@@ -4538,7 +4542,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 66,
+    "turnsSinceOffer": 67,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10412,18 +10416,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 25.089860433653367,
-    "risky": 1.9033406177128929,
-    "social": 21.14611240601121,
-    "cautious": 15.390473544454538,
-    "strategic": 7.4606660458389555,
-    "generous": 10.70396461695393,
-    "craft": 1.1188101795441525,
-    "carousing": 0.07001761819822055,
-    "patient": 0.7051279919241108,
-    "devotion": 0.21485003603726202,
-    "amorous": 1.3290729519515336,
-    "physical": 0.21891571657635028
+    "cerebral": 24.462613922812032,
+    "risky": 1.8557571022700705,
+    "social": 20.61745959586093,
+    "cautious": 15.005711705843174,
+    "strategic": 7.274149394692982,
+    "generous": 10.436365501530082,
+    "craft": 1.0908399250555487,
+    "carousing": 0.06826717774326505,
+    "patient": 0.687499792126008,
+    "devotion": 0.20947878513633048,
+    "amorous": 1.2958461281527454,
+    "physical": 0.21344282366194153
   },
   "aptitudes": [
     "silver_tongue",
@@ -10434,7 +10438,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 193,
+  "actionCount": 194,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10736,8 +10740,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797426703720,
-  "rev": 856,
+  "updatedAt": 1797426738128,
+  "rev": 857,
   "corrections": [
     {
       "kind": "purse",
@@ -13706,6 +13710,10 @@
       "saw": [
         "sol-tidewell-old-counts",
         "marrow"
+      ],
+      "told": [
+        "motet-tidewell-brine-stair",
+        "aubade-rondel-ferryman"
       ]
     }
   ],
@@ -14396,13 +14404,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T13:11:42.049Z",
+      "lastAt": "2026-12-16T13:12:17.929Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 202
+      "beats": 203
     }
   ],
-  "_sincePair": 0,
+  "_sincePair": 1,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -14411,36 +14419,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Apologise for reading her, and ask straight out whether she knew Ysenkar closed it",
-      "summary": "Maren apologised to Motet for reading her and asked outright whether she knew Ysenkar closed the gap; Motet said she did not, only that Ysenkar went out by the cold side.",
-      "narration": "You set the apology down plainly. \"I shouldn't have reached for you. I'm sorry.\" Then you ask it straight, no craft behind it: \"Did you know Ysenkar closed that gap?\"\n\nMotet takes a long breath through her nose, and her shoulders come down a notch. The leaf stays shut in her fist, but her thumb starts to move on it again. \"No,\" she says. \"I didn't know it was a gap, or that it was hers. I knew she went out by the cold side. She told me that much and never said where it came out.\" She looks at the strap across her knees. \"I knew she was finished with something. I didn't know it was a door.\"\n\nThe light is nearly gone from the ledge, and the first lamps are lit down in Wellspring. Marrow has not moved from the lip of the drop. \"Its,\" it says, one dry word, and nothing after it. Motet does not look at the bird. She lifts the leaf an inch from her knee and holds it there between you, the margin still folded under.",
-      "degree": "success",
-      "at": "2026-12-16T08:54:24.580Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "l",
-          "id": "wellspring",
-          "name": "Wellspring",
-          "said": "Wellspring",
-          "card": "place"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "\"That cord was tied by somebody with time to tie it twice. Nobody does that running. It was a kindness, Motet, not a fright.\" I don't reach for the leaf. \"So where does Ysenkar go, when she's finished something? I'd like to go and ask her.\"",
       "summary": "Maren told Motet the twice-tied cord was a kindness, not a fright, and asked where Ysenkar goes; Motet gave her Ysenkar's habit of waiting out the tide and the strand road, but no place.",
@@ -14570,33 +14548,33 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 195,
-    "choices": 194,
-    "characterDeltas": 171,
-    "scene": 194,
-    "npcUpdates": 166,
+    "sceneSummary": 196,
+    "choices": 195,
+    "characterDeltas": 172,
+    "scene": 195,
+    "npcUpdates": 167,
     "codexUpdates": 98,
     "placeUpdates": 49,
-    "timeOps": 166,
-    "sceneEnded": 173,
+    "timeOps": 167,
+    "sceneEnded": 174,
     "questUpdates": 74,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 154,
+    "factUpdates": 155,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 8,
-    "moveTo": 26,
+    "moveTo": 27,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 148,
+    "_tags": 149,
     "ledgerEvents": 5,
     "_beats": 14,
-    "_order": 144,
-    "names": 113,
+    "_order": 145,
+    "names": 114,
     "debtOps": 1,
     "threadOps": 36,
     "_suggest": 24,
@@ -14605,7 +14583,7 @@
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 195,
+  "_opTurns": 196,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T05:10:01.565Z",
@@ -14720,7 +14698,7 @@
     "careful": 95,
     "study": 72,
     "scout": 24,
-    "travel": 42,
+    "travel": 43,
     "help": 35,
     "rapport": 21,
     "craft": 4,
@@ -15075,7 +15053,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 198,
+    "read": 199,
     "found": 2,
     "last": [
       {
@@ -15332,22 +15310,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
-  "_safeFor": 0,
+  "_ideaAgo": 2,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 175,
-    "choices": 661,
-    "fitting": 427,
-    "hardestFits": 141,
+    "turns": 176,
+    "choices": 665,
+    "fitting": 429,
+    "hardestFits": 142,
     "hard": 157,
-    "withCompany": 175,
+    "withCompany": 176,
     "theirs": 43,
     "reach": 6
   },
   "_choiceLed": [
-    "",
     "the_true_feeling",
-    "pattern_sense"
+    "pattern_sense",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -17130,11 +17108,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 2,
       "bad": 0,
@@ -17381,6 +17354,11 @@
       "wrong": [
         "The Brine Stair"
       ]
+    },
+    {
+      "tagged": 3,
+      "said": 3,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -17406,12 +17384,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 81,
-        "costed": 81,
-        "plain": 1769384,
+        "turns": 82,
+        "costed": 82,
+        "plain": 1791426,
         "kept": 1394812,
         "checked": 81,
-        "read": 3751462,
+        "read": 3816549,
         "out": 3
       }
     },
@@ -19934,7 +19912,7 @@
         "where along the strand road Ysenkar might be found"
       ],
       "day": 8,
-      "beats": 4,
+      "beats": 5,
       "at": "wellspring",
       "on": true,
       "seen": 9,
@@ -19972,7 +19950,7 @@
   ],
   "_caseNo": 81,
   "_wordsTold": {
-    "tellings": 144,
+    "tellings": 145,
     "said": 8,
     "bare": 8,
     "words": {
@@ -20381,7 +20359,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797425652100,
+  "syncedAt": 1797426703720,
   "_opLedger": {
     "threadOps": {
       "applied": 40,
@@ -20406,7 +20384,7 @@
         "over": true
       }
     },
-    "n": 135,
+    "n": 136,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 137,
     "asked": 135,
@@ -21077,11 +21055,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "the high ledge"
@@ -21159,6 +21132,14 @@
       "flag": 1,
       "odd": [
         "The Brine Stair"
+      ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
+        "Aubade's winch"
       ]
     }
   ],
@@ -21254,11 +21235,5 @@
         "rolled": 8
       }
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 2,
-  "xp": 157,
+  "xp": 162,
   "attributes": {
     "physical": 5,
     "mental": 2,
@@ -8353,8 +8353,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382552797,
-  "rev": 131,
+  "updatedAt": 1797382579400,
+  "rev": 132,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -9286,7 +9286,7 @@
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "bristle": 4.75
+    "bristle": 6.25
   },
   "bondLogFrom": 0,
   "practice": {
@@ -9500,6 +9500,14 @@
       "day": 2,
       "worldDay": 168,
       "actionCount": 28
+    },
+    {
+      "companionId": "bristle",
+      "kind": "encounter",
+      "delta": 1.5,
+      "day": 2,
+      "worldDay": 169,
+      "actionCount": 29
     }
   ],
   "abilityImages": {
@@ -9630,19 +9638,7 @@
       "danger": 2
     }
   },
-  "activeEncounter": {
-    "defId": "re-re_urgent_courier",
-    "state": {
-      "schemaVersion": 1,
-      "encounterId": "re-re_urgent_courier",
-      "type": "challenge",
-      "status": "active",
-      "round": 1,
-      "log": [],
-      "stageIndex": 0,
-      "stagesDone": []
-    }
-  },
+  "activeEncounter": null,
   "legendGovernor": {
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
@@ -11024,5 +11020,11 @@
     "warned": 1,
     "again": 0,
     "last": []
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
   }
 }

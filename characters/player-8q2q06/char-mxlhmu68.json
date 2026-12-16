@@ -979,7 +979,7 @@
         "day": 2,
         "worldDay": 168
       },
-      "relationship": 2,
+      "relationship": 1,
       "history": [
         "[d2] Came out of the dark after the crate was opened and now stands three strides off with a club held low, waiting.",
         "[d2] You yielded the contest; he lowered his club to his shoulder and spoke for the first time, saying the crate was knocked and he was the answer.",
@@ -1050,6 +1050,17 @@
             "from": "mind",
             "cost": "blood from your thigh",
             "big": true
+          },
+          {
+            "day": 2,
+            "scene": "2:2",
+            "turn": 11,
+            "did": "crossed",
+            "by": -1,
+            "how": "you let the boar go, leaving him alone with the slab",
+            "want": "keep the hiding place secret and unwatched",
+            "from": "mind",
+            "secret": true
           }
         ],
         "big": 1
@@ -8417,8 +8428,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382596679,
-  "rev": 133,
+  "updatedAt": 1797382599402,
+  "rev": 135,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10503,7 +10514,7 @@
         "costed": 11,
         "plain": 132308,
         "kept": 279592,
-        "checked": 5,
+        "checked": 6,
         "read": 369528,
         "out": 2
       }
@@ -10517,14 +10528,14 @@
     },
     "n": 11,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 4,
-    "asked": 4,
+    "beats": 5,
+    "asked": 5,
     "failed": 0,
-    "ms": 7507,
-    "read": 5717,
-    "wrote": 595,
+    "ms": 9891,
+    "read": 7321,
+    "wrote": 766,
     "up": 3,
-    "down": 0,
+    "down": 1,
     "held": 2,
     "talk": 0,
     "moves": [
@@ -10589,6 +10600,19 @@
         "held": "an ally takes three days of knowing each other (1 so far), and help on two different days (1 so far)",
         "from": "mind",
         "cost": "your thigh wound"
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": 2,
+        "by": -1,
+        "now": 1,
+        "want": "keep the hiding place secret and unwatched",
+        "how": "you let the boar go, leaving him alone with the slab",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": []
@@ -10975,15 +10999,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
-    "ms": 10569,
-    "read": 12810,
-    "wrote": 681,
+    "ms": 13485,
+    "read": 16430,
+    "wrote": 890,
     "against": 0,
     "out": 2,
     "untold": 0,
-    "dropped": 5,
+    "dropped": 8,
     "log": [
       {
         "day": 2,
@@ -11037,6 +11061,24 @@
         "day": 2,
         "kind": "out",
         "words": "A slab under the spoil was lifted to conceal something—likely a cache or passage",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 2,
+        "kind": "out",
+        "words": "It was no river-boar. Boars don't come down onto dressed stone on their own.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "It was no river-boar. Boars don't come down onto dressed stone on their own.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "Egan has pushed himself up against the reset slab, knee stuck out stiff... He is careful not to lean on it.",
         "why": "those words aren't in the telling"
       }
     ]

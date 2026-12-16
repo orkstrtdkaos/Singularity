@@ -862,7 +862,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d8] Maren told her the twice-tied cord was a kindness, not a fright, and asked where Ysenkar goes; Motet reconsidered the cord and gave Ysenkar's habit of waiting out the tide and walking the strand road.",
         "[d8] Agreed to come down to the water at the turn of the tide with Maren, bringing the strap and the shut leaf; promised to bring the leaf, not to read it there.",
@@ -909,16 +909,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 6,
-            "scene": "11:6",
-            "turn": 64,
-            "did": "served",
-            "by": 1,
-            "how": "you laid out the count so she could read where it stops",
-            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-            "from": "mind"
-          },
           {
             "day": 6,
             "scene": "12:6",
@@ -1033,13 +1023,24 @@
             "how": "you asked Aubade about Ysenkar staying in the hut",
             "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
             "from": "mind"
+          },
+          {
+            "day": 9,
+            "scene": "18:9",
+            "turn": 134,
+            "did": "served",
+            "by": 1,
+            "how": "you held the hour in silence, neither rushing nor lingering over her fear",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
           }
         ],
         "days": [
           4,
           6,
           7,
-          8
+          8,
+          9
         ],
         "big": 4
       },
@@ -10648,8 +10649,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797425688378,
-  "rev": 849,
+  "updatedAt": 1797425690587,
+  "rev": 851,
   "corrections": [
     {
       "kind": "purse",
@@ -15726,15 +15727,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 153,
+    "asked": 154,
     "failed": 0,
-    "ms": 223626,
-    "read": 485013,
-    "wrote": 12978,
+    "ms": 225479,
+    "read": 488768,
+    "wrote": 13111,
     "against": 3,
     "out": 8,
     "untold": 0,
-    "dropped": 90,
+    "dropped": 91,
     "log": [
       {
         "day": 8,
@@ -15985,12 +15986,6 @@
     "refused": [
       {
         "day": 8,
-        "kind": "new",
-        "words": "the newer stone packed into the opening and left rough on its outer face, the pale cord knotted twice and caught in the joint, and the hook and pit cut small beside it",
-        "why": "that is a clue on its file"
-      },
-      {
-        "day": 8,
         "kind": "against",
         "words": "Motet knows Ysenkar sealed the gap. Ysenkar taught her the closing-reading and left her the margin line naming the first keeper.",
         "why": "those words aren't in the telling"
@@ -16041,6 +16036,12 @@
         "day": 9,
         "kind": "out",
         "words": "She waited out the weather here, twice that I remember. Sat where Motet is sitting now, back to the planking. She never slept that I saw.",
+        "why": "somebody only says it"
+      },
+      {
+        "day": 9,
+        "kind": "out",
+        "words": "She looked up the middle track and you'll look up it too, and I'll have you there before the reeds are dry.",
         "why": "somebody only says it"
       }
     ],
@@ -17320,7 +17321,7 @@
         "costed": 80,
         "plain": 1747154,
         "kept": 1394812,
-        "checked": 79,
+        "checked": 80,
         "read": 3686375,
         "out": 3
       }
@@ -20318,29 +20319,17 @@
     },
     "n": 134,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 135,
-    "asked": 133,
+    "beats": 136,
+    "asked": 134,
     "failed": 0,
-    "ms": 215558,
-    "read": 182020,
-    "wrote": 16166,
-    "up": 24,
+    "ms": 217758,
+    "read": 183424,
+    "wrote": 16352,
+    "up": 25,
     "down": 33,
     "held": 31,
     "talk": 10,
     "moves": [
-      {
-        "day": 6,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -6,
-        "by": 0,
-        "now": -6,
-        "want": "to know what the tally-cord truly says",
-        "how": "you laid out the cord and counted its bands against the rings",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 6,
         "id": "sol-tidewell-old-counts",
@@ -20813,16 +20802,21 @@
         "how": "you asked Aubade about Ysenkar staying in the hut",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 9,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you held the hour in silence, neither rushing nor lingering over her fear",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
-      {
-        "day": 7,
-        "name": "Corvane Ledgerlow",
-        "by": "you sat and wrote as he read, letting him teach you the architecture beneath the tally",
-        "why": "that was talk",
-        "mind": true
-      },
       {
         "day": 7,
         "name": "Corvane Ledgerlow",
@@ -20953,6 +20947,13 @@
         "day": 9,
         "name": "Motet Tidewell",
         "by": "you asked shelter plainly, not speaking of the water",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 9,
+        "name": "Aubade Rondel",
+        "by": "you sat in stillness with him, and spoke of going forward",
         "why": "that was talk",
         "mind": true
       }

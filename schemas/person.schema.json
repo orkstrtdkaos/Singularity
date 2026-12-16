@@ -193,6 +193,10 @@
       "type": "number",
       "description": "4% — how many pieces of work they have finished for the character."
     },
+    "workCredit": {
+      "type": "number",
+      "description": "The weighted sum of the work they have done, which their level reads (CCODE-877, engine/workcredit.js creditWork). Seeded on first use from what the flat rate had already paid. Declared in CCODE-910, when the first saves carrying it reached the census."
+    },
     "roleSince": {
       "type": "number",
       "description": "3% — the day they took their current role."

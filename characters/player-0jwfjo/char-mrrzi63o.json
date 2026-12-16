@@ -76,7 +76,7 @@
   "maxHealth": 61,
   "health": 61,
   "maxEnergy": 131,
-  "energy": 109,
+  "energy": 107,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -12474,8 +12474,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797381519600,
-  "rev": 510,
+  "updatedAt": 1797381529042,
+  "rev": 511,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13054,14 +13054,14 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 74,
+    "the_center": 75,
     "the_palelands": 3
   },
   "practice": {
     "schemaVersion": 1,
     "uses": {
       "order_sense": 5,
-      "read_the_fight": 12,
+      "read_the_fight": 13,
       "long_road": 2,
       "stand": 4,
       "held_line": 4,
@@ -13072,12 +13072,12 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 18
+        "progress": 19
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 18
+        "progress": 19
       }
     ],
     "lastUsed": {
@@ -13540,7 +13540,7 @@
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797381402260,
+  "syncedAt": 1797381519600,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -14432,9 +14432,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 32,
+    "acts": 33,
     "sent": {
-      "scene": 31,
+      "scene": 32,
       "journey": 1
     },
     "missed": 1,
@@ -15420,7 +15420,8 @@
         "the bare-headed man in the light boat says Ragnar is waiting north and will give the rest of his word only face to face; his purpose is still unproven",
         "the bare-headed man in the light boat says Ragnar is waiting north and will give the rest of his word only face to face at the first landing; his purpose is sti",
         "Torvald wants your reason before he eases the sheet",
-        "the bare-headed man in the light boat says Ragnar is waiting north and will give the rest of his word face to face at the first landing"
+        "the bare-headed man in the light boat says Ragnar is waiting north and will give the rest of his word face to face at the first landing",
+        "Torvald will come ashore with you at the first landing"
       ],
       "day": 8,
       "beats": 4,
@@ -15472,18 +15473,6 @@
       ],
       "since": 8,
       "filed": 15
-    },
-    {
-      "id": "m21",
-      "ask": "Torvald will come ashore with you at the first landing",
-      "asks": [
-        "Torvald will come ashore with you at the first landing"
-      ],
-      "day": 8,
-      "beats": 0,
-      "at": "gen-the-coast-road-toward-the-mudrun",
-      "on": true,
-      "seen": 8
     }
   ],
   "_caseNo": 21,
@@ -15860,43 +15849,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 16,
+    "asked": 17,
     "failed": 0,
-    "ms": 19052,
-    "read": 48621,
-    "wrote": 683,
-    "gave": 91,
+    "ms": 19978,
+    "read": 51900,
+    "wrote": 720,
+    "gave": 96,
     "untold": 16,
     "over": 2,
     "last": [
-      {
-        "at": "2026-12-16T00:28:44.637Z",
-        "ms": 1237,
-        "of": 48,
-        "gave": [
-          {
-            "text": "The bare-headed figure in the light boat answered Brynjar's hail with an open raised palm and a word about the one who…"
-          },
-          {
-            "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked…"
-          },
-          {
-            "text": "The light boat astern of the grey keel carries one bare-headed figure, no colors and no sail, and matches the keel's…"
-          },
-          {
-            "text": "About Ragnar Solmyr: Kjotve doesn't travel alone",
-            "untold": true
-          },
-          {
-            "text": "Ragnar Solmyr's name written on the Hub Hall chalk-board by Brynjar — message reads: RAGNAR SOLMYR — BRYNJAR ANDYRSSON…",
-            "untold": true
-          },
-          {
-            "text": "Ragnar Solmyr: Read the debt cord's shape plainly — named the restricted creditor as inside standing, the seven-year…",
-            "untold": true
-          }
-        ]
-      },
       {
         "at": "2026-12-16T00:31:52.240Z",
         "ms": 1197,
@@ -16016,6 +15977,28 @@
           },
           {
             "text": "Torvald Brannock Heath: Heard Brynjar name Ragnar's word and the first landing, but no reason; held the sheet and…"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-16T00:39:36.933Z",
+        "ms": 926,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The bare-headed man in the light boat says Ragnar is waiting north of the grey keel, and will give Ragnar's second…"
+          },
+          {
+            "text": "The light boat astern of the grey keel rides light, with one man aboard, empty-handed and unarmed, and carries nothing…"
+          },
+          {
+            "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Heard Brynjar's plain reason, eased the sheet on one count, slowed the keel, and said he will…"
+          },
+          {
+            "text": "The light boat astern of the grey keel carries one bare-headed figure, no colors and no sail, and matches the keel's…"
           }
         ]
       }
@@ -16177,24 +16160,12 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 15,
+    "asked": 16,
     "failed": 0,
-    "ms": 72584,
-    "read": 46512,
-    "wrote": 2565,
+    "ms": 77085,
+    "read": 49724,
+    "wrote": 2719,
     "last": [
-      {
-        "at": "2026-12-16T00:25:27.176Z",
-        "who": "Torvald Brannock Heath",
-        "ms": 4496,
-        "wants": "to know if Brynjar saw the hull astern before he moved the weight, or if the dog told him",
-        "feels": "sharp interest, nothing else yet",
-        "fears": "",
-        "refuses": "",
-        "does": "keeps my eyes on the bow water and lets him work the sacks, but I count the strokes between when the dog growled and when Brynjar moved",
-        "says": "You read the dog or the wake?",
-        "hides": "that I am slower on wet deck than I was ten years ago, and I know it"
-      },
       {
         "at": "2026-12-16T00:26:17.146Z",
         "who": "Torvald Brannock Heath",
@@ -16302,6 +16273,18 @@
         "does": "eases the sheet hand over hand, smooth and unhurried, calls the count once to the crew, and lets the light boat close the gap",
         "says": "That's a reason. Hold your count steady — I'll bring him up.",
         "hides": "that I was waiting for exactly that; a man who walks in blind is a man who walks the crew in blind"
+      },
+      {
+        "at": "2026-12-16T00:39:40.521Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 4501,
+        "wants": "to watch the man in the light boat before he gets close enough to matter",
+        "feels": "steady, measuring",
+        "fears": "",
+        "refuses": "",
+        "does": "keeps one hand loose on the sheet and turns my eyes astern to the light boat, letting Brynjar read what he reads without crowding him",
+        "says": "\"Hands low still. He's not reaching.\"",
+        "hides": "that I already clocked the way he rows — short strokes, weight back — a man who wants to close fast if he needs to"
       }
     ],
     "pairs": [],
@@ -16311,18 +16294,11 @@
       "same": 0
     },
     "scenes": {
-      "turns": 15,
-      "people": 15,
-      "ms": 72588,
+      "turns": 16,
+      "people": 16,
+      "ms": 77089,
       "over": 1,
       "last": [
-        {
-          "at": "2026-12-16T00:26:54.446Z",
-          "full": 1,
-          "short": 0,
-          "ms": 3443,
-          "slowest": 3443
-        },
         {
           "at": "2026-12-16T00:27:43.190Z",
           "full": 1,
@@ -16371,6 +16347,13 @@
           "short": 0,
           "ms": 4710,
           "slowest": 4710
+        },
+        {
+          "at": "2026-12-16T00:39:40.521Z",
+          "full": 1,
+          "short": 0,
+          "ms": 4501,
+          "slowest": 4501
         }
       ]
     }
@@ -16465,5 +16448,11 @@
       "beat": 94,
       "uses": 0
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

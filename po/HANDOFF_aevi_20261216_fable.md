@@ -2,6 +2,16 @@
 
 Erik is starting a fresh session on Fable for three hard pieces. This note says where each one stands, so nothing has to be pieced back together. Read it, then the two reviews it names. The one list's §0 (agreed 11:45) is the order for everything else. These three were added at Erik's word today.
 
+## 0d · Next, 17:20 Central: the prompt's structure and diet (Erik, 17:11)
+
+Erik read your "where a telling's money goes" and asked three things: tier the prompt by how often each part changes (what never changes on the 1-hour cache, what changes more often on 5 minutes); audit everything that goes in; and decide **how much of it can move out to agents because it doesn't need to be in the prompt any more**. That's a spec, and it's yours: `po/SPEC_prompt_diet.md`.
+
+- **Start from the audit I just ran in the simulator:** `po/ref/prompt_audit_20261216.md`, every section of the telling's real prompt by size and block. The reply format (47,793 characters) and the authority/repair doctrine (23,648) are a third of the prompt between them.
+- **The constraint that shapes the tiers:** the cache is a prefix, with at most four marks, and a longer-lived mark has to come before a shorter one. So tiering means *ordering*: everything that never changes first (1 hour), then what changes with the place, then what changes with the scene (5 minutes), then the turn's own tail. A person's sheet splits in two: who they are (top tier) and where they stand this scene (scene tier). Cost lockdown §6 (scene-stable sheets, already in CCode's queue as the newest entry) is the first step; fold it in or build on it, your call, and say which.
+- **For each section say:** tier, who reads it, and one of: keep, move to a tier, bring in only on its trigger, hand to an agent (which one, and what it costs in calls), or cut. Moving ops out to agents trades prompt for calls, so price both.
+- **Measure before and after in the simulator.** I'm building next: answers that survive a prompt edit (the exact match, else the same step's answer marked stale, as you asked), the churn finder (every block fingerprinted each turn of a five-turn script), and the per-commit prompt check. Quality still needs a few paid story turns; say how many and which scenes.
+- Your finds go to CCode as they are: the portrait requests with pictures off (eight on the test character), and the third-try request at full price. "Thinking between tools" with no tools is the door's lowest thinking setting for Sonnet 5.5 (it refuses "disabled"); harmless, mine.
+
 ## 0c · Next, 15:40 Central: two specs Erik asked for (both from your sweep)
 
 Erik answered the needs-Erik rows at 15:34. Six are rulings, now in CCode's queue. Two grew into specs, and they're yours (the design is in the code you just read):

@@ -1367,6 +1367,9 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .help-card .help-short { font-size:15px; color:var(--ink); line-height:1.5; }
 .help-card .help-more { margin-top:8px; color:var(--ink-dim); font-size:13.5px; line-height:1.55; }
 .help-card .help-foot { display:flex; gap:8px; justify-content:space-between; align-items:center; margin-top:14px; }
+/* Aevi's F345: a long "why?" ran off both ends of a phone, and took its Got it with it */
+.help-card[aria-label="Detail"] { max-height:100%; overflow-y:auto; }
+.help-card[aria-label="Detail"] .help-foot { margin:4px 0 -16px; padding:10px 0 16px; position:sticky; bottom:-16px; background:var(--panel); }
 /* ⛔ CCODE-438 — What's new: a line per change, grouped, any line with more to say opens for it */
 .whats-new-card { max-width:560px; max-height:82vh; display:flex; flex-direction:column; }
 .whats-new-card .wn-body { overflow-y:auto; margin-top:4px; padding-right:4px; }

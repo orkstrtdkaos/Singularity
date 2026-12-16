@@ -906,7 +906,7 @@ function showBreakdownPopover(bd) {
   const title = theirs ? `${nm.toUpperCase()}’S ROLL` : "YOUR ROLL";
   showPopoverText(
     `${title}\n\n`
-    + (vs ? `${foe} is against this, so you both roll a d100. ${theirs ? `${nm}’s number` : "Your number"} is ${Math.round(vs.myRaw)} and ${foe}’s is ${Math.round(vs.raw)}. Whoever does better against their own number wins.${rolled}\n\n`
+    + (vs ? `${foe} is against this, so ${theirs ? "they" : "you"} both roll a d100. ${theirs ? `${nm}’s number` : "Your number"} is ${Math.round(vs.myRaw)} and ${foe}’s is ${Math.round(vs.raw)}. Whoever does better against their own number wins.${rolled}\n\n`
       : `${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`)
     + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}${pays}\n\n`
     + (vs ? `────────────\nHOW OFTEN THAT WINS\nWith ${Math.round(vs.myRaw)} against ${Math.round(vs.raw)}, ${theirs ? nm : "you"} would beat ${foe} about ${Math.max(5, Math.min(95, vs.odds))} times in 100.`

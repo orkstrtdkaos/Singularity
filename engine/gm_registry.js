@@ -637,7 +637,7 @@ export const GM_CONTEXT = [
   { key: "teacherOfferDetail", slot: "rolled", changes: "turn", builder: "pacing.roomForATeacherOffer + company.teacherOfferReady (SNG-195 G2)", carries: ["a present teacher's reachable next step, engine-gated to fire as initiative — the fix for teachers that teach nothing"],
     reachedBy: "the ENGINE finding a present teacher with a reachable next step + room this beat (not the same beat as the general offer) — the model no longer judges 'when the moment fits'", spec: "SNG-195 G2", views: ["turn"],
     build: (env) => env.ephemera?.teacherOfferDetail ?? null },
-  { key: "substrateDetail", slot: "world", changes: "scene", builder: "app pendingSubstrateNote (SNG-090)", carries: ["lattice density here"],
+  { key: "substrateDetail", slot: "world", changes: "turn",   /* CCODE-923: it came and went mid-scene and rewrote the whole cached world with it */ builder: "app pendingSubstrateNote (SNG-090)", carries: ["lattice density here"],
     reachedBy: "always (location)", spec: "§6", views: ["turn"],
     build: (env) => env.ephemera?.substrateDetail ?? null },
   // CCODE-798 (Erik: "the Canon keeper needs to list the appropriate truths that are relevant. That package comes back like the others and gets synthesized"). On a turn it is the keeper's, asked beside
@@ -836,7 +836,7 @@ export const GM_CONTEXT = [
       party: env.sharedScene ? env.sharedScene.party.filter(m => m.characterId !== env.character.id) : [],
       day: env.worldDay ?? null   // SNG-173: recency needs a clock, or the quiet-craft pool cannot judge
     }) },
-  { key: "availableEncounters", slot: "world", changes: "scene", builder: "app.listAvailableEncounters", carries: ["encounters the GM may fire"],
+  { key: "availableEncounters", slot: "world", changes: "turn",   /* CCODE-923: it came and went mid-scene and rewrote the whole cached world with it */ builder: "app.listAvailableEncounters", carries: ["encounters the GM may fire"],
     reachedBy: "GM offer + decline path", spec: "§15", views: ["turn"],
     build: (env) => env.app.activeEnc() ? null : env.app.listAvailableEncounters() },
   { key: "partyDetail", slot: "people", changes: "turn", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats", "the party's one hour and place", "the party's one cast and what its stories hold about them"],

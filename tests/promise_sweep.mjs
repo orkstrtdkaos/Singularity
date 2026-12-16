@@ -158,8 +158,9 @@ console.log("\nE. LISTS TRUNCATED WITHOUT A SORT - a flat slice overruling the o
   // ADJUDICATED (CCode 2026-08-03, both checked by reading the ordering rather than by pattern):
   //  · death.js `out.slice(0, 8)` — CORRECT. `reachableDeadForGM` considers LEGENDS FIRST and registry NPCs
   //    second, so the cut preserves exactly the entries that matter. The OPPOSITE ordering to the bug.
-  //  · claude.js `folded.slice(0, 4)` — CORRECT. Four is the Anthropic API's hard ceiling on cache_control
-  //    blocks, not a priority truncation.
+  //  · claude.js `folded.slice(0, 4)` — four is the Anthropic API's hard ceiling on cache_control blocks, not a priority
+  //    truncation. ⚠️ But the slice also left a fifth block out of the prompt; CCODE-923 joins everything after the third
+  //    under the fourth mark instead (`folded.slice(0, 3)` and the rest), so nothing is cut.
   // Recorded WITH the reasoning so the sweep never re-asks a question that has been answered — the same
   // discipline Aevi's rules-file ruling gets in section C.
   const ADJUDICATED_SLICES = new Set(["death.js:out", "claude.js:folded"]);

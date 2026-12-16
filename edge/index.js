@@ -57,6 +57,8 @@ async function signedInEmail(request, env) {
 const familyOf = env => new Set(String(env.FAMILY_LIST || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
 
 // ---------- family: the model ----------
+// CCODE-923 (Aevi's costs spec): whose run a call is, so the door can count and price dev play and playtests apart from real play. Anything else is "play".
+const runOf = request => { const r = String(request.headers.get("x-run") || ""); return ["play", "playtest", "dev", "rich"].includes(r) ? r : "play"; };
 async function claude(request, env, email) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: { message: "The family key is not set up yet." } }, 503);
   let body;
@@ -72,7 +74,7 @@ async function claude(request, env, email) {
     try {
       const r = await env.ASK.fetch("https://claude-ask/", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ raw: body, app: "singularity", task: String(request.headers.get("x-task") || "").slice(0, 60), forced: request.headers.get("x-model-forced") === "1" })
+        body: JSON.stringify({ raw: body, app: "singularity", task: String(request.headers.get("x-task") || "").slice(0, 60), forced: request.headers.get("x-model-forced") === "1", run: runOf(request) })
       });
       if (r.status !== 503) {
         const t = await r.text();

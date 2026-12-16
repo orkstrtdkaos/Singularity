@@ -73,8 +73,18 @@ export function buildSystemArray(systemBlocks, model) {
     const bigEnough = Math.ceil(buf.length / CHARS_PER_TOKEN) >= min;
     if (bigEnough || i === texts.length - 1) { folded.push(buf); buf = ""; }
   }
-  return [...folded.slice(0, 4).map(text => ({ type: "text", text, cache_control: { type: "ephemeral", ttl: "1h" } })), ...now.map(text => ({ type: "text", text }))];
+  // ⛔ CCODE-923: four marks at most, and nothing past the fourth is ever dropped. `slice(0, 4)` left a fifth block out of the prompt altogether; with the
+  //  fixed rules now a block of their own (gmTurn) there can be five, so whatever comes after the third is one block, under the fourth mark.
+  const kept = folded.length > 4 ? [...folded.slice(0, 3), folded.slice(3).join("\n\n")] : folded;
+  return [...kept.map(text => ({ type: "text", text, cache_control: { type: "ephemeral", ttl: "1h" } })), ...now.map(text => ({ type: "text", text }))];
 }
+
+// ⛔ CCODE-923 (Aevi's costs spec, Erik 2026-12-16: "I need to see where the costs are coming from"): every call through the family door says whose run it is,
+//  so developer play and Aevi's playtests can be counted and priced apart from real play. app.js says how it is decided (`runNow`); without it, "play".
+export const RUNS = ["play", "playtest", "dev", "rich"];
+let _runOf = null;
+export function setRunOf(fn) { _runOf = typeof fn === "function" ? fn : null; }
+export function runTag() { try { const r = _runOf?.(); return RUNS.includes(r) ? r : "play"; } catch { return "play"; } }
 
 // FAMILY KEY (2026-12-11, Erik: "have it use my anthropic key if it's one of my family. If it's anyone else, they'll
 // need to bring their own key."). On singularity.orkstrtdkaos.com the site's Worker holds Erik's key as a Cloudflare
@@ -138,7 +148,7 @@ export async function callClaude(messages, opts = {}) {
   const res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
     method: "POST",
     // x-task lets the family door route by task (feedback.orkstrtdkaos.com/models); x-model-forced keeps an explicit override (SNG-242).
-    headers: viaFamily ? { "content-type": "application/json", "x-task": task, ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
+    headers: viaFamily ? { "content-type": "application/json", "x-task": task, "x-run": runTag(), ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
       "content-type": "application/json",
       "x-api-key": key,
       "anthropic-version": "2023-06-01",

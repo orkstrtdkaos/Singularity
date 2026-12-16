@@ -9889,7 +9889,7 @@ console.log("\n── §91 · the law, its honest exceptions, and a signal — b
     && /kind === "claim"\) \{ const made = addHolding\(/.test(app91));   // the call now CAPTURES the return, because a null was being ignored
   check("§91: ⚠️ …and the contract the GM reads is UNCONDITIONAL — `PROSE_SYSTEM` is only the broken-reply fallback",
     /system: PROSE_SYSTEM/.test(gm91) && /opsLost: true/.test(gm91)
-    && /\{ text: GM_SYSTEM \+/.test(gm91));
+    && /\{ text: GM_SYSTEM \}, \{ text: t\.rules \},/.test(gm91));   // CCODE-923: the fixed rules are a cached block of their own, ahead of the character's
 
   // ── THE LAW, AND ITS EXCEPTIONS IN THE SAME BREATH
   check("§91: ⛔ the law is in the contract — YOU DO NOT DECLINE STATE, and never name a channel that cannot carry the thing",
@@ -46386,6 +46386,46 @@ console.log("\n── §606 · the craft each side uses and the gear they carry 
     r.opposed.craft === "Felt Wall" && r.opposed.gear === "Warden's Ash" && /\$\{o\.craft \? ` and \$\{esc\(o\.craft\)\}` : ""\}\$\{o\.gear \? `, with \$\{esc\(o\.gear\)\}` : ""\}: d100/.test(A606)
     && /\$\{k\.them\.craft \? ` and \$\{esc\(k\.them\.craft\)\}` : ""\}\$\{k\.them\.gear \? `, with \$\{esc\(k\.them\.gear\)\}` : ""\}/.test(A606)
     && /\$\{resolution\.opposed\.craft \? ` and \$\{resolution\.opposed\.craft\}` : ""\}\$\{resolution\.opposed\.gear \? `, with \$\{resolution\.opposed\.gear\}` : ""\}/.test(G606), JSON.stringify(r.opposed));
+}
+
+/* ═════ §607 — THE FIXED RULES ARE KEPT FOR EVERYONE, AND EVERY CALL SAYS WHOSE RUN IT IS (CCODE-923) ═════ */
+// Aevi's costs spec (rating-apps docs/SPEC_cost_modes.md; Erik 2026-12-16: "I need to see where the costs are coming from"). The telling was $87 of $102 in five days, $65 of
+// it writing the cache. Measured on the dev reports: a session's first telling writes the whole kept part again (about 46k tokens, of which the fixed rules are 29k, the same
+// for everybody), and mid-scene the kept world was rewritten when a small block came and went. And nothing said whether a call was real play, a playtest or developer play.
+console.log("\n── §607 · the fixed rules are kept for everyone, and every call says whose run it is (CCODE-923) ──");
+{
+  const C607 = await import("../engine/claude.js"), S607 = await import("../engine/slots.js"), R607 = await import("../engine/gm_registry.js");
+  const G607 = rd("engine/gm.js"), CL607 = rd("engine/claude.js"), A607 = rd("app.js"), E607 = rd("edge/index.js");
+  const x = n => "x".repeat(n), FIXED = "## THE FIXED RULES\n" + x(115000);
+
+  // the layout
+  const one = C607.buildSystemArray([{ text: FIXED }, { text: "## RECOVERY GUIDE\n" + x(9000) }, { text: x(48000) }, { text: x(7000) }, { text: x(4500) }, { text: "NOW", now: true }], "claude-sonnet-4-6");
+  check("§607: ⛔ the fixed rules are a cached block of their own, first, byte for byte, so every character and every session on the same key reads the same entry",
+    one[0].text === FIXED && !!one[0].cache_control && one.filter(b => b.cache_control).length <= 4 && one.at(-1).text === "NOW" && !one.at(-1).cache_control
+    && (G607.match(/\{ text: GM_SYSTEM \}, \{ text: t\.rules \}/g) || []).length === 2 && !/GM_SYSTEM \+ \(t\.rules/.test(G607), JSON.stringify(one.map(b => [b.text.length, !!b.cache_control])));
+  const five = [FIXED, x(10000), x(48000), x(10000), x(10000)], two = C607.buildSystemArray([...five.map(text => ({ text })), { text: "NOW", now: true }], "claude-sonnet-4-6");
+  check("§607: ⛔ four marks at most, and nothing past the fourth is dropped: five blocks big enough to cache come out as four, every character kept",
+    two.filter(b => b.cache_control).length === 4 && two.map(b => b.text).join("").replace(/\n/g, "").length === five.join("").replace(/\n/g, "").length + 3 && !/folded\.slice\(0, 4\)\.map/.test(CL607));
+
+  // what came and went mid-scene
+  const rows = R607.GM_CONTEXT, enc = "- id \"wolves\" (fight): three wolves at the ford";
+  const moved = S607.byChange({ system: [], world: [`## AVAILABLE ENCOUNTERS at this location (rule 18)\n${enc}`, "## LOCATION\nthe ford"], scene: ["## THE SUBSTRATE\nthin here"], state: [] }, { availableEncounters: enc, substrateDetail: "thin here" }, rows);
+  check("§607: …the encounters the place can offer and the substrate note came and went mid-scene and rewrote the kept world: they are sent fresh, after the kept part",
+    ["availableEncounters", "substrateDetail"].every(k => rows.find(r => r.key === k)?.changes === "turn") && moved.now.some(t => /AVAILABLE ENCOUNTERS/.test(t)) && moved.now.some(t => /THE SUBSTRATE/.test(t)) && moved.world.length === 1);
+
+  // whose run
+  const tag = f => { C607.setRunOf(f); const t = C607.runTag(); C607.setRunOf(null); return t; };
+  check("§607: ⛔ every call through the family door says whose run it is (play, playtest, dev, rich), \"play\" when nothing says otherwise, and the edge hands it on to the door",
+    tag(() => "playtest") === "playtest" && tag(() => "dev") === "dev" && tag(() => "nonsense") === "play" && tag(() => { throw new Error("x"); }) === "play" && tag(null) === "play"
+    && /"x-task": task, "x-run": runTag\(\),/.test(CL607) && /run: runOf\(request\) \}\)/.test(E607) && /const runOf = request => \{[^\n]*\["play", "playtest", "dev", "rich"\]\.includes\(r\) \? r : "play"/.test(E607));
+  check("§607: …decided by `?run=` in the address for the rest of the tab (how Aevi's scheduled runs say so), else developer play is \"dev\"; never by a character's name",
+    /setRunOf\(runNow\);/.test(A607) && /function runNow\(\) \{[\s\S]{0,500}sessionStorage\.setItem\("singularity\.run", asked\)[\s\S]{0,200}isDevMode\(\) \? "dev" : "play"/.test(A607)
+    && !/function runNow\(\) \{[\s\S]{0,600}(?:Maren|character\.name)/.test(A607));
+
+  // the count the target is read from
+  const said = S607.ordersSaid({ since: "x", by: { cheap: { turns: 3, costed: 3, plain: 60000, read: 90000, kept: 52000, midKept: 4000, midCosted: 2 } } }).rows[0];
+  check("§607: the developer page says what each telling wrote to the cache, and what it wrote after a session's first (the spec's target, under 3k), off the replies' own counts",
+    said.wrote === 17333 && said.wroteMid === 2000 && /midKept: cost\.kept \|\| 0, midCosted: 1/.test(A607) && /Written to the cache: about/.test(A607));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -75,6 +75,8 @@ export function ordersSaid(log) {
     const sent = (b.plain || 0) + (b.read || 0) + (b.kept || 0);
     return { order, turns: b.turns, fromCache: sent ? Math.round(100 * (b.read || 0) / sent) : null,
       cost: sent && b.costed ? Math.round(((b.plain || 0) + 2 * (b.kept || 0) + 0.1 * (b.read || 0)) / b.costed) : null,   // in plain tokens: an hour's keeping costs twice a token sent, and reading it back a tenth
+      // CCODE-923 (Aevi's costs spec): written to the cache per telling, and per telling after a session's first (the spec's target: under 3k)
+      wrote: b.costed ? Math.round((b.kept || 0) / b.costed) : null, wroteMid: b.midCosted ? Math.round((b.midKept || 0) / b.midCosted) : null,
       checked: b.checked || 0, against: b.against || 0, out: b.out || 0, again: b.again || 0, money: b.money || 0, list: { with: b.list_with || 0, without: b.list_without || 0, same: b.list_same || 0 } };
   });
   return rows.length ? { since: log.since, rows, better: log.better || null, pairs: log.pairs || [] } : null;

@@ -995,8 +995,10 @@ export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
   // turn (resolution + words + time) is the UNCACHED user message after the last breakpoint.
   const t = buildTiers(ctx, order);
+  // ⛔ CCODE-923: the fixed rules are a block of their own, under their own mark. They are the same for every character and every player, so the cache that
+  //  holds them is read by every session on the same key; joined to this character's rules they were written again by everyone, at every session's start.
   const systemBlocks = [
-    { text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") },
+    { text: GM_SYSTEM }, { text: t.rules },
     { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }
   ].filter(b => b.text && b.text.trim());
   // SNG-242 §5: the player's quality tier. "rich" routes to gm-narrate-rich (flagship + a fuller budget) and
@@ -1090,7 +1092,7 @@ export async function finishTelling(turn, { raw = "", userContent = "", opts = {
  *  choices stand, and the table says so. Returns `{ result, calls }`. */
 export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {}) {
   const t = buildTiers({ ...ctx, partyDetail: null }, "cheap"), ask = roundMessage(scene, opts);   // the party block is for a telling that has one reader; CCODE-869: in the cached order
-  const systemBlocks = [{ text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") }, { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }].filter(b => b.text && b.text.trim());
+  const systemBlocks = [{ text: GM_SYSTEM }, { text: t.rules }, { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }].filter(b => b.text && b.text.trim());
   let calls = 0, meta = null;
   const send = async (messages, task = "party-round", more = {}) => { calls++; return call(messages, { task, systemBlocks, cacheKey: "singularity-runtime", ...more, onMeta: m => { meta = m; } }); };
   const read = (raw) => readRound(untagTurn(parseLooseJSON(raw)), scene);

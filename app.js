@@ -27,7 +27,7 @@ import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHo
 import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
-import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
+import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS, setRunOf, RUNS } from "./engine/claude.js";
 import { armDevCapture, recordCall, annotateLatest, devCaptures, clearCaptures, recordCombatRound, combatRounds } from "./engine/devcapture.js"; // SNG-186 §2f: see the machine
 import { unearnedDepth, generate, ensureGenerated, commitPlace, bornDeps, mintWorld, pickExamples as pickExamplesFor, generatedRecords, recordAttention, livingWorldForGM, isSurfaceable, findGenerated, nominationsFor, effectiveWeight, NOMINATE_AT, buildBraidPrompt, validateBraidAuthored } from "./engine/generate.js";
 import { checkBorn, describeBorn, contractedTypes } from "./engine/borncontract.js";
@@ -252,7 +252,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.46";
+const APP_VERSION = "2.39.47";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1167,6 +1167,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   // at it. In a player view isDevMode() is false — nothing is armed and setCallObserver is never
   // called, so the capture stays null and inert (§3.4: no dev path the normal turn can reach).
   try { if (isDevMode()) { armDevCapture(true); setCallObserver(recordCall); setWorkObserver(workHeard); } } catch { /* ignore */ }
+  setRunOf(runNow);   // CCODE-923: whose run every call through the family door is counted under
   wireLightbox(); // SNG-053: click any image → larger view
   armBuildWatch();   // ⛔ CCODE-394: a newer build is out → this tab reloads rather than writing with old code
   // FAMILY ACCESS (2026-12-11): on Erik's own address the Worker says who is signed in and whether they are family.
@@ -13541,9 +13542,23 @@ const orderNow = () => { try { const n = new URLSearchParams(location.search).ge
 const orderAsked = () => { try { return isDevMode() && !tableOn() && new URLSearchParams(location.search).has("slots"); } catch { return false; } };
 let _orderTold = null;   // the last turn told in another order, for the side by side: never saved
 const countOrder = (order, found, who = character) => { if (order && who) who._orderTrial = noteOrder(who._orderTrial, order, found); };
+/** ⛔ CCODE-923 (Aevi's costs spec): whose run a call is counted under at the family door. `?run=playtest` (or dev, play, rich) in the address says so for the
+ *  rest of the tab, which is how Aevi's scheduled runs are told apart; otherwise developer play is "dev" and everything else "play". Never by a character's name. */
+function runNow() {
+  try {
+    const asked = new URLSearchParams(location.search).get("run");
+    if (RUNS.includes(asked)) sessionStorage.setItem("singularity.run", asked);
+    const kept = sessionStorage.getItem("singularity.run");
+    return RUNS.includes(kept) ? kept : isDevMode() ? "dev" : "play";
+  } catch { return "play"; }
+}
+//  The first telling after the cache's hour has run out writes the whole kept part again, whatever the order; the target (under 3k written) is for the rest.
+const CACHE_HOUR_MS = 55 * 60 * 1000;
 function toldInOrder(result, order, ctx, tier) {
   if (!result?.ok || !result.turn) return;
-  result.turn._order = order; countOrder(order, { turns: 1, ...costOf(result.used) });
+  const now = Date.now(), mid = !!character && now - (Number(character._lastToldAt) || 0) < CACHE_HOUR_MS; if (character) character._lastToldAt = now;
+  const cost = costOf(result.used);
+  result.turn._order = order; countOrder(order, { turns: 1, ...cost, ...(mid && cost.costed ? { midKept: cost.kept || 0, midCosted: 1 } : {}) });
   _orderTold = ctx ? { ctx, order, tier, told: result.turn.narration || "", turn: result.turn } : null;
 }
 function orderHTML(narration, turn = null) {
@@ -13571,7 +13586,7 @@ function ordersHTML() {
   const s = ordersSaid(character?._orderTrial), n = (x, one, many) => `${x} ${x === 1 ? one : many}`, b = s?.better;
   return `<div class="mach-lever"><span class="mach-label">The order of the GM's prompt (trial)</span>
       <span class="hint">The GM is told the same things in every order. Only where each thing stands is different, and <strong>without a switch it is as it is today</strong>. With <code>?slots=1</code> in the address, the part sent fresh every turn stands in fixed places. <code>?slots=2</code> does that too, and puts what changes every turn after the part that is kept, which should cost less. A button under the telling then tells the same turn as it is today, so you can hold the two side by side.${b && (b.with || b.without || b.same) ? ` Read side by side: the slots were better ${n(b.with, "time", "times")}, today's order ${n(b.without, "time", "times")}, and ${n(b.same, "time", "times")} there was no difference.` : ""}</span>
-    </div>${s ? `<details class="mind-waiting" open><summary>What each order has done so far</summary>${s.rows.map(r => `<div class="mind-grown"><span><strong>${ORDERS[r.order].replace(/^./, c => c.toUpperCase())}:</strong> ${n(r.turns, "telling", "tellings")}${r.cost != null ? `. To read, each cost as much as about ${r.cost.toLocaleString("en-US")} tokens sent plain, and ${r.fromCache}% of it was kept from before` : ""}. ${r.checked ? `${r.against} of ${n(r.checked, "telling", "tellings")} read afterwards went against the record and ${r.out} said a secret.` : "None was read against the record."} A worn comparison came back ${n(r.again, "time", "times")}, and money was told and not sent ${n(r.money, "time", "times")}.${r.list.with || r.list.without || r.list.same ? ` The keeper's list: better with it ${r.list.with}, without it ${r.list.without}, no difference ${r.list.same}.` : ""}</span></div>`).join("")}</details>` : ""}`;
+    </div>${s ? `<details class="mind-waiting" open><summary>What each order has done so far</summary>${s.rows.map(r => `<div class="mind-grown"><span><strong>${ORDERS[r.order].replace(/^./, c => c.toUpperCase())}:</strong> ${n(r.turns, "telling", "tellings")}${r.cost != null ? `. To read, each cost as much as about ${r.cost.toLocaleString("en-US")} tokens sent plain, and ${r.fromCache}% of it was kept from before` : ""}${r.wrote != null ? `. Written to the cache: about ${r.wrote.toLocaleString("en-US")} tokens a telling${r.wroteMid != null ? `, ${r.wroteMid.toLocaleString("en-US")} after a session's first` : ""}` : ""}. ${r.checked ? `${r.against} of ${n(r.checked, "telling", "tellings")} read afterwards went against the record and ${r.out} said a secret.` : "None was read against the record."} A worn comparison came back ${n(r.again, "time", "times")}, and money was told and not sent ${n(r.money, "time", "times")}.${r.list.with || r.list.without || r.list.same ? ` The keeper's list: better with it ${r.list.with}, without it ${r.list.without}, no difference ${r.list.same}.` : ""}</span></div>`).join("")}</details>` : ""}`;
 }
 /** Machine's part of it: what changed on people's sheets, and the pairs nobody has judged. A reload loses the panel under the telling; these stay. */
 function mindRecordHTML() {

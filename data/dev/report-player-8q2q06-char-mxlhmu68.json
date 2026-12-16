@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-16T04:57:58.059Z",
+  "at": "2026-12-16T04:58:28.452Z",
   "build": "2.39.41",
   "field": null,
   "character": {
@@ -9,9 +9,9 @@
     "name": "Test — describe 2026-12-13",
     "playerKey": "player-8q2q06",
     "level": 3,
-    "rev": 160,
+    "rev": 163,
     "day": 2,
-    "turns": 33,
+    "turns": 34,
     "countingSince": "2026-12-13T07:51:11.740Z",
     "countsCoverWholeLife": false
   },
@@ -23,7 +23,7 @@
   },
   "names": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 17,
+    "read": 18,
     "found": 0,
     "last": []
   },
@@ -219,15 +219,15 @@
   },
   "continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 8,
+    "asked": 9,
     "failed": 0,
-    "ms": 17348,
-    "read": 23447,
-    "wrote": 1233,
+    "ms": 18344,
+    "read": 26762,
+    "wrote": 1309,
     "against": 0,
     "out": 3,
     "untold": 0,
-    "dropped": 12,
+    "dropped": 13,
     "log": [
       {
         "day": 2,
@@ -272,12 +272,6 @@
       }
     ],
     "refused": [
-      {
-        "day": 2,
-        "kind": "against",
-        "words": "Came out of the dark after the crate was opened and now stands three strides off with a club held low",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 2,
         "kind": "against",
@@ -331,6 +325,12 @@
         "kind": "new",
         "words": "one hand flat on the reset slab beside the crumbled joint",
         "why": "that is a clue on its file"
+      },
+      {
+        "day": 2,
+        "kind": "out",
+        "words": "Whatever Bristle has read in this man, it is not the thing you are asking him to punish.",
+        "why": "it named no line of the record"
       }
     ],
     "new": 1
@@ -348,12 +348,12 @@
   },
   "regard": {
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 7,
-    "asked": 7,
+    "beats": 8,
+    "asked": 8,
     "failed": 0,
-    "ms": 13928,
-    "read": 10675,
-    "wrote": 1125,
+    "ms": 15524,
+    "read": 12295,
+    "wrote": 1271,
     "up": 3,
     "down": 2,
     "held": 4,
@@ -540,12 +540,12 @@
     ]
   },
   "choices": {
-    "turns": 15,
-    "choices": 55,
-    "fitting": 40,
-    "hardestFits": 14,
-    "hard": 14,
-    "withCompany": 15,
+    "turns": 16,
+    "choices": 59,
+    "fitting": 41,
+    "hardestFits": 15,
+    "hard": 15,
+    "withCompany": 16,
     "theirs": 5,
     "reach": 0
   },
@@ -558,7 +558,7 @@
     "money": null,
     "short": null,
     "words": {
-      "tellings": 14,
+      "tellings": 15,
       "said": 1,
       "bare": 1,
       "words": {
@@ -569,25 +569,25 @@
   "sheets": [],
   "ops": {
     "emitted": {
-      "choices": 33,
-      "sceneSummary": 33,
-      "scene": 33,
+      "choices": 34,
+      "sceneSummary": 34,
+      "scene": 34,
       "stageOps": 1,
-      "npcUpdates": 26,
-      "timeOps": 24,
-      "characterDeltas": 26,
-      "sceneEnded": 26,
-      "questUpdates": 18,
+      "npcUpdates": 27,
+      "timeOps": 25,
+      "characterDeltas": 27,
+      "sceneEnded": 27,
+      "questUpdates": 19,
       "factUpdates": 14,
       "placeUpdates": 8,
       "codexUpdates": 6,
       "moveTo": 1,
-      "_engineClosedScene": 2,
+      "_engineClosedScene": 3,
       "newEncounter": 1,
-      "names": 11,
-      "_order": 14,
-      "_tags": 14,
-      "_beats": 1,
+      "names": 12,
+      "_order": 15,
+      "_tags": 15,
+      "_beats": 2,
       "ledgerEvents": 1
     },
     "outcomes": {},
@@ -1932,10 +1932,10 @@
     "rows": [
       {
         "order": "cheap",
-        "turns": 14,
-        "fromCache": 41,
-        "cost": 74144,
-        "checked": 8,
+        "turns": 15,
+        "fromCache": 44,
+        "cost": 70619,
+        "checked": 9,
         "against": 0,
         "out": 3,
         "again": 0,
@@ -1951,7 +1951,7 @@
     "pairs": []
   },
   "placeNames": {
-    "turns": 14,
+    "turns": 15,
     "ok": 0,
     "fixed": 0,
     "flag": 0,
@@ -1959,10 +1959,10 @@
     "odd": []
   },
   "nameTags": {
-    "turns": 14,
-    "said": 38,
-    "tagged": 31,
-    "share": 82,
+    "turns": 15,
+    "said": 41,
+    "tagged": 34,
+    "share": 83,
     "bad": 0,
     "missed": [
       {

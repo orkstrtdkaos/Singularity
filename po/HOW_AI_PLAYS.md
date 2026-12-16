@@ -65,6 +65,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Reload** when the game says a tab is stale or another device has a newer copy. Then check the save's `rev` didn't go backwards.
 - **A new version can land while you play.** From then on your turns stay on this device. Reload, open your character by name, take one more turn, and check on origin that the save's `rev` is the one you have (Session 51: a turn and a retelling sat here until that was done; opening her alone hadn't sent them half a minute later).
 - **If a road card offers to take you where the telling has just put you, press Stay** and write it down (F297). Set out would spend days and coin on a second copy of the place. The same card can come when you walk *back* to such a place by name: press Stay, then write the walk by who is there instead ("back down the middle track to Aubade", Session 52).
+- **If a won roll gets you no answer, suspect the game before the person.** Read the console for "the GM emitted …, discarded" and the turn's `summary` in the save. "Tell it again, richer" won't bring back what was dropped; ask again in the story (Session 56, F331).
 - Never use the in-game Feedback form or post to the family feed. Those are the family's.
 
 ## 6 · When you finish

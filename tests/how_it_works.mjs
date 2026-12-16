@@ -19010,7 +19010,7 @@ console.log("\n── §239 · what a number is a number OF ──");
   check("§239: ⛔ …and the roll popover names BOTH numbers by the question each answers, in succeed/fail words",
     /const verb = theirs \? "succeeds" : "succeed";/.test(A239)
       && /\$\{subj\} \$\{verb\} on \$\{bd\.total\} or under, on a d100/.test(A239)
-      && /\$\{bd\.roll\} — \$\{bd\.roll <= bd\.total \? "SUCCESS" : "FAILURE"\}/.test(A239)
+      && /\$\{subj\} rolled \$\{bd\.roll\} — \$\{said934\}\./.test(A239)   // CCODE-934: in Erik's words, a partial "partly succeeds"
       && /whether \$\{theirs \? "their" : "your"\} own roll succeeds at all/.test(A239)
       && /whether that move BEATS the other side's move this round/.test(A239)
       && !/This roll lands/.test(A239),
@@ -46061,11 +46061,11 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   const over = pop599; why599({ total: 49, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 23, degree: "success" });
   check("§599: ⛔ \"why?\" on a contest says the contest's rule, both numbers and both rolls, and never that you succeed on your number or under; an act alone reads as it did",
     /Egan is against this, so you both roll a d100\. Your number is 13 and Egan’s is 40\./.test(over) && /You rolled 16, 3 over\. Egan rolled 60, 20 over\. You beat Egan \(success\)\./.test(over) && /beat Egan about 26 times in 100/.test(over)
-    && !/or under, on a d100|FAILURE|move card/.test(over) && /You succeed on 49 or under, on a d100\. You rolled 23 — SUCCESS/.test(pop599) && /move card/.test(pop599), over.slice(0, 400));
+    && !/or under, on a d100|FAILURE|move card/.test(over) && /You succeed on 49 or under, on a d100\. You rolled 23 — succeeds\./.test(pop599) && /move card/.test(pop599), over.slice(0, 400));
   // Aevi's F369 (S63): with nobody's second roll (CCODE-920) it said "You rolled 40, NaN over. Carol rolled undefined"; and her F366: the fight's paragraph was on every roll
   fight599 = false; why599({ total: 70, components: [{ label: "insight 8", value: 70 }], base: "insight", roll: 40, degree: "success", contest: { name: "Carol Lyall", level: 2, resist: "rapport", raw: 20, myRaw: 70, noMatch: true, odds: 70 } });
   check("§599: ⛔ …and against somebody no match for it \"why?\" says so and explains the one roll there was; outside a fight it doesn't talk about move cards",
-    /^YOUR ROLL\n\nCarol is against this but is no match for it, so this is your own roll\. You succeed on 70 or under, on a d100\. You rolled 40 — SUCCESS/.test(pop599) && !/NaN|undefined|move card|both roll/.test(pop599), pop599.slice(0, 400));
+    /^YOUR ROLL\n\nCarol is against this but is no match for it, so this is your own roll\. You succeed on 70 or under, on a d100\. You rolled 40 — succeeds\./.test(pop599) && !/NaN|undefined|move card|both roll/.test(pop599), pop599.slice(0, 400));
   check("§599: …and when somebody else did the work, the line says they made it, not you",
     /: d100 60 vs 40\. Bristle missed it by 3, Egan missed it by 20: Bristle beat them\./.test(line599({ degree: "success", opposed: egan, doneBy: { name: "Bristle", asked: "agreed" } })) && /You missed it by 3, Egan missed it by 20: you beat them\./.test(line599({ degree: "success", opposed: egan })));
   check("§599: the storyteller is told they roll as a foe in a fight does (so they stay out of the band), and who rolled against it and how it came out",
@@ -46920,6 +46920,29 @@ console.log("\n── §617 · the process keeper: what a push adds to the queue
   const T = rd("tests/process_keeper.mjs");
   check("§617: ⛔ …AND IT RUNS INSIDE THE HOOK, WHERE GIT EXPORTS GIT_DIR: every git and keeper it starts is given the environment without GIT_*, it refuses a repo that isn't its own temp one, and it proves both with a decoy GIT_DIR (12-16 17:17 its first push wrote into the repo being pushed)",
     /filter\(\(\[k\]\) => !\/\^GIT_\/i\.test\(k\)\)/.test(T) && (T.match(/spawnSync\(/g) || []).length === (T.match(/env: SAFE\(/g) || []).length && /refusing to write/.test(T) && /GIT_DIR: join\(DECOY, "\.git"\)/.test(T));
+}
+
+/* ═════ §618 — A PARTIAL PARTLY SUCCEEDS, AND NO TWO CRAFTS SHARE A NAME (CCODE-934, Aevi's P119/F313 and P98/F278, Erik's 12-16 15:34 rulings) ═════
+ * The card about a roll said "You rolled 100 — FAILURE (partial)": a partial called a failure. Erik ruled that a partial reads "partly succeeds",
+ * and his words are Succeeds and Fails, so every verdict on the card is one of them. And three pairs of crafts shared a name (Kept Vigil, Kept Dark,
+ * Dread Mantle); Erik took Fable's renames, ids unchanged: `long_watch` is The Long Watch, `the_kept_dark` is Hush's Dark (and Hush's bond grant with
+ * it), `dread` is The Lid Off. Now no two crafts in the catalogue share a name. */
+console.log("\n── §618 · a partial partly succeeds, and no two crafts share a name (CCODE-934) ──");
+{
+  const A = rd("app.js"), lit = A.match(/const said934 = (\{[^}]+\})\[bd\.degree\]/)?.[1], said = lit ? new Function(`return ${lit};`)() : {};
+  check(`§618: ⛔ A PARTIAL ISN'T A FAILURE: "You rolled 100 — ${said.partial}." and every verdict is succeeds or fails`,
+    said.partial === "partly succeeds" && said.success === "succeeds" && said.failure === "fails" && /^succeeds/.test(said.crit_success) && /^fails/.test(said.crit_failure)
+    && /\$\{subj\} rolled \$\{bd\.roll\} — \$\{said934\}\./.test(A) && !/"SUCCESS" : "FAILURE"/.test(A), said);
+  const dir = "content/packs/core/abilities", byName = {};
+  for (const f of readdirSync(join(root, dir)).filter(f => f.endsWith(".json"))) {
+    const j = JSON.parse(rd(`${dir}/${f}`)), list = Array.isArray(j) ? j : (j.abilities || Object.values(j).find(Array.isArray) || []);
+    for (const a of list) if (a?.id && a.name) (byName[a.name.trim().toLowerCase()] ||= []).push(a.id);
+  }
+  const shared = Object.entries(byName).filter(([, ids]) => ids.length > 1), id = (x) => Object.entries(byName).find(([, ids]) => ids.includes(x))?.[0];
+  check(`§618: ⛔ NO TWO CRAFTS IN THE CATALOGUE SHARE A NAME (${Object.keys(byName).length} names)`, shared.length === 0, shared.map(([n, ids]) => `${n}: ${ids.join(", ")}`).join("; "));
+  check("§618: …The Long Watch, Hush's Dark and The Lid Off by Erik's ruling, their ids unchanged, and Hush's bond grant carries the same name",
+    id("long_watch") === "the long watch" && id("the_kept_dark") === "hush's dark" && id("dread") === "the lid off" && id("kept_vigil") === "kept vigil" && id("kept_dark") === "kept dark" && id("dread_mantle") === "dread mantle"
+    && JSON.parse(rd("content/packs/valley/companions/hush.json")).bondGrants?.name === "Hush's Dark");
 }
 
 /* ══════════ REPORT ══════════ */

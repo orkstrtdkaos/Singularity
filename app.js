@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.55";
+const APP_VERSION = "2.39.56";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -900,9 +900,12 @@ function showBreakdownPopover(bd) {
   // Aevi's F344: against a person (CCODE-916) the bigger margin wins, so a roll over your number can win and one under it can lose. Both rolls, said as the rule.
   const out = bd.contest?.noMatch ? String(bd.contest.name).split(/[ ,(]/)[0] : "", holds = out && !outmatched(bd.contest.raw, bd.contest.myRaw), vs = out ? null : bd.contest, by = m => `${Math.abs(Math.round(m))} ${m >= 0 ? "under" : "over"}`, foe = vs ? String(vs.name).split(/[ ,(]/)[0] : "";
   const beat = /success/.test(String(bd.degree || "")), tookIt = beat ? `${subj} beat ${foe}` : bd.degree === "partial" ? `${foe} held, narrowly` : `${foe} held`;
+  // ✅ ERIK 12-16 15:34 (Aevi's P119/F313): "You rolled 100 — FAILURE (partial)" called a partial a failure. A partial reads "partly succeeds", and
+  // every verdict is said in his two words, Succeeds and Fails.
+  const said934 = { crit_success: "succeeds, a critical success", success: "succeeds", partial: "partly succeeds", failure: "fails", crit_failure: "fails, a critical failure" }[bd.degree] || (bd.roll <= bd.total ? "succeeds" : "fails");
   const rolled = vs ? `\n\n${subj} rolled ${bd.roll}, ${by(vs.myMargin)}. ${foe} rolled ${vs.roll}, ${by(vs.margin)}. ${tookIt} (${String(bd.degree).replace("_", " ")}).`
     : bd.roll != null
-    ? `${subj} rolled ${bd.roll} — ${bd.roll <= bd.total ? "SUCCESS" : "FAILURE"}${bd.degree ? ` (${String(bd.degree).replace("_", " ")})` : ""}.`
+    ? `${subj} rolled ${bd.roll} — ${said934}.`
     : "";
   const title = theirs ? `${nm.toUpperCase()}’S ROLL` : "YOUR ROLL";
   showPopoverText(

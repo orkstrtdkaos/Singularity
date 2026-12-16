@@ -49,7 +49,7 @@ Harmonic Voice · Echo Memory · Names of the Lost · Worldsong
 **Survival:** Felt Wall (T2 reveal/shield) · Shared Weight · Stillness Field
 
 ### The Mourner-killer — *Death / Breaking / Dark*
-Keening · Grief Strike · Last Cold · Wither · Dread Mantle · Grief That Stops (T5 lethal)
+Keening · Grief Strike · Last Cold · Wither · The Lid Off · Grief That Stops (T5 lethal)
 **Breaking:** Read the Fight · Edge · In the Way — **Dark:** Quiet Step · Premeditate
 Pathos shares a feeling; this installs one at a weight no body holds.
 
@@ -337,7 +337,7 @@ Land Knowledge · Long Reach · Spanwork · Made Crossing · Far Step · Edge of
 **Edge of the Map at T5** — and trade is gated behind wayfaring, so this class is the economy.
 
 ### The Hourkeeper — *Span / Order / Spirit*
-Hour-Sense · Kept Count · Kept Vigil · Spent Hour · Stretched Hour · Hourcraft · Given Time ·
+Hour-Sense · Kept Count · The Long Watch · Spent Hour · Stretched Hour · Hourcraft · Given Time ·
 Wrong Moment · Opened Moment · Shaped Duration · Held Hour · Borrowed Hour · Long Foreseeing
 **Order:** Maintained Order · Fixed Point — **Spirit:** Unbroken Practice · Weight of Practice
 **Aelith of the First Shape is built here** — **and Long Foreseeing at T5 is *"what has not changed in

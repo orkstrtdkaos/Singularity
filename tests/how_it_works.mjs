@@ -46521,12 +46521,43 @@ console.log("\n── §608 · what is up: a craft held running until it runs ou
   // 7 · on the cards, and in words
   check("§608: what is up shows on their page and on your sheet, in words: what it does and how long it holds yet",
     /function upHtml\(rec\)/.test(A608) && /part\("What you've told them", w\.told\) \+ upHtml\(rec\);/.test(A608) && />What you have up<\/h3>/.test(A608)
-    && U.upLine(U.upEntry(cat.blaze_wall, { rank: 1, now: 0, cm, cfg }), 0).startsWith("Blaze Wall (rank 1): a shield against physical") && U.upWhat(c) === "withstands any working"
+    && U.upLine(U.upEntry(cat.blaze_wall, { rank: 1, now: 0, cm, cfg }), 0).startsWith("Blaze Wall (rank 1): a shield against physical") && U.upWhat(c) === "withstands any working, and being talked round or fooled"
     && U.hoursLeftWords({ until: 5 }, 0) === "about 5 more hours" && U.hoursLeftWords({ until: 30 }, 0) === "about a day more");
   check("§608: the button says a reflex both ways, and the order and the roll weigh the two by how likely the ward is to go up",
     /If they feel your working coming and get \$\{k\.reflex\.craft\} up in time/.test(A608) && /const pct = rf \? Math\.round\(\(1 - p\) \* odds\.pct \+ p \* withWard\.pct\) : odds\.pct;/.test(A608));
   check("§608: the numbers are Aevi's and Erik's to tune: `opposed` in resolution.json, read by `upCfg`",
     rules.opposed?.max === cfg.max && rules.opposed?.reflex?.perRank === cfg.reflex.perRank && Array.isArray(rules.opposed?.guardFunctions) && U.upCfg({ opposed: { reflex: { perRank: 10 } } }).reflex.senseBase === 40);
+}
+
+/* ═════ §609 — A CRAFT THAT IS UP STANDS AGAINST PLAIN WORDS TOO (CCODE-925) ═════ */
+// Erik 12-16, asked whether a craft that is up should also help somebody resist plain persuasion, not only a craft worked on them: "Yes, add it".
+// A plain act deals a kind by how it is resisted: being talked round or pushed is feeling, a lie or a hidden step is deception, and the same
+// `answers` decides. An act met on its own ground deals none; nothing in a plain act reaches a mind or can be felt coming.
+console.log("\n── §609 · a craft that is up stands against plain words too (CCODE-925) ──");
+{
+  const { loadContentHeadless: lc609 } = await import("./headless_content.mjs");
+  const C609 = await lc609(), cat = C609.abilities, rules = C609.rules, sb = C609.skillBattle, cm = rules.craftMechanics, families = rules.damageFamilies || cm?.damageFamilies || null;
+  const U609 = await import("../engine/activecrafts.js"), O609 = await import("../engine/opposed.js"), A609 = rd("app.js"), cfg = U609.upCfg(rules);
+  const sheet = { attributes: { social: 5, mental: 4, physical: 3 }, subAttributes: { presence: 5, insight: 4, agility: 3 } };
+  const up = (id, rank = 1) => U609.upEntry(cat[id], { rank, now: 40, cm, cfg });
+  const who = (ups, skills = []) => ({ name: "Ilse", sheet, skills, inventory: [], upCrafts: ups });
+  const plea = { attribute: "social", subAttribute: "rapport", tags: ["persuade"] }, lie = { attribute: "social", subAttribute: "rapport", tags: ["deceive"] }, race = { attribute: "physical", subAttribute: "agility", tags: ["travel", "climb"] };
+  const at = (p, act, now = 41) => O609.resistAgainst(p, act, rules, sb, { working: [], catalog: cat, now, families, cm });
+  const bare = at(who([]), plea), held = at(who([up("held_truth")]), plea), heldLie = at(who([up("held_truth")]), lie), heldRace = at(who([up("held_truth")]), race), ran = at(who([up("held_truth")]), plea, 1000);
+  check("§609: ⛔ A CRAFT THAT IS UP COUNTS AGAINST PLAIN WORDS: Held Truth up (resist) stands against being talked round and against a lie, and not in a race, and not once it has run out",
+    !bare.craft && held.craft?.name === "Held Truth" && held.craft.why === "up" && held.raw === bare.raw + rules.baseChance.abilityLevelBonus && heldLie.craft?.why === "up"
+    && !heldRace.craft && !ran.craft, JSON.stringify([bare.raw, held.raw, held.craft, heldLie.craft, heldRace.craft]));
+  const felt = who([up("felt_wall")]), light = who([up("unfaltering_light")]), blaze = who([up("blaze_wall")]);
+  check("§609: a ward answers plain words by the kind it names: Felt Wall (feeling) against being talked round, not a lie; Unfaltering Light (deception) against a lie, not a plea; Blaze Wall (physical) against neither",
+    at(felt, plea).craft?.name === "Felt Wall" && !at(felt, lie).craft && at(light, lie).craft?.name === "Unfaltering Light" && !at(light, plea).craft && !at(blaze, plea).craft && !at(blaze, lie).craft,
+    JSON.stringify([at(felt, plea).craft, at(light, lie).craft, at(blaze, plea).craft]));
+  const guard = at(who([], [{ id: "held_truth", name: "Held Truth", function: "resist", rank: 3 }]), plea), mindOnly = at(who([], [{ id: "held_truth", name: "Held Truth", function: "resist", rank: 1 }]), lie);
+  check("§609: no reflex against plain words (nothing is worked on them to feel coming), and a craft always on against a mind's working is not up against plain words",
+    guard.reflex === null && !guard.craft && !mindOnly.craft && U609.plainWorking("ground", cfg).length === 0 && U609.plainWorking("firm", cfg)[0].kinds[0] === "feeling" && U609.plainWorking("see", cfg)[0].mind === false);
+  check("§609: the words say so: what a resist does, and the storyteller's line on what is up",
+    U609.upWhat({ function: "resist" }) === "withstands any working, and being talked round or fooled" && /or tries to talk them round or fool them, when it stands against that\./.test(A609));
+  check("§609: the kinds are Aevi's and Erik's to tune: `opposed.plainKinds` in resolution.json, read by `upCfg`",
+    JSON.stringify(rules.opposed?.plainKinds) === JSON.stringify(cfg.plainKinds) && U609.upCfg({ opposed: { plainKinds: { firm: ["judgement"] } } }).plainKinds.see[0] === "deception");
 }
 
 /* ══════════ REPORT ══════════ */

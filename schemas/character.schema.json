@@ -71,7 +71,7 @@
     },
     "upCrafts": {
       "type": "array",
-      "description": "CCODE-924: the crafts the character has up, held running until they run out (engine/activecrafts.js): `{id, name, function, rank, wardTypes, since, until, source}`, `since`/`until` in world-clock hours (`clockHours`), `source` told, raised, reflex or fight. Three at most; what has run out is dropped the next time the list is written. They count when somebody works a craft on them. Absent means nothing is up.",
+      "description": "CCODE-924: the crafts the character has up, held running until they run out (engine/activecrafts.js): `{id, name, function, rank, wardTypes, since, until, source}`, `since`/`until` in world-clock hours (`clockHours`), `source` told, raised, reflex or fight. Three at most; what has run out is dropped the next time the list is written. They count when somebody works a craft on them, and (CCODE-925) against being talked round or fooled when they answer that. Absent means nothing is up.",
       "items": { "type": "object", "required": ["id", "until"] }
     },
     "conditions": {

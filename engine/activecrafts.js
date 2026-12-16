@@ -31,10 +31,23 @@ export const UP_DEFAULTS = {
   minHours: 1,
   guardFunctions: ["ward", "shield", "resist"],
   reflex: { senseBase: 40, attributeWeight: 3, concealTierWeight: 6, perRank: 20, floor: 5, ceiling: 95, concealFunctions: ["conceal", "deceive"] },
+  // ⛔ CCODE-925 (Erik, 12-16, asked whether a craft that is up should help against plain persuasion too: "Yes, add it"): what a plain act
+  // with no craft on it deals, by what they resist it with (`resistWith`): being talked round or pushed is feeling ("emotion delivered as
+  // force", warded by "a steadied mind"); a lie or a hidden step is deception ("a falsehood made structural"). An act met on its own
+  // ground (a race, a shove) deals none here: a craft held up stands against being moved or fooled, not against being outrun.
+  plainKinds: { firm: ["feeling"], see: ["deception"] },
 };
 export function upCfg(rules = {}) {
   const o = rules?.opposed || {};
-  return { ...UP_DEFAULTS, ...o, reflex: { ...UP_DEFAULTS.reflex, ...(o.reflex || {}) } };
+  return { ...UP_DEFAULTS, ...o, reflex: { ...UP_DEFAULTS.reflex, ...(o.reflex || {}) }, plainKinds: { ...UP_DEFAULTS.plainKinds, ...(o.plainKinds || {}) } };
+}
+
+/** ⛔ CCODE-925 — A PLAIN ACT, AS A WORKING: the kinds of harm it deals by how they resist it (`resistWith(...).key`), so the same `answers`
+ *  decides what a craft that is up stands against. Empty on its own ground. Nothing in it reaches a mind and nothing is made to hide, so
+ *  no craft is always on against it and there is nothing to feel coming: no reflex. */
+export function plainWorking(key, cfg = UP_DEFAULTS) {
+  const kinds = (cfg?.plainKinds || UP_DEFAULTS.plainKinds)?.[key];
+  return Array.isArray(kinds) && kinds.length ? [{ id: null, name: null, plain: true, rank: 0, tier: 0, kinds: kinds.map(String), mind: false, fns: [] }] : [];
 }
 
 /** How long a craft holds once it is up, in hours: its own `duration` at that rank. */
@@ -155,7 +168,7 @@ export function hoursLeftWords(entry, now) {
 /** What a craft that is up does, in words: "withstands any working", "a ward against deception, abstraction and truth". */
 export function upWhat(entry) {
   if (!entry) return "";
-  if (entry.function === "resist") return "withstands any working";
+  if (entry.function === "resist") return "withstands any working, and being talked round or fooled";
   const kinds = entry.wardTypes || [];
   const list = kinds.length > 1 ? `${kinds.slice(0, -1).join(", ")} and ${kinds.at(-1)}` : kinds[0] || "any working";
   return `a ${entry.function || "ward"} against ${list}`;

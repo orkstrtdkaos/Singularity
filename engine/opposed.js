@@ -13,7 +13,7 @@
 import { successChance, critProfile, resolveAction } from "./resolve.js";
 import { pDiffExceeds } from "./skill_battle.js";
 import { equipmentBonus } from "./inventory.js";   // ⛔ CCODE-922: their gear helps them as yours helps you
-import { upCfg, standingAnswers, reflexFor, rollReflex } from "./activecrafts.js";   // ⛔ CCODE-924: what is up, and the ward thrown up by reflex
+import { upCfg, standingAnswers, reflexFor, rollReflex, plainWorking } from "./activecrafts.js";   // ⛔ CCODE-924: what is up, and the ward thrown up by reflex
 
 const PARENT = { insight: "mental", reason: "mental", rapport: "social", presence: "social", strength: "physical", agility: "physical", craft: "practical", wits: "practical" };
 const SEE_THROUGH = /^(?:deceive|lie|feint|bluff|trick|sneak|hide|stealth|steal|disguise|pickpocket)$/;
@@ -70,11 +70,13 @@ export function resistStack(person, action = {}, rules = {}, sb = null, { workin
 
 /** ⛔ CCODE-924 — THEIR WHOLE SIDE OF A WORKING: what stands against it now (always on, or up), and what a reflex may add: a craft for guarding
  *  that answers it, better than what stands, thrown up if they feel it coming (`reflexFor`). `working` is `workingOf(...)`, empty for a plain
- *  act, which meets their body and gear alone. Returns `resistStack`'s answer with `reflex: {craft, sense, raise, chance, entry, with}` or null. */
+ *  act. ⛔ CCODE-925 (Erik: "Yes, add it"): a plain act meets a craft they have up too, when it answers what the act deals (`plainWorking`:
+ *  talked round, feeling; fooled, deception; on its own ground, nothing); never a reflex, as there is no working to feel coming.
+ *  Returns `resistStack`'s answer with `reflex: {craft, sense, raise, chance, entry, with}` or null. */
 export function resistAgainst(person, action = {}, rules = {}, sb = null, { working = [], catalog = {}, now = 0, families = null, cm = null } = {}) {
-  const cfg = upCfg(rules), standing = standingAnswers(person, working, { catalog, now, families });
-  const base = resistStack(person, action, rules, sb, { working, counted: standing });
-  const rf = reflexFor(person, working, { catalog, families, now, cm, cfg });
+  const cfg = upCfg(rules), meets = working.length ? working : plainWorking(resistWith(action).key, cfg), standing = standingAnswers(person, meets, { catalog, now, families });
+  const base = resistStack(person, action, rules, sb, { working: meets, counted: standing });
+  const rf = working.length ? reflexFor(person, working, { catalog, families, now, cm, cfg }) : null;
   const better = rf && rf.craft.rank > (base.craft?.rank || 0) ? rf : null;
   return { ...base, reflex: better ? { ...better, with: resistStack(person, action, rules, sb, { working, counted: [{ ...better.craft, why: "reflex" }] }) } : null };
 }

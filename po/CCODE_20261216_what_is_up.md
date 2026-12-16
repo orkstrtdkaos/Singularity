@@ -77,3 +77,23 @@ Examples:
 ## Gates
 
 HIW §608 (15 checks). §599, §603 and §606 follow the new rule (a craft only known is not counted).
+
+## CCODE-925 — against plain words too (2.39.49)
+
+**Erik, asked whether a craft that is up should also help somebody resist plain persuasion:** *"Yes, add it."*
+
+A plain act (no craft on it) now deals a kind by how it is resisted (`plainWorking`, `opposed.plainKinds`):
+
+- being talked round or pushed: **feeling** ("emotion delivered as force", warded by "a steadied mind");
+- a lie or a hidden step: **deception** ("a falsehood made structural");
+- met on its own ground (a race, a shove): **none**, so nothing that is up helps.
+
+The same `answers` decides. A resist that is up stands against both; a ward or shield only when it names that kind. There is no reflex against plain words (nothing is worked on them to feel coming). A craft always on against a mind's working stays a guard against workings only.
+
+In the app, with Held Truth up on Ilse:
+
+- plain persuasion went from "no match for you here" to "standing firm with their presence and Held Truth, which they have up … about 88 times in 100";
+- a lie: "seeing through it with their insight and Held Truth";
+- a race: her agility alone.
+
+No save holds a craft up yet, so nothing moves today. HIW §609 (5 checks).

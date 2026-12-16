@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–56; last 2026-12-15 19:20 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–57; last 2026-12-15 21:10 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,11 +209,15 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
+| main (no bump) | PR #46: your own name isn't a namesake's (F340); a far player's distance is whole (F341); a note that gave a companion away (F342) | ✅ Merged, S57: smoke, how_it_works (7032 ok) and CI green; looked at headless at 1264 and 390 px. ⬜ Live on the site |
+| 2.39.37 | CCODE-913: a telling under another name is kept (P129); fight pictures; "Bryn"; which suites run | ⬜ S57: no second narration field came in nine tellings. Fight pictures: Erik's (redraw the Choirmaster and Halcyon) |
+| 2.39.35 | CCODE-912: every player row has its way there; any "+N more" opens; a player's character by id | ✅ **S57:** the arrows are there (read, not pressed), and "+5 more" opens to all eight. Left: F341, fixed on PR #46. ⬜ "go meet them" pressed, and the party chip's list: the live session's |
+| 2.39.36 | CCODE-910, 911: a chase says what it's for; the opposite people; Marrow stays "it" | ◐ **S57:** the ribbon ✅; both circles ✅ (1264, 768, 390 px). ❌ The "it" repair gave Motet's hand and her line to Marrow (**F339 → P134, P1**) |
 | main (no bump) | PR #45: a lost beat's line in a chase can be read (F337). PR #44: somebody else's work isn't "a reach" for you (F332) | ✅ Merged, S56: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. ⬜ Live on the site |
 | 2.39.34 | CCODE-908, 909: the one list struck; another player's made-up place on their card; Machine jumps to a player | ⬜ Needs two players near each other (the live session's; don't press the jump on Maren) |
 | 2.39.32 | CCODE-903 to 907: Level Up's sums; nothing "closed"; jobs come down; the check catches invented clues | ◐ **S56, Maren:** the false sums are gone ✅; "your own people's… a figurist" is still in the kept reading (look again at level 10); the clue check found three, all real ✅. ⬜ "Describe yourself" read again; ⬜ a posted job coming down |
 | 2.39.31 | CCODE-898 to 902: a chase; the same craft twice; a promise in two halves; the news | ✅ **S56:** the chase lets go in one press; Corvane's sheet closed as kept. Left: **F338** (in P127), **F336 → P133**. ⬜ Corvane's second sighting (P128) |
-| 2.39.30 | CCODE-895 to 897: who helped you; whose hands; Power looks | ◐ **S56:** an offered ask is Marrow's roll with its own craft ✅. Cooling ❌ (**F333 → P130**); questions offered as work ❌ (**F334 → P131**). ⬜ A typed ask, a typed invitation (P125). Power looks: pictures, Erik's |
+| 2.39.30 | CCODE-895 to 897: who helped you; whose hands; Power looks | ◐ **S56:** an offered ask is Marrow's roll with its own craft ✅. Cooling ❌ (**F333 → P130**); questions offered as work ❌ (**F334 → P131**). **S57:** a typed ask ❌ (P124, twice); a typed invitation ✅ (P125). Power looks: pictures, Erik's |
 | 2.39.29 | CCODE-889 to 894: a quiet beat's cost; the ground's words; the room kept; the answer to the question | ◐ **S56:** the room stays when a scene closes ✅; "less power in this ground than Pattern-Sense wants" ✅; "-8 against" ✅. ⬜ "Energy −2: the strain of…" (none met) |
 | 2.39.28 | CCODE-886 to 888: the herring and the truth apart; a clue held against the telling; a choice that asks | ◐ **S56:** no choice that asked Marrow gave its answer away ✅ (one "Marrow's idea" in words, rightly). Nothing given away by a clue in seven turns ✅. ⬜ A clue refused |
 | main (no bump) | PR #43: the chase panel's small print; "Hide moves" 24 px; FAIL and Read aloud readable (F329) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px, the fight panel with it. ⬜ Not yet seen live |
@@ -309,13 +313,22 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 - **U63 (Session 55): a Threnodist pays the far price for the Threnodists' crafts** (Made Elegy 4 points, a Cogitant's Ignore Me 1), because her crafts are Figurist. Right by the wheel; should her own people count as near?
 - **P127, one line of it (Session 55): should a beast's chase draw blood?** The panel says "breath, not blood"; a lost beat takes health.
+- **U64 (Session 57): should a figure who is travelling with you unrevealed stay out of the world's news?** Maren read that Maren Ossitide was broken and "out of the reckoning", with Marrow, who is her, beside her on the sill. Either keep her out of it, or leave it as a clue.
 - **U62 (Session 53; S55 the same, 21 of 30 at 90 or 95): almost nothing is in doubt at level 8.** 20 of 31 choices with odds read 90 or 95; two read under 50. Should an unknown place, or a first time, count as harder than easy? Or is that what level 8 feels like?
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 57 (2.39.37, Maren and the test character); details in the log, rows P134, P135:**
+- **P134 / F339 (P1; first; pronouns):** the new repair that keeps Marrow "it" rewrites a woman's words: Motet's hand became "its hand", and "she says" became "it says". One function, with the failing sentence in the row. Done when that sentence comes back unchanged.
+- **P124 again (P2; whose dice):** typed, "I ask Marrow to read…" and "Marrow, will you read…" both roll the player's dice and take her energy. Done when both are Marrow's.
+- **P109 again (P1; places):** a road refused in Session 53 is still on her map, and caught a new telling: 2.2 days to a path in her own town. Done when a place she never went to, and said Stay to, is forgotten.
+- **P135 / F343 (P3; a chase):** won in one beat, the receipt says "you're gaining".
+- **P130, P127 again,** one line each in the log.
+- *Fixed on PR #46:* F340, F341, F342.
+
 **From Session 56 (2.39.34, Maren); details in the log, rows P129 to P133:**
-- **P129 / F331 (P1; first):** the storyteller sent the telling under `narration_full`; the game printed the four opening sentences and threw the answer away. Done when that turn shows the whole telling.
+- *Built in 2.39.37; ⬜ to see.* **P129 / F331 (P1):** the storyteller sent the telling under `narration_full`; the game printed the four opening sentences and threw the answer away. Done when that turn shows the whole telling.
 - **P130 / F333 (P2; regard, P92's other half):** one evening cooled Sol twice, for wants written to fit. 19 up, 30 down on this save. Done when a scene cools somebody once, and only against a want already known.
 - **P131 / F334 (P2; whose dice, after P124):** "…and say what the mark looked like", and "stand the count with you tomorrow", are offered as the person's work, with any craft they have.
 - **P127 / F338 (P3; what is left):** the one chasing reads "you get away clean"; the storyteller isn't told who is being chased.
@@ -323,8 +336,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - *Fixed on PRs #44 and #45:* F332, F337. **P104 again,** one line in the log.
 
 **From Session 55 (2.39.27, Maren); details in the log, rows P124 to P128:**
-- ✅ *Offered: 2.39.30, seen S56; ⬜ typed.* **P124 / F325 (P2; whose dice):** one question to Marrow rolled three ways: my craft, its plain hands, my asking at "hard". Done when all three are Marrow's, with Attended End.
-- *Built in 2.39.30; ⬜ to see.* **P125 / F326 (P2; whose dice):** inviting Corvane rolled his sheet, so he refused because he failed. Done when an invitation is the player's asking.
+- ◐ *Offered ✅ (S56); typed ❌ (S57): the act has to begin with "Ask", and people write "I ask".* **P124 / F325 (P2; whose dice):** one question to Marrow rolled three ways: my craft, its plain hands, my asking at "hard". Done when all three are Marrow's, with Attended End.
+- ✅ *2.39.30, seen S57.* **P125 / F326 (P2; whose dice):** inviting Corvane rolled his sheet, so he refused because he failed. Done when an invitation is the player's asking.
 - ✅ *2.39.31, seen S56; the leftover is F338, above.* **P127 / F328 (P2; a chase):** "Break off" rolls, costs 5 and says "they're gaining"; "breath, not blood" takes health; the offer prints the author's note. Done when no line on the panel is untrue.
 - ✅ *2.39.31, seen S56.* **P126 / F327 (P3; promises):** Corvane still "keeps the sheet until she returns", and she has it.
 - *Built in 2.39.31; ⬜ to see.* **P128 / F330 (P3; people's crafts):** Corvane has "Handwriting Analysis" and "Handwriting Reading".

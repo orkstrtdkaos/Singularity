@@ -2170,6 +2170,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .journey-card .jc-line { color: var(--ink); line-height: 1.45; }
 .journey-card .jc-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .journey-card .jc-ways .opt.on { border-color: var(--accent, #c9a227); }
+.journey-card .jc-ways .opt:disabled { opacity: .65; cursor: default; }   /* Aevi U40: a ride the purse can't cover says so and can't be picked */
 .journey-card .jc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 /* CCODE-396: a newer build is out — the offer, not a surprise reload */
 .build-banner { border-style: dashed; }
@@ -2759,7 +2760,7 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .place-card-x { position: absolute; top: 4px; right: 6px; z-index: 2; background: none; border: 0;
   color: var(--ink-dim); font-size: 16px; line-height: 1; padding: 4px 6px; cursor: pointer; }
 .place-card-x:hover { color: var(--ink); }
-.place-card .map-details-head h3 { padding-right: 22px; }  /* ⛑ clear of the ✕ */
+.place-card .map-details-head { flex-wrap: wrap; row-gap: 4px; padding-right: 22px; }  /* ⛑ clear of the ✕ · Aevi F379: the badges kept to one row ran under it, and the card scrolled sideways */
 
 /* the phone layout: a sheet across the bottom of the MAP, never of the viewport */
 .place-card.sheet { width: auto; border-radius: 12px 12px 0 0; border-bottom: 0;

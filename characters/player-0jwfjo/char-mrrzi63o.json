@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 3,
-  "xp": 250,
+  "xp": 263,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -429,70 +429,64 @@
             "said": "Freki"
           }
         ]
+      },
+      {
+        "player": "Take your place at the stern rope beside the second crewman and put your back into the keel's pace",
+        "summary": "Brynjar took his place at the stern rope beside the second crewman and held the keel's pace across the open swell while Torvald kept the bow.",
+        "narration": "You go aft along the planking and take the stern rope in both hands beside the second crewman. He gives you a short look at the ribs you are favoring and shifts down the line to make room. Then you find the keel's pace and settle into it: haul on the swell's rise, ease on its fall, never gripping harder than the rope asks. Your breath stays shallow and even, and the crack in your side stops catching on every pull.\n\nAfter a dozen hauls the second crewman has stopped glancing over. He sets his feet to match yours and the rope runs level between you. Astern the north slipway has shrunk to a smear of grey, and the water ahead is clean slate with white only along the swell crests. Freki has followed you aft and lies across the planking behind your heels, chin on his paws.\n\nForward, Torvald keeps his place at the bow rail, weight easy, eyes on the water ahead. He does not turn when you leave him, and he does not need to. \"Stenn's yours,\" he calls back over the creak of the rigging. \"I'll keep the bow.\"",
+        "degree": "success",
+        "at": "2026-12-16T00:24:33.677Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "grey-keel-elder",
+            "name": "Torvald Brannock Heath",
+            "said": "Torvald",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You take the shield down off the rail and settle the strap over your forearm, then pick the axe off the planking and let it hang from your belt. The cracked ribs catch once as you straighten, and you ride it out with a hand on the rail.\n\nThe north shore falls away astern, the slipway shrinking to a grey notch in the bank, and ahead the water opens into long slate swells with white only at their lips. Torvald watches you stand easy with the shield low and his eyes move off you to the water ahead. \"Good,\" he says. \"Keep it close and off the rail. Open water earns nothing till it earns it.\" He puts his weight on the bow rail beside you, a little slower about it than a younger man would be, and says no more.\n\nFreki has stopped growling. He turns once on the planking, drops with a grunt against your shin and sets his chin on his paws, one ear still angled back toward the bank. The second crewman works the rope at the stern in an easy rhythm, and the keel settles into a steady northward walk.",
-      "sceneSummary": "Past the north slipway and into open water, Brynjar stood down from the bow watch with shield and axe, and Torvald approved with few words.",
+      "narration": "You go aft along the planking and take the stern rope in both hands beside the second crewman. He gives you a short look at the ribs you are favoring and shifts down the line to make room. Then you find the keel's pace and settle into it: haul on the swell's rise, ease on its fall, never gripping harder than the rope asks. Your breath stays shallow and even, and the crack in your side stops catching on every pull.\n\nAfter a dozen hauls the second crewman has stopped glancing over. He sets his feet to match yours and the rope runs level between you. Astern the north slipway has shrunk to a smear of grey, and the water ahead is clean slate with white only along the swell crests. Freki has followed you aft and lies across the planking behind your heels, chin on his paws.\n\nForward, Torvald keeps his place at the bow rail, weight easy, eyes on the water ahead. He does not turn when you leave him, and he does not need to. \"Stenn's yours,\" he calls back over the creak of the rigging. \"I'll keep the bow.\"",
+      "sceneSummary": "Brynjar took his place at the stern rope beside the second crewman and held the keel's pace across the open swell while Torvald kept the bow.",
       "choices": [
         {
-          "label": "Take your place at the stern rope beside the second crewman and put your back into the keel's pace",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Read the line of the crew as you haul and judge who is tiring and where the keel's weight sits",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "help",
-            "craft"
+            "study",
+            "plan"
           ],
-          "abilityId": "long_road",
+          "abilityId": "read_the_fight",
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
-          "ownWork": null,
+          "ownWork": "trade",
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "novel": true,
           "_n": 1
         },
         {
-          "label": "Ask Torvald what the keel carries north, and who he thinks was watching from the slipway",
+          "label": "Keep the rope pace and ask the second crewman what the northern landings are like",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Read the swells and the far coast from the bow, and call what you see to Torvald",
-          "attribute": "mental",
-          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "negotiate",
             "careful"
           ],
-          "abilityId": "order_sense",
-          "spend": "conserve",
+          "abilityId": null,
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -503,15 +497,39 @@
           "_n": 0
         },
         {
-          "label": "Sit with the hound against the bow rail, ease your ribs and let the miles pass",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Call a single count down the whole line and bring every hand onto one pull, to put the keel hard into the northward run",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "endure"
+            "lead",
+            "rally",
+            "command"
+          ],
+          "abilityId": "the-single-count",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "novel": true,
+          "_n": 2
+        },
+        {
+          "label": "Look back over the stern rail at the shore, then give the rope a rest and go forward to stand with Torvald",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -522,36 +540,40 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          }
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [],
-      "stageOps": [],
       "scene": {
-        "setting": "Outdoors at morning on the bow of the grey keel in open water, the north shore slipway dropping astern. Slate-silver light, easing swell, spray on the planking.",
+        "setting": "Outdoors at morning on the grey keel in open water, the north shore slipway dropping astern. Slate-silver light, easing swell, spray on the planking. You are at the stern rope.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "lying against your shin, chin on his paws, one ear turned back toward the shore"
+            "state": "lying across the planking behind your heels, chin on his paws"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the bow rail beside you, eyes on the open water ahead"
+            "state": "at the bow rail, eyes on the open water ahead, keeping the bow"
           },
           {
             "name": "the grey keel's second crewman",
-            "state": "at the stern working the rope"
+            "state": "hauling the stern rope beside you, matching your pace"
           }
         ],
         "objects": [
           "the grey keel",
+          "stern rope",
           "Round Shield on your arm",
           "Hand-Axe at your belt",
           "reed-wrack drifting astern",
@@ -570,70 +592,44 @@
           "op": "update",
           "npcId": "grey-keel-elder",
           "here": true,
-          "note": "Approved of you standing down from the bow watch and went back to reading the water."
-        },
-        {
-          "op": "update",
-          "npcId": "freki",
-          "here": true,
-          "note": "Settled against your shin once the slipway was clear, still listening toward the shore."
+          "note": "Left the stern to you, took the bow, and called back that the stern is yours."
         }
       ],
-      "factUpdates": [],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short quiet stretch of open water"
+        "hoursPassed": 0.5,
+        "why": "a stretch of rope work across the open swell"
       },
       "sceneEnded": false,
       "names": [
-        {
-          "k": "o",
-          "id": "Round Shield",
-          "name": "Round Shield",
-          "said": "shield",
-          "card": "thing"
-        },
-        {
-          "k": "o",
-          "id": "Hand-Axe",
-          "name": "Hand-Axe",
-          "said": "axe",
-          "card": "thing"
-        },
         {
           "k": "p",
           "id": "grey-keel-elder",
           "name": "Torvald Brannock Heath",
           "said": "Torvald",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
         }
       ]
     },
     "sceneState": {
-      "setting": "Outdoors at morning on the bow of the grey keel in open water, the north shore slipway dropping astern. Slate-silver light, easing swell, spray on the planking.",
+      "setting": "Outdoors at morning on the grey keel in open water, the north shore slipway dropping astern. Slate-silver light, easing swell, spray on the planking. You are at the stern rope.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "lying against your shin, chin on his paws, one ear turned back toward the shore"
+          "state": "lying across the planking behind your heels, chin on his paws"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the bow rail beside you, eyes on the open water ahead"
+          "state": "at the bow rail, eyes on the open water ahead, keeping the bow"
         },
         {
           "name": "the grey keel's second crewman",
-          "state": "at the stern working the rope"
+          "state": "hauling the stern rope beside you, matching your pace"
         }
       ],
       "objects": [
         "the grey keel",
+        "stern rope",
         "Round Shield on your arm",
         "Hand-Axe at your belt",
         "reed-wrack drifting astern",
@@ -647,14 +643,15 @@
         "two figures watched the keel from the north slipway and signalled to someone up the bank"
       ]
     },
-    "beats": 11,
+    "beats": 12,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
     "hour": 11,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -1647,7 +1644,6 @@
       "mintedWorldDay": 168,
       "relationship": 1,
       "history": [
-        "[d8] Eyes on the estuary mouth as the keel rides free; has not yet said where he wants you.",
         "[d8] Sent Brynjar to the bow with the fending-pole and told him to call anything wrong and stay low in the swell.",
         "[d8] nodded at your call of the branch and kept his eyes on the estuary mouth",
         "[d8] Turned his head at the stern and saw the pole gone from the bow rail and you on one knee. Said nothing.",
@@ -1656,7 +1652,8 @@
         "[d8] Heard your call of the two on the slipway; he had already marked them at the narrows, and ordered the bow held quiet.",
         "[d8] Came forward to the bow, heard Brynjar's request to travel north, said he keeps to this hull and will be asked again when the keel puts in.",
         "[d8] Came to the bow rail beside Brynjar and read the watchers' signal as meant for someone else, not the keel.",
-        "[d8] Approved of you standing down from the bow watch and went back to reading the water."
+        "[d8] Approved of you standing down from the bow watch and went back to reading the water.",
+        "[d8] Left the stern to you, took the bow, and called back that the stern is yours."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
@@ -1682,7 +1679,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 14,
+      "met": 15,
       "craftsAsked": {
         "leadership under pressure": 168,
         "reading a shoreline at a glance": 169
@@ -1818,7 +1815,7 @@
             "text": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "day": 169,
             "seen": 169,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "first"
           }
@@ -1829,7 +1826,7 @@
             "text": "outliving the men I've brought through bad passages, and the day I read a situation wrong",
             "day": 169,
             "seen": 169,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "first"
           }
@@ -1840,7 +1837,7 @@
             "text": "to follow a man who mistakes noise for command",
             "day": 169,
             "seen": 169,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "first"
           }
@@ -1852,13 +1849,13 @@
             "day": 169,
             "seen": 169,
             "idle": 0,
-            "times": 3,
+            "times": 4,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to watch the open water and let the tension bleed off now that the slipway is clear",
+        "wants": "to watch the bow and the water ahead now that the shore is clear, undistracted",
         "hides": "that I am slower on wet deck than I was ten years ago, and I know it",
         "day": 169,
         "rel": 1,
@@ -2366,7 +2363,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 34,
+    "turnsSinceOffer": 35,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -8404,23 +8401,7 @@
         "want": null
       }
     },
-    "pressureQueue": [
-      {
-        "source": "threat-attack",
-        "kind": "threat-attack",
-        "subjectId": "beast_pale_reader",
-        "aimedAtPlayer": true,
-        "urgency": 3,
-        "oneLineHook": "A a pale reader has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
-        "becomes": {
-          "type": "encounter",
-          "encounterId": "beast_pale_reader",
-          "name": "a pale reader"
-        },
-        "addedDay": 8,
-        "locationId": "gen-the-coast-road-toward-the-mudrun"
-      }
-    ],
+    "pressureQueue": [],
     "arcTurnings": [
       {
         "arcId": "arc_what_wakes_beneath",
@@ -11227,24 +11208,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.5343828331278853,
-    "cerebral": 5.583597616592585,
-    "strategic": 8.620031471846918,
-    "ruthless": 0.5071864752787437,
-    "social": 8.270506189158956,
-    "cautious": 23.10042071256103,
-    "generous": 4.845588526277939,
-    "patient": 1.2076796125145353,
-    "risky": 0.5048061344573873,
-    "craft": 2.038862920742704,
-    "carousing": 1.3009111535336753
+    "leadership": 3.446023262299688,
+    "cerebral": 5.444007676177771,
+    "strategic": 8.404530685050744,
+    "ruthless": 0.4945068133967751,
+    "social": 8.063743534429982,
+    "cautious": 22.522910194747002,
+    "generous": 5.72444881312099,
+    "patient": 1.177487622201672,
+    "risky": 0.49218598109595263,
+    "craft": 2.987891347724136,
+    "carousing": 1.2683883746953333
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 95,
+  "actionCount": 96,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12406,8 +12387,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380600610,
-  "rev": 450,
+  "updatedAt": 1797380673682,
+  "rev": 452,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13331,14 +13312,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:21:46.897Z",
+      "lastAt": "2026-12-16T00:24:33.665Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 32
+      "beats": 33
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380546163,
+  "syncedAt": 1797380600610,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13350,24 +13331,24 @@
     "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
-    "sceneSummary": 93,
-    "choices": 93,
-    "scene": 93,
-    "npcUpdates": 77,
+    "sceneSummary": 94,
+    "choices": 94,
+    "scene": 94,
+    "npcUpdates": 78,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 83,
+    "timeOps": 84,
     "codexUpdates": 47,
-    "sceneEnded": 39,
-    "characterDeltas": 53,
+    "sceneEnded": 40,
+    "characterDeltas": 54,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
     "questUpdates": 23,
     "stageOps": 2,
     "factUpdates": 12,
-    "names": 23,
+    "names": 24,
     "threadOps": 8,
     "_drains": 1,
     "_beats": 1,
@@ -13377,7 +13358,7 @@
     "_suggest": 1,
     "partyOps": 1
   },
-  "_opTurns": 93,
+  "_opTurns": 94,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13506,7 +13487,7 @@
   "skillUses": {
     "negotiate": 15,
     "careful": 25,
-    "help": 8,
+    "help": 9,
     "plan": 4,
     "guard": 5,
     "sustain": 3,
@@ -13522,7 +13503,7 @@
     "analyze": 1,
     "persuade": 3,
     "risky": 1,
-    "craft": 3,
+    "craft": 4,
     "gamble": 2,
     "defend": 5,
     "command": 1
@@ -14259,7 +14240,7 @@
         "n": 0
       }
     },
-    "n": 32,
+    "n": 33,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 17,
     "asked": 17,
@@ -14442,30 +14423,30 @@
       }
     ]
   },
-  "_ideaAgo": 5,
-  "_safeFor": 1,
+  "_ideaAgo": 0,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 32,
-    "choices": 115,
-    "fitting": 75,
+    "turns": 33,
+    "choices": 118,
+    "fitting": 77,
     "hardestFits": 19,
-    "hard": 25,
-    "withCompany": 32,
-    "theirs": 7,
+    "hard": 26,
+    "withCompany": 33,
+    "theirs": 8,
     "reach": 4
   },
   "_choiceLed": [
     "read_the_fight",
-    "read_the_fight",
-    "long_road"
+    "long_road",
+    "read_the_fight"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 32,
+    "read": 33,
     "found": 0,
     "last": []
   },
-  "_sincePair": 37,
+  "_sincePair": 38,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14895,7 +14876,7 @@
         "you have lost the fending-pole in the gap and the spare boathook has failed you too"
       ],
       "day": 8,
-      "beats": 5,
+      "beats": 6,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14957,7 +14938,7 @@
         "Torvald will not travel north with you yet but said to ask him again when the keel puts in"
       ],
       "day": 8,
-      "beats": 2,
+      "beats": 3,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -15003,33 +14984,7 @@
     }
   ],
   "_caseNo": 15,
-  "storyBefore": [
-    {
-      "player": "Wait for the hull to rock on the crew's count and push with it, the way the elder said",
-      "summary": "Brynjar's second push on the grey keel came late against the swell and failed; the crew is losing patience as the tide begins to lift her.",
-      "narration": "You wait for the hull to rock on the crew's count, set your shoulder to the stern quarter, and push when the elder's hand drops. It is the wrong moment. The keel has lifted a finger's width and then settled, and your heave lands in the half-beat after the water gave it. The mud takes her back with a wet suck. Your boots skate out from under you and you go down on both knees, hands to the wrists in cold slop.\n\n\"Not yet,\" the elder says, flat, not unkind. He is not watching you. His eyes are on the grey line of the estuary mouth, where the swell has begun to show white, and then on the dark foot of the second prop, where the rope still bites. The second crewman has stopped waiting for either of you and is crouched at the stern frame, cursing the turn of rope that holds the prop. Down the bank, Wren is hauling her prop with her whole back now, no longer looking your way.\n\nFreki noses at your sleeve and then goes past you to the stern, head low, tracking the line of the rope down into the shadow under the hull. He whines once, short. The light is going from slate to silver, and the water is lifting against the hull more often than it did.",
-      "degree": "failure",
-      "at": "2026-12-15T23:45:23.400Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "mudrun-prop-girl",
-          "name": "Wren Fenwick",
-          "said": "Wren",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        }
-      ],
-      "over": "The Coast Road Toward The Mudrun",
-      "cut": true
-    }
-  ],
+  "storyBefore": [],
   "_ends": {
     "days": [
       {
@@ -15765,11 +15720,5 @@
     }
   ],
   "_chronicleBusy": false,
-  "_chronicleError": null,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "_chronicleError": null
 }

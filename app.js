@@ -252,7 +252,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.45";
+const APP_VERSION = "2.39.46";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -16198,7 +16198,7 @@ function opposedLineHtml(r) {
   const by = m => (m >= 0 ? `made it by ${Math.round(m)}` : `missed it by ${Math.round(-m)}`), first = esc(String(o.name).split(/[ ,(]/)[0]);
   const hand = r.doneBy?.name && r.doneBy.asked !== "refused" ? esc(String(r.doneBy.name).split(/\s+/)[0]) : "";   // Aevi's F344: a helper's roll is theirs here too, as on the line above
   const verdict = /success/.test(r.degree) ? `${hand || "you"} beat them` : r.degree === "partial" ? "they held, narrowly" : "they held";
-  return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}, ${esc(o.how || "resisting")} with their ${esc(o.resist || "own skill")}: d100 ${o.roll} vs ${Math.round(o.raw)}. ${hand || "You"} ${by(o.myMargin)}, ${first} ${by(o.margin)}: ${verdict}.</div>`;
+  return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}, ${esc(o.how || "resisting")} with their ${esc(o.resist || "own skill")}${o.craft ? ` and ${esc(o.craft)}` : ""}${o.gear ? `, with ${esc(o.gear)}` : ""}: d100 ${o.roll} vs ${Math.round(o.raw)}. ${hand || "You"} ${by(o.myMargin)}, ${first} ${by(o.margin)}: ${verdict}.</div>`;
 }
 function energyLineHtml(r) {
   if (r?.energyTaken == null) return drainLineHtml(r?.energyDrains);
@@ -16244,18 +16244,20 @@ function againstOf(c) {
   const p = opposerFor(who.id); if (!p || p.isYou) return {};
   return { opposer: { id: p.id, name: p.name, short: p.short, level: p.level } };
 }
+/** ⛔ CCODE-922 — WHAT A HELPER CARRIES HELPS THE WORK THEY DO, as your tools help yours: the same `equipmentBonus`, over their own kit. */
+function helperGear(helper) { try { return equipmentBonus(helper.body, helper.action?.tags || [], CONTENT.rules, helper.action?.attribute).bonus || 0; } catch { return 0; } }
 /** Their body for the dice: the one their work and a job roll (`jobPersonFor`). */
 function opposerFor(id) { try { return jobPersonFor(character, id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { return null; } }
 /** ⛔ CCODE-916 — THEIR SIDE of an act against them: their own odds at resisting it (`resistStack`), and who they are. Null when they can't be rolled. */
 function themFor(action) {
   const p = action?.opposer ? opposerFor(action.opposer.id) : null; if (!p) return null;
-  return { ...resistStack(p, action, CONTENT.rules), id: p.id, name: p.name, level: p.level };
+  return { ...resistStack(p, action, CONTENT.rules, CONTENT.skillBattle), id: p.id, name: p.name, level: p.level };   // CCODE-922: their craft by what it is for, as a fight picks it, and their gear
 }
 function chanceOnCard(c, action, { location, rules, mods, sp }) {
   // ⛔ CCODE-874 (U55): a choice that asks someone here to do the work shows THEIR odds, the ones the beat will roll. Here, so the button and the order
   // read it alike (Aevi's F324: it sat in `cardChance` alone, and the button went on showing the player's 95 for Corvane's 70).
   const helper = sp.crafts.length ? null : workerFor(c, { ...action, intentTags: c.intentTags || [] });
-  const ctx = helper ? { character: helper.body, action: helper.action, location, rules, aptitudeMods: {} } : (() => {
+  const ctx = helper ? { character: helper.body, action: helper.action, location, rules, aptitudeMods: {}, equipmentBonus: helperGear(helper) } : (() => {
     const equip = equipmentBonus(character, action.tags, rules, action.attribute);
     const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character, aimWords(c));
     const aff = affinityFor(action, location);
@@ -16269,7 +16271,7 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
   // ⛔ CCODE-920 (Erik: "Use the ceiling"): never better than doing it alone. Somebody no match for it leaves the character's own odds as they are.
   const odds = againstOdds(alone, ctx._breakdown?.clampedFrom ?? alone, them.raw, rules);
   // the number it SAYS keeps inside the table's limits, as every chance the game says does (CCODE-528); the order and the roll keep the true one
-  action._contest = { ...odds, shown: Math.max(rules.d100?.floorChance ?? 5, Math.min(rules.d100?.ceilingChance ?? 95, odds.pct)), them: { name: them.name, level: them.level, chance: them.chance, resist: them.subAttribute || them.attribute, how: them.how } };
+  action._contest = { ...odds, shown: Math.max(rules.d100?.floorChance ?? 5, Math.min(rules.d100?.ceilingChance ?? 95, odds.pct)), them: { name: them.name, level: them.level, chance: them.chance, resist: them.subAttribute || them.attribute, how: them.how, craft: them.craft?.name || null, gear: them.gear?.items?.[0] || null } };
   return odds.pct;   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
     // CCODE-746: and how hard it will be spent
 }
@@ -16288,7 +16290,7 @@ function workerFor(choice, action) {
   if (!person || person.isYou) return null;
   // ⛔ CCODE-896 (P124): the craft the choice named for them first, then the work's own verb (the words after their name before the rest), then the act's tags
   const words = String(choice?.exactWords || choice?.label || ""), from = words.toLowerCase().indexOf(String(who.name || "").split(/\s+/)[0].toLowerCase()), lows = s => s.toLowerCase().match(/[a-z]+/g) || [];
-  return { id: person.id, name: person.name, short: person.short, companion: !!person.companion, body: { attributes: person.sheet.attributes, subAttributes: person.sheet.subAttributes, energy: 100, level: person.level },
+  return { id: person.id, name: person.name, short: person.short, companion: !!person.companion, body: { attributes: person.sheet.attributes, subAttributes: person.sheet.subAttributes, energy: 100, level: person.level, inventory: person.inventory || [] },
     action: helperAction(person, action, { verbs: [who.verb, ...(from >= 0 ? lows(words.slice(from)) : []), ...lows(String(choice?.label || ""))], prefer: choice?.doneByCraft || null, familyOf: fn => FN_INDEX?.verbToFamily?.[fn] || null }) };
 }
 /** ⛔ CCODE-896 (Aevi's P124/F325: "my asking, 63, 'hard −15', at bond 6" for Marrow reading the pit) — whether the asking is rolled: when the GM says they might say no,
@@ -16810,7 +16812,7 @@ async function onChoice(choice) {
   const refused874 = !!asking874 && /failure/.test(asking874.degree);
   // ⛔ CCODE-916: somebody here against it rolls too, and the bigger margin wins, as in a fight's exchange; the asking above is never opposed
   const them916 = !refused874 && action.opposer ? themFor(action) : null, roll916 = ctx => (them916 ? resolveAgainst(ctx, them916) : resolveAction(ctx));   // CCODE-920: never better than alone
-  const resolution = refused874 ? asking874 : helper874 ? roll916({ character: helper874.body, action: helper874.action, location, rules: CONTENT.rules, aptitudeMods: {} }) : roll916({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
+  const resolution = refused874 ? asking874 : helper874 ? roll916({ character: helper874.body, action: helper874.action, location, rules: CONTENT.rules, aptitudeMods: {}, equipmentBonus: helperGear(helper874) }) : roll916({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
     helps: [{ label: "your companion", value: comp.bonus }, { label: "what this place favours", value: aff.bonus }, { label: `spent as ${intensity}`, value: iMod }], substratePenalty: substrate?.chancePenalty || 0 });
   // SNG-169 §2c: keep the ITEM helpers separately. `equipHelpers` mixes items and companions, and
   // the roll receipt makes item names tappable — a companion name looked up as an item would
@@ -33207,7 +33209,7 @@ function renderPlay(turn, opts = {}) {
         const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-915: who is in the way, said on the button, and what they take off it when the character can read it
-        if (action.opposer) { const k = action._contest; abilityHtml += `<span class="spend-tag against-tag" title="${esc(action.opposer.name)}, level ${action.opposer.level}, ${k && !k.contest ? `is working against this, but is no match for you here${k.them.resist ? ` (their ${esc(k.them.resist)})` : ""}: your own odds hold` : `rolls against you${k ? `, ${esc(k.them.how)} with their ${esc(k.them.resist || "own skill")}` : ""}${mind808?.depth === "muddled" || !k ? "" : `: you beat them about ${k.shown} times in 100`}`}."> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`; }
+        if (action.opposer) { const k = action._contest; abilityHtml += `<span class="spend-tag against-tag" title="${esc(action.opposer.name)}, level ${action.opposer.level}, ${k && !k.contest ? `is working against this, but is no match for you here${k.them.resist ? ` (their ${esc(k.them.resist)})` : ""}: your own odds hold` : `rolls against you${k ? `, ${esc(k.them.how)} with their ${esc(k.them.resist || "own skill")}${k.them.craft ? ` and ${esc(k.them.craft)}` : ""}${k.them.gear ? `, with ${esc(k.them.gear)}` : ""}` : ""}${mind808?.depth === "muddled" || !k ? "" : `: you beat them about ${k.shown} times in 100`}`}."> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`; }
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
         // ways it lands, drawn from the same rounded chance the words give (`sensedOdds`); below it, nothing more than the words.
         const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: action._contest ? action._contest.partialPct : rules.d100?.partialBand, rules });

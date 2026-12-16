@@ -12,6 +12,7 @@
 
 import { successChance, critProfile, resolveAction } from "./resolve.js";
 import { pDiffExceeds } from "./skill_battle.js";
+import { equipmentBonus } from "./inventory.js";   // ⛔ CCODE-922: their gear helps them as yours helps you
 
 const PARENT = { insight: "mental", reason: "mental", rapport: "social", presence: "social", strength: "physical", agility: "physical", craft: "practical", wits: "practical" };
 const SEE_THROUGH = /^(?:deceive|lie|feint|bluff|trick|sneak|hide|stealth|steal|disguise|pickpocket)$/;
@@ -21,23 +22,50 @@ const STAND_FIRM = /^(?:persuade|charm|negotiate|threaten|intimidate|coerce|comm
  *  presence), and anything else is met on its own ground: a race is agility against agility, a shove strength against strength. Pure. */
 export function resistWith(action = {}) {
   const tags = [...(action.tags || []), ...(action.intentTags || [])].map(t => String(t).toLowerCase());
-  if (tags.some(t => SEE_THROUGH.test(t))) return { attribute: "mental", subAttribute: "insight", how: "seeing through it" };
-  if (tags.some(t => STAND_FIRM.test(t))) return { attribute: "social", subAttribute: "presence", how: "standing firm" };
+  if (tags.some(t => SEE_THROUGH.test(t))) return { key: "see", attribute: "mental", subAttribute: "insight", how: "seeing through it" };
+  if (tags.some(t => STAND_FIRM.test(t))) return { key: "firm", attribute: "social", subAttribute: "presence", how: "standing firm" };
   const sub = PARENT[action.subAttribute] ? action.subAttribute : null;
-  return { attribute: sub ? PARENT[sub] : (action.attribute || "practical"), subAttribute: sub, how: "meeting it on its own ground" };
+  return { key: "ground", attribute: sub ? PARENT[sub] : (action.attribute || "practical"), subAttribute: sub, how: "meeting it on its own ground" };
+}
+
+/** ⛔ CCODE-922 — THE CRAFT THEY RESIST WITH IS ONE FOR RESISTING, chosen as a fight chooses it: by what it is FOR. Erik: "make sure the
+ *  active skills and worn gear are accounted for in the opposed rolls." CCODE-916 took their best craft on that attribute, so a strike on
+ *  presence helped somebody stand against being persuaded. A fight reads a foe's resistance by function (`senseResistOf`: their concealing
+ *  craft, CCODE-51), and so does this, from the fight's own lists (`sb`, `skill_battle_system.json` engine):
+ *    seeing through it — a craft that reads (`senseStep.senseFunctions`: reveal, foresee, track);
+ *    standing firm     — a craft that guards (`functionMatchup.defensiveFunctions`: shield, ward, resist);
+ *    its own ground    — a craft on that attribute that is not an attack (`persistentEffects.attackFunctions`).
+ *  The best rank among them. Null when none fits. Pure. */
+export function resistCraft(person, r = {}, sb = null) {
+  const e = sb?.engine || sb || {};
+  const see = e.senseStep?.senseFunctions || ["reveal", "foresee", "track"], firm = e.functionMatchup?.defensiveFunctions || ["shield", "ward", "resist"];
+  const attack = e.persistentEffects?.attackFunctions || ["strike", "break"];
+  const fn = s => String(s?.function || "").toLowerCase();
+  const fits = r.key === "see" ? s => see.includes(fn(s)) : r.key === "firm" ? s => firm.includes(fn(s))
+    : s => (r.subAttribute ? s.subAttribute === r.subAttribute : s.attribute === r.attribute) && !attack.includes(fn(s));
+  const best = (person?.skills || []).filter(s => s && fits(s)).sort((a, b) => (Number(b.rank) || 1) - (Number(a.rank) || 1))[0];
+  return best ? { id: best.id || null, name: best.name || best.id || fn(best), function: fn(best), rank: Math.max(1, Number(best.rank) || 1) } : null;
+}
+
+/** ⛔ CCODE-922 — THE TAGS THEIR GEAR IS WEIGHED BY. On its own ground it is the act's own work, so their tools for it help them as yours help
+ *  you (a racer's boots, a climber's rope). Seeing through it is noticing (a lens, a ledger to check against); standing firm is keeping
+ *  one's footing (a calming draught, a token of office). The words are the catalogue's own `bonusTags`. Pure. */
+const GEAR_FOR = { see: ["investigate", "read", "analyze", "scout", "attend", "focus"], firm: ["calm", "discipline", "focus", "meditate", "negotiate", "bargain"] };   // not "ward": a warded brigandine guards a body, not a mind
+export function resistGearTags(action = {}, r = resistWith(action)) {
+  return r.key === "ground" ? [...(action.tags || []), ...(action.intentTags || [])].map(t => String(t).toLowerCase()) : GEAR_FOR[r.key] || [];
 }
 
 /** THEIR SIDE: their own odds at resisting, from their own sheet and their best craft on that ground, as a fight's declaration
  *  carries its rank. No band: a band is how hard the task is, and they are not the one doing it. `person` is a body with `sheet`
  *  and `skills` (`jobPersonFor`). Returns their capped chance, their total before the cap, and how they resist. Pure. */
-export function resistStack(person, action = {}, rules = {}) {
+export function resistStack(person, action = {}, rules = {}, sb = null) {
   const r = resistWith(action);
-  const body = { attributes: person?.sheet?.attributes || {}, subAttributes: person?.sheet?.subAttributes || {}, energy: 100, alignment: {}, skills: {} };
-  const onGround = (person?.skills || []).filter(s => s && (r.subAttribute ? s.subAttribute === r.subAttribute : s.attribute === r.attribute));
-  const rank = onGround.reduce((m, s) => Math.max(m, Math.max(1, Number(s.rank) || 1)), 0);
-  const ctx = { character: body, action: { label: `${person?.short || person?.name || "they"} resist`, attribute: r.attribute, subAttribute: r.subAttribute, abilityLevel: rank, tags: [], axes: {} }, location: null, rules, aptitudeMods: {} };
+  const body = { attributes: person?.sheet?.attributes || {}, subAttributes: person?.sheet?.subAttributes || {}, energy: 100, alignment: {}, skills: {}, inventory: Array.isArray(person?.inventory) ? person.inventory : [] };
+  const craft = resistCraft(person, r, sb), rank = craft?.rank || 0;   // ⛔ CCODE-922: the craft they resist WITH, chosen by what it is for
+  const gear = rules?.baseChance ? equipmentBonus(body, resistGearTags(action, r), rules, r.attribute) : { bonus: 0, helpers: [] };   // ⛔ CCODE-922: and what they wear and carry
+  const ctx = { character: body, action: { label: `${person?.short || person?.name || "they"} resist`, attribute: r.attribute, subAttribute: r.subAttribute, abilityLevel: rank, tags: [], axes: {} }, location: null, rules, aptitudeMods: {}, equipmentBonus: gear.bonus };
   const chance = successChance(ctx);
-  return { chance, raw: ctx._breakdown?.clampedFrom ?? chance, ...r, rank, breakdown: ctx._breakdown || null };
+  return { chance, raw: ctx._breakdown?.clampedFrom ?? chance, ...r, rank, craft, gear: gear.bonus ? { bonus: gear.bonus, items: gear.helpers } : null, breakdown: ctx._breakdown || null };
 }
 
 /** THE ODDS, as a fight prices an exchange (`estimateExchange`): the chance the character's margin beats theirs, from both totals
@@ -67,7 +95,7 @@ export function resolveAgainst(ctx, them = {}, rng = Math.random) {
   if (pick.contest) return resolveOpposed(ctx, them, rng);
   const r = resolveAction(ctx, rng);
   return { ...r, opposed: { id: them.id ?? null, name: them.name || "they", level: them.level ?? null, resist: them.subAttribute || them.attribute || null, how: them.how || null,
-    chance: them.chance ?? null, raw: them.raw ?? null, myRaw, noMatch: true, odds: pick.pct } };
+    craft: them.craft?.name || null, gear: them.gear?.items?.[0] || null, chance: them.chance ?? null, raw: them.raw ?? null, myRaw, noMatch: true, odds: pick.pct } };
 }
 
 /** ROLL IT. `ctx` is the character's (or whoever does the work), exactly as `resolveAction` takes it; `them` is `resistStack`'s answer
@@ -91,5 +119,6 @@ export function resolveOpposed(ctx, them = {}, rng = Math.random) {
   const odds = opposedOdds(myRaw, them.raw, rules);
   return { roll, chance, degree, action: ctx.action, breakdown: ctx._breakdown || null, critRoll, crit, ...(critText ? { critText } : {}),
     opposed: { id: them.id ?? null, name: them.name || "they", level: them.level ?? null, resist: them.subAttribute || them.attribute || null, how: them.how || null,
+      craft: them.craft?.name || null, gear: them.gear?.items?.[0] || null,   // CCODE-922: what they resisted with
       roll: theirRoll, chance: them.chance ?? null, raw: them.raw ?? null, margin: theirMargin, myRaw, myMargin, odds: odds.pct } };
 }

@@ -44762,13 +44762,13 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
   check("§560: ⛔ THE BEAT ROLLS ON THEIR BODY; the asking is rolled first only when it is in doubt, and a refusal is the beat",
     /const helper874 = usesAbility \? null : workerFor\(choice, action\);/.test(A)
     && /const asking874 = helper874 && inDoubt\(choice, helper874\) \? resolveAction\(/.test(A)   // CCODE-896: never for a companion's own craft
-    && /const resolution = refused874 \? asking874 : helper874 \? roll916\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\} \}\) : roll916\(/.test(A)
+    && /const resolution = refused874 \? asking874 : helper874 \? roll916\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\}, equipmentBonus: helperGear\(helper874\) \}\) : roll916\(/.test(A)
     && /roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A)   // CCODE-916: the same roll, opposed only when somebody is against it
     && /jobPersonFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\)/.test(A));
   check("§560: …their work costs the player no energy and is not the player's practice; the card shows THEIR odds",
     /applyEnergyCost\(character, usesAbility \? energyCost : helper874 && !refused874 \? 0 : undefined, CONTENT\.rules\)/.test(A)
     && /if \(!helper874\) recordAspirationProgress\(character, action, fullCatalog\(\)\);/.test(A)
-    && /const ctx = helper \? \{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\} \} :/.test(A) && /const alone = successChance\(ctx\)/.test(A));
+    && /const ctx = helper \? \{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\}, equipmentBonus: helperGear\(helper\) \} :/.test(A) && /const alone = successChance\(ctx\)/.test(A));
   check("§560: …and the BUTTON the player presses shows them too: their odds, their name, no energy of the player's (Aevi's F324)",
     /function chanceOnCard\([^)]*\) \{\s*(?:\/\/[^\n]*\n\s*)*const helper = sp\.crafts\.length \? null : workerFor\(/.test(A)
     && A.includes("’s roll${helper.action.craft ? `, with ${esc(helper.action.craft.name)}` : \"\"}, ${inDoubt(c, helper) ? `${plainCost} energy if it’s a no` : \"no energy of yours\"}"));   // CCODE-896: and with what
@@ -46023,9 +46023,9 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   const odd = O599.opposedOdds(70, 70, rules);
   check("§599: …and a narrow loss, inside the partial band, is the partial: the five ways it lands keep their meaning", odd.partialPct > 0 && odd.pct + odd.partialPct < 100 && Math.abs(odd.win + odd.partial + odd.lose - 1) < 1e-9);
   const person = { name: "Captain Arvel", short: "Arvel", sheet: { attributes: { social: 5, mental: 4 }, subAttributes: { presence: 6, insight: 4 } },
-    skills: [{ id: "a", attribute: "social", subAttribute: "presence", rank: 2 }, { id: "b", attribute: "mental", subAttribute: "insight", rank: 3 }] };
+    skills: [{ id: "a", function: "resist", attribute: "social", subAttribute: "presence", rank: 2 }, { id: "b", function: "reveal", attribute: "mental", subAttribute: "insight", rank: 3 }] };   // CCODE-922: a craft counts by what it is for
   const stand = O599.resistStack(person, { tags: ["persuade"] }, rules), bare = O599.resistStack({ ...person, skills: [] }, { tags: ["persuade"] }, rules);
-  check("§599: THEIR side is their own odds at resisting, from their own sheet and their best craft on that ground, with no band (the band is the task's)",
+  check("§599: THEIR side is their own odds at resisting, from their own sheet and their best craft for resisting it (CCODE-922), with no band (the band is the task's)",
     stand.subAttribute === "presence" && stand.rank === 2 && stand.raw === bare.raw + 2 * rules.baseChance.abilityLevelBonus && !stand.breakdown.components.some(c => /easy|normal|hard/.test(c.label)), JSON.stringify([stand.raw, bare.raw, stand.rank]));
   const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, d = n => (n - 1) / 100 + 0.0001;
   const me = { character: { attributes: { social: 6 }, subAttributes: { presence: 6 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "presence", tags: ["persuade"], axes: {}, difficulty: "normal", opposer: { id: "cpt", name: "Captain Arvel", level: 12 } }, location: null, rules };
@@ -46046,7 +46046,7 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   check("§599: the button, its order and the roll read ONE answer: the odds of beating them, and the roll is the opposed roll for whoever does the work; the asking never is",
     /const alone = successChance\(ctx\), them = action\.opposer \? themFor\(action\) : null;/.test(A599) && /const odds = againstOdds\(alone, ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A599) && /return odds\.pct;/.test(A599)
     && /const them916 = !refused874 && action\.opposer \? themFor\(action\) : null, roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A599)
-    && /helper874 \? roll916\(\{ character: helper874\.body/.test(A599) && /aptitudeMods: \{\} \}\) : roll916\(\{ character, action, location/.test(A599)
+    && /helper874 \? roll916\(\{ character: helper874\.body/.test(A599) && /equipmentBonus: helperGear\(helper874\) \}\) : roll916\(\{ character, action, location/.test(A599)
     && /partialBand: action\._contest \? action\._contest\.partialPct : rules\.d100\?\.partialBand/.test(A599));
   check("§599: the receipt says who rolled against it, both rolls, and who beat theirs; the button says how they resist and how often you beat them",
     /function opposedLineHtml\(r\) \{/.test(A599) && /\$\{ask896\}\$\{opposedLineHtml\(r\)\}/.test(A599) && /\$\{hand \|\| "You"\} \$\{by\(o\.myMargin\)\}, \$\{first\} \$\{by\(o\.margin\)\}: \$\{verdict\}/.test(A599)
@@ -46346,6 +46346,46 @@ console.log("\n── §605 · a bird's \"its\" stays its own; a card ends on a 
   check("§605: …an offered wait names what it waits for; waiting is not seeking quiet; and a scene isn't closed while somebody is on their way to what it is about",
     /A choice to wait, watch, listen or let somebody else go first names what it waits for/.test(G605) && /waiting FOR something is not quiet: it is told through to when it comes/.test(G605)
     && /nor while somebody is still on their way to what the scene is about/.test(G605));
+}
+
+/* ═════ §606 — IN AN OPPOSED ROLL, THE CRAFT EACH SIDE USES AND THE GEAR THEY CARRY COUNT, AS IN A FIGHT (CCODE-922) ═════ */
+// Erik 12-16: "make sure the active skills and worn gear are accounted for in the opposed rolls." Your side already counted the craft you spend, your
+// training and your tools. Theirs counted only their sheet and their best craft on that attribute, chosen by attribute alone, so a strike helped
+// somebody stand against being persuaded, and the gear on their fight sheet (`npcGear`) was dropped on the way. A helper doing your work rolled
+// without their own tools at all.
+console.log("\n── §606 · the craft each side uses and the gear they carry count in an opposed roll (CCODE-922) ──");
+{
+  const O606 = await import("../engine/opposed.js"), J606 = await import("../engine/jobs.js");
+  const rules = rj("content/packs/core/rules/resolution.json"), sb = rj("content/packs/core/rules/skill_battle_system.json"), A606 = rd("app.js"), G606 = rd("engine/gm.js");
+  const sheet = { attributes: { social: 4, mental: 4, physical: 4 }, subAttributes: { presence: 4, insight: 4, agility: 4 } };
+  const skills = [{ id: "slap", name: "Open Hand", function: "strike", attribute: "social", subAttribute: "presence", rank: 3 }, { id: "wall", name: "Felt Wall", function: "reveal", attribute: "mental", subAttribute: "reason", rank: 1 },
+    { id: "hold", name: "Stand Fast", function: "resist", attribute: "social", subAttribute: "presence", rank: 2 }, { id: "run", name: "Light Feet", function: "move", attribute: "physical", subAttribute: "agility", rank: 2 }];
+  const p = { name: "Corv", sheet, skills };
+  const see = O606.resistCraft(p, O606.resistWith({ tags: ["deceive"] }), sb), firm = O606.resistCraft(p, O606.resistWith({ tags: ["persuade"] }), sb);
+  const ground = O606.resistCraft(p, O606.resistWith({ attribute: "physical", subAttribute: "agility", tags: ["travel"] }), sb), noStrike = O606.resistCraft({ ...p, skills: skills.filter(s => s.id === "slap") }, O606.resistWith({ tags: ["persuade"] }), sb);
+  check("§606: ⛔ THEIR CRAFT IS ONE FOR RESISTING, chosen by what it is for, from the fight's own lists: a reading craft sees through a lie, a guarding craft stands firm, and on its own ground anything but an attack",
+    see?.name === "Felt Wall" && see.function === "reveal" && firm?.name === "Stand Fast" && firm.rank === 2 && ground?.name === "Light Feet" && noStrike === null
+    && sb.engine.senseStep.senseFunctions.includes("reveal") && sb.engine.functionMatchup.defensiveFunctions.includes("resist"), JSON.stringify([see, firm, ground, noStrike]));
+  const lens = { name: "Warden's Ash", bonusTags: ["investigate"] }, boots = { name: "Climbing Boots", bonusTags: ["climb"] }, plate = { name: "Warded Brigandine", bonusTags: ["ward"] };
+  const withGear = (inv, act) => O606.resistStack({ ...p, inventory: inv }, act, rules, sb), bare = (act) => O606.resistStack(p, act, rules, sb);
+  const lie = { tags: ["deceive"] }, race = { attribute: "physical", subAttribute: "agility", tags: ["climb"] }, plea = { tags: ["persuade"] };
+  check("§606: ⛔ AND WHAT THEY CARRY HELPS THEM AS YOURS HELPS YOU: a warden's lens to catch a lie, boots for the climb, by the catalogue's own tags and the same `equipmentBonus`",
+    withGear([lens], lie).raw === bare(lie).raw + rules.baseChance.equipmentBonus && withGear([lens], lie).gear?.items[0] === "Warden's Ash"
+    && withGear([boots], race).raw === bare(race).raw + rules.baseChance.equipmentBonus && withGear([boots], lie).gear === null, JSON.stringify([withGear([lens], lie).raw, bare(lie).raw]));
+  check("§606: …but armour does not steady a mind: a warded brigandine does not help anybody resist being persuaded", withGear([plate], plea).gear === null && withGear([plate], plea).raw === bare(plea).raw);
+  const stub = { content: { rules, npcs: {}, items: {} }, sheetOf: () => ({ ...sheet, level: 9, skills, inventory: [lens] }) };
+  const person = J606.jobPersonFor({ npcRegistry: { corv: { name: "Corv", status: "active" } } }, "corv", stub), me = J606.jobPersonFor({ name: "Vell", level: 13, inventory: [boots] }, "player", { content: { rules } });
+  check("§606: a person's body for the dice keeps what their fight sheet carries, and yours keeps your pack (`jobPersonFor`)", person?.inventory?.[0]?.name === "Warden's Ash" && me?.inventory?.[0]?.name === "Climbing Boots", JSON.stringify([person?.inventory, me?.inventory]));
+  check("§606: the app reads their craft from the fight's own rules, and a helper doing your work rolls with their own tools, on the button and on the roll",
+    /resistStack\(p, action, CONTENT\.rules, CONTENT\.skillBattle\)/.test(A606) && /function helperGear\(helper\) \{ try \{ return equipmentBonus\(helper\.body, helper\.action\?\.tags \|\| \[\], CONTENT\.rules, helper\.action\?\.attribute\)\.bonus/.test(A606)
+    && /aptitudeMods: \{\}, equipmentBonus: helperGear\(helper\) \}/.test(A606) && /aptitudeMods: \{\}, equipmentBonus: helperGear\(helper874\) \}/.test(A606) && /level: person\.level, inventory: person\.inventory \|\| \[\] \}/.test(A606));
+  const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, d = n => (n - 1) / 100 + 0.0001;
+  const them = { ...withGear([lens], lie), id: "corv", name: "Corv", level: 9 }, ctx = { character: { attributes: { social: 5 }, subAttributes: { rapport: 5 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "rapport", tags: ["deceive"], axes: {}, difficulty: "normal", opposer: { id: "corv", name: "Corv" } }, location: null, rules };
+  const r = O606.resolveOpposed(ctx, them, seq([d(50), d(50), d(99)]));
+  check("§606: the receipt, the button and the storyteller say what they resisted with: the craft and the gear",
+    r.opposed.craft === "Felt Wall" && r.opposed.gear === "Warden's Ash" && /\$\{o\.craft \? ` and \$\{esc\(o\.craft\)\}` : ""\}\$\{o\.gear \? `, with \$\{esc\(o\.gear\)\}` : ""\}: d100/.test(A606)
+    && /\$\{k\.them\.craft \? ` and \$\{esc\(k\.them\.craft\)\}` : ""\}\$\{k\.them\.gear \? `, with \$\{esc\(k\.them\.gear\)\}` : ""\}/.test(A606)
+    && /\$\{resolution\.opposed\.craft \? ` and \$\{resolution\.opposed\.craft\}` : ""\}\$\{resolution\.opposed\.gear \? `, with \$\{resolution\.opposed\.gear\}` : ""\}/.test(G606), JSON.stringify(r.opposed));
 }
 
 /* ══════════ REPORT ══════════ */

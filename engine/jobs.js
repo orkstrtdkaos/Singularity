@@ -20,7 +20,7 @@
 import { successChance, critProfile, outcomeOdds } from "./resolve.js";
 import { familyOfVerb } from "./functions.js";
 import { battleSkillsForCharacter, personOpponentFor, personThreatForLevel } from "./battle_turn.js";
-import { personRecordFor, sheetFor as personSheetFor } from "./npcsheet.js";   // CCODE-881: a companion's working body
+import { personRecordFor, sheetFor as personSheetFor, npcGear } from "./npcsheet.js";   // CCODE-881: a companion's working body · CCODE-922: and what they carry
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: work is weighed against who did it
 import { levelOfPerson, poolRows, atSideRows, wherePerson } from "./fellowship.js";
 import { activeCompany } from "./company.js";
@@ -410,8 +410,10 @@ export function companionWorkerFor(character, id, ctx = {}) {
   for (const def of defs) for (const fn of def.functions || []) skills.push({ id: def.id, function: String(fn).toLowerCase(), name: def.name || def.id, rank: 1, attribute: def.attribute || "mental" });
   for (const t of comp.assistTags || []) if (t) skills.push({ id: `assist:${t}`, function: String(t).toLowerCase(), name: String(t).replace(/[-_]+/g, " "), rank: 1 });
   const name = comp.name || String(id);
+  let inventory = [];   // ⛔ CCODE-922: a companion's kit, as a fight would arm them (`npcGear`)
+  try { inventory = npcGear({ ...comp, id }, { items: content.items || null, cfg: content.rules?.npcStanding || {} }); } catch { inventory = []; }
   return { id: String(id), name, short: String(name).split(" (")[0].split(",")[0], isYou: false, companion: true, level,
-    sheet: { attributes: sheet.attributes || {}, subAttributes: sheet.subAttributes || {} }, skills };
+    sheet: { attributes: sheet.attributes || {}, subAttributes: sheet.subAttributes || {} }, skills, inventory };
 }
 
 export function jobPersonFor(character, id, ctx = {}) {
@@ -427,7 +429,8 @@ export function jobPersonFor(character, id, ctx = {}) {
     return { id: "player", name: character.name || "you", short: "you", isYou: true, level: num(character.level, 1),
       sheet: { attributes: character.attributes || {}, subAttributes: character.subAttributes || {} }, skills,
       wits: num(character.subAttributes?.wits, 2), regionsKnown: character.regionsKnown || {},
-      abilities: (character.abilities || []).filter(a => a?.abilityId), loyalty: 10, locationId: character.currentLocationId || null };
+      abilities: (character.abilities || []).filter(a => a?.abilityId), loyalty: 10, locationId: character.currentLocationId || null,
+      inventory: Array.isArray(character.inventory) ? character.inventory : [] };   // ⛔ CCODE-922: what they carry helps their roll, as yours helps yours
   }
   const reg = character.npcRegistry?.[id] || null;
   const authored = content.npcs?.[id] || null;
@@ -448,7 +451,10 @@ export function jobPersonFor(character, id, ctx = {}) {
     sheet: { attributes: sheet.attributes || {}, subAttributes: sheet.subAttributes || {} }, skills,
     wits: num(sheet.subAttributes?.wits, 2), regionsKnown: {},
     abilities: skills.map(s => ({ abilityId: s.id, level: Math.max(1, num(s.rank, 1)) })).filter((a, i, all) => all.findIndex(b => b.abilityId === a.abilityId) === i),
-    loyalty: Number.isFinite(bond) ? bond : num(reg?.relationship, 0), locationId: null };
+    loyalty: Number.isFinite(bond) ? bond : num(reg?.relationship, 0), locationId: null,
+    // ⛔ CCODE-922 (Erik: "make sure the active skills and worn gear are accounted for in the opposed rolls"): the fight sheet this is built from
+    // carries what they wear and carry (`npcGear`, Erik's 09-11 "they should and can use weapons and items"), and this dropped it on the way.
+    inventory: Array.isArray(sheet?.inventory) ? sheet.inventory : [] };
 }
 
 /** ⛔ EVERYONE A JOB CAN SEND: you; the people at your side (companions and company); and everyone standing in your bands, each where

@@ -218,7 +218,9 @@ export function obeying(hold, choices = []) {
 export function choicesHeld(character, turn) {
   const h = mindHold(character); if (!turn) return h;
   if (h?.depth === "commanded") turn.choices = obeying(h, turn.choices);
-  else for (const c of arr(turn.choices)) { delete c.obeys; delete c.how; if (h?.depth !== "swayed") delete c.against; if (h?.depth !== "commanded") delete c.undoes; }
+  // ⛔ CCODE-924: `against` is two things. A swayed mind's mark is true or false (`goesAgainst`); CCODE-915's is the name or id of somebody here who is
+  // in the way. Taking the field off whole took every person named against a choice off with it, in every turn with nobody's mind held.
+  else for (const c of arr(turn.choices)) { delete c.obeys; delete c.how; if (h?.depth !== "swayed" && typeof c.against === "boolean") delete c.against; if (h?.depth !== "commanded") delete c.undoes; }
   return h;
 }
 /** Whether this goes against the feeling that has them: by the GM's own mark, or because it is as bold (or as careful) as the feeling won't have. `bold` is `choosing.boldness`. Pure. */

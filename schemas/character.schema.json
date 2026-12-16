@@ -69,6 +69,11 @@
       "enum": ["she/her", "he/him", "they/them"],
       "description": "How the player asked for their character to be spoken of (Character screen, Appearance). The narration and the portraits read it; romance reads `sex`, which is a separate answer. Absent means not said. CCODE-756, 2026-12-12."
     },
+    "upCrafts": {
+      "type": "array",
+      "description": "CCODE-924: the crafts the character has up, held running until they run out (engine/activecrafts.js): `{id, name, function, rank, wardTypes, since, until, source}`, `since`/`until` in world-clock hours (`clockHours`), `source` told, raised, reflex or fight. Three at most; what has run out is dropped the next time the list is written. They count when somebody works a craft on them. Absent means nothing is up.",
+      "items": { "type": "object", "required": ["id", "until"] }
+    },
     "conditions": {
       "type": "array",
       "description": "What they are carrying that a round doesn't end (engine/conditions.js): `{id, kind, by, magnitude?, persistUntilHealed?, sinceDay}`. One of them can be of the mind (`id` and `kind` \"mind\"), and then it also carries what a person's `held` does. CCODE-808: what has hold of the character's mind (engine/mindheld.js): `depth` muddled, swayed or commanded; `by`, `byId`, `craft` and its `tier` and `level`; `words` of a command, `feeling` of a sway, `untrue` of a muddle; `holds` (how many turns running before the roll comes at an edge) and `turns` so far; `lasts`, `until` (a day) or `scene` (the place it doesn't reach past); `told` (false: they don't know it is anybody's doing); `fact` (the line in the ledger that says so).",

@@ -56,6 +56,9 @@ export function travelerCard(character, { playerKey = null, now = Date.now(), wh
   // ⛔ CCODE-359 — AND WHERE THEY ARE, at the grain a meeting needs. Erik: "Silas is about to come back to Millbrook to check on
   // everything - it would be great to have Adelheid and he meet." ⚠️ This reverses SNG-595's "no position" on his word: two
   // people cannot meet if neither world knows the other is there. A community and a place — never coordinates, never a route.
+  // ⚑ CCODE-909 (Erik, 12-15: "i need to be able to teleport to exactly where he is"): a place only this player's game made goes up as
+  // that place's own record (`placeCardOf`), where it lies included, so another world can measure the walk and go there. The place's
+  // position, never the person's, and never a route.
   if (where && (where.communityId || where.settlementId)) card.where = { ...where };
   card.updatedAt = new Date(Number(now) || Date.now()).toISOString();
   return card;
@@ -70,6 +73,23 @@ export function travelerCard(character, { playerKey = null, now = Date.now(), wh
 /** ⛔ CCODE-367 — HOW FAR "THE SAME TOWN" REACHES. Measured: `valley.millbrook` holds Archive Hollow, nine days' walk from the square,
  *  and Echo River Crossing, 0.9; `domain.deepwood` spans twenty-three. A community is a web of places, not a town. */
 export const TOWN_WALK_DAYS = 0.5;
+
+/** ⛔ CCODE-909 (Erik, 12-15, Splarf looking for Brynjar: "his screen shows that I'm nearby but mine doesn't show him… i need to be able to teleport to exactly where he is").
+ *  A place a player's own game made up in play (`character.generated.location`) is in nobody else's world. Brynjar stood on "The Coast Road Toward The Mudrun", a day from The
+ *  Crossing; his game could measure the walk to Splarf, and Splarf's could neither measure it back nor go there. So the card carries THAT PLACE'S OWN RECORD: what anybody
+ *  standing there would see, and where it lies, so another game can measure the walk and take the place in. ⚠️ It is the place's, never the character's: nothing of the save. Pure. */
+const PLACE_CARD = ["name", "regionId", "appearance", "descriptionSeed", "tags", "connections", "dangerLevel", "_mintedAs", "tier", "role", "parentId", "kind"];
+export function placeCardOf(rec) {
+  if (!rec?.name) return null;
+  const out = {};
+  for (const k of PLACE_CARD) {
+    const v = rec[k]; if (v == null || v === "") continue;
+    out[k] = typeof v === "string" ? smartClamp(v, 400) : Array.isArray(v) ? v.slice(0, 8).map(x => (typeof x === "string" ? smartClamp(x, 80) : x)) : v;
+  }
+  const w = rec.worldPos;
+  if (w && Number.isFinite(Number(w.colatitude)) && Number.isFinite(Number(w.longitude))) out.worldPos = { colatitude: Number(w.colatitude), longitude: Number(w.longitude), depth: Number(w.depth) || 0, ...(w.derivedFrom ? { derivedFrom: String(w.derivedFrom) } : {}) };
+  return out;
+}
 
 export function whereOf(character, locations = {}, { worldDay = null } = {}) {
   const id = character?.currentLocationId;
@@ -92,11 +112,18 @@ export function whereOf(character, locations = {}, { worldDay = null } = {}) {
     if (!loc?.communityId || up.communityId !== loc.communityId || !within(loc, up)) break;
     top = up;
   }
+  const made = character?.generated?.location?.[id] ? placeCardOf(loc || character.generated.location[id]) : null;   // CCODE-909
   return {
     locationId: id, placeName: loc?.name || null, communityId: loc?.communityId || null,
     settlementId: top?.id || id, settlementName: top?.name || loc?.name || null,
     sinceWorldDay: Number.isFinite(Number(worldDay)) && worldDay !== null ? Number(worldDay) : null,
+    ...(made ? { place: made } : {}),
   };
+}
+/** Where a card's place lies, for a game that may not have it: its own record if this game has one, else the place the card carries (CCODE-909). Pure. */
+export function placeOfCard(c, locations = {}) {
+  const id = c?.where?.locationId; if (!id) return null;
+  return locations?.[id] || (c.where.place?.worldPos ? { id, ...c.where.place } : null);
 }
 
 /** The key two travelers meet on: the settlement (CCODE-367 — a community can span days of walking), or the community of a card
@@ -149,7 +176,7 @@ export function travelersNear(index, { selfId = null, selfPlayerKey = null, self
     .filter(c => c?.id && c.where?.locationId && !isSelfCard(c, { playerKey: selfPlayerKey, name: selfName }, selfId)
       && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
     .map(c => {
-      const to = locations?.[c.where.locationId] || null;
+      const to = placeOfCard(c, locations);   // ⛔ CCODE-909: a place only their game made is measured by the record they carry
       const days = (from && to) ? walkingDays(from, to) : null;
       return { ...c, days: Number.isFinite(days) ? days : null };
     })
@@ -203,6 +230,7 @@ export function cardChanged(prev, next, { now = Date.now(), refreshMs = PRESENCE
   if (["name", "playerKey", "level", "origin", "background", "pronouns"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;
   // ⛔ CCODE-359: a move is a change; so is a presence that has gone stale while its player is still here, playing.
   if ((prev.where?.locationId ?? null) !== (next.where?.locationId ?? null) || meetKey(prev.where) !== meetKey(next.where)) return true;
+  if (!!prev.where?.place !== !!next.where?.place) return true;   // CCODE-909: a card that now carries its place goes up at once, not in six hours
   return !!next.where && ((Number(now) || Date.now()) - (+new Date(prev.updatedAt) || 0)) > refreshMs;
 }
 

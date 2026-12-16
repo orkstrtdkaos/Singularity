@@ -19633,6 +19633,7 @@ console.log("\n── §245 · a fellow traveler is a person the world has a rec
   const card245 = T245.travelerCard(full245, { playerKey: "pk", now: 1 });
   // ⚠️ CCODE-359 ADDED `where`, ON ERIK'S WORD ("it would be great to have Adelheid and he meet"): a town and a place, published so
   // two travelers can find each other. It is only ever what `whereOf` derives — never coordinates, a route, a pack or a bond.
+  // ⚠️ CCODE-909 (§593): for a place only their game made, `where.place` is that place's own record, where it lies included — the place's, never theirs.
   // ⚠️ CCODE-763 added `background`, their trade: who they are, so another player's GM can tell them from somebody it makes up.
   const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "background", "pronouns", "updatedAt", "where"]);
   check("§245: ⛔ the card carries nothing from the save but who they are (and, with CCODE-359, which town) — no pack, no bonds",
@@ -39219,7 +39220,7 @@ console.log("\n── §AEVI-P34 · where the other players' characters are, and
       k > 0 && /class="company-row"/.test(blk) && /class="company-badge"/.test(blk) && /class="company-action" type="button" data-meet-loc=/.test(blk) && /all\.slice\(0, 3\)/.test(blk) && /more, farther off/.test(blk) && !/as the crow flies"\s*:\s*""\}<\/span>/.test(blk)); }
   const appSrc = rd("app.js");
   check("§AEVI-P34: the play screen offers 'go meet them' and the party panel 'plan the way', both through the journey planner",
-    /data-meet-loc=/.test(appSrc) && /go meet them/.test(appSrc) && /plan the way/.test(appSrc) && /if \(planJourneyTo\(loc, \{ said: [^}]*\}\)\) return;/.test(appSrc) && /await travelTo\(loc\);/.test(appSrc));
+    /data-meet-loc=/.test(appSrc) && /go meet them/.test(appSrc) && /plan the way/.test(appSrc) && /if \(planJourneyTo\(loc, \{ said(?:: [^}]*)? \}\)\) (?:return;|\{)/.test(appSrc) && /await travelTo\(loc\);/.test(appSrc));   // CCODE-909: the planned trip then asks to set out (§593)
 }
 
 console.log("\n── §AEVI-GLOBE · the opening globe lights each other traveller where their card says they are ──");
@@ -45786,6 +45787,36 @@ console.log("\n── §592 · the check on a telling catches a clue its file do
   check("§592: …it is logged like the rest (an older log just starts counting), and the telling is checked whenever a question is open, even with little on the record",
     log592.new === 1 && log592.log[0].thread === "m12" && log592.dropped === 3
     && /if \(list\.length < CHECK\.few && !cases\.length\) return;/.test(A592) && /names: whoIsWho\(turn\.names\), cases \}\)\.then/.test(A592) && /is a clue its file doesn't have, for/.test(A592));
+}
+
+/* ═════ §593 — ANOTHER PLAYER'S MADE-UP PLACE GOES ON THEIR CARD, SO THEY CAN BE SEEN, MET AND REACHED (CCODE-909) ═════ */
+// Erik, 12-15, playing Splarf while another player played Brynjar: "his screen shows that I'm nearby but mine doesn't show him. plus when he says travel to them it does nothing. I think the machine
+// screen's locations need an update and i need to be able to teleport to exactly where he is." Brynjar stood on "The Coast Road Toward The Mudrun", a place only his game had made, a day
+// from The Crossing where Splarf stood: Brynjar's game measured the walk to Splarf, and Splarf's had nothing to measure from. And "go meet them" only put a plan in the quest log.
+console.log("\n── §593 · another player's made-up place goes on their card, so they can be seen, met and reached (CCODE-909) ──");
+{
+  const T593 = await import("../engine/travelers.js");
+  const crossing = rj("content/packs/valley/locations/the_crossing.json");   // where it really is
+  const road = { id: "gen-coast-road", name: "The Coast Road Toward The Mudrun", regionId: "the_center", appearance: "A rutted coast road runs between low dunes.", connections: ["the_crossing"], _mintedAs: "transit",
+    worldPos: { colatitude: 0.6, longitude: 167.1, depth: 0, derivedFrom: "the_crossing" }, spectrum: { chaos_order: -0.1 }, _gen: { type: "location", engagementScore: 4 } };
+  const brynjar = { id: "char-b", name: "Brynjar", playerKey: "pk-b", currentLocationId: "gen-coast-road", generated: { location: { "gen-coast-road": road } }, inventory: [{ name: "a knife" }] };
+  const w = T593.whereOf(brynjar, { the_crossing: crossing, "gen-coast-road": road }, {}), card = T593.travelerCard(brynjar, { playerKey: "pk-b", where: w });
+  check("§593: ⛔ a place a player's own game made goes on their card as the place's record (what anybody there would see, and where it lies), and nothing of the character's",
+    w.place?.name === road.name && w.place.worldPos.longitude === 167.1 && w.place.appearance === road.appearance && !("spectrum" in w.place) && !("_gen" in w.place)
+    && !JSON.stringify(card).includes("knife") && !T593.whereOf({ ...brynjar, currentLocationId: "the_crossing" }, { the_crossing: crossing }, {}).place);
+  const idx = { travelers: { [card.id]: { ...card, updatedAt: new Date().toISOString() } } };
+  const seen = T593.travelersNear(idx, { selfId: "char-s", fromLocationId: "the_crossing", locations: { the_crossing: crossing }, maxDays: 3 });
+  check("§593: …so a game that has never heard of that place measures the walk to them by it, and they are nearby (Splarf at The Crossing sees Brynjar, about a day off)",
+    seen.length === 1 && seen[0].name === "Brynjar" && seen[0].days > 0 && seen[0].days <= 3 && T593.placeOfCard(seen[0], {})?.name === road.name);
+  check("§593: …and a card that now carries its place goes up at once, not six hours later",
+    T593.cardChanged({ ...card, where: { ...card.where, place: undefined }, updatedAt: new Date().toISOString() }, card, { now: Date.now() }) && !T593.cardChanged({ ...card, updatedAt: new Date().toISOString() }, card, { now: Date.now() }));
+  const A593 = rd("app.js");
+  check("§593: …the play screen offers to go to them there, takes that place into this world first (with the bookkeeping every place made in play carries, which the GM's living-world block reads), and \"go meet them\" asks to set out instead of only filing a plan",
+    /c\.days != null && \(CONTENT\.locations\?\.\[c\.where\.locationId\] \|\| c\.where\.place\)/.test(A593) && /await takeInTheirPlace\(card\), to = loc \? CONTENT\.locations\[loc\] : null/.test(A593)
+    && /askYes\(`Set out for \$\{to\.name\} now\?[^`]*`, \{ yes: "Set out", no: "Not yet" \}\)\) await setOutOnJourney\(\);/.test(A593) && /rec\._gen = mintedLocationGen\(\{[^\n]*\}\);\n  return commitGeneratedLocation\(id, rec\) \? id : null;/.test(A593));
+  check("§593: …and Machine lists every other player's character where they last were, with a jump to that very place (read from their save in developer play when an older card doesn't carry it)",
+    /<span class="mach-label">Go to a player<\/span>/.test(A593) && /const id = await takeInTheirPlace\(card, \{ dev: true \}\);/.test(A593) && /fetchRemoteCharacter\(card\.playerKey, card\.id\)\)\?\.generated\?\.location\?\.\[id\]/.test(A593)
+    && /fetchRepoJSON\(TRAVELERS_PATH\)/.test(A593));
 }
 
 /* ══════════ REPORT ══════════ */

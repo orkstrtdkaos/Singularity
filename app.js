@@ -154,7 +154,7 @@ import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays,
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
@@ -164,7 +164,7 @@ import { asksOffRoad, standIn, walkedPast } from "./engine/overland.js";   // CC
 import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
-import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
+import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.32";
+const APP_VERSION = "2.39.33";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4955,6 +4955,16 @@ function renderMachine() {
         <button class="btn secondary" id="mach-jump-go">Jump &amp; play</button>
         <span class="hint" id="mach-jump-msg">at ${esc(CONTENT.locations[character.currentLocationId]?.name || character.currentLocationId || "—")}</span>
       </div>
+      <div class="mach-lever"><span class="mach-label">Go to a player</span>${(() => {
+        // ⛔ CCODE-909 (Erik, 12-15: "the machine screen's locations need an update and i need to be able to teleport to exactly where he is"): every other player's character, where
+        // they last were, and a jump to that very place, taken into this world first when only their game had it.
+        const rows = travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name, fromLocationId: character.currentLocationId, locations: CONTENT.locations || {}, withinMs: 30 * 86400000 });
+        if (!rows.length) return `<span class="hint">${sharedTravelers.index ? "Nobody else has been seen anywhere in the last month." : "Where the others are hasn't been read yet."}</span>`;
+        return rows.slice(0, 12).map(c => `<div><button class="btn secondary" data-mach-player="${esc(c.id)}">${esc(c.name)}</button> <span class="hint">at ${esc(c.where.placeName || c.where.locationId)}${CONTENT.locations?.[c.where.locationId] ? "" : " (a place their game made)"}${c.days != null ? `, ${esc(nearWords(c.days))}` : ""} · seen ${esc(agoWords(+new Date(c.updatedAt) || 0))}</span></div>`).join("");
+      })()}
+        <button class="btn secondary" id="mach-players-fresh">↻ Where everyone is now</button>
+        <span class="hint" id="mach-players-msg"></span>
+      </div>
       <div class="mach-lever"><span class="mach-label">Know</span>
         <button class="btn secondary" id="mach-know-all">Know everything (${totalLocs} places)</button>
         <button class="btn secondary" id="mach-know-none">Know nothing (reset to here)</button>
@@ -5162,6 +5172,21 @@ function renderMachine() {
     const r = devJumpTo((document.getElementById("mach-jump").value || "").trim());
     if (r.ok) enterPlay(); // land straight in play at the new location
     else { const m = document.getElementById("mach-jump-msg"); if (m) m.textContent = r.msg; }
+  };
+  // ⛔ CCODE-909: to exactly where another player is
+  for (const b of document.querySelectorAll("[data-mach-player]")) b.onclick = async () => {
+    const card = sharedTravelers.index?.travelers?.[b.dataset.machPlayer] || null, m = document.getElementById("mach-players-msg");
+    b.disabled = true;
+    const id = await takeInTheirPlace(card, { dev: true });
+    if (!id) { b.disabled = false; if (m) m.textContent = `Where ${card?.name || "they"} stands can't be found from here.`; return; }
+    const r = devJumpTo(id);
+    if (r.ok) { markDevAction(`went to where ${card.name} is`); enterPlay(); } else { b.disabled = false; if (m) m.textContent = r.msg; }
+  };
+  const playersFresh = document.getElementById("mach-players-fresh");
+  if (playersFresh) playersFresh.onclick = async () => {
+    playersFresh.disabled = true;
+    try { const ix = await fetchRepoJSON(TRAVELERS_PATH); if (ix) sharedTravelers = { ...sharedTravelers, index: ix }; } catch (err) { console.warn("[travelers] not read:", err?.message); }
+    renderMachine();
   };
   const knowAll = document.getElementById("mach-know-all");
   if (knowAll) knowAll.onclick = () => { devKnowEverything(); renderMachine(); };
@@ -21108,6 +21133,18 @@ function otherTravelersNear(opts = {}) {
     fromLocationId: character.currentLocationId, locations: CONTENT.locations || {}, ...opts }); } catch { return []; }
 }
 const nearWords = (days) => days < 0.5 ? "a short walk away" : `about ${daysWords(days)} away`;
+/** ⛔ CCODE-909 (Erik, 12-15: "i need to be able to teleport to exactly where he is"). The place another player stands, taken into this world when only theirs had it: from the record
+ *  their card carries, or, in developer play, for a card put up before cards carried one, from their own save, read and not kept. → the place's id here, or null. */
+async function takeInTheirPlace(card, { dev = false } = {}) {
+  const id = card?.where?.locationId; if (!id) return null;
+  if (CONTENT.locations?.[id]) return id;
+  let rec = card.where.place ? { ...card.where.place } : null;
+  if (!rec && dev && card.playerKey) { try { const made = (await fetchRemoteCharacter(card.playerKey, card.id))?.generated?.location?.[id]; rec = made ? placeCardOf(made) : null; } catch { rec = null; } }
+  if (!rec?.name) return null;
+  // the place is this world's from now on, and carries this world's bookkeeping, as every place made in play does (the GM's living-world block reads it)
+  rec._gen = mintedLocationGen({ locationId: rec.worldPos?.derivedFrom || rec.connections?.[0] || null, day: null, hint: `where ${String(card.name || "another player").slice(0, 60)} was` });
+  return commitGeneratedLocation(id, rec) ? id : null;
+}
 /** CCODE-762: the places a search on the globe can find — heard of, and somewhere on it. */
 function findablePlaces() {
   return Object.entries(CONTENT.locations || {}).filter(([id, l]) => l?.name && Number.isFinite(Number(l.worldPos?.colatitude)) && Number.isFinite(Number(l.worldPos?.longitude)) && isPlaceKnown(character, id, CONTENT.locations))
@@ -32480,9 +32517,9 @@ function renderPlay(turn, opts = {}) {
       try { here359 = travelersHere(sharedTravelers.index, { selfId: character.id, self: character, where: whereOf(character, CONTENT.locations || {}) }); } catch { here359 = []; }
       if (!here359.length) {
         // ⛔ AEVI 12-12 (P34): nobody in this town — but a friend's character a short walk away is worth one line and a way to go.
-        const near = otherTravelersNear({ maxDays: NEARBY_WALK_DAYS }).filter(c => c.days != null && CONTENT.locations?.[c.where.locationId]);
+        const near = otherTravelersNear({ maxDays: NEARBY_WALK_DAYS }).filter(c => c.days != null && (CONTENT.locations?.[c.where.locationId] || c.where.place));   // CCODE-909: or a place only their game made, which their card carries
         if (!near.length) return "";
-        return `<div class="traveler-here">${near.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(c.name)} is at ${esc(c.where.placeName || c.where.settlementName || "a place nearby")}, ${esc(nearWords(c.days))}</span> <button class="link-btn" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}">go meet them</button>`).join("<br>")}</div>`;
+        return `<div class="traveler-here">${near.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(c.name)} is at ${esc(c.where.placeName || c.where.settlementName || "a place nearby")}, ${esc(nearWords(c.days))}</span> <button class="link-btn" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}">go meet them</button>`).join("<br>")}</div>`;
       }
       return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">meet ${here359.length === 1 ? esc(String(here359[0].name || "them").split(" ")[0]) : "them"}: start or join a shared scene</button></div>`;
     })()}
@@ -33438,11 +33475,18 @@ function renderPlay(turn, opts = {}) {
   // ⛔ AEVI 12-12 (P34): "go meet them" / "plan the way" — the journey planner by the roads and gates this character knows, or a short walk.
   // ⛑ CCODE-763: a day or more is planned and waits; a short walk is asked about first, because walking it ends the scene here.
   document.querySelectorAll("[data-meet-loc]").forEach(b => b.onclick = async () => {
-    const loc = b.dataset.meetLoc, to = CONTENT.locations?.[loc];
-    if (!to || busy) return;
+    if (busy) return;
     if (activeEnc()) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Not while this is going on. Finish here first." }); return; }
-    if (planJourneyTo(loc, { said: b.dataset.meetSaid || null })) return;
-    if (await askYes(`Walk to ${to.name}? ${b.dataset.meetWho || "They"} was last seen there. The scene here ends.`)) await travelTo(loc);
+    const who = b.dataset.meetWho || "They", said = b.dataset.meetSaid || null, card = sharedTravelers.index?.travelers?.[b.dataset.meetCard] || null;
+    const loc = CONTENT.locations?.[b.dataset.meetLoc] ? b.dataset.meetLoc : await takeInTheirPlace(card), to = loc ? CONTENT.locations[loc] : null;   // CCODE-909
+    if (!to) return;
+    if (planJourneyTo(loc, { said })) {
+      // ⛔ CCODE-909 (Erik, 12-15: "when he says travel to them it does nothing"). The plan went into the quest log and the screen stayed as it was. Now it asks, and goes.
+      const plan = character.journey;
+      if (plan?.destId === loc && !plan.underway && await askYes(`Set out for ${to.name} now? ${who} was last seen there, ${waysBrief833(plan, { away: true })}. The scene here ends.`, { yes: "Set out", no: "Not yet" })) await setOutOnJourney();
+      return;
+    }
+    if (await askYes(`Walk to ${to.name}? ${who} was last seen there. The scene here ends.`)) await travelTo(loc);
   });
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
   if (meetBtn) meetBtn.onclick = () => lookForParty("No shared scene is open here yet. Start one they can join?");

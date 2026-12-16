@@ -12,10 +12,11 @@ export function partName(text) {
   return line.split(/\s*[(:]|\s+[—–-]\s/)[0].trim().slice(0, 90) || "(no heading)";   // prose-cap-ok: a label in a log
 }
 
-/** tierParts' lists, in the order they are sent (`now` is there only with `?slots=2`). → [{ block, tier, text, row? }]; two with one heading are numbered. `rowOf` (CCODE-827): which row of the registry a text came from. Pure. */
+/** tierParts' lists, in the order they are sent (`now` is there only with `?slots=2`), or the scene order's (`sceneBlocks().parts`, CCODE-935: character, place, scene, now, player).
+ *  → [{ block, tier, text, row? }]; two with one heading are numbered. `rowOf` (CCODE-827): which row of the registry a text came from. Pure. */
 export function promptParts(tiers, rowOf = null) {
   const seen = {}, out = [];
-  for (const tier of ["system", "world", "scene", "state", "now", "player"]) for (const text of tiers?.[tier] || []) {
+  for (const tier of ["system", "character", "world", "place", "scene", "state", "now", "player"]) for (const text of tiers?.[tier] || []) {
     const name = partName(text), n = (seen[name] = (seen[name] || 0) + 1);
     const row = rowOf?.(text)?.key;
     out.push({ block: n > 1 ? `${name} #${n}` : name, tier: tier === "system" ? "rules" : tier, text: String(text ?? ""), ...(row ? { row } : {}) });

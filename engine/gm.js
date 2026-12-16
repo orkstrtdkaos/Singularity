@@ -14,7 +14,7 @@ import { recoveryEnergy } from "./progression.js";
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { shownFacts } from "./claims.js";   // CCODE-764
 import { GM_CONTEXT } from "./gm_registry.js";   // ⛔ CCODE-827: the rows say the last part themselves. The two files need each other, so neither may use the other while it is being loaded
-import { lastPart, byChange } from "./slots.js";
+import { lastPart, byChange, sceneTiers } from "./slots.js";
 import { TOLD } from "./truth.js";   // CCODE-798
 
 const GM_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG set in the Valley of Echoes — a post-de-technologizing world of nanite-mediated power systems, fifteen years after humanity chose to step back from its own technology.
@@ -676,7 +676,9 @@ ${abilityGrantDetail}`);
   if (claimsDetail) state.push(`## WHAT PEOPLE CLAIM (said, and NOT shown: each is that person's word, in this telling and every later one, until a beat shows it — see CLM)\n${claimsDetail}`);
   if (heldDetail) state.push(`## WHAT IS HELD TRUE (NOT SO, whatever people believe: what the character has told others, and what a craft has made hold — see HLD)\n${heldDetail}`);
   if (claimsAskDetail) state.push(`## WHAT PEOPLE HAVE CLAIMED TO THE CHARACTER (said, and not shown. This record doesn't tell you whether an open one is so, and the player may be asking exactly that: say whose word it is, and that finding out is play)\n${claimsAskDetail}`);
-  state.push(`## CHARACTER\n${characterSheetSummary(character)}`);
+  // ⛔ CCODE-935 (prompt diet §4): in the scene order the sheet is the character's tier, and the bars, which move nearly every beat, are told after the cache.
+  if (order === "scene") { state.push(`## CHARACTER\n${characterSheetSummary(character, { bars: false })}`); state.push(`## CHARACTER, NOW\n${barsSaid(character)}`); }
+  else state.push(`## CHARACTER\n${characterSheetSummary(character)}`);
   if (character.chronicle?.length) state.push(`## CHRONICLE (this character's story so far)\n${character.chronicle.slice(-TOLD.story).join("\n")}`);
   if (lastSceneDetail) state.push(`## HOW THE SCENE BEFORE ENDED (the player has read this; go on from it. Somebody who left has left, and what was put down or kept stays so. The player has done nothing since but what this turn says they do)\n${lastSceneDetail}`);   // CCODE-796 (F178)
   if (recentTurns?.length) state.push(`## THIS SCENE SO FAR (oldest first — YOU is the player's own words, kept verbatim)\n${renderSceneHistory(recentTurns)}`);
@@ -703,7 +705,25 @@ export function buildTiers(ctx, order = "today") { // registry:internal
 }
 
 /** What the GM had in front of it about THIS story, for `namesNotShown` (CCODE-788). Not the rules: the people in their examples are nobody's. Pure. */
-const shownTo = (t) => [t.world, t.scene, t.state, t.now, t.player].filter(x => x != null).join("\n");
+const shownTo = (t) => [t.character, t.place, t.world, t.scene, t.state, t.now, t.player].filter(x => x != null).join("\n");
+
+/** ⛔ CCODE-935 (prompt diet §3): each scene's copy of tiers 2 to 4, by whose scene it is, while this page is open. Nothing goes in the save: a reload mid-scene
+ *  takes a new copy, which is one more write. */
+const HELD = new Map();
+/** The scene order's blocks for one telling: the copy this scene took at its first beat, or a new one, and what changed since. `fresh`: this is the scene's
+ *  first beat. `key`: whose scene (the character's id; a shared scene's own). `keep: false` reads the copy and leaves it as it was (a side-by-side telling).
+ *  Changes `hold` unless told not to. → { character, place, scene, now, player, taken } */
+export function sceneBlocks(ctx, { fresh = false, key = ctx?.character?.id ?? null, hold = HELD, keep = true } = {}) {
+  const got = sceneTiers(tierParts(ctx, "scene"), ctx, GM_CONTEXT, hold.get(key) || null, { fresh, key, where: ctx?.location?.id ?? null });
+  if (keep) { if (String(key).startsWith("party|")) for (const k of hold.keys()) if (String(k).startsWith("party|") && k !== key) hold.delete(k); hold.set(key, got.held); }
+  const j = (l) => l.join("\n\n");
+  return { character: j(got.character), place: j(got.place), scene: j(got.scene), now: j(got.now), player: j(got.player), taken: got.taken,
+    parts: { character: got.character, place: got.place, scene: got.scene, now: got.now, player: got.player } };
+}
+/** The system blocks a telling is sent, in either shape: GM_SYSTEM always first and alone, then the tiers, then what is never cached. Pure. */
+export const blocksOf = (t) => (t.place != null
+  ? [{ text: GM_SYSTEM }, { text: t.character }, { text: t.place }, { text: t.scene }, { text: t.now, now: true }]
+  : [{ text: GM_SYSTEM }, { text: t.rules }, { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }]).filter(b => b.text && b.text.trim());
 
 /** SNG-081: render scene history as an actual DIALOGUE — the player's own words kept VERBATIM (they
  *  are short and load-bearing: a promise, a name, a flirtation, a threat), only the GM's prose
@@ -735,14 +755,16 @@ export function refilledNote(c = {}) {
     ? ` (⚠️ they reached level ${r.level} just now, and the bars were refilled as its reward. That is ALL it did: a wound, a break, a poison or a weariness the story gave them STILL STANDS until the story mends it. Tell the body as it is)`
     : "";
 }
-function characterSheetSummary(c) {
+/** The bars as they stand, with what they mean. One line: in the scene order it is told every beat (CCODE-935). */
+const barsSaid = (c) => `Health ${c.health}/${c.maxHealth}, energy ${c.energy}/${c.maxEnergy}${c.energy <= 0 ? " (EXHAUSTED — everything is harder until they rest)" : ""}${refilledNote(c)}.`;
+function characterSheetSummary(c, { bars = true } = {}) {
   const abil = (c.abilities || []).map(a => `${a.abilityId} (rank ${a.level})`).join(", ") || "none yet";
   const attrs = c.subAttributes
     ? `strength ${c.subAttributes.strength}, agility ${c.subAttributes.agility}, reason ${c.subAttributes.reason}, insight ${c.subAttributes.insight}, presence ${c.subAttributes.presence}, rapport ${c.subAttributes.rapport}, craft ${c.subAttributes.craft}, wits ${c.subAttributes.wits}`
     : `physical ${c.attributes.physical}, mental ${c.attributes.mental}, social ${c.attributes.social}, practical ${c.attributes.practical}`;
   let s = `${c.name}${c.pronouns ? ` (${c.pronouns} — always)` : ""} — ${c.origin} origin, ${c.background}, level ${c.level}. ` +
     `Attributes: ${attrs}. ` +
-    `Health ${c.health}/${c.maxHealth}, energy ${c.energy}/${c.maxEnergy}${c.energy <= 0 ? " (EXHAUSTED — everything is harder until they rest)" : ""}${refilledNote(c)}. Abilities: ${abil}. ` +
+    `${bars ? `${barsSaid(c)} ` : ""}Abilities: ${abil}. ` +
     `Spectrum fingerprint: ${JSON.stringify(c.alignment || {})}`;
   if (c.bio) {
     const b = c.bio;
@@ -998,18 +1020,15 @@ export function wholeTelling(turn) {
   return turn;
 }
 
-export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`); CCODE-869: the cached one unless asked
+export async function gmTurn(ctx, { tier = "standard", order = "scene", fresh = false, keep = true } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`); CCODE-869: the cached one unless asked; CCODE-935: the scene's · `fresh`: the scene's first beat
   const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
   // turn (resolution + words + time) is the UNCACHED user message after the last breakpoint.
-  const t = buildTiers(ctx, order);
+  const t = order === "scene" ? sceneBlocks(ctx, { fresh, keep }) : buildTiers(ctx, order);
   // ⛔ CCODE-923: the fixed rules are a block of their own, under their own mark. They are the same for every character and every player, so the cache that
   //  holds them is read by every session on the same key; joined to this character's rules they were written again by everyone, at every session's start.
-  const systemBlocks = [
-    { text: GM_SYSTEM }, { text: t.rules },
-    { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }
-  ].filter(b => b.text && b.text.trim());
+  const systemBlocks = blocksOf(t);
   // SNG-242 §5: the player's quality tier. "rich" routes to gm-narrate-rich (flagship + a fuller budget) and
   // asks for the beautiful telling of THIS beat — same outcome/ops/scene, richer prose. The directive rides the
   // UNCACHED user message (after the last cache breakpoint), so it never disturbs the prompt cache.
@@ -1100,8 +1119,10 @@ export async function finishTelling(turn, { raw = "", userContent = "", opts = {
  *  It is asked a second time only for a reply that cannot be read, or one told to "you" where everybody reads it. Throws when there is no telling to be had: the
  *  choices stand, and the table says so. Returns `{ result, calls }`. */
 export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {}) {
-  const t = buildTiers({ ...ctx, partyDetail: null }, "cheap"), ask = roundMessage(scene, opts);   // the party block is for a telling that has one reader; CCODE-869: in the cached order
-  const systemBlocks = [{ text: GM_SYSTEM }, { text: t.rules }, { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }].filter(b => b.text && b.text.trim());
+  // the party block is for a telling that has one reader; CCODE-869: in the cached order · CCODE-935: the shared scene's own copy, taken at its first round
+  //  The three of the teller's own last part that the scene order caches (how they think, the open questions, the names taken) were never sent with a round: still not.
+  const t = sceneBlocks({ ...ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null }, { key: `party|${scene?.sceneId ?? "?"}` }), ask = roundMessage(scene, opts);
+  const systemBlocks = blocksOf(t);
   let calls = 0, meta = null;
   const send = async (messages, task = "party-round", more = {}) => { calls++; return call(messages, { task, systemBlocks, cacheKey: "singularity-runtime", ...more, onMeta: m => { meta = m; } }); };
   const read = (raw) => readRound(untagTurn(parseLooseJSON(raw)), scene);

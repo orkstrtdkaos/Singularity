@@ -18,7 +18,7 @@ import { stageNow, placeMeant, questPlaces, questPlaceIn, assumesThere, questPoi
 import { resolveNames, namesTold, countNames, tagsSaid, whichOne, whoIsWho, spelled, spelledRows } from "./engine/tags.js";   // CCODE-822: names that know who they are
 import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from "./engine/slots.js";   // CCODE-827: the prompt in fixed places, behind a switch
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
-import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, gmRound, tierParts, sceneBlocks, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.56";
+const APP_VERSION = "2.39.57";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12991,8 +12991,9 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const before793 = minded || foeMinded ? { ...turnCtx354, npcMindDetail: null, foeMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
   const order827 = orderNow();   // CCODE-827: today's, unless a developer's address says otherwise
   const before827 = order827 === "today" || !orderAsked() ? null : { ...turnCtx354, ...structuredClone(asWas) };   // CCODE-869: only when an order was asked for, or every turn would copy the whole save
-  if (isDevMode()) try { const sent = tierParts(turnCtx354, order827), parts = promptParts(order827 === "cheap" ? { ...sent, ...byChange(sent, turnCtx354, GM_CONTEXT) } : sent, t => rowFor(t, turnCtx354, GM_CONTEXT)), mine = _promptWas?.id === character.id && _promptWas.order === order827 ? _promptWas.parts : null; countPrompt(character._promptBlocks = character._promptBlocks || {}, parts, mine); _promptWas = { id: character.id, order: order827, parts }; } catch (err) { console.warn("[prompt log]", err?.message); }   // CCODE-821
-  const result = await gmTurn(turnCtx354, { tier, order: order827 });
+  const fresh935 = !sceneTurns.length;   // CCODE-935: the scene's first beat, when its copy is taken
+  if (isDevMode()) try { const sent = order827 === "scene" ? sceneBlocks(turnCtx354, { fresh: fresh935, keep: false }).parts : tierParts(turnCtx354, order827), parts = promptParts(order827 === "cheap" ? { ...sent, ...byChange(sent, turnCtx354, GM_CONTEXT) } : sent, t => rowFor(t, turnCtx354, GM_CONTEXT)), mine = _promptWas?.id === character.id && _promptWas.order === order827 ? _promptWas.parts : null; countPrompt(character._promptBlocks = character._promptBlocks || {}, parts, mine); _promptWas = { id: character.id, order: order827, parts }; } catch (err) { console.warn("[prompt log]", err?.message); }   // CCODE-821
+  const result = await gmTurn(turnCtx354, { tier, order: order827, fresh: fresh935 });
   if (isDevMode()) toldInOrder(result, order827, before827, tier);
   busy = false;
   if (!result.ok && character.askingAlong) asksSent(character, null, null);   // CCODE-797: nobody has heard it yet
@@ -13546,7 +13547,7 @@ function wireMind() {
   const other = el.querySelector("[data-mind-other]"), { ctx: before793 } = m;
   if (other) other.onclick = async () => {
     const mine = character; m.asking = true; m.failed = null; paintMind();
-    const r = await gmTurn(before793, { tier: m.tier, order: m.turn?._order || "cheap" }).catch(err => ({ ok: false, error: err?.message }));
+    const r = await gmTurn(before793, { tier: m.tier, order: m.turn?._order || "scene", keep: false }).catch(err => ({ ok: false, error: err?.message }));   // CCODE-935: it reads the scene's copy and leaves it
     m.asking = false;
     if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(trialOf(m), { who: m.minds.map(x => x.who).join(" and ") || "the Canon keeper", mind: m.minds.length > 1 ? m.minds.map(x => ({ who: x.who, ...x.mind })) : m.minds[0]?.mind || m.kept.truths.map(t => smartClamp(t.text, 160)), withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
     else m.failed = r.error || "the reply came back empty";
@@ -13564,8 +13565,10 @@ function wireMind() {
  * fresh every beat: about 55,000 of the 91,000 characters of Splarf's context changed only with the scene and were never read back. A developer's `?slots=0` tells a
  * turn as it was, `?slots=1` in fixed slots alone, and either one opens the side by side. Before:
  * ⛔ NOBODY PLAYS WITH IT UNASKED: without `?slots=` in a developer's address every prompt is what it was, letter for letter. `?slots=1`: the part sent fresh every turn stands in fixed places. `?slots=2`: that, and what changes every turn
- * comes out of the cached part. At a party's table it stays as it was. Every telling in developer play is counted under its order, so the two can be held side by side. */
-const orderNow = () => { try { const n = new URLSearchParams(location.search).get("slots"); return isDevMode() && !tableOn() ? { 0: "today", 1: "slots" }[n] || "cheap" : "cheap"; } catch { return "cheap"; } };
+ * comes out of the cached part. At a party's table it stays as it was. Every telling in developer play is counted under its order, so the two can be held side by side.
+ * ⛔ CCODE-935 (Aevi's prompt diet, Q47): THE SCENE ORDER IS EVERYBODY'S NOW. The scene is copied at its first beat and the copy is what is cached; what changes after
+ * that is told after the cache, in SINCE THIS SCENE BEGAN (`slots.js` sceneTiers). `?slots=2` is the order before it. */
+const orderNow = () => { try { const n = new URLSearchParams(location.search).get("slots"); return isDevMode() && !tableOn() ? { 0: "today", 1: "slots", 2: "cheap" }[n] || "scene" : "scene"; } catch { return "scene"; } };
 /** Whether a developer's address asked for an order, which is when a turn can be told the old way beside it. */
 const orderAsked = () => { try { return isDevMode() && !tableOn() && new URLSearchParams(location.search).has("slots"); } catch { return false; } };
 let _orderTold = null;   // the last turn told in another order, for the side by side: never saved

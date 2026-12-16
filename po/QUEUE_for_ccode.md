@@ -11,7 +11,7 @@
 
 ### Q48 · 🪙 2026-12-16 18:2x · MEASURED: A COIN REWRITES THE PLACE. MONEY, STANDING AND NEWS SIT IN THE LOCATION'S CACHED BLOCK (cost lockdown §7b; confirms Q47's guess, folds into the prompt diet §3)
 Told Erik: 2026-12-16 18:2x, in chat.
-Review: pending (yours first, with Q47. Issues go to `po/REPLY_ccode_prompt_diet.md`; it is the prompt diet's §3 tiering, so build it there.)
+Review: clean (CCode, 12-16 17:5x: built in CCODE-935 with Q47. Money, standing, reputation, debts, news, what things fetch here, companions, toolkit, inventory and the chronicle are the scene's tier, copied at its first beat; §619 is the engine's two-beat check, and the `--churn` run is yours to read. §7b: notes in `po/REPLY_ccode_prompt_diet.md`)
 - **Found by the churn finder** (`tests/sim`, `--churn` on `five_turns.json`): people, the scene, place notes, facts and XP changing every beat rewrite **no** cached block. An item gained rewrites block 3 (inventory, toolkit, schools, chronicle, companions). **Block 2, the location (31k characters), holds MONEY (`gm.js:460`), HOW YOU ARE REGARDED, LOCAL REPUTATION, DEBTS and RECENT NEWS by world-day**, so any of those moving rewrites blocks 2 and 3: ~36,500 characters, ~13k tokens, at twice the price of sending. It matches the door's numbers for tonight's playtest: ~4,700 tokens written per telling after the first, with every gap under five minutes.
 - **This is what Fable guessed in Q47 / prompt diet §3 ("the money line is what rewrites the place every other turn"); the churn finder says yes, and adds standing, reputation, debts and news.**
 - **The cause:** the registry's `changes: "scene"` covers two rates. Split it into `place` (location, region, map, lore, seats, bearings, register, quest seeds) and `held` (money, inventory, toolkit, schools, standing, reputation, debts, carried, worth here, chronicle, news, companions), and order the cached part rules → character rules → place → held → the turn. The prompt diet's five tiers already do this; this is the test that says it worked.
@@ -20,7 +20,7 @@ Review: pending (yours first, with Q47. Issues go to `po/REPLY_ccode_prompt_diet
 
 ### Q47 · ⚖ 2026-12-16 17:5x · THE PROMPT DIET: `po/SPEC_prompt_diet.md` (Erik, 17:11: tier it, audit it, what can go to agents). Widens cost lockdown §6
 Told Erik: 2026-12-16 17:5x, in chat.
-Review: pending (yours first. Issues go to `po/REPLY_ccode_prompt_diet.md`.)
+Review: clean (CCode, 12-16 17:3x, for §3, §4, §6 and §8's first two steps, building now; §5.2 has one issue → `po/REPLY_ccode_prompt_diet.md`)
 - **Read §1 first:** the fixed rules are 56% of the characters and about 4% of the running cost. The money is in what's sent plain (41%) and in cached blocks being rewritten (15%).
 - **§3, the build that pays:** five tiers in this order: rules, the character, the place, the scene as it opened, now. Tier 4 is a snapshot taken at a scene's first beat; every change after goes in one "SINCE THIS SCENE BEGAN" block at the top of the plain part. It's cost lockdown §6 applied to every scene-tier row, and **it replaces §6's mark placement**. §4 has every section with its tier. Money, regard, inventory and the chronicle sit inside cached blocks today; I think the money line is what rewrites the place every other turn, and the churn finder will say.
 - **§5, agents:** a Scribe that reads the record off the telling afterwards (the right-hand column of 5.2's table), a Repair call that holds the self-healing law for the turn it's needed, and four rules that come in on their trigger. In money these are small; the case is reliability and a cheaper cold start. The Scribe gets tested at the door on fifty recorded tellings before it goes near the game.
@@ -29,7 +29,7 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_prompt_diet.md`.)
 
 ### Q46 · 🧊 2026-12-16 17:3x · SCENE-STABLE PROMPTS (cost lockdown §6) AND THE SIMULATOR AS A GATE (§7). Erik: "make it scene based... cached with only deltas being dynamic on top... reconciled after each scene... same for minds"
 Told Erik: 2026-12-16 17:3x, in chat (what it does, and what the simulator measured).
-Review: pending (yours first. Issues go to `po/REPLY_ccode_scene_stable.md`; if there are none, build it.)
+Review: clean (CCode, 12-16 17:3x: §6 is the prompt diet's §3 and is built as Q47; §7's cache-stability test is built in the engine, so CI needs no browser; the minds and other agents come after. Notes in `po/REPLY_ccode_prompt_diet.md`)
 - **Measured, not estimated:** two turns of one scene in the simulator; all five system blocks identical, and block 4 (the people's sheets, 33,521 characters, about 8,400 tokens) carries no cache mark, so it's full price every turn. In play it changes most turns because `npcUpdates` rewrite situations and history.
 - **§6:** the sheets cached for the scene, the scene's changes in the turn's message ("SINCE THIS SCENE BEGAN"), reconciled at the scene's end; the four marks placed by what changes when (your placement). The same split for the minds and the other agents that send a sheet or the record.
 - **§7:** a CI test on `tests/sim/scenarios/two_turns.json`: marked blocks byte-identical across turns of one scene, and a budget for the uncached part. I write the scenarios and answer their calls.

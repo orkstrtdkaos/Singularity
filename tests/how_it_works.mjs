@@ -39947,7 +39947,7 @@ console.log("\n── §461 · who the others are, what a telling gave them, and
   check("§461: what they themselves did on their own turn may be shown", !hits("Vell asks the mast-keeper what was sealed under the stay.").length && !V.voicesPartner(live, []).length);
   // ⛔ ERIK, 12-12 (Aevi's addendum 2): "We have to let the GM tell the stories and reactions of the other characters… the GM AI is what we're here for."
   const app461 = rd("app.js"), gm461 = rd("engine/gm.js"), block = P.partyBlockForGM(scene, "h");
-  check("§461: ⛔ the GM tells everybody: nothing it gives another player's character is asked for again or cut, and what it gave them is only written down", !/keepTheirVoice|withoutTheirVoice|voicedRetry/.test(app461 + gm461 + rd("engine/partyvoice.js")) && /gmTurn\(turnCtx354, \{ tier, order: order827 \}\)/.test(app461)
+  check("§461: ⛔ the GM tells everybody: nothing it gives another player's character is asked for again or cut, and what it gave them is only written down", !/keepTheirVoice|withoutTheirVoice|voicedRetry/.test(app461 + gm461 + rd("engine/partyvoice.js")) && /gmTurn\(turnCtx354, \{ tier, order: order827, fresh: fresh935 \}\)/.test(app461)
     && /voicesPartner\(result\.turn\?\.narration, partners773\); if \(said\.length\) character\._partnerVoiced = /.test(app461) && (app461.match(/voicesPartner\(/g) || []).length === 1);
   check("§461: ⛔ …and two things stay the player's, said to the GM as one line: what they have established, and their big decisions", block.includes(P.THEIRS) && /reactions, gestures and short lines/.test(P.THEIRS) && /never rename what they have named/.test(P.THEIRS) && /handing something over, an oath, a yes or no that changes their story, falling for someone/.test(P.THEIRS) && /Another person is playing Vell Saumblau\./.test(block));
 
@@ -40407,7 +40407,7 @@ console.log("\n── §472 · a name the GM used and was not shown is written d
   check("§472: it carries the words around it, so the log can be judged without the save", run("The boy says Corvin Vale sent him.")[0].words.includes("says Corvin Vale sent") && N("", {}).length === 0 && N(null).length === 0);
   const fn = VA.slice(VA.indexOf("function noteNamesTold("), VA.indexOf("async function landTurn("));
   check("§472: ⛔ a log, and only a log: nothing is asked again, nothing in the telling moves, it can fail without costing the beat, and somebody this telling records is an arrival", /catch \(err\) \{ console\.warn\("\[names\] not read:/.test(fn) && !/gmTurn|gmRound|turn\.narration =/.test(fn) && /n\.why === "no record" && put\.includes\(n\.name\)/.test(fn) && /read: log\.read \+ 1/.test(fn) && /\.slice\(-30\)/.test(fn));
-  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.world, t\.scene, t\.state, t\.now, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 2 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
+  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.character, t\.place, t\.world, t\.scene, t\.state, t\.now, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 2 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
   const { buildDevReport } = await import("../engine/devreport.js");
   check("§472: the dev report carries it, with how many tellings were read", buildDevReport({ _namesTold: { read: 9, found: 1, last: [{ name: "Corvin Vale" }] } }).names.read === 9 && buildDevReport({}).names === null);
 }
@@ -42252,7 +42252,7 @@ console.log("\n── §506 · who is here, what is owed, where the shed is, and
     const first = PL.countPrompt(log, a), second = PL.countPrompt(log, b, a), third = PL.countPrompt(log, b, b), said = PL.promptLogSaid(log), row = n => said.blocks.find(x => x.block === n);
     check("§506: …how much from the top is word for word the last turn's, and what broke it", first.same === null && second.first === "PARTY" && second.same > 60 && second.same < second.chars && third.same === third.chars && said.breaksAt[0].block === "PARTY" && said.compared === 2, JSON.stringify([first, second, third]));
     check("§506: …and how often each part changes: one that wasn't there last time has come, and not changed", row("CURRENT TIME").changed === 50 && row("KNOWN PEOPLE").changed === 0 && row("PARTY").came === 1 && row("PARTY").changed === 0 && PL.promptLogSaid({}) === null, JSON.stringify(said.blocks));
-    check("§506: …counted in developer play only, before the GM is asked, and a log that breaks never costs a turn", /if \(isDevMode\(\)\) try \{ const sent = tierParts\(turnCtx354, order827\), parts = promptParts\([^\n]*catch \(err\) \{ console\.warn\("\[prompt log\]"/.test(A) && D.buildDevReport({ name: "x" }, { promptBlocks: said }).promptBlocks === said); }
+    check("§506: …counted in developer play only, before the GM is asked, and a log that breaks never costs a turn", /if \(isDevMode\(\)\) try \{ const sent = order827 === "scene" \? sceneBlocks\(turnCtx354, \{ fresh: fresh935, keep: false \}\)\.parts : tierParts\(turnCtx354, order827\), parts = promptParts\([^\n]*catch \(err\) \{ console\.warn\("\[prompt log\]"/.test(A) && D.buildDevReport({ name: "x" }, { promptBlocks: said }).promptBlocks === said); }
 }
 
 /* ═════ §507 — NAMES THAT KNOW WHO THEY ARE, AND A MAP OF WHAT IS KEPT (CCODE-822, Aevi's §20) ═════
@@ -42694,9 +42694,9 @@ console.log("\n── §512 · the GM's prompt in fixed slots, behind a switch (
     const r = S.ordersSaid(l).rows, by = k => r.find(x => x.order === k);
     check("§512: each order has its own count: what a telling cost to read, how much of it was kept, and what went wrong", r.length === 3 && by("today").cost === 42000 && by("today").fromCache === 32 && by("slots").cost === null && by("slots").against === 1 && by("cheap").again === 1 && S.ordersSaid(null) === null, r); }
   // CCODE-869 (Erik: "if you need to restructure the prompt to make cachine effective please do so"): the cached order is everybody's, the party's round too, and a developer's address tells the others
-  check("§512: ⛔ every game is told in the cached order; the others take a developer's page and the address, and never a party's table", /const orderNow = \(\) => \{ try \{ const n = new URLSearchParams\(location\.search\)\.get\("slots"\); return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots" \}\[n\] \|\| "cheap" : "cheap"; \} catch \{ return "cheap"; \} \};/.test(A) && /async function gmTurn\(ctx, \{ tier = "standard", order = "cheap" \} = \{\}\)/.test(GS) && /const t = buildTiers\(\{ \.\.\.ctx, partyDetail: null \}, "cheap"\), ask = roundMessage/.test(GS) && /\{ text: t\.state \}, \{ text: t\.now, now: true \}\]\.filter\(b => b\.text && b\.text\.trim\(\)\);\n  let calls = 0/.test(GS));
+  check("§512: ⛔ every game is told in the cached order; the others take a developer's page and the address, and never a party's table", /const orderNow = \(\) => \{ try \{ const n = new URLSearchParams\(location\.search\)\.get\("slots"\); return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene" : "scene"; \} catch \{ return "scene"; \} \};/.test(A) && /async function gmTurn\(ctx, \{ tier = "standard", order = "scene", fresh = false, keep = true \} = \{\}\)/.test(GS) && /const t = sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null \}, \{ key: `party\|\$\{scene\?\.sceneId \?\? "\?"\}` \}\), ask = roundMessage/.test(GS) && /const systemBlocks = blocksOf\(t\);\n  let calls = 0/.test(GS));   // CCODE-935: the scene order
   check("§512: the same turn can be told as it is today, from where it stood, and the vote is kept", /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null : \{ \.\.\.turnCtx354, \.\.\.structuredClone\(asWas\) \};/.test(A) && /await gmTurn\(before827, \{ tier: m\.tier, order: "today" \}\)/.test(A) && /noteBetter\(character\._orderTrial, m\.pair, b\.dataset\.mindBetter\)/.test(A) && /main \+= orderHTML\(turn\?\.narration, turn\);/.test(A) && /wireMind\(\); wireOrder\(\);/.test(A));
-  check("§512: …and a turn told without its minds is told in the order it was played in, so only one thing is different", /await gmTurn\(before793, \{ tier: m\.tier, order: m\.turn\?\._order \|\| "cheap" \}\)/.test(A));
+  check("§512: …and a turn told without its minds is told in the order it was played in, so only one thing is different", /await gmTurn\(before793, \{ tier: m\.tier, order: m\.turn\?\._order \|\| "scene", keep: false \}\)/.test(A));
   check("§512: what went wrong is counted for the order it was told in, and the report has it", (A.match(/countOrder\((?:m\.)?turn\??\._order, \{/g) || []).length === 4 && /orders: ordersSaid\(character\?\._orderTrial\),/.test(A) && /orders: orders \|\| null/.test(rd("engine/devreport.js")), A.match(/countOrder\([^)]{0,60}/g));
 }
 
@@ -44596,8 +44596,8 @@ console.log("\n── §555 · the cached order is everybody's (CCODE-869) ─�
     ["KNOWN PEOPLE", "CODEX", "RECALLED", "PEOPLE THIS CHARACTER ALREADY KNOWS", "WHAT THESE PEOPLE CAN DO", "PLACE HISTORY"].filter(h => one.world.includes(`## ${h}`)));
   check("§555: …and nothing the GM is told is lost", [one.rules, one.world, one.scene, one.state, one.now, one.player].join("\n\n").length === [was1.rules, was1.world, was1.scene, was1.state, was1.player].join("\n\n").length);
   check("§555: ⛔ EVERY GAME IS TOLD THIS WAY, a party's round too, which now sends what changes every turn after its cached part",
-    /return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots" \}\[n\] \|\| "cheap" : "cheap";/.test(A) && /order = "cheap" \} = \{\}\) \{   \/\/ `order`: CCODE-827/.test(GS)
-    && /buildTiers\(\{ \.\.\.ctx, partyDetail: null \}, "cheap"\)/.test(GS) && /\{ text: t\.now, now: true \}\]\.filter\(b => b\.text && b\.text\.trim\(\)\);\n  let calls = 0/.test(GS));
+    /return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene" : "scene";/.test(A) && /order = "scene", fresh = false, keep = true \} = \{\}\) \{   \/\/ `order`: CCODE-827/.test(GS)
+    && /const t = sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, /.test(GS) && /const systemBlocks = blocksOf\(t\);\n  let calls = 0/.test(GS));   // CCODE-935: the scene order is the cached one now
   check("§555: …a turn is copied for the side by side only when a developer's address asked for an order, never every turn",
     /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null :/.test(A) && /const orderAsked = \(\) => \{ try \{ return isDevMode\(\) && !tableOn\(\) && new URLSearchParams\(location\.search\)\.has\("slots"\);/.test(A));
 }
@@ -44705,7 +44705,7 @@ console.log("\n── §558 · the GM settles \"This is done\"; a level fills th
     && /reached level 4/.test(refilledNote({ levelRefill: { level: 4, beat: 9 }, actionCount: 12 }))
     && refilledNote({ levelRefill: { level: 2, beat: 9 }, actionCount: 13 }) === "" && refilledNote({ actionCount: 5 }) === "");
   check("§558: …written into the character the GM reads, and stamped when a level comes after the beat is told",
-    /\$\{c\.energy <= 0 \? " \(EXHAUSTED[^`]*\$\{refilledNote\(c\)\}\. Abilities/.test(rd("engine/gm.js"))
+    /const barsSaid = \(c\) => `Health \$\{c\.health\}\/\$\{c\.maxHealth\}, energy \$\{c\.energy\}\/\$\{c\.maxEnergy\}\$\{c\.energy <= 0 \? " \(EXHAUSTED[^`]*\$\{refilledNote\(c\)\}\.`;/.test(rd("engine/gm.js")) && /\$\{bars \? `\$\{barsSaid\(c\)\} ` : ""\}Abilities/.test(rd("engine/gm.js"))   // CCODE-935: the bars are a line of their own
     && /const lv872 = applyLevelUps\(character, CONTENT\.rules\);\n  if \(character\.level > prevLevel\) character\.levelRefill = \{ level: character\.level, beat: Number\(character\.actionCount\) \|\| 0 \};/.test(A));
 }
 
@@ -46404,7 +46404,9 @@ console.log("\n── §607 · the fixed rules are kept for everyone, and every 
   const one = C607.buildSystemArray([{ text: FIXED }, { text: "## RECOVERY GUIDE\n" + x(9000) }, { text: x(48000) }, { text: x(7000) }, { text: x(4500) }, { text: "NOW", now: true }], "claude-sonnet-4-6");
   check("§607: ⛔ the fixed rules are a cached block of their own, first, byte for byte, so every character and every session on the same key reads the same entry",
     one[0].text === FIXED && !!one[0].cache_control && one.filter(b => b.cache_control).length <= 4 && one.at(-1).text === "NOW" && !one.at(-1).cache_control
-    && (G607.match(/\{ text: GM_SYSTEM \}, \{ text: t\.rules \}/g) || []).length === 2 && !/GM_SYSTEM \+ \(t\.rules/.test(G607), JSON.stringify(one.map(b => [b.text.length, !!b.cache_control])));
+    && /\[\{ text: GM_SYSTEM \}, \{ text: t\.character \}, \{ text: t\.place \}, \{ text: t\.scene \}, \{ text: t\.now, now: true \}\]/.test(G607) && /: \[\{ text: GM_SYSTEM \}, \{ text: t\.rules \}, /.test(G607)
+    && (G607.match(/const systemBlocks = blocksOf\(t\);/g) || []).length === 2 && !/GM_SYSTEM \+ /.test(G607),   // CCODE-935: either shape, the rules alone and first
+    JSON.stringify(one.map(b => [b.text.length, !!b.cache_control])));
   const five = [FIXED, x(10000), x(48000), x(10000), x(10000)], two = C607.buildSystemArray([...five.map(text => ({ text })), { text: "NOW", now: true }], "claude-sonnet-4-6");
   check("§607: ⛔ four marks at most, and nothing past the fourth is dropped: five blocks big enough to cache come out as four, every character kept",
     two.filter(b => b.cache_control).length === 4 && two.map(b => b.text).join("").replace(/\n/g, "").length === five.join("").replace(/\n/g, "").length + 3 && !/folded\.slice\(0, 4\)\.map/.test(CL607));
@@ -46943,6 +46945,82 @@ console.log("\n── §618 · a partial partly succeeds, and no two crafts shar
   check("§618: …The Long Watch, Hush's Dark and The Lid Off by Erik's ruling, their ids unchanged, and Hush's bond grant carries the same name",
     id("long_watch") === "the long watch" && id("the_kept_dark") === "hush's dark" && id("dread") === "the lid off" && id("kept_vigil") === "kept vigil" && id("kept_dark") === "kept dark" && id("dread_mantle") === "dread mantle"
     && JSON.parse(rd("content/packs/valley/companions/hush.json")).bondGrants?.name === "Hush's Dark");
+}
+
+/* ═════ §619 — THE SCENE ORDER: THE CACHED PROMPT IS A COPY TAKEN AT THE SCENE'S FIRST BEAT, AND WHAT CHANGES AFTER IT IS TOLD AFTER THE CACHE (CCODE-935, Q47 and Q46) ═════
+ * Erik, 12-16: "make it scene based... cached with only deltas being dynamic on top... reconciled after each scene... same for minds". Aevi's prompt diet §3:
+ * five tiers, four marks. 1 the rules (GM_SYSTEM alone, the same for everybody); 2 the character; 3 the place; 4 the scene as it opened; 5 now, never cached,
+ * led by SINCE THIS SCENE BEGAN. Tiers 2 to 4 are copied at the scene's first beat and held until it ends, so a coin spent, an item gained or somebody's
+ * situation can't rewrite them: each change is told in the changes block, as it now reads. Before, the place's block held the money and the reputation and
+ * the companions' block the inventory, so a coin spent wrote the place and everything after it again, and 33,521 characters of people, facts, quests and
+ * codex went plain every turn because the four marks were used. This is also cost lockdown §7's gate, in the engine: two beats of one scene, a payment, an
+ * item spent and somebody moving between them, and every marked block byte for byte the same. */
+console.log("\n── §619 · the scene order: the cached prompt is the scene's first beat, and what changes after it is told after the cache (CCODE-935) ──");
+{
+  const G = await import("../engine/gm.js"), S = await import("../engine/slots.js"), C = await import("../engine/claude.js"), R = await import("../engine/gm_registry.js");
+  const A = rd("app.js"), GS = rd("engine/gm.js");
+  const who = (more = {}) => ({ id: "char-619", name: "Tam", origin: "earth", background: "orphan", level: 3, health: 40, maxHealth: 50, energy: 20, maxEnergy: 30,
+    attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, abilities: [{ abilityId: "beastfriend", level: 1 }], chronicle: ["Tam came down from the pass."], ...more });
+  const ctxOf = (c, s = {}) => ({ character: c, location: { id: s.place || "bedrock", name: "Bedrock", descriptionSeed: "A quarry town.", spectrum: {}, tags: [] }, rules: {}, time: { label: "morning" },
+    timeLabel: "Day 4, morning", lore: "Bedrock was cut from the hill, and the hill remembers.", newsDetail: "- The ferry is late.",
+    abilityLawDetail: "beastfriend: speak with beasts; never command them.", companionsDetail: "- Pell, at your side.",
+    moneyDetail: `You carry ${s.coin ?? 15.75} scrip.\nThe money here: scrip.`, inventoryDetail: (s.items || ["Rope (50 ft)", "Lamp"]).map(i => `- ${i}`).join("\n"),
+    npcRegistryDetail: (s.people || ["- Motet (ledger-keeper) — warm (3). At the desk.", "- Carol (smith) — neutral (0). At the forge."]).join("\n"),
+    factsDetail: "- The quarry flooded in spring. (day 1)\n- Motet keeps the ledger. (day 2)", traditionVocab: "- earthbound: the Earthbound", repairPanelDetail: "THE REPAIR PANEL — its EXACT capability: it mends a sheet.",
+    sceneState: `Beat ${s.beat || 1}: the yard.`, recentTurns: s.beat > 1 ? [{ player: "I pay Carol.", summary: "Paid.", narration: "Carol takes it." }] : [],
+    namesTakenDetail: "Motet, Carol", playerInput: "I look around.", exactWords: "I look around.", resolution: null, ...(s.more || {}) });
+  const first = ctxOf(who()), second = ctxOf(who({ health: 31 }), { beat: 2, coin: 14.5, items: ["Lamp"],
+    people: ["- Motet (ledger-keeper) — warm (4). At the sill, holding the cord.", "- Carol (smith) — neutral (0). At the forge.", "- Ivo (runner) — new (0). Just came in."] });
+  const hold = new Map(), a = G.sceneBlocks(first, { fresh: true, hold }), b = G.sceneBlocks(second, { hold });
+  const sent = (t) => C.buildSystemArray(G.blocksOf(t), "claude-sonnet-5-5"), sa = sent(a), sb = sent(b), marked = (s) => s.filter(x => x.cache_control).map(x => x.text);
+  check("§619: ⛔ TWO BEATS OF ONE SCENE, A PAYMENT, AN ITEM SPENT AND SOMEBODY MOVING BETWEEN THEM: every marked block is the same, byte for byte, and only what is never cached is different",
+    marked(sa).length >= 2 && JSON.stringify(marked(sa)) === JSON.stringify(marked(sb)) && sa.at(-1).text !== sb.at(-1).text && !sb.at(-1).cache_control
+    && a.taken.join() === "2,3,4" && b.taken.length === 0, JSON.stringify([sa.map(x => [x.text.length, !!x.cache_control]), sb.map(x => [x.text.length, !!x.cache_control])]));
+  const since = b.now.slice(b.now.indexOf(S.SINCE_HEAD), b.now.indexOf("\n\n## ", b.now.indexOf(S.SINCE_HEAD)));
+  check("§619: …and what changed is told after the cache, each line as it now reads: the money, the person who moved, the newcomer whole, and the rope as gone",
+    b.now.startsWith(S.SINCE_HEAD) && /### MONEY\n- You carry 14\.5 scrip\./.test(since) && since.includes("- Motet (ledger-keeper) — warm (4). At the sill, holding the cord.")
+    && since.includes("- Ivo (runner) — new (0). Just came in.") && since.includes("- no longer: Rope (50 ft)"), since);
+  check("§619: …and nothing that stayed the same is told again: not Carol, not the lamp, not the facts, not the lore",
+    !since.includes("Carol (smith)") && !/Lamp/.test(since) && !since.includes("quarry flooded") && !since.includes("hill remembers") && !/You carry 15\.75/.test(since), since);
+  check("§619: the bars are a line of their own after the cache, and the sheet in the character's tier holds no number that moves",
+    /## CHARACTER, NOW\nHealth 31\/50, energy 20\/30\./.test(b.now) && /## CHARACTER\nTam — earth origin, orphan, level 3\. Attributes: [^\n]*\. Abilities: beastfriend/.test(b.character) && !/Health \d/.test(b.character + a.character));
+  const tierWith = (t, h) => ["character", "place", "scene", "now", "player"].find(k => t[k].split("\n").some(l => l.startsWith(`## ${h}`)));
+  check("§619: ⛔ each part in the tier the prompt diet's §4 gives it: money, reputation, chronicle, inventory, facts and known people as the scene opened; companions and the news too (Q48: they move between scenes); ability law with the character; lore with the place; the scene so far and its state now",
+    tierWith(a, "MONEY") === "scene" && tierWith(a, "LOCAL REPUTATION") === "scene" && tierWith(a, "CHRONICLE") === "scene" && tierWith(a, "INVENTORY") === "scene"
+    && tierWith(a, "ESTABLISHED FACTS") === "scene" && tierWith(a, "KNOWN PEOPLE") === "scene" && tierWith(a, "ABILITY LAW") === "character" && tierWith(a, "COMPANIONS") === "scene"
+    && tierWith(a, "LORE") === "place" && tierWith(a, "RECENT NEWS") === "scene" && tierWith(b, "THIS SCENE SO FAR") === "now" && tierWith(a, "CURRENT SCENE STATE") === "now"
+    && /Motet, Carol/.test(a.scene) && /I look around\./.test(a.player), JSON.stringify(["MONEY", "CHRONICLE", "ABILITY LAW", "LORE", "THIS SCENE SO FAR", "CURRENT SCENE STATE"].map(h => [h, tierWith(a, h) || tierWith(b, h)])));
+  check("§619: ⛔ the rules stay GM_SYSTEM alone and first, the same for everybody: what is the same for every character (the peoples' ids, the Repair panel) leads the character's tier, never the rules",
+    sa[0].text.startsWith("You are the Game Master for SINGULARITY") && !/## THE PEOPLES|## THE REPAIR PANEL/.test(sa[0].text) && /^## THE PEOPLES — VALID traditionId/.test(a.character) && a.character.includes("THE REPAIR PANEL")
+    && G.blocksOf(a)[0].text === G.blocksOf(G.sceneBlocks(ctxOf(who({ id: "char-other", name: "Ro" })), { fresh: true, hold: new Map() }))[0].text);
+  const cheap = G.buildTiers(first, "cheap"), parts = (t, ks) => ks.flatMap(k => String(t[k] || "").split("\n\n## ").map((p, i) => (i ? "## " + p : p).trim())).filter(Boolean).filter(p => !/^## CHARACTER(, NOW)?\n/.test(p)).sort();
+  check("§619: nothing the GM was told is left out, and nothing is added: on a scene's first beat the scene order sends every part the cached order sent, only in other places (the bars apart)",
+    JSON.stringify(parts(cheap, ["rules", "world", "scene", "state", "now", "player"])) === JSON.stringify(parts(a, ["character", "place", "scene", "now", "player"])));
+  const plain = (t) => (t.now || "").length + (t.player || "").length, cheapTwo = G.buildTiers(second, "cheap");
+  check("§619: ⛔ what is sent plain on a scene's second beat is less than the cached order sent: the people, the facts and the inventory are read from the cache, and only what changed is sent again",
+    plain(b) < plain(cheapTwo), JSON.stringify([plain(b), plain(cheapTwo)]));
+  const freshAgain = G.sceneBlocks(second, { fresh: true, hold }), elsewhere = G.sceneBlocks(ctxOf(who(), { beat: 3, place: "the-crossing" }), { hold });
+  check("§619: a new scene takes a new copy, at its first beat, with nothing to tell since; so does another place, though nobody said the scene was new",
+    freshAgain.taken.join() === "2,3,4" && !freshAgain.now.includes("SINCE THIS SCENE") && freshAgain.scene.includes("You carry 14.5") && elsewhere.taken.join() === "2,3,4");
+  const h2 = new Map(); G.sceneBlocks(first, { fresh: true, hold: h2 });
+  const many = Array.from({ length: 60 }, (_, i) => `- Stranger ${i} (a face in the crowd) — new (0). Watching the yard from the wall, with nothing yet said.`);
+  const grown = G.sceneBlocks(ctxOf(who(), { beat: 5, people: many }), { hold: h2 });
+  check("§619: ⛔ changes that outgrow their tier take that tier again, and every tier after it, and leave the ones before it alone: reading them every beat would cost more than one write",
+    grown.taken.join() === "4" && grown.scene.includes("Stranger 59") && !grown.now.includes("SINCE THIS SCENE") && grown.character === a.character && grown.place === a.place
+    && S.RETAKE.floor === 4000 && S.RETAKE.share === 0.25, JSON.stringify(grown.taken));
+  const ph = new Map([["char-619", { key: "x" }]]); G.sceneBlocks(first, { key: "party|one", hold: ph }); G.sceneBlocks(first, { key: "party|two", hold: ph });
+  const kept = new Map(); G.sceneBlocks(first, { fresh: true, hold: kept, keep: false });
+  check("§619: a shared scene keeps its own copy, by its id, and a new one lets the last go; a side-by-side telling reads the copy and leaves it as it was",
+    ph.has("party|two") && !ph.has("party|one") && ph.has("char-619") && kept.size === 0
+    && /const t = sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null \}, \{ key: `party\|\$\{scene\?\.sceneId \?\? "\?"\}` \}\)/.test(GS));
+  check("§619: in play the telling is told the scene's first beat by the scene's own turns, the developer's log reads the same copy without moving it, and `?slots=2` is the order before",
+    /const fresh935 = !sceneTurns\.length;/.test(A) && /await gmTurn\(turnCtx354, \{ tier, order: order827, fresh: fresh935 \}\)/.test(A)
+    && /sceneBlocks\(turnCtx354, \{ fresh: fresh935, keep: false \}\)\.parts/.test(A) && /\{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene"/.test(A) && S.ORDERS.scene && /order = "scene"/.test(GS));
+  const keys = new Set(R.GM_CONTEXT.map(r => r.key)), named = Object.values(S.TIER_ROWS).flat();
+  check("§619: every row the tiers name is a row of the registry, and none is named twice", named.every(k => keys.has(k)) && new Set(named).size === named.length, JSON.stringify(named.filter(k => !keys.has(k))));
+  check("§619: the changes are told line by line: a line that changed once, as it now reads; one gone with nothing in its place as gone; a section new since then whole, one gone named",
+    JSON.stringify(S.sectionChanges("## X\n- Ana — warm (2). Here.\n- Bo — cold. There.\n- Cy", "## X\n- Ana — warm (3). Here.\n- Cy")) === JSON.stringify(["- Ana — warm (3). Here.", "no longer: Bo — cold. There."])
+    && S.tierChanges(["## A (x)\none"], ["## A (x)\none", "## B (y)\ntwo"]) === "### B (new since the scene began)\ntwo" && S.tierChanges(["## A\none", "## B\ntwo"], ["## A\none"]) === "### B: gone since the scene began, and what it said no longer holds");
 }
 
 /* ══════════ REPORT ══════════ */

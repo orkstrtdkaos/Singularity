@@ -23,7 +23,8 @@ export const SLOTS = {
 /** How often a row changes. `static`: never in a save. `scene`: with the place, the scene, or something won, lost or learned. `turn`: in most turns. */
 export const CHANGES = { static: "never in a save", scene: "when the scene or the story changes it", turn: "nearly every turn" };
 /** The orders there are to compare, by the name the log keeps them under. */
-export const ORDERS = { today: "as it is today", slots: "in fixed slots", cheap: "in fixed slots, and what changes every turn after the cached part" };
+export const ORDERS = { today: "as it is today", slots: "in fixed slots", cheap: "in fixed slots, and what changes every turn after the cached part",
+  scene: "in five tiers: the scene as it opened, cached, and what changed since it began after that" };
 
 /** The last part as it has stood until now: the order the blocks were shipped in. ⛔ The default, until the comparison is in; it goes when the slots become the default. A row that isn't here stands before the player's words. */
 const TODAY = ["opLossNote", "timeLabel", "itemAdvance", "resolution", "askAlongDetail", "travelDirective", "readInDetail", "foreseenDetail", "claimReadDetail", "lieMadeDetail", "whichOneDetail", "namesTakenDetail", "truthsDetail", "comingDetail", "caseDetail", "caseEndDetail", "comingAskDetail", "notSeenDetail", "ideaDetail", "moneyToldDetail", "framesUsedDetail", "choiceWaysDetail", "mindHeldDetail", "foeMindDetail", "npcMindDetail", "pairDetail", "placeSlipDetail", "diceRulesDetail", "exactWords", "playerInput"];
@@ -80,4 +81,103 @@ export function ordersSaid(log) {
       checked: b.checked || 0, against: b.against || 0, out: b.out || 0, again: b.again || 0, money: b.money || 0, list: { with: b.list_with || 0, without: b.list_without || 0, same: b.list_same || 0 } };
   });
   return rows.length ? { since: log.since, rows, better: log.better || null, pairs: log.pairs || [] } : null;
+}
+
+/* ⛔ CCODE-935 (Aevi's prompt diet §3 and §4, Q47; cost lockdown §6, Q46). Erik, 2026-12-16: "make it scene based... cached with only deltas being dynamic on top...
+ * reconciled after each scene". THE SCENE ORDER: what is cached cannot change inside a scene, because it is a copy taken at the scene's first beat.
+ *   1 · the rules: GM_SYSTEM alone, byte for byte the same for everybody (gmTurn puts it first). Nothing built from a save joins it: names are rendered per
+ *       character, and one byte of difference there would write the whole of the rules again, for everyone.
+ *   2 · the character, led by the three sections that are the same for everybody (what makes a quest, the peoples' ids, the Repair panel).
+ *   3 · the place.  4 · the scene, as it opened.
+ *   5 · now: SINCE THIS SCENE BEGAN, then what is built fresh for this beat. Never cached.
+ * Tiers 2 to 4 are taken at the scene's first beat and held until it ends. Anything in them that changes after that is told in SINCE THIS SCENE BEGAN, as it
+ * now reads. A tier whose changes outgrow it is taken again, and so is every tier after it (they are written again anyway). Where a row goes is only cost:
+ * the copy and its changes say the same thing wherever a row stands. */
+/** A section's heading, checked first: rows that carry more than one section, and the two halves of the character. */
+const TIER_HEAD = [["WHAT MAKES A QUEST", 1], ["RECOVERY GUIDE", 2], ["CHARACTER, NOW", 5], ["CHRONICLE", 4], ["LOCAL REPUTATION", 4], ["HOW THE SCENE BEFORE ENDED", 5], ["THIS SCENE SO FAR", 5]];
+/** Rows by tier (§4's table, and the rows it doesn't name by what each is built from). A row not here goes by `changes`: static 2, scene 4, turn 5. */
+export const TIER_ROWS = {
+  1: ["traditionVocab", "repairPanelDetail"],
+  2: ["character", "ratingDetail", "wishesDetail", "readAloudDetail", "abilityLawDetail", "commandDetail", "schoolsDetail", "legendsPursuableDetail", "homeDetail"],
+  3: ["location", "lore", "region", "registerDetail", "seasonalDetail", "seats", "worldArcsDetail", "arcMoodDetail", "bearingsDetail", "powersHereDetail", "housesHereDetail",
+      "holdsNearDetail", "mapHere", "groundDetail", "livingWorldDetail", "sharedCanonDetail", "sovereignMark", "wakesDetail", "presenceDetail", "npcSeedDetail",
+      "availableEncounters", "waygateDetail", "archDetail", "latentArcsDetail", "benchDetail"],
+  // Q48 (Aevi's churn finder, 12-16): what is won or lost between scenes is here, so taking the scene again never writes the character or the place again
+  4: ["moneyDetail", "standingDetail", "inventoryDetail", "evolvedItemsDetail", "companionsDetail", "toolkitDetail", "worthHereDetail", "newsDetail", "questsDetail", "structuredQuestsDetail", "codexDetail", "placeMemoryDetail", "factsDetail", "claimsDetail",
+      "heldDetail", "npcRegistryDetail", "couldBeHereDetail", "sheetsDetail", "mintedUnmetDetail", "caseDetail", "namesTakenDetail", "choiceWaysDetail", "traditionMotiveDetail",
+      "traditionArcDetail", "npcErrandsDetail", "jobsDetail", "journeyDetail", "journeyUnderwayDetail", "passageDetail", "debtsDetail", "holdingsDetail", "carriedDetail", "assignmentsDetail",
+      "caravansDetail", "bandsJoinedDetail", "travelersHereDetail", "reachableDeadDetail", "undeadDetail", "nemesisDetail", "threatToPlayer", "guardiansDetail", "agesMissingDetail",
+      "companionLivesDetail", "emergenceDetail", "masteryDetail", "invitationsDetail", "worldMovedOnDetail", "teacherDetail"],
+  5: ["lastSceneDetail", "veilDetail", "waygateTruthDetail", "legendDetail", "anomalyDetail"],
+};
+const TIER_OF_ROW = Object.fromEntries(Object.entries(TIER_ROWS).flatMap(([n, keys]) => keys.map(k => [k, Number(n)])));
+/** Where a section with no row was before, if no row is found for it. */
+const TIER_OF_PART = { system: 2, world: 3, scene: 4, state: 4, player: 5 };
+const headOf = (text) => String(text || "").trimStart().split("\n")[0].replace(/^#+\s*/, "").trim();
+
+/** Which tier a section of the prompt belongs in. `from` is the part it was built in. Pure. */
+export function tierOf(text, ctx, rows, from = "world") {
+  const head = headOf(text);
+  if (head === "CHARACTER") return 2;
+  for (const [h, n] of TIER_HEAD) if (head.startsWith(h)) return n;
+  const row = rowFor(text, ctx, rows);
+  if (!row) return TIER_OF_PART[from] ?? 5;
+  return TIER_OF_ROW[row.key] ?? ({ static: 2, scene: 4 }[row.changes] || 5);
+}
+
+/** A section's name, for the changes: its heading, up to its first aside. */
+export const sectionName = (text) => headOf(text).split(/ \(| — /)[0].slice(0, 80).trim() || "(a section with no heading)";
+/** What a line is about, so a line that changed is told once, as it now reads, and not as one gone and one new: up to its first separator. */
+const lineKey = (line) => { const k = line.replace(/^[\s\-•·*]+/, "").split(/ — | \(|: | \[|, /)[0].trim().slice(0, 48); return k.length >= 3 ? k : null; };
+const clampLine = (s, n) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
+/** What changed in one section, line by line: each line as it now reads, and "no longer:" for a line that went with nothing in its place. → [lines]. Pure. */
+export function sectionChanges(was, now) {
+  const a = String(was).split("\n").filter(l => l.trim()), b = String(now).split("\n").filter(l => l.trim());
+  const left = new Map(); for (const l of a) left.set(l, (left.get(l) || 0) + 1);
+  const added = []; for (const l of b) { const n = left.get(l) || 0; if (n) left.set(l, n - 1); else added.push(l); }
+  const all = [...left].flatMap(([l, n]) => Array(n).fill(l)), goneKeys = new Set(all.map(lineKey).filter(Boolean)), addedKeys = new Set(added.map(lineKey).filter(Boolean));
+  let gone = all.filter(l => !addedKeys.has(lineKey(l)));                               // the same thing, told once, as it now reads
+  const unpaired = added.filter(l => !goneKeys.has(lineKey(l)));
+  if (gone.length && gone.length === unpaired.length && gone.length <= 3) gone = [];    // a line put in another's place
+  return [...added, ...gone.map(l => `no longer: ${clampLine(l.replace(/^[\s\-•·*]+/, ""), 240)}`)];
+}
+
+/** What changed in one tier since its copy was taken: by section, a section new since then whole, one gone named. → text ("" when nothing). Pure. */
+export function tierChanges(was = [], now = []) {
+  const byName = (list) => { const m = new Map(); for (const t of list) { let n = sectionName(t), i = 2; while (m.has(n)) n = `${sectionName(t)} #${i++}`; m.set(n, t); } return m; };
+  const w = byName(was), n = byName(now), out = [];
+  for (const [name, text] of n) {
+    if (!w.has(name)) { out.push(`### ${name} (new since the scene began)\n${text.split("\n").slice(1).join("\n").trim() || headOf(text)}`); continue; }
+    if (w.get(name) === text) continue;
+    const lines = sectionChanges(w.get(name), text);
+    if (lines.length) out.push(`### ${name}\n${lines.map(l => (/^\s*[-•·*]/.test(l) ? l.trim() : `- ${l.trim()}`)).join("\n")}`);
+  }
+  for (const name of w.keys()) if (!n.has(name)) out.push(`### ${name}: gone since the scene began, and what it said no longer holds`);
+  return out.join("\n");
+}
+
+export const SINCE_HEAD = "## SINCE THIS SCENE BEGAN (each part above is as it stood at this scene's first beat. This is what has changed since, as it now reads. Where this and the parts above disagree, this wins)";
+const sizeOf = (list) => list.reduce((s, t) => s + t.length + 2, 0);
+/** A tier is taken again when what changed in it outgrows a quarter of it (and never under 4,000 characters): reading the changes every beat would cost more. */
+export const RETAKE = { floor: 4000, share: 0.25 };
+
+/** THE SCENE ORDER. `parts` is `tierParts(ctx, "scene")`; `held` what the last telling of this scene kept (or null); `fresh` that this is the scene's first beat;
+ *  `key` whose scene it is and `where` where. → { character, place, scene, now, player, held, taken } with each tier a list of sections: `held` is for the next
+ *  beat, `taken` the tiers copied again this beat ([] on most beats). Pure: the same parts and the same copy give the same prompt. */
+export function sceneTiers(parts, ctx, rows, held = null, { fresh = false, key = null, where = null } = {}) {
+  const built = { 1: [], 2: [], 3: [], 4: [], 5: [] }, player = [];
+  for (const from of ["system", "world", "scene", "state"]) for (const text of parts[from] || []) built[tierOf(text, ctx, rows, from)].push(text);
+  for (const text of parts.player || []) { const n = tierOf(text, ctx, rows, "player"); (n === 5 ? player : built[n]).push(text); }
+  built[2] = [...built[1], ...built[2]];   // the rules every character shares lead the character's tier, in the order they were built
+  const same = !!held && !fresh && held.key === key && held.where === where;
+  const tiers = same ? { ...held.tiers } : { 2: built[2], 3: built[3], 4: built[4] }, since = [], taken = same ? [] : [2, 3, 4];
+  for (const k of [2, 3, 4]) {
+    if (taken.includes(k)) continue;
+    const c = tierChanges(tiers[k], built[k]);
+    if (c.length > Math.max(RETAKE.floor, RETAKE.share * sizeOf(tiers[k]))) { for (const j of [2, 3, 4]) if (j >= k) { tiers[j] = built[j]; taken.push(j); } break; }
+    if (c) since.push(c);
+  }
+  const block = since.length ? `${SINCE_HEAD}\n${since.join("\n")}` : "";
+  return { character: tiers[2], place: tiers[3], scene: tiers[4], now: [block, ...built[5]].filter(Boolean), player, held: { key, where, tiers }, taken };
 }

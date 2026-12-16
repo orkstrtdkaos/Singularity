@@ -76,7 +76,7 @@
   "maxHealth": 56,
   "health": 43,
   "maxEnergy": 118,
-  "energy": 83,
+  "energy": 79,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -12412,8 +12412,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380709518,
-  "rev": 456,
+  "updatedAt": 1797380711400,
+  "rev": 458,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12992,7 +12992,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 64,
+    "the_center": 65,
     "the_palelands": 3
   },
   "practice": {
@@ -13002,19 +13002,19 @@
       "read_the_fight": 10,
       "long_road": 2,
       "stand": 3,
-      "held_line": 2
+      "held_line": 3
     },
     "coActivations": {},
     "aspirations": [
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 13
+        "progress": 14
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 13
+        "progress": 14
       }
     ],
     "lastUsed": {
@@ -13022,7 +13022,7 @@
       "read_the_fight": 169,
       "long_road": 169,
       "stand": 169,
-      "held_line": 168
+      "held_line": 169
     },
     "grounds": {
       "order_sense": [
@@ -14236,9 +14236,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 23,
+    "acts": 24,
     "sent": {
-      "scene": 22,
+      "scene": 23,
       "journey": 1
     },
     "missed": 1,
@@ -14267,12 +14267,12 @@
     },
     "n": 34,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 18,
-    "asked": 18,
+    "beats": 19,
+    "asked": 19,
     "failed": 0,
-    "ms": 35712,
-    "read": 25680,
-    "wrote": 2550,
+    "ms": 37128,
+    "read": 27330,
+    "wrote": 2646,
     "up": 6,
     "down": 3,
     "held": 4,
@@ -15374,39 +15374,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
-    "ms": 7566,
-    "read": 17310,
-    "wrote": 269,
-    "gave": 35,
-    "untold": 7,
+    "ms": 8798,
+    "read": 20274,
+    "wrote": 314,
+    "gave": 41,
+    "untold": 9,
     "over": 2,
     "last": [
-      {
-        "at": "2026-12-16T00:17:03.259Z",
-        "ms": 1398,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Brynjar lost the grey keel's fending-pole over the side in the estuary gap and cracked his ribs against the rail; he…"
-          },
-          {
-            "text": "About Torvald Brannock Heath: took the count and the weight of the stern quarter, and held it"
-          },
-          {
-            "text": "Torvald Brannock Heath: Watched you steady his crew on a single count and float the keel; he looks at you now without…",
-            "untold": true
-          },
-          {
-            "text": "Torvald Brannock Heath: Sent Brynjar to the bow with the fending-pole and told him to call anything wrong and stay low…",
-            "untold": true
-          },
-          {
-            "text": "Torvald Brannock Heath: Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing…"
-          }
-        ]
-      },
       {
         "at": "2026-12-16T00:18:31.383Z",
         "ms": 1660,
@@ -15546,18 +15522,45 @@
             "text": "Torvald Brannock Heath: Left the stern to you, took the bow, and called back that the stern is yours."
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:25:23.903Z",
+        "ms": 1232,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Torvald Brannock Heath: Keeps the bow rail, eyes on the water ahead, leaving the stern to Brynjar and not yet aware of…"
+          },
+          {
+            "text": "Two figures stand watching the grey keel from the north shore slipway at the estuary mouth. The elder had marked them…"
+          },
+          {
+            "text": "The two watchers on the north slipway were waiting on someone else; one signalled up the bank as the keel passed and…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Heard your call of the two on the slipway; he had already marked them at the narrows, and…",
+            "untold": true
+          },
+          {
+            "text": "About Torvald Brannock Heath: has quiet authority over a crew"
+          },
+          {
+            "text": "Torvald Brannock Heath: Came forward to the bow, heard Brynjar's request to travel north, said he keeps to this hull…",
+            "untold": true
+          }
+        ]
       }
     ]
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
-    "ms": 8906,
-    "read": 12746,
-    "wrote": 498,
+    "ms": 10821,
+    "read": 15187,
+    "wrote": 618,
     "against": 1,
-    "out": 3,
+    "out": 4,
     "untold": 0,
     "dropped": 1,
     "log": [
@@ -15601,6 +15604,17 @@
         "why": "Reveals that Torvald knows Brynjar's ribs are cracked, contradicting the SECRET that this is kept back from Brynjar's knowledge of his own condition. The second crewman's glance at 'the ribs you are…",
         "secret": true,
         "told": true
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T00:25:11.400Z",
+        "kind": "out",
+        "words": "a pale shape has come off the bank. It is a smaller hull, rigged light, with a single dark figure standing in the stern",
+        "so": "What lies behind \"Torvald will not travel north with you yet but said to ask him again when the keel puts in\", and Brynjar Andyrsson doesn't know: Two watchers—one of them Ragnar Solmyr or his sent hand—stand on the north slipway waiting to mark the keel's passage and confirm Brynjar's direction and company. They carry no weapons in the open because they are scouts, not raiders: the work is to find, not to fight…",
+        "why": "Line 3 says the two watchers are scouts carrying no weapons, standing on the slipway waiting. This reveals what they were waiting for: someone coming from elsewhere, now pursuing.",
+        "of": 8,
+        "secret": true,
+        "told": true
       }
     ],
     "refused": [
@@ -15614,11 +15628,11 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
-    "ms": 24314,
-    "read": 14412,
-    "wrote": 917,
+    "ms": 28810,
+    "read": 17568,
+    "wrote": 1072,
     "last": [
       {
         "at": "2026-12-16T00:18:37.761Z",
@@ -15685,6 +15699,18 @@
         "does": "keeps my weight easy on the bow rail, eyes on the water ahead, letting the stern work without interference",
         "says": "",
         "hides": "that I am slower on wet deck than I was ten years ago, and I know it"
+      },
+      {
+        "at": "2026-12-16T00:25:27.176Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 4496,
+        "wants": "to know if Brynjar saw the hull astern before he moved the weight, or if the dog told him",
+        "feels": "sharp interest, nothing else yet",
+        "fears": "",
+        "refuses": "",
+        "does": "keeps my eyes on the bow water and lets him work the sacks, but I count the strokes between when the dog growled and when Brynjar moved",
+        "says": "You read the dog or the wake?",
+        "hides": "that I am slower on wet deck than I was ten years ago, and I know it"
       }
     ],
     "pairs": [],
@@ -15694,9 +15720,9 @@
       "same": 0
     },
     "scenes": {
-      "turns": 5,
-      "people": 5,
-      "ms": 24316,
+      "turns": 6,
+      "people": 6,
+      "ms": 28813,
       "over": 1,
       "last": [
         {
@@ -15733,6 +15759,13 @@
           "short": 0,
           "ms": 3748,
           "slowest": 3748
+        },
+        {
+          "at": "2026-12-16T00:25:27.176Z",
+          "full": 1,
+          "short": 0,
+          "ms": 4497,
+          "slowest": 4496
         }
       ]
     }
@@ -15821,5 +15854,11 @@
     }
   ],
   "_chronicleBusy": false,
-  "_chronicleError": null
+  "_chronicleError": null,
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

@@ -15,12 +15,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the keeper reads a pull request's own commits and what they add, so it needs the history
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       # ⚠️ NO INSTALL STEP ON PURPOSE — this project vendors nothing and has no build step.
       # `package.json` has zero dependencies and zero devDependencies. If that ever changes,
       # this is the line that has to change with it.
+      # ⛔ CCODE-933 — THE PROCESS KEEPER ON A PULL REQUEST, AND IT BLOCKS. The playtest runs reach main through pull requests merged on
+      # GitHub, where no hook runs, so this is where what they add to the queue, the one list and the flows is checked (po/SPEC_process_keeper.md §3).
+      - name: the process keeper, over the pull request's own range
+        if: github.event_name == 'pull_request'
+        run: node scripts/process_keeper.mjs --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
       # ⚠️ --ratchet compares against tests/suite_baseline.json and fails only on a REGRESSION. The suite
       # carries ~23 known-red assertions that are the project's tracked open gaps; a CI that is red from
       # day one is a CI everybody stops reading, which is worse than none.

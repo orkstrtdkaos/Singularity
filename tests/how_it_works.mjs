@@ -45938,7 +45938,7 @@ console.log("\n── §596 · a telling under another name is kept; a fight pic
     && /partyBlockForGM\(env\.sharedScene, env\.character\.id, env\.character\.npcRegistry\)/.test(rd("engine/gm_registry.js")));
   const RT = rd("scripts/run_tests.mjs"), always = (RT.match(/const ALWAYS = \[([^\]]+)\]/)?.[1] || "").match(/"[^"]+"/g)?.map(s => s.slice(1, -1)) || [];
   check("§596: ⛔ `run_tests --changed` runs the gates every change answers to, and the other suites only when a changed file is theirs; a content change adds what loads content, a change to the runner runs them all, and a baseline is only ever written from all of them",
-    always.length === 11 && always.every(n => RT.includes(`["${n}", "node"`)) && /merge-base", base, "HEAD"/.test(RT) && /if \(g !== "app\.js"\) reach\.add\(g\)/.test(RT)
+    always.length === 12 && always.every(n => RT.includes(`["${n}", "node"`))   // 12 since CCODE-933: the process keeper's suite && /merge-base", base, "HEAD"/.test(RT) && /if \(g !== "app\.js"\) reach\.add\(g\)/.test(RT)
     && /\^\(content\|schemas\|world\)/.test(RT) && /scripts\\\/run_tests\\\.mjs\|tests\\\/suite_baseline\\\.json/.test(RT) && /a baseline is written from a run of every suite/.test(RT) && /process\.argv\.includes\("--list"\)/.test(RT), always);
 }
 
@@ -46887,6 +46887,39 @@ console.log("\n── §616 · a road takes only who goes: a tick each, and whoe
     /const companyHere = \(\) => \{[\s\S]{0,300}return withYou\(character\)/.test(A) && /const walkingWithMe = \(\) => \[[^\n]*withYou\(character\)/.test(A) && /const goingAlong = \(\) => \[[^\n]*withYou\(character\)/.test(A) && !/const walkingWithMe = \(\) => \[[^\n]*activeCompany\(/.test(A));
   check("§616: the storyteller is told a no from somebody with you is the decline op, and hears who stayed beside what it knows of them",
     /Somebody already travelling with them who won't come on the road ahead is the same op: they stay where they are when the character sets out\./.test(rd("engine/gm.js")) && /saidNo: \(n, me\) => noForGM\(n, me, env\.worldDay \?\? null\) \+ stayedForGM\(env\.character, n\.id,/.test(rd("engine/gm_registry.js")));
+}
+
+/* ═════ §617 — THE PROCESS KEEPER: WHAT A PUSH ADDS TO THE QUEUE, THE ONE LIST AND THE FLOWS IS CHECKED BEFORE IT LANDS (CCODE-933, Aevi's Q13) ═════
+ * Erik, 12-16: "why don't we have an agent or two that keeps all the procedure and holds us to it rather than relying on any of us to remember it?"
+ * `scripts/process_keeper.mjs` is that, as code: it runs first in the pre-push hook, over the range git says the push adds, and on every pull request
+ * in CI, where the playtest runs' merges never meet a hook. It blocks a new queue entry with no id, no `Told Erik:` or no `Review:` line (K1), a
+ * commit whose `Queue:` trailer names an entry whose review isn't clean (K2), a `Ships:` trailer the one list doesn't show beside a ✅ and its
+ * version (K3), a ✅ with neither `Seen live:` nor `⬜ not yet seen live` (K4), and a path the flows add that isn't in the repo (K6). Only what the
+ * push adds is asked about, so an old miss never blocks anybody; `--report` lists the rest, by whose it is. It only reads. Its own suite builds
+ * throwaway repos and proves each check blocks and passes; this section holds the wiring. */
+console.log("\n── §617 · the process keeper: what a push adds to the queue, the one list and the flows is checked before it lands (CCODE-933) ──");
+{
+  const K = rd("scripts/process_keeper.mjs"), hook = rd(".githooks/pre-push").replace(/\r\n/g, "\n"), hookCopy = rd("scripts/hooks/pre-push").replace(/\r\n/g, "\n"), ci = rd(".github/workflows/ci.yml").replace(/\r\n/g, "\n"), R = rd("scripts/run_tests.mjs");
+  const base = JSON.parse(rd("tests/suite_baseline.json")), at = (s) => hook.indexOf(s);
+  check("§617: ⛔ THE HOOK RUNS THE KEEPER FIRST, over the lines git hands it on stdin, and a block stops the push before the ratchet's early exits can let it through",
+    at("PUSHED=$(cat)") > 0 && at("PUSHED=$(cat)") < at("scripts/process_keeper.mjs --pre-push") && at("scripts/process_keeper.mjs --pre-push") < at("GITDIR=$(git rev-parse --git-dir)")
+    && /process_keeper\.mjs --pre-push\n\s*if \[ \$\? -ne 0 \]; then[\s\S]{0,200}?exit 1/.test(hook) && /\[ -f scripts\/process_keeper\.mjs \]/.test(hook) && hookCopy === hook);
+  check("§617: …and on a pull request CI runs it over the pull request's own commits, with the whole history checked out to read them",
+    /fetch-depth: 0/.test(ci) && /if: github\.event_name == 'pull_request'\n\s+run: node scripts\/process_keeper\.mjs --range "\$\{\{ github\.event\.pull_request\.base\.sha \}\}\.\.\$\{\{ github\.event\.pull_request\.head\.sha \}\}"/.test(ci)
+    && ci.indexOf("process_keeper.mjs --range") < ci.indexOf("run_tests.mjs --ratchet"));
+  check("§617: ⛔ IT ONLY READS: git through one door that lets through only git that reads, and no file written",
+    /const READS = new Set\(\["rev-parse", "rev-list", "diff", "show", "log", "cat-file", "ls-tree", "merge-base"\]\)/.test(K) && /if \(!READS\.has\(args\[0\]\)\) throw/.test(K)
+    && !/from "node:fs"/.test(K) && (K.match(/spawnSync\(/g) || []).length === 1);
+  check("§617: …it blocks only on what the range adds (the diff's added lines, the range's own commits), and the report always exits 0",
+    /function addedLines\(/.test(K) && /rev-list", "--no-merges", `\$\{from\}\.\.\$\{head\}`/.test(K) && /merge-base", base, head/.test(K)
+    && /--report[\s\S]{0,400}?process\.exit\(0\)/.test(K));
+  check("§617: …trailers are read from the message's last paragraph only, so a body that quotes `Queue:` asks nothing",
+    /split\(\/\\n\\s\*\\n\/\)\.pop\(\)/.test(K) && /\^\$\{k\}:\\\\s\*\(\.\+\)\$/.test(K));
+  check("§617: ⛔ ITS SUITE IS A GATE: every run runs it, `--changed` included, and the baseline expects it green",
+    /\["process_keeper", "node", \["tests\/process_keeper\.mjs"\]\]/.test(R) && /const ALWAYS = \[[^\]]*"process_keeper"/.test(R) && base.suites?.process_keeper === 0);
+  const T = rd("tests/process_keeper.mjs");
+  check("§617: ⛔ …AND IT RUNS INSIDE THE HOOK, WHERE GIT EXPORTS GIT_DIR: every git and keeper it starts is given the environment without GIT_*, it refuses a repo that isn't its own temp one, and it proves both with a decoy GIT_DIR (12-16 17:17 its first push wrote into the repo being pushed)",
+    /filter\(\(\[k\]\) => !\/\^GIT_\/i\.test\(k\)\)/.test(T) && (T.match(/spawnSync\(/g) || []).length === (T.match(/env: SAFE\(/g) || []).length && /refusing to write/.test(T) && /GIT_DIR: join\(DECOY, "\.git"\)/.test(T));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -47,6 +47,9 @@ const SUITES = [
   // ⛔ CCODE-288 — THE REAL SAVES. 1,788 turns of played history that cannot be regenerated, reconciled on
   // every run so a vocabulary rename cannot quietly drop an ability out of somebody's character.
   ["save_fixtures", "node", ["tests/save_fixtures.mjs"]],
+  // ⛔ CCODE-933 — THE PROCESS KEEPER'S OWN SUITE (po/SPEC_process_keeper.md). It builds throwaway repos in a temp folder and asks the keeper about
+  // each: blocked or let through. Always run, because nothing imports the keeper: the hook and CI run it, and a change that breaks it breaks every push.
+  ["process_keeper", "node", ["tests/process_keeper.mjs"]],
   // ⛔ CCODE-301 — FOUR GATE SUITES WERE SITTING ON THE SHELF. `scripts/apparatus.mjs` classifies every
   // harness and found these: assertions that existed, passed, and were run by nobody. ⚠️ A GATE THAT DOES
   // NOT RUN IS WORSE THAN NO GATE — it reads as coverage. All four verified green before wiring.
@@ -97,7 +100,7 @@ const quiet = process.argv.includes("--quiet");
 // every change answers to, and the other suites only when a changed file is one they import, or one their engine modules import. A change to
 // content, schemas or the world adds every suite that loads content; a change to this runner or the baseline runs them all.
 const changedArg = process.argv.find(a => a === "--changed" || a.startsWith("--changed="));
-const ALWAYS = ["import_integrity", "smoke", "parse_probe", "content_ci", "wiring_audit", "schema_census", "how_it_works", "save_fixtures", "changeset_check", "plain_words", "engine_map --check"];
+const ALWAYS = ["import_integrity", "smoke", "parse_probe", "content_ci", "wiring_audit", "schema_census", "how_it_works", "save_fixtures", "process_keeper", "changeset_check", "plain_words", "engine_map --check"];
 async function suitesForChange(base) {
   const { readFileSync, existsSync } = await import("node:fs");
   const from = spawnSync("git", ["merge-base", base, "HEAD"], { encoding: "utf8" }).stdout.trim() || base;   // what this work changed, not what landed on main since

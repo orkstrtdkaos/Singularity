@@ -1,7 +1,7 @@
 # THE APPARATUS — every harness, what it is for, and whether it runs
 
 ⛔ **ERIK, 2026-08-29: *"I want this to be a well oiled factory."*** ⚠️ **A factory you cannot see is not
-well oiled.** 117 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
+well oiled.** 119 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
 were gates, which were reports, and which had quietly stopped being wired into anything.
 
 ```bash
@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-16 · v2.39.54 · 117 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-16 · v2.39.55 · 119 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -18,7 +18,7 @@ node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 
 | kind | n | what it is | belongs |
 |---|---|---|---|
-| ✅ **GATE** | **28** | asserts something and fails the build | ⛔ **in the runner** |
+| ✅ **GATE** | **29** | asserts something and fails the build | ⛔ **in the runner** |
 | ⛔ **GATE-UNWIRED** | **0** | assertions nobody runs | ⛔ **nowhere — this must stay zero** |
 | ⚠️ **LIVE-API** | 2 | needs a real API key; costs money; cannot run in CI | run by hand, deliberately |
 | ○ **REPORT** | 19 | answers *how often / how hard / at what tier* | in a person's hand |
@@ -133,12 +133,13 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/how_it_works` | ✅ GATE | 7061 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 7067 | CCODE-285 |
 | `tests/smoke` | ✅ GATE | 3912 | — |
 | `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |
 | `tests/wiring_audit` | ✅ GATE | 44 | BATCH-11 §23 |
 | `tests/craft_crit` | ✅ GATE | 43 | miss // it and YOU HAVE ONLY MADE CHAOS |
+| `tests/process_keeper` | ✅ GATE | 31 | THE PROCESS KEEPER'S OWN SUITE (Aevi's `po/SPEC_process_keeper |
 | `tests/group_capability` | ✅ GATE | 26 | CCODE-307 |
 | `tests/damage_sensitivity` | ✅ GATE | 22 | — |
 | `tests/interpose_wiring` | ✅ GATE | 19 | CCODE-311 |
@@ -201,6 +202,7 @@ worthless.
 | `scripts/encounter_types` | 🔧 TOOL+SELFTEST | 1 | CCODE-262 |
 | `scripts/engine_map` | 🔧 TOOL+SELFTEST | 1 | BATCH-12 §5 |
 | `scripts/interface_counts` | 🔧 TOOL+SELFTEST | 1 | STAMP THE THREE INTERFACE NUMBERS IN docs/HOW_IT_WORKS |
+| `scripts/process_keeper` | 🔧 TOOL+SELFTEST | 1 | THE PROCESS KEEPER (Aevi's `po/SPEC_process_keeper |
 | `scripts/prompt_grid` | 🔧 TOOL+SELFTEST | 1 | SNG-435 §B3: the ordering grid |
 | `scripts/run_warden` | 🔧 TOOL+SELFTEST | 1 | CCODE-258 |
 | `scripts/scale_fidelity` | 🔧 TOOL+SELFTEST | 1 | CCODE-251 |

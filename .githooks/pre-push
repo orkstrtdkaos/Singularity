@@ -35,6 +35,20 @@
 #
 # ⛔ ENABLE IT ONCE, PER CLONE:  git config core.hooksPath .githooks
 #    Skip deliberately with `git push --no-verify` — and say why in the commit.
+# ⛔ CCODE-933 — THE PROCESS KEEPER, FIRST (Aevi's po/SPEC_process_keeper.md; Erik 12-16: "an agent or two that keeps all the procedure and
+# holds us to it rather than relying on any of us to remember it"). It runs BEFORE the early exits below, because a push of an already-verified
+# tree, or one whose tree differs only by saves, can still add a queue entry or a trailer. It reads git's "<local ref> <local sha> <remote ref>
+# <remote sha>" lines from stdin, so it checks only what this push adds: an old miss never blocks anybody. It only reads.
+PUSHED=$(cat)
+if [ -f scripts/process_keeper.mjs ]; then
+  printf '%s\n' "$PUSHED" | node scripts/process_keeper.mjs --pre-push
+  if [ $? -ne 0 ]; then
+    echo ""
+    echo "  ⛔ THE PROCESS KEEPER — push blocked. Add what it names and push again (or --no-verify, and say why in the commit)."
+    exit 1
+  fi
+fi
+
 GITDIR=$(git rev-parse --git-dir)
 TREE=$(git rev-parse 'HEAD^{tree}')
 MARK=$(head -1 "$GITDIR/ratchet-verified-tree" 2>/dev/null)

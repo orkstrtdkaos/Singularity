@@ -1957,3 +1957,29 @@ metaphysical and veil crowd"). Aevi's ruling stands: keep today's crowding (opti
 
 **Who:** Aevi specs the odds inputs, CCode builds, Erik turns the numbers.
 **Links:** SNG-653 §7.2 · `REPLY_aevi_workorder_holdings_people.md`.
+
+---
+
+## ⬜ 2026-12-16 — WORN, NOT JUST CARRIED: AN EQUIPPED MARK ON ITEMS (Erik; backlogged)
+
+> ⛔ **Erik**, on CCODE-922 (what somebody carries now helps them resist an act against them): *"carried is enough for
+> now but note the equipped idea for later."* And: *"worn items would be a constant effect."*
+
+**Today:**
+- No item records whether it is worn, in hand or packed. Everything carried counts:
+  - `equipmentBonus` takes the best item whose `bonusTags` fit the act;
+  - `wornSoakLayers` takes the best `soakLayers` per kind of harm;
+  - `wieldBonusFor` counts the gear a fight's craft wields.
+- The backpack screen already reads `it.equipped` (app.js: sorted first, marked ▸). Nothing writes it.
+- A person's gear comes from `npcGear`: their `inventory`, else the gear words in their prose, else a default loadout. All of it is carried.
+
+**The idea:**
+- **What is worn is always on.** A worn ward or armour answers its kinds in every roll, constantly. A carried one has to be taken out first.
+- **It would need three things:**
+  - a mark on each item: worn, in hand or packed;
+  - a way to put an item on: the player, the storyteller's item ops, and a person's sheet;
+  - the readers above asking for the mark.
+
+**Links:** CCODE-922 (`po/CCODE_20261216_opposed_counts_craft_and_gear.md`) · "WARDED GEAR DOES NOT EXIST" above (Erik 08-24:
+*"basic armour is good for most basic things — but that's why you need wards and accessories that can carry resistance and
+soak"*) · the active-craft tracker Erik asked for the same day (a craft that is up, as a fight's standing effects are).

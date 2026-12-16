@@ -1857,7 +1857,7 @@
         "day": 9,
         "worldDay": 169
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d6] named in a telling",
         "[d9] Sex recorded as female, from the gender on the record.",
@@ -1880,7 +1880,24 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 1
+      "met": 1,
+      "regard": {
+        "days": [
+          9
+        ],
+        "log": [
+          {
+            "day": 9,
+            "scene": "19:9",
+            "turn": 145,
+            "did": "served",
+            "by": 1,
+            "how": "you kept your silence and let the reading stand unwitnessed by outside judgment",
+            "want": "to know if the closing was read truly, with nothing hidden",
+            "from": "mind"
+          }
+        ]
+      }
     }
   },
   "placeMemory": {
@@ -10614,8 +10631,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797432900389,
-  "rev": 888,
+  "updatedAt": 1797432919875,
+  "rev": 891,
   "corrections": [
     {
       "kind": "purse",
@@ -15775,32 +15792,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 164,
+    "asked": 165,
     "failed": 0,
-    "ms": 241524,
-    "read": 525286,
-    "wrote": 14250,
+    "ms": 242946,
+    "read": 529009,
+    "wrote": 14361,
     "against": 3,
     "out": 8,
     "untold": 0,
     "dropped": 99,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T04:51:44.085Z",
-        "kind": "new",
-        "words": "the track ends there",
-        "thread": "m74",
-        "so": "where the walker's track round the hill leads"
-      },
-      {
-        "day": 8,
-        "at": "2026-12-16T04:51:44.085Z",
-        "kind": "new",
-        "words": "Ysenkar never mentioned a strap",
-        "thread": "m75",
-        "so": "whether Motet will follow the walker's road past what her teacher taught"
-      },
       {
         "day": 8,
         "at": "2026-12-16T04:52:12.459Z",
@@ -16026,6 +16027,22 @@
         "words": "The dark shape ahead is still a shape: low, grey-black against the grey water, sitting at about the height of a person on the ground",
         "thread": "m34",
         "so": "what wore the trough into the floor"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-16T14:55:01.552Z",
+        "kind": "new",
+        "words": "I did not think it would be you. I thought it would be someone who could not read it.",
+        "thread": "m47",
+        "so": "Aubade will ferry you over but not carry you back"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-16T14:55:01.552Z",
+        "kind": "new",
+        "words": "Say the fourth place again. I want to hear whether you leave it empty.",
+        "thread": "m47",
+        "so": "Aubade will ferry you over but not carry you back"
       }
     ],
     "refused": [
@@ -16090,7 +16107,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 42
+    "new": 44
   },
   "braids": [
     {
@@ -17367,7 +17384,7 @@
         "costed": 91,
         "plain": 1992573,
         "kept": 1463450,
-        "checked": 90,
+        "checked": 91,
         "read": 4333655,
         "out": 3
       }
@@ -19944,7 +19961,37 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 9
+      "seen": 9,
+      "is": "mystery",
+      "answer": "Ysenkar will turn around. She has been waiting for someone to open the margin line and speak the first keeper's name aloud at the place it was cut—the threshold of the two keepings. Motet has done this. Ysenkar's hand rising from her knee and settling is her answer: she has heard what she needed to hear, and now she will face Motet to receive what comes next. Ysenkar sealed the second keeping and walked away, but she left the strap and the margin line for whoever came next because she needed proof that the silence was understood—that someone would read the first keeper's…",
+      "clues": [
+        {
+          "what": "Ysenkar's hand rises from her knee, turns palm-up as if testing for rain, and comes down again",
+          "where": "on the flat rock where she sits facing the tide"
+        },
+        {
+          "what": "The cracked, even voice asks Motet to say the fourth place again, and to say whether she leaves it empty",
+          "where": "from Ysenkar's mouth, turned toward the water still"
+        },
+        {
+          "what": "Ysenkar's shoulders shift or her head begins to turn",
+          "where": "as Motet breathes in to answer the fourth place"
+        }
+      ],
+      "why": "What Motet does next depends on whether the first keeper's name, spoken aloud at the chamber's threshold, opens Ysenkar or seals her further. If Ysenkar turns, the fourth place can be named; if she does not, it stays…",
+      "herring": "Ysenkar's stillness and her back turned seem to mean she will not hear it.",
+      "really": "Ysenkar has been sitting at the tide's turn since the morning, waiting for someone to open the margin line. When Motet speaks the first keeper's name aloud at the place it was cut, Ysenkar hears her own work completed by another hand. She…",
+      "end": "Ysenkar turns as Motet speaks the fourth place. Marrow sees it. Motet knows then that the closing was always meant to be a mercy, not a fear, and that the first keeper's name spoken aloud was the final word of the keeping.",
+      "left": {
+        "how": "obvious",
+        "what": "Ysenkar remains at the shingle bend, and word spreads through the city within days that the second keeper has returned and sits at the tide's turn. Sol hears it at the sill. Corvane hears it. The count stays one short, but the keeping is no longer silent.",
+        "days": 3
+      },
+      "by": [
+        "Ysenkar Vael"
+      ],
+      "since": 9,
+      "filed": 50
     },
     {
       "id": "m83",
@@ -19956,7 +20003,37 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 9
+      "seen": 9,
+      "is": "mystery",
+      "answer": "Motet will leave the fourth place empty when she says it again, because that is what Ysenkar taught her: the mercy is in the gap, not in the name. By leaving it empty, Motet speaks the first keeper's true instruction—that the kept thing is both held and holding, and needs no word at the end, only silence and the knowledge that someone came to count. Motet carries the first keeper's teaching through Ysenkar's hand, and Ysenkar taught her that some things are kept not by speaking but by not speaking. The fourth place is empty because it was always meant to be—it is…",
+      "clues": [
+        {
+          "what": "Motet's lips form the count: six, four, and a gap, with nothing spoken in the empty place",
+          "where": "on the shingle as Motet stands before the rock and speaks to Ysenkar"
+        },
+        {
+          "what": "Ysenkar's voice says 'I want to hear whether you leave it empty'—asking a question she already knows the answer to",
+          "where": "from the seated figure on the flat rock, turned toward the water"
+        },
+        {
+          "what": "Motet's shoulders drop and her breath comes in slowly, as if she has been holding it since she stopped counting at the gap",
+          "where": "as she stands six paces from the rock and gathers herself to answer"
+        }
+      ],
+      "why": "What Ysenkar does after Motet speaks determines whether Motet can carry the first keeper's line forward. If Ysenkar accepts the empty fourth place, the keeping is finished. If she does not, Motet must speak a name, and…",
+      "herring": "It seems Motet will be forced to name the first keeper's name again, or speak some word to fill the empty place, because Ysenkar is asking her to prove it. But Ysenkar is not asking her to fill the gap.",
+      "really": "Motet learned from Ysenkar that the fourth place must stay empty because that is where the kept thing speaks to itself in silence. By asking Motet to leave it empty, Ysenkar is asking her to complete the teaching—to prove she understands…",
+      "end": "Motet speaks the count again, leaving the fourth place empty, and Ysenkar hears the silence where the name should be. That silence is the first time in nineteen years that someone has kept the keeping as the first keeper meant it to be kept. Ysenkar turns to face Motet, and her…",
+      "left": {
+        "how": "cold",
+        "what": "If Maren walks away from the shingle before Motet speaks the fourth place, the count will be left unfinished. Motet will return to the city alone and keep the first keeper's name in her head, unspoken. The gap will grow, and the keeping will be nothing but a secret Motet…",
+        "days": 20
+      },
+      "by": [
+        "Motet Tidewell"
+      ],
+      "since": 9,
+      "filed": 51
     }
   ],
   "_caseNo": 83,
@@ -20369,7 +20446,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797432868157,
+  "syncedAt": 1797432919875,
   "_opLedger": {
     "threadOps": {
       "applied": 41,
@@ -20396,29 +20473,17 @@
     },
     "n": 145,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 146,
-    "asked": 144,
+    "beats": 147,
+    "asked": 145,
     "failed": 0,
-    "ms": 233538,
-    "read": 196178,
-    "wrote": 17583,
-    "up": 27,
+    "ms": 235737,
+    "read": 197697,
+    "wrote": 17763,
+    "up": 28,
     "down": 33,
     "held": 31,
     "talk": 10,
     "moves": [
-      {
-        "day": 6,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -6,
-        "by": 0,
-        "now": -6,
-        "want": "to know how far the count reaches and what lies beyond",
-        "how": "you brought her the partial count laid beside the rings",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 6,
         "id": "sol-tidewell-old-counts",
@@ -20893,6 +20958,18 @@
         "held": "",
         "from": "mind",
         "cost": "you held back and gave her the choice"
+      },
+      {
+        "day": 9,
+        "id": "ysenkar-vael",
+        "name": "Ysenkar Vael",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "to know if the closing was read truly, with nothing hidden",
+        "how": "you kept your silence and let the reading stand unwitnessed by outside judgment",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [

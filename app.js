@@ -16434,7 +16434,7 @@ function showAsked() {
   const el = document.getElementById("intent-card"); if (!el) return;
   el.scrollIntoView({ block: "center" });   // §238: a waiting state, and only ever in answer to the player's own press
   el.classList.remove("look"); void el.offsetWidth; el.classList.add("look");
-  el.querySelector("[data-intentopt]")?.focus({ preventScroll: true });
+  (el.querySelector(".secondary[data-intentopt]") || el.querySelector("[data-intentopt]"))?.focus({ preventScroll: true });   // Aevi's F363: the answer that changes nothing. It was the first one, "Take the road", a second Enter away
 }
 /** ⛔ CCODE-898 (Aevi's P127) — what letting an encounter go is called, and what the telling is told of it. Pure but for the kind. */
 /** ⛔ CCODE-898 (Aevi's P127/F328) — "LOSING COSTS BREATH, NOT BLOOD", AND EACH LOST BEAT TOOK 2 HEALTH. A staged chase charges its stage's cost, health and all.

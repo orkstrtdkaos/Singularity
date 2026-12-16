@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–62; last 2026-12-16 07:20 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–62; last 2026-12-16 07:15 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -212,8 +212,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
 | main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S61 |
 | main (no bump) | PR #49: the next character's box opens on Act, not Ask GM (F359) | ✅ Merged, S61: smoke, how_it_works (7063 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ✅ Live, S61, both ways round |
-| main (no bump) | PR #50: no capital after an apostrophe in a place's name (F362) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. LIVE50 |
-| main (no bump) | PR #51: the question before a journey opens on "Stay here", not on "Take the road" (F363) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px, sent by Enter. LIVE51 |
+| main (no bump) | PR #50: no capital after an apostrophe in a place's name (F362) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. Served live; the card itself not met again live |
+| main (no bump) | PR #51: the question before a journey opens on its gentle answer, not on "Take the road" (F363) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px, sent by Enter. ✅ Live, S62, on the card with three answers (it opens on "Plan the journey"); the two-answer one headless only |
 | 2.39.42 | CCODE-918: a woman's words stay hers beside Marrow (P134); a one-beat win says it's won (P135) | ◐ **S58:** P134 ✅ over two beats with both of them there; eleven more, S59 ✅. **S59:** P135 ◐, "the chase is over: you got away" with the meter full ✅; a one-beat win ⬜ |
 | 2.39.41 | CCODE-917: crafts, places and creatures say what they are | ⬜ Read in passing on Level Up, S58 (nothing wrong); none compared with its old words |
 | 2.39.39, 2.39.40 | CCODE-915, 916: somebody against you rolls too | ✅ **S58, live:** won against Motet, lost to Egan, each told by who won. ❌ A typed contest is also "hard" (**F346 → P136**); no offered choice names anybody (**F347 → P137**). **S60:** a lie ✅ (seen through with Egan's insight, 38 vs 40, and no "hard" on top). ⬜ A race, a helper's |
@@ -331,10 +331,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### B. Ready for CCode (no decision needed)
 
 **From Session 62 (2.39.42, Maren); details in the log, rows P147 to P149:**
-- **P109 / F297 (P1; first; places):** the fifth card for a walk inside the town (S52, S53, S57, S61, S62), now on typed words. It and P147 cost three tries to walk back to a friend. Fold the two ghosts (`gen-the-strand-road`, `gen-the-far-landing-of-the-chain-ferry`) into Wellspring's rooms; a room of the town she's in wins over a place of the same name.
+- **P109 / F297 (P1; first; places):** the sixth card for a walk inside the town (S52, S53, S57, S61, S62 twice), now on typed words, the last of them for a ferry crossing the story had loaded. It and P147 cost three tries to walk back to a friend. Fold the two ghosts (`gen-the-strand-road`, `gen-the-far-landing-of-the-chain-ferry`) into Wellspring's rooms; a room of the town she's in wins over a place of the same name.
 - **P147 / F364 (P2; places):** "back to Aubade at his winch" is asked about as a journey, with Aubade on the Nearby list. What belongs to somebody in this town is near.
 - **P148 / F365 (P2; the clock):** "I ask whether we can sleep here until first light" moves the clock to dawn, eight hours, and nobody has slept. One line in `waitsUntil`, with the two sentences to test it.
-- **P149 / F366 (P3; words):** "not what you're best at" over a 95; the fight's paragraph in every roll's "why?".
+- **P149 / F366 (P3; words):** "not what you're best at" over a 95; the fight's paragraph in every roll's "why?"; "Set out now" and "Stay here" in the same gold.
 - **P145 again:** Motet offered up to be read twice more; a ferryman hauling with an emotional ward.
 - *Fixed:* F362 (PR #50), F363 (PR #51).
 

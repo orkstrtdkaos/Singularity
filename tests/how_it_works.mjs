@@ -38750,9 +38750,9 @@ console.log("\n── §437 · the craft you pick, how hard, and what it costs �
 
   const apply = app.slice(app.indexOf("if (d.energy) {"), app.indexOf("if (d.energy) {") + 900);
   const charge = new Function("d", "character", "resolution", "clampInt", "smartClamp", "turn", `${apply.slice(0, apply.indexOf("\n  if (d.xp)"))}; return character.energy;`);
-  const go = (d, r) => { const c = { energy: 50, maxEnergy: 100 }, i = console.info; console.info = () => {}; try { return [charge(d, c, r, (n, a, b) => Math.max(a, Math.min(b, n | 0)), s => s, {}), (r?.energyDrains || []).map(x => `${x.why} ${x.cost}`).join()].join("|"); } finally { console.info = i; } };
+  const go = (d, r) => { const c = { energy: 50, maxEnergy: 100 }, t = {}, i = console.info; console.info = () => {}; try { return [charge(d, c, r, (n, a, b) => Math.max(a, Math.min(b, n | 0)), s => s, t), (r?.energyDrains || t._drains || []).map(x => `${x.why} ${x.cost}`).join()].join("|"); } finally { console.info = i; } };
   check("§437: ⛔ A SECOND CHARGE FOR AN ACTION ALREADY PAID FOR IS NOT TAKEN; a drain with its own cause is, and is named", go({ energy: -4 }, { energyTaken: 2 }) === "50|" && go({ energy: -4, energyWhy: "The cold of the river." }, { energyTaken: 2 }) === "46|The cold of the river 4");
-  check("§437: …and what the scene gives, or takes on a beat nothing was rolled for, still lands", go({ energy: 10 }, { energyTaken: 2 }) === "60|" && go({ energy: -4 }, null) === "46|" && go({ energy: -4 }, { degree: "auto" }) === "46|the scene 4", [go({ energy: 10 }, { energyTaken: 2 }), go({ energy: -4 }, null), go({ energy: -4 }, { degree: "auto" })].join(" ; "));
+  check("§437: …and what the scene gives, or takes on a beat nothing was rolled for, still lands", go({ energy: 10 }, { energyTaken: 2 }) === "60|" && go({ energy: -4 }, null) === "46|the scene 4" && go({ energy: -4 }, { degree: "auto" }) === "46|the scene 4", [go({ energy: 10 }, { energyTaken: 2 }), go({ energy: -4 }, null), go({ energy: -4 }, { degree: "auto" })].join(" ; "));
 
   const line = new Function("r", "esc", `${app.slice(app.indexOf("function drainLineHtml("), app.indexOf("/** …and what a new use"))}; return energyLineHtml(r).replace(/<[^>]+>/g, "");`), esc = s => String(s);
   check("§437: ⛔ THE ROLL LINE SAYS WHERE THE ENERGY WENT, BY PART, and who chose how hard (P24, F27)",
@@ -45298,7 +45298,7 @@ console.log("\n── §574 · What a beat with no roll took is said (CCODE-889)
   check(`§574: ⛔ THE SAME SMALL LINE: "${drainLineHtml([{ why: "the strain of walking slow into the quiet", cost: 2 }]).replace(/<[^>]+>/g, "")}", and two at once are each named`,
     /Energy −2: the strain of walking slow into the quiet</.test(drainLineHtml([{ why: "the strain of walking slow into the quiet", cost: 2 }])) && /Energy −3: the cold 1 · the climb 2/.test(drainLineHtml([{ why: "the cold", cost: 1 }, { why: "the climb", cost: 2 }])) && drainLineHtml([]) === "");
   check("§574: …kept on the turn when there is no roll to hang it on, and drawn under the act; a roll's line shows it too when no craft was paid for",
-    /if \(resolution\) \(resolution\.energyDrains \|\|= \[\]\)\.push\(dr\); else \(turn\._drains \|\|= \[\]\)\.push\(dr\);/.test(A) && /\} else if \(turn\?\._drains\?\.length\) main \+= drainLineHtml\(turn\._drains\);/.test(A) && /if \(r\?\.energyTaken == null\) return drainLineHtml\(r\?\.energyDrains\);/.test(A));
+    /if \(resolution && resolution\.degree !== "auto"\) \(resolution\.energyDrains \|\|= \[\]\)\.push\(dr\); else \(turn\._drains \|\|= \[\]\)\.push\(dr\);/.test(A) && /\} else if \(turn\?\._drains\?\.length\) main \+= drainLineHtml\(turn\._drains\);/.test(A) && /if \(r\?\.energyTaken == null\) return drainLineHtml\(r\?\.energyDrains\);/.test(A));
 }
 
 /* ═════ §575 — TWO LINES SAY WHAT THEY ARE ABOUT (CCODE-890) ═════ */
@@ -46053,13 +46053,17 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
     && /rolls against you\$\{k \? `, \$\{esc\(k\.them\.how\)\} with their/.test(A599) && /you beat them about \$\{k\.shown\} times in 100/.test(A599) && /shown: Math\.max\(rules\.d100\?\.floorChance \?\? 5, Math\.min\(rules\.d100\?\.ceilingChance \?\? 95, odds\.pct\)\)/.test(A599));
   // Aevi's F344 (S58): "Why this number?" said "You succeed on 49 or under… SUCCESS" over a contest, where a 16 against 13 can win; and a helper's roll read "You made it by"
   const fn599 = (name, args) => { const i = A599.indexOf(`function ${name}(`), j = A599.indexOf("\n}\n", i) + 2; return new Function(...args, `${A599.slice(i, j)}\nreturn ${name};`); };
-  let pop599 = ""; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays"])(t => { pop599 = t; }, () => ""), line599 = fn599("opposedLineHtml", ["esc"])(x => String(x));
+  let pop599 = "", fight599 = true; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays", "activeEnc"])(t => { pop599 = t; }, () => "", () => fight599), line599 = fn599("opposedLineHtml", ["esc"])(x => String(x));
   const egan = { name: "Egan Rubbelow", level: 7, resist: "presence", how: "standing firm", roll: 60, raw: 40, margin: -20, myRaw: 13, myMargin: -3, odds: 26 };
   why599({ total: 13, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 16, degree: "success", contest: egan });
   const over = pop599; why599({ total: 49, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 23, degree: "success" });
   check("§599: ⛔ \"why?\" on a contest says the contest's rule, both numbers and both rolls, and never that you succeed on your number or under; an act alone reads as it did",
     /Egan is against this, so you both roll a d100\. Your number is 13 and Egan’s is 40\./.test(over) && /You rolled 16, 3 over\. Egan rolled 60, 20 over\. You beat Egan \(success\)\./.test(over) && /beat Egan about 26 times in 100/.test(over)
     && !/or under, on a d100|FAILURE|move card/.test(over) && /You succeed on 49 or under, on a d100\. You rolled 23 — SUCCESS/.test(pop599) && /move card/.test(pop599), over.slice(0, 400));
+  // Aevi's F369 (S63): with nobody's second roll (CCODE-920) it said "You rolled 40, NaN over. Carol rolled undefined"; and her F366: the fight's paragraph was on every roll
+  fight599 = false; why599({ total: 70, components: [{ label: "insight 8", value: 70 }], base: "insight", roll: 40, degree: "success", contest: { name: "Carol Lyall", level: 2, resist: "rapport", raw: 20, myRaw: 70, noMatch: true, odds: 70 } });
+  check("§599: ⛔ …and against somebody no match for it \"why?\" says so and explains the one roll there was; outside a fight it doesn't talk about move cards",
+    /^YOUR ROLL\n\nCarol is against this but is no match for it, so this is your own roll\. You succeed on 70 or under, on a d100\. You rolled 40 — SUCCESS/.test(pop599) && !/NaN|undefined|move card|both roll/.test(pop599), pop599.slice(0, 400));
   check("§599: …and when somebody else did the work, the line says they made it, not you",
     /: d100 60 vs 40\. Bristle missed it by 3, Egan missed it by 20: Bristle beat them\./.test(line599({ degree: "success", opposed: egan, doneBy: { name: "Bristle", asked: "agreed" } })) && /You missed it by 3, Egan missed it by 20: you beat them\./.test(line599({ degree: "success", opposed: egan })));
   check("§599: the storyteller is told they roll as a foe in a fight does (so they stay out of the band), and who rolled against it and how it came out",

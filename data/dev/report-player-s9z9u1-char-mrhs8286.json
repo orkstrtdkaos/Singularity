@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-09-26T14:34:44.982Z",
-  "build": "2.10.0",
+  "at": "2026-12-16T01:43:57.021Z",
+  "build": "2.39.34",
   "field": null,
   "character": {
     "id": "char-mrhs8286",
     "name": "Silas Weir",
     "playerKey": "player-s9z9u1",
-    "level": 33,
-    "rev": 2244,
-    "day": 18,
-    "turns": 376,
+    "level": 34,
+    "rev": 2264,
+    "day": 19,
+    "turns": 380,
     "countingSince": "2026-09-16T22:18:48.671Z",
     "countsCoverWholeLife": false
   },
@@ -58,33 +58,125 @@
         "key": "spectrumId",
         "value": "mechanical_spiritual",
         "why": "not a number"
+      },
+      {
+        "at": "2026-10-09T15:05:43.825Z",
+        "key": "order_chaos",
+        "value": 0.3,
+        "why": "not a spectrum id",
+        "from": "choice"
+      },
+      {
+        "at": "2026-10-09T15:05:43.825Z",
+        "key": "order_chaos",
+        "value": 0.4,
+        "why": "not a spectrum id",
+        "from": "choice"
+      },
+      {
+        "at": "2026-10-09T15:05:43.825Z",
+        "key": "order_chaos",
+        "value": 0.3,
+        "why": "not a spectrum id",
+        "from": "choice"
       }
     ],
-    "axesDroppedN": 7,
+    "axesDroppedN": 10,
     "handoverRefused": [],
     "handoverRefusedN": 0
   },
+  "names": null,
+  "minds": null,
+  "steps": {
+    "log": [],
+    "days": {
+      "pell": {
+        "since": 19,
+        "rolled": 19
+      },
+      "mara-wells": {
+        "since": 19,
+        "rolled": 19
+      },
+      "dara-holt": {
+        "since": 19,
+        "rolled": 19
+      },
+      "sorel": {
+        "since": 19,
+        "rolled": 19
+      },
+      "fendt": {
+        "since": 19,
+        "rolled": 19
+      },
+      "calvar": {
+        "since": 19,
+        "rolled": 19
+      },
+      "siol": {
+        "since": 19,
+        "rolled": 19
+      },
+      "tane-solr": {
+        "since": 19,
+        "rolled": 19
+      },
+      "veth-ondra": {
+        "since": 19,
+        "rolled": 19
+      },
+      "silas-mother": {
+        "since": 19,
+        "rolled": 19
+      },
+      "warden-coll": {
+        "since": 19,
+        "rolled": 19
+      },
+      "edvar-crane": {
+        "since": 19,
+        "rolled": 19
+      },
+      "keeper_ilma": {
+        "since": 19,
+        "rolled": 19
+      },
+      "archive_guardian": {
+        "since": 19,
+        "rolled": 19
+      }
+    }
+  },
+  "keeper": null,
+  "continuity": null,
+  "ends": null,
+  "regard": null,
+  "cases": null,
+  "choices": null,
+  "telling": null,
+  "sheets": [],
   "ops": {
     "emitted": {
-      "sceneSummary": 376,
-      "choices": 375,
-      "characterDeltas": 202,
-      "scene": 376,
-      "npcUpdates": 325,
-      "factUpdates": 43,
-      "placeUpdates": 80,
+      "sceneSummary": 380,
+      "choices": 379,
+      "characterDeltas": 206,
+      "scene": 380,
+      "npcUpdates": 329,
+      "factUpdates": 44,
+      "placeUpdates": 81,
       "codexUpdates": 223,
-      "timeOps": 330,
-      "imagePrompt": 46,
-      "sceneEnded": 149,
+      "timeOps": 333,
+      "imagePrompt": 47,
+      "sceneEnded": 152,
       "itemUpdates": 9,
-      "questUpdates": 53,
-      "offer": 60,
+      "questUpdates": 54,
+      "offer": 62,
       "moveTo": 21,
       "delegateOps": 6,
-      "deeds": 27,
+      "deeds": 28,
       "standingOps": 6,
-      "ledgerEvents": 16,
+      "ledgerEvents": 17,
       "discovery": 6,
       "stageOps": 16,
       "generateRequest": 13,
@@ -93,7 +185,7 @@
       "_applyFailedOp": 8,
       "newEncounter": 3,
       "encounterOps": 1,
-      "gambitApt": 75,
+      "gambitApt": 78,
       "markDefiningMoment": 1,
       "_engineClosedScene": 6,
       "gambitOps": 1,
@@ -103,7 +195,7 @@
     },
     "outcomes": {
       "offer": {
-        "applied": 65,
+        "applied": 67,
         "rejected": 2,
         "lastWhy": "rejected-shape",
         "exceedsEmissions": true
@@ -129,24 +221,31 @@
       "debtOps",
       "deriveItem",
       "exchangeOps",
+      "goesTo",
       "holdTrades",
       "holdingOps",
       "imageMedium",
       "jobOps",
+      "mapOps",
       "markTeacher",
+      "mindOps",
+      "names",
       "newAbility",
       "offerAcquisition",
       "offerIntent",
       "offerPromotion",
+      "onlyYou",
+      "passageOps",
       "projectOps",
       "strikeOps",
+      "threadOps",
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 20,
-    "knownCount": 48,
+    "neverCount": 27,
+    "knownCount": 56,
     "unknown": {
-      "sceneSummary": 9
+      "sceneSummary": 13
     },
     "inProse": {},
     "emptyClaims": 0
@@ -155,7 +254,7 @@
     "npcRegistry": {
       "n": 39,
       "fields": {
-        "age": 0,
+        "age": 2,
         "sex": 35,
         "gender": 36,
         "pronouns": 36,
@@ -685,9 +784,14 @@
       "produced": 1
     }
   },
+  "promptBlocks": null,
+  "orders": null,
+  "placeNames": null,
+  "nameTags": null,
+  "route": null,
   "world": {
-    "locations": 150,
+    "locations": 188,
     "abilities": 441,
-    "npcs": 207
+    "npcs": 230
   }
 }

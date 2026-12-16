@@ -46057,6 +46057,27 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   check("§599: it is the fight's own pricing, not a copy: `pDiffExceeds` from skill_battle, totals before the cap", /import \{ pDiffExceeds \} from "\.\/skill_battle\.js";/.test(O599s) && /ctx\._breakdown\?\.clampedFrom \?\? chance/.test(O599s));
 }
 
+/* ═════ §600 — CRAFTS, PLACES AND CREATURES SAY WHAT THEY ARE, AND EVERY LIMIT STAYS (CCODE-917) ═════ */
+// Erik 12-15, of a line that said what a chase doesn't cost: "reword it to mean something better… you'll find a lot of that in this game." Then, of the crafts:
+// "the crafts intentionally said what they don't do… you aren't removing that wording are you?" A line says what a thing is and does, and keeps every limit it had.
+console.log("\n── §600 · crafts, places and creatures say what they are, and every limit stays (CCODE-917) ──");
+{
+  const { contentWords } = await import("./plain_words.mjs");
+  const L599 = contentWords(root), said = w => L599.find(x => x.where === w)?.text || "";
+  const SHAPES = [/\b\w[\w'-]*,\s+not\s+\w/i, /[—–-]\s+not\s+\w/i, /\bnot\s+(?:a|an|the|to|by|in|on|from|with|for|of|as|at|into|its|their|your|his|her)?\s*[\w'-]+(?:\s+[\w'-]+){0,4}\s*[,;—–-]?\s+but\s+/i,
+    /\bno\s+[\w'-]+(?:\s+[\w'-]+){0,2},\s+no\s+\w/i, /\b(?:is|are|was|isn't|it's)\s+not\s+(?:a|an)\s+\w/i];
+  const shaped = L599.filter(x => SHAPES.some(re => re.test(x.text)));
+  check("§600: ⛔ at most 23 lines in crafts, things, places, creatures and origins describe a thing by what it isn't (\"X, not Y\", \"not X but Y\", \"no X, no Y\", \"is not a X\"); there were 562",
+    shaped.length <= 23, `${shaped.length}: ${shaped.map(x => x.where).join("; ")}`);
+  check("§600: …and where the absence is the point it stays: the Stillhold's peace, the cut thread's no roll, Verity's cost, keening that is no sound",
+    /no violence in living memory, no weapons, no raised voices/.test(said("the_stillhold (description)")) && /no wound, no struggle, no roll to survive it/.test(said("the_cut_thread (plainly)"))
+    && /no privacy, no mercy, no shadow/.test(said("verity rank 3 (cannot)")) && /It is not a Sound: it goes through walls/.test(said("keening rank 1 (grants)")));
+  check("§600: ⛔ a craft still says what it doesn't do: every exclusion it named is named, often with never or only, and none is left to be guessed",
+    /harm that was never coming at them are all beyond it/.test(said("guardian_angel (notFor)")) && /never the living or the truly singular/.test(said("undoing_word (notFor)"))
+    && /made things only, never the living or the grown/.test(said("keystone_blow (notFor)")) && /or anything that was never coming at you is beyond it/.test(said("in_the_way (notFor)"))
+    && /made things, never the living/.test(said("reforging (notFor)")) && /with no vector and no contact, so there is nothing to block/.test(said("psychic_lance (description)")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

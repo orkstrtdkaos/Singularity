@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 3,
-  "xp": 294,
+  "xp": 299,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -76,7 +76,7 @@
   "maxHealth": 56,
   "health": 43,
   "maxEnergy": 118,
-  "energy": 76,
+  "energy": 71,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -240,46 +240,39 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Crouch and give Freki the scent: let the hound take a long read of the boat on the wind",
+        "summary": "Brynjar gave Freki the scent of the light boat; the hound read it calm, neither a raider nor a threat, and settled to wait while Torvald noted the dog's read from the bow.",
+        "narration": "You go down on one knee at the stern, shield still on your arm, and put your hand flat against Freki's ruff. He doesn't need telling. His nose comes up into the wind off the light boat and works in long, slow draws, and you feel the read run through his ribs under your palm. His hackles stay flat. The growl that started earlier has gone out of him, and what's left is the stillness he keeps for a thing he has smelled before and is sorting out.\n\nHe turns his head and looks at you, then at the water between you and the boat, then back at you. He knows the smell, and it isn't the raid-smell he would have given his teeth to. It's older and quieter than that. When you move your hand he leans into it once, a short hard press against your knee, and settles on his haunches facing astern. He is waiting, not warning.\n\nOne sack is working loose on the new lashing, and you reach out and cinch it without taking your eyes off the stern. From the bow, Torvald has turned his head far enough to catch the hound's posture, and he says to the water ahead, \"Dog knows before we do.\" He says nothing more. His left foot is braced harder against the planking than the swell calls for. Astern, the bare-headed figure holds the light boat exactly where it was, matching every lift of the keel, and the hound still hasn't risen.",
+        "degree": "success",
+        "at": "2026-12-16T00:27:09.474Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "grey-keel-elder",
+            "name": "Torvald Brannock Heath",
+            "said": "Torvald",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You stand at the stern with the Round Shield on your arm and plant your feet where the planking is dry. The stance takes the swell out of your legs. When the keel rolls you roll with her and your boots stay where you set them. Freki presses against your shin, braced to the new trim, nose pointed astern.\n\nThe light boat has closed a little. She is small and rigged low, and one figure stands in her stern, bare-headed, with no gear on him that catches the light. He has not hailed and he has not raised a sail you can see. When the keel's stern lifts to a swell, the boat's bow dips to the same swell a few heartbeats later. Whoever is working her reads the same water you do, and keeps the same distance.\n\nForward, Torvald has turned his head from the bow water. He does not call back, but he looks along the keel at you, then past you at the boat, and says one thing over his shoulder: \"Still coming. Same pace.\" Then he faces forward again and settles his left foot harder against the planking than the swell asks of it. The second crewman hauls on the stern rope with his eyes down, and the rope runs level between his hands.",
-      "sceneSummary": "Brynjar braced at the stern with shield on arm while the light boat kept pace astern; Torvald marked it from the bow and said it was still coming at the same pace.",
+      "narration": "You go down on one knee at the stern, shield still on your arm, and put your hand flat against Freki's ruff. He doesn't need telling. His nose comes up into the wind off the light boat and works in long, slow draws, and you feel the read run through his ribs under your palm. His hackles stay flat. The growl that started earlier has gone out of him, and what's left is the stillness he keeps for a thing he has smelled before and is sorting out.\n\nHe turns his head and looks at you, then at the water between you and the boat, then back at you. He knows the smell, and it isn't the raid-smell he would have given his teeth to. It's older and quieter than that. When you move your hand he leans into it once, a short hard press against your knee, and settles on his haunches facing astern. He is waiting, not warning.\n\nOne sack is working loose on the new lashing, and you reach out and cinch it without taking your eyes off the stern. From the bow, Torvald has turned his head far enough to catch the hound's posture, and he says to the water ahead, \"Dog knows before we do.\" He says nothing more. His left foot is braced harder against the planking than the swell calls for. Astern, the bare-headed figure holds the light boat exactly where it was, matching every lift of the keel, and the hound still hasn't risen.",
+      "sceneSummary": "Brynjar gave Freki the scent of the light boat; the hound read it calm, neither a raider nor a threat, and settled to wait while Torvald noted the dog's read from the bow.",
       "choices": [
         {
-          "label": "Go forward and ask Torvald plainly whether he knows who is in that boat",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Study the figure in the light boat's stern: his stance, his hands, how he holds the tiller",
+          "label": "Read the boat's whole line, who rows her, what she carries and how she is built, and judge what she is for",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "study",
+            "scout"
           ],
           "abilityId": "read_the_fight",
           "spend": "standard",
@@ -290,23 +283,48 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Go forward to the bow and ask Torvald plainly who is in that boat and what he knows of them",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Call a pace change on one count, quicker, and see whether the boat can match it or breaks off",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Hail the boat across the water and name your purpose, as you would to any peer who follows you",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "chaos_order": 0.2
+            "violence_peace": 0.2,
+            "falsehood_truth": 0.2
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "lead",
-            "command",
-            "gamble"
+            "persuade",
+            "negotiate",
+            "careful"
           ],
-          "abilityId": "the-single-count",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -315,53 +333,57 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "novel": true,
           "_n": 2
         },
         {
-          "label": "Crouch and give Freki the scent: let the hound take a long read of the boat on the wind",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Keep to the stern, stay easy with the hound at your side, and let the boat show what it means to do",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "careful",
+            "defend"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "from": {
-            "id": "bristle",
-            "name": "Freki"
-          }
+          "_n": 3
+        },
+        {
+          "label": "Go back to what you came for: Brynjar Andyrsson's Question",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "intentTags": [
+            "careful"
+          ],
+          "trivial": true
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You stand braced at the stern with the Round Shield on your arm.",
+        "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You crouch braced at the stern with the Round Shield on your arm and your hand on Freki.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "braced against the new trim at your shin, nose pointed astern at the light boat"
+            "state": "sitting on his haunches at the stern rail, nose pointed astern, calm after reading the boat's scent"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the bow rail, having looked back along the keel at you and the boat, now facing forward again with his left foot braced hard"
+            "state": "at the bow rail, head half-turned to mark the hound's posture, left foot braced harder than the swell needs"
           },
           {
             "name": "the grey keel's second crewman",
@@ -382,9 +404,8 @@
           "Traveler's Pack"
         ],
         "threads": [
-          "a light boat has put out from the north shore and is holding pace in the keel's wake",
-          "Torvald asked whether you read the dog or the wake",
-          "Torvald will not travel north with you yet but said to ask him again when the keel puts in"
+          "a light boat has put out from the north shore and is holding pace in the keel's wake; Freki read its scent and settled",
+          "Torvald asked whether you read the dog or the wake and has now seen the dog's answer"
         ]
       },
       "npcUpdates": [
@@ -392,45 +413,29 @@
           "op": "update",
           "npcId": "grey-keel-elder",
           "here": true,
-          "note": "Looked back along the keel at Brynjar and the boat astern, said the boat was still coming at the same pace, and went back to the bow water."
+          "note": "Marked the hound's calm read from the bow and said the dog knows before we do.",
+          "learned": [
+            "noted that the hound read the boat's scent and settled rather than warned"
+          ]
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The light boat astern of the grey keel carries one bare-headed figure, no colors and no sail, and matches the keel's pace change for change a few heartbeats behind it.",
-          "by": "the figure in the pursuing boat's stern",
-          "to": "the grey keel",
-          "at": "open water astern of the grey keel",
-          "seenBy": [
-            "Brynjar",
-            "Torvald Brannock Heath"
-          ]
+          "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked from the bow.",
+          "by": "Freki",
+          "to": "the light boat",
+          "at": "the grey keel, stern",
+          "subjectId": "freki"
         }
       ],
-      "threadOps": [
-        {
-          "op": "clue",
-          "id": "m16",
-          "clue": 1
-        },
-        {
-          "op": "clue",
-          "id": "m16",
-          "clue": 3
-        }
-      ],
+      "threadOps": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short stretch holding the stern while the light boat keeps pace"
+        "why": "a short stretch holding the stern while the hound read the boat"
       },
+      "sceneEnded": false,
       "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        },
         {
           "k": "p",
           "id": "grey-keel-elder",
@@ -441,16 +446,16 @@
       ]
     },
     "sceneState": {
-      "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You stand braced at the stern with the Round Shield on your arm.",
+      "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You crouch braced at the stern with the Round Shield on your arm and your hand on Freki.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "braced against the new trim at your shin, nose pointed astern at the light boat"
+          "state": "sitting on his haunches at the stern rail, nose pointed astern, calm after reading the boat's scent"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the bow rail, having looked back along the keel at you and the boat, now facing forward again with his left foot brac"
+          "state": "at the bow rail, head half-turned to mark the hound's posture, left foot braced harder than the swell needs"
         },
         {
           "name": "the grey keel's second crewman",
@@ -471,12 +476,11 @@
         "Traveler's Pack"
       ],
       "threads": [
-        "a light boat has put out from the north shore and is holding pace in the keel's wake",
-        "Torvald asked whether you read the dog or the wake",
-        "Torvald will not travel north with you yet but said to ask him again when the keel puts in"
+        "a light boat has put out from the north shore and is holding pace in the keel's wake; Freki read its scent and settled",
+        "Torvald asked whether you read the dog or the wake and has now seen the dog's answer"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
@@ -484,7 +488,7 @@
     "day": 8,
     "hour": 12,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -1477,7 +1481,6 @@
       "mintedWorldDay": 168,
       "relationship": 2,
       "history": [
-        "[d8] Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water.",
         "[d8] Kept his eyes on the estuary mouth from the stern and said nothing about the lost pole.",
         "[d8] Heard your call of the two on the slipway; he had already marked them at the narrows, and ordered the bow held quiet.",
         "[d8] Came forward to the bow, heard Brynjar's request to travel north, said he keeps to this hull and will be asked again when the keel puts in.",
@@ -1486,7 +1489,8 @@
         "[d8] Left the stern to you, took the bow, and called back that the stern is yours.",
         "[d8] Keeps the bow rail, eyes on the water ahead, leaving the stern to Brynjar and not yet aware of the boat astern.",
         "[d8] Turned from the bow rail, watched the sacks shifted and the keel lift, and asked whether Brynjar read the dog or the wake.",
-        "[d8] Looked back along the keel at Brynjar and the boat astern, said the boat was still coming at the same pace, and went back to the bow water."
+        "[d8] Looked back along the keel at Brynjar and the boat astern, said the boat was still coming at the same pace, and went back to the bow water.",
+        "[d8] Marked the hound's calm read from the bow and said the dog knows before we do."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
@@ -1494,7 +1498,8 @@
         "marked two figures at the estuary narrows before Brynjar called them",
         "Set the shield at the bow without being told, which he noticed.",
         "read the two on the slipway as waiting on someone who is no longer coming from the narrows",
-        "marked how quickly Brynjar moved the weight after the dog growled"
+        "marked how quickly Brynjar moved the weight after the dog growled",
+        "noted that the hound read the boat's scent and settled rather than warned"
       ],
       "skillsObserved": [
         "leadership under pressure",
@@ -1513,7 +1518,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 18,
+      "met": 19,
       "craftsAsked": {
         "leadership under pressure": 168,
         "reading a shoreline at a glance": 169
@@ -1670,7 +1675,7 @@
             "text": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "day": 169,
             "seen": 169,
-            "idle": 6,
+            "idle": 7,
             "times": 1,
             "why": "first"
           }
@@ -1681,7 +1686,7 @@
             "text": "outliving the men I've brought through bad passages, and the day I read a situation wrong",
             "day": 169,
             "seen": 169,
-            "idle": 6,
+            "idle": 7,
             "times": 1,
             "why": "first"
           }
@@ -1692,7 +1697,7 @@
             "text": "to follow a man who mistakes noise for command",
             "day": 169,
             "seen": 169,
-            "idle": 6,
+            "idle": 7,
             "times": 1,
             "why": "first"
           }
@@ -1703,15 +1708,15 @@
             "text": "that I am slower on wet deck than I was ten years ago, and I know it",
             "day": 169,
             "seen": 169,
-            "idle": 1,
+            "idle": 2,
             "times": 6,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to know what that boat means before it closes to hailing distance",
-        "hides": "that my left foot is braced harder than it should need to be on this swell",
+        "wants": "to know what the dog reads before I say anything",
+        "hides": "that my left foot is braced harder than the swell needs",
         "day": 169,
         "rel": 2,
         "note": ""
@@ -2218,7 +2223,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 38,
+    "turnsSinceOffer": 39,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -11063,24 +11068,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 4.16897896713055,
-    "cerebral": 5.9964545522373305,
-    "strategic": 8.740443057914455,
-    "ruthless": 0.45833827599817656,
-    "social": 7.473956292482064,
-    "cautious": 23.850570466284335,
-    "generous": 5.305759049148812,
-    "patient": 1.0913654415840774,
-    "risky": 0.4561871908223564,
-    "craft": 3.7443551071195005,
-    "carousing": 1.1756176562273823
+    "leadership": 4.064754492952286,
+    "cerebral": 5.846543188431397,
+    "strategic": 9.521931981466594,
+    "ruthless": 0.4468798190982221,
+    "social": 7.287107385170012,
+    "cautious": 24.254306204627227,
+    "generous": 5.173115072920091,
+    "patient": 1.0640813055444756,
+    "risky": 0.4447825110517975,
+    "craft": 3.6507462294415127,
+    "carousing": 1.1462272148216979
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 99,
+  "actionCount": 100,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12250,8 +12255,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380795421,
-  "rev": 468,
+  "updatedAt": 1797380829479,
+  "rev": 470,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12830,7 +12835,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 66,
+    "the_center": 67,
     "the_palelands": 3
   },
   "practice": {
@@ -13126,6 +13131,19 @@
       "saw": [
         "grey-keel-elder"
       ]
+    },
+    {
+      "id": "freki",
+      "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked from the bow.",
+      "day": 8,
+      "subjectId": "freki",
+      "by": "Freki",
+      "to": "the light boat",
+      "at": "the grey keel, stern",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -13200,14 +13218,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:26:33.333Z",
+      "lastAt": "2026-12-16T00:27:09.466Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 36
+      "beats": 37
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380711400,
+  "syncedAt": 1797380795421,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13219,24 +13237,24 @@
     "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
-    "sceneSummary": 97,
-    "choices": 97,
-    "scene": 97,
-    "npcUpdates": 81,
+    "sceneSummary": 98,
+    "choices": 98,
+    "scene": 98,
+    "npcUpdates": 82,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 87,
+    "timeOps": 88,
     "codexUpdates": 47,
-    "sceneEnded": 41,
+    "sceneEnded": 42,
     "characterDeltas": 57,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
     "questUpdates": 24,
     "stageOps": 2,
-    "factUpdates": 14,
-    "names": 27,
+    "factUpdates": 15,
+    "names": 28,
     "threadOps": 10,
     "_drains": 1,
     "_beats": 2,
@@ -13246,7 +13264,7 @@
     "_suggest": 1,
     "partyOps": 1
   },
-  "_opTurns": 97,
+  "_opTurns": 98,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13374,7 +13392,7 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 15,
-    "careful": 27,
+    "careful": 28,
     "help": 9,
     "plan": 5,
     "guard": 6,
@@ -13383,7 +13401,7 @@
     "travel": 19,
     "ask": 2,
     "lead": 4,
-    "scout": 11,
+    "scout": 12,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
@@ -14099,9 +14117,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 25,
+    "acts": 26,
     "sent": {
-      "scene": 24,
+      "scene": 25,
       "journey": 1
     },
     "missed": 1,
@@ -14128,7 +14146,7 @@
         "n": 0
       }
     },
-    "n": 36,
+    "n": 37,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 21,
     "asked": 21,
@@ -14335,30 +14353,30 @@
       }
     ]
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 36,
-    "choices": 129,
-    "fitting": 87,
-    "hardestFits": 22,
-    "hard": 29,
-    "withCompany": 36,
+    "turns": 37,
+    "choices": 133,
+    "fitting": 89,
+    "hardestFits": 23,
+    "hard": 30,
+    "withCompany": 37,
     "theirs": 9,
     "reach": 4
   },
   "_choiceLed": [
     "read_the_fight",
-    "read_the_fight",
-    ""
+    "",
+    "read_the_fight"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 36,
+    "read": 37,
     "found": 0,
     "last": []
   },
-  "_sincePair": 41,
+  "_sincePair": 42,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14832,19 +14850,20 @@
     },
     {
       "id": "m12",
-      "ask": "two figures watched the keel from the north slipway and signalled to someone up the bank",
+      "ask": "a light boat has put out from the north shore and is holding pace in the keel's wake; Freki read its scent and settled",
       "asks": [
         "Freki is growling at something along the north shore",
         "Freki is growling at two still figures on the north shore slipway",
         "two figures stand watching the keel from the north shore slipway and Freki is growling at them",
         "two figures stand watching the keel from the north shore slipway and seem to be waiting on someone else",
         "two figures stand watching the keel from the north shore slipway, one signalling up the bank to someone unseen",
-        "two figures watched the keel from the north slipway and signalled to someone up the bank"
+        "two figures watched the keel from the north slipway and signalled to someone up the bank",
+        "a light boat has put out from the north shore and is holding pace in the keel's wake; Freki read its scent and settled"
       ],
       "day": 8,
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
-      "on": false,
+      "on": true,
       "seen": 8,
       "is": "mood"
     },
@@ -14859,7 +14878,7 @@
       "day": 8,
       "beats": 6,
       "at": "gen-the-coast-road-toward-the-mudrun",
-      "on": true,
+      "on": false,
       "seen": 8,
       "is": "mystery",
       "answer": "Two watchers—one of them Ragnar Solmyr or his sent hand—stand on the north slipway waiting to mark the keel's passage and confirm Brynjar's direction and company. They carry no weapons in the open because they are scouts, not raiders: the work is to find, not to fight yet. Kjotve's reach is moving to intercept Brynjar before the valley. Someone in the chain from the raid—the Wardhouse, Kjotve's inner circle, or the debt written on the Hub Hall board—has moved faster than Ragnar's…",
@@ -14899,16 +14918,21 @@
         "Ragnar Solmyr"
       ],
       "since": 8,
-      "filed": 12
+      "filed": 12,
+      "over": {
+        "day": 8,
+        "by": "told"
+      }
     },
     {
       "id": "m16",
-      "ask": "Torvald asked whether you read the dog or the wake",
+      "ask": "Torvald asked whether you read the dog or the wake and has now seen the dog's answer",
       "asks": [
-        "Torvald asked whether you read the dog or the wake"
+        "Torvald asked whether you read the dog or the wake",
+        "Torvald asked whether you read the dog or the wake and has now seen the dog's answer"
       ],
       "day": 8,
-      "beats": 1,
+      "beats": 2,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14962,29 +14986,6 @@
   ],
   "_caseNo": 16,
   "storyBefore": [
-    {
-      "player": "Hold the bow with the pole and watch the water ahead for anything drifting down on the keel",
-      "summary": "Brynjar held the bow with the fending-pole as the grey keel ran for the estuary mouth, clearing a raft of reed-wrack and a half-sunk branch and calling the branch aft to the elder.",
-      "narration": "The keel clears the last of the mud and the bank slides away behind you, the stern lamp swinging small and yellow in the grey. You plant your boots wide on the wet planking and hold the pole upright along the rail, keeping low as the elder told you. Freki stands against your leg with his nose lifted, working the air off the water.\n\nAhead the estuary mouth shows its white teeth, the swell breaking in a long ragged line. You watch the slate water ahead of the bow, and the first thing it gives you is a drift of reed-wrack, a thick raft of it, riding down on the ebb straight across your line. Behind it comes a half-sunk branch, black and barnacled, turning slow. You set the pole against the first mat and lean, and the wrack slides off along the hull instead of fouling the bow. The branch you shove clear with a hard shove from the shoulder, and the keel's head swings true again.\n\nYou call the branch aft, short and flat, and the elder answers with a single nod and does not turn from the gap. The swell lifts the bow, drops it, lifts it again, longer each time. Spray comes over the rail cold against your jaw. Freki shifts his weight and growls low at nothing you can see, eyes fixed on the grey line of the north shore where the mouth narrows.",
-      "degree": "success",
-      "at": "2026-12-16T00:09:46.893Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "grey-keel-elder",
-          "name": "Torvald Brannock Heath",
-          "said": "the elder",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        }
-      ]
-    },
     {
       "player": "Brace low against the rail and keep the pole ready as the swell hits the gap",
       "summary": "The swell in the estuary gap slammed the bow; Brynjar lost the fending-pole over the side and cracked his ribs on the rail as the grey keel pushed through.",
@@ -15270,7 +15271,7 @@
     "bent": 0,
     "clues": 6,
     "loose": 1,
-    "answered": 4,
+    "answered": 5,
     "letGo": 0,
     "left": 0,
     "cold": 1,
@@ -15329,6 +15330,14 @@
         "day": 8,
         "id": "m11",
         "ask": "you lost the fending-pole in the gap and the spare boathook failed you too, and the elder said nothing",
+        "is": "over",
+        "by": "told",
+        "beats": 6
+      },
+      {
+        "day": 8,
+        "id": "m15",
+        "ask": "Torvald will not travel north with you yet but said to ask him again when the keel puts in",
         "is": "over",
         "by": "told",
         "beats": 6
@@ -15562,52 +15571,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 8,
+    "asked": 9,
     "failed": 0,
-    "ms": 9845,
-    "read": 23329,
-    "wrote": 362,
-    "gave": 46,
-    "untold": 9,
+    "ms": 10841,
+    "read": 26355,
+    "wrote": 402,
+    "gave": 52,
+    "untold": 10,
     "over": 2,
     "last": [
-      {
-        "at": "2026-12-16T00:19:27.871Z",
-        "ms": 1034,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Torvald Brannock Heath: Set the shield at the bow without being told, which he noticed."
-          },
-          {
-            "text": "About Torvald Brannock Heath: has quiet authority over a crew"
-          },
-          {
-            "text": "Torvald Brannock Heath: Watched you steady his crew on a single count and float the keel; he looks at you now without…",
-            "untold": true
-          },
-          {
-            "text": "Torvald Brannock Heath: Heard your call of the two on the slipway; he had already marked them at the narrows, and…"
-          },
-          {
-            "text": "Torvald Brannock Heath: Eyes on the estuary mouth as the keel rides free; has not yet said where he wants you.",
-            "untold": true
-          },
-          {
-            "text": "Two figures stand watching the grey keel from the north shore slipway at the estuary mouth. The elder had marked them…"
-          }
-        ],
-        "over": [
-          [
-            "Brynjar lost the grey keel's fending-pole over the side in the estuary gap and cracked his ribs against the rail; he…",
-            "Brynjar holds the bow of the grey keel with the fending-pole, to fend off drift and call trouble as she runs out…"
-          ],
-          [
-            "Brynjar fumbled the grey keel's spare boathook on the bow after losing the fending-pole; the bow rides unfended while…",
-            "Brynjar holds the bow of the grey keel with the fending-pole, to fend off drift and call trouble as she runs out…"
-          ]
-        ]
-      },
       {
         "at": "2026-12-16T00:21:30.409Z",
         "ms": 1347,
@@ -15736,6 +15708,32 @@
             "text": "The two watchers on the north slipway were waiting on someone else; one signalled up the bank as the keel passed and…"
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:26:51.989Z",
+        "ms": 996,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The light boat astern of the grey keel carries one bare-headed figure, no colors and no sail, and matches the keel's…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Turned from the bow rail, watched the sacks shifted and the keel lift, and asked whether…"
+          },
+          {
+            "text": "About Torvald Brannock Heath: marked how quickly Brynjar moved the weight after the dog growled"
+          },
+          {
+            "text": "About Torvald Brannock Heath: took the count and the weight of the stern quarter, and held it"
+          },
+          {
+            "text": "Torvald Brannock Heath: Keeps the bow rail, eyes on the water ahead, leaving the stern to Brynjar and not yet aware of…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Came to the bow rail beside Brynjar and read the watchers' signal as meant for someone else…",
+            "untold": true
+          }
+        ]
       }
     ]
   },
@@ -15842,11 +15840,11 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 7,
+    "asked": 8,
     "failed": 0,
-    "ms": 32706,
-    "read": 20791,
-    "wrote": 1210,
+    "ms": 36149,
+    "read": 23970,
+    "wrote": 1334,
     "last": [
       {
         "at": "2026-12-16T00:18:37.761Z",
@@ -15937,6 +15935,18 @@
         "does": "keeps the bow rail, weight settled, eyes moving between the water ahead and the small boat astern without turning my back on either",
         "says": "Still coming. Same pace.",
         "hides": "that my left foot is braced harder than it should need to be on this swell"
+      },
+      {
+        "at": "2026-12-16T00:26:54.445Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 3443,
+        "wants": "to know what the dog reads before I say anything",
+        "feels": "watchful, steady",
+        "fears": "",
+        "refuses": "",
+        "does": "I keep my eyes on the boat astern and wait on the hound's answer, weight settled, shield arm easy",
+        "says": "\"Dog knows before we do.\"",
+        "hides": "that my left foot is braced harder than the swell needs"
       }
     ],
     "pairs": [],
@@ -15946,9 +15956,9 @@
       "same": 0
     },
     "scenes": {
-      "turns": 7,
-      "people": 7,
-      "ms": 32709,
+      "turns": 8,
+      "people": 8,
+      "ms": 36152,
       "over": 1,
       "last": [
         {
@@ -15999,6 +16009,13 @@
           "short": 0,
           "ms": 3896,
           "slowest": 3896
+        },
+        {
+          "at": "2026-12-16T00:26:54.446Z",
+          "full": 1,
+          "short": 0,
+          "ms": 3443,
+          "slowest": 3443
         }
       ]
     }

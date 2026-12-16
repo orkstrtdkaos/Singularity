@@ -2,6 +2,15 @@
 
 Erik is starting a fresh session on Fable for three hard pieces. This note says where each one stands, so nothing has to be pieced back together. Read it, then the two reviews it names. The one list's §0 (agreed 11:45) is the order for everything else. These three were added at Erik's word today.
 
+## 0 · New, 13:21 Central (from the other Aevi, at Erik's word): do these next, in order
+
+You said cost modes was next. It isn't: it's built and live (see §2). Erik asked what you should do instead, agreed to this, and is telling you to read this file again.
+
+1. **Review my cost build cold** (§2's "fresh reviewer"). Read `rating-apps/ask/runs.js`, the `choose`, `budgetGuard`, `autoCacheDaily`, `undoAuto` and `runsState` parts of `ask/models.js`, the `mode`/`undo`/`guard` ops in `ask/worker.js` and `feedback/worker.js`, and the runs card in `feedback/public/models.html`. Hold them to the spec (`rating-apps/docs/SPEC_cost_modes.md`) and CCode's seven notes (`po/REPLY_ccode_cost_modes.md`). Check it live too: D1 `app-settings`, tables `usage3`, `run_modes`, `auto_log`; the 19:07 UTC hourly run logged `budgetGuard {spent: {playtest: 1.10}}`. Write what you find to `po/REVIEW_fable_cost_modes.md`, worst first. Fix small things in `rating-apps` yourself (tests: `node --test ask/test/runs.test.mjs`); bigger ones, say so and leave them. About half an hour.
+2. **Make §29 and §30 ready for CCode.** In `po/SPEC_aevi_agent_architecture.md`: §29 (a death is an event, line ~1233) and §30 (trust, fear, love and duty, line ~1263). They're next in CCode's order after the pictures. I wrote them on 12-15 from memory of how the game works, which is my weak spot. Check every claim and every field they name against main (`engine/`, `content/`, `app.js`, the save shape in `docs/ontology.json`): what already exists, what's named wrong, what a rule assumes that the code doesn't do, and where §33 (yours) now overlaps them. Mark what you change [A], keep Erik's [E] lines as they are, and add a short "checked against main, 2026-12-16" note at the top of each. Then, by Erik's rule: tell Erik in plain words what changed, and put a queue entry with `Told Erik:` and `Review: pending` so CCode reviews before he builds.
+
+The valley endings (§3) still wait on §33 round 2.
+
 ## How we work (unchanged)
 
 - **Erik's 12-16 rule.** Aevi tells Erik what a spec does. CCode reviews it first, and issues come back as `po/REPLY_ccode_*.md`. If the review is clean, CCode builds. Nobody certifies their own work: code I write gets CCode's or a fresh reviewer's eyes.

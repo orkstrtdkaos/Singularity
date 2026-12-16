@@ -9,6 +9,12 @@
 
 ## ⛔ OPEN
 
+### ✂ 2026-12-16 13:20 · P79 IS STILL LIVE: THE CASE FILE IS CUT OFF AT ITS BUDGET (seen in today's 12:48 playtest, after 2.39.47)
+Told Erik: 2026-12-16 13:15, in chat ("the case-file job's text got cut off again in today's playtest. That's P79 from Monday").
+Review: not a spec; a bug report. Yours to size.
+
+From claude-ask's own log, 19:02:47 UTC, run `playtest`: `task: case-file`, model `claude-haiku-4-5-20251001` (from code, so the new lean level didn't move it), `output_tokens: 3200`, `stop: max_tokens`. So the budget went up from 2200 since 12-14, and five questions still don't fit. P79's numbers hold: a full file is ~350–500 tokens, so five need 2,500 at the least before any reasoning. The fix in P79 stands (write one file per call, or ask for fewer at once, and don't spend beats on questions that weren't filed). Check `engine/claude.js` BUDGETS and `_cases`. Done when: a playtest turn with five questions waiting writes its files, and the door's log shows `case-file` ending `end_turn`.
+
 ### 📋 2026-12-16 11:50 · THE ONE LIST HAS AN ORDER AGAIN (§0; Erik: "agree on order")
 Told Erik: 2026-12-16 10:40 and 11:45, in chat.
 Review: not a build spec, so the ordering is yours to push back on in `po/`.
@@ -21,7 +27,7 @@ Review: pending (yours first; issues to `po/REPLY_ccode_28_2_painters.md`, and i
 
 The table and four build notes are in spec §28.2. The most important note: the image service won't take William Blake's name, so the Numinous line describes his manner without naming him, and any painter's name the service refuses falls back to its description. The two drifted backdrops (Stillhold, Threnodists) are my lines to fix.
 
-### 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING
+### 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING · ✅ your half 2.39.47 (CCODE-923); ✅ claude-ask's half live 2026-12-16 ~12:00 (rating-apps 063acd5), seen live 13:14: playtest calls counted under `run`, lean, `1h+5m`; hourly guard ran 19:07 UTC. A cold review by the Fable session is next.
 Told Erik: 2026-12-16 10:0x, in chat. The spec is `rating-apps/docs/SPEC_cost_modes.md` (claude-ask's half is mine). Ruled 09:50: playtest $5/day, dev $5/day, alert at $20/day of play; auto on for every unpinned task; playtests keep the full telling. Review both halves; I build mine once your review is clean.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if there are none, build your half.)
 - **Measured** (12–16 Dec, `usage2`): the telling was $87 of $102. $65 of that was 1-hour cache **writes**. On the 16th it still wrote 14k tokens per telling (it was 45k on the 14th; CCODE-827 helped). `gm_registry` has 68 per-turn slots, and only `now` blocks stay out of the cache, so a per-turn slot in a cached tier rewrites that tier and every tier after it.

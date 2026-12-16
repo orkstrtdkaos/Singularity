@@ -793,7 +793,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -3,
+      "relationship": -1,
       "history": [
         "[d6] read Maren's partial count and the line that the last knot was tied shut on purpose; her hand went still",
         "[d6] Told plainly that Ysenkar will not return and that the unfinished count was left on purpose; she showed relief under the stillness.",
@@ -840,17 +840,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 3,
-            "scene": "6:3",
-            "turn": 7,
-            "did": "crossed",
-            "by": -1,
-            "how": "you named the closed ring before she asked, forcing her hand",
-            "want": "to control how and where knowledge of the rings is revealed",
-            "from": "mind",
-            "secret": true
-          },
           {
             "day": 3,
             "scene": "6:3",
@@ -976,13 +965,26 @@
             "how": "you asked Marrow to read what lay beneath her hand",
             "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
             "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "15:7",
+            "turn": 97,
+            "did": "served",
+            "by": 2,
+            "how": "you asked her to speak honest truth instead of silence",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind",
+            "cost": "you risked her anger by pressing what she kept",
+            "big": true
           }
         ],
         "days": [
           4,
-          6
+          6,
+          7
         ],
-        "big": 1
+        "big": 2
       },
       "readIn": [
         {
@@ -1391,7 +1393,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -3,
+      "relationship": -4,
       "history": [
         "[d6] matched Maren's figures to her own count up to the place it has always stopped, and laid a finger on it",
         "[d6] Told plainly that Ysenkar will not return; the place her count stops is no longer a flaw to hide.",
@@ -1445,17 +1447,6 @@
         ],
         "big": 10,
         "log": [
-          {
-            "day": 7,
-            "scene": "13:7",
-            "turn": 75,
-            "did": "served",
-            "by": 0,
-            "how": "you read the cairns and learned their pattern before entering",
-            "want": "to understand the old counts and their meaning",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 7,
             "scene": "13:7",
@@ -1572,6 +1563,16 @@
             "by": -1,
             "how": "you asked Marrow to read the sill, forcing the answer out",
             "want": "to know what was kept there first, without asking",
+            "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "15:7",
+            "turn": 97,
+            "did": "crossed",
+            "by": -1,
+            "how": "you drew from her a truth she had not told Sol",
+            "want": "to be trusted with what Motet knows as she knows it",
             "from": "mind"
           }
         ],
@@ -10423,8 +10424,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382422654,
-  "rev": 689,
+  "updatedAt": 1797382424982,
+  "rev": 691,
   "corrections": [
     {
       "kind": "purse",
@@ -14835,15 +14836,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 116,
+    "asked": 117,
     "failed": 0,
-    "ms": 159939,
-    "read": 341550,
-    "wrote": 8113,
+    "ms": 162267,
+    "read": 345424,
+    "wrote": 8313,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 59,
+    "dropped": 60,
     "log": [
       {
         "day": 2,
@@ -14948,15 +14949,25 @@
         "words": "the groove ran damper afterward, the air in the cleft went from a push to a drift",
         "thread": "m68",
         "so": "why Marrow will not read the keeping from inside the chamber, and whether that is cannot or will not"
+      },
+      {
+        "day": 7,
+        "at": "2026-12-16T00:53:44.747Z",
+        "kind": "new",
+        "words": "Somewhere in the line somebody decided a name was not what the count carried.",
+        "thread": "m70",
+        "so": "who the first keeper was, and whether anyone alive can name them"
+      },
+      {
+        "day": 7,
+        "at": "2026-12-16T00:53:44.747Z",
+        "kind": "new",
+        "words": "She said the question was the right one and the answer was not mine to find.",
+        "thread": "m70",
+        "so": "who the first keeper was, and whether anyone alive can name them"
       }
     ],
     "refused": [
-      {
-        "day": 7,
-        "kind": "out",
-        "words": "The grey light in the opened seam falls from a narrow slot cut high in the left wall",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 7,
         "kind": "out",
@@ -15010,9 +15021,15 @@
         "kind": "out",
         "words": "Ysenkar taught her the reading of closings, and that Ysenkar was taught by someone she never named",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "I was told there was a name. Not the name itself. That there was one, and that it was set down, and that the setting-down was the whole of the keeping.",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 1
+    "new": 3
   },
   "braids": [
     {
@@ -16290,7 +16307,7 @@
         "costed": 43,
         "plain": 923798,
         "kept": 761528,
-        "checked": 42,
+        "checked": 43,
         "read": 1917177,
         "out": 1
       }
@@ -18800,42 +18817,17 @@
     },
     "n": 97,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 98,
-    "asked": 96,
+    "beats": 99,
+    "asked": 97,
     "failed": 0,
-    "ms": 167499,
-    "read": 132659,
-    "wrote": 12606,
-    "up": 18,
-    "down": 29,
+    "ms": 169817,
+    "read": 134041,
+    "wrote": 12792,
+    "up": 19,
+    "down": 30,
     "held": 30,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -8,
-        "by": -1,
-        "now": -9,
-        "want": "keep the sealed ring's secret and who guards it",
-        "how": "you asked who crossed after the ring was tied",
-        "held": "",
-        "from": "mind"
-      },
-      {
-        "day": 4,
-        "id": "aubade-rondel-ferryman",
-        "name": "Aubade Rondel",
-        "was": 0,
-        "by": 2,
-        "now": 2,
-        "want": "companionship in a long watch; to know you are willing to work",
-        "how": "you took the chain's weight and coiled it beside him, then waited",
-        "held": "",
-        "from": "mind",
-        "cost": "your cracked rib, your time"
-      },
       {
         "day": 4,
         "id": "sol-tidewell-old-counts",
@@ -19296,6 +19288,31 @@
         "now": -3,
         "want": "to know what was kept there first, without asking",
         "how": "you asked Marrow to read the sill, forcing the answer out",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -3,
+        "by": 2,
+        "now": -1,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you asked her to speak honest truth instead of silence",
+        "held": "",
+        "from": "mind",
+        "cost": "you risked her anger by pressing what she kept"
+      },
+      {
+        "day": 7,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": -1,
+        "now": -4,
+        "want": "to be trusted with what Motet knows as she knows it",
+        "how": "you drew from her a truth she had not told Sol",
         "held": "",
         "from": "mind"
       }

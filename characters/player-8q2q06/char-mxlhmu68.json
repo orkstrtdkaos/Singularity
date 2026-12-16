@@ -142,208 +142,34 @@
     "locationId": "bedrock",
     "turns": [],
     "lastTurn": {
-      "narration": "You tell Bristle to stand over Egan and growl him down until the name comes out of him. The hound looks at Egan, then at you, and keeps where he is against your bad leg. His yellow-green eyes stay on Egan's hands, the way they have since the boar went down, and he lets out one low breath through his nose that has no growl in it. Whatever Bristle has read in this man, it is not the thing you are asking him to punish.\n\nEgan watches the refusal and sees it for what it is. The corner of his mouth moves, not quite a smile, and he lets his weight sag back against the reset slab with his wrenched knee held out straight. \"Dog's got more sense than the lot of us,\" he says. Ysolt shifts her feet on the other side of him, brass rule still low, and says nothing, though her eyes go to the hound and then to the stone.\n\nThe dark seam under the slab's edge has not changed. Egan's pale-gritted fingers lie flat beside the crumbled joint, close enough to touch it, and he does not touch it. The boar still breathes in short wet pulls at the river lip, tusks scraping slab, and the road ahead goes on bending away from the water.",
-      "sceneSummary": "You asked Bristle to growl Egan into naming his paymaster; the hound declined and stayed pressed against your leg, watching Egan's hands.",
+      "narration": "Footsteps behind you have quickened to match yours. Whoever it is means to catch you.",
       "choices": [
         {
-          "label": "Get your fingers into the crumbled joint and feel how deep the dark seam runs under the slab",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "concrete_abstract": -0.5
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Ask Ysolt to read the reset slab's bedding with her brass rule and tell you what she'd swear to",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "help",
-            "study"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Ysolt Brandreth",
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Fold the causeway to lift the reset slab clear in one move and open whatever lies under it",
+          "label": "Commit to the chase",
+          "encounterId": "re-re_pursuit_flee",
           "attribute": "physical",
           "subAttribute": "agility",
-          "axes": {
-            "body_mind": -0.3,
-            "space_time": 0.4
-          },
-          "difficulty": "hard",
+          "axes": {},
+          "difficulty": 0,
           "intentTags": [
             "risky",
-            "attack"
-          ],
-          "abilityId": "folded_pace",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
+            "commit"
+          ]
         },
         {
-          "label": "Ask Egan what answered the crate, and where he was told it would come from",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
+          "label": "Turn back — find another way",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": 0,
           "intentTags": [
-            "persuade",
-            "negotiate"
+            "careful",
+            "retreat"
           ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 3
+          "trivial": true
         }
       ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0
-      },
-      "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "Egan stays silent on his paymaster; Bristle would not be set on him, and the dark seam under the reset slab remains the next thing to answer."
-        }
-      ],
-      "stageOps": [],
-      "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, midday, flat grey light with the morning wet drying off the slabs. You crouch on the dragged spoil strip beside the reset slab, gored thigh bound in hemp rope, channel pole at your side. The scarred boar lies stunned against the river lip of the causeway, pinned there.",
-        "room": null,
-        "npcsPresent": [
-          {
-            "name": "Egan Rubbelow",
-            "state": "sitting against the reset slab, knee wrenched, hand flat beside the crumbled joint, silent about who paid him"
-          },
-          {
-            "name": "Ysolt Brandreth",
-            "state": "standing at Egan's other side with the brass rule held low, eyes moving between the hound and the dark seam"
-          },
-          {
-            "name": "Bristle",
-            "state": "settled against your bad leg, watching Egan's hands and refusing to growl him down"
-          },
-          {
-            "name": "the scarred boar",
-            "state": "down and winded at the river lip, tusks scraping stone, no longer charging"
-          }
-        ],
-        "objects": [
-          "the reset slab, one joint crumbled and a dark seam showing under its edge",
-          "Egan's iron-shod club just out of his reach",
-          "the opened crate with its lid sprung",
-          "the dragged strip of spoil, high in the middle",
-          "the open drop to the river",
-          "your channel pole",
-          "the hemp rope cinched round your thigh"
-        ],
-        "threads": [
-          "the crate was built to knock, and Egan is what answered it",
-          "a lightless cart took this fork and has not returned",
-          "Egan has not said who sent him",
-          "the causeway ahead bends away from the river",
-          "the boar did not come down onto dressed stone by itself"
-        ]
-      },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "hooded-causeway-stranger",
-          "here": true,
-          "note": "Watched Bristle decline to be set on him and eased back against the slab, still silent about who paid him.",
-          "status": "injured",
-          "statusNote": "Sitting hurt on the causeway after yielding, knee wrenched, silent on his paymaster."
-        },
-        {
-          "op": "update",
-          "npcId": "ysolt-brandreth",
-          "here": true,
-          "note": "Kept the brass rule low and her eyes on the dark seam while the hound refused you."
-        }
-      ],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short, failed ask of the hound"
-      },
-      "sceneEnded": true,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Bristle",
-          "said": "Bristle"
-        },
-        {
-          "k": "p",
-          "id": "hooded-causeway-stranger",
-          "name": "Egan Rubbelow",
-          "said": "Egan",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "ysolt-brandreth",
-          "name": "Ysolt Brandreth",
-          "said": "Ysolt",
-          "card": "npc"
-        }
-      ],
-      "_order": "cheap",
-      "_tags": {
-        "tagged": 3,
-        "said": 3,
-        "bare": [],
-        "bad": 0
-      },
-      "_beats": 14,
-      "_engineClosedScene": 14
+      "sceneEnded": false
     },
     "sceneState": {
       "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, midday, flat grey light with the morning wet drying off the slabs. You crouch on the dragged spoil strip beside the reset slab, gored thigh bound in hemp rope, channel pole at your side. The scarred boar lies stunned against the river lip of the causeway, pinned there.",
@@ -1184,8 +1010,8 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.39.41",
-    "quarteredAtCount": 3990,
+    "updatesToldTo": "2.39.42",
+    "quarteredAtCount": 4062,
     "seatsTaken": {
       "Chaos / Order": {
         "by": "the_still_lattice",
@@ -1215,7 +1041,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4060,
+    "lastGenCount": 4062,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1289,7 +1115,7 @@
         "threnodist.deep"
       ]
     },
-    "lastSharedReadAt": "2026-12-16T04:54:36.405Z",
+    "lastSharedReadAt": "2026-12-16T06:54:58.140Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2870,6 +2696,14 @@
         "worldDay": 169,
         "text": "The game was updated to v2.39.41 — 6 fixed, 2 changed.",
         "loggedAt": "2026-12-16T04:54:41.895Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.42",
+        "worldDay": 169,
+        "text": "The game was updated to v2.39.42 — 2 fixed.",
+        "loggedAt": "2026-12-16T06:55:04.996Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -7584,7 +7418,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -7685,7 +7519,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -7777,7 +7611,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -7789,7 +7623,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -7801,7 +7635,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -7867,7 +7701,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -7903,7 +7737,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -7967,9 +7801,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": "power_glass_assembly",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -7986,7 +7820,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -8001,7 +7835,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
@@ -8009,7 +7843,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -8028,7 +7862,7 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 2
@@ -8044,7 +7878,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -8320,8 +8154,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797397420473,
-  "rev": 165,
+  "updatedAt": 1797404109903,
+  "rev": 169,
   "generated": {
     "schemaVersion": 1,
     "npc": {},

@@ -11,6 +11,7 @@ import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp } from "./namematch.js";
 import { rankTruths } from "./truth.js";
 import { drivesOf, hasRead } from "./npcgrown.js";
+import { shownIn } from "./casefile.js";   // CCODE-907: a clue on its file, told in other words, is placed, not invented
 
 /** `list`: lines of the record it reads, the ones nearest the telling, after at most `secrets` the character knows nothing of. `few`: with fewer than this there is no record to speak of. `most`: findings taken from one answer. `log`: how many are kept. `wait`: nobody is waiting, so it may be slow. */
 export const CHECK = { list: 30, secrets: 10, few: 4, most: 3, log: 30, wait: 30000, told: 4200 };
@@ -46,7 +47,7 @@ const when = t => [t.tense === "was" ? `WAS so${t.day != null ? ` from day ${t.d
 const WENT = { crit_success: "It went better than anybody could expect.", success: "It worked.", partial: "It half worked.", failure: "It didn't work.", crit_failure: "It went badly wrong." };
 
 /** The question. Pure. */
-export function checkAsk(character, told, list, { did = "", degree = null, moved = [], names = "" } = {}) {
+export function checkAsk(character, told, list, { did = "", degree = null, moved = [], names = "", cases = [] } = {}) {
   const you = character?.name || "the character";
   const system = `You check one telling in a story against the record of what is so. Somebody else told it, and it has already been told. You change nothing and you add nothing.
 Look for two things only.
@@ -61,11 +62,15 @@ These are NOT against the record:
 - A line that WAS so and isn't now, when the telling speaks of it as past.
 - Somebody doing what they were once said not to do. People change their minds.
 These are NOT out: somebody in the story says it or shows it, ${you} finds it out in this beat, or the telling only hints and leaves it open.
-Reply with one JSON object and nothing else: {"against": [{"line": the number of the line, "words": "the words of the telling that go against it, copied exactly, at most 20", "why": "why both can't be so, at most 20 words"}], "out": [{"line": 5, "words": "…"}]}`;
+Reply with one JSON object and nothing else: {"against": [{"line": the number of the line, "words": "the words of the telling that go against it, copied exactly, at most 20", "why": "why both can't be so, at most 20 words"}], "out": [{"line": 5, "words": "…"}]}${cases.length ? `
+And one thing more, because some questions are open, and each knows its answer already: its clues are placed, not invented. New things are still the teller's to add, except this:
+"new": the telling itself shows something that bears on one of THE OPEN QUESTIONS (a trace, a mark, a thing found, what a witness saw or heard) that none of that question's clues says. A clue on its file told in other words is not new. Neither is what only sets the scene (weather, light, mood, where people stand), nor the question itself asked again.
+Add it to the same object: "new": [{"thread": "the question's id", "words": "the words of the telling, copied exactly, at most 20"}]. Most tellings have none.` : ""}`;
   const user = [`THE RECORD, as it stood before this beat:\n${list.map((t, i) => `${i + 1}. ${t.text}${when(t) ? ` (${when(t)})` : ""}`).join("\n")}`,
     `\nWHAT ${you.toUpperCase()} DID: ${smartClamp(did || "waited.", 500)}${WENT[degree] ? ` ${WENT[degree]}` : ""}`,
     moved.length ? `\nWHAT THIS BEAT CHANGES, so it isn't against the record:\n${moved.map(m => `- ${m}`).join("\n")}` : "",
     names ? `\nWHO IS MEANT in the telling: ${names}.` : "",
+    cases.length ? `\nTHE OPEN QUESTIONS, each with the clues its file holds:\n${cases.map(k => `${k.id}: ${k.ask}${arr(k.clues).length ? `\n${arr(k.clues).map(w => `  - ${w}`).join("\n")}` : "\n  (no clues on its file)"}`).join("\n")}` : "",
     `\nTHE TELLING ("you" is ${you}):\n${smartClamp(told, CHECK.told)}`].filter(Boolean).join("\n");
   return { system, user };
 }
@@ -77,9 +82,9 @@ export function spokenIn(told, words) {
   return before % 2 === 1 && !w.includes('"');
 }
 /** The answer, held against what was asked. Null when there is no answer in it. `dropped` says what was not taken, and why: how often the check is wrong is half of what this is for. Pure. */
-export function readCheck(raw, list, told) {
+export function readCheck(raw, list, told, { cases = [] } = {}) {
   let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
-  if (!o || typeof o !== "object" || (!Array.isArray(o.against) && !Array.isArray(o.out))) return null;
+  if (!o || typeof o !== "object" || (!Array.isArray(o.against) && !Array.isArray(o.out) && !Array.isArray(o.new))) return null;
   const found = [], dropped = [], all = flat(told);
   for (const kind of ["against", "out"]) for (const x of arr(o[kind])) {
     const t = list[Number(x?.line) - 1], words = smartClamp(String(x?.words || "").trim(), 200), no = why => dropped.push({ kind, words, why });
@@ -89,6 +94,16 @@ export function readCheck(raw, list, told) {
     if (spokenIn(told, words)) { no("somebody only says it"); continue; }
     if (found.some(f => f.so === t.text)) continue;
     found.push({ kind, words, so: t.text, ...(x.why ? { why: smartClamp(String(x.why), 200) } : {}), ...(t.day != null ? { of: t.day } : {}), ...(t.secret ? { secret: true } : {}), ...(t.told ? { told: true } : {}) });
+  }
+  // ⛔ CCODE-907 (SPEC §18, one list §2.7): A CLUE THE FILE DOESN'T HAVE. The question has to be one that is open, the words have to be the telling's, and words that show a clue already on its file are
+  // that clue told again. What somebody says may be one, so speech isn't thrown out here.
+  for (const x of arr(o.new)) {
+    const words = smartClamp(String(x?.words || "").trim(), 200), id = String(x?.thread || "").trim().toLowerCase(), k = arr(cases).find(c => String(c.id).toLowerCase() === id), no = why => dropped.push({ kind: "new", words, why });
+    if (!k) { no("it named no open question"); continue; }
+    if (!bare(words) || !all.includes(bare(words))) { no("those words aren't in the telling"); continue; }
+    if (arr(k.clues).some(c => shownIn(c, words).shown)) { no("that is a clue on its file"); continue; }
+    if (found.some(f => f.kind === "new" && f.thread === k.id && bare(f.words) === bare(words))) continue;
+    found.push({ kind: "new", words, thread: k.id, so: k.ask });
   }
   return { found: found.slice(0, CHECK.most), dropped };
 }
@@ -100,7 +115,7 @@ export async function askCheck(character, told, list, more = {}, { call = callCl
   try {
     const { system, user } = checkAsk(character, told, list, more);
     const raw = await Promise.race([call([{ role: "user", content: user }], { task: "continuity", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const r = readCheck(raw, list, told);
+    const r = readCheck(raw, list, told, { cases: more.cases || [] });
     return r ? done(r) : done({ found: [], dropped: [], error: "the answer had no list in it" });
   } catch (err) { return done({ found: [], dropped: [], error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }
@@ -109,7 +124,7 @@ export async function askCheck(character, told, list, more = {}, { call = callCl
 export function noteCheck(log, r, { day = null, at = new Date().toISOString() } = {}) {
   const l = log || { since: at, asked: 0, failed: 0, ms: 0, read: 0, wrote: 0, against: 0, out: 0, untold: 0, dropped: 0, log: [], refused: [] };
   l.asked++; l.ms += r.ms || 0; l.read += r.read || 0; l.wrote += r.wrote || 0; if (r.error) { l.failed++; l.error = r.error; return l; }
-  for (const f of r.found) { l[f.kind]++; if (f.kind === "against" && !f.told) l.untold++; l.log = [...l.log, { day, at, ...f }].slice(-CHECK.log); }
+  for (const f of r.found) { l[f.kind] = (l[f.kind] || 0) + 1; if (f.kind === "against" && !f.told) l.untold++; l.log = [...l.log, { day, at, ...f }].slice(-CHECK.log); }
   l.dropped += r.dropped.length; l.refused = [...l.refused, ...r.dropped.map(d => ({ day, ...d }))].slice(-10);
   return l;
 }

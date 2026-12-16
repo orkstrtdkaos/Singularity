@@ -16,7 +16,7 @@ import { stageNow, placeMeant, questPlaces, questPlaceIn, assumesThere, questPoi
 import { resolveNames, namesTold, countNames, tagsSaid, whichOne, whoIsWho, spelled, spelledRows } from "./engine/tags.js";   // CCODE-822: names that know who they are
 import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from "./engine/slots.js";   // CCODE-827: the prompt in fixed places, behind a switch
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
-import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
@@ -144,7 +144,7 @@ import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guess
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
-import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
+import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom, offerDays, goneLine } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.31";
+const APP_VERSION = "2.39.32";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5887,6 +5887,9 @@ function fullCatalog() {
 }
 
 // SNG-059: display label for a tradition id — the people's name from traditions.json, else prettified.
+// ⛔ CCODE-904 (Aevi's P114/F306): nothing is closed, the opposite is only the hardest. A reading that still says closed (or shut, or forever) is not printed: the card says
+// what is so instead. Done when no reading says closed.
+const CLOSED_SAID = /\b(?:clos(?:e|es|ed|ing)|shut|forever)\b/i;
 function traditionLabel(traditionId) {
   const t = CONTENT.traditionIndex?.byId?.[traditionId];
   if (t?.name) return t.name;
@@ -12204,7 +12207,7 @@ function renderCreate() {
       return `<div class="cs-block" style="margin:6px 0">
         <div><span class="dom-slot-label">${label}</span> — <strong>${esc(traditionLabel(slot))}</strong></div>
         ${modelSlot?.why ? `<div class="hint" style="margin-top:4px">${esc(modelSlot.why)}</div>` : ""}
-        ${slot === d.tertiary ? "" : `<div class="hint" style="margin-top:4px">Opposite: <strong>${esc(traditionLabel(anti))}</strong>${modelSlot?.cost ? ` — ${esc(modelSlot.cost)}` : ". The hardest crafts for you, and you can still learn them."}</div>`}
+        ${slot === d.tertiary ? "" : `<div class="hint" style="margin-top:4px">Opposite: <strong>${esc(traditionLabel(anti))}</strong>${modelSlot?.cost && !CLOSED_SAID.test(modelSlot.cost) ? ` — ${esc(modelSlot.cost)}` : ". The hardest crafts for you, and you can still learn them."}</div>`}
       </div>`;
     };
     const folk = Array.isArray(sug.folk) ? sug.folk.filter(f => f?.name) : [];
@@ -13105,11 +13108,13 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     const secrets = secretsOf(mine, { here: people, open: lookedInto?.won ? [lookedInto.who] : [], drives: CONTENT.npcInteriority?.npcs || {}, day: absoluteWorldDay(), rung: mindRung });
     if (casesNow()) secrets.push(...caseSecrets(mine, { quests: questsNow(), but: (turn.threadOps || []).map(u => String(u?.id || "").toLowerCase()) }));   // CCODE-824: nor may it give away what lies behind an open question
     const list = recordFor(mine, spelled(turn.narration, turn.names), { secrets, gave: gave.map(t => t.text), here: [...people.map(p => p.name), ...walkingHere()].filter(Boolean), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
-    if (list.length < CHECK.few) return;
-    askCheck(mine, turn.narration, list, { did: words, degree: resolution?.degree || null, moved: movedBy(turn), names: whoIsWho(turn.names) }).then(r => {
+    // ⛔ CCODE-907 (§18): the open questions in front of the character go along, each with the clues its file holds, so a clue the telling makes up is caught
+    const cases = casesNow() ? [...openCases(mine)].sort((a, b) => (b.on ? 1 : 0) - (a.on ? 1 : 0)).slice(0, CASE.told).map(r => ({ id: r.id, ask: r.ask, clues: (r.clues || []).map(c => c?.what).filter(Boolean) })) : [];
+    if (list.length < CHECK.few && !cases.length) return;
+    askCheck(mine, turn.narration, list, { did: words, degree: resolution?.degree || null, moved: movedBy(turn), names: whoIsWho(turn.names), cases }).then(r => {
       mine._continuity = noteCheck(mine._continuity, r, { day });
-      if (!r.error) countOrder(turn._order, { checked: 1, against: r.found.some(f => f.kind !== "out") ? 1 : 0, out: r.found.some(f => f.kind === "out") ? 1 : 0 }, mine);   // CCODE-827
-      for (const f of r.found) console.info(`[check] ${f.kind === "out" ? "said what only the GM should know" : "against the record"}: "${f.words}"`);
+      if (!r.error) countOrder(turn._order, { checked: 1, against: r.found.some(f => f.kind === "against") ? 1 : 0, out: r.found.some(f => f.kind === "out") ? 1 : 0 }, mine);   // CCODE-827
+      for (const f of r.found) console.info(`[check] ${f.kind === "out" ? "said what only the GM should know" : f.kind === "new" ? `a clue its file doesn't have (${f.thread})` : "against the record"}: "${f.words}"`);
       if (r.error) console.warn(`[check] ${r.error}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
     });
@@ -13122,7 +13127,7 @@ function checkHTML() {
   return `<div class="mach-lever"><span class="mach-label">A telling held against the record (trial, logged only)</span>
       <button class="btn secondary" id="mach-check-toggle">${checkOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">After a turn is told, it is read once more beside what is already so. Does it go against any of that? Does it say something only the GM should know? It is <strong>one small call on the cheap model</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> what it finds is written down here. On in developer play until you switch it off here; <code>?check=0</code> in the address leaves it off for one visit.${n ? ` ${n} telling${n === 1 ? "" : "s"} read${l.failed ? `, ${l.failed} with no answer` : ""}. ${l.against} went against the record, ${l.untold} of them against something the GM hadn't been told. ${l.out} said a secret. ${l.dropped} thing${l.dropped === 1 ? "" : "s"} it found didn't hold up. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
-    </div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind !== "out" ? ` <span class="hint">(${[f.why, f.kind === "out" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
+    </div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : f.kind === "new" ? "is a clue its file doesn't have, for" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind === "against" ? ` <span class="hint">(${[f.why, f.kind !== "against" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-823 · WHAT WAS TO COME COMES OUT AS THE RECORD SHOWS IT (§19; `ends.js`) ── Erik, 12-14: "When that clock runs out, it needs to be assessed: either she was there or she wasn't. Once it's assessed, it becomes a fact."
  * After a turn, when the hour of a promise has gone by, or the telling spoke of what one waits on, one small call reads the record. For everybody: it is asked once or twice a day of the story, and nobody waits. `?ends=0` leaves it off for one visit, and then the GM alone is asked, as before. */
@@ -24107,13 +24112,16 @@ function renderLevelUp(status = "") {
   // reaching a NEW level (character.level changes) invalidates it → a fresh read (Erik: "another level, another read").
   const cat0 = fullCatalog();
   const suggCost = id => { try { return canLearnAbility(character, id, cat0, rules, { attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: CONTENT.traditionIndex }).cost; } catch { return null; } };
-  const reasonedPicksHTML = (picks, note) => `<h3 class="codex-title" style="font-size:15px">✨ Suggested for you <span class="hint" style="text-transform:none">— reasoned from how you actually play</span></h3>
+  // ⛔ CCODE-903 (Aevi's P38): a sentence that claims what the points can't pay for is dropped, from a fresh read and a kept one alike, by the points held now
+  const costsNamed = s => reachableNow.filter(a => a?.name && String(s || "").toLowerCase().includes(a.name.toLowerCase())).map(a => ({ name: a.name, cost: suggCost(a.id) }));
+  const trueToPoints = s => pointsTrue(s, costsNamed(s), sp);
+  const reasonedPicksHTML = (picks0, note0) => { const picks = picks0.map(p => ({ ...p, why: trueToPoints(p.why) })), note = trueToPoints(note0); return `<h3 class="codex-title" style="font-size:15px">✨ Suggested for you <span class="hint" style="text-transform:none">— reasoned from how you actually play</span></h3>
     ${picks.map(p => { const ab = cat0[p.abilityId]; const c = suggCost(p.abilityId); const ec = (() => { try { return effectiveEnergyCost(ab, character, rules); } catch { return ab?.energyCost ?? null; } })();
       return `<div class="cs-ability sug-row">
         <div><strong class="entity-hover" data-entity="skill:${esc(p.abilityId)}" title="Tap to see how this craft grows rank by rank">${esc(ab?.name || p.abilityId)}</strong> ${functionChips(ab)}${p.fit ? ` <span class="fit-tag fit-${esc(String(p.fit).replace(/[^a-z]/gi, ""))}">${esc(p.fit)}</span>` : ""}${ec != null ? ` <span class="hint" title="energy to use (effective)">⚡${ec}</span>` : ""}${rollChip(ab, "hint")}</div>
         <div class="hint">✦ ${esc(p.why || "")}</div>
         <button class="btn" data-lvllearn="${esc(p.abilityId)}" aria-label="Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}: ${esc(fullCatalog()[p.abilityId]?.name || "")}">Learn${c != null ? ` (${c} pt${c > 1 ? "s" : ""})` : ""}</button>
-      </div>`; }).join("")}${note ? `<div class="hint" style="margin-top:6px">${esc(note)}</div>` : ""}`;
+      </div>`; }).join("")}${note ? `<div class="hint" style="margin-top:6px">${esc(note)}</div>` : ""}`; };
   const sc = character._suggestCache;
   // ⛔ CCODE-857 (the one list §1.9, Aevi's U32): kept for the whole level, the picks came back after Repair stripped two crafts, the same two, with the same
   // argument. The cache knows every craft the character had when it was asked (`uses`); one gone since means it was asked of somebody else, and it is asked again.
@@ -24225,10 +24233,13 @@ function renderLevelUp(status = "") {
       const usesUnused = (character.abilities || []).filter(a => (usesMap[a.abilityId] || 0) <= 1).map(a => `${cat[a.abilityId]?.name || a.abilityId} ${usesMap[a.abilityId] || 0}`).slice(0, 5).join(", ");   // CCODE-794 (P38): with its number, or "at most once" was read as never
       const asp = (character.practice?.aspirations || []).map(a => `${cat[a.abilityId]?.name || a.abilityId} ${a.progress ?? 0}/10`).join(", ");
       const schoolsStr = Object.entries(character.schools || {}).map(([dom, sch]) => `${dom}→${sch}`).join(", ");
+      const ownPeople = String(character.origin || "").toLowerCase(), poolCosts = [];   // ⛔ CCODE-903 (P38): whose a craft is, by the character's own people; what each costs, counted here
       const pool = reachableNow.slice(0, 40).map(ab => {
         const fam = (familiesOfAbility(ab, FN_INDEX) || []).join("/") || (ab.functions || []).join("/") || "—";
         const cost = canLearnAbility(character, ab.id, cat, rules, { attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: CONTENT.traditionIndex }).cost ?? "?";
-        const of = domainVerdict(ab).band, whose = of === "primary" ? "THEIR OWN PEOPLE'S" : of === "secondary" || of === "tertiary" ? "a people they chose" : of === "folk" || of === "accord" || of === "open" ? "open to all" : of === "adjacent" ? "their people's neighbours" : "outside their peoples";
+        poolCosts.push({ name: ab.name, cost: Number(cost) });
+        const of = domainVerdict(ab).band, mine = !!ownPeople && String(abilityTradition(ab) || "").toLowerCase() === ownPeople;
+        const whose = mine ? `THEIR OWN PEOPLE'S${of === "primary" ? "" : ", though not their strongest domain"}` : of === "primary" ? "their strongest domain, NOT their own people's" : of === "secondary" || of === "tertiary" ? "a people they chose" : of === "folk" || of === "accord" || of === "open" ? "open to all" : of === "adjacent" ? "their people's neighbours" : "outside their peoples";
         const hand = handFor(character, craftRollsOf(ab)), rolls = hand ? `rolls ${plainId(hand.name)} ${hand.value}${hand.side === "weak" ? ", WEAK for them" : hand.side ? ", strong for them" : ""}` : "rolls —";   // CCODE-830
         return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
@@ -24238,6 +24249,7 @@ function renderLevelUp(status = "") {
         reachablePool: pool, aspirations: asp, uses: `most-used: ${usesTop || "—"}${usesUnused ? ` · used least: ${usesUnused}` : ""}`,
         boosted: (character.boostedCrafts || []).map(id => cat[id]?.name || id).join(", "), // SNG-215 §A1: the player's thumb on the scale
         schools: schoolsStr, skillPoints: character.skillPoints || 0, level: character.level || 1,
+        people: character.origin ? plainId(character.origin) : "", pointsLine: pointsBuy(poolCosts, character.skillPoints || 0),
         attributes: Object.entries({ ...(character.attributes || {}), ...(character.subAttributes || {}) }).map(([k, v]) => `${plainId(k)} ${v}`).join(", ")
       });
       // SNG-218 fix: canonicalize each model pick to a REAL reachable id before the guardrail filter. A model
@@ -28355,7 +28367,9 @@ function renderJobsTab(selId = null) {
             banner below is the picture you open — one click, one meaning, as the hold shelf keeps it */""}
       ${img ? `<span class="job-tile-art" style="background-image:url('${esc(img)}')" role="img" aria-label="${esc(place(j.where))}"></span>` : `<span class="job-tile-noart">⚒</span>`}
       <span class="job-tile-name">${esc(j.label)}</span>
-      <span class="job-tile-sub hint">level ${j.level} · ${esc(place(j.where))}</span></button>`; };
+      <span class="job-tile-sub hint">level ${j.level} · ${esc(place(j.where))}${waitsTill(j) != null ? ` · offered till day ${waitsTill(j)}` : ""}</span></button>`; };
+  // ⛔ CCODE-906 (§19: "the player sees the ends"): an offer says how long it waits, and the player's own and the board's own never run out.
+  const waitsTill = (j) => j.from === "you" || j.stakes?.raise || /^(?:mend|remake|resettle|hunt):/.test(String(j.id || "")) || j.postedDay == null ? null : j.postedDay + offerDays(j) - 1;   // the last day it is there
 
   // ── the chosen job ──
   let panel = "";
@@ -28484,7 +28498,7 @@ function renderJobsTab(selId = null) {
     <div class="page-title"><h2>Work</h2>
       <span class="aside">${J.out.length ? esc(`${J.out.length} out`) : ""}</span></div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">The board</h3>
-      ${J.board.length ? `<div class="job-shelf">${J.board.map(tile).join("")}</div>` : `<p class="hint">Nothing offered. Work comes to the board when someone in the story asks for a thing done — or post one yourself, below.</p>`}</div>
+      ${J.board.length ? `<div class="job-shelf">${J.board.map(tile).join("")}</div>` : `<p class="hint">Nothing offered. Work comes to the board when someone in the story asks for a thing done — or post one yourself, below.</p>`}${(J.gone || []).length ? `<p class="hint job-gone">${J.gone.slice(-3).reverse().map(g => esc(goneLine(g))).join("<br>")}</p>` : ""}</div>
     ${panel}
     ${J.out.length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Out</h3>${outRows}</div>` : ""}
     ${J.back.length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Came back</h3>${backRows}</div>` : ""}

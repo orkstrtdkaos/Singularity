@@ -45665,6 +45665,129 @@ console.log("\n── §587 · the trials, for a player given them, without deve
     && /const trying = f\.trial && !inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\);/.test(A587) && !/isDevMode\(\) && hasFeature\(profile, "(?:minds|keeper|check)"\)/.test(A587));
 }
 
+/* ═════ §588 — LEVEL UP'S REASONS: THE POINTS COUNTED, AND WHOSE A CRAFT IS (CCODE-903) ═════ */
+// Aevi's P38 (Session 55): "you can take Ignore Me and Cold-Read together", with room for one; "or spend all 3 on Memory-Palace or My Reality alone", at 2 points
+// each; and "your own people's craft: a figurist", to a Threnodist. The sums were the model's, and the pool called every craft of the strongest domain "THEIR OWN PEOPLE'S".
+console.log("\n── §588 · Level Up's reasons: the points counted, and whose a craft is (CCODE-903) ──");
+{
+  const G = await import("../engine/gm.js"), A588 = rd("app.js"), GM588 = rd("engine/gm.js");
+  const costs = [{ name: "Ignore Me", cost: 1 }, { name: "Cold-Read", cost: 3 }, { name: "Memory-Palace", cost: 2 }, { name: "My Reality", cost: 2 }, { name: "Wellspring", cost: 3 }];
+  const s55 = "With 3 points you can take Ignore Me and Cold-Read together, or spend all 3 on Memory-Palace or My Reality alone. Wellspring is the one that answers your grief.";
+  check(`§588: ⛔ A SENTENCE THE POINTS CAN'T PAY FOR IS DROPPED: Session 55's note keeps only "${G.pointsTrue(s55, costs, 3)}"`,
+    G.pointsTrue(s55, costs, 3) === "Wellspring is the one that answers your grief." && G.pointsTrue("Take both Memory-Palace and My Reality.", costs, 3) === "");
+  check("§588: …and a true one stays: two that fit together, a craft that does take all of them, and an 'all 8' that isn't about points",
+    G.pointsTrue("Ignore Me and Memory-Palace together fit your 3 points.", costs, 3) === "Ignore Me and Memory-Palace together fit your 3 points."
+    && G.pointsTrue("Spend all 3 on Wellspring.", costs, 3) === "Spend all 3 on Wellspring."
+    && G.pointsTrue("Your kit already touches all 8 families, so Cold-Read deepens a strength.", costs, 3) === "Your kit already touches all 8 families, so Cold-Read deepens a strength.");
+  const line = G.pointsBuy(costs, 3);
+  check(`§588: what the points buy is counted here and handed over: "${line.slice(0, 120)}…"`,
+    /^3 points\. Any ONE of the 5/.test(line) && /Ignore Me \+ Memory-Palace/.test(line) && !/Cold-Read \+/.test(line) && /Only Cold-Read, Wellspring take all 3\./.test(line)
+    && /No two fit together this level/.test(G.pointsBuy([{ name: "A", cost: 3 }, { name: "B", cost: 2 }], 3)));
+  let sys = "", content = "";
+  await G.suggestNextCrafts({ owned: "", domains: { primary: "figurist", secondary: "cogitant", tertiary: "numinous" }, tendencies: "", aptitudes: "", reachablePool: "x · X · f · d · 1pt", skillPoints: 3, people: "Threnodist", pointsLine: line },
+    async (msgs, opts) => { sys = opts.system; content = msgs[0].content; return { picks: [], note: "" }; });
+  check("§588: ⛔ the advisor is told their own people apart from their strongest domain, and that the points are counted for it",
+    /THEIR OWN PEOPLE: Threnodist/.test(content) && /DOMAINS \(strongest first\): primary figurist/.test(content) && /WHAT THE POINTS BUY \(counted for you/.test(content)
+    && /THE POINTS ARE COUNTED FOR YOU/.test(sys) && /NOT always their own people's/.test(sys));
+  check("§588: ⛔ the pool says THEIR OWN PEOPLE'S only of their people's crafts; the strongest domain's are said to be that, and not theirs",
+    /mine = !!ownPeople && String\(abilityTradition\(ab\) \|\| ""\)\.toLowerCase\(\) === ownPeople;/.test(A588) && /whose = mine \? `THEIR OWN PEOPLE'S\$\{of === "primary" \? "" : ", though not their strongest domain"\}` : of === "primary" \? "their strongest domain, NOT their own people's"/.test(A588)
+    && /people: character\.origin \? plainId\(character\.origin\) : "", pointsLine: pointsBuy\(poolCosts, character\.skillPoints \|\| 0\),/.test(A588) && /export function pointsTrue/.test(GM588));
+  check("§588: a fresh read and a kept one are both held to the points held NOW (one renderer)",
+    /const reasonedPicksHTML = \(picks0, note0\) => \{ const picks = picks0\.map\(p => \(\{ \.\.\.p, why: trueToPoints\(p\.why\) \}\)\), note = trueToPoints\(note0\);/.test(A588) && /const trueToPoints = s => pointsTrue\(s, costsNamed\(s\), sp\);/.test(A588));
+}
+
+/* ═════ §589 — THE READING SAYS WHO STANDS OPPOSITE, AND NOTHING IS CLOSED (CCODE-904) ═════ */
+// Aevi's P114 (F306's other half): creation and the wheel stopped saying "closed" (PR #38), and the reading of "Describe yourself" was still asked what each people
+// "closes", and the card printed it after "Opposite: …". "Done when no reading says closed."
+console.log("\n── §589 · the reading says who stands opposite, and nothing is closed (CCODE-904) ──");
+{
+  const GM589 = rd("engine/gm.js"), A589 = rd("app.js");
+  const sb = GM589.slice(GM589.indexOf("export async function suggestBuild("), GM589.indexOf("export async function suggestBuild(") + 6000);
+  check("§589: ⛔ the reading is asked who stands opposite and why their crafts come hardest, never what a pole closes",
+    !/CLOSED forever|what it closes|what taking it CLOSES/.test(sb) && /directly across the ring sits its OPPOSITE, whose crafts come hardest/.test(sb) && /NOTHING IS CLOSED/.test(sb)
+    && /"cost":"who stands opposite, and why their crafts would come hardest to this person, one sentence; nothing is closed"/.test(sb));
+  const CLOSED = new Function(`return ${A589.match(/const CLOSED_SAID = (\/[^\n]+\/i);/)[1]}`)();
+  check("§589: …and a reading that still says closed is not printed: the card says what is so instead",
+    ["Taking the Blazeborn closes the Syllogists to you.", "The Syllogists are closed to you.", "It shuts the far side forever."].every(s => CLOSED.test(s))
+    && !CLOSED.test("The Syllogists stand opposite; their crafts would come hardest to someone who argues from feeling.")
+    && /\$\{modelSlot\?\.cost && !CLOSED_SAID\.test\(modelSlot\.cost\) \? ` — \$\{esc\(modelSlot\.cost\)\}` : "\. The hardest crafts for you, and you can still learn them\."\}/.test(A589));
+}
+
+/* ═════ §590 — THE ONTOLOGY NAMES WHO HOLDS EACH RECORD, AND EVERY AGENT SAYS WHETHER IT IS CODE OR A MODEL (CCODE-905) ═════ */
+// SPEC_aevi_agent_architecture §21 (Erik: "when I say agent, what I mean is functions or little bits of code that are meant to do things structurally"), one list §2.7.
+// docs/ontology.json `agents`: each job is code or model, names the function it lives in, and a model job names the task its call is filed under. A job named here that
+// isn't built says so, and a function named here that is gone fails this.
+console.log("\n── §590 · the ontology names who holds each record, and every agent says whether it is code or a model (CCODE-905) ──");
+{
+  const O590 = rj("docs/ontology.json"), ag = Object.entries(O590.agents || {});
+  const lives = ([, a]) => { if (!a.where) return a.built === false; const [file, fn] = a.where.split(":"); let src; try { src = rd(file); } catch { return false; }
+    return !fn || new RegExp(`(?:export )?(?:async )?function ${fn}\\(`).test(src); };
+  const filed = ([, a]) => a.is !== "model" || !a.task || new RegExp(`task: "${a.task}"|"${a.task}"`).test(rd(a.where.split(":")[0]));
+  check("§590: ⛔ every agent is marked code or model, and both kinds are there (the minds, the keeper and the narrator take judgment; names taken, the countdown and the tags are looked up)",
+    ag.length >= 15 && ag.every(([, a]) => a.is === "code" || a.is === "model")
+    && ["the minds", "the keeper's pick", "the narrator", "the Mystery agent"].every(k => O590.agents[k]?.is === "model") && ["names taken", "the countdown", "tag resolution", "slot assembly", "the orchestrator"].every(k => O590.agents[k]?.is === "code"));
+  check("§590: …each names the function it lives in, and that function is there; a model job's task is the one its call is filed under",
+    ag.every(lives) && ag.every(filed), ag.filter(e => !lives(e) || !filed(e)).map(([k]) => k).join(", "));
+  check("§590: …and a job not built yet says so instead of pointing at nothing (§7b's deltas, §22's reader)",
+    ag.filter(([, a]) => !a.where).every(([, a]) => a.built === false && !!a.note) && O590.agents.deltas?.built === false);
+  // §20 A: holds, about, since, points back. Each is the field names the code writes, and a field named here that no writer writes fails this.
+  const has590 = (src, f) => new RegExp(`(?:[{,]\\s*|\\.)${f}\\b(?!\\()`).test(src), rel590 = Object.entries(O590.relations || {});
+  const unwritten = rel590.flatMap(([k, r]) => { const src = (r.in || []).map(f => rd(f)).join("\n"); return ["holds", "about", "since", "pointsBack"].flatMap(x => (Array.isArray(r[x]) ? r[x] : []).filter(f => !has590(src, f)).map(f => `${k}.${x}: ${f}`)); });
+  check("§590: ⛔ every record kind says who holds it, what it is about, since when, and what it points back to, as the fields its writer writes (a truth's `was`, a promise's `owes` and `to`, a case file's `back`)",
+    Object.keys(O590.records).every(k => O590.relations?.[k] && ["holds", "about", "since", "pointsBack"].every(x => x in O590.relations[k]))
+    && unwritten.length === 0 && !has590(rd("engine/tocome.js"), "promisedByNobody590") && O590.relations.promise.holds.includes("owes") && O590.relations["what lies behind it"].pointsBack.includes("back"), unwritten.join(", "));
+}
+
+/* ═════ §591 — AN OFFERED JOB WAITS A FEW DAYS, AND THEN SOMEBODY ELSE TAKES IT (CCODE-906) ═════ */
+// SPEC_aevi_agent_architecture §19b (Erik: "every thing in the game should probably have some sort of temporal attribute… someone else figures it out"): "a posted job comes down
+// when someone else takes it." One list §2.7. A job the GM offered stayed on the board until the player sent a team or dropped it, however many weeks went by.
+console.log("\n── §591 · an offered job waits a few days, and then somebody else takes it (CCODE-906) ──");
+{
+  const Js = await import("../engine/jobstate.js");
+  const c591 = { name: "Vell", jobs: { board: [] } }, need = [{ family: "MOVE", weight: 1 }];
+  Js.postJob(c591, { label: "Carry the salt to the dock", where: "vell_dock", level: 10, needs: need, from: "Hessa" }, { day: 2 });
+  Js.postJob(c591, { label: "Clear the north field", where: "vell_dock", level: 100, needs: need, from: "Corvane" }, { day: 2 });
+  Js.postJob(c591, { label: "My own errand", where: "vell_dock", level: 10, needs: need, from: "you" }, { day: 2 });
+  Js.postJob(c591, { id: "mend:bridge", label: "Mend the bridge", where: "vell_dock", level: 10, needs: need }, { day: 2 });
+  Js.postJob(c591, { label: "Raise the wall", where: "vell_dock", level: 10, needs: need, from: "Hessa", stakes: { raise: { holdId: "h1", kind: "wall" } } }, { day: 2 });
+  const five = Js.takenByOthers(c591, 5), six = Js.takenByOthers(c591, 6), ten = Js.takenByOthers(c591, 10);
+  check("§591: ⛔ a job somebody offered waits its days (4 for level 10, 8 for level 100), then comes down given to somebody else, and the board keeps a line saying who gave it away",
+    Js.offerDays({ level: 10 }) === 4 && Js.offerDays({ level: 100 }) === 8 && five.length === 0 && six.map(g => g.label).join() === "Carry the salt to the dock" && ten.map(g => g.label).join() === "Clear the north field"
+    && Js.goneLine(six[0]) === "“Carry the salt to the dock” came off the board on day 6: Hessa gave it to somebody else." && c591.jobs.gone.length === 2);
+  check("§591: …never the character's own, a raise of theirs, or the board's own mends and hunts (they come down when their thing is whole or found)",
+    Js.takenByOthers(c591, 400).length === 0 && ["My own errand", "Mend the bridge", "Raise the wall"].every(l => c591.jobs.board.some(j => j.label === l)));
+  const old591 = { jobs: { board: [{ id: "job-old", label: "An old offer", where: "x", level: 10, needs: need, from: "Pell", postedDay: null }] } };
+  check("§591: …a job from an older save, with no day, starts its days now instead of vanishing",
+    Js.takenByOthers(old591, 30).length === 0 && old591.jobs.board[0].postedDay === 30 && Js.takenByOthers(old591, 34).length === 1);
+  const W591 = rd("engine/worldtick.js"), A591 = rd("app.js");
+  check("§591: …the world's turn takes them down, and the Work tab says how long an offer waits and what came down",
+    /try \{ takenByOthers\(character, currentDay\); \} catch/.test(W591) && /offered till day \$\{waitsTill\(j\)\}/.test(A591) && /J\.gone\.slice\(-3\)\.reverse\(\)\.map\(g => esc\(goneLine\(g\)\)\)/.test(A591));
+}
+
+/* ═════ §592 — THE CHECK ON A TELLING CATCHES A CLUE ITS FILE DOESN'T HAVE (CCODE-907) ═════ */
+// SPEC_aevi_agent_architecture §18: "Clues are placed, not invented… The continuity check flags a telling that adds a clue the file doesn't have." One list §2.7. A clue the GM numbered from a file was
+// held to it (CCODE-887); one it simply told, with no number, went by unseen, and that is how Vell's rope grew thirty clues that led nowhere.
+console.log("\n── §592 · the check on a telling catches a clue its file doesn't have (CCODE-907) ──");
+{
+  const K592 = await import("../engine/continuity.js");
+  const c592 = { name: "Vell" }, list592 = [{ text: "The upper road belongs to Dray Pell's crews.", day: 3, tense: "is" }];
+  const cases592 = [{ id: "m12", ask: "Who cut the rope on Dray's grade?", clues: ["a print of a felted boot beside the post", "the knot is a Tuck hitch, tied left over right"] }];
+  const told592 = "Beside the post you find the print of a felted boot, pressed deep. A blue thread is snagged on the splinter, the colour of the Choir's cuffs.";
+  const withQ = K592.checkAsk(c592, told592, list592, { cases: cases592 }), without = K592.checkAsk(c592, told592, list592, {});
+  check("§592: ⛔ the open questions go along with their clues, and the check is asked for what bears on one that no clue on its file says; with none open, the question is as it was",
+    /THE OPEN QUESTIONS, each with the clues its file holds:\nm12: Who cut the rope on Dray's grade\?\n  - a print of a felted boot beside the post/.test(withQ.user) && /"new": the telling itself shows something that bears on one of THE OPEN QUESTIONS/.test(withQ.system)
+    && !/OPEN QUESTIONS|"new"/.test(without.system + without.user) && /Most tellings have neither/.test(without.system));
+  const r592 = K592.readCheck({ against: [], out: [], new: [{ thread: "m12", words: "A blue thread is snagged on the splinter" }, { thread: "m12", words: "the print of a felted boot" }, { thread: "m99", words: "A blue thread is snagged" }, { thread: "m12", words: "a red scarf on the rail" }] }, list592, told592, { cases: cases592 });
+  check("§592: …and code keeps only a clue the file doesn't have: a clue on its file told again, a question that isn't open, and words that aren't in the telling are thrown out, and it says why",
+    r592.found.length === 1 && r592.found[0].kind === "new" && r592.found[0].thread === "m12" && /blue thread/.test(r592.found[0].words) && r592.found[0].so === "Who cut the rope on Dray's grade?"
+    && r592.dropped.map(d => d.why).join("; ") === "that is a clue on its file; it named no open question; those words aren't in the telling");
+  const log592 = K592.noteCheck({ since: "x", asked: 1, failed: 0, ms: 0, read: 0, wrote: 0, against: 0, out: 0, untold: 0, dropped: 0, log: [], refused: [] }, { ...r592, ms: 1 }, { day: 9 });
+  const A592 = rd("app.js");
+  check("§592: …it is logged like the rest (an older log just starts counting), and the telling is checked whenever a question is open, even with little on the record",
+    log592.new === 1 && log592.log[0].thread === "m12" && log592.dropped === 3
+    && /if \(list\.length < CHECK\.few && !cases\.length\) return;/.test(A592) && /names: whoIsWho\(turn\.names\), cases \}\)\.then/.test(A592) && /is a clue its file doesn't have, for/.test(A592));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

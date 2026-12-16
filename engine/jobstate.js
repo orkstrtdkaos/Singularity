@@ -19,7 +19,9 @@ export const JOB_FAMILIES = ["HARM", "PROTECT", "RESTORE", "KNOW", "SHAPE", "MOV
 // ⛑ 100 is the ladder's own top (`legends.DEFAULT_RUNGS`: mythic is 85–100), and `npcsheet` calls it "a door,
 // not a ceiling" — past it is the Veil, not a bigger number.
 // ⛑ CCODE-726: `remakeCost` — the most a remake or a resettle may cost, the dearest thing `buildWorth` prices (a city, 1000)
-export const JOB_LIMITS = { board: 12, back: 12, needs: 4, items: 3, levelMax: 100, remakeCost: 1000 };
+// ⛔ CCODE-906 (SPEC_aevi_agent_architecture §19b, one list §2.7): `offerDays` — how long a job somebody offered waits on the board before they give it to somebody else, one more day for
+// every `offerDaysPerLevel` of its level (a level-10 errand waits 4 days, a level-100 one 8).
+export const JOB_LIMITS = { board: 12, back: 12, needs: 4, items: 3, levelMax: 100, remakeCost: 1000, offerDays: 4, offerDaysPerLevel: 25 };
 
 const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
 const clampInt = (v, lo, hi, d = lo) => Math.max(lo, Math.min(hi, Math.round(num(v, d))));
@@ -137,6 +139,30 @@ export function postJob(character, spec, { day = null } = {}) {
   if (J.board.length > JOB_LIMITS.board) J.board = J.board.slice(-JOB_LIMITS.board);
   return r;
 }
+
+/** How many days a job offered waits for the character. Pure. */
+export function offerDays(job) { return JOB_LIMITS.offerDays + Math.floor(clampInt(job?.level, 1, JOB_LIMITS.levelMax, 1) / JOB_LIMITS.offerDaysPerLevel); }
+const BOARDS_OWN = /^(?:mend|remake|resettle|hunt):/;
+/** ⛔ CCODE-906 (§19b: "a posted job comes down when someone else takes it"). The world doesn't wait on the character. A job somebody in the story offered comes down once its
+ *  days are up (`offerDays`), given to somebody else, and the board keeps a line of it in `gone`. ⛔ Never one the character posted (`from: "you"`), a raise of their own, or the board's
+ *  own mends, remakes, resettles and hunts: those come down when their thing is whole or found (mending.js). A job with no day is given today's, so its days start now.
+ *  Mutates `character.jobs`. → what came down, `[{ id, label, from, where, day }]`. */
+export function takenByOthers(character, day) {
+  if (day == null || !Number.isFinite(Number(day))) return [];
+  const J = ensureJobs(character), gone = [];
+  if (!J) return gone;
+  for (const j of [...J.board]) {
+    if (!j || BOARDS_OWN.test(String(j.id || "")) || j.stakes?.raise || j.from === "you") continue;
+    if (j.postedDay == null) { j.postedDay = Number(day); continue; }
+    if (Number(day) - Number(j.postedDay) < offerDays(j)) continue;
+    J.board = J.board.filter(x => x !== j);
+    gone.push({ id: j.id, label: j.label, from: j.from || null, where: j.where, day: Number(day) });
+  }
+  if (gone.length) J.gone = [...(Array.isArray(J.gone) ? J.gone : []), ...gone].slice(-JOB_LIMITS.back);
+  return gone;
+}
+/** The words for one that came down: who gave it away, and the day. Pure. */
+export function goneLine(g) { return `“${g.label}” came off the board on day ${g.day}: ${g.from ? `${g.from} gave it to somebody else` : "somebody else took it"}.`; }
 
 /** Take a job off the board without sending anyone. */
 export function dropJob(character, jobId) {

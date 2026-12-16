@@ -958,7 +958,7 @@ This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in 
 
 **The rule, in two parts.**
 
-**A. One ontology file** (`content/packs/core/rules/ontology.json`), the single place that says what kinds of things exist and how they connect:
+**A. One ontology file** (`docs/ontology.json`; CCODE-905 put the path right, one list §2.7), the single place that says what kinds of things exist and how they connect:
 - **Kinds**, each with an id prefix: person `p`, place `l`, object `o`, creature `c`, faction `f`, craft `k`, quest `q`, arc `a`, thread `t` (§18). Then the record kinds: truth, secret, lie (said, believed, held), want, need, fear, promise, debt and event.
 - **Relations:** who *holds* it, who it's *about*, *true or false*, *who knows*, *since when* and *until when* (§19's clock or trigger), and *points back to* (§18a).
 - **Who writes each kind:** the People agent writes people and names (§9); the minds write wants and fears (§10); the keeper writes truths; the Mystery agent writes threads. The Canon, sheets and registry keep their data where it is now. The ontology is the map over them, and the registry test checks every stored record against a kind.

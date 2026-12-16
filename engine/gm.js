@@ -1306,12 +1306,12 @@ Any op key not on the list above is ignored, so do not reach for one.`;
  *  owns ring geometry). `ring`/`folk`/`backgrounds`/`companions` are compact catalogs built from
  *  loaded content so the model can only choose real ids. Returns raw JSON (caller sanitizes). */
 export async function suggestBuild({ description, ring, folk, backgrounds, companions, correction = null }) {
-  const sys = `You are a character-creation guide for SINGULARITY, a world whose magic is a RING of 24 peoples — "the great circle." Each people is a craft-tradition at a pole; directly across the ring sits its ANTITHESIS, which is CLOSED forever to anyone who takes that pole (only rare cross-pole braids cross it). A character has three domains: PRIMARY (who they are — all they can master), SECONDARY (reaches tier III), TERTIARY (reaches tier II).
-A player has described who they want to be. Map their words onto the ring. For EACH domain give the PEOPLE and WHY — and NAME THE COST: what taking it CLOSES, honestly, and why that cost fits (or doesn't fit) them. ⛔ A suggestion without its cost is a sales pitch, not advice. Suggest, never impose.
+  const sys = `You are a character-creation guide for SINGULARITY, a world whose magic is a RING of 24 peoples — "the great circle." Each people is a craft-tradition at a pole; directly across the ring sits its OPPOSITE, whose crafts come hardest of all to anyone who takes that pole: the dearest to learn and the slowest to grow. ⛔ NOTHING IS CLOSED: an opposite's crafts can still be learned (CCODE-904, Aevi's P114; the rule that closed them is retired). A character has three domains: PRIMARY (who they are — all they can master), SECONDARY (reaches tier III), TERTIARY (reaches tier II).
+A player has described who they want to be. Map their words onto the ring. For EACH domain give the PEOPLE and WHY — and NAME THE COST: who stands opposite, and why their crafts would come hardest to this person, honestly, and why that cost fits (or doesn't fit) them. Never say a people is closed, shut or lost to them: it is the far side, and they can still reach it. ⛔ A suggestion without its cost is a sales pitch, not advice. Suggest, never impose.
 Be honest about what does NOT need a domain: some things are FOLK crafts (open to all, free — e.g. a hunter, a healer of the ordinary kind) and some are not domains at all (a temperament like "romantic" is HOW you play, not a pole). Do not sell a slot the player does not need.
 ORIGIN is which people they were BORN to — it MAY differ from the primary (a valleyfolk can learn death-craft). Pick the origin that best fits their words; default to a valley origin if they read as ordinary-born.
 Reply with ONLY JSON:
-{"primary":{"traditionId":"id","why":"one sentence","cost":"what it closes + why the cost fits them, one sentence"},
+{"primary":{"traditionId":"id","why":"one sentence","cost":"who stands opposite, and why their crafts would come hardest to this person, one sentence; nothing is closed"},
  "secondary":{"traditionId":"id","why":"...","cost":"..."},
  "tertiary":{"traditionId":"id","why":"...","cost":"..."},
  "origin":{"id":"id","why":"which people they are FROM"},
@@ -1383,8 +1383,33 @@ export async function readDescription(args, index, { ask = suggestBuild } = {}) 
  *  CCode augmentation (per §218b invitation): `schools` — the adopted school per domain — and each reachable
  *  craft's school-fit, so the model can favour a craft trained the same WAY the character already trains.
  *  Falls back to the heuristic on any failure (never leaves the top empty). */
+/** ⛔ CCODE-903 (Aevi's P38, Session 55): THE POINTS ARE COUNTED HERE, NOT BY THE MODEL. Level Up's reasons said "you can take Ignore Me and Cold-Read
+ *  together", with room for one, and "or spend all 3 on Memory-Palace or My Reality alone", at 2 points each. What the points buy is worked out from the costs
+ *  and handed over as one line (`pointsBuy`); `pointsTrue` then drops a sentence that still claims what the points can't pay for. Pure, both. */
+export function pointsBuy(costs = [], points = 0) {
+  const n = Math.max(0, Number(points) || 0), fit = costs.filter(c => c?.name && Number.isFinite(Number(c.cost)) && Number(c.cost) <= n);
+  if (!fit.length) return `${n} point${n === 1 ? "" : "s"}: none of the reachable crafts fits yet.`;
+  const pairs = [];
+  for (let i = 0; i < fit.length && pairs.length < 6; i++) for (let j = i + 1; j < fit.length && pairs.length < 6; j++) if (Number(fit[i].cost) + Number(fit[j].cost) <= n) pairs.push(`${fit[i].name} + ${fit[j].name}`);
+  const whole = fit.filter(c => Number(c.cost) === n).map(c => c.name);
+  return `${n} point${n === 1 ? "" : "s"}. Any ONE of the ${fit.length} that cost ${n} or less. ${pairs.length ? `Two together only when their costs add up to ${n} or less, such as ${pairs.join("; ")}.` : "No two fit together this level: it is one or the other."} ${whole.length ? `Only ${whole.slice(0, 4).join(", ")}${whole.length > 4 ? " and others at that cost" : ""} take${whole.length === 1 ? "s" : ""} all ${n}.` : `None of them takes all ${n}.`}`;
+}
+const TOGETHER_903 = /\btogether\b|\bboth\b|\bplus\b|\balongside\b|\bas well as\b|\band still\b/i;
+const ALL_903 = /\b(?:spend|put|sink|pour)\w*\s+(?:all|every)\b|\ball\s+(?:of\s+)?(?:your\s+|the\s+|\d+\s+|three\s+|two\s+|four\s+|five\s+)?(?:skill\s+)?points?\b|\ball\s+\d+\s+on\b/i;
+export function pointsTrue(text, costs = [], points = 0) {
+  const s = String(text || "").trim(); if (!s) return s;
+  const n = Number(points) || 0, byLength = costs.filter(c => c?.name && Number.isFinite(Number(c.cost))).sort((a, b) => b.name.length - a.name.length);
+  const named = clause => { let rest = ` ${clause.toLowerCase()} `; const out = []; for (const c of byLength) { const k = c.name.toLowerCase(), i = rest.indexOf(k); if (i < 0 || /\p{L}/u.test(rest[i - 1] || "") || /\p{L}/u.test(rest[i + k.length] || "")) continue; out.push(c); rest = rest.slice(0, i) + " ".repeat(k.length) + rest.slice(i + k.length); } return out; };
+  const untrue = sentence => sentence.split(/,\s*(?:or|but|and then)\s+|;\s*|\s+—\s+|\s+or else\s+/i).some(cl => {
+    const here = named(cl); if (!here.length) return false;
+    if (TOGETHER_903.test(cl) && here.length >= 2 && here.reduce((t, c) => t + Number(c.cost), 0) > n) return true;
+    return ALL_903.test(cl) && here.some(c => Number(c.cost) !== n);
+  });
+  return s.split(/(?<=[.!?])\s+/).filter(x => !untrue(x)).join(" ").trim();
+}
+
 export async function suggestNextCrafts({ owned, domains, tendencies, aptitudes, reachablePool,
-                                         boosted = [], aspirations = [], uses = {}, schools = "", skillPoints = 0, level = 1, attributes = "" },
+                                         boosted = [], aspirations = [], uses = {}, schools = "", skillPoints = 0, level = 1, attributes = "", people = "", pointsLine = "" },
                                          callJSON = callClaudeJSON) { // injected for tests (the SNG-198/204/208 pattern)
   const sys = `You advise a player of SINGULARITY on WHICH CRAFT TO LEARN NEXT at level-up. You are not picking for them — you are naming the 2-4 reachable crafts that best fit WHO THIS CHARACTER HAS BECOME, each with an honest reason, so they can choose well.
 
@@ -1392,7 +1417,7 @@ WHAT YOU READ:
 - Their OWNED crafts and ranks — what they already lean on, and where they're deep vs. thin.
 - Their PLAY-STYLE tendencies (a behavioural fingerprint accrued from how they actually play — e.g. cerebral, social, strategic, physical, amorous, cautious, ruthless). This is the strongest signal: suggest crafts that fit how they PLAY, not a theoretical "optimal" build. A cerebral, social, non-physical character should rarely be steered into a raw-combat craft they'll never reach for.
 - Their earned APTITUDES (strategist, scholar, charmer…) — who the world already recognises them as.
-- Their DOMAINS — the peoples they can draw from.
+- Their OWN PEOPLE — who they were born among. Their DOMAINS — the traditions they can draw from; the first is their strongest, and it is NOT always their own people's (a Threnodist may draw first on the Figurists). Never call a craft "your own people's" unless the pool says THEIR OWN PEOPLE'S.
 - Their ADOPTED SCHOOLS — the METHOD they train each domain by (a school per domain). A reachable craft trained the SAME WAY they already train (its school matches their adopted school for that people) is a more NATURAL reach — the same discipline, deepened; note when a pick would instead mean a different method.
 - BOOSTED crafts, if any — crafts the PLAYER flagged they want to use more: weight these UP when they fit.
 - ASPIRATIONS — the crafts the player has DECLARED they're working toward (with progress). This is a DIRECT statement of intent: a reachable aspiration craft, or a craft that clearly advances one, is the STRONGEST fit-signal there is. If an aspiration is reachable now, it should almost always be among your picks (tagged fit:"aspiration"), and named as the thing they SAID they wanted.
@@ -1408,6 +1433,8 @@ WHAT YOU READ:
 
 ⛔ IN THEIR HANDS. Each craft in the pool says what it rolls on, and how good they are at that. A craft on something they are WEAK at mostly fails when they use it: pick one only when nothing else in the pool does what it does, and say in the reason that it rolls on their weaker side.
 
+⛔ THE POINTS ARE COUNTED FOR YOU. The line WHAT THE POINTS BUY says what fits. Never say two crafts can be taken together unless their costs add up to their points or fewer, and never say a craft takes all their points unless its cost is all of them. When unsure, say nothing about points: the cost is on every button.
+
 ⛔ HONESTLY RANK. Order the picks best-fit first. If the reachable pool is thin (1-2 crafts), suggest those plainly and say the field is narrow this level; never pad to four with poor fits.
 
 Reply with ONLY JSON:
@@ -1418,13 +1445,13 @@ Use ONLY abilityIds from the REACHABLE list. 2-4 picks, best first. If reachable
 
   const content =
 `OWNED CRAFTS (id · rank): ${owned}
-DOMAINS: primary ${domains.primary} · secondary ${domains.secondary} · tertiary ${domains.tertiary}
+${people ? `THEIR OWN PEOPLE: ${people}\n` : ""}DOMAINS (strongest first): primary ${domains.primary} · secondary ${domains.secondary} · tertiary ${domains.tertiary}
 ADOPTED SCHOOLS (the method they train each domain by): ${schools || "none adopted yet"}
 PLAY-STYLE (higher = more that way): ${tendencies}
 APTITUDES: ${aptitudes}
 ${attributes ? `ATTRIBUTES: ${attributes}\n` : ""}${boosted.length ? `BOOSTED (player wants to use more): ${boosted}\n` : ""}ASPIRATIONS (declared goals · progress/10): ${aspirations.length ? aspirations : "none declared"}
 USE COUNTS (times used, for the crafts leaned on and the ones used least): ${uses}
-SKILL POINTS: ${skillPoints} · LEVEL: ${level}
+SKILL POINTS: ${skillPoints} · LEVEL: ${level}${pointsLine ? `\nWHAT THE POINTS BUY (counted for you; trust this over your own sums): ${pointsLine}` : ""}
 
 REACHABLE NOW — the ONLY crafts you may suggest (id · name · whose · family · what it rolls on · what it does · school-fit · cost):
 ${reachablePool}`;

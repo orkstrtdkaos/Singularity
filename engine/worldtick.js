@@ -17,7 +17,7 @@ import { battleRound, synthesizeOpponentSheet } from "./skill_battle.js";   // C
 import { applyNpcUpdates } from "./npcs.js";
 import { movedBecause } from "./npcgrown.js";   // CCODE-838
 import { presentOf } from "./witness.js";   // CCODE-812: who is here
-import { awayOnJob } from "./jobstate.js";
+import { awayOnJob, takenByOthers } from "./jobstate.js";
 import { activeCompany, askAlong } from "./company.js";   // CCODE-844: a question carried by somebody you sent · SNG-358: a holding's keeper must still be with you
 import { queueFeatureOffers, advanceHolding, holdingNews, unstewardedHoldings, takeHoldingEvents, CONDITIONS, tickStore, storeNews, advanceDebts, growHolding, holdingGround, holdingMeaningAura, healingAt, chargeQuartering } from "./holdings.js";
 import { tickArmory } from "./armory.js";   // CCODE-445: the forge works the order, a pass at a time
@@ -982,6 +982,7 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // thing they just finished comes off it)
   try { postMendingJobs(character, { content, day: currentDay }); } catch { /* a board is never a reason the world stops turning */ }
   try { postHuntJobs(character, { content, day: currentDay }); } catch { /* …nor is a hunt */ }   // ✅ SNG-679 Part R · R7
+  try { takenByOthers(character, currentDay); } catch { /* …nor a job somebody else took */ }   // ⛔ CCODE-906 (§19b): an offer waits a few days, and then it is somebody else's
   // ✅ SNG-679 Part R · R3 — and if this character broke it, the people who mended it go after them: the damages owed, recomputed;
   // `asking`, then `sent`, then `found` — the last is a scene the GM plays (see the debts block)
   const reckon682 = (() => { try { return reckoningPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();

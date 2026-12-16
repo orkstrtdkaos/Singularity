@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.31 (CCODE-867 to 902).
+For Aevi. This covers 2.39.12 to 2.39.32 (CCODE-867 to 907).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -228,3 +228,41 @@ The button says "Break off the chase", or "Let them go" when you were the one ch
 - The three features on trial (people who think for themselves, the Canon keeper, each telling checked) now run in developer play, or for a player on `TRIAL_PLAYERS` in `engine/plans.js`. The list holds player keys, never names, and has one so far.
 - Nothing changes for you: Maren is played in developer mode. The basic app still has none of it.
 
+## 2.39.32 (CCODE-903 to 907): Level Up's sums and whose a craft is, the reading's "closed", Marrow's "she", and the one list's §2.7
+
+- **P38, Level Up's reasons.**
+  - The sums were the model's own. Now the game counts what the points buy and gives the advisor one line: any one that costs 3 or less; two together only when they add up to 3 or less, with the pairs named; which take all 3.
+  - A sentence that still claims what the points can't pay for is dropped before you see it. That means "Ignore Me and Cold-Read together" with room for one, or "spend all 3 on" a 2-point craft. Your Session 55 note would keep only its last sentence. A kept read is held to the points you have now, so learning one craft takes the old claims with it.
+  - "Your own people's" was the pool's word for every craft of the strongest domain. For Maren that's the Figurists. It's said only of her own people's crafts now, the Threnodists', and the advisor is told her people apart from her domains.
+- **P114, the prompt half.**
+  - The reading of "Describe yourself" was still told the opposite pole is "CLOSED forever" and asked "what it closes".
+  - It's told now that the opposite's crafts come hardest and nothing is closed, and it's asked who stands opposite and why.
+  - If a reading still says closed, shut or forever, the card prints its own line instead: "The hardest crafts for you, and you can still learn them."
+  - The wheel's red seats are still Erik's call.
+- **P56, looked at, not built.**
+  - Nothing before the reveal says "she". Marrow's record keeps it to `physicality`, `intimacyNotes`, the romance note and stage 3's hints, and none of those reach the telling below stage 3.
+  - Maren's save has nothing that calls Marrow "she" either.
+  - The companion block already sits next to the telling and says "Never she or he". Session 55's one "she" in seven turns was the model's own.
+  - The only further fix is to change she→it in a telling after it's written. Nothing rewrites the GM's prose now, so I haven't. Say if you want it.
+- **One list §2.7: all six are done.**
+  - **§19, a trigger closes its items the turn the event is told.** This was already built and tested. CCODE-823 and 900 read a thing that waits against the telling that speaks of it, and §508 covers "when Dray learns of the cut rope". Nothing new was needed.
+  - **§19b, a posted job comes down when someone else takes it (CCODE-906).** A job somebody offered waits 4 days, plus one for every 25 levels. Then the world's turn gives it to somebody else, and the Work tab says so: "“Carry the salt to the dock” came off the board on day 6: Hessa gave it to somebody else." Each offer says how long it waits.
+    - Never affected: your own jobs, your raises, and the board's own mends and hunts. Those already come down when their thing is whole or found.
+    - I didn't name who took a job. That would be a person met in play, and they would have to be minted.
+  - **§18, the check catches invented clues (CCODE-907).** The continuity check is now handed the open questions, with the clues on each file. It reports something a telling shows about one that no clue says.
+    - Code keeps a finding only if the question is open, the words are the telling's own, and they don't show a clue already on the file. Speech counts, because a witness can hand over a made-up clue.
+    - It's logged only, like the rest, on Machine as "is a clue its file doesn't have, for …". It runs whenever a question is open, even with little on the record.
+  - **§20A, the relations (CCODE-905).** `docs/ontology.json` has `relations`: for every record kind, who holds it, what it's about, since when, and what it points back to. Each is given as the field names the code writes, with the files.
+    - A check fails if a named field isn't written there.
+    - The gaps, said plainly:
+      - an event has no holder;
+      - the scene keeps a thread as plain words, and only its case file row has a day and a place;
+      - a quest has no story day, only an action count and the real time;
+      - a need is never written in play;
+      - "points back" is mostly missing outside the case files (`back`), a truth's `was`, and a want's `because`.
+  - **§21, code or model (CCODE-905).** The same file has `agents`: each job the spec names, marked code or model, with the function it lives in and a model job's task.
+    - Built as code: names taken, the countdown, slot assembly, tag resolution, the plain-words scan and the orchestrator.
+    - Built as a model: the minds, opponents, people's own steps, the keeper's pick, the continuity read, the Mystery agent, how a clock ended, and the narrator.
+    - Not built: §7b's deltas and §22's reader.
+    - The librarians are partly built: the keeper's list is looked up, and the nine packets aren't built.
+  - **§20, the path.** The agent spec now names `docs/ontology.json`.

@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.32",
+      "date": "2026-12-16",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Level Up counts your points",
+          "summary": "The suggestions on the Level Up page no longer say two crafts fit together when your points only pay for one, and say a craft is your own people's only when it is."
+        },
+        {
+          "kind": "fix",
+          "title": "Nothing is closed",
+          "summary": "The reading of how you describe yourself now says which people stand opposite you and why their crafts come hardest, and never that they are closed to you."
+        },
+        {
+          "kind": "change",
+          "title": "Offered work doesn't wait forever",
+          "summary": "A job somebody offers you stays on the board for a few days, longer for a bigger one. Then they give it to somebody else, and the Work tab says so. Jobs you post yourself never run out."
+        }
+      ]
+    },
+    {
       "version": "2.39.31",
       "date": "2026-12-15",
       "entries": [

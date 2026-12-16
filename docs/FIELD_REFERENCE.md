@@ -760,7 +760,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `killCost` | 1 | `mechanic`×1 | ✅ READ | `skill_battle.js` |
 | `penetrationNote` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `progression` | 1 | `root`×1 | ✅ READ | `authormode.js`, `backfill.js`, `battle_turn.js` |
-| `questions` | 1 | `mechanic`×1 | ✅ READ | `casefile.js`, `gm_registry.js`, `waygate.js` |
+| `questions` | 1 | `mechanic`×1 | ✅ READ | `casefile.js`, `continuity.js`, `gm_registry.js` |
 | `reflectCondition` | 1 | `tree`×1 | ✅ READ | `intercept.js` |
 | `resistDrop` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `status` | 1 | `root`×1 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |

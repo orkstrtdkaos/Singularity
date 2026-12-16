@@ -9,7 +9,7 @@
 
 ## ⛔ OPEN
 
-### 💸 2026-12-16 16:10 · COST LOCKDOWN (`po/SPEC_cost_lockdown.md`). Erik: "the game is too expensive to play... lock down the retelling and caching practices"
+### Q1 · 💸 2026-12-16 16:10 · COST LOCKDOWN (`po/SPEC_cost_lockdown.md`). Erik: "the game is too expensive to play... lock down the retelling and caching practices"
 Told Erik: 2026-12-16 16:1x, in chat (what each part does).
 Review: issues (§1 only) → `po/REPLY_ccode_cost_lockdown.md` (CCode, 12-16 16:1x): the turn's context is built in app.js, so the simulator wants the game itself in a browser (`?sim=1`), or a context captured from it. §2's game side clean and built in 2.39.53 (CCODE-930: the run `replay`, `?dice=`, `requestHash`); §3 already done in CCODE-928; §4 sized: not now.
 - **§1, the simulator (Erik's idea):** a Node harness that runs the engine with `fetch` stubbed, cuts every model call at the request `engine/claude.js` builds, answers from cassettes by hash, and writes the missing ones out for Aevi to answer in a session. No API. Proved today with a probe on `gmTurn` (three calls cut, nothing on the network). Yours: `tests/sim/`.
@@ -18,9 +18,9 @@ Review: issues (§1 only) → `po/REPLY_ccode_cost_lockdown.md` (CCode, 12-16 16
 - **§4, batches at half price:** size it; it may wait.
 - **§5, the cache write alarm:** mine.
 
-### ✅ 2026-12-16 15:34 · ERIK RULED SIX OPEN ROWS: BUILD THEM WITH THE SWEEP'S READY ONES
+### Q2 · ⚖ 2026-12-16 15:34 · ERIK RULED SIX OPEN ROWS: BUILD THEM WITH THE SWEEP'S READY ONES
 Told Erik: 2026-12-16 15:2x, in chat (each with Aevi's lean); he answered "ok" or "agreed" to each.
-Review: rulings, not a spec. They fold into the one list's step 2 (the playtest P-rows) beside the sweep's ready rows.
+Review: none (not a spec: rulings). They fold into the one list's step 2 (the playtest P-rows) beside the sweep's ready rows.
 - **P119** the roll card: a partial reads "partly succeeds", not "FAILURE (partial)".
 - **P98** three crafts sharing names: The Long Watch (`long_watch`), Hush's Dark (`the_kept_dark`), The Lid Off (`dread`); ids unchanged.
 - **P57** the opening door: two counted crafts at level 1, as the describe door.
@@ -29,44 +29,45 @@ Review: rulings, not a spec. They fold into the one list's step 2 (the playtest 
 - **The one list's "2.0 claim"**: struck.
 - **Not yet yours:** P46 (a described creature becomes the companion) and P39 (Meet up) grew into specs. Erik: P46 should be a companion schema the generation engine fills, with quests and crafts that involve the companion, and base companions become kinds with a default name ("Marrow is the default name for a Death Raven, but there are a lot of death ravens"). Both specs are with Aevi on Fable; they'll come to you for review.
 
-### 🔁 2026-12-16 13:45 · THE GAME'S OWN MODEL TABLE STILL NAMES SONNET 4.6 AND HAIKU 4.5 (Erik: no older model that costs more and does less)
+### Q3 · 🔁 2026-12-16 13:45 · THE GAME'S OWN MODEL TABLE STILL NAMES SONNET 4.6 AND HAIKU 4.5 (Erik: no older model that costs more and does less)
 Told Erik: 2026-12-16 13:45, in chat.
-Review: not a spec; a small change. Yours to size.
+Review: none (not a spec: a small change). Yours to size.
 
 Erik, 13:30: *"i don't want to use older models like sonnet 4.6 instead of sonnet 5.5 if they cost MORE and do less... Do we need to update Singularity or the other apps that have hard wired settings to take the settings from this page?"* Through the family door, no: claude-ask now picks the model and cache for every call, and never runs an older model of a family when the newest costs less and rates higher (rating-apps 7c17988; a forced `x-model-forced` call too). Where the door doesn't reach, the game's `MODEL_MAP` in `engine/claude.js` still decides: a player on their own key, and `edge/index.js`'s direct fallback when claude-ask is unreachable. Move its Sonnet 4.6 rows to `claude-sonnet-5-5` and its Haiku 4.5 rows to `claude-haiku-5-5`, with the thinking settings those need on the own-key path (your note 7 in `po/REPLY_ccode_cost_modes.md`: Sonnet 5.5 refuses `disabled`, its lowest is `between_tools`; copy the door's ladder in `rating-apps/ask/worker.js`, `OFF`). `MODELS.haiku` for the world-tick A/B too. Done when: an own-key telling and a door-down telling both run on the 5.5 models with the answer in them, and `grep -n "4-6\|4-5-2025" engine/ app.js edge/` finds only comments.
 
-### ✂ 2026-12-16 13:20 · P79 IS STILL LIVE: THE CASE FILE IS CUT OFF AT ITS BUDGET (seen in today's 12:48 playtest, after 2.39.47)
+### Q4 · ✂ 2026-12-16 13:20 · P79 IS STILL LIVE: THE CASE FILE IS CUT OFF AT ITS BUDGET (seen in today's 12:48 playtest, after 2.39.47)
 Told Erik: 2026-12-16 13:15, in chat ("the case-file job's text got cut off again in today's playtest. That's P79 from Monday").
-Review: not a spec; a bug report. Yours to size.
+Review: none (not a spec: a bug report). Yours to size.
 
 From claude-ask's own log, 19:02:47 UTC, run `playtest`: `task: case-file`, model `claude-haiku-4-5-20251001` (from code, so the new lean level didn't move it), `output_tokens: 3200`, `stop: max_tokens`. So the budget went up from 2200 since 12-14, and five questions still don't fit. P79's numbers hold: a full file is ~350–500 tokens, so five need 2,500 at the least before any reasoning. The fix in P79 stands (write one file per call, or ask for fewer at once, and don't spend beats on questions that weren't filed). Check `engine/claude.js` BUDGETS and `_cases`. Done when: a playtest turn with five questions waiting writes its files, and the door's log shows `case-file` ending `end_turn`.
 
-### 📋 2026-12-16 11:50 · THE ONE LIST HAS AN ORDER AGAIN (§0; Erik: "agree on order")
+### Q5 · 📋 2026-12-16 11:50 · THE ONE LIST HAS AN ORDER AGAIN (§0; Erik: "agree on order")
 Told Erik: 2026-12-16 10:40 and 11:45, in chat.
-Review: not a build spec, so the ordering is yours to push back on in `po/`.
+Review: none (not a spec: an order). Push back in `po/` if it doesn't fit.
 
 The order: first the process keeper; then the four §1 items left and the playtest P-rows (P1 first; check each against main, because some are already fixed with their rows unmarked); then pictures (§2.2, §2.3, §28.2); then §29 and §30; then the long arc. §2.4 and §2.5 are parked. Please write the version beside each one-list item when it ships; once K3 exists, it will make you.
 
-### 🎨 2026-12-16 10:00 · §28.2 PEOPLES WHO PAINT LIKE THEIR MASTERS: RULED (Erik: "i approve all your painters looks")
+### Q6 · 🎨 2026-12-16 10:00 · §28.2 PEOPLES WHO PAINT LIKE THEIR MASTERS: RULED (Erik: "i approve all your painters looks")
 Told Erik: 2026-12-16 07:27–08:10. He asked to see the painters against the peoples, and I built the comparison page (each people's canon look, the painter, why it fits, a sample). He approved all eight at 09:52.
 Review: pending (yours first; issues to `po/REPLY_ccode_28_2_painters.md`, and if there are none, build it)
 
 The table and four build notes are in spec §28.2. The most important note: the image service won't take William Blake's name, so the Numinous line describes his manner without naming him, and any painter's name the service refuses falls back to its description. The two drifted backdrops (Stillhold, Threnodists) are my lines to fix.
 
-### 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING · ✅ your half 2.39.47 (CCODE-923); ✅ claude-ask's half live 2026-12-16 ~12:00 (rating-apps 063acd5), seen live 13:14: playtest calls counted under `run`, lean, `1h+5m`; hourly guard ran 19:07 UTC. A cold review by the Fable session is next.
+### Q7 · 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING
+Status: ✅ your half 2.39.47 (CCODE-923); ✅ claude-ask's half live 2026-12-16 ~12:00 (rating-apps 063acd5), seen live 13:14: playtest calls counted under `run`, lean, `1h+5m`; hourly guard ran 19:07 UTC. Cold review by the Fable session done (`po/REVIEW_fable_cost_modes.md`), answered. · Seen live: 2026-12-16 13:14, the playtest's calls at the door
 Told Erik: 2026-12-16 10:0x, in chat. The spec is `rating-apps/docs/SPEC_cost_modes.md` (claude-ask's half is mine). Ruled 09:50: playtest $5/day, dev $5/day, alert at $20/day of play; auto on for every unpinned task; playtests keep the full telling. Review both halves; I build mine once your review is clean.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if there are none, build your half.)
 - **Measured** (12–16 Dec, `usage2`): the telling was $87 of $102. $65 of that was 1-hour cache **writes**. On the 16th it still wrote 14k tokens per telling (it was 45k on the 14th; CCODE-827 helped). `gm_registry` has 68 per-turn slots, and only `now` blocks stay out of the cache, so a per-turn slot in a cached tier rewrites that tier and every tier after it.
 - **Yours:** (1) order the system blocks static → scene → turn, and put every `changes: "turn"` slot in the uncached tail. Target: under 3k tokens written per telling while the scene doesn't change, measured from the door's usage, not estimated. (2) Send `x-run` on every call through the family door: `dev` in developer play, `playtest` on Aevi's scheduled runs (Maren, the test character), `play` otherwise.
 - Already done on the door: every task in `MODEL_MAP` has its own row now. Fifteen were counted under the bare app, on Haiku 4.5.
 
-### 🪶 2026-12-16 16:4x · TWO NEW SPECS FROM ERIK'S RULINGS ON THE SWEEP: `po/SPEC_companions.md` (P46) AND `po/SPEC_meet_up.md` (P39)
+### Q8 · 🪶 2026-12-16 16:4x · TWO NEW SPECS FROM ERIK'S RULINGS ON THE SWEEP: `po/SPEC_companions.md` (P46) AND `po/SPEC_meet_up.md` (P39)
 Told Erik: 2026-12-16 16:4x, in chat (what each does, and one question on each).
 Review: pending (yours first. Issues go to `po/REPLY_ccode_companions.md` and `po/REPLY_ccode_meet_up.md`; if there are none, they go where the one list's order puts them.)
 - **Companions.** The nine files become kinds (Marrow is the default name of a Death Raven); each player's is an instance, a sixth generated type laid over its kind by one reader. Made from a kind, from the player's own words (the heron), or in play. Each instance is generated with a craft it teaches, one it does itself, and a quest of its own at bond stage 2. No save changes: an id with no record is the kind as written. Found on the way: `activeCompanions` drops an unknown id silently, and Cellaceron's `aevi_the_watcher` (bond 10) is gone from his game because of it. **Ruled 16:15:** every companion Death Raven is an Ashwarden; who they are is drawn by rarity and hidden, a man or a woman (16:21); Silas's Huginn is Maren Ossitide, the exceptional one; and Quill and Tal are kinds as well as individuals. Both are in §5.
 - **Meet up.** Most of P39's list has shipped since 12-12 (gate legs, carrying crafts, hire, others' crafts, "ask around"); §1 has the table. New: a `meet` kind of invitation carrying places and each side's days; a line in Still to come; nobody's days reconciled; a guide offered on the card; a caravan seat. **Ruled 16:21:** the way-knowing crafts (Direct Path and kin) let a plan use roads and gates the character hasn't learned (§3.2). Nothing waits on Erik in either spec.
 
-### 🖼 2026-12-16 16:0x · THE PICTURE SPECS CHECKED AGAINST MAIN (Aevi, on Fable): §25, §25c, §28.2; one list §2.2 and §2.3
+### Q9 · 🖼 2026-12-16 16:0x · THE PICTURE SPECS CHECKED AGAINST MAIN (Aevi, on Fable): §25, §25c, §28.2; one list §2.2 and §2.3
 Told Erik: 2026-12-16 16:0x, in chat.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_pictures_checked.md`; if there are none, build in the one list's order.)
 - Each has a "Checked against main, 2026-12-16 [A]" note. Erik's lines, his ruling on the eight painters and the table are untouched.
@@ -75,14 +76,14 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_pictures_checked.md`;
 - **§28.2, three things I'd got wrong:** places have no "sheet style" (the manner has to replace `houseStyleFor`'s fixed first line for that people's places); §31.4's one-style-for-every-card rule means the manner goes in the showcase's backdrop, not the style; and the samples were drawn on another painter, so the eight names want a look on FLUX, with the described manner as the automatic fall-back on a refusal.
 - **Not yours:** the two drifted backdrops (Stillhold, Threnodists) turn out to be three fields each (`motif`, `expresses`, `backdrop`). They wait for Erik's eye, then I write them.
 
-### 🧹 2026-12-16 15:4x · THE P-ROWS SWEPT AGAINST MAIN (Aevi, on Fable): 66 fixed, 14 partly, 22 open, 3 overtaken
+### Q10 · 🧹 2026-12-16 15:4x · THE P-ROWS SWEPT AGAINST MAIN (Aevi, on Fable): 66 fixed, 14 partly, 22 open, 3 overtaken
 Told Erik: 2026-12-16 15:4x, in chat (the tally).
-No review needed: nothing in the engine was touched. `po/PLAYTEST_aevi.md`'s backlog now opens with the tally, and each of the 105 rows that weren't marked done says "Sweep 12-16" with what I found and where.
+Review: none (not a spec: nothing in the engine was touched). `po/PLAYTEST_aevi.md`'s backlog now opens with the tally, and each of the 105 rows that weren't marked done says "Sweep 12-16" with what I found and where.
 - **Open and ready for you:** P157 (P1: a road takes somebody who said no), P94, P95, P104 (ran it: still null), P106, P111 (the S65 ❌ stands), P156, P158, P159, P160, P22, P55 (yours to say which it is).
 - **Partly, with the part left named:** P1, P13 (asking the GM), P24, P45 (one button), P80 (content places), P96 (`personalArc.js` still cuts at 500 and 300), P146 (the row says built; I found no trace of it).
 - **Open rows that need Erik first:** P19, P37, P39, P46, P57, P98, P119.
 
-### 🔍 2026-12-16 14:1x · §29 AND §30 CHECKED AGAINST MAIN (Aevi, on Fable). Read the notes at the top of each before building
+### Q11 · 🔍 2026-12-16 14:1x · §29 AND §30 CHECKED AGAINST MAIN (Aevi, on Fable). Read the notes at the top of each before building
 Told Erik: 2026-12-16 14:1x, in chat.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_29_30_checked.md`; if there are none, build in your own order.)
 - Each section opens with a "Checked against main, 2026-12-16 [A]" note: what's already built, what I'd named wrong, what the rules assumed that the code doesn't do, and where §33 overlaps. Erik's [E] lines and 30d are as they were.
@@ -90,7 +91,7 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_29_30_checked.md`; if
 - **§30, three corrections:** 30a's first repair is already on main (P130), so only the carried kindness is left there. Duty has almost nothing to read in the saves (two sworn people, no wage or oath on anybody), so it needs a small record on the person. `romanceable()` refuses a gender-known construct that R24 allows and doesn't match character against person.
 - **§30 and §33 meet in four places:** fear, duty and attraction write to the regard log (so the board sees them move); the `person` effect takes `fear` and `duty`; a `holds` need reads the overall reading; a leaving is weighed by the Plot agent, and its two signs are pushes.
 
-### 🧭 2026-12-16 09:00 · §33 THE PLOT AGENT (Erik): ONE BOARD OF WHAT'S IN PLAY, A PUSH WHEN THE STORY SWIRLS, A FINISH THAT LANDS, AN EMERGENCY THAT INTERRUPTS, ENDINGS YOU EARNED
+### Q12 · 🧭 2026-12-16 09:00 · §33 THE PLOT AGENT (Erik): ONE BOARD OF WHAT'S IN PLAY, A PUSH WHEN THE STORY SWIRLS, A FINISH THAT LANDS, AN EMERGENCY THAT INTERRUPTS, ENDINGS YOU EARNED
 Told Erik: 2026-12-16 08:4x and 09:0x, in chat. Ruled 08:51: swirl is 4 beats; the player sees the board as "what's in motion"; an emergency keeps the free-text box; every finish gets a picture.
 Review: issues → `po/REPLY_ccode_plot_agent.md` (CCode, 12-16). Answered in spec §33.6 (Aevi, 12-16 12:5x): 4 and 7 as written; 1, 2, 3, 5, 6, 9 with changes; 8 and the line numbers in 6 are with Erik. Erik ruled 12:45 (in §33.6): a finish of medium size or larger gets a picture and a card of what the journey took and paid (§33.7); a question answered is no finish; your Insight/Reason rule stands (I'd misread the sheet). Round 2 is yours: if §33.6 to §33.9 are clean, build. Nothing waits on Erik.
 - **Step 0, new, before the board (§33.8):** the `arc` effect's `fate` and the `ally` effect's flag are written and never read; `npc_state`'s word reaches nobody. Each gets a reader and a test.
@@ -102,23 +103,27 @@ Review: issues → `po/REPLY_ccode_plot_agent.md` (CCode, 12-16). Answered in sp
 - **Endings** (33.5): offered only if `needs` are met (the plain one always is); shut ones shown greyed with the reason; each open ending gets up to three effect lines (people, arcs, world), as many as the character can see. The `needs` lists and effects on the 7 valley quests are mine to author after your review.
 - Full: `po/SPEC_aevi_agent_architecture.md` §33.
 
-### 🗝 2026-12-16 08:15 · THE PROCESS KEEPER (`po/SPEC_process_keeper.md`). Erik: "an agent or two that keeps all the procedure and holds us to it"
+### Q13 · 🗝 2026-12-16 08:15 · THE PROCESS KEEPER (`po/SPEC_process_keeper.md`). Erik: "an agent or two that keeps all the procedure and holds us to it"
 Told Erik: 2026-12-16 08:1x, in chat. It's a read-only script in the pre-push hook. It blocks a queue entry with no review line, a build before its review is clean, and a ship that doesn't write its version into the one list, and it reports the rest.
 Review: issues → `po/REPLY_ccode_process_keeper.md` (CCode, 12-16 09:14; second read 16:0x: entry ids `Q1`…, a `none (not a spec)` value, which ✅ means closed, K6's paths, no baseline needed)
+**Answered 2026-12-16 16:5x (Aevi):** all eleven issues taken as you proposed, written into the spec's §3 and §4, listed in its new §8. My side is done in the same commit: every open entry here has a `Q` id (in the order they sit, Q1 at the top), the `Review:` lines use the four values, closed entries carry `Status:` lines, and flows step 3 no longer names `session_open.py`. Build Phase 2.
 
 **Erik's new rule for every spec from today** (07:32, ruled): Aevi tells him what a spec does. That's not approval. **You review it first.** If it's clean, you build it. If there are issues, they come back to me in `po/` and I change the spec. Phase 1 (docs) is mine and lands with this entry: `OpFlow_EngineSpecShipCycle` is rewritten, and §29 and §30 below now carry the two lines. Entries older than today that are already built predate the rule; the keeper's baseline holds them.
 
-### ⛔ 2026-12-15 20:20 · §32 FIGHT PICTURES (Erik): THE CAPTION SAYS WHAT HAPPENED; BODIES AS THEIR PICTURES HAVE THEM; NO "FURIOUS" · ✅ built in CCODE-913, ⬜ Erik to redraw the Choirmaster–Halcyon fight
+### Q14 · ⛔ 2026-12-15 20:20 · §32 FIGHT PICTURES (Erik): THE CAPTION SAYS WHAT HAPPENED; BODIES AS THEIR PICTURES HAVE THEM; NO "FURIOUS"
+Status: ✅ built in CCODE-913, ⬜ Erik to redraw the Choirmaster–Halcyon fight · ⬜ not yet seen live
 - **The caption:** "bested" says who won, not what happened. Build it from the fight's own composition (`beat` + `cost`, in names), then from the news text; "bested" only as a last resort.
 - **Bodies:** `composeBattle` never sees the canon world look (the Choirmaster: "missing lower half, transitions into streaming white light"), so it wrote "balls of his feet". `sheetFightWords` says "everybody seen whole". Give the composer the canon look, and say "exactly the body from their own picture".
 - **Faces:** "a furious fight" put the same scream on both faces. Take each face from the person.
 - Full: `po/SPEC_aevi_agent_architecture.md` §32. The test case is the Choirmaster vs Halcyon, day 169, in Erik's save char-msgpisca.
 
-### 🧪 2026-12-15 14:50 · LIVE PLAYTEST OF 2.39.22 (Erik asked): CCODE-872, 874, 875, 876 ✅; two small ones · ✅ F318 and F319 in 2.39.24 (CCODE-879)
+### Q15 · 🧪 2026-12-15 14:50 · LIVE PLAYTEST OF 2.39.22 (Erik asked): CCODE-872, 874, 875, 876 ✅; two small ones
+Status: ✅ F318 and F319 in 2.39.24 (CCODE-879) · ⬜ not yet seen live
 - **F318 (P2). A helper's roll is explained as the player's.** "Why this number?" says "YOUR ROLL... your base" when Corv's or Quill's sheet rolled (CCODE-874), and Quill's reading carried "agility (defence) +12". Name the helper in the receipt and on the live roll line ("Corv's roll: his reason 7...").
 - **F319 (P3). The pre-fight card measures two ways and prints "407".** The band sizes the foe against the group (CCODE-876); "Their craft / physical prowess a match for you" are against the player alone. Say which, or size all of it against the group, and drop the bare number. Details: `po/PLAYTEST_aevi.md`, the live session at 14:42.
 
-### 🎨 2026-12-15 11:30 · A POWER IN ITS WORLD (spec §31). Erik: "each skill should have a backdrop of its tradition... add subjects" · ✅ 2.39.10 (CCODE-865)
+### Q16 · 🎨 2026-12-15 11:30 · A POWER IN ITS WORLD (spec §31). Erik: "each skill should have a backdrop of its tradition... add subjects"
+Status: ✅ 2.39.10 (CCODE-865) · ⬜ not yet seen live
 Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, written by Aevi (24 lines; all tests pass). Build:
 - an optional `powerSubjects` line on crafts;
 - the Power looks section drawing a **showcase** (the line, its subjects, the tradition's backdrop) and, on approval, a **reference** (the effect alone, on plain ground) for fights, the way legends do it in CCODE-842;
@@ -126,26 +131,27 @@ Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, writte
 
 Before §29 if you can, since Erik is approving pictures today.
 
-### ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
+### Q17 · ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
 Told Erik: 2026-12-15, in chat (he ruled the [E] parts). Review: pending: your review under the 12-16 rule. You already have the when and the how.
 Spec §30. People move for one reason today, deeds that serve their wants, and since 2.37.6 that mostly holds them still: of 24 good deeds on the saves 16 moved nothing, while all 14 bad ones did. Erik's ruling: **four things kept apart (trust, fear, attraction, duty), one overall reading, and somebody can tip over and leave even while they fear you.** Duty covers the sworn and the hired, and is as strong as that person's own reasons and values. The player's character has a draw of their own, told as a feeling and never as an act. The attraction part is `SPEC_SNG-NPC-ATTRACTION.md` (August), never built, now promoted.
 
 **Yours:** when it goes in, how it's stored, the numbers, and the pieces. Please write back what you choose and why. **Not up for change:** what's marked [E], and the lines in 30d. **Worth doing early, whatever you decide about the rest:** the scene cap working both ways (30a), and `romanceable()` being called by the game at all (30e: today only its tests run it, and 0 of 176 people on the saves could pass).
 
-### ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
+### Q18 · ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
 Told Erik: 2026-12-15 09:3x, in chat. Review: pending: under the 12-16 rule, review it before building. Issues come back to me.
 Spec §29. Today a legend's death is one line, and its scene shows only where pictures are on, each player drawing their own. It should be a card first in the news, one scene drawn once from the fighters' approved sheets and kept in world canon for everyone, reactions in the next tellings, a marker where they fell, a Fallen section, and the road back named. Erik approved six legends' sheets this morning, so the scenes can use them. After §28.1.
 
-### ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now · ✅ 2.39.8 (CCODE-863)
+### Q19 · ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now
+Status: ✅ 2.39.8 (CCODE-863) · ⬜ not yet seen live
 Erik, 08:55: "I would want a way to add or alter the prompt... a couple things needed a slight tweak." On the Author page, Draw it and Redraw open the words they'll send in an editable box. Keep the edit for this picture only, or as the record's look (canon, with who and when). Ahead of the one list's §1 for today, since he's using it now. §28.2 (peoples who paint like their masters) waits on his marks.
 
-### 📋 2026-12-15 08:40 · THE ONE LIST (§23): build from the top of §1 (Erik: "proceed with building your spec")
+### Q20 · 📋 2026-12-15 08:40 · THE ONE LIST (§23): build from the top of §1 (Erik: "proceed with building your spec")
 `po/SPEC_ONE_LIST_20261215.md` replaces the backlogs as the place to look. Build §1 from the top, one item per handoff, and write the version beside each item when it ships; anything waiting on Erik's word is skipped, not waited on. §5 (strike the 38 stale rows and 137 duplicates in their source files) can run alongside, since it's docs only. **§2.1 is also asked now:** a "Power looks" section on the Author page that works like Reference pictures (Draw it / Approve / Redraw for each craft with an approved `powerLook`). It's the only way the art service will draw craft pictures, since it draws only for the game, and my 24 lines are waiting on it.
 
-### 🗺 2026-12-14 22:50 · THE ENERGY MAP (spec §27). Erik: "take the next step of making it more refined and real"
+### Q21 · 🗺 2026-12-14 22:50 · THE ENERGY MAP (spec §27). Erik: "take the next step of making it more refined and real"
 Build `po/SPEC_aevi_agent_architecture.md` §27 in its order. The reference is `po/ref/energy_map_prototype.html`; open it and turn it before you start. **Erik decided (22:49): a toggle on the skill wheel screen**, the wheel's 3D mode, remembering the last choice. This runs alongside the audit, which is read-only. The `powerLook` lines are Aevi's to write; don't author them.
 
-### ⛑ 2026-12-14 19:00 · THE AUDIT: WHAT IS BUILT, PARTLY BUILT, OPEN OR STALE, ACROSS EVERY SPEC AND BACKLOG (Erik: "give code the audit task and have him spin up agents to run it")
+### Q22 · ⛑ 2026-12-14 19:00 · THE AUDIT: WHAT IS BUILT, PARTLY BUILT, OPEN OR STALE, ACROSS EVERY SPEC AND BACKLOG (Erik: "give code the audit task and have him spin up agents to run it")
 Erik asked what is left, of today's spec and of the older spec and backlogs. I can answer for today; the older sources need checking against the code, item by item, and that is a fan-out job. **Read-only: no code or content changes in this task.**
 
 **Split it across agents, one source each:**
@@ -170,14 +176,14 @@ Results to me in the usual reply file. **I'll turn it into the one prioritized s
 
 Done when every item in the seven sources has a row, and the sample check is reported.
 
-### ⛑ 2026-12-14 17:30 · THE ODDS READ "100" WHEN THE CAP IS 95 (Erik asked; found in the code, not yet seen on screen)
+### Q23 · ⛑ 2026-12-14 17:30 · THE ODDS READ "100" WHEN THE CAP IS 95 (Erik asked; found in the code, not yet seen on screen)
 Erik: success chance reads 100 now; the rule caps it at 95. **The rule held.** `ceilingChance` is 95 (`rules/resolution.json`), fights 95 (`skill_battle_system.json`), and every button's odds go through `successChance`'s clamp. The 100 is **display**: `sensedChance` (`engine/sense.js`, CCODE-415, 09-18) rounds to the nearest ten, so true 95 reads "roughly 100 in a hundred", 85 reads 90, and the floor 5 reads 10. `sensedOdds` draws the bar from that rounded number, so at "100" the bar shows no partial slice though the real roll leaves 5% (96-100 lands partial). It shows now because CCODE-803 puts strengths first, so many more choices sit at the cap, and the precise tier is the one that prints numbers.
 **Yours:** clamp the sensed number to the rules' floor and ceiling, and/or round to nearest 5; draw the bar from the same value. Done when no button or bar can show a chance above `ceilingChance` or below `floorChance`, with a check that pins it (true 95 must not print 100).
 
-### ⛑ 2026-12-14 17:28 · §25c: EVERYTHING DRAWN HAS A REFERENCE (Erik)
+### Q24 · ⛑ 2026-12-14 17:28 · §25c: EVERYTHING DRAWN HAS A REFERENCE (Erik)
 Vell's face drifts in every picture, and two moments became pin-ups with nothing of the beat: Erik, "they are symptoms of the 'no reference' problem... we need to have everything have a reference." Spec §25c: people, places, beasts, key items and powers each get a reference (showcase → figure-only, the 16:56 build); players approve their own, Erik approves legends and places, minor people keep their first good picture automatically; references are made on first need; every moment is drawn from its references plus the beat, and the check asks whether the people match and the beat's object is there. P88 (player sheets) folds into this.
 
-### ⛑ 2026-12-14 16:56 · SHEETS, TWO MORE CALLS FROM ERIK — one is done (style per legend), one is yours (full detail, then a figure-only reference)
+### Q25 · ⛑ 2026-12-14 16:56 · SHEETS, TWO MORE CALLS FROM ERIK — one is done (style per legend), one is yours (full detail, then a figure-only reference)
 1. **Done, please review:** "not every legend should get this style... this is specific to the Hollow King." The dark-fantasy mood moved out of `sheetWords` into a new **`sheetStyle`** on the record (added to `schemas/legend.schema.json`, closed schema, 300 chars). Only the Hollow King has one. Without it a sheet is a plain painted figure: low light from one side, plain dark ground, "a fantasy oil painting" (no more grey ground and even light, per 16:15). No other sheet was redrawn while the mood was global, so nothing needs undoing. Smoke and how_it_works pass.
 2. **Yours:** "we should do a full detail image then shrink it. And the one used for a reference needs to be just the figure." Proposed:
    - **The showcase:** drawn large (1024 on the long side) from the look and the legend's style, with their setting (his throne hall). This is what Erik judges and approves, and what a legend's page shows.
@@ -185,68 +191,68 @@ Vell's face drifts in every picture, and two moments became pin-ups with nothing
    - Approving the showcase makes its reference; Erik can redraw the reference alone if it drifts.
    Done when the Hollow King's page shows a large picture where the ledger and scrolls in his bracers can be seen, and a fight is drawn from his figure-only reference.
 
-### ⛑ 2026-12-14 16:20 · SHEETS: A VIBE SHIFT (Erik), AND THE HOLLOW KING ON HIS THRONE — I changed `engine/sheets.js`, please review
+### Q26 · ⛑ 2026-12-14 16:20 · SHEETS: A VIBE SHIFT (Erik), AND THE HOLLOW KING ON HIS THRONE — I changed `engine/sheets.js`, please review
 Erik, 16:15, on the Hollow King's sheet: "I am not a fan of the whole miniature looking game piece... I think we need a vibe shift." The plain grey ground and even light drew figurines. **`sheetWords` (person sheets only) now asks for dramatic low light from one side, deep shadow behind, "a dark fantasy oil painting, rich brushwork, grave and imposing"**, and keeps a pose the record names (seated, sitting, enthroned) instead of forcing "standing". Power sheets are unchanged (they were right). His look is Erik's: gaunt, a thin gold crown, intimidating living antlers, intelligent cold eyes, seated on a throne of dark stone, mismatched armour, a ledger built into his bracers with scrolls rolling out of it; the crown and antlers stay inside the first 200 characters (§524). Smoke and how_it_works pass. This changes every unapproved person sheet's words, so the nine others redraw in the new style when pressed. Revert or adjust freely.
 
-### ⛑ 2026-12-14 14:40 · §26: STANDING COMES FROM WANTS SERVED OR CROSSED, NOT FROM TALK (Erik)
+### Q27 · ⛑ 2026-12-14 14:40 · §26: STANDING COMES FROM WANTS SERVED OR CROSSED, NOT FROM TALK (Erik)
 Today the GM's `relationshipDelta` (±2 a beat) decides, so a few warm scenes make a devotee and the other side of an arc warms up just by being talked to. Erik: "the relationship should be governed by their thinking... did you support their needs and wants or act against them?" The person's mind (or a code rule on their record) judges serve/cross/neither after a beat; talk is ~0; sides are real; slow at the top, with a cap per scene; Machine shows the want behind each change. Spec §26. Also thank you for CCODE-834, the ten sheets are waiting on Erik.
 
-### ⛑ 2026-12-14 12:45 · CCODE-833 LIVE ✅; F231 CORRECTED 12:55: QUESTS NAME NO PLACES → P80 / spec §20b
+### Q28 · ⛑ 2026-12-14 12:45 · CCODE-833 LIVE ✅; F231 CORRECTED 12:55: QUESTS NAME NO PLACES → P80 / spec §20b
 **Correction:** the drift's center is The Sunken Choir, about 53 days on foot (*not* 1.1: that number is a road ratio), so the edge in stage 1 needs to be the moving place from my first reading; none of the 18 valley quests has a place field, so the GM and I both guessed. P80 now: `locationId` on quests and stages, a place-check that resolves every named place against the map, and a journey card that says where the quest points. Erik, 12:49: "we need an agent who can tell the difference between the current narrative story and the actual factual places." The note below is the first reading, superseded.
 The way-off-the-roads card on Vell reads very well (281 days by road or 192 across, rations short, nights in the open, hard ground, the worst of the way, the skill that helps). But *The Choir That Means Nothing* sends her to "the drift's edge", and the story, the choices and the case file all put it a walk away while the map's nearest Choir place is 192 days off. P80: make the edge a place of its own that moves closer on the world clock (§19b), and point the quest at it. Quest wording is Erik's.
 
-### ⛑ 2026-12-14 11:50 · §25b GO: REFERENCE SHEETS ON FLUX.2 KLEIN 4B (Erik: "excellent. proceed")
+### Q29 · ⛑ 2026-12-14 11:50 · §25b GO: REFERENCE SHEETS ON FLUX.2 KLEIN 4B (Erik: "excellent. proceed")
 1. **The art worker gets a reference route** for `@cf/black-forest-labs/flux-2-klein-4b` (multipart, `input_image_0…n`, the same shape the Workers AI changelog shows for klein 9B). `flux-1-schnell` stays as the words-only fallback. About $0.002 a picture with three references, so about 55 a day inside the free neurons. (The claude.ai Cloudflare connector refuses to run image models, so I couldn't try it from here.)
 2. **Sheets first, for the legendaries in Vell's and Usnea's news:** the Hollow King, Saehara the Undefeated, the Two Who Are One, the Thornmother, the Last Walker, the Starless One, Valen Sunwrack, Kesh Ardent, the Still Lattice, the Choirmaster. Sheet prompt: "one figure, full body, standing plainly facing the viewer, even light, plain light-grey ground", then the record's `look`, nothing else. Kept by id under a `sheets/` path the worker can serve; a sheet is **pending until Erik approves it** (dev-only Approve / Redraw on the legend's page).
 3. **Power sheets** for the same gifts: the record's `powerLook`, "the effect alone, no person, plain dark ground".
 4. **Fights from sheets:** two people's sheets plus the winner's power sheet as references, and only the moment in words (who does what to whom, where each stands, the place, the cost). Drawn next to the old picture, for Erik's judgment.
 Done when Erik has approved the ten sheets and judged three fights drawn from them.
 
-### ⛑ 2026-12-14 11:41 · §25b: REFERENCE SHEETS (Erik's direction for battle pictures)
+### Q30 · ⛑ 2026-12-14 11:41 · §25b: REFERENCE SHEETS (Erik's direction for battle pictures)
 Default looks for legendaries and recurring people, and default power visuals, each kept as an approved reference picture; the battle prompt passes the sheets in and carries only the moment. Gore follows the rating (Erik: blood is fine where it should show). Needs a reference-taking model, so it rides F224's decision; please find out what Workers AI or the art worker can take, and at what cost a picture. F230's three misses are fixed at the root by this.
 
-### ⛑ 2026-12-14 11:45 · CCODE-829 LIVE: MUCH BETTER, THREE MISSES (F230)
+### Q31 · ⛑ 2026-12-14 11:45 · CCODE-829 LIVE: MUCH BETTER, THREE MISSES (F230)
 The Hollow King vs Saehara, drawn live: a real fight in the right place, both records right. But: the power ("ink-red marks", shadow) came out as a spray of blood; he got her shield too; "eight heads tall" stood eye to eye with her. Proposed: power looks with a colour and a motion that can't read as a wound; name each object once, on its owner; height against the other person, not head counts; and the look-over asks whether the power is visible and whether anything reads as gore. Details in PLAYTEST, 11:45. Also P79 ✅: Vell's rope got 3 files from a cut-off answer, and the file fits the story.
 
-### ⛑ 2026-12-14 09:45 · TWO NEW SPEC SECTIONS — architecture spec **§19b** and **§25**
+### Q32 · ⛑ 2026-12-14 09:45 · TWO NEW SPEC SECTIONS — architecture spec **§19b** and **§25**
 - **§19b, questions live in places and people, and the world keeps time.** Tellings pace the scene; world time (or a trigger) moves everything else. A budget's end can be found, not found, overtaken, obvious or someone else's. Everything in the ontology carries a lifetime, a trigger or "standing"; shops keep keepers and turn over wares.
 - **§25, pictures that hold, and battles that read.** What drawing Aevi taught: references, describe what is, name proportions, one moment, look before keeping. Battles need the beat, positions, power signatures, scale and cost; a `look` line on legendaries and crafts.
 - Thanks for the case-file budget bump to 3200 already. P79's other two parts still stand: keep clean files from a cut-off answer, and no beats spent by a question with no file. §19b changes how that clock works anyway.
 
-### ⛑ 2026-12-14 09:16 · CCODE-824 ON THE REAL GM: THE CASE FILE IS CUT OFF — P79
+### Q33 · ⛑ 2026-12-14 09:16 · CCODE-824 ON THE REAL GM: THE CASE FILE IS CUT OFF — P79
 Vell's first turn on 2.35.2: five open questions, one call, `wrote 2200` (the budget) and "the answer had no files in it". It is asked again every telling and will fail the same way. P79 has the fix: budget by count or two at a time, keep the clean files from a cut-off answer, and log stop_reason. Machine shows no list of her questions while none has a file.
 
-### ⛑ 2026-12-14 08:09 · ERIK'S CALLS THIS MORNING
+### Q34 · ⛑ 2026-12-14 08:09 · ERIK'S CALLS THIS MORNING
 - **Shared table Addendum 7 (side-quest party mode) is ratified** with its initial settings as written. Erik and Brayden will play together to test party play.
 - **P77, portraits on the character selection screen** (`po/PLAYTEST_aevi.md` backlog). Stored pictures only; works with pictures off.
 - **The agents row stays dev-only.** Players don't see behind the curtain unless there's a reason; none yet.
 - **Pictures are off for playtesting** (`singularity.artMode` = static in Erik's Chrome and in the playtest runs) unless the work is about images. A `?art=off|static|generate` address override would make that per-visit; small, yours if you like it.
 - **Root cause over save edits** (Erik): "i prefer to fix the root cause than to tweak saves, unless they are a big impact." Maren's open promise (F212) is left for §19's clocks to close, not hand-edited.
 
-### ⛑ 2026-12-13 15:22 · CCODE-803 CHECKED ON THE REAL GM — `po/PLAYTEST_aevi.md`, the entry dated 15:16
+### Q35 · ⛑ 2026-12-13 15:22 · CCODE-803 CHECKED ON THE REAL GM — `po/PLAYTEST_aevi.md`, the entry dated 15:16
 It works for Vell (one craft in four became three in four; Quill spoke on turn two, in voice). Three things back: **P64** nothing offered is ambitious (hardest in three turns read 80; §14a's main point), **P65** the mason test character was led with a social ask and no craft (one sample), **F194** Quill's line on the button wasn't what she said and asserted a clue not yet shown.
 
-### ⛑ 2026-12-13 14:56 · A MIND THAT ISN'T YOUR OWN — architecture spec **§15** (after §14's choice row)
+### Q36 · ⛑ 2026-12-13 14:56 · A MIND THAT ISN'T YOUR OWN — architecture spec **§15** (after §14's choice row)
 Erik: *"skills and monsters that can muddle the mind, or even control it… disabling the free entry and having 3 choices that all comply with a given command is one hell of a game impact."* Four depths as conditions of the mind (muddled, swayed, commanded, ridden) on `conditions.js`; the engine rolls to loosen it each turn; wards count uncast; the command is a hidden canon entry; players can do it to NPCs. ~~§15e is floors, not preferences~~ **§15e was rewritten at 15:09 on Erik's rulings; read it fresh.** The player's rating governs what a controlled character is made to do (strictest at a table); the only lines are the two floors the game already has, compelled intimacy told and not shown, and the screen never a cage. An act that can't be taken back is allowed, on its own opposed roll with an edge for the bond at stake. Player on player is ON. How long a craft holds is `holds` on the craft. No softening by rating.
 
-### ⛑ 2026-12-13 14:27 · THE CHOICES ARE THE CHARACTER'S OWN THINKING — architecture spec **§14**
+### Q37 · ⛑ 2026-12-13 14:27 · THE CHOICES ARE THE CHARACTER'S OWN THINKING — architecture spec **§14**
 Erik: *"The choices presented reflect the character's mind and abilities. A physical character would think of physical options of increased challenge because that's what they're good at... an intellectual the opposite."* Small and doesn't wait for the waves: one registry row worked out in code (strongest sub-attributes, best crafts here, the background's daily work, temperament), the choices line in the prompt reworded, and `from` on a choice so a companion's idea shows as theirs. The prompt wording is in §14c for you to place. Answers P17 and P6.
 **Added 14:52, §14f:** Erik wants a selector for how the list leans, "like in the party battles": *Lead with* (my best / a mix / something new) and *Stance* (cautious / balanced / aggressive, the order of battle's own three, and the default stance when a fight starts). Plus one rule in every mode: a craft that led three turns running steps back.
 
-### ⛑ 2026-12-13 11:46 · THE CANON, AND THE BUILD ORDER — `po/AEVI_20261213_the_canon.md`
+### Q38 · ⛑ 2026-12-13 11:46 · THE CANON, AND THE BUILD ORDER — `po/AEVI_20261213_the_canon.md`
 Erik: *"The fix is a Canon keeper… We need to get all these agents made and starting to work."* Architecture spec **§12** (truth is ruled before the telling; views; sheets grow on a cause; FORESEE and REVEAL read the ledger; time and reality crafts amend it) and **§13** (eight waves). **Review §12 first, then Wave 1 in shadow.** §10's "borne out" is superseded by §12e.
 
-### 0b · ⛑ 2026-12-12 · THE TWO DRIZZYS ARE ONE (data only, no code) — rides your next bump
+### Q39 · ⛑ 2026-12-12 · THE TWO DRIZZYS ARE ONE (data only, no code) — rides your next bump
 Erik: *"move the character over and make one drizzy."* `player-7bxzzd` is retired into `player-0jwfjo`: Saehara Makashi (`char-mrmvlglu`) moved with her `playerKey` changed; the old folder's earlier copy of Brynjar (same chronicle, one session behind the live one) and its profile are removed; `world/travelers.json`, one `world/feed.json` post, one `world/canon/valley.json` credit and `the_name_that_travels.json` → `boundToPlayer` now name the live key. ⚠️ **I did not bump the version** (I'm out of `app.js` during your pass), so the quest file rides your next bump. ⚠️ **Two things I could not do from the repo:** a device still holding the old key in its storage will write `characters/player-7bxzzd/` again (the redirect in `resolvePlayerKey` is per-device); and three `_gen.provenance.playerKey` values inside Brynjar's live save still say the old key.
 
-### 0 · ⛑ 2026-12-12 · ONE PASS FROM YOUR OWN REVIEW — `po/REPLY_aevi_20261212_ccode_review_of_742442b.md`
+### Q40 · 0 · ⛑ 2026-12-12 · ONE PASS FROM YOUR OWN REVIEW — `po/REPLY_aevi_20261212_ccode_review_of_742442b.md`
 Your items 1 to 4 and P13, plus P1 (the describe door), in one pass. The decisions are in the reply. I stay out of `app.js`, `engine/claude.js`, `engine/gm.js` and `edge/` until you say done. The helper sends `x-max-tokens` for you to read.
 
 > ⛑ **BACKLOG AUDITED AGAINST LIVE CODE, 2026-09-17.** Five items closed by CCode and struck: the skill card now says what a craft rolls (**per verb**, with the table's guess marked *(derived)* — CCODE-379); a location image reads `appearance` first (CCODE-391), so all **141** authored looks are live; a fallback arc is retried as a debt (CCODE-393); the generators author to the standard (CCODE-397); and the aftermath reader prefers the event's `resolutions` (CCODE-392). ⚠️ **Verified by running the code, not by reading the commit titles** — my first check said the skill card was still silent, and the probe was wrong, not the card.
 
 > ⛑ **FELLOWSHIP CLOSED 2026-09-17.** `assistTags` is **155/155** — it was 61%, and the 60 missing were all legends whose record never carried the field. ⛔ **`contributionsOf` derives to HARM when a person has no tags, which is why Mara Wells came out with no INFLUENCE.** She now reaches **RESTORE · KNOW · INFLUENCE · MOVE**. ⚠️ Corpus-wide: KNOW 118, PROTECT 83, INFLUENCE 74, RESTORE 51, MOVE 45, SHAPE 32. **I had been treating this as yours; sixty missing records were mine.**
 
-### 1 · ⛑ THE NEXUS FRAME IS AUTHORED AND TWO SEATS ARE LEFT FOR THE GENERATOR
+### Q41 · 1 · ⛑ THE NEXUS FRAME IS AUTHORED AND TWO SEATS ARE LEFT FOR THE GENERATOR
 `content/packs/core/rules/nexuses.json` — eight sites, named, sourced, organ-mapped, vectored and championed.
 Standing math ruled (+2 on-band · −1 one step · −4 two steps · **+6 at a matching nexus**), and holding one now
 moves the **regional density** of its power source in a radius — Erik rules the radius.
@@ -266,7 +272,7 @@ board.
 ⚠️ **This is SNG-582's argument at the top of the game.** The generators are the author now, and a minted nexus
 champion has to meet the standard the authored six set.
 
-### 2 · ⚠️ §236's two specimen lines, and a third placeholder-as-content
+### Q42 · 2 · ⚠️ §236's two specimen lines, and a third placeholder-as-content
 `tests/how_it_works.mjs` · from SNG-586
 
 ⛑ **I authored the threat ladder you asked for and §236 went red** — it asserts the authored ladder IS the
@@ -280,7 +286,7 @@ the world was armed identically, and *"a weapon of their trade"* is a placeholde
 ⛑ Authoring real kit now (76 of 146). **Same shape as the mint boilerplate and SNG-216's repair marker —
 three instances in one day, which is why SNG-582 is item 1.**
 
-### 3 · ⚠️ `gearWords` is singular-only, and a `purse` has no reader
+### Q43 · 3 · ⚠️ `gearWords` is singular-only, and a `purse` has no reader
 `npcStanding.gearWords` · measured while authoring gear
 
 ⛔ **THE MATCHER TOKENISES AND THE WORD LIST IS SINGULAR, SO A PLURAL SILENTLY CARRIES NOTHING.** `a glaive`
@@ -294,7 +300,7 @@ silent: the line renders as prose and arms nobody.
 ⛑ **AND I HAVE AUTHORED `purse` ON 69 NPCs** — `{"crystal": n}`, scaled to standing — **on Erik's ask for
 money amounts. Nothing reads it.** It sits beside `gear` and wants the same treatment.
 
-### 4 · A state can only ever be a place
+### Q44 · 4 · A state can only ever be a place
 `engine/quests.js` · SNG-577 · `po/HANDOFF_aevi_SNG-577_all_deeds_and_twelve_want_a_state.md`
 
 `kind: "state"` routes everything through `recordPlaceChange` whatever the subject is, so a state about a
@@ -305,7 +311,7 @@ whether the first waygate since the Transition EXISTS, whether Silas's made thin
 ⬜ **And two of those twelve need a record for a MADE THING**, which is neither place nor person. `world/canon/`
 already holds `gen-stillwater-s-trouble` beside the people, so the store can carry it; nothing mints one.
 
-### 5 · `certify_counts` and private keys — **your call stands, I withdrew the sweep**
+### Q45 · 5 · `certify_counts` and private keys — **your call stands, I withdrew the sweep**
 ⛑ You were right that a pattern sweep would fire 967 times. **`CLAIMS` by name is the correct shape.** ⬜ I
 owe you a list of which private keys carry claims worth certifying; it is on my queue, not yours.
 

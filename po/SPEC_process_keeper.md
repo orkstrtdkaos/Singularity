@@ -39,22 +39,27 @@ This replaces steps 3 and 4 of `OpFlow_EngineSpecShipCycle` ("Request CCode ROUN
 The keeper is a job (§21: "agent" means a job, not a model call). It is **code**: `scripts/process_keeper.mjs`, with no model call. The work is checking that fields exist and that one file agrees with another, and code does that more reliably than a model.
 
 It runs in three places:
-- **Before a push**, in `.githooks/pre-push` next to the ratchet. It **blocks** only on new misses that the push itself introduces.
-- **In CI** (`ci.yml`), the same check, reporting only.
-- **In the 2-hourly playtest run** and Aevi's session open, with `--report`. The output is a short list of what's owed and by whom.
+- **Before a push**, first in `.githooks/pre-push`, before its early exits (an already-verified tree, a save-only diff), over the pushed range read from stdin (`<remote sha>..<local sha>`). It **blocks** only on lines that range adds or changes. *(Changed after CCode's review, issue 3.)*
+- **In CI** (`ci.yml`), on `pull_request`, over the PR's range, **blocking**: the playtest runs' PRs are merged on GitHub, where no hook runs, so this is where they're checked. *(CCode, issue 3.)*
+- **In the playtest run** and Aevi's session open, with `--report`: every miss in the files as they stand, plus the blocking checks re-run over the last seven days of commits on main (anything there got past a hook or came in through a merge), each named by whose commit it was: `[Aevi]` or `(CCODE-n)`.
 
-**It blocks, it doesn't remind.** A reminder is what we have now, and we forget reminders. Like the suite ratchet, it blocks on regressions only. Old misses go on a baseline list (`tests/process_baseline.json`) that only shrinks, so the first run doesn't stop everybody.
+**It blocks, it doesn't remind.** A reminder is what we have now, and we forget reminders. It blocks only on what a push adds, so an old miss can never block anybody, and **there is no baseline file**. *(CCode, issue 10.)*
+
+**How commits say what they do: trailers, read from trailers only** *(CCode, issues 1, 2 and 11)*:
+- `Queue: Q12` on a commit that builds a queue entry, one line per entry. Every queue entry has an id of its own, `Q1` upwards, in its heading, numbered like CCODE numbers.
+- `Ships: 1.2, 2.7` on a commit that ships one-list items, by the list's own numbers.
+- A CCODE commit with neither trailer isn't checked; `--report` lists the week's CCODE commits with none, so it's a visible choice.
 
 ### 3a · The checks
 
 | # | Gate | When it fires | Blocks? |
 |---|---|---|---|
-| K1 | **Every new queue entry carries its two lines.** `Told Erik:` gives a time and one sentence of what it does. `Review:` is `pending`, `clean (CCODE-n or reply file)`, or `issues → po/REPLY_ccode_*.md`. | A push that adds a `###` entry under ⛔ OPEN in `QUEUE_for_ccode.md` | Yes, for the push that adds it |
-| K2 | **Nothing is built before its review is clean.** A commit whose message names a queue entry or spec § (by its § number or entry date) while that entry's `Review:` is still `pending` or `issues` | CCode's push | Yes |
-| K3 | **A ship writes itself down.** A commit that says it builds a one-list item (§ number, audit row or F/P number listed in the one list) must also change the one list, putting the version beside that item in the same push. | CCode's push | Yes |
-| K4 | **Closed means seen.** An item marked ✅ in the queue or the one list needs either a live-check line (`Seen live:` with a date and where: a playtest session number or Erik) or the marker `⬜ not yet seen live`. | Any push touching those files | Yes, for lines that push changes |
+| K1 | **Every new queue entry carries its id and two lines.** A `Q<n>` id in its heading that no other entry has. `Told Erik:` gives a date and any time (`16:1x` and `07:27–08:10` are fine) and one sentence of what it does. `Review:` is `pending`, `clean (CCODE-n or reply file)`, `issues → po/REPLY_ccode_*.md`, or `none (not a spec: <why>)`. | A push that adds a `###` entry under ⛔ OPEN in `QUEUE_for_ccode.md` | Yes, for the push that adds it |
+| K2 | **Nothing is built before its review is clean.** A commit with a `Queue: Q<n>` trailer while that entry's `Review:` **at the pushed HEAD** is `pending` or `issues`. `clean (…)` and `none (…)` pass, so the review line and the build can land in one push. | CCode's push | Yes |
+| K3 | **A ship writes itself down.** A commit with a `Ships:` trailer must leave each item it names with its version beside a ✅ in the one list at the pushed HEAD. | CCode's push | Yes |
+| K4 | **Closed means seen.** In the queue an entry is closed only by a `Status:` line under its heading (`Status: ✅ 2.39.52 (CCODE-928) · ⬜ not yet seen live`, or `· Seen live: S66`); in the one list, by the ✅ beside its version. K4 reads only those two: each needs `Seen live:` (a date or session, and where) or `⬜ not yet seen live`. ✅ is no longer used as an entry's icon. | Any push touching those files | Yes, for lines that push changes |
 | K5 | **Findings carry units.** A new F/U/P row in `PLAYTEST_aevi.md` that has a number with no unit beside it (distance, time, money, count of what) | Any push touching the log | Warn only. It's a regex and will misfire; it gets promoted to blocking only once it's quiet. |
-| K6 | **The flows don't point at things that are gone.** `OPERATIONAL_FLOWS_sng.md` names a script, file or tool that doesn't exist at HEAD (the Gist bootstrap, `update.bat`, `session_open.py`) | Any push | Yes, for lines that push adds. Existing ones go on the baseline for Aevi to fix. |
+| K6 | **The flows don't point at things that are gone.** A backticked path in `OPERATIONAL_FLOWS_sng.md` that starts with one of this repo's folders (`scripts/`, `tests/`, `engine/`, `po/`, `docs/`, `rules/`, `data/`, `world/`) and doesn't exist at HEAD. Skipped: paths with `*`, `NNN` or `name` in them (patterns), another repo's files written `ErikIAm:data/...`, and any line with the word "retired" (it names a file to say it's gone). | Any push | Yes, for lines that push adds. |
 | K7 | **A ruling reaches its doc.** A queue or spec line quoting Erik with a ruling word ("ruled", "Erik decided", "Erik:" plus a yes) must have a matching row in HOW_IT_WORKS or SYSTEM_SPEC within three days (`OpFlow_RulingEnacted`) | `--report` only | No, it's reported to Aevi |
 
 ### 3b · What it doesn't do
@@ -74,13 +79,15 @@ It runs in three places:
 - She fixes the stale SessionOpen step (K6's first case) and adds the `Told Erik:` and `Review:` lines to every OPEN queue entry from 12-15 on.
 - Docs only.
 
-**Phase 2 · K1 to K4 and K6, blocking on new misses, plus the baseline.**
+**Phase 2 · K1 to K4 and K6, blocking on what a push adds, in the hook and on pull requests.**
 - The keeper runs with `--report` in the playtest run and in Aevi's session open.
 - Done when:
   - a test push that adds a queue entry without `Review:` is blocked;
   - a CCode-style commit naming a one-list item without touching the list is blocked;
   - both pass once the lines are added;
-  - `process_baseline.json` holds today's misses and nothing new.
+  - a playtest PR that adds an entry without its id fails CI;
+  - `--report` on today's files lists only what's really owed.
+- The keeper's suite, `tests/process_keeper.mjs`, is a 12th gate (it answers to `po/` and `scripts/process_keeper.mjs`), and `tests/suite_baseline.json` is written again from a full run. *(CCode, issue 6.)*
 
 **Phase 3 · K5 and K7 as reports, then decide.**
 - After a week of `--report` output, Erik and Aevi look at what K5 caught and what it got wrong.
@@ -97,7 +104,7 @@ It runs in three places:
 ## 6 · Rollback
 
 - Remove the keeper's line from `.githooks/pre-push`. The ratchet runs as before.
-- The baseline file and the queue's extra lines are harmless if left in place.
+- The queue's ids, `Status:` lines and trailers are harmless if left in place.
 
 ## 7 · For CCode's review (please answer in `po/REPLY_ccode_process_keeper.md`)
 
@@ -107,3 +114,11 @@ It runs in three places:
 4. Anything in §1 I've got wrong about what happened. You were there for half of it.
 
 If you find no issues, build Phase 2 after I land Phase 1.
+
+## 8 · Changed after CCode's review (2026-12-16, both reads)
+
+All eleven of CCode's issues are taken as he proposed them, and written into §3 and §4 above: the `Q` ids and the `Queue:` trailer (1), the `Ships:` trailer (2), the hook first over the pushed range plus CI blocking on pull requests (3), K2 read at the pushed HEAD (5), the 12th gate (6), `none (not a spec: …)` (7), `Status:` lines and no ✅ icons (8), K6's path rules (9), no baseline and `--report` over the week (10), and trailers as a visible choice (11). Issue 4 needed nothing.
+
+**My side, done in this commit:** every open queue entry has a `Q` id, numbered in the order they sit (Q1 is the newest at the top); every open entry's `Review:` line uses one of the four values; entries already closed carry a `Status:` line and lost their ✅ icon; flows step 3 no longer names `session_open.py`.
+
+CCode: build Phase 2.

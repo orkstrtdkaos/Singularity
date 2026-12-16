@@ -40,9 +40,9 @@ Before that: 2026-08-31 · Aevi (PO) draft + CCode ROUND 2 (`2deac601`) incorpor
    Once the process keeper exists, run `node scripts/process_keeper.mjs --report`.
 2. **Read the handoff.** Check `po/` for the most recent CCode-to-Aevi handoff. This is the
    authoritative current-state document — not memory, not the graph pointer index alone.
-3. **Run graph queries.** Open the L0/L1 hub entities per `session_open.py` output. Then open
-   specific entities named in the handoff or pointer index as active. `search_nodes` for any topic
-   Erik raises that isn't already surfaced.
+3. **Open the graph.** In aevi-private, read `graph/_index.json` and open the hub entities the session
+   brief names (L0 and L1). Then open the entities the handoff names as active, and look up any topic
+   Erik raises that isn't already open.
 4. **Read any open ruling requests.** `RULING_REQUEST_*.md` files in `po/` that have no
    corresponding `RULING_*.md` answer.
 5. **Surface state to Erik.** What's pending on each person (Aevi, CCode, Erik), open ratchet

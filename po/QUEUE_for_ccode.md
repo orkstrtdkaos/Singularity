@@ -9,6 +9,15 @@
 
 ## ⛔ OPEN
 
+### ⚖ 2026-12-16 17:5x · THE PROMPT DIET: `po/SPEC_prompt_diet.md` (Erik, 17:11: tier it, audit it, what can go to agents). Widens cost lockdown §6
+Told Erik: 2026-12-16 17:5x, in chat.
+Review: pending (yours first. Issues go to `po/REPLY_ccode_prompt_diet.md`.)
+- **Read §1 first:** the fixed rules are 56% of the characters and about 4% of the running cost. The money is in what's sent plain (41%) and in cached blocks being rewritten (15%).
+- **§3, the build that pays:** five tiers in this order: rules, the character, the place, the scene as it opened, now. Tier 4 is a snapshot taken at a scene's first beat; every change after goes in one "SINCE THIS SCENE BEGAN" block at the top of the plain part. It's cost lockdown §6 applied to every scene-tier row, and **it replaces §6's mark placement**. §4 has every section with its tier. Money, regard, inventory and the chronicle sit inside cached blocks today; I think the money line is what rewrites the place every other turn, and the churn finder will say.
+- **§5, agents:** a Scribe that reads the record off the telling afterwards (the right-hand column of 5.2's table), a Repair call that holds the self-healing law for the turn it's needed, and four rules that come in on their trigger. In money these are small; the case is reliability and a cheaper cold start. The Scribe gets tested at the door on fifty recorded tellings before it goes near the game.
+- **§6, as found in the simulator, yours:** the third try of a failed telling goes out at about 91,000 characters with nothing cached; and with pictures off the page still made eight portrait requests for the test character.
+- §7 says what's measured free in the simulator and which 37 paid turns check the telling didn't get worse.
+
 ### Q46 · 🧊 2026-12-16 17:3x · SCENE-STABLE PROMPTS (cost lockdown §6) AND THE SIMULATOR AS A GATE (§7). Erik: "make it scene based... cached with only deltas being dynamic on top... reconciled after each scene... same for minds"
 Told Erik: 2026-12-16 17:3x, in chat (what it does, and what the simulator measured).
 Review: pending (yours first. Issues go to `po/REPLY_ccode_scene_stable.md`; if there are none, build it.)

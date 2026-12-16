@@ -1562,7 +1562,8 @@
       "craftsAsked": {
         "leadership under pressure": 168,
         "reading a shoreline at a glance": 169,
-        "catching a changed word across the water": 169
+        "catching a changed word across the water": 169,
+        "counting swell sets": 169
       },
       "ownCrafts": {
         "own-steady-hand": {
@@ -1634,7 +1635,7 @@
         },
         {
           "abilityId": "own-shoreline-reading",
-          "level": 1,
+          "level": 2,
           "gainedDay": 8
         },
         {
@@ -1649,17 +1650,6 @@
         ],
         "big": 2,
         "log": [
-          {
-            "day": 8,
-            "scene": "7:8",
-            "turn": 32,
-            "did": "served",
-            "by": 0,
-            "how": "you took shield and axe and stood easy, reading the water without shouted orders",
-            "want": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 8,
             "scene": "8:8",
@@ -1778,6 +1768,17 @@
             "how": "you read the water and told him what it showed before the keel committed",
             "want": "to know what stands in the way before the keel commits to the second landing",
             "from": "mind"
+          },
+          {
+            "day": 8,
+            "scene": "9:8",
+            "turn": 53,
+            "did": "served",
+            "by": 0,
+            "how": "you read the water without shouting, waited for the slack, and named the moment clearly",
+            "want": "to hold her off until I know who will walk that wet scramble first and whether Brynjar has thought past the channel",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ],
         "against": {
@@ -1839,6 +1840,12 @@
         "day": 169,
         "rel": 1,
         "note": ""
+      },
+      "seenAs": {
+        "counting swell sets": "own-shoreline-reading"
+      },
+      "practised": {
+        "own-shoreline-reading": 1
       }
     }
   },
@@ -12428,8 +12435,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382020744,
-  "rev": 556,
+  "updatedAt": 1797382022414,
+  "rev": 558,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14501,15 +14508,15 @@
     },
     "n": 53,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 37,
-    "asked": 37,
+    "beats": 38,
+    "asked": 38,
     "failed": 1,
-    "ms": 62276,
-    "read": 55207,
-    "wrote": 4247,
+    "ms": 63941,
+    "read": 56792,
+    "wrote": 4346,
     "up": 8,
     "down": 5,
-    "held": 11,
+    "held": 12,
     "talk": 1,
     "moves": [
       {
@@ -14803,6 +14810,18 @@
         "want": "to know what stands in the way before the keel commits to the second landing",
         "how": "you read the water and told him what it showed before the keel committed",
         "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 1,
+        "by": 0,
+        "now": 1,
+        "want": "to hold her off until I know who will walk that wet scramble first and whether Brynjar has thought past the channel",
+        "how": "you read the water without shouting, waited for the slack, and named the moment clearly",
+        "held": "one scene moves them once",
         "from": "mind"
       }
     ],

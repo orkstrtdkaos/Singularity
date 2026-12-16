@@ -17466,7 +17466,7 @@ function travelIntentOf(action) {
   // the mill and send word to Coll" genuinely goes to the mill.
   const contactText = `${action.label || ""} ${action.exactWords || ""}`;
   if (isRemoteContact(contactText) && !TRAVEL_PHRASE.test(contactText)) return null;
-  const titleize = s => String(s).replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).slice(0, 60);
+  const titleize = s => String(s).replace(/[-_]+/g, " ").replace(/(?<!['’])\b\w/g, c => c.toUpperCase()).slice(0, 60);   // Aevi's F362: "Set out for Aubade'S Winch?"
   // (1) trusted explicit destination from the free-text parser
   let ref = action.travelTo && String(action.travelTo).trim();
   if (ref && !NOT_A_PLACE.test(ref.replace(/^the\s+/i, "").trim())) {
@@ -17751,7 +17751,7 @@ function mintTransitLocation(moveRef) {
   const id = "gen-" + slugify(ref);
   if (CONTENT.locations[id]) { addKnownPlace(id); return id; } // already a real place — reuse, never dup
   const here = CONTENT.locations[character.currentLocationId];
-  const name = String(moveRef).replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()).slice(0, 60);
+  const name = String(moveRef).replace(/[-_]+/g, " ").replace(/(?<!['’])\b\w/g, c => c.toUpperCase()).slice(0, 60);   // F362: and so the place was called "Stillwater'S Trouble"
   // SNG-154: if this name was already a sub-place somewhere, promotion PRESERVES that containment —
   // the new location remembers what it is inside of, and the map anchors it there instead of
   // hash-gridding it across the world (the Low Lamp Inn bug).

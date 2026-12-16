@@ -28,7 +28,7 @@ import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHo
 import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
-import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS, setRunOf, RUNS } from "./engine/claude.js";
+import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS, setRunOf, RUNS, pinDice } from "./engine/claude.js";
 import { armDevCapture, recordCall, annotateLatest, devCaptures, clearCaptures, recordCombatRound, combatRounds } from "./engine/devcapture.js"; // SNG-186 §2f: see the machine
 import { unearnedDepth, generate, ensureGenerated, commitPlace, bornDeps, mintWorld, pickExamples as pickExamplesFor, generatedRecords, recordAttention, livingWorldForGM, isSurfaceable, findGenerated, nominationsFor, effectiveWeight, NOMINATE_AT, buildBraidPrompt, validateBraidAuthored } from "./engine/generate.js";
 import { checkBorn, describeBorn, contractedTypes } from "./engine/borncontract.js";
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.52";
+const APP_VERSION = "2.39.53";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1169,6 +1169,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   // called, so the capture stays null and inert (§3.4: no dev path the normal turn can reach).
   try { if (isDevMode()) { armDevCapture(true); setCallObserver(recordCall); setWorkObserver(workHeard); } } catch { /* ignore */ }
   setRunOf(runNow);   // CCODE-923: whose run every call through the family door is counted under
+  try { if (pinDice(new URLSearchParams(location.search).get("dice"), runNow())) console.info("[dice] pinned to the run's seed (CCODE-930)"); } catch { /* ignore */ }   // CCODE-930: a scripted run rolls what it rolled last time; never in play
   wireLightbox(); // SNG-053: click any image → larger view
   armBuildWatch();   // ⛔ CCODE-394: a newer build is out → this tab reloads rather than writing with old code
   // FAMILY ACCESS (2026-12-11): on Erik's own address the Worker says who is signed in and whether they are family.

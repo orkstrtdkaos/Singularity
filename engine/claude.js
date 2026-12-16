@@ -101,10 +101,56 @@ export function buildSystemArray(systemBlocks, model) {
 
 // ⛔ CCODE-923 (Aevi's costs spec, Erik 2026-12-16: "I need to see where the costs are coming from"): every call through the family door says whose run it is,
 //  so developer play and Aevi's playtests can be counted and priced apart from real play. app.js says how it is decided (`runNow`); without it, "play".
-export const RUNS = ["play", "playtest", "dev", "rich"];
+export const RUNS = ["play", "playtest", "dev", "rich", "replay"];   // CCODE-930: "replay" — the door answers from a recording of an earlier call, or says it has none (cost lockdown §2)
 let _runOf = null;
 export function setRunOf(fn) { _runOf = typeof fn === "function" ? fn : null; }
 export function runTag() { try { const r = _runOf?.(); return RUNS.includes(r) ? r : "play"; } catch { return "play"; } }
+
+// ⛔ CCODE-930 (Aevi's cost lockdown §2; Erik 2026-12-16: "lock down the retelling and caching practices"). A scripted run
+//  — the same save, the same words — makes the same prompts only if it rolls the same dice, and a recording at the door
+//  answers only the same prompt. `?dice=<seed>` makes every Math.random of the page load come from that seed.
+//  ⚠️ ONLY ON A RUN THAT IS NOT PLAY: playtest, replay or dev. A player's own game never has its dice pinned, so a seed
+//  can't be shopped for in real play, and a pinned run is always counted apart from it.
+export const DICE_RUNS = ["playtest", "replay", "dev"];
+export function seededRandom(seed) {
+  let a = 2166136261 >>> 0;   // FNV-1a over the seed's text, then mulberry32: small, fast, and the same in Node and every browser
+  for (const ch of String(seed)) { a ^= ch.codePointAt(0); a = Math.imul(a, 16777619) >>> 0; }
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+export function pinDice(seed, run, target = Math) {
+  if (seed == null || String(seed).trim() === "" || !DICE_RUNS.includes(run)) return false;
+  target.random = seededRandom(String(seed).trim());
+  return true;
+}
+
+// ⛔ CCODE-930 (cost lockdown §1 and §2): ONE HASH FOR A REQUEST, the game's and the door's. The simulator's cassettes and
+//  the door's recordings are filed under it, so the two must compute it the same way. The steps, to copy exactly:
+//   1. Take only `system`, `messages` and (when present) `tools` from the request body. Everything else is left out:
+//      `model`, `max_tokens`, `thinking`, `output_config`, `metadata`, `stream` — a recording survives a model change,
+//      a new allowance and the 5.5 thinking setting (CCODE-928), because none of them is the prompt.
+//   2. A `system` that is a string becomes [{type:"text", text}]; a message `content` that is a string becomes
+//      [{type:"text", text}]. So the two ways of writing the same prompt are one.
+//   3. Drop every `cache_control` key at any depth (a cache mark is not the prompt either), and sort every object's
+//      keys. Arrays keep their order.
+//   4. JSON.stringify the object {system, messages[, tools]} with no spaces, UTF-8 encode it, SHA-256, lowercase hex.
+//      (In Python that is json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False) — ensure_ascii=False
+//      matters: the prompts are full of em dashes and curly quotes, and JSON.stringify writes them as they are.)
+//  `tests/how_it_works.mjs` §614 pins three known hashes, so a change to these steps on either side shows.
+const asBlocks = (v) => typeof v === "string" ? [{ type: "text", text: v }] : v;
+function canonical(v) {
+  if (Array.isArray(v)) return v.map(canonical);
+  if (v && typeof v === "object") { const o = {}; for (const k of Object.keys(v).sort()) if (k !== "cache_control") o[k] = canonical(v[k]); return o; }
+  return v;
+}
+export function requestCanon(body = {}) {
+  const out = { system: asBlocks(body.system ?? []), messages: (body.messages || []).map(m => ({ ...m, content: asBlocks(m.content) })) };
+  if (body.tools) out.tools = body.tools;
+  return JSON.stringify(canonical(out));
+}
+export async function requestHash(body) {
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(requestCanon(body)));
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
 
 // FAMILY KEY (2026-12-11, Erik: "have it use my anthropic key if it's one of my family. If it's anyone else, they'll
 // need to bring their own key."). On singularity.orkstrtdkaos.com the site's Worker holds Erik's key as a Cloudflare
@@ -165,6 +211,9 @@ export async function callClaude(messages, opts = {}) {
 
   const startedAt = Date.now();
   const viaFamily = key === FAMILY_KEY, workEnds = workBegins(task, opts.who), lost = err => { workEnds(false); throw err; };
+  // CCODE-930: on a run that isn't play, the call says its own hash, so the door files a recording, and finds it again on a replay, under
+  //  the game's hash rather than a copy of the steps (`requestHash`; the thinking rung below isn't in it, so one hash serves every rung).
+  const run = viaFamily ? runTag() : null, hashed = run && DICE_RUNS.includes(run) ? await requestHash(body).catch(() => null) : null;
   // CCODE-928: the least thinking the model takes, one rung down on a refusal about it (THINK_RUNGS). A model not in the table is sent as before.
   let rung = firstRung(model, task), res;
   for (;;) {
@@ -172,7 +221,7 @@ export async function callClaude(messages, opts = {}) {
     res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
       method: "POST",
       // x-task lets the family door route by task (feedback.orkstrtdkaos.com/models); x-model-forced keeps an explicit override (SNG-242).
-      headers: viaFamily ? { "content-type": "application/json", "x-task": task, "x-run": runTag(), ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
+      headers: viaFamily ? { "content-type": "application/json", "x-task": task, "x-run": run, ...(hashed ? { "x-request-hash": hashed } : {}), ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
         "content-type": "application/json",
         "x-api-key": key,
         "anthropic-version": "2023-06-01",

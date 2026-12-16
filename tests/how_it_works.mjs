@@ -46419,7 +46419,7 @@ console.log("\n── §607 · the fixed rules are kept for everyone, and every 
   const tag = f => { C607.setRunOf(f); const t = C607.runTag(); C607.setRunOf(null); return t; };
   check("§607: ⛔ every call through the family door says whose run it is (play, playtest, dev, rich), \"play\" when nothing says otherwise, and the edge hands it on to the door",
     tag(() => "playtest") === "playtest" && tag(() => "dev") === "dev" && tag(() => "nonsense") === "play" && tag(() => { throw new Error("x"); }) === "play" && tag(null) === "play"
-    && /"x-task": task, "x-run": runTag\(\),/.test(CL607) && /run: runOf\(request\) \}\)/.test(E607) && /const runOf = request => \{[^\n]*\["play", "playtest", "dev", "rich"\]\.includes\(r\) \? r : "play"/.test(E607));
+    && /const run = viaFamily \? runTag\(\) : null/.test(CL607) && /"x-task": task, "x-run": run,/.test(CL607) && /run: runOf\(request\)[,} ]/.test(E607) && /const runOf = request => \{[^\n]*\["play", "playtest", "dev", "rich", "replay"\]\.includes\(r\) \? r : "play"/.test(E607));   // CCODE-930: and "replay"
   check("§607: …decided by `?run=` in the address for the rest of the tab (how Aevi's scheduled runs say so), else developer play is \"dev\"; never by a character's name",
     /setRunOf\(runNow\);/.test(A607) && /function runNow\(\) \{[\s\S]{0,500}sessionStorage\.setItem\("singularity\.run", asked\)[\s\S]{0,200}isDevMode\(\) \? "dev" : "play"/.test(A607)
     && !/function runNow\(\) \{[\s\S]{0,600}(?:Maren|character\.name)/.test(A607));
@@ -46748,6 +46748,67 @@ console.log("\n── §613 · what somebody will do is no mystery, and what a s
     const r = await K.askTold(c, rows, told, { day: 9 }, { call: async () => { throw new Error("API_529: overloaded"); } });
     check("§613: a call that fails holds nothing, so the next scene's end asks again", r.told === null && /529/.test(r.error) && K.toldCandidates(c, { at: "wellspring", told }).length === 1); }
   check("§613: ⛔ the game asks it after every telling that ends a scene, beside the case file's own call, and nobody waits for it", /\n  lookBehind\(\);   \/\/ CCODE-824: nor this\n  heldToScene\(result\.turn\);/.test(A) && /function heldToScene\(turn\) \{\n  try \{\n    if \(!turn\?\.sceneEnded \|\| _holding \|\| !casesNow\(\) \|\| !getApiKey\(\)\) return;/.test(A));
+}
+
+/* ═════ §614 — A SCRIPTED RUN ROLLS THE SAME DICE, ASKS AS "REPLAY", AND EVERY REQUEST HAS ONE HASH (CCODE-930, Aevi's cost lockdown §2) ═════
+ * Erik, 12-16 15:51: "lock down the retelling and caching practices to drive unnecessary costs out of our practice". The door will answer a run
+ * called "replay" from recordings of earlier real calls, and the simulator from cassettes; both are filed under one hash of the request, and
+ * both only match when the run makes the same prompts, which takes the same dice. So: the game knows the run "replay" (it dropped it before);
+ * `?dice=<seed>` pins every roll of the page load, on a playtest, replay or dev run only, never in play; and `requestHash` is the one hash,
+ * leaving out what isn't the prompt (model, allowance, cache marks, the thinking setting), with three known hashes pinned for the door to match. */
+console.log("\n── §614 · a scripted run rolls the same dice, asks as replay, and every request has one hash (CCODE-930) ──");
+{
+  const C = await import("../engine/claude.js");
+  C.setRunOf(() => "replay"); const tagged = C.runTag(); C.setRunOf(() => "nonsense"); const odd = C.runTag(); C.setRunOf(null);
+  check("§614: the game knows the run \"replay\", and still sends any run it doesn't know as play", C.RUNS.includes("replay") && tagged === "replay" && odd === "play", { tagged, odd });
+
+  const a = C.seededRandom("maren-9"), b = C.seededRandom("maren-9"), c = C.seededRandom("maren-10");
+  const ra = Array.from({ length: 50 }, a), rb = Array.from({ length: 50 }, b), rc = Array.from({ length: 50 }, c);
+  check("§614: the same seed rolls the same numbers, another seed others, and every one is in [0, 1)",
+    ra.every((x, i) => x === rb[i]) && ra.some((x, i) => x !== rc[i]) && [...ra, ...rc].every(x => x >= 0 && x < 1) && new Set(ra).size === 50, ra.slice(0, 3));
+
+  const own = () => 0.5, on = r => { const t = { random: own }; const pinned = C.pinDice("42", r, t); return { pinned, moved: t.random !== own }; };
+  const play = on("play"), rich = on("rich"), none = (() => { const t = { random: own }; return C.pinDice("", "dev", t) || t.random !== own; })();
+  check("§614: ⛔ the dice are pinned on a playtest, replay or dev run, and never in play, nor on Rich, nor with no seed",
+    ["playtest", "replay", "dev"].every(r => on(r).pinned && on(r).moved) && !play.pinned && !play.moved && !rich.pinned && !rich.moved && !none, { play, rich, none });
+  const app614 = rd("app.js");
+  check("§614: the game pins them once, at the start, from ?dice= and the run it is counted under",
+    (app614.match(/pinDice\(/g) || []).length === 1 && /setRunOf\(runNow\);[^\n]*\n\s*try \{ if \(pinDice\(new URLSearchParams\(location\.search\)\.get\("dice"\), runNow\(\)\)\)/.test(app614));
+
+  const plain = { model: "claude-sonnet-5-5", max_tokens: 100, system: "You tell.", messages: [{ role: "user", content: "look" }] };
+  const dressed = { model: "claude-haiku-5-5", max_tokens: 5400, thinking: { type: "disabled" }, output_config: { effort: "low" }, metadata: { user_id: "x" },
+    system: [{ type: "text", text: "You tell.", cache_control: { type: "ephemeral", ttl: "1h" } }], messages: [{ role: "user", content: [{ type: "text", text: "look" }] }] };
+  const other = { system: "You tell.", messages: [{ role: "user", content: "look around" }] };
+  const wide = { system: [{ type: "text", text: "The Vale — at dusk.", cache_control: { type: "ephemeral" } }, { type: "text", text: "Turn: day 9" }],
+    messages: [{ role: "user", content: "I ask Ysenkar’s name" }, { role: "assistant", content: "{\"narration\":\"…\"}" }] };
+  const [hp, hd, ho, hw] = await Promise.all([plain, dressed, other, wide].map(C.requestHash));
+  check("§614: ⛔ the hash is the prompt's alone: another model, allowance, thinking setting, cache mark or way of writing the same text is the same hash, and other words are another",
+    hp === hd && hp !== ho && /^[0-9a-f]{64}$/.test(hp), { hp, hd, ho });
+  check("§614: ⛔ THREE KNOWN HASHES, so the door's copy of the steps and the game's can't drift apart (sorted keys, no spaces, UTF-8 as written, SHA-256)",
+    hp === "e963dbb19feb8aa4119930f2b5d9e8ffb756f29e26a3aebfbf61a4b324fc92e3" && ho === "c3e60744da2ad889305bd6fddcf8460cd6e96f2c75dbe83099fd61cd371fa9af"
+    && hw === "8ae62c96a81f1cf2af9e071b213ad8fc20cc6026110d416fcaa7abf78e916f0b", { hp, ho, hw });
+  // the call says its own hash on a run that isn't play, and the edge hands the run and the hash on to the door
+  const realFetch = globalThis.fetch, realLS = globalThis.localStorage, sent = [];
+  globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+  globalThis.fetch = async (url, o = {}) => { sent.push({ url: String(url), h: o.headers, b: JSON.parse(o.body) }); return { ok: true, headers: new Headers(), json: async () => ({ model: "m", stop_reason: "end_turn", usage: {}, content: [{ type: "text", text: "ok" }] }) }; };
+  const realWarn = console.warn, realLog0 = console.log; console.warn = console.log = () => {};
+  try {
+    C.setFamilyAccess(true);
+    for (const r of ["dev", "replay", "play"]) { C.setRunOf(() => r); await C.callClaude([{ role: "user", content: "look" }], { task: "t614-hash", system: "You tell." }); }
+  } finally { C.setRunOf(null); C.setFamilyAccess(false); console.warn = realWarn; console.log = realLog0; globalThis.fetch = realFetch; if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS; }
+  const mine = await C.requestHash(sent[0]?.b || {});
+  check("§614: ⛔ through the family door a dev or replay call says its own hash, the one `requestHash` gives for what it sent, and a call in play says none",
+    sent.length === 3 && sent[0].h["x-run"] === "dev" && sent[0].h["x-request-hash"] === mine && sent[1].h["x-run"] === "replay" && sent[1].h["x-request-hash"] === mine
+    && sent[2].h["x-run"] === "play" && !("x-request-hash" in sent[2].h), sent.map(s => s.h));
+  const E = (await import("../edge/index.js")).default, who = "family@example.test", heard = [];
+  const env = new Proxy({ DEV_BYPASS_EMAIL: who, ASK: { fetch: async (u, o) => { heard.push(JSON.parse(o.body)); return new Response("{}", { status: 200 }); } } }, { get: (t, k) => (k in t ? t[k] : /^FAMILY/.test(String(k)) ? who : /_KEY$/.test(String(k)) ? "k" : undefined) });
+  const realLog = console.log; console.log = () => {};
+  try {
+    for (const [run, hash] of [["replay", mine], ["replay", "not-a-hash"], ["nonsense", mine]])
+      await E.fetch(new Request("http://localhost/api/claude", { method: "POST", headers: { "x-run": run, "x-request-hash": hash, "x-task": "t614" }, body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 900, messages: [] }) }), env);
+  } finally { console.log = realLog; }
+  check("§614: the edge hands the door the run \"replay\" and the game's hash, and nothing in place of a hash that isn't one",
+    heard.length === 3 && heard[0].run === "replay" && heard[0].hash === mine && heard[1].run === "replay" && heard[1].hash === undefined && heard[2].run === "play", heard.map(h => ({ run: h.run, hash: h.hash })));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -60,7 +60,9 @@ const familyOf = env => new Set(String(env.FAMILY_LIST || "").split(",").map(s =
 
 // ---------- family: the model ----------
 // CCODE-923 (Aevi's costs spec): whose run a call is, so the door can count and price dev play and playtests apart from real play. Anything else is "play".
-const runOf = request => { const r = String(request.headers.get("x-run") || ""); return ["play", "playtest", "dev", "rich"].includes(r) ? r : "play"; };
+const runOf = request => { const r = String(request.headers.get("x-run") || ""); return ["play", "playtest", "dev", "rich", "replay"].includes(r) ? r : "play"; };   // CCODE-930: and "replay"
+// CCODE-930 (cost lockdown §2): the game's own hash of the prompt, on a run that isn't play, for the door's recordings. Only a SHA-256 hex passes.
+const hashOf = request => { const h = String(request.headers.get("x-request-hash") || ""); return /^[0-9a-f]{64}$/.test(h) ? h : undefined; };
 async function claude(request, env, email) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: { message: "The family key is not set up yet." } }, 503);
   let body;
@@ -76,7 +78,7 @@ async function claude(request, env, email) {
     try {
       const r = await env.ASK.fetch("https://claude-ask/", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ raw: body, app: "singularity", task: String(request.headers.get("x-task") || "").slice(0, 60), forced: request.headers.get("x-model-forced") === "1", run: runOf(request) })
+        body: JSON.stringify({ raw: body, app: "singularity", task: String(request.headers.get("x-task") || "").slice(0, 60), forced: request.headers.get("x-model-forced") === "1", run: runOf(request), hash: hashOf(request) })
       });
       if (r.status !== 503) {
         const t = await r.text();

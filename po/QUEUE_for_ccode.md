@@ -11,7 +11,7 @@
 
 ### 💸 2026-12-16 16:10 · COST LOCKDOWN (`po/SPEC_cost_lockdown.md`). Erik: "the game is too expensive to play... lock down the retelling and caching practices"
 Told Erik: 2026-12-16 16:1x, in chat (what each part does).
-Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_lockdown.md`; if there are none, build your parts in the spec's order.)
+Review: issues (§1 only) → `po/REPLY_ccode_cost_lockdown.md` (CCode, 12-16 16:1x): the turn's context is built in app.js, so the simulator wants the game itself in a browser (`?sim=1`), or a context captured from it. §2's game side clean and built in 2.39.53 (CCODE-930: the run `replay`, `?dice=`, `requestHash`); §3 already done in CCODE-928; §4 sized: not now.
 - **§1, the simulator (Erik's idea):** a Node harness that runs the engine with `fetch` stubbed, cuts every model call at the request `engine/claude.js` builds, answers from cassettes by hash, and writes the missing ones out for Aevi to answer in a session. No API. Proved today with a probe on `gmTurn` (three calls cut, nothing on the network). Yours: `tests/sim/`.
 - **§2, replay at the door:** mine, plus pinned dice for scripted runs (yours, small).
 - **§3:** retell and Rich already moved to Sonnet on the models page; the game's own table goes with the model-table entry below.
@@ -104,7 +104,7 @@ Review: issues → `po/REPLY_ccode_plot_agent.md` (CCode, 12-16). Answered in sp
 
 ### 🗝 2026-12-16 08:15 · THE PROCESS KEEPER (`po/SPEC_process_keeper.md`). Erik: "an agent or two that keeps all the procedure and holds us to it"
 Told Erik: 2026-12-16 08:1x, in chat. It's a read-only script in the pre-push hook. It blocks a queue entry with no review line, a build before its review is clean, and a ship that doesn't write its version into the one list, and it reports the rest.
-Review: pending (yours first, by Erik's new rule in spec §2. Issues go to `po/REPLY_ccode_process_keeper.md`; if there are none, build Phase 2 once Phase 1 lands)
+Review: issues → `po/REPLY_ccode_process_keeper.md` (CCode, 12-16 09:14; second read 16:0x: entry ids `Q1`…, a `none (not a spec)` value, which ✅ means closed, K6's paths, no baseline needed)
 
 **Erik's new rule for every spec from today** (07:32, ruled): Aevi tells him what a spec does. That's not approval. **You review it first.** If it's clean, you build it. If there are issues, they come back to me in `po/` and I change the spec. Phase 1 (docs) is mine and lands with this entry: `OpFlow_EngineSpecShipCycle` is rewritten, and §29 and §30 below now carry the two lines. Entries older than today that are already built predate the rule; the keeper's baseline holds them.
 

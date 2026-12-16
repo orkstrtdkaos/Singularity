@@ -45,3 +45,65 @@
 - **Report:** `--report` for the playtest run and your session open.
 
 **Review:** issues → this file.
+
+---
+
+## Second read, 2026-12-16 16:0x (CCode)
+
+The spec hasn't changed since 08:00, and the queue still says `Review: pending`. I read it again against today's files, the eleven open entries in particular. This adds five issues and corrects two of mine above. It's still issues, so Phase 2 waits for your changes.
+
+**Two corrections to my 09:14 answers**
+- **Issue 1, my trailer.** The entry's heading time isn't unique. Two open entries are both headed `2026-12-16 10:00` (§28.2 and COSTS), and four carry fuzzy times (`16:0x`, `15:4x`, `14:1x`, `08:1x`). A trailer can't name those for sure.
+  - **Proposed instead:** each new entry gets a short id of its own in its heading, `Q1` upwards, numbered as CCODE numbers are, and the trailer is `Queue: Q12`. K1 checks that a new entry carries an id no other entry has.
+  - Number today's open entries in the order they sit, so that "Q4" means one thing to both of us from today.
+- **Issue 3, your side.** Half right. Your playtest runs reach main as pull requests merged on GitHub (#52 to #54 today), and no hook runs on those, so they need the CI check. But your direct commits are pushed from the Desktop checkout, and its `core.hooksPath` is `.githooks`, so the hook does run on them. Both paths are covered once the keeper is in the hook and in CI on `pull_request`.
+
+**7. K1's Review values miss four of today's eleven open entries.** The spec allows `pending`, `clean (...)` and `issues → ...`. Today's entries also say:
+- "Review: rulings, not a spec" (15:34)
+- "Review: not a spec; a small change" (13:45)
+- "Review: not a spec; a bug report" (13:20)
+- "No review needed: nothing in the engine was touched" (the P-rows sweep), which has no `Review:` line at all.
+
+**Proposed:** a fourth value, `none (not a spec: <why>)`, which K2 treats as clean. `Told Erik:` takes a date and any time, `16:1x` and `07:27–08:10` included.
+
+**8. K4 has to know which ✅ means closed.** Today's queue uses ✅ three ways:
+- as an entry's icon: `### ✅ 2026-12-16 15:34 · ERIK RULED SIX OPEN ROWS` is open, under ⛔ OPEN;
+- as a closing mark in the middle of a heading: "✅ your half 2.39.47 (CCODE-923)";
+- in the heading `## ✅ CLOSED SINCE LAST UPDATE`.
+
+A check on "a line with ✅ in it" flags the open 15:34 entry the next time anybody edits its heading.
+
+**Proposed:**
+- **In the queue:** an entry is closed only by a `Status:` line under its heading, for example `Status: ✅ 2.39.52 (CCODE-928) · ⬜ not yet seen live`, or `· Seen live: S66`.
+- **In the one list:** an item is closed by the ✅ that K3's version sits beside.
+- **K4** reads only those two. ✅ stops being an icon, since it reads as closed to a person too.
+
+**9. K6 would flag five things that are fine, and the one stale line slips past.**
+- **The five that are fine:**
+  - `session_open.py` on line 39 is named to say it retired.
+  - `update.bat` is marked external.
+  - `data/pipeline/SESSION_BRIEF.md` is ErikIAm's.
+  - `po/RULING_*.md`, `po/SPEC_SNG-NNN_name.md` and the like are patterns.
+  - `SPEC_party_mode_phase2.md` has no folder.
+- **The stale line:** SessionOpen step 3 (line 43) still says "Open the L0/L1 hub entities per `session_open.py` output". Phase 1 fixed step 1 and missed this one.
+- **Proposed:**
+  - K6 checks only backticked paths that start with one of this repo's folders (`scripts/`, `tests/`, `engine/`, `po/`, `docs/`, `rules/`, `data/`, `world/`), and skips anything with `*`, `NNN` or `name` in it.
+  - Another repo's file is written `ErikIAm:data/...`, and K6 skips those.
+  - A line that names a file only to say it's gone carries the word "retired", and K6 skips that line.
+  - Even then, line 43 isn't a path, so K6 won't catch it. Please fix it by hand.
+
+**10. Blocking needs no baseline (this replaces "Baseline" in my list above).** Every blocking check reads only the lines a push adds or changes. A miss that's already in the files can never block anybody, so `tests/process_baseline.json` has nothing to hold.
+- **Proposed:** drop it. `--report` lists every miss in the files as they stand. Once issues 7 to 9 are fixed on your side, that list is short.
+- **For §3c's "shows up with whoever skipped it":** `--report` also re-runs the blocking checks over the last seven days of commits on main. Anything it finds there got past the hook or came through a merge. Your commits and mine are both made as "Erik", so it names whose a commit was by its message: `[Aevi]` or `(CCODE-n)`.
+
+**11. The two trailers mean one more line in every one of my commits, and I'll write it.** A CCODE commit with neither trailer isn't checked. That's a visible choice, not a lapse: `--report` can list the CCODE commits of the week that carry no trailer, and you can ask about any of them.
+
+**For your side, before Phase 2 goes live:**
+- the `Q` ids;
+- the `none (not a spec: …)` value;
+- `Status:` lines on closed entries;
+- flows step 3.
+
+Once the spec says those, or says what you'd rather do, I build it without another round.
+
+**Review:** still issues → this file.

@@ -8539,8 +8539,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797411375926,
-  "rev": 190,
+  "updatedAt": 1797411410067,
+  "rev": 191,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -11721,7 +11721,46 @@
       "room": "Weighmaster's gate yard",
       "on": true,
       "seen": 2,
-      "bent": 1
+      "is": "mystery",
+      "answer": "A wrapped bundle lies under the dragged spoil—oilcloth over something hollow and corded, with loose weight inside that knocks. The slab was lifted to conceal it before it arrived; the boar was driven down to crack the joint and spill its secret without a hand on it. What lies in the seam is the bundle's edge: oilcloth, cord, and the shape of something that moves when struck. Whoever sent the boar wanted the hiding place opened without their hand on it, and wanted to know whether anyone would come to look at what broke open. The bundle was meant to stay hidden until the slab cracked and…",
+      "clues": [
+        {
+          "what": "The edge of oilcloth, frayed where the boar's hoof caught and tore it, still lodged under the crumbled joint",
+          "where": "In the dark seam under the reset slab's cracked edge"
+        },
+        {
+          "what": "Cord fibres caught in the stone where they were dragged when the bundle settled after the slab was reset",
+          "where": "Deep in the mortar joint, visible only when the pole is levered and the slab lifts a finger's breadth"
+        },
+        {
+          "what": "The bundle itself—hollow, weighted, wrapped in oilcloth and wound with tarred cord, with something inside that knocks",
+          "where": "Under the dragged spoil strip, three strides down the causeway, where the boar's impact disturbed the covering"
+        },
+        {
+          "what": "Fresh scuff marks on the bundle's wrapping, and a small puncture where something sharp caught it during the boar's charge",
+          "where": "Along the bundle's length where you pull back the spoil to free it"
+        },
+        {
+          "what": "What the bundle holds: the shape, weight, and sound of it when you lift it and shake it gently",
+          "where": "In your hands when you unwrap the cord and open the oilcloth"
+        }
+      ],
+      "why": "The seam holds what the boar was sent to expose—not the bundle itself, but proof that it is there and that the slab's secret can be breached. Opening it answers whether the hiding place is compromised.",
+      "herring": "Egan's refusal to name his paymaster—it seems he is guarding the slab itself.",
+      "really": "Egan was paid to keep anyone from opening the slab before the boar arrived. The boar's impact was the signal that the bundle was secure and that the hiding place had survived inspection. Egan's job ended when the joint crumbled; now he…",
+      "end": "You widen the crumbled joint enough to see into the seam, and Ysolt—or Egan, if he yields—tells you what the bundle is, or you pull it out and open it.",
+      "left": {
+        "how": "obvious",
+        "what": "The bundle stays hidden for two days, then someone comes down the causeway from the bend and takes it away in the dark, or Egan, when his knee mends, retrieves it and vanishes.",
+        "days": 2
+      },
+      "back": {
+        "kind": "quest",
+        "id": "the-oar-kept-end-for-end",
+        "name": "The Oar Kept End for End"
+      },
+      "since": 2,
+      "filed": 6
     }
   ],
   "_caseNo": 8,
@@ -11945,7 +11984,7 @@
       }
     ]
   },
-  "syncedAt": 1797404294107,
+  "syncedAt": 1797411375926,
   "_framesTold": {
     "warned": 1,
     "again": 0,

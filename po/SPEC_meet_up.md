@@ -32,7 +32,7 @@
 
 1. **Ask.** Pick a character. Your game works out, from where you stand and the roads and gates *you* know, how long you'd take to each place worth meeting in (2.1). It sends a `meet` invitation with that list. Nothing of your route goes, only the places and your days to each.
 2. **It arrives in the story.** As a band's invitation does: by somebody both know, or, where there's nobody, by the road's own word after as many days as the nearer of you is from a town (a letter takes time; a rumour of "somebody asking after you" is the fallback).
-3. **Answer.** Their game works out their own days to the same places and shows three: *"The Axis Gate: 9 days for you, 12 for Vell. Millbrook: 3 for you, 31 for Vell. Where she is: 40 for you."* They pick one, or say no. Their days go back with the answer.
+3. **Answer.** Their game works out their own days to the same places and shows three: *"The Axis Gate: 9 days for you, 12 for Vell. Millbrook: 3 for you, 31 for Vell. Where she is: 40 for you."* (an example) They pick one, or say no. Their days go back with the answer.
 4. **Both plans are made.** Each side gets an ordinary journey to that place, with every way the plan already offers, and a line in Still to come: *"Meet Vell at the Axis Gate."* That's a promise on the record (`toCome`), so the storyteller knows it and it can be kept or broken.
 5. **Arriving.** The first one there is told so, and their line reads "waiting for Vell". They go on playing; nothing is frozen.
 6. **Meeting.** When the second arrives, both are offered the shared scene. Joining is the join that exists: it shows the hours it moves you and what comes home in them, and you say yes.
@@ -61,7 +61,7 @@ Shown: the three with the smallest *longer* wait (the place where the slower of 
 ### 3.1 A guide, offered
 
 The pieces exist: a person in the company who knows the country shortens it. What's missing is the offer.
-- Where the place you're leaving has somebody on record with a craft that carries or eases the way, the card has a line: *"Hire Dray as a guide: 6 crystal, and the hill country takes 9 days in place of 14."*
+- Where the place you're leaving has somebody on record with a craft that carries or eases the way, the card has a line: *"Hire Dray as a guide: 6 crystal, and the hill country takes 9 days in place of 14."* (an example)
 - Hiring puts them in the company for that road (the existing join, asked in the story), and they leave at the far end. Their pay is a wage owed to a named person, which §30's duty needs anyway.
 - **P157 applies:** somebody who said no doesn't ride.
 

@@ -32,6 +32,23 @@ Erik: *"run parts of the game code that we're testing but cut it off at determin
 - Scenario files and cassettes live in `tests/sim/`; cassettes can be committed (no keys, no family content: scenarios use test characters only).
 - Not in the pre-push ratchet at first. Once a few scenarios are stable, one runs in CI as a test.
 
+### 1b · Revised after CCode's review (2026-12-16 16:5x): the real game, in a browser, with no API [A]
+
+CCode is right (`po/REPLY_ccode_cost_lockdown.md`): a turn built from a hand-made context leaves empty most of the ~30 per-turn slots `gmEnv` fills, and those slots are where the cache costs come from. So the simulator runs **the real game**, and §1's Node harness above is replaced.
+
+**How, with no change to the game:** headless Chrome (Playwright, as the playtests' UI checks already use) opens a local copy of the site, served from the repo. The harness answers the network itself:
+- `/api/me` → a signed-in test player, so the game takes the family-door path it takes in play;
+- `/api/claude` → the simulator. On a run that isn't play the game already sends `x-request-hash` (CCODE-930), so the cassette is `tests/sim/cassettes/<hash>.json`. Found: it's the answer. Not found: the harness writes `<hash>.request.json` and **holds the request open**, the way a slow model would, until the answer file appears; then it answers and the game goes on. So the run stops at the first pending call by itself (CCode's point: no retries or fallbacks get answered that play wouldn't send);
+- every other outside request is refused.
+
+**Setup:** a frozen copy of a test character's save seeded into the page, `?run=replay&dice=<seed>&mind=0&art=off`, and the player's words from a scenario file (`tests/sim/scenarios/*.json`: the save, the seed, the acts in order). Same scenario, same seed, same prompts: a second run is all cassettes and costs nothing.
+
+**What it gives:** the real prompt `app.js` sends (the size report reads the request), and the real code path for what the game does with the answer, through saves and the scene's end. It's the same run §2 replays at the door.
+
+**Requests stay out of git** (`*.request.json` in `.gitignore`); cassettes can be committed. Engine calls that already take `call` (`gmRound`, `gmAsk`, the case file, the codex) can run on cassettes in Node for a CI test, as CCode suggests.
+
+**Who builds it:** the harness is a test tool in a new folder (`tests/sim/`) and changes nothing in the game, so I'll build it, and CCode reviews it before it's used for a cost number.
+
 ## 2 · Replay at the door: answers already paid for [A]
 
 **What.** claude-ask gains a run `replay`. A call on that run is answered from a recording of an earlier real call with the same hash as §1, or refused with "no recording" (never a silent real call). Recordings are made only on calls marked to record: dev and playtest runs, opt-in per run on the models page. They're stored in R2 under the hash, with the run, task, model and date; family play is never recorded.
@@ -60,11 +77,11 @@ Done-when 3 of cost modes is now measurable at the door (`first_writes`, rating-
 
 | Part | Who | Size |
 |---|---|---|
-| 1 · simulator harness, scenarios, size report | CCode (tests/ is his), Aevi writes the first scenarios and answers the calls | medium |
+| 1 · simulator: browser harness, scenarios, size report (§1b) | Aevi builds, CCode reviews | medium |
 | 2 · replay at the door, recordings, page switch | Aevi (rating-apps) | medium |
-| 2 · pinned dice for scripted runs | CCode | small |
+| 2 · pinned dice and the request hash | CCode | ✅ CCODE-930 |
 | 3 · game table to Sonnet 5.5 | CCode, with the model-table entry | small |
-| 4 · batches | CCode sizes; may wait | ? |
+| 4 · batches | not now (CCode: at most ~$7 over four days) | — |
 | 5 · the write alarm | Aevi | small |
 
 **Order:** 1 first (it pays back on every later spec, including the Plot agent's prompts), then 5, then 2, then 4 if it's worth it.

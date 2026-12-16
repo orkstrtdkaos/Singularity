@@ -128,7 +128,7 @@
   "maxHealth": 88,
   "health": 88,
   "maxEnergy": 182,
-  "energy": 163,
+  "energy": 162,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -257,102 +257,96 @@
   "startingLocation": "wellspring",
   "activeScene": {
     "locationId": "wellspring",
-    "turns": [],
+    "turns": [
+      {
+        "player": "Stay where you are and let her speak first, if she means to",
+        "summary": "At the turn of the tide Motet Tidewell broke the leaf's fold, read Ysenkar's margin line and the first keeper's name aloud to the water, then closed it again and took the leaf and strap into her keeping.",
+        "narration": "You stay where you are. The notebook stays shut in your lap, and you look at the water and not at her.\n\nThe foam line on the stones stops sliding and begins to creep the other way, a hand's width and then another. The tide has turned. Motet does not say so. She sits through the first of the going-out with her jaw working on the count, six, four, and then her mouth goes still. Her hand comes out of her robe with the leaf in it, and she holds it a moment without opening it.\n\n\"I said I'd bring it,\" she says. \"I didn't say I'd read it at the water.\" She turns it over. \"But she stood here and did nothing, and that was the whole of her work, and I've been sitting here doing nothing and I find I can't tell the difference between that and waiting.\" She breaks the fold with her thumbnail and tips the margin toward the last of the lamplight along the tide wall.\n\nShe reads it low, to the water and not to you. It is the line Ysenkar crowded under the ring, with the hook and pit in its corner, and she gives it as it is written: that the keeping was set whole and left kept, and that whoever comes after counts one short and walks out the same way. Then she reads a second thing, in a smaller hand beneath it that she did not show you on the ledge, and it is a name. She says it once, plainly, the way you would speak the name of someone sleeping in the next room. It is the first keeper's, and nobody in the line has said it aloud before tonight.\n\nMarrow turns on the post-stump and looks at her, and says nothing. Motet folds the leaf along its old crease and lays it on top of the strap, and puts her hand flat over both. \"I'll keep these together,\" she says. \"Shut. The way she did. When it's wanted, it'll be wanted, and I'll know it by then.\" She does not look at you. \"You can write the name down, or not. It isn't mine to tell you which.\"",
+        "at": "2026-12-16T10:54:29.722Z",
+        "day": 8
+      }
+    ],
     "lastTurn": {
-      "narration": "Motet stops where the strand road gives out onto a shelf of wet shingle, a little short of the line the tide has left, and you sit down a body's length from her. The notebook stays shut in your lap. Neither of you speaks. Motet lowers the strap beside her and keeps one hand on the leaf inside her robe, and her lips stay still.\n\nThe water is flat and dark and close to the top of its reach. It laps the stones at your feet without pushing. Marrow works along the wrack line, picks something over, drops it, and settles on a post-stump with its back to the city. You sit on cold shingle with salt drying in your sleeves. After a long while the lapping slows. A thin line of foam hangs on the stones and does not move, and then it slides a hand's width back down the shingle.\n\nMotet breathes out beside you, long and unsteady. She does not take out the leaf. Her thumb is working at the edge of her sleeve, and she watches the foam line go on down the stones. Behind you the lamps of Wellspring burn along the tide wall, and the road you walked by is empty in both directions.",
-      "sceneSummary": "Maren sat on the shingle with Motet Tidewell and Marrow through the turn of the tide, notebook shut, asking and counting nothing.",
+      "narration": "You stay where you are. The notebook stays shut in your lap, and you look at the water and not at her.\n\nThe foam line on the stones stops sliding and begins to creep the other way, a hand's width and then another. The tide has turned. Motet does not say so. She sits through the first of the going-out with her jaw working on the count, six, four, and then her mouth goes still. Her hand comes out of her robe with the leaf in it, and she holds it a moment without opening it.\n\n\"I said I'd bring it,\" she says. \"I didn't say I'd read it at the water.\" She turns it over. \"But she stood here and did nothing, and that was the whole of her work, and I've been sitting here doing nothing and I find I can't tell the difference between that and waiting.\" She breaks the fold with her thumbnail and tips the margin toward the last of the lamplight along the tide wall.\n\nShe reads it low, to the water and not to you. It is the line Ysenkar crowded under the ring, with the hook and pit in its corner, and she gives it as it is written: that the keeping was set whole and left kept, and that whoever comes after counts one short and walks out the same way. Then she reads a second thing, in a smaller hand beneath it that she did not show you on the ledge, and it is a name. She says it once, plainly, the way you would speak the name of someone sleeping in the next room. It is the first keeper's, and nobody in the line has said it aloud before tonight.\n\nMarrow turns on the post-stump and looks at her, and says nothing. Motet folds the leaf along its old crease and lays it on top of the strap, and puts her hand flat over both. \"I'll keep these together,\" she says. \"Shut. The way she did. When it's wanted, it'll be wanted, and I'll know it by then.\" She does not look at you. \"You can write the name down, or not. It isn't mine to tell you which.\"",
+      "sceneSummary": "At the turn of the tide Motet Tidewell broke the leaf's fold, read Ysenkar's margin line and the first keeper's name aloud to the water, then closed it again and took the leaf and strap into her keeping.",
       "choices": [
         {
-          "label": "Quietly take the fear out of the quiet between you, so she can choose without it pressing",
+          "label": "Offer to put a made elegy of the long wait into the shut leaf's keeping, so it carries what Ysenkar's years of waiting were",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "easy",
+          "difficulty": "hard",
+          "abilityId": "made_elegy",
           "intentTags": [
-            "calm",
+            "craft",
             "comfort"
           ],
-          "abilityId": "quiet_the_room",
-          "spend": "conserve",
-          "trivial": false,
-          "novel": true,
-          "_n": 1
+          "spend": "standard",
+          "_n": 3
         },
         {
-          "label": "Stay where you are and let her speak first, if she means to",
+          "label": "Say nothing and keep the notebook shut; let the name stand unwritten between you",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
           "difficulty": "easy",
           "intentTags": [
             "comfort",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
           "trivial": true,
           "_n": 0
         },
         {
-          "label": "Ask Marrow to read the water's edge, in case an ending or a walker's mark is still lying there",
+          "label": "Ask Motet, once and plainly, whether she will tell Sol what was in the margin, or leave it with her",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "difficulty": "easy",
+          "intentTags": [
+            "negotiate",
+            "careful"
+          ],
+          "trivial": true,
+          "_n": 1
+        },
+        {
+          "label": "Ask Marrow what it reads from the water, now that the keeping has been named",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "death_life": -0.2
-          },
           "difficulty": "normal",
           "intentTags": [
             "study",
-            "scout"
+            "careful"
           ],
-          "trivial": false,
           "doneByCraft": "the_attended_end",
           "doneBy": "Marrow",
           "_n": 2
-        },
-        {
-          "label": "Get up and walk the shingle toward the reed-flats, looking for where Ysenkar would have stood",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "normal",
-          "intentTags": [
-            "scout",
-            "travel"
-          ],
-          "abilityId": "solved_route",
-          "spend": "standard",
-          "trivial": false,
-          "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
-      "ledgerEvents": [],
+      "characterDeltas": {
+        "energy": -1,
+        "energyWhy": "a long cold vigil on the shingle"
+      },
       "questUpdates": [],
       "scene": {
-        "setting": "Outdoors on a shelf of wet shingle where the strand road ends beside the water, full dusk, the lamps of Wellspring lit along the tide wall behind. The tide has just stopped rising and is beginning to turn.",
+        "setting": "Outdoors on a shelf of wet shingle where the strand road ends beside the water, full night now, the lamps of Wellspring lit along the tide wall behind. The tide has turned and is slowly going out.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Motet Tidewell",
-            "state": "sitting a body's length from you on the shingle, one hand on the leaf inside her robe, the strap beside her, watching the foam line fall back"
+            "state": "sitting a body's length from you, one hand flat over the folded leaf laid on the strap, the name spoken and her face quiet"
           },
           {
             "name": "Marrow",
-            "state": "perched on a post-stump with its back to the city, facing the water"
+            "state": "perched on the post-stump, turned now toward Motet and silent"
           }
         ],
         "objects": [
           "your shut notebook in your lap",
-          "the walker's leather strap beside Motet",
-          "the closed-ring leaf inside Motet's robe",
-          "a line of foam on the stones, sliding down"
+          "the walker's leather strap with the folded leaf on top of it, under Motet's hand",
+          "a line of foam on the stones, now moving seaward"
         ],
         "threads": [
-          "what Motet will do with the leaf and strap now that the road has ended",
+          "whether you will write the first keeper's name down or leave it unwritten",
           "whether Ysenkar waits at the water, or has already gone"
         ]
       },
@@ -361,83 +355,101 @@
           "op": "update",
           "npcId": "motet-tidewell-brine-stair",
           "here": true,
-          "note": "Sat beside Maren on the shingle through the turn of the tide without speaking; kept the leaf shut."
+          "note": "Broke the leaf's fold at the turn of the tide, read Ysenkar's margin line and the first keeper's name aloud to the water, then closed the leaf and set it on the strap under her hand.",
+          "learned": [
+            "Has now spoken the first keeper's name aloud, the first time anyone in her line has done so",
+            "Will keep the leaf and strap together, shut, as Ysenkar did"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "She wanted the closing to prove a mercy and not a fear, and not to be alone when she read it",
+            "did": "you sat through the turn of the tide with her without asking or counting, and let her speak first"
+          }
         },
         {
           "op": "update",
           "npcId": "marrow",
           "here": true,
-          "note": "Kept watch from a post-stump facing the water while the tide turned."
+          "note": "Turned to watch Motet as the first keeper's name was spoken, and stayed silent."
         }
       ],
-      "timeOps": {
-        "hoursPassed": 1,
-        "why": "sat out the turn of the tide at the water"
-      },
-      "sceneEnded": true,
-      "names": [
+      "factUpdates": [
         {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
+          "op": "came",
+          "id": "due-13",
+          "kept": "kept",
+          "how": "Motet Tidewell brought the leaf to the water at the turn of the tide and opened it there, after saying she would only promise to bring it"
         },
         {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "l",
-          "id": "wellspring",
-          "name": "Wellspring",
-          "said": "Wellspring",
-          "card": "place"
+          "op": "add",
+          "text": "Motet Tidewell broke the closed-ring leaf's fold at the water at the turn of the tide on day 8 and read aloud both Ysenkar's margin line and a smaller line beneath it naming the first keeper; she then closed the leaf and laid it with the walker's strap under her hand to keep together, shut.",
+          "by": "Motet Tidewell",
+          "to": "the closed-ring leaf",
+          "at": "The Strand Road"
         }
       ],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did.",
+          "links": [
+            "motet-tidewell-brine-stair",
+            "ysenkar-vael",
+            "wellspring"
+          ]
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "answered",
+          "id": "m79",
+          "how": "Motet Tidewell opened the leaf at the water and read both Ysenkar's margin line and the first keeper's name aloud, then folded the leaf shut and laid it with the strap under her hand, to be kept together and closed until the work calls for them."
+        }
+      ],
+      "sceneEnded": false,
       "_order": "cheap",
       "_tags": {
-        "tagged": 3,
-        "said": 3,
-        "bare": [],
+        "tagged": 0,
+        "said": 2,
+        "bare": [
+          "Ysenkar",
+          "Motet"
+        ],
         "bad": 0
-      },
-      "_beats": 14,
-      "_engineClosedScene": 14
+      }
     },
     "sceneState": {
-      "setting": "Outdoors on a shelf of wet shingle where the strand road ends beside the water, full dusk, the lamps of Wellspring lit along the tide wall behind. The tide has just stopped rising and is beginning to turn.",
+      "setting": "Outdoors on a shelf of wet shingle where the strand road ends beside the water, full night now, the lamps of Wellspring lit along the tide wall behind. The tide has turned and is slowly going out.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Motet Tidewell",
-          "state": "sitting a body's length from you on the shingle, one hand on the leaf inside her robe, the strap beside her, watching th"
+          "state": "sitting a body's length from you, one hand flat over the folded leaf laid on the strap, the name spoken and her face qui"
         },
         {
           "name": "Marrow",
-          "state": "perched on a post-stump with its back to the city, facing the water"
+          "state": "perched on the post-stump, turned now toward Motet and silent"
         }
       ],
       "objects": [
         "your shut notebook in your lap",
-        "the walker's leather strap beside Motet",
-        "the closed-ring leaf inside Motet's robe",
-        "a line of foam on the stones, sliding down"
+        "the walker's leather strap with the folded leaf on top of it, under Motet's hand",
+        "a line of foam on the stones, now moving seaward"
       ],
       "threads": [
-        "what Motet will do with the leaf and strap now that the road has ended",
+        "whether you will write the first keeper's name down or leave it unwritten",
         "whether Ysenkar waits at the water, or has already gone"
       ]
     },
-    "beats": 0,
+    "beats": 1,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 21,
+    "hour": 22,
     "realAnchor": null,
     "part": 0.25
   },
@@ -698,7 +710,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d8] Read Ysenkar's margin line aloud on the high ledge at Maren's asking, and stopped counting.",
         "[d8] Watched Marrow try and fail to find the next mark down the cold side of the hill; kept the strap and the leaf and said nothing.",
         "[d8] left waiting on the high ledge while you went down the cold side",
         "[d8] Heard Maren's account of the sealed gap without interrupting; her thumb moved once on the leaf and she repeated the margin line to the ledge.",
@@ -707,17 +718,18 @@
         "[d8] Maren told her the twice-tied cord was a kindness, not a fright, and asked where Ysenkar goes; Motet reconsidered the cord and gave Ysenkar's habit of waiting out the tide and walking the strand road.",
         "[d8] Agreed to come down to the water at the turn of the tide with Maren, bringing the strap and the shut leaf; promised to bring the leaf, not to read it there.",
         "[d8] She led the way down the cut steps and onto the strand road, pointing toward the water, without looking back.",
-        "[d8] Sat beside Maren on the shingle through the turn of the tide without speaking; kept the leaf shut."
+        "[d8] Sat beside Maren on the shingle through the turn of the tide without speaking; kept the leaf shut.",
+        "[d8] Broke the leaf's fold at the turn of the tide, read Ysenkar's margin line and the first keeper's name aloud to the water, then closed the leaf and set it on the strap under her hand."
       ],
       "knownFacts": [
-        "Was told by Ysenkar to keep the margin of the closed-ring leaf shut until she stood where the hook was cut, and has kept it shut since the Tide Steps landing",
-        "Was told plainly by Maren what the strap's feeling was made to carry and who it was for",
         "Ysenkar's margin line says the first keeper set the keeping whole, walked out by the cold side of the hill, and left it to be counted one short by whoever came after",
         "The first keeper's road ends at a deliberate seal of newer stone with a cord and hook-and-pit left in its joint, and Maren left it shut.",
         "Motet knew Ysenkar went out by the cold side of the hill but not where it came out, and did not know the gap was a door",
         "Ysenkar waited at the water until the tide turned after every finished keeping, then walked the strand road out of the city",
         "Ysenkar never gave Motet a place, only a habit",
-        "Has never stood where Ysenkar waited out the tide; knew it only as something told."
+        "Has never stood where Ysenkar waited out the tide; knew it only as something told.",
+        "Has now spoken the first keeper's name aloud, the first time anyone in her line has done so",
+        "Will keep the leaf and strap together, shut, as Ysenkar did"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -734,7 +746,7 @@
         "locationId": "wellspring",
         "day": 8
       },
-      "met": 49,
+      "met": 50,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -4269,7 +4281,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 59,
+    "turnsSinceOffer": 60,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -9265,7 +9277,8 @@
           "[d8] The buried walked path crosses the cold-side gully to a rib of old stone; at its foot lies a dressed resting slab beneath a hand-worn pale place, and the rock breathes the same cold air as the chamber above the salt-works.",
           "[d8] The first keeper's road continues past the rib of old stone down the cold side of the hill, marked by a dressed palm-sized stone set at walking-hand height; it ends for now at a broken shelf above a scree fan, from which three ways lead on.",
           "[d8] The first keeper's cold-side road ends at a gap in an old wall at the Broken Shelf, deliberately sealed with newer stone, with a knotted cord and the hook-and-pit mark left in its joint to be found by whoever came next.",
-          "[d8] Maren left the first keeper's sealed gap shut and carried the finding back to Motet Tidewell on the high ledge: the keeping was left whole behind a deliberate seal, and the keeper walked out alive."
+          "[d8] Maren left the first keeper's sealed gap shut and carried the finding back to Motet Tidewell on the high ledge: the keeping was left whole behind a deliberate seal, and the keeper walked out alive.",
+          "[d8] At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did."
         ],
         "links": [
           "pell-anselm",
@@ -10142,18 +10155,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 28.90282678117764,
-    "risky": 2.2723969921427436,
-    "social": 19.821335454628894,
-    "cautious": 17.349034250346,
-    "strategic": 8.907283816765208,
-    "generous": 8.262988313524158,
-    "craft": 1.335746667262222,
-    "carousing": 0.08359398391961176,
-    "patient": 0.841851801518011,
-    "devotion": 0.25650930322681736,
-    "amorous": 0.5078669182305466,
-    "physical": 0.2613633162931382
+    "cerebral": 28.180256111648198,
+    "risky": 2.215587067339175,
+    "social": 20.325802068263172,
+    "cautious": 17.91530839408735,
+    "strategic": 8.684601721346077,
+    "generous": 8.056413605686053,
+    "craft": 1.3023530005806665,
+    "carousing": 0.08150413432162146,
+    "patient": 0.8208055064800607,
+    "devotion": 0.25009657064614693,
+    "amorous": 0.495170245274783,
+    "physical": 0.2548292333858097
   },
   "aptitudes": [
     "silver_tongue",
@@ -10164,7 +10177,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 186,
+  "actionCount": 187,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10466,8 +10479,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797418430639,
-  "rev": 824,
+  "updatedAt": 1797418469722,
+  "rev": 825,
   "corrections": [
     {
       "kind": "purse",
@@ -13355,6 +13368,19 @@
         "motet-tidewell-brine-stair",
         "marrow"
       ]
+    },
+    {
+      "id": "f180",
+      "text": "Motet Tidewell broke the closed-ring leaf's fold at the water at the turn of the tide on day 8 and read aloud both Ysenkar's margin line and a smaller line beneath it naming the first keeper; she then closed the leaf and laid it with the walker's strap under her hand to keep together, shut.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Motet Tidewell",
+      "to": "the closed-ring leaf",
+      "at": "The Strand Road",
+      "saw": [
+        "motet-tidewell-brine-stair",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -14044,13 +14070,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T10:53:48.976Z",
+      "lastAt": "2026-12-16T10:54:29.529Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 195
+      "beats": 196
     }
   ],
-  "_sincePair": 11,
+  "_sincePair": 12,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -14059,22 +14085,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Walk the buried path to the rib of old stone and read the pale worn place at its foot",
-      "summary": "Maren walked the buried path across the cold-side gully to the rib of old stone, found the worn pale place at its foot and a dressed resting slab beneath it, and felt chamber-cold air coming from the rock while the slide crept back over her trail.",
-      "narration": "You leave the sound slab and put your boots on the buried tread. It holds. The path climbs its one low squared step, bends under the upper wall, and runs level across the gully to the rib of old stone, so you walk it the way you would walk a surveyed line, counting paces under your breath. Marrow hops ahead along the sound stone and turns its head each time you hesitate, and the cold air keeps running down the slope into your collar.\n\nAt the foot of the rib you crouch. The pale place is at hand height, a palm-wide patch rubbed smooth and faintly warm against the grey, and when you lay your own hand over it your fingers close into a hollow worn by hands that came before you. Something was set down here and picked up again, over and over, for a long time. Below it, half in the shale, lies a flat slab that was dragged here and dressed on its upper face, and you can see a rest was made. You do not yet see what rested on it, or which way it was carried on.\n\nThen the cold changes. You straighten too fast, and the wind off the rib is not the slope's wind. It comes from the rock itself, steady and thin, and it carries the dry smell of the chamber above the salt-works. Marrow shifts its feet and says nothing. You look back along the path you walked and find the shale has crept a hand's width over the tread behind you; the gully is closing the way you came.",
-      "degree": "partial",
-      "at": "2026-12-16T06:52:14.851Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Marrow, will you fetch my notebook out of that crack before the shale takes it?",
       "summary": "Maren asked Marrow to fetch her notebook from the crack, and it was retrieved unharmed, grit on the cover and nothing torn, as the slide closed another palm's width over the path.",
@@ -14315,20 +14325,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 188,
-    "choices": 187,
-    "characterDeltas": 165,
-    "scene": 187,
-    "npcUpdates": 159,
-    "codexUpdates": 97,
+    "sceneSummary": 189,
+    "choices": 188,
+    "characterDeltas": 166,
+    "scene": 188,
+    "npcUpdates": 160,
+    "codexUpdates": 98,
     "placeUpdates": 49,
     "timeOps": 160,
-    "sceneEnded": 167,
+    "sceneEnded": 168,
     "questUpdates": 74,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 149,
+    "factUpdates": 150,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -14337,20 +14347,20 @@
     "moveTo": 24,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 141,
+    "_tags": 142,
     "ledgerEvents": 5,
     "_beats": 14,
-    "_order": 137,
+    "_order": 138,
     "names": 107,
     "debtOps": 1,
-    "threadOps": 33,
-    "_suggest": 22,
+    "threadOps": 34,
+    "_suggest": 23,
     "gambitApt": 2,
     "deeds": 2,
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 188,
+  "_opTurns": 189,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T05:10:01.565Z",
@@ -14462,7 +14472,7 @@
   },
   "skillUses": {
     "persuade": 45,
-    "careful": 94,
+    "careful": 95,
     "study": 72,
     "scout": 24,
     "travel": 39,
@@ -14484,7 +14494,7 @@
     "analyze": 9,
     "sustain": 3,
     "endure": 3,
-    "comfort": 19,
+    "comfort": 20,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -14820,7 +14830,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 191,
+    "read": 192,
     "found": 2,
     "last": [
       {
@@ -15053,22 +15063,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
-  "_safeFor": 1,
+  "_ideaAgo": 3,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 168,
-    "choices": 635,
-    "fitting": 408,
-    "hardestFits": 135,
-    "hard": 153,
-    "withCompany": 168,
+    "turns": 169,
+    "choices": 639,
+    "fitting": 412,
+    "hardestFits": 136,
+    "hard": 154,
+    "withCompany": 169,
     "theirs": 42,
     "reach": 5
   },
   "_choiceLed": [
-    "",
     "stone_read",
-    "quiet_the_room"
+    "quiet_the_room",
+    "made_elegy"
   ],
   "lean": {
     "lead": "new",
@@ -15523,7 +15533,16 @@
       "saw": [
         "motet-tidewell-brine-stair",
         "marrow"
-      ]
+      ],
+      "came": "kept",
+      "on": {
+        "day": 8,
+        "how": "Motet Tidewell brought the leaf to the water at the turn of the tide and opened it there, after saying she would only promise to bring it",
+        "saw": [
+          "motet-tidewell-brine-stair",
+          "marrow"
+        ]
+      }
     }
   ],
   "_continuity": {
@@ -16843,14 +16862,6 @@
   "_nameTags": [
     {
       "tagged": 2,
-      "said": 3,
-      "bad": 0,
-      "bare": [
-        "Ysenkar"
-      ]
-    },
-    {
-      "tagged": 2,
       "said": 2,
       "bad": 0
     },
@@ -17092,6 +17103,15 @@
       "tagged": 3,
       "said": 3,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Ysenkar",
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -17117,12 +17137,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 74,
-        "costed": 74,
-        "plain": 1608788,
-        "kept": 1306009,
+        "turns": 75,
+        "costed": 75,
+        "plain": 1631626,
+        "kept": 1309573,
         "checked": 74,
-        "read": 3383308,
+        "read": 3445168,
         "out": 3
       }
     },
@@ -19196,15 +19216,16 @@
     },
     {
       "id": "m70",
-      "ask": "who the first keeper was, and whether anyone alive can name them",
+      "ask": "whether you will write the first keeper's name down or leave it unwritten",
       "asks": [
-        "who the first keeper was, and whether anyone alive can name them"
+        "who the first keeper was, and whether anyone alive can name them",
+        "whether you will write the first keeper's name down or leave it unwritten"
       ],
       "day": 7,
-      "beats": 5,
+      "beats": 6,
       "at": "wellspring",
       "room": "The Brine Stair",
-      "on": false,
+      "on": true,
       "seen": 8,
       "is": "mystery",
       "answer": "The first keeper is not named because they chose to leave no name. They set a presence in the pit before the halls were built—finished, whole, complete—and went. Every keeper after, including those who taught Motet and Ysenkar, honors that choice by calling them only 'the hand that stopped counting short.' The silence around the name is itself part of what was kept. To name the first keeper would be to claim knowledge of them as a person, to make them present in a way that contradicts their deliberate absence. The keeping demands that the first act remain untouched by later…",
@@ -19541,7 +19562,7 @@
       "beats": 6,
       "at": "wellspring",
       "room": "The High Ledge",
-      "on": true,
+      "on": false,
       "seen": 8,
       "is": "mystery",
       "answer": "Motet will open the margin line and read what lies written under Ysenkar's seal—the first keeper's true name, or the reason the keeping was made—and she will carry it forward as the next keeper carries what cannot be spoken aloud. The leaf and strap will be kept together as Ysenkar kept them: closed until the work calls for them to be opened again. Motet has stopped counting because Ysenkar's part of the work ended, and now the keeping passes to her hands. The strap carries an elegy worked into it by Maren—a witness to the waiting and the meeting—and the leaf…",
@@ -19576,7 +19597,12 @@
         "Motet Tidewell"
       ],
       "since": 8,
-      "filed": 47
+      "filed": 47,
+      "over": {
+        "day": 8,
+        "by": "told",
+        "how": "Motet Tidewell opened the leaf at the water and read both Ysenkar's margin line and the first keeper's name aloud, then folded the leaf shut and laid it with the strap under her hand, to be kept together and closed until the work calls…"
+      }
     },
     {
       "id": "m80",
@@ -19624,7 +19650,7 @@
   ],
   "_caseNo": 80,
   "_wordsTold": {
-    "tellings": 137,
+    "tellings": 138,
     "said": 8,
     "bare": 8,
     "words": {
@@ -19681,10 +19707,9 @@
       },
       {
         "day": 8,
-        "open": 1,
-        "due": 1,
+        "open": 0,
         "plans": 3,
-        "closed": 16,
+        "closed": 17,
         "told": 3
       }
     ],
@@ -19763,7 +19788,7 @@
     "same": 14,
     "clues": 26,
     "loose": 2,
-    "answered": 17,
+    "answered": 18,
     "letGo": 2,
     "left": 0,
     "cold": 1,
@@ -19772,13 +19797,6 @@
     "read": 282385,
     "wrote": 85053,
     "log": [
-      {
-        "day": 6,
-        "id": "m52",
-        "ask": "whether the last knot can be read without untying it",
-        "is": "bent",
-        "to": "The Thin Door"
-      },
       {
         "day": 6,
         "id": "m53",
@@ -20009,6 +20027,14 @@
         "is": "over",
         "by": "told",
         "beats": 6
+      },
+      {
+        "day": 8,
+        "id": "m79",
+        "ask": "what Motet will do with the leaf and strap now that the road has ended",
+        "is": "over",
+        "by": "told",
+        "beats": 6
       }
     ],
     "bent": 16
@@ -20025,10 +20051,10 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797418379222,
+  "syncedAt": 1797418430639,
   "_opLedger": {
     "threadOps": {
-      "applied": 37,
+      "applied": 38,
       "rejected": 2,
       "lastWhy": "rejected-not-shown"
     },
@@ -20050,7 +20076,7 @@
         "over": true
       }
     },
-    "n": 128,
+    "n": 129,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 130,
     "asked": 128,
@@ -20757,11 +20783,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "the high ledge"
@@ -20799,6 +20820,11 @@
       "odd": [
         "the water"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
   ],
   "chronicleCache": {
@@ -20893,11 +20919,5 @@
         "rolled": 8
       }
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

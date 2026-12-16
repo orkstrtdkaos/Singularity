@@ -2102,7 +2102,8 @@ console.log("\n── §171 · the repair note measures the state ──");
       // ⚠️ CCODE-772 adds `passageOps`: who agreed to carry them, written to `character.passage`, which the fingerprint reads whole like any other field
       "passageOps",
       "threadOps",   // CCODE-824: what a telling did with an open question, written to `character.caseFiles`; never from a question
-      "mindOps"].includes(f)), fams171.join(","));   // CCODE-808: and a mind taken or freed, never from a question
+      "mindOps",   // CCODE-808: and a mind taken or freed, never from a question
+      "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
 
 /* ══════════ §172 — A BEAT'S BOOKKEEPING THAT DID NOT LAND IS RESTATED, NOT LOST (Erik 2026-09-12: "make sure I don't lose anything") ══════════ */
@@ -42658,7 +42659,7 @@ console.log("\n── §512 · the GM's prompt in fixed slots, behind a switch (
     recentTurns: [{ narration: "n", summary: "s", player: "p" }], region: { activeEvents: [{ summaryForGM: "a fair" }] }, sceneState: { npcsPresent: [{ name: "Pell" }] }, threatToPlayer: { marked: true, known: [], unseen: 1, scenes: [] }, guardiansDetail: { marked: true, note: "nobody came", guardians: [] }, reachableDeadDetail: [], undeadDetail: { undead: [], couldContinue: [] }, arcMoodDetail: ["low"], benchDetail: { onTheCard: [] }, housesHereDetail: { houses: [] },
     bookkeepingRestate: { instruction: "LAST BEAT'S BOOKKEEPING DID NOT LAND" }, resolution: { degree: "success", roll: 12, chance: 60, crafts: [], action: { label: "Press Corvin", idea: { name: "Quill", says: "Try the back door" } } }, ideaDetail: { name: "Quill", says: "Try the back door" } };
   const ctx = { ...own }; for (const r of GM_CONTEXT) if (!(r.key in ctx)) ctx[r.key] = `what ${r.key} says`;
-  const SINCE = ["WHAT BECAME OF WHAT THEY LEFT", "COMING BACK", "THE SHOPS HERE TODAY"];   // rows that came later (CCODE-828): new ones stand before the player's words until the order is settled
+  const SINCE = ["WHAT BECAME OF WHAT THEY LEFT", "COMING BACK", "THE SHOPS HERE TODAY", "CRAFTS THAT ARE UP"];   // CCODE-924: what is up   // rows that came later (CCODE-828): new ones stand before the player's words until the order is settled
   const heads = l => l.map(PL.partName), t = G.tierParts(ctx), s = G.tierParts(ctx, "slots"), sorted = l => [...l].sort().join("\n~\n");
 
   check("§512: every row of the registry says its slot and how often it changes", GM_CONTEXT.every(r => places.includes(r.slot) && Object.hasOwn(S.CHANGES, r.changes)), GM_CONTEXT.filter(r => !places.includes(r.slot) || !S.CHANGES[r.changes]).map(r => r.key));
@@ -46024,9 +46025,10 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   check("§599: …and a narrow loss, inside the partial band, is the partial: the five ways it lands keep their meaning", odd.partialPct > 0 && odd.pct + odd.partialPct < 100 && Math.abs(odd.win + odd.partial + odd.lose - 1) < 1e-9);
   const person = { name: "Captain Arvel", short: "Arvel", sheet: { attributes: { social: 5, mental: 4 }, subAttributes: { presence: 6, insight: 4 } },
     skills: [{ id: "a", function: "resist", attribute: "social", subAttribute: "presence", rank: 2 }, { id: "b", function: "reveal", attribute: "mental", subAttribute: "insight", rank: 3 }] };   // CCODE-922: a craft counts by what it is for
-  const stand = O599.resistStack(person, { tags: ["persuade"] }, rules), bare = O599.resistStack({ ...person, skills: [] }, { tags: ["persuade"] }, rules);
-  check("§599: THEIR side is their own odds at resisting, from their own sheet and their best craft for resisting it (CCODE-922), with no band (the band is the task's)",
-    stand.subAttribute === "presence" && stand.rank === 2 && stand.raw === bare.raw + 2 * rules.baseChance.abilityLevelBonus && !stand.breakdown.components.some(c => /easy|normal|hard/.test(c.label)), JSON.stringify([stand.raw, bare.raw, stand.rank]));
+  // ⛔ CCODE-924 (Erik: "just because someone HAS a skill doesn't mean they have it active"): a craft they only know is not in it; one that is up is
+  const stand = O599.resistStack(person, { tags: ["persuade"] }, rules, null, { counted: [{ id: "a", name: "Iron Calm", rank: 2, why: "up", until: 30 }] }), bare = O599.resistStack(person, { tags: ["persuade"] }, rules);
+  check("§599: THEIR side is their own odds at resisting, from their own sheet and only a craft that is up or always on (CCODE-924), with no band (the band is the task's)",
+    stand.subAttribute === "presence" && bare.rank === 0 && !bare.craft && stand.rank === 2 && stand.craft?.why === "up" && stand.raw === bare.raw + 2 * rules.baseChance.abilityLevelBonus && !stand.breakdown.components.some(c => /easy|normal|hard/.test(c.label)), JSON.stringify([stand.raw, bare.raw, stand.rank, bare.rank]));
   const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, d = n => (n - 1) / 100 + 0.0001;
   const me = { character: { attributes: { social: 6 }, subAttributes: { presence: 6 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "presence", tags: ["persuade"], axes: {}, difficulty: "normal", opposer: { id: "cpt", name: "Captain Arvel", level: 12 } }, location: null, rules };
   const mine = R599.successChance({ ...me }), them = { ...stand, raw: mine, chance: mine, id: "cpt", name: "Captain Arvel", level: 12 };
@@ -46044,16 +46046,16 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   const easyAgainst = R599.successChance({ character: green, action: { label: "x", attribute: "social", subAttribute: "presence", tags: [], axes: {}, difficulty: "easy", opposer: { id: "x", name: "x" } }, location: null, rules });
   check("§599: with somebody rolling against it an easy act has no floor and their own trade is not made easy (P6, P17: 'never with an opponent in it')", easyAlone === 65 && easyAgainst < 65, `${easyAlone} ${easyAgainst}`);
   check("§599: the button, its order and the roll read ONE answer: the odds of beating them, and the roll is the opposed roll for whoever does the work; the asking never is",
-    /const alone = successChance\(ctx\), them = action\.opposer \? themFor\(action\) : null;/.test(A599) && /const odds = againstOdds\(alone, ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A599) && /return odds\.pct;/.test(A599)
-    && /const them916 = !refused874 && action\.opposer \? themFor\(action\) : null, roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A599)
+    /const alone = successChance\(ctx\), them = action\.opposer \? themFor\(action, helper \? helperCrafts\(helper\) : sp\.crafts\) : null;/.test(A599) && /const myRaw = ctx\._breakdown\?\.clampedFrom \?\? alone, odds = againstOdds\(alone, myRaw, them\.raw, rules\);/.test(A599) && /return pct;/.test(A599)
+    && /const them916 = !refused874 && action\.opposer \? themFor\(action, helper874 \? helperCrafts\(helper874\) : spend\.crafts\) : null, roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A599)
     && /helper874 \? roll916\(\{ character: helper874\.body/.test(A599) && /equipmentBonus: helperGear\(helper874\) \}\) : roll916\(\{ character, action, location/.test(A599)
     && /partialBand: action\._contest \? action\._contest\.partialPct : rules\.d100\?\.partialBand/.test(A599));
   check("§599: the receipt says who rolled against it, both rolls, and who beat theirs; the button says how they resist and how often you beat them",
     /function opposedLineHtml\(r\) \{/.test(A599) && /\$\{ask896\}\$\{opposedLineHtml\(r\)\}/.test(A599) && /\$\{hand \|\| "You"\} \$\{by\(o\.myMargin\)\}, \$\{first\} \$\{by\(o\.margin\)\}: \$\{verdict\}/.test(A599)
-    && /rolls against you\$\{k \? `, \$\{esc\(k\.them\.how\)\} with their/.test(A599) && /you beat them about \$\{k\.shown\} times in 100/.test(A599) && /shown: Math\.max\(rules\.d100\?\.floorChance \?\? 5, Math\.min\(rules\.d100\?\.ceilingChance \?\? 95, odds\.pct\)\)/.test(A599));
+    && /rolls against you, \$\{t\.how\} with their \$\{t\.resist \|\| "own skill"\}/.test(A599) && /you beat them about \$\{k\.reflex \? k\.without : k\.shown\} times in 100/.test(A599) && /const shown = n => Math\.max\(rules\.d100\?\.floorChance \?\? 5, Math\.min\(rules\.d100\?\.ceilingChance \?\? 95, n\)\);/.test(A599) && /pct, shown: shown\(pct\), without: shown\(odds\.pct\),/.test(A599));
   // Aevi's F344 (S58): "Why this number?" said "You succeed on 49 or under… SUCCESS" over a contest, where a 16 against 13 can win; and a helper's roll read "You made it by"
   const fn599 = (name, args) => { const i = A599.indexOf(`function ${name}(`), j = A599.indexOf("\n}\n", i) + 2; return new Function(...args, `${A599.slice(i, j)}\nreturn ${name};`); };
-  let pop599 = "", fight599 = true; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays", "activeEnc"])(t => { pop599 = t; }, () => "", () => fight599), line599 = fn599("opposedLineHtml", ["esc"])(x => String(x));
+  let pop599 = "", fight599 = true; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays", "activeEnc"])(t => { pop599 = t; }, () => "", () => fight599), line599 = fn599("opposedLineHtml", ["esc", "reflexWords"])(x => String(x), fn599("reflexWords", [])());
   const egan = { name: "Egan Rubbelow", level: 7, resist: "presence", how: "standing firm", roll: 60, raw: 40, margin: -20, myRaw: 13, myMargin: -3, odds: 26 };
   why599({ total: 13, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 16, degree: "success", contest: egan });
   const over = pop599; why599({ total: 49, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 23, degree: "success" });
@@ -46159,7 +46161,7 @@ console.log("\n── §603 · a person against an act can only make it harder; 
   for (let i = 0; i < N; i++) if (/success/.test(O603.resolveAgainst({ ...me }, carol, rng).degree)) wins++;
   check("§603: …and over 20,000 rolls against a weak person it lands as often as the character's own number, not more", Math.abs(Math.round(wins / N * 100) - mine) <= 2, `${Math.round(wins / N * 100)} vs ${mine}`);
   check("§603: the button, its order and the roll ask the one question (`againstOdds` / `resolveAgainst`); the button says when they are no match and your own odds hold",
-    /const odds = againstOdds\(alone, ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A603) && /roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A603)
+    /const myRaw = ctx\._breakdown\?\.clampedFrom \?\? alone, odds = againstOdds\(alone, myRaw, them\.raw, rules\);/.test(A603) && /roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A603)
     && /is working against this, but is no match for you here/.test(A603) && /: your own odds hold/.test(A603) && !/resolveOpposed\(ctx, them916\)/.test(A603));
   check("§603: the receipt and the storyteller say they were in the way, outmatched, and that the roll was the character's own",
     /if \(o\.noMatch\) return `<div class="roll-affinity against-line">Against \$\{esc\(o\.name\)\}/.test(A603) && /no match for this/.test(A603)
@@ -46361,11 +46363,11 @@ console.log("\n── §606 · the craft each side uses and the gear they carry 
   const skills = [{ id: "slap", name: "Open Hand", function: "strike", attribute: "social", subAttribute: "presence", rank: 3 }, { id: "wall", name: "Felt Wall", function: "reveal", attribute: "mental", subAttribute: "reason", rank: 1 },
     { id: "hold", name: "Stand Fast", function: "resist", attribute: "social", subAttribute: "presence", rank: 2 }, { id: "run", name: "Light Feet", function: "move", attribute: "physical", subAttribute: "agility", rank: 2 }];
   const p = { name: "Corv", sheet, skills };
-  const see = O606.resistCraft(p, O606.resistWith({ tags: ["deceive"] }), sb), firm = O606.resistCraft(p, O606.resistWith({ tags: ["persuade"] }), sb);
-  const ground = O606.resistCraft(p, O606.resistWith({ attribute: "physical", subAttribute: "agility", tags: ["travel"] }), sb), noStrike = O606.resistCraft({ ...p, skills: skills.filter(s => s.id === "slap") }, O606.resistWith({ tags: ["persuade"] }), sb);
-  check("§606: ⛔ THEIR CRAFT IS ONE FOR RESISTING, chosen by what it is for, from the fight's own lists: a reading craft sees through a lie, a guarding craft stands firm, and on its own ground anything but an attack",
-    see?.name === "Felt Wall" && see.function === "reveal" && firm?.name === "Stand Fast" && firm.rank === 2 && ground?.name === "Light Feet" && noStrike === null
-    && sb.engine.senseStep.senseFunctions.includes("reveal") && sb.engine.functionMatchup.defensiveFunctions.includes("resist"), JSON.stringify([see, firm, ground, noStrike]));
+  // ⛔ CCODE-924 (Erik, 12-16: "just because someone HAS a skill doesn't mean they have it active. so using a skill on someone usually doesn't get a skill
+  // as part of the resist"): the pick of their best craft for resisting, by what it is for, is gone. A craft counts when it is up, always on, or thrown up by reflex (§608).
+  const firm = O606.resistStack(p, { tags: ["persuade"] }, rules, sb), see = O606.resistStack(p, { tags: ["deceive"] }, rules, sb);
+  check("§606: ⛔ A CRAFT THEY ONLY KNOW IS NOT IN THEIR ROLL (CCODE-924): Stand Fast and Felt Wall on their sheet, and neither stands against a plea or a lie unless it is up",
+    !("resistCraft" in O606) && firm.craft === null && see.craft === null && firm.rank === 0 && see.rank === 0, JSON.stringify([firm.craft, see.craft]));
   const lens = { name: "Warden's Ash", bonusTags: ["investigate"] }, boots = { name: "Climbing Boots", bonusTags: ["climb"] }, plate = { name: "Warded Brigandine", bonusTags: ["ward"] };
   const withGear = (inv, act) => O606.resistStack({ ...p, inventory: inv }, act, rules, sb), bare = (act) => O606.resistStack(p, act, rules, sb);
   const lie = { tags: ["deceive"] }, race = { attribute: "physical", subAttribute: "agility", tags: ["climb"] }, plea = { tags: ["persuade"] };
@@ -46377,14 +46379,14 @@ console.log("\n── §606 · the craft each side uses and the gear they carry 
   const person = J606.jobPersonFor({ npcRegistry: { corv: { name: "Corv", status: "active" } } }, "corv", stub), me = J606.jobPersonFor({ name: "Vell", level: 13, inventory: [boots] }, "player", { content: { rules } });
   check("§606: a person's body for the dice keeps what their fight sheet carries, and yours keeps your pack (`jobPersonFor`)", person?.inventory?.[0]?.name === "Warden's Ash" && me?.inventory?.[0]?.name === "Climbing Boots", JSON.stringify([person?.inventory, me?.inventory]));
   check("§606: the app reads their craft from the fight's own rules, and a helper doing your work rolls with their own tools, on the button and on the roll",
-    /resistStack\(p, action, CONTENT\.rules, CONTENT\.skillBattle\)/.test(A606) && /function helperGear\(helper\) \{ try \{ return equipmentBonus\(helper\.body, helper\.action\?\.tags \|\| \[\], CONTENT\.rules, helper\.action\?\.attribute\)\.bonus/.test(A606)
+    /resistAgainst\(p, action, CONTENT\.rules, CONTENT\.skillBattle, \{ working: workingFor\(crafts\), catalog: fullCatalog\(\), now: nowHours\(\), \.\.\.wardTables\(\) \}\)/.test(A606) && /function helperGear\(helper\) \{ try \{ return equipmentBonus\(helper\.body, helper\.action\?\.tags \|\| \[\], CONTENT\.rules, helper\.action\?\.attribute\)\.bonus/.test(A606)
     && /aptitudeMods: \{\}, equipmentBonus: helperGear\(helper\) \}/.test(A606) && /aptitudeMods: \{\}, equipmentBonus: helperGear\(helper874\) \}/.test(A606) && /level: person\.level, inventory: person\.inventory \|\| \[\] \}/.test(A606));
   const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, d = n => (n - 1) / 100 + 0.0001;
-  const them = { ...withGear([lens], lie), id: "corv", name: "Corv", level: 9 }, ctx = { character: { attributes: { social: 5 }, subAttributes: { rapport: 5 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "rapport", tags: ["deceive"], axes: {}, difficulty: "normal", opposer: { id: "corv", name: "Corv" } }, location: null, rules };
+  const them = { ...O606.resistStack({ ...p, inventory: [lens] }, lie, rules, sb, { counted: [{ id: "wall", name: "Felt Wall", rank: 1, why: "up", until: 40 }] }), id: "corv", name: "Corv", level: 9 }, ctx = { character: { attributes: { social: 5 }, subAttributes: { rapport: 5 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "rapport", tags: ["deceive"], axes: {}, difficulty: "normal", opposer: { id: "corv", name: "Corv" } }, location: null, rules };
   const r = O606.resolveOpposed(ctx, them, seq([d(50), d(50), d(99)]));
   check("§606: the receipt, the button and the storyteller say what they resisted with: the craft and the gear",
-    r.opposed.craft === "Felt Wall" && r.opposed.gear === "Warden's Ash" && /\$\{o\.craft \? ` and \$\{esc\(o\.craft\)\}` : ""\}\$\{o\.gear \? `, with \$\{esc\(o\.gear\)\}` : ""\}: d100/.test(A606)
-    && /\$\{k\.them\.craft \? ` and \$\{esc\(k\.them\.craft\)\}` : ""\}\$\{k\.them\.gear \? `, with \$\{esc\(k\.them\.gear\)\}` : ""\}/.test(A606)
+    r.opposed.craft === "Felt Wall" && r.opposed.craftWhy === "up" && r.opposed.gear === "Warden's Ash" && /\$\{o\.craft \? ` and \$\{esc\(o\.craft\)\}\$\{o\.craftWhy === "always on" \? ", which is always on" : o\.craftWhy === "up" \? ", which they had up" : ""\}` : ""\}\$\{o\.gear \? `, with \$\{esc\(o\.gear\)\}` : ""\}: d100/.test(A606)
+    && /gear = t\.gear \? `, with \$\{t\.gear\}` : "", craft = t\.craft \? ` and \$\{t\.craft\}\$\{craftWhyWords\(t\.craftWhy, t\.craftUntil\)\}` : "";/.test(A606)
     && /\$\{resolution\.opposed\.craft \? ` and \$\{resolution\.opposed\.craft\}` : ""\}\$\{resolution\.opposed\.gear \? `, with \$\{resolution\.opposed\.gear\}` : ""\}/.test(G606), JSON.stringify(r.opposed));
 }
 
@@ -46426,6 +46428,105 @@ console.log("\n── §607 · the fixed rules are kept for everyone, and every 
   const said = S607.ordersSaid({ since: "x", by: { cheap: { turns: 3, costed: 3, plain: 60000, read: 90000, kept: 52000, midKept: 4000, midCosted: 2 } } }).rows[0];
   check("§607: the developer page says what each telling wrote to the cache, and what it wrote after a session's first (the spec's target, under 3k), off the replies' own counts",
     said.wrote === 17333 && said.wroteMid === 2000 && /midKept: cost\.kept \|\| 0, midCosted: 1/.test(A607) && /Written to the cache: about/.test(A607));
+}
+
+/* ═════ §608 — WHAT IS UP: A CRAFT HELD RUNNING UNTIL IT RUNS OUT, AND A WARD THROWN UP BY REFLEX (CCODE-924) ═════ */
+// Erik 12-16: "items and skills should have indications on what they're for and what they ward against... just because someone HAS a skill
+// doesn't mean they have it active. so using a skill on someone usually doesn't get a skill as part of the resist. worn items would be a constant
+// effect and some skills are meant to be active long duration, so we'll need a status tracker (similar to the fights tracking active skills).
+// well trained people might have a good chance at throwing up a ward reflexively on sensing a skill being used on them."
+console.log("\n── §608 · what is up: a craft held running until it runs out, and a ward thrown up by reflex (CCODE-924) ──");
+{
+  const { loadContentHeadless: lc608 } = await import("./headless_content.mjs");
+  const C608 = await lc608(), cat = C608.abilities, rules = C608.rules, sb = C608.skillBattle, cm = rules.craftMechanics, families = rules.damageFamilies || cm?.damageFamilies || null;
+  const U = await import("../engine/activecrafts.js"), O608 = await import("../engine/opposed.js"), BT = await import("../engine/battle_turn.js"), SB608 = await import("../engine/skill_battle.js");
+  const A608 = rd("app.js"), G608 = rd("engine/gm.js"), GR = await import("../engine/gm_registry.js"), GM608 = await import("../engine/gm.js");
+  const cfg = U.upCfg(rules), w = id => U.workingOf([{ id, level: 1 }], cat);
+
+  // 1 · the tracker: a craft is up from now until its own duration runs out, on the world clock
+  const held = U.upEntry(cat.held_truth, { rank: 1, now: 100, source: "told", cm, cfg }), short = U.upEntry(cat.held_truth, { rank: 1, now: 100, hours: 3, cm, cfg }), long = U.upEntry(cat.held_truth, { rank: 1, now: 100, hours: 999, cm, cfg });
+  check("§608: a craft that is up holds as long as its own duration at its rank, in hours (`mechanic.duration`, as claims.js reads it); the telling may hold it for less, never more",
+    held.until - held.since === U.craftHours(cat.held_truth, 1, cm) && U.craftHours(cat.held_truth, 2, cm) > U.craftHours(cat.held_truth, 1, cm) && short.until === 103 && long.until === held.until && held.function === "resist",
+    JSON.stringify([held, short.until, long.until]));
+  const a = U.upEntry(cat.true_ground, { rank: 1, now: 0, cm, cfg }), b = U.upEntry(cat.blaze_wall, { rank: 1, now: 0, cm, cfg }), c = U.upEntry(cat.held_truth, { rank: 1, now: 0, cm, cfg }), d = U.upEntry(cat.unmoving_mind, { rank: 1, now: 0, cm, cfg });
+  let list = U.raiseUp([], a, 0, cfg); list = U.raiseUp(list, b, 0, cfg); list = U.raiseUp(list, U.upEntry(cat.true_ground, { rank: 1, now: 1, cm, cfg }), 1, cfg);
+  const four = U.raiseUp(U.raiseUp(list, c, 1, cfg), d, 1, cfg);
+  check("§608: the same craft raised again refreshes rather than stacking, three are up at most as a fight keeps three, the oldest let go; and one that ran out is gone",
+    list.length === 2 && list.filter(e => e.id === "true_ground").length === 1 && list.at(-1).since === 1 && four.length === cfg.max && cfg.max === 3 && !four.some(e => e.id === "blaze_wall")
+    && U.liveUp(four, 1e9).length === 0 && U.dropUp(four, "held_truth", 1).every(e => e.id !== "held_truth"), JSON.stringify(four.map(e => e.id)));
+
+  // 2 · what answers what: the craft says what it is for and what it wards against
+  const ward = U.upEntry(cat.blaze_wall, { rank: 1, now: 0, cm, cfg }), untyped = { ...ward, wardTypes: null };
+  check("§608: ⛔ A CRAFT ANSWERS WHAT IT IS FOR: resist withstands any working; a typed ward answers only the kinds it names (Blaze Wall: a thrown edge, never Majesty); one that names none answers any",
+    U.answers(c, w("majesty")) && U.answers(c, w("weight_of_truth")) && U.answers(ward, w("thrown_edge")) && !U.answers(ward, w("majesty")) && !U.answers(ward, w("weight_of_truth"))
+    && U.answers(untyped, w("majesty")) && !U.answers(c, []), JSON.stringify([ward.function, ward.wardTypes, w("thrown_edge")[0].kinds, w("majesty")[0].kinds]));
+
+  // 3 · ⛔ a craft they only know is not in their roll; one always on, or up, is
+  const sheet = { attributes: { social: 5, mental: 4, physical: 3 }, subAttributes: { presence: 5, insight: 4 } };
+  const ilse = { name: "Ilse", sheet, skills: [{ id: "held_truth", name: "Held Truth", function: "resist", rank: 1 }], inventory: [] };
+  const plea = { attribute: "social", subAttribute: "rapport", tags: ["persuade"] }, at = (p, id, now = 50) => O608.resistAgainst(p, plea, rules, sb, { working: id ? w(id) : [], catalog: cat, now, families, cm });
+  const plain = at(ilse, null), mind = at(ilse, "useful_lie"), nomind = at(ilse, "weight_of_truth");
+  const up = at({ ...ilse, upCrafts: [U.upEntry(cat.true_ground, { rank: 2, now: 40, cm, cfg })] }, "weight_of_truth", 41), gone = at({ ...ilse, upCrafts: [U.upEntry(cat.true_ground, { rank: 2, now: 40, cm, cfg })] }, "weight_of_truth", 400);
+  check("§608: ⛔ KNOWING A CRAFT IS NOT HAVING IT UP: asked plainly, Ilse resists with her own sheet; Held Truth, written to keep a mind its own, counts \"always on\" against a working that reaches a mind, and nothing else she knows does",
+    !plain.craft && !plain.reflex && mind.craft?.name === "Held Truth" && mind.craft.why === "always on" && mind.raw === plain.raw + rules.baseChance.abilityLevelBonus && !nomind.craft, JSON.stringify([plain.raw, mind.craft, nomind.craft]));
+  check("§608: a craft on their tracker counts while it is up, and when it has run out they are back to their own sheet",
+    up.craft?.name === "True Ground" && up.craft.why === "up" && up.craft.until === 46 && up.raw === plain.raw + 2 * rules.baseChance.abilityLevelBonus && !gone.craft, JSON.stringify([up.craft, gone.craft]));
+
+  // 4 · the reflex: they feel it coming (the fight's passive read), then the ward goes up by how well trained they are
+  const guard = { name: "Corv", sheet, skills: [{ id: "blaze_wall", name: "Blaze Wall", function: "ward", rank: 2 }] };
+  const rf = U.reflexFor(guard, w("thrown_edge"), { catalog: cat, families, now: 0, cm, cfg }), noRf = U.reflexFor(guard, w("majesty"), { catalog: cat, families, now: 0, cm, cfg });
+  const hid = U.reflexFor({ ...guard, skills: [{ id: "held_truth", function: "resist", rank: 1 }] }, w("false_stance"), { catalog: cat, families, now: 0, cm, cfg }), open = U.reflexFor({ ...guard, skills: [{ id: "held_truth", function: "resist", rank: 1 }] }, w("thrown_edge"), { catalog: cat, families, now: 0, cm, cfg });
+  check("§608: ⛔ THE REFLEX: they feel a working at 40 + their sharpest attribute × 3, less its tier × 6 when it is made to hide; the ward goes up at 20 a rank; only a guarding craft that answers it",
+    rf?.craft.name === "Blaze Wall" && rf.sense === 40 + 5 * 3 && rf.raise === 40 && rf.chance === Math.round(55 * 40 / 100) && noRf === null
+    && hid.sense === open.sense - cat.false_stance.tier * 6 && cfg.reflex.perRank === 20, JSON.stringify([rf && { s: rf.sense, r: rf.raise, c: rf.chance }, noRf, hid?.sense, open?.sense]));
+  const them = { ...O608.resistAgainst(guard, plea, rules, sb, { working: w("thrown_edge"), catalog: cat, now: 0, families, cm }), id: "corv", name: "Corv", level: 9 };
+  const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, dd = n => (n - 1) / 100 + 0.0001;
+  const me = { character: { attributes: { social: 4 }, subAttributes: { rapport: 4 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "rapport", tags: ["persuade"], axes: {}, difficulty: "normal", opposer: { id: "corv", name: "Corv" } }, location: null, rules };
+  const got = O608.resolveAgainst({ ...me }, them, seq([dd(10), dd(10), dd(50), dd(50), dd(99)])), felt = O608.resolveAgainst({ ...me }, them, seq([dd(10), dd(90), dd(50), dd(50), dd(99)])), never = O608.resolveAgainst({ ...me }, them, seq([dd(99), dd(50), dd(50), dd(99)]));
+  check("§608: the reflex is rolled first: they felt it and got the ward up (it counts in this roll), felt it but were too slow, or never felt it; the receipt keeps which",
+    them.reflex?.with?.craft?.why === "reflex" && them.reflex.with.raw > them.raw && got.opposed.reflex?.raised === true && got.opposed.reflex.until != null
+    && felt.opposed.reflex?.sensed === true && felt.opposed.reflex.raised === false && never.opposed.reflex?.sensed === false,
+    JSON.stringify([got.opposed.reflex, felt.opposed.reflex, never.opposed.reflex]));
+
+  // 5 · the fight: a guard still standing at the end stays up on whoever raised it
+  const ch = { npcRegistry: { corv: { name: "Corv" } }, activeEncounter: { state: { effects: [
+    { kind: "warded", side: "player", roundsLeft: 2, craft: { id: "blaze_wall", name: "Blaze Wall", function: "ward", rank: 1 } },
+    { kind: "braced", side: "opponent", roundsLeft: 1, craft: { id: "held_truth", name: "Held Truth", function: "resist", rank: 1 } },
+    { kind: "guard up", side: "player", roundsLeft: 0, craft: { id: "true_ground", name: "True Ground", function: "shield", rank: 1 } },
+    { kind: "pressed", side: "player", roundsLeft: 2, craft: { id: "thrown_edge", name: "Thrown Edge", function: "strike", rank: 1 } }] } } };
+  BT.carryGuardsOut(ch, { opponent: { _person: "corv" } }, { now: 10, catalog: cat, rules });
+  check("§608: ⛔ A GUARD STILL STANDING WHEN A FIGHT ENDS STAYS UP, for its craft's hours: yours on you, theirs on them; one already spent, or a strike, does not",
+    ch.upCrafts?.length === 1 && ch.upCrafts[0].id === "blaze_wall" && ch.upCrafts[0].source === "fight" && ch.npcRegistry.corv.upCrafts?.[0]?.id === "held_truth"
+    && /craft: \{ id: String\(decl\.id\), name: decl\.name \|\| String\(decl\.id\), function: decl\.function \|\| null/.test(rd("engine/skill_battle.js"))
+    && /now: nowHours\(\), effects: rr\.state\?\.effects \|\| null \}\);/.test(A608) && /\}\)\(\), now: nowHours\(\) \}\);/.test(A608), JSON.stringify([ch.upCrafts, ch.npcRegistry.corv.upCrafts]));
+
+  // 6 · who else sets it: a roll, and the telling
+  check("§608: a ward thrown up by reflex stays up on them, and a guarding craft you spend on your own act stays up on you when it works; the receipt says what is up and for how long",
+    /if \(x\?\.raised && reg && them\.reflex\?\.entry\) \{ reg\.upCrafts = raiseUp\(/.test(A608) && /if \(mine && \/success\|partial\/\.test\(resolution\?\.degree \|\| ""\)\) \{/.test(A608)
+    && /craftsUpAfter\(resolution, \{ them: them916, spend, mine: usesAbility && !helper874 \}\);/.test(A608) && /\$\{opposedLineHtml\(r\)\}\$\{upLineHtml\(r\)\}/.test(A608));
+  check("§608: ⛔ THE TELLING RAISES A CRAFT OR LETS IT GO (`craftOps`), only one the person has, applied with the turn's other writes and never from a question",
+    /"craftOps": \[\{"op": "up\|down"/.test(G608) && /"craftOps": A CRAFT HELD UP \(CCODE-924\)\. Knowing a craft is not having it running\./.test(G608)
+    && GM608.SALVAGEABLE_OPS.includes("craftOps") && GM608.ASK_FORBIDDEN.includes("craftOps") && /if \(!ask\) applyStep\("craftOps", \(\) => craftOpsLand\(turn\.craftOps \|\| \[\]\)\);/.test(A608)
+    && /if \(!has\) \{ console\.warn\(`\[craftOps\]/.test(A608));
+  const row = GR.GM_CONTEXT.find(r => r.key === "upDetail");
+  check("§608: the storyteller is told what is up on the character and on everybody here, what each does and how long it holds, and the reflex in a roll",
+    row?.slot === "people" && /CRAFTS THAT ARE UP/.test(row.say("x")) && /upDetail: upForGM\(\)/.test(A608) && /A craft somebody only knows is not up\./.test(A608)
+    && /REFLEX: \$\{resolution\.opposed\.name\} \$\{rx\.raised \? `felt the working coming and got/.test(G608) && /UP NOW: /.test(G608));
+
+  // 6b · found on the way: a person named against a choice was taken off it by the mind's own cleanup, in every turn with no mind held
+  const M608 = await import("../engine/mindheld.js"), list608 = { choices: [{ label: "a", against: "ilse-corvane-hathe" }, { label: "b", against: true }] }; M608.choicesHeld({ name: "Vell" }, list608);
+  check("§608: ⛔ A PERSON NAMED AGAINST A CHOICE STAYS ON IT (CCODE-915's `against`); only a swayed mind's true-or-false mark is taken off when no mind is swayed",
+    list608.choices[0].against === "ilse-corvane-hathe" && !("against" in list608.choices[1]), JSON.stringify(list608.choices));
+
+  // 7 · on the cards, and in words
+  check("§608: what is up shows on their page and on your sheet, in words: what it does and how long it holds yet",
+    /function upHtml\(rec\)/.test(A608) && /part\("What you've told them", w\.told\) \+ upHtml\(rec\);/.test(A608) && />What you have up<\/h3>/.test(A608)
+    && U.upLine(U.upEntry(cat.blaze_wall, { rank: 1, now: 0, cm, cfg }), 0).startsWith("Blaze Wall (rank 1): a shield against physical") && U.upWhat(c) === "withstands any working"
+    && U.hoursLeftWords({ until: 5 }, 0) === "about 5 more hours" && U.hoursLeftWords({ until: 30 }, 0) === "about a day more");
+  check("§608: the button says a reflex both ways, and the order and the roll weigh the two by how likely the ward is to go up",
+    /If they feel your working coming and get \$\{k\.reflex\.craft\} up in time/.test(A608) && /const pct = rf \? Math\.round\(\(1 - p\) \* odds\.pct \+ p \* withWard\.pct\) : odds\.pct;/.test(A608));
+  check("§608: the numbers are Aevi's and Erik's to tune: `opposed` in resolution.json, read by `upCfg`",
+    rules.opposed?.max === cfg.max && rules.opposed?.reflex?.perRank === cfg.reflex.perRank && Array.isArray(rules.opposed?.guardFunctions) && U.upCfg({ opposed: { reflex: { perRank: 10 } } }).reflex.senseBase === 40);
 }
 
 /* ══════════ REPORT ══════════ */

@@ -648,9 +648,9 @@ contribute to authored dice without recreating the double-scaling bug.
 <!-- ATLAS:BEGIN -->
 | field | n | authored at | bucket | read by |
 |---|---|---|---|---|
-| `rank` | 1727 | `tree`×1216 `rankDeltas`×511 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
-| `functions` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
-| `name` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `affiliation.js`, `arceffects.js`, `armory.js` |
+| `rank` | 1727 | `tree`×1216 `rankDeltas`×511 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `braids.js` |
+| `functions` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `braids.js` |
+| `name` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `activecrafts.js`, `affiliation.js`, `arceffects.js` |
 | `harmRung` | 1575 | `root`×432 `tree`×1143 | ✅ READ | `braids.js`, `gm_registry.js`, `intent.js` |
 | `cannot` | 1216 | `tree`×1216 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
 | `grants` | 1216 | `tree`×1216 | ✅ READ | `braids.js`, `capabilities.js`, `claims.js` |
@@ -658,20 +658,20 @@ contribute to authored dice without recreating the double-scaling bug.
 | `gainAxes` | 1127 | `tree`×1127 | ✅ READ | `capabilities.js` |
 | `axis` | 511 | `rankDeltas`×511 | ✅ READ | `borncontract.js`, `cityplan.js`, `coliseum.js` |
 | `delta` | 511 | `rankDeltas`×511 | ✅ READ | `arceffects.js`, `companions.js`, `economy.js` |
-| `from` | 511 | `rankDeltas`×511 | ✅ READ | `affiliation.js`, `armory.js`, `art.js` |
+| `from` | 511 | `rankDeltas`×511 | ✅ READ | `activecrafts.js`, `affiliation.js`, `armory.js` |
 | `kind` | 489 | `rankDeltas`×489 | ✅ READ | `arceffects.js`, `armory.js`, `art.js` |
-| `mechanic` | 437 | `root`×425 `tree`×12 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
+| `mechanic` | 437 | `root`×425 `tree`×12 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `braids.js` |
 | `powerSystem` | 434 | `root`×432 `tree`×2 | ✅ READ | `art.js`, `backfill.js`, `braids.js` |
 | `attribute` | 432 | `root`×432 | ✅ READ | `affinities.js`, `battle_turn.js`, `braids.js` |
 | `axes` | 432 | `root`×432 | ✅ READ | `affinities.js`, `armory.js`, `borncontract.js` |
 | `description` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `art.js`, `authormode.js` |
-| `id` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `affinities.js`, `arceffects.js` |
+| `id` | 432 | `root`×432 | ✅ READ | `activecrafts.js`, `affiliation.js`, `affinities.js` |
 | `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `claims.js` |
 | `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `battlescene.js`, `braids.js` |
 | `notFor` | 432 | `root`×432 | ✅ READ | `braids.js`, `entityDetail.js`, `generate.js` |
 | `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
 | `plainly` | 432 | `root`×432 | ✅ READ | `battlescene.js`, `casefile.js`, `company.js` |
-| `tier` | 432 | `root`×432 | ✅ READ | `backfill.js`, `battle_turn.js`, `borncontract.js` |
+| `tier` | 432 | `root`×432 | ✅ READ | `activecrafts.js`, `backfill.js`, `battle_turn.js` |
 | `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
@@ -680,7 +680,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `company.js` |
 | `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `battlescene.js`, `capabilities.js` |
 | `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `practice.js` |
-| `duration` | 330 | `mechanic`×330 | ✅ READ | `capabilities.js`, `claims.js`, `craftmechanics.js` |
+| `duration` | 330 | `mechanic`×330 | ✅ READ | `activecrafts.js`, `capabilities.js`, `claims.js` |
 | `magnitude` | 319 | `mechanic`×319 | ✅ READ | `capabilities.js`, `conditions.js`, `craftmechanics.js` |
 | `rankDeltas` | 283 | `root`×283 | ✅ READ | `craftmechanics.js` |
 | `note` | 240 | `mechanic`×240 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
@@ -695,7 +695,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `backlashRung` | 80 | `root`×20 `tree`×60 | ✅ READ | `progression.js` |
 | `plus` | 73 | `mechanic`×73 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
 | `schemaVersion` | 66 | `root`×66 | ✅ READ | `canon.js`, `codex.js`, `devreport.js` |
-| `wardTypes` | 55 | `mechanic`×55 | ✅ READ | `damagetypes.js`, `gm.js`, `skill_battle.js` |
+| `wardTypes` | 55 | `mechanic`×55 | ✅ READ | `activecrafts.js`, `damagetypes.js`, `gm.js` |
 | `folkAccessible` | 47 | `root`×47 | ✅ READ | `state.js` |
 | `marginFloorPer` | 45 | `mechanic`×45 | ✅ READ | `craftmechanics.js` |
 | `learnedAt` | 43 | `root`×43 | ⚠️ CI-ONLY | _3 test/script only_ |
@@ -703,12 +703,12 @@ contribute to authored dice without recreating the double-scaling bug.
 | `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `atwork.js`, `canon.js` |
 | `soakRank` | 32 | `mechanic`×32 | ✅ READ | `skill_battle.js`, `app.js` |
 | `meaning` | 31 | `mechanic`×31 | ✅ READ | `casefile.js`, `field.js`, `gm.js` |
-| `sense` | 31 | `root`×31 | ✅ READ | `battle_turn.js`, `choosing.js`, `combatants.js` |
+| `sense` | 31 | `root`×31 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `choosing.js` |
 | `powerMix` | 28 | `root`×28 | ⛔ DARK | — |
 | `stage` | 27 | `tree`×27 | ✅ READ | `arceffects.js`, `art.js`, `authormode.js` |
 | `subAttribute` | 27 | `root`×27 | ✅ READ | `affinities.js`, `battle_turn.js`, `choosing.js` |
-| `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `atwork.js`, `battle_turn.js`, `cityplan.js` |
-| `push` | 26 | `mechanic`×26 | ✅ READ | `affinities.js`, `arceffects.js`, `armory.js` |
+| `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `activecrafts.js`, `atwork.js`, `battle_turn.js` |
+| `push` | 26 | `mechanic`×26 | ✅ READ | `activecrafts.js`, `affinities.js`, `arceffects.js` |
 | `powerLook` | 24 | `root`×24 | ✅ READ | `battlescene.js`, `sheets.js`, `app.js` |
 | `backlash` | 23 | `root`×23 | ✅ READ | `gm.js`, `app.js` |
 | `conserveSuppresses` | 23 | `root`×23 | ✅ READ | `app.js` |
@@ -767,7 +767,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `theNames` | 1 | `root`×1 | ⛔ DARK | — |
 | `timeReach` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `recovery_snapshots.js` |
-| `type` | 1 | `mechanic`×1 | ✅ READ | `battle_turn.js`, `battlescene.js`, `borncontract.js` |
+| `type` | 1 | `mechanic`×1 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `battlescene.js` |
 | `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `choosing.js`, `corrections.js` |
 | `wornBenefits` | 1 | `mechanic`×1 | ✅ READ | `undeath.js` |
 <!-- ATLAS:END -->

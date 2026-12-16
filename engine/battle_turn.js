@@ -41,6 +41,7 @@ import { sovereignFormFor, sovereignFormLine, learnSovereign } from "./sovereign
 import { incapacitationOutcome, playerDeathState } from "./incapacitation.js";
 import { enterDeathState } from "./death.js";
 import { activeCompanions, growBond } from "./companions.js";
+import { upCfg, upEntry, raiseUp } from "./activecrafts.js";   // ⛔ CCODE-924: a guard still standing at the end stays up
 
 /** The player's battle menu — one entry per craft FUNCTION, then the two bare moves, the usable items, the generic senses.
  *  `catalog` is the merged catalog (content + the character's own crafts). Was `playerBattleSkills()` in app.js. */
@@ -304,6 +305,17 @@ export function personOpponentFor(rec, { catalog = {}, cfg = {}, day = null, tra
   };
 }
 
+/** ⛔ CCODE-924 — what a fight leaves up: each standing effect a guarding craft made (shield, ward, resist), still standing at the end. */
+export function carryGuardsOut(character, def, { now = 0, catalog = {}, rules = {}, effects = null } = {}) {
+  const cfg = upCfg(rules), guard = cfg.guardFunctions, cm = rules?.craftMechanics || null;
+  const fx = (effects || character?.activeEncounter?.state?.effects || []).filter(e => e?.craft?.id && guard.includes(String(e.craft.function || "").toLowerCase()) && Number(e.roundsLeft) > 0);
+  const theirs = def?.opponent?._person ? character?.npcRegistry?.[def.opponent._person] : null;
+  for (const e of fx) {
+    const holder = e.side === "player" ? character : e.side === "opponent" ? theirs : null, d = catalog?.[e.craft.id]; if (!holder || !d) continue;
+    holder.upCrafts = raiseUp(holder.upCrafts, upEntry(d, { rank: e.craft.rank, fn: e.craft.function, now, source: "fight", cm, cfg }), now, cfg);
+  }
+}
+
 /** A fight against a target, started — what `escalateToFight` did, minus the DOM.
  *  ⛔ THE FIX: `synthesizeDuelDef` rebuilds `opponent` from a threat and a 3–8 health, and it DROPPED the person's sheet — a
  *  named person entered play as a threat-curve body. The person's body is put back on the def, so the opponent sheet is
@@ -456,7 +468,10 @@ export function playTurn(character, def, { sense = null, action = null, bonus = 
 /** THE END OF A BATTLE — XP, the companions' bond, the encounter cleared, and the INCAPACITATION TABLE when the player
  *  went down: who put you there decides what happens next (gear taken, days lost, or death into the same ladder every
  *  figure is on). Was `endEncounter` in app.js, which the skill-battle path NEVER CALLED. Returns { xp, plan }. */
-export function endBattle(character, { outcome, def, rules = {}, content = null, catalog = {}, rng = Math.random, worldDay = null } = {}) {
+export function endBattle(character, { outcome, def, rules = {}, content = null, catalog = {}, rng = Math.random, worldDay = null, now = null, effects = null } = {}) {
+  // ⛔ CCODE-924 — A GUARD STILL STANDING WHEN THE FIGHT ENDS STAYS UP, for as long as its craft holds (Erik: "a status tracker (similar to the fights
+  // tracking active skills)"). Only with the clock given (`now`, hours): yours on you, theirs on them when they are somebody on record.
+  if (now != null) { try { carryGuardsOut(character, def, { now, catalog, rules, effects }); } catch { /* it never costs the fight's end */ } }
   const encXp = rules?.encounters || {};
   const t = encXp[def?.type] || encXp.default || {};
   const xpMap = { opponent_fell: t.winXp, opponent_yielded: t.winXp, fled: t.fleeXp, yielded: t.yieldXp, completed: t.completeXp, abandoned: t.abandonXp, solved: t.solveXp, walked_away: t.walkAwayXp, incapacitated: 0 };

@@ -6,7 +6,8 @@ import { takeGate, releaseGate, gatesHeldBy, gateHoldReadout, isLatticeGate, GAT
 import { loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, getPlayerKey, listPlayers, listCharacters, saveCharacter as persistCharacter, loadCharacter, deleteCharacter, saveProfile, loadProfile, exportSave, importSave, adoptRemoteCharacter, preserveRecovery, findProfileByName, choosePlayer, charactersForPlayer, repairOwnership, lastPlayerKey, resolveLocationId, canTravelBetween, locationRefToString, isCoercedObjectName } from "./engine/state.js";
 import { mergeRecovery, mergeReceiptLine } from "./engine/recovery.js";   // the door to the snapshots the sync kept and nobody could reach
 import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds, novelStretch } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
-import { resistStack, againstOdds, resolveAgainst } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
+import { resistAgainst, againstOdds, resolveAgainst } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
+import { workingOf, upEntry, raiseUp, liveUp, dropUp, upCfg, hoursLeftWords, upLine } from "./engine/activecrafts.js";   // ⛔ CCODE-924: what is up, and the ward thrown up by reflex
 import { senseAction, senseTier, senseOpponent, appraiseOpponent, sensedOdds } from "./engine/sense.js"; // CCODE-44: size a fight up BEFORE taking it · CCODE-415: the bar, as the character can read it
 import { foeChose, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
 import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine/reputation.js";
@@ -252,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.47";
+const APP_VERSION = "2.39.48";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7057,7 +7058,7 @@ function endEncounter(outcome) {
   // ✅ 2026-09-05: `endBattle` is the one end — XP, the companions' bond, the encounter cleared, and the incapacitation
   // table when the player went down. The skill-battle path never reached this until `sbEnd` called it too.
   endBattle(character, { outcome, def: enc.def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
-    worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })() });
+    worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })(), now: nowHours() });   // CCODE-924: a guard still standing stays up
   movesOpen = false; // SNG-252b §2a: reset to COLLAPSED, so the next encounter opens clean
   saveCharacter(character);
 }
@@ -12958,7 +12959,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { mindHeldDetail, foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -14734,6 +14735,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (!ask) applyStep("factUpdates", () => { knowThem(character); oneOfEach(character, { day: endsAt.day }); });   // CCODE-821: a promise finds the person it was made to, and new terms on it are the same promise
   if (!ask && resolution && lookedInto) applyStep("factUpdates", () => lookLands(turn.factUpdates || []));   // CCODE-817: what a craft read in somebody goes on them
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
+  if (!ask) applyStep("craftOps", () => craftOpsLand(turn.craftOps || []));   // CCODE-924: a craft the telling raised or let go; never from a question
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
   // ⛔ SNG-358 — THE ENGINE WAS BUILT AND UNREACHABLE. `testOnlyExports` caught it: holdings.js exported a
@@ -16206,14 +16208,81 @@ function groundWords(r) {
     : `${cn} ran at`;
 }
 /** ⛔ CCODE-916 — WHO ROLLED AGAINST IT, and how both rolls came out: each side's d100 against its own number, and who beat theirs by more. */
+/** ⛔ CCODE-924 — WHAT A ROLL LEAVES UP. Erik: "some skills are meant to be active long duration, so we'll need a status tracker". Two ways a craft goes
+ *  up from a roll: a ward they threw up by reflex stays up on them, for its hours; and a craft for guarding that you spend on your own act, and that
+ *  works, stays up on you. Said on the receipt (`resolution.upNow`) and to the storyteller. */
+function craftsUpAfter(resolution, { them = null, spend = null, mine = false } = {}) {
+  const now = nowHours(), cfg = upCfg(CONTENT.rules), { cm } = wardTables(), out = [];
+  const x = resolution?.opposed?.reflex, reg = them?.id ? character.npcRegistry?.[them.id] : null;
+  if (x?.raised && reg && them.reflex?.entry) { reg.upCrafts = raiseUp(reg.upCrafts, { ...them.reflex.entry, since: now, until: now + (them.reflex.entry.until - them.reflex.entry.since) }, now, cfg); out.push({ who: them.name, name: x.craft.name, until: reg.upCrafts.at(-1)?.until }); }
+  if (mine && /success|partial/.test(resolution?.degree || "")) {
+    const guard = cfg.guardFunctions, cat = fullCatalog();
+    for (const c of spend?.crafts || []) {
+      const def = cat[c.id]; if (!def || !(def.functions || []).some(f => guard.includes(String(f).toLowerCase()))) continue;
+      const e = upEntry(def, { rank: c.level, now, source: "raised", cm, cfg }); if (!e) continue;
+      character.upCrafts = raiseUp(character.upCrafts, e, now, cfg); out.push({ who: null, name: e.name, until: e.until });
+    }
+  }
+  if (out.length) resolution.upNow = out.map(u => ({ ...u, left: hoursLeftWords(u, now) }));
+}
+/** ⛔ CCODE-924 — THE TELLING'S `craftOps`: somebody raises a craft or lets it go. Only a craft they have; it holds as long as the craft does, or less
+ *  when the telling says so (`hours`), never more. `who`: "you", or a person's id or name. What was done and refused goes to the console. */
+function craftOpsLand(ops = []) {
+  const now = nowHours(), cfg = upCfg(CONTENT.rules), { cm } = wardTables(), cat = fullCatalog();
+  for (const u of (Array.isArray(ops) ? ops : []).slice(0, 6)) {
+    const who = String(u?.who || "").replace(/^\[|\]$/g, "").trim(), mine = /^(?:you|me|player|the character)$/i.test(who) || who === String(character.id);
+    const id = mine ? null : character.npcRegistry?.[who] ? who : resolveByName(who, Object.entries(character.npcRegistry || {}).map(([k, n]) => ({ id: k, name: n?.name || k })))?.id || null;
+    if (!mine && !id) { console.warn(`[craftOps] nobody known as "${who}"`); continue; }
+    const held = mine ? (character.abilities || []).map(a => ({ id: a.abilityId, rank: a.level || 1 })) : (opposerFor(id)?.skills || []).map(s => ({ id: s.id, rank: s.rank || 1 }));
+    const want = String(u?.craft || "").trim(), has = held.filter(h => cat[h.id]).sort((a, b) => b.rank - a.rank).find(h => h.id === want || normName(cat[h.id].name || "") === normName(want));
+    if (!has) { console.warn(`[craftOps] ${mine ? "the character has" : `${id} has`} no craft "${want}"`); continue; }
+    const holder = mine ? character : character.npcRegistry[id], list = holder.upCrafts;
+    holder.upCrafts = String(u?.op || "up").toLowerCase() === "down" ? dropUp(list, has.id, now)
+      : raiseUp(list, upEntry(cat[has.id], { rank: has.rank, now, hours: u?.hours ?? null, source: "told", cm, cfg }), now, cfg);
+  }
+}
+/** ⛔ CCODE-924 — WHAT IS UP, told to the storyteller: on the character and on everybody here, with what each does and how long it holds yet. */
+function upForGM() {
+  try {
+    const now = nowHours(), lines = liveUp(character.upCrafts, now).map(e => `- ${character.name} (the character): ${upLine(e, now)}`);
+    for (const p of peopleHere()) for (const e of liveUp(character.npcRegistry?.[p.id]?.upCrafts, now)) lines.push(`- ${p.name} [${p.id}]: ${upLine(e, now)}`);
+    if (!lines.length) return null;
+    return [...lines, "A craft that is up holds until its time runs out or it is broken, and it counts when somebody works a craft on them. A craft somebody only knows is not up. To raise one, or let one go, in the telling: craftOps."].join("\n");
+  } catch { return null; }
+}
+/** ⛔ CCODE-924 — what this roll left up, on the receipt: "Held Truth is up on Ilse (about 24 more hours)." */
+function upLineHtml(r) {
+  const up = r?.upNow; if (!Array.isArray(up) || !up.length) return "";
+  return `<div class="roll-affinity up-line">${up.map(u => `${esc(u.name)} is up${u.who ? ` on ${esc(String(u.who).split(/[ ,(]/)[0])}` : ""} (${esc(u.left)})`).join(" · ")}.</div>`;
+}
+/** ⛔ CCODE-924 — what their craft is doing there: always on, or up and for how long. */
+function craftWhyWords(why, until) { return why === "always on" ? ", which is always on" : why === "up" ? `, which they have up (${hoursLeftWords({ until }, nowHours())})` : why === "reflex" ? ", thrown up in time" : ""; }
+/** THE BUTTON'S WORDS for somebody against an act (CCODE-915/916/920), plain text: who, what they resist with, and the odds. ⛔ CCODE-924: a craft that
+ *  stands against the working is named with why it counts, and a ward they may throw up by reflex is given both ways. `hide`: no numbers (a muddled mind). */
+function againstTip(action, hide = false) {
+  const o = action.opposer, k = action._contest, head = `${o.name}, level ${o.level}`;
+  if (!k) return `${head}, rolls against you.`;
+  const t = k.them, gear = t.gear ? `, with ${t.gear}` : "", craft = t.craft ? ` and ${t.craft}${craftWhyWords(t.craftWhy, t.craftUntil)}` : "";
+  const base = !k.contest ? `${head}, is working against this, but is no match for you here${t.resist ? ` (their ${t.resist}${craft}${gear})` : ""}: your own odds hold`
+    : `${head}, rolls against you, ${t.how} with their ${t.resist || "own skill"}${craft}${gear}${hide ? "" : `: you beat them about ${k.reflex ? k.without : k.shown} times in 100`}`;
+  if (!k.reflex) return `${base}.`;
+  const then = !k.reflex.contest ? "they are still no match for you" : hide ? "it is harder" : `it is about ${k.reflex.shown}`;
+  return `${base}. If they feel your working coming and get ${k.reflex.craft} up in time${hide ? "" : ` (about ${k.reflex.chance} in 100)`}, ${then}.`;
+}
+/** ⛔ CCODE-924 — the reflex, said on the receipt: whether they felt the working, and whether their ward went up in time. */
+function reflexWords(o) {
+  const x = o?.reflex; if (!x) return "";
+  const first = String(o.name || "they").split(/[ ,(]/)[0];
+  return x.raised ? ` ${first} felt it coming and got ${x.craft.name} up in time.` : x.sensed ? ` ${first} felt it coming but couldn't get ${x.craft.name} up in time.` : ` ${first} never felt it coming.`;
+}
 function opposedLineHtml(r) {
   const o = r?.opposed; if (!o) return "";
   // ⛔ CCODE-920: somebody no match for it was in the way and changed nothing; the roll above was the character's own
-  if (o.noMatch) return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}: no match for this${o.resist && o.raw != null ? ` (their ${esc(o.resist)} ${Math.round(o.raw)})` : ""}, so the roll was ${r.doneBy?.name && r.doneBy.asked !== "refused" ? `${esc(String(r.doneBy.name).split(/\s+/)[0])}’s own` : "your own"}.</div>`;
+  if (o.noMatch) return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}: no match for this${o.resist && o.raw != null ? ` (their ${esc(o.resist)}${o.craft ? ` and ${esc(o.craft)}` : ""} ${Math.round(o.raw)})` : ""}, so the roll was ${r.doneBy?.name && r.doneBy.asked !== "refused" ? `${esc(String(r.doneBy.name).split(/\s+/)[0])}’s own` : "your own"}.${esc(reflexWords(o))}</div>`;
   const by = m => (m >= 0 ? `made it by ${Math.round(m)}` : `missed it by ${Math.round(-m)}`), first = esc(String(o.name).split(/[ ,(]/)[0]);
   const hand = r.doneBy?.name && r.doneBy.asked !== "refused" ? esc(String(r.doneBy.name).split(/\s+/)[0]) : "";   // Aevi's F344: a helper's roll is theirs here too, as on the line above
   const verdict = /success/.test(r.degree) ? `${hand || "you"} beat them` : r.degree === "partial" ? "they held, narrowly" : "they held";
-  return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}, ${esc(o.how || "resisting")} with their ${esc(o.resist || "own skill")}${o.craft ? ` and ${esc(o.craft)}` : ""}${o.gear ? `, with ${esc(o.gear)}` : ""}: d100 ${o.roll} vs ${Math.round(o.raw)}. ${hand || "You"} ${by(o.myMargin)}, ${first} ${by(o.margin)}: ${verdict}.</div>`;
+  return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}, ${esc(o.how || "resisting")} with their ${esc(o.resist || "own skill")}${o.craft ? ` and ${esc(o.craft)}${o.craftWhy === "always on" ? ", which is always on" : o.craftWhy === "up" ? ", which they had up" : ""}` : ""}${o.gear ? `, with ${esc(o.gear)}` : ""}: d100 ${o.roll} vs ${Math.round(o.raw)}. ${hand || "You"} ${by(o.myMargin)}, ${first} ${by(o.margin)}: ${verdict}.${esc(reflexWords(o))}</div>`;
 }
 function energyLineHtml(r) {
   if (r?.energyTaken == null) return drainLineHtml(r?.energyDrains);
@@ -16263,10 +16332,19 @@ function againstOf(c) {
 function helperGear(helper) { try { return equipmentBonus(helper.body, helper.action?.tags || [], CONTENT.rules, helper.action?.attribute).bonus || 0; } catch { return 0; } }
 /** Their body for the dice: the one their work and a job roll (`jobPersonFor`). */
 function opposerFor(id) { try { return jobPersonFor(character, id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { return null; } }
-/** ⛔ CCODE-916 — THEIR SIDE of an act against them: their own odds at resisting it (`resistStack`), and who they are. Null when they can't be rolled. */
-function themFor(action) {
+/** ⛔ CCODE-924 — the hour on the world clock, as one number (`clockHours`): what a craft that is up is timed by. */
+function nowHours() { try { return clockHours(character.clock); } catch { return 0; } }
+/** The tables a ward is read with: the loaded damage families (CCODE-282) and the craft mechanics its hours come from. */
+const wardTables = () => ({ families: CONTENT.rules?.damageFamilies || CONTENT.rules?.craftMechanics?.damageFamilies || null, cm: CONTENT.rules?.craftMechanics || null });
+/** ⛔ CCODE-924 — the working an act puts on somebody: the crafts the player spends, or the helper's own craft when a helper does the work. */
+function workingFor(crafts) { try { return workingOf(crafts || [], fullCatalog()); } catch { return []; } }
+const helperCrafts = helper => (helper?.action?.craft?.id ? [{ id: helper.action.craft.id, level: helper.action.craft.rank }] : []);
+/** ⛔ CCODE-916 — THEIR SIDE of an act against them: their own odds at resisting it, and who they are. Null when they can't be rolled.
+ *  ⛔ CCODE-924 (Erik: "just because someone HAS a skill doesn't mean they have it active"): their body and what they wear and carry; a craft only
+ *  when it stands against the working (always on, or up), and the ward they may throw up by reflex (`resistAgainst`). */
+function themFor(action, crafts = []) {
   const p = action?.opposer ? opposerFor(action.opposer.id) : null; if (!p) return null;
-  return { ...resistStack(p, action, CONTENT.rules, CONTENT.skillBattle), id: p.id, name: p.name, level: p.level };   // CCODE-922: their craft by what it is for, as a fight picks it, and their gear
+  return { ...resistAgainst(p, action, CONTENT.rules, CONTENT.skillBattle, { working: workingFor(crafts), catalog: fullCatalog(), now: nowHours(), ...wardTables() }), id: p.id, name: p.name, level: p.level };
 }
 function chanceOnCard(c, action, { location, rules, mods, sp }) {
   // ⛔ CCODE-874 (U55): a choice that asks someone here to do the work shows THEIR odds, the ones the beat will roll. Here, so the button and the order
@@ -16280,14 +16358,20 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
     // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.
     return { character, action, location, rules, aptitudeMods: modsWith(mods, jointOf(c)), skillBonus: skillBonus(character, action.tags, rules).bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) };
   })();
-  const alone = successChance(ctx), them = action.opposer ? themFor(action) : null;
+  const alone = successChance(ctx), them = action.opposer ? themFor(action, helper ? helperCrafts(helper) : sp.crafts) : null;
   if (!them) { delete action._contest; return alone; }
   // ⛔ CCODE-916: against somebody, the chance is the chance of beating them, priced as a fight prices an exchange, from both totals before the cap.
   // ⛔ CCODE-920 (Erik: "Use the ceiling"): never better than doing it alone. Somebody no match for it leaves the character's own odds as they are.
-  const odds = againstOdds(alone, ctx._breakdown?.clampedFrom ?? alone, them.raw, rules);
+  const myRaw = ctx._breakdown?.clampedFrom ?? alone, odds = againstOdds(alone, myRaw, them.raw, rules);
+  // ⛔ CCODE-924: a ward they may throw up by reflex. The chance is the two ways it can go, weighed by how likely each is; the words give both.
+  const rf = them.reflex, withWard = rf ? againstOdds(alone, myRaw, rf.with.raw, rules) : null, p = rf ? rf.chance / 100 : 0;
+  const pct = rf ? Math.round((1 - p) * odds.pct + p * withWard.pct) : odds.pct;
   // the number it SAYS keeps inside the table's limits, as every chance the game says does (CCODE-528); the order and the roll keep the true one
-  action._contest = { ...odds, shown: Math.max(rules.d100?.floorChance ?? 5, Math.min(rules.d100?.ceilingChance ?? 95, odds.pct)), them: { name: them.name, level: them.level, chance: them.chance, resist: them.subAttribute || them.attribute, how: them.how, craft: them.craft?.name || null, gear: them.gear?.items?.[0] || null } };
-  return odds.pct;   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
+  const shown = n => Math.max(rules.d100?.floorChance ?? 5, Math.min(rules.d100?.ceilingChance ?? 95, n));
+  action._contest = { ...odds, pct, shown: shown(pct), without: shown(odds.pct),
+    them: { name: them.name, level: them.level, chance: them.chance, resist: them.subAttribute || them.attribute, how: them.how, craft: them.craft?.name || null, craftWhy: them.craft?.why || null, craftUntil: them.craft?.until ?? null, gear: them.gear?.items?.[0] || null },
+    reflex: rf ? { craft: rf.craft.name, chance: rf.chance, shown: shown(withWard.pct), contest: withWard.contest } : null };
+  return pct;   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
     // CCODE-746: and how hard it will be spent
 }
 /** The same for a choice nobody is drawing. Null with no place to stand. */
@@ -16826,7 +16910,7 @@ async function onChoice(choice) {
   const asking874 = helper874 && inDoubt(choice, helper874) ? resolveAction({ character, action: { ...action, label: `Ask ${helper874.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null }, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
   const refused874 = !!asking874 && /failure/.test(asking874.degree);
   // ⛔ CCODE-916: somebody here against it rolls too, and the bigger margin wins, as in a fight's exchange; the asking above is never opposed
-  const them916 = !refused874 && action.opposer ? themFor(action) : null, roll916 = ctx => (them916 ? resolveAgainst(ctx, them916) : resolveAction(ctx));   // CCODE-920: never better than alone
+  const them916 = !refused874 && action.opposer ? themFor(action, helper874 ? helperCrafts(helper874) : spend.crafts) : null, roll916 = ctx => (them916 ? resolveAgainst(ctx, them916) : resolveAction(ctx));   // CCODE-920: never better than alone · CCODE-924: the working, for their reflex
   const resolution = refused874 ? asking874 : helper874 ? roll916({ character: helper874.body, action: helper874.action, location, rules: CONTENT.rules, aptitudeMods: {}, equipmentBonus: helperGear(helper874) }) : roll916({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
     helps: [{ label: "your companion", value: comp.bonus }, { label: "what this place favours", value: aff.bonus }, { label: `spent as ${intensity}`, value: iMod }], substratePenalty: substrate?.chancePenalty || 0 });
   // SNG-169 §2c: keep the ITEM helpers separately. `equipHelpers` mixes items and companions, and
@@ -16838,6 +16922,7 @@ async function onChoice(choice) {
   if (usesAbility) { resolution.intensity = intensity; resolution.intensityBy = spend.by; resolution.energySpent = energyCost; }
   if (usesAbility && intensity !== "standard") resolution.intensitySays = spend.crafts.map(c => ({ name: c.name, says: intensitySays(fullCatalog()[c.id], intensity, c.level).says })).filter(x => x.says);
   resolution.crafts = spend.crafts.map(c => ({ id: c.id, name: c.name, cost: c.cost }));   // the narrator and the roll line both name them
+  craftsUpAfter(resolution, { them: them916, spend, mine: usesAbility && !helper874 });   // ⛔ CCODE-924: a ward thrown up by reflex, or one you raised, stays up
   // SNG-090: surface the substrate when it bit (starved/crowded) — a receipt line + a note the GM
   // narrates so the fiction matches ("the lattice is thin here; your craft runs at a fraction").
   if (substrate && substrate.side !== "full" && substrate.side !== "neutral") {
@@ -26510,6 +26595,11 @@ function renderCharacterScreen() {
         ${needMending.length ? `<p class="hint" style="margin-top:6px">${needMending.length} of these will not lift with rest. Find a mend.</p>` : ""}</div>`;
     })()}
     ${(() => {
+      // ⛔ CCODE-924 (Erik: "some skills are meant to be active long duration, so we'll need a status tracker"): what you have up, and for how long yet
+      const now = nowHours(), up = liveUp(character.upCrafts, now); if (!up.length) return "";
+      return `<div class="cs-block up-crafts"><h3 class="codex-title" style="font-size:15px">What you have up</h3>${up.map(e => `<div class="codex-fact">${esc(upLine(e, now))}</div>`).join("")}</div>`;
+    })()}
+    ${(() => {
       // ⛔ SNG-358 / DESIGN_celebrations §5 — THE FIRST PLAYER-FACING SURFACE HOLDINGS HAVE EVER HAD.
       // `holdings` shipped with a tick that advances it, a GM block that reads it and a battle rule that
       // counts it — and NOTHING that shows it to the player. A place you hold was, until now, something
@@ -30049,7 +30139,7 @@ function wordRow(w) {
 function wordHtml(rec) {
   if (!rec?.id) return "";
   const w = wordOf(character, rec.id), OPEN = 6, part = (title, rows) => rows.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">${title}</h3>${rows.slice(0, OPEN).map(wordRow).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(wordRow).join("")}</details>` : ""}</div>` : "";
-  return heldHtml(rec) + part(`What they've told you <span class="hint" style="text-transform:none">— their word, until something shows it</span>`, w.said) + part("What you've told them", w.told);
+  return heldHtml(rec) + part(`What they've told you <span class="hint" style="text-transform:none">— their word, until something shows it</span>`, w.said) + part("What you've told them", w.told) + upHtml(rec);
 }
 
 /** CCODE-810 (Aevi's §12b): the newest of what they were there for, or have been told, as they have it. Somebody who wasn't there isn't on the line, so the player can see who still has to be told. */
@@ -30098,6 +30188,11 @@ function nextUpHtml() {
 function personSheetHtml(rec) {
   const grown = rec && isDevMode() ? personGrownHtml(rec) : "";
   return personSheetOnly(rec) + grown;
+}
+/** ⛔ CCODE-924: what somebody has up, on their page: a craft held running, what it does, and how long it holds yet. */
+function upHtml(rec) {
+  const now = nowHours(), up = liveUp(rec?.upCrafts || (rec?.id ? character.npcRegistry?.[rec.id]?.upCrafts : null), now); if (!up.length) return "";
+  return `<div class="cs-block up-crafts" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they have up</h3>${up.map(e => `<div class="codex-fact">${esc(upLine(e, now))}</div>`).join("")}</div>`;
 }
 /** CCODE-830: whose mind isn't their own just now, on their page, and above what they have said: it is the first thing to know of them. */
 function heldHtml(rec) {
@@ -32185,7 +32280,7 @@ async function sbEndInner(rr) {
   // ✅ 2026-09-05: a skill-battle end now reaches `endBattle` — XP, the bond, and the INCAPACITATION TABLE when you went
   // down. Before this the fight was cleared and narrated with no gear taken, no days lost, no death, no XP.
   endBattle(character, { outcome: rr.outcome, def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
-    worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })() });
+    worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })(), now: nowHours(), effects: rr.state?.effects || null });   // CCODE-924: a guard still standing stays up
   // CCODE-814: they will remember it, whoever won; and the telling of its end knows what they wanted of it
   foeRemembers(rr.outcome, def, enc?.state);
   _foeEnded = enc?.state?.foeMind ? { foeMind: enc.state.foeMind, foeKnown: enc.state.foeKnown } : null; _foeAsked = null;
@@ -33027,7 +33122,7 @@ function renderPlay(turn, opts = {}) {
       _lastRoll = r;   // CCODE-751 (U14): so Ask GM can be asked about it
       // ⛔ CCODE-896 (Aevi's P124/F325): a refused asking said only "crit failure", as if the reading had gone wrong; and one that passed was never said at all
       const no896 = r.doneBy?.asked === "refused" ? r.doneBy.name : null, ask896 = r.doneBy?.asked === "agreed" && r.doneBy.asking ? `<div class="roll-affinity">Your asking: ${r.doneBy.asking.roll} vs ${r.doneBy.asking.chance}, ${esc(String(r.doneBy.asking.degree || "").replace("_", " "))} · ${esc(String(r.doneBy.name).split(/\s+/)[0])} agreed</div>` : "";
-      main += `<div class="roll-receipt">${hands879 ? `${esc(hands879)}’s roll${r.doneBy.craft ? `, ${esc(r.doneBy.craft)}` : ""} — ` : no896 ? "Your asking — " : ""}d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span>${no896 ? ` · ${esc(String(no896).split(/\s+/)[0])} won’t` : ""} ${rollHelp}${helpers}</div>${ask896}${opposedLineHtml(r)}${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
+      main += `<div class="roll-receipt">${hands879 ? `${esc(hands879)}’s roll${r.doneBy.craft ? `, ${esc(r.doneBy.craft)}` : ""} — ` : no896 ? "Your asking — " : ""}d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span>${no896 ? ` · ${esc(String(no896).split(/\s+/)[0])} won’t` : ""} ${rollHelp}${helpers}</div>${ask896}${opposedLineHtml(r)}${upLineHtml(r)}${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
       // SNG-246 Fix D: the encounter's mechanical receipt line — the round result SHOWN (not inferred from
       // prose). SNG-252 §2b: it renders here only when the encounter has ENDED. While one is live the ribbon
       // owns it (persisted as state._lastReceipt), because "fold it IN, not floating" is the whole point of
@@ -33224,7 +33319,7 @@ function renderPlay(turn, opts = {}) {
         const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-915: who is in the way, said on the button, and what they take off it when the character can read it
-        if (action.opposer) { const k = action._contest; abilityHtml += `<span class="spend-tag against-tag" title="${esc(action.opposer.name)}, level ${action.opposer.level}, ${k && !k.contest ? `is working against this, but is no match for you here${k.them.resist ? ` (their ${esc(k.them.resist)})` : ""}: your own odds hold` : `rolls against you${k ? `, ${esc(k.them.how)} with their ${esc(k.them.resist || "own skill")}${k.them.craft ? ` and ${esc(k.them.craft)}` : ""}${k.them.gear ? `, with ${esc(k.them.gear)}` : ""}` : ""}${mind808?.depth === "muddled" || !k ? "" : `: you beat them about ${k.shown} times in 100`}`}."> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`; }
+        if (action.opposer) abilityHtml += `<span class="spend-tag against-tag" title="${esc(againstTip(action, mind808?.depth === "muddled"))}"> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
         // ways it lands, drawn from the same rounded chance the words give (`sensedOdds`); below it, nothing more than the words.
         const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: action._contest ? action._contest.partialPct : rules.d100?.partialBand, rules });

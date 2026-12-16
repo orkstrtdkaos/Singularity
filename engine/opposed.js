@@ -13,6 +13,7 @@
 import { successChance, critProfile, resolveAction } from "./resolve.js";
 import { pDiffExceeds } from "./skill_battle.js";
 import { equipmentBonus } from "./inventory.js";   // ⛔ CCODE-922: their gear helps them as yours helps you
+import { upCfg, standingAnswers, reflexFor, rollReflex } from "./activecrafts.js";   // ⛔ CCODE-924: what is up, and the ward thrown up by reflex
 
 const PARENT = { insight: "mental", reason: "mental", rapport: "social", presence: "social", strength: "physical", agility: "physical", craft: "practical", wits: "practical" };
 const SEE_THROUGH = /^(?:deceive|lie|feint|bluff|trick|sneak|hide|stealth|steal|disguise|pickpocket)$/;
@@ -28,25 +29,6 @@ export function resistWith(action = {}) {
   return { key: "ground", attribute: sub ? PARENT[sub] : (action.attribute || "practical"), subAttribute: sub, how: "meeting it on its own ground" };
 }
 
-/** ⛔ CCODE-922 — THE CRAFT THEY RESIST WITH IS ONE FOR RESISTING, chosen as a fight chooses it: by what it is FOR. Erik: "make sure the
- *  active skills and worn gear are accounted for in the opposed rolls." CCODE-916 took their best craft on that attribute, so a strike on
- *  presence helped somebody stand against being persuaded. A fight reads a foe's resistance by function (`senseResistOf`: their concealing
- *  craft, CCODE-51), and so does this, from the fight's own lists (`sb`, `skill_battle_system.json` engine):
- *    seeing through it — a craft that reads (`senseStep.senseFunctions`: reveal, foresee, track);
- *    standing firm     — a craft that guards (`functionMatchup.defensiveFunctions`: shield, ward, resist);
- *    its own ground    — a craft on that attribute that is not an attack (`persistentEffects.attackFunctions`).
- *  The best rank among them. Null when none fits. Pure. */
-export function resistCraft(person, r = {}, sb = null) {
-  const e = sb?.engine || sb || {};
-  const see = e.senseStep?.senseFunctions || ["reveal", "foresee", "track"], firm = e.functionMatchup?.defensiveFunctions || ["shield", "ward", "resist"];
-  const attack = e.persistentEffects?.attackFunctions || ["strike", "break"];
-  const fn = s => String(s?.function || "").toLowerCase();
-  const fits = r.key === "see" ? s => see.includes(fn(s)) : r.key === "firm" ? s => firm.includes(fn(s))
-    : s => (r.subAttribute ? s.subAttribute === r.subAttribute : s.attribute === r.attribute) && !attack.includes(fn(s));
-  const best = (person?.skills || []).filter(s => s && fits(s)).sort((a, b) => (Number(b.rank) || 1) - (Number(a.rank) || 1))[0];
-  return best ? { id: best.id || null, name: best.name || best.id || fn(best), function: fn(best), rank: Math.max(1, Number(best.rank) || 1) } : null;
-}
-
 /** ⛔ CCODE-922 — THE TAGS THEIR GEAR IS WEIGHED BY. On its own ground it is the act's own work, so their tools for it help them as yours help
  *  you (a racer's boots, a climber's rope). Seeing through it is noticing (a lens, a ledger to check against); standing firm is keeping
  *  one's footing (a calming draught, a token of office). The words are the catalogue's own `bonusTags`. Pure. */
@@ -55,17 +37,46 @@ export function resistGearTags(action = {}, r = resistWith(action)) {
   return r.key === "ground" ? [...(action.tags || []), ...(action.intentTags || [])].map(t => String(t).toLowerCase()) : GEAR_FOR[r.key] || [];
 }
 
-/** THEIR SIDE: their own odds at resisting, from their own sheet and their best craft on that ground, as a fight's declaration
- *  carries its rank. No band: a band is how hard the task is, and they are not the one doing it. `person` is a body with `sheet`
- *  and `skills` (`jobPersonFor`). Returns their capped chance, their total before the cap, and how they resist. Pure. */
-export function resistStack(person, action = {}, rules = {}, sb = null) {
+/** ⛔ CCODE-924 — WHAT THEY WEAR IS ALWAYS ON (Erik: "worn items would be a constant effect"). Two ways a thing they carry helps, the best one
+ *  counting, as two coats are not two coats (`equipmentBonus`, `wornSoakLayers`):
+ *    it fits the work   its `bonusTags` fit how they resist (CCODE-922);
+ *    it wards it off    a `soakLayers` kind that answers the kind of harm the working deals (oiled leathers against decay). A ward's first rank
+ *                       moves the roll (Erik's ladder, `wardLadder` r1 "resist"), and an item has no rank, so it is the same step a tool is.
+ *  Carried counts until items are marked worn (po/BACKLOG.md, 12-16). Returns `{bonus, items, why}`. Pure. */
+export function resistGear(body, action = {}, r = resistWith(action), working = [], rules = {}) {
+  const fits = rules?.baseChance ? equipmentBonus(body, resistGearTags(action, r), rules, r.attribute) : { bonus: 0, helpers: [] };
+  const kinds = new Set(working.flatMap(w => w.kinds || [])), per = Number(rules?.baseChance?.equipmentBonus ?? 5);
+  const warding = kinds.size ? (body?.inventory || []).find(it => (Array.isArray(it?.soakLayers) ? it.soakLayers : []).some(l => Number(l?.value) > 0
+    && (Array.isArray(l.types) ? l.types : [l.type]).some(t => t && kinds.has(String(t))))) : null;
+  if (warding && per > (fits.bonus || 0)) return { bonus: per, items: [warding.customName || warding.name], why: "wards" };
+  return fits.bonus ? { bonus: fits.bonus, items: fits.helpers, why: "fits" } : { bonus: 0, items: [], why: null };
+}
+
+/** THEIR SIDE: their own odds at resisting, from their own sheet and what they wear and carry. No band: a band is how hard the task is, and
+ *  they are not the one doing it. ⛔ CCODE-924 (Erik: "just because someone HAS a skill doesn't mean they have it active. so using a skill on
+ *  someone usually doesn't get a skill as part of the resist"): no craft counts for being known. One counts only when it stands against the
+ *  working (`counted`, from activecrafts.js: always on, up, or thrown up by reflex), the best rank, as a fight's declaration carries its rank.
+ *  `person` is a body with `sheet` and `inventory` (`jobPersonFor`). Returns their capped chance, their total before the cap, and how. Pure. */
+export function resistStack(person, action = {}, rules = {}, sb = null, { working = [], counted = [] } = {}) {
   const r = resistWith(action);
   const body = { attributes: person?.sheet?.attributes || {}, subAttributes: person?.sheet?.subAttributes || {}, energy: 100, alignment: {}, skills: {}, inventory: Array.isArray(person?.inventory) ? person.inventory : [] };
-  const craft = resistCraft(person, r, sb), rank = craft?.rank || 0;   // ⛔ CCODE-922: the craft they resist WITH, chosen by what it is for
-  const gear = rules?.baseChance ? equipmentBonus(body, resistGearTags(action, r), rules, r.attribute) : { bonus: 0, helpers: [] };   // ⛔ CCODE-922: and what they wear and carry
+  const top = [...(counted || [])].filter(Boolean).sort((a, b) => (Number(b.rank) || 1) - (Number(a.rank) || 1))[0] || null, rank = top ? Math.max(1, Number(top.rank) || 1) : 0;
+  const gear = resistGear(body, action, r, working, rules);
   const ctx = { character: body, action: { label: `${person?.short || person?.name || "they"} resist`, attribute: r.attribute, subAttribute: r.subAttribute, abilityLevel: rank, tags: [], axes: {} }, location: null, rules, aptitudeMods: {}, equipmentBonus: gear.bonus };
   const chance = successChance(ctx);
-  return { chance, raw: ctx._breakdown?.clampedFrom ?? chance, ...r, rank, craft, gear: gear.bonus ? { bonus: gear.bonus, items: gear.helpers } : null, breakdown: ctx._breakdown || null };
+  return { chance, raw: ctx._breakdown?.clampedFrom ?? chance, ...r, rank, craft: top ? { id: top.id || null, name: top.name || top.id, rank, why: top.why || null, until: top.until ?? null } : null,
+    gear: gear.bonus ? { bonus: gear.bonus, items: gear.items, why: gear.why } : null, breakdown: ctx._breakdown || null };
+}
+
+/** ⛔ CCODE-924 — THEIR WHOLE SIDE OF A WORKING: what stands against it now (always on, or up), and what a reflex may add: a craft for guarding
+ *  that answers it, better than what stands, thrown up if they feel it coming (`reflexFor`). `working` is `workingOf(...)`, empty for a plain
+ *  act, which meets their body and gear alone. Returns `resistStack`'s answer with `reflex: {craft, sense, raise, chance, entry, with}` or null. */
+export function resistAgainst(person, action = {}, rules = {}, sb = null, { working = [], catalog = {}, now = 0, families = null, cm = null } = {}) {
+  const cfg = upCfg(rules), standing = standingAnswers(person, working, { catalog, now, families });
+  const base = resistStack(person, action, rules, sb, { working, counted: standing });
+  const rf = reflexFor(person, working, { catalog, families, now, cm, cfg });
+  const better = rf && rf.craft.rank > (base.craft?.rank || 0) ? rf : null;
+  return { ...base, reflex: better ? { ...better, with: resistStack(person, action, rules, sb, { working, counted: [{ ...better.craft, why: "reflex" }] }) } : null };
 }
 
 /** THE ODDS, as a fight prices an exchange (`estimateExchange`): the chance the character's margin beats theirs, from both totals
@@ -88,14 +99,18 @@ export function againstOdds(myChance, myRaw, theirRaw, rules = {}) {
 }
 
 /** ROLL IT AGAINST THEM, WITH THE CEILING (CCODE-920): the contest when they are a match for it, else the character's own roll, with who was in the
- *  way beside it (`opposed.noMatch`). Same receipt either way. Pure, `rng` injected. */
+ *  way beside it (`opposed.noMatch`). Same receipt either way. ⛔ CCODE-924: the reflex is rolled first, when there is one: whether they felt the
+ *  working, and whether their ward went up in time (`opposed.reflex`); if it did, they resist with it. Pure, `rng` injected. */
 export function resolveAgainst(ctx, them = {}, rng = Math.random) {
+  const rolled = them.reflex ? rollReflex(them.reflex, rng) : null;
+  const side = rolled?.raised && them.reflex.with ? { ...them, ...them.reflex.with } : them, reflex = rolled ? { ...rolled, until: rolled.raised ? them.reflex.entry?.until ?? null : null } : null;
   const probe = { ...ctx }, chance = successChance(probe), myRaw = probe._breakdown?.clampedFrom ?? chance;
-  const pick = againstOdds(chance, myRaw, them.raw, ctx.rules);
-  if (pick.contest) return resolveOpposed(ctx, them, rng);
+  const pick = againstOdds(chance, myRaw, side.raw, ctx.rules);
+  if (pick.contest) { const r = resolveOpposed(ctx, side, rng); return reflex ? { ...r, opposed: { ...r.opposed, reflex } } : r; }
   const r = resolveAction(ctx, rng);
-  return { ...r, opposed: { id: them.id ?? null, name: them.name || "they", level: them.level ?? null, resist: them.subAttribute || them.attribute || null, how: them.how || null,
-    craft: them.craft?.name || null, gear: them.gear?.items?.[0] || null, chance: them.chance ?? null, raw: them.raw ?? null, myRaw, noMatch: true, odds: pick.pct } };
+  return { ...r, opposed: { id: side.id ?? null, name: side.name || "they", level: side.level ?? null, resist: side.subAttribute || side.attribute || null, how: side.how || null,
+    craft: side.craft?.name || null, craftWhy: side.craft?.why || null, gear: side.gear?.items?.[0] || null, chance: side.chance ?? null, raw: side.raw ?? null, myRaw, noMatch: true, odds: pick.pct,
+    ...(reflex ? { reflex } : {}) } };
 }
 
 /** ROLL IT. `ctx` is the character's (or whoever does the work), exactly as `resolveAction` takes it; `them` is `resistStack`'s answer
@@ -119,6 +134,6 @@ export function resolveOpposed(ctx, them = {}, rng = Math.random) {
   const odds = opposedOdds(myRaw, them.raw, rules);
   return { roll, chance, degree, action: ctx.action, breakdown: ctx._breakdown || null, critRoll, crit, ...(critText ? { critText } : {}),
     opposed: { id: them.id ?? null, name: them.name || "they", level: them.level ?? null, resist: them.subAttribute || them.attribute || null, how: them.how || null,
-      craft: them.craft?.name || null, gear: them.gear?.items?.[0] || null,   // CCODE-922: what they resisted with
+      craft: them.craft?.name || null, craftWhy: them.craft?.why || null, gear: them.gear?.items?.[0] || null,   // CCODE-922/923: what they resisted with, and why that craft
       roll: theirRoll, chance: them.chance ?? null, raw: them.raw ?? null, margin: theirMargin, myRaw, myMargin, odds: odds.pct } };
 }

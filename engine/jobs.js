@@ -430,7 +430,8 @@ export function jobPersonFor(character, id, ctx = {}) {
       sheet: { attributes: character.attributes || {}, subAttributes: character.subAttributes || {} }, skills,
       wits: num(character.subAttributes?.wits, 2), regionsKnown: character.regionsKnown || {},
       abilities: (character.abilities || []).filter(a => a?.abilityId), loyalty: 10, locationId: character.currentLocationId || null,
-      inventory: Array.isArray(character.inventory) ? character.inventory : [] };   // ⛔ CCODE-922: what they carry helps their roll, as yours helps yours
+      inventory: Array.isArray(character.inventory) ? character.inventory : [],   // ⛔ CCODE-922: what they carry helps their roll, as yours helps yours
+      upCrafts: Array.isArray(character.upCrafts) ? character.upCrafts : [] };   // ⛔ CCODE-924: and what they have up (activecrafts.js)
   }
   const reg = character.npcRegistry?.[id] || null;
   const authored = content.npcs?.[id] || null;
@@ -454,7 +455,8 @@ export function jobPersonFor(character, id, ctx = {}) {
     loyalty: Number.isFinite(bond) ? bond : num(reg?.relationship, 0), locationId: null,
     // ⛔ CCODE-922 (Erik: "make sure the active skills and worn gear are accounted for in the opposed rolls"): the fight sheet this is built from
     // carries what they wear and carry (`npcGear`, Erik's 09-11 "they should and can use weapons and items"), and this dropped it on the way.
-    inventory: Array.isArray(sheet?.inventory) ? sheet.inventory : [] };
+    inventory: Array.isArray(sheet?.inventory) ? sheet.inventory : [],
+    upCrafts: Array.isArray(reg?.upCrafts) ? reg.upCrafts : [] };   // ⛔ CCODE-924: what they have up, kept on the registry (activecrafts.js)
 }
 
 /** ⛔ EVERYONE A JOB CAN SEND: you; the people at your side (companions and company); and everyone standing in your bands, each where

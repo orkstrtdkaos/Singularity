@@ -375,6 +375,8 @@ function effectFrom(decl, roll, actor, sb, { cm = null, rng = Math.random } = {}
   const wornGrant = (def.target !== "opponent") ? wornAffinityFor(decl, decl.rank || 1) : null;
   return {
     kind: def.kind, label: def.label, value, roundsLeft: rounds, applies: def.applies || "always",
+    // ⛔ CCODE-924: which craft made it, so a guard still standing when the fight ends can stay up on whoever raised it (activecrafts.js)
+    ...(decl?.id && !decl.fallback ? { craft: { id: String(decl.id), name: decl.name || String(decl.id), function: decl.function || null, rank: Math.max(1, Number(decl.rank) || 1) } } : {}),
     ...(wornGrant && Object.keys(wornGrant.affinity).length ? { affinity: wornGrant.affinity } : {}),
     ...(wornGrant && Object.keys(wornGrant.extras).length ? { wornExtras: wornGrant.extras } : {}),
     side: def.target === "opponent" ? other : actor,   // WHOSE roll this modifies

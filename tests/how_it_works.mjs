@@ -45845,12 +45845,15 @@ console.log("\n── §594 · the opposite seats are the hardest, not barred; M
     seen.seems === "it" && !seen.gender
     && told("Marrow lands on the post and shakes the water off her feathers.") === "Marrow lands on the post and shakes the water off its feathers."
     && told("Marrow lands. She shakes the water off her feathers, and you watch her.") === "Marrow lands. It shakes the water off its feathers, and you watch it."
-    && told("[[p:Marrow|The ashwarden]] settles. Her eyes close.") === "[[p:Marrow|The ashwarden]] settles. Its eyes close.");
+    && told("[[p:Marrow|The ashwarden]] settles. Her eyes close.") === "[[p:Marrow|The ashwarden]] settles. Its eyes close."
+    && told("Marrow stretches her long neck. You hand her the crust.") === "Marrow stretches its long neck. You hand it the crust.");
   check("§594: …and where the she could be somebody else's, it is left alone: another person in the sentence, a word for one (\"the ferrywoman\"), or a woman spoken of just before",
     told("Motet hands Marrow her cup.") === "Motet hands Marrow her cup."
     && told("Marrow hops onto the rail. The ferrywoman frowns; she has seen birds like it.") === "Marrow hops onto the rail. The ferrywoman frowns; she has seen birds like it."
     && told("Motet's mouth tightens. Marrow hops close enough to touch her boot.") === "Motet's mouth tightens. Marrow hops close enough to touch her boot."
-    && told("Marrow eats. The rain keeps on. You wait. You count. She sleeps.") === "Marrow eats. The rain keeps on. You wait. You count. She sleeps.");
+    && told("Marrow eats. The rain keeps on. You wait. You count. She sleeps.") === "Marrow eats. The rain keeps on. You wait. You count. She sleeps."
+    // in the clause that names the companion, a "her" done-to would have been "herself": it is the woman who just spoke (a real telling of Maren's)
+    && told("Motet has gone still. \"She never said that to me,\" she says. Marrow turns its head toward her, then back to you.") === "Motet has gone still. \"She never said that to me,\" she says. Marrow turns its head toward her, then back to you.");
   check("§594: …it runs once, on the telling and the summary, before either is stored or shown, and only while a companion with you still seems it",
     /const along = activeCompanions\(character, CONTENT\.companions\), seeming = along\.filter\(c => c\.seems === "it"\);/.test(A594)
     && /for \(const k of \["narration", "sceneSummary"\]\) \{ const r = keepItsSeeming\(turn\[k\], \{ it, others \}\);/.test(A594)

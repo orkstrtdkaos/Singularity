@@ -29,6 +29,11 @@
 - **It leaves the word alone** when the sentence speaks of somebody else: a name, a [[p:…]] tag, or a word for a person ("the ferrywoman"). It also leaves it alone when the sentence before was about a woman, unless the word is plainly the companion's ("her feathers").
 - **Measured** on the 133 real tellings that have Marrow in them: it changes one sentence ("wherever she settled … you feel her calm"), and that one rightly. It left "close enough to touch her boot" alone, where the boot is Motet's.
 
+**Two more things the first full run caught.**
+
+- My repair's pattern for "her" when it means "it" had literal backspaces where `\b` belonged, so only its punctuation half ever matched. Smoke's CCODE-191 check found it. Fixing it woke the pattern up. So now it also leaves alone an object "her" in the same clause that names the companion ("Marrow turns its head toward her" is the woman who just spoke; if it meant Marrow it would be "herself"). It also looks two sentences back, where it looked one, for a woman just spoken of.
+- **`workCredit` is declared in `person.schema.json`.** CCODE-877 writes it on purpose, but the schema never said so. CCODE-912 pushed the same declaration first. Today's saves were the first to carry it, so the census was red on main.
+
 ## Every push runs the whole suite now
 
 Erik asked whether the suites we've built are being run. Each push ran the quick checks and nine loop tests, about 17 of the 34 suites. From this push on, `node scripts/run_tests.mjs` (all 34) also gates every push. It was green on main, 34 of 34, in 80 seconds.

@@ -270,7 +270,7 @@ const IT_FOR = { she: "it", her: "its", hers: "its", herself: "itself" };
 const SEEN_DOING = /\b(?:hear|hears|heard|let|lets|make|makes|made|help|helps|helped|follow|follows|followed|call|calls|called|tell|tells|told|ask|asks|asked|give|gives|gave|show|shows|showed|thank|thanks|thanked|leave|leaves|left|take|takes|took|bring|brings|brought|lift|lifts|lifted|carry|carries|carried|wake|wakes|woke|join|joins|joined)\s+$/i;
 // what "her" is usually followed by when it means "its": what she has, not what is done to her
 const HERS_THING = /^(?:feathers?|wings?|eyes?|head|beak|claws?|talons?|body|tail|voice|breath|calm|gaze|weight|back|neck|feet|foot|legs?|throat|crest|plumage|shadow|perch|place|own|way|attention|look|stillness|silence|song|call|cry|nest|mark|side|turn|kind|word|answer|watch)\b/i;
-const HER_AS_OBJECT = /^(?:[,.;:!?…)"”’—–-]|$|and|or|but|as|to|in|on|at|by|for|from|with|into|onto|up|down|out|off|over|away|back|again|now|then|go|be|too|alone|close|closer|once|still|here|there|long|that|the|a|an|some|this|what|how|where|why|if|when|while|before|after|until|through|across|toward|towards|past|around|about|against|along|beside|behind)/i;
+const HER_AS_OBJECT = /^(?:[,.;:!?…)"”’—–-]|$|and\b|or\b|but\b|as\b|to\b|in\b|on\b|at\b|by\b|for\b|from\b|with\b|into\b|onto\b|up\b|down\b|out\b|off\b|over\b|away\b|back\b|again\b|now\b|then\b|go\b|be\b|too\b|alone\b|here\b|there\b|that\b|the\b|a\b|an\b|some\b|this\b|what\b|how\b|where\b|why\b|if\b|when\b|while\b|before\b|after\b|until\b|through\b|across\b|toward\b|towards\b|past\b|around\b|about\b|against\b|along\b|beside\b|behind\b)/i;
 export function keepItsSeeming(text, { it = [], others = [] } = {}) {
   const s = String(text ?? ""), names = it.filter(Boolean).map(String);
   if (!names.length || !/\b(?:she|her|hers|herself)\b/i.test(s)) return { text: s, fixed: 0 };
@@ -291,7 +291,7 @@ export function keepItsSeeming(text, { it = [], others = [] } = {}) {
       if (itRe.test(w) || itRe.test(first)) marks.push({ at: m.index, who: "it" });
       else if (m[1] || (otherRe && (otherRe.test(w) || otherRe.test(first))) || PERSON_WORD.test(w)) marks.push({ at: m.index, who: "other" });
     }
-    const carried = prev.who === "it" && idx - prev.at <= 2 ? "it" : null, afterOther = prev.who === "other" && prev.at === idx - 1;
+    const carried = prev.who === "it" && idx - prev.at <= 2 ? "it" : null, afterOther = prev.who === "other" && idx - prev.at <= 2;
     if (marks.length) prev = { who: marks[marks.length - 1].who, at: idx };
     if (marks.some(k => k.who === "other")) return part;
     return part.replace(/\b(she|her|hers|herself)\b/gi, (w, _p, at) => {
@@ -300,7 +300,12 @@ export function keepItsSeeming(text, { it = [], others = [] } = {}) {
       // the sentence before was about somebody else: "her" may still be hers ("close enough to touch her boot"), so only what is plainly the companion's changes
       if (who !== "it" || (afterOther && !(w.toLowerCase() === "her" && HERS_THING.test(next)))) return w;
       let now = IT_FOR[w.toLowerCase()];
-      if (w.toLowerCase() === "her" && !HERS_THING.test(next) && (HER_AS_OBJECT.test(next) || SEEN_DOING.test(part.slice(0, at)))) now = "it";
+      if (w.toLowerCase() === "her" && !HERS_THING.test(next) && (HER_AS_OBJECT.test(next) || SEEN_DOING.test(part.slice(0, at)))) {
+        // "Marrow turns its head toward her": in the clause where the companion is named, a "her" done-to would be "herself" if it were the companion, so it is somebody else's
+        const named = before.length ? before[before.length - 1] : null;
+        if (named?.who === "it" && !/[,;:—–(]|\band\b|\bbut\b|\bwhile\b|\bas\b/i.test(part.slice(named.at, at))) return w;
+        now = "it";
+      }
       fixed++;
       return w[0] === w[0].toUpperCase() ? now[0].toUpperCase() + now.slice(1) : now;
     });

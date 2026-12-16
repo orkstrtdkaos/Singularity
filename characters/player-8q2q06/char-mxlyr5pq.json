@@ -1756,20 +1756,6 @@
       {
         "day": 7,
         "worldDay": 168,
-        "text": "Corvane Ledgerlow has taken up Handwriting Analysis — the story showed it, and now it is theirs.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 7,
-        "worldDay": 168,
-        "text": "Corvane Ledgerlow has taken up Handwriting Reading — the story showed it, and now it is theirs.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 7,
-        "worldDay": 168,
         "text": "The Nine-Year Master has come back from death. The valley has one of its own again.",
         "tier": "event",
         "section": "world"
@@ -1955,10 +1941,36 @@
         "outcome": "stopped",
         "locationId": "the_wellspring_deep",
         "placedBy": "winnerId"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "Halvex Coil, the Rewriter broke Maren Ossitide, Who Buried the Drowned Year, and it was personal. Maren Ossitide is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halvex_coil",
+        "loserId": "maren_ossitide",
+        "outcome": "wounded",
+        "locationId": "the_service_ways",
+        "placedBy": "winnerId"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "The Starless One turned The Last Walker of the Sealed Wood back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_starless",
+        "loserId": "the_last_walker",
+        "outcome": "stopped",
+        "locationId": "the_slow_stair",
+        "placedBy": "winnerId"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.39.34",
+    "updatesToldTo": "2.39.37",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1989,7 +2001,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4057,
+    "lastGenCount": 4058,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -2051,7 +2063,7 @@
         "mason.leaden"
       ]
     },
-    "lastSharedReadAt": "2026-12-16T01:42:59.677Z",
+    "lastSharedReadAt": "2026-12-16T02:50:20.740Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2747,15 +2759,15 @@
         }
       },
       "maren_ossitide": {
-        "status": "stopped",
+        "status": "wounded",
         "sinceWorldDay": 169,
-        "woundedUntilDay": 90,
-        "woundedBy": "the_gate_that_gapes",
+        "woundedUntilDay": 177,
+        "woundedBy": "halvex_coil",
         "stoppedUntilDay": 172,
         "stoppedBy": "the_raw_chord",
         "fateBy": {
-          "characterId": "char-mxlhmu68",
-          "name": "Test — describe 2026-12-13"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "neth_the_stayed": {
@@ -2825,11 +2837,12 @@
       },
       "the_last_walker": {
         "status": "stopped",
-        "stoppedUntilDay": 42,
-        "stoppedBy": "the_weeping_archive",
+        "stoppedUntilDay": 172,
+        "stoppedBy": "the_starless",
+        "sinceWorldDay": 169,
         "fateBy": {
-          "characterId": "char-mr4ejo8c",
-          "name": "Cellaceron"
+          "characterId": "char-mxkh6igz",
+          "name": "Vell Saumblau"
         }
       },
       "halcyon_the_finished": {
@@ -3952,6 +3965,42 @@
         "locationId": "the_wellspring_deep",
         "placedBy": "winnerId",
         "loggedAt": "2026-12-16T00:57:01.680Z"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "Halvex Coil, the Rewriter broke Maren Ossitide, Who Buried the Drowned Year, and it was personal. Maren Ossitide is out of the reckoning while the wound holds.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "halvex_coil",
+        "loserId": "maren_ossitide",
+        "outcome": "wounded",
+        "locationId": "the_service_ways",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-16T02:50:28.061Z"
+      },
+      {
+        "day": 8,
+        "worldDay": 169,
+        "text": "The Starless One turned The Last Walker of the Sealed Wood back. Nobody there knew either of them, and now everybody there does.",
+        "tier": "event",
+        "section": "world",
+        "kind": "clash",
+        "winnerId": "the_starless",
+        "loserId": "the_last_walker",
+        "outcome": "stopped",
+        "locationId": "the_slow_stair",
+        "placedBy": "winnerId",
+        "loggedAt": "2026-12-16T02:50:28.061Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.37",
+        "worldDay": 169,
+        "text": "The game was updated to v2.39.37 — 6 fixed, 1 changed.",
+        "loggedAt": "2026-12-16T02:50:28.061Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -9288,7 +9337,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -9362,9 +9411,9 @@
       },
       "lastVerb": "crusade",
       "lastVerbDay": 8,
-      "lossFrom": "power_harvest_hand",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 32
       },
@@ -9379,8 +9428,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -9422,7 +9471,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -9462,7 +9511,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 1
@@ -9514,7 +9563,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -9526,7 +9575,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -9538,7 +9587,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -9604,7 +9653,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -9728,7 +9777,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -9743,8 +9792,8 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
     },
@@ -9797,7 +9846,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 2
@@ -9920,14 +9969,6 @@
     }
   },
   "gallery": [
-    {
-      "kind": "location",
-      "prompt": "Wellspring",
-      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Wellspring%3A%20A%20tidal%20city%20of%20great%20open%20halls%20facing%20the%20water%2C%20tiered%20seating%20inside%20each%20one%2C%20fronts%20standing%20wide%20with%20no%20doors.%20Channels%20run%20through%20the%20streets%20and%20fill%20and%20empty%20with%20the%20tide.%20Everything%20built%20to%20carry%20sound.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=85445&nologo=true",
-      "caption": "Wellspring",
-      "worldDay": 169,
-      "at": "2026-12-16T01:43:05.455Z"
-    },
     {
       "kind": "portrait",
       "prompt": "A broad, weathered woman in a salt-stiff apron over a faded blue smock, forearms scarred pale from net-cord and old splints, grey hair tied up with a strip of tarred line. Her hands are large, warm, a",
@@ -10163,8 +10204,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797385385417,
-  "rev": 706,
+  "updatedAt": 1797389428061,
+  "rev": 708,
   "corrections": [
     {
       "kind": "purse",
@@ -18719,7 +18760,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797385378831,
+  "syncedAt": 1797382694439,
   "_opLedger": {
     "threadOps": {
       "applied": 28,
@@ -19803,8 +19844,5 @@
         "rolled": 8
       }
     }
-  },
-  "locationImages": {
-    "wellspring": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Wellspring%3A%20A%20tidal%20city%20of%20great%20open%20halls%20facing%20the%20water%2C%20tiered%20seating%20inside%20each%20one%2C%20fronts%20standing%20wide%20with%20no%20doors.%20Channels%20run%20through%20the%20streets%20and%20fill%20and%20empty%20with%20the%20tide.%20Everything%20built%20to%20carry%20sound.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=85445&nologo=true"
   }
 }

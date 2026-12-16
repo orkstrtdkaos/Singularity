@@ -739,6 +739,19 @@
       "outcomeName": "Read",
       "resolvedAt": "2026-12-15T10:55:14.317Z",
       "resolvedWorldDay": 168
+    },
+    {
+      "id": "journey-the_grief_house-169",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to Grief House",
+      "summary": "about 13.2 days in the saddle · 7 rations for the road — you carry 0 (7 short) · 13 nights in the open · the worst of the road: Grief House (uneasy) · with Marrow, Sol Tidewell and Motet Tidewell · riding hired horses · The Poles Pull makes every road about 2.2 times as long: the roads between poles are not roads any more. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-16T18:55:56.918Z",
+      "startedAtDay": 9,
+      "journeyDestId": "the_grief_house"
     }
   ],
   "npcRegistry": {
@@ -10683,8 +10696,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447284823,
-  "rev": 927,
+  "updatedAt": 1797447370761,
+  "rev": 929,
   "corrections": [
     {
       "kind": "purse",
@@ -20775,7 +20788,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797447237331,
+  "syncedAt": 1797447284823,
   "_opLedger": {
     "threadOps": {
       "applied": 44,
@@ -21632,7 +21645,117 @@
       "gen-the-strand-road"
     ]
   },
-  "journey": null,
+  "journey": {
+    "id": "journey-the_grief_house-169",
+    "destId": "the_grief_house",
+    "destName": "Grief House",
+    "fromId": "wellspring",
+    "fromName": "Wellspring",
+    "createdWorldDay": 169,
+    "options": [
+      {
+        "key": "road-0",
+        "kind": "road",
+        "label": "on foot",
+        "days": 52.8,
+        "energy": 0,
+        "path": [
+          "wellspring",
+          "the_grief_house"
+        ],
+        "gate": null,
+        "slowed": true,
+        "worst": {
+          "id": "the_grief_house",
+          "name": "Grief House",
+          "level": 1
+        },
+        "nights": 52,
+        "roofs": 0,
+        "camps": 52,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "wellspring",
+            "toId": "the_grief_house",
+            "fromName": "Wellspring",
+            "toName": "Grief House",
+            "days": 52.887588477241025,
+            "danger": 1,
+            "roof": true,
+            "gate": null
+          }
+        ]
+      },
+      {
+        "key": "road-1",
+        "kind": "road",
+        "label": "in the saddle",
+        "days": 13.2,
+        "energy": 0,
+        "path": [
+          "wellspring",
+          "the_grief_house"
+        ],
+        "gate": null,
+        "carrier": {
+          "how": "ride",
+          "way": "road",
+          "speed": 4,
+          "name": "hired horses",
+          "hired": true
+        },
+        "march": 0.75,
+        "slowed": true,
+        "worst": {
+          "id": "the_grief_house",
+          "name": "Grief House",
+          "level": 1
+        },
+        "nights": 13,
+        "roofs": 0,
+        "camps": 13,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "wellspring",
+            "toId": "the_grief_house",
+            "fromName": "Wellspring",
+            "toName": "Grief House",
+            "days": 13.221897119310256,
+            "danger": 1,
+            "roof": true,
+            "gate": null
+          }
+        ],
+        "fee": 16,
+        "choice": "Hire 3 horses for 53.34 Feeling Coast scrip"
+      }
+    ],
+    "chosenKey": "road-1",
+    "soleWay": true,
+    "rations": {
+      "needed": 7,
+      "carried": 0
+    },
+    "company": [
+      "Marrow",
+      "Sol Tidewell",
+      "Motet Tidewell"
+    ],
+    "crafts": {},
+    "slow": {
+      "mult": 2.2,
+      "arcName": "The Poles Pull",
+      "why": "the roads between poles are not roads any more"
+    },
+    "riders": 3,
+    "only": [],
+    "buy": {
+      "count": 3,
+      "value": 60
+    }
+  },
   "ladderBonusPaid": {
     "insight": 8
   },

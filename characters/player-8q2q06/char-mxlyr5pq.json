@@ -10697,8 +10697,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447234586,
-  "rev": 922,
+  "updatedAt": 1797447237331,
+  "rev": 924,
   "corrections": [
     {
       "kind": "purse",
@@ -15983,24 +15983,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 172,
+    "asked": 173,
     "failed": 0,
-    "ms": 256714,
-    "read": 559231,
-    "wrote": 15328,
+    "ms": 259688,
+    "read": 563577,
+    "wrote": 15547,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 107,
+    "dropped": 109,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T05:10:35.959Z",
-        "kind": "new",
-        "words": "the slab ends in a gully of fresh slide",
-        "thread": "m34",
-        "so": "what wore the trough into the floor"
-      },
       {
         "day": 8,
         "at": "2026-12-16T06:52:17.341Z",
@@ -16234,21 +16226,17 @@
         "words": "the quiet wall tilts east toward the sheds. The old counts all end that way.",
         "thread": "m85",
         "so": "what Maren carries back to Sol about the keeping being allowed to stop"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-16T18:53:57.331Z",
+        "kind": "new",
+        "words": "the Threnodists' first house was raised there before the halls were, and the halls are a copy that learned to be loud",
+        "thread": "m78",
+        "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, or the inland road"
       }
     ],
     "refused": [
-      {
-        "day": 9,
-        "kind": "out",
-        "words": "a person sitting on a flat rock...in a grey coat gone black along the hem with salt",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 9,
-        "kind": "new",
-        "words": "Maren stayed kneeling in the trough without speaking, and the held patience in the opened seam stopped bracing away from her",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 9,
         "kind": "out",
@@ -16296,9 +16284,21 @@
         "kind": "new",
         "words": "A piece of the walker's cord, the same pale knotted kind Ysenkar carried, laid across the threshold of the gap before the seal was set",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 9,
+        "kind": "out",
+        "words": "Ysenkar walked out onto the Pale Reach after she sealed the second keeping. She did not return by dusk or any dusk after.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 9,
+        "kind": "new",
+        "words": "The Grief House lies outward and spinward of Wellspring, about nineteen days' walk",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 49
+    "new": 50
   },
   "braids": [
     {
@@ -17582,7 +17582,7 @@
         "costed": 99,
         "plain": 2184387,
         "kept": 1616789,
-        "checked": 98,
+        "checked": 99,
         "read": 4699153,
         "out": 4,
         "midCosted": 5,
@@ -20826,12 +20826,12 @@
     },
     "n": 153,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 154,
-    "asked": 152,
+    "beats": 155,
+    "asked": 153,
     "failed": 0,
-    "ms": 251074,
-    "read": 208536,
-    "wrote": 19027,
+    "ms": 253178,
+    "read": 210021,
+    "wrote": 19189,
     "up": 30,
     "down": 34,
     "held": 32,
@@ -21330,13 +21330,6 @@
       {
         "day": 8,
         "name": "Motet Tidewell",
-        "by": "you told her they walked out alive, the seal whole",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 8,
-        "name": "Motet Tidewell",
         "delta": 1,
         "by": "you owned the reading, apologised for it, and put the question to her plainly",
         "why": "it neither helped nor hurt anything they want"
@@ -21464,6 +21457,13 @@
         "day": 9,
         "name": "Sol Tidewell",
         "by": "you asked where people go, and listened to what she knows",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 9,
+        "name": "Sol Tidewell",
+        "by": "you asked her directly about the Grief House and its distance",
         "why": "that was talk",
         "mind": true
       }

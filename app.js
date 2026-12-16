@@ -896,17 +896,23 @@ function showBreakdownPopover(bd) {
   // question" without naming the question is the same omission one level up.
   const verb = theirs ? "succeeds" : "succeed";
   const subj = theirs ? nm : "You";
-  const rolled = bd.roll != null
+  // Aevi's F344: against a person (CCODE-916) the bigger margin wins, so a roll over your number can win and one under it can lose. Both rolls, said as the rule.
+  const vs = bd.contest, by = m => `${Math.abs(Math.round(m))} ${m >= 0 ? "under" : "over"}`, foe = vs ? String(vs.name).split(/[ ,(]/)[0] : "";
+  const beat = /success/.test(String(bd.degree || "")), tookIt = beat ? `${subj} beat ${foe}` : bd.degree === "partial" ? `${foe} held, narrowly` : `${foe} held`;
+  const rolled = vs ? `\n\n${subj} rolled ${bd.roll}, ${by(vs.myMargin)}. ${foe} rolled ${vs.roll}, ${by(vs.margin)}. ${tookIt} (${String(bd.degree).replace("_", " ")}).`
+    : bd.roll != null
     ? `${subj} rolled ${bd.roll} — ${bd.roll <= bd.total ? "SUCCESS" : "FAILURE"}${bd.degree ? ` (${String(bd.degree).replace("_", " ")})` : ""}.`
     : "";
   const title = theirs ? `${nm.toUpperCase()}’S ROLL` : "YOUR ROLL";
   showPopoverText(
     `${title}\n\n`
-    + `${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`
+    + (vs ? `${foe} is against this, so you both roll a d100. ${theirs ? `${nm}’s number` : "Your number"} is ${Math.round(vs.myRaw)} and ${foe}’s is ${Math.round(vs.raw)}. Whoever does better against their own number wins.${rolled}\n\n`
+      : `${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`)
     + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}${pays}\n\n`
-    + `────────────\nTWO NUMBERS, TWO QUESTIONS — this is the first one.\n`
+    + (vs ? `────────────\nHOW OFTEN THAT WINS\nWith ${Math.round(vs.myRaw)} against ${Math.round(vs.raw)}, ${theirs ? nm : "you"} would beat ${foe} about ${Math.max(5, Math.min(95, vs.odds))} times in 100.`
+      : `────────────\nTWO NUMBERS, TWO QUESTIONS — this is the first one.\n`
     + `· ${bd.total}% (here) — whether ${theirs ? "their" : "your"} own roll succeeds at all.\n`
-    + `· the % on a move card — whether that move BEATS the other side's move this round. It weighs both stacks against each other, so it is almost never the same number.`
+    + `· the % on a move card — whether that move BEATS the other side's move this round. It weighs both stacks against each other, so it is almost never the same number.`)
     + `${critBlock}`);
 }
 
@@ -16163,8 +16169,9 @@ function groundWords(r) {
 function opposedLineHtml(r) {
   const o = r?.opposed; if (!o) return "";
   const by = m => (m >= 0 ? `made it by ${Math.round(m)}` : `missed it by ${Math.round(-m)}`), first = esc(String(o.name).split(/[ ,(]/)[0]);
-  const verdict = /success/.test(r.degree) ? "you beat them" : r.degree === "partial" ? "they held, narrowly" : "they held";
-  return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}, ${esc(o.how || "resisting")} with their ${esc(o.resist || "own skill")}: d100 ${o.roll} vs ${Math.round(o.raw)}. You ${by(o.myMargin)}, ${first} ${by(o.margin)}: ${verdict}.</div>`;
+  const hand = r.doneBy?.name && r.doneBy.asked !== "refused" ? esc(String(r.doneBy.name).split(/\s+/)[0]) : "";   // Aevi's F344: a helper's roll is theirs here too, as on the line above
+  const verdict = /success/.test(r.degree) ? `${hand || "you"} beat them` : r.degree === "partial" ? "they held, narrowly" : "they held";
+  return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}, ${esc(o.how || "resisting")} with their ${esc(o.resist || "own skill")}: d100 ${o.roll} vs ${Math.round(o.raw)}. ${hand || "You"} ${by(o.myMargin)}, ${first} ${by(o.margin)}: ${verdict}.</div>`;
 }
 function energyLineHtml(r) {
   if (r?.energyTaken == null) return drainLineHtml(r?.energyDrains);
@@ -32934,7 +32941,7 @@ function renderPlay(turn, opts = {}) {
       // ⛔ CCODE-879 (Aevi's F318: "Why this number?" said "YOUR ROLL... your base" when Corv's sheet rolled). A helper's roll is THEIRS: named
       // on the line, and explained in their name. A refusal is the player's own asking, so it stays the player's.
       const hands879 = r.doneBy?.name && r.doneBy.asked !== "refused" ? r.doneBy.name : null;
-      const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, ...(hands879 ? { who: { side: "helper", name: hands879 } } : {}), roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : `${r.chance}`;
+      const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, ...(hands879 ? { who: { side: "helper", name: hands879 } } : {}), roll: r.roll, degree: r.degree, ...(r.opposed ? { contest: r.opposed } : {}), ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : `${r.chance}`;
       _lastRoll = r;   // CCODE-751 (U14): so Ask GM can be asked about it
       // ⛔ CCODE-896 (Aevi's P124/F325): a refused asking said only "crit failure", as if the reading had gone wrong; and one that passed was never said at all
       const no896 = r.doneBy?.asked === "refused" ? r.doneBy.name : null, ask896 = r.doneBy?.asked === "agreed" && r.doneBy.asking ? `<div class="roll-affinity">Your asking: ${r.doneBy.asking.roll} vs ${r.doneBy.asking.chance}, ${esc(String(r.doneBy.asking.degree || "").replace("_", " "))} · ${esc(String(r.doneBy.name).split(/\s+/)[0])} agreed</div>` : "";

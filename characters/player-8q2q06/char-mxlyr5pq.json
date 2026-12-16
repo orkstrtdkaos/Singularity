@@ -756,7 +756,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -1,
+      "relationship": 0,
       "history": [
         "[d6] Present at the sill when the figure delivered Maren's word about the high seam.",
         "[d7] Sat beside Sol on the sill reading the stone as Maren came to the door at dusk.",
@@ -803,20 +803,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 3,
-            "scene": "6:3",
-            "turn": 8,
-            "did": "served",
-            "by": 0,
-            "how": "you told her plainly how the way in shut behind you",
-            "want": "to know the truth of what happened at the door",
-            "from": "mind",
-            "secret": true,
-            "cost": "you risked showing her you understand more than you have said",
-            "big": true,
-            "held": "they are on the other side of “The Thin Door”"
-          },
           {
             "day": 3,
             "scene": "6:3",
@@ -940,12 +926,23 @@
             "from": "mind",
             "cost": "you risked her anger by pressing what she kept",
             "big": true
+          },
+          {
+            "day": 8,
+            "scene": "16:8",
+            "turn": 102,
+            "did": "served",
+            "by": 1,
+            "how": "you held out your hand, letting her choose to cross alone",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
           }
         ],
         "days": [
           4,
           6,
-          7
+          7,
+          8
         ],
         "big": 2
       },
@@ -10472,8 +10469,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797389557347,
-  "rev": 714,
+  "updatedAt": 1797389559539,
+  "rev": 716,
   "corrections": [
     {
       "kind": "purse",
@@ -15022,15 +15019,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 121,
+    "asked": 122,
     "failed": 0,
-    "ms": 167689,
-    "read": 361458,
-    "wrote": 8672,
+    "ms": 170142,
+    "read": 365448,
+    "wrote": 8888,
     "against": 3,
     "out": 6,
     "untold": 0,
-    "dropped": 61,
+    "dropped": 63,
     "log": [
       {
         "day": 2,
@@ -15183,21 +15180,17 @@
         "words": "She stops at the fourth. She does not step across it yet. She waits for you.",
         "thread": "m51",
         "so": "the held patience at the opened seam, and what it wants now"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T02:52:39.539Z",
+        "kind": "new",
+        "words": "halfway along the dark she stops short where the groove runs deepest. Marrow stopped at the same place yesterday",
+        "thread": "m34",
+        "so": "what wore the trough into the floor"
       }
     ],
     "refused": [
-      {
-        "day": 7,
-        "kind": "out",
-        "words": "It is one thing, tended in two places, and the keeper's habit was to be present rather than to bar it.",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 7,
-        "kind": "out",
-        "words": "she asked about the strand road to the salt-works, called it the wrong way and the right way",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 7,
         "kind": "out",
@@ -15245,9 +15238,21 @@
         "kind": "new",
         "words": "Motet was first taught to read closings—what her teacher said about the first keeper, and whether she was told a name or only the phrase",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "That is not my teacher's hand. It is older than anything she taught.",
+        "why": "somebody only says it"
+      },
+      {
+        "day": 8,
+        "kind": "new",
+        "words": "her lips are still moving on the count: six, four, and nothing. She does not take your hand. She sets the toe of her boot on the empty place, breathes out, and comes over on her own",
+        "why": "that is a clue on its file"
       }
     ],
-    "new": 7
+    "new": 8
   },
   "braids": [
     {
@@ -16525,7 +16530,7 @@
         "costed": 48,
         "plain": 1032072,
         "kept": 852935,
-        "checked": 47,
+        "checked": 48,
         "read": 2148208,
         "out": 1
       }
@@ -19125,30 +19130,17 @@
     },
     "n": 102,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 103,
-    "asked": 101,
+    "beats": 104,
+    "asked": 102,
     "failed": 0,
-    "ms": 176523,
-    "read": 139403,
-    "wrote": 13321,
-    "up": 20,
+    "ms": 177834,
+    "read": 140769,
+    "wrote": 13414,
+    "up": 21,
     "down": 30,
     "held": 31,
     "talk": 8,
     "moves": [
-      {
-        "day": 5,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -10,
-        "by": 2,
-        "now": -8,
-        "want": "to know if you can be trusted with what the counts protect",
-        "how": "you kept watch through the night and came back as promised",
-        "held": "",
-        "from": "mind",
-        "cost": "your sleep and comfort through cold hours"
-      },
       {
         "day": 5,
         "id": "sol-tidewell-old-counts",
@@ -19620,6 +19612,18 @@
         "now": -3,
         "want": "to rest without being pressed for answers or counts",
         "how": "you closed the notebook and sat the night without asking more",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": -1,
+        "by": 1,
+        "now": 0,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you held out your hand, letting her choose to cross alone",
         "held": "",
         "from": "mind"
       }

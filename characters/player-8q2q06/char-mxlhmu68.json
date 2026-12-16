@@ -842,7 +842,7 @@
         "day": 2,
         "worldDay": 168
       },
-      "relationship": -1,
+      "relationship": -2,
       "history": [
         "[d2] He watched Ysolt's hand and the seam while she worked, and said nothing.",
         "[d2] He watched you bind Ysolt's hand and said nothing; his eyes went to the chisel and the seam.",
@@ -978,6 +978,17 @@
             "from": "mind",
             "secret": true,
             "held": "one scene cools them once"
+          },
+          {
+            "day": 2,
+            "scene": "4:2",
+            "turn": 30,
+            "did": "crossed",
+            "by": -1,
+            "how": "you stopped him fleeing and demanded he name who paid him",
+            "want": "keep his employer's identity and the slab's secret hidden",
+            "from": "mind",
+            "secret": true
           }
         ],
         "big": 1,
@@ -8515,8 +8526,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447730581,
-  "rev": 234,
+  "updatedAt": 1797447767948,
+  "rev": 237,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -11296,7 +11307,7 @@
         "costed": 29,
         "plain": 388725,
         "kept": 648741,
-        "checked": 15,
+        "checked": 16,
         "read": 1072669,
         "out": 7,
         "midKept": 61886,
@@ -11312,14 +11323,14 @@
     },
     "n": 30,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 14,
-    "asked": 14,
+    "beats": 15,
+    "asked": 15,
     "failed": 0,
-    "ms": 28900,
-    "read": 22102,
-    "wrote": 2400,
+    "ms": 31071,
+    "read": 23755,
+    "wrote": 2577,
     "up": 3,
-    "down": 3,
+    "down": 4,
     "held": 7,
     "talk": 0,
     "moves": [
@@ -11484,6 +11495,19 @@
         "want": "remain hidden and unremarked, away from the Weighmaster's notice",
         "how": "you stayed near the slab while Ysolt considered bringing him to the gatehouse",
         "held": "one scene cools them once",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": -1,
+        "by": -1,
+        "now": -2,
+        "want": "keep his employer's identity and the slab's secret hidden",
+        "how": "you stopped him fleeing and demanded he name who paid him",
+        "held": "",
         "from": "mind",
         "secret": true
       }
@@ -12136,7 +12160,8 @@
       "beats": 0,
       "at": "bedrock",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "bent": 1
     }
   ],
   "_caseNo": 9,
@@ -12162,15 +12187,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 15,
+    "asked": 16,
     "failed": 0,
-    "ms": 31250,
-    "read": 49279,
-    "wrote": 2253,
+    "ms": 33125,
+    "read": 53396,
+    "wrote": 2396,
     "against": 0,
     "out": 7,
     "untold": 0,
-    "dropped": 16,
+    "dropped": 18,
     "log": [
       {
         "day": 2,
@@ -12296,21 +12321,17 @@
         "of": 2,
         "secret": true,
         "told": true
+      },
+      {
+        "day": 2,
+        "at": "2026-12-16T19:02:12.248Z",
+        "kind": "new",
+        "words": "I was the one set to answer. I never touched what's under there",
+        "thread": "m4",
+        "so": "Egan has not said who sent him"
       }
     ],
     "refused": [
-      {
-        "day": 2,
-        "kind": "new",
-        "words": "It was no river-boar. Boars don't come down onto dressed stone on their own.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 2,
-        "kind": "new",
-        "words": "Egan has pushed himself up against the reset slab, knee stuck out stiff... He is careful not to lean on it.",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 2,
         "kind": "new",
@@ -12358,9 +12379,21 @@
         "kind": "out",
         "words": "The lightless cart carried the cache or the thing that knocks—or it carried the materials to build the hiding place beneath the slab.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 2,
+        "kind": "out",
+        "words": "The weight of it holds the slab down better than mortar does",
+        "why": "somebody only says it"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "The weight of it holds the slab down better than mortar does",
+        "why": "that is a clue on its file"
       }
     ],
-    "new": 6
+    "new": 7
   },
   "_cases": {
     "since": "2026-12-15T18:59:08.357Z",
@@ -12434,7 +12467,7 @@
       }
     ]
   },
-  "syncedAt": 1797447664831,
+  "syncedAt": 1797447732759,
   "_framesTold": {
     "warned": 1,
     "again": 0,

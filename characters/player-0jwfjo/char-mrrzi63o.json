@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 4,
-  "xp": 304,
+  "xp": 309,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -68,7 +68,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.08875630625,
+    "falsehood_truth": 0.0943184909375,
     "violence_peace": -0.012544447031249989,
     "chaos_order": 0.015
   },
@@ -76,7 +76,7 @@
   "maxHealth": 61,
   "health": 61,
   "maxEnergy": 123,
-  "energy": 123,
+  "energy": 121,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -265,94 +265,164 @@
         "degree": "success",
         "at": "2026-12-16T00:27:56.682Z",
         "day": 8
+      },
+      {
+        "player": "Keep the shield up and read his boat: who is aboard, what he carries, whether he is alone",
+        "summary": "Brynjar read the light boat from the stern: one man aboard, riding light, empty-handed, and Torvald confirmed the count from the bow.",
+        "narration": "You keep the shield on your arm and let your eyes do the work. Your trained eye takes the light boat in one pass, no more than a glance at the whole field. She rides low, but not the low of a laden hull. The bow lifts clean to each swell, so there's nothing heavy aboard, no cargo and no second man crouched under the thwart. The bare-headed man stands easy with his weight over his heels, the way a man stands when he isn't braced for a blow. His open palm is still raised. His other hand hangs empty at his side, well clear of anything at his belt. He carries no bow and no spear, and he has no shield propped in the stern.\n\nTorvald has not turned from the bow rail, but he has been looking too. \"One man,\" he says, pitched to carry aft without a shout. \"Low waterline, but she's riding light. He's carrying something small. There's no second shadow in the bow.\" That is the same count you made, and hearing it from the elder is some comfort. Freki has settled against your shin with his nose still pointed astern. His tail moves once against the planking.\n\nWhat the man carries is word, then, and he means to keep it until he has your ear. He is no raider closing on a laden keel. The one thing you can't read from here is what the word says, and whether Ragnar sent it or only owes him a name. The keel pulls ahead of the light boat by a length, and he lets it go. When you meet his eye across the water he lowers his palm slowly, as a man does who wants you to see him doing it.",
+        "degree": "success",
+        "at": "2026-12-16T00:29:06.726Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "grey-keel-elder",
+            "name": "Torvald Brannock Heath",
+            "said": "Torvald",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Freki",
+            "said": "Freki"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You rise from the hound, cup a hand beside your mouth, and send your voice flat across the swell. \"Ho, the light boat! Brynjar Andyrsson, aboard the grey keel, bound north. You've kept our pace since the slipway. State your purpose.\" The shield stays on your arm and the axe stays at your belt. You pitch the hail the way you would across a yard to a man you meant to hear out.\n\nFor a few swells nothing comes back. The bare-headed figure in the stern stands as he has stood, and the little boat keeps its distance. Then his arm lifts, palm open and empty, held there until the water has carried it a while. When he answers, his voice is dry and unhurried, and the wind brings it in pieces. \"...word for the one who wrote on the Hub Hall board... not here to take it from you... Ragnar...\"\n\nFreki's ears come forward at the name and his tail moves once against the planking. At the bow rail Torvald has not turned his head. He lets out a short breath through his nose. \"Said that plain enough,\" he calls aft, \"for a man with no colors.\" The second crewman keeps his level pull on the stern rope and his eyes on his hands. Astern, the light boat holds her distance and waits on what you say next.\n\n*You feel it settle into you — a new steadiness. (Level 4: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "sceneSummary": "Brynjar hailed the light boat and named his purpose; the bare-headed figure answered with a word that mentioned Ragnar and showed an open hand.",
+      "narration": "You keep the shield on your arm and let your eyes do the work. Your trained eye takes the light boat in one pass, no more than a glance at the whole field. She rides low, but not the low of a laden hull. The bow lifts clean to each swell, so there's nothing heavy aboard, no cargo and no second man crouched under the thwart. The bare-headed man stands easy with his weight over his heels, the way a man stands when he isn't braced for a blow. His open palm is still raised. His other hand hangs empty at his side, well clear of anything at his belt. He carries no bow and no spear, and he has no shield propped in the stern.\n\nTorvald has not turned from the bow rail, but he has been looking too. \"One man,\" he says, pitched to carry aft without a shout. \"Low waterline, but she's riding light. He's carrying something small. There's no second shadow in the bow.\" That is the same count you made, and hearing it from the elder is some comfort. Freki has settled against your shin with his nose still pointed astern. His tail moves once against the planking.\n\nWhat the man carries is word, then, and he means to keep it until he has your ear. He is no raider closing on a laden keel. The one thing you can't read from here is what the word says, and whether Ragnar sent it or only owes him a name. The keel pulls ahead of the light boat by a length, and he lets it go. When you meet his eye across the water he lowers his palm slowly, as a man does who wants you to see him doing it.",
+      "sceneSummary": "Brynjar read the light boat from the stern: one man aboard, riding light, empty-handed, and Torvald confirmed the count from the bow.",
       "choices": [
         {
-          "label": "Keep the shield up and read his boat: who is aboard, what he carries, whether he is alone",
+          "label": "Keep the keel's pace, hold the shield, and make him close the distance and speak first",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.2
+            "chaos_order": 0.2
           },
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "careful",
+            "defend"
           ],
-          "abilityId": "read_the_fight",
+          "abilityId": "held_line",
           "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Call him alongside: ask him to bring the boat in close and give the word face to face",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.2
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "negotiate",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false,
-          "_n": 0
-        },
-        {
-          "label": "Ask Torvald whether he has heard the name Ragnar before, and what the keel's run north will let you do",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "negotiate"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "_n": 3
-        },
-        {
-          "label": "Order Torvald and the crew to shorten sail and let the light boat come up on your terms",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Have Torvald ease the sheet so the light boat can close to a spear's length, and take her in on your terms",
+          "attribute": "physical",
+          "subAttribute": "agility",
           "axes": {
             "chaos_order": 0.2
           },
           "difficulty": "hard",
+          "opposedDifficulty": null,
           "intentTags": [
             "lead",
-            "command"
+            "careful"
           ],
-          "abilityId": "the-single-count",
-          "spend": "standard",
           "trivial": false,
-          "novel": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": "Torvald Brannock Heath",
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 1
+        },
+        {
+          "label": "Call across the water: say what word he carries from Ragnar, and say it plain",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Crouch beside Freki and ask what he'd do about the boat",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          },
+          "says": "A low whuff, ears forward. The hound is easy; whatever the man carries, he smells of road and salt and nothing worse. Let him come."
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The light boat astern of the grey keel rides light, with one man aboard, empty-handed and unarmed, and carries nothing heavy; Brynjar read it from the stern and Torvald confirmed the count from the bow.",
+          "by": "Brynjar",
+          "to": "the light boat",
+          "at": "open water astern of the grey keel"
+        },
+        {
+          "op": "tell",
+          "text": "The bare-headed figure in the light boat answered Brynjar's hail with an open raised palm and a word about the one who wrote on the Hub Hall board, naming Ragnar, and said he was not there to take anything from Brynjar.",
+          "seenBy": [
+            "Torvald Brannock Heath"
+          ]
+        }
+      ],
       "scene": {
-        "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, the light boat holding station astern.",
+        "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, and the light boat holding station a length or two astern.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "standing at the stern rail, ears forward at the name Ragnar, tail moving once"
+            "state": "pressed against your shin at the stern rail, nose pointed astern, calm"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the bow rail, not turned, weight low and eyes on the water ahead"
+            "state": "at the bow rail, not turned, weight low, eyes on the water ahead and an ear back toward the stern"
           },
           {
             "name": "the grey keel's second crewman",
@@ -360,7 +430,7 @@
           },
           {
             "name": "the bare-headed figure in the light boat",
-            "state": "standing in the stern of the little boat, one open palm raised, holding his distance astern"
+            "state": "standing in the stern of the little boat, one palm lowered, letting the keel pull ahead a length"
           }
         ],
         "objects": [
@@ -382,41 +452,41 @@
           "op": "update",
           "npcId": "grey-keel-elder",
           "here": true,
-          "note": "Heard Brynjar hail the light boat and the answer carrying Ragnar's name; commented dryly from the bow without turning."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "The bare-headed figure in the light boat answered Brynjar's hail with an open raised palm and a word about the one who wrote on the Hub Hall board, naming Ragnar, and said he was not there to take anything from Brynjar.",
-          "by": "the figure in the pursuing boat's stern",
-          "to": "Brynjar",
-          "at": "open water astern of the grey keel"
-        }
-      ],
-      "threadOps": [
-        {
-          "op": "clue",
-          "id": "m16",
-          "clue": 4
+          "note": "Counted the light boat from the bow in the same terms Brynjar read it: one man, riding light, no second shadow; did not turn from the water ahead."
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.1,
-        "why": "a hail across open water and its answer"
-      }
+        "hoursPassed": 0.25,
+        "why": "a quick read of the boat and the short exchange across the stern"
+      },
+      "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
     },
     "sceneState": {
-      "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, the light boat holding station astern.",
+      "setting": "Outdoors at midday on the grey keel in open water, the north shore slipway far astern. Slate-silver light, an easing swell with white along the crests. The keel rides level, stern lifted, sacks lashed forward of the mast. You stand braced at the stern with the Round Shield on your arm, Freki at your shin, and the light boat holding station a length or two astern.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "standing at the stern rail, ears forward at the name Ragnar, tail moving once"
+          "state": "pressed against your shin at the stern rail, nose pointed astern, calm"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the bow rail, not turned, weight low and eyes on the water ahead"
+          "state": "at the bow rail, not turned, weight low, eyes on the water ahead and an ear back toward the stern"
         },
         {
           "name": "the grey keel's second crewman",
@@ -424,7 +494,7 @@
         },
         {
           "name": "the bare-headed figure in the light boat",
-          "state": "standing in the stern of the little boat, one open palm raised, holding his distance astern"
+          "state": "standing in the stern of the little boat, one palm lowered, letting the keel pull ahead a length"
         }
       ],
       "objects": [
@@ -441,15 +511,14 @@
         "Torvald is listening from the bow and has not yet said whether the keel will slow for the boat"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 12,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 13,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -1442,7 +1511,6 @@
       "mintedWorldDay": 168,
       "relationship": 2,
       "history": [
-        "[d8] Heard your call of the two on the slipway; he had already marked them at the narrows, and ordered the bow held quiet.",
         "[d8] Came forward to the bow, heard Brynjar's request to travel north, said he keeps to this hull and will be asked again when the keel puts in.",
         "[d8] Came to the bow rail beside Brynjar and read the watchers' signal as meant for someone else, not the keel.",
         "[d8] Approved of you standing down from the bow watch and went back to reading the water.",
@@ -1451,7 +1519,8 @@
         "[d8] Turned from the bow rail, watched the sacks shifted and the keel lift, and asked whether Brynjar read the dog or the wake.",
         "[d8] Looked back along the keel at Brynjar and the boat astern, said the boat was still coming at the same pace, and went back to the bow water.",
         "[d8] Marked the hound's calm read from the bow and said the dog knows before we do.",
-        "[d8] Heard Brynjar hail the light boat and the answer carrying Ragnar's name; commented dryly from the bow without turning."
+        "[d8] Heard Brynjar hail the light boat and the answer carrying Ragnar's name; commented dryly from the bow without turning.",
+        "[d8] Counted the light boat from the bow in the same terms Brynjar read it: one man, riding light, no second shadow; did not turn from the water ahead."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
@@ -1479,7 +1548,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 20,
+      "met": 21,
       "craftsAsked": {
         "leadership under pressure": 168,
         "reading a shoreline at a glance": 169
@@ -1647,7 +1716,7 @@
             "text": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "day": 169,
             "seen": 169,
-            "idle": 8,
+            "idle": 9,
             "times": 1,
             "why": "first"
           }
@@ -1658,7 +1727,7 @@
             "text": "outliving the men I've brought through bad passages, and the day I read a situation wrong",
             "day": 169,
             "seen": 169,
-            "idle": 8,
+            "idle": 9,
             "times": 1,
             "why": "first"
           }
@@ -1669,7 +1738,7 @@
             "text": "to follow a man who mistakes noise for command",
             "day": 169,
             "seen": 169,
-            "idle": 8,
+            "idle": 9,
             "times": 1,
             "why": "first"
           }
@@ -1680,15 +1749,15 @@
             "text": "that I am slower on wet deck than I was ten years ago, and I know it",
             "day": 169,
             "seen": 169,
-            "idle": 3,
+            "idle": 4,
             "times": 6,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to hear what the bare-headed man answers, and whether his voice matches what the dog already told me",
-        "hides": "that I'm glad it was Brynjar who called across and not me — the voice from the stern carries more weight here than mine from the bow would",
+        "wants": "to know if the bare-headed man is truly alone and what he carries before Brynjar decides anything",
+        "hides": "that I'm glad Brynjar is the one holding the shield and not me — my legs would feel that swell more than they should",
         "day": 169,
         "rel": 2,
         "note": ""
@@ -2195,7 +2264,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 40,
+    "turnsSinceOffer": 41,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -11040,24 +11109,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.9631356306284786,
-    "cerebral": 5.7003796087206124,
-    "strategic": 9.283883681929929,
-    "ruthless": 0.43570782362076654,
-    "social": 9.104929700540762,
-    "cautious": 24.647948549511547,
-    "generous": 5.043787196097089,
-    "patient": 1.0374792729058637,
-    "risky": 0.43366294827550256,
-    "craft": 3.559477573705475,
-    "carousing": 1.1175715344511554
+    "leadership": 3.8640572398627664,
+    "cerebral": 5.557870118502597,
+    "strategic": 10.051786589881681,
+    "ruthless": 0.42481512803024735,
+    "social": 8.877306458027242,
+    "cautious": 25.03174983577376,
+    "generous": 4.917692516194662,
+    "patient": 1.011542291083217,
+    "risky": 0.42282137456861496,
+    "craft": 3.470490634362838,
+    "carousing": 1.0896322460898764
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 101,
+  "actionCount": 102,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12227,8 +12296,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380878415,
-  "rev": 476,
+  "updatedAt": 1797380946730,
+  "rev": 479,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12807,14 +12876,14 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 68,
+    "the_center": 69,
     "the_palelands": 3
   },
   "practice": {
     "schemaVersion": 1,
     "uses": {
       "order_sense": 5,
-      "read_the_fight": 11,
+      "read_the_fight": 12,
       "long_road": 2,
       "stand": 4,
       "held_line": 3
@@ -12824,12 +12893,12 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 16
+        "progress": 17
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 16
+        "progress": 17
       }
     ],
     "lastUsed": {
@@ -13129,6 +13198,19 @@
         "grey-keel-elder",
         "bristle"
       ]
+    },
+    {
+      "id": "f19",
+      "text": "The light boat astern of the grey keel rides light, with one man aboard, empty-handed and unarmed, and carries nothing heavy; Brynjar read it from the stern and Torvald confirmed the count from the bow.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Brynjar",
+      "to": "the light boat",
+      "at": "open water astern of the grey keel",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -13203,14 +13285,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:27:56.671Z",
+      "lastAt": "2026-12-16T00:29:06.716Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 38
+      "beats": 39
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380795421,
+  "syncedAt": 1797380878415,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13222,24 +13304,24 @@
     "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
-    "sceneSummary": 99,
-    "choices": 99,
-    "scene": 99,
-    "npcUpdates": 83,
+    "sceneSummary": 100,
+    "choices": 100,
+    "scene": 100,
+    "npcUpdates": 84,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 89,
+    "timeOps": 90,
     "codexUpdates": 47,
-    "sceneEnded": 42,
-    "characterDeltas": 57,
+    "sceneEnded": 43,
+    "characterDeltas": 58,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
     "questUpdates": 24,
     "stageOps": 2,
-    "factUpdates": 16,
-    "names": 28,
+    "factUpdates": 17,
+    "names": 29,
     "threadOps": 11,
     "_drains": 1,
     "_beats": 2,
@@ -13249,7 +13331,7 @@
     "_suggest": 1,
     "partyOps": 1
   },
-  "_opTurns": 99,
+  "_opTurns": 100,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13377,7 +13459,7 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 16,
-    "careful": 29,
+    "careful": 30,
     "help": 9,
     "plan": 5,
     "guard": 6,
@@ -13386,7 +13468,7 @@
     "travel": 19,
     "ask": 2,
     "lead": 4,
-    "scout": 12,
+    "scout": 13,
     "prepare": 2,
     "meditate": 1,
     "threaten": 1,
@@ -14102,9 +14184,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 27,
+    "acts": 28,
     "sent": {
-      "scene": 26,
+      "scene": 27,
       "journey": 1
     },
     "missed": 1,
@@ -14131,7 +14213,7 @@
         "n": 0
       }
     },
-    "n": 38,
+    "n": 39,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 23,
     "asked": 23,
@@ -14350,30 +14432,30 @@
       }
     ]
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 38,
-    "choices": 137,
-    "fitting": 92,
-    "hardestFits": 23,
-    "hard": 31,
-    "withCompany": 38,
-    "theirs": 9,
+    "turns": 39,
+    "choices": 140,
+    "fitting": 94,
+    "hardestFits": 24,
+    "hard": 32,
+    "withCompany": 39,
+    "theirs": 10,
     "reach": 4
   },
   "_choiceLed": [
-    "",
     "read_the_fight",
-    "read_the_fight"
+    "read_the_fight",
+    "held_line"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 38,
+    "read": 39,
     "found": 0,
     "last": []
   },
-  "_sincePair": 43,
+  "_sincePair": 44,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14383,15 +14465,16 @@
   "caseFiles": [
     {
       "id": "m1",
-      "ask": "Ragnar's answer (or silence) on the Hub Hall chalk-board",
+      "ask": "Torvald is listening from the bow and has not yet said whether the keel will slow for the boat",
       "asks": [
-        "Ragnar's answer (or silence) on the Hub Hall chalk-board"
+        "Ragnar's answer (or silence) on the Hub Hall chalk-board",
+        "Torvald is listening from the bow and has not yet said whether the keel will slow for the boat"
       ],
       "day": 4,
-      "beats": 2,
+      "beats": 3,
       "at": "the_crossing",
-      "on": false,
-      "seen": 4,
+      "on": true,
+      "seen": 8,
       "is": "mystery",
       "answer": "Ragnar left before first light deliberately, moving widdershins away from the north road. He read what the record-hall debt meant—a leash held by someone in power—and chose to draw that attention away from Brynjar's path. He owed Brynjar a clean road forward, and saw that his presence would bring pursuit.",
       "clues": [
@@ -14988,34 +15071,54 @@
         "the bare-headed man in the light boat has answered your hail and spoken Ragnar's name; his purpose and what word he carries are still unsaid"
       ],
       "day": 8,
-      "beats": 0,
+      "beats": 1,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
-    },
-    {
-      "id": "m18",
-      "ask": "Torvald is listening from the bow and has not yet said whether the keel will slow for the boat",
-      "asks": [
-        "Torvald is listening from the bow and has not yet said whether the keel will slow for the boat"
+      "seen": 8,
+      "is": "mystery",
+      "answer": "The bare-headed man in the light boat is a scout sent north from the Hub or the Wardhouse chain to track Brynjar's passage and report to whoever holds the cord's debt over Maret. He knew Ragnar's name because it was written on the chalk-board; he follows not to attack, but to watch and to carry word ahead that Brynjar Andyrsson is coming north by the grey keel. Kjotve's reach or the Wardhouse authority needs to know where Brynjar goes and who travels with him before he reaches the valley, to prepare or to intercept.",
+      "clues": [
+        {
+          "what": "A second boat or a runner on the north shore, further ahead, waiting for a signal from the light boat",
+          "where": "At the next port or the river-crossing north of here, where the scout will put in to send word"
+        },
+        {
+          "what": "A mark or token the scout carries—something that names who sent him and to whom the word goes",
+          "where": "On his person or in the light boat's stern locker, visible if Brynjar gets close enough to see it"
+        },
+        {
+          "what": "The scout's answer to a direct question about who sent him and what he is to report",
+          "where": "His own mouth, if Brynjar hails him again and demands it, or if the keel slows enough to close the distance between them"
+        },
+        {
+          "what": "Torvald's knowledge of this man or his boat—a name, a hire-port affiliation, or a Wardhouse mark",
+          "where": "Torvald Brannock Heath, in the bow, if Brynjar asks him directly what he saw or knows"
+        }
       ],
-      "day": 8,
-      "beats": 0,
-      "at": "gen-the-coast-road-toward-the-mudrun",
-      "on": true,
-      "seen": 8
+      "back": {
+        "kind": "quest",
+        "id": "brynjar-andyrsson-thread",
+        "name": "Brynjar Andyrsson's Question"
+      },
+      "why": "It leads to the reckoning Brynjar carries: someone ahead has prepared for his arrival, and the choice of what to do with the raid's answer is no longer his alone.",
+      "herring": "Freki's calm and the scout's open palm and unarmed stance suggest a friend or a messenger with no intent to harm; Brynjar's read is not wrong.",
+      "really": "The scout is neither guard nor raider. He is a messenger whose job is to see, report, and vanish—and the news he carries is that the cord's debtor has an avenger on the water, moving toward a reckoning that others have already begun to…",
+      "end": "The scout will answer or be caught when the keel puts into the next port, or when Brynjar forces the issue by turning the keel or signalling Torvald to close the distance. Word of Brynjar's passage will reach the valley before Brynjar does.",
+      "left": {
+        "how": "somebody",
+        "what": "The scout will anchor or beach the light boat at the nearest port and ride or send word north by horse or by another boat to whoever waits for news of Brynjar's coming.",
+        "who": "Whoever holds the cord's debt—a Wardhouse officer, a clerk of power, or…",
+        "days": 2
+      },
+      "by": [
+        "The scout in the light boat"
+      ],
+      "since": 8,
+      "filed": 14
     }
   ],
   "_caseNo": 18,
   "storyBefore": [
-    {
-      "player": "Take the grey keel's spare boathook off the rail rack and hold the bow with that instead",
-      "summary": "Brynjar tried to hold the bow with the spare boathook, fumbled it on the rolling deck, and knelt winded on the bow as the grey keel cleared the estuary gap with Freki growling at the north shore.",
-      "narration": "You tear the spare boathook off its rack at the base of the mast and drive for the bow, but the keel pitches in the same instant and the deck drops from under your good side. The hook's iron head catches the rail and skids. Instead of biting the water, it clatters across the wet planking and fetches up against your boot. Your cracked ribs lock on the breath, and you are down on one knee again with nothing in your hands but a loose length of ash.\n\nThe gap is behind you now. The swell is easing and the white water is falling astern, but the bow rides bare and nobody is fending it. A mat of reed-wrack slides along the hull and the stem noses through it with a long dragging hiss. Freki has not moved from your hip. He is rigid, the growl a steady thread in his chest, and his yellow-green eyes are fixed on the grey line of the north shore.\n\nAt the stern the elder has turned fully around. He looks at the empty rail, then at you kneeling with the hook beside you, and says nothing at all. The second crewman looks up from his coil of rope, takes in the same picture, and bends back to his work.",
-      "degree": "failure",
-      "at": "2026-12-16T00:13:27.586Z",
-      "day": 8
-    },
     {
       "player": "Stay low and quiet on the bow and watch what Freki does, trusting his read of the shore",
       "summary": "Brynjar kept low on the bow and followed Freki's gaze to two still figures watching the grey keel from the north shore slipway.",
@@ -15570,40 +15673,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 10,
+    "asked": 11,
     "failed": 0,
-    "ms": 11879,
-    "read": 29383,
-    "wrote": 439,
-    "gave": 57,
-    "untold": 10,
+    "ms": 13116,
+    "read": 32577,
+    "wrote": 484,
+    "gave": 63,
+    "untold": 13,
     "over": 2,
     "last": [
-      {
-        "at": "2026-12-16T00:24:17.317Z",
-        "ms": 1024,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Torvald Brannock Heath: took the count and the weight of the stern quarter, and held it"
-          },
-          {
-            "text": "About Torvald Brannock Heath: read the two on the slipway as waiting on someone who is no longer coming from the narrows"
-          },
-          {
-            "text": "About Torvald Brannock Heath: has quiet authority over a crew"
-          },
-          {
-            "text": "Brynjar asked Torvald Brannock Heath to travel north with him past this keel's run; Torvald declined for now and said…"
-          },
-          {
-            "text": "The two watchers on the north slipway were waiting on someone else; one signalled up the bank as the keel passed and…"
-          },
-          {
-            "text": "The grey keel is afloat off the Mudrun mudbank; Brynjar steadied her crew on one count and she slid free of the mud…"
-          }
-        ]
-      },
       {
         "at": "2026-12-16T00:24:51.443Z",
         "ms": 1103,
@@ -15724,6 +15802,34 @@
           },
           {
             "text": "Torvald Brannock Heath: Marked the hound's calm read from the bow and said the dog knows before we do."
+          }
+        ]
+      },
+      {
+        "at": "2026-12-16T00:28:44.637Z",
+        "ms": 1237,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The bare-headed figure in the light boat answered Brynjar's hail with an open raised palm and a word about the one who…"
+          },
+          {
+            "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked…"
+          },
+          {
+            "text": "The light boat astern of the grey keel carries one bare-headed figure, no colors and no sail, and matches the keel's…"
+          },
+          {
+            "text": "About Ragnar Solmyr: Kjotve doesn't travel alone",
+            "untold": true
+          },
+          {
+            "text": "Ragnar Solmyr's name written on the Hub Hall chalk-board by Brynjar — message reads: RAGNAR SOLMYR — BRYNJAR ANDYRSSON…",
+            "untold": true
+          },
+          {
+            "text": "Ragnar Solmyr: Read the debt cord's shape plainly — named the restricted creditor as inside standing, the seven-year…",
+            "untold": true
           }
         ]
       }
@@ -15852,11 +15958,11 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 0,
-    "ms": 41209,
-    "read": 27147,
-    "wrote": 1506,
+    "ms": 47449,
+    "read": 30396,
+    "wrote": 1707,
     "last": [
       {
         "at": "2026-12-16T00:18:37.761Z",
@@ -15971,6 +16077,18 @@
         "does": "I keep my eyes on the light boat and my weight low, hand still resting on Freki's ruff, letting the hail carry without turning my head",
         "says": "Let's hear him, then.",
         "hides": "that I'm glad it was Brynjar who called across and not me — the voice from the stern carries more weight here than mine from the bow would"
+      },
+      {
+        "at": "2026-12-16T00:28:49.651Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 6240,
+        "wants": "to know if the bare-headed man is truly alone and what he carries before Brynjar decides anything",
+        "feels": "steady, unhurried — the dog's read and the man's open palm say what they say, but I want eyes on that boat",
+        "fears": "",
+        "refuses": "",
+        "does": "shift my weight to the rail and look hard at the light boat — gear, waterline, the man's hands, whether the bow rides like a laden craft or a light one",
+        "says": "One man, low waterline — he's carrying something but not heavy. No second shadow in the bow.",
+        "hides": "that I'm glad Brynjar is the one holding the shield and not me — my legs would feel that swell more than they should"
       }
     ],
     "pairs": [],
@@ -15980,18 +16098,11 @@
       "same": 0
     },
     "scenes": {
-      "turns": 9,
-      "people": 9,
-      "ms": 41212,
+      "turns": 10,
+      "people": 10,
+      "ms": 47452,
       "over": 1,
       "last": [
-        {
-          "at": "2026-12-16T00:19:30.864Z",
-          "full": 1,
-          "short": 0,
-          "ms": 4016,
-          "slowest": 4016
-        },
         {
           "at": "2026-12-16T00:21:33.292Z",
           "full": 1,
@@ -16040,6 +16151,13 @@
           "short": 0,
           "ms": 5060,
           "slowest": 5060
+        },
+        {
+          "at": "2026-12-16T00:28:49.651Z",
+          "full": 1,
+          "short": 0,
+          "ms": 6240,
+          "slowest": 6240
         }
       ]
     }

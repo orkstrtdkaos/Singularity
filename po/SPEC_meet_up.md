@@ -65,9 +65,9 @@ The pieces exist: a person in the company who knows the country shortens it. Wha
 - Hiring puts them in the company for that road (the existing join, asked in the story), and they leave at the far end. Their pay is a wage owed to a named person, which §30's duty needs anyway.
 - **P157 applies:** somebody who said no doesn't ride.
 
-### 3.2 Knowing the way [A, and I'd like Erik's word]
+### 3.2 Knowing the way · **ruled by Erik, 2026-12-16 16:21: "agree on the way-knowing crafts"**
 
-The plan routes by the roads and gates the character knows. **Direct Path, Known Way, Way-Sense, Wayfinding and Old Roads are the crafts of knowing a way.** My lean: holding one lets the plan use roads and gates the character *hasn't* learned, more of them with rank, and the card says so: *"by a road you've never walked: Direct Path."* That's what the craft's own words promise, and it's the thing Vell's player expected when the number didn't change.
+The plan routes by the roads and gates the character knows. **Direct Path, Known Way, Way-Sense, Wayfinding and Old Roads are the crafts of knowing a way.** Holding one lets the plan use roads and gates the character *hasn't* learned, more of them with rank, and the card says so: *"by a road you've never walked: Direct Path."* That's what the craft's own words promise, and it's the thing Vell's player expected when the number didn't change.
 
 ### 3.3 A caravan
 
@@ -87,7 +87,7 @@ Smaller than it sounds, and last. A place with trade on it (the same tags a live
 2. Both journeys and the line in Still to come; arriving, waiting, leaving (steps 4 and 5; 2.2).
 3. The offer of the shared scene on the second arrival (step 6).
 4. The guide's line on the card (3.1).
-5. Knowing the way (3.2), once Erik has said.
+5. Knowing the way (3.2). How many unlearned roads each rank opens is [A] mine to propose with the numbers: rank 1 the roads out of the place you stand in, rank 2 any road in the region, rank 3 gates as well.
 6. The caravan seat (3.3).
 
 **Done when:**
@@ -95,4 +95,4 @@ Smaller than it sounds, and last. A place with trade on it (the same tags a live
 - The first to arrive plays on; the second arrives; both are offered the scene, and joining shows the hours first.
 - Somebody who leaves early leaves a line the other can read.
 - A plan out of a town with a guide on record offers the guide, with the days saved.
-- With 3.2 ruled in: Vell's plan with Direct Path is shorter than without, and says why.
+- Vell's plan with Direct Path is shorter than without wherever a road she hasn't learned is the shorter one, and says why.

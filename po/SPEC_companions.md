@@ -109,12 +109,13 @@ Erik: "quests, skills, etc. that directly involve the companion." Each instance 
 > "We can let every companion Death Raven be an Ashwarden... that actually adds nicely to the lore. and it gives an interesting reveal even for players who know their raven is a person... is it a rando, an epic, etc.... the higher tier people are quite rare... Maren is exceptional. I would say rare, but then you play a whole game hoping it can transform at bond 3 and you get a big disappointment."
 
 So I'd leaned the wrong way (some are only birds), and his reason is the better one: a player who reaches the third stage always gets the reveal. What's hidden is **who**.
-- **Every Death Raven instance has an Ashwarden under it**, made with the instance, hidden: a name, who they were, their rung, their sex (set once, at making, by R24).
+- **Every Death Raven instance has an Ashwarden under it**, made with the instance, hidden: a name, who they were, their rung, and their sex.
+- **A man or a woman** (Erik, 16:21: "the raven might be a man, not necessarily a woman"). It's set once, at making, by R24, and the bird seems "it" until the reveal either way. Maren Ossitide is a woman because she's written so, not because the kind is.
 - **The rung is drawn by rarity**, the way the generator already draws a new person's (`drawTier`, `engine/npcsheet.js`): most are ordinary wardens, a few are heroic, an epic is rare, a legend rarer still.
 - **Silas's is the exceptional one.** Huginn is Maren Ossitide, Who Buried the Drowned Year, a legendary Ashwarden already on the world's roster (`content/packs/valley/lore/legends.json`; Erik, 09-13: "Marrow/Maren is Legendary"). `engine/companionlives.js` already ties his companion to that legend so the world doesn't run her as two people.
 - **[A] A legend can be one player's raven only.** There is one Maren Ossitide. When a draw comes up legendary, it takes a legendary Ashwarden nobody's raven is yet, or makes a new one; it never hands out a second Maren.
 - **[A] The same holds for any kind whose third stage promises a change a player can see:** every instance keeps the promise, and what's generated is the particulars. A kind's hook never becomes "maybe nothing".
-- The third stage's telling (she stands up) is written per instance from who she is, so two players' reveals don't read the same.
+- The third stage's telling (the bird stands up as a person) is written per instance from who they are, so two players' reveals don't read the same.
 
 **Also ruled, 16:15: "Quill and Tal are individuals, but they can be kinds as well."** So the table above gains two rows, and the written Quill and Tal stay as the individuals they are:
 
@@ -146,7 +147,7 @@ A player who picks one from the roster as it stands gets the written person. A s
 **Done when:**
 - A character described with a grey heron starts with a heron, named by the player, and the card said what it can do.
 - Two players each pick a Death Raven and get two birds: different looks, different wants, the same kind's craft.
-- Each of those two ravens has a different Ashwarden under it, and each player who reaches the third stage sees theirs stand up. Across a hundred made, most are ordinary wardens and no two are Maren Ossitide.
+- Each of those two ravens has a different Ashwarden under it, and each player who reaches the third stage sees theirs stand up. Across a hundred made, most are ordinary wardens, some are men and some women, and no two are Maren Ossitide.
 - Silas's Huginn is unchanged, to the letter.
 - A companion at bond stage 2 has a quest in the log that names something it saw the character do.
 - No companion on any save is dropped on load; Cellaceron's shows as lost, with its bond.

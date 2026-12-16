@@ -1232,9 +1232,30 @@ Klimt's gold-and-blue mosaic stays Aevi's own. If a people wants it, Erik decide
 
 ## 29 · A death is an event (Erik, 2026-12-15 09:23)
 
+> **Checked against main, 2026-12-16 [A].** I wrote this section on the 15th from memory. Today I read each claim against the code. What the check changes is marked [A] below; Erik's words and the five things a death should be are as he and I left them.
+>
+> **Already on main, so the card needs no new record for it:**
+> - A death's news line carries who fell, who killed them, where, the craft and the day (`victimId`, `killerId`, `locationId`, `abilityId`, `worldDay`; `applyEpicClashOutcome` in `engine/worldtick.js`).
+> - Who rises to take up the work (`worldtick.js`, "sent to take up what … left unfinished").
+> - The killer's hardest kill (`career(ws, id).bestFoe`, SNG-294). That's what epithets like "the Ashen Wyrm's End" are made from, so "the epithet the killer earns" is read from it, not invented.
+> - The roads back: the death state with its depth and clock (`engine/death.js`, `attemptRetrievals`). The card's "road" is read from there.
+>
+> **Named wrong or assumed:**
+> - The cue is at `app.js` ~8605 (`canSee`, `cue`), not 8303. The rule is as I said: pictures on, and the dead person on the roster.
+> - **Where they fell isn't kept on the dead person.** It's only on the news line, and older lines guess the person's home. Point 4 needs it stored once, in their death state.
+> - **There is no Fallen section** anywhere in the codex today. It's new, not a regrouping.
+> - **The picture is one per player, not one for everyone.** It's drawn when a player clicks (`battleImageFor`) and kept in that character's gallery. Drawing from the two fighters' sheets exists only in developer play (`drawFight(…, { sheets: true })`, CCODE-834).
+> - **"Drawn when the death happens" can't be taken literally.** A death happens inside one player's world tick, on a device that may have pictures off. [A] The rule: the first device with pictures on that reads the fate draws it, once, and stores it in the shared canon beside the looks (`pushCanonLook` / `syncSharedCanon` already carry pictures there). Everyone after reads that one.
+>
+> **Where §33 now overlaps:**
+> - **The death card and §33.7's finish card are one component.** A legend killed by the character's own hand is a large finish, and gets this card as its finish card: what it took, what it paid, the road back.
+> - **The board (§33.1) holds "a great figure moving here".** Their death closes that entry and names who took up the work.
+> - **Point 3's reactions go through §30g**, and each one written to a person's record counts as movement on the board.
+> - **New fields** (the place on the death state, the shared scene) are declared in `docs/ontology.json`, or `tests/save_fixtures.mjs` will flag them.
+
 Erik, on Usnea's news: "people are dying and getting replaced - that's as designed, but I am not seeing the death battle scenes. It seems like legends and others dying should be a bigger deal (even though they can be brought back)."
 
-**Why he saw no scene.** The news line offers "⚔ see the battle" only when pictures are on (`imagesEnabled()`) and the dead person is on the world's roster (`known(victimId)`, app.js 8303). On that device pictures were off for playtesting at Erik's own word (12-14), so every death came through as one plain line. The fall of the Nine-Year Master read the same as a price change.
+**Why he saw no scene.** The news line offers "⚔ see the battle" only when pictures are on (`imagesEnabled()`) and the dead person is on the world's roster (`known(victimId)`, app.js ~8605 [A]). On that device pictures were off for playtesting at Erik's own word (12-14), so every death came through as one plain line. The fall of the Nine-Year Master read the same as a price change.
 
 **What a death should be:**
 1. **Its own card, first in the news.** It says who fell, who killed them, where, and how (the craft), in more than one line:
@@ -1262,6 +1283,34 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 
 ## 30 · Trust, fear, love and duty: four reasons somebody stays, and what makes them go (Erik, 2026-12-15) · **RULED; CCode decides when and how**
 
+> **Checked against main, 2026-12-16 [A].** Written on the 15th from memory; read against the code and the saves today. Erik's [E] lines and 30d are untouched. What the check changes is marked [A] in place, and gathered here.
+>
+> **Already on main:**
+> - **30a's first repair shipped as P130** (`stand`, `engine/regard.js`): one scene cools somebody once, by 1, or by 2 if it was big, and a big one always counts. Only the second repair (a held kindness carried to the next day) is still to build.
+> - **The stage floors** are courting 2, together 4, committed 6, partner 8 (`DEFAULT_STAGE_FLOORS`, `engine/npcs.js`). I'd left courting's 2 out.
+> - **The regard call can carry fear.** `regardAsk` already asks one question per person per beat (served, crossed or neither). "Afraid" is one more answer.
+>
+> **The numbers, measured again today:** 64 moments served somebody: 31 moved them and **33 moved nothing** (18 by the scene cap, 12 by the ally and devotion gates, 2 on the other side, 1 already at ten). 27 crossed somebody: 25 moved, 2 held (that's P130). Still lopsided, less than on the 15th. People in play: 185, none with `romanceEligible`, 127 with a sex, 60 with an age. Player characters with a sex: 3 of 19. The flag is on 67 content records. All as I said, with a few more people.
+>
+> **Named wrong:**
+> - `engine/company.js` 46 is `bondAllowsForward`: a sworn person may be brought forward at once. Right in spirit; that's its name.
+> - A hireling's loyalty is at `engine/jobs.js` 455 (their bond, else the trust score) and 535 (a band's hand: 0), not 420.
+> - `romanceable()` is at `engine/npcs.js` 321; still run only by tests. `advanceBond` (1229) still refuses a minor and nothing else. The guidance loads at `app.js` 12941, only on a flirt tag.
+>
+> **What the rules assume that the code doesn't do:**
+> - **Fear from a threat fights the regard call's own first rule.** Its prompt says words aren't deeds, and names promising and asking as "neither". 30b's believed threat needs to be written into that prompt as the exception, with its roll passed in, or the call will answer "neither" every time.
+> - **Duty has almost nothing to read.** Two people in all the saves are sworn. Nobody carries a wage, a term or an oath: wages are per hand on a holding (`wagePerHand`) and a cost on a job, never owed to a named person. So 30f's step 4 isn't "from what the saves already hold". It needs a small new record on the person: what they're owed or sworn to, since when, and whether it's been kept. Debts are the one part that exists (`debtOps`, `advanceDebts`).
+> - **The gate disagrees with R24 in one case.** `romanceable()` refuses anyone whose sex is "none". Erik's ruling (`po/RULING_sex_set_at_generation.md`) says a construct with no sex and a known gender **is** romanceable. And the gate takes one person: the opposite-sex match of character against person isn't in it. Both belong in 30e's "fixed first".
+> - **A dead person can't be moved** (`stand` returns nothing for them). 30g is about the living who held something toward them, so it stands.
+>
+> **Where §33 now overlaps:**
+> - **Movement (33.6, issue 1):** the board counts a regard log entry as movement. Fear, duty and attraction write to that same log, with their kind, so a threat that lands or a wage missed moves the board too.
+> - **Effects (33.8):** the new `person` effect moves trust. It takes an optional `fear` and `duty` as well, so an ending can leave somebody afraid of you, or release an oath, and say so in its effect line.
+> - **Needs (33.6, issue 9):** `won` reads trust. A second kind, `holds`, reads the overall reading (30c3), for an ending that needs somebody who'll stand by you whatever the reason.
+> - **A leaving is weighed by the Plot agent (33.3).** Gone in the night with something of yours starts an emergency (an item taken is one of its starters). To your face, with notice, is an ordinary beat with one good sentence. The two signs before a leaving are pushes, so they follow the one-push-a-beat rule and can't pile up with a swirl push.
+> - **Agents (33.9):** the regard call stays the one weigher. The Plot agent reads its results and never writes a reading.
+> - **New fields** on a person (fear, duty, the draw, strain) are declared in `docs/ontology.json`.
+
 > "right now we've limited peoples relationships moving too much perhaps. we should also allow them to move based on other things such as fear or love/attraction.. the attraction part is likely something I specced up a long time ago in the romance spec." (Erik, 2026-12-15)
 
 > "we might want to add duty... that would take care of a sworn person or a hireling as well. their sense of duty would be as strong as their own reasons and values. and they should stay separate but likely culminate in an overall score so that eventually someone might tip over the edge and leave you even if they fear you. Keep how drawn your character is to them. This is as much a generative AI game as it is a player's choice. player choices can go a different direction, but there should be something their character feels regardless. let ccode decide when and how to bring this in." (Erik, 2026-12-15, the same morning)
@@ -1277,7 +1326,7 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 ### 30a · Trust (the number we have)
 
 §26 stands: deeds for somebody's wants, slow at the top, talk doesn't buy it. Two repairs:
-- **The scene cap works both ways.** One scene cools somebody by at most 2, as it warms them by at most 1 or 2. A broken promise or a real betrayal still counts in full.
+- **The scene cap works both ways.** One scene cools somebody by at most 2, as it warms them by at most 1 or 2. A broken promise or a real betrayal still counts in full. **[A] 2026-12-16: on main since P130, as once a scene (1, or 2 if big). Nothing to build.**
 - **Good that was held isn't lost.** A second real service in a scene is carried, and counts on the next day they meet. It never jumps the ally or devoted gates.
 
 ### 30b · Fear (new, 0 to 10)
@@ -1308,7 +1357,7 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 - **What feeds it:** paying on time, keeping your half, being worth following by *their* lights.
 - **What breaks it:** wages missed, your half of the oath broken, being asked to do what their own values won't have. The last is the sharpest: **duty and values are the same strength in them, so when you set one against the other, one of them breaks.**
 - **What it does:** they do the work, stand the watch and tell you the truth when they don't like you. Duty ends cleanly when what it was for ends: the job done, the term served, the oath released.
-- **Who it covers that nothing does today:** a sworn person joins at once whatever they think of you (`engine/company.js` 46), and after that nothing asks whether they'd still keep the oath. A hireling's loyalty is read off the trust score (`engine/jobs.js` 420), so a paid stranger counts as having none.
+- **Who it covers that nothing does today:** a sworn person joins at once whatever they think of you (`engine/company.js` 46), and after that nothing asks whether they'd still keep the oath. A hireling's loyalty is read off the trust score (`engine/jobs.js` 455 and 535 [A]), so a paid stranger counts as having none.
 
 ### 30c3 · What it comes to: do they stay? · one overall reading, and tipping over despite fear [E]; the rest [A]
 
@@ -1333,7 +1382,8 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 
 ### 30e · What has to be fixed first
 
-- **The gate is built and nothing calls it.** `romanceable()` (`engine/npcs.js` 317) is only ever run by its tests; `advanceBond` refuses a minor and checks nothing else.
+- **The gate is built and nothing calls it.** `romanceable()` (`engine/npcs.js` 321 [A]) is only ever run by its tests; `advanceBond` refuses a minor and checks nothing else.
+- **[A] The gate is wrong in one case and missing its match.** It refuses a construct with no sex and a known gender, whom R24 allows; and it doesn't compare the character's sex with the person's. Both are fixed when it's first called.
 - **The people in play can't pass it.** (Both draws need it: no gate passed, no draw on either side.) Across every save: 176 people, **none** carry `romanceEligible`, 119 have a sex, 53 an age. And only 3 of 19 characters have a sex on record; Usnea, Splarf, Silas, Loki and Vell have none, so a rule that needs both sides can't answer for them until they're asked. The flag is authored on 67 records in the content and doesn't reach the copy in a save.
 
 ### 30f · An order that would work (CCode's to change)
@@ -1341,7 +1391,7 @@ Erik, on Usnea's news: "people are dying and getting replaced - that's as design
 1. 30a's two repairs (small, `engine/regard.js`).
 2. The gate called, and its data carried onto people in play (30e).
 3. Fear: one more answer from the same small call that already weighs trust, so no new cost per beat; then words on the page and a line for the GM.
-4. Duty, from what the saves already hold (`sworn`, `kin`, jobs and wages, debts), then the overall reading and the leaving. Fear and duty are enough for it to work; it doesn't wait for attraction.
+4. Duty: [A] a small new record on the person (owed or sworn what, since when, kept or not), filled from the two sworn bonds and the debts the saves hold, and written from then on whenever somebody is hired or swears. Then the overall reading and the leaving. Fear and duty are enough for it to work; it doesn't wait for attraction.
 5. Attraction: both draws, the same call, the stages reading attraction and trust; the guidance loading when *they* are drawn, or the character is.
 
 **Done when:**

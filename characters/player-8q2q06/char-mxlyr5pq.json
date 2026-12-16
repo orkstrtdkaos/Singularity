@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 10,
-  "xp": 928,
+  "xp": 930,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -107,7 +107,7 @@
   "alignment": {
     "emotional_logical": 0.0018116307671047945,
     "falsehood_truth": 0.2895852315700914,
-    "concrete_abstract": 0.05206861652571372,
+    "concrete_abstract": 0.05446518569942803,
     "death_life": 0.04619265671041784,
     "violence_peace": 0.043182063497891596,
     "body_mind": -0.036847384531250006,
@@ -118,7 +118,7 @@
   },
   "attunement": 10,
   "maxHealth": 83,
-  "health": 83,
+  "health": 71,
   "maxEnergy": 177,
   "energy": 172,
   "inventory": [
@@ -226,329 +226,47 @@
     "Maren rested against a pillar on the quiet wall of the arcade through the night and rose at first grey, the copied entry for the high seam in her notebook.",
     "Maren asked Marrow whether the one kept in the chamber can be told anything; Marrow answered that it is tended in two places and has only been heard, never spoken to, and Corvane, hearing it, set down his pen and said the count may have been a rule about silence all along.",
     "Maren left the chamber above the salt-works, walked back down the cairn path and the strand road at dusk, and came to the Brine Stair where Sol and Motet sat with the cord.",
-    "Maren closed the notebook and sat the night out on the Brine Stair sill with Sol, Motet and Marrow, asking nothing more."
+    "Maren closed the notebook and sat the night out on the Brine Stair sill with Sol, Motet and Marrow, asking nothing more.",
+    "Maren went down the cold side mapping on foot, lost the line in a gully of fresh slide, fell and cut her thigh, and lost her notebook down a crack."
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
   "activeScene": {
     "locationId": "wellspring",
-    "turns": [
-      {
-        "player": "The light is coming. I fold the notebook shut and turn to Motet. \"I'm going back up to the chamber. Will you walk up there with me this morning, Motet?\"",
-        "summary": "At first light Maren asks Motet to come back up to the chamber above the salt-works. Motet agrees, leaving Sol at the sill, and the two walk the strand road with Marrow to the cairns at the foot of the hillside.",
-        "at": "2026-12-16T02:51:39.599Z",
-        "day": 8
-      },
-      {
-        "player": "I step across the empty fourth place and hold out my hand to Motet. When she is over, the three of us go up along the groove and into the chamber.",
-        "summary": "Maren and Motet crossed the empty fourth cairn place together and went up the groove into the chamber above the salt-works, where Motet saw the oldest mark and knew it for older than her teacher's hand.",
-        "narration": "You step across the gap where the fourth cairn should stand and hold your hand back toward Motet. She looks at it, then at the bare ground, and her lips are still moving on the count: six, four, and nothing. She does not take your hand. She sets the toe of her boot on the empty place, breathes out, and comes over on her own, and the count she was keeping under her breath ends there.\n\nMarrow is already working up the cairn path ahead of you, and you and Motet follow it into the notch. The cold air pours out against your faces, wet stone and old salt, and the groove in the floor runs ahead like a gutter someone has swept. Motet walks with one palm trailing the cleft wall, reading it as she goes, and halfway along the dark she stops short where the groove runs deepest. Marrow stopped at the same place yesterday. Its hand has gone flat against the stone. \"It's dry here,\" it says. \"My teacher's closings are always dry.\" She does not explain what she means by that, and you do not ask.\n\nThe passage opens onto the round chamber, grey with the first light coming down the cleft behind you. The worn hollow lies at the center. The oldest mark is in its place on the far wall, the level groove, the inward hook, the clean pit. Motet crosses to it and does not touch it. She looks at it for a long moment with her jaw working, and then she says, very quietly, \"That is not my teacher's hand. It is older than anything she taught.\" Her fingers shake, and she closes them around the leaf in her sleeve. Marrow takes the lip of the hollow and keeps its back to the pit.",
-        "degree": "partial",
-        "at": "2026-12-16T02:52:37.347Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Marrow, will you turn round and read the oldest mark with your own sense for endings? Did the one who cut it die here, or did they walk out?",
-        "summary": "At Maren's asking, Marrow reads the oldest mark in the chamber for endings and says its cutter did not die here but walked out.",
-        "narration": "Marrow comes off the lip of the hollow in two slow hops and turns its back on the pit it has been guarding. It crosses the floor to the foot of the far wall and stands before the oldest mark with its head low, one eye on the hook, the other on the clean round pit. Nobody speaks. Motet keeps her hand closed around the leaf in her sleeve and does not move.\n\nThe bird reads it the way it reads anything, without hurry. Its beak touches the pit and withdraws. It walks the groove back along the wall to where the cut began and stands there a while. Then it speaks, low and flat, three words with a long gap between them: \"no ending. here.\" It waits, shifts its feet, and adds one more: \"walked.\"\n\nThe cold air keeps pouring out past you. Marrow's meaning is plain enough. Whoever cut this made their stroke whole and left standing, and no death is cut into this stone. What remains here is the keeping, and the long ending of the later keeper's work that you read yesterday in the hollow. The cutter's own story left the chamber by the groove, upright, and Marrow will say no more than that. It goes back to the lip of the hollow and turns its back on the pit again.",
-        "degree": "success",
-        "at": "2026-12-16T02:53:04.617Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Follow the groove back out through the notch and look for where the walker's path leaves the cairns",
-        "summary": "Maren followed the groove back toward the notch and found where the walker's path left it: a worn-out side step climbing along the hill, away from the cairns and the strand road, with Marrow marking it and Motet watching without comment.",
-        "narration": "You turn from the wall and walk the groove back toward the notch, reading it the way you would read a contour line, looking for where the slope gives. The cut is worn a hand deep in the middle of the floor, and for most of its length it runs true. Then, four paces short of the mouth, you see it: a stretch where the wear thins to a scuff and the lip of the groove is broken down on the left, as if someone once stepped out sideways instead of going on toward the cairns.\n\nMarrow drops from the lip of the hollow and lands at the broken place before you do. It does not read it. It walks it, three hops out along the scuff, and stops with its head cocked toward the cleft wall. There the stone is cut with a shallow step you would have taken for weather, then another a body's height up, a way climbing out of the notch rather than down it. It leaves the cairns and the strand road alone and runs along the cold side of the hill. The air blowing against your face is stronger there.\n\nMotet has come up behind you without a sound. She looks at the first step, then at the cairn path you walked in by, and her mouth shuts on whatever she was going to say. The leaf is still closed in her fist. She does not step onto the new way, and she does not stop you either.",
-        "degree": "success",
-        "at": "2026-12-16T02:53:28.535Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Climb the cut steps along the hillside to see where the walker went",
-        "summary": "Maren, Motet and Marrow climbed the walker's cut steps out of the notch to a high ledge, where the hook-and-pit mark is cut again and a narrow track runs on round the hill.",
-        "narration": "You climb the cut steps with one hand on the cleft wall. Each tread is shallow and worn smooth in the middle, set a stride apart. The notch drops behind you and the cold air follows up the stair, pressing at your back. You do not look for the shape of the way, because Solved Route already has it: the steps run in sixes and fours along the slope and keep turning toward the hill's shoulder, away from the strand road and the cairns. Marrow goes ahead in short hops, then waits on a step for you.\n\nMotet comes last. She stopped at the first tread and stood there a long moment, her fist shut on the leaf, before she set her foot on it. She says nothing now. Her breath is loud on the steep part, and on the fourth landing she puts her palm flat to the wall the way she does at the Brine Stair.\n\nThe stair ends at a ledge the width of a doorway. Past its edge the hillside falls away to grey reed-flats and the water, and the whole of Wellspring lies small and pale below you. In the rock at the back of the ledge, a hand's width above the floor, a mark is cut: a short level groove, a hook turned inward, and a small clean pit. It is the oldest mark from the chamber, the same hand and the same cut. Beyond it a narrow track of trodden stone leaves the ledge and runs on along the slope, out of sight round the hill.",
-        "degree": "success",
-        "at": "2026-12-16T02:53:50.803Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "I ask Marrow to read the mark on the ledge with Attended End: did the walker mean to come back for it?",
-        "summary": "At Maren's asking, Marrow read the second hook-and-pit mark on the high ledge and said the walker did not mean to return for it: it was set whole, to be found by whoever came next.",
-        "narration": "Marrow hops down from the step onto the ledge floor and goes to the back wall, where the hook-and-pit mark is cut a second time. It does not hurry. Its beak touches the lip of the pit and draws back, and the eye that was calm in the chamber goes narrow as it works.\n\nThe answer comes out of it in pieces, low and rough, the way it has learned to speak only to you. \"Not left.\" A long pause, one foot lifted and set down. \"Set. Whole.\" It turns its head toward the track that runs on round the hill, and holds it there. \"Not for return. Meant to be found. By the next.\" It says nothing about who the next is, and its beak clicks once, shut.\n\nBehind you Motet has heard every word. Her hand stays closed on the leaf. Her lips are not moving on the count now, and she looks at the mark, then at the track beyond it, and does not step toward either.",
-        "degree": "success",
-        "at": "2026-12-16T02:54:22.857Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Copy the ledge mark and the layout of the steps into your notebook, then follow the track round the hill to see where it leads",
-        "summary": "Maren copied the ledge mark and steps into her notebook and followed the walker's track round the hill to a second shelf, where a cairn stands over a third hook-and-pit mark and a lost leather strap.",
-        "narration": "You open the notebook against your knee and set down the ledge as you find it: the doorway-wide shelf, the cut steps dropping to the notch, the mark at the back wall with its hook and its clean pit. You count the treads as you copy them, sixes and fours, and where the pattern should close on the fourth you leave the place empty and draw it empty. Marrow keeps beside your elbow and says nothing. The mark goes down true, pit depth and all.\n\nThe track leaves the ledge at the far corner, a trodden line no wider than a boot, hugging the hill's shoulder. You walk it with the notebook in one hand and the other on the rock. Cold air comes up the stair behind you, and the reed-flats fall away below. Motet stays on the ledge. She watches you go, leaf shut in her fist, her lips still moving on a count that stops short.\n\nThe track runs round the hill for a long stretch, rising and bending, and you chart each turn as you make it. Then it opens onto a second shelf, wider than the first, with a low cairn of flat stones at its center. The track does not continue past it. At the cairn's foot, set into a slab, is a third hook-and-pit mark, cut level with the ground, and beside it lies a worn leather strap, as though someone put it down here and meant to come back.",
-        "degree": "success",
-        "at": "2026-12-16T02:54:50.266Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "I crouch and pick up the strap. I turn it over in my hands, looking at the wear and the buckle: what did it carry, and was it set down by somebody who was tired, or by somebody who was finished?",
-        "summary": "At the second shelf Maren examined the worn leather strap beside the cairn and read it as laid down by someone finished, not tired: buckle done up, loop closed, set square to the third mark.",
-        "narration": "You crouch on the slab and lift the strap. It is leather the colour of strong tea, stiff at the ends and soft in the middle, and it weighs almost nothing. The cold of the stone has gone into it. You turn it over in your palms and run your thumb along its length, as you would run it along a contour line.\n\nThe wear tells you what it carried. A pale band, rubbed shiny, runs across the middle where it bore against a shoulder or a collarbone, and the leather there has taken a slight curve. The buckle end has a row of punched holes. Only the second hole from the tongue is stretched oval and dark with handling; the others are clean and round. Whoever wore it wore it at one length for years. The far end is not cut or frayed. The tongue is bent back through its keeper and the loop is closed, the way a person closes a strap when they unbuckle a load and mean to find it as it was. A thing was slung from it, steady and not heavy, and the pale band is the width of a pack-frame's edge.\n\nYou set it down on the slab beside the cairn and it lies flat. The strap was not dropped and not cast aside. The buckle is done up, the loop laid straight, and the whole length is placed square to the third mark's hook. That is the care of someone who had settled something, whatever tiredness they carried. Marrow, at your elbow, bends its head to the strap, then to the cairn. It makes no sound.\n\nMotet is still on the high ledge behind you. You can feel her there, and you do not turn round yet.",
-        "degree": "success",
-        "at": "2026-12-16T04:51:16.400Z",
-        "day": 8
-      },
-      {
-        "player": "Go back along the track to the high ledge and tell Motet what the strap says",
-        "summary": "Maren carried the strap back to the high ledge and told Motet what it said; Motet took it and held both her silence and the leaf.",
-        "narration": "You walk back along the trodden track with the strap still in your hand, the hill's shoulder on your left and the reed-flats dropping away on your right. Marrow keeps pace on the stone. The grey has lifted a little; the ledge comes into view with Motet standing exactly where you left her, the shut leaf in her fist, her lips moving on the count.\n\nShe stops counting when you come up the last few feet of track. You hold out the strap, buckle done up, loop closed, and tell her what it said: that it was worn at one length for years, that it lay square to the third mark with its tongue home, set down by someone who was finished and not by someone tired. You tell her the cairn stands over a third hook-and-pit, and that the track ends there.\n\nMotet takes the strap and does not turn it over. Her thumb finds the stretched hole and rests on it. She looks at the cut steps behind you, then at the track you came by, and for a long moment her jaw works on something she does not say. \"Ysenkar never mentioned a strap,\" she says at last. Her voice is level. The hand with the leaf has not opened.",
-        "at": "2026-12-16T04:51:42.061Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "\"You nearly said something just then, and you swallowed it.\" I don't let her off it this time. I press Motet, against her will to keep it shut, to open her hand and show me the leaf she has been holding since the landing.",
-        "summary": "Maren pressed Motet to show what she had swallowed; Motet opened her hand on the high ledge and showed the closed-ring leaf with Ysenkar's line in the margin, kept shut until she stood where the hook was cut.",
-        "narration": "\"You nearly said something just then, and you swallowed it.\" You say it low and you do not look away, and you do not offer her the way out you offered her on the landing. Motet's jaw works. Her eyes go to the track, to the steps, to the strap in her left hand, and last to the closed leaf in her right. The count has stopped on her lips. For a long moment her fist stays shut.\n\nThen her fingers open, one at a time, as if each had to be talked into it. The leaf lies flat on her palm, creased soft along its folds, the closed ring drawn on it in Ysenkar's hand. Under the ring, small and crowded against the margin, is a line you have not seen: the same short script as the pre-hall sheet, with a hook and a pit drawn in the corner of it. \"She wrote it the night she tied the ring,\" Motet says, and her voice is rough. \"She gave me the leaf and told me never to open the margin until I stood where the hook was cut. I've kept it shut since the landing because I could not tell whether she meant here, or the chamber, or somewhere I'd never go.\" She turns the leaf toward you and does not take her hand away from under it.\n\nOn the ledge floor Marrow hops once, close to the leaf, and tips its head at the margin line without a word.\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-        "degree": "crit_success",
-        "at": "2026-12-16T04:52:10.907Z",
-        "day": 8
-      },
-      {
-        "player": "The margin was shut up for her, and it was lonely. I sit down on the ledge by Motet and work Made Elegy into the strap: the feeling of being waited for and met, put there plainly for whoever picks it up next. I don't hurry her, and I tell her what I'm making and who it's for.",
-        "summary": "On the high ledge, Maren worked a made elegy of being waited for and met into the walker's strap and gave it to Motet, who took it warmly but left the margin line unread.",
-        "narration": "You sit down on the ledge beside Motet, close enough that your shoulder is a hand's width from hers, and hold out your palm for the strap. She gives it over without a word. You say what you are doing before you do it: you are going to put a feeling into this leather, the one that comes of being waited for and then met, and it is for whoever picks the strap up next. You say it twice, plainly, the way you would read out a bearing.\n\nThe elegy goes in slowly. You run your thumb along the pale band where the leather took years of weight and give it the feeling a piece at a time. Marrow sits on the ledge floor with its beak tucked low and does not read it, and does not leave. Motet watches your hands and not your face. When you finish, the strap lies in your palm and gives off a small steady warmth that the cold stone behind it does not explain. It holds the waiting well. The meeting is thinner than you meant, a door pushed to and not latched, and you can feel the draught through it.\n\nYou hold the strap out. Motet's fingers close on the leather, and her thumb finds the stretched hole and stays there. Her breathing slows against the wind coming up the steps. In her other hand the leaf lies open with the margin line plain on it, and she has stopped moving her lips on the count. She does not read the line aloud. She does not close the leaf either.",
-        "degree": "partial",
-        "at": "2026-12-16T04:53:47.765Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "Ask Motet quietly to read Ysenkar's margin line aloud, here where the hook is cut — Motet Tidewell's hands",
-        "summary": "At Maren's quiet asking, Motet read Ysenkar's margin line aloud on the high ledge: the first keeper set the keeping whole and walked out by the cold side of the hill; Marrow confirmed no ending lies in the stone.",
-        "narration": "Maren asks it quietly, the way you ask someone to hand you a thing they are already holding: would Motet read the line aloud, here, where the hook is cut. Motet looks at the leaf for a long breath. Then she lifts it to the grey light and reads, slowly, in the old script, her voice catching on the first word and then steadying.\n\n\"I set it whole and I walked out by the cold side of the hill. What I left is kept. It was never mine to stay with. Count one short, and let whoever comes after walk out the same way.\"\n\nMotet lowers the leaf. Her mouth stays open a moment after the words end, as if she expected the next line. There is no next line, and the hook-and-pit mark in the corner of the margin is the whole of the signature. Marrow lifts its head from the ledge floor, looks at the leaf, and speaks one word: \"Walked.\" Then it adds, in the same dry croak, \"No ending in that stone. The first one went on living.\"\n\nThe cold side of the hill is the side the cut steps climbed and the track ran round, to the shelf where a strap lay buckled and square. Motet turns her head toward it. She has stopped counting. The pit in the ledge's back wall, cut for a hand that did not return for it, looks different to you now: a keeping set down by someone who meant to leave it standing and go.",
-        "degree": "success",
-        "at": "2026-12-16T04:54:14.338Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      },
-      {
-        "player": "I know where I'm going now: wherever the first one went. I ask Marrow plainly, here in front of Motet: you want to know where they walked to. So do I. Will you come down the cold side of the hill with me and find the next mark?",
-        "summary": "Maren asked Marrow to find the next mark down the cold side of the hill; Marrow tried and could not read one, and said so.",
-        "narration": "You ask it straight, with Motet sitting right there to hear it: will Marrow come down the cold side of the hill and find the next mark. Marrow's head comes up off the ledge floor. It looks at you, then at the track, then out past the lip toward the reed-flats. It hops to the rim of the ledge and goes still there, its grey-black back to you both, and you can see it trying. The calm eye narrows. One wing lifts a finger's width and settles.\n\nFor a long breath the stone gives it nothing. Marrow tilts its head, listens, and turns its beak the other way. It tries the cold air coming round the hill, and the air tells it the same nothing. Then it drops back onto the ledge, shakes out its feathers once, and croaks low and short. It could not find the next mark, and it does not pretend it did. It does not say the mark isn't there.\n\nMotet has watched all of it with the strap still in her left hand. She says nothing, but her fingers close on the leather a little, and she looks at the track the way you do when you have begun to measure a road. Your notebook is open on your knee with the ledge, the steps and the shelf drawn in, and nothing yet drawn past them.",
-        "degree": "failure",
-        "at": "2026-12-16T05:10:01.234Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "motet-tidewell-brine-stair",
-            "name": "Motet Tidewell",
-            "said": "Motet",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          }
-        ]
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You ask it straight, with Motet sitting right there to hear it: will Marrow come down the cold side of the hill and find the next mark. Marrow's head comes up off the ledge floor. It looks at you, then at the track, then out past the lip toward the reed-flats. It hops to the rim of the ledge and goes still there, its grey-black back to you both, and you can see it trying. The calm eye narrows. One wing lifts a finger's width and settles.\n\nFor a long breath the stone gives it nothing. Marrow tilts its head, listens, and turns its beak the other way. It tries the cold air coming round the hill, and the air tells it the same nothing. Then it drops back onto the ledge, shakes out its feathers once, and croaks low and short. It could not find the next mark, and it does not pretend it did. It does not say the mark isn't there.\n\nMotet has watched all of it with the strap still in her left hand. She says nothing, but her fingers close on the leather a little, and she looks at the track the way you do when you have begun to measure a road. Your notebook is open on your knee with the ledge, the steps and the shelf drawn in, and nothing yet drawn past them.",
-      "sceneSummary": "Maren asked Marrow to find the next mark down the cold side of the hill; Marrow tried and could not read one, and said so.",
+      "narration": "You close the notebook on your thumb, step off the lip of the ledge, and start down the cold side on foot. The ground here is loose scree over a slab, and you map it as you go, pacing each stretch and drawing the line of it before you take the next. Marrow glides ahead and lands, and for a short way the work is simple: the slope bends left, the air runs colder against your face, and the page fills.\n\nThen the slab ends in a gully of fresh slide, and the paper stops agreeing with the hill. You pace a stretch, draw it, pace it again, and the count comes out different. You turn back to check the bend and cannot find the rock you drew it against. Your boot goes through a crust of shale that looked like ground, and you drop to the hip against a stone edge that opens your thigh and wrenches the leg under you. The notebook skids away down the scree and fetches up in a crack out of reach. Marrow is on a boulder above, calm and silent, and offers nothing, because there is nothing here for it to read.\n\nWhen you stop sliding you are lower than you meant to be, bleeding into your trouser leg, with the high ledge a long climb behind you and no mark anywhere to say the first keeper ever came this way. You have lost the line. Whatever road they walked, you did not find it, and the hill kept the page.",
+      "sceneSummary": "Maren went down the cold side mapping on foot, lost the line in a gully of fresh slide, fell and cut her thigh, and lost her notebook down a crack.",
       "choices": [
         {
-          "label": "Ask Marrow what it can still tell you about the cold side of the hill: whether anything walked it, and whether it carries any ending",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "death_life": 0.2
-          },
-          "difficulty": "normal",
+          "label": "Bind the gash and go back up to the ledge to tell Motet the cold side gave you nothing",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "easy",
           "intentTags": [
-            "study",
-            "careful"
+            "careful",
+            "craft"
           ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
-          "doneBy": "Marrow",
+          "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "doneByCraft": "the_attended_end",
           "_n": 0
         },
         {
-          "label": "Say plainly to Motet that you mean to walk out the cold side yourself, and ask her whether she comes",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "easy",
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Read the cold side of the hill's ground from the ledge, working out where a walker would have set a foot and what they would have been steering by",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "easy",
-          "intentTags": [
-            "scout",
-            "plan"
-          ],
-          "abilityId": "solved_route",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 1
-        },
-        {
-          "label": "Go down the cold side on foot with your notebook open, mapping each stretch as you walk it until the first keeper's road shows itself",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {
-            "concrete_abstract": 0.1
-          },
+          "label": "Fish the notebook out of the crack and redraw the gully from what the fall showed you",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
           "difficulty": "hard",
           "intentTags": [
-            "travel",
+            "careful",
             "scout"
           ],
           "abilityId": null,
@@ -560,129 +278,173 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Ask Marrow plainly what it sees from the boulder: is the first keeper's road below you, or did they leave the hill another way",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "intentTags": [
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 3
+        },
+        {
+          "label": "Work Physician's Tome on your own thigh before you move: the whole sequence, in order, so the leg is sound for the climb",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": 0.3
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "craft",
+            "careful"
+          ],
+          "abilityId": "physicians_tome",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "novel": true,
+          "_n": 1
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": -12,
+        "energy": 0,
+        "energyWhy": "",
+        "inventoryAdd": [],
+        "inventoryRemove": [],
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "motet-tidewell-brine-stair",
-          "here": true,
-          "note": "Watched Marrow try and fail to find the next mark down the cold side of the hill; kept the strap and the leaf and said nothing."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Marrow tried to read the cold side of the hill from the high ledge for the walker's next mark and could not find one.",
-          "by": "Marrow",
-          "to": "the cold side of the hill",
-          "at": "The High Ledge",
-          "seenBy": [
-            "Maren Tollaway",
-            "Motet Tidewell"
-          ]
-        }
-      ],
-      "threadOps": [
-        {
-          "op": "closed",
-          "id": "m75"
-        }
-      ],
+      "standingOps": [],
+      "delegateOps": [],
+      "jobOps": [],
+      "arcOps": [],
+      "stageOps": [],
       "scene": {
-        "setting": "Outdoors on the high ledge above the notch, doorway-wide, grey morning light, the reed-flats and Wellspring below; the hook-and-pit mark is cut at the back wall and a trodden track leaves the far corner round the hill. You sit on the ledge beside Motet.",
-        "room": "The High Ledge",
+        "setting": "Outdoors on the cold side of the hill below the high ledge, in a gully of loose scree and fresh slide, grey midday light, cold air running down the slope; you sit where you fell, thigh cut and bleeding, the ledge a long climb above.",
+        "room": null,
         "npcsPresent": [
           {
-            "name": "Motet Tidewell",
-            "state": "seated beside you, strap in her left hand, the leaf lowered in her right, looking at the track round the hill"
+            "name": "Marrow",
+            "state": "perched on a boulder above the gully, silent, watching"
           },
           {
-            "name": "Marrow",
-            "state": "on the ledge floor, having failed to find the next mark and said so"
+            "name": "Motet Tidewell",
+            "state": "waiting alone on the high ledge above, out of sight, with the strap and the leaf"
           }
         ],
         "objects": [
-          "the strap, carrying a made feeling of being waited for and met",
-          "the closed-ring leaf, margin line read aloud",
-          "the hook-and-pit mark cut at the ledge's back wall",
-          "Maren's notebook, with the ledge, steps and shelf drawn in",
-          "the cut steps dropping toward the notch",
-          "the track running round the hill"
+          "your notebook, wedged in a crack down the scree and out of reach",
+          "the cut on your thigh",
+          "the scree and slab, the gully of fresh slide"
         ],
         "threads": [
           "where the first keeper went after walking out by the cold side of the hill"
         ]
       },
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short wait while Marrow tried and failed to read the hill"
-      },
-      "sceneEnded": false,
-      "names": [
+      "npcUpdates": [
         {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
+          "op": "update",
+          "npcId": "motet-tidewell-brine-stair",
+          "here": false,
+          "note": "left waiting on the high ledge while you went down the cold side"
         }
       ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Maren Tollaway went down the cold side of the hill below the high ledge and lost the line in a gully of fresh slide, found no mark of the first keeper's road, fell and cut her thigh, and her notebook is wedged in a crack down the scree.",
+          "by": "Maren Tollaway",
+          "to": "the notebook and the cold-side gully",
+          "at": "the cold side of the hill below the high ledge",
+          "seenBy": [
+            "Maren Tollaway",
+            "Marrow"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "Below the high ledge the cold side of the hill drops through loose scree to a gully of fresh slide where a map will not hold; no mark of the first keeper's road has been found there.",
+          "subPlace": {
+            "name": "The Cold-Side Gully",
+            "parent": "wellspring",
+            "note": "A gully of fresh slide below the high ledge, where Maren fell and lost her notebook.",
+            "visited": true
+          }
+        }
+      ],
+      "codexUpdates": [],
+      "timeOps": {
+        "hoursPassed": 2,
+        "why": "the descent, the fall, and the lost line"
+      },
+      "moveTo": null,
+      "sceneEnded": true,
       "_order": "cheap",
       "_tags": {
-        "tagged": 2,
-        "said": 2,
+        "tagged": 0,
+        "said": 0,
         "bare": [],
         "bad": 0
-      }
+      },
+      "_beats": 14,
+      "_engineClosedScene": 14
     },
     "sceneState": {
-      "setting": "Outdoors on the high ledge above the notch, doorway-wide, grey morning light, the reed-flats and Wellspring below; the hook-and-pit mark is cut at the back wall and a trodden track leaves the far corner round the hill. You sit on the ledge beside Motet.",
-      "room": "The High Ledge",
+      "setting": "Outdoors on the cold side of the hill below the high ledge, in a gully of loose scree and fresh slide, grey midday light, cold air running down the slope; you sit where you fell, thigh cut and bleeding, the ledge a long climb above.",
+      "room": null,
       "npcsPresent": [
         {
-          "name": "Motet Tidewell",
-          "state": "seated beside you, strap in her left hand, the leaf lowered in her right, looking at the track round the hill"
+          "name": "Marrow",
+          "state": "perched on a boulder above the gully, silent, watching"
         },
         {
-          "name": "Marrow",
-          "state": "on the ledge floor, having failed to find the next mark and said so"
+          "name": "Motet Tidewell",
+          "state": "waiting alone on the high ledge above, out of sight, with the strap and the leaf"
         }
       ],
       "objects": [
-        "the strap, carrying a made feeling of being waited for and met",
-        "the closed-ring leaf, margin line read aloud",
-        "the hook-and-pit mark cut at the ledge's back wall",
-        "Maren's notebook, with the ledge, steps and shelf drawn in",
-        "the cut steps dropping toward the notch",
-        "the track running round the hill"
+        "your notebook, wedged in a crack down the scree and out of reach",
+        "the cut on your thigh",
+        "the scree and slab, the gully of fresh slide"
       ],
       "threads": [
         "where the first keeper went after walking out by the cold side of the hill"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": {
-      "slug": "the-high-ledge",
-      "name": "The High Ledge",
+      "slug": "the-cold-side-gully",
+      "name": "The Cold-Side Gully",
       "day": 8
     }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 12,
+    "hour": 14,
     "realAnchor": null
   },
   "companions": [
@@ -942,7 +704,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d8] Stood by while Marrow read the oldest mark and said nothing.",
         "[d8] Saw the side way and did not step onto it; held her silence and did not stop Maren.",
         "[d8] Climbed the walker's steps behind Maren, silent, hand on the wall; stopped at the first tread before stepping on.",
         "[d8] Heard Marrow say the walker set the mark whole, to be found by the next, and did not step toward the mark or the track.",
@@ -951,7 +712,8 @@
         "[d8] Maren pressed her to show what she had swallowed; Motet opened her hand and showed the leaf with Ysenkar's margin line, kept shut until she stood where the hook was cut.",
         "[d8] Took the elegy-worked strap from Maren and held it warmly, thumb on the stretched hole; she has stopped counting but has not read the margin line aloud.",
         "[d8] Read Ysenkar's margin line aloud on the high ledge at Maren's asking, and stopped counting.",
-        "[d8] Watched Marrow try and fail to find the next mark down the cold side of the hill; kept the strap and the leaf and said nothing."
+        "[d8] Watched Marrow try and fail to find the next mark down the cold side of the hill; kept the strap and the leaf and said nothing.",
+        "[d8] left waiting on the high ledge while you went down the cold side"
       ],
       "knownFacts": [
         "Was told by Ysenkar that the first keeper's name existed and was set down, and that the question was the right one but the answer was not hers to find",
@@ -1984,7 +1746,6 @@
     "wellspring": {
       "visits": 2,
       "notes": [
-        "[d6] Maren laid the partial shut count and four copied rings on the sill for Sol and Motet to read.",
         "[d6] Maren copied the torn pre-hall closing entry for the high seam above the salt-works from Corvane's ledger into her notebook; Corvane keeps the loose pre-hall sheet until she returns.",
         "[d7] The oldest mark in the chamber above the salt-works is found and copied into Maren's notebook: a deep level groove with one inward hook, ending in a clean pit, cut before every other mark on the wall.",
         "[d7] Marrow read the pit at the end of the oldest mark as set, finished and kept; Maren drew the mark with the pit's depth into her notebook.",
@@ -1995,7 +1756,8 @@
         "[d8] Marrow read the second hook-and-pit mark on the high ledge: set whole, meant to be found by the next to come.",
         "[d8] The track from the high ledge runs round the hill's shoulder to a second shelf holding a cairn, a third hook-and-pit mark and a worn leather strap.",
         "[d8] The second shelf holds a buckled leather strap laid square to the third hook-and-pit mark at the cairn's foot; Maren has handled and replaced it.",
-        "[d8] Motet Tidewell opened the closed-ring leaf on the high ledge on day 8 and showed Maren the margin line Ysenkar left under the ring."
+        "[d8] Motet Tidewell opened the closed-ring leaf on the high ledge on day 8 and showed Maren the margin line Ysenkar left under the ring.",
+        "[d8] Below the high ledge the cold side of the hill drops through loose scree to a gully of fresh slide where a map will not hold; no mark of the first keeper's road has been found there."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -2129,11 +1891,19 @@
           "lastSeen": 8,
           "visited": true,
           "note": "A wider shelf round the hill from the high ledge, with a low cairn over a third hook-and-pit mark and a laid-down strap."
+        },
+        "the-cold-side-gully": {
+          "name": "The Cold-Side Gully",
+          "parentId": "wellspring",
+          "day": 8,
+          "lastSeen": 8,
+          "visited": true,
+          "note": "A gully of fresh slide below the high ledge, where Maren fell and lost her notebook."
         }
       },
       "lastEntered": {
-        "slug": "the-high-ledge",
-        "name": "The High Ledge",
+        "slug": "the-cold-side-gully",
+        "name": "The Cold-Side Gully",
         "day": 8
       },
       "vectorsKnown": [
@@ -4493,7 +4263,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 44,
+    "turnsSinceOffer": 45,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10367,18 +10137,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.044865252828213,
-    "risky": 2.1580655596037337,
-    "social": 22.399946244785365,
-    "cautious": 18.003305243452527,
-    "strategic": 8.53178210814558,
-    "generous": 8.42036533889738,
-    "craft": 0.9008474350058995,
-    "carousing": 0.12220973090995751,
-    "patient": 1.2307402674876238,
-    "devotion": 0.3750022603707442,
-    "amorous": 0.7424730405804155,
-    "physical": 0.3820985560950746
+    "cerebral": 30.268743621507507,
+    "risky": 2.1041139206136403,
+    "social": 21.83994758866573,
+    "cautious": 17.553222612366213,
+    "strategic": 9.318487555441939,
+    "generous": 8.209856205424945,
+    "craft": 0.878326249130752,
+    "carousing": 0.11915448763720858,
+    "patient": 1.1999717608004332,
+    "devotion": 0.36562720386147557,
+    "amorous": 0.7239112145659051,
+    "physical": 0.37254609219269774
   },
   "aptitudes": [
     "silver_tongue",
@@ -10389,7 +10159,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 171,
+  "actionCount": 172,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10691,8 +10461,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797397802506,
-  "rev": 760,
+  "updatedAt": 1797397833582,
+  "rev": 761,
   "corrections": [
     {
       "kind": "purse",
@@ -13324,6 +13094,18 @@
       "saw": [
         "motet-tidewell-brine-stair"
       ]
+    },
+    {
+      "id": "f162",
+      "text": "Maren Tollaway went down the cold side of the hill below the high ledge and lost the line in a gully of fresh slide, found no mark of the first keeper's road, fell and cut her thigh, and her notebook is wedged in a crack down the scree.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the notebook and the cold-side gully",
+      "at": "the cold side of the hill below the high ledge",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -14013,13 +13795,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T05:10:01.022Z",
+      "lastAt": "2026-12-16T05:10:33.563Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 180
+      "beats": 181
     }
   ],
-  "_sincePair": 10,
+  "_sincePair": 11,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -14027,34 +13809,255 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Marrow, will you turn round and read the oldest mark with your own sense for endings? Did the one who cut it die here, or did they walk out?",
+      "summary": "At Maren's asking, Marrow reads the oldest mark in the chamber for endings and says its cutter did not die here but walked out.",
+      "narration": "Marrow comes off the lip of the hollow in two slow hops and turns its back on the pit it has been guarding. It crosses the floor to the foot of the far wall and stands before the oldest mark with its head low, one eye on the hook, the other on the clean round pit. Nobody speaks. Motet keeps her hand closed around the leaf in her sleeve and does not move.\n\nThe bird reads it the way it reads anything, without hurry. Its beak touches the pit and withdraws. It walks the groove back along the wall to where the cut began and stands there a while. Then it speaks, low and flat, three words with a long gap between them: \"no ending. here.\" It waits, shifts its feet, and adds one more: \"walked.\"\n\nThe cold air keeps pouring out past you. Marrow's meaning is plain enough. Whoever cut this made their stroke whole and left standing, and no death is cut into this stone. What remains here is the keeping, and the long ending of the later keeper's work that you read yesterday in the hollow. The cutter's own story left the chamber by the groove, upright, and Marrow will say no more than that. It goes back to the lip of the hollow and turns its back on the pit again.",
+      "degree": "success",
+      "at": "2026-12-16T02:53:04.617Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Follow the groove back out through the notch and look for where the walker's path leaves the cairns",
+      "summary": "Maren followed the groove back toward the notch and found where the walker's path left it: a worn-out side step climbing along the hill, away from the cairns and the strand road, with Marrow marking it and Motet watching without comment.",
+      "narration": "You turn from the wall and walk the groove back toward the notch, reading it the way you would read a contour line, looking for where the slope gives. The cut is worn a hand deep in the middle of the floor, and for most of its length it runs true. Then, four paces short of the mouth, you see it: a stretch where the wear thins to a scuff and the lip of the groove is broken down on the left, as if someone once stepped out sideways instead of going on toward the cairns.\n\nMarrow drops from the lip of the hollow and lands at the broken place before you do. It does not read it. It walks it, three hops out along the scuff, and stops with its head cocked toward the cleft wall. There the stone is cut with a shallow step you would have taken for weather, then another a body's height up, a way climbing out of the notch rather than down it. It leaves the cairns and the strand road alone and runs along the cold side of the hill. The air blowing against your face is stronger there.\n\nMotet has come up behind you without a sound. She looks at the first step, then at the cairn path you walked in by, and her mouth shuts on whatever she was going to say. The leaf is still closed in her fist. She does not step onto the new way, and she does not stop you either.",
+      "degree": "success",
+      "at": "2026-12-16T02:53:28.535Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Climb the cut steps along the hillside to see where the walker went",
+      "summary": "Maren, Motet and Marrow climbed the walker's cut steps out of the notch to a high ledge, where the hook-and-pit mark is cut again and a narrow track runs on round the hill.",
+      "narration": "You climb the cut steps with one hand on the cleft wall. Each tread is shallow and worn smooth in the middle, set a stride apart. The notch drops behind you and the cold air follows up the stair, pressing at your back. You do not look for the shape of the way, because Solved Route already has it: the steps run in sixes and fours along the slope and keep turning toward the hill's shoulder, away from the strand road and the cairns. Marrow goes ahead in short hops, then waits on a step for you.\n\nMotet comes last. She stopped at the first tread and stood there a long moment, her fist shut on the leaf, before she set her foot on it. She says nothing now. Her breath is loud on the steep part, and on the fourth landing she puts her palm flat to the wall the way she does at the Brine Stair.\n\nThe stair ends at a ledge the width of a doorway. Past its edge the hillside falls away to grey reed-flats and the water, and the whole of Wellspring lies small and pale below you. In the rock at the back of the ledge, a hand's width above the floor, a mark is cut: a short level groove, a hook turned inward, and a small clean pit. It is the oldest mark from the chamber, the same hand and the same cut. Beyond it a narrow track of trodden stone leaves the ledge and runs on along the slope, out of sight round the hill.",
+      "degree": "success",
+      "at": "2026-12-16T02:53:50.803Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "I ask Marrow to read the mark on the ledge with Attended End: did the walker mean to come back for it?",
+      "summary": "At Maren's asking, Marrow read the second hook-and-pit mark on the high ledge and said the walker did not mean to return for it: it was set whole, to be found by whoever came next.",
+      "narration": "Marrow hops down from the step onto the ledge floor and goes to the back wall, where the hook-and-pit mark is cut a second time. It does not hurry. Its beak touches the lip of the pit and draws back, and the eye that was calm in the chamber goes narrow as it works.\n\nThe answer comes out of it in pieces, low and rough, the way it has learned to speak only to you. \"Not left.\" A long pause, one foot lifted and set down. \"Set. Whole.\" It turns its head toward the track that runs on round the hill, and holds it there. \"Not for return. Meant to be found. By the next.\" It says nothing about who the next is, and its beak clicks once, shut.\n\nBehind you Motet has heard every word. Her hand stays closed on the leaf. Her lips are not moving on the count now, and she looks at the mark, then at the track beyond it, and does not step toward either.",
+      "degree": "success",
+      "at": "2026-12-16T02:54:22.857Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Copy the ledge mark and the layout of the steps into your notebook, then follow the track round the hill to see where it leads",
+      "summary": "Maren copied the ledge mark and steps into her notebook and followed the walker's track round the hill to a second shelf, where a cairn stands over a third hook-and-pit mark and a lost leather strap.",
+      "narration": "You open the notebook against your knee and set down the ledge as you find it: the doorway-wide shelf, the cut steps dropping to the notch, the mark at the back wall with its hook and its clean pit. You count the treads as you copy them, sixes and fours, and where the pattern should close on the fourth you leave the place empty and draw it empty. Marrow keeps beside your elbow and says nothing. The mark goes down true, pit depth and all.\n\nThe track leaves the ledge at the far corner, a trodden line no wider than a boot, hugging the hill's shoulder. You walk it with the notebook in one hand and the other on the rock. Cold air comes up the stair behind you, and the reed-flats fall away below. Motet stays on the ledge. She watches you go, leaf shut in her fist, her lips still moving on a count that stops short.\n\nThe track runs round the hill for a long stretch, rising and bending, and you chart each turn as you make it. Then it opens onto a second shelf, wider than the first, with a low cairn of flat stones at its center. The track does not continue past it. At the cairn's foot, set into a slab, is a third hook-and-pit mark, cut level with the ground, and beside it lies a worn leather strap, as though someone put it down here and meant to come back.",
+      "degree": "success",
+      "at": "2026-12-16T02:54:50.266Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "I crouch and pick up the strap. I turn it over in my hands, looking at the wear and the buckle: what did it carry, and was it set down by somebody who was tired, or by somebody who was finished?",
+      "summary": "At the second shelf Maren examined the worn leather strap beside the cairn and read it as laid down by someone finished, not tired: buckle done up, loop closed, set square to the third mark.",
+      "narration": "You crouch on the slab and lift the strap. It is leather the colour of strong tea, stiff at the ends and soft in the middle, and it weighs almost nothing. The cold of the stone has gone into it. You turn it over in your palms and run your thumb along its length, as you would run it along a contour line.\n\nThe wear tells you what it carried. A pale band, rubbed shiny, runs across the middle where it bore against a shoulder or a collarbone, and the leather there has taken a slight curve. The buckle end has a row of punched holes. Only the second hole from the tongue is stretched oval and dark with handling; the others are clean and round. Whoever wore it wore it at one length for years. The far end is not cut or frayed. The tongue is bent back through its keeper and the loop is closed, the way a person closes a strap when they unbuckle a load and mean to find it as it was. A thing was slung from it, steady and not heavy, and the pale band is the width of a pack-frame's edge.\n\nYou set it down on the slab beside the cairn and it lies flat. The strap was not dropped and not cast aside. The buckle is done up, the loop laid straight, and the whole length is placed square to the third mark's hook. That is the care of someone who had settled something, whatever tiredness they carried. Marrow, at your elbow, bends its head to the strap, then to the cairn. It makes no sound.\n\nMotet is still on the high ledge behind you. You can feel her there, and you do not turn round yet.",
+      "degree": "success",
+      "at": "2026-12-16T04:51:16.400Z",
+      "day": 8
+    },
+    {
+      "player": "Go back along the track to the high ledge and tell Motet what the strap says",
+      "summary": "Maren carried the strap back to the high ledge and told Motet what it said; Motet took it and held both her silence and the leaf.",
+      "narration": "You walk back along the trodden track with the strap still in your hand, the hill's shoulder on your left and the reed-flats dropping away on your right. Marrow keeps pace on the stone. The grey has lifted a little; the ledge comes into view with Motet standing exactly where you left her, the shut leaf in her fist, her lips moving on the count.\n\nShe stops counting when you come up the last few feet of track. You hold out the strap, buckle done up, loop closed, and tell her what it said: that it was worn at one length for years, that it lay square to the third mark with its tongue home, set down by someone who was finished and not by someone tired. You tell her the cairn stands over a third hook-and-pit, and that the track ends there.\n\nMotet takes the strap and does not turn it over. Her thumb finds the stretched hole and rests on it. She looks at the cut steps behind you, then at the track you came by, and for a long moment her jaw works on something she does not say. \"Ysenkar never mentioned a strap,\" she says at last. Her voice is level. The hand with the leaf has not opened.",
+      "at": "2026-12-16T04:51:42.061Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "\"You nearly said something just then, and you swallowed it.\" I don't let her off it this time. I press Motet, against her will to keep it shut, to open her hand and show me the leaf she has been holding since the landing.",
+      "summary": "Maren pressed Motet to show what she had swallowed; Motet opened her hand on the high ledge and showed the closed-ring leaf with Ysenkar's line in the margin, kept shut until she stood where the hook was cut.",
+      "narration": "\"You nearly said something just then, and you swallowed it.\" You say it low and you do not look away, and you do not offer her the way out you offered her on the landing. Motet's jaw works. Her eyes go to the track, to the steps, to the strap in her left hand, and last to the closed leaf in her right. The count has stopped on her lips. For a long moment her fist stays shut.\n\nThen her fingers open, one at a time, as if each had to be talked into it. The leaf lies flat on her palm, creased soft along its folds, the closed ring drawn on it in Ysenkar's hand. Under the ring, small and crowded against the margin, is a line you have not seen: the same short script as the pre-hall sheet, with a hook and a pit drawn in the corner of it. \"She wrote it the night she tied the ring,\" Motet says, and her voice is rough. \"She gave me the leaf and told me never to open the margin until I stood where the hook was cut. I've kept it shut since the landing because I could not tell whether she meant here, or the chamber, or somewhere I'd never go.\" She turns the leaf toward you and does not take her hand away from under it.\n\nOn the ledge floor Marrow hops once, close to the leaf, and tips its head at the margin line without a word.\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
+      "degree": "crit_success",
+      "at": "2026-12-16T04:52:10.907Z",
+      "day": 8
+    },
+    {
+      "player": "The margin was shut up for her, and it was lonely. I sit down on the ledge by Motet and work Made Elegy into the strap: the feeling of being waited for and met, put there plainly for whoever picks it up next. I don't hurry her, and I tell her what I'm making and who it's for.",
+      "summary": "On the high ledge, Maren worked a made elegy of being waited for and met into the walker's strap and gave it to Motet, who took it warmly but left the margin line unread.",
+      "narration": "You sit down on the ledge beside Motet, close enough that your shoulder is a hand's width from hers, and hold out your palm for the strap. She gives it over without a word. You say what you are doing before you do it: you are going to put a feeling into this leather, the one that comes of being waited for and then met, and it is for whoever picks the strap up next. You say it twice, plainly, the way you would read out a bearing.\n\nThe elegy goes in slowly. You run your thumb along the pale band where the leather took years of weight and give it the feeling a piece at a time. Marrow sits on the ledge floor with its beak tucked low and does not read it, and does not leave. Motet watches your hands and not your face. When you finish, the strap lies in your palm and gives off a small steady warmth that the cold stone behind it does not explain. It holds the waiting well. The meeting is thinner than you meant, a door pushed to and not latched, and you can feel the draught through it.\n\nYou hold the strap out. Motet's fingers close on the leather, and her thumb finds the stretched hole and stays there. Her breathing slows against the wind coming up the steps. In her other hand the leaf lies open with the margin line plain on it, and she has stopped moving her lips on the count. She does not read the line aloud. She does not close the leaf either.",
+      "degree": "partial",
+      "at": "2026-12-16T04:53:47.765Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Ask Motet quietly to read Ysenkar's margin line aloud, here where the hook is cut — Motet Tidewell's hands",
+      "summary": "At Maren's quiet asking, Motet read Ysenkar's margin line aloud on the high ledge: the first keeper set the keeping whole and walked out by the cold side of the hill; Marrow confirmed no ending lies in the stone.",
+      "narration": "Maren asks it quietly, the way you ask someone to hand you a thing they are already holding: would Motet read the line aloud, here, where the hook is cut. Motet looks at the leaf for a long breath. Then she lifts it to the grey light and reads, slowly, in the old script, her voice catching on the first word and then steadying.\n\n\"I set it whole and I walked out by the cold side of the hill. What I left is kept. It was never mine to stay with. Count one short, and let whoever comes after walk out the same way.\"\n\nMotet lowers the leaf. Her mouth stays open a moment after the words end, as if she expected the next line. There is no next line, and the hook-and-pit mark in the corner of the margin is the whole of the signature. Marrow lifts its head from the ledge floor, looks at the leaf, and speaks one word: \"Walked.\" Then it adds, in the same dry croak, \"No ending in that stone. The first one went on living.\"\n\nThe cold side of the hill is the side the cut steps climbed and the track ran round, to the shelf where a strap lay buckled and square. Motet turns her head toward it. She has stopped counting. The pit in the ledge's back wall, cut for a hand that did not return for it, looks different to you now: a keeping set down by someone who meant to leave it standing and go.",
+      "degree": "success",
+      "at": "2026-12-16T04:54:14.338Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "I know where I'm going now: wherever the first one went. I ask Marrow plainly, here in front of Motet: you want to know where they walked to. So do I. Will you come down the cold side of the hill with me and find the next mark?",
+      "summary": "Maren asked Marrow to find the next mark down the cold side of the hill; Marrow tried and could not read one, and said so.",
+      "narration": "You ask it straight, with Motet sitting right there to hear it: will Marrow come down the cold side of the hill and find the next mark. Marrow's head comes up off the ledge floor. It looks at you, then at the track, then out past the lip toward the reed-flats. It hops to the rim of the ledge and goes still there, its grey-black back to you both, and you can see it trying. The calm eye narrows. One wing lifts a finger's width and settles.\n\nFor a long breath the stone gives it nothing. Marrow tilts its head, listens, and turns its beak the other way. It tries the cold air coming round the hill, and the air tells it the same nothing. Then it drops back onto the ledge, shakes out its feathers once, and croaks low and short. It could not find the next mark, and it does not pretend it did. It does not say the mark isn't there.\n\nMotet has watched all of it with the strap still in her left hand. She says nothing, but her fingers close on the leather a little, and she looks at the track the way you do when you have begun to measure a road. Your notebook is open on your knee with the ledge, the steps and the shelf drawn in, and nothing yet drawn past them.",
+      "degree": "failure",
+      "at": "2026-12-16T05:10:01.234Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ]
+    },
+    {
+      "player": "Go down the cold side on foot with your notebook open, mapping each stretch as you walk it until the first keeper's road shows itself",
+      "summary": "Maren went down the cold side mapping on foot, lost the line in a gully of fresh slide, fell and cut her thigh, and lost her notebook down a crack.",
+      "narration": "You close the notebook on your thumb, step off the lip of the ledge, and start down the cold side on foot. The ground here is loose scree over a slab, and you map it as you go, pacing each stretch and drawing the line of it before you take the next. Marrow glides ahead and lands, and for a short way the work is simple: the slope bends left, the air runs colder against your face, and the page fills.\n\nThen the slab ends in a gully of fresh slide, and the paper stops agreeing with the hill. You pace a stretch, draw it, pace it again, and the count comes out different. You turn back to check the bend and cannot find the rock you drew it against. Your boot goes through a crust of shale that looked like ground, and you drop to the hip against a stone edge that opens your thigh and wrenches the leg under you. The notebook skids away down the scree and fetches up in a crack out of reach. Marrow is on a boulder above, calm and silent, and offers nothing, because there is nothing here for it to read.\n\nWhen you stop sliding you are lower than you meant to be, bleeding into your trouser leg, with the high ledge a long climb behind you and no mark anywhere to say the first keeper ever came this way. You have lost the line. Whatever road they walked, you did not find it, and the hill kept the page.",
+      "degree": "crit_failure",
+      "at": "2026-12-16T05:10:33.582Z",
+      "day": 8,
+      "over": "Wellspring",
+      "cut": true
+    }
+  ],
   "_opEmitted": {
-    "sceneSummary": 173,
-    "choices": 172,
-    "characterDeltas": 153,
-    "scene": 172,
-    "npcUpdates": 147,
+    "sceneSummary": 174,
+    "choices": 173,
+    "characterDeltas": 154,
+    "scene": 173,
+    "npcUpdates": 148,
     "codexUpdates": 92,
-    "placeUpdates": 43,
-    "timeOps": 146,
-    "sceneEnded": 152,
+    "placeUpdates": 44,
+    "timeOps": 147,
+    "sceneEnded": 153,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 7,
-    "factUpdates": 136,
+    "factUpdates": 137,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
-    "_engineClosedScene": 6,
+    "_engineClosedScene": 7,
     "moveTo": 21,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 126,
+    "_tags": 127,
     "ledgerEvents": 4,
-    "_beats": 12,
-    "_order": 122,
+    "_beats": 13,
+    "_order": 123,
     "names": 96,
     "debtOps": 1,
     "threadOps": 29,
@@ -14064,7 +14067,7 @@
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 173,
+  "_opTurns": 174,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T05:10:01.565Z",
@@ -14178,8 +14181,8 @@
     "persuade": 43,
     "careful": 88,
     "study": 69,
-    "scout": 20,
-    "travel": 35,
+    "scout": 21,
+    "travel": 36,
     "help": 29,
     "rapport": 21,
     "craft": 3,
@@ -14299,7 +14302,7 @@
     }
   },
   "companionBonds": {
-    "marrow": 7
+    "marrow": 7.25
   },
   "bondLogFrom": 1,
   "bondLog": [
@@ -14438,6 +14441,14 @@
       "day": 8,
       "worldDay": 169,
       "actionCount": 164
+    },
+    {
+      "companionId": "marrow",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 8,
+      "worldDay": 169,
+      "actionCount": 171
     }
   ],
   "abilityImages": {
@@ -14497,7 +14508,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 176,
+    "read": 177,
     "found": 2,
     "last": [
       {
@@ -14741,21 +14752,21 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 153,
-    "choices": 576,
-    "fitting": 368,
+    "turns": 154,
+    "choices": 580,
+    "fitting": 370,
     "hardestFits": 122,
-    "hard": 142,
-    "withCompany": 153,
+    "hard": 143,
+    "withCompany": 154,
     "theirs": 40,
     "reach": 5
   },
   "_choiceLed": [
-    "",
     "the_attended_end",
+    "",
     ""
   ],
   "lean": {
@@ -16531,14 +16542,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 1,
-      "said": 2,
-      "bad": 0,
-      "bare": [
-        "Wellspring"
-      ]
-    },
-    {
       "tagged": 2,
       "said": 2,
       "bad": 0
@@ -16780,6 +16783,11 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 0,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -16805,12 +16813,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 59,
-        "costed": 59,
-        "plain": 1271649,
+        "turns": 60,
+        "costed": 60,
+        "plain": 1294150,
         "kept": 1020108,
         "checked": 59,
-        "read": 2692381,
+        "read": 2757277,
         "out": 3
       }
     },
@@ -19129,7 +19137,7 @@
   ],
   "_caseNo": 77,
   "_wordsTold": {
-    "tellings": 122,
+    "tellings": 123,
     "said": 7,
     "bare": 7,
     "words": {
@@ -19529,7 +19537,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797396806274,
+  "syncedAt": 1797397802506,
   "_opLedger": {
     "threadOps": {
       "applied": 33,
@@ -19554,7 +19562,7 @@
         "over": true
       }
     },
-    "n": 113,
+    "n": 114,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 115,
     "asked": 113,
@@ -20229,11 +20237,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 1,
@@ -20248,6 +20251,11 @@
       "odd": [
         "the chamber above the salt-works"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -20386,11 +20394,5 @@
         "rolled": 8
       }
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

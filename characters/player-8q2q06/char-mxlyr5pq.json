@@ -2535,7 +2535,7 @@
         "mason.leaden"
       ]
     },
-    "lastSharedReadAt": "2026-12-16T18:50:18.155Z",
+    "lastSharedReadAt": "2026-12-16T18:57:43.717Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -3503,7 +3503,23 @@
     "lastTickWorldDay": 169,
     "lastCanonWorldDay": 169,
     "heldAbroad": [],
-    "pressureQueue": [],
+    "pressureQueue": [
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_glimmerling_swarm",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A glimmerlings has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_glimmerling_swarm",
+          "name": "glimmerlings"
+        },
+        "addedDay": 9,
+        "locationId": "wellspring"
+      }
+    ],
     "newsLog": [
       {
         "day": 1,
@@ -9843,7 +9859,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -9853,7 +9869,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -9865,7 +9881,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -9905,7 +9921,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "lossFrom": null,
       "lossHow": null,
@@ -9996,7 +10012,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1,
@@ -10043,7 +10059,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -10055,7 +10071,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -10075,7 +10091,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -10087,7 +10103,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -10233,7 +10249,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -10273,7 +10289,7 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "lossFrom": null,
       "lossHow": null,
@@ -10313,7 +10329,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -10344,7 +10360,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -10352,7 +10368,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1,
@@ -10370,7 +10386,7 @@
       "losses": 0,
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 2,
@@ -10382,7 +10398,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -10398,7 +10414,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -10406,7 +10422,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -10747,8 +10763,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447419120,
-  "rev": 931,
+  "updatedAt": 1797447470002,
+  "rev": 936,
   "corrections": [
     {
       "kind": "purse",
@@ -16008,32 +16024,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 174,
+    "asked": 175,
     "failed": 0,
-    "ms": 261404,
-    "read": 567884,
-    "wrote": 15686,
+    "ms": 263206,
+    "read": 572210,
+    "wrote": 15850,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 110,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T06:53:29.183Z",
-        "kind": "new",
-        "words": "a dressed stone no bigger than your palm set into the wall at the height of a walking hand",
-        "thread": "m77",
-        "so": "where the first keeper went after walking out by the cold side of the hill"
-      },
-      {
-        "day": 8,
-        "at": "2026-12-16T06:53:29.183Z",
-        "kind": "new",
-        "words": "a shelf of broken grey rock with a long fan of loose scree beneath it",
-        "thread": "m77",
-        "so": "where the first keeper went after walking out by the cold side of the hill"
-      },
       {
         "day": 8,
         "at": "2026-12-16T06:54:20.868Z",
@@ -16259,6 +16259,22 @@
         "words": "Motet's hand tightens once on the leaf and strap, and she looks down the stair toward the netting sheds",
         "thread": "m78",
         "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-16T18:57:00.695Z",
+        "kind": "new",
+        "words": "the strand road out of the city with the water on its left hand, the line bending outward and spinward, and a small square at the far end that you label in the old hand",
+        "thread": "m78",
+        "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-16T18:57:00.695Z",
+        "kind": "new",
+        "words": "My teacher said it once in all the years I sat with her, and she said it as if she were setting something down that she had been carrying too long. It was where the closings were first read before…",
+        "thread": "m78",
+        "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
       }
     ],
     "refused": [
@@ -16323,7 +16339,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 51
+    "new": 53
   },
   "braids": [
     {
@@ -17631,7 +17647,7 @@
         "costed": 101,
         "plain": 2234856,
         "kept": 1635980,
-        "checked": 100,
+        "checked": 101,
         "read": 4810070,
         "out": 4,
         "midCosted": 7,
@@ -20852,7 +20868,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797447370761,
+  "syncedAt": 1797447396755,
   "_opLedger": {
     "threadOps": {
       "applied": 44,
@@ -20882,12 +20898,12 @@
     },
     "n": 155,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 156,
-    "asked": 154,
+    "beats": 157,
+    "asked": 155,
     "failed": 0,
-    "ms": 255031,
-    "read": 211381,
-    "wrote": 19346,
+    "ms": 256851,
+    "read": 212978,
+    "wrote": 19498,
     "up": 30,
     "down": 34,
     "held": 32,

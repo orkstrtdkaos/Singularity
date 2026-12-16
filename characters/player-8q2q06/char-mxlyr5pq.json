@@ -856,7 +856,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 5,
+      "relationship": 4,
       "history": [
         "[d9] Walked the shingle toward the seated figure at an even pace, lips on the count and stopping at the empty fourth place, while Maren held her three paces behind.",
         "[d9] Walked the last stretch of shingle alone and stopped six paces from the seated figure, not yet speaking.",
@@ -903,18 +903,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 7,
-            "scene": "15:7",
-            "turn": 97,
-            "did": "served",
-            "by": 2,
-            "how": "you asked her to speak honest truth instead of silence",
-            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-            "from": "mind",
-            "cost": "you risked her anger by pressing what she kept",
-            "big": true
-          },
           {
             "day": 8,
             "scene": "16:8",
@@ -1031,6 +1019,16 @@
             "from": "mind",
             "cost": "you gave up the chance to hear her count",
             "big": true
+          },
+          {
+            "day": 9,
+            "scene": "20:9",
+            "turn": 152,
+            "did": "crossed",
+            "by": -1,
+            "how": "you wrote down the names and places, fixing them in words",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
           }
         ],
         "days": [
@@ -10718,8 +10716,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447179966,
-  "rev": 918,
+  "updatedAt": 1797447182561,
+  "rev": 920,
   "corrections": [
     {
       "kind": "purse",
@@ -15993,15 +15991,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 171,
+    "asked": 172,
     "failed": 0,
-    "ms": 255010,
-    "read": 554792,
-    "wrote": 15241,
+    "ms": 256714,
+    "read": 559231,
+    "wrote": 15328,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 106,
+    "dropped": 107,
     "log": [
       {
         "day": 8,
@@ -16249,12 +16247,6 @@
     "refused": [
       {
         "day": 9,
-        "kind": "against",
-        "words": "left the four unsaid",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 9,
         "kind": "out",
         "words": "a person sitting on a flat rock...in a grey coat gone black along the hem with salt",
         "why": "those words aren't in the telling"
@@ -16305,6 +16297,12 @@
         "day": 9,
         "kind": "new",
         "words": "I've been nine days on one stair, and I draw roads.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 9,
+        "kind": "new",
+        "words": "A piece of the walker's cord, the same pale knotted kind Ysenkar carried, laid across the threshold of the gap before the seal was set",
         "why": "those words aren't in the telling"
       }
     ],
@@ -17587,7 +17585,7 @@
         "costed": 98,
         "plain": 2158917,
         "kept": 1616789,
-        "checked": 97,
+        "checked": 98,
         "read": 4634253,
         "out": 4,
         "midCosted": 4,
@@ -20793,29 +20791,17 @@
     },
     "n": 152,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 153,
-    "asked": 151,
+    "beats": 154,
+    "asked": 152,
     "failed": 0,
-    "ms": 248487,
-    "read": 207024,
-    "wrote": 18840,
+    "ms": 251074,
+    "read": 208536,
+    "wrote": 19027,
     "up": 30,
-    "down": 33,
+    "down": 34,
     "held": 32,
     "talk": 12,
     "moves": [
-      {
-        "day": 6,
-        "id": "motet-tidewell-brine-stair",
-        "name": "Motet Tidewell",
-        "was": -1,
-        "by": -1,
-        "now": -2,
-        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-        "how": "you asked her to betray what the keeper taught her by naming doors",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 6,
         "id": "sol-tidewell-old-counts",
@@ -21291,16 +21277,21 @@
         "held": "",
         "from": "mind",
         "cost": "you gave up the chance to hear her count"
+      },
+      {
+        "day": 9,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 5,
+        "by": -1,
+        "now": 4,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you wrote down the names and places, fixing them in words",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [
-      {
-        "day": 8,
-        "name": "Motet Tidewell",
-        "by": "you asked her to read the margin line aloud",
-        "why": "that was talk",
-        "mind": true
-      },
       {
         "day": 8,
         "name": "Motet Tidewell",
@@ -21431,6 +21422,13 @@
         "day": 9,
         "name": "Sol Tidewell",
         "by": "you asked her which road, and wrote down what she said",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 9,
+        "name": "Sol Tidewell",
+        "by": "you asked where people go, and listened to what she knows",
         "why": "that was talk",
         "mind": true
       }

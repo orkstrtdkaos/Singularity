@@ -102,6 +102,10 @@
     {
       "abilityId": "made_elegy",
       "level": 1
+    },
+    {
+      "abilityId": "mind_read_folk",
+      "level": 1
     }
   ],
   "alignment": {
@@ -8751,12 +8755,12 @@
     "reason": 6,
     "insight": 8,
     "presence": 3,
-    "rapport": 6,
+    "rapport": 7,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [
     {
       "key": "pattern_sense:anchoring-pattern-recall",
@@ -8774,10 +8778,10 @@
   "ladderPaid": {
     "strength": 3,
     "reason": 6,
-    "rapport": 6,
+    "rapport": 7,
     "craft": 3
   },
-  "companyCapacity": 12,
+  "companyCapacity": 14,
   "equipmentBonusCap": 2,
   "codex": {
     "schemaVersion": 1,
@@ -10684,8 +10688,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797411096501,
-  "rev": 793,
+  "updatedAt": 1797411151202,
+  "rev": 799,
   "corrections": [
     {
       "kind": "purse",
@@ -15044,47 +15048,48 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 10,
+    "level": 11,
     "picks": [
       {
-        "abilityId": "my_reality",
-        "why": "You already shape how situations are read through Pattern-Sense and Solved Route — My Reality lets you go further and lay a false picture over a place itself, turning your cerebral mastery of information into active scene-control; it rolls on your 8 Insight, costs only 2 points, and comes from your strongest domain.",
+        "abilityId": "memory_palace",
+        "why": "Pattern-Sense is your most-used craft by a wide margin — you are constantly reading situations — and Memory-Palace is the natural deepening of that habit: it lets the same insight-driven mind reach back and sharpen what you're doing right now. It trains by cog unaided, exactly the method you already use for your cogitant domain, so this is the same discipline made richer, not a new one.",
         "fit": "strength"
       },
       {
         "abilityId": "ignore_me",
-        "why": "You read every room (Pattern-Sense 25 uses) but have no way to vanish from one when things go wrong — Ignore Me fills that gap with a wordless exit on your 8 Insight; at 1 point it leaves room for a second pick, and your cautious play-style suggests you'll reach for it often.",
+        "why": "You read every room and chart every route, but your kit has no way to simply remove yourself from scrutiny when things go sideways — Ignore Me fills that gap cheaply and rolls insight 8, your strongest attribute, giving a cerebral, cautious player a reliable escape valve that costs only 1 point and leaves the other point free.",
         "fit": "gap"
       },
       {
-        "abilityId": "public_grief",
-        "why": "You have Quiet the Room and Under-Song but no craft that actively conceals you under a social performance — Public Grief lets your threnodist identity become a living cover, running on your 6 Rapport while everything else you are goes unread beneath the grief you open; it fills a stealth-through-presence gap nothing else in your kit addresses.",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "soul_stare",
-        "why": "Your kit has deep knowing but almost no direct pressure on a single person — Soul Stare runs on your 8 Insight to show something its own ending and strip its ability to read you, adding a moment of sharp interpersonal force that your cerebral, scholar-sage character can reach for without leaving their natural axis.",
+        "abilityId": "mind_read_folk",
+        "why": "Your social play and silver-tongue aptitude mean you're constantly in conversation, but you have no craft that reads the person across from you in the moment — Cold-Read gives that micro-read of intent and tells that your Spoken Tally and Cutting Figure set up but can't themselves deliver. It rolls insight 8, costs only 1 point, and pairs directly with how you already engage socially.",
         "fit": "synergy"
+      },
+      {
+        "abilityId": "shielding_word",
+        "why": "You have Attended End, Physician's Tome, and Kept Vigil — a kit built around caring for others — but nothing that actively interposes between harm and a friend in a crisis beat. Shielding Word closes that gap: a spoken ward that rolls insight 8 and gives your generous, good-samaritan character the one protective tool their caregiving kit is currently missing.",
+        "fit": "gap"
       }
     ],
-    "note": "My Reality + Ignore Me together cost only 3 points and pair into a complete concealment suite — place the false scene, then walk through it unseen; Public Grief or Soul Stare could then follow at the next level.",
+    "note": "With 2 points, you can take Memory-Palace alone, or pair either Ignore Me + Cold-Read, or Ignore Me + Steady the Soul — but not Memory-Palace alongside any 2-point craft. The clearest split this level is deepening your signature reading-and-knowing strength (Memory-Palace) versus patching the gap in your protective toolkit (Shielding Word).",
     "uses": {
       "pattern_sense": 25,
       "numen_sense": 8,
       "order_sense": 7,
       "formcraft": 4,
-      "physicians_tome": 9,
+      "physicians_tome": 10,
       "named_exclusion": 5,
-      "solved_route": 10,
+      "solved_route": 11,
       "cutting_figure": 0,
       "spoken-tally": 2,
-      "the_true_figure": 3,
+      "the_true_figure": 5,
       "shared_grief": 7,
       "quiet_the_room": 1,
       "long_watch": 2,
       "the_true_feeling": 1,
       "walking_figure": 1,
-      "the_attended_end": 3
+      "the_attended_end": 3,
+      "made_elegy": 1
     }
   },
   "_pendingIntent": null,
@@ -15473,15 +15478,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 141,
+    "asked": 142,
     "failed": 0,
-    "ms": 204482,
-    "read": 438910,
-    "wrote": 11517,
+    "ms": 206746,
+    "read": 443130,
+    "wrote": 11689,
     "against": 3,
     "out": 8,
     "untold": 0,
-    "dropped": 79,
+    "dropped": 81,
     "log": [
       {
         "day": 6,
@@ -15736,18 +15741,6 @@
     "refused": [
       {
         "day": 8,
-        "kind": "out",
-        "words": "I set it whole and I walked out by the cold side of the hill. What I left is kept.",
-        "why": "somebody only says it"
-      },
-      {
-        "day": 8,
-        "kind": "new",
-        "words": "the cold side of the hill is the side the cut steps climbed and the track ran round, to the shelf where a strap lay buckled and square",
-        "why": "that is a clue on its file"
-      },
-      {
-        "day": 8,
         "kind": "against",
         "words": "Marrow tried to read the cold side of the hill from the high ledge for the walker's next mark and could not find one.",
         "why": "those words aren't in the telling"
@@ -15792,6 +15785,18 @@
         "day": 8,
         "kind": "new",
         "words": "The first keeper did not die in the cold side of this hill. They walked it, marked it, and set the last thing down whole behind a wall where it could be kept without being tended. They went on past…",
+        "why": "that is a clue on its file"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "a short line in the pre-hall script with a hook and pit drawn in its corner",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "new",
+        "words": "the newer stone packed into the opening and left rough on its outer face, the pale cord knotted twice and caught in the joint, and the hook and pit cut small beside it",
         "why": "that is a clue on its file"
       }
     ],
@@ -17066,7 +17071,7 @@
         "costed": 68,
         "plain": 1471985,
         "kept": 1171394,
-        "checked": 67,
+        "checked": 68,
         "read": 3125089,
         "out": 3
       }
@@ -19485,7 +19490,41 @@
       "at": "wellspring",
       "room": "The High Ledge",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Motet will open the margin line and read what lies written under Ysenkar's seal—the first keeper's true name, or the reason the keeping was made—and she will carry it forward as the next keeper carries what cannot be spoken aloud. The leaf and strap will be kept together as Ysenkar kept them: closed until the work calls for them to be opened again. Motet has stopped counting because Ysenkar's part of the work ended, and now the keeping passes to her hands. The strap carries an elegy worked into it by Maren—a witness to the waiting and the meeting—and the leaf…",
+      "clues": [
+        {
+          "what": "Motet's lips shaping a word on the high ledge after Maren returns from the cold side",
+          "where": "Motet Tidewell's mouth, as she sits with the leaf and strap"
+        },
+        {
+          "what": "The feel of the margin paper under Motet's thumb—whether it tears or holds when she moves to unseal it",
+          "where": "The fold of Ysenkar's closed-ring leaf in Motet's hand"
+        },
+        {
+          "what": "What Motet says aloud when she chooses to open it, and whether she speaks to Maren or only to the leaf",
+          "where": "The high ledge, in the moment after Maren finishes her telling"
+        },
+        {
+          "what": "The first keeper's name or the reason the keeping was made, written in Ysenkar's hand in the old pre-hall script under the closed ring",
+          "where": "The unsealed margin of the leaf, to be read by Motet alone or shared with Maren"
+        }
+      ],
+      "why": "The keeping does not end with the seal at the gap. It moves forward through the hands of those who are taught to read it. Motet opening the margin and accepting what is written there marks the moment she takes on the…",
+      "herring": "That Motet does not know if what Ysenkar taught her is the whole truth or a guarded version, and that she has never been certain whether the first keeper's name was.",
+      "really": "Motet's silence on the high ledge is not hesitation. It is the pause of a keeper who has just received the full line from the past and is about to become the living chain between what was guarded and what comes after. She is not…",
+      "end": "Motet will open the leaf and name aloud what lies in the margin—not to anyone but to the keeping itself, to honor both what Ysenkar wrote and what the first keeper chose to leave nameless. The strap will be folded with the leaf and kept in the same way Ysenkar kept it: closed…",
+      "left": {
+        "how": "obvious",
+        "what": "If Maren leaves the high ledge without pressing Motet further, the keeping will move forward in its own time. Motet has everything she needs: the leaf, the strap, the knowledge of what lies sealed at the gap, and Maren's witness to it. The work will continue as it always has…",
+        "days": 3
+      },
+      "by": [
+        "Motet Tidewell"
+      ],
+      "since": 8,
+      "filed": 47
     }
   ],
   "_caseNo": 79,
@@ -19917,12 +19956,12 @@
     },
     "n": 122,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 123,
-    "asked": 121,
+    "beats": 124,
+    "asked": 122,
     "failed": 0,
-    "ms": 199431,
-    "read": 165488,
-    "wrote": 14953,
+    "ms": 200471,
+    "read": 167051,
+    "wrote": 15017,
     "up": 23,
     "down": 31,
     "held": 31,
@@ -20418,13 +20457,6 @@
       {
         "day": 6,
         "name": "Corvane Ledgerlow",
-        "by": "you asked him what the old count was made for, not what it holds",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 6,
-        "name": "Corvane Ledgerlow",
         "delta": 1,
         "by": "you asked what the count is for, then held the silence and did not press him",
         "why": "it neither helped nor hurt anything they want"
@@ -20554,6 +20586,13 @@
         "by": "you asked her to read the margin line aloud",
         "why": "that was talk",
         "mind": true
+      },
+      {
+        "day": 8,
+        "name": "Motet Tidewell",
+        "by": "you told her they walked out alive, the seal whole",
+        "why": "that was talk",
+        "mind": true
       }
     ]
   },
@@ -20675,9 +20714,9 @@
   ],
   "_justLearned": [
     {
-      "abilityId": "made_elegy",
-      "cost": 4,
-      "beat": 168,
+      "abilityId": "mind_read_folk",
+      "cost": 1,
+      "beat": 180,
       "uses": 0
     }
   ],

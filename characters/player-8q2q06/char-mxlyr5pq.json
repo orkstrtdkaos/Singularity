@@ -10683,8 +10683,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447282961,
-  "rev": 925,
+  "updatedAt": 1797447284823,
+  "rev": 927,
   "corrections": [
     {
       "kind": "purse",
@@ -15947,24 +15947,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 173,
+    "asked": 174,
     "failed": 0,
-    "ms": 259688,
-    "read": 563577,
-    "wrote": 15547,
+    "ms": 261404,
+    "read": 567884,
+    "wrote": 15686,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 109,
+    "dropped": 110,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T06:52:17.341Z",
-        "kind": "new",
-        "words": "the wind off the rib is not the slope's wind. It comes from the rock itself, steady and thin, and it carries the dry smell of the chamber above the salt-works.",
-        "thread": "m77",
-        "so": "where the first keeper went after walking out by the cold side of the hill"
-      },
       {
         "day": 8,
         "at": "2026-12-16T06:53:29.183Z",
@@ -16198,15 +16190,17 @@
         "words": "the Threnodists' first house was raised there before the halls were, and the halls are a copy that learned to be loud",
         "thread": "m78",
         "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, or the inland road"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-16T18:54:44.447Z",
+        "kind": "new",
+        "words": "Motet's hand tightens once on the leaf and strap, and she looks down the stair toward the netting sheds",
+        "thread": "m78",
+        "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
       }
     ],
     "refused": [
-      {
-        "day": 9,
-        "kind": "out",
-        "words": "And tell me whether you leave it empty",
-        "why": "somebody only says it"
-      },
       {
         "day": 9,
         "kind": "out",
@@ -16260,9 +16254,15 @@
         "kind": "new",
         "words": "The Grief House lies outward and spinward of Wellspring, about nineteen days' walk",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 9,
+        "kind": "new",
+        "words": "Sol has not moved. She winds the cord twice round her wrist and says to the page rather than to you, 'The soundless gap is the nearest.'",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 50
+    "new": 51
   },
   "braids": [
     {
@@ -17558,7 +17558,7 @@
         "costed": 100,
         "plain": 2209215,
         "kept": 1616789,
-        "checked": 99,
+        "checked": 100,
         "read": 4764053,
         "out": 4,
         "midCosted": 6,
@@ -20802,12 +20802,12 @@
     },
     "n": 154,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 155,
-    "asked": 153,
+    "beats": 156,
+    "asked": 154,
     "failed": 0,
-    "ms": 253178,
-    "read": 210021,
-    "wrote": 19189,
+    "ms": 255031,
+    "read": 211381,
+    "wrote": 19346,
     "up": 30,
     "down": 34,
     "held": 32,
@@ -21306,13 +21306,6 @@
       {
         "day": 8,
         "name": "Motet Tidewell",
-        "delta": 1,
-        "by": "you owned the reading, apologised for it, and put the question to her plainly",
-        "why": "it neither helped nor hurt anything they want"
-      },
-      {
-        "day": 8,
-        "name": "Motet Tidewell",
         "by": "you asked straight instead of reading in secret",
         "why": "that was talk",
         "mind": true
@@ -21440,6 +21433,13 @@
         "day": 9,
         "name": "Sol Tidewell",
         "by": "you asked her directly about the Grief House and its distance",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 9,
+        "name": "Sol Tidewell",
+        "by": "you said plainly you mean to go",
         "why": "that was talk",
         "mind": true
       }

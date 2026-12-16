@@ -12040,8 +12040,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797379615291,
-  "rev": 406,
+  "updatedAt": 1797379643025,
+  "rev": 408,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13789,12 +13789,12 @@
     },
     "n": 24,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 8,
-    "asked": 8,
+    "beats": 9,
+    "asked": 9,
     "failed": 0,
-    "ms": 18505,
-    "read": 10827,
-    "wrote": 1509,
+    "ms": 20499,
+    "read": 12114,
+    "wrote": 1622,
     "up": 6,
     "down": 2,
     "held": 0,
@@ -14318,7 +14318,37 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Torvald Brannock Heath tested Brynjar's judgment and nerve by holding the keel fast deliberately, waiting to see if Brynjar could read the rope's bind and the tide's work, and read the crew's mettle. When Brynjar called them to a single count instead of shouting, Torvald saw someone who could lead rather than follow, and gave him the bow as a man, not an outsider. A deck-hand who cannot read a boat or a crew costs lives in waters north of the estuary. Torvald needed to know Brynjar's worth before staking the keel and cargo on him.",
+      "clues": [
+        {
+          "what": "The prop-rope's turn caught on the second prop-frame, fouled overnight when the tide pulled the hull and the ropes shifted",
+          "where": "At the grey keel's stern, visible to anyone who reads rope-work"
+        },
+        {
+          "what": "Torvald's eyes on Brynjar without weighing him after the keel floated, then resting on him for one breath after the rope was coiled",
+          "where": "The stern frame, as Torvald reads the estuary mouth"
+        },
+        {
+          "what": "Torvald's low 'not yet' when Brynjar's second push came late against the swell, then his chin-jerk toward the stern as soon as the keel floated",
+          "where": "The mudbank and the stern planking, in the space between failure and release"
+        }
+      ],
+      "why": "It settles something in Brynjar—a shape of a thing they could do again. The count was a way of lending footing to people who had none, and Brynjar now knows they can hold a line.",
+      "herring": "The tide turning and the window for departure closing—which is true.",
+      "really": "Torvald Brannock Heath holds every keel and every crew to the same test: a man who cannot read rope and tide and people has no berth on a boat where mistakes cost lives. The knot was deliberate. Brynjar passed.",
+      "end": "Torvald will tell Brynjar plainly, or Brynjar will overhear it spoken to the crew, or the second crewman will confirm it when the swell eases and there is time to talk. It may come as praise or as simple fact—but it will come.",
+      "left": {
+        "how": "obvious",
+        "what": "If Brynjar leaves the keel before reaching the north port, Torvald will speak of it to the next crew looking for work, and the story will travel down the Mudrun. If Brynjar stays, Torvald will watch him work and decide what he is truly made of.",
+        "days": 7
+      },
+      "by": [
+        "Torvald Brannock Heath"
+      ],
+      "since": 8,
+      "filed": 9
     }
   ],
   "_caseNo": 10,

@@ -46,7 +46,7 @@ import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat
 import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf, movedBecause } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
-import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
+import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS, toldCandidates, askTold, closeTold, noteTold } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
 import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.51";
+const APP_VERSION = "2.39.52";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13325,6 +13325,21 @@ const leftOpenAt = id => (casesOn() ? (character?.caseFiles || []).filter(r => r
 const HOW_OVER = { ...ENDWAYS, told: "answered", left: "nobody came back to it", "let go": "let go" };
 /** What a shop's shelves are worked out from, here and now. */
 const shelvesNow = () => ({ day: storyDay(), season: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: absoluteWorldDay() })).season, regionId: hereNow()?.regionId || null, economy: CONTENT.rules?.economy || null, doc: CONTENT.rules?.wares || null, layouts: CONTENT.rules?.localLayouts || null });
+/** ⛔ CCODE-929 (Aevi's P160): a scene has ended, and what it left open here that its tellings already answered is closed, once (`toldCandidates`). Not waited for, and it never costs a beat. */
+let _holding = false;
+function heldToScene(turn) {
+  try {
+    if (!turn?.sceneEnded || _holding || !casesNow() || !getApiKey()) return;
+    const mine = character, at = mine.closedOn?.locationId || mine.activeScene?.locationId || mine.currentLocationId, day = storyDay();
+    const told = spelledRows([...(mine.storyBefore || []), ...sceneTurns]).filter(t => t?.narration), rows = toldCandidates(mine, { at, told }); if (!rows.length) return;
+    _holding = true;
+    askTold(mine, rows, told, { day }).then(r => {
+      const closed = r.told ? closeTold(mine, rows, r.told, { day }) : []; mine._cases = noteTold(mine._cases, r, closed, { day, asked: rows.length });
+      for (const c of closed) console.info(`[threads] the scene answered it: "${c.ask}"`); if (r.error) console.warn(`[threads] the scene's questions: ${r.error}`);
+      if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
+    }).finally(() => { _holding = false; });
+  } catch (err) { _holding = false; console.warn("[threads] the scene's questions not held:", err?.message || err); }
+}
 /** …and after it, anything new on the list is looked into. One call for all of them, and one at a time. */
 function lookBehind() {
   try {
@@ -13847,6 +13862,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   comeToThink(result.turn, { resolution, words: exactWords || resolution?.action?.label || playerInput || "" });   // CCODE-838: nor this
   howItEnded(result.turn);   // CCODE-823: not waited for
   lookBehind();   // CCODE-824: nor this
+  heldToScene(result.turn);   // CCODE-929: nor this
   // SNG-197 p2: a co-activation that ripened this turn earns a braid — authored, minted, given its moment.
   await maybeMintBraids(result.turn);
 }

@@ -4,50 +4,52 @@
 // API key lives in localStorage ONLY (settings screen) — never in committed files.
 
 // SNG-242: the two model tiers, exported so the A/B tool + in-play switch can name them without stringly-typing.
-export const MODELS = { sonnet: "claude-sonnet-4-6", haiku: "claude-haiku-4-5-20251001" };
+// ⛔ CCODE-928 (Erik, 2026-12-16 13:30: no older model that costs more and does less): Sonnet 5.5 and Haiku 5.5, here as at the door. Where the door
+//  doesn't reach (a player's own key, and the edge's direct call when the door is down) this table is what runs. See THINK_RUNGS for what they need.
+export const MODELS = { sonnet: "claude-sonnet-5-5", haiku: "claude-haiku-5-5" };
 
 const MODEL_MAP = {
-  "gm-narrate": "claude-sonnet-4-6",
-  "gm-narrate-fast": "claude-haiku-4-5-20251001", // SNG-242 §5: the player's "Fast" telling — Haiku (cheap + snappy); opt-in via the narration-richness setting. The ✦ Rich toggle always spends up to the flagship for a beat.
-  "party-round": "claude-sonnet-4-6", // CCODE-776: one telling for a whole party, with each player's own part in it
-  "gm-narrate-rich": "claude-sonnet-4-6", // SNG-242 §5: the player's "richer telling" — flagship + a fuller budget
-  "npc-mind": "claude-sonnet-4-6",        // CCODE-793, a trial, off unless a developer turns it on: what one person in the scene wants right now. Small in, small out
-  "mind-short": "claude-haiku-4-5-20251001",   // CCODE-818 (§16): somebody at the edge of the scene, whom the last telling showed doing something: what they want and the one thing they would do. About sixty words out
-  "npc-step": "claude-haiku-4-5-20251001",   // CCODE-816, on the same footing: did this one person do anything about what they want while the days went by? Usually not, and nobody waits for it
-  "canon-keeper": "claude-haiku-4-5-20251001",   // CCODE-798, on the same trial footing as the minds: which of the things already so bear on this moment. It picks numbers off a list and writes nothing
-  "continuity": "claude-haiku-4-5-20251001",   // CCODE-819, logged only: does a telling go against the record, or say what only the GM should know? It points at a line and copies a few words, and nobody waits for it
-  "case-file": "claude-haiku-4-5-20251001",   // CCODE-824 (§18): the scene has left a question open, and nobody has decided what lies behind it. Asked once for each, up to five together, and nobody waits for it
-  "person-crafts": "claude-sonnet-4-6",   // CCODE-847: a person who stays gets crafts of their own, written through the JSON creation step
-  "ask-answer": "claude-haiku-4-5-20251001",   // CCODE-846 (F249): an ask the GM sent no op for — did the telling say yes, no, or neither? One small read after the beat
-  "how-it-ended": "claude-haiku-4-5-20251001",   // CCODE-823 (§19): the hour of a promise has gone by, or what it waited on has been told. Does the record show how it came out? Once or twice a day of the story, and nobody waits for it
-  "regard": "claude-haiku-4-5-20251001",   // CCODE-838 (§26): did what the character just did serve what each person there wants, cut against it, or neither? One call for all of them, only when something was done, and nobody waits for it
-  "gm-retell": "claude-sonnet-4-6",       // SNG-242 §5c: the state-safe "tell it again, richer" — re-renders PROSE only from a committed beat, never re-rolls
-  "gm-meta": "claude-sonnet-4-6",
-  "bio-gen": "claude-sonnet-4-6",
-  "world-tick": "claude-sonnet-4-6",
-  "generate": "claude-sonnet-4-6",
+  "gm-narrate": "claude-sonnet-5-5",
+  "gm-narrate-fast": "claude-haiku-5-5", // SNG-242 §5: the player's "Fast" telling — Haiku (cheap + snappy); opt-in via the narration-richness setting. The ✦ Rich toggle always spends up to the flagship for a beat.
+  "party-round": "claude-sonnet-5-5", // CCODE-776: one telling for a whole party, with each player's own part in it
+  "gm-narrate-rich": "claude-sonnet-5-5", // SNG-242 §5: the player's "richer telling" — flagship + a fuller budget
+  "npc-mind": "claude-sonnet-5-5",        // CCODE-793, a trial, off unless a developer turns it on: what one person in the scene wants right now. Small in, small out
+  "mind-short": "claude-haiku-5-5",   // CCODE-818 (§16): somebody at the edge of the scene, whom the last telling showed doing something: what they want and the one thing they would do. About sixty words out
+  "npc-step": "claude-haiku-5-5",   // CCODE-816, on the same footing: did this one person do anything about what they want while the days went by? Usually not, and nobody waits for it
+  "canon-keeper": "claude-haiku-5-5",   // CCODE-798, on the same trial footing as the minds: which of the things already so bear on this moment. It picks numbers off a list and writes nothing
+  "continuity": "claude-haiku-5-5",   // CCODE-819, logged only: does a telling go against the record, or say what only the GM should know? It points at a line and copies a few words, and nobody waits for it
+  "case-file": "claude-haiku-5-5",   // CCODE-824 (§18): the scene has left a question open, and nobody has decided what lies behind it. Asked once for each, up to five together, and nobody waits for it
+  "person-crafts": "claude-sonnet-5-5",   // CCODE-847: a person who stays gets crafts of their own, written through the JSON creation step
+  "ask-answer": "claude-haiku-5-5",   // CCODE-846 (F249): an ask the GM sent no op for — did the telling say yes, no, or neither? One small read after the beat
+  "how-it-ended": "claude-haiku-5-5",   // CCODE-823 (§19): the hour of a promise has gone by, or what it waited on has been told. Does the record show how it came out? Once or twice a day of the story, and nobody waits for it
+  "regard": "claude-haiku-5-5",   // CCODE-838 (§26): did what the character just did serve what each person there wants, cut against it, or neither? One call for all of them, only when something was done, and nobody waits for it
+  "gm-retell": "claude-sonnet-5-5",       // SNG-242 §5c: the state-safe "tell it again, richer" — re-renders PROSE only from a committed beat, never re-rolls
+  "gm-meta": "claude-sonnet-5-5",
+  "bio-gen": "claude-sonnet-5-5",
+  "world-tick": "claude-sonnet-5-5",
+  "generate": "claude-sonnet-5-5",
   // CCODE-47 (Erik): "you could have haiku do a short narration of the different skills each is using to
   // describe the turn - and indicate the narration is processing - then show the big narrative result."
   // A fast, cheap beat that lands in a second, so the player is never staring at a dead panel.
-  "combat-quick-beat": "claude-haiku-4-5-20251001",
-  "intent-parse": "claude-haiku-4-5-20251001",
-  "fight-move": "claude-haiku-4-5-20251001",   // CCODE-799: which move on the fight's list a player's own words are. One number back
-  "story-lived": "claude-sonnet-4-6",   // CCODE-760: has this stage of their own story already been played? Judgement, a yes or no each, rarely asked
-  "codex-adjudicate": "claude-sonnet-4-6",   // SNG-153: identity judgement — worth Sonnet, one batched call
-  "chronicle-compress": "claude-haiku-4-5-20251001",
-  "codex-summarise": "claude-haiku-4-5-20251001",   // SPEC_codex §3a: compression, not judgement — cheap, one batched call on codex open
+  "combat-quick-beat": "claude-haiku-5-5",
+  "intent-parse": "claude-haiku-5-5",
+  "fight-move": "claude-haiku-5-5",   // CCODE-799: which move on the fight's list a player's own words are. One number back
+  "story-lived": "claude-sonnet-5-5",   // CCODE-760: has this stage of their own story already been played? Judgement, a yes or no each, rarely asked
+  "codex-adjudicate": "claude-sonnet-5-5",   // SNG-153: identity judgement — worth Sonnet, one batched call
+  "chronicle-compress": "claude-haiku-5-5",
+  "codex-summarise": "claude-haiku-5-5",   // SPEC_codex §3a: compression, not judgement — cheap, one batched call on codex open
   // CCODE-190 (Erik): "wire it. Do this for every image because i think it will be hugely valuable."
   // ⛔ THE DETERMINISTIC BUILDER CANNOT COMPOSE. Measured on 269 real fights: median 14 comma clauses,
   // 268 of 269 with eight or more, 248 repeating a word — "a list with a conjunction in it", the exact
   // failure battleprompt.js was written to replace, after two rounds of tuning the clamps. Selecting the
   // right fields is code's job; turning four long authored fields into one sentence is a model's.
   // ⚠️ HAIKU, AND CHEAP ON PURPOSE: one call per subject EVER (the result is cached beside the picture),
-  // in front of an image call that already costs more. `effort` is not passed — it ERRORS on Haiku 4.5.
-  "image-prompt": "claude-haiku-4-5-20251001",
-  "battle-scene": "claude-haiku-4-5-20251001",   // CCODE-829 (§25): one fight as one moment, in five parts of a fixed shape. Once for a fight, and kept
-  "picture-check": "claude-haiku-4-5-20251001",   // CCODE-829 (§25): somebody looks at the picture of a fight: two people, touching, doing what was asked? Three short answers
-  "chronicle": "claude-sonnet-4-6",
-  _default: "claude-sonnet-4-6"
+  // in front of an image call that already costs more. CCODE-928: on Haiku 5.5 thinking is turned off (THINK_RUNGS), so the 300 are all answer.
+  "image-prompt": "claude-haiku-5-5",
+  "battle-scene": "claude-haiku-5-5",   // CCODE-829 (§25): one fight as one moment, in five parts of a fixed shape. Once for a fight, and kept
+  "picture-check": "claude-haiku-5-5",   // CCODE-829 (§25): somebody looks at the picture of a fight: two people, touching, doing what was asked? Three short answers
+  "chronicle": "claude-sonnet-5-5",
+  _default: "claude-sonnet-5-5"
 };
 
 const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "how-it-ended": 700, "case-file": 4000, "regard": 600, "battle-scene": 900, "picture-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
@@ -55,7 +57,25 @@ const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich"
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small
 // tiers forward so a breakpoint only lands where it can actually cache.
-const MIN_CACHE_TOKENS = { "claude-sonnet-4-6": 2048, "claude-haiku-4-5-20251001": 4096, _default: 2048 };
+// CCODE-928: Anthropic gives 512 as the floor for both 5.5 models. These keep the fold the costs of 12-16 were measured on (the door already ran the
+//  5.5 models then); folding less is a change of its own, to be measured at the door.
+const MIN_CACHE_TOKENS = { "claude-sonnet-5-5": 2048, "claude-haiku-5-5": 4096, _default: 2048 };
+
+// ⛔ CCODE-928: THE 5.5 MODELS THINK UNLESS TOLD NOT TO, AND THE THINKING IS PAID OUT OF max_tokens. Every budget above was sized for a model that
+//  doesn't think, so each call asks for the least thinking its model takes: Haiku 5.5 takes "disabled"; Sonnet 5.5 refuses it (400) and its lowest
+//  is "between_tools"; a model that can't stop thinking gets low effort. The door does the same when it moves a task (rating-apps ask/worker.js,
+//  OFF and LOW), and sends a request that already says how to think as it was written — so a 400 about thinking moves this call one rung down.
+export const THINK_RUNGS = [{ thinking: { type: "disabled" } }, { thinking: { type: "between_tools" } }, { output_config: { effort: "low" } }, {}];
+const FIRST_RUNG = { "claude-haiku-5-5": 0, "claude-sonnet-5-5": 1 };
+const rungOf = new Map();   // "task|model" → the rung that was taken, while this page is open
+/** PURE. The rung a call starts on: the one this task and model last took, else the model's own; -1 for a model that doesn't think unasked. */
+export function firstRung(model, task, memo = rungOf) { const own = FIRST_RUNG[model]; return own == null ? -1 : (memo.get(`${task}|${model}`) ?? own); }
+/** PURE. Whether a refusal is about thinking or effort, so the next rung may take it. */
+export const refusedThinking = (status, text) => status === 400 && /thinking|effort|output_config/i.test(String(text || ""));
+// ⛔ CCODE-928: THE SAME WORDS ARE ABOUT 35% MORE TOKENS on the 5.5 models (the door's own factor when it moves a task to one). BUDGETS are in the old
+//  count, so a call on one of them gets that much more room. A retry's room is already in the new count and is passed as it is (`exact`).
+export const ROOM = { "claude-sonnet-5-5": 1.35, "claude-haiku-5-5": 1.35 };
+export const roomFor = (model, tokens, ceiling = 16000) => Math.min(Math.ceil(tokens * (ROOM[model] || 1)), Math.max(ceiling, tokens));
 const CHARS_PER_TOKEN = 4; // rough estimate for the fold heuristic
 
 /** Assemble the `system` array from stable→volatile tier blocks. Folds any tier below
@@ -125,7 +145,7 @@ export async function callClaude(messages, opts = {}) {
   // SNG-242: an explicit per-call model override wins over the task router — used by the world-tick A/B tool
   // (force Sonnet vs Haiku on the SAME input) and the world-tick in-play switch. Falls back to the task map.
   const model = opts.model || MODEL_MAP[task] || MODEL_MAP._default;
-  const max_tokens = opts.maxTokens || BUDGETS[task] || BUDGETS._default;
+  const wanted = opts.maxTokens || BUDGETS[task] || BUDGETS._default, max_tokens = opts.exact ? wanted : roomFor(model, wanted);
   const key = getApiKey();
   if (!key) throw new Error("NO_API_KEY");
 
@@ -145,20 +165,25 @@ export async function callClaude(messages, opts = {}) {
 
   const startedAt = Date.now();
   const viaFamily = key === FAMILY_KEY, workEnds = workBegins(task, opts.who), lost = err => { workEnds(false); throw err; };
-  const res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    // x-task lets the family door route by task (feedback.orkstrtdkaos.com/models); x-model-forced keeps an explicit override (SNG-242).
-    headers: viaFamily ? { "content-type": "application/json", "x-task": task, "x-run": runTag(), ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
-      "content-type": "application/json",
-      "x-api-key": key,
-      "anthropic-version": "2023-06-01",
-      "anthropic-dangerous-direct-browser-access": "true"
-    },
-    body: JSON.stringify(body)
-  }).catch(lost);
-  if (!res.ok) {
-    workEnds(false);
+  // CCODE-928: the least thinking the model takes, one rung down on a refusal about it (THINK_RUNGS). A model not in the table is sent as before.
+  let rung = firstRung(model, task), res;
+  for (;;) {
+    if (rung >= 0) { delete body.thinking; delete body.output_config; Object.assign(body, THINK_RUNGS[rung]); }
+    res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      // x-task lets the family door route by task (feedback.orkstrtdkaos.com/models); x-model-forced keeps an explicit override (SNG-242).
+      headers: viaFamily ? { "content-type": "application/json", "x-task": task, "x-run": runTag(), ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify(body)
+    }).catch(lost);
+    if (res.ok) { if (rung >= 0) rungOf.set(`${task}|${model}`, rung); break; }
     const errText = await res.text().catch(() => "");
+    if (rung >= 0 && rung < THINK_RUNGS.length - 1 && refusedThinking(res.status, errText)) { console.warn(`[callClaude] task=${task} refused ${JSON.stringify(THINK_RUNGS[rung])}; trying the next`); rung++; continue; }
+    workEnds(false);
     throw new Error(`API_${res.status}: ${errText.slice(0, 300)}`);
   }
   const data = await res.json().catch(lost);
@@ -236,7 +261,7 @@ export async function callClaudeJSON(messages, opts = {}) {
     if (!room) throw new Error("REPLY_CUT_OFF");
     console.warn(`[callClaudeJSON] task=${opts.task || "_default"} was cut off — asking once more with ${room} tokens`);
     meta = null;
-    const raw2 = await callClaude(messages, { ...opts, maxTokens: room, onMeta: hear });
+    const raw2 = await callClaude(messages, { ...opts, maxTokens: room, exact: true, onMeta: hear });   // CCODE-928: the room is in the new count already
     try { return read(raw2); }
     catch (err2) { throw (meta?.stop_reason === "max_tokens" ? new Error("REPLY_CUT_OFF") : err2); }
   }

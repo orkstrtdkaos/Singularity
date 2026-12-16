@@ -10,7 +10,9 @@
 // Vars (wrangler.toml): TEAM_DOMAIN, POLICY_AUD.
 // ⚠️ ZERO DEPENDENCIES, like the game: the Access token is checked with WebCrypto, not a library.
 
-const MODELS = new Set(["claude-sonnet-4-6", "claude-haiku-4-5-20251001"]);
+// CCODE-928: any Sonnet or Haiku, never an Opus or a Fable on the family key. The game names Sonnet 5.5 and Haiku 5.5 now; a tab still open on an
+//  older version names the older two, and keeps working until it reloads.
+const MODEL_OK = /^claude-(sonnet|haiku)-\d[\w-]*$/;
 const MAX_TOKENS = 16000;
 const REPO = "repos/orkstrtdkaos/singularity";          // compared lower-cased: the only repo the family token may touch
 const GH_METHODS = new Set(["GET", "PUT", "POST", "PATCH"]);
@@ -63,7 +65,7 @@ async function claude(request, env, email) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: { message: "The family key is not set up yet." } }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ error: { message: "bad request" } }, 400); }
-  if (!MODELS.has(body?.model)) return json({ error: { message: "model not allowed: " + body?.model } }, 400);
+  if (!MODEL_OK.test(String(body?.model || ""))) return json({ error: { message: "model not allowed: " + body?.model } }, 400);
   body.max_tokens = Math.min(Number(body.max_tokens) || 1024, MAX_TOKENS);
   delete body.stream;
   // 2026-12-11, Erik: "Singularity uses multiple models depending on the task ... we need a way to evaluate and set that..

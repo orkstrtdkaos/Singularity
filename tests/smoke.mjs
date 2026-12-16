@@ -17527,11 +17527,11 @@ await (async () => {
     check("CCODE-190: a re-roll passes the composed words through, rather than re-deriving the list",
       /const c = await composeImagePrompt\(rawWords, \{ cache: character\.promptCompositions, kind: it\.regen\.kind \}\);/.test(src190)
       && /promptOverride: words,/.test(src190));
-    // \u26a0\uFE0F Haiku 4.5 rejects `effort` and takes `budget_tokens`, not adaptive thinking — neither belongs on a
-    // compression call, and passing either would 400 or be ignored.
+    // \u26a0\uFE0F The composer sets no thinking or effort of its own. CCODE-928: it runs on Haiku 5.5, and the transport turns thinking
+    // off for every call on that model (THINK_RUNGS), so the composer itself still names neither.
     const csrc190 = readFileSync(join(root, "engine/claude.js"), "utf8");
-    check("CCODE-190: the composer is routed to Haiku, with no effort or thinking config",
-      /"image-prompt": "claude-haiku-4-5-20251001"/.test(csrc190)
+    check("CCODE-190: the composer is routed to Haiku, with no effort or thinking config (CCODE-928: Haiku 5.5)",
+      /"image-prompt": "claude-haiku-5-5"/.test(csrc190)
       && !/effort/.test(readFileSync(join(root, "engine/imageprompt.js"), "utf8").replace(/\/\/.*|\/\*[\s\S]*?\*\//g, "")));
   }
 

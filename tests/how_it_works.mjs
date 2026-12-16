@@ -38556,14 +38556,14 @@ console.log("\n── §434 · empty and cut-off replies, the describe door's ne
 
   const tDoor = await run([cut(half(true))], turn, "swap");
   check("§434: ⛔ NO MORE ROOM CAN FIRE — the door already reached the ceiling, so the game salvages instead of paying for the same ask again",
-    tDoor.paid.join() === "10800,16000" && tDoor.out.ok && tDoor.out.turn.questUpdates?.length === 1, tDoor.paid.join());
+    tDoor.paid.join() === `${Math.ceil(C434.roomFor(C434.MODELS.sonnet, 8000) * 1.35)},16000` && tDoor.out.ok && tDoor.out.turn.questUpdates?.length === 1, tDoor.paid.join());
   const jDoor = await run([cut('{"a": "cut')], () => C434.callClaudeJSON([{ role: "user", content: "x" }], { task: "x", maxTokens: 900 }), "swap");
   check("§434: …a small task the door has already given twice its room is not asked a third and fourth time, and says it was cut off",
-    jDoor.paid.join() === "1215,5215" && jDoor.out.threw === "REPLY_CUT_OFF", `${jDoor.paid} ${JSON.stringify(jDoor.out)}`);
+    jDoor.paid.join() === (n => `${Math.ceil(n * 1.35)},${Math.ceil(n * 1.35) + 4000}`)(C434.roomFor(C434.MODELS.sonnet, 900)) && jDoor.out.threw === "REPLY_CUT_OFF", `${jDoor.paid} ${JSON.stringify(jDoor.out)}`);
   let heard = [];
   const own = await run([cut('{"a": "cut'), end('{"a": 1}')], () => C434.callClaudeJSON([{ role: "user", content: "x" }], { task: "x", maxTokens: 900, onMeta: m => heard.push(m.max_tokens) }));
   check("§434: …while on a player's own key the second ask still goes out with twice the room, and a caller's own onMeta hears both",
-    own.asked.join() === "900,1800" && own.out.a === 1 && heard.join() === "900,1800", `${own.asked} ${heard}`);
+    own.asked.join() === "1215,2430" && own.out.a === 1 && heard.join() === "1215,2430", `${own.asked} ${heard}`);
 
   const ask = (...replies) => run(replies, () => G434.gmAsk(ctx, "fix my shield"));
   const a0 = await ask(end("")), a1 = await ask(end(""), end("It is on your sheet."));
@@ -38572,7 +38572,7 @@ console.log("\n── §434 · empty and cut-off replies, the describe door's ne
   const brokenOps = '{"text": "I have put the shield back on your sheet.", "ops": {"characterDeltas": {"inventoryAdd": [{"name": "Oak shi';
   const a2 = await ask(cut(brokenOps)), a3 = await ask(cut(brokenOps), end(brokenOps + 'eld"}]}}}'));
   check("§434: ⛔ …NOR RAW JSON — an op block that stays cut off gives its words, says the change was NOT made, and carries no ops",
-    a2.out.ok && !/[{}]/.test(a2.out.text) && /shield back/.test(a2.out.text) && /it wasn't/.test(a2.out.text) && !a2.out.ops && a2.asked.join() === "1024,2048", JSON.stringify(a2.out));
+    a2.out.ok && !/[{}]/.test(a2.out.text) && /shield back/.test(a2.out.text) && /it wasn't/.test(a2.out.text) && !a2.out.ops && a2.asked.join() === "1383,2766", JSON.stringify(a2.out));   // CCODE-928: 1,024 at the old count, on Sonnet 5.5
   check("§434: …and when the second ask arrives whole, the repair is made", a3.out.ops?.characterDeltas?.inventoryAdd?.[0]?.name === "Oak shield" && !/wasn't/.test(a3.out.text), JSON.stringify(a3.out));
   check("§434: …and the note is not mistaken for the GM refusing", !G434.refusalSignal({ narration: a2.out.text }), JSON.stringify(G434.refusalSignal({ narration: a2.out.text })));
 
@@ -38644,7 +38644,7 @@ console.log("\n── §435 · the codex merges, three at a time, and the undo k
   console.warn = console.log = () => {};
   let got; try { got = await C435.callClaudeJSON([{ role: "user", content: "x" }], { task: "codex-adjudicate", list: true }); } catch (e) { got = e.message; }
   finally { console.warn = realWarn; console.log = realLog; globalThis.fetch = realFetch; if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS; }
-  check("§435: …and through the one door, a list that was cut off is asked for once more with twice the room", got?.length === 2 && sent.join() === "1600,3200", JSON.stringify({ got, sent }));
+  check("§435: …and through the one door, a list that was cut off is asked for once more with twice the room", got?.length === 2 && sent.join() === "2160,4320", JSON.stringify({ got, sent }));   // CCODE-928: 1,600 at the old count, on Sonnet 5.5
 
   const T = (id, label, more = {}) => ({ id, label, kind: "mystery", facts: [`[d1] about ${id}`], links: [], aliases: [], createdDay: 1, updatedDay: 1, ...more });
   const who = (...ts) => ({ codex: { topics: Object.fromEntries(ts.map(t => [t.id, t])) } });
@@ -46656,6 +46656,98 @@ console.log("\n── §611 · the case file is told which two to write, and has
   { const c = c0(), rows = rowsOf(c), r = await K.askCases(c, rows, [], [], {}, { call: async (_, o) => { o.onMeta({ stop_reason: "end_turn", usage: { output_tokens: 1500 } }); return JSON.stringify({ cases: [file(1), { n: 2, is: "later" }] }); } });
     check("§611: the call hands its shape back with its answer", r.shape?.asked === 5 && r.shape.entries.length === 2 && !r.cut); }
   check("§611: ⛔ every call is counted again: the line that counts it is code, not the end of a comment", /\n      mine\._cases = noteCases\(mine\._cases, \{ r, lines, day \}\);/.test(A) && !/\/\/[^\n]*mine\._cases = noteCases\(mine\._cases, \{ r, lines/.test(A));
+}
+
+/* ═════ §612 — THE GAME'S OWN MODEL TABLE NAMES THE 5.5 MODELS, AND TELLS THEM NOT TO THINK (CCODE-928, Aevi's 12-16 13:45 entry) ═════
+ * Erik, 12-16 13:30: no older model that costs more and does less. The door already moved every task (rating-apps 7c17988); where it doesn't reach, a player's own key and the edge's direct call
+ * when the door is down, `MODEL_MAP` still named Sonnet 4.6 and Haiku 4.5. Now it names Sonnet 5.5 and Haiku 5.5. Both think unless told not to, and the thinking is paid out of max_tokens that were sized
+ * for models that don't, so every call asks for the least its model takes (Haiku "disabled", Sonnet "between_tools", the door's own ladder), one rung down on a refusal; and the same words count about
+ * 35% more tokens there, so a budget gets that much more room. The edge lets any Sonnet or Haiku through (a tab on the old version still names the old two), and never an Opus or a Fable. */
+console.log("\n── §612 · the game's own model table names the 5.5 models, and tells them not to think (CCODE-928) ──");
+{
+  const { readdirSync } = await import("fs");
+  const C = await import("../engine/claude.js"), realFetch = globalThis.fetch, realLS = globalThis.localStorage;
+  const old = /4-6|4-5-2025/, bare = f => rd(f).split(/\r?\n/).filter(l => old.test(l) && !/\/\/.*(?:4-6|4-5-2025)|^\s*(?:\*|\/\*)/.test(l));
+  const left = [...readdirSync("engine").filter(f => f.endsWith(".js")).map(f => `engine/${f}`), "app.js", "edge/index.js"].flatMap(f => bare(f).map(l => `${f}: ${l.trim().slice(0, 80)}`));
+  check("§612: the game's own table names Sonnet 5.5 and Haiku 5.5, and no older model is left in the engine, app.js or the edge but in a comment", C.MODELS.sonnet === "claude-sonnet-5-5" && C.MODELS.haiku === "claude-haiku-5-5" && /"image-prompt": "claude-haiku-5-5"/.test(rd("engine/claude.js")) && /"gm-narrate": "claude-sonnet-5-5"/.test(rd("engine/claude.js")) && !left.length, left);
+  const store = {}; globalThis.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  let sent = [], replies = [];
+  const ok = (o = {}) => new Response(JSON.stringify({ model: o.model || "m", content: [{ type: "text", text: '{"a": 1}' }], stop_reason: "end_turn", usage: { output_tokens: 5 } }), { status: 200 });
+  const no = msg => new Response(JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: msg } }), { status: 400 });
+  globalThis.fetch = async (url, o = {}) => { const b = JSON.parse(o.body); sent.push({ url: String(url), b }); const r = replies.shift(); return r ? r() : ok(); };
+  const call = async (opts, ...rs) => { sent = []; replies = rs; let threw = null; try { await C.callClaude([{ role: "user", content: "x" }], opts); } catch (e) { threw = String(e.message).slice(0, 40); } return { sent, threw }; };
+  try {
+    C.setApiKey("sk-ant-test-only-not-a-key"); C.setFamilyAccess(false);
+    const h = await call({ task: "case-file" }), s = await call({ task: "t612-sonnet" });
+    check("§612: on a player's own key a Haiku 5.5 call goes out with thinking turned off, and a Sonnet 5.5 call with its lowest, between_tools", h.sent[0].b.model === "claude-haiku-5-5" && h.sent[0].b.thinking?.type === "disabled" && !h.sent[0].b.output_config && s.sent[0].b.model === "claude-sonnet-5-5" && s.sent[0].b.thinking?.type === "between_tools" && /^https:\/\/api\.[a-z]+\.com\/v1\/messages$/.test(s.sent[0].url), [h.sent[0].b.thinking, s.sent[0].b.thinking]);
+    check("§612: …and with 35% more room than the budget, which was counted for the old models (the case file's 4,000 is 5,400; a ceiling stays 16,000)", h.sent[0].b.max_tokens === 5400 && C.roomFor("claude-sonnet-5-5", 14000) === 16000 && C.roomFor("claude-sonnet-4-6", 900) === 900, h.sent[0].b.max_tokens);
+    const r = await call({ task: "t612-down", model: "claude-haiku-5-5" }, () => no("thinking.type: disabled is not supported at this effort"), () => no("thinking.type between_tools is not supported on this model"), () => ok());
+    const again = await call({ task: "t612-down", model: "claude-haiku-5-5" });
+    check("§612: ⛔ a refusal about thinking moves the call one rung down (disabled, between_tools, low effort), and the next call of that task starts where it was taken", !r.threw && r.sent.map(x => x.b.thinking?.type || x.b.output_config?.effort).join() === "disabled,between_tools,low" && !r.sent[2].b.thinking && again.sent.length === 1 && again.sent[0].b.output_config?.effort === "low" && !again.sent[0].b.thinking, r.sent.map(x => [x.b.thinking, x.b.output_config]));
+    const other = await call({ task: "t612-other" }, () => no("max_tokens: too large"));
+    check("§612: …any other refusal is thrown as before, with no second try", other.threw?.startsWith("API_400") && other.sent.length === 1, other);
+    const legacy = await call({ task: "t612-old", model: "claude-sonnet-4-6", maxTokens: 900 });
+    check("§612: a model not in the table (a forced older one) is sent as it was, with no thinking setting and its own room", !legacy.sent[0].b.thinking && !legacy.sent[0].b.output_config && legacy.sent[0].b.max_tokens === 900);
+    let metas = []; sent = []; replies = [() => new Response(JSON.stringify({ model: "claude-haiku-5-5", content: [{ type: "text", text: '{"a": "cut' }], stop_reason: "max_tokens", usage: { output_tokens: 1215 } }), { status: 200 }), () => ok()];
+    await C.callClaudeJSON([{ role: "user", content: "x" }], { task: "t612-json", model: "claude-haiku-5-5", maxTokens: 900, onMeta: m => metas.push(m.max_tokens) });
+    check("§612: ⛔ a retry's room is already in the new count, and is passed as it is", sent.map(x => x.b.max_tokens).join() === "1215,2430", sent.map(x => x.b.max_tokens));
+    C.setApiKey(""); C.setFamilyAccess(true);
+    const fam = await call({ task: "case-file" });
+    check("§612: ⛔ through the family door the setting goes too: the door sends Singularity's own request on its own model as it was written, so without it Haiku 5.5 would think on the case file's allowance", fam.sent[0].url === "/api/claude" && fam.sent[0].b.thinking?.type === "disabled" && fam.sent[0].b.model === "claude-haiku-5-5");
+    C.setFamilyAccess(false);
+  } finally { globalThis.fetch = realFetch; if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS; }
+  const E = (await import("../edge/index.js")).default, who = "family@example.test";
+  const env = ask => new Proxy({ DEV_BYPASS_EMAIL: who, ...(ask ? { ASK: ask } : {}) }, { get: (t, k) => (k in t ? t[k] : /^FAMILY/.test(String(k)) ? who : /_KEY$/.test(String(k)) ? "k" : undefined) });
+  const realLog = console.log; let direct = null;
+  const edge = async (model, ask = { fetch: async () => new Response("{}", { status: 200 }) }) => { console.log = () => {}; try { return (await E.fetch(new Request("http://localhost/api/claude", { method: "POST", body: JSON.stringify({ model, max_tokens: 900, thinking: { type: "disabled" }, messages: [] }) }), env(ask))).status; } finally { console.log = realLog; } };
+  check("§612: the edge lets any Sonnet or Haiku through, the old two included, and never an Opus or a Fable", [await edge("claude-sonnet-5-5"), await edge("claude-haiku-5-5"), await edge("claude-sonnet-4-6"), await edge("claude-haiku-4-5-20251001"), await edge("claude-opus-5-5"), await edge("claude-fable-5-2"), await edge("gpt-5")].join() === "200,200,200,200,400,400,400");
+  globalThis.fetch = async (url, o = {}) => { direct = { url: String(url), b: JSON.parse(o.body) }; return new Response("{}", { status: 200 }); };
+  try { await edge("claude-haiku-5-5", null); } finally { globalThis.fetch = realFetch; }
+  check("§612: ⛔ with the door down the edge goes straight to the model's own address with the game's own body, its thinking setting and all", /^https:\/\/api\.[a-z]+\.com\/v1\/messages$/.test(direct?.url || "") && direct.b.model === "claude-haiku-5-5" && direct.b.thinking?.type === "disabled", direct);
+}
+
+/* ═════ §613 — WHAT SOMEBODY WILL DO IS NO MYSTERY, AND WHAT A SCENE ANSWERED IS CLOSED WHEN IT ENDS (CCODE-929, Aevi's P160/F385) ═════
+ * Maren, Wellspring, day 9: "Still open here" was "what Ysenkar will do once she has heard it", "whether Ysenkar will turn around", "whether Maren asks a second question or keeps her word to be quiet"
+ * and "what Maren carries back to Sol": all four told in Session 64, the last two hers to decide, and the newest four, so they pushed out the questions nobody had answered. The storyteller tells an answer
+ * and takes the question off its list without saying so, and a question off the list waits. Now a question about what somebody will do, or what the character does, is a mood and never filed; and when a
+ * scene ends, the questions open at that place that haven't been held against the tellings yet are, once, in one small call, and an answer counts only with words copied out of a telling. */
+console.log("\n── §613 · what somebody will do is no mystery, and what a scene answered is closed when it ends (CCODE-929) ──");
+{
+  const K = await import("../engine/casefile.js"), A = rd("app.js").replace(/\r\n/g, "\n"), you = "Maren Tollaway";
+  const CHOICES = ["what Ysenkar will do once she has heard it", "whether Ysenkar will turn around", "whether Maren asks a second question or keeps her word to be quiet", "what Maren carries back to Sol about the keeping being allowed to stop", "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall", "whether to go on past where the light turns", "whether the stranger who never said a feeling aloud will come back", "whether you will write the first keeper's name down", "what she'll do next"];
+  const MYSTERIES = ["what crosses the channel after dusk", "what the man who will come tonight hides", "who will come for the ledger", "why Marrow will not read the keeping from inside the chamber", "what the box Maren carries holds", "what Ysenkar's finished tally-cord holds", "whether Motet knew Ysenkar closed the gap", "how the guild would know about the ring"];
+  check("§613: what anybody will do, and what the character does or chooses, is a choice; a hidden act, a reason, a hand or a thing is still a question", CHOICES.every(s => K.choiceAsk(s, you)) && MYSTERIES.every(s => !K.choiceAsk(s, you)), [...CHOICES.filter(s => !K.choiceAsk(s, you)), ...MYSTERIES.filter(s => K.choiceAsk(s, you))]);
+  const c0 = () => ({ id: "c", name: you, npcRegistry: {}, quests: [] });
+  { const c = c0(); K.keepOpen(c, [CHOICES[0], MYSTERIES[0]], { day: 9, at: "wellspring" });
+    check("§613: a new one about what somebody will do is put down as a mood when it is first heard, and never asked about", c.caseFiles.find(r => r.ask === CHOICES[0])?.is === "mood" && K.freshCases(c).map(r => r.ask).join() === MYSTERIES[0]); }
+  { const c = c0(); K.keepOpen(c, [CHOICES[2], MYSTERIES[0]], { day: 9 }); c.caseFiles[0].is = undefined; const rows = c.caseFiles.slice(), file = n => ({ n, is: "mystery", answer: "A man took the thing for a reason and said nothing of it to anybody.", because: "He was paid.", by: ["A Man"], clues: [{ what: "A mark on the post" }, { what: "A receipt in his hand" }] });
+    const got = K.readCases(JSON.stringify({ cases: [file(1), file(2)] }), rows, [], { you });
+    check("§613: ⛔ an answer the call writes out for one anyway is kept as a mood, and the real question is filed", got[0]?.is === "mood" && got[1]?.is === "mystery"); }
+  { const c = c0(); c.caseFiles = [{ id: "m84", ask: CHOICES[2], asks: [CHOICES[2]], is: "mystery", answer: "x", clues: [{ what: "a" }, { what: "b" }], at: "wellspring", day: 9, beats: 2 }, { id: "m83", ask: CHOICES[1], asks: [CHOICES[1]], is: "mystery", answer: "y", clues: [{ what: "a" }, { what: "b", found: 9 }], at: "wellspring", day: 9, beats: 1 }];
+    const lines = K.foldSame(c);
+    check("§613: a file written before the rule is put right: no answer, no clues, a mood; one with a clue found stays as it was told", c.caseFiles[0].is === "mood" && !c.caseFiles[0].answer && !c.caseFiles[0].clues && c.caseFiles[1].is === "mystery" && lines.map(l => `${l.id}:${l.is}`).join() === "m84:mood"); }
+  check("§613: …and the call is told the character's own choice is a mood above all", /"mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made, Maren Tollaway's own above all\./.test(K.caseAsk(c0(), [{ id: "m1", ask: "x", asks: ["x"] }], [], [], {}).system));
+  const told = [{ day: 8, narration: "Motet walks the hill road ahead of you." }, { day: 9, narration: "Ysenkar stops at the reeds, listens to the whole of it, and then she turns around and walks back toward the city without a word." }, { day: 9, narration: "You tell Sol all of it, in the order it happened, and she laughs." }];
+  const mk = (id, ask, day, more = {}) => ({ id, ask, asks: [ask], is: "mystery", answer: "z", clues: [{ what: "a" }, { what: "b" }], at: "wellspring", day, beats: 1, ...more });
+  { const c = c0(); c.caseFiles = [mk("m2", "the net-mender's mother and the hoop", 2), mk("m80", "whether Motet knew Ysenkar closed the gap", 8), mk("m81", "where along the strand road", 8, { at: "strand" }), mk("m82", "whether Ysenkar will turn around on the road", 9), mk("m83", "what the cord holds", 9, { held: 9 }), mk("m86", "what is kept on the Pale Reach", 9, { over: { by: "told" } })];
+    const rows = K.toldCandidates(c, { at: "wellspring", told });
+    check("§613: when a scene ends, it holds the questions open at that place that weren't held yet, opened no earlier than the first telling it has (so what answered it is there)", rows.map(r => r.id).join() === "m80,m82", rows.map(r => r.id));
+    check("§613: …and with no tellings, or no place, it holds nothing", !K.toldCandidates(c, { at: "wellspring", told: [] }).length && !K.toldCandidates(c, { at: null, told }).length);
+    const { system, user } = K.toldAsk(c, rows, told, { day: 9 });
+    check("§613: the call is told a choice is answered only when a telling shows it made, and to copy at least four words out of one telling", /For a choice, the telling has to show it made: somebody saying they will, or might, answers nothing\./.test(system) && /words copied exactly out of it, at least four in a row/.test(system) && /\n1\. whether Motet knew Ysenkar closed the gap \(first asked on day 8\)\n2\. whether Ysenkar will turn around on the road/.test(user) && /\n2\. \(day 9\) Ysenkar stops at the reeds/.test(user));
+    const got = K.readTold(JSON.stringify({ told: [{ n: 1, came: "answered", line: 1, words: "Motet walks the hill road", how: "She knew." }, { n: 2, came: "answered", line: 3, words: "then she turns around and walks back", how: "She turned back." }] }), rows, told);
+    check("§613: ⛔ an answer counts only with words that are in a telling: words that are only near it count for nothing, and the right words under the wrong number are found in the one telling that has them", got.told[0] && got.told[0].of === 8 && got.told[1]?.of === 9 && got.dropped.length === 0, got);
+    const bad = K.readTold(JSON.stringify({ told: [{ n: 1, came: "answered", line: 1, words: "Motet knew all along", how: "x" }, { n: 2, came: "answered", line: 2, words: "turns around", how: "x" }] }), rows, told);
+    check("§613: …words that aren't in a telling, or too few to show it, close nothing", !bad.told[0] && !bad.told[1] && bad.dropped.length === 2, bad);
+    const how = {}, r = await K.askTold(c, rows, told, { day: 9 }, { call: async (_, o) => { o.onMeta({ stop_reason: "end_turn", usage: { input_tokens: 900, output_tokens: 60 } }); how.task = o.task; how.max = o.maxTokens; return JSON.stringify({ told: [{ n: 1, came: "open" }, { n: 2, came: "answered", line: 2, words: "she turns around and walks back toward the city", how: "She turned back." }] }); } }); 
+    check("§613: it is one small call on the case file's own task", how.task === "case-file" && how.max === 440 && r.read === 900 && r.wrote === 60, { how, r });
+    const closed = K.closeTold(c, rows, r.told, { day: 9 }), l = K.noteTold(null, r, closed, { day: 9, asked: rows.length });
+    check("§613: ⛔ what a telling answered is over, told, with the words it read; the other stays open; both are held, and neither is asked again", closed.map(x => x.id).join() === "m82" && c.caseFiles.find(x => x.id === "m82").over?.by === "told" && /turns around/.test(c.caseFiles.find(x => x.id === "m82").over.read) && !c.caseFiles.find(x => x.id === "m80").over && rows.every(x => x.held === 9) && !K.toldCandidates(c, { at: "wellspring", told }).length && K.openCases(c).map(x => x.id).includes("m80") && !K.openCases(c).map(x => x.id).includes("m82"));
+    check("§613: …and the log counts it, as answered, and keeps no answer", l.scenes.asked === 1 && l.scenes.questions === 2 && l.scenes.answered === 1 && l.answered === 1 && !/turned back|turns around/.test(JSON.stringify(l))); }
+  { const c = c0(); c.caseFiles = [mk("m82", "whether Ysenkar will turn around on the road", 9)]; const rows = K.toldCandidates(c, { at: "wellspring", told });
+    const r = await K.askTold(c, rows, told, { day: 9 }, { call: async () => { throw new Error("API_529: overloaded"); } });
+    check("§613: a call that fails holds nothing, so the next scene's end asks again", r.told === null && /529/.test(r.error) && K.toldCandidates(c, { at: "wellspring", told }).length === 1); }
+  check("§613: ⛔ the game asks it after every telling that ends a scene, beside the case file's own call, and nobody waits for it", /\n  lookBehind\(\);   \/\/ CCODE-824: nor this\n  heldToScene\(result\.turn\);/.test(A) && /function heldToScene\(turn\) \{\n  try \{\n    if \(!turn\?\.sceneEnded \|\| _holding \|\| !casesNow\(\) \|\| !getApiKey\(\)\) return;/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

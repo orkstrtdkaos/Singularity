@@ -1039,7 +1039,7 @@ export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {
       const room = roomToAskAgain(meta);
       // ⛑ No more room to give, so a second ask is the same ask: go straight to salvage and the prose fallback.
       if (cutOff && !room) throw new Error("NO_MORE_ROOM");
-      const retryOpts = cutOff ? { ...gmOpts, maxTokens: room } : gmOpts;
+      const retryOpts = cutOff ? { ...gmOpts, maxTokens: room, exact: true } : gmOpts;   // CCODE-928: the room is in the new count already
       retryRaw = await callClaude(!String(raw).trim() || cutOff ? [
         { role: "user", content: userContent + "\n\n(Reply with the single JSON object only, complete — begin with { and end with }.)" }
       ] : [
@@ -1113,7 +1113,7 @@ export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {})
     if (cutOff && !room) throw new Error("the telling was cut off before it ended");
     // under the older name too: a door that has never heard of "party-round" still knows the other
     raw = await send(!String(raw).trim() || cutOff ? [{ role: "user", content: `${ask}\n\n(Reply with the single JSON object only, complete: begin with { and end with }.)` }]
-      : [{ role: "user", content: ask }, { role: "assistant", content: String(raw).slice(0, 4000) }, { role: "user", content: "Your reply could not be read. Emit the SAME round again as one complete valid JSON object only, in the form asked for." }], "gm-narrate-rich", cutOff ? { maxTokens: room } : {});   // prose-cap-ok: the model's own broken reply, shown back to it
+      : [{ role: "user", content: ask }, { role: "assistant", content: String(raw).slice(0, 4000) }, { role: "user", content: "Your reply could not be read. Emit the SAME round again as one complete valid JSON object only, in the form asked for." }], "gm-narrate-rich", cutOff ? { maxTokens: room, exact: true } : {});   // prose-cap-ok: the model's own broken reply, shown back to it
     result = read(raw);
   }
   const again = calls < 2 ? roundRetry(result) : null;
@@ -1299,7 +1299,7 @@ Any op key not on the list above is ignored, so do not reach for one.`;
     const room = roomToAskAgain(got.meta);
     if (got.broken && (!got.cutOff || room)) {
       console.warn(`[gmAsk] the reply was ${!got.raw.trim() ? "empty" : got.cutOff ? "cut off" : "malformed"} — asking once more`);
-      const again = await ask(room ? { maxTokens: room } : {}).catch(() => null);   // the first reply still stands if this one fails
+      const again = await ask(room ? { maxTokens: room, exact: true } : {}).catch(() => null);   // the first reply still stands if this one fails
       if (again && (!again.broken || again.raw.length > got.raw.length)) got = again;
     }
     const { raw, parsed, block } = got;

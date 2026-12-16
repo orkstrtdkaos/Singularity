@@ -111,13 +111,13 @@ export function keepOpen(character, threads, { day = null, quests = null, at = n
   for (const r of untoldCases(character, { at, people, day, regionOf })) r.heard++;   // the telling that just landed had it in front of it
   for (const t of arr(threads)) {
     const ask = textOf(t); if (!ask) continue;
-    const as = f => files.find(r => f(r) && r.asks.some(a => sameAsk(a, ask, names))), row = as(r => !r.over && r.cold == null) || as(r => !r.over) || as(r => r.over), plain = plainlyOwed(ask) || askedOfThem(ask, you), part = row || plain ? null : openCases(character).find(r => coversAsk(r, ask, names));
+    const as = f => files.find(r => f(r) && r.asks.some(a => sameAsk(a, ask, names))), row = as(r => !r.over && r.cold == null) || as(r => !r.over) || as(r => r.over), plain = plainlyOwed(ask) || askedOfThem(ask, you), choice = !plain && choiceAsk(ask, you), part = row || plain ? null : openCases(character).find(r => coversAsk(r, ask, names));
     if (part) { part.asks = [...part.asks, ask].slice(-8); seen.add(part); lines.push({ id: null, ask, is: "same", to: part.id }); continue; }   // it never had a file of its own: the log says so, and not that a file is the same as itself
     if (row?.over || (row?.cold != null && !(day > row.cold))) { strike.push(t); continue; }   // the day it goes cold, it stays cold
     if (row?.cold != null) takeUp(row);
     if (row) { if (!row.at && at) row.at = at; if (!row.asks.includes(ask)) row.asks = [...row.asks, ask].slice(-8); row.ask = ask; seen.add(row); continue; }
     character._caseNo = Math.max(character._caseNo || 0, ...files.map(r => Number(String(r.id).slice(1)) || 0)) + 1;   // a number is never given twice: the log goes by it
-    const made = { id: `m${character._caseNo}`, ask, asks: [ask], day, beats: 0, ...(at ? { at } : {}), ...(at && room ? { room } : {}), ...(plain ? { is: "owed" } : {}) }; files.push(made); seen.add(made); if (made.is) lines.push({ id: made.id, ask, is: made.is });
+    const made = { id: `m${character._caseNo}`, ask, asks: [ask], day, beats: 0, ...(at ? { at } : {}), ...(at && room ? { room } : {}), ...(plain ? { is: "owed" } : choice ? { is: "mood" } : {}) }; files.push(made); seen.add(made); if (made.is) lines.push({ id: made.id, ask, is: made.is });
   }
   if (asked && !asked.over && !seen.has(asked)) seen.add(asked), asked.gone = true;   // the GM was asked to end it, and left it off the list without saying so: it ended
   const end = (r, by) => { r.on = false; if (r.ending === "cold") r.cold = day ?? 0; else r.over = { day, by }; closed.push(r); };
@@ -135,10 +135,11 @@ export function keepOpen(character, threads, { day = null, quests = null, at = n
 }
 /** WHAT IS ON FILE, PUT RIGHT (CCODE-841), for files written before there was a rule: a promise is no mystery; a companion is nobody's hidden stranger, so that one is looked into again; one whose answer another holds goes into the older; what somebody has asked of the character is no mystery, and one that is about the plot says so (CCODE-842). ⛔ One that has had a clue found stays as it was told. Changes the character; returns a line for each. */
 export function foldSame(character, { own = [], quests = null } = {}) {
-  const names = nameStems(character), lines = [], bare = (r, is) => { for (const k of ["answer", "by", "why", "back", "clues", "herring", "really", "end", "ending", "endWho", "left", "since", "filed", "is"]) delete r[k]; r.beats = 0; if (is) r.is = is; }, told = r => arr(r.clues).some(c => c.found != null);
+  const names = nameStems(character), lines = [], you = youOf(character), bare = (r, is) => { for (const k of ["answer", "by", "why", "back", "clues", "herring", "really", "end", "ending", "endWho", "left", "since", "filed", "is"]) delete r[k]; r.beats = 0; if (is) r.is = is; }, told = r => arr(r.clues).some(c => c.found != null);
   for (const r of openCases(character)) {
     if (told(r)) continue;
-    if (plainlyOwed(r.ask) || arr(r.asks).every(a => plainlyOwed(a) || askedOfThem(a, youOf(character)))) { bare(r, "owed"); lines.push({ id: r.id, ask: r.ask, is: "owed" }); continue; }
+    if (plainlyOwed(r.ask) || arr(r.asks).every(a => plainlyOwed(a) || askedOfThem(a, you))) { bare(r, "owed"); lines.push({ id: r.id, ask: r.ask, is: "owed" }); continue; }
+    if (arr(r.asks).length && arr(r.asks).every(a => choiceAsk(a, you))) { bare(r, "mood"); lines.push({ id: r.id, ask: r.ask, is: "mood" }); continue; }   // CCODE-929
     if (arr(r.by).some(n => own.some(o => sameName(o, n)))) { bare(r); continue; }
     const older = openCases(character).find(o => o !== r && (o.filed ?? 0) < (r.filed ?? 0) && (coversAsk(o, r.ask, names) || sameAnswer(o.answer, r.answer, names) || arr(o.asks).some(a => arr(r.asks).some(b => sameAsk(a, b, names)))));
     if (!older) { const p = isBigger(r) ? null : partOf(r.answer, openCases(character).filter(o => o !== r), names, quests); if (p) r.back = { ...p.back }; continue; }
@@ -193,7 +194,7 @@ export function caseAsk(character, rows, acting, record, { beats = [], day = nul
 For each open question, "is" is one of these:
 "mystery": something happened, or somebody did or hides something, and there is an answer to find.
 "owed": something promised, arranged, or still to be done. Money, a payment, a debt, or a thing lent or still to be handed over is always this. So is what somebody has asked ${you}, or wants from ${you} first: it has been said, and nothing lies behind it to find. That is kept elsewhere. Write nothing more for it.
-"mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made. So is a line with nothing in it to find out: where a road or a track goes, or what somebody means to do next. Write nothing more for it.
+"mood": a feeling, a look, a danger in the air, or a choice somebody hasn't made, ${you}'s own above all. So is a line with nothing in it to find out: where a road or a track goes, or what somebody means to do next. Write nothing more for it.
 "same": the answer to another one here, or to one that has a file already, answers this one too. Say which in "as": its number, or its id. Use it whenever one act lies behind both: one good answer is better than three.
 ${rest.length ? `⛔ THERE IS ROOM FOR ${many} FILES AND NO MORE. Write out in full only the questions under DECIDE NOW, those that are mysteries. Every question under ALSO OPEN gets one short line and nothing else: "same" with "as" when an answer you write now, or a file already there, answers it too; "owed" or "mood" when it is that; "later" when it is a mystery of its own. You will be asked about those after the next telling, with these answers in front of you. ⛔ Never write one of them out, however much it seems to matter: there is no room, and an answer that runs over is cut off and lost.` : `Put a question that another one's answer covers down as "same".`}
 For a mystery:
@@ -232,6 +233,17 @@ export const askedOfThem = (ask, you = null) => {
   if (/^(?:who|whom|whose|what|why|where|how|whether|which|when|if)\b|\?\s*$/i.test(s)) return false;
   if (/\bwill (?:want|need|expect)\b|\b(?:will not|won['’]t|will only) .*\b(?:until|unless|if|once|before)\b/i.test(s)) return true;
   return !!them && (new RegExp(`\\b(?:${them}) (?:has(?: still)? not|hasn['’]t|has (?:yet|still) to|still has(?: not|n['’]t)?)(?: yet)?(?: to)? (?:answer|tell|told|sa(?:y|id)|show|given?|repl)`, "u").test(s) || (/\bwants? to (?:know|see|hear|be (?:told|shown))\b/i.test(s) && new RegExp(`\\b(?:${them})\\b`, "u").test(s)));
+};
+/** ⛔ CCODE-929 (Aevi's P160/F385) — WHAT SOMEBODY WILL DO IS NOBODY'S SECRET YET. "What Ysenkar will do once she has heard it", "whether Ysenkar will turn around", "whether Maren asks a second question or keeps
+ *  her word", "what Maren carries back to Sol": four files with answers and clues, all four told in the scene they were opened in, and the last two hers to decide. The call is told that a choice nobody has made is a
+ *  mood; here it is one, whatever it says. Two ways: a question about what anybody will do ("will", "means to"; not "who will", and not the "will" of a "who"), and one about what the character does. A "why" and
+ *  a "who" are questions still: somebody may hide a reason, or a hand. Pure. */
+const WILL = /^(?:whether|if|what|which|where|how|when)\b(?:\s+[\p{L}'’-]+){0,8}?\s+(?<!\b(?:who|that|which)\s+)(?:will|shall|is going to|are going to|means? to|intends? to|plans? to|[\p{L}]+['’]ll)\b/iu;
+const ACTS = "asks|tells|says|does|gives|chooses|picks|decides|keeps|goes|leaves|stays|returns|answers|offers|shows|lets|makes|sends|writes|accepts|refuses|follows|trusts|opens|names|crosses|turns|walks|waits|signs|swears|admits|reports|speaks|agrees|tries|spends";
+export const choiceAsk = (ask, you = null) => {
+  const s = String(ask || "").trim(); if (WILL.test(s)) return true;
+  const names = ["you", ...String(you || "").split(/\s+/).filter(w => w.length > 2 && /^\p{Lu}/u.test(w))].map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  return new RegExp(`^(?:whether|if|what|which|where|how)\\s+(?:to\\s+\\p{L}|(?:[\\p{L}'’-]+\\s+){0,6}?(?:${names})\\s+(?:(?:${ACTS})\\b|(?:carries|brings|takes)(?=\\s+(?:back|home|away|along|with|to|from)\\b|\\s*[:;,?.!]|\\s*$)))`, "iu").test(s);
 };
 /** ⛔ …and the reason for another question named somebody who wasn't there. Is anybody of `people` in `said` who is nowhere in `from`? Pure. */
 export function strangerIn(said, from, people = []) {
@@ -281,6 +293,7 @@ export function readCases(raw, rows, acting, { you = null, others = [], people =
     if (ISNT[is]) { out[i] = { is: ISNT[is] === "mood" && rows[i].asks.some(owedPlainly) ? "owed" : ISNT[is] }; continue; }
     if (is === "same") { const as = /^m\d+$/i.test(String(x.as || "").trim()) ? String(x.as).trim().toLowerCase() : rows[Number(x.as) - 1] && Number(x.as) - 1 !== i ? Number(x.as) - 1 : null; if (as !== null) out[i] = { is: "same", as }; continue; }
     const what = line(x.answer, 380), because = typeof x.because === "string" ? line(x.because, 220) : "", answer = because && !what.includes(because) ? `${bare(what)}. ${because}` : what, clues = arr(x.clues).map(c => (typeof c === "string" ? { what: line(c, 200) } : { what: line(c?.what, 200), ...(c?.where ? { where: line(c.where, 120) } : {}) })).filter(c => c.what && !theirs(`${c.what} ${c.where || ""}`)).slice(0, 5);
+    if (arr(rows[i].asks).length && arr(rows[i].asks).every(a => choiceAsk(a, you))) { out[i] = { is: "mood" }; continue; }   // CCODE-929: what somebody will do is no mystery, whatever it was called
     if (answer.split(" ").length < 5 || clues.length < 2 || [].concat(x.by || []).some(n => theirs(n) || own.some(o => sameName(o, n)))) continue;   // CCODE-841: nor is a companion the one who hides it
     
     const at = acting[Number(x.to) - 1] || null, by = [].concat(x.by || []).filter(n => typeof n === "string" && n.trim() && !/^(?:null|none|nobody|no one)$/i.test(n.trim())).map(n => line(n, 80)).slice(0, 3), to = at?.kind === "want" && by.some(n => sameName(at.who, n)) ? null : at, s = (k, n) => (typeof x[k] === "string" && x[k].trim() && !/^(?:null|none|nothing)\.?$/i.test(x[k].trim()) ? { [k]: line(x[k], n) } : {});
@@ -434,6 +447,75 @@ export async function askCases(character, rows, acting, record, ask = {}, { call
     return done({ cases: rows.map(() => null), shape, error: meta?.stop_reason === "max_tokens" ? `the answer was cut off at ${meta.usage?.output_tokens || "its"} tokens, with no file finished` : "the answer had no files in it" });   // it was asked and paid for, so it counts as a try (a call that never came back doesn't)
   } catch (err) { return done({ cases: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }
+// ── WHAT THE SCENE ANSWERED ──
+/* ⛔ CCODE-929 (Aevi's P160/F385): "Still open here" at Wellspring was four questions Session 64 had answered. The storyteller tells the answer and takes the question off its list without saying so, and a question
+ * off the list waits, as it should: most of them are only resting. So when a scene ends, the questions open at that place that haven't been held against the tellings yet are, once. One small call, on the case
+ * file's own model and row at the door, and nobody waits for it; an answer counts only with words copied out of a telling, as "how it ended" does. One the tellings don't settle stays open, and is not asked again. */
+const flatT = s => String(s || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[*_]/g, "").replace(/\s+/g, " ").trim(), bareT = s => flatT(s).replace(/^["'.,;:!? …-]+|["'.,;:!? …-]+$/g, "");
+const toldText = t => line(t?.narration, 1500);
+/** Which questions to hold against `told` (the tellings, the last one last): open at `at`, not held yet, and opened no earlier than the first of those tellings, so that what answered it is in front of the call. The newest few. Pure. */
+export function toldCandidates(character, { at = null, told = [] } = {}) {
+  const t = arr(told).filter(x => x?.narration), days = t.map(x => x.day).filter(d => d != null);
+  if (!at || !t.length) return [];
+  const from = days.length ? Math.min(...days) : null;
+  return openCases(character).filter(r => r.at === at && r.held == null && (from == null || (r.day ?? from) >= from)).slice(-CASE.ask);
+}
+export function toldAsk(character, rows, told, { day = null } = {}) {
+  const you = youOf(character);
+  const system = `You read a story as it was told to ${you}, and say whether it has answered some questions it left open. You change nothing and you add nothing.
+For each question, "came" is:
+"answered": a telling answers it as it is asked: what happened, what it was, or what somebody chose or did. For a choice, the telling has to show it made: somebody saying they will, or might, answers nothing.
+"open": the tellings don't settle it. This is the answer whenever you would have to guess.
+For "answered" you must show it: the number of ONE telling, and words copied exactly out of it, at least four in a row. "how" is the answer, in one plain sentence of at most 20 words.
+Reply with one JSON object and nothing else: {"told": [{"n": 1, "came": "answered", "line": 3, "words": "words copied out of telling 3", "how": "…"}, {"n": 2, "came": "open"}]}`;
+  const user = [`${day != null ? `IT IS day ${day}.\n` : ""}THE QUESTIONS:\n${rows.map((r, i) => `${i + 1}. ${r.ask}${r.day != null ? ` (first asked on day ${r.day})` : ""}`).join("\n")}`,
+    `\nTHE TELLINGS, the last one last:\n${told.map((t, i) => `${i + 1}. ${t.day != null ? `(day ${t.day}) ` : ""}${t.player ? `${you} chose: ${line(t.player, 160)} → ` : ""}${toldText(t)}`).join("\n")}`].join("\n");
+  return { system, user };
+}
+/** The answer, held against the tellings: one `{words, how, of}` for each question the tellings answered, null for the rest. `dropped` says what wasn't taken. Null when there is no answer in it. Pure. */
+export function readTold(raw, rows, told) {
+  let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
+  if (!Array.isArray(o?.told)) return null;
+  const out = rows.map(() => null), dropped = [], texts = told.map(t => flatT(toldText(t)));
+  for (const x of o.told) {
+    const i = Number(x?.n) - 1; if (!rows[i] || out[i] || !/^answer/i.test(String(x?.came || "").trim())) continue;
+    const words = bareT(x.words), n = Number(x.line) - 1, has = j => !!texts[j] && texts[j].includes(words), all = texts.map((_, j) => j).filter(has);
+    const j = words.split(" ").length < 4 ? -1 : has(n) ? n : all.length === 1 ? all[0] : -1;   // the words are exact and the number is not: they are in one telling only, so that is the one
+    if (j < 0) { dropped.push({ id: rows[i].id, why: words.split(" ").length < 4 ? "too few words to show it" : "those words aren't in a telling" }); continue; }
+    out[i] = { words: line(x.words, 240), how: line(x.how || x.words, 200), of: told[j].day ?? null };
+  }
+  return { told: out, dropped };
+}
+/** What was read is written down: each one asked is held, once, and one a telling answered is over, told. Changes the character; returns the ones that closed. */
+export function closeTold(character, rows, told, { day = null } = {}) {
+  const closed = [];
+  rows.forEach((r, i) => {
+    if (!arr(character?.caseFiles).includes(r)) return;
+    r.held = day ?? 0;
+    const t = told?.[i]; if (!t || r.over) return;
+    delete r.cold; delete r.heard; r.on = false; r.over = { day: t.of ?? day, by: "told", how: t.how, read: t.words }; closed.push(r);
+  });
+  return closed;
+}
+/** Ask. Nobody waits for it, and one that isn't answered leaves everything as it was, to be asked when the next scene ends. */
+export async function askTold(character, rows, told, { day = null } = {}, { call = callClaude, wait = CASE.wait_ms, clock = () => Date.now() } = {}) {
+  const at = clock(); let meta = null, timer = null;
+  const done = x => ({ ms: clock() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, ...(meta?.stop_reason === "max_tokens" ? { cut: true } : {}), ...x });
+  try {
+    const { system, user } = toldAsk(character, rows, told, { day });
+    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "case-file", system, maxTokens: 200 + 120 * rows.length, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
+    const r = readTold(raw, rows, told);
+    return r ? done(r) : done({ told: null, dropped: [], error: meta?.stop_reason === "max_tokens" ? "the answer was cut off" : "the answer had no list in it" });
+  } catch (err) { return done({ told: null, dropped: [], error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
+}
+/** …and its log, beside the case files' own: how often a scene's questions were held, how many the tellings had answered, and what it cost. Returns it. */
+export function noteTold(log, r, closed, { day = null, asked = 0, at = new Date().toISOString() } = {}) {
+  const l = noteCases(log, { closed, day }), s = l.scenes = { asked: 0, questions: 0, answered: 0, dropped: 0, failed: 0, ms: 0, read: 0, wrote: 0, ...l.scenes };
+  s.asked++; s.questions += asked; s.answered += closed.length; s.dropped += arr(r?.dropped).length; s.ms += r?.ms || 0; s.read += r?.read || 0; s.wrote += r?.wrote || 0;
+  if (r?.error) { s.failed++; s.error = r.error; s.errorAt = at; } else delete s.error;
+  return l;
+}
+
 /** The log, on the save, for Machine and the test report. ⛔ It says where each one leads and why, and never its answer. Returns it. */
 export function noteCases(log, { r = null, lines = [], closed = [], clues = 0, loose = 0, day = null, at = new Date().toISOString() } = {}) {
   const l = Object.assign(log || {}, { since: at, asked: 0, failed: 0, cut: 0, mystery: 0, back: 0, owed: 0, mood: 0, same: 0, bent: 0, clues: 0, loose: 0, answered: 0, letGo: 0, left: 0, cold: 0, moved: 0, ms: 0, read: 0, wrote: 0, log: [], ...log });

@@ -261,6 +261,53 @@ export function seemsStill(base, character = {}, rules = null) {
 }
 
 /** One companion as this character knows them: the name they were given, and the gender. `base` is the content's record, and is not changed. */
+/** ⛔ CCODE-911 (ERIK 12-15: "fix not giving Marrow away"; Aevi's P56). A companion who still seems "it" (Marrow, until bond stage 3) is spoken of as it, and
+ *  the companion block says so, and the telling still slips now and then: "shakes the water off her feathers". So she/her/hers/herself are read back as
+ *  it/its/its/itself where the person last spoken of is that companion, named in this sentence or the one before, and nobody else is spoken of in this one
+ *  (by a name, a [[p:…]] tag, or a word for a person: "the clerk", "a woman"). Anywhere it can't be sure, the word is left alone. Pure. → { text, fixed }. */
+const PERSON_WORD = /^(?:wom[ae]n|girls?|lad(?:y|ies)|mothers?|sisters?|daughters?|wi(?:fe|ves)|widows?|aunts?|grand(?:mother|daughter)s?|nieces?|queens?|princess(?:es)?|priest(?:ess)?(?:es|s)?|matrons?|maid(?:en)?s?|nuns?|witch(?:es)?|crones?|hags?|mistress(?:es)?|keepers?|clerks?|guards?|strangers?|merchants?|traders?|healers?|smiths?|elders?|captains?|soldiers?|farmers?|riders?|travell?ers?|child(?:ren)?|innkeepers?|herbalists?|scribes?|archivists?|wardens?|sentr(?:y|ies)|cooks?|bakers?|weavers?|hunters?|shepherds?|pilgrims?|monks?|m[ae]n|boys?|figures?|someone|somebody|persons?|people|villagers?|neighbou?rs?|apprentices?|teachers?|masters?|leaders?|owners?|host(?:ess)?(?:es|s)?|landlad(?:y|ies)|seamstress(?:es)?|couriers?|messengers?|raiders?|bandits?|thie(?:f|ves)|\w+(?:woman|women|wife|wives))$/i;
+const IT_FOR = { she: "it", her: "its", hers: "its", herself: "itself" };
+const SEEN_DOING = /\b(?:hear|hears|heard|let|lets|make|makes|made|help|helps|helped|follow|follows|followed|call|calls|called|tell|tells|told|ask|asks|asked|give|gives|gave|show|shows|showed|thank|thanks|thanked|leave|leaves|left|take|takes|took|bring|brings|brought|lift|lifts|lifted|carry|carries|carried|wake|wakes|woke|join|joins|joined)\s+$/i;
+// what "her" is usually followed by when it means "its": what she has, not what is done to her
+const HERS_THING = /^(?:feathers?|wings?|eyes?|head|beak|claws?|talons?|body|tail|voice|breath|calm|gaze|weight|back|neck|feet|foot|legs?|throat|crest|plumage|shadow|perch|place|own|way|attention|look|stillness|silence|song|call|cry|nest|mark|side|turn|kind|word|answer|watch)\b/i;
+const HER_AS_OBJECT = /^(?:[,.;:!?…)"”’—–-]|$|and|or|but|as|to|in|on|at|by|for|from|with|into|onto|up|down|out|off|over|away|back|again|now|then|go|be|too|alone|close|closer|once|still|here|there|long|that|the|a|an|some|this|what|how|where|why|if|when|while|before|after|until|through|across|toward|towards|past|around|about|against|along|beside|behind)/i;
+export function keepItsSeeming(text, { it = [], others = [] } = {}) {
+  const s = String(text ?? ""), names = it.filter(Boolean).map(String);
+  if (!names.length || !/\b(?:she|her|hers|herself)\b/i.test(s)) return { text: s, fixed: 0 };
+  const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), itRe = new RegExp(`^(?:${names.map(esc).join("|")})$`, "i");
+  // a person is also spoken of by a first name alone ("Corvane" for Corvane Ledgerlow), but not by a first word like "The" or "Old"
+  const said = [...new Set(others.filter(Boolean).map(String).flatMap(n => { const f = n.split(/\s+/)[0]; return /^\p{Lu}/u.test(f) && f.length > 2 && !/^(?:the|old|young|that|this|one|her|his|its)$/i.test(f) ? [n, f] : [n]; }))].filter(n => !itRe.test(n));
+  const otherRe = said.length ? new RegExp(`^(?:${said.map(esc).join("|")})$`, "i") : null;
+  const sentences = s.split(/(?<=[.!?…]["”’)]?)(\s+)|(\n+)/).filter(x => x !== undefined);
+  // `prev`: who the last person spoken of was, and in which sentence; it carries over sentences that speak of nobody, two at most
+  let fixed = 0, idx = -1, prev = { who: null, at: -9 };
+  const out = sentences.map(part => {
+    if (!part || /^\s+$/.test(part)) return part;
+    idx++;
+    // who this sentence speaks of, in order
+    const marks = [];
+    for (const m of part.matchAll(/\[\[p:([^|\]]+)[^\]]*\]\]|[\p{L}][\p{L}'’-]*/gu)) {
+      const w = String(m[1] || m[0]).replace(/['’]s$/i, ""), first = w.split(/\s+/)[0];
+      if (itRe.test(w) || itRe.test(first)) marks.push({ at: m.index, who: "it" });
+      else if (m[1] || (otherRe && (otherRe.test(w) || otherRe.test(first))) || PERSON_WORD.test(w)) marks.push({ at: m.index, who: "other" });
+    }
+    const carried = prev.who === "it" && idx - prev.at <= 2 ? "it" : null, afterOther = prev.who === "other" && prev.at === idx - 1;
+    if (marks.length) prev = { who: marks[marks.length - 1].who, at: idx };
+    if (marks.some(k => k.who === "other")) return part;
+    return part.replace(/\b(she|her|hers|herself)\b/gi, (w, _p, at) => {
+      const before = marks.filter(k => k.at < at), who = before.length ? before[before.length - 1].who : carried;
+      const next = part.slice(at + w.length).trimStart();
+      // the sentence before was about somebody else: "her" may still be hers ("close enough to touch her boot"), so only what is plainly the companion's changes
+      if (who !== "it" || (afterOther && !(w.toLowerCase() === "her" && HERS_THING.test(next)))) return w;
+      let now = IT_FOR[w.toLowerCase()];
+      if (w.toLowerCase() === "her" && !HERS_THING.test(next) && (HER_AS_OBJECT.test(next) || SEEN_DOING.test(part.slice(0, at)))) now = "it";
+      fixed++;
+      return w[0] === w[0].toUpperCase() ? now[0].toUpperCase() + now.slice(1) : now;
+    });
+  });
+  return { text: out.join(""), fixed };
+}
+
 export function companionAs(base, character = {}) {
   if (!base) return null;
   const entry = (character?.companions || []).find(e => e && typeof e === "object" && e.id === base.id);

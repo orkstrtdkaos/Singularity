@@ -10174,7 +10174,8 @@ await (async () => {
   check("202B §2/CCODE-197: a held tradition keeps its own crafts and its braids — and nothing else",
     /parentTrads[\s\S]{0,60}some\(t => selected\.has\(t\)\)/.test(readFileSync(join(root, "engine/wheelgeom.js"), "utf8"))
     && !/ringDistance\([^)]*\) === 1 \? "adjacent"/.test(appSrc202));
-  check("202B §2: the foreclosure line to the antipode is drawn as geometry (wheel-foreclose)", /wheel-foreclose/.test(appSrc202) && /only a braid crosses this axis/.test(appSrc202));
+  // ✅ CCODE-910 (Erik 12-15: "it's no longer banned to learn skills from the opposite"): the line stays, and it no longer says only a braid crosses
+  check("202B §2: the line to the people opposite a clicked one is drawn as geometry (wheel-axis-sel), and it reads as the far side, not a ban", /class="wheel-axis-sel"/.test(appSrc202) && /each one's crafts come hardest to the other/.test(appSrc202) && !/wheel-foreclose|only a braid crosses this axis/.test(appSrc202));
   check("202B §2: a selected braid lights both parent spokes + the joining arc", /selBraidParents\.length !== 2[\s\S]*?wheel-braid-parent[\s\S]*?wheel-braid-arc/.test(appSrc202));
 }
 

@@ -867,7 +867,8 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 /* SNG-059 creation v2: the great circle domain picker */
 .great-circle { width: 100%; max-height: 60vh; display: block; }
 .gc-ring { fill: none; stroke: var(--border); stroke-width: 1.5; }
-.gc-axis { stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .6; }
+/* CCODE-910 (Erik 12-15): the people opposite can't be picked at the start, and that is all; they are the far side of the axis, not a ban, so no danger colour */
+.gc-axis { stroke: var(--ink-dim); stroke-width: 1; stroke-dasharray: 2 4; opacity: .6; }
 .gc-node circle { fill: var(--panel2); stroke: var(--ink-dim); stroke-width: 1.5; }
 .gc-node .gc-label { font-family: var(--font-ui); font-size: 8.5px; fill: var(--ink-dim); text-transform: capitalize; pointer-events: none; }
 .gc-pickable { cursor: pointer; }
@@ -876,8 +877,8 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .gc-primary circle { fill: var(--accent); stroke: var(--accent); }
 .gc-secondary circle { fill: var(--accent2); stroke: var(--accent2); }
 .gc-tertiary circle { fill: #9a7b4a; stroke: #9a7b4a; }
-.gc-closed circle { fill: transparent; stroke: var(--danger); }
-.gc-closed .gc-label { fill: var(--danger); opacity: .7; }
+.gc-closed circle { fill: transparent; stroke: var(--ink-dim); stroke-dasharray: 3 2; }
+.gc-closed .gc-label { font-style: italic; opacity: .7; }
 .gc-dim circle { opacity: .35; }
 .gc-dim .gc-label { opacity: .3; }
 .gc-center { font-family: var(--font-ui); font-size: 13px; fill: var(--accent2); text-transform: uppercase; letter-spacing: 1px; }
@@ -895,17 +896,18 @@ img[data-lightbox]:focus-visible { outline: 2px solid var(--accent); outline-off
 .wheel-spoke.secondary { stroke: var(--accent2); stroke-width: 2; opacity: .8; }
 .wheel-spoke.tertiary { stroke: #9a7b4a; stroke-width: 1.5; opacity: .7; }
 .wheel-spoke.kin { stroke: var(--accent2); opacity: .45; }
-.wheel-spoke.closed { stroke: var(--danger); opacity: .25; }
-.wheel-strike { stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .55; }
+/* CCODE-910 (Erik 12-15): the people opposite yours are the far side of the axis, not a ban: no danger colour, nothing struck through. */
+.wheel-spoke.opposite { stroke: var(--ink-dim); opacity: .3; stroke-dasharray: 2 3; }
+.wheel-axis-opp { stroke: var(--ink-dim); stroke-width: 1; stroke-dasharray: 2 4; opacity: .45; }
 .wheel-braid { pointer-events: stroke; }
 .wheel-braid.cross-pole { stroke: var(--accent); stroke-width: 3.5; opacity: 1; }
 .wheel-braid.kin { stroke: var(--accent2); stroke-width: 2; opacity: .85; }
 .wheel-braid.cross-axis { stroke: #c99; stroke-width: 1.5; opacity: .8; stroke-dasharray: 4 3; }
 .wheel-trad.primary circle { stroke-width: 3; }
-.wheel-trad.closed circle { stroke: var(--danger); }
+.wheel-trad.opposite circle { stroke-dasharray: 3 2; stroke-width: 1.5; }
 .wheel-pole-label { font-family: var(--font-ui); font-size: 9px; fill: var(--ink-dim); text-transform: capitalize; pointer-events: none; }
 .wheel-trad.primary .wheel-pole-label { fill: var(--accent); }
-.wheel-trad.closed .wheel-pole-label { fill: var(--danger); opacity: .6; }
+.wheel-trad.opposite .wheel-pole-label { font-style: italic; }
 .wheel-node { cursor: pointer; }
 .wheel-node .hit { fill: transparent; }
 /* SNG-129: node silhouettes are now polygons/paths/rects (function shapes), not just circles → target .wnode-shape */
@@ -1664,10 +1666,10 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .wheel-trad:hover .label-hit { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
 .wheel-trad.trad-sel circle:not(.hit) { stroke-width: 3.5; }
 .wheel-trad.trad-sel .wheel-pole-label { fill: var(--accent); font-weight: 600; }
-.wheel-trad.trad-sel-opp circle:not(.hit) { stroke: var(--danger); }
-.wheel-trad.trad-sel-opp .wheel-pole-label { fill: var(--danger); }
+.wheel-trad.trad-sel-opp circle:not(.hit) { stroke-dasharray: 3 2; stroke-width: 2; }
+.wheel-trad.trad-sel-opp .wheel-pole-label { font-style: italic; }
 .wheel-trad.trad-sel-dim { opacity: 0.3; }
-.wheel-foreclose { stroke: var(--danger); stroke-width: 2; stroke-dasharray: 6 5; opacity: .7; pointer-events: none; }
+.wheel-axis-sel { stroke: var(--ink-dim); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: .7; pointer-events: none; }
 .wheel-braid-parent { stroke: var(--accent); stroke-width: 2.5; opacity: .85; pointer-events: none; }
 .wheel-braid-arc { stroke: var(--accent); stroke-width: 2; opacity: .7; stroke-dasharray: 3 3; pointer-events: none; }
 

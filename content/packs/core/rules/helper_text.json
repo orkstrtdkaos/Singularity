@@ -20,8 +20,8 @@
     {
       "id": "lock.adjacent_capstone",
       "surface": "a capstone (tier IV–V) in an adjacent tradition",
-      "short": "Free to learn, but not their highest crafts (their capstones). You are kin, not one of them.",
-      "more": "Your neighbours on the circle share your leanings, so their crafts come easily. But a people's deepest work is theirs. **Greatness is taught, not bought** — and they teach it to their own.",
+      "short": "Free to learn, up to their highest crafts (their capstones), which they keep for their own. You are kin.",
+      "more": "Your neighbours on the circle share your leanings, so their crafts come easily. But a people's deepest work is theirs. **Greatness is taught**, and they teach it to their own.",
       "libraryLink": "domains-and-access"
     },
     {
@@ -42,14 +42,14 @@
       "id": "lock.tradition_gate",
       "surface": "an ability of a people the player has no standing with",
       "short": "You must be native to them, standing in their land, or taught by one of them.",
-      "more": "A people's craft is not a book you can read. You are born to it, you go to where it lives, or someone who holds it decides you are worth teaching. **Folk crafts are the exception** — the Valley's traditions are open to anyone, because the centre holds a little of everything.",
+      "more": "A people's craft lives in its people. You are born to it, you go to where it lives, or someone who holds it decides you are worth teaching. **Folk crafts are the exception** — the Valley's traditions are open to anyone, because the centre holds a little of everything.",
       "libraryLink": "domains-and-access"
     },
     {
       "id": "lock.level",
       "surface": "an ability above the player's level",
       "short": "You are not ready for this yet.",
-      "more": "Tiers are depth of mastery, not a shopping list. This one is further in than you have gone."
+      "more": "Tiers are depth of mastery, each further in. This one is further in than you have gone."
     },
     {
       "id": "lock.capacity",
@@ -100,20 +100,20 @@
     {
       "id": "roll.difficulty",
       "surface": "the difficulty read on an action",
-      "short": "Routine · Hard · Very hard. The GM sets it by what you are trying to do, not by your sheet.",
+      "short": "Routine · Hard · Very hard. The GM sets it by what you are trying to do; your sheet comes in through your base.",
       "more": "The world does not scale itself to you. Some things are simply beyond you right now, and the game will say so rather than quietly making them easy. When somebody is *fighting* you, the breakdown names them instead (\"the raider — threat 35\"). A plain \"difficulty\" line means the task itself is hard, and nobody is rolling against you."
     },
     {
       "id": "roll.substrate",
       "surface": "after a craft roll where the lattice was thin or crowded",
-      "short": "How STRONG your craft ran, not whether it landed. The ground here has too much power in it for this craft, or too little.",
+      "short": "How STRONG your craft ran. Whether it landed is the roll. The ground here has too much power in it for this craft, or too little.",
       "more": "Every craft has a best ground. **Continuous** crafts work best where there is a lot of power in the ground: machine country, a dense lattice. **Returned** crafts work best where there is little, out in the wild. Off its ground the craft still works, but at a part of its full strength. That part is the %. Your chance says *whether* it lands, and this says *how much of it arrives*. A companion or a charged thing you carry can change the power around you. That is the (name +value) beside it. A + helps a craft that wants more of it, and hurts one that wants less."
     },
     {
       "id": "roll.exhaustion",
       "surface": "acting at 0 energy",
       "short": "Empty. Everything is −10 until you rest — but you can still act.",
-      "more": "Exhaustion is a cost, not a wall. You may always try. You will simply be worse at it, and you will know why."
+      "more": "Exhaustion is a cost you can pay: you may always try. You will simply be worse at it, and you will know why."
     },
     {
       "id": "energy.no_regen",
@@ -130,8 +130,8 @@
     {
       "id": "ability.tiers",
       "surface": "tier I–V on an ability",
-      "short": "How deep you are in a people's craft. I–III you can be taught. IV–V are their highest (capstones): those are given, not sold.",
-      "more": "Their highest craft is one profound thing, not a longer version of a small thing. It is why you must have standing with a people to hold theirs."
+      "short": "How deep you are in a people's craft. I–III you can be taught. IV–V are their highest (capstones): a people gives those to those it trusts.",
+      "more": "Their highest craft is one profound thing of its own. It is why you must have standing with a people to hold theirs."
     },
     {
       "id": "ability.notFor",
@@ -162,7 +162,7 @@
       "id": "gambit.what",
       "surface": "the Plan a Gambit affordance",
       "short": "Connected challenges, each solvable several ways, planned ACROSS before you run them.",
-      "more": "A gambit is not a longer turn. It is a different KIND of turn: you see the whole shape, and you commit to it. **The elements make a gambit — not the number of steps.**",
+      "more": "A gambit is a different KIND of turn: you see the whole shape, and you commit to it. **What makes a gambit is its elements, however many steps it has.**",
       "libraryLink": "gambits"
     },
     {
@@ -199,8 +199,8 @@
     {
       "id": "growth.aptitudes",
       "surface": "when an aptitude is earned",
-      "short": "The game has been watching HOW you play, not just what you picked.",
-      "more": "Play things carefully and you become a strategist. Talk your way through and you become silver-tongued. **These accrue to the CHARACTER, not to you.** One character of yours can be a strategist while another is not, even though you play both."
+      "short": "The game has been watching HOW you play, as well as what you picked.",
+      "more": "Play things carefully and you become a strategist. Talk your way through and you become silver-tongued. **These belong to the CHARACTER.** One character of yours can be a strategist while another is not, even though you play both."
     },
     {
       "id": "world.danger",
@@ -230,19 +230,19 @@
       "id": "quest.stakes",
       "surface": "the STAKES line on any quest",
       "short": "This is what happens if you walk away.",
-      "more": "**Every quest names the cost of ignoring it, because walking away is a real choice with a real price — not a failure state.** The world will proceed without you, and it will find you later."
+      "more": "**Every quest names the cost of ignoring it.** Walking away is a real choice with a real price, and the story goes on from it. The world goes on without you, and it will find you later."
     },
     {
       "id": "quest.routes",
       "surface": "the route list on a quest",
       "short": "There is more than one way through this. Your domains change which ways are open.",
-      "more": "**A challenge with a single solution is a lock, not a story.** Force, guile, care, reason, craft, hiding, truth, endurance: the game has no favourite. It will not punish you for solving things your own way."
+      "more": "**A story has more than one way through.** Force, guile, care, reason, craft, hiding, truth, endurance: the game has no favourite. It will not punish you for solving things your own way."
     },
     {
       "id": "companion.bond",
       "surface": "the bond number on a companion",
       "short": "They are deciding about you, the same way you are deciding about them.",
-      "more": "Bond grows by what you do near them, not by what you say. At depth, they teach you something no tradition will."
+      "more": "Bond grows by what you do near them. At depth, they teach you something no tradition will."
     },
     {
       "id": "rating.ceiling",
@@ -254,7 +254,7 @@
       "id": "hold.pass",
       "surface": "the per-pass figures on a holding card",
       "short": "A pass is 72 hours of world time, about 3 days of real time.",
-      "more": "Once a pass, your holds work, grow, sell what you told them to, and may be raided. Every number on this card is per pass — so a keep of 4 is 4 every 72 hours, not 4 a day.",
+      "more": "Once a pass, your holds work, grow, sell what you told them to, and may be raided. Every number on this card is per pass — so a keep of 4 is 4 every 72 hours.",
       "_by": "Aevi, SPEC_SNG-652 §1 — transcribed by CCode; the first sentence is hers verbatim"
     }
   ]

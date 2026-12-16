@@ -106,7 +106,7 @@ import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { applyLadderGrants, applyLadderBonuses, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
-import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
+import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, keepItsSeeming, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
 // ⛔ 2026-09-05 (Erik: "I want our test harnesses to simulate the real game"): THE ONE PATH a skill battle takes — the menu, the
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
@@ -455,7 +455,7 @@ function showMakeHome(locationId) {
   pop.className = "help-overlay";
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Make this place home">
     <div class="help-short"><strong>Make ${esc(place.name)} home?</strong></div>
-    <div class="help-more">A home is your own place — somewhere to come back to. It is not a holding: nobody keeps it for you, nothing wears it down, and nobody raids it.${cur ? ` Your home is ${esc(cur.name)} now; this would make ${esc(place.name)} home instead.` : ""}</div>
+    <div class="help-more">A home is your own place — somewhere to come back to. It stays as you leave it, safe from wear and raids; a holding is the kind somebody keeps for you.${cur ? ` Your home is ${esc(cur.name)} now; this would make ${esc(place.name)} home instead.` : ""}</div>
     <div class="help-foot"><button class="btn" id="home-yes">Make it home</button><button class="btn secondary" id="help-close">Not now</button></div>
   </div>`;
   document.body.appendChild(pop);
@@ -5315,7 +5315,7 @@ function renderSettings(note = "") {
       <select id="set-presence">
         ${[["solitary", "Solitary — you mostly travel alone"], ["occasional", "Occasional — people turn up when there is reason"], ["peopled", "Peopled — someone most days, a figure of standing now and then"], ["thronged", "Thronged — you are never the only one who matters in the room"]].map(([v, label]) => `<option value="${v}" ${(profile.presence || "peopled") === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
       </select>
-      <span class="hint" style="display:block;margin-top:4px">A busy village is not a dangerous one — this is who you meet, not what happens to you. World pacing is the other dial.</span></div></div>
+      <span class="hint" style="display:block;margin-top:4px">This sets how many people you meet. How often things happen to you is World pacing, the other dial.</span></div></div>
     <div class="field"><label>Narration — plainness</label>
       <select id="set-plainness">
         ${[["plain", "Plain — say what's there, first-read words"], ["balanced", "Balanced — the place sets the voice"], ["lyrical", "Lyrical — reach for image and the felt-unnamed"]].map(([v, label]) => `<option value="${v}" ${(profile.plainness || "balanced") === v ? "selected" : ""}>${esc(label)}</option>`).join("")}
@@ -5983,7 +5983,7 @@ function domainCircleSVG(idx, { primary = null, secondary = null, tertiary = nul
     ${primary && antiP && at(primary) && at(antiP) ? `<line x1="${at(primary).x}" y1="${at(primary).y}" x2="${at(antiP).x}" y2="${at(antiP).y}" class="gc-axis"/>` : ""}
     ${nodes.map(nd => { const role = roleOf(nd.t); const st = (idx.stations || []).find(s => s.traditionId === nd.t);
       return `<g class="gc-node gc-${role}" ${selectable(nd.t) ? `data-dom="${esc(nd.t)}" role="button" tabindex="0"` : ""}>
-        <title>${esc(traditionLabel(nd.t))}${st?.pole ? " — " + esc(st.pole) : ""}${closed.has(nd.t) ? " (opposite a people you chose, so not one of your three)" : ""}</title>
+        <title>${esc(traditionLabel(nd.t))}${st?.pole ? " — " + esc(st.pole) : ""}${closed.has(nd.t) ? " (opposite a people you chose, so not one of your three; you can learn their crafts later, and they come hardest to you)" : ""}</title>
         <circle cx="${nd.x}" cy="${nd.y}" r="10"/>
         <text x="${nd.x}" y="${nd.y - 14}" text-anchor="${nd.x > cx + R * 0.8 ? "start" : nd.x < cx - R * 0.8 ? "end" : "middle"}" class="gc-label">${esc(st?.pole || nd.t)}</text></g>`; }).join("")}
     <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="gc-center">${esc(centerTop)}</text>
@@ -7633,7 +7633,7 @@ function partyFightHTML() {
       <div class="pp-head">${esc(stragglers.map(partyNameOf).join(", "))} ${stragglers.length === 1 ? "has" : "have"} not locked in</div>
       <div class="opt-row" style="gap:6px;flex-wrap:wrap">
         <button class="opt pp-mini" data-pp-call="wait" title="Hold the round. Repeatable, and it is counted">Wait</button>
-        <button class="opt pp-mini" data-pp-call="guard" title="They guard \u2014 still in the fight, still targetable, and not a strike nobody chose">Skip (they guard)</button>
+        <button class="opt pp-mini" data-pp-call="guard" title="They guard \u2014 still in the fight and still a target, holding instead of striking">Skip (they guard)</button>
         <button class="opt pp-mini" data-pp-call="gm" title="Their character acts from their own sheet">Let the GM play them</button>
       </div>
     </div>` : "";
@@ -11584,7 +11584,7 @@ function renderCreate() {
   const POOL = 12;
 
   /** R24: sex is set at generation, so every door asks (CCODE-758: two of the three never did). */
-  const sexField = id => `<div class="field"><label for="${id}">Sex <span class="hint" style="text-transform:none">(set now, not later: romance needs it, and "none" is a real answer)</span></label>
+  const sexField = id => `<div class="field"><label for="${id}">Sex <span class="hint" style="text-transform:none">(set it now: romance needs it, and "none" is a real answer)</span></label>
         <select id="${id}">${[["", "— unset (cannot be romanced) —"], ["female", "female"], ["male", "male"], ["none", "none — this character has no sex"]].map(([v, l]) => `<option value="${v}" ${state.sex === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>`;
   const ORIGINS = () => CONTENT.origins?.length ? CONTENT.origins : originsFallback();
   const BGS = () => CONTENT.backgrounds?.length ? CONTENT.backgrounds : backgroundsFallback();
@@ -11680,7 +11680,7 @@ function renderCreate() {
               <span style="text-transform:capitalize">${k}</span>
             </div>`).join("")}</div>
         <p class="hint">Once they are in play, your sheet gives you two more points to sharpen one or two finer gifts (strength or agility, reason or insight…). They are part of the start, and they keep.</p>
-        ${flat() ? `<p class="hint">⚠️ Even across the board is a choice, not a default — and it gives you no strong side. You can confirm it if that is who you are.</p>` : ""}
+        ${flat() ? `<p class="hint">⚠️ Even across the board is a real choice: fair at everything, strong at nothing. You can confirm it if that is who you are.</p>` : ""}
         <button class="btn" id="attr-done" ${left() !== 0 ? "disabled" : ""}>${left() === 0 ? "This is how I am built" : `Place ${left()} more`}</button>
       </div>`);
       // ⚠️ THE ARROWS ARE CROSSED ON PURPOSE — `data-ainc` decrements, matching the existing quick-start
@@ -11737,7 +11737,7 @@ function renderCreate() {
       const trads = [state.domains?.primary, state.domains?.secondary, state.domains?.tertiary].filter(Boolean);
       const cg = commonGroundFor(trads, CONTENT.substrateModel);
       const covLine = buildAb.length
-        ? `<div>You can ${cov.covered.length ? cov.covered.map(f => `${FAMILY_GLYPH[f] || "·"} ${f.toLowerCase()}`).join(" · ") : "— nothing yet"}.${cov.missing.length ? ` <span class="hint">No way to ${cov.missing.map(f => f.toLowerCase()).join(", ")} — a real choice, not a mistake.</span>` : " <span class='hint'>a balanced kit.</span>"}</div>`
+        ? `<div>You can ${cov.covered.length ? cov.covered.map(f => `${FAMILY_GLYPH[f] || "·"} ${f.toLowerCase()}`).join(" · ") : "— nothing yet"}.${cov.missing.length ? ` <span class="hint">No way to ${cov.missing.map(f => f.toLowerCase()).join(", ")} — that is allowed, and a real choice.</span>` : " <span class='hint'>a balanced kit.</span>"}</div>`
         : "";
       let groundLine = "";
       if (cg.empty) {
@@ -11764,7 +11764,7 @@ function renderCreate() {
       ${suggestions.length ? `<div class="sys-group"><div class="sys-label">Suggested for you</div>
         <div class="opt-row" style="flex-direction:column;align-items:stretch;gap:6px">${suggestions.map(s => { const a = abById[s.abilityId]; return a ? abBtn(a, "", ` <span class="hint" style="opacity:.75">— ${esc(s.why)}</span>`) : ""; }).join("")}</div></div>` : ""}
       ${CONTENT.traditionIndex ? `<div class="sys-group" style="margin-top:10px"><div class="sys-label">Your wheel — this is your skill tree, and it is the one you will use all game</div>
-        <p class="hint" style="margin:0 0 4px">Each people has a line of crafts, and the last on it is their highest (the capstone). The peoples <strong>beside yours</strong> are your kin. The <strong>folk</strong> crafts sit at the centre, open to all. <strong>Struck through</strong> are the people most unlike yours (your antipode), the hardest for you. Bright ones are yours to take now (<strong>${maxAbilities() - state.abilities.length}</strong> left). Faint ones are earned in play, never bought.</p>
+        <p class="hint" style="margin:0 0 4px">Each people has a line of crafts, and the last on it is their highest (the capstone). The peoples <strong>beside yours</strong> are your kin. The <strong>folk</strong> crafts sit at the centre, open to all. <strong>Hollow, on a dotted line,</strong> are the people most unlike yours (your antipode). They stay outside your three, and their crafts come hardest to you. Bright ones are yours to take now (<strong>${maxAbilities() - state.abilities.length}</strong> left). Faint ones are earned in play, never bought.</p>
         <div class="graph-wrap create-wheel-wrap">${creationWheelSvg(state, grantSet, state.abilities)}</div></div>` : ""}
       <details ${suggestions.length ? "" : "open"} style="margin-top:4px">
         <summary style="cursor:pointer;color:var(--muted,#9aa2ad);padding:6px 0">…or as a list — see all crafts your domains open (${choosable.length})</summary>
@@ -12250,7 +12250,7 @@ function renderCreate() {
     const comp = state.companionId ? roster.find(c => c.id === state.companionId) : null;
     chrome(`<div class="screen">
       <h2>Where you land on the Great Circle</h2>
-      <p class="hint" style="margin-bottom:8px">This is a suggestion, not a sentence — read the reasons and the costs, then keep it or adjust anything.</p>
+      <p class="hint" style="margin-bottom:8px">This is a suggestion: read the reasons and the costs, then keep it or change anything.</p>
       ${circle}
       ${d.primary ? slotCard("Primary", d.primary, sug.primary) : `<div class="cs-block"><div class="hint">The reading couldn't place a primary from that — try more detail, or pick on the circle.</div></div>`}
       ${slotCard("Secondary", d.secondary, sug.secondary, moved?.from)}
@@ -12263,7 +12263,7 @@ function renderCreate() {
         ${comp ? `<div style="margin-top:4px"><span class="dom-slot-label">Companion</span> — <strong>${esc(comp.name)}</strong> ${sug.companion?.why ? `<span class="hint">${esc(sug.companion.why)}</span>` : ""}</div>` : ""}
       </div>
       ${folk.length ? `<div class="hint" style="margin:6px 0">${folk.map(f => `<div>✓ <strong>${esc(f.name)}</strong> — ${esc(f.why || "free; a folk craft, open to all")}</div>`).join("")}</div>` : ""}
-      ${notDom.length ? `<div class="hint" style="margin:6px 0">${notDom.map(n => `<div>· <strong>${esc(n.label)}</strong> isn't a domain — ${esc(n.why || "it's how you play, not a people")}</div>`).join("")}</div>` : ""}
+      ${notDom.length ? `<div class="hint" style="margin:6px 0">${notDom.map(n => `<div>· <strong>${esc(n.label)}</strong> isn't a domain — ${esc(n.why || "it says how you play")}</div>`).join("")}</div>` : ""}
       ${sexField("dr-sex")}
       <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
         <button class="btn secondary" id="dr-rewrite">← Rewrite</button>
@@ -15875,6 +15875,18 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       console.warn(`[names] the narrator respelled ${nameFix.fixed.map(f => `"${f.was}" → "${f.now}" (${f.person})`).join(", ")}`);   // prose-cap-ok: a console diagnostic
     }
   }
+  // ⛔ CCODE-911 (ERIK 12-15: "fix not giving Marrow away"; Aevi's P56). A companion who still seems "it" is told as it until the bond's reveal, and the storyteller
+  // still slipped ("shakes the water off her feathers"). Read back here, once, before the telling is stored or shown, like the name repair above.
+  {
+    const along = activeCompanions(character, CONTENT.companions), seeming = along.filter(c => c.seems === "it");
+    if (seeming.length) {
+      const it = seeming.flatMap(c => [c.name, c.canonicalName]).filter(Boolean);
+      const others = [character.name, ...along.filter(c => !c.seems).map(c => c.name), ...Object.values(character.npcRegistry || {}).map(p => p?.name), ...(turn.npcUpdates || []).map(u => u?.name), ...(sceneState?.npcsPresent || []).map(n => n?.name)];
+      let n = 0;
+      for (const k of ["narration", "sceneSummary"]) { const r = keepItsSeeming(turn[k], { it, others }); if (r.fixed) { turn[k] = r.text; n += r.fixed; } }
+      if (n) console.warn(`[seeming] ${n} she/her read back as it/its for ${seeming.map(c => c.name).join(", ")}`);   // prose-cap-ok: a console diagnostic
+    }
+  }
   if (iFollow() && sharedScene.place && keepsPartyTime(character, sharedScene)) standWithLeader(sharedScene.place);   // CCODE-771: and in the leader's room
   // party: publish this beat to the shared scene (fire-and-forget)
   if (sharedScene && turn.sceneSummary && !turn._round) { if (tableOn()) sayAtTable(`${character.name}: ${turn.sceneSummary}`); else publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration)?.then(() => afterBeat(turn.goesTo)); }
@@ -16369,14 +16381,17 @@ function showAsked() {
   el.querySelector("[data-intentopt]")?.focus({ preventScroll: true });
 }
 /** ⛔ CCODE-898 (Aevi's P127) — what letting an encounter go is called, and what the telling is told of it. Pure but for the kind. */
-/** ⛔ CCODE-898 (Aevi's P127/F328) — "LOSING COSTS BREATH, NOT BLOOD", AND EACH LOST BEAT TOOK 2 HEALTH. A staged chase charges its stage's cost, health and all; whether a beast's
- *  chase may draw blood is Erik's to rule, so until he does the line says what it costs. A contest chase (out of a fight) costs wind, and keeps Aevi's line. */
+/** ⛔ CCODE-898 (Aevi's P127/F328) — "LOSING COSTS BREATH, NOT BLOOD", AND EACH LOST BEAT TOOK 2 HEALTH. A staged chase charges its stage's cost, health and all.
+ *  ✅ ERIK 12-15 (CCODE-910): "you can still get hurt trying to catch them or to run away... so yes, you can lose health, but the point isn't to kill or hurt... so just don't
+ *  say it doesn't cost blood... reword it to mean something better." So the line says what a chase is for and what a lost beat costs, whichever way it runs. A contest chase
+ *  (out of a fight) costs wind, and takes the content's own line. */
 function subtitleFor(kind, d, st, copy = CONTENT.ribbonCopy || {}) {
   const said = copy.subtitle?.byKind?.[kind] || "";
   if (kind !== "chase" || d?.type !== "challenge") return said;
-  const c = beatCost(d, st, CONTENT.rules); if (!c?.health) return said;
+  const c = beatCost(d, st, CONTENT.rules); if (!c?.health && !c?.energy) return said;
   const dir = chaseDirection(d), win = dir === "pursuing" ? "close the gap to win" : dir === "fleeing" ? "break contact to win" : "break contact or run them down to win";
-  return `wind and ground, and it can draw blood: a lost beat costs ${c.health} health${c.energy ? ` and ${c.energy} energy` : ""}; ${win}`;
+  const cost = c.health ? `a hard run can hurt: a lost beat costs ${c.health} health${c.energy ? ` and ${c.energy} energy` : ""}` : `a lost beat costs ${c.energy} energy`;
+  return `a race over ground — the point is to get away or to catch up, and ${cost}; ${win}`;
 }
 function letGoLabel(def) { const k = encounterKind(def); return k === "chase" ? (chaseDirection(def) === "pursuing" ? "Let them go" : "Break off the chase") : k === "puzzle" ? "Walk away from the puzzle" : "Abandon the attempt"; }
 function letGoSaid(def, name = "The character") {
@@ -22557,7 +22572,7 @@ function wireLocalCanvas(locationId) {
       const s = hit.site, hd = s.hold;
       const st = hd.state && hd.state !== "whole" ? ` · ${esc(String(hd.state))}` : "";
       chip.innerHTML = `<div class="rmc-what"><strong>${esc(s.name || s.id)}</strong> <span class="hint">${esc(String(hd.rung || "a hold"))}${st}</span></div>`
-        + `<div class="hint rmc-whose">${hd.own ? "Your hold." : `${esc(hd.ownerName || "Someone")}'s hold. A visitor sees the hold, not its rooms.`}</div>`
+        + `<div class="hint rmc-whose">${hd.own ? "Your hold." : `${esc(hd.ownerName || "Someone")}'s hold. A visitor sees only the hold itself.`}</div>`
         + (hd.own && hd.features ? `<div class="hint rmc-far">${hd.features} ${hd.features === 1 ? "feature" : "features"} built.</div>` : "")
         + (hd.own ? `<div class="rmc-acts"><button class="opt" data-lmc-hold="${esc(hd.id)}">Open the hold</button></div>` : "");
     } else if (hit.site?.feature) {
@@ -23071,7 +23086,7 @@ function renderMap(selectedId = null) {
 // hardcoded); each people's abilities radiate INWARD (V at the node, I near the centre — depth is
 // mastery). Folk crafts at the CENTRE (open to all). Precursor OUTSIDE the ring (the substrate).
 // Known braids drawn as connections — cross-pole braids as the DIAMETER through the centre. The
-// antipode is dark and struck through, directly across the wheel. Access, lore and geometry, one picture.
+// antipode is hollow on a dotted line, directly across the wheel: the hardest, not barred (CCODE-910). Access, lore and geometry, one picture.
 
 const WHEEL = { size: 920, cx: 460, cy: 460, rNode: 405, rInner: 120, rFolk: 66, rPrecursor: 452 }; // SNG-218 §3 (Erik): wider tier band + more room between rings to cut overlap
 function wheelTierRadius(tier) { const t = Math.max(1, Math.min(5, tier || 1)); return WHEEL.rInner + (t - 1) / 4 * (WHEEL.rNode - WHEEL.rInner); }
@@ -23261,14 +23276,14 @@ function creationWheelSvg(state, grantSet, picked) {
     <text x="${S.cx}" y="${S.cy - 2}" text-anchor="middle" class="wheel-center-label">FOLK</text>
     <text x="${S.cx}" y="${S.cy + 14}" text-anchor="middle" class="wheel-center-sub">open to all</text>
     ${ringNodes.map(rn => { const inner = wheelPt(rn.ang, S.rInner);
-      return `<line x1="${inner.x}" y1="${inner.y}" x2="${rn.x}" y2="${rn.y}" class="wheel-spoke ${rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : rn.closed ? "closed" : ""}"/>`; }).join("")}
-    ${/* ⛔ THE ANTIPODE, STRUCK THROUGH, AT THE MOMENT THE CHOICE IS STILL LIVE. On the level-up wheel this
-         says "you gave that up"; here it says "this is what choosing costs" - which is the same geometry
-         doing the more useful job, and the reason the create screen wants the real wheel and not a list. */""}
+      return `<line x1="${inner.x}" y1="${inner.y}" x2="${rn.x}" y2="${rn.y}" class="wheel-spoke ${rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : rn.closed ? "opposite" : ""}"/>`; }).join("")}
+    ${/* ✅ ERIK 12-15 (CCODE-910): "for player start its not allow to be chosen, but it's no longer banned to learn skills from the opposite." So the
+         people opposite your first two are marked as the far side of the axis, hollow because they can't be one of your three, and nothing is
+         drawn as struck through or in the danger colour. */""}
     ${ringNodes.filter(r => r.closed).map(rn => { const opp = wheelPt(rn.ang, S.rNode + 18);
-      return `<line x1="${S.cx}" y1="${S.cy}" x2="${opp.x}" y2="${opp.y}" class="wheel-strike"/>`; }).join("")}
+      return `<line x1="${S.cx}" y1="${S.cy}" x2="${opp.x}" y2="${opp.y}" class="wheel-axis-opp"/>`; }).join("")}
     ${ringNodes.map(rn => { const lp = wheelPt(rn.ang, S.rNode + 30); const poleLbl = String(rn.pole).slice(0, 12);
-      return `<g class="wheel-trad ${rn.closed ? "closed" : rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : ""}"><title>${esc(traditionLabel(rn.t))}${rn.closed ? " — opposite you: their crafts are the hardest for you, and you can still learn them" : rn.isPrimary ? " — your people" : ""}</title>
+      return `<g class="wheel-trad ${rn.closed ? "opposite" : rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : ""}"><title>${esc(traditionLabel(rn.t))}${rn.closed ? " — opposite you, so not one of your starting three. You can learn their crafts later; they come hardest to you" : rn.isPrimary ? " — your people" : ""}</title>
         <circle cx="${rn.x}" cy="${rn.y}" r="7" fill="${rn.closed ? "transparent" : traditionColor(rn.t)}" stroke="${traditionColor(rn.t)}"/>
         <text x="${lp.x}" y="${lp.y + 3}" text-anchor="middle" class="wheel-pole-label">${esc(poleLbl)}</text></g>`; }).join("")}
     ${/* ⚠️ EVERY CRAFT IS DRAWN, NOT ONLY THE PICKABLE ONES. The spoke running out to its capstone is what
@@ -23296,7 +23311,7 @@ function creationWheelSvg(state, grantSet, picked) {
       const hit = open ? `<circle class="hit" cx="${nd.x.toFixed(1)}" cy="${nd.y.toFixed(1)}" r="13"/>` : "";
       const label = (on || granted) ? `<text x="${nd.x.toFixed(1)}" y="${(nd.y - 13).toFixed(1)}" text-anchor="middle" class="wheel-node-label">${esc(nd.name)}</text>` : "";
       const why = granted ? " — yours by right, no pick spent"
-        : !open ? (nd.closed ? " — your antipode: closed to you, and only a braid crosses" : " — earned in play, not at creation")
+        : !open ? (nd.closed ? " — opposite your people: not a starting craft, and yours to learn later, hardest of all" : " — earned in play, not at creation")
         : near ? "" : " — a reach: far from your people, and yours to take anyway";
       return `<g class="create-node ${cls} ${familyClass(nd.families?.[0] || "")}" ${open ? `data-cwnode="${esc(nd.id)}"` : ""}><title>${esc(nd.name)}${why}</title>
         ${hit}<circle cx="${nd.x.toFixed(1)}" cy="${nd.y.toFixed(1)}" r="${r}" fill="${traditionColor(nd.cls)}" class="create-dot"/>${label}</g>`;
@@ -23557,18 +23572,19 @@ function renderSkillWheel(selectedId = null, status = "") {
     <text x="${S.cx}" y="${S.cy + 14}" text-anchor="middle" class="wheel-center-sub">open to all</text>
     <text x="${S.cx}" y="${S.cy - S.rPrecursor - 8}" text-anchor="middle" class="wheel-precursor-label">· PRECURSOR — the substrate, outside the poles ·</text>
     ${/* faint spokes */""}
-    ${ringNodes.map(rn => { const inner = wheelPt(rn.ang, S.rInner); return `<line x1="${inner.x}" y1="${inner.y}" x2="${rn.x}" y2="${rn.y}" class="wheel-spoke ${rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : rn.closed ? "closed" : ""}"/>`; }).join("")}
-    ${/* antipode: struck through, dark, across the wheel */""}
-    ${ringNodes.filter(r => r.closed).map(rn => { const opp = wheelPt(rn.ang, S.rNode + 18); return `<line x1="${S.cx}" y1="${S.cy}" x2="${opp.x}" y2="${opp.y}" class="wheel-strike"/>`; }).join("")}
+    ${ringNodes.map(rn => { const inner = wheelPt(rn.ang, S.rInner); return `<line x1="${inner.x}" y1="${inner.y}" x2="${rn.x}" y2="${rn.y}" class="wheel-spoke ${rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : rn.closed ? "opposite" : ""}"/>`; }).join("")}
+    ${/* the people opposite yours: the far side of the axis, whose crafts come hardest (CCODE-910: learning them is no longer barred, so nothing here reads as a ban) */""}
+    ${ringNodes.filter(r => r.closed).map(rn => { const opp = wheelPt(rn.ang, S.rNode + 18); return `<line x1="${S.cx}" y1="${S.cy}" x2="${opp.x}" y2="${opp.y}" class="wheel-axis-opp"/>`; }).join("")}
     ${/* braids — known discoveries only */""}
     ${braids.map(b => { const A = nodeFor(b.t1), B = nodeFor(b.t2); if (!A) return "";
       if (b.kind === "cross-pole" && B) return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="wheel-braid cross-pole"><title>${esc(b.name)} — a cross-pole braid: holding an axis whole</title></line>`;
       if (b.kind === "kin" && B) return `<path d="M ${A.x} ${A.y} Q ${S.cx + (A.x + B.x - 2 * S.cx) * 0.7} ${S.cy + (A.y + B.y - 2 * S.cy) * 0.7} ${B.x} ${B.y}" class="wheel-braid kin" fill="none"><title>${esc(b.name)} — a kin braid</title></path>`;
       if (B) return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="wheel-braid cross-axis"><title>${esc(b.name)} — a cross-axis braid</title></line>`;
       return ""; }).join("")}
-    ${/* SNG-202B §2: a clicked tradition's foreclosure line to its antipode — "only a braid crosses this axis" as geometry */""}
+    ${/* SNG-202B §2: a clicked tradition's line to the people opposite it, as geometry. ✅ CCODE-910 (ERIK 12-15: "it's no longer banned to learn skills from the opposite"):
+         it said "your antipode; only a braid crosses this axis" in the danger colour, for any people clicked. Their crafts can be learned and used now, at a price and a ceiling. */""}
     ${(() => { if (!soleTrad || !selTradOpp) return ""; const A = nodeFor(soleTrad), B = nodeFor(selTradOpp); if (!A || !B) return "";
-      return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="wheel-foreclose"><title>${esc(traditionLabel(soleTrad))} ↔ ${esc(traditionLabel(selTradOpp))} — your antipode; only a braid crosses this axis</title></line>`; })()}
+      return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" class="wheel-axis-sel"><title>${esc(traditionLabel(soleTrad))} ↔ ${esc(traditionLabel(selTradOpp))} — across the circle from each other: each one's crafts come hardest to the other, and a cross-pole braid holds the axis whole</title></line>`; })()}
     ${/* SNG-202B §2: a selected braid → light both parent spokes + the arc joining them (the composition, drawn) */""}
     ${(() => { if (selBraidParents.length !== 2) return ""; const An = nodeFor(selBraidParents[0]), Bn = nodeFor(selBraidParents[1]);
       const Ai = wheelPt(An.ang, S.rInner), Bi = wheelPt(Bn.ang, S.rInner);
@@ -23581,11 +23597,11 @@ function renderSkillWheel(selectedId = null, status = "") {
       const selCls = !wheelSelTrads.size ? "" : wheelSelTrads.has(rn.t) ? "trad-sel" : rn.t === selTradOpp ? "trad-sel-opp" : "trad-sel-dim";
       const poleLbl = String(rn.pole).slice(0, 12);
       const lw = Math.max(52, poleLbl.length * 6.6); // SNG-202B: the pole-label WORDS are the reliable click target —
-      return `<g class="wheel-trad ${rn.closed ? "closed" : rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : ""} ${selCls}" data-wheeltrad="${esc(rn.t)}"><title>${esc(traditionLabel(rn.t))} — tap to show only its crafts and braids; tap again to drop it. Several may be held at once.</title>
+      return `<g class="wheel-trad ${rn.closed ? "opposite" : rn.isPrimary ? "primary" : rn.isSecondary ? "secondary" : rn.isTertiary ? "tertiary" : rn.kin ? "kin" : ""} ${selCls}" data-wheeltrad="${esc(rn.t)}"><title>${esc(traditionLabel(rn.t))}${rn.closed ? " — opposite you: their crafts come hardest to you, and you can learn them" : ""} — tap to show only its crafts and braids; tap again to drop it. Several may be held at once.</title>
         ${/* a generous hit box behind the label (outside the rim, in clear space where no ability node overlaps it — the rim node gets covered by capstones landing there) */""}
         <rect class="hit label-hit" x="${(lp.x - lw / 2).toFixed(1)}" y="${(lp.y - 9).toFixed(1)}" width="${lw.toFixed(1)}" height="22" rx="5"/>
         <circle class="hit" cx="${rn.x}" cy="${rn.y}" r="11"/>
-        <circle cx="${rn.x}" cy="${rn.y}" r="7" fill="${rn.closed ? "transparent" : traditionColor(rn.t)}" stroke="${traditionColor(rn.t)}"/>
+        <circle cx="${rn.x}" cy="${rn.y}" r="7" fill="${traditionColor(rn.t)}" stroke="${traditionColor(rn.t)}"/>
         <text x="${lp.x}" y="${lp.y + 3}" text-anchor="middle" class="wheel-pole-label">${esc(poleLbl)}</text></g>`; }).join("")}
     ${/* ability nodes — SNG-129: function SHAPES (silhouette = primary family) + precursor SEALED state +
         de-collided labels (owned/selected always; matched added at zoom). */""}
@@ -23722,7 +23738,7 @@ function renderSkillWheel(selectedId = null, status = "") {
          It moves behind the ⓘ that was already next to the title, which is where a legend belongs: available
          when you want it, gone when you do not. Nothing is lost; the wheel gets the height back. */""}
     <details class="wheel-legend"><summary class="hint" style="cursor:pointer; margin-bottom:6px">How to read the wheel ↓</summary>
-    <p class="hint" style="margin-bottom:8px">The great circle IS your skill tree. Each people has a line of crafts, and the further out, the deeper: the last is their highest (the capstone). The peoples <strong>beside yours</strong> are your kin. The <strong>folk crafts</strong> sit at the centre, open to all. The <strong>outer ring</strong> is older than any people (precursor). Two crafts you have made into one, a <strong>braid</strong>, draw a line through the middle. <strong>Dark and struck through</strong>, across the wheel, are the people most unlike yours (your antipode). <strong>Tap a node to learn it here</strong> — depth is earned by USE, never bought. Scroll to zoom, drag to pan.</p></details>
+    <p class="hint" style="margin-bottom:8px">The great circle IS your skill tree. Each people has a line of crafts, and the further out, the deeper: the last is their highest (the capstone). The peoples <strong>beside yours</strong> are your kin. The <strong>folk crafts</strong> sit at the centre, open to all. The <strong>outer ring</strong> is older than any people (precursor). Two crafts you have made into one, a <strong>braid</strong>, draw a line through the middle. <strong>Hollow, on a dotted line</strong> across the wheel, are the people most unlike yours (your antipode): their crafts come hardest to you, and you can learn them. <strong>Tap a node to learn it here</strong> — depth is earned by USE, never bought. Scroll to zoom, drag to pan.</p></details>
     ${/* SNG-124 Phase B: function-family filter — tap a family to light up every craft that does it, across all traditions (both axes at once). */""}
     <div class="fn-filter-row">
       <span class="grow-badge" title="what you have to spend, and how much breadth you are using">${character.skillPoints || 0} pt${(character.skillPoints || 0) === 1 ? "" : "s"} · ${breadthUsed(character)}/${breadthCap(character, CONTENT.skillCapacity)}${atCapacity(character, CONTENT.skillCapacity) ? " — full" : ""}</span>
@@ -23816,7 +23832,7 @@ function renderSkillWheel(selectedId = null, status = "") {
           ? `<div class="hint wp-pts">${character.skillPoints} point${character.skillPoints === 1 ? "" : "s"} to spend — tap a node to take a craft.</div>`
           : `<div class="hint wp-pts wp-nopts">${/* ⛔ USABLE WITH NO POINTS, and it says WHY instead of looking broken. */""}No points to spend — browse freely; learning waits on your next level.</div>`}
         ${rows3.map(r => `<div class="wp-axis"><span class="wp-axis-n">${esc(String(r.axis).replace(/_/g, " ↔ "))}</span>${r.ends.map(cell3).join("")}</div>`).join("")}
-        <div class="hint wp-foot"><b>bold</b> is yours · <em>italic</em> is what you could take now · struck through are the people most unlike yours</div>
+        <div class="hint wp-foot"><b>bold</b> is yours · <em>italic</em> is what you could take now · dim are the people most unlike yours, the hardest for you</div>
       </aside>`;
     })()}
     </div>
@@ -24185,7 +24201,7 @@ function renderLevelUp(status = "") {
 
   chrome(`<div class="screen">
     <h2>⬆ Level Up ${infoDot("ability.ranks")}</h2>
-    <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth is earned through use</strong>, not bought. <span class="cap-line">${craftsHeld()}${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
+    <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth grows as you use them.</strong> <span class="cap-line">${craftsHeld()}${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
     ${status ? `<div class="cs-block" id="lvl-status" role="status" tabindex="-1" style="border-left:3px solid var(--accent);padding-left:10px">${esc(status)}</div>` : ""}
     ${giveBackHtml()}
     ${(() => {
@@ -24213,7 +24229,7 @@ function renderLevelUp(status = "") {
         ${spinner}<div class="hint" style="margin-bottom:6px">${gap}</div>${rows}</div>`;   // ⛔ CCODE-749 (F30): the reasoned list never replaces this one unasked; the spinner's own line becomes its button
     })()}
 
-    <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Your crafts ${infoDot("ability.ranks")} <span class="hint" style="text-transform:none">— depth is earned through use, not points</span></h3>
+    <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Your crafts ${infoDot("ability.ranks")} <span class="hint" style="text-transform:none">— depth grows as you use them</span></h3>
       ${rankRows.map(r => { const p = rankProgress(character, r.a.abilityId); return `<div class="cs-ability">
         <div><strong class="entity-hover" data-entity="skill:${esc(r.a.abilityId)}" title="Tap to see how this craft grows rank by rank">${esc(r.ab.name)}</strong> ${functionChips(r.ab)} <span class="cs-ranks">${[1, 2, 3].map(n => `<span class="${n <= r.a.level ? "cs-rank-on" : "cs-rank-off"}">${n <= r.a.level ? "●" : "○"}</span>`).join("")}</span> <span class="hint">${r.now ? esc(r.now.name) : ""}</span></div>
         ${r.next ? `<div class="hint">→ ${esc(r.next.name)}: ${esc(playerText(r.next.grants || ""))}</div>` : ""}
@@ -26835,7 +26851,7 @@ function renderRepairScreen(note = "") {
   chrome(`<div class="screen">
     <h2>🔧 Repair ${esc(character.name)}</h2>
     <p class="hint" style="margin-bottom:6px">Fix what the game got wrong when this character was made — no arguing with the GM. Every change is validated, logged, and reversible.</p>
-    <p class="hint" style="margin-bottom:14px"><strong>Repair, not wish:</strong> you can correct data that is <em>wrong</em>, but nothing here grants power — xp, levels, and abilities still come from play. Stripping an ability you never chose is a repair, not a loss; it frees your breadth so you can re-pick with your own skill points.</p>
+    <p class="hint" style="margin-bottom:14px"><strong>Repairs only:</strong> you can correct data that is <em>wrong</em>, but nothing here grants power — xp, levels, and abilities still come from play. Stripping an ability you never chose is a repair, and it frees your breadth so you can re-pick with your own skill points.</p>
     ${note ? `<div class="cs-block" style="border-left:3px solid var(--accent)"><div style="white-space:pre-wrap">${esc(note)}</div></div>` : ""}
 
     ${anomalies.length ? `<div class="cs-block" style="border-left:3px solid #c0392b">
@@ -26934,7 +26950,7 @@ function renderRepairScreen(note = "") {
       <button class="btn secondary" id="rp-back">Back</button>
     </div>
 
-    ${log.length ? `<div class="cs-block" style="margin-top:16px"><h3 class="codex-title" style="font-size:15px">Repair log <span class="hint" style="text-transform:none">(a repair is a fact about your character, not a secret)</span></h3>
+    ${log.length ? `<div class="cs-block" style="margin-top:16px"><h3 class="codex-title" style="font-size:15px">Repair log <span class="hint" style="text-transform:none">(every repair stays on your character's record, open to see)</span></h3>
       ${log.map(repairLogLine).join("")}</div>` : ""}
   </div>`);
 
@@ -27556,7 +27572,7 @@ function showInvitePicker(unitId) {
       <select id="inv-carrier" style="width:100%;margin-bottom:8px">${bandCarriers.length ? `<optgroup label="In ${esc(bandPhrase(unit.name))}">${bandCarriers.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</optgroup>` : ""}${otherCarriers.length ? `<optgroup label="Others you know">${otherCarriers.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</optgroup>` : ""}</select>
       <label class="hint" for="inv-line">In your words (optional)</label>
       <textarea id="inv-line" rows="3" maxlength="280" style="width:100%;box-sizing:border-box" placeholder="What ${esc(character.name)} would want said"></textarea>
-      <p class="hint">It reaches them through the one who carries it — if they have never met that person, it waits until they do. They answer yes or no; silence is not an answer.</p>`}
+      <p class="hint">It reaches them through the one who carries it — if they have never met that person, it waits until they do. They answer yes or no, and until they do, it stays open.</p>`}
     <div class="help-foot">${travelers.length && carriers.length ? `<button class="btn" id="inv-send">Send word</button>` : ""}<button class="btn secondary" id="help-close">Close</button></div>
   </div>`;
   document.body.appendChild(pop);
@@ -28113,7 +28129,7 @@ function showBandMusterPicker(unitId) {
       <button class="opt" data-band-raise="${esc(r.h.id)}" title="Make it real — pay starts, and it can be called to a fight">Form them</button>
     </div>`).join("")}
     <div class="help-foot">
-      <span class="hint">Hands, not names: they fight as a body and are counted, never invented into people. They draw on the same capacity your workers do.</span>
+      <span class="hint">Hands without names: they fight as one body and are counted as a number. They draw on the same capacity your workers do.</span>
       <button class="btn" id="help-close">Cancel</button>
     </div></div>`;
   document.body.appendChild(pop);
@@ -28751,7 +28767,7 @@ function deathWishesHtml() {
 
   const seenTag = (r) => r.seen
     ? '<span class="hint" title="you have watched them work">you have seen this</span>'
-    : '<span class="hint" title="derived from who they are, not from anything you have watched them do">as far as you have seen them</span>';
+    : '<span class="hint" title="worked out from who they are, before you have watched them do it">as far as you have seen them</span>';
   // ⛑ THE PERSON ROW IS ABOUT THE PERSON NOW — no depth chips, no odds. Those are in the table, once each.
   const line = (r, extra = "") => `<div class="wc-row"><div class="wc-who"><strong>${esc(r.name)}</strong>${r.mutual ? ' <span class="wc-mutual" title="you promised it back">\u21c4 both ways</span>' : ""}${r.pledge?.day != null ? ` <span class="hint">said on day ${r.pledge.day}</span>` : ""} · ${seenTag(r)}</div>${
     r.pledge?.words ? `<div class="wc-words">“${esc(smartClamp(String(r.pledge.words), 160))}”</div>` : ""}${extra}</div>`;
@@ -28764,7 +28780,7 @@ function deathWishesHtml() {
         : pledged.length ? `${pledged.length} would come, and cannot reach` : "<strong>nobody has said they will come</strong>"}`;
 
   return `<details class="cs-block dw"${st.dead ? " open" : ""}>
-    <summary class="dw-sum">${sum} <span class="hint" style="text-transform:none">— death is a state, not a terminus</span></summary>
+    <summary class="dw-sum">${sum} <span class="hint" style="text-transform:none">— death is a state, and the story goes on past it</span></summary>
     ${st.dead
       ? `<p class="hint" style="margin:6px 0">You are at <strong>${esc(st.depthName)}</strong>${st.cause ? `, ${esc(st.cause)}` : ""} — ${st.daysDead} day${st.daysDead === 1 ? "" : "s"} gone.${
           st.sealed ? " <strong>Sealed.</strong> No rank reaches this."
@@ -29202,7 +29218,7 @@ function renderBandsTab() {
               people to my band."* The doors worked — "Ask someone to join…" offered 29 people — and sat under every pile of hands,
               about 2,400 px down a 2,600 px page. They are the first thing under the band's name now. */""}
         <div class="opt-row" style="gap:6px;flex-wrap:wrap;margin-top:4px"${!u.isLegion && !raise404.ready ? ` data-band-waiting="1" title="${esc(raise404.why)}"` : ""}>
-          ${u.isLegion ? `<span class="hint">People join its BANDS, not the legion — that is what keeping their identity means.</span>` : `
+          ${u.isLegion ? `<span class="hint">People join its BANDS, and each band keeps who they are.</span>` : `
           <button class="opt" data-band-recruit="${esc(u.id)}" title="Ask someone you know to stand in it — a far lower bar than travelling with you">Ask someone to join…</button>
           <button class="opt" data-band-muster="${esc(u.id)}" title="Raise hands at a place you hold, up to what it can feed">Raise hands at a hold…</button>`}
           ${u.called
@@ -29286,7 +29302,7 @@ function renderBandsTab() {
       <p class="hint">Sending someone back does not unswear them. They are in the band because they threw in with you. Being at your side is only where they stand, and that is the half this screen changes.</p></div>` : ""}
     ${(character.bandsJoined || []).length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Bands you chose to join</h3>
       ${character.bandsJoined.map(bj => `<div class="codex-f"><strong>${esc(bandPhrase(bj.bandName, { capital: true }))}</strong> <span class="hint">— led by ${esc(bj.leaderName)}, another traveler${bj.via ? `; the word came through ${esc(bj.via)}` : ""}</span></div>`).join("")}
-      <p class="hint">A member, not a subordinate: nobody in it can command you, and you do not speak for them.</p></div>` : ""}
+      <p class="hint">A member among equals: nobody in it can command you, and you speak only for yourself.</p></div>` : ""}
     <button class="btn secondary" id="cs-back" style="margin-top:10px">Back</button>
   </div>`);
   wireCharacterTabs();
@@ -29738,7 +29754,7 @@ async function libWhoMadeThis(path) {
   // nobody. ⚠️ That distinction is exactly why `contributedBy` is null there now instead of a pair of nulls.
   return `<div class="insight">A name, a place or a creature becomes part of the shared world by being USED — attention earns it in, and where two players made the same thing, the heavier one is what everyone else meets. This is who has done that.</div>
     ${body}
-    ${tally.unknown ? `<div class="hint" style="margin-top:8px">— the unnamed row is not a mystery about a person: those records were repaired by a migration that could not recover who first made them. Anything made from here on carries its author.</div>` : ""}
+    ${tally.unknown ? `<div class="hint" style="margin-top:8px">— the unnamed row holds records a migration repaired, and it couldn't recover who first made them. Anything made from here on carries its author.</div>` : ""}
     <div class="hint" style="margin-top:8px">Read from the shared copy as of the last sync.</div>`;
 }
 
@@ -32560,8 +32576,8 @@ function renderPlay(turn, opts = {}) {
         <h2 class="loc-title">${esc(sub || location.name)}</h2>
         ${rep ? `<button type="button" class="rep-band loc-standing ${esc(rep.band)}" data-standing="${esc(location.communityId || "")}" title="Your standing here — tap for what it means for you">${esc(rep.band)}</button>` : ""}
         ${isHome(character) ? `<span class="loc-home" title="Your home — your own place">⌂ home</span>` : `<button type="button" class="loc-home-btn" data-make-home="${esc(location.id)}" title="${homeOf(character, CONTENT.locations) ? `Make this place home instead of ${esc(homeOf(character, CONTENT.locations).name)}` : "Make this place your home"}" aria-label="Make this place your home">⌂</button>`}
-        ${sub && !saysParent ? `<span class="loc-parent" title="A named spot inside ${esc(location.name)}. You are in it; a sub-place is not a destination.">in ${esc(location.name)}</span>` : ""}
-        <span class="time-tag" title="${sharedScene?.party?.length > 1 ? "The hour is the party's. The day is your own count of your days on the road, so it won't match the others'." : "Your own days on the road, and the time of day."} The season is this part of the world's: far north or south of here, the year has others.">${esc(sharedScene?.party?.length > 1 ? time.label.replace(/^Day /, "Your day ") : time.label)} <span class="world-day-tag" title="The Kept Count — the shared world tally; it only ever climbs and is not a date">· ⧗ ${worldCount()}</span></span>
+        ${sub && !saysParent ? `<span class="loc-parent" title="A named spot inside ${esc(location.name)}. You are in it; a journey goes to ${esc(location.name)} itself.">in ${esc(location.name)}</span>` : ""}
+        <span class="time-tag" title="${sharedScene?.party?.length > 1 ? "The hour is the party's. The day is your own count of your days on the road, so it won't match the others'." : "Your own days on the road, and the time of day."} The season is this part of the world's: far north or south of here, the year has others.">${esc(sharedScene?.party?.length > 1 ? time.label.replace(/^Day /, "Your day ") : time.label)} <span class="world-day-tag" title="The Kept Count — the tally the whole world shares; it only ever climbs, and your own day is the one beside it">· ⧗ ${worldCount()}</span></span>
       </div>`;
     })()}${(() => {
       // ⛔ SNG-381 — THE GROUND YOU ARE STANDING ON. Erik: "the current ground's power sources should
@@ -32677,7 +32693,7 @@ function renderPlay(turn, opts = {}) {
         const mod = momentumModifier(m, "player", CONTENT.skillBattle?.engine);
         const r = Math.round(mod * 10) / 10;
         const near = Math.abs(m) >= (mcfg.meterMax ?? 10) * 0.7;
-        return ` · <span class="enc-meter-worth" title="Momentum is a ROLL MODIFIER, not the way the fight ends. Every point of it is worth ${mcfg.asModifier?.perPoint ?? 0.5} on your rolls. Fill the bar and the side that lost it is DRIVEN BACK. That is the only mark on it, and being driven back is what breaks someone in the end.">`
+        return ` · <span class="enc-meter-worth" title="Momentum moves your rolls. Every point of it is worth ${mcfg.asModifier?.perPoint ?? 0.5} on your rolls. Fill the bar and the side that lost it is DRIVEN BACK. That is the only mark on it, and being driven back is what breaks someone in the end.">`
           + `${r > 0 ? `<strong>+${r} to your rolls</strong>` : r < 0 ? `<strong>${r} to your rolls</strong>` : "worth nothing yet"}`
           + `${near ? ` · ${m > 0 ? "nearly full — fill it and they are driven back" : "nearly empty — empty it and you are"}` : ""}</span>`;
       })();

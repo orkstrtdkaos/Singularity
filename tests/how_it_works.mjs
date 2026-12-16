@@ -11919,8 +11919,9 @@ console.log("\n── §112 · turn the crowd down and the moor is still a moor 
   check("§112: ⛔ THE DIAL EXISTS beside World pacing, is saved to the profile, and the roster reads it",
     /id="set-presence"/.test(app) && /profile\.presence = document\.getElementById\("set-presence"\)\.value/.test(app)
     && /crowd: resolvePresence\(env\.profile\?\.presence\)\.mult/.test(reg));
-  check("§112: …and it says what it is not — a busy village is not a dangerous one, in the player's own settings",
-    /A busy village is not a dangerous one/.test(app));
+  // ✅ ERIK 12-15 (CCODE-910): it said what the dial is not ("a busy village is not a dangerous one"); it now says what each dial is
+  check("§112: …and it says which dial is which, in the player's own settings: this one is how many people you meet, and how often things happen is World pacing",
+    /This sets how many people you meet\. How often things happen to you is World pacing, the other dial\./.test(app));
 }
 
 /* ═════ §113 — THE ADMISSION TEST: A REFUSED TOPIC IS A KEPT FACT (DESIGN_codex_admission_and_summaries) ═════ */
@@ -45510,9 +45511,10 @@ console.log("\n── §583 · A chase says what it does (CCODE-898) ──");
   const said = C.ribbonCopy?.subtitle?.byKind?.chase || "";
   const bloodless = { ...prey, stages: prey.stages.map(s => ({ ...s, failureCost: { health: 0, energy: 4, hours: 0 } })) };
   const duelChase = fromFight;
-  check(`§583: ⛔ "LOSING COSTS BREATH, NOT BLOOD" IS SAID ONLY WHERE IT IS TRUE: the boar's line reads "${sub("chase", prey, st)}"; a chase that takes no health, and one out of a fight (wind, not hits), keep Aevi's line`,
-    /costs 2 health and 4 energy; break contact to win/.test(sub("chase", prey, st)) && !/not blood/.test(sub("chase", prey, st)) && /close the gap to win/.test(sub("chase", hunt, st))
-    && sub("chase", bloodless, st) === said && sub("chase", duelChase, {}) === said && sub("fight", prey, st) === (C.ribbonCopy?.subtitle?.byKind?.fight || "") && /subtitleFor\(fm\.kind, d, st, copy252\)/.test(A));
+  check(`§583: ⛔ WHAT THE LINE SAYS A LOST BEAT COSTS IS WHAT IT COSTS, AND NO CHASE IS SAID TO COST NO BLOOD (Erik 12-15, CCODE-910): the boar's line reads "${sub("chase", prey, st)}"; one that takes no health says energy; one out of a fight takes the content's line`,
+    /a hard run can hurt: a lost beat costs 2 health and 4 energy; break contact to win/.test(sub("chase", prey, st)) && /close the gap to win/.test(sub("chase", hunt, st))
+    && /a lost beat costs 4 energy; break contact to win/.test(sub("chase", bloodless, st)) && !/hurt|health/.test(sub("chase", bloodless, st))
+    && [sub("chase", prey, st), sub("chase", bloodless, st), said].every(s => /the point is to get away or to catch up/.test(s) && !/\bnot\b|blood/.test(s)) && sub("chase", duelChase, {}) === said && sub("fight", prey, st) === (C.ribbonCopy?.subtitle?.byKind?.fight || "") && /subtitleFor\(fm\.kind, d, st, copy252\)/.test(A));
   const line = F.playerReceiptLine("chase", { degree: "failure", energyDelta: -4, healthDelta: -2, meterFrom: 0, meterTo: 0, actorEffect: "no ground this beat", finishHint: "losing" }, C.receiptLine);
   const theirs = F.playerReceiptLine("chase", { degree: "failure", energyDelta: -4, healthDelta: 0, meterFrom: 0, meterTo: 0, actorEffect: "no ground this beat", finishHint: "slipping" }, C.receiptLine);
   check(`§583: …the beat's line names the health it took ("${line}"), and a pursuer who loses a beat is told "${theirs.split(" · ").pop()}", not "they're gaining"`,
@@ -45818,6 +45820,43 @@ console.log("\n── §593 · another player's made-up place goes on their card
   check("§593: …and Machine lists every other player's character where they last were, with a jump to that very place (read from their save in developer play when an older card doesn't carry it)",
     /<span class="mach-label">Go to a player<\/span>/.test(A593) && /const id = await takeInTheirPlace\(card, \{ dev: true \}\);/.test(A593) && /fetchRemoteCharacter\(card\.playerKey, card\.id\)\)\?\.generated\?\.location\?\.\[id\]/.test(A593)
     && /fetchRepoJSON\(TRAVELERS_PATH\)/.test(A593));
+}
+
+/* ═════ §594 — THE OPPOSITE SEATS ARE THE HARDEST, NOT BARRED; MARROW STAYS "IT"; THE STORYTELLER SAYS WHAT A THING IS (CCODE-910, 911) ═════ */
+// Erik, 12-15: "for player start its not allow to be chosen, but it's no longer banned to learn skills from the opposite." "fix not giving Marrow away." And of the chase line
+// that said it cost no blood: "you can still get hurt … the point isn't to kill or hurt … reword it to mean something better… you'll find a lot of that in this game."
+console.log("\n── §594 · the opposite seats are the hardest, not barred; Marrow stays \"it\"; the storyteller says what a thing is (CCODE-910, 911) ──");
+{
+  const A594 = rd("app.js"), S594 = rd("style.css"), G594 = rd("engine/gm.js");
+  const C594 = await import("../engine/companions.js");
+  check("§594: ⛔ neither wheel strikes the people opposite you through or paints them in the danger colour: on the create screen they are marked as the far side of the axis and \"not one of your starting three\", and on the skill wheel as the crafts that come hardest",
+    !/wheel-strike/.test(A594 + S594) && (A594.match(/class="wheel-axis-opp"/g) || []).length === 2
+    && /rn\.closed \? " — opposite you, so not one of your starting three\. You can learn their crafts later; they come hardest to you"/.test(A594)
+    && /rn\.closed \? " — opposite you: their crafts come hardest to you, and you can learn them"/.test(A594)
+    && !/\.wheel-(?:spoke|trad)\.closed[^{]*\{[^}]*danger/.test(S594) && /\.wheel-axis-opp \{ stroke: var\(--ink-dim\)/.test(S594)
+    // …nor the start's own picker (the people opposite can't be picked there, and that is all), nor the line drawn when you click a people on the skill wheel
+    && !/\.gc-(?:axis|closed)[^{]*\{[^}]*danger/.test(S594) && !/trad-sel-opp[^{]*\{[^}]*danger/.test(S594) && !/wheel-foreclose|only a braid crosses this axis|closed to you, and only a braid|[Ss]truck through<\/strong>|struck through are the people/.test(A594 + S594)
+    && /so not one of your three; you can learn their crafts later, and they come hardest to you/.test(A594));
+  const marrow = rj("content/packs/valley/companions/marrow.json");
+  const early = { companions: ["marrow"], companionBonds: { marrow: 2 } };
+  const seen = C594.companionAs(marrow, early);
+  const told = t => C594.keepItsSeeming(t, { it: ["Marrow"], others: ["Motet", "Maren"] }).text;
+  check("§594: ⛔ Marrow, before the bond's reveal, is told as it: a she/her the storyteller slips into is read back as it/its where Marrow is the one spoken of (Aevi's P56: \"shakes the water off her feathers\")",
+    seen.seems === "it" && !seen.gender
+    && told("Marrow lands on the post and shakes the water off her feathers.") === "Marrow lands on the post and shakes the water off its feathers."
+    && told("Marrow lands. She shakes the water off her feathers, and you watch her.") === "Marrow lands. It shakes the water off its feathers, and you watch it."
+    && told("[[p:Marrow|The ashwarden]] settles. Her eyes close.") === "[[p:Marrow|The ashwarden]] settles. Its eyes close.");
+  check("§594: …and where the she could be somebody else's, it is left alone: another person in the sentence, a word for one (\"the ferrywoman\"), or a woman spoken of just before",
+    told("Motet hands Marrow her cup.") === "Motet hands Marrow her cup."
+    && told("Marrow hops onto the rail. The ferrywoman frowns; she has seen birds like it.") === "Marrow hops onto the rail. The ferrywoman frowns; she has seen birds like it."
+    && told("Motet's mouth tightens. Marrow hops close enough to touch her boot.") === "Motet's mouth tightens. Marrow hops close enough to touch her boot."
+    && told("Marrow eats. The rain keeps on. You wait. You count. She sleeps.") === "Marrow eats. The rain keeps on. You wait. You count. She sleeps.");
+  check("§594: …it runs once, on the telling and the summary, before either is stored or shown, and only while a companion with you still seems it",
+    /const along = activeCompanions\(character, CONTENT\.companions\), seeming = along\.filter\(c => c\.seems === "it"\);/.test(A594)
+    && /for \(const k of \["narration", "sceneSummary"\]\) \{ const r = keepItsSeeming\(turn\[k\], \{ it, others \}\);/.test(A594)
+    && A594.indexOf("keepItsSeeming(turn[k]") > A594.indexOf("correctKnownNames(turn.narration"));
+  check("§594: the storyteller is told to say what a thing is and leave out what it isn't, and that a line saying what something doesn't cost must be true",
+    /SAY WHAT IT IS\. Describe a thing by what it is and what it does, and leave out what it isn't/.test(G594) && /A line saying what something doesn't cost or do must be true/.test(G594));
 }
 
 /* ═════ §595 — EVERY PLAYER ROW HAS ITS WAY THERE, ANY "+N MORE" OPENS, AND A PLAYER'S CHARACTER IS KNOWN BY ITS ID (CCODE-912) ═════ */

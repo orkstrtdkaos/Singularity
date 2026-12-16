@@ -97,7 +97,6 @@ Erik: "quests, skills, etc. that directly involve the companion." Each instance 
 | sprig | Rootkin Cutting | Sprig |
 | coil | Precursor Tender | Coil |
 | aevi | Mote-Swarm | Aevi |
-| quill, tal | **not kinds.** They're people (`person: true`): one scholar, one apprentice. They stay individuals | — |
 
 **Existing companions get their own record the first time it matters**, not all at once: when the player renames one, or its bond reaches stage 2 (its quest is due). Until then nothing is generated and nothing can go wrong.
 
@@ -105,7 +104,26 @@ Erik: "quests, skills, etc. that directly involve the companion." Each instance 
 
 **The companion that vanished.** `aevi_the_watcher` on Cellaceron's save resolves to nothing and is dropped. With instances, an id with no kind and no record is shown as "a companion the game has lost track of", with its bond kept, and Repair can point it at a kind. Nothing is dropped silently again.
 
-**One thing I need Erik for.** Marrow's file says a Death Raven *may* be an Ashwarden in a bird's shape, and by the 09-01 ruling the written one is: a woman, revealed at bond 10, where Silas's Huginn now stands. Is that true of every Death Raven, or of his? My lean: the kind's hook says what one **may** be, and each instance's hidden line decides, at making, where no player sees it. Some are Ashwardens. Most are birds that know too much. Then the reveal stays rare, and nobody learns what theirs is from somebody else's game.
+**Ruled by Erik, 2026-12-16 16:15: every companion Death Raven is an Ashwarden.**
+
+> "We can let every companion Death Raven be an Ashwarden... that actually adds nicely to the lore. and it gives an interesting reveal even for players who know their raven is a person... is it a rando, an epic, etc.... the higher tier people are quite rare... Maren is exceptional. I would say rare, but then you play a whole game hoping it can transform at bond 3 and you get a big disappointment."
+
+So I'd leaned the wrong way (some are only birds), and his reason is the better one: a player who reaches the third stage always gets the reveal. What's hidden is **who**.
+- **Every Death Raven instance has an Ashwarden under it**, made with the instance, hidden: a name, who they were, their rung, their sex (set once, at making, by R24).
+- **The rung is drawn by rarity**, the way the generator already draws a new person's (`drawTier`, `engine/npcsheet.js`): most are ordinary wardens, a few are heroic, an epic is rare, a legend rarer still.
+- **Silas's is the exceptional one.** Huginn is Maren Ossitide, Who Buried the Drowned Year, a legendary Ashwarden already on the world's roster (`content/packs/valley/lore/legends.json`; Erik, 09-13: "Marrow/Maren is Legendary"). `engine/companionlives.js` already ties his companion to that legend so the world doesn't run her as two people.
+- **[A] A legend can be one player's raven only.** There is one Maren Ossitide. When a draw comes up legendary, it takes a legendary Ashwarden nobody's raven is yet, or makes a new one; it never hands out a second Maren.
+- **[A] The same holds for any kind whose third stage promises a change a player can see:** every instance keeps the promise, and what's generated is the particulars. A kind's hook never becomes "maybe nothing".
+- The third stage's telling (she stands up) is written per instance from who she is, so two players' reveals don't read the same.
+
+**Also ruled, 16:15: "Quill and Tal are individuals, but they can be kinds as well."** So the table above gains two rows, and the written Quill and Tal stay as the individuals they are:
+
+| File | Kind name [A] | Default name |
+|---|---|---|
+| quill | Expelled Scholar | Quill |
+| tal | Road-Met Apprentice | Tal |
+
+A player who picks one from the roster as it stands gets the written person. A second scholar, made for another player or from somebody's own words, is an instance of the kind with their own name and question. One thing the check found: Quill's file has two bond stages where §4 asks for three, so hers needs a third written (mine).
 
 ## 6 · Where this meets the other specs
 
@@ -118,7 +136,7 @@ Erik: "quests, skills, etc. that directly involve the companion." Each instance 
 
 ## 7 · An order that would work (CCode's to change)
 
-1. Kinds: `kindName` and `defaultName` on the seven files (the kind names in §5 are mine, from each file's own `role` line; Erik may rename any) and in the schema. The lost-companion line in place of the silent drop. No save changes.
+1. Kinds: `kindName` and `defaultName` on the nine files (the kind names in §5 are mine, from each file's own `role` line; Erik may rename any) and in the schema. The lost-companion line in place of the silent drop. No save changes.
 2. The instance: the sixth generated type, its schema, and the one reader that lays it over the kind.
 3. Making from a kind (3.1), with the taught craft kept and the look, temper and want generated.
 4. Making from words (3.2): the describe answer's new shape, match-before-making, the card.
@@ -128,6 +146,7 @@ Erik: "quests, skills, etc. that directly involve the companion." Each instance 
 **Done when:**
 - A character described with a grey heron starts with a heron, named by the player, and the card said what it can do.
 - Two players each pick a Death Raven and get two birds: different looks, different wants, the same kind's craft.
+- Each of those two ravens has a different Ashwarden under it, and each player who reaches the third stage sees theirs stand up. Across a hundred made, most are ordinary wardens and no two are Maren Ossitide.
 - Silas's Huginn is unchanged, to the letter.
 - A companion at bond stage 2 has a quest in the log that names something it saw the character do.
 - No companion on any save is dropped on load; Cellaceron's shows as lost, with its bond.

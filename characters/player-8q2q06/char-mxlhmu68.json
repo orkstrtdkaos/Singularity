@@ -946,7 +946,7 @@
         "day": 2,
         "worldDay": 168
       },
-      "relationship": 0,
+      "relationship": -1,
       "history": [
         "[d2] Pushed himself up against the reset slab and left the club alone, watching you and the road the boar took.",
         "[d2] Held firm against being pressed for the name of whoever paid him, and pointed you at the stone instead.",
@@ -1056,6 +1056,17 @@
             "from": "mind",
             "secret": true,
             "held": "one scene cools them once"
+          },
+          {
+            "day": 2,
+            "scene": "3:2",
+            "turn": 22,
+            "did": "crossed",
+            "by": -1,
+            "how": "you claimed the weighmaster's man gave us a name",
+            "want": "the slab's secret stays sealed",
+            "from": "mind",
+            "secret": true
           }
         ],
         "big": 1,
@@ -1066,7 +1077,31 @@
           "want": "the slab's secret stays sealed"
         }
       },
-      "statusSince": 168
+      "statusSince": 168,
+      "craftsAsked": {
+        "reading a lie from the way it was told": 169
+      },
+      "ownCrafts": {
+        "own-lie-reading": {
+          "id": "own-lie-reading",
+          "name": "Lie Reading",
+          "description": "Egan reads the small tells in voice, timing, and manner that betray a falsehood as it is spoken. This works only on speech or performance he can directly observe; it does not uncover secrets he was not present to hear.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "uncovering truths from written text, absent speakers, or facts no one has yet stated aloud",
+          "narrationHints": "Egan reads the small tells in voice, timing, and manner that betray a falsehood as it is spoken. This works only on speech or performance he can directly observe; it does not uncover secrets he was…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "reading a lie from the way it was told",
+          "gainedDay": 169
+        }
+      }
     }
   },
   "placeMemory": {
@@ -8504,8 +8539,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797411371809,
-  "rev": 187,
+  "updatedAt": 1797411375926,
+  "rev": 190,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10992,7 +11027,7 @@
         "costed": 22,
         "plain": 279638,
         "kept": 551460,
-        "checked": 10,
+        "checked": 11,
         "read": 750768,
         "out": 4
       }
@@ -11006,14 +11041,14 @@
     },
     "n": 22,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 9,
-    "asked": 9,
+    "beats": 10,
+    "asked": 10,
     "failed": 0,
-    "ms": 17926,
-    "read": 13933,
-    "wrote": 1471,
+    "ms": 19780,
+    "read": 15570,
+    "wrote": 1639,
     "up": 3,
-    "down": 2,
+    "down": 3,
     "held": 5,
     "talk": 0,
     "moves": [
@@ -11142,6 +11177,19 @@
         "held": "an ally takes three days of knowing each other (1 so far), and help on two different days (1 so far)",
         "from": "mind",
         "cost": "you gave up rope that held you, loosened your own binding"
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": 0,
+        "by": -1,
+        "now": -1,
+        "want": "the slab's secret stays sealed",
+        "how": "you claimed the weighmaster's man gave us a name",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [
@@ -11698,11 +11746,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 10,
+    "asked": 11,
     "failed": 0,
-    "ms": 20092,
-    "read": 30349,
-    "wrote": 1434,
+    "ms": 21336,
+    "read": 33888,
+    "wrote": 1515,
     "against": 0,
     "out": 4,
     "untold": 0,
@@ -11759,6 +11807,14 @@
         "of": 2,
         "secret": true,
         "told": true
+      },
+      {
+        "day": 2,
+        "at": "2026-12-16T08:56:12.854Z",
+        "kind": "new",
+        "words": "His wrenched knee shifts against the stone and he lets it, because it gives him an excuse to look away from his own mouth.",
+        "thread": "m4",
+        "so": "Egan has not said who sent him"
       }
     ],
     "refused": [
@@ -11823,7 +11879,7 @@
         "why": "it named no line of the record"
       }
     ],
-    "new": 1
+    "new": 2
   },
   "_cases": {
     "since": "2026-12-15T18:59:08.357Z",

@@ -351,6 +351,8 @@ export function frameExits(kind, def, state, exitLabels = null) {
   // ⛔ CCODE-898 (Aevi's P127): what each way out MEANS is true of this chase. Prey isn't told "Let them go"; a staged chase never ends on a lost beat (it costs, and you
   //  go again), and only a chase out of a fight drops back into it: caught, or stopping, and the fight starts again.
   const chained = kind === "chase" && def?._chainedFrom?.kind === "fight", dir = kind === "chase" ? chaseDirection(def) : null;
+  // ⛔ AEVI F338: "Catch or shake free — you get away clean" was said to the one doing the chasing
+  if (kind === "chase") defeat.means = dir === "pursuing" ? "Run them down: close the gap." : dir === "fleeing" ? "Shake them off: you get away clean." : "Catch them, or shake them off.";
   if (chained) flee.means = "Stop running, and the fight starts again.";
   else if (dir === "fleeing") flee.means = "Stop running, and it ends here.";
   if (def?.type === "challenge" && fail.label == null) fail.means = "A lost beat takes its toll, and you go again.";

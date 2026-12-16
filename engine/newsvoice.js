@@ -151,27 +151,27 @@ export function clashLine({ templates, outcome, winner, loser, place = null, pow
  *  with no guard the news may name. */
 export const STRIKE_FALLBACK = {
   quiet: {
-    killed: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}][, with {power}] — and {t} is dead.",
-    wounded: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}][, with {power}]. {t} lived, and is hurt.",
-    checked: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}][, with {power}], and checked {t} — that work is held for now.",
+    killed: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}][, with a working called {power}] — and {t} is dead.",
+    wounded: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}][, with a working called {power}]. {t} lived, and is hurt.",
+    checked: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}][, with a working called {power}], and checked {t} — that work is held for now.",
     stalemate: "A strike[ over {arc}]: {S}[, {sWho},] came for {T}[ at {place}][, {sHow}] — and {t} stood[, {tHow}]. Neither broke.",
-    guarded: "A strike[ over {arc}], turned aside: {S}[, {sWho},] came for {T}[, {sHow}] — and {G}[, {gWho},] stood in the way[, {gHow}][, with {gPower}]. {s} got away, but not unseen.",
+    guarded: "A strike[ over {arc}], turned aside: {S}[, {sWho},] came for {T}[, {sHow}] — and {G}[, {gWho},] stood in the way[, {gHow}][, with a working called {gPower}]. {s} got away, but not unseen.",
     turned: "A strike[ over {arc}], turned aside: {S}[, {sWho},] came for {T}[, {sHow}], and did not reach them. {s} got away, but not unseen.",
   },
   // ⛔ CCODE-366 — Erik: "i'll let the flavor of the striker guide whether they let it be known or steal away without a trace."
   // A quiet strike that LANDS leaves no name (`strikeTraceOf`): the world knows the place, the manner and the power — never who.
   unseen: {
-    killed: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}][, with {power}] — and {t} is dead. Nobody saw who.",
-    wounded: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}][, with {power}]. {t} lived, and is hurt — and nobody saw who.",
-    checked: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}][, with {power}], checked {t}, and was gone without a trace.",
+    killed: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}][, with a working called {power}] — and {t} is dead. Nobody saw who.",
+    wounded: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}][, with a working called {power}]. {t} lived, and is hurt — and nobody saw who.",
+    checked: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}][, with a working called {power}], checked {t}, and was gone without a trace.",
     stalemate: "A strike[ over {arc}]: someone came for {T}[ at {place}][, {sHow}] — and {t} stood[, {tHow}]. Whoever it was left no trace.",
   },
   crusade: {
-    killed: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}][, with {power}] — and {t} is dead.",
-    wounded: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}][, with {power}]. {t} lived, and is hurt.",
-    checked: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}][, with {power}], and held {t}.",
+    killed: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}][, with a working called {power}] — and {t} is dead.",
+    wounded: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}][, with a working called {power}]. {t} lived, and is hurt.",
+    checked: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}][, with a working called {power}], and held {t}.",
     stalemate: "{S}[, {sWho},] came openly for {T}[ over {arc}][ at {place}][, {sHow}] — and {t} stood[, {tHow}]. Neither broke.",
-    guarded: "{S}[, {sWho},] came openly for {T}[ over {arc}][, {sHow}] — and {G}[, {gWho},] stood in the way[, {gHow}][, with {gPower}].",
+    guarded: "{S}[, {sWho},] came openly for {T}[ over {arc}][, {sHow}] — and {G}[, {gWho},] stood in the way[, {gHow}][, with a working called {gPower}].",
     turned: "{S}[, {sWho},] came openly for {T}[ over {arc}][, {sHow}], and was turned aside.",
   },
 };
@@ -322,7 +322,7 @@ export function newsVoiceOf(content) {
       return n && !isIdShaped(n) ? n : null;
     },
     // The ability's NAME, not its description: `{power}` sits in four grammatical frames in the authored
-    // templates ("with {power}", "— {power}.", "— {power} —", "{power} was not enough") and only a noun
+    // templates ("with a working called {power}", "— {power}.", "— {power} —", "{power} was not enough") and only a noun
     // phrase works in all four. A description is a sentence and breaks three of them.
     power: (id) => (id ? (content.abilities?.[id]?.name || null) : null),
   };

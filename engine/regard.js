@@ -110,7 +110,9 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
   if (!up && turn != null && log.some(l => l.turn === turn && l.by < 0)) return null;   // one beat cuts them once, whoever noticed it first
   if (!up && here.some(l => l.by < 0 && same(l))) return null;   // …and one want, crossed again in the same scene, is the same quarrel
   let by = 0, held = "";
-  if (!up) by = Math.max(-10 - was, -Math.min(REGARD.fall, v.big ? 2 : 1));
+  // ⛔ AEVI P130 (F333): one evening cooled Sol twice, for two wants worded fresh each beat. A scene cools somebody once, as it warms them once, unless it is big
+  if (!up && !v.big && here.some(l => l.by < 0)) held = "one scene cools them once";
+  else if (!up) by = Math.max(-10 - was, -Math.min(REGARD.fall, v.big ? 2 : 1));
   else {
     const side = sideOf(character, entry), got = here.reduce((n, l) => n + Math.max(0, l.by), 0), most = v.cost ? REGARD.cost : REGARD.scene;
     if (!v.face && !side) { if (day != null) r.days = [...new Set([...arr(r.days), day])].slice(-REGARD.log); if ((v.big || v.cost) && !v.promise && !here.some(l => l.big && same(l))) r.big = num(r.big) + 1; }
@@ -203,8 +205,16 @@ function wantWords(s, quests = []) {
   if ((quests || []).some(q => [q?.title, q?.id].some(n => n && String(n).toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, " ").replace(/\s+/g, " ").trim() === plain))) return "";
   return t;
 }
+const NOT_WANT_WORDS = new Set(["what", "that", "this", "with", "from", "they", "them", "their", "there", "know", "knows", "kept", "keep", "want", "wants", "have", "been", "were", "will", "would", "about", "first", "without", "asking", "being", "into", "your", "yours"]);
+/** Is a want the judge put in its own words said in the telling? Half its words of four letters or more, names left out, are in it (a word's stem will do). Pure. */
+export function saidIn(want, told) {
+  const t = low(told); if (!t) return false;
+  const w = [...new Set((String(want || "").match(/\p{L}{4,}/gu) || []).filter(x => !/^\p{Lu}/u.test(x)).map(low))].filter(x => !NOT_WANT_WORDS.has(x)); if (!w.length) return false;
+  const hit = w.filter(x => t.includes(x.length > 5 ? x.slice(0, -2) : x)).length;
+  return hit > 0 && hit * 2 >= w.length;
+}
 /** The answer, bounded and held against the same rules: `rows[i].found` as a verdict for `stand`, or null for "neither"; `sides` is the quest each is against, "" for somebody who has turned, or null when it says nothing new; `dropped` is what it said that wasn't taken. Null when there is no answer in it. Pure. */
-export function readRegard(raw, rows, { quests = [], you = "", character = null } = {}) {
+export function readRegard(raw, rows, { quests = [], you = "", character = null, told = "" } = {}) {
   let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
   if (!Array.isArray(o?.people)) return null;
   const found = rows.map(() => null), sides = rows.map(() => undefined), fails = rows.map(() => ""), helped = rows.map(() => false), dropped = [];
@@ -217,6 +227,8 @@ export function readRegard(raw, rows, { quests = [], you = "", character = null 
     if (did === "crossed" && helped[i]) { dropped.push({ name: row.person.name, did, by: say(x.did, 140), why: "they told them to do it, or helped them do it" }); continue; }
     const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : wantWords(say(x.want, 120), quests)), by = say(x.did, 140), sacrifice = realCost(x.cost, you), no = why => dropped.push({ name: row.person.name, did, by, why });
     if (!want) { no("it named nothing they want"); continue; }
+    // ⛔ AEVI P130 (F333): a crossing is against a want on their record, the quest they stand against, or one the telling says; never one first written in the same verdict ("to be trusted with what Motet knows as she knows it")
+    if (did === "crossed" && !w && !sides[i] && !saidIn(want, told)) { no("the want it named isn't on their record, or in the telling"); continue; }
     if (!by) { no("it didn't say what was done"); continue; }
     if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }
     found[i] = { did, want, by: asYou(by, you), from: "mind", ...(w?.secret || sides[i] || did === "crossed" && (character ? sideOf(character, row.person) : row.person.regard?.against) ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
@@ -230,7 +242,7 @@ export async function askRegard(character, rows, beat = {}, { call = callClaude,
   try {
     const { system, user } = regardAsk(character, rows, beat);
     const raw = await Promise.race([call([{ role: "user", content: user }], { task: "regard", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const r = readRegard(raw, rows, { quests: beat.quests || [], you: character?.name || "", character });
+    const r = readRegard(raw, rows, { quests: beat.quests || [], you: character?.name || "", character, told: beat.told || "" });
     return r ? done(r) : done({ found: null, error: "the answer had no list in it" });
   } catch (err) { return done({ found: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }

@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.37";
+const APP_VERSION = "2.39.38";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -772,6 +772,8 @@ function linkifyKnown(root) {
   //    which is precisely the half of the sentence a player is most likely to not recognise.
   for (const node of targets) {
     const text = node.nodeValue, entries = [...namesBeside(node), ...index];   // CCODE-822: what the telling itself says a name is goes before any guess
+    // ⛔ AEVI P133 (F336): "with Wellspring" opened the town; Wellspring was Sister Alder's craft. A name the line calls a working is never a place, a person or a thing
+    const crafted = [...text.matchAll(/\b(?:a working|a craft|a power) called (\p{Lu}[\p{L}'’-]*(?: (?:of |the )?\p{Lu}[\p{L}'’-]*)*)/gu)].map(m => [m.index + m[0].length - m[1].length, m.index + m[0].length]), inCraft = at => crafted.some(([a, b]) => at >= a && at < b);
     const frag = document.createDocumentFragment();
     let cursor = 0, linked = false;
     while (cursor < text.length) {
@@ -780,6 +782,7 @@ function linkifyKnown(root) {
       for (const e of entries) {
         let at = text.indexOf(e.name, cursor);
         while (e.own && at >= 0 && /[\p{L}\p{N}]/u.test(`${text[at - 1] || " "}${text[at + e.name.length] || " "}`.replace(/\s/g, ""))) at = text.indexOf(e.name, at + 1);   // a tagged word is a whole word
+        while (!e.own && at >= 0 && inCraft(at)) at = text.indexOf(e.name, at + 1);
         if (at < 0) continue;
         if (!best || at < best.at || (at === best.at && e.name.length > best.e.name.length)) best = { e, at };
       }

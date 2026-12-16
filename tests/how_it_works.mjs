@@ -20496,10 +20496,10 @@ console.log("\n── §254 · a strike is news, and says it was one ──");
     && fl254({ tradition: "cogitant" }).who === "of the Cogitants" && fl254(T).who === "" && fl254(T).how === "");
   const guarded254 = N254.strikeLine({ strike: "quiet", outcome: "guarded", sender: S, target: T, guard: G, place: "The Greenward", arc: "The Green Schism", guardPower: "Planted Years", flavor: fl254 });
   check("§254: ⛔ a strike turned aside says who came and how, who stood in the way and how, and that the striker got away — not unseen",
-    guarded254 === "A strike over the Green Schism, turned aside: The Starless One, a devourer of the Umbrals, came for Kesh Ardent, the Edge That Holds, fighting from the dark they brought — and The Last Walker of the Sealed Wood, an emissary of the Rootkin, stood in the way, roots lifting where they plant a foot, with Planted Years. The Starless One got away, but not unseen.", guarded254);
+    guarded254 === "A strike over the Green Schism, turned aside: The Starless One, a devourer of the Umbrals, came for Kesh Ardent, the Edge That Holds, fighting from the dark they brought — and The Last Walker of the Sealed Wood, an emissary of the Rootkin, stood in the way, roots lifting where they plant a foot, with a working called Planted Years. The Starless One got away, but not unseen.", guarded254);
   const landed254 = N254.strikeLine({ strike: "quiet", outcome: "stopped", sender: S, target: T, place: "The Greenward", arc: "The Green Schism", power: "Known In The Dark", flavor: fl254 });
   check("§254: …a landed one says it was a strike, where, over what, how, and with what — the engine's 'stopped' is the author's 'checked'",
-    landed254 === "A strike over the Green Schism: The Starless One, a devourer of the Umbrals, came for Kesh Ardent, the Edge That Holds at The Greenward, fighting from the dark they brought, with Known In The Dark, and checked Kesh Ardent — that work is held for now.", landed254);
+    landed254 === "A strike over the Green Schism: The Starless One, a devourer of the Umbrals, came for Kesh Ardent, the Edge That Holds at The Greenward, fighting from the dark they brought, with a working called Known In The Dark, and checked Kesh Ardent — that work is held for now.", landed254);
   const bare254 = N254.strikeLine({ strike: "crusade", outcome: "killed", sender: { id: "m", name: "Brannoch" }, target: T, flavor: fl254 });
   check("§254: ⛑ a minted figure with nothing authored reads cleanly — every optional segment drops, and no empty comma is left behind",
     bare254 === "Brannoch came openly for Kesh Ardent, the Edge That Holds — and Kesh Ardent is dead."
@@ -20515,7 +20515,7 @@ console.log("\n── §254 · a strike is news, and says it was one ──");
     && W254.strikeTraceOf({ ...S, strikeTrace: "known" }, "quiet") === "known" && W254.strikeTraceOf({ legend: { strikeTrace: "none" } }, "crusade") === "none");
   const unseen254 = N254.strikeLine({ strike: "quiet", outcome: "wounded", sender: S, target: T, place: "The Greenward", arc: "The Green Schism", power: "Known In The Dark", flavor: fl254, unseen: true });
   check("§254: ⛔ …and it is told by its manner and its power, never its name — while a strike turned aside still names who the guard saw",
-    unseen254 === "A strike over the Green Schism: someone came for Kesh Ardent, the Edge That Holds at The Greenward, fighting from the dark they brought, with Known In The Dark. Kesh Ardent lived, and is hurt — and nobody saw who."
+    unseen254 === "A strike over the Green Schism: someone came for Kesh Ardent, the Edge That Holds at The Greenward, fighting from the dark they brought, with a working called Known In The Dark. Kesh Ardent lived, and is hurt — and nobody saw who."
     && N254.strikeLine({ strike: "quiet", outcome: "guarded", sender: S, target: T, guard: G, place: "The Greenward", arc: "The Green Schism", guardPower: "Planted Years", flavor: fl254, unseen: true }) === guarded254, unseen254);
   const item254 = W254.clashNewsItem({ text: "x", kind: "death", victimId: "t", killerId: "s" }, { worldDay: 9, strike: "quiet", text: "y", unseen: true });
   const tabSrc254 = rd("engine/worldtab.js").replace(/\r\n/g, "\n");
@@ -41631,7 +41631,7 @@ console.log("\n── §496 · a promise, a meeting or a thing set going has an 
     const n = run(c, [{ op: "came", id: "due-1", kept: "broken", how: "Vell was still on the road at the third milestone", seenBy: ["Sennet Pennock"] }], { day: 4, hour: 12 });
     check("§496: ⛔ it comes out: kept, broken or stopped, with the day and how", e.came === "broken" && e.on.day === 4 && /third milestone/.test(e.on.how) && e.on.saw.join() === "sennet" && /^broken:/.test(n[0]) && /BROKEN on day 4: Vell will meet Sennet/.test(gm(c, 5, 10)) && gm(c, 9, 10) === null, JSON.stringify(e));
     run(c, [{ op: "came", id: "due-1", kept: "kept" }], { day: 5 }); check("§496: …once, and it doesn't come out twice", e.came === "broken" && e.on.day === 4);
-    check("§496: the Canon keeper has it from then on", K.truthsOf(c).some(t => t.from === "promise" && /registry counter\. That was broken: Vell was still on the road/.test(t.text))); }
+    check("§496: the Canon keeper has it from then on", K.truthsOf(c).some(t => t.from === "promise" && /Vell would meet Sennet at the registry counter\. That was broken, day 4: Vell was still on the road/.test(t.text))); }
   { const c = who(); run(c, [{ op: "add", text: "Dray will have the count ready", due: "by nightfall", by: "Dray Pell", to: "Vell" }]); const r1 = run(c, [{ op: "came", id: "due-9", kept: "kept" }]), r2 = run(c, [{ op: "came", id: "due-1", kept: "broken" }]), said = c._factNotes?.join(" ") || "", r3 = run(c, [{ op: "change", id: "due-1", due: "tomorrow at noon" }]);
     check("§496: ⛔ one that isn't there, one that broke with no reason, and one moved by nobody are sent back, and the GM hears why", /^refused/.test(r1[0]) && /^refused/.test(r2[0]) && /needs? "?how|without "how"/.test(said) && /^refused/.test(r3[0]) && !c.toCome[0].came && c.toCome[0].due === "by nightfall");
     run(c, [{ op: "change", id: "due-1", due: "tomorrow at noon", how: "Dray asked for the morning" }]); const e = c.toCome[0];
@@ -44040,11 +44040,11 @@ console.log("\n── §536 · the header keeps the room (CCODE-851) ──");
 console.log("\n── §537 · a want is words about them (CCODE-852) ──");
 {
   const R = await import("../engine/regard.js"), sol = { id: "sol", name: "Sol" }, rows = [{ person: sol, wants: [{ text: "the gap left shut" }] }];
-  const qs = [{ id: "stone", title: "The Stone Gap" }], read = want => R.readRegard(JSON.stringify({ people: [{ n: 1, it: "crossed", want, did: "you drew the stone gap and walked it up the hillside", against: "" }] }), rows, { quests: qs });
+  const qs = [{ id: "stone", title: "The Stone Gap" }], read = (want, told = "") => R.readRegard(JSON.stringify({ people: [{ n: 1, it: "crossed", want, did: "you drew the stone gap and walked it up the hillside", against: "" }] }), rows, { quests: qs, told });   // CCODE-914 (Aevi's P130): free words are a want when the telling says them
   check("§537: ⛔ F270 the quest's letter where the want goes is no want: nothing is moved, and the reason is kept", ["A", "a.", "B)"].every(w => { const r = read(w); return r.found[0] === null && r.dropped[0]?.why === "it named nothing they want"; }));
   check("§537: …nor is a quest's own name, a bare word for nothing, or a mark with no word in it", ["The Stone Gap", "stone", "none", "n/a", "—", "??"].every(w => read(w).found[0] === null));
-  check("§537: …while words about them are still taken, and a want by its number still reads from their list",
-    read("to keep the valley's water clean").found[0]?.want === "to keep the valley's water clean" && read(1).found[0]?.want === "the gap left shut" && read("rest").found[0]?.want === "rest");
+  check("§537: …while words about them the telling says are still taken, and a want by its number still reads from their list",
+    read("to keep the valley's water clean", "Sol wants to keep the valley's water clean.").found[0]?.want === "to keep the valley's water clean" && read(1).found[0]?.want === "the gap left shut" && read("rest", "She needs rest.").found[0]?.want === "rest");
 }
 
 /* ═════ §538 — THE CASE FILE HANDS THE GM WHAT HAS BEEN EARNED, NOT THE ANSWER (CCODE-853; the one list §1.4, spec §18) ═════ */
@@ -45946,6 +45946,34 @@ console.log("\n── §596 · a telling under another name is kept; a fight pic
   check("F340: ⛔ a part of the player's own name is never linked as somebody else's short name, and a place or a thing of that name still is",
     at > 0 && /const own = new Set\(String\(character\.name \|\| ""\)\.split\(\/\\s\+\/\)\);/.test(link) && /\(e\.kind === "figure" \|\| e\.kind === "npc"\) && own\.has\(e\.name\)/.test(link));
   check("F341: the distance on an Other players row is never cut short", /<div class="company-row" data-far title=/.test(A) && /\.company-row\[data-far\] \.company-badge \{ flex: 0 0 auto; \}/.test(rd("style.css")));
+}
+
+/* ═════ §597 — ONE SCENE COOLS SOMEBODY ONCE; A QUESTION ISN'T THEIR WORK; A CHASE SAYS WHO RUNS; WHAT CAME OUT IS TOLD AS PAST; A CRAFT IN THE NEWS IS A WORKING (CCODE-914) ═════ */
+// Aevi's Session 56: P130 (F333) one evening cooled Sol twice; P131 (F334) a question offered as Motet's work, with the wrong craft; F338 a chase line said to the one chasing;
+// P132 (F335) a kept promise handed over with its future half; P133 (F336) "with Wellspring" linked to the town, and two powers given one sentence.
+console.log("\n── §597 · one scene cools once; a question isn't their work; a chase says who runs; what came out is past; a craft in the news is a working (CCODE-914) ──");
+{
+  const R597 = await import("../engine/regard.js"), C597 = await import("../engine/choosing.js"), F597 = await import("../engine/encounterFrame.js"), E597 = await import("../engine/encounters.js"), T597 = await import("../engine/tocome.js"), S597 = await import("../engine/sovereign.js"), A597 = rd("app.js"), N597 = rd("content/packs/core/rules/news_templates.json"), V597 = rd("engine/newsvoice.js");
+  const sol = { id: "sol", name: "Sol", relationship: 2 }, ch = { npcRegistry: { sol } }, cross = (want, big) => ({ did: "crossed", want, by: "you pressed her", ...(big ? { big: true } : {}) });
+  const a = R597.stand(ch, sol, cross("that the count is kept"), { day: 3, scene: "eve", turn: 1 }), b = R597.stand(ch, sol, cross("to be trusted with the sill"), { day: 3, scene: "eve", turn: 2 }), c = R597.stand(ch, sol, cross("that nobody goes in", true), { day: 3, scene: "eve", turn: 3 });
+  check("§597: ⛔ one scene cools somebody once: a second want worded fresh is held, and only a big crossing cuts again", a.by === -1 && b.by === 0 && b.held === "one scene cools them once" && c.by === -2 && sol.relationship === -1);
+  const rows597 = [{ person: { id: "sol", name: "Sol" }, wants: [{ text: "that the count is kept" }] }], read597 = (want, told) => R597.readRegard(JSON.stringify({ people: [{ n: 1, it: "crossed", want, did: "you went in" }] }), rows597, { told });
+  check("§597: …and a crossing is against a want on their record or in the telling, never one first written in the verdict", read597("to be trusted with what Motet knows as she knows it", "You go in.").found[0] === null && read597("to be trusted with what Motet knows", "She wants to be trusted with what Motet knows.").found[0]?.did === "crossed" && read597(1, "").found[0]?.want === "that the count is kept"
+    && R597.saidIn("the sill kept", "She asks that the sill is kept.") && !R597.saidIn("the sill kept", ""));
+  const M = [{ id: "motet", name: "Motet" }];
+  check("§597: ⛔ asking somebody to say something, or to do it tomorrow, is the player's asking, not their work this beat", C597.askedToDo("Ask Motet to put her finger to the hook and say what her teacher's mark looked like", M) === null && C597.askedToDo("Ask Motet to stand the count with you tomorrow", M) === null
+    && C597.askedToDo("Ask Motet to read the cord", M)?.verb === "read" && C597.askingNotWork("count it, then tell me") && !C597.askingNotWork("count the knots"));
+  const motet = { name: "Motet", skills: [{ id: "hv", name: "Harmonic Voice", function: "reveal", rank: 3, attribute: "insight" }, { id: "wb", name: "Wind-Band Count", function: "reveal", rank: 1, attribute: "insight" }] };
+  check("§597: …and of two crafts that could do it, the one whose words share the act's; on a loose match with none, plain hands", C597.helperAction(motet, { label: "count the knots", intentTags: ["reveal"] }, { verbs: ["count", "knots"] }).craft?.name === "Wind-Band Count"
+    && C597.helperAction(motet, { label: "read the mark", intentTags: ["reveal"] }, { verbs: ["read", "mark"] }).craft?.name === "Harmonic Voice" && C597.helperAction(motet, { label: "remember the mark", intentTags: ["reveal"] }, { verbs: ["remember", "mark"] }).craft === null);
+  const chase = d => ({ name: "The chase", flavor: "chase", type: "challenge", direction: d, stages: [{ name: "s1" }], opponent: { name: "the hare" } }), gm = d => E597.encounterReceiptForGM({ type: "challenge", round: 1, stagesDone: [], stageIndex: 0 }, chase(d), null, null);
+  check("§597: ⛔ a chase tells each side what winning is, and the storyteller who is running", F597.frameExits("chase", chase("pursuing"), { stageIndex: 0 })[0].means === "Run them down: close the gap." && F597.frameExits("chase", chase("fleeing"), { stageIndex: 0 })[0].means === "Shake them off: you get away clean."
+    && /WHO RUNS: the hare is running, and the character is chasing/.test(gm("pursuing")) && /WHO RUNS: the character is running, and the hare is chasing them/.test(gm("fleeing")) && /WHO RUNS: not settled/.test(gm()) && !/gap opens your way/.test(rd("content/packs/core/rules/encounter_move_hints.json")));
+  const kept = T597.comingTruths({ toCome: [{ came: "kept", text: "Maren will return to the sill at first light tomorrow, then go after Ysenkar.", on: { day: 5, how: "she returned and asked" } }], npcRegistry: {} })[0].text;
+  check("§597: ⛔ what came out is handed over as what was meant then, with its day, and without its future half", kept === "Maren would return to the sill at first light the next day. That was kept, day 5: she returned and asked." && !/Ysenkar/.test(kept));
+  const said = S597.applySeatClaims({ worldState: {} }, [{ axis: "a1", claimant: "x", name: "The Glad Dissolution", act: "presses", holderStands: true, holderName: "The Last Mercy" }, { axis: "a2", claimant: "y", name: "The Hundred Hands", act: "presses", holderStands: true, holderName: "The Last Mercy" }], { day: 9 });
+  check("§597: ⛔ a craft in the news is a working, never a town to link; two who finished against one holder are one line", said.length === 1 && /The Glad Dissolution and The Hundred Hands have each finished/.test(said[0])
+    && !/with \{g?[pP]ower\}/.test(N597 + V597) && /met it with a working called \{gPower\}/.test(N597) && /a working\|a craft\|a power\) called/.test(A597) && A597.includes("while (!e.own && at >= 0 && inCraft(at))"));
 }
 
 /* ══════════ REPORT ══════════ */

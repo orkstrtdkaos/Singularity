@@ -272,6 +272,10 @@ export function theirHands(choices, people = [], catalog = {}) {
  *  62, and he declined because HE failed. Asking somebody to come, to agree or to give their word is never their work this beat. Pure. */
 const INVITES = /\b(?:get (?:your|his|her|their) (?:coat|cloak|things|boots|bag)|come (?:with|along|away|and see|back with)|will you come|would you come|join (?:me|us)|walk with (?:me|us)|follow me|give (?:me )?(?:your|his|her|their) word|do you agree|will you agree|promise me)\b/i;
 export const invites = words => INVITES.test(String(words || ""));
+/** ⛔ AEVI P131 (F334): "put her finger to the hook and say what her teacher's mark looked like" is a question, and "stand the count with you tomorrow" is her
+ *  agreeing: neither is her work this beat. The rest of the asked clause ends in a word of speech, or puts it off to another time. Pure. */
+const SAY_AFTER = /\b(?:and|then)\s+(?:then\s+)?(?:tell|say|speak|explain|describe|answer|recount|repeat|remember|share)\b/i, LATER = /\b(?:tomorrow|tonight|at first light|at dawn|at dusk|in the morning|come morning|next week|another day|some day|later on)\b/i;
+export const askingNotWork = rest => SAY_AFTER.test(String(rest || "")) || LATER.test(String(rest || ""));
 export function askedToDo(words, people = []) {
   const s = String(words || "").replace(/\s+/g, " ");
   if (!s) return null;
@@ -281,6 +285,8 @@ export function askedToDo(words, people = []) {
     for (const n of names) {
       const m = new RegExp(`\\b(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(n)}\\b(?:,[^,.;]{1,40},)?\\s+(?:[a-z]+ly\\s+)?(?:to\\s+)?([a-z]+)`, "i").exec(s);
       if (!m) continue;
+      const rest = s.slice(m.index + m[0].length).split(/[.;!?]/)[0];
+      if (askingNotWork(rest)) break;   // CCODE-914 (Aevi's P131)
       if (!NOT_WORK.has(m[1].toLowerCase())) return { id: p.id || null, name: p.name, verb: m[1].toLowerCase() };
       const then = MOVE_THEN.has(m[1].toLowerCase()) ? workAfterGoing(s.slice(m.index + m[0].length)) : null;   // CCODE-881
       if (then) return { id: p.id || null, name: p.name, verb: then };
@@ -314,8 +320,13 @@ export function helperAction(person, action = {}, { verbs = [], prefer = null, f
   const skills = (person?.skills || []).filter(s => s && s.id !== "_strike"), fnOf = k => String(k.function || "").toLowerCase();
   // CCODE-896 (P124): the craft the choice already named, when it is theirs; then the work's own verb, read to what it does; then the act's tags, as before
   const work = verbs.map(workFunction).find(Boolean) || null, fam = work ? (familyOf?.(work) || FAMILY_OF[work]) : null, famOf = fn => familyOf?.(fn) || FAMILY_OF[fn] || null;
-  const s = (prefer && best(skills.filter(k => k.id === prefer))) || (work && best(skills.filter(k => fnOf(k) === work)))
-    || (fam && best(skills.filter(k => fnOf(k) !== "empower" && famOf(fnOf(k)) === fam))) || best(skills.filter(k => tags.has(fnOf(k))));
+  // ⛔ AEVI P131 (F334): Harmonic Voice for remembering a mark, and for counting a cord when she has Wind-Band Count. Of two that could do it, the one whose name or
+  //  words share a word with the act; on the looser matches (its family, the act's tags) with none that does, plain hands
+  const said = [...new Set(verbs.concat(String(action.label || "")).flatMap(v => String(v).toLowerCase().match(/\p{L}{4,}/gu) || []))], stem = w => w.slice(0, 5);
+  const shares = k => (`${k.name || ""} ${k.description || k.text || ""}`.toLowerCase().match(/\p{L}{4,}/gu) || []).some(w => said.some(x => stem(x) === stem(w)));
+  const pick = (list, loose) => { if (!list.length) return null; const near = list.filter(shares); return near.length ? best(near) : loose && list.length > 1 ? null : best(list); };
+  const s = (prefer && best(skills.filter(k => k.id === prefer))) || (work && pick(skills.filter(k => fnOf(k) === work), false))
+    || (fam && pick(skills.filter(k => fnOf(k) !== "empower" && famOf(fnOf(k)) === fam), true)) || pick(skills.filter(k => tags.has(fnOf(k))), true);
   return { ...action, label: `${action.label || "the work"} — ${person?.short || person?.name || "their"}'s hands`,
     attribute: s?.attribute || action.attribute, subAttribute: s ? (s.subAttribute || null) : (action.subAttribute || null),
     abilityLevel: s ? Math.max(1, Number(s.rank) || 1) : 0, abilityId: null, comboAbilities: [], novel: false, ownWork: null,

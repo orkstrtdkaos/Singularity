@@ -745,16 +745,18 @@ export function seatClaims(character, { seats = null, npcs = {}, stageOf = null,
 /** ⛑ WHAT THE WORLD SAYS WHEN SOMEBODY FINISHES, and it NEVER NAMES THE SOVEREIGN — C17's rule, and the one thing
  *  a narrator would otherwise give away. The seat and the hunger are GM-eyes; what a player hears is that a figure
  *  has done the thing their arc was about, and that something is different because of it. PURE. */
-export function finishNews(claim) {
+export function finishNews(claim, also = []) {
   if (!claim) return null;
-  const who = claim.name || claim.claimant;
+  // ⛔ AEVI P133 (F336): two who finished on one day against the same holder got the same sentence, one under the other. They are one line now, naming both
+  const names = [claim, ...also].map(c => c.name || c.claimant), many = names.length > 1, who = many ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  const has = many ? "have each" : "has";
   if (claim.act === "takes") {
-    return `${who} has finished what they started. Something is fed that was not fed before, and the shape of things has changed to suit it.`;
+    return `${who} ${has} finished what they started. Something is fed that was not fed before, and the shape of things has changed to suit it.`;
   }
   if (claim.act === "presses") {
     return claim.holderStands
-      ? `${who} has finished what they started — and found ${claim.holderName || "someone"} standing where they meant to arrive. Neither of them is going anywhere.`
-      : `${who} has finished what they started, and it has bought them nothing. Whatever they reached for is not there to be had.`;
+      ? `${who} ${has} finished what they started — and found ${claim.holderName || "someone"} standing where they meant to arrive. ${many ? "None" : "Neither"} of them is going anywhere.`
+      : `${who} ${has} finished what they started, and it has bought them nothing. Whatever they reached for is not there to be had.`;
   }
   return null;
 }
@@ -776,7 +778,7 @@ export function applySeatClaims(character, claims = [], { day = null } = {}) {
   ws.seatsTaken = ws.seatsTaken && typeof ws.seatsTaken === "object" ? ws.seatsTaken : {};
   ws.seatPress = ws.seatPress && typeof ws.seatPress === "object" ? ws.seatPress : {};
   const said = new Set(Array.isArray(ws.seatsSaid) ? ws.seatsSaid : []);
-  const out = [];
+  const out = [], fresh = [];
   for (const c of claims) {
     if (!c || !c.axis) continue;
     if (c.act === "takes" && !ws.seatsTaken[c.axis]) {
@@ -791,10 +793,13 @@ export function applySeatClaims(character, claims = [], { day = null } = {}) {
     }
     const key = `${c.axis}|${c.claimant}|${c.act}`;
     if ((c.act === "takes" || c.act === "presses") && !said.has(key)) {
-      const line = finishNews(c);
-      if (line) { out.push(line); said.add(key); }
+      said.add(key);
+      // CCODE-914: one who finished in the same way, against the same holder, joins the line already written this pass
+      const same = c.act === "presses" ? fresh.find(g => g.c.act === "presses" && g.c.holderStands === c.holderStands && (!c.holderStands || g.c.holderName === c.holderName)) : null;
+      if (same) same.also.push(c); else fresh.push({ c, also: [] });
     }
   }
+  for (const g of fresh) { const line = finishNews(g.c, g.also); if (line) out.push(line); }
   ws.seatsSaid = [...said].slice(-40);
   return out;
 }

@@ -12,7 +12,7 @@ import { commandSlots, bringForward, lineSplit, theatresOf, overmatchOf, answers
 import { summonSheetFor } from "./npcsheet.js";   // §177: the sheet a summon gets — "THE SHEET ITSELF" had no caller   // CCODE-274: how many you lead is earned; who comes forward is chosen
 import { currentStage } from "./evolution.js";   // CCODE-265: an earned item stage can lift a companion's canStrike:false   // CCODE-253: who a foe may aim at — DERIVED here, per this seam's own rule
 import { buildFunctionIndex } from "./functions.js";   // R36 for a human: a party member's crafts say what they bring
-import { encounterKind } from "./encounterFrame.js"; // SNG-247: which bounded thing this is — it picks the exit rule
+import { encounterKind, chaseDirection } from "./encounterFrame.js"; // SNG-247: which bounded thing this is — it picks the exit rule; CCODE-914: who is running
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { groundForDecl } from "./substrate.js";   // ✅ Erik 2026-09-11: "the ground must reach a fight"
 
@@ -866,6 +866,11 @@ IT IS NOT A PERSON. It has no stance, no footing, no face, no intent, and it doe
   // line — which is this same bug, one layer deeper, and is why the first fix didn't take.
   if (!sides && state.type === "challenge") sides = `Progress: ${state.stagesDone.length}/${def.stages.length} stages (next: ${def.stages[state.stageIndex]?.name || "done"}).`;
   if (!sides && state.type === "puzzle") sides = `Attempts: ${state.attempts}. Understanding gained: ${state.hintsRevealed} of ${(def.hintTiers || []).length} layers.`;
+  // ⛔ AEVI F338 (P127's leftover): the storyteller wasn't told who is being chased, and the one chasing was told "you get away clean"
+  if (kind === "chase") { const dir = chaseDirection(def), them = def.opponent?.name || "them";
+    sides = [sides, dir === "pursuing" ? `WHO RUNS: ${them} is running, and the character is chasing. Winning is closing the gap; losing is losing ${them === "them" ? "them" : "sight of them"}.`
+      : dir === "fleeing" ? `WHO RUNS: the character is running, and ${them === "them" ? "it is" : `${them} is`} chasing them. Winning is getting clear; losing is being caught.`
+      : "WHO RUNS: not settled. Say it plainly in the first line: who is running, and who is chasing."].filter(Boolean).join("\n"); }
   const events = roundResult?.events?.length ? `This round: ${roundResult.events.join(" ")}` : "";
   // SNG-230 §6b/§7a: a FINISHER attempt — narrate the one-beat COLLAPSE, or the botched finisher MORPH (it
   // hardens; the thing knows you tried). The mechanical state already moved; this only shapes the narration.

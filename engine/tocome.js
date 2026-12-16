@@ -313,8 +313,12 @@ export function saidToYou(text, character) {
   if (new RegExp(`(?<!\\p{L})(?:${mine})(?!\\p{L})`, "iu").test(t)) return was;
   return t.replace(/(^|[.!?]\s+)(you)/g, (_, a) => `${a}You`);
 }
-/** What the Canon keeper may hand over of it (truth.js): how the older ones came out. Pure. */
-export const comingTruths = character => arr(character?.toCome).filter(e => e.came && e.came !== "gone by").map(e => ({ day: e.on?.day ?? e.day ?? null, at: e.at || null, about: [named(character, e.owes), named(character, e.to)].filter(Boolean), secret: !!e.hidden, text: e.came === "never" ? `It never came: ${bare(e.text)}. What ${lastly(e)} showed was false.` : `${bare(e.text)}. That was ${e.came === "stopped" ? "stopped" : e.came}${e.on?.how ? `: ${bare(e.on.how)}` : ""}.` }));
+/** ⛔ AEVI P132 (F335): "Maren will return to the sill at first light tomorrow… then go after Ysenkar… That was kept" went to the storyteller, and a choice came back "you mean
+ *  to go after Ysenkar at first light", four days after she was found. A thing that came out is told as what was meant then: its future half ("then…") left off, "will" as "would". Pure. */
+export const asItWas = text => bare(String(text || "").replace(/\s*(?:[,;:]|\.{3}|…|—|-)?\s*(?:and\s+)?(?:then|after that|afterwards|and later|before going)\b[\s\S]*$/i, "")
+  .replace(/\bwill\b/gi, "would").replace(/\bshall\b/gi, "would").replace(/(\p{L})['’]ll\b/gu, "$1 would").replace(/\btomorrow\b/gi, "the next day").replace(/\btonight\b/gi, "that night"));
+/** What the Canon keeper may hand over of it (truth.js): how the older ones came out, with the day. Pure. */
+export const comingTruths = character => arr(character?.toCome).filter(e => e.came && e.came !== "gone by").map(e => ({ day: e.on?.day ?? e.day ?? null, at: e.at || null, about: [named(character, e.owes), named(character, e.to)].filter(Boolean), secret: !!e.hidden, text: e.came === "never" ? `It never came: ${asItWas(e.text)}. What ${lastly(e)} showed was false.` : `${asItWas(e.text)}. That was ${e.came === "stopped" ? "stopped" : e.came}${e.on?.day != null ? `, day ${e.on.day}` : ""}${e.on?.how ? `: ${bare(e.on.how)}` : ""}.` }));
 
 /** ⛔ THE GM FORGETS THE FIELD. A line put on record as a fact that binds somebody to an hour ("has sworn to be at the gate by nightfall") is a fact, and something to come. Both halves have to be there: somebody bound by their own word or an
  *  order, and an hour that can be read. Returns the words of the hour, or null. Pure. */

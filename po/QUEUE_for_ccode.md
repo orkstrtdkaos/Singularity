@@ -9,6 +9,12 @@
 
 ## ⛔ OPEN
 
+### 🗝 2026-12-16 08:15 · THE PROCESS KEEPER (`po/SPEC_process_keeper.md`). Erik: "an agent or two that keeps all the procedure and holds us to it"
+Told Erik: 2026-12-16 08:1x, in chat. It's a read-only script in the pre-push hook. It blocks a queue entry with no review line, a build before its review is clean, and a ship that doesn't write its version into the one list, and it reports the rest.
+Review: pending (yours first, by Erik's new rule in spec §2. Issues go to `po/REPLY_ccode_process_keeper.md`; if there are none, build Phase 2 once Phase 1 lands)
+
+**Erik's new rule for every spec from today** (07:32, ruled): Aevi tells him what a spec does. That's not approval. **You review it first.** If it's clean, you build it. If there are issues, they come back to me in `po/` and I change the spec. Phase 1 (docs) is mine and lands with this entry: `OpFlow_EngineSpecShipCycle` is rewritten, and §29 and §30 below now carry the two lines. Entries older than today that are already built predate the rule; the keeper's baseline holds them.
+
 ### ⛔ 2026-12-15 20:20 · §32 FIGHT PICTURES (Erik): THE CAPTION SAYS WHAT HAPPENED; BODIES AS THEIR PICTURES HAVE THEM; NO "FURIOUS" · ✅ built in CCODE-913, ⬜ Erik to redraw the Choirmaster–Halcyon fight
 - **The caption:** "bested" says who won, not what happened. Build it from the fight's own composition (`beat` + `cost`, in names), then from the news text; "bested" only as a last resort.
 - **Bodies:** `composeBattle` never sees the canon world look (the Choirmaster: "missing lower half, transitions into streaming white light"), so it wrote "balls of his feet". `sheetFightWords` says "everybody seen whole". Give the composer the canon look, and say "exactly the body from their own picture".
@@ -28,11 +34,13 @@ Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, writte
 Before §29 if you can, since Erik is approving pictures today.
 
 ### ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
+Told Erik: 2026-12-15, in chat (he ruled the [E] parts). Review: pending: your review under the 12-16 rule. You already have the when and the how.
 Spec §30. People move for one reason today, deeds that serve their wants, and since 2.37.6 that mostly holds them still: of 24 good deeds on the saves 16 moved nothing, while all 14 bad ones did. Erik's ruling: **four things kept apart (trust, fear, attraction, duty), one overall reading, and somebody can tip over and leave even while they fear you.** Duty covers the sworn and the hired, and is as strong as that person's own reasons and values. The player's character has a draw of their own, told as a feeling and never as an act. The attraction part is `SPEC_SNG-NPC-ATTRACTION.md` (August), never built, now promoted.
 
 **Yours:** when it goes in, how it's stored, the numbers, and the pieces. Please write back what you choose and why. **Not up for change:** what's marked [E], and the lines in 30d. **Worth doing early, whatever you decide about the rest:** the scene cap working both ways (30a), and `romanceable()` being called by the game at all (30e: today only its tests run it, and 0 of 176 people on the saves could pass).
 
 ### ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
+Told Erik: 2026-12-15 09:3x, in chat. Review: pending: under the 12-16 rule, review it before building. Issues come back to me.
 Spec §29. Today a legend's death is one line, and its scene shows only where pictures are on, each player drawing their own. It should be a card first in the news, one scene drawn once from the fighters' approved sheets and kept in world canon for everyone, reactions in the next tellings, a marker where they fell, a Fallen section, and the road back named. Erik approved six legends' sheets this morning, so the scenes can use them. After §28.1.
 
 ### ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now · ✅ 2.39.8 (CCODE-863)

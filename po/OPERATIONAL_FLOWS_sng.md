@@ -7,7 +7,7 @@ and verification criteria.
 **Source of truth:** This document. When practice drifts from it, decide which is right and update both.
 When a flow changes, update this document in the same commit.
 
-**Last updated:** 2026-12-12 · `OpFlow_PlaytestAndFix` added (Erik: "we should streamline our operational plan").
+**Last updated:** 2026-12-16 · Erik's spec rule in `OpFlow_EngineSpecShipCycle` steps 3–4; SessionOpen's retired bootstrap replaced (Aevi). 2026-12-12 · `OpFlow_PlaytestAndFix` added (Erik: "we should streamline our operational plan").
 Before that: 2026-08-31 · Aevi (PO) draft + CCode ROUND 2 (`2deac601`) incorporated.
 
 ---
@@ -35,9 +35,9 @@ Before that: 2026-08-31 · Aevi (PO) draft + CCode ROUND 2 (`2deac601`) incorpor
 
 **Trigger:** Every new Aevi session start, before first substantive response.
 
-1. **Bootstrap.** Fetch Gist → verify key fingerprint → decrypt PAT → read `session_open.py` before
-   running → run it. Outputs: date, STATE, PIPELINE_ALERT, last commits, graph pointer index.
-   *(`session_open.py` is external — lives in the ErikIAm toolchain, not this repo.)*
+1. **Orient.** Pull this repo. Read ErikIAm's `data/pipeline/SESSION_BRIEF.md` (the Gist bootstrap and
+   `session_open.py` retired 2026-11-29, S3), then the newest `po/STATUS_aevi_*.md` and `po/SPEC_ONE_LIST_*.md`.
+   Once the process keeper exists, run `node scripts/process_keeper.mjs --report`.
 2. **Read the handoff.** Check `po/` for the most recent CCode-to-Aevi handoff. This is the
    authoritative current-state document — not memory, not the graph pointer index alone.
 3. **Run graph queries.** Open the L0/L1 hub entities per `session_open.py` output. Then open
@@ -144,9 +144,16 @@ in R2.3 below.
 2. **Draft spec.** File in `po/SPEC_SNG-NNN_name.md`. Sections: what the problem is (measured),
    WHAT to build and WHY — not HOW. Executor trade-offs named explicitly. Out-of-scope named
    explicitly. ROUND-2 request section for CCode substrate verification.
-3. **Request CCode ROUND 2.** No phase is built from an unverified premise. CCode verifies the
-   substrate, reports findings. Aevi amends spec if findings change it.
-4. **Promote spec.** After ROUND 2 is clean, Aevi marks spec promoted and hands to CCode.
+3. **Tell Erik what it does (ruled by Erik 2026-12-16 07:32).** A few plain sentences, before the queue entry.
+   Not approval: he hears it and may stop or change it, but nothing waits on his answer. The queue entry
+   carries `Told Erik:` with the time and the sentence.
+4. **CCode reviews it first, then builds or sends it back (same ruling).** The queue entry carries `Review: pending`.
+   CCode reads the spec against the code and the game as they are. **Clean → he builds it**, with no second
+   round trip. **Issues → `po/REPLY_ccode_*.md` back to Aevi**, who amends the spec and it returns to this step.
+   Aevi doesn't have to dig into every code detail first; the review is where that context comes from.
+   Rulings (what the game is) still go to Erik through `OpFlow_RulingRequest`. *Replaces the old ROUND 2 +
+   "Aevi promotes" pair, which had drifted: §28 to §32 of the agent spec went straight to "build" on 12-15.*
+   *Kept by the process keeper (`po/SPEC_process_keeper.md`) once it is built.*
 5. **CCode builds.** See R2.3 for the build sequence CCode must follow.
 6. **Aevi LLW audit.** When CCode reports done: verify at authenticated `api.github.com`, not from
    the ship report alone. Lower Layer Wins — the live origin beats the report. Check that the

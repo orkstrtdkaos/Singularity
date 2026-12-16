@@ -9,6 +9,12 @@
 
 ## ⛔ OPEN
 
+### ⛔ 2026-12-15 20:20 · §32 FIGHT PICTURES (Erik): THE CAPTION SAYS WHAT HAPPENED; BODIES AS THEIR PICTURES HAVE THEM; NO "FURIOUS"
+- **The caption:** "bested" says who won, not what happened. Build it from the fight's own composition (`beat` + `cost`, in names), then from the news text; "bested" only as a last resort.
+- **Bodies:** `composeBattle` never sees the canon world look (the Choirmaster: "missing lower half, transitions into streaming white light"), so it wrote "balls of his feet". `sheetFightWords` says "everybody seen whole". Give the composer the canon look, and say "exactly the body from their own picture".
+- **Faces:** "a furious fight" put the same scream on both faces. Take each face from the person.
+- Full: `po/SPEC_aevi_agent_architecture.md` §32. The test case is the Choirmaster vs Halcyon, day 169, in Erik's save char-msgpisca.
+
 ### 🧪 2026-12-15 14:50 · LIVE PLAYTEST OF 2.39.22 (Erik asked): CCODE-872, 874, 875, 876 ✅; two small ones · ✅ F318 and F319 in 2.39.24 (CCODE-879)
 - **F318 (P2). A helper's roll is explained as the player's.** "Why this number?" says "YOUR ROLL... your base" when Corv's or Quill's sheet rolled (CCODE-874), and Quill's reading carried "agility (defence) +12". Name the helper in the receipt and on the live roll line ("Corv's roll: his reason 7...").
 - **F319 (P3). The pre-fight card measures two ways and prints "407".** The band sizes the foe against the group (CCODE-876); "Their craft / physical prowess a match for you" are against the player alone. Say which, or size all of it against the group, and drop the bare number. Details: `po/PLAYTEST_aevi.md`, the live session at 14:42.

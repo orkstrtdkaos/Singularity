@@ -1404,3 +1404,40 @@ The Author page's Power looks section draws the showcase first; approving it mak
 - Erik can tell a craft's people from its picture before reading its name.
 - True Ground shows daylight.
 - A fight drawn from a craft's reference still shows two fighters and nobody else.
+
+## 32 · A fight picture says what happened, and draws bodies as their pictures have them (Erik, 2026-12-15 20:10)
+
+Erik, with the picture of the Choirmaster Who Would Not Return against Halcyon, Who Built One Perfect Thing: "the battle scenes need more tweaks.. i don't think 'bested' is a good enough description for what happens. and the choirmaster's lower half reappeared."
+
+**Aevi's lean, and what I found in the code:**
+
+### 32a · The caption says what happened
+- `battleCaption` (app.js ~1759) gives one verb per outcome: "bested", "checked", "killed by". It says who won, not what happened.
+- The fight already knows what happened. Its composition (`character.promptCompositions["battle:halcyon_the_finished|the_unbodied_choir_master|-|169|wounded"]`) has:
+  - `beat`: "...blue-white burst arrives at the broad-shouldered woman's raised hammer arm, driving her hand back toward her own shoulder";
+  - `cost`: "Her hammer arm is wrenched back, the gold light snuffed where his blue struck it."
+- **Wanted:** the caption is one plain sentence, in names, from the fight's own record: what the winner's power did, and what it cost the other. For example: "The Choirmaster's blue-white burst drove Halcyon's hammer back and snuffed its light; she withdrew, hurt."
+  - First choice: the composition, rewritten with names in place of "the gaunt man" (one short model pass, or the composer asked for a `caption` field when the scene is written).
+  - Then the news line's own text (`fight.said`).
+  - "bested" only when there is nothing else.
+- The gallery tile and the lightbox keep one caption between them (CCODE-187).
+
+### 32b · Bodies as their pictures have them
+- The Choirmaster's world look (Erik's own words, `world/canon/valley.json`, `looks/show:the_unbodied_choir_master`) is "missing lower half, transitions into streaming white light". His approved figure says "torso and upraised arms and hands floating, rays of light shining out below the torso, with no legs nor feet". The fight drew him with legs and bare feet, in a fighting stance.
+- **Two causes, both found:**
+  1. `composeBattle` writes the scene from `figureLook`, which reads the person's record (`appearance`: "Thinner than a person should be and entirely at peace."), not the world look in canon. So the composer never knew he has no legs, and it wrote "weight forward on balls of his feet".
+  2. `sheetFightWords` (engine/sheets.js) says "everybody seen whole". "Whole" invites the painter to complete a body, which is the opposite of what a half-present person is.
+- **Wanted:**
+  - When a person has a world look in canon (`show:` appearance, or the sheet's own words), the composer is given that, and told to keep any body that isn't a plain human shape.
+  - The sheet words say "each with exactly the body from their own picture" instead of "seen whole".
+  - Body traits are said as what they are: "below the ribs only streaming white light, floating above the ground". "No legs" draws legs, as it does in my studio.
+
+### 32c · Faces from the people, not from the word "furious"
+- Both fighters are screaming the same scream. `sheetFightWords` opens "One painting of them in a furious fight, caught mid-blow".
+- The Choirmaster's own look is "ecstatic face", his record says "entirely at peace" and "he is glad to see you", and his strangeness is the point.
+- **Wanted:** drop "furious". Each face and temper comes from the person (look, personality, physicality). The intensity comes from the moment.
+
+**Done when:**
+- The Choirmaster–Halcyon fight, redrawn, floats him on light from the ribs down, and his face is ecstatic or calm.
+- Its caption says what his power did to her hammer and what it cost her.
+- Two ordinary fighters still read as two whole people (no regression).

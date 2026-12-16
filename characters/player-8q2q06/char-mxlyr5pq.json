@@ -520,7 +520,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 3,
+      "relationship": 5,
       "history": [
         "[d9] Walked the middle track beside you through the reeds, silent but for the count on her lips.",
         "[d9] Led the way up the middle track with Maren three paces behind, then stopped at the edge of the reeds where the shingle opens.",
@@ -567,16 +567,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 7,
-            "scene": "15:7",
-            "turn": 96,
-            "did": "crossed",
-            "by": -1,
-            "how": "you asked Marrow to read what lay beneath her hand",
-            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-            "from": "mind"
-          },
           {
             "day": 7,
             "scene": "15:7",
@@ -693,6 +683,18 @@
             "from": "mind",
             "cost": "you held back and gave her the choice",
             "big": true
+          },
+          {
+            "day": 9,
+            "scene": "20:9",
+            "turn": 149,
+            "did": "served",
+            "by": 2,
+            "how": "you stepped back and left the shingle to her",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind",
+            "cost": "you gave up the chance to hear her count",
+            "big": true
           }
         ],
         "days": [
@@ -702,7 +704,7 @@
           8,
           9
         ],
-        "big": 5
+        "big": 6
       },
       "readIn": [
         {
@@ -1111,7 +1113,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -3,
+      "relationship": -2,
       "history": [
         "[d7] Sat on the Brine Stair sill with the cord, counting low, when Maren came back down at dusk.",
         "[d7] Heard from Maren that the room took the naming and the air slowed; stopped her count to listen.",
@@ -1162,21 +1164,11 @@
           5,
           6,
           7,
-          8
+          8,
+          9
         ],
         "big": 10,
         "log": [
-          {
-            "day": 7,
-            "scene": "13:7",
-            "turn": 78,
-            "did": "served",
-            "by": 0,
-            "how": "you knelt and felt what holds the keeping from ending",
-            "want": "to understand what has been kept and tended here",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 7,
             "scene": "13:7",
@@ -1291,6 +1283,16 @@
             "by": 1,
             "how": "you closed the notebook and sat the night without asking more",
             "want": "to rest without being pressed for answers or counts",
+            "from": "mind"
+          },
+          {
+            "day": 9,
+            "scene": "20:9",
+            "turn": 149,
+            "did": "served",
+            "by": 1,
+            "how": "you returned to tell her what Ysenkar said",
+            "want": "to know what Ysenkar said and that it was heard",
             "from": "mind"
           }
         ],
@@ -10361,8 +10363,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797439955464,
-  "rev": 907,
+  "updatedAt": 1797439957786,
+  "rev": 909,
   "corrections": [
     {
       "kind": "purse",
@@ -15629,15 +15631,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 168,
+    "asked": 169,
     "failed": 0,
-    "ms": 248033,
-    "read": 541146,
-    "wrote": 14781,
+    "ms": 249819,
+    "read": 545981,
+    "wrote": 14877,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 102,
+    "dropped": 103,
     "log": [
       {
         "day": 8,
@@ -15885,12 +15887,6 @@
     "refused": [
       {
         "day": 9,
-        "kind": "out",
-        "words": "When the tide's right out, the middle track runs down to a shingle bend where the strand road comes closest to the water. She asked me what hour the tide turns there.",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 9,
         "kind": "new",
         "words": "When the tide's right out, the middle track runs down to a shingle bend where the strand road comes closest to the water. She asked me what hour the tide turns there.",
         "why": "that is a clue on its file"
@@ -15942,6 +15938,12 @@
         "kind": "new",
         "words": "Her shoulders shift, a small settling, like a person who has set down something they had braced to be handed back.",
         "why": "that is a clue on its file"
+      },
+      {
+        "day": 9,
+        "kind": "out",
+        "words": "Maren will ask the second question. She has come to know that Ysenkar carries a grief for the one who sealed the passage, and she will ask what Ysenkar needs to hear said",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 47
@@ -17226,7 +17228,7 @@
         "costed": 95,
         "plain": 2085820,
         "kept": 1547608,
-        "checked": 94,
+        "checked": 95,
         "read": 4508245,
         "out": 4,
         "midCosted": 2
@@ -20414,41 +20416,17 @@
     },
     "n": 149,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 150,
-    "asked": 148,
+    "beats": 151,
+    "asked": 149,
     "failed": 0,
-    "ms": 242067,
-    "read": 202481,
-    "wrote": 18306,
-    "up": 28,
+    "ms": 244380,
+    "read": 204020,
+    "wrote": 18491,
+    "up": 30,
     "down": 33,
     "held": 32,
     "talk": 11,
     "moves": [
-      {
-        "day": 6,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -6,
-        "by": 1,
-        "now": -5,
-        "want": "to know the silence was not her failure, but a threshold",
-        "how": "you showed her the count was left that way on purpose",
-        "held": "",
-        "from": "mind"
-      },
-      {
-        "day": 6,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -5,
-        "by": 0,
-        "now": -5,
-        "want": "to know the rings are faithfully held and the count kept right",
-        "how": "you copied the rings and count true, without guessing past the slack",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 6,
         "id": "motet-tidewell-brine-stair",
@@ -20911,6 +20889,31 @@
         "how": "you bore witness to Motet's counting of the gap",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 9,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -3,
+        "by": 1,
+        "now": -2,
+        "want": "to know what Ysenkar said and that it was heard",
+        "how": "you returned to tell her what Ysenkar said",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 9,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 3,
+        "by": 2,
+        "now": 5,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you stepped back and left the shingle to her",
+        "held": "",
+        "from": "mind",
+        "cost": "you gave up the chance to hear her count"
       }
     ],
     "refused": [
@@ -21497,5 +21500,11 @@
         "whether Maren asks a second question or keeps her word to be quiet"
       ]
     }
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
   }
 }

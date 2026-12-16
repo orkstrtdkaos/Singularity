@@ -237,7 +237,7 @@ export function successChance(ctx) {
   let bandKey = typeof action.difficulty === "string" ? action.difficulty.trim().toLowerCase().replace(/[\s-]+/g, "_") : null;
   // ⛔ P17 (Erik, 2026-12-15) — WORK THE BACKGROUND TAUGHT, WITH NOBODY AGAINST IT, IS EASY, or very easy when it is routine. The GM says
   // which work is theirs (`ownWork`); the rules say what that makes it. Never with an opponent in it, and never lower than the band given.
-  const against = !!((!bandKey && Number(action.difficulty)) || Number(action.opposedDifficulty) || action.difficultySource);
+  const against = !!((!bandKey && Number(action.difficulty)) || Number(action.opposedDifficulty) || action.difficultySource || action.opposer);   // CCODE-916: a person rolling against it is somebody against it
   const own = against ? null : ownWorkBand(action, rules);
   let bandSaid = bandKey ? bandKey.replace(/_/g, " ") : null;
   if (own && (bands[own] ?? 0) > ((bandKey ? bands[bandKey] : 0) ?? 0)) { bandKey = own; bandSaid = `${own.replace(/_/g, " ")}: your own work`; }

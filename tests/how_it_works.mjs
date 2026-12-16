@@ -38869,7 +38869,7 @@ console.log("\n── §440 · levelling, beginning, and the odds on the button 
 
   const who = { skills: { study: 1 }, attributes: { mental: 3 }, subAttributes: { reason: 3 }, alignment: {}, energy: 50, attunement: 9 }, act = { label: "read", attribute: "mental", subAttribute: "reason", axes: {}, difficulty: 0, tags: ["study"], intentTags: ["study"] };
   const told = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules, skillBonus: I.skillBonus(who, ["study"], rules).bonus }), bare = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules });
-  check("§440: ⛔ THE ODDS ON THE BUTTON COUNT TRAINING, AS THE ROLL ALWAYS HAS", told - bare === 10 && (app.match(/successChance\(\{[^\n]*skillBonus: skillBonus\(character, action\.tags, rules\)\.bonus/g) || []).length === 2, `${bare} → ${told}`);
+  check("§440: ⛔ THE ODDS ON THE BUTTON COUNT TRAINING, AS THE ROLL ALWAYS HAS", told - bare === 10 && (app.match(/(?:successChance\(\{|return \{) character, action, location, rules[^\n]*skillBonus: skillBonus\(character, action\.tags, rules\)\.bonus/g) || []).length === 2, `${bare} → ${told}`);
   check("§440: …and a gambit step pays every term a single choice does (U17)", /skillBonus\(character, action\.tags \|\| \[\], CONTENT\.rules\)\.bonus \+ affinityFor\(action, location\)\.bonus - substratePenaltyFor\(action, location\)/.test(app) && /return gambitCtx\(CONTENT\.locations\[locId\] \|\| standIn\(leg, \{ locations: CONTENT\.locations \}\) \|\| hereNow\(\), leg\)/.test(app));
   const same = B.assessGambit([act, { ...act }], { character: who, location: { spectrum: {} }, rules }), odd = B.assessGambit([act, { ...act, difficulty: 30 }], { character: { ...who, attunement: 99 }, location: { spectrum: {} }, rules });
   check("§440: ⛔ TWO STEPS AT THE SAME ODDS HAVE NO WEAKEST LINK, and the rolls are shown after", same.weakIndex === null && (odd.weakIndex === 1 || odd.steps[0].sense.tier < 2) && /resolution\.gambitRolls = /.test(app) && /gambitRollsHtml\(opts\.playerBeat\.resolution\)/.test(app), `${same.weakIndex} ${odd.weakIndex} tier ${odd.steps[0].sense.tier}`);
@@ -43620,7 +43620,7 @@ console.log("\n── §528 · the odds stop where the roll does, kin are their 
   const all = Array.from({ length: 101 }, (_, i) => S.sensedChance(i, d100)), words = [95, 99, 100].map(x => S.renderSense(x, 3, d100).text);
   check("§528: ⛔ no number the game says is above the rules' highest or below their lowest, whatever the true chance", Math.max(...all) === 95 && Math.min(...all) === 5 && S.sensedChance(64, d100) === 60 && S.sensedChance(94, d100) === 90, JSON.stringify([...new Set(all)]));
   check("§528: ⛔ a true 95 never reads as 100, in the words or on the bar", words.every(w => /roughly 95 in a hundred/.test(w)) && S.sensedOdds(95, 3, { rules: d100 }).chance === 95 && S.sensedOdds(95, 3).chance === 95 && !/100/.test(words.join()), words[0]);
-  check("§528: …and a table whose rules set other limits is told by its own", S.sensedChance(95, { d100: { floorChance: 10, ceilingChance: 90 } }) === 90 && S.sensedChance(0, { d100: { floorChance: 10, ceilingChance: 90 } }) === 10 && /partialBand: rules\.d100\?\.partialBand, rules \}\)/.test(A) && S.senseAction({ character: { attunement: 99 }, rules: { senseTiers: [{ tier: 3, minAttunement: 1 }], d100: { floorChance: 5, ceilingChance: 80 } } }, 95).text.includes("80"));
+  check("§528: …and a table whose rules set other limits is told by its own", S.sensedChance(95, { d100: { floorChance: 10, ceilingChance: 90 } }) === 90 && S.sensedChance(0, { d100: { floorChance: 10, ceilingChance: 90 } }) === 10 && /partialBand: (?:action\._contest \? action\._contest\.partialPct : )?rules\.d100\?\.partialBand, rules \}\)/.test(A) && S.senseAction({ character: { attunement: 99 }, rules: { senseTiers: [{ tier: 3, minAttunement: 1 }], d100: { floorChance: 5, ceilingChance: 80 } } }, 95).text.includes("80"));
 
   // ── kin ──
   const son = (o = {}) => ({ id: "ansel-orrow", name: "Ansel Orrow", role: "Berrin's cousin, who signed out the coil", age: 22, sex: "male", description: "A young man with a tired, careful face", history: [], knownFacts: [], skillsObserved: [], relationship: 3, status: "active", met: 3, ...o });
@@ -44762,12 +44762,13 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
   check("§560: ⛔ THE BEAT ROLLS ON THEIR BODY; the asking is rolled first only when it is in doubt, and a refusal is the beat",
     /const helper874 = usesAbility \? null : workerFor\(choice, action\);/.test(A)
     && /const asking874 = helper874 && inDoubt\(choice, helper874\) \? resolveAction\(/.test(A)   // CCODE-896: never for a companion's own craft
-    && /const resolution = refused874 \? asking874 : helper874 \? resolveAction\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\} \}\) : resolveAction\(/.test(A)
+    && /const resolution = refused874 \? asking874 : helper874 \? roll916\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\} \}\) : roll916\(/.test(A)
+    && /roll916 = ctx => \(them916 \? resolveOpposed\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A)   // CCODE-916: the same roll, opposed only when somebody is against it
     && /jobPersonFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\)/.test(A));
   check("§560: …their work costs the player no energy and is not the player's practice; the card shows THEIR odds",
     /applyEnergyCost\(character, usesAbility \? energyCost : helper874 && !refused874 \? 0 : undefined, CONTENT\.rules\)/.test(A)
     && /if \(!helper874\) recordAspirationProgress\(character, action, fullCatalog\(\)\);/.test(A)
-    && /if \(helper\) return successChance\(\{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\} \}\);/.test(A));
+    && /const ctx = helper \? \{ character: helper\.body, action: helper\.action, location, rules, aptitudeMods: \{\} \} :/.test(A) && /const alone = successChance\(ctx\)/.test(A));
   check("§560: …and the BUTTON the player presses shows them too: their odds, their name, no energy of the player's (Aevi's F324)",
     /function chanceOnCard\([^)]*\) \{\s*(?:\/\/[^\n]*\n\s*)*const helper = sp\.crafts\.length \? null : workerFor\(/.test(A)
     && A.includes("’s roll${helper.action.craft ? `, with ${esc(helper.action.craft.name)}` : \"\"}, ${inDoubt(c, helper) ? `${plainCost} energy if it’s a no` : \"no energy of yours\"}"));   // CCODE-896: and with what
@@ -45976,53 +45977,84 @@ console.log("\n── §597 · one scene cools once; a question isn't their work
     && !/with \{g?[pP]ower\}/.test(N597 + V597) && /met it with a working called \{gPower\}/.test(N597) && /a working\|a craft\|a power\) called/.test(A597) && A597.includes("while (!e.own && at >= 0 && inCraft(at))"));
 }
 
-/* ═════ §598 — A PERSON AGAINST AN ACT PUSHES BACK AT THEIR LEVEL, AND THE BAND IS THE TASK'S, NOT THE CHARACTER'S (CCODE-915) ═════ */
+/* ═════ §598 — A PERSON AGAINST AN ACT IS NAMED ON IT, AND THE BAND IS THE TASK'S, NOT THE CHARACTER'S (CCODE-915) ═════ */
 // Erik 12-15: "how does the game currently balance difficulty as you gain higher levels? I think it must have to do with opposed roles… I don't want to put a fix
 // in for something we're just not doing yet." Then: "Yes, connect it." Fights were opposed; nothing else was. The GM was told to put an opponent on a choice as a
-// number, the app dropped it on the way to the dice, and no choice in 19 saves ever carried one.
-console.log("\n── §598 · a person against an act pushes back at their level; the band is the task's (CCODE-915) ──");
+// number, the app dropped it on the way to the dice, and no choice in 19 saves ever carried one. ⚑ CCODE-915 took a level-L person's threat off the act;
+// CCODE-916 (§599) replaced that number with their own roll, so what stands here is who is named and the band.
+console.log("\n── §598 · a person against an act is named on it; the band is the task's (CCODE-915) ──");
 {
-  const R598 = await import("../engine/resolve.js"), J598 = await import("../engine/jobs.js"), GM598 = await import("../engine/gm.js");
-  const rules = rj("content/packs/core/rules/resolution.json"), A598 = rd("app.js"), G598 = rd("engine/gm.js");
-  const maren = { attributes: { mental: 6 }, subAttributes: { insight: 8 }, alignment: {}, energy: 50, skills: {} };
-  const act = (difficulty, more = {}) => ({ label: "x", attribute: "mental", subAttribute: "insight", axes: {}, tags: [], difficulty, ...more });
-  const odds = (a, who = maren) => { const ctx = { character: who, action: a, location: null, rules }; const c = R598.successChance(ctx); return { c, lines: ctx._breakdown.components.map(x => `${x.label} ${x.value}`) }; };
-  const gate = J598.againstTerms({ id: "gk", name: "The gatekeeper" }, 2, rules), captain = J598.againstTerms({ id: "cpt", name: "Captain Arvel" }, 40, rules);
-  check("§598: ⛔ a person against an act pushes back at their level, by the same rule a job and a fight use, and says who they are",
-    gate.opposedDifficulty === J598.jobOpposition(2, rules) && captain.opposedDifficulty === J598.jobOpposition(40, rules) && captain.opposedDifficulty === 24 && gate.opposedDifficulty === 3
-    && captain.difficultySource === "Captain Arvel (level 40) against you" && captain.opposer?.level === 40 && captain.opposer?.id === "cpt", JSON.stringify([gate, captain]));
-  const levels = [1, 5, 10, 20, 34, 60, 90].map(L => J598.againstTerms({ name: "x" }, L, rules).opposedDifficulty);
-  check("§598: …the higher their level, the harder they push", levels.every((v, i) => !i || v >= levels[i - 1]) && levels[levels.length - 1] > levels[0], levels.join(" "));
-  check("§598: …and nobody on record (no level, no name) is nobody: the act rolls as before",
-    JSON.stringify(J598.againstTerms({ name: "x" }, 0, rules)) === "{}" && JSON.stringify(J598.againstTerms(null, 30, rules)) === "{}" && JSON.stringify(J598.againstTerms({ name: "" }, 30, rules)) === "{}");
-  const hard = odds(act("hard")), vsGate = odds(act("hard", gate)), vsCaptain = odds(act("hard", captain));
-  check("§598: they stand beside the band, on the receipt by name: talking past a level-2 gatekeeper and a level-40 captain are no longer the same roll",
-    vsGate.c === hard.c - 3 && vsCaptain.c === hard.c - 24 && vsCaptain.lines.includes("Captain Arvel (level 40) against you -24") && vsCaptain.lines.some(l => /^hard /.test(l)), `${hard.c} ${vsGate.c} ${vsCaptain.c} | ${vsCaptain.lines}`);
-  const green = { attributes: { mental: 1 }, subAttributes: { insight: 1 }, alignment: {}, energy: 50, skills: {} }, easyAlone = odds(act("easy"), green), easyAgainst = odds(act("easy", captain), green);
-  const ownAgainst = odds(act("normal", { ownWork: "trade", ...captain }));
-  check("§598: …with somebody against it an easy act has no floor, and their own trade is not made easy (P6 and P17: 'never with an opponent in it')",
-    easyAlone.c === 65 && easyAgainst.c < 65 && !easyAgainst.lines.some(l => /at least/.test(l)) && !ownAgainst.lines.some(l => /your own work/.test(l)), `${easyAlone.c} ${easyAgainst.c} | ${ownAgainst.lines}`);
-  check("§598: the app weighs who is against it in ONE place, and the button, its order and the roll all read it",
-    /function againstOf\(c\) \{/.test(A598) && /return againstTerms\(who, bandLevelOf\(who\.id\), CONTENT\.rules\);/.test(A598)
-    && (A598.match(/Object\.assign\(action, choiceRoll\(c\), noveltyOf\(c\), choiceCritTerms\(c\), againstOf\(c\)\);/g) || []).length === 2
-    && /\.\.\.choiceCritTerms\(choice\),\n\s*\.\.\.againstOf\(choice\),/.test(A598));
+  const GM598 = await import("../engine/gm.js"), J598 = await import("../engine/jobs.js");
+  const A598 = rd("app.js"), G598 = rd("engine/gm.js");
+  check("§598: the app finds who is against it in ONE place, and the button, its order and the roll all read it",
+    /function againstOf\(c\) \{/.test(A598) && (A598.match(/Object\.assign\(action, choiceRoll\(c\), noveltyOf\(c\), choiceCritTerms\(c\), againstOf\(c\)\);/g) || []).length === 2
+    && /\.\.\.choiceCritTerms\(choice\),\n\s*\.\.\.againstOf\(choice\),/.test(A598) && typeof J598.againstTerms === "undefined");
   check("§598: …never the player, never a companion at their side, never inside a fight (its foe is on the dice already), and by id or by name",
     /if \(!raw \|\| \/\^\(\?:null\|none\|nobody\|no one\)\$\/i\.test\(raw\) \|\| activeEnc\(\)\) return \{\};/.test(A598)
     && /who = here\.find\(p => String\(p\.id\) === raw\) \|\| resolveByName\(raw, here\);/.test(A598)
     && /String\(who\.id\) === "player" \|\| activeCompanions\(character, CONTENT\.companions\)\.some\(x => String\(x\.id\) === String\(who\.id\)\)\) return \{\};/.test(A598));
-  check("§598: the button says who is in the way, and what they take off it unless the character can't tell how hard it is",
-    /if \(action\.opposer\) abilityHtml \+= `<span class="spend-tag against-tag" title="\$\{esc\(action\.opposer\.name\)\}, level \$\{action\.opposer\.level\}, is working against this/.test(A598)
-    && /\$\{mind808\?\.depth === "muddled" \? "" : `: \$\{action\.opposedDifficulty\} off your chance`\}/.test(A598));
   const typed = GM598.sanitizeIntent({ label: "talk my way past", attribute: "social", difficulty: "hard", against: "Captain Arvel" }, { abilities: [] }, "I talk my way past the captain");
   const none = GM598.sanitizeIntent({ label: "x", attribute: "social", difficulty: "normal", against: "none" }, { abilities: [] }, "x");
   check("§598: the GM names them on a choice and the parser on a typed act; a typed act carries the name to the roll",
     /"difficulty": "very easy\|easy\|normal\|hard\|very hard", "against": null, "intentTags"/.test(G598) && !/"opposedDifficulty": null/.test(G598)
-    && /put their \[id\] or name in "against": the engine weighs them by their level, beside the band/.test(G598)
     && /"against": "the name of a present person working against this act/.test(G598)
     && typed.against === "Captain Arvel" && none.against === null && /against: intent\.against \|\| null,/.test(A598), `${typed.against} ${none.against}`);
   check("§598: ⛔ the band is the task's and the ground's, never lowered for how good the character is: their attribute, training and craft count that already",
     /Judge the band by the task and the ground, never by how good THIS character is at it: their attribute, training and craft already count that/.test(G598)
     && !/Judge the band against THIS character/.test(G598) && !/their own trade is easier for them than for anyone else/.test(G598));
+}
+
+/* ═════ §599 — AN ACT AGAINST A PERSON IS AN OPPOSED CHECK, ROLLED AS A FIGHT'S EXCHANGE IS (CCODE-916) ═════ */
+// Erik 12-15, of CCODE-915's 0.6-a-level push: "the equal should follow the rules of the opposed checks in fight and challenges." A level-13 character read 95
+// with a level-12 against them. Now each side stacks its own odds and rolls its own d100, and the bigger margin wins, totals taken before the cap (CCODE-40).
+console.log("\n── §599 · an act against a person is an opposed check, rolled as a fight's exchange is (CCODE-916) ──");
+{
+  const O599 = await import("../engine/opposed.js"), R599 = await import("../engine/resolve.js"), SB599 = await import("../engine/skill_battle.js");
+  const rules = rj("content/packs/core/rules/resolution.json"), A599 = rd("app.js"), G599 = rd("engine/gm.js"), O599s = rd("engine/opposed.js");
+  const rw = a => O599.resistWith(a);
+  check("§599: they resist WITH what fits: a lie or a hidden step is seen through (insight), being moved is stood against (presence), anything else is met on its own ground",
+    rw({ tags: ["deceive"] }).subAttribute === "insight" && rw({ tags: ["sneak"] }).subAttribute === "insight" && rw({ tags: ["persuade"] }).subAttribute === "presence"
+    && rw({ tags: ["threaten"] }).subAttribute === "presence" && rw({ attribute: "physical", subAttribute: "agility", tags: ["travel"] }).subAttribute === "agility"
+    && rw({ tags: ["persuade"] }).how === "standing firm" && rw({ tags: ["lie"] }).how === "seeing through it");
+  const even = [20, 45, 70, 95, 130].map(s => O599.opposedOdds(s, s, rules).pct), up = O599.opposedOdds(60, 80, rules), down = O599.opposedOdds(80, 60, rules);
+  check("§599: ⛔ EQUALS MEET AT EVEN ODDS AT ANY LEVEL, as in a fight: the chance is your margin beating theirs, priced exactly as the fight's own estimate",
+    even.every(p => p === 50) && up.pct < 50 && down.pct > 50 && up.pct + down.pct === 100
+    && O599.opposedOdds(57, 81, rules).pct === SB599.estimateExchange({ myStack: 57, theirStack: 81, fogTier: 3, sb: {} }).pct, `${even} ${up.pct} ${down.pct}`);
+  const odd = O599.opposedOdds(70, 70, rules);
+  check("§599: …and a narrow loss, inside the partial band, is the partial: the five ways it lands keep their meaning", odd.partialPct > 0 && odd.pct + odd.partialPct < 100 && Math.abs(odd.win + odd.partial + odd.lose - 1) < 1e-9);
+  const person = { name: "Captain Arvel", short: "Arvel", sheet: { attributes: { social: 5, mental: 4 }, subAttributes: { presence: 6, insight: 4 } },
+    skills: [{ id: "a", attribute: "social", subAttribute: "presence", rank: 2 }, { id: "b", attribute: "mental", subAttribute: "insight", rank: 3 }] };
+  const stand = O599.resistStack(person, { tags: ["persuade"] }, rules), bare = O599.resistStack({ ...person, skills: [] }, { tags: ["persuade"] }, rules);
+  check("§599: THEIR side is their own odds at resisting, from their own sheet and their best craft on that ground, with no band (the band is the task's)",
+    stand.subAttribute === "presence" && stand.rank === 2 && stand.raw === bare.raw + 2 * rules.baseChance.abilityLevelBonus && !stand.breakdown.components.some(c => /easy|normal|hard/.test(c.label)), JSON.stringify([stand.raw, bare.raw, stand.rank]));
+  const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, d = n => (n - 1) / 100 + 0.0001;
+  const me = { character: { attributes: { social: 6 }, subAttributes: { presence: 6 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "social", subAttribute: "presence", tags: ["persuade"], axes: {}, difficulty: "normal", opposer: { id: "cpt", name: "Captain Arvel", level: 12 } }, location: null, rules };
+  const mine = R599.successChance({ ...me }), them = { ...stand, raw: mine, chance: mine, id: "cpt", name: "Captain Arvel", level: 12 };
+  const win = O599.resolveOpposed({ ...me }, them, seq([d(30), d(50), d(99)])), near = O599.resolveOpposed({ ...me }, them, seq([d(50), d(40), d(99)])), lost = O599.resolveOpposed({ ...me }, them, seq([d(90), d(20), d(99)]));
+  check("§599: ROLLED as a fight's exchange: each side's d100 against its own number, and whoever beats theirs by more wins; a narrow loss is partial",
+    win.degree === "success" && win.opposed.myMargin === mine - 30 && win.opposed.margin === mine - 50 && near.degree === "partial" && lost.degree === "failure"
+    && win.opposed.name === "Captain Arvel" && win.opposed.level === 12 && win.opposed.roll === 50 && win.opposed.resist === "presence" && win.opposed.how === "standing firm" && win.chance === mine,
+    `${win.degree} ${near.degree} ${lost.degree} ${JSON.stringify(win.opposed)}`);
+  let s = 7; const rng = () => ((s = (s * 16807) % 2147483647) / 2147483647); let wins = 0; const N = 20000, them2 = { ...them, raw: mine + 15 };
+  for (let i = 0; i < N; i++) if (/success/.test(O599.resolveOpposed({ ...me }, them2, rng).degree)) wins++;
+  const want = O599.opposedOdds(mine, mine + 15, rules).pct;
+  check("§599: …and over 20,000 rolls it lands as often as the button says", Math.abs(Math.round(wins / N * 100) - want) <= 2, `${Math.round(wins / N * 100)} vs ${want}`);
+  const green = { attributes: { social: 1 }, subAttributes: { presence: 1 }, alignment: {}, energy: 50, skills: {} };
+  const easyAlone = R599.successChance({ character: green, action: { label: "x", attribute: "social", subAttribute: "presence", tags: [], axes: {}, difficulty: "easy" }, location: null, rules });
+  const easyAgainst = R599.successChance({ character: green, action: { label: "x", attribute: "social", subAttribute: "presence", tags: [], axes: {}, difficulty: "easy", opposer: { id: "x", name: "x" } }, location: null, rules });
+  check("§599: with somebody rolling against it an easy act has no floor and their own trade is not made easy (P6, P17: 'never with an opponent in it')", easyAlone === 65 && easyAgainst < 65, `${easyAlone} ${easyAgainst}`);
+  check("§599: the button, its order and the roll read ONE answer: the odds of beating them, and the roll is the opposed roll for whoever does the work; the asking never is",
+    /const alone = successChance\(ctx\), them = action\.opposer \? themFor\(action\) : null;/.test(A599) && /const odds = opposedOdds\(ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A599) && /return odds\.pct;/.test(A599)
+    && /const them916 = !refused874 && action\.opposer \? themFor\(action\) : null, roll916 = ctx => \(them916 \? resolveOpposed\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A599)
+    && /helper874 \? roll916\(\{ character: helper874\.body/.test(A599) && /aptitudeMods: \{\} \}\) : roll916\(\{ character, action, location/.test(A599)
+    && /partialBand: action\._contest \? action\._contest\.partialPct : rules\.d100\?\.partialBand/.test(A599));
+  check("§599: the receipt says who rolled against it, both rolls, and who beat theirs; the button says how they resist and how often you beat them",
+    /function opposedLineHtml\(r\) \{/.test(A599) && /\$\{ask896\}\$\{opposedLineHtml\(r\)\}/.test(A599) && /You \$\{by\(o\.myMargin\)\}, \$\{first\} \$\{by\(o\.margin\)\}: \$\{verdict\}/.test(A599)
+    && /rolls against you\$\{k \? `, \$\{esc\(k\.them\.how\)\} with their/.test(A599) && /you beat them about \$\{k\.shown\} times in 100/.test(A599) && /shown: Math\.max\(rules\.d100\?\.floorChance \?\? 5, Math\.min\(rules\.d100\?\.ceilingChance \?\? 95, odds\.pct\)\)/.test(A599));
+  check("§599: the storyteller is told they roll as a foe in a fight does (so they stay out of the band), and who rolled against it and how it came out",
+    /they roll against the character as a foe does in a fight, so leave them out of the band/.test(G599) && !/ACTIVELY against you — a person,/.test(G599)
+    && /if \(resolution\.opposed\) block \+= `\\nAGAINST: \$\{resolution\.opposed\.name\} rolled too/.test(G599));
+  check("§599: it is the fight's own pricing, not a copy: `pDiffExceeds` from skill_battle, totals before the cap", /import \{ pDiffExceeds \} from "\.\/skill_battle\.js";/.test(O599s) && /ctx\._breakdown\?\.clampedFrom \?\? chance/.test(O599s));
 }
 
 /* ══════════ REPORT ══════════ */

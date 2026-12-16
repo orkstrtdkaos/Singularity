@@ -51,7 +51,7 @@ import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
-import { askedToDo, helperAction, theirHands, invites, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { askedToDo, helperAction, theirHands, invites, notTheirWork, fitOffered, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
@@ -240,7 +240,7 @@ import { championsFor, resolveChampion, creditChampion, championLine, sendingIsG
 import { commandSlots, bringForward, lineSplit, canRaiseBand, bandReady, raiseBand, bandStrength, bandThreat, bloodBand, recoverBand, legionClash, addContingent, musteredFrom, unitComposition, bandGaps, formLegion, disbandLegion, callCostOf, callUnit, standDown, setUnitPosture, bloodUnit, resolvedUnit, UNIT_POSTURES, setUnitLeader, leaderBonusOf, editContingent, splitContingent, combineContingents, combineCost, unitLabel, handsLine, kitSummary, bandDialsOf, onMissionWith, MELEE_TIERS } from "./engine/melee.js"; // CCODE-276: the forward pick is a UI control, per Erik's ruling
 import { groupCapability, loadBearing } from "./engine/group.js";   // CCODE-317/322: what your line covers, and who holds it alone
 import { characterPower, threatBand } from "./engine/threat.js"; // CCODE-52: built power sets the mean the encounter pool revolves around
-import { frameModel, frameSize, chaseFromFight, chaseDirection, overWords, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
+import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overWords, wouldPursue, encounterKind, collapseMode, collapseResult, collapseFloor, frameCollapsible, swingDegree, wardAgainst, wardBroken, trivializes, playerReceiptLine, FRAME_FREEFORM_CUE } from "./engine/encounterFrame.js"; // SNG-230: the ENCOUNTER FRAME — obvious kind/win/exits; frameSize routes takeover-vs-banner; chaseFromFight = the chase you flee into (§6a); collapse* = a finisher ends a collapsible foe (§6b/§7a); wardAgainst/wardBroken = a ward FORBIDS a mechanic (§7b); trivializes = the right kit VOIDS a challenge's premise (§7c). SNG-246 Fix D: playerReceiptLine = the mechanical receipt SHOWN to the player
 
 // CCODE-07: MUST match index.html's `?v=` cache stamp — tests/wiring_audit.mjs fails the build on
 // drift. It had silently sat at 1.8.104 across five ships, and it is what stamps `appVersion` on
@@ -252,7 +252,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, overWords, would
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.44";
+const APP_VERSION = "2.39.45";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13054,7 +13054,8 @@ function mindsLand(turn) {
 /** Somebody's mind was reached into against their will, and they felt it: it costs with them, and with their people. `x`: {id, craft, weight}. */
 function wrongDone(x, did) {
   const person = character.npcRegistry?.[x.id]; if (!person) return;
-  movedBecause(person, -x.weight, `you ${did}`, { day: storyDay() });   // CCODE-838: and their page says why
+  // CCODE-838: and their page says why. ⛔ AEVI P143: in this scene and this beat; the beat's number goes up when it is weighed, after this, so it is the next one
+  { const at = regardAt(character); movedBecause(person, -x.weight, `you ${did}`, { day: storyDay(), scene: at.scene, turn: (Number(character._regard?.n) || 0) + 1 }); }
   const people = [person.tradition, person.traditionId, CONTENT.npcs?.[x.id]?.tradition].find(p => p && CONTENT.traditionIndex?.byId?.[p]);
   if (people) applyStandingOps(character, [{ people, delta: -Math.min(3, x.weight), why: `${x.craft} used on ${person.name}’s mind, against their will` }], { rules: CONTENT.rules, knownPeople: new Set(Object.keys(CONTENT.traditionIndex.byId)), day: absoluteWorldDay() });
   character._stepAsides = [...(character._stepAsides || []), `${person.name} felt it: you ${did}. They won’t forget whose it was${people ? `, and neither will the ${traditionLabel(people)}` : ""}`].slice(-4);
@@ -13164,6 +13165,8 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     const secrets = secretsOf(mine, { here: people, open: lookedInto?.won ? [lookedInto.who] : [], drives: CONTENT.npcInteriority?.npcs || {}, day: absoluteWorldDay(), rung: mindRung });
     if (casesNow()) secrets.push(...caseSecrets(mine, { quests: questsNow(), but: (turn.threadOps || []).map(u => String(u?.id || "").toLowerCase()) }));   // CCODE-824: nor may it give away what lies behind an open question
     const list = recordFor(mine, spelled(turn.narration, turn.names), { secrets, gave: gave.map(t => t.text), here: [...people.map(p => p.name), ...walkingHere()].filter(Boolean), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
+    // ⛔ AEVI P144b (F355): a gap Marrow hopped through, told packed with stone one beat later, passed: nobody had filed that it was open. What the last telling showed goes along, in full
+    { const last = [...sceneTurns].reverse().find(t => t?.narration && t.narration !== turn.narration); if (last) list.push({ text: `THE LAST TELLING${last.day != null ? ` (day ${last.day})` : ""} showed: ${smartClamp(String(last.narration).replace(/\s+/g, " "), 1800)}`, day: last.day ?? null, tense: "is", from: "told", told: true }); }
     // ⛔ CCODE-907 (§18): the open questions in front of the character go along, each with the clues its file holds, so a clue the telling makes up is caught
     const cases = casesNow() ? [...openCases(mine)].sort((a, b) => (b.on ? 1 : 0) - (a.on ? 1 : 0)).slice(0, CASE.told).map(r => ({ id: r.id, ask: r.ask, clues: (r.clues || []).map(c => c?.what).filter(Boolean) })) : [];
     if (list.length < CHECK.few && !cases.length) return;
@@ -13246,8 +13249,20 @@ function comeToThink(turn, { resolution = null, words = "" } = {}) {
     askRegard(mine, rows, { words: did, degree: resolution?.degree || null, told: spelled(turn.narration || "", turn.names), quests, counted: counted.filter(m => m.by).map(m => `${m.name}: ${m.how}`) }).then(r => {
       const w = weigh(mine, rows, r, at); regardKept(mine, { r, ...w }); if (r.error) console.warn(`[regard] ${r.error}. The rule decided.`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
+      if (character === mine) paintWhoIsHereBands();   // AEVI P151
     });
   } catch (err) { console.warn("[regard] not weighed:", err?.message || err); }   // it never costs a beat
+}
+/** ⛔ AEVI P151 (F371): what somebody makes of you lands after the page is drawn (`askRegard` above), and the list said "neutral" beside a card that said "friendly".
+ *  Each band in the who's-here list is written again in place from the registry, so the row's buttons stay wired. */
+function paintWhoIsHereBands() {
+  try {
+    for (const band of document.querySelectorAll('details[data-sec="whoshere"] .known-npc .rep-band[data-label]')) {
+      const id = band.closest(".known-npc")?.querySelector("[data-entity^='npc:']")?.dataset.entity?.slice(4), rec = id ? character?.npcRegistry?.[id] : null; if (!rec) continue;
+      const was = band.dataset.label, now = relationshipLabel(rec); if (!was || now === was) continue;
+      band.textContent = band.textContent.replace(was, now); band.title = band.title.replace(was, now); band.dataset.label = now;
+    }
+  } catch (err) { console.warn("[regard] the list wasn't repainted:", err?.message || err); }
 }
 /** On a person's page: what has moved them, and the want behind it. ⛔ A want they hide isn't named to the player; in developer play everything is, with what was held back. */
 function regardHtml(rec) {
@@ -13664,6 +13679,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   try {
     applyTurn(result.turn, resolution, playerWords, { settled });
     growOwnCraftsAfter();   // ⛔ CCODE-847: one person who stays gets the crafts the story has shown them, after the beat
+    if (result.turn?._encounterOver && activeEnc()) { const e = activeEnc(); e.state.status = "ended"; character.activeEncounter = { defId: e.def.id, state: e.state }; endEncounter(result.turn._encounterOver); delete result.turn._encounterOver; }   // AEVI P140
     // SNG-231 §2 (resilience): applyStep ISOLATED each op-group, so applyTurn completed even if one threw — the
     // turn stood AND every OTHER op (crucially newEncounter, so a duel starts) landed. Surface which group(s) were
     // lost, named, so it's diagnosable and the GM restates them next beat — without the old abort-cascade.
@@ -14995,7 +15011,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // rendered in the Purse block, because a console warning is not "reaching the player".
     character._exchangeReceipts = rec.filter(r => r && (r.ok === false || r.settled));
   });
-  if (turn.encounterOps) applyStep("encounterOps", () => { const encA = activeEnc(); if (encA) applyEncounterOps(encA.state, sanitizeEncounterOps(turn.encounterOps, encA.def, encA.state)); });
+  if (turn.encounterOps) applyStep("encounterOps", () => { const encA = activeEnc(); if (!encA) return; const ops = sanitizeEncounterOps(turn.encounterOps, encA.def, encA.state), over = ops.find(o => o.op === "over");
+    applyEncounterOps(encA.state, ops.filter(o => o.op !== "over"));
+    if (over) turn._encounterOver = over.won ? "completed" : "abandoned"; });   // ⛔ AEVI P140 (F350): the telling ended it, and nothing is left to roll. Ended once the turn has landed (endEncounter pays out and saves: not a thing to do inside applyTurn)
   // ⛔ CCODE-268 — THE DOOR PROJECTS NEVER HAD. `tickAllProjects` was wired by CCODE-239, so work BANKED —
   // against projects nothing could create. `openProject` had no caller, which is why Aevi's "Sunk Assay
   // Level 4 cannot be started" was true for months: a threshold with no way to open one is a duration that
@@ -15554,13 +15572,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // against any more: the world's own time is a separate real-time count, not days, so the fiction's
   // days and the world's count can never drift into a disagreement to paper over. A sane floor of a
   // quarter-hour stays so a beat still ticks; there is no ceiling.
-  const dayBefore = storyDay();
+  const dayBefore = storyDay(), hourBefore = storyHour() + (Number(character.clock?.part) || 0), act148 = playerWords || resolution?.action?.label || "";
   const hours = hoursOfTurn(turn, playerWords || resolution?.action?.label);
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
   if (!ask) keptByDoing(character, playerWords || resolution?.action?.label, storyHour(), { day: storyDay() });   // ⛔ CCODE-849 (F256): what they said they'd do, done
   if (!ask) comingTick(character, storyHour(), { day: storyDay() });   // CCODE-811: what has gone by with nobody saying what became of it is asked about, and not for ever
   if (!ask) markSeen(character, character.currentLocationId, turn.moveTo ? dayBefore : storyDay());   // CCODE-828: so that coming back knows how long it has been. Days on the road are days away
+  // ⛔ AEVI P148 (F365): a night the character sleeps through on their own wait ("sleep until first light") is a night's rest, as the rest button's is
+  if (!ask && !iFollow() && hours >= 5 && /\b(?:sleep|sleeps|slept|sleeping|doze|dozes|dozing|bed down|beds down|turn in|turns in|lie down|lies down)\b[^.!?]*\b(?:until|till|til)\b/i.test(act148) && waitsUntil(act148, hourBefore, stillToCome(character)) != null) { const { gained } = restBody("sleep"); countRest(character, "sleep"); if (gained) character._stepAsides = [...(character._stepAsides || []), `You slept the night through (${gained})`].slice(-4); }
   applyStep("questDeadlines", () => runQuestDeadlines(turn));   // ⛔ CCODE-459b: and a quest whose time is up ends on it
   if (declared && hours >= 2) autoVerifyLeg("b8-time", `narrative time moved ${hours}h via timeOps`); // SNG-051 auto-verify
   // BATCH-12 §3c: the company you keep earns standing with their people, on the IN-GAME DAY. Erik's
@@ -15707,7 +15727,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const subParent = findSubPlaceParent(character, moveRef);
     // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
     const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
-      && isNearStep(moveRef, ownWords(resolution?.action), `${turn.narration || ""}\n${sceneShown()}`, whoIsHereNamed());
+      && isNearStep(moveRef, ownWords(resolution?.action), `${turn.narration || ""}\n${sceneShown()}`, whoIsNearNamed());
     if (doorstep) {
       applyPlaceUpdates(character, character.currentLocationId, [{ subPlace: { name: moveRef, visited: true } }], { day: readClock(character.clock).day, resolveLocationId, locations: CONTENT.locations });
       const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
@@ -16104,8 +16124,13 @@ const modsWith = (mods, joint) => (joint && mods.soloPenalty ? { ...mods, soloPe
 /** ⛔ CCODE-885 (Aevi's P116): an offered craft put to what it doesn't do is marked a new use, so its price and its risk are the stretch's. A tag reads to a
  *  family through the craft verbs first, then the authored tag families (`DEFAULT_TAG_FAMILIES`: "investigate", "study" are KNOW). Changes the choices. */
 function stretchedOffers(choices) {
+  // ⛔ AEVI P145: first, the craft the label names, or none where it is words only
+  try { fitOffered(choices, { owned: (character.abilities || []).map(a => ({ id: a.abilityId, name: fullCatalog()[a.abilityId]?.name })), catalog: fullCatalog(), familiesOf: ab => familiesOfAbility(ab, FN_INDEX), readsPerson: ab => !!ab?.canon?.reads?.is }); } catch { /* it never costs a list */ }
   const tagFam = new Map(Object.entries(DEFAULT_TAG_FAMILIES).flatMap(([f, tags]) => tags.map(t => [t, f])));
-  try { return markStretched(choices, { held: (character.abilities || []).map(a => a.abilityId), catalog: fullCatalog(), familyOfTag: t => FN_INDEX.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => familiesOfAbility(ab, FN_INDEX) }); } catch { return 0; }
+  // AEVI P141: and what the rank they hold grants, read for its craft verbs
+  const rankOf = id => (character.abilities || []).find(a => a.abilityId === id)?.level || 1;
+  const grantsOf = (ab, id) => [ab?.description, ...(ab?.tree || []).filter(t => (t.rank || 1) <= rankOf(id)).map(t => t.grants)].filter(Boolean).join(" ");
+  try { return markStretched(choices, { held: (character.abilities || []).map(a => a.abilityId), catalog: fullCatalog(), familyOfTag: t => FN_INDEX.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => familiesOfAbility(ab, FN_INDEX), grantsOf }); } catch { return 0; }
 }
 function noveltyOf(choice) {
   const ids = [choice?.abilityId, ...(choice?.comboAbilities || [])].filter(Boolean), known = { novel: false, discoveryBonus: CONTENT.rules.novel?.discoveryBonus ?? 15 };
@@ -16190,7 +16215,7 @@ function noveltyLineHtml(r) {
   // ⛔ R7 (CCODE-864): never harder to land; it costs energy and risk, by how far it stretched the craft
   const st = novelStretch(r.action, CONTENT.rules), extra = Number(r.novelExtra) || 0;
   const cost = [extra > 0 ? `${extra} more energy` : extra < 0 ? `${-extra} less energy, for a quick mind` : null, st.widen ? `a critical failure ${st.widen} likelier` : null].filter(Boolean);
-  return `<div class="roll-energy">${r.joined?.fresh ? `${esc(r.joined.mine.name)} and ${esc(shortName(r.joined.name) || r.joined.name)}'s ${esc(r.joined.craft.name)}, joined in a way that is new to you both` : (r.action.comboAbilities || []).length > 1 ? "Two crafts joined in a way that is new to you" : "Something you haven't done before"}: ${cost.length ? `${cost.join(", and ")}; the chance is your own` : "it costs you nothing extra, and the chance is your own"}. ${noveltyPays()}</div>`;
+  return `<div class="roll-energy">${r.joined?.fresh ? `${esc(r.joined.mine.name)} and ${esc(shortName(r.joined.name) || r.joined.name)}'s ${esc(r.joined.craft.name)}, joined in a way that is new to you both` : (r.action.comboAbilities || []).length > 1 ? "Two crafts joined in a way that is new to you" : "Something you haven't done before"}${r.action.noveltyHint && !(r.action.comboAbilities || []).length ? ` (${esc(r.action.noveltyHint)})` : ""}: ${cost.length ? `${cost.join(", and ")}; the chance is your own` : "it costs you nothing extra, and the chance is your own"}. ${noveltyPays()}</div>`;
 }
 /** CCODE-758 (Aevi's U11: "a second craft in a combo shows up only as a penalty") — and what it pays, which nothing on the screen ever said. */
 function noveltyPays() {
@@ -16253,7 +16278,7 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
  *  ("ask Carol to set the rib"). Null when nobody is asked, or they are not on record to be rolled: then the player rolls, as before. */
 function workerFor(choice, action) {
   const here = peopleHere();
-  const named = choice?.doneBy && !invites(choice?.exactWords || choice?.label) ? resolveByName(choice.doneBy, here) : null;   // CCODE-896 (P125): an invitation is the player's asking
+  const named = choice?.doneBy && !notTheirWork(choice?.exactWords || choice?.label, choice.doneBy) ? resolveByName(choice.doneBy, here) : null;   // CCODE-896 (P125): an invitation is the player's asking; AEVI P131: so is a question
   const who = named || askedToDo(choice?.exactWords || choice?.label, here);
   if (!who?.id) return null;
   let person = null;
@@ -16437,7 +16462,7 @@ function showAsked() {
   const el = document.getElementById("intent-card"); if (!el) return;
   el.scrollIntoView({ block: "center" });   // §238: a waiting state, and only ever in answer to the player's own press
   el.classList.remove("look"); void el.offsetWidth; el.classList.add("look");
-  (el.querySelector(".secondary[data-intentopt]") || el.querySelector("[data-intentopt]"))?.focus({ preventScroll: true });   // Aevi's F363: the answer that changes nothing. It was the first one, "Take the road", a second Enter away
+  (el.querySelector(`[data-intentopt="${String(character?._pendingIntent?.default || "").replace(/["\\]/g, "\\$&")}"]`) || el.querySelector(".secondary[data-intentopt]") || el.querySelector("[data-intentopt]"))?.focus({ preventScroll: true });   // AEVI P149: by id, now that the default can be gold   // Aevi's F363: the answer that changes nothing. It was the first one, "Take the road", a second Enter away
 }
 /** ⛔ CCODE-898 (Aevi's P127) — what letting an encounter go is called, and what the telling is told of it. Pure but for the kind. */
 /** ⛔ CCODE-898 (Aevi's P127/F328) — "LOSING COSTS BREATH, NOT BLOOD", AND EACH LOST BEAT TOOK 2 HEALTH. A staged chase charges its stage's cost, health and all.
@@ -16476,6 +16501,18 @@ async function onChoice(choice) {
     if (kindT === "fight" && choice.encounterAction === "flee") { await beginChaseFromFight(encT.def); return; }
     if (kindT === "chase" && encT.def._chainedFrom?.kind === "fight"
         && ["flee", "yield", "abandon"].includes(choice.encounterAction)) { await beginFightFromChase(encT.def); return; } }
+  // ⛔ AEVI P140 (F350): while a chase is on, an act that isn't a way to run, hide, turn or fight, or that is somebody else's work, isn't billed as a stage. It asks first
+  { const e = activeEnc();
+    if (e && e.state?.mode !== "skill_battle" && e.def.type === "challenge" && encounterKind(e.def) === "chase" && e.state?.status !== "ended" && !choice.encounterAction) {
+      const others = !!(choice.doneBy || askedToDo(choice.exactWords || choice.label, peopleHere())), fams = choice.abilityId ? familiesOfAbility(fullCatalog()[choice.abilityId], FN_INDEX) : [];
+      if (!chaseMove(choice, fams, { others })) {
+        const after = chaseDirection(e.def) === "pursuing", chained = e.def._chainedFrom?.kind === "fight", them = e.def.opponent?.name || null;
+        character._pendingIntent = { kind: "stopRunning", default: "keep", resume: { choice },
+          act: after ? `You're still after ${them || "them"}. Let them go, to do this?` : "You're still being chased. Stop running, to do this?",
+          cost: chained ? "Stopping here, the fight starts again." : after ? "Letting them go ends the chase, and costs nothing." : "Stopping ends the chase where it stands, and costs nothing.",
+          options: [{ id: "stop", label: chained ? "Stop, and face them" : after ? "Let them go, and do it" : "Stop running, and do it" }, { id: "keep", label: after ? "Keep after them" : "Keep running" }] };
+        saveCharacter(character); redrawPlay(); showAsked(); return;
+      } } }
   // ⛔ CCODE-898 (Aevi's P127/F328) — LETTING IT GO TAKES NO ROLL. Break off was a rolled act ("Abandon the attempt", 5 energy), though `challengeStage` ends it whatever the
   //  dice say; its line read "success · no ground this beat · they're gaining", and the telling wasn't told it had ended. Now it ends in one press, costs nothing, and the GM hears who let go.
   { const e = activeEnc();
@@ -17049,7 +17086,7 @@ async function onFreeform(text) {
     trivial: !!intent.trivial,
     ownWork: intent.ownWork || null,   // ⛔ P17
     against: intent.against || null,   // ⛔ CCODE-915: who here is in the way, if anyone
-    doneBy: theirs896 ? typed896.doneBy : intent.doneBy && !invites(text) ? intent.doneBy : null, doneByCraft: typed896.doneByCraft || null, askInDoubt: !!intent.askInDoubt,   // ⛔ CCODE-874 (U55); CCODE-896 (P125): an invitation is the player's asking
+    doneBy: theirs896 ? typed896.doneBy : intent.doneBy && !notTheirWork(text, intent.doneBy) ? intent.doneBy : null, doneByCraft: typed896.doneByCraft || null, askInDoubt: !!intent.askInDoubt,   // ⛔ CCODE-874 (U55); CCODE-896 (P125): an invitation is the player's asking
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
   });
@@ -17419,6 +17456,10 @@ const sceneShown = () => [...sceneTurns.slice(-3).map(t => t?.narration || ""), 
 const ownWords = (action) => String(action?.exactWords || action?.label || "");
 /** Everybody the scene has in it, by name. */
 const whoIsHereNamed = () => (sceneState?.npcsPresent || []).map(p => (typeof p === "string" ? p : p?.name)).filter(Boolean);
+/** ⛔ AEVI P147 (F364): "back to Aubade at his winch" asked "Set out for Aubade's Winch?" though he was elsewhere in the same Wellspring, last seen there and listed under
+ *  Nearby. Who is near enough that what is theirs is near: those in the scene, and those last seen where the character stands. Not somebody last seen somewhere else. */
+const whoIsNearNamed = () => [...new Set([...whoIsHereNamed(), ...Object.values(character?.npcRegistry || {})
+  .filter(n => n?.name && n.lastSeen?.locationId && n.lastSeen.locationId === character.currentLocationId && !/^dead/i.test(n.status || "")).map(n => n.name)])];
 /** CCODE-839: a step of a quest done in a telling that stands in its place says it can be met from here. `before`: the stage each quest stood at. */
 function placesMet(r, stage, told) {
   const q = myQuests().find(x => x.id === r.questId);
@@ -17481,7 +17522,7 @@ function travelIntentOf(action) {
     const person = personDestination(ref, action, { npcRegistry: character.npcRegistry, locations: CONTENT.locations });
     if (person.isPerson) return person.destId ? { ref: CONTENT.locations[person.destId].name, name: CONTENT.locations[person.destId].name, destId: person.destId } : null;
     placeNoted("flag", ref);
-    if (isNearStep(ref, ownWords(action), sceneShown(), whoIsHereNamed())) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
+    if (isNearStep(ref, ownWords(action), sceneShown(), whoIsNearNamed())) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
     return { ref, name: titleize(ref), destId: null }; // a genuinely new PLACE — mint on arrival (SNG-117)
   }
   // (2) a GUESS from tag/phrase — must resolve to a real place to be trusted as a destination
@@ -17598,6 +17639,17 @@ async function answerIntent(optionId) {
       const typed = g.resume.choice.exactWords || null;
       saveCharacter(character);
       renderPlay(character.activeScene?.lastTurn || null, { aside: `You hold at the boundary — the road will keep.${typed ? " What you wrote is back in the box: take the road out of it, or send it again." : ""}`, typed });
+      return;
+    }
+    // ⛔ AEVI P140 (F350): stopping ends the chase with no roll, and the act goes ahead as an act; keeping on leaves the chase as it is, and what was typed goes back
+    if (g.kind === "stopRunning") {
+      const e = activeEnc(), choice = g.resume.choice;
+      if (optionId !== "stop" || !e) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, { aside: "You keep going.", typed: choice.exactWords || null }); return; }
+      if (e.def._chainedFrom?.kind === "fight") { saveCharacter(character); await beginFightFromChase(e.def); return; }
+      const rr = challengeStage(e.state, e.def, { action: { label: choice.label, intentTags: [] }, degree: "auto", roll: null, chance: null }, CONTENT.rules, { abandon: true });
+      character.activeEncounter = { defId: e.def.id, state: rr.state }; endEncounter(rr.outcome || "abandoned");
+      const stopped = `THE CHASE IS OVER: ${character.name || "the character"} ${chaseDirection(e.def) === "pursuing" ? "let them go" : "stopped running"} before this act, with no roll and no cost. Say so in a line, then tell the act; the chase does not start again.`;
+      await onChoice({ ...choice, intentNote: [choice.intentNote, stopped].filter(Boolean).join("\n") });
       return;
     }
     const choice = { ...g.resume.choice };
@@ -24252,6 +24304,7 @@ function renderLevelUp(status = "") {
   // ⛔ CCODE-903 (Aevi's P38): a sentence that claims what the points can't pay for is dropped, from a fresh read and a kept one alike, by the points held now
   const costsNamed = s => reachableNow.filter(a => a?.name && String(s || "").toLowerCase().includes(a.name.toLowerCase())).map(a => ({ name: a.name, cost: suggCost(a.id) }));
   const trueToPoints = s => pointsTrue(s, costsNamed(s), sp);
+  const countsGone = s => pointsMoved ? String(s || "").split(/(?<=[.!?])\s+/).filter(x => !COUNTS_139.test(x)).join(" ").trim() : s;
   const reasonedPicksHTML = (picks0, note0) => { const picks = picks0.map(p => ({ ...p, why: trueToPoints(p.why) })), note = trueToPoints(note0); return `<h3 class="codex-title" style="font-size:15px">✨ Suggested for you <span class="hint" style="text-transform:none">— reasoned from how you actually play</span></h3>
     ${picks.map(p => { const ab = cat0[p.abilityId]; const c = suggCost(p.abilityId); const ec = (() => { try { return effectiveEnergyCost(ab, character, rules); } catch { return ab?.energyCost ?? null; } })();
       return `<div class="cs-ability sug-row">
@@ -24266,7 +24319,9 @@ function renderLevelUp(status = "") {
   const cachedPicks = (sc && sc.level === character.level && !strippedSince) ? (sc.picks || []).filter(p => reachableNow.some(a => a.id === p.abilityId)) : [];
   const useCachedSuggest = cachedPicks.length > 0;
   // CCODE-794 (Aevi's F90): kept for a whole level, the note went on saying four crafts sat unused after she had used them. It goes when a craft it names has been used since.
-  const noteHolds = !(character.abilities || []).some(a => (character.practice?.uses?.[a.abilityId] || 0) !== (sc?.uses?.[a.abilityId] ?? -1) && cat0[a.abilityId]?.name && String(sc?.note || "").includes(cat0[a.abilityId].name));
+  // ⛔ AEVI P139 (F349): and when the points have changed since it was written, the note goes, and so does any reason's sentence that counts them ("leaves the other point free", with one left)
+  const pointsMoved = !!sc && sc.points !== sp, COUNTS_139 = /\b(?:points?|pts?)\b|\bsecond pick\b|\broom for\b|\btogether cost/i;
+  const noteHolds = !pointsMoved && !(character.abilities || []).some(a => (character.practice?.uses?.[a.abilityId] || 0) !== (sc?.uses?.[a.abilityId] ?? -1) && cat0[a.abilityId]?.name && String(sc?.note || "").includes(cat0[a.abilityId].name));
   if (useCachedSuggest) wheelRecommended = new Set(cachedPicks.map(p => p.abilityId));
 
   chrome(`<div class="screen">
@@ -24277,7 +24332,7 @@ function renderLevelUp(status = "") {
     ${(() => {
       // SNG-218 §2: a reasoned read already taken at THIS level → show it straight from cache (no spinner, no
       // re-call). Persists across leave/return until the next level (Erik's ask).
-      if (useCachedSuggest) return `<div class="cs-block sug-block" id="lvl-suggest">${reasonedPicksHTML(cachedPicks, noteHolds ? sc?.note : "")}</div>`;
+      if (useCachedSuggest) return `<div class="cs-block sug-block" id="lvl-suggest">${reasonedPicksHTML(cachedPicks.map(p => ({ ...p, why: countsGone(p.why) })), noteHolds ? sc?.note : "")}</div>`;   // AEVI P139
       // no cached read → the INSTANT heuristic (also the §2 fallback if the LLM call fails), plus a SPINNER while
       // the reasoned read comes in (Erik: "it takes a minute — show a spinner"). Reads reachableNow (the §1 gate).
       const cov = functionCoverage(character, fullCatalog(), FN_INDEX);
@@ -24409,7 +24464,7 @@ function renderLevelUp(status = "") {
       wheelRecommended = new Set(picks.map(p => p.abilityId)); // SNG-218 §3: the reasoned picks light up ON the wheel
       // SNG-218 §2: cache this reasoned read at the CURRENT level so it persists across leave/return until a new
       // level grants another (Erik's ask); save so it survives a reload too.
-      character._suggestCache = { level: character.level, picks: picks.map(p => ({ abilityId: p.abilityId, why: p.why, fit: p.fit })), note: res?.note || "", uses: Object.fromEntries((character.abilities || []).map(a => [a.abilityId, usesMap[a.abilityId] || 0])) };
+      character._suggestCache = { level: character.level, picks: picks.map(p => ({ abilityId: p.abilityId, why: p.why, fit: p.fit })), note: res?.note || "", uses: Object.fromEntries((character.abilities || []).map(a => [a.abilityId, usesMap[a.abilityId] || 0])), points: character.skillPoints || 0 };
       try { saveCharacter(character); } catch { /* the cache is a convenience */ }
       const show = () => { box.style.display = ""; box.innerHTML = reasonedPicksHTML(picks, res?.note); bindLearn(); }; // shared renderer — carries the skill-point cost (Erik's ask)
       // ⛔ CCODE-749 (Aevi's F30): it swapped the rows under her pointer and her first Learn landed on nothing. The line that said "reasoning…" says
@@ -32567,7 +32622,7 @@ function renderPlay(turn, opts = {}) {
         const shown = merged ? wholeNameFor(merged, character) : null;
         return shown?.whole || shownName(p);
       };
-      const row = (p, extra = "") => `<div class="known-npc"><span class="npc-name entity-hover" ${p.id ? `data-entity="npc:${esc(p.id)}"` : ""} title="${esc(wholeName(p))}${titleOf(p) ? ` — ${esc(titleOf(p))}` : ""}">${esc(shownName(p))}${titleOf(p) ? ` <span class="hint">· ${esc(titleOf(p))}</span>` : ""}</span><span class="rep-band ${p.bondType === "romantic" ? "trusted" : ""}" title="${esc(p.label)}${esc(extra)}">${esc(p.label)}${extra}</span>${peopleCtl(p)}</div>`;
+      const row = (p, extra = "") => `<div class="known-npc"><span class="npc-name entity-hover" ${p.id ? `data-entity="npc:${esc(p.id)}"` : ""} title="${esc(wholeName(p))}${titleOf(p) ? ` — ${esc(titleOf(p))}` : ""}">${esc(shownName(p))}${titleOf(p) ? ` <span class="hint">· ${esc(titleOf(p))}</span>` : ""}</span><span class="rep-band ${p.bondType === "romantic" ? "trusted" : ""}" data-label="${esc(p.label)}" title="${esc(p.label)}${esc(extra)}">${esc(p.label)}${extra}</span>${peopleCtl(p)}</div>`;
       const body = `${partners.length ? `<div class="partner-adjacent" style="margin-bottom:6px">${partners.map(p => `<div class="known-npc partner"><span class="npc-name entity-hover" ${p.id ? `data-entity="npc:${esc(p.id)}"` : ""} title="${esc(shownName(p))}">❤ ${esc(shownName(p))}</span><span class="rep-band trusted" title="A committed partner — with you in all but the mechanics · ${esc(p.label)}">${esc(p.label)} · with you</span>${peopleCtl(p)}</div>`).join("")}</div>` : ""}${rep ? `<div style="margin-bottom:4px"><span class="rep-band ${rep.band}">${rep.band} (${rep.score})</span></div>` : ""}${hereRest.length ? hereRest.map(p => row(p)).join("") : (partners.length ? "" : `<span class="insight">no one you know is here right now</span>`)}`;
       return `<details class="sidebar-sec" data-sec="whoshere"${sectionOpen("whoshere", true) ? " open" : ""}><summary><span class="sec-title">${esc(location.name)} — who's here</span>${rep ? ` <span class="sec-sum">· ${rep.band}</span>` : ""}</summary><div class="sec-body">${body}</div></details>`;
     })()}
@@ -33148,6 +33203,7 @@ function renderPlay(turn, opts = {}) {
         // ⛔ CCODE-379: "how hard" prices the sub the roll will use · ⛔ CCODE-415: and the novelty and crit terms the roll will pay
         Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c), againstOf(c));
         const chance = chanceOnCard(c, action, { location, rules, mods, sp });
+        if (c.from === "reach" && Number.isFinite(Number(chance)) && Number(chance) >= 80) delete c.from;   // ⛔ AEVI P149 (F366): "A reach: not what you're best at" over 95 in a hundred. At 80 or better it isn't one
         const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-915: who is in the way, said on the button, and what they take off it when the character can read it

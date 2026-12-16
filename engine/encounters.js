@@ -870,7 +870,11 @@ IT IS NOT A PERSON. It has no stance, no footing, no face, no intent, and it doe
   if (kind === "chase") { const dir = chaseDirection(def), them = def.opponent?.name || "them";
     sides = [sides, dir === "pursuing" ? `WHO RUNS: ${them} is running, and the character is chasing. Winning is closing the gap; losing is losing ${them === "them" ? "them" : "sight of them"}.`
       : dir === "fleeing" ? `WHO RUNS: the character is running, and ${them === "them" ? "it is" : `${them} is`} chasing them. Winning is getting clear; losing is being caught.`
-      : "WHO RUNS: not settled. Say it plainly in the first line: who is running, and who is chasing."].filter(Boolean).join("\n"); }
+      : "WHO RUNS: not settled. Say it plainly in the first line: who is running, and who is chasing."].filter(Boolean).join("\n");
+    // ⛔ AEVI P140 (F350): told "Progress: 2/3 stages", the telling sent the boar round the bend and moved on. While a stage is left, the one chasing is still there
+    if (state.status !== "ended" && state.type === "challenge" && (state.stagesDone?.length ?? 0) < (def.stages?.length ?? 0)) sides += dir === "pursuing"
+      ? `\nNOT OVER: ${them} is still ahead of the character when this telling ends, and every choice is a way to keep after them, cut them off, or let them go. If your telling ends it, send encounterOps op "over" ("won": false if ${them === "them" ? "they get" : `${them} gets`} clean away).`
+      : `\nNOT OVER: ${them === "them" ? "whatever is chasing them" : them} is still after the character when this telling ends, and every choice is a way to run, hide or turn. If your telling ends it (it gives up, is shaken off, is stopped), send encounterOps op "over".`; }
   const events = roundResult?.events?.length ? `This round: ${roundResult.events.join(" ")}` : "";
   // SNG-230 §6b/§7a: a FINISHER attempt — narrate the one-beat COLLAPSE, or the botched finisher MORPH (it
   // hardens; the thing knows you tried). The mechanical state already moved; this only shapes the narration.
@@ -900,6 +904,8 @@ export function sanitizeEncounterOps(ops, def, state) {
       out.push({ op: "complication", text: smartClamp(String(o.text), 160) }); // SNG-152
       continue;
     }
+    // ⛔ AEVI P140 (F350): the telling ended the chase; the engine closes it, with no further roll. Won unless it says the character lost it
+    if (o?.op === "over" && def?.type === "challenge" && encounterKind(def) === "chase" && state?.status !== "ended") { out.push({ op: "over", won: o.won !== false }); continue; }
     if (o?.op === "tactic" && o.tag && def?.opponent) {
       const tag = String(o.tag).slice(0, 40);
       if ((def.opponent.tacticTags || []).includes(tag) || (def.opponent.tacticTags || []).length === 0) {

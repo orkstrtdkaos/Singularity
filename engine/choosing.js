@@ -173,18 +173,49 @@ export function cleanBraids(choices, held = []) {
  *  one craft waited on the GM to say so. When the act's own words name what it is for (its `intentTags`, read to families through the craft verbs
  *  and the authored tag families: `familyOfTag`) and a craft they hold does none of that (`familiesOf`), it is a stretch, and priced as one: the
  *  rules' own default for one craft ("real"). A tag that names no family ("careful", "risky") decides nothing. Changes the choices; returns how many. */
-export function markStretched(choices, { held = [], catalog = {}, familyOfTag = () => null, familiesOf = () => [] } = {}) {
+// ⛔ AEVI P141 (F351): five of five Solved Route offers were marked new, tagged "scout" or "plan" (read as KNOW) for a craft that works the way through (MOVE); Physician's Tome
+//  with "craft" (any careful work); Quiet the Room with "comfort" (read as RESTORE) to take the fear out of a quiet. A tag is a hint at what the act is for, so these read to
+//  more than one family, and some to none; and an act whose words share a craft verb with what the rank held grants is that craft's own work.
+const TAG_ALSO = { scout: ["MOVE"], plan: ["KNOW", "MOVE"], comfort: ["INFLUENCE"], calm: ["INFLUENCE"], reassure: ["INFLUENCE"] }, TAG_NONE = new Set(["craft", "careful", "risky"]);
+//  The act's verb is the label's own first word ("Work out the way…"), held against every word of what the rank grants, both stemmed. A shared noun ("a line") decides nothing.
+const stem = w => String(w || "").toLowerCase().replace(/(?:ing|ed|es|s)$/, "");
+const headVerb = label => stem(String(label || "").replace(/^[\s"“]+/, "").replace(/^(?:i|then|quietly|carefully|slowly)\s+/i, "").match(/^[a-z]+/i)?.[0]);
+export function markStretched(choices, { held = [], catalog = {}, familyOfTag = () => null, familiesOf = () => [], grantsOf = () => "" } = {}) {
   const mine = new Set(arr(held).map(String)); let n = 0;
   for (const c of arr(choices)) {
     if (!c?.abilityId || c.novel || arr(c.comboAbilities).length > 1 || !mine.has(String(c.abilityId))) continue;
     const ab = catalog[c.abilityId]; if (!ab) continue;
-    const want = new Set(arr(c.intentTags).map(t => familyOfTag(String(t).toLowerCase().trim())).filter(Boolean)), has = new Set(arr(familiesOf(ab)));
+    const tags = arr(c.intentTags).map(t => String(t).toLowerCase().trim()).filter(t => !TAG_NONE.has(t));
+    const want = new Set(tags.flatMap(t => [familyOfTag(t), ...(TAG_ALSO[t] || [])]).filter(Boolean)), has = new Set(arr(familiesOf(ab)));
     if (!want.size || !has.size || [...want].some(f => has.has(f))) continue;
+    const verb = headVerb(c.label); if (verb && verb.length >= 3 && (String(grantsOf(ab, c.abilityId)).toLowerCase().match(/[a-z]+/g) || []).some(w => stem(w) === verb)) continue;
     c.novel = true; n++;
   }
   return n;
 }
 
+/** ⛔ AEVI P145 (F357, F361) — A CHOICE CARRIES THE CRAFT IT USES, OR NONE. "Ask her, as a keeper of closings, whether a seal like that was ever meant to be opened again ✦ Physician's
+ *  Tome"; "Tell her what Marrow said… and offer to sit the dark out ✦ Attended End"; "Listen… with Feeling-Sense ✦ Under-Song"; and "Ask Motet what… ✦ Feeling-Sense" two beats after
+ *  she said "I'd rather you asked". The craft sets the number and the price and takes the practice. When the label names a craft they hold, that is the craft. Words only (asking,
+ *  telling, offering) with no looking in them carry no craft but one that moves people; and "Ask {somebody}" never carries one that reads a person, unless the label says it looks.
+ *  `owned`: [{id, name}]. Changes the choices (`craftOff` keeps what came off); returns how many were changed. Pure. */
+const SAYING = /^(?:ask|asks|tell|tells|say|says|offer|offers|explain|describe|share|answer|promise|thank|admit|confide|greet|question|put (?:it|this|that) to|let (?:her|him|them) know)\b/i;
+const LOOKS = /\b(?:read|reads|reading|watch|watches|look|looks|study|studies|sense|senses|feel for|search|scan|listen for|mark how|note how|see whether|see if)\b/i;
+const nameRx = n => new RegExp(`(?:^|[^a-z])${escRx(String(n).toLowerCase().replace(/[’']/g, "'"))}(?:[^a-z]|$)`);
+export function fitOffered(choices, { owned = [], catalog = {}, familiesOf = () => [], readsPerson = () => false } = {}) {
+  let n = 0;
+  for (const c of arr(choices)) {
+    const label = String(c?.label || "").replace(/^[\s"“]+/, ""), low = label.toLowerCase().replace(/[’']/g, "'"); if (!label || arr(c.comboAbilities).length > 1) continue;
+    const named = arr(owned).filter(o => o?.name && String(o.name).length >= 4 && nameRx(o.name).test(low)).sort((a, b) => b.name.length - a.name.length)[0];
+    if (named) { if (c.abilityId !== named.id) { if (c.abilityId) c.craftOff = c.abilityId; c.abilityId = named.id; delete c.novel; n++; } continue; }
+    if (!c.abilityId) continue;
+    const ab = catalog[c.abilityId], fams = arr(familiesOf(ab)), looks = LOOKS.test(label);
+    const off = (/^ask\b/i.test(label) && readsPerson(ab) && !looks) || (SAYING.test(label) && !looks && !fams.includes("INFLUENCE"));
+    if (!off) continue;
+    c.craftOff = c.abilityId; delete c.abilityId; delete c.comboAbilities; delete c.spend; delete c.energyCost; delete c.novel; delete c.stretch; n++;
+  }
+  return n;
+}
 /** ⛔ CCODE-809 (Aevi's F201) — IS THAT THEIRS TO SAY, OR THE PLAYER'S QUESTION PUT IN THEIR MOUTH? "Ask Marrow what is ending on the stair" came back with Marrow saying "What is ending on the east stair?", and "Ask Hessa…" with
  *  Hessa saying "Does his face mean anything to you, Hessa?". Theirs when they don't speak to themselves by name, and when a choice that is asking THEM doesn't have them ask it. Pure. */
 export function theirOwnWords(label, says, name) {
@@ -221,8 +252,10 @@ export function noteChoices(character, choices, ways, { theirs = 0, reach = 0 } 
   if (!ways?.strong?.length) return null;
   const good = new Set(ways.strong.map(([k]) => k)), crafts = new Set(ways.best.map(c => c.id)), fits = c => good.has(c.subAttribute) || crafts.has(c.abilityId);
   const top = Math.max(...own.map(c => BANDS.indexOf(String(c.difficulty).replace(/_/g, " ")))), log = character._choiceFit || { turns: 0, choices: 0, fitting: 0, hardestFits: 0, withCompany: 0, theirs: 0, reach: 0 };
+  const craftOff = own.filter(c => c.craftOff && !c.abilityId).length;   // ⛔ AEVI P145: offered with a craft it didn't use, and given plain
+  const against = own.filter(c => c.against && !/^(?:null|none|nobody|no one)$/i.test(String(c.against).trim())).length;   // ⛔ AEVI P137 (F347): how many offered choices name somebody against them, and in how many lists
   return character._choiceFit = { turns: log.turns + 1, choices: log.choices + own.length, fitting: log.fitting + own.filter(fits).length, hardestFits: log.hardestFits + (top < 0 || own.some(c => BANDS.indexOf(String(c.difficulty).replace(/_/g, " ")) === top && fits(c)) ? 1 : 0), hard: (log.hard || 0) + (isHard ? 1 : 0),
-    withCompany: log.withCompany + (arr(ways.beside).length ? 1 : 0), theirs: log.theirs + theirs, reach: log.reach + reach };
+    withCompany: log.withCompany + (arr(ways.beside).length ? 1 : 0), theirs: log.theirs + theirs, reach: log.reach + reach, against: (Number(log.against) || 0) + against, craftOff: (Number(log.craftOff) || 0) + craftOff, listsAgainst: (Number(log.listsAgainst) || 0) + (against ? 1 : 0) };
 }
 
 // ⛔ CCODE-874 (Erik, U55: "The helper's." Aevi's playtest: "Ask Carol to set the rib" rolled on Maren's dice at a hidden 25 in 100, and the failure
@@ -262,6 +295,8 @@ export function theirHands(choices, people = [], catalog = {}) {
     const at = arr(people).find(p => [p?.name, ...arr(p?.aliases), String(p?.name || "").split(/[ ,(]/)[0]].some(x => x && String(x).length >= 3 && new RegExp(`^(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(x)}\\b`, "i").test(s)));
     if (!at) continue;
     const def = catalog?.[c.abilityId], own = !!def && def.companionId != null && String(def.companionId) === String(at.id), asked = askedToDo(s, [at]);
+    // ⛔ AEVI P131 again: a companion's own craft on a question put to them ("Ask Marrow whether it is willing to hold here…") isn't their work, and it isn't the player's craft to roll
+    if (own && !asked && notTheirWork(s, at.name)) { delete c.abilityId; delete c.comboAbilities; delete c.spend; delete c.energyCost; delete c.novel; delete c.stretch; n++; continue; }
     if (!own && !asked) continue;   // "ask Carol what the fishers say" with your craft stays yours (U48)
     if (own) c.doneByCraft = c.abilityId;
     c.doneBy = at.name; delete c.abilityId; delete c.comboAbilities; delete c.spend; delete c.energyCost; delete c.novel; delete c.stretch; n++;
@@ -276,6 +311,17 @@ export const invites = words => INVITES.test(String(words || ""));
  *  agreeing: neither is her work this beat. The rest of the asked clause ends in a word of speech, or puts it off to another time. Pure. */
 const SAY_AFTER = /\b(?:and|then)\s+(?:then\s+)?(?:tell|say|speak|explain|describe|answer|recount|repeat|remember|share)\b/i, LATER = /\b(?:tomorrow|tonight|at first light|at dawn|at dusk|in the morning|come morning|next week|another day|some day|later on)\b/i;
 export const askingNotWork = rest => SAY_AFTER.test(String(rest || "")) || LATER.test(String(rest || ""));
+/** ⛔ AEVI P131 again (S59): "Ask Marrow plainly what it meant by 'made'…" and "Ask Marrow whether it is willing to hold here…" came back as Marrow's roll. `askedToDo` read them
+ *  right; the storyteller's own `doneBy` was held only to `invites`. Whether words that name somebody the storyteller says does the work are the player's asking instead: an
+ *  invitation; a question about THEM (what it meant, whether it is willing); or "ask them to…" that the same reading finds no work in. A question their craft answers about
+ *  something else ("Ask Marrow whether the dead here were given their end", P124) is still theirs. Pure. */
+const ABOUT_THEM = /^(?:\S+\s+){0,1}(?:it|its|it's|he|his|she|her|they|their|you|your)\b/i;
+export function notTheirWork(words, name) {
+  const s = String(words || ""), first = String(name || "").split(/[ ,(]/)[0]; if (!first) return false;
+  if (invites(s)) return true;
+  if (asksThem(s, name)) { const q = /\b(?:whether|what|who|whom|whose|where|why|how|if|which|when)\s+(.*)$/i.exec(s.slice(s.toLowerCase().indexOf(first.toLowerCase()) + first.length)); return !!q && (ABOUT_THEM.test(q[1]) || new RegExp(`^(?:\\S+\\s+){0,1}${escRx(first)}\\b`, "i").test(q[1])); }
+  return new RegExp(`\\b(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(first)}\\b`, "i").test(s) && !askedToDo(s, [{ id: "x", name }]);
+}
 export function askedToDo(words, people = []) {
   const s = String(words || "").replace(/\s+/g, " ");
   if (!s) return null;

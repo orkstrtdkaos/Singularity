@@ -51,7 +51,7 @@ export function checkAsk(character, told, list, { did = "", degree = null, moved
   const you = character?.name || "the character";
   const system = `You check one telling in a story against the record of what is so. Somebody else told it, and it has already been told. You change nothing and you add nothing.
 Look for two things only.
-"against": the telling itself states something that cannot be so if a line of the record is so. Somebody is alive who died, a thing is whole that was broken, a person is given another trade, age or kin, a place has what it was shown not to have, something is told as still owed that was paid.
+"against": the telling itself states something that cannot be so if a line of the record is so. Somebody is alive who died, a thing is whole that was broken, a person is given another trade, age or kin, a place has what it was shown not to have, something is told as still owed that was paid, or a thing or a place is told otherwise than THE LAST TELLING showed it (a line of the record gives it) with nothing in this beat to change it: a leaf read aloud is shut again, a gap somebody went through is packed with stone.
 "out": the telling itself states, to the player, what a line marked SECRET says: the thing itself, and not only that there is something.
 Most tellings have neither. Then both lists are empty, and that is a good answer. Put one down only if you could show it to the teller and the teller would have to agree.
 These are NOT against the record:
@@ -93,7 +93,7 @@ export function readCheck(raw, list, told, { cases = [] } = {}) {
     if (kind === "out" && !t.secret) { no("that line is no secret"); continue; }
     if (spokenIn(told, words)) { no("somebody only says it"); continue; }
     if (found.some(f => f.so === t.text)) continue;
-    found.push({ kind, words, so: t.text, ...(x.why ? { why: smartClamp(String(x.why), 200) } : {}), ...(t.day != null ? { of: t.day } : {}), ...(t.secret ? { secret: true } : {}), ...(t.told ? { told: true } : {}) });
+    found.push({ kind, words, so: smartClamp(t.text, 240), ...(x.why ? { why: smartClamp(String(x.why), 200) } : {}), ...(t.day != null ? { of: t.day } : {}), ...(t.secret ? { secret: true } : {}), ...(t.told ? { told: true } : {}) });
   }
   // ⛔ CCODE-907 (SPEC §18, one list §2.7): A CLUE THE FILE DOESN'T HAVE. The question has to be one that is open, the words have to be the telling's, and words that show a clue already on its file are
   // that clue told again. What somebody says may be one, so speech isn't thrown out here.

@@ -802,6 +802,17 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       if (given.length) n.aliases = [...new Set([...(n.aliases || []), ...given])].slice(-4);
     }
     if (u.note) n.history = [...n.history, `[d${ctx.day ?? "?"}] ${smartClamp(String(u.note), 300)}`].slice(-CAPS.history); // SNG-152: high-cardinality (many NPCs x notes, all in the prompt) — 300, not 600
+    // ⛔ AEVI P144a (F353): a learned line that says how something IS can end, as a fact can. It leaves what they know, and their history says it ended, with the day
+    if (u.ended) {
+      const words = s => new Set(String(s || "").toLowerCase().match(/[a-z]{4,}/g) || []);
+      for (const e of (Array.isArray(u.ended) ? u.ended : [u.ended]).slice(0, 3)) {
+        const w = words(e); if (!w.size) continue;
+        const hit = n.knownFacts.map(f => ({ f, k: [...words(f)].filter(x => w.has(x)).length / Math.max(1, Math.min(w.size, words(f).size)) })).filter(x => x.k >= 0.6).sort((a, b) => b.k - a.k)[0];
+        if (!hit) continue;
+        n.knownFacts = n.knownFacts.filter(f => f !== hit.f);
+        n.history = [...n.history, `[d${ctx.day ?? "?"}] No longer so: ${smartClamp(hit.f, 200)}`].slice(-CAPS.history);
+      }
+    }
     if (u.learned) {
       const facts = Array.isArray(u.learned) ? u.learned : [u.learned];
       for (const f of facts.slice(0, 3)) {
@@ -1379,7 +1390,8 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
       (saidNo ? saidNo(n, character.name || "this character") : "") +   // CCODE-806: asked to travel along, and said no
       (n.skillsObserved.length ? ` Skills seen: ${n.skillsObserved.join(", ")}.` : "") +
       (facts.length ? ` What they know/have experienced: ${facts.join("; ")}.` : "") +
-      (hist.length ? ` History with ${character.name}: ${hist.join(" | ")}` : "") +
+      // ⛔ AEVI P144a (F353): "has kept it shut since the Tide Steps landing" went on beside "Motet opened her hand", and three tellings had the margin shut again. The moments are newer
+      (hist.length ? ` History with ${character.name} (newest last; where a moment says otherwise than what they know, the moment is so): ${hist.join(" | ")}` : "") +
       driveLine + readLine(n, character.name) +   // CCODE-817
       (wide && stands ? stands(n) : "") +   // CCODE-838: whose side they are on, and what last moved them
       // CCODE-85: WHAT THEY ARE KNOWN FOR. Erik's arena ask is that the ladder gets a face — an epic stops

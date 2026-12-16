@@ -108,10 +108,12 @@ export const readList = entry => arr(entry?.readIn).filter(Boolean).reverse();
 export const readLine = (n, you = "the character") => { const k = arr(n?.readIn).filter(Boolean).slice(-4); return k.length ? ` ${you.toUpperCase()} HAS READ IN THEM: ${k.map(x => `${{ wants: "wants", feels: "felt", refuses: "won't have", hides: x.shape ? "keeps something back" : "keeps back" }[x.of] || x.of}: ${String(x.text).replace(/[.\s]+$/, "")}${x.day != null ? ` (day ${x.day}${x.given ? ", and they allowed it" : x.felt ? ", and they felt it" : ", and they don't know it"})` : ""}`).join("; ")}.` : ""; };
 
 /** CCODE-838: something the game itself did to how somebody stands with the character, outside a telling (their word cost them, an errand went wrong, their mind was reached into). Moved, and said why, in the same log `regard.js` writes. Changes `entry`; returns by how much. */
-export function movedBecause(entry, delta, why, { day = null } = {}) {
+// ⛔ AEVI P143 (F354): a felt look was written with no scene and no beat, so the weighing of the same beat found nothing against it and cooled them again. `scene` and `turn`
+//  are the regard door's own (`regardAt`), so "one beat cuts them once" and "one scene cools them once" both see it
+export function movedBecause(entry, delta, why, { day = null, scene = "", turn = null } = {}) {
   if (!entry) return 0;
   const was = Number(entry.relationship) || 0, now = Math.max(-10, Math.min(10, was + (Number(delta) || 0))); entry.relationship = now; if (now === was) return 0;
-  (entry.regard = entry.regard || {}).log = [...arr(entry.regard.log), { day, scene: "", did: now > was ? "served" : "crossed", by: now - was, how: String(why || ""), want: "", from: "record" }].slice(-12);
+  (entry.regard = entry.regard || {}).log = [...arr(entry.regard.log), { day, scene: String(scene || ""), ...(turn != null ? { turn } : {}), did: now > was ? "served" : "crossed", by: now - was, how: String(why || ""), want: "", from: "record" }].slice(-12);
   return now - was;
 }
 /** Take a line off somebody's sheet, or put it back. It stays on the record either way, so the same thing isn't written again behind your back. Changes `entry`; returns the line, or null. */

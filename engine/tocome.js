@@ -68,9 +68,11 @@ export function whenIs(words, now) {
  *  morning" moves no clock. → the hour it ends, on the same count as `now`, or null. Pure. */
 const WAITS = /\b(?:wait|waits|waited|waiting|rest|rests|rested|resting|sit|sits|sat|sitting|stay|stays|stayed|staying|bide|bides|biding|linger|lingers|lingering|remain|remains|remained|keep watch|keeps watch|kept watch|watch|watches|watched|sleep|sleeps|slept|doze|dozes|dozed|idle|pass the|passes the|spend the|spends the|spent the|through the (?:day|afternoon|evening|night|morning))\b/;
 const NOT_MINE = /\b(?:ask|asks|asked|asking|tell|tells|told|telling|beg|begs|begged|have|has|had|let|lets|get|gets|got|make|makes|made|order|orders|ordered|bid|bids|urge|urges|urged|want|wants|wanted|need|needs|needed)\s+(?:\w+\s+){0,3}?to\s+$|\b(?:let|lets|make|makes|have|has)\s+\w+\s+$/;
+// ⛔ AEVI P148 (F365): "I ask him whether we can sleep dry near him until first light" is a question; it spent the night (timeOps 0.5 h became 8) and nobody had slept
+const ASKS_IF = /\b(?:ask|asks|asked|asking|wonder|wonders|wondered|see)\s+(?:\w+\s+){0,3}?(?:whether|if)\b|\b(?:can|could|may|might|shall)\s+(?:we|i|you|they|he|she)\b/;
 export function waitsUntil(words, now, coming = []) {
   const w = plain(words), m = /\b(?:until|till|til|up to)\s+(?:the\s+)?(.+)$/.exec(w); if (!m || !Number.isFinite(now)) return null;
-  const lead = w.slice(0, m.index), verb = [...lead.matchAll(new RegExp(WAITS.source, "g"))].at(-1); if (!verb || NOT_MINE.test(lead.slice(0, verb.index))) return null;
+  const lead = w.slice(0, m.index), verb = [...lead.matchAll(new RegExp(WAITS.source, "g"))].at(-1); if (!verb || NOT_MINE.test(lead.slice(0, verb.index)) || ASKS_IF.test(lead.slice(0, verb.index))) return null;
   const what = m[1].split(/ (?:and|then|so|while|before|when|with) /)[0].trim(), ok = h => h != null && h > now + 0.01 && h - now <= 24; if (!what) return null;
   const at = whenIs(what, now); if (at && !at.by && ok(at.from)) return at.from;
   if (at && !at.by && at.part && !/\b(?:today|tonight|this)\b/.test(what) && ok(at.from + 24)) return at.from + 24;   // "until morning", said in the day, is tomorrow's

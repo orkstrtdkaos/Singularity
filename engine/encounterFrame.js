@@ -451,6 +451,19 @@ export function overWords(kind, def, outcome) {
   return ({ hazard: "you're across", standoff: "the point is yours: they give way", puzzle: "solved: the way opens" })[kind]
     || (outcome === "opponent_yielded" ? "it's over: they yield" : "it's over: they're down");
 }
+/** ⛔ AEVI P140 (F350): at ground 2 of 3 the telling sent the boar round the bend and offered four choices about a slab, and each was billed as a stage of the chase:
+ *  a failed lever, 4 energy and 2 health. Whether an act is a way to run, hide, turn or fight while a chase is on: a craft that moves, shields or harms, or reads the
+ *  ground; a tag or a word for it. Somebody else's work never is. The encounter's own buttons always are. Pure. */
+const CHASE_FAMILIES = new Set(["MOVE", "PROTECT", "SHIELD", "HARM"]), CHASE_TAGS = new Set(["flee", "escape", "evade", "run", "hide", "stealth", "sneak", "chase", "pursue", "climb", "jump", "dodge", "sprint", "retreat", "travel", "move", "athletic", "fight", "strike", "attack", "harm", "defend", "block", "protect", "feint", "distract"]);
+const CHASE_WORDS = /\b(?:run|runs|running|flee|sprint|dash|bolt|race|duck|hide|crouch|climb|scramble|jump|leap|vault|dodge|swerve|weave|double back|cut (?:across|through|left|right|back)|turn (?:and|on)|outpace|outrun|lose (?:it|him|her|them)|shake (?:it|him|her|them)|throw|hurl|block|bar the|barricade|trip|strike|stab|swing at|slash|fight|face (?:it|him|her|them)|stand and|lure|decoy|keep (?:going|running|moving)|push on|press on|catch|corner|head (?:it|him|her|them) off|close the gap|follow|track|keep after)\b/i;
+const THE_GROUND = /\b(?:ground|route|path|way through|way out|track|trail|terrain|footing|shortcut|cover)\b/i;
+export function chaseMove(choice, families = [], { others = false } = {}) {
+  if (!choice || choice.encounterAction) return true;
+  if (others) return false;
+  const words = String(choice.label || choice.exactWords || ""), fams = families.map(f => String(f).toUpperCase());
+  if (fams.some(f => CHASE_FAMILIES.has(f)) || (fams.includes("KNOW") && THE_GROUND.test(words))) return true;
+  return (choice.intentTags || []).some(t => CHASE_TAGS.has(String(t).toLowerCase())) || CHASE_WORDS.test(words);
+}
 export function playerReceiptLine(kind, data = {}, format = {}) {
   if (!data || data.degree == null) return "";
   const di = (format.degreeIcons || {})[data.degree] || "";
@@ -463,6 +476,8 @@ export function playerReceiptLine(kind, data = {}, format = {}) {
   }
   const signed = v => v == null ? "" : (v < 0 ? `−${Math.abs(v)}` : `+${v}`);
   const healthTaken = (data.healthDelta != null && data.healthDelta < 0) ? ` · you −${Math.abs(data.healthDelta)} hp` : "";
+  // ⛔ AEVI P142 (F352): "you +0 en" over "Energy −6", and "you −4 en" over "Energy −5": this is what the running itself took, so it says so, and says nothing when it took none
+  const e = Number(data.energyDelta) || 0, energyTaken = e < 0 ? `${spec.took || "the beat"} took ${-e} energy` : e > 0 ? `you got ${e} energy back` : "";
   const finishHint = spec.finishHints?.[data.finishHint] || data.finishHint || "";
   return tidy(spec.line
     .replace(/\{degree\}/g, degree)
@@ -473,5 +488,6 @@ export function playerReceiptLine(kind, data = {}, format = {}) {
     .replace(/\{energyDelta\}/g, data.energyDelta == null ? "0" : signed(data.energyDelta))
     .replace(/\{healthDelta\}/g, signed(data.healthDelta))
     .replace(/\{healthTaken\}/g, healthTaken)
+    .replace(/\{energyTaken\}/g, energyTaken)
     .replace(/\{finishHint\}/g, finishHint));
 }

@@ -14,7 +14,8 @@
   "fight": {
    "meterLabel": "hp",
    "icon": "⚔",
-   "line": "⚔ {degree} · {actorEffect} · foe {meterFrom}→{meterTo} hp · you {energyDelta} en{healthTaken} · {finishHint}",
+   "line": "⚔ {degree} · {actorEffect} · foe {meterFrom}→{meterTo} hp · {energyTaken}{healthTaken} · {finishHint}",
+   "took": "the fighting",
    "finishHints": {
     "near_defeat": "one more solid hit ends it",
     "near_yield": "they're near breaking (yield)",
@@ -27,7 +28,8 @@
   "chase": {
    "meterLabel": "ground",
    "icon": "🏃",
-   "line": "🏃 {degree} · {actorEffect} · ground {meterFrom}→{meterTo} · you {energyDelta} en{healthTaken} · {finishHint}",
+   "line": "🏃 {degree} · {actorEffect} · ground {meterFrom}→{meterTo} · {energyTaken}{healthTaken} · {finishHint}",
+   "took": "the running",
    "finishHints": {
     "near_escape": "nearly clear",
     "near_caught": "they're on you",
@@ -65,7 +67,8 @@
   "hazard": {
    "meterLabel": "progress across",
    "icon": "⚠",
-   "line": "⚠ {degree} · {actorEffect} · across {meterFrom}→{meterTo} · you {energyDelta} en{healthTaken} · {finishHint}",
+   "line": "⚠ {degree} · {actorEffect} · across {meterFrom}→{meterTo} · {energyTaken}{healthTaken} · {finishHint}",
+   "took": "the crossing",
    "finishHints": {
     "near_across": "the far side is close",
     "near_fail": "the ground is giving",

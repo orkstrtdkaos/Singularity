@@ -76,13 +76,13 @@ export function npcDetail(n = {}, opts = {}) {
   const locName = id => opts.locations?.[id]?.name || null;
   const lines = [];
   lines.push(`${n.name || n.id || "someone"} — ${relationshipLabel(n)}`);
-  if (n.role) lines.push(String(n.role).slice(0, 120));
+  if (n.role) lines.push(smartClamp(String(n.role), 120));   // AEVI P151 (F371): whole words, as the craft card
   const statusNote = n.statusNote || (n.status && n.status !== "active" ? n.status : null);
   if (statusNote) lines.push(statusNote);
   const seen = locName(n.lastSeen?.locationId) || locName(n.firstMet?.locationId);
   if (seen) lines.push(`${n.lastSeen ? "Last seen" : "Met"}: ${seen}`);
   const lastHistory = Array.isArray(n.history) && n.history.length ? n.history[n.history.length - 1] : null;
-  if (lastHistory) lines.push(String(lastHistory).replace(/^\[[^\]]*\]\s*/, "").slice(0, 140));
+  if (lastHistory) lines.push(smartClamp(String(lastHistory).replace(/^\[[^\]]*\]\s*/, ""), 140));   // AEVI P151
   return lines.filter(Boolean).join("\n");
 }
 
@@ -91,7 +91,7 @@ export function itemDetail(it = {}) {
   const name = it.customName || it.name || "an item";
   const lines = [];
   lines.push(`${name}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.customName && it.name && it.customName !== it.name ? ` (${it.name})` : ""}`);
-  if (it.description) lines.push(String(it.description).slice(0, 160));
+  if (it.description) lines.push(smartClamp(String(it.description), 160));   // AEVI P151
   if (it.pinned) lines.push("📌 pinned to the sidebar quick-access set");
   const uses = itemUses(it).map(u => u.label);
   if (uses.length) lines.push(`Use in scene: ${uses.join(" · ")}`);

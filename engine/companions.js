@@ -274,6 +274,8 @@ const HER_AS_OBJECT = /^(?:[,.;:!?…)"”’—–-]|$|and\b|or\b|but\b|as\b|to
 // ⛔ AEVI P134 (F339): what a companion who seems "it" never has. "Its hand has gone flat against the stone" was Motet's hand
 const NO_BODY = /^(?:[\p{L}'’-]+\s+)?(?:hands?|fingers?|fingertips?|palms?|thumbs?|wrists?|knuckles?|boots?|shoes?|sleeves?|coats?|cloaks?|laps?|skirts?|aprons?|hair)\b/iu;
 const SAYS = /^(?:says|said|asks|asked|answers|answered|adds|added|replies|replied|murmurs|murmured|whispers|whispered|mutters|muttered|tells|told|calls|called|offers|offered|goes on|went on)\b/i;
+// ⛔ AEVI P150 (F370): "Marrow flaps up from its stump, goes over her head" was Motet's head. A "her" after a word of place is where the companion goes, and so somebody else's
+const PLACE_BEFORE = /\b(?:over|past|above|beside|by|behind|around|round|at|against|toward|towards|onto|near|under|beneath)\s+$/i;
 export function keepItsSeeming(text, { it = [], others = [] } = {}) {
   const s = String(text ?? ""), names = it.filter(Boolean).map(String);
   if (!names.length || !/\b(?:she|her|hers|herself)\b/i.test(s)) return { text: s, fixed: 0 };
@@ -306,7 +308,7 @@ export function keepItsSeeming(text, { it = [], others = [] } = {}) {
       const next = part.slice(at + w.length).trimStart(), lw = w.toLowerCase();
       if (lw === "her" && NO_BODY.test(next)) return w;
       if (lw === "she" && !namedHere && /["”]/.test(part.slice(0, at)) && SAYS.test(next)) return w;   // "…," she says: the one speaking
-      if (near && !(namedHere && lw === "her" && HERS_THING.test(next))) return w;
+      if (near && !(namedHere && lw === "her" && HERS_THING.test(next) && !PLACE_BEFORE.test(part.slice(0, at)))) return w;   // AEVI P150
       // the sentence before was about somebody else: "her" may still be hers ("close enough to touch her boot"), so only what is plainly the companion's changes
       if (who !== "it" || (afterOther && !(w.toLowerCase() === "her" && HERS_THING.test(next)))) return w;
       let now = IT_FOR[w.toLowerCase()];

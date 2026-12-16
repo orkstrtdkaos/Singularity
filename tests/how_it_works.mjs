@@ -18913,7 +18913,7 @@ console.log("\n── §238 · the frame the receipt is printed inside ──");
   const code238 = A238.split("\n").filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
   check("§238: ⛔ …and only a waiting state scrolls itself into view (the GM's, at a party's table the others', and a question that holds what the player just pressed), never anything else",
     /getElementById\("thinking-now"\)\?\.scrollIntoView/.test(code238) && /getElementById\("table-status"\)\?\.scrollIntoView/.test(code238)   // CCODE-776: my choice is locked, and who is still choosing is what I wait on
-    && /^\s*el\.scrollIntoView/m.test(code238.slice(code238.indexOf("function showAsked("), code238.indexOf("async function onChoice("))) && (code238.match(/showAsked\(\)/g) || []).length === 4   // CCODE-789: the game waits on the player; its three callers are a choice pressed, words sent, and the press that raised it
+    && /^\s*el\.scrollIntoView/m.test(code238.slice(code238.indexOf("function showAsked("), code238.indexOf("async function onChoice("))) && (code238.match(/showAsked\(\)/g) || []).length === 5   // CCODE-789: the game waits on the player; its callers are a choice pressed, words sent, the press that raised it, and (AEVI P140, CCODE-921) an act mid-chase that isn't a way to run
     && (code238.match(/scrollIntoView/g) || []).length === 3,
     `${(code238.match(/scrollIntoView/g) || []).length} self-scroll(s) in code`);
   check("§238: …and the hardest wait in the game — the fight ending — says what it is doing",
@@ -38861,7 +38861,7 @@ console.log("\n── §440 · levelling, beginning, and the odds on the button 
 
   const near = ["the Orrins' door", "The Orrins' House", "Marr's counter", "the back room"], far = [["Cairnhold", "go to Cairnhold"], ["the Old House", "ride two days to the Old House"], ["the mill", "walk to the mill"], ["Windgate Pass", "head for the pass"]];
   check("§440: ⛔ TWO DOORS DOWN IS NOT A JOURNEY (F53)", near.every(n => T.isNearStep(n, `go with Ilse to ${n} now`)) && T.isNearStep("the cooper", "step next door to the cooper"), near.filter(n => !T.isNearStep(n, "")).join());
-  check("§440: …and a road is still a road", !far.some(([r, w]) => T.isNearStep(r, w)) && /if \(isNearStep\(ref, ownWords\(action\), sceneShown\(\), whoIsHereNamed\(\)\)\) return null/.test(app) && /const doorstep = !subParent/.test(app));
+  check("§440: …and a road is still a road", !far.some(([r, w]) => T.isNearStep(r, w)) && /if \(isNearStep\(ref, ownWords\(action\), sceneShown\(\), whoIsNearNamed\(\)\)\) return null/.test(app) && /const doorstep = !subParent/.test(app));   // AEVI P147 (CCODE-921): who is near, not only who is in the scene
   const at = { scour: { id: "scour", name: "The Scour" }, terrace: { id: "terrace", name: "Harmonic Heights — Lower Terrace" }, mill: { id: "mill", name: "Old Mill" }, yard: { id: "yard", name: "Scour Yard", parentId: "scour" } };
   check("§440: ⛔ THE TELLING WENT SOMEWHERE THE HEADER DID NOT, AND THE NARRATOR IS ASKED (F41, F48)", T.placeSlip("On the Lower Terrace of the Harmonic Heights, before dawn.", "scour", at)?.id === "terrace" && T.placeSlip("Inside the Old Mill, dusk.", "scour", at)?.id === "mill" && /emit "moveTo" \{"location"/.test(app));
   check("§440: …and says nothing when the setting names where they are, a part of it, or nowhere", !T.placeSlip("In The Scour, with the Old Mill on the skyline.", "scour", at) && !T.placeSlip("In the Scour Yard, noon.", "scour", at) && !T.placeSlip("A cold room, shutters closed.", "scour", at) && !T.placeSlip("On a lower terrace somewhere.", "scour", at));
@@ -43442,7 +43442,7 @@ console.log("\n── §522 · a quest knows where it is, and what is said is re
   check("§524: ⛔ WHAT BELONGS TO SOMEBODY IN THE SCENE IS IN THE SCENE (F234)", I.isNearStep("Carol's lamp", "go to Carol's lamp as promised", shed, here2) && I.isNearStep("Pell’s side", "go over to Pell's side", "", here2) && I.isNearStep("Carol Lyall's blanket", "sit on it", "", here2));
   check("§524: …and not what belongs to somebody who isn't, nor a village of theirs, nor one they mean to ride to", !I.isNearStep("Ilse's lamp", "go to Ilse's lamp", "Rain.", here2) && !I.isNearStep("Carol's village", "go to Carol's village", shed, here2) && !I.isNearStep("Carol's lamp", "take the road three days to Carol's lamp", shed, here2));
   check("§524: so is a plain thing the last telling showed, unless it was told of as far off or is a name", I.isNearStep("the fallen log", "go to the fallen log", "A fallen log lies over the stream.") && !I.isNearStep("the beacon", "go to the beacon", "The beacon is two days off.") && !I.isNearStep("Emberfall", "go to Emberfall", "She came from Emberfall.") && !I.isNearStep("the beacon", "go to the beacon", "Rain."));
-  check("§524: both who ask hand over who is here", (A.match(/isNearStep\([^\n]*, whoIsHereNamed\(\)\)/g) || []).length === 2);
+  check("§524: both who ask hand over who is here", (A.match(/isNearStep\([^\n]*, whoIsNearNamed\(\)\)/g) || []).length === 2);   // AEVI P147 (CCODE-921): and who was last seen where they stand
 
   // — the hour before first light
   check("§524: ⛔ the header says dawn when first light does, and not before (F236)", W.phaseOf(W.FIRST_LIGHT) === "dawn" && W.phaseOf(W.FIRST_LIGHT - 1) === "before dawn" && W.phaseOf(4) === "deep night" && W.phaseOf(8) === "morning");
@@ -43862,7 +43862,7 @@ console.log("\n── §533 · hours said, a not yet, a walk, a side, a craft na
   // F257
   const shown = "Motet Tidewell will read the ring with Maren on the spiral above the stair after the last bell tonight, at The Brine Stair.";
   check("§533: ⛔ F257 a place the scene's tellings or an open promise have in them is a walk; and what makes a place far is what the player said, not the parser's \"travel to\"", I.isNearStep("the spiral", "walk up to the spiral with Motet and Sol", shown) && !I.isNearStep("the spiral", "walk up to the spiral with Motet and Sol", "") && !I.isNearStep("the landing", "ride three days to the landing", shown)
-    && /if \(isNearStep\(ref, ownWords\(action\), sceneShown\(\), whoIsHereNamed\(\)\)\) return null;/.test(A) && /const sceneShown = \(\) => \[\.\.\.sceneTurns\.slice\(-3\)[^\n]*stillToCome\(character\)/.test(A) && /isNearStep\(moveRef, ownWords\(resolution\?\.action\)/.test(A));
+    && /if \(isNearStep\(ref, ownWords\(action\), sceneShown\(\), whoIsNearNamed\(\)\)\) return null;/.test(A) && /const sceneShown = \(\) => \[\.\.\.sceneTurns\.slice\(-3\)[^\n]*stillToCome\(character\)/.test(A) && /isNearStep\(moveRef, ownWords\(resolution\?\.action\)/.test(A));
   // F259
   const q = { id: "door", title: "The Thin Door", status: "active", stages: [{ text: "Read the thin place and learn what its symbol says before it becomes a door." }] };
   const p = (want, o = {}) => ({ id: "motet", name: "Motet Tidewell", relationship: 0, regard: { against: { quest: "door", title: "The Thin Door", day: 3, want }, log: [] }, ...o });
@@ -44782,7 +44782,7 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
   check("§560: …and the GM can name the helper: doneBy and askInDoubt in both schemas, carried through the act parser",
     (G.match(/"doneBy": /g) || []).length >= 2 && /"encounterId": null, "doneBy": null, "askInDoubt": false,/.test(G)
     && /doneBy: raw\?\.doneBy && !raw\?\.abilityId \? smartClamp\(String\(raw\.doneBy\), 60\) : null, askInDoubt: !!raw\?\.askInDoubt,/.test(G)
-    && /doneBy: theirs896 \? typed896\.doneBy : intent\.doneBy && !invites\(text\) \? intent\.doneBy : null, doneByCraft: typed896\.doneByCraft \|\| null, askInDoubt: !!intent\.askInDoubt,/.test(A));   // CCODE-896
+    && /doneBy: theirs896 \? typed896\.doneBy : intent\.doneBy && !notTheirWork\(text, intent\.doneBy\) \? intent\.doneBy : null, doneByCraft: typed896\.doneByCraft \|\| null, askInDoubt: !!intent\.askInDoubt,/.test(A));   // CCODE-896; AEVI P131 (CCODE-921): notTheirWork, of which invites is one part
   const { loadContentHeadless: lch560 } = await import("./headless_content.mjs");
   const C560 = await lch560();
   const J560 = await import("../engine/jobs.js"), R560 = await import("../engine/resolve.js");
@@ -45432,7 +45432,7 @@ console.log("\n── §581 · Whose hands: an asking is theirs, an invitation i
   check("§581: ⛔ AN INVITATION IS THE PLAYER'S ASKING: getting your coat, coming along, giving your word; asking them to read the line here, or to go round the wall and find the mark, is still their work",
     CH.invites("Will you get your coat, and read it that line yourself? …and wait for his answer") && CH.invites("Will you come with me to the seam?") && CH.invites("Give me your word you'll keep it")
     && !CH.invites("Ask Corvane to read the line") && !CH.invites("ask Marrow to go round the wall and find the oldest mark")
-    && /const named = choice\?\.doneBy && !invites\(choice\?\.exactWords \|\| choice\?\.label\) \? resolveByName/.test(A) && /Asking them to come, to agree or to give their word is never doneBy/.test(G));
+    && /const named = choice\?\.doneBy && !notTheirWork\(choice\?\.exactWords \|\| choice\?\.label, choice\.doneBy\) \? resolveByName/.test(A) && /if \(invites\(s\)\) return true;/.test(rd("engine/choosing.js")) && /Asking them to come, to agree or to give their word is never doneBy/.test(G));   // AEVI P131 (CCODE-921)
   const fn = A.match(/function inDoubt\(choice, helper\) \{[\s\S]*?\n\}/)?.[0], inDoubt = new Function(`${fn}; return inDoubt;`)();
   check("§581: ⛔ A COMPANION ASKED TO DO WHAT A CRAFT OF THEIRS IS FOR IS NOT IN DOUBT, at any bond; on plain hands, or a person, the GM's doubt stands",
     inDoubt({ askInDoubt: true }, { companion: true, action: { craft: { name: "Attended End" } } }) === false && inDoubt({ askInDoubt: true }, { companion: true, action: { craft: null } }) === true
@@ -46164,6 +46164,188 @@ console.log("\n── §603 · a person against an act can only make it harder; 
   check("§603: the receipt and the storyteller say they were in the way, outmatched, and that the roll was the character's own",
     /if \(o\.noMatch\) return `<div class="roll-affinity against-line">Against \$\{esc\(o\.name\)\}/.test(A603) && /no match for this/.test(A603)
     && /if \(resolution\.opposed\?\.noMatch\) block \+= `\\nAGAINST: \$\{resolution\.opposed\.name\} was working against this but is no match for it here; the result above is the character's own roll/.test(G603));
+}
+
+/* ═════ §604 — A CHASE THE TELLING ENDED IS OVER; WHAT IS ASKED ISN'T DONE; A CRAFT ON A CHOICE IS THE ONE IT USES (CCODE-921) ═════ */
+// Aevi's Sessions 58 to 62: P140 (F350) a chase went on after the telling ended it and billed a lever and a bystander's chisel; P148 (F365) asking to sleep until first light spent the night;
+// P147 (F364) going back to somebody in the same town was asked about as a journey; P143 (F354) one felt look cooled somebody twice; P136 (F346) and P137 (F347) the one against an act;
+// P131 again, P141 (F351), P145 (F357, F361) and P138 (F348) the craft a choice carries; P142 (F352), P149 (F366, F367) and P139 (F349) what a line or a button says; P146 (F358) a name
+// said aloud and kept from the player; P144 (F353, F355) what the last telling showed, undone by the next.
+console.log("\n── §604 · a chase the telling ended is over; what is asked isn't done; a craft on a choice is the one it uses (CCODE-921) ──");
+{
+  const A604 = rd("app.js"), G604 = rd("engine/gm.js"), CT604 = rd("engine/continuity.js");
+  const F604 = await import("../engine/encounterFrame.js"), E604 = await import("../engine/encounters.js"), T604 = await import("../engine/tocome.js"), I604 = await import("../engine/intent.js");
+  const NG604 = await import("../engine/npcgrown.js"), R604 = await import("../engine/regard.js"), CH604 = await import("../engine/choosing.js"), N604 = await import("../engine/npcs.js");
+  const FN604 = await import("../engine/functions.js"), CB604 = await import("../engine/combatants.js");
+
+  // P140
+  const c = (label, intentTags = [], extra = {}) => ({ label, intentTags, ...extra });
+  check("§604: ⛔ P140 — while a chase is on, prying at a slab isn't a way to run; ducking under it and running is, so is reading the ground, so is the encounter's own button; somebody else's work never is",
+    F604.chaseMove(c("Lever the slab up with the bar", ["force", "careful"])) === false && F604.chaseMove(c("Duck under the slab and keep running", ["careful"])) === true
+    && F604.chaseMove(c("Read the carving", ["study"]), ["KNOW"]) === false && F604.chaseMove(c("Read the ground for a way through", ["scout"]), ["KNOW"]) === true
+    && F604.chaseMove(c("Ask Ysolt to chisel it"), [], { others: true }) === false && F604.chaseMove(c("Break off", [], { encounterAction: "abandon" })) === true && F604.chaseMove(c("Shield her", []), ["PROTECT"]) === true);
+  const boar = { name: "The boar", flavor: "chase", type: "challenge", direction: "fleeing", stages: [{ name: "a" }, { name: "b" }, { name: "c" }], opponent: { name: "the boar" } };
+  const rec = (done, status = "active") => E604.encounterReceiptForGM({ type: "challenge", round: done, stagesDone: [...Array(done).keys()], stageIndex: done, status }, boar, null, null);
+  check("§604: …the storyteller is told, while a stage is left, that the one chasing is still there and how to end it; not once it is over",
+    /NOT OVER: the boar is still after the character when this telling ends, and every choice is a way to run, hide or turn\. If your telling ends it .*send encounterOps op "over"/.test(rec(2)) && !/NOT OVER/.test(rec(3, "ended"))
+    && /NOT OVER: .* is still ahead of the character/.test(E604.encounterReceiptForGM({ type: "challenge", round: 1, stagesDone: [0], stageIndex: 1, status: "active" }, { ...boar, direction: "pursuing" }, null, null)));
+  check("§604: …and \"over\" is taken only for a chase that is on: won unless it says otherwise, and the engine ends it with no roll",
+    JSON.stringify(E604.sanitizeEncounterOps([{ op: "over" }], boar, { status: "active" })) === '[{"op":"over","won":true}]' && JSON.stringify(E604.sanitizeEncounterOps([{ op: "over", won: false }], boar, { status: "active" })) === '[{"op":"over","won":false}]'
+    && E604.sanitizeEncounterOps([{ op: "over" }], { ...boar, flavor: "hazard" }, { status: "active" }).length === 0 && E604.sanitizeEncounterOps([{ op: "over" }], boar, { status: "ended" }).length === 0
+    && /if \(over\) turn\._encounterOver = over\.won \? "completed" : "abandoned";/.test(A604) && /applyTurn\(result\.turn, resolution, playerWords, \{ settled \}\);\n    growOwnCraftsAfter\(\);[^\n]*\n    if \(result\.turn\?\._encounterOver && activeEnc\(\)\) \{[^\n]*endEncounter\(result\.turn\._encounterOver\);/.test(A604) && /A CHASE THE RECEIPT SAYS IS NOT OVER is still on when your telling ends/.test(G604) && /\{"op": "over", "won": true\}/.test(G604));
+  const gate = A604.slice(A604.indexOf("// ⛔ AEVI P140 (F350): while a chase is on, an act that isn't"), A604.indexOf("// ⛔ CCODE-898 (Aevi's P127/F328) — LETTING IT GO TAKES NO ROLL"));
+  check("§604: …an act that isn't a way to run asks first, before anything is rolled or spent: \"Stop running?\", gentle answer \"Keep running\"; stopping ends it for nothing and the act goes ahead",
+    gate.length > 0 && gate.length < 2400 && /chaseMove\(choice, fams, \{ others \}\)/.test(gate) && /kind: "stopRunning", default: "keep"/.test(gate) && /You're still being chased\. Stop running, to do this\?/.test(gate) && /saveCharacter\(character\); redrawPlay\(\); showAsked\(\); return;/.test(gate)
+    && /if \(g\.kind === "stopRunning"\) \{[\s\S]{0,900}challengeStage\(e\.state, e\.def, [^\n]*\{ abandon: true \}\);[\s\S]{0,300}endEncounter\(rr\.outcome \|\| "abandoned"\);[\s\S]{0,500}await onChoice\(\{ \.\.\.choice, intentNote/.test(A604)
+    && /if \(optionId !== "stop" \|\| !e\) \{ saveCharacter\(character\); renderPlay\(character\.activeScene\?\.lastTurn \|\| null, \{ aside: "You keep going\.", typed: choice\.exactWords \|\| null \}\); return; \}/.test(A604));
+
+  // P148
+  check("§604: ⛔ P148 — asking whether you may stay until first light is a question, and moves no clock; sleeping until first light still runs to it",
+    T604.waitsUntil("…I ask him whether we can sleep dry near him until first light.", 22.75) === null && T604.waitsUntil("Ask Aubade if we may stay until dawn", 22.75) === null
+    && T604.waitsUntil("Sleep until first light", 22.75) === 30 && T604.waitsUntil("Wait until dusk", 10) === 18);
+  check("§604: …and a night slept through on their own wait is a night's rest, as the button's is",
+    /if \(!ask && !iFollow\(\) && hours >= 5 && \/\\b\(\?:sleep\|sleeps\|slept[^\n]*waitsUntil\(act148, hourBefore, stillToCome\(character\)\) != null\) \{ const \{ gained \} = restBody\("sleep"\); countRest\(character, "sleep"\); if \(gained\) character\._stepAsides = /.test(A604));
+
+  // P147
+  check("§604: ⛔ P147 — what belongs to somebody last seen where the character stands is near: \"back to Aubade at his winch\" is a step, and both travel tests ask the same people",
+    I604.isNearStep("Aubade's winch", "I walk beside Motet back to Aubade at his winch", "", ["Motet", "Aubade"]) === true && I604.isNearStep("Aubade's winch", "I walk beside Motet back to Aubade at his winch", "", ["Motet"]) === false
+    && (A604.match(/isNearStep\([^\n]*whoIsNearNamed\(\)\)/g) || []).length === 2 && !/isNearStep\([^\n]*whoIsHereNamed\(\)\)/.test(A604)
+    && /n\.lastSeen\?\.locationId && n\.lastSeen\.locationId === character\.currentLocationId/.test(A604));
+
+  // P143
+  const motet = { id: "motet", name: "Motet", relationship: 1 }, ch143 = { npcRegistry: { motet } };
+  NG604.movedBecause(motet, -1, "you looked inside them without asking", { day: 8, scene: "40:8", turn: 123 });
+  const held = R604.stand(ch143, motet, { did: "crossed", want: "to be asked", by: "you read her face" }, { day: 8, scene: "40:8", turn: 123 });
+  check("§604: ⛔ P143 — a felt look is written with its scene and beat, so the weighing of the same beat holds: it moves them by its own weight and no more",
+    motet.relationship === 0 && held === null && motet.regard.log.length === 1 && motet.regard.log[0].scene === "40:8" && motet.regard.log[0].turn === 123
+    && /movedBecause\(person, -x\.weight, `you \$\{did\}`, \{ day: storyDay\(\), scene: at\.scene, turn: \(Number\(character\._regard\?\.n\) \|\| 0\) \+ 1 \}\)/.test(A604));
+
+  // P136, P137
+  check("§604: ⛔ P136 — the typed act's reader judges the band by the task and the ground, and leaves the one in \"against\" out of it, as the choices' rule does",
+    /With somebody in "against", leave them out of the band too: they roll against the character for themselves/.test(G604));
+  const ch137 = {}; const fit137 = CH604.noteChoices(ch137, [{ label: "Read Egan's nails", subAttribute: "insight", difficulty: "normal", against: "Egan" }, { label: "Wait", subAttribute: "wits", difficulty: "easy", against: null }], { strong: [["insight", 8]], best: [], beside: [] });
+  check("§604: ⛔ P137 — a choice that goes after what somebody is hiding, guarding or refusing names them, and Machine counts how many do",
+    /When somebody here is hiding, guarding or refusing something, the choice that goes after it \(reads their hands, presses them, slips past them, takes it from them\) names them in "against"/.test(G604) && fit137.against === 1 && fit137.listsAgainst === 1);
+
+  // P131
+  const M = "Marrow";
+  check("§604: ⛔ P131 — a question about the one asked is the player's asking, wherever the \"their work\" mark comes from; asking them to do a thing, or what their craft can find (P124), is still theirs",
+    CH604.notTheirWork("Ask Marrow plainly what it meant by made", M) && CH604.notTheirWork("Ask Marrow whether it is willing to hold here", M) && !CH604.notTheirWork("Ask Marrow to go round the wall and find the oldest mark", M)
+    && !CH604.notTheirWork("Ask Marrow whether the dead here were given their end", M) && CH604.notTheirWork("Will you come with me to the seam?", "Corvane")
+    && !CH604.notTheirWork("Ask Carol to set the rib", "Carol Lyall") && /const named = choice\?\.doneBy && !notTheirWork\(/.test(A604) && /intent\.doneBy && !notTheirWork\(text, intent\.doneBy\)/.test(A604));
+  const ch131 = [{ label: "Ask Marrow whether it is willing to hold here", abilityId: "attended_end" }, { label: "Ask Marrow to read the pit", abilityId: "attended_end" }];
+  CH604.theirHands(ch131, [{ id: "marrow", name: "Marrow" }], { attended_end: { companionId: "marrow" } });
+  check("§604: …and a companion's own craft on a question to them comes off, while on work asked of them it is theirs",
+    !ch131[0].abilityId && !ch131[0].doneBy && ch131[1].doneBy === "Marrow" && ch131[1].doneByCraft === "attended_end");
+
+  // P141
+  const idx = FN604.buildFunctionIndex(JSON.parse(rd("content/packs/core/rules/function_vocabulary.json"))), tagFam = new Map(Object.entries(CB604.DEFAULT_TAG_FAMILIES).flatMap(([f, tags]) => tags.map(t => [t, f])));
+  const cat141 = { solved_route: { functions: ["move", "travel"] }, tome: { functions: ["heal", "mend", "restore"] }, quiet: { functions: ["soothe"] }, cut: { functions: ["break", "hinder", "strike"] } };
+  const ch141 = [["solved_route", ["scout", "plan"]], ["solved_route", ["plan", "study"]], ["solved_route", ["scout", "risky"]], ["solved_route", ["plan", "study", "risky"]], ["tome", ["craft", "careful"]], ["quiet", ["calm", "comfort"]], ["cut", ["investigate", "study"]]].map(([a, t], i) => ({ label: `x${i}`, abilityId: a, intentTags: t }));
+  CH604.markStretched(ch141, { held: Object.keys(cat141), catalog: cat141, familyOfTag: t => idx.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => FN604.familiesOfAbility(ab, idx), isVerb: w => !!idx.verbToFamily?.[w] });
+  check("§604: ⛔ P141 — Solved Route scouting or planning, the Physician's Tome with \"craft\", Quiet the Room to calm a fear: not new; Cutting Figure reading a torn line still is (P116)",
+    ch141.slice(0, 6).every(c => !c.novel) && ch141[6].novel === true, ch141.map(c => !!c.novel).join(","));
+  const g141 = [{ label: "Walk the fastest line through the crowd", abilityId: "solved_route", intentTags: ["investigate"] }];
+  const g116 = [{ label: "Read which way the torn line was pulled", abilityId: "cut", intentTags: ["investigate"] }];
+  CH604.markStretched(g141, { held: ["solved_route"], catalog: cat141, familyOfTag: t => idx.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => FN604.familiesOfAbility(ab, idx), grantsOf: () => "Find and walk the fastest safe line through any space you can observe." });
+  CH604.markStretched(g116, { held: ["cut"], catalog: cat141, familyOfTag: t => idx.verbToFamily?.[t] || tagFam.get(t) || null, familiesOf: ab => FN604.familiesOfAbility(ab, idx), grantsOf: () => "Impose a simple figure — a line, an angle, an arc — across a target within sight, and it strikes as it lands." });
+  check("§604: …and a choice whose own verb is in what the rank grants is that craft's own work; a shared noun (\"a line\") decides nothing",
+    !g141[0].novel && g116[0].novel === true && /familiesOf: ab => familiesOfAbility\(ab, FN_INDEX\), grantsOf \}\); \} catch \{ return 0; \}/.test(A604));
+
+  // P145
+  const fam145 = { physicians_tome: ["RESTORE"], the_attended_end: ["KNOW", "SUSTAIN"], shared_grief: ["KNOW", "INFLUENCE"], the_true_feeling: ["KNOW"] };
+  const cat145 = { physicians_tome: {}, the_attended_end: {}, shared_grief: { canon: { reads: { is: 1 } } }, the_true_feeling: { canon: { reads: { is: 1 } } } };
+  const owned145 = [{ id: "physicians_tome", name: "Physician’s Tome" }, { id: "the_attended_end", name: "Attended End" }, { id: "shared_grief", name: "Under-Song" }, { id: "the_true_feeling", name: "Feeling-Sense" }];
+  const ch145 = [{ label: "Ask her, as a keeper of closings, whether a seal like that was ever meant to be opened again", abilityId: "physicians_tome" }, { label: "Tell her what Marrow said, and offer to sit the dark out", abilityId: "the_attended_end" },
+    { label: "Listen to the quiet with Feeling-Sense", abilityId: "shared_grief" }, { label: "Ask Motet what Ysenkar’s habit of waiting out the tide was for", abilityId: "the_true_feeling" }, { label: "Read Motet’s fear so you know whether she can bear the last stretch", abilityId: "the_true_feeling" }];
+  CH604.fitOffered(ch145, { owned: owned145, catalog: cat145, familiesOf: ab => fam145[Object.keys(cat145).find(k => cat145[k] === ab)] || [], readsPerson: ab => !!ab?.canon?.reads?.is });
+  check("§604: ⛔ P145 — Aevi's three come back plain, plain and Feeling-Sense; \"Ask Motet…\" doesn't carry a craft that reads her; one that says it reads keeps it",
+    !ch145[0].abilityId && ch145[0].craftOff === "physicians_tome" && !ch145[1].abilityId && ch145[2].abilityId === "the_true_feeling" && !ch145[3].abilityId && ch145[4].abilityId === "the_true_feeling"
+    && /fitOffered\(choices, \{ owned:/.test(A604) && A604.indexOf("fitOffered(choices, { owned:") < A604.indexOf("return markStretched(choices,"), ch145.map(c => c.abilityId || "plain").join(","));
+
+  // P138
+  check("§604: ⛔ P138 — the typed act's reader sees what the rank held CAN do, and an act that does it is the craft's own work; a new use says what was new about it",
+    /\$\{can \? ` \(rank \$\{a\.level \|\| 1\} CAN: \$\{can\}\)` : ""\}/.test(G604) && /An act that does what that rank says it can is the craft's own work: novelUse false\. When novelUse is true, noveltyHint says in a few words what about it the rank doesn't do\./.test(G604)
+    && /r\.action\.noveltyHint && !\(r\.action\.comboAbilities \|\| \[\]\)\.length \? ` \(\$\{esc\(r\.action\.noveltyHint\)\}\)` : ""/.test(A604));
+
+  // P142
+  const fmt = JSON.parse(rd("content/packs/core/rules/encounter_receipt_line.json")), line = (k, d) => F604.playerReceiptLine(k, { degree: "failure", actorEffect: "x", meterFrom: 0, meterTo: 1, finishHint: "losing", ...d }, fmt);
+  check("§604: ⛔ P142 — no receipt says +0: a beat that took no energy leaves it out, and one that did says what took it",
+    !/en\b|\+0/.test(line("chase", { energyDelta: 0, healthDelta: 0 })) && /· the running took 4 energy · you −2 hp ·/.test(line("chase", { energyDelta: -4, healthDelta: -2 }))
+    && /the fighting took 3 energy/.test(line("fight", { energyDelta: -3 })) && /· across 0→1 · you −1 hp ·/.test(line("hazard", { energyDelta: 0, healthDelta: -1 })) && !Object.values(fmt.byKind).some(k => /\{energyDelta\}/.test(k.line || "")));
+
+  // P149
+  const quietAt = A604.match(/<button class="btn\$\{o\.id === \((character\._pendingIntent\.options\.some\(x => x\.id === "stay"\) \? "stay" : character\._pendingIntent\.default)\) \? " secondary" : ""\}"/)?.[1] || "null";   // Aevi's own fix (S63, d3a5040cb)
+  const quiet = (g, o) => o.id === new Function("character", `return ${quietAt};`)({ _pendingIntent: g });
+  const three = { default: "plan", options: [{ id: "plan" }, { id: "go" }, { id: "stay" }] }, two = { default: "stay", options: [{ id: "go" }, { id: "stay" }] }, harm = { default: "gentle", options: [{ id: "full" }, { id: "gentle" }] };
+  check("§604: ⛔ P149 — on the journey card \"Plan the journey\" and \"Set out now\" are gold and \"Stay\" is quiet; elsewhere the default is, as before; and the card still opens on its default",
+    !quiet(three, { id: "plan" }) && !quiet(three, { id: "go" }) && quiet(three, { id: "stay" }) && quiet(two, { id: "stay" }) && !quiet(two, { id: "go" }) && quiet(harm, { id: "gentle" }) && !quiet(harm, { id: "full" })
+    && /el\.querySelector\(`\[data-intentopt="\$\{String\(character\?\._pendingIntent\?\.default \|\| ""\)\.replace\(/.test(A604));
+  const pop604 = { t: "" }, i604 = A604.indexOf("function showBreakdownPopover("), why604 = new Function("showPopoverText", "noveltyPays", "activeEnc", `${A604.slice(i604, A604.indexOf("\n}\n", i604) + 2)}\nreturn showBreakdownPopover;`);
+  const bd604 = { total: 49, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 23, degree: "success" }, said604 = mode => { why604(t => { pop604.t = t; }, () => "", () => (mode ? { state: { mode } } : null))(bd604); return pop604.t; };
+  check("§604: …the move-card paragraph of \"why?\" only while an encounter is on; \"A reach\" comes off a choice at 80 in a hundred or better",
+    /TWO NUMBERS, TWO QUESTIONS[\s\S]*move card/.test(said604("skill_battle")) && !/move card|TWO NUMBERS/.test(said604(null))   // Aevi's own (S63): any encounter on, not only a fight
+    && /if \(c\.from === "reach" && Number\.isFinite\(Number\(chance\)\) && Number\(chance\) >= 80\) delete c\.from;/.test(A604) && A604.indexOf("Number(chance) >= 80) delete c.from") < A604.indexOf("${ideaHtml(c)}"));
+
+  // P139
+  check("§604: ⛔ P139 — a suggestion kept for the level knows the points it was written for; when they have changed, its note goes and so does any reason's sentence that counts them",
+    /usesMap\[a\.abilityId\] \|\| 0\]\)\), points: character\.skillPoints \|\| 0 \};/.test(A604) && /const pointsMoved = !!sc && sc\.points !== sp/.test(A604) && /const noteHolds = !pointsMoved && /.test(A604)
+    && /reasonedPicksHTML\(cachedPicks\.map\(p => \(\{ \.\.\.p, why: countsGone\(p\.why\) \}\)\), noteHolds \? sc\?\.note : ""\)/.test(A604) && /Never count points or add up prices in a pick's "why" or in the note/.test(G604));
+
+  // P146
+  check("§604: ⛔ P146 — what the character hears, reads or says, the player reads, a name word for word, and the fact filed carries it; Ask GM gives back what the tellings showed",
+    /^14E\. ⛔ WHAT THE CHARACTER HEARS, READS OR SAYS, THE PLAYER READS\./m.test(G604) && /carries the name or the words themselves/.test(G604)
+    && /BUT WHAT THE LAST TELLINGS SAY THE CHARACTER HEARD, READ OR SAW IS THEIRS TO KNOW/.test(G604) && G604.indexOf("THEIRS TO KNOW") > G604.indexOf("export async function gmAsk("));
+
+  // P144
+  const ch144 = { name: "Maren", npcRegistry: {} };
+  N604.applyNpcUpdates(ch144, [{ op: "meet", npcId: "motet", name: "Motet Tidewell", sex: "female", pronouns: "she/her", here: true, learned: ["has kept it shut since the Tide Steps landing", "grew up on the ferry"] }], { day: 7 });
+  const id144 = Object.keys(ch144.npcRegistry)[0];
+  N604.applyNpcUpdates(ch144, [{ op: "update", npcId: id144, note: "Motet opened her hand and read the margin line aloud", ended: ["has kept it shut since the Tide Steps landing"] }], { day: 8 });
+  const m144 = ch144.npcRegistry[id144];
+  check("§604: ⛔ P144 — a line somebody knows that says how something is can end: it leaves what they know, their history says it ended and when, and the moments are told as the newer",
+    JSON.stringify(m144.knownFacts) === '["grew up on the ferry"]' && m144.history.at(-1) === "[d8] No longer so: has kept it shut since the Tide Steps landing"
+    && /"ended": \["the words of a line they KNOW/.test(G604) && /\(newest last; where a moment says otherwise than what they know, the moment is so\)/.test(rd("engine/npcs.js")));
+  check("§604: …and the check holds a telling against what the last one showed, given it in full as a line of the record",
+    /or a thing or a place is told otherwise than THE LAST TELLING showed it/.test(CT604) && /list\.push\(\{ text: `THE LAST TELLING\$\{last\.day != null/.test(A604) && /found\.push\(\{ kind, words, so: smartClamp\(t\.text, 240\)/.test(CT604));
+}
+
+/* ═════ §605 — A BIRD'S "ITS" STAYS ITS OWN; A CARD ENDS ON A WHOLE WORD AND AGREES WITH THE LIST; A WAIT IS TOLD THROUGH (CCODE-921) ═════ */
+// Aevi's Session 63: P150 (F370) "goes over her head" and "lands by her feet" were changed to Marrow's; P151 (F371) a new person's card cut mid-word, and the list said "neutral"
+// beside a card saying "friendly"; P152 (F372) three offered waits ended where they began, and the scene was closed halfway to the person it was about.
+console.log("\n── §605 · a bird's \"its\" stays its own; a card ends on a whole word and agrees with the list; a wait is told through (CCODE-921) ──");
+{
+  const A605 = rd("app.js"), G605 = rd("engine/gm.js");
+  const CO605 = await import("../engine/companions.js"), ED605 = await import("../engine/entityDetail.js"), GM605 = await import("../engine/gm.js");
+
+  // P150
+  const its = t => CO605.keepItsSeeming(t, { it: ["Marrow"], others: ["Motet Rill"] }).text;
+  const over = "Motet steps into the rut. She walks without looking back. Marrow flaps up from its stump, goes over her head and settles on the cart.", by = "Motet waits. Marrow lands by her feet.";
+  check("§605: ⛔ P150 — with Motet near, \"goes over her head\" and \"lands by her feet\" come back as written: a \"her\" after a word of place is where Marrow goes, so somebody else's",
+    its(over) === over && its(by) === by, [its(over), its(by)].join(" / "));
+  check("§605: …and what is plainly Marrow's still changes beside her: \"turns its head\", \"ruffles its feathers\"",
+    its("Motet waits. Marrow turns her head.") === "Motet waits. Marrow turns its head." && its("Motet waits. Marrow ruffles her feathers.") === "Motet waits. Marrow ruffles its feathers.");
+
+  // P151
+  const hist = "[d12] She came down from the rock when Maren called, sat with Motet a long while over the count of the places, and asked to hear the fourth place said again, slowly, twice.";
+  const card = ED605.npcDetail({ name: "Ysenkar", relationship: 3, role: "keeper of the shingle and the long count, who has sat on the rock since the river last turned in its bed and will not say why", history: [hist] }).split("\n");
+  const item = ED605.itemDetail({ name: "cord", description: "A knotted cord of eleven lengths, each knot a place said aloud and tied by the one who said it, the last knot still loose where the fourth place should be told again and again" }).split("\n");
+  const whole = (line, from) => { const w = String(line).replace(/…$/, "").trim().split(/\s+/).pop(); return new RegExp(`\\b${w.replace(/[^\p{L}]/gu, "")}\\b`, "u").test(from); };
+  check("§605: ⛔ P151 — the last line of a person's card, their role and an item's words end on a whole word, never \"said aga\"",
+    card.length >= 3 && whole(card[card.length - 1], hist) && !/aga$/.test(card[card.length - 1]) && whole(card[1], "keeper of the shingle and the long count, who has sat on the rock since the river last turned in its bed and will not say why")
+    && whole(item[1], "A knotted cord of eleven lengths, each knot a place said aloud and tied by the one who said it, the last knot still loose where the fourth place should be told again and again"), JSON.stringify([card.at(-1), item[1]]));
+  check("§605: …and when what somebody makes of you lands after the page is drawn, the who's-here list is written again in place, so it says what the card says",
+    /if \(character === mine\) paintWhoIsHereBands\(\);/.test(A605) && /data-label="\$\{esc\(p\.label\)\}" title="\$\{esc\(p\.label\)\}\$\{esc\(extra\)\}"/.test(A605)
+    && /function paintWhoIsHereBands\(\) \{[\s\S]{0,700}now = relationshipLabel\(rec\)/.test(A605));
+
+  // P152
+  const wait = ["Keep your place", "Stay where you are and let Motet speak first", "Keep listening as Motet says the count", "Let Motet go first"], act = ["Walk up the ruts to the rock", "Keep the rope tight", "Ask Motet what she is carrying"];
+  const told = l => GM605.resolutionForGM({ degree: "auto", action: { label: l } });
+  check("§605: ⛔ P152 — a no-roll beat that waits, watches, listens or lets somebody go first is told to carry it through to when it comes and end on what is new; any other is told as before",
+    wait.every(l => /THEY ARE WAITING FOR SOMETHING: tell it through to when it comes/.test(told(l))) && act.every(l => !/WAITING FOR SOMETHING/.test(told(l)) && /move the scene forward\.$/.test(told(l))));
+  check("§605: …an offered wait names what it waits for; waiting is not seeking quiet; and a scene isn't closed while somebody is on their way to what it is about",
+    /A choice to wait, watch, listen or let somebody else go first names what it waits for/.test(G605) && /waiting FOR something is not quiet: it is told through to when it comes/.test(G605)
+    && /nor while somebody is still on their way to what the scene is about/.test(G605));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -12474,8 +12474,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797381518158,
-  "rev": 508,
+  "updatedAt": 1797381519600,
+  "rev": 510,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14460,16 +14460,16 @@
     },
     "n": 44,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 28,
-    "asked": 28,
+    "beats": 29,
+    "asked": 29,
     "failed": 0,
-    "ms": 50419,
-    "read": 42315,
-    "wrote": 3505,
+    "ms": 51859,
+    "read": 43937,
+    "wrote": 3603,
     "up": 7,
     "down": 4,
     "held": 8,
-    "talk": 0,
+    "talk": 1,
     "moves": [
       {
         "day": 8,
@@ -14709,6 +14709,20 @@
         "day": 4,
         "name": "Doss Halveck",
         "by": "you asked nothing about Ragnar, passed through without drawing notice",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 8,
+        "name": "Torvald Brannock Heath",
+        "delta": 1,
+        "by": "you told him plainly what the light boat's man carries and why you wanted to slow, and asked nothing blind",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 8,
+        "name": "Torvald Brannock Heath",
+        "by": "you told him straight what word Ragnar sent and why you need to hear it",
         "why": "that was talk",
         "mind": true
       }
@@ -16009,13 +16023,13 @@
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 15,
+    "asked": 16,
     "failed": 0,
-    "ms": 27337,
-    "read": 39497,
-    "wrote": 1625,
+    "ms": 28846,
+    "read": 42921,
+    "wrote": 1727,
     "against": 1,
-    "out": 8,
+    "out": 9,
     "untold": 0,
     "dropped": 6,
     "log": [
@@ -16109,6 +16123,15 @@
         "words": "You rise from the hound, cup a hand beside your mouth, and send your voice flat across the swell.",
         "so": "Torvald Brannock Heath keeps back, and Brynjar Andyrsson doesn't know: that I am slower on wet deck than I was ten years ago, and I know it.",
         "why": "Brynjar reveals he can move quickly enough to rise from beside Freki and call across water, contradicting that he is slower on wet deck than ten years ago.",
+        "secret": true,
+        "told": true
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T00:38:39.600Z",
+        "kind": "out",
+        "words": "His face doesn't soften, but something in it settles. \"That's a reason,\" he says. \"A man who asks where he's going is worth slowing for.\"",
+        "so": "Torvald Brannock Heath keeps back, and Brynjar Andyrsson doesn't know: that I'm nearly convinced — the man's bearing is clean and I want to ease.",
         "secret": true,
         "told": true
       }

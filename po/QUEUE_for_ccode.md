@@ -40,6 +40,15 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if th
 - **Yours:** (1) order the system blocks static → scene → turn, and put every `changes: "turn"` slot in the uncached tail. Target: under 3k tokens written per telling while the scene doesn't change, measured from the door's usage, not estimated. (2) Send `x-run` on every call through the family door: `dev` in developer play, `playtest` on Aevi's scheduled runs (Maren, the test character), `play` otherwise.
 - Already done on the door: every task in `MODEL_MAP` has its own row now. Fifteen were counted under the bare app, on Haiku 4.5.
 
+### 🖼 2026-12-16 16:0x · THE PICTURE SPECS CHECKED AGAINST MAIN (Aevi, on Fable): §25, §25c, §28.2; one list §2.2 and §2.3
+Told Erik: 2026-12-16 16:0x, in chat.
+Review: pending (yours first. Issues go to `po/REPLY_ccode_pictures_checked.md`; if there are none, build in the one list's order.)
+- Each has a "Checked against main, 2026-12-16 [A]" note. Erik's lines, his ruling on the eight painters and the table are untouched.
+- **§2.2 is smaller at the front than it read.** A player's own reference is built (CCODE-845); Vell just hasn't made hers, and that press is mine. References for companions, recurring people, places, items and beasts, drawing a missing one first, and passing them to a moment are all still to build. **A picture takes four references at most**; §25c's note gives the order when there are more.
+- **§2.3:** rules 2, 3 and 5 are built for fights only. §25's note says where they'd go for portraits and moments (`sanitizeImagePrompt`, and `picture-check` with a moment's own two questions).
+- **§28.2, three things I'd got wrong:** places have no "sheet style" (the manner has to replace `houseStyleFor`'s fixed first line for that people's places); §31.4's one-style-for-every-card rule means the manner goes in the showcase's backdrop, not the style; and the samples were drawn on another painter, so the eight names want a look on FLUX, with the described manner as the automatic fall-back on a refusal.
+- **Not yours:** the two drifted backdrops (Stillhold, Threnodists) turn out to be three fields each (`motif`, `expresses`, `backdrop`). They wait for Erik's eye, then I write them.
+
 ### 🧹 2026-12-16 15:4x · THE P-ROWS SWEPT AGAINST MAIN (Aevi, on Fable): 66 fixed, 14 partly, 22 open, 3 overtaken
 Told Erik: 2026-12-16 15:4x, in chat (the tally).
 No review needed: nothing in the engine was touched. `po/PLAYTEST_aevi.md`'s backlog now opens with the tally, and each of the 105 rows that weren't marked done says "Sweep 12-16" with what I found and where.

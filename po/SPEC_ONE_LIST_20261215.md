@@ -86,6 +86,8 @@ Neither changes what a player feels yet. Picked up when 1 to 4 are through.
 - **The lines are mine.** 24 are written (`ErikIAm/docs/aevi_writing/power_looks_batch1_20261215.md`); 408 to go, battle crafts first. Erik approves them in batches. I'll move them into the content as a `powerLook` on each craft.
 - **Per-craft in-use data, battle crafts first:** shape, start, landing, colour and timing.
 
+> **Checked against main, 2026-12-16 [A]:** the painter that takes references, legends' sheets, crafts' powers and a player's own reference are built. Item 1 is a button nobody has pressed for Vell (mine), behind the "Pictures that keep a face" feature. Items 2 to 5 and the "after that" lines are not built. A picture holds four references at most. Detail: spec §25c's note.
+
 **2.2 Everything has a reference** (§25c), in this order:
 1. Vell's own reference (her face still drifts).
 2. Companions, allies and recurring people, auto-kept on their first good picture.
@@ -94,6 +96,8 @@ Neither changes what a player feels yet. Picked up when 1 to 4 are through.
 5. Beasts.
 
 After that: a moment is drawn from its references plus the beat, a missing reference is drawn before the moment, and every picture is checked after drawing against its references. Done when Vell's next three moments show her approved sheet and a revisited place looks the same.
+
+> **Checked against main, 2026-12-16 [A]:** true as written. All three rules are built for fights and for nothing else. Detail and where I'd put them: spec §25's note.
 
 **2.3 The rules for pictures, on every picture** (§25, rules 2, 3 and 5). Portraits and moments still get none of them: describe what is, name the proportions, look before keeping.
 

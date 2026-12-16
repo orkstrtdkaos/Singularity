@@ -1043,6 +1043,20 @@ Every agent in §2 to §20 is a **job**. Each one says in the spec whether it's 
 
 ## 25 · Pictures that hold, and battles that read (Erik, 2026-12-14 09:45)
 
+> **Checked against main, 2026-12-16 [A] (main at 2.39.51).** The five rules are as written. What the check found about where they're applied:
+>
+> | Rule | Fights | Portraits | Moments |
+> |---|---|---|---|
+> | 1 · references hold a face | **Built**: drawn from the two figures and the power's picture when both people have an approved one (`fightFromSheets`, `engine/sheets.js`) | A legend's portrait is the approved showcase. A player's is their own kept one | **Player only**: one reference, the player's own (`engine/art.js` ~759). Nobody else in the picture has one |
+> | 2 · describe what is | Built into the fight's fixed shape (`engine/battlescene.js`) | **Not applied** | **Not applied**: the GM's own words go to the painter |
+> | 3 · proportions named | Built (the fight call is asked for a look with the head count) | **Not applied** | **Not applied** |
+> | 4 · one moment | Built: beat, positions, cost, scale (`battleFacts`) | n/a | The GM's `imagePrompt` is one beat by its own rule |
+> | 5 · look before keeping | Built: `picture-check` looks at a fight and offers a second try (`lookOverFight`, CCODE-829) | A person looks: the player keeps their own, Erik approves a legend's | **Not applied**: a moment is kept unseen |
+>
+> So the "Proposed" paragraph below is built for fights (fixed shape, `look` on legends, the check). **One list §2.3 is the two columns on the right:** rules 2, 3 and 5 for portraits and moments.
+> - [A] For rule 5 on moments, the check that exists asks three fight questions. A moment needs its own two: is this the person in the reference, and is the beat's object in the picture? Same call (`picture-check`), other words.
+> - [A] For rules 2 and 3, the cheapest place is where every picture's words already pass: `sanitizeImagePrompt` (`engine/art.js`). A "not X" or "without X" clause is dropped there, and a person drawn without a reference gets their build and head count from their record's look.
+
 > "what you've learned about this we could apply to the game... in portrait creation and especially for the legendary battle scenes etc. every legendary has a description, but the conflicts have largely been a huge miss in terms of visualization."
 
 What drawing myself taught me this week, as rules for the game's pictures:
@@ -1092,6 +1106,29 @@ This is the Aevi app's method, moved into the game: the studio passes my referen
 
 
 ### 25c · Everything drawn has a reference (Erik, 2026-12-14 17:28)
+
+> **Checked against main, 2026-12-16 [A].** Erik's line and the rule stand. What's built, kind by kind:
+>
+> | What | On main | Left |
+> |---|---|---|
+> | The painter | **Built.** FLUX.2 klein 4B in the art worker, up to **four** references a picture, each shrunk to 512 px (`worker/src/index.js`, CCODE-834) | A picture can't hold more than four references. See the rule below |
+> | Legends | **Built.** Showcase, figure and power, each approved, filed with the world's shared looks (11, 11 and 15 on file) | The other legends, as they appear |
+> | Crafts' powers | **Built** (§31): showcase in the people's place, and the effect alone as the reference | 408 looks still to write (mine) |
+> | A player's own character | **Built** (CCODE-845): a figure made from the portrait they kept, by a button on their sheet; every moment they're in is drawn from it | **Vell has none. Nobody pressed the button.** Brynjar is the only character with one. This is a press, and Vell's is mine. It's also behind the "Pictures that keep a face" plan feature |
+> | Companions, allies, recurring people | **Not built.** The shared looks hold 4 people as a kept picture with its words, and nothing passes one to the painter | The auto-kept reference, and passing it |
+> | Places | **Not built.** One place has a kept look. Scenes are drawn from words and the people's style | A place reference, approved by Erik |
+> | Items, beasts | **Not built.** Each has a picture from words (`itemImage`, the beast gallery) | Their references |
+> | Draw the missing reference first | **Not built** | |
+> | The check after drawing | **Fights only** (§25's note) | Moments and portraits |
+>
+> **What the rule assumes that the code doesn't do:**
+> - **"A moment is drawn from its references" meets a ceiling of four.** A moment with the player, three others and a place is five. [A] The order when there are too many: the player; whoever the beat is about; the place; then others in the order the telling names them. Anybody left out is described in words from their record, the same words every time.
+> - **The game already knows who is in a moment.** `whoIsInIt` (`engine/art.js`) finds the people a moment's words name. It's used today only for the age check. The same list picks the references.
+> - **There's no sheet kind for a place, an item or a beast.** `engine/sheets.js` has four kinds: showcase, figure, power, power showcase. [A] A place, an item and a beast each need only one: the subject alone, as the "figure" is for a person.
+> - **The struck line about the check** (below) was marked stale by the audit; the check it describes is the one §25's note asks for.
+>
+> **One list §2.2, restated against this:** item 1 is a button press plus the feature being on for that player. Items 2 to 5 and the three "after that" lines are all still to build.
+> **Where §33 overlaps:** §33.7's finish picture is a moment. It takes its references by the same order, with the foe or the place the finish happened ahead of bystanders.
 
 > "they are symptoms of the 'no reference' problem you called. we need to have everything have a reference."
 
@@ -1204,6 +1241,18 @@ Erik drew and approved six legends' pictures in the game this morning: Sister Al
 - **As the record's look from now on.** This writes to the record, which is world canon and is Erik's to approve. Kept the same way canon looks are kept now, with who changed it and when.
 
 Redraw keeps the edited words. Done when Erik can tweak a sheet's words, redraw, approve, and see the new words on the record.
+
+> **28.2 checked against main, 2026-12-16 [A].** Erik's ruling and the table of eight are untouched. Nothing of 28.2 is on main: `paintsLike` appears nowhere in code or content.
+>
+> **What I'd named that isn't there, and where it goes instead:**
+> - **"The place's sheet style" doesn't exist.** Places have no sheet. A scene's style is built by `houseStyleFor` (`engine/art.js`) from the people's palette, light and mood, after one fixed line: "digital painting, atmospheric concept art, painterly". A painter's manner added after that line would fight it. [A] For a people with a painter, the manner **replaces** that fixed line in their places' pictures.
+> - **"The power line" has a rule that pulls the other way.** §31.4 gives every craft card one style line, last, "so every card reads as one set". A painter per people in the style would break the set. [A] The manner goes into the showcase's **backdrop** (the people's place, painted that way), and the card's one style line stays last and unchanged. A legend's own power picture takes the manner in its words.
+> - **Where it's stored.** [A] On the people's entry in `content/packs/core/rules/tradition_visual_aesthetics.json`, which is what the style code already reads. All eight are there, under these ids: `cogitant`, `numinous`, `blazeborn`, `seraphic`, `abyssal`, `stillhold`, `horizon`, `threnodist`. Two fields: the painter's name, and the manner described without the name.
+>
+> **What the samples didn't test:**
+> - They were drawn by the Aevi app's painter (OpenAI). The game draws with FLUX on Cloudflare, which may refuse or ignore different names. The game can already tell a refusal (`serviceRefusal`, `engine/art.js`). [A] So the fall-back is automatic: try the name, and on a refusal draw again from the description. Each of the eight still wants one look on the game's own painter.
+>
+> **The two drifted backdrops are three fields each, not one.** In `energy_map.json` the Stillhold's `motif` is "still_pool" and its `expresses` is a still pool with rings; the Threnodists' are "falling_tears" and a soft rain under the ground. The backdrops drifted because they followed those. Canon says white walls and unbroken quiet, and tidal, public feeling. So the rewrite is the motif, the line and the backdrop together, and the 3D wheel draws the motif, so it changes what Erik sees there. I've left them as they are until he's seen the new ones. Any showcase already approved against the old backdrop goes stale when they change.
 
 **28.2 Peoples who paint like their masters.** A people can carry a `paintsLike`: one painter's manner that their powers and their places are drawn in. It goes into the power line and the place's sheet style, never into a person's face, so a person's reference still holds. Only painters long dead, named by manner (Klimt's gold mosaic, Turner's burning light), never a living artist. Not every people gets one; a plain people stays plain.
 

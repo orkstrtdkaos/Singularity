@@ -92,6 +92,17 @@ export function jobOpposition(level, rules = {}) {
   return Math.round(personThreatForLevel(level) * num(rules?.encounters?.duel?.threatToDifficulty ?? 0.3, 0.3));
 }
 
+/** ⛔ CCODE-915 (Erik, 12-15: "how does the game currently balance difficulty as you gain higher levels? I think it must have to do with opposed
+ *  roles"). Fights did; every other act did not. The GM was told to put a real opponent on a choice as a number, the app dropped that number on the
+ *  way to the dice, and the GM never knew anyone's strength to give one: a hostile guard was "hard" whether a level-2 gatekeeper or a level-40
+ *  captain. ⛑ A PERSON AGAINST AN ACT NOW PUSHES BACK AT THEIR LEVEL, as a level-L person does in a job or a fight: the same `jobOpposition`, so
+ *  the three can never price one person differently. It stands beside the band, as a fight's threat does (CCODE-866): the band says how hard the
+ *  thing is, this says who is in the way. `level` comes from `levelOfPerson`, the one answer. {} when nobody on record is against it. Pure. */
+export function againstTerms(person, level, rules = {}) {
+  const L = Math.round(num(level, 0)), v = L >= 1 && person?.name ? jobOpposition(L, rules) : 0;
+  return v ? { opposedDifficulty: v, difficultySource: `${person.name} (level ${L}) against you`, opposer: { id: person.id ?? null, name: person.name, level: L } } : {};
+}
+
 /** ⛔ A CRAFT'S DICE AT A JOB — `successChance` with the job's opposition as a numeric difficulty (the door a fight uses), then the crit
  *  dials and the five outcomes, exactly as `resolveAction` would grade that roll. `sheet` is the body (attributes, subAttributes);
  *  `skill` is a battle skill (attribute, subAttribute, rank). Pure. */

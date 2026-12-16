@@ -23816,7 +23816,7 @@ console.log("\n── §296 · a choice draws the bar once the sense reads numbe
   /* ---- 3 · ⛔ THE PREVIEW PAYS WHAT THE ROLL PAYS ---- */
   const A296 = rd("app.js").replace(/\r\n/g, "\n");
   check("§296: ⛔ the choice preview pays the novelty and crit terms the roll pays — the same `noveltyOf` and `choiceCritTerms` the roll path asks — and draws the bar only through `sensedOdds`",
-    A296.includes("Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));")
+    A296.includes("Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c), againstOf(c));")   // CCODE-915: and who is against it, the same on both
     && /const nv = noveltyOf\(choice\), joint = jointOf\(choice\);/.test(A296) && /\.\.\.choiceCritTerms\(choice\),/.test(A296)
     && /sensedOdds\(chance, sense\.tier,/.test(A296) && (A296.match(/oddsBarHtml\(sensed/g) || []).length === 1);
 }
@@ -45974,6 +45974,55 @@ console.log("\n── §597 · one scene cools once; a question isn't their work
   const said = S597.applySeatClaims({ worldState: {} }, [{ axis: "a1", claimant: "x", name: "The Glad Dissolution", act: "presses", holderStands: true, holderName: "The Last Mercy" }, { axis: "a2", claimant: "y", name: "The Hundred Hands", act: "presses", holderStands: true, holderName: "The Last Mercy" }], { day: 9 });
   check("§597: ⛔ a craft in the news is a working, never a town to link; two who finished against one holder are one line", said.length === 1 && /The Glad Dissolution and The Hundred Hands have each finished/.test(said[0])
     && !/with \{g?[pP]ower\}/.test(N597 + V597) && /met it with a working called \{gPower\}/.test(N597) && /a working\|a craft\|a power\) called/.test(A597) && A597.includes("while (!e.own && at >= 0 && inCraft(at))"));
+}
+
+/* ═════ §598 — A PERSON AGAINST AN ACT PUSHES BACK AT THEIR LEVEL, AND THE BAND IS THE TASK'S, NOT THE CHARACTER'S (CCODE-915) ═════ */
+// Erik 12-15: "how does the game currently balance difficulty as you gain higher levels? I think it must have to do with opposed roles… I don't want to put a fix
+// in for something we're just not doing yet." Then: "Yes, connect it." Fights were opposed; nothing else was. The GM was told to put an opponent on a choice as a
+// number, the app dropped it on the way to the dice, and no choice in 19 saves ever carried one.
+console.log("\n── §598 · a person against an act pushes back at their level; the band is the task's (CCODE-915) ──");
+{
+  const R598 = await import("../engine/resolve.js"), J598 = await import("../engine/jobs.js"), GM598 = await import("../engine/gm.js");
+  const rules = rj("content/packs/core/rules/resolution.json"), A598 = rd("app.js"), G598 = rd("engine/gm.js");
+  const maren = { attributes: { mental: 6 }, subAttributes: { insight: 8 }, alignment: {}, energy: 50, skills: {} };
+  const act = (difficulty, more = {}) => ({ label: "x", attribute: "mental", subAttribute: "insight", axes: {}, tags: [], difficulty, ...more });
+  const odds = (a, who = maren) => { const ctx = { character: who, action: a, location: null, rules }; const c = R598.successChance(ctx); return { c, lines: ctx._breakdown.components.map(x => `${x.label} ${x.value}`) }; };
+  const gate = J598.againstTerms({ id: "gk", name: "The gatekeeper" }, 2, rules), captain = J598.againstTerms({ id: "cpt", name: "Captain Arvel" }, 40, rules);
+  check("§598: ⛔ a person against an act pushes back at their level, by the same rule a job and a fight use, and says who they are",
+    gate.opposedDifficulty === J598.jobOpposition(2, rules) && captain.opposedDifficulty === J598.jobOpposition(40, rules) && captain.opposedDifficulty === 24 && gate.opposedDifficulty === 3
+    && captain.difficultySource === "Captain Arvel (level 40) against you" && captain.opposer?.level === 40 && captain.opposer?.id === "cpt", JSON.stringify([gate, captain]));
+  const levels = [1, 5, 10, 20, 34, 60, 90].map(L => J598.againstTerms({ name: "x" }, L, rules).opposedDifficulty);
+  check("§598: …the higher their level, the harder they push", levels.every((v, i) => !i || v >= levels[i - 1]) && levels[levels.length - 1] > levels[0], levels.join(" "));
+  check("§598: …and nobody on record (no level, no name) is nobody: the act rolls as before",
+    JSON.stringify(J598.againstTerms({ name: "x" }, 0, rules)) === "{}" && JSON.stringify(J598.againstTerms(null, 30, rules)) === "{}" && JSON.stringify(J598.againstTerms({ name: "" }, 30, rules)) === "{}");
+  const hard = odds(act("hard")), vsGate = odds(act("hard", gate)), vsCaptain = odds(act("hard", captain));
+  check("§598: they stand beside the band, on the receipt by name: talking past a level-2 gatekeeper and a level-40 captain are no longer the same roll",
+    vsGate.c === hard.c - 3 && vsCaptain.c === hard.c - 24 && vsCaptain.lines.includes("Captain Arvel (level 40) against you -24") && vsCaptain.lines.some(l => /^hard /.test(l)), `${hard.c} ${vsGate.c} ${vsCaptain.c} | ${vsCaptain.lines}`);
+  const green = { attributes: { mental: 1 }, subAttributes: { insight: 1 }, alignment: {}, energy: 50, skills: {} }, easyAlone = odds(act("easy"), green), easyAgainst = odds(act("easy", captain), green);
+  const ownAgainst = odds(act("normal", { ownWork: "trade", ...captain }));
+  check("§598: …with somebody against it an easy act has no floor, and their own trade is not made easy (P6 and P17: 'never with an opponent in it')",
+    easyAlone.c === 65 && easyAgainst.c < 65 && !easyAgainst.lines.some(l => /at least/.test(l)) && !ownAgainst.lines.some(l => /your own work/.test(l)), `${easyAlone.c} ${easyAgainst.c} | ${ownAgainst.lines}`);
+  check("§598: the app weighs who is against it in ONE place, and the button, its order and the roll all read it",
+    /function againstOf\(c\) \{/.test(A598) && /return againstTerms\(who, bandLevelOf\(who\.id\), CONTENT\.rules\);/.test(A598)
+    && (A598.match(/Object\.assign\(action, choiceRoll\(c\), noveltyOf\(c\), choiceCritTerms\(c\), againstOf\(c\)\);/g) || []).length === 2
+    && /\.\.\.choiceCritTerms\(choice\),\n\s*\.\.\.againstOf\(choice\),/.test(A598));
+  check("§598: …never the player, never a companion at their side, never inside a fight (its foe is on the dice already), and by id or by name",
+    /if \(!raw \|\| \/\^\(\?:null\|none\|nobody\|no one\)\$\/i\.test\(raw\) \|\| activeEnc\(\)\) return \{\};/.test(A598)
+    && /who = here\.find\(p => String\(p\.id\) === raw\) \|\| resolveByName\(raw, here\);/.test(A598)
+    && /String\(who\.id\) === "player" \|\| activeCompanions\(character, CONTENT\.companions\)\.some\(x => String\(x\.id\) === String\(who\.id\)\)\) return \{\};/.test(A598));
+  check("§598: the button says who is in the way, and what they take off it unless the character can't tell how hard it is",
+    /if \(action\.opposer\) abilityHtml \+= `<span class="spend-tag against-tag" title="\$\{esc\(action\.opposer\.name\)\}, level \$\{action\.opposer\.level\}, is working against this/.test(A598)
+    && /\$\{mind808\?\.depth === "muddled" \? "" : `: \$\{action\.opposedDifficulty\} off your chance`\}/.test(A598));
+  const typed = GM598.sanitizeIntent({ label: "talk my way past", attribute: "social", difficulty: "hard", against: "Captain Arvel" }, { abilities: [] }, "I talk my way past the captain");
+  const none = GM598.sanitizeIntent({ label: "x", attribute: "social", difficulty: "normal", against: "none" }, { abilities: [] }, "x");
+  check("§598: the GM names them on a choice and the parser on a typed act; a typed act carries the name to the roll",
+    /"difficulty": "very easy\|easy\|normal\|hard\|very hard", "against": null, "intentTags"/.test(G598) && !/"opposedDifficulty": null/.test(G598)
+    && /put their \[id\] or name in "against": the engine weighs them by their level, beside the band/.test(G598)
+    && /"against": "the name of a present person working against this act/.test(G598)
+    && typed.against === "Captain Arvel" && none.against === null && /against: intent\.against \|\| null,/.test(A598), `${typed.against} ${none.against}`);
+  check("§598: ⛔ the band is the task's and the ground's, never lowered for how good the character is: their attribute, training and craft count that already",
+    /Judge the band by the task and the ground, never by how good THIS character is at it: their attribute, training and craft already count that/.test(G598)
+    && !/Judge the band against THIS character/.test(G598) && !/their own trade is easier for them than for anyone else/.test(G598));
 }
 
 /* ══════════ REPORT ══════════ */

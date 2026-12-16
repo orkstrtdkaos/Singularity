@@ -143,7 +143,7 @@ import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml }
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
-import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
+import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, againstTerms, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
 import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom, offerDays, goneLine } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.38";
+const APP_VERSION = "2.39.39";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -16190,6 +16190,16 @@ function choiceRoll(c = {}) {
 
 /** ⛔ THE CHANCE A CHOICE'S BUTTON SAYS, in one place: the button reads it, and so does whatever puts the list in order (CCODE-809: a pair of crafts was offered by what each lands at alone, and led the list at under 20 in 100).
  *  `action` already carries the roll, the novelty and the crit terms. */
+/** ⛔ CCODE-915 — WHO HERE IS AGAINST THIS ACT, weighed at their level (`againstTerms`). Named on the choice as "against", by the GM or the parser, by id or
+ *  name. Never the player, never a companion at their side, and never inside a fight, whose foe is on the dice already. {} when nobody here on record is
+ *  named, so an act with nobody against it rolls exactly as before. The button, its order and the roll all read this one answer. */
+function againstOf(c) {
+  const raw = String(c?.against || "").replace(/^\[|\]$/g, "").trim();
+  if (!raw || /^(?:null|none|nobody|no one)$/i.test(raw) || activeEnc()) return {};
+  const here = peopleHere(), who = here.find(p => String(p.id) === raw) || resolveByName(raw, here);
+  if (!who?.id || String(who.id) === "player" || activeCompanions(character, CONTENT.companions).some(x => String(x.id) === String(who.id))) return {};
+  return againstTerms(who, bandLevelOf(who.id), CONTENT.rules);
+}
 function chanceOnCard(c, action, { location, rules, mods, sp }) {
   // ⛔ CCODE-874 (U55): a choice that asks someone here to do the work shows THEIR odds, the ones the beat will roll. Here, so the button and the order
   // read it alike (Aevi's F324: it sat in `cardChance` alone, and the button went on showing the player's 95 for Corvane's 70).
@@ -16229,7 +16239,7 @@ function inDoubt(choice, helper) {
 function cardChance(c) {
   const location = CONTENT.locations?.[character.currentLocationId], rules = CONTENT.rules; if (!c || !location) return null;
   const sp = spendOf(c), action = { label: c.label || "", attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, ownWork: c.ownWork || null, tags: c.intentTags || [], abilityLevel: sp.crafts.length ? sp.level : 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
-  Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
+  Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c), againstOf(c));
   return chanceOnCard(c, action, { location, rules, mods: aptitudeMods(character, rules.playerAptitudes), sp });
 }
 
@@ -16483,6 +16493,7 @@ async function onChoice(choice) {
     // strongest contributor per side (never the sum), and the receipt carries the sentence.
     // ⛔ CCODE-415: both from `choiceCritTerms`, the one answer the preview asks too.
     ...choiceCritTerms(choice),
+    ...againstOf(choice),   // ⛔ CCODE-915: a person here against it pushes back at their level
     travelTo: choice.travelTo || null, exactWords: choice.exactWords || null, // SNG-122: travel destination + literal words for travel-intent detection
     departureDeclined: !!choice.departureDeclined   // ⛔ CCODE-761: CCODE-464's "stay" was written on the choice and read off the action, so the same question came straight back
   };
@@ -16993,6 +17004,7 @@ async function onFreeform(text) {
     noveltyHint: intent.noveltyHint || "", stretch: theirs896 ? null : intent.stretch || null,   // ⛔ R7 (CCODE-864)
     trivial: !!intent.trivial,
     ownWork: intent.ownWork || null,   // ⛔ P17
+    against: intent.against || null,   // ⛔ CCODE-915: who here is in the way, if anyone
     doneBy: theirs896 ? typed896.doneBy : intent.doneBy && !invites(text) ? intent.doneBy : null, doneByCraft: typed896.doneByCraft || null, askInDoubt: !!intent.askInDoubt,   // ⛔ CCODE-874 (U55); CCODE-896 (P125): an invitation is the player's asking
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
@@ -33090,10 +33102,12 @@ function renderPlay(turn, opts = {}) {
         senseHtml = `<span class="sense trivial-tag">no roll — this joins the contest, which is fought round by round</span>`;
       } else {
         // ⛔ CCODE-379: "how hard" prices the sub the roll will use · ⛔ CCODE-415: and the novelty and crit terms the roll will pay
-        Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
+        Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c), againstOf(c));
         const chance = chanceOnCard(c, action, { location, rules, mods, sp });
         const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
+        // ⛔ CCODE-915: who is in the way, said on the button, and what they take off it when the character can read it
+        if (action.opposer) abilityHtml += `<span class="spend-tag against-tag" title="${esc(action.opposer.name)}, level ${action.opposer.level}, is working against this${mind808?.depth === "muddled" ? "" : `: ${action.opposedDifficulty} off your chance`}."> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
         // ways it lands, drawn from the same rounded chance the words give (`sensedOdds`); below it, nothing more than the words.
         const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: rules.d100?.partialBand, rules });

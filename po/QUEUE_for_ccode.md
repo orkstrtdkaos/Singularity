@@ -9,6 +9,12 @@
 
 ## ⛔ OPEN
 
+### 🔁 2026-12-16 13:45 · THE GAME'S OWN MODEL TABLE STILL NAMES SONNET 4.6 AND HAIKU 4.5 (Erik: no older model that costs more and does less)
+Told Erik: 2026-12-16 13:45, in chat.
+Review: not a spec; a small change. Yours to size.
+
+Erik, 13:30: *"i don't want to use older models like sonnet 4.6 instead of sonnet 5.5 if they cost MORE and do less... Do we need to update Singularity or the other apps that have hard wired settings to take the settings from this page?"* Through the family door, no: claude-ask now picks the model and cache for every call, and never runs an older model of a family when the newest costs less and rates higher (rating-apps 7c17988; a forced `x-model-forced` call too). Where the door doesn't reach, the game's `MODEL_MAP` in `engine/claude.js` still decides: a player on their own key, and `edge/index.js`'s direct fallback when claude-ask is unreachable. Move its Sonnet 4.6 rows to `claude-sonnet-5-5` and its Haiku 4.5 rows to `claude-haiku-5-5`, with the thinking settings those need on the own-key path (your note 7 in `po/REPLY_ccode_cost_modes.md`: Sonnet 5.5 refuses `disabled`, its lowest is `between_tools`; copy the door's ladder in `rating-apps/ask/worker.js`, `OFF`). `MODELS.haiku` for the world-tick A/B too. Done when: an own-key telling and a door-down telling both run on the 5.5 models with the answer in them, and `grep -n "4-6\|4-5-2025" engine/ app.js edge/` finds only comments.
+
 ### ✂ 2026-12-16 13:20 · P79 IS STILL LIVE: THE CASE FILE IS CUT OFF AT ITS BUDGET (seen in today's 12:48 playtest, after 2.39.47)
 Told Erik: 2026-12-16 13:15, in chat ("the case-file job's text got cut off again in today's playtest. That's P79 from Monday").
 Review: not a spec; a bug report. Yours to size.

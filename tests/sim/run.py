@@ -20,9 +20,15 @@ SIM = ROOT / "tests" / "sim"
 CASS = SIM / "cassettes"
 
 
+def CLOCK_MS(s):
+    from datetime import datetime
+    return int(datetime.fromisoformat(s["clock"].replace("Z", "+00:00")).timestamp() * 1000)
+
+
 def load_scenario(p):
     s = json.loads(Path(p).read_text())
     s.setdefault("seed", "7")
+    s.setdefault("clock", "2026-12-16T22:00:00Z")   # the page's clock is frozen here, so a run tomorrow sends today's prompts
     s.setdefault("acts", [])
     return s
 
@@ -33,7 +39,7 @@ def seed_script(s):
     prof = json.loads((ROOT / "players" / char["playerKey"] / "profile.json").read_text())
     ls = {
         "singularity.characters": json.dumps([{"id": char["id"], "name": char.get("name"), "level": char.get("level"), "origin": char.get("origin"),
-                                               "playerKey": char.get("playerKey"), "updatedAt": int(time.time() * 1000), "portrait": None}]),
+                                               "playerKey": char.get("playerKey"), "updatedAt": CLOCK_MS(s), "portrait": None}]),
         f"singularity.character.{char['id']}": json.dumps(char),
         f"singularity.profile.{char['playerKey']}": json.dumps(prof),
         "singularity.playerKey": char["playerKey"],
@@ -45,8 +51,9 @@ def seed_script(s):
 
 
 class Calls:
-    def __init__(self, wait_s):
+    def __init__(self, wait_s, dump=None):
         self.wait_s = wait_s
+        self.dump = dump
         self.log = []
 
     def answer(self, route, request):
@@ -57,6 +64,10 @@ class Calls:
             self.log.append({"task": task, "hash": None, "result": "refused: no hash (play run?)"})
             return route.fulfill(status=400, content_type="application/json", body=json.dumps({"type": "error", "error": {"type": "invalid_request_error", "message": "sim: no x-request-hash; open the game with ?run=replay"}}))
         f = CASS / f"{h}.json"
+        if self.dump:
+            # Every request this run made, answered or not, numbered in order: for the size report and for diffing turns.
+            n = len(self.log) + 1
+            (Path(self.dump) / f"{n:03d}_{task}_{h[:12]}.json").write_text(json.dumps({"task": task, "hash": h, "request": json.loads(body).get("raw", json.loads(body))}, indent=1))
         if not f.exists():
             req = json.loads(body)
             raw = req.get("raw", req)
@@ -81,12 +92,14 @@ def main():
     ap.add_argument("scenario")
     ap.add_argument("--wait", type=int, default=1200, help="seconds to hold a pending call open")
     ap.add_argument("--shots", default="/tmp/sim_shots")
+    ap.add_argument("--dump", default=None, help="write every request (answered too) here, numbered in order")
     a = ap.parse_args()
     s = load_scenario(a.scenario)
     CASS.mkdir(parents=True, exist_ok=True)
     os.makedirs(a.shots, exist_ok=True)
     init, char = seed_script(s)
-    calls = Calls(a.wait)
+    if a.dump: os.makedirs(a.dump, exist_ok=True)
+    calls = Calls(a.wait, a.dump)
     refused, missing = [], []
 
     # The site's own files come from a local server (threaded, so the game's ~600 content files load at speed).
@@ -116,6 +129,7 @@ def main():
         page.route(lambda url: url.startswith(host + "/api/"), api)
         page.route(lambda url: not url.startswith(host), outside)
         page.add_init_script(init)
+        page.clock.set_fixed_time(CLOCK_MS(s) / 1000)   # Date is frozen; timers still run
         page.on("console", lambda m: m.type in ("error", "warning") and "reconcile" not in m.text and print(f"[console.{m.type}] {m.text[:300]}", flush=True))
         page.on("pageerror", lambda e: print(f"[pageerror] {str(e)[:400]}", flush=True))
         page.on("requestfailed", lambda r: print(f"[failed] {r.url[:150]} {r.failure}", flush=True))

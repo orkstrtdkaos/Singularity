@@ -9,6 +9,13 @@
 
 ## ⛔ OPEN
 
+### Q46 · 🧊 2026-12-16 17:3x · SCENE-STABLE PROMPTS (cost lockdown §6) AND THE SIMULATOR AS A GATE (§7). Erik: "make it scene based... cached with only deltas being dynamic on top... reconciled after each scene... same for minds"
+Told Erik: 2026-12-16 17:3x, in chat (what it does, and what the simulator measured).
+Review: pending (yours first. Issues go to `po/REPLY_ccode_scene_stable.md`; if there are none, build it.)
+- **Measured, not estimated:** two turns of one scene in the simulator; all five system blocks identical, and block 4 (the people's sheets, 33,521 characters, about 8,400 tokens) carries no cache mark, so it's full price every turn. In play it changes most turns because `npcUpdates` rewrite situations and history.
+- **§6:** the sheets cached for the scene, the scene's changes in the turn's message ("SINCE THIS SCENE BEGAN"), reconciled at the scene's end; the four marks placed by what changes when (your placement). The same split for the minds and the other agents that send a sheet or the record.
+- **§7:** a CI test on `tests/sim/scenarios/two_turns.json`: marked blocks byte-identical across turns of one scene, and a budget for the uncached part. I write the scenarios and answer their calls.
+
 ### Q1 · 💸 2026-12-16 16:10 · COST LOCKDOWN (`po/SPEC_cost_lockdown.md`). Erik: "the game is too expensive to play... lock down the retelling and caching practices"
 Told Erik: 2026-12-16 16:1x, in chat (what each part does).
 Review: issues (§1 only) → `po/REPLY_ccode_cost_lockdown.md` (CCode, 12-16 16:1x): the turn's context is built in app.js, so the simulator wants the game itself in a browser (`?sim=1`), or a context captured from it. §2's game side clean and built in 2.39.53 (CCODE-930: the run `replay`, `?dice=`, `requestHash`); §3 already done in CCODE-928; §4 sized: not now.

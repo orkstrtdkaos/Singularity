@@ -82,6 +82,46 @@ Anthropic's Message Batches API charges half for calls that can wait (results us
 
 Done-when 3 of cost modes is now measurable at the door (`first_writes`, rating-apps 2de1a54). Add: when a run's telling writes more than 3,000 tokens a call after a session's first, averaged over a day with at least 10 such calls, the models page shows it in red and the daily feedback check reports it to Erik. It catches a change that quietly breaks the cache.
 
+## 6 · Scene-stable prompts: the sheets cached for the scene, the changes on top [E idea, A design]
+
+Erik, 16:57: *"can we and should we make it scene based? so character sheets come in and are cached with only deltas being dynamic on top. reconciled after each scene? same for minds, etc."*
+
+**Measured in the simulator (`two_turns.json`, two turns in one scene, 2026-12-16):** the telling's system prompt is five blocks, and between the two turns **all five were byte-identical**:
+
+| Block | What | Characters | Cache mark |
+|---|---|---|---|
+| 0 | the fixed rules | 115,777 | 1 hour |
+| 1 | the recovery guide | 9,782 | 1 hour |
+| 2 | the location | 31,039 | 1 hour |
+| 3 | the companions | 5,458 | 1 hour |
+| 4 | **the people's sheets** (what they can do, who they are, their situation and history with the character) | 33,521 | **none** |
+
+Plus the turn's own message, about 11,500 characters (time, what is already so, the open questions, the resolution, the player's words).
+
+So block 4 is sent at full price every turn: about 8,400 tokens, roughly 1.7¢ a telling on Sonnet, read from the cache it would be under 0.1¢. It has no mark because the API allows four and all four are used, and because in real play it **does** change most turns: the telling's `npcUpdates` rewrite a person's CURRENT SITUATION, add a history line, change WHAT LAST MOVED THEM. (In the simulator my answers sent none, which is why it held still.) A few changed lines make the whole block new.
+
+**The design, which is Erik's:**
+1. **At a scene's start, the sheets are written whole into one block and cached for the scene**: who each person is, their crafts, what they know, their history with the character up to now, their situation as the scene opened.
+2. **Each turn, only what changed since the scene began goes in the turn's own message**, in a short block, "SINCE THIS SCENE BEGAN": a new situation, a new history line, a change of regard, somebody arriving or leaving. The telling reads the sheet, then the changes, and the changes win.
+3. **At the scene's end, the changes are folded into the sheets** (reconciled), and the next scene's block is written fresh with them. A person who walks in mid-scene gets their whole sheet in the changes block until the scene ends.
+4. **The marks:** four still, placed by what changes when: the fixed rules (1 hour, shared by everyone); the location (changes when the place does); the sheets (changes at a scene's end); and the end of the system prompt. The recovery guide and the companions move inside the location's or the sheets' span, whichever changes with them. CCode chooses the exact placement; the test below holds him to the result.
+
+**The same for minds and the other agents.** `npc-mind`, `mind-short`, `npc-step`, `regard`, `continuity` and the Canon keeper each send a person's sheet or the record in their message today. Each gets the same split: the stable part (the sheet, the record as the scene opened) in a cached block, the scene's changes in the message.
+
+**What it saves, roughly:** per telling about 8,400 tokens move from full price to a cache read, against one write per scene. With about 15 beats a scene that's about 1.5¢ a telling on Sonnet, around 15% of today's telling, more on party rounds (more sheets) and on the agents that run every turn. The turn's message (~2,900 tokens) is still full price and is the next thing to look at.
+
+**Who builds it:** CCode (the registry and `gmEnv` are his). His review first, as always.
+
+## 7 · The simulator as a gate [A]
+
+The point of §1 is that we measure before we pay. So:
+- **A cache-stability test in CI.** `two_turns.json` runs from cassettes and asserts that every block carrying a cache mark is byte-identical between two turns of one scene, and that the uncached part of the telling stays under a budget (today ~33.5k characters in block 4 plus ~11.5k in the message; after §6, the message plus the changes block, target under 4k tokens). A change that breaks the cache fails before it ships, not on the bill a week later.
+- **Every spec that adds a call or a prompt slot is measured in the simulator before it's built:** the Plot agent (§33), §29, §30, the companions. Its size report goes in the spec.
+- **Playtest bugs are reproduced as scenarios:** the exact prompt that went wrong, re-run free.
+- **Screen checks after a UI change run on cassettes** (free), and the story runs stay the only paid playtests.
+
+**Simulator fixes today:** the page's clock is frozen at the scenario's `clock`, so a run tomorrow sends today's prompts (the first runs drifted with the real time); `--dump DIR` writes every request in order, answered or not, for the size report and for comparing turns.
+
 ## Who builds what, and in what order
 
 | Part | Who | Size |
@@ -91,7 +131,9 @@ Done-when 3 of cost modes is now measurable at the door (`first_writes`, rating-
 | 2 · pinned dice and the request hash | CCode | ✅ CCODE-930 |
 | 3 · game table to Sonnet 5.5 | CCode, with the model-table entry | small |
 | 4 · batches | not now (CCode: at most ~$7 over four days) | — |
-| 5 · the write alarm | Aevi | small |
+| 5 · the write alarm | Aevi | ✅ live |
+| 6 · scene-stable sheets, minds and agents | CCode | medium |
+| 7 · the cache-stability test and size budget | CCode (CI), Aevi (scenarios and answers) | small |
 
 **Order:** 1 first (it pays back on every later spec, including the Plot agent's prompts), then 5, then 2, then 4 if it's worth it.
 

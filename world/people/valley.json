@@ -1921,6 +1921,66 @@
           "name": "Maren Tollaway"
         }
       }
+    },
+    "mudrun-mallet-woman": {
+      "id": "mudrun-mallet-woman",
+      "name": "Tamsin Reedwright",
+      "canonId": "mudrun_mallet_woman",
+      "intro": {
+        "role": "boat-wright, Mudrun yard",
+        "description": "A weathered boat-wright with a mallet in her hand and tar to the elbow, who speaks without unkindness.",
+        "firstSeenDay": 7,
+        "where": "gen-the-coast-road-toward-the-mudrun",
+        "metBy": {
+          "characterId": "char-mrrzi63o",
+          "name": "Brynjar Andyrsson"
+        }
+      }
+    },
+    "mudrun-stooped-man": {
+      "id": "mudrun-stooped-man",
+      "name": "Aldous Fenwick",
+      "canonId": "mudrun_stooped_man",
+      "intro": {
+        "role": "boat owner, Mudrun yard",
+        "description": "A stooped man who lights his lamp and watches the hound twice.",
+        "firstSeenDay": 7,
+        "where": "gen-the-coast-road-toward-the-mudrun",
+        "metBy": {
+          "characterId": "char-mrrzi63o",
+          "name": "Brynjar Andyrsson"
+        }
+      }
+    },
+    "mudrun-prop-girl": {
+      "id": "mudrun-prop-girl",
+      "name": "Wren Fenwick",
+      "canonId": "mudrun_prop_girl",
+      "intro": {
+        "role": "boat hand, Mudrun yard",
+        "description": "A girl who works the hull props with her shoulder and does not look up.",
+        "firstSeenDay": 7,
+        "where": "gen-the-coast-road-toward-the-mudrun",
+        "metBy": {
+          "characterId": "char-mrrzi63o",
+          "name": "Brynjar Andyrsson"
+        }
+      }
+    },
+    "grey-keel-elder": {
+      "id": "grey-keel-elder",
+      "name": "Torvald Brannock Heath",
+      "canonId": "grey_keel_elder",
+      "intro": {
+        "role": "elder crewman of the grey keel, Mudrun yard",
+        "description": "A weathered elder crewman who weighs a stranger without hurry and gives nothing away for free.",
+        "firstSeenDay": 8,
+        "where": "gen-the-coast-road-toward-the-mudrun",
+        "metBy": {
+          "characterId": "char-mrrzi63o",
+          "name": "Brynjar Andyrsson"
+        }
+      }
     }
   },
   "fates": {
@@ -2074,12 +2134,13 @@
     },
     "cinder_vael": {
       "status": "wounded",
-      "woundedUntilDay": 75,
-      "woundedBy": "the_deep_lantern",
-      "atWorldDay": 67,
+      "woundedUntilDay": 177,
+      "woundedBy": "the_one_called_athena",
+      "sinceWorldDay": 169,
+      "atWorldDay": 169,
       "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
+        "characterId": "char-mrrzi63o",
+        "name": "Brynjar Andyrsson"
       }
     },
     "morvane_the_harvest": {
@@ -2093,13 +2154,16 @@
       }
     },
     "thornmother_sealed": {
-      "status": "stopped",
+      "status": "wounded",
       "stoppedUntilDay": 76,
       "stoppedBy": "the_first_moot",
-      "atWorldDay": 73,
+      "sinceWorldDay": 169,
+      "woundedUntilDay": 177,
+      "woundedBy": "the_first_moot",
+      "atWorldDay": 169,
       "fateBy": {
-        "characterId": "char-mrhs8286",
-        "name": "Silas Weir"
+        "characterId": "char-mrrzi63o",
+        "name": "Brynjar Andyrsson"
       }
     },
     "the_unbodied_choir_master": {

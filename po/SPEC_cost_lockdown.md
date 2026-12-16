@@ -120,6 +120,34 @@ The point of §1 is that we measure before we pay. So:
 - **Playtest bugs are reproduced as scenarios:** the exact prompt that went wrong, re-run free.
 - **Screen checks after a UI change run on cassettes** (free), and the story runs stay the only paid playtests.
 
+### 7b · Built 2026-12-16 evening, and what the churn finder found [A]
+
+**Built (tests/sim, see its README):**
+- **Answers that survive a prompt edit.** A cassette is found by the request's hash; when a prompt changes, the hash does. Now each scenario remembers which answer it used at each step (`steps/<scenario>.json`, step = task#n). When the hash is new, the step's old answer is replayed and the run prints `STALE gm-narrate#1 … answered with 4cb01b70`. `--strict` turns it off. (It was the telling cassette going stale after CCODE-932's 141-character change that made this necessary.)
+- **The churn finder** (`--churn`): for every task, which blocks with a cache mark changed from one call to the next, and how many characters had to be written to the cache again.
+- **The prompt check** (`--check`, `--update` to accept): a fingerprint per call (each block's hash, size and mark; the message's hash and size) in `fingerprints/<scenario>.json`, compared run to run, in words: which call is new, which went away, which block changed and by how much. Baseline written for `one_turn.json`; it passes clean.
+- **Stand-in answers** (`autoanswer.py`): answers every pending call of a run with plain stand-ins (intent, Canon keeper, continuity, regard, the telling), so the measuring runs need nobody. The telling's stand-in moves people, the scene, the place, a fact, XP every beat, an item on one beat, money on another.
+- **Misbehave scripts** (`autoanswer.py --misbehave wrong-field|cut-off|stops-short --on N`): the N'th telling of a run comes back the way the model has really gone wrong. Results below.
+
+**What the churn finder found (five_turns.json, five turns in one scene):**
+- People changing every beat, the scene, place notes, facts and XP: **no cached block changes.** Only block 4 (the sheets, unmarked) does, as §6 says.
+- **An item gained rewrites block 3** (5,458 → 5,515 characters): block 3 holds INVENTORY, the TOOLKIT, the SCHOOLS and the CHRONICLE beside the companions.
+- **Block 2, the location, holds MONEY** (`gm.js:460`, "the purse holds: …"), **HOW YOU ARE REGARDED, LOCAL REPUTATION, DEBTS and RECENT NEWS by world-day.** Any of these moving rewrites block 2 *and* block 3 after it: about 36,500 characters, some 13,000 tokens, at twice the price of sending them.
+- That matches the door's real numbers for tonight's playtest: 10 tellings, every gap under five minutes (so nothing expired), 59,512 tokens written at 5 minutes, 9 of them after the session's first — about 4,700 tokens a later telling. A few items and the odd purchase or regard change make exactly that.
+- **The cause:** the registry has one word, `scene`, for two rates: "changes when the place does" (the location, lore, seats, the map, bearings, the register) and "changes when something is won, lost or learned" (money, inventory, standing, reputation, debts, the chronicle, news by day). They sit together in the place's block, so a coin rewrites the place.
+
+**The fix, for CCode (folds into §6):** split `scene` into `place` and `held`. Order the cached part: the fixed rules (1 h) → the character's rules → **the place** (only `place` rows) → **what the character holds and how they stand** (`held` rows: money, inventory, toolkit, schools, standing, reputation, debts, chronicle, news) together with the companions → the turn. A coin then rewrites only the last cached block (~8k characters, ~2,800 tokens) instead of 36,500; most beats rewrite nothing. Target, checked by `--churn` on `five_turns.json` with the stand-ins as they are: **gm-narrate rewrites no block above the last marked one on any beat, and the last marked one only on the beats where something was won or lost.**
+
+**What the misbehave scripts showed (two_turns.json, the first telling gone wrong):**
+- *Wrong field* (the telling under `"story"`): the game says "Your reply was invalid or truncated JSON" and asks for the **whole telling again**, with the bad answer in the conversation. A second full telling. Cheaper: read `story`/`text`/`prose` as `narration` before re-asking (the salvage already scans ops by key).
+- *Cut off* (half an answer, `max_tokens`): the game asks for the **whole telling again from scratch**, 16,000 tokens of room. The half it had held the narration and the choices whole; only the ops were lost. Cheaper: keep a complete narration and choices, and ask only for what's missing.
+- *Stops short* (the telling ends "You reach for your purse and", the payment in its ops): the game asks for **"the rest of it"**, prose only, with the ops and choices kept. That's the right recovery, and the cheap one.
+- And a by-product: **a one-line telling makes the game ask for the rest every time.** Real tellings are longer, so it's rare in play, but it's a second call whenever it happens.
+
+**Still open in the stand-ins:** the money stand-in (`exchangeOps` receive) didn't move the purse in the simulator (13.33 scrip throughout). Either my op is wrong or the purse refused it; to look at before calling it a game bug. There's no case-file stand-in yet.
+
+**Next, once tonight's playtest has recorded** (the door records playtest runs since 972c11d): run the churn finder on *real* tellings from the recordings, in order, instead of stand-ins.
+
 **Simulator fixes today:** the page's clock is frozen at the scenario's `clock`, so a run tomorrow sends today's prompts (the first runs drifted with the real time); `--dump DIR` writes every request in order, answered or not, for the size report and for comparing turns.
 
 ## Who builds what, and in what order

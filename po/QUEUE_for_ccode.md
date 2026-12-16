@@ -9,6 +9,14 @@
 
 ## ⛔ OPEN
 
+### Q47 · 🪙 2026-12-16 18:2x · A COIN REWRITES THE PLACE: MONEY, STANDING AND NEWS SIT IN THE LOCATION'S CACHED BLOCK (cost lockdown §7b; folds into Q46)
+Told Erik: 2026-12-16 18:2x, in chat.
+Review: pending (yours first. Issues go to `po/REPLY_ccode_scene_stable.md` with Q46's; if there are none, build it with Q46.)
+- **Found by the churn finder** (`tests/sim`, `--churn` on `five_turns.json`): people, the scene, place notes, facts and XP changing every beat rewrite **no** cached block. An item gained rewrites block 3 (inventory, toolkit, schools, chronicle, companions). **Block 2, the location (31k characters), holds MONEY (`gm.js:460`), HOW YOU ARE REGARDED, LOCAL REPUTATION, DEBTS and RECENT NEWS by world-day**, so any of those moving rewrites blocks 2 and 3: ~36,500 characters, ~13k tokens, at twice the price of sending. It matches the door's numbers for tonight's playtest: ~4,700 tokens written per telling after the first, with every gap under five minutes.
+- **The cause:** the registry's `changes: "scene"` covers two rates. Split it into `place` (location, region, map, lore, seats, bearings, register, quest seeds) and `held` (money, inventory, toolkit, schools, standing, reputation, debts, carried, worth here, chronicle, news, companions), and order the cached part rules → character rules → place → held → the turn.
+- **Done when:** `--churn` on `five_turns.json` (with `autoanswer.py`'s stand-ins as they are) shows gm-narrate rewriting no marked block above the last one on any beat, and the last one only on beats where something was won or lost. `--check` on `one_turn.json` then needs `--update`, which is expected.
+- **Also from the misbehave scripts (§7b), smaller:** a telling under the wrong field name, or cut off with its narration and choices whole, gets the **whole telling** asked again. Read `story`/`text`/`prose` as `narration`, and keep a whole narration and choices from a cut-off answer, asking only for what's missing. Your call whether these are worth it; numbers in §7b.
+
 ### Q46 · 🧊 2026-12-16 17:3x · SCENE-STABLE PROMPTS (cost lockdown §6) AND THE SIMULATOR AS A GATE (§7). Erik: "make it scene based... cached with only deltas being dynamic on top... reconciled after each scene... same for minds"
 Told Erik: 2026-12-16 17:3x, in chat (what it does, and what the simulator measured).
 Review: pending (yours first. Issues go to `po/REPLY_ccode_scene_stable.md`; if there are none, build it.)

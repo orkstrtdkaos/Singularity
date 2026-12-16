@@ -1,0 +1,71 @@
+{
+ "about": "The churn finder's script: five turns in one scene, the test character at Bedrock. Answers come from tests/sim/autoanswer.py (stand-ins that change a person's situation every beat, as play does).",
+ "character": "characters/player-8q2q06/char-mxlhmu68.json",
+ "seed": "7",
+ "bootMs": 12000,
+ "acts": [
+  {
+   "do": "click",
+   "text": "Dismiss"
+  },
+  {
+   "do": "click",
+   "text": "Aevi",
+   "exact": true
+  },
+  {
+   "do": "click",
+   "text": "Play",
+   "exact": true
+  },
+  {
+   "do": "wait",
+   "ms": 4000
+  },
+  {
+   "do": "act",
+   "text": "I go up the bank to the reset slab and see what Ysolt is calling about."
+  },
+  {
+   "do": "wait",
+   "ms": 2000,
+   "shot": "turn1"
+  },
+  {
+   "do": "act",
+   "text": "I crouch by the ruts and read how deep they cut."
+  },
+  {
+   "do": "wait",
+   "ms": 2000,
+   "shot": "turn2"
+  },
+  {
+   "do": "act",
+   "text": "I ask Ysolt what Hale heard that night."
+  },
+  {
+   "do": "wait",
+   "ms": 2000,
+   "shot": "turn3"
+  },
+  {
+   "do": "act",
+   "text": "I run my hand along the cut joint, feeling for the seam's edge."
+  },
+  {
+   "do": "wait",
+   "ms": 2000,
+   "shot": "turn4"
+  },
+  {
+   "do": "act",
+   "text": "I look back down the bank toward the reeds where Egan ran."
+  },
+  {
+   "do": "wait",
+   "ms": 2000,
+   "shot": "turn5"
+  }
+ ]
+}

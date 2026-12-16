@@ -27,3 +27,31 @@ changes. Answer that one too; the run after is all cassettes. `one_turn.json` to
 calls (intent, keeper, telling, continuity, regard), all answered, none pending.
 
 `*.request.json` stays out of git (a whole prompt, ~200k characters). Cassettes are small and can be committed.
+
+## Measuring, checking, misbehaving (built 2026-12-16 evening)
+
+```
+python3 -I tests/sim/run.py tests/sim/scenarios/one_turn.json --wait 3 --check          # the prompt check: any call's prompt changed?
+python3 -I tests/sim/run.py tests/sim/scenarios/one_turn.json --wait 3 --check --update # accept today's prompts as the baseline
+python3 -I tests/sim/autoanswer.py &                                                     # stand-in answers for every pending call
+python3 -I tests/sim/run.py tests/sim/scenarios/five_turns.json --wait 20 --churn       # which cached blocks get rewritten, turn by turn
+python3 -I tests/sim/autoanswer.py --misbehave wrong-field --on 1 &                      # the first telling comes back wrong
+python3 -I tests/sim/run.py tests/sim/scenarios/two_turns.json --wait 20 --dump /tmp/d   # ...and see what the game asked next
+```
+
+- **Stale answers.** `steps/<scenario>.json` remembers which answer each step used (`gm-narrate#1`, …). When a prompt
+  edit changes a call's hash, that step's old answer is used and the run prints `STALE …`. `--strict` turns it off.
+  The run may leave copies of stale answers under their new hashes in `cassettes/`: by-products, don't commit them
+  (`git clean -f tests/sim/cassettes/`).
+- **`--check`** compares each call's fingerprint (every block's hash, size and cache mark; the message's hash and size)
+  with `fingerprints/<scenario>.json` and says in words what changed and whether it costs a cache write.
+- **`--churn`** lists, per task and call, the blocks with a cache mark that changed since the last call (each one is
+  written to the cache again, at twice the price of sending it) and the unmarked ones.
+- **`autoanswer.py`** answers with plain stand-ins (intent, Canon keeper, continuity, regard, the telling). The
+  telling's stand-in is three paragraphs (one line makes the game ask for the rest), changes people, the scene, the
+  place, a fact, XP each beat, adds an item on one beat and tries money on others. No case-file stand-in yet.
+  Measuring runs only: stand-in answers are never committed as cassettes.
+- **`--misbehave`**: `wrong-field` (the telling under "story"), `cut-off` (half an answer, max_tokens), `stops-short`
+  (the telling stops before the payment it carries). What the game did, 2026-12-16: wrong-field → asks for the whole
+  telling again ("invalid or truncated JSON"); cut-off → asks for the whole telling again, fresh, 16,000 tokens of
+  room; stops-short → asks for "the rest of it", prose only. See `po/SPEC_cost_lockdown.md` §7b.

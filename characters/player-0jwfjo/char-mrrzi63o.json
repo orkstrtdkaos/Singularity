@@ -33,7 +33,7 @@
     },
     {
       "abilityId": "read_the_fight",
-      "level": 1,
+      "level": 2,
       "native": true
     },
     {
@@ -71,7 +71,7 @@
   "maxHealth": 56,
   "health": 43,
   "maxEnergy": 118,
-  "energy": 93,
+  "energy": 90,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -665,6 +665,19 @@
       "startedAt": "2026-12-15T23:29:46.242Z",
       "startedAtDay": 5,
       "journeyDestId": "gen-the-coast-road-toward-the-mudrun"
+    },
+    {
+      "id": "journey-the_crossing-169",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to The Crossing",
+      "summary": "about 1.2 days on foot · 1 ration for the road — you carry 0 (1 short) · 1 night in the open · the worst of the road: The Crossing (dangerous) · with Freki · Hard Mile shortens the road · What Wakes Beneath makes every road about 1.3 times as long: the ground is restless on the old roads. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-16T00:18:01.380Z",
+      "startedAtDay": 8,
+      "journeyDestId": "the_crossing"
     }
   ],
   "npcRegistry": {
@@ -12230,8 +12243,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380250381,
-  "rev": 427,
+  "updatedAt": 1797380281380,
+  "rev": 430,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12817,7 +12830,7 @@
     "schemaVersion": 1,
     "uses": {
       "order_sense": 5,
-      "read_the_fight": 7,
+      "read_the_fight": 8,
       "long_road": 1,
       "stand": 3,
       "held_line": 2
@@ -12827,17 +12840,17 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 9
+        "progress": 10
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 9
+        "progress": 10
       }
     ],
     "lastUsed": {
       "order_sense": 168,
-      "read_the_fight": 71,
+      "read_the_fight": 169,
       "long_road": 168,
       "stand": 169,
       "held_line": 168
@@ -12853,6 +12866,9 @@
         "village"
       ],
       "held_line": [
+        "village"
+      ],
+      "read_the_fight": [
         "village"
       ]
     }
@@ -13118,7 +13134,7 @@
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380009558,
+  "syncedAt": 1797380243372,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13999,9 +14015,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 19,
+    "acts": 20,
     "sent": {
-      "scene": 18,
+      "scene": 19,
       "journey": 1
     },
     "missed": 1,
@@ -14918,7 +14934,74 @@
     ]
   },
   "worldRevision": 1,
-  "journey": null,
+  "journey": {
+    "id": "journey-the_crossing-169",
+    "destId": "the_crossing",
+    "destName": "The Crossing",
+    "said": "The Crossing",
+    "fromId": "gen-the-coast-road-toward-the-mudrun",
+    "fromName": "The Coast Road Toward The Mudrun",
+    "createdWorldDay": 169,
+    "options": [
+      {
+        "key": "road-0",
+        "kind": "road",
+        "label": "on foot",
+        "days": 1.2,
+        "energy": 0,
+        "path": [
+          "gen-the-coast-road-toward-the-mudrun",
+          "the_crossing"
+        ],
+        "gate": null,
+        "march": 0.08,
+        "slowed": true,
+        "worst": {
+          "id": "the_crossing",
+          "name": "The Crossing",
+          "level": 2
+        },
+        "nights": 1,
+        "roofs": 0,
+        "camps": 1,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "gen-the-coast-road-toward-the-mudrun",
+            "toId": "the_crossing",
+            "fromName": "The Coast Road Toward The Mudrun",
+            "toName": "The Crossing",
+            "days": 1.149999999999883,
+            "danger": 2,
+            "roof": true,
+            "gate": null,
+            "straight": true
+          }
+        ]
+      }
+    ],
+    "chosenKey": "road-0",
+    "soleWay": true,
+    "rations": {
+      "needed": 1,
+      "carried": 0
+    },
+    "company": [
+      "Freki"
+    ],
+    "crafts": {
+      "march": [
+        "Hard Mile"
+      ]
+    },
+    "slow": {
+      "mult": 1.25,
+      "arcName": "What Wakes Beneath",
+      "why": "the ground is restless on the old roads"
+    },
+    "riders": 1,
+    "only": []
+  },
   "passage": null,
   "localLayouts": {
     "gen-the-coast-road-toward-the-mudrun": {
@@ -15061,13 +15144,13 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 1,
+    "asked": 2,
     "failed": 0,
-    "ms": 1398,
-    "read": 2772,
-    "wrote": 37,
-    "gave": 5,
-    "untold": 2,
+    "ms": 3058,
+    "read": 5752,
+    "wrote": 74,
+    "gave": 10,
+    "untold": 3,
     "over": 0,
     "last": [
       {
@@ -15091,6 +15174,29 @@
           },
           {
             "text": "Torvald Brannock Heath: Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing…"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-16T00:18:31.383Z",
+        "ms": 1660,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Two figures stand watching the grey keel from the north shore slipway at the estuary mouth. The elder had marked them…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Heard your call of the two on the slipway; he had already marked them at the narrows, and…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Watched you steady his crew on a single count and float the keel; he looks at you now without…",
+            "untold": true
+          },
+          {
+            "text": "Brynjar lost the grey keel's fending-pole over the side in the estuary gap and cracked his ribs against the rail; he…"
+          },
+          {
+            "text": "Brynjar fumbled the grey keel's spare boathook on the bow after losing the fending-pole; the bow rides unfended while…"
           }
         ]
       }
@@ -15123,5 +15229,11 @@
       "name": "Torvald Brannock Heath",
       "at": "gen-the-coast-road-toward-the-mudrun"
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

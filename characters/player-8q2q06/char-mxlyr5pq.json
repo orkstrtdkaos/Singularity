@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 10,
-  "xp": 959,
+  "xp": 964,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -288,49 +288,42 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "Marrow, will you fetch my notebook out of that crack before the shale takes it?",
+        "summary": "Maren asked Marrow to fetch her notebook from the crack, and it was retrieved unharmed, grit on the cover and nothing torn, as the slide closed another palm's width over the path.",
+        "narration": "Marrow does not answer. It drops from the sound stone, crosses the buried tread in two hops, and walks the last stretch on foot, because the shale has crept over the low step and a beak is a better tool than a wing here. At the crack it puts its head in sideways, grips the dark corner of the cover, and backs out a pace at a time. The book comes free with a little rattle of grit. Marrow drags it clear of the slide's edge and sets it on the slab, spine toward you, then stands over it with its feathers flat against the cold air.\n\nYou cross the tread behind it. The cover is scuffed white along one edge and the string is still knotted. When you open it, the gully pages are there, your slide-lines crossed out in your own hand and the first stretch of the cold side drawn before you fell. The paper has the chill of the rock and a damp thumbprint of grit, and nothing is torn. Behind you the shale has crept another palm's width over the tread, and the way back to the ledge shows only as a darker seam in the grey.\n\nAbove, on the high ledge, Motet has not called down. Her cord is slack in her hand and the leaf is shut in her fist. The cold breathes out of the rib beside you, steady, with a faint taste of salt, and the pale place at hand height waits under your palm's old print.",
+        "degree": "success",
+        "at": "2026-12-16T06:52:50.711Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "motet-tidewell-brine-stair",
+            "name": "Motet Tidewell",
+            "said": "Motet",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You leave the sound slab and put your boots on the buried tread. It holds. The path climbs its one low squared step, bends under the upper wall, and runs level across the gully to the rib of old stone, so you walk it the way you would walk a surveyed line, counting paces under your breath. Marrow hops ahead along the sound stone and turns its head each time you hesitate, and the cold air keeps running down the slope into your collar.\n\nAt the foot of the rib you crouch. The pale place is at hand height, a palm-wide patch rubbed smooth and faintly warm against the grey, and when you lay your own hand over it your fingers close into a hollow worn by hands that came before you. Something was set down here and picked up again, over and over, for a long time. Below it, half in the shale, lies a flat slab that was dragged here and dressed on its upper face, and you can see a rest was made. You do not yet see what rested on it, or which way it was carried on.\n\nThen the cold changes. You straighten too fast, and the wind off the rib is not the slope's wind. It comes from the rock itself, steady and thin, and it carries the dry smell of the chamber above the salt-works. Marrow shifts its feet and says nothing. You look back along the path you walked and find the shale has crept a hand's width over the tread behind you; the gully is closing the way you came.",
-      "sceneSummary": "Maren walked the buried path across the cold-side gully to the rib of old stone, found the worn pale place at its foot and a dressed resting slab beneath it, and felt chamber-cold air coming from the rock while the slide crept back over her trail.",
+      "narration": "Marrow does not answer. It drops from the sound stone, crosses the buried tread in two hops, and walks the last stretch on foot, because the shale has crept over the low step and a beak is a better tool than a wing here. At the crack it puts its head in sideways, grips the dark corner of the cover, and backs out a pace at a time. The book comes free with a little rattle of grit. Marrow drags it clear of the slide's edge and sets it on the slab, spine toward you, then stands over it with its feathers flat against the cold air.\n\nYou cross the tread behind it. The cover is scuffed white along one edge and the string is still knotted. When you open it, the gully pages are there, your slide-lines crossed out in your own hand and the first stretch of the cold side drawn before you fell. The paper has the chill of the rock and a damp thumbprint of grit, and nothing is torn. Behind you the shale has crept another palm's width over the tread, and the way back to the ledge shows only as a darker seam in the grey.\n\nAbove, on the high ledge, Motet has not called down. Her cord is slack in her hand and the leaf is shut in her fist. The cold breathes out of the rib beside you, steady, with a faint taste of salt, and the pale place at hand height waits under your palm's old print.",
+      "sceneSummary": "Maren asked Marrow to fetch her notebook from the crack, and it was retrieved unharmed, grit on the cover and nothing torn, as the slide closed another palm's width over the path.",
       "choices": [
         {
-          "label": "Press your palm into the worn hollow and cut the figure of its wear to learn what was carried and where it went on",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "hard",
-          "intentTags": [
-            "study",
-            "risky"
-          ],
-          "abilityId": null,
-          "comboAbilities": [
-            "pattern_sense",
-            "cutting_figure"
-          ],
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 3
-        },
-        {
-          "label": "Trace the cold draught along the rib to find where it leaves the rock",
+          "label": "Read the pale worn place and the slab with the Attended End: did the first keeper rest here, and did they go on from here?",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "death_life": 0.2
+          },
           "difficulty": "normal",
           "intentTags": [
             "study",
-            "careful"
+            "scout"
           ],
-          "abilityId": null,
+          "abilityId": "the_attended_end",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -339,16 +332,18 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 0
+          "_n": 1
         },
         {
-          "label": "Fetch your notebook from its crack, then pace the rib's length and map it",
+          "label": "Draw the rib, the pale place and the resting slab into the notebook before the slide buries the path",
           "attribute": "practical",
           "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "concrete_abstract": -0.2
+          },
+          "difficulty": "very easy",
           "intentTags": [
-            "plan",
+            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -360,71 +355,71 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 1
+          "_n": 0
         },
         {
-          "label": "Ask Marrow whether anything was ever laid on the slab, and what became of it",
+          "label": "Climb back to the high ledge and tell Motet what the rib holds",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "normal",
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "easy",
           "intentTags": [
-            "study",
-            "persuade"
+            "travel",
+            "help"
           ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Follow the chamber-cold air to where it leaves the rock and trace the first keeper's road from its source",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "space_time": 0.3
+          },
+          "difficulty": "hard",
+          "intentTags": [
+            "scout",
+            "risky"
+          ],
+          "abilityId": "solved_route",
+          "spend": "standard",
+          "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
-          "doneBy": "Marrow",
+          "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "doneByCraft": "the_attended_end",
+          "novel": true,
           "_n": 2
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
       "ledgerEvents": [],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "At the foot of the rib of old stone lies a flat slab dressed on its upper face, a resting place beneath the worn pale hand-height place; chamber-cold air flows from the rock itself.",
-          "by": "unknown maker",
-          "to": "the rib of old stone",
-          "at": "The Cold-Side Gully"
-        },
-        {
-          "op": "add",
-          "text": "The fresh slide is creeping back over the buried tread behind Maren; the path across the gully is closing.",
-          "by": "the world",
-          "to": "the buried path",
-          "at": "The Cold-Side Gully"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "At the foot of the rib of old stone: a dressed resting slab beneath the pale worn place, and chamber-cold air flowing from the rock."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "[d8] The buried walked path crosses the cold-side gully to a rib of old stone; at its foot lies a dressed resting slab beneath a hand-worn pale place, and the rock breathes the same cold air as the chamber above the salt-works.",
-          "links": [
-            "wellspring",
-            "ysenkar-vael"
-          ]
-        }
-      ],
+      "questUpdates": [],
       "scene": {
         "setting": "Outdoors on the cold side of the hill, at the foot of the rib of old stone across the gully, grey afternoon light, cold air breathing out of the rock; the buried path runs back behind you under creeping shale.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "on the sound stone near the rib, head turned to the draught, silent"
+            "state": "standing over the recovered notebook on the slab, feathers flat against the cold draught, silent"
           },
           {
             "name": "Motet Tidewell",
@@ -434,27 +429,49 @@
         "objects": [
           "the rib of old stone with its worn pale place at hand height",
           "the dressed resting slab at its foot",
-          "your notebook, wedged in its crack back along the path",
-          "the buried tread, partly re-covered by shale"
+          "your notebook, recovered, grit on its cover, nothing torn",
+          "the buried tread, now deeper under shale"
         ],
         "threads": [
           "where the first keeper went after walking out by the cold side of the hill"
         ]
       },
-      "threadOps": [
+      "npcUpdates": [
         {
-          "op": "clue",
-          "id": "m77",
-          "clue": 5
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Fetched Maren's notebook out of the crack and set it on the slab, then stood over it without a sound.",
+          "relationshipDelta": 0
         }
       ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Marrow retrieved Maren's notebook from the crack beside the buried path and set it on the resting slab; it is undamaged apart from grit on the cover.",
+          "by": "Marrow",
+          "to": "Maren's notebook",
+          "at": "The Cold-Side Gully"
+        },
+        {
+          "op": "change",
+          "text": "The fresh slide is creeping back over the buried tread behind Maren; the path across the gully is closing.",
+          "now": "The fresh slide has crept another palm's width over the buried tread; the way back to the high ledge shows only as a darker seam in the grey.",
+          "how": "Time passed while Marrow fetched the notebook and the shale kept moving."
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a few minutes while Marrow fetched the notebook"
+      },
       "sceneEnded": false,
       "names": [
         {
           "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
         }
       ],
       "_order": "cheap",
@@ -471,7 +488,7 @@
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "on the sound stone near the rib, head turned to the draught, silent"
+          "state": "standing over the recovered notebook on the slab, feathers flat against the cold draught, silent"
         },
         {
           "name": "Motet Tidewell",
@@ -481,14 +498,14 @@
       "objects": [
         "the rib of old stone with its worn pale place at hand height",
         "the dressed resting slab at its foot",
-        "your notebook, wedged in its crack back along the path",
-        "the buried tread, partly re-covered by shale"
+        "your notebook, recovered, grit on its cover, nothing torn",
+        "the buried tread, now deeper under shale"
       ],
       "threads": [
         "where the first keeper went after walking out by the cold side of the hill"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-cold-side-gully",
       "name": "The Cold-Side Gully",
@@ -498,9 +515,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 15,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 16,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -4318,7 +4334,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 48,
+    "turnsSinceOffer": 49,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10194,18 +10210,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.979868795065684,
-    "risky": 1.9502177133887584,
-    "social": 20.242560172063474,
-    "cautious": 18.219993939733612,
-    "strategic": 9.636927551582191,
-    "generous": 7.6093821914000355,
-    "craft": 1.7647099183154231,
-    "carousing": 0.11043945393986836,
-    "patient": 1.112205076233139,
-    "devotion": 0.33888500165404484,
-    "amorous": 0.6709638958880457,
-    "physical": 0.34529783816841614
+    "cerebral": 30.205372075189043,
+    "risky": 1.9014622705540394,
+    "social": 19.736496167761885,
+    "cautious": 17.764494091240273,
+    "strategic": 9.396004362792636,
+    "generous": 9.419147636615033,
+    "craft": 1.7205921703575375,
+    "carousing": 0.10767846759137165,
+    "patient": 1.0843999493273104,
+    "devotion": 0.3304128766126937,
+    "amorous": 0.6541897984908446,
+    "physical": 0.3366653922142057
   },
   "aptitudes": [
     "silver_tongue",
@@ -10216,7 +10232,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 175,
+  "actionCount": 176,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10518,8 +10534,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797403937341,
-  "rev": 776,
+  "updatedAt": 1797403970711,
+  "rev": 777,
   "corrections": [
     {
       "kind": "purse",
@@ -13225,6 +13241,44 @@
       "saw": [
         "motet-tidewell-brine-stair",
         "marrow"
+      ],
+      "ended": {
+        "day": 8,
+        "how": "Time passed while Marrow fetched the notebook and the shale kept moving.",
+        "now": true,
+        "saw": [
+          "motet-tidewell-brine-stair",
+          "marrow"
+        ]
+      }
+    },
+    {
+      "id": "f168",
+      "text": "Marrow retrieved Maren's notebook from the crack beside the buried path and set it on the resting slab; it is undamaged apart from grit on the cover.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Marrow",
+      "to": "Maren's notebook",
+      "at": "The Cold-Side Gully",
+      "saw": [
+        "motet-tidewell-brine-stair",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f169",
+      "text": "The fresh slide has crept another palm's width over the buried tread; the way back to the high ledge shows only as a darker seam in the grey.",
+      "day": 8,
+      "subjectId": null,
+      "how": "Time passed while Marrow fetched the notebook and the shale kept moving.",
+      "was": {
+        "text": "The fresh slide is creeping back over the buried tread behind Maren; the path across the gully is closing.",
+        "day": 8
+      },
+      "at": "The Cold-Side Gully, Wellspring",
+      "saw": [
+        "motet-tidewell-brine-stair",
+        "marrow"
       ]
     }
   ],
@@ -13915,13 +13969,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T06:52:14.607Z",
+      "lastAt": "2026-12-16T06:52:50.492Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 184
+      "beats": 185
     }
   ],
-  "_sincePair": 0,
+  "_sincePair": 1,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -13930,23 +13984,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I ask Marrow to read the mark on the ledge with Attended End: did the walker mean to come back for it?",
-      "summary": "At Maren's asking, Marrow read the second hook-and-pit mark on the high ledge and said the walker did not mean to return for it: it was set whole, to be found by whoever came next.",
-      "narration": "Marrow hops down from the step onto the ledge floor and goes to the back wall, where the hook-and-pit mark is cut a second time. It does not hurry. Its beak touches the lip of the pit and draws back, and the eye that was calm in the chamber goes narrow as it works.\n\nThe answer comes out of it in pieces, low and rough, the way it has learned to speak only to you. \"Not left.\" A long pause, one foot lifted and set down. \"Set. Whole.\" It turns its head toward the track that runs on round the hill, and holds it there. \"Not for return. Meant to be found. By the next.\" It says nothing about who the next is, and its beak clicks once, shut.\n\nBehind you Motet has heard every word. Her hand stays closed on the leaf. Her lips are not moving on the count now, and she looks at the mark, then at the track beyond it, and does not step toward either.",
-      "degree": "success",
-      "at": "2026-12-16T02:54:22.857Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Copy the ledge mark and the layout of the steps into your notebook, then follow the track round the hill to see where it leads",
       "summary": "Maren copied the ledge mark and steps into her notebook and followed the walker's track round the hill to a second shelf, where a cairn stands over a third hook-and-pit mark and a lost leather strap.",
@@ -14083,20 +14120,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 177,
-    "choices": 176,
-    "characterDeltas": 156,
-    "scene": 176,
-    "npcUpdates": 149,
+    "sceneSummary": 178,
+    "choices": 177,
+    "characterDeltas": 157,
+    "scene": 177,
+    "npcUpdates": 150,
     "codexUpdates": 94,
     "placeUpdates": 46,
-    "timeOps": 149,
-    "sceneEnded": 156,
+    "timeOps": 150,
+    "sceneEnded": 157,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 7,
-    "factUpdates": 140,
+    "factUpdates": 141,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -14105,11 +14142,11 @@
     "moveTo": 21,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 130,
+    "_tags": 131,
     "ledgerEvents": 4,
     "_beats": 13,
-    "_order": 126,
-    "names": 99,
+    "_order": 127,
+    "names": 100,
     "debtOps": 1,
     "threadOps": 30,
     "_suggest": 19,
@@ -14118,7 +14155,7 @@
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 177,
+  "_opTurns": 178,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T05:10:01.565Z",
@@ -14234,7 +14271,7 @@
     "study": 70,
     "scout": 22,
     "travel": 36,
-    "help": 29,
+    "help": 30,
     "rapport": 21,
     "craft": 4,
     "plan": 18,
@@ -14244,7 +14281,7 @@
     "negotiate": 15,
     "heal": 2,
     "give": 6,
-    "rescue": 1,
+    "rescue": 2,
     "investigate": 39,
     "discipline": 1,
     "gamble": 2,
@@ -14567,7 +14604,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 180,
+    "read": 181,
     "found": 2,
     "last": [
       {
@@ -14807,22 +14844,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 5,
+  "_ideaAgo": 6,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 157,
-    "choices": 592,
-    "fitting": 378,
-    "hardestFits": 125,
-    "hard": 146,
-    "withCompany": 157,
+    "turns": 158,
+    "choices": 596,
+    "fitting": 381,
+    "hardestFits": 126,
+    "hard": 147,
+    "withCompany": 158,
     "theirs": 40,
     "reach": 5
   },
   "_choiceLed": [
     "",
-    "",
-    "pattern_sense"
+    "pattern_sense",
+    "the_attended_end"
   ],
   "lean": {
     "lead": "new",
@@ -16589,11 +16626,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 1,
-      "said": 1,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 0,
       "bad": 0
@@ -16835,6 +16867,11 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -16860,12 +16897,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 63,
-        "costed": 63,
-        "plain": 1360980,
-        "kept": 1092152,
+        "turns": 64,
+        "costed": 64,
+        "plain": 1383205,
+        "kept": 1095693,
         "checked": 63,
-        "read": 2879881,
+        "read": 2941183,
         "out": 3
       }
     },
@@ -19175,7 +19212,7 @@
         "where the first keeper went after walking out by the cold side of the hill"
       ],
       "day": 8,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "room": "The High Ledge",
       "on": true,
@@ -19223,7 +19260,7 @@
   ],
   "_caseNo": 77,
   "_wordsTold": {
-    "tellings": 126,
+    "tellings": 127,
     "said": 7,
     "bare": 7,
     "words": {
@@ -19623,7 +19660,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797403862762,
+  "syncedAt": 1797403937341,
   "_opLedger": {
     "threadOps": {
       "applied": 33,
@@ -19648,7 +19685,7 @@
         "over": true
       }
     },
-    "n": 117,
+    "n": 118,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 119,
     "asked": 117,
@@ -20303,11 +20340,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 1,
@@ -20322,6 +20354,11 @@
       "odd": [
         "the chamber above the salt-works"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -20442,7 +20479,7 @@
     }
   ],
   "_framesTold": {
-    "warned": 4,
+    "warned": 5,
     "again": 0,
     "last": []
   },
@@ -20480,12 +20517,5 @@
         "rolled": 8
       }
     }
-  },
-  "_caseAside": "m77 clue 5 is still to be found: the telling didn't show it. It is found when a telling shows it as it is, and not before.",
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

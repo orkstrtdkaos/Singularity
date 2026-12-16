@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 3,
-  "xp": 230,
+  "xp": 232,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -69,9 +69,9 @@
   },
   "attunement": 3,
   "maxHealth": 56,
-  "health": 46,
+  "health": 43,
   "maxEnergy": 118,
-  "energy": 103,
+  "energy": 98,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -302,14 +302,22 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Take the grey keel's spare boathook off the rail rack and hold the bow with that instead",
+        "summary": "Brynjar tried to hold the bow with the spare boathook, fumbled it on the rolling deck, and knelt winded on the bow as the grey keel cleared the estuary gap with Freki growling at the north shore.",
+        "narration": "You tear the spare boathook off its rack at the base of the mast and drive for the bow, but the keel pitches in the same instant and the deck drops from under your good side. The hook's iron head catches the rail and skids. Instead of biting the water, it clatters across the wet planking and fetches up against your boot. Your cracked ribs lock on the breath, and you are down on one knee again with nothing in your hands but a loose length of ash.\n\nThe gap is behind you now. The swell is easing and the white water is falling astern, but the bow rides bare and nobody is fending it. A mat of reed-wrack slides along the hull and the stem noses through it with a long dragging hiss. Freki has not moved from your hip. He is rigid, the growl a steady thread in his chest, and his yellow-green eyes are fixed on the grey line of the north shore.\n\nAt the stern the elder has turned fully around. He looks at the empty rail, then at you kneeling with the hook beside you, and says nothing at all. The second crewman looks up from his coil of rope, takes in the same picture, and bends back to his work.",
+        "degree": "failure",
+        "at": "2026-12-16T00:13:27.586Z",
+        "day": 8
       }
     ],
     "lastTurn": {
-      "narration": "You drop low against the rail with the pole braced across your thighs, and the gap takes the keel all at once. The swell comes through white and heavy, and the bow climbs it, hangs, and drops. You are low. It does not matter. The pole is wedged crosswise when the wave slams the stem, and the shaft kicks back into your ribs like a mule's hoof, then wrenches sideways out of your hands. It skids along the planking and over the side, and the white water takes it before you have drawn breath to shout.\n\nYou go down on one knee with the whole length of your left side burning. The rail is the only thing keeping you aboard. Salt water pours off your shoulders. Freki is braced against your hip, soaked and snarling, and his growl has not stopped. He is still looking at the north shore, where the land narrows to a grey line past the breaking water. You cannot tell what he sees.\n\nAstern, the elder has turned his head at last. He looks at the empty rail where the pole was, and then at you. He says nothing. The keel shudders and starts to clear the gap, the swell easing under her, and you are on the bow with nothing in your hands and a rib that catches on every breath.",
-      "sceneSummary": "The swell in the estuary gap slammed the bow; Brynjar lost the fending-pole over the side and cracked his ribs on the rail as the grey keel pushed through.",
+      "narration": "You tear the spare boathook off its rack at the base of the mast and drive for the bow, but the keel pitches in the same instant and the deck drops from under your good side. The hook's iron head catches the rail and skids. Instead of biting the water, it clatters across the wet planking and fetches up against your boot. Your cracked ribs lock on the breath, and you are down on one knee again with nothing in your hands but a loose length of ash.\n\nThe gap is behind you now. The swell is easing and the white water is falling astern, but the bow rides bare and nobody is fending it. A mat of reed-wrack slides along the hull and the stem noses through it with a long dragging hiss. Freki has not moved from your hip. He is rigid, the growl a steady thread in his chest, and his yellow-green eyes are fixed on the grey line of the north shore.\n\nAt the stern the elder has turned fully around. He looks at the empty rail, then at you kneeling with the hook beside you, and says nothing at all. The second crewman looks up from his coil of rope, takes in the same picture, and bends back to his work.",
+      "sceneSummary": "Brynjar tried to hold the bow with the spare boathook, fumbled it on the rolling deck, and knelt winded on the bow as the grey keel cleared the estuary gap with Freki growling at the north shore.",
       "choices": [
         {
-          "label": "Haul yourself up on the rail and keep watching the north shore through the last of the white water",
+          "label": "Look hard along the north shore where Freki's eyes are fixed and see what is there",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -328,40 +336,18 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Go aft and tell the elder plainly that you lost the pole and what Freki is growling at",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 1
         },
         {
-          "label": "Take the grey keel's spare boathook off the rail rack and hold the bow with that instead",
+          "label": "Pick up the boathook, get a boot against the stem, and hold the bow again",
           "attribute": "physical",
           "subAttribute": "strength",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "defend",
-            "guard"
+            "careful",
+            "defend"
           ],
           "abilityId": "stand",
           "spend": "standard",
@@ -372,18 +358,40 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "_n": 0
         },
         {
-          "label": "Kneel beside Freki, hand on his scruff, and look where he is looking",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Go aft along the planking and tell the elder plainly what you lost and what the hound is growling at",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "persuade",
             "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": "Torvald Brannock Heath",
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Stay low and quiet on the bow and watch what Freki does, trusting his read of the shore",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "scout"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -394,21 +402,21 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "from": {
+            "id": "bristle",
+            "name": "Freki"
+          }
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": -9,
-        "energy": 0,
-        "inventoryAdd": [],
-        "inventoryRemove": [],
-        "xp": 0
+        "health": -3,
+        "energy": 0
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "Outdoors at first light on the bow of the grey keel as she clears the estuary gap. Slate-silver light, the swell easing now, white water falling astern. Cold, wet air, spray on the planking, the deck slick.",
+        "setting": "Outdoors at first light on the bow of the grey keel as she clears the estuary gap into open water. Slate-silver light, the swell easing, white water falling astern. Cold, wet air, spray on the planking, the deck slick.",
         "room": null,
         "npcsPresent": [
           {
@@ -417,17 +425,18 @@
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the stern frame, turned to look forward at you and the empty rail"
+            "state": "at the stern frame, turned to look forward at you and the empty rail, saying nothing"
           },
           {
             "name": "the grey keel's second crewman",
-            "state": "at the stern, working the coiled rope"
+            "state": "at the stern, working the coiled rope, glancing forward once"
           }
         ],
         "objects": [
-          "the grey keel, clearing the gap and moving into open water",
+          "the grey keel, clearing the gap into open water",
           "the empty rail where the fending-pole was",
-          "reed-wrack drifting astern",
+          "the spare boathook, fallen on the planking beside you",
+          "reed-wrack drifting astern and along the hull",
           "sacks lashed on the planking",
           "Waterskin",
           "Traveler's Pack",
@@ -435,7 +444,7 @@
           "Round Shield"
         ],
         "threads": [
-          "you have lost the fending-pole in the gap and have nothing to hold the bow with",
+          "you have lost the fending-pole in the gap and the spare boathook has failed you too",
           "Freki is growling at something along the north shore",
           "the elder has seen the pole go and said nothing"
         ]
@@ -445,50 +454,31 @@
           "op": "update",
           "npcId": "grey-keel-elder",
           "here": true,
-          "note": "Turned his head at the stern and saw the pole gone from the bow rail and you on one knee. Said nothing."
+          "note": "Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water."
         },
         {
           "op": "update",
-          "npcId": "bristle",
+          "npcId": "freki",
           "here": true,
-          "note": "Braced against your hip through the swell and kept growling toward the north shore."
+          "note": "Braced against your hip and still growling toward the north shore."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Brynjar lost the grey keel's fending-pole over the side in the estuary gap and cracked his ribs against the rail; he holds the bow with nothing in his hands.",
+          "text": "Brynjar fumbled the grey keel's spare boathook on the bow after losing the fending-pole; the bow rides unfended while the keel clears the estuary gap.",
           "by": "Brynjar",
-          "to": "the fending-pole",
-          "at": "the grey keel, bow",
-          "seenBy": [
-            "Torvald Brannock Heath",
-            "Freki"
-          ]
+          "to": "the spare boathook",
+          "at": "the grey keel, bow"
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "the run through the estuary gap"
-      },
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        },
-        {
-          "k": "p",
-          "id": "grey-keel-elder",
-          "name": "Torvald Brannock Heath",
-          "said": "the elder",
-          "card": "npc"
-        }
-      ]
+        "why": "the keel clears the last of the gap into open water"
+      }
     },
     "sceneState": {
-      "setting": "Outdoors at first light on the bow of the grey keel as she clears the estuary gap. Slate-silver light, the swell easing now, white water falling astern. Cold, wet air, spray on the planking, the deck slick.",
+      "setting": "Outdoors at first light on the bow of the grey keel as she clears the estuary gap into open water. Slate-silver light, the swell easing, white water falling astern. Cold, wet air, spray on the planking, the deck slick.",
       "room": null,
       "npcsPresent": [
         {
@@ -497,17 +487,18 @@
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the stern frame, turned to look forward at you and the empty rail"
+          "state": "at the stern frame, turned to look forward at you and the empty rail, saying nothing"
         },
         {
           "name": "the grey keel's second crewman",
-          "state": "at the stern, working the coiled rope"
+          "state": "at the stern, working the coiled rope, glancing forward once"
         }
       ],
       "objects": [
-        "the grey keel, clearing the gap and moving into open water",
+        "the grey keel, clearing the gap into open water",
         "the empty rail where the fending-pole was",
-        "reed-wrack drifting astern",
+        "the spare boathook, fallen on the planking beside you",
+        "reed-wrack drifting astern and along the hull",
         "sacks lashed on the planking",
         "Waterskin",
         "Traveler's Pack",
@@ -515,20 +506,19 @@
         "Round Shield"
       ],
       "threads": [
-        "you have lost the fending-pole in the gap and have nothing to hold the bow with",
+        "you have lost the fending-pole in the gap and the spare boathook has failed you too",
         "Freki is growling at something along the north shore",
         "the elder has seen the pole go and said nothing"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 8,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 9,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -1515,7 +1505,8 @@
         "[d8] Eyes on the estuary mouth as the keel rides free; has not yet said where he wants you.",
         "[d8] Sent Brynjar to the bow with the fending-pole and told him to call anything wrong and stay low in the swell.",
         "[d8] nodded at your call of the branch and kept his eyes on the estuary mouth",
-        "[d8] Turned his head at the stern and saw the pole gone from the bow rail and you on one knee. Said nothing."
+        "[d8] Turned his head at the stern and saw the pole gone from the bow rail and you on one knee. Said nothing.",
+        "[d8] Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
@@ -1537,7 +1528,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 7,
+      "met": 8,
       "craftsAsked": {
         "leadership under pressure": 168
       },
@@ -2108,7 +2099,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 28,
+    "turnsSinceOffer": 29,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -10914,24 +10905,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 4.114204690021991,
-    "cerebral": 6.499596842216108,
-    "strategic": 7.847273113412983,
-    "ruthless": 0.59039132822543,
-    "social": 9.627297595880579,
-    "cautious": 17.031744789969657,
-    "generous": 4.561603712534281,
-    "patient": 1.4058016237743143,
-    "risky": 0.5876204882136226,
-    "craft": 2.37334204778491,
-    "carousing": 1.5143279666830884
+    "leadership": 4.011349572771441,
+    "cerebral": 6.337106921160705,
+    "strategic": 7.6510912855776585,
+    "ruthless": 0.5756315450197942,
+    "social": 9.386615155983565,
+    "cautious": 18.605951170220415,
+    "generous": 4.447563619720924,
+    "patient": 1.3706565831799564,
+    "risky": 0.572929976008282,
+    "craft": 2.314008496590287,
+    "carousing": 1.4764697675160112
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 89,
+  "actionCount": 90,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12093,8 +12084,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797379878104,
-  "rev": 415,
+  "updatedAt": 1797380007586,
+  "rev": 416,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12673,7 +12664,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 56,
+    "the_center": 57,
     "the_palelands": 3
   },
   "practice": {
@@ -12682,7 +12673,7 @@
       "order_sense": 5,
       "read_the_fight": 7,
       "long_road": 1,
-      "stand": 2,
+      "stand": 3,
       "held_line": 2
     },
     "coActivations": {},
@@ -12690,12 +12681,12 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 8
+        "progress": 9
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 8
+        "progress": 9
       }
     ],
     "lastUsed": {
@@ -12768,7 +12759,7 @@
     }
   },
   "companionBonds": {
-    "bristle": 2.5
+    "bristle": 2.75
   },
   "establishedFacts": [
     {
@@ -12875,6 +12866,19 @@
         "grey-keel-elder",
         "bristle"
       ]
+    },
+    {
+      "id": "f11",
+      "text": "Brynjar fumbled the grey keel's spare boathook on the bow after losing the fending-pole; the bow rides unfended while the keel clears the estuary gap.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Brynjar",
+      "to": "the spare boathook",
+      "at": "the grey keel, bow",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -12949,14 +12953,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:10:57.796Z",
+      "lastAt": "2026-12-16T00:13:27.577Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 26
+      "beats": 27
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797379797414,
+  "syncedAt": 1797379878104,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -12968,23 +12972,23 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 87,
-    "choices": 87,
-    "scene": 87,
-    "npcUpdates": 71,
+    "sceneSummary": 88,
+    "choices": 88,
+    "scene": 88,
+    "npcUpdates": 72,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 78,
+    "timeOps": 79,
     "codexUpdates": 47,
     "sceneEnded": 36,
-    "characterDeltas": 47,
+    "characterDeltas": 48,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
     "questUpdates": 21,
     "stageOps": 2,
-    "factUpdates": 8,
+    "factUpdates": 9,
     "names": 18,
     "threadOps": 6,
     "_drains": 1,
@@ -12994,7 +12998,7 @@
     "discovery": 1,
     "_suggest": 1
   },
-  "_opTurns": 87,
+  "_opTurns": 88,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13125,7 +13129,7 @@
     "careful": 21,
     "help": 7,
     "plan": 4,
-    "guard": 3,
+    "guard": 4,
     "sustain": 3,
     "study": 10,
     "travel": 19,
@@ -13141,7 +13145,7 @@
     "risky": 1,
     "craft": 3,
     "gamble": 2,
-    "defend": 2,
+    "defend": 3,
     "command": 1
   },
   "aptitudeEarnCount": {
@@ -13827,9 +13831,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 17,
+    "acts": 18,
     "sent": {
-      "scene": 16,
+      "scene": 17,
       "journey": 1
     },
     "missed": 1,
@@ -13853,7 +13857,7 @@
         "over": true
       }
     },
-    "n": 26,
+    "n": 27,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 11,
     "asked": 11,
@@ -14000,30 +14004,30 @@
       }
     ]
   },
-  "_ideaAgo": 2,
-  "_safeFor": 1,
+  "_ideaAgo": 0,
+  "_safeFor": 2,
   "_choiceFit": {
-    "turns": 26,
-    "choices": 92,
-    "fitting": 59,
-    "hardestFits": 15,
+    "turns": 27,
+    "choices": 95,
+    "fitting": 62,
+    "hardestFits": 16,
     "hard": 22,
-    "withCompany": 26,
-    "theirs": 6,
+    "withCompany": 27,
+    "theirs": 7,
     "reach": 4
   },
   "_choiceLed": [
     "",
-    "",
+    "read_the_fight",
     "read_the_fight"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 26,
+    "read": 27,
     "found": 0,
     "last": []
   },
-  "_sincePair": 31,
+  "_sincePair": 32,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14444,13 +14448,13 @@
     },
     {
       "id": "m11",
-      "ask": "the keel runs for the estuary mouth and the white water in the gap",
+      "ask": "the elder has seen the pole go and said nothing",
       "asks": [
         "the keel runs for the estuary mouth and the white water in the gap",
         "the elder has seen the pole go and said nothing"
       ],
       "day": 8,
-      "beats": 0,
+      "beats": 1,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14500,12 +14504,13 @@
     },
     {
       "id": "m13",
-      "ask": "you have lost the fending-pole in the gap and have nothing to hold the bow with",
+      "ask": "you have lost the fending-pole in the gap and the spare boathook has failed you too",
       "asks": [
-        "you have lost the fending-pole in the gap and have nothing to hold the bow with"
+        "you have lost the fending-pole in the gap and have nothing to hold the bow with",
+        "you have lost the fending-pole in the gap and the spare boathook has failed you too"
       ],
       "day": 8,
-      "beats": 0,
+      "beats": 1,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14541,14 +14546,6 @@
   ],
   "_caseNo": 14,
   "storyBefore": [
-    {
-      "player": "Strike a bargain for the whole yard: offer to guard every hull on the mudbank through the night in return for a berth at first light",
-      "summary": "Brynjar offered to guard the whole Mudrun boat-yard overnight for a berth; the crews refused, though the woman with the mallet let him use the fire.",
-      "narration": "You walk the length of the mudbank and make the offer to the woman with the mallet, loud enough for the whole yard to hear: every hull watched through the night, from dusk to first light, for one berth on any boat that goes north. You plant your feet and keep your voice level and steady, the way you would hold a line. Freki sits against your leg and looks at each crew in turn, so the offer comes with a hound that will not sleep.\n\nThe woman lets the mallet rest on her thigh. \"We pull the keels up on props because the river wants them back. Nobody's stolen a hull off this bank in twenty years, and the ones who tried found the Mudrun in no hurry to give them up.\" She says it without edge. Further along the bank the stooped man has stopped hauling to listen. He shakes his head once and goes back to the prop, and the girl does not look up. Whatever you offered, they have no use for it, and nobody calls you back.\n\nThe orange light has gone dull on the hulls and the wind off the water has cooled. Your stomach turns over, empty. Past the last boat the fire burns low and steady, and the woman, already bent to her work again, tells you without looking up that you can sit at it if you keep to the edge. Your hands are good and your offer was fair, but the boats leave at first light and you still have no berth.",
-      "degree": "failure",
-      "at": "2026-12-15T23:38:46.012Z",
-      "day": 7
-    },
     {
       "player": "Take the hand-axe and your hunting skill into the reeds before the light goes, and come back with something to trade for a berth",
       "summary": "Brynjar hunted the Mudrun reeds at dusk with the hand-axe and came back with a marsh duck and a coot to trade for a berth.",
@@ -14863,6 +14860,14 @@
       "day": 8,
       "worldDay": 169,
       "actionCount": 87
+    },
+    {
+      "companionId": "bristle",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 8,
+      "worldDay": 169,
+      "actionCount": 89
     }
   ],
   "_framesTold": {

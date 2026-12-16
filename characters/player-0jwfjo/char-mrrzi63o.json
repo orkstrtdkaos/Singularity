@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 3,
-  "xp": 271,
+  "xp": 289,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -211,253 +211,23 @@
     "Brynjar walked the night road from Cairnhold back to the Marchward, arriving cold and wet before dawn.",
     "Brynjar stood, left the heavy-wool man to his watching, wrote Ragnar's name on the Hub Hall chalk-board, and stepped into the midday Crossing to weigh the road north.",
     "Brynjar returned to the Crow and Thistle, took the second-door room without ceremony, and slept through the deep night into morning with Freki at the foot of the bed.",
-    "Brynjar's second push on the grey keel came late against the swell and failed; the crew is losing patience as the tide begins to lift her."
+    "Brynjar's second push on the grey keel came late against the swell and failed; the crew is losing patience as the tide begins to lift her.",
+    "Brynjar shifted and re-lashed the stern sacks on one count, lifting the keel's stern and quickening her run; Torvald asked whether he read the dog or the wake as the light boat kept coming."
   ],
   "currentLocationId": "gen-the-coast-road-toward-the-mudrun",
   "activeScene": {
     "locationId": "gen-the-coast-road-toward-the-mudrun",
-    "turns": [
-      {
-        "player": "Call the crew together and give them one clear count to push on, the way you would steady a line",
-        "summary": "Brynjar steadied the grey keel's crew on a single count and floated her off the mud; the elder let him aboard for the northward run.",
-        "degree": "crit_success",
-        "at": "2026-12-15T23:46:23.208Z",
-        "day": 8
-      },
-      {
-        "player": "Haul the freed prop-rope in with the second crewman and coil it before the swell takes it",
-        "summary": "Brynjar hauled in the freed prop-rope with the second crewman and lost the last fathom to the swell before it was recovered; the grey keel rides free and casts off north.",
-        "narration": "You take the freed rope from the second crewman's hands and haul it in, hand over hand, wet and heavy with estuary water, while he works the loose coils into a flat loop on the stern planking. The swell is lifting the keel in longer swings now, and the rope wants to go with it. You get most of it. The last fathom slips through your grip, drags a hard line across your palm, and trails over the side before the crewman snatches the end and hauls it back, swearing low. He does not thank you, and he does not curse you either. He coils on.\n\nThe elder is at the stern frame with his back to you, reading the estuary mouth, where the white is showing in the grey. The lamp swings once on its hook. Freki wades up the hull's flank in the shallows and shakes mud from his coat, then plants himself between your boots and the stern rail, ears forward, watching the bank slide away. Down the bank, Wren has her prop shouldered again and does not look up. Tamsin is at her own hull. Aldous has his arms unfolded and his lamp held a little higher than he needs to.\n\nYour palm stings where the rope took the skin, and your breath is coming harder than the work should cost. The coil lies flat and ready, the keel rides free, and nobody has told you where to stand. The elder's eyes come off the estuary for the length of one breath and rest on you, then go back to the water.",
-        "degree": "partial",
-        "at": "2026-12-16T00:06:18.000Z",
-        "day": 8
-      },
-      {
-        "player": "Ask the elder where he wants you for the run out through the estuary mouth",
-        "summary": "Brynjar asked the elder where he was wanted and was sent to the bow with the fending-pole, to keep the way clear and call anything he did not like as the keel nears the estuary mouth.",
-        "narration": "You ask him plainly where he wants you for the run out. The elder does not turn from the estuary mouth. \"Bow,\" he says. \"Prop-man's gone to the stern, so you keep the bow clear. Anything floating comes at us there, you fend it off. Anything you don't like the look of, you call.\" He tips his chin at the long pole lashed along the rail. \"And you stay low when the swell comes through the gap. It breaks white, and it will take a man who stands tall.\"\n\nYou fetch the pole and go forward along the planking, Freki padding at your heels with his claws clicking on the wet boards. The stern lamp swings behind you. Ahead, the grey water has gone to slate-silver, and the swell is lifting the keel in long slow swings that you feel up through your knees. You wedge your boots against the stem and check the lashings on the sacks as you pass; one is loose, and you pull it tight.\n\nThe Mudrun bank is already small. Tamsin is a bent shape at her hull, and Aldous stands by his lamp with his arms unfolded and his eyes on the water. Wren is down the bank hauling her prop and does not look up. Ahead, the estuary mouth opens, with white showing along its edges.",
-        "at": "2026-12-16T00:06:55.291Z",
-        "day": 8
-      },
-      {
-        "player": "Hold the bow with the pole and watch the water ahead for anything drifting down on the keel",
-        "summary": "Brynjar held the bow with the fending-pole as the grey keel ran for the estuary mouth, clearing a raft of reed-wrack and a half-sunk branch and calling the branch aft to the elder.",
-        "narration": "The keel clears the last of the mud and the bank slides away behind you, the stern lamp swinging small and yellow in the grey. You plant your boots wide on the wet planking and hold the pole upright along the rail, keeping low as the elder told you. Freki stands against your leg with his nose lifted, working the air off the water.\n\nAhead the estuary mouth shows its white teeth, the swell breaking in a long ragged line. You watch the slate water ahead of the bow, and the first thing it gives you is a drift of reed-wrack, a thick raft of it, riding down on the ebb straight across your line. Behind it comes a half-sunk branch, black and barnacled, turning slow. You set the pole against the first mat and lean, and the wrack slides off along the hull instead of fouling the bow. The branch you shove clear with a hard shove from the shoulder, and the keel's head swings true again.\n\nYou call the branch aft, short and flat, and the elder answers with a single nod and does not turn from the gap. The swell lifts the bow, drops it, lifts it again, longer each time. Spray comes over the rail cold against your jaw. Freki shifts his weight and growls low at nothing you can see, eyes fixed on the grey line of the north shore where the mouth narrows.",
-        "degree": "success",
-        "at": "2026-12-16T00:09:46.893Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "the elder",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          }
-        ]
-      },
-      {
-        "player": "Brace low against the rail and keep the pole ready as the swell hits the gap",
-        "summary": "The swell in the estuary gap slammed the bow; Brynjar lost the fending-pole over the side and cracked his ribs on the rail as the grey keel pushed through.",
-        "narration": "You drop low against the rail with the pole braced across your thighs, and the gap takes the keel all at once. The swell comes through white and heavy, and the bow climbs it, hangs, and drops. You are low. It does not matter. The pole is wedged crosswise when the wave slams the stem, and the shaft kicks back into your ribs like a mule's hoof, then wrenches sideways out of your hands. It skids along the planking and over the side, and the white water takes it before you have drawn breath to shout.\n\nYou go down on one knee with the whole length of your left side burning. The rail is the only thing keeping you aboard. Salt water pours off your shoulders. Freki is braced against your hip, soaked and snarling, and his growl has not stopped. He is still looking at the north shore, where the land narrows to a grey line past the breaking water. You cannot tell what he sees.\n\nAstern, the elder has turned his head at last. He looks at the empty rail where the pole was, and then at you. He says nothing. The keel shudders and starts to clear the gap, the swell easing under her, and you are on the bow with nothing in your hands and a rib that catches on every breath.",
-        "degree": "crit_failure",
-        "at": "2026-12-16T00:10:57.809Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          },
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "the elder",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Take the grey keel's spare boathook off the rail rack and hold the bow with that instead",
-        "summary": "Brynjar tried to hold the bow with the spare boathook, fumbled it on the rolling deck, and knelt winded on the bow as the grey keel cleared the estuary gap with Freki growling at the north shore.",
-        "narration": "You tear the spare boathook off its rack at the base of the mast and drive for the bow, but the keel pitches in the same instant and the deck drops from under your good side. The hook's iron head catches the rail and skids. Instead of biting the water, it clatters across the wet planking and fetches up against your boot. Your cracked ribs lock on the breath, and you are down on one knee again with nothing in your hands but a loose length of ash.\n\nThe gap is behind you now. The swell is easing and the white water is falling astern, but the bow rides bare and nobody is fending it. A mat of reed-wrack slides along the hull and the stem noses through it with a long dragging hiss. Freki has not moved from your hip. He is rigid, the growl a steady thread in his chest, and his yellow-green eyes are fixed on the grey line of the north shore.\n\nAt the stern the elder has turned fully around. He looks at the empty rail, then at you kneeling with the hook beside you, and says nothing at all. The second crewman looks up from his coil of rope, takes in the same picture, and bends back to his work.",
-        "degree": "failure",
-        "at": "2026-12-16T00:13:27.586Z",
-        "day": 8
-      },
-      {
-        "player": "Stay low and quiet on the bow and watch what Freki does, trusting his read of the shore",
-        "summary": "Brynjar kept low on the bow and followed Freki's gaze to two still figures watching the grey keel from the north shore slipway.",
-        "narration": "You stay low against the rail and keep your hands empty, one palm flat on the wet planking to steady yourself against the roll. You have nothing to fend with and nothing to say. Freki is the only watcher on the bow worth following, and you follow him.\n\nHis head is turned hard toward the north shore, ears forward, the growl a steady rumble you feel through your hip more than hear. The shore here is a grey line of shale and tide-wrack, a slipway cut into the bank, a cluster of black stakes where nets once dried. His eyes do not wander. They go to the slipway and stay. Then his weight shifts forward onto his front paws, and the growl climbs by a hair.\n\nYou look where he is looking. At first it is only the bank. Then something near the slipway resolves out of the grey: two shapes standing too still for rocks, one taller than the other, turned toward the keel. Neither moves as the bow swings past. Freki's hackles stay up all the way through the narrows.",
-        "at": "2026-12-16T00:16:14.360Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          }
-        ]
-      },
-      {
-        "player": "Call it aft to the elder: two figures on the north slipway, watching the keel",
-        "summary": "Brynjar called the two watchers on the north slipway aft; the elder had already marked them and ordered the bow held quiet.",
-        "narration": "You get the words out through the burn in your ribs, pitched to carry aft over the wash: \"Two on the north slipway. Standing. Watching us.\"\n\nTorvald does not turn his head at once. His eyes were on the water; they move to the slipway and rest there, the way a man looks at a thing he had already half-counted. A long breath goes by. Then he lifts two fingers off the stern frame and brings them down flat, and the second crewman stops working the rope and straightens beside him.\n\n\"I saw them at the narrows,\" he says. He says it low, to the slipway and not to you. \"Hold the bow. Keep your hands where I can see them and your hound off the rail.\" It is as near to a thank-you as he will give you, and it comes without the weight he put on you at the mud. The keel runs on, the slipway slides toward the quarter, and the two figures have not moved.",
-        "degree": "success",
-        "at": "2026-12-16T00:17:19.274Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "Torvald",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Set your shield on the bow rail and your axe within reach, ready for whatever they send out after the keel, and I ask Torvald Brannock Heath to walk with me",
-        "summary": "Brynjar set shield and axe at the bow rail and read the two on the slipway as watchers waiting on someone else. Torvald came forward, heard him ask him to travel north, and answered not yet — ask again when the keel puts in.",
-        "narration": "You wedge the Round Shield upright against the bow rail, boss to the shore, and lay the Hand-Axe along the planking where your right hand falls to it. The cracked ribs catch on every breath, but the work steadies you. Your eyes go over the two figures on the slipway the way they would go over a line forming across a field. Neither carries anything in the open. They stand a pace apart with no boat drawn up behind them. The nearer one has his weight set back on his heels. The farther one keeps looking along the bank toward the narrows, not at the keel. They are waiting for someone to join them, not about to come out after you.\n\nTorvald hands the stern frame to the second crewman with a nod and walks forward along the rail, steady on the wet planking, and stops half a step from your shoulder. His eyes go to the shield, to the axe, to your hands, and he says nothing about any of it. \"What do you want from me up here.\" He says it flat, and he is still measuring you.\n\nYou tell him straight. You want him at the bow with you, because the two on the slipway have not moved and the keel is committed to this channel. Then you ask whether he will come north with you past this keel's run, the way you asked the hull to float. Freki presses against your hip, hackles flat now, and watches the elder's face.\n\nTorvald lets the question sit while the keel carries you past the slipway. The two figures turn their heads to follow her, no more than that. \"I have a stern to keep and a crew that sails with this hull,\" he says at last. \"I'm not for the road. But you set that shield without being told, and your hound reads the shore better than my boy at the rope. Stay at the bow until the narrows are behind us. When we put in north, ask me again.\"\n\n*✦ Freki has changed — **Pack**. The distance is gone — it sleeps against you, fights beside you without being asked, and grieves your hurts as its own. What it gives now, it gives whole.*",
-        "degree": "success",
-        "at": "2026-12-16T00:18:57.220Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "Torvald",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          }
-        ]
-      },
-      {
-        "player": "Stay at the bow and read the north shore as the keel passes the slipway",
-        "summary": "Brynjar read the two on the north slipway as watchers signalling to someone up the bank, not a threat to the keel, and Torvald agreed as the keel slid past.",
-        "narration": "You hold your place at the bow with one hand on the rail and let your eyes work the north shore the way they would work a field before a line closes. The near one on the slipway has not moved his feet. The far one has turned his head from the narrows and is looking at the keel now, at the shield against the rail, at your empty hands, and then at the hound. His gaze stays on Freki longest. Neither has a boat drawn up, a bow, or a pole in reach. The slipway behind them is bare shale and old net-stakes, and a path climbs from it between two low banks, trampled flat. Whoever they were waiting on was meant to come down that path, and nobody has.\n\nThe keel slides on past them at a steady walking pace. The far one lifts a hand and drops it, a small signal toward the top of the bank, not toward you. A moment later something answers up there, a flash of a pale cloak or a hand, gone behind the bank before you can fix it. By then the slipway is falling astern.\n\nTorvald has come the last half step to the rail beside you, and his eyes are on the same bank. \"Narrows man's looking back at us now,\" he says, low. \"Means whoever he was waiting on isn't coming that way anymore.\" He watches the path a breath longer, then lets his weight settle against the planking. \"They're not after the keel. They were waiting on somebody, and it wasn't us.\"",
-        "degree": "success",
-        "at": "2026-12-16T00:19:46.446Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          },
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "Torvald",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Take the Round Shield down off the rail and the axe off the planking, and stand easy with them for the open water ahead",
-        "summary": "Past the north slipway and into open water, Brynjar stood down from the bow watch with shield and axe, and Torvald approved with few words.",
-        "narration": "You take the shield down off the rail and settle the strap over your forearm, then pick the axe off the planking and let it hang from your belt. The cracked ribs catch once as you straighten, and you ride it out with a hand on the rail.\n\nThe north shore falls away astern, the slipway shrinking to a grey notch in the bank, and ahead the water opens into long slate swells with white only at their lips. Torvald watches you stand easy with the shield low and his eyes move off you to the water ahead. \"Good,\" he says. \"Keep it close and off the rail. Open water earns nothing till it earns it.\" He puts his weight on the bow rail beside you, a little slower about it than a younger man would be, and says no more.\n\nFreki has stopped growling. He turns once on the planking, drops with a grunt against your shin and sets his chin on his paws, one ear still angled back toward the bank. The second crewman works the rope at the stern in an easy rhythm, and the keel settles into a steady northward walk.",
-        "at": "2026-12-16T00:21:46.904Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "o",
-            "id": "Round Shield",
-            "name": "Round Shield",
-            "said": "shield",
-            "card": "thing"
-          },
-          {
-            "k": "o",
-            "id": "Hand-Axe",
-            "name": "Hand-Axe",
-            "said": "axe",
-            "card": "thing"
-          },
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "Torvald",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          }
-        ]
-      },
-      {
-        "player": "Take your place at the stern rope beside the second crewman and put your back into the keel's pace",
-        "summary": "Brynjar took his place at the stern rope beside the second crewman and held the keel's pace across the open swell while Torvald kept the bow.",
-        "narration": "You go aft along the planking and take the stern rope in both hands beside the second crewman. He gives you a short look at the ribs you are favoring and shifts down the line to make room. Then you find the keel's pace and settle into it: haul on the swell's rise, ease on its fall, never gripping harder than the rope asks. Your breath stays shallow and even, and the crack in your side stops catching on every pull.\n\nAfter a dozen hauls the second crewman has stopped glancing over. He sets his feet to match yours and the rope runs level between you. Astern the north slipway has shrunk to a smear of grey, and the water ahead is clean slate with white only along the swell crests. Freki has followed you aft and lies across the planking behind your heels, chin on his paws.\n\nForward, Torvald keeps his place at the bow rail, weight easy, eyes on the water ahead. He does not turn when you leave him, and he does not need to. \"Stenn's yours,\" he calls back over the creak of the rigging. \"I'll keep the bow.\"",
-        "degree": "success",
-        "at": "2026-12-16T00:24:33.677Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "Torvald",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Read the line of the crew as you haul and judge who is tiring and where the keel's weight sits",
-        "summary": "Brynjar read the stern crew's strain and balance on the swell while Freki growled at a light boat putting out from the north shore into the keel's wake.",
-        "narration": "You haul on the swell's rise and let your eyes run along the line while your hands do the work. The second crewman is the first to show it: his shoulders have crept up toward his ears and his hauls come a half-beat late on every fall, with the whole drag landing on the rope's left side. The keel's weight is pooling aft, because the sacks lashed on the planking sit heavy behind the mast and she is squatting a hand's breadth in the water. Torvald keeps the bow rail with his weight easy and his eyes on the water ahead, and he has not turned once to check on either of you.\n\nYou ease your own pull a fraction on the fall and he steadies against it, his breath evening out as the rope runs level again. Then Freki lifts his chin from his paws. A low growl comes up through the planking into your heels. He is not looking at the water. His head is turned back past the stern toward the north shore, and the hair along his spine has risen in a ridge. It is the same sound he made at the slipway, only longer.\n\nAstern, where the shore has shrunk to a grey seam, a pale shape has come off the bank. It is a smaller hull, rigged light, with a single dark figure standing in the stern. It is a long way off and it is already under way, and it is pointed at the keel's wake.",
-        "degree": "success",
-        "at": "2026-12-16T00:25:09.511Z",
-        "day": 8,
-        "names": [
-          {
-            "k": "p",
-            "id": "grey-keel-elder",
-            "name": "Torvald Brannock Heath",
-            "said": "Torvald",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "bristle",
-            "name": "Freki",
-            "said": "Freki"
-          }
-        ]
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You haul on the swell's rise and let your eyes run along the line while your hands do the work. The second crewman is the first to show it: his shoulders have crept up toward his ears and his hauls come a half-beat late on every fall, with the whole drag landing on the rope's left side. The keel's weight is pooling aft, because the sacks lashed on the planking sit heavy behind the mast and she is squatting a hand's breadth in the water. Torvald keeps the bow rail with his weight easy and his eyes on the water ahead, and he has not turned once to check on either of you.\n\nYou ease your own pull a fraction on the fall and he steadies against it, his breath evening out as the rope runs level again. Then Freki lifts his chin from his paws. A low growl comes up through the planking into your heels. He is not looking at the water. His head is turned back past the stern toward the north shore, and the hair along his spine has risen in a ridge. It is the same sound he made at the slipway, only longer.\n\nAstern, where the shore has shrunk to a grey seam, a pale shape has come off the bank. It is a smaller hull, rigged light, with a single dark figure standing in the stern. It is a long way off and it is already under way, and it is pointed at the keel's wake.",
-      "sceneSummary": "Brynjar read the stern crew's strain and balance on the swell while Freki growled at a light boat putting out from the north shore into the keel's wake.",
+      "narration": "You leave the rope to the second crewman and go to the sacks behind the mast, setting your feet wide and calling it low and flat: \"On my count, one lift.\" The Single Count carries the way it always has. Three hands come off the planking together and the whole lashing shifts as one. You walk the heavy sacks forward a pace at a time and re-cinch them in front of the mast. Each sack lands where you meant it to, and not one slips against another.\n\nThe keel answers before you have finished knotting. The stern comes up out of its squat and the bow settles a finger's breadth, and the swell that was slapping aft slides under her instead of over. The rope runs light in the second crewman's hands. He blinks at it, then at you, and his hauls come level again. Freki has stopped growling and stands braced against the new trim, nose still turned to the north shore. The cracked ribs catch once on the last knot, and you let it pass.\n\nTorvald has turned from the bow rail for the first time since the slipway. He looks at the sacks, at the water running clean off the stern, and then at you. \"You read the dog or the wake?\" he asks, easy, and his eyes go back to the bow water before you answer. Astern, past the lighter wake, the small boat from the north shore is still coming on, a little nearer than it was.",
+      "sceneSummary": "Brynjar shifted and re-lashed the stern sacks on one count, lifting the keel's stern and quickening her run; Torvald asked whether he read the dog or the wake as the light boat kept coming.",
       "choices": [
         {
-          "label": "Take a hard look at the pursuing boat and read how its crew sits, what they carry, and whether they mean to board",
+          "label": "Take up the stern watch and read the pursuing boat's crew, rigging and intent",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
@@ -472,66 +242,19 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Shift the stern weight and re-lash the sacks forward so the keel lifts and runs faster",
-          "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "craft",
-            "lead",
-            "careful"
-          ],
-          "abilityId": "held_line",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
           "_n": 1
         },
         {
-          "label": "Call it forward to Torvald at the bow: a light boat is casting off from the north shore, following the wake",
+          "label": "Tell Torvald the dog gave you the boat and the wake gave you the sacks",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "help",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Quiet Freki, hold your pace on the rope, and say nothing until you know what they want",
-          "attribute": "mental",
-          "subAttribute": "wits",
           "axes": {
-            "chaos_order": 0.2
+            "falsehood_truth": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "sneak"
+            "negotiate"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -542,46 +265,89 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "_n": 0
         },
         {
-          "label": "Go back to what you came for: Brynjar Andyrsson's Question",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Set the second crewman and Torvald a hard pace to open the gap before the light boat closes it",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "hard",
+          "opposedDifficulty": null,
           "intentTags": [
+            "lead",
+            "rally"
+          ],
+          "abilityId": "the-single-count",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "novel": true,
+          "_n": 2
+        },
+        {
+          "label": "Stand at the stern with shield on your arm and wait to see what the boat intends",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "guard",
             "careful"
           ],
-          "trivial": true
+          "abilityId": "stand",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 3
+        "health": 0,
+        "energy": 0,
+        "xp": 10
       },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "standingOps": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "brynjar-andyrsson-thread",
+          "note": "Re-lashed the stern sacks on one count and lifted the keel's stern, quickening her run with the light boat still behind."
+        }
+      ],
       "scene": {
-        "setting": "Outdoors at morning on the grey keel in open water, the north shore slipway far astern. Slate-silver light, easing swell with white along the crests, spray on the planking. You are at the stern rope with the second crewman.",
+        "setting": "Outdoors at morning on the grey keel in open water, the north shore slipway far astern. Slate-silver light, easing swell with white along the crests. The keel now rides level, stern lifted, with the sacks lashed forward of the mast. You stand at the stern by the sacks.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "risen from the planking behind your heels, growling low toward the north shore"
+            "state": "braced against the new trim, nose turned to the north shore"
           },
           {
             "name": "Torvald Brannock Heath",
-            "state": "at the bow rail, eyes on the open water ahead, keeping the bow"
+            "state": "turned from the bow rail, looking at you and the sacks, then back to the bow water"
           },
           {
             "name": "the grey keel's second crewman",
-            "state": "hauling the stern rope beside you, tiring and late on the falls"
+            "state": "hauling the stern rope on a level, easier pull"
           },
           {
             "name": "the figure in the pursuing boat's stern",
-            "state": "standing in a small light-rigged hull coming off the north shore into the keel's wake"
+            "state": "standing in the small light-rigged hull, still coming off the north shore into the keel's wake"
           }
         ],
         "objects": [
@@ -589,12 +355,13 @@
           "stern rope",
           "Round Shield on your arm",
           "Hand-Axe at your belt",
-          "sacks lashed on the planking behind the mast",
+          "re-lashed sacks forward of the mast",
           "Waterskin",
           "Traveler's Pack"
         ],
         "threads": [
           "a light boat has put out from the north shore and is following the keel's wake",
+          "Torvald asked whether you read the dog or the wake",
           "Torvald will not travel north with you yet but said to ask him again when the keel puts in"
         ]
       },
@@ -603,55 +370,65 @@
           "op": "update",
           "npcId": "grey-keel-elder",
           "here": true,
-          "note": "Keeps the bow rail, eyes on the water ahead, leaving the stern to Brynjar and not yet aware of the boat astern."
+          "note": "Turned from the bow rail, watched the sacks shifted and the keel lift, and asked whether Brynjar read the dog or the wake.",
+          "learned": [
+            "marked how quickly Brynjar moved the weight after the dog growled"
+          ]
         }
       ],
-      "threadOps": [
+      "factUpdates": [
         {
-          "op": "answered",
-          "id": "m11",
-          "how": "Freki was not growling at the gap but at the north shore: a light boat has put out after the keel, the same watching that followed them from the slipway now coming on in earnest."
+          "op": "add",
+          "text": "Brynjar re-lashed the stern sacks forward of the mast on one count, lifting the keel's stern and quickening her run across the open swell.",
+          "by": "Brynjar",
+          "to": "the grey keel",
+          "at": "the grey keel, stern"
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a stretch of hauling across open swell"
+        "why": "re-lashing the sacks and settling the trim"
       },
+      "sceneEnded": true,
       "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        },
         {
           "k": "p",
           "id": "grey-keel-elder",
           "name": "Torvald Brannock Heath",
           "said": "Torvald",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
         }
-      ]
+      ],
+      "_beats": 14,
+      "_engineClosedScene": 14,
+      "imagePrompt": "One person (Stocky, average-height man with pale skin and icy blue eyes, chestnut hair shaved at sides and back, thick beard with two braids flanking the mouth, vertical dark blue rune tattoos descend from above his brows) shifted and re-lashed the stern sacks on one count, lifting the keel's stern and quickening her run; Torvald asked whether he read the dog or the wake as the light boat kept coming, at The Coast Road Toward The Mudrun. Torvald Brannock Heath: A weathered elder crewman who weighs a stranger without hurry and gives nothing away for free., aged 55. Seen from a few steps back, everyone in it dressed for the place and the weather and busy with what is happening, the things named here in plain sight",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/One%20person%20(Stocky%2C%20average-height%20man%20with%20pale%20skin%20and%20icy%20blue%20eyes%2C%20chestnut%20hair%20shaved%20at%20sides%20and%20back%2C%20thick%20beard%20with%20two%20braids%20flanking%20the%20mouth%2C%20vertical%20dark%20blue%20rune%20tattoos%20descend%20from%20above%20his%20brows)%20shifted%20and%20re-lashed%20the%20stern%20sacks%20on%20one%20count%2C%20lifting%20the%20keel's%20stern%20and%20quickening%20her%20run%3B%20Torvald%20asked%20whether%20he%20read%20the%20dog%20or%20the%20wake%20as%20the%20light%20boat%20kept%20coming%2C%20at%20The%20Coast%20Road%20Toward%20The%20Mudrun.%20Torvald%20Brannock%20Heath%3A%20A%20weathered%20elder%20crewman%20who%20weighs%20a%20stranger%20without%20hurry%20and%20gives%20nothing%20away%20for%20free.%2C%20aged%2055.%20Seen%20from%20a%20few%20steps%20back%2C%20everyone%20in%20it%20dressed%20for%20the%20place%20and%20the%20weather%20and%20busy%20with%20what%20is%20happening%2C%20the%20things%20named%20here%20in%20plain%20sight%2C%20candid%20cinematic%20still%2C%20caught%20in%20the%20middle%20of%20it%2C%20everyone%20in%20it%20true%20to%20life%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=37594&nologo=true"
     },
     "sceneState": {
-      "setting": "Outdoors at morning on the grey keel in open water, the north shore slipway far astern. Slate-silver light, easing swell with white along the crests, spray on the planking. You are at the stern rope with the second crewman.",
+      "setting": "Outdoors at morning on the grey keel in open water, the north shore slipway far astern. Slate-silver light, easing swell with white along the crests. The keel now rides level, stern lifted, with the sacks lashed forward of the mast. You stand at the stern by the sacks.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "risen from the planking behind your heels, growling low toward the north shore"
+          "state": "braced against the new trim, nose turned to the north shore"
         },
         {
           "name": "Torvald Brannock Heath",
-          "state": "at the bow rail, eyes on the open water ahead, keeping the bow"
+          "state": "turned from the bow rail, looking at you and the sacks, then back to the bow water"
         },
         {
           "name": "the grey keel's second crewman",
-          "state": "hauling the stern rope beside you, tiring and late on the falls"
+          "state": "hauling the stern rope on a level, easier pull"
         },
         {
           "name": "the figure in the pursuing boat's stern",
-          "state": "standing in a small light-rigged hull coming off the north shore into the keel's wake"
+          "state": "standing in the small light-rigged hull, still coming off the north shore into the keel's wake"
         }
       ],
       "objects": [
@@ -659,24 +436,24 @@
         "stern rope",
         "Round Shield on your arm",
         "Hand-Axe at your belt",
-        "sacks lashed on the planking behind the mast",
+        "re-lashed sacks forward of the mast",
         "Waterskin",
         "Traveler's Pack"
       ],
       "threads": [
         "a light boat has put out from the north shore and is following the keel's wake",
+        "Torvald asked whether you read the dog or the wake",
         "Torvald will not travel north with you yet but said to ask him again when the keel puts in"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 11,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 12,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -738,14 +515,14 @@
         "s2"
       ],
       "progress": [
-        "Turned away by every Mudrun crew; the boats leave at first light and Brynjar has no berth yet.",
         "Offered to guard every hull on the Mudrun mudbank through the night for a berth; refused by the crews. Still no passage north, and the boats leave at first light.",
         "The Mudrun crews were fed from the hunt; one brother's boat sails north at first light, the grey keel.",
         "Won deck-room on the grey keel for the northward run from the Mudrun, with no berth and no pay.",
         "Floated the grey keel off the mud and secured deck-room north; the road to Javiksholm opens.",
         "Aboard the grey keel as she casts off north from the Mudrun; the road toward Javiksholm and Kjotve opens.",
         "Called the two watchers on the north slipway aft to the elder; the keel runs north under watching eyes.",
-        "Read the two on the north slipway as watchers waiting on someone else, set shield and axe at the bow, and asked the elder to travel on; he put the answer off until the keel puts in."
+        "Read the two on the north slipway as watchers waiting on someone else, set shield and axe at the bow, and asked the elder to travel on; he put the answer off until the keel puts in.",
+        "Re-lashed the stern sacks on one count and lifted the keel's stern, quickening her run with the light boat still behind."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1669,7 +1446,6 @@
       "mintedWorldDay": 168,
       "relationship": 1,
       "history": [
-        "[d8] nodded at your call of the branch and kept his eyes on the estuary mouth",
         "[d8] Turned his head at the stern and saw the pole gone from the bow rail and you on one knee. Said nothing.",
         "[d8] Turned at the stern and saw you fumble the boathook as well as lose the pole; said nothing, watched, and went back to the water.",
         "[d8] Kept his eyes on the estuary mouth from the stern and said nothing about the lost pole.",
@@ -1678,14 +1454,16 @@
         "[d8] Came to the bow rail beside Brynjar and read the watchers' signal as meant for someone else, not the keel.",
         "[d8] Approved of you standing down from the bow watch and went back to reading the water.",
         "[d8] Left the stern to you, took the bow, and called back that the stern is yours.",
-        "[d8] Keeps the bow rail, eyes on the water ahead, leaving the stern to Brynjar and not yet aware of the boat astern."
+        "[d8] Keeps the bow rail, eyes on the water ahead, leaving the stern to Brynjar and not yet aware of the boat astern.",
+        "[d8] Turned from the bow rail, watched the sacks shifted and the keel lift, and asked whether Brynjar read the dog or the wake."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
         "has quiet authority over a crew",
         "marked two figures at the estuary narrows before Brynjar called them",
         "Set the shield at the bow without being told, which he noticed.",
-        "read the two on the slipway as waiting on someone who is no longer coming from the narrows"
+        "read the two on the slipway as waiting on someone who is no longer coming from the narrows",
+        "marked how quickly Brynjar moved the weight after the dog growled"
       ],
       "skillsObserved": [
         "leadership under pressure",
@@ -1704,7 +1482,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 16,
+      "met": 17,
       "craftsAsked": {
         "leadership under pressure": 168,
         "reading a shoreline at a glance": 169
@@ -1840,7 +1618,7 @@
             "text": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "day": 169,
             "seen": 169,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "first"
           }
@@ -1851,7 +1629,7 @@
             "text": "outliving the men I've brought through bad passages, and the day I read a situation wrong",
             "day": 169,
             "seen": 169,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "first"
           }
@@ -1862,7 +1640,7 @@
             "text": "to follow a man who mistakes noise for command",
             "day": 169,
             "seen": 169,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "first"
           }
@@ -1874,13 +1652,13 @@
             "day": 169,
             "seen": 169,
             "idle": 0,
-            "times": 5,
+            "times": 6,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to watch the water ahead undisturbed and let Brynjar find his own read of the crew",
+        "wants": "to know if Brynjar saw the hull astern before he moved the weight, or if the dog told him",
         "hides": "that I am slower on wet deck than I was ten years ago, and I know it",
         "day": 169,
         "rel": 1,
@@ -2388,7 +2166,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 36,
+    "turnsSinceOffer": 37,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -11233,24 +11011,24 @@
     ]
   },
   "tendencies": {
-    "leadership": 3.3598726807421957,
-    "cerebral": 6.3079074842733265,
-    "strategic": 9.194417417924475,
-    "ruthless": 0.4821441430618557,
-    "social": 7.862149946069232,
-    "cautious": 21.959837439878328,
-    "generous": 5.581337592792965,
-    "patient": 1.14805043164663,
-    "risky": 0.4798813315685538,
-    "craft": 2.9131940640310328,
-    "carousing": 1.23667866532795
+    "leadership": 4.275875863723641,
+    "cerebral": 6.150209797166493,
+    "strategic": 8.964556982476363,
+    "ruthless": 0.4700905394853093,
+    "social": 7.665596197417502,
+    "cautious": 22.410841503881368,
+    "generous": 5.441804152973141,
+    "patient": 1.1193491708554641,
+    "risky": 0.4678842982793399,
+    "craft": 3.840364212430257,
+    "carousing": 1.2057616986947512
   },
   "aptitudes": [
     "silver_tongue",
     "stalwart",
     "banner"
   ],
-  "actionCount": 97,
+  "actionCount": 98,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11304,6 +11082,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 104,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "One person (Stocky, average-height man with pale skin and icy blue eyes, chestnut hair shaved at sides and back, thick beard with two braids flanking the mouth, vertical dark blue rune tattoos descend",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/One%20person%20(Stocky%2C%20average-height%20man%20with%20pale%20skin%20and%20icy%20blue%20eyes%2C%20chestnut%20hair%20shaved%20at%20sides%20and%20back%2C%20thick%20beard%20with%20two%20braids%20flanking%20the%20mouth%2C%20vertical%20dark%20blue%20rune%20tattoos%20descend%20from%20above%20his%20brows)%20shifted%20and%20re-lashed%20the%20stern%20sacks%20on%20one%20count%2C%20lifting%20the%20keel's%20stern%20and%20quickening%20her%20run%3B%20Torvald%20asked%20whether%20he%20read%20the%20dog%20or%20the%20wake%20as%20the%20light%20boat%20kept%20coming%2C%20at%20The%20Coast%20Road%20Toward%20The%20Mudrun.%20Torvald%20Brannock%20Heath%3A%20A%20weathered%20elder%20crewman%20who%20weighs%20a%20stranger%20without%20hurry%20and%20gives%20nothing%20away%20for%20free.%2C%20aged%2055.%20Seen%20from%20a%20few%20steps%20back%2C%20everyone%20in%20it%20dressed%20for%20the%20place%20and%20the%20weather%20and%20busy%20with%20what%20is%20happening%2C%20the%20things%20named%20here%20in%20plain%20sight%2C%20candid%20cinematic%20still%2C%20caught%20in%20the%20middle%20of%20it%2C%20everyone%20in%20it%20true%20to%20life%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=37594&nologo=true",
+      "caption": "Brynjar shifted and re-lashed the stern sacks on one count, lifting the keel's stern and q",
+      "worldDay": 169,
+      "at": "2026-12-16T00:25:41.709Z"
+    },
     {
       "kind": "discovery",
       "prompt": "A steadying word that gathers a wavering crew onto one moment of effort, so every hand lands together. It lends your footing to those beside you; it does not multiply their strength, and a crew that d",
@@ -12412,8 +12198,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380711400,
-  "rev": 458,
+  "updatedAt": 1797380741721,
+  "rev": 461,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13263,6 +13049,19 @@
         "grey-keel-elder",
         "bristle"
       ]
+    },
+    {
+      "id": "f15",
+      "text": "Brynjar re-lashed the stern sacks forward of the mast on one count, lifting the keel's stern and quickening her run across the open swell.",
+      "day": 8,
+      "subjectId": null,
+      "by": "Brynjar",
+      "to": "the grey keel",
+      "at": "the grey keel, stern",
+      "saw": [
+        "grey-keel-elder",
+        "bristle"
+      ]
     }
   ],
   "teachers": {},
@@ -13337,14 +13136,14 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-16T00:25:09.501Z",
+      "lastAt": "2026-12-16T00:25:41.683Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 34
+      "beats": 35
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380600610,
+  "syncedAt": 1797380711400,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13356,34 +13155,34 @@
     "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
-    "sceneSummary": 95,
-    "choices": 95,
-    "scene": 95,
-    "npcUpdates": 79,
+    "sceneSummary": 96,
+    "choices": 96,
+    "scene": 96,
+    "npcUpdates": 80,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 85,
+    "timeOps": 86,
     "codexUpdates": 47,
-    "sceneEnded": 40,
-    "characterDeltas": 55,
+    "sceneEnded": 41,
+    "characterDeltas": 56,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
-    "questUpdates": 23,
+    "questUpdates": 24,
     "stageOps": 2,
-    "factUpdates": 12,
-    "names": 25,
+    "factUpdates": 13,
+    "names": 26,
     "threadOps": 9,
     "_drains": 1,
-    "_beats": 1,
-    "_engineClosedScene": 1,
+    "_beats": 2,
+    "_engineClosedScene": 2,
     "ledgerEvents": 1,
     "discovery": 1,
     "_suggest": 1,
     "partyOps": 1
   },
-  "_opTurns": 95,
+  "_opTurns": 96,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13511,7 +13310,7 @@
   "_debtReceipts": [],
   "skillUses": {
     "negotiate": 15,
-    "careful": 25,
+    "careful": 26,
     "help": 9,
     "plan": 5,
     "guard": 5,
@@ -13519,7 +13318,7 @@
     "study": 11,
     "travel": 19,
     "ask": 2,
-    "lead": 3,
+    "lead": 4,
     "scout": 11,
     "prepare": 2,
     "meditate": 1,
@@ -13528,7 +13327,7 @@
     "analyze": 1,
     "persuade": 3,
     "risky": 1,
-    "craft": 4,
+    "craft": 5,
     "gamble": 2,
     "defend": 5,
     "command": 1
@@ -14265,7 +14064,7 @@
         "n": 0
       }
     },
-    "n": 34,
+    "n": 35,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 19,
     "asked": 19,
@@ -14448,30 +14247,30 @@
       }
     ]
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 34,
-    "choices": 122,
-    "fitting": 80,
-    "hardestFits": 20,
-    "hard": 27,
-    "withCompany": 34,
+    "turns": 35,
+    "choices": 126,
+    "fitting": 84,
+    "hardestFits": 21,
+    "hard": 28,
+    "withCompany": 35,
     "theirs": 8,
     "reach": 4
   },
   "_choiceLed": [
-    "long_road",
+    "read_the_fight",
     "read_the_fight",
     "read_the_fight"
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 34,
+    "read": 35,
     "found": 0,
     "last": []
   },
-  "_sincePair": 39,
+  "_sincePair": 40,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14969,7 +14768,7 @@
         "a light boat has put out from the north shore and is following the keel's wake"
       ],
       "day": 8,
-      "beats": 4,
+      "beats": 5,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -15012,10 +14811,263 @@
       ],
       "since": 8,
       "filed": 12
+    },
+    {
+      "id": "m16",
+      "ask": "Torvald asked whether you read the dog or the wake",
+      "asks": [
+        "Torvald asked whether you read the dog or the wake"
+      ],
+      "day": 8,
+      "beats": 0,
+      "at": "gen-the-coast-road-toward-the-mudrun",
+      "on": true,
+      "seen": 8
     }
   ],
-  "_caseNo": 15,
-  "storyBefore": [],
+  "_caseNo": 16,
+  "storyBefore": [
+    {
+      "player": "Ask the elder where he wants you for the run out through the estuary mouth",
+      "summary": "Brynjar asked the elder where he was wanted and was sent to the bow with the fending-pole, to keep the way clear and call anything he did not like as the keel nears the estuary mouth.",
+      "narration": "You ask him plainly where he wants you for the run out. The elder does not turn from the estuary mouth. \"Bow,\" he says. \"Prop-man's gone to the stern, so you keep the bow clear. Anything floating comes at us there, you fend it off. Anything you don't like the look of, you call.\" He tips his chin at the long pole lashed along the rail. \"And you stay low when the swell comes through the gap. It breaks white, and it will take a man who stands tall.\"\n\nYou fetch the pole and go forward along the planking, Freki padding at your heels with his claws clicking on the wet boards. The stern lamp swings behind you. Ahead, the grey water has gone to slate-silver, and the swell is lifting the keel in long slow swings that you feel up through your knees. You wedge your boots against the stem and check the lashings on the sacks as you pass; one is loose, and you pull it tight.\n\nThe Mudrun bank is already small. Tamsin is a bent shape at her hull, and Aldous stands by his lamp with his arms unfolded and his eyes on the water. Wren is down the bank hauling her prop and does not look up. Ahead, the estuary mouth opens, with white showing along its edges.",
+      "at": "2026-12-16T00:06:55.291Z",
+      "day": 8
+    },
+    {
+      "player": "Hold the bow with the pole and watch the water ahead for anything drifting down on the keel",
+      "summary": "Brynjar held the bow with the fending-pole as the grey keel ran for the estuary mouth, clearing a raft of reed-wrack and a half-sunk branch and calling the branch aft to the elder.",
+      "narration": "The keel clears the last of the mud and the bank slides away behind you, the stern lamp swinging small and yellow in the grey. You plant your boots wide on the wet planking and hold the pole upright along the rail, keeping low as the elder told you. Freki stands against your leg with his nose lifted, working the air off the water.\n\nAhead the estuary mouth shows its white teeth, the swell breaking in a long ragged line. You watch the slate water ahead of the bow, and the first thing it gives you is a drift of reed-wrack, a thick raft of it, riding down on the ebb straight across your line. Behind it comes a half-sunk branch, black and barnacled, turning slow. You set the pole against the first mat and lean, and the wrack slides off along the hull instead of fouling the bow. The branch you shove clear with a hard shove from the shoulder, and the keel's head swings true again.\n\nYou call the branch aft, short and flat, and the elder answers with a single nod and does not turn from the gap. The swell lifts the bow, drops it, lifts it again, longer each time. Spray comes over the rail cold against your jaw. Freki shifts his weight and growls low at nothing you can see, eyes fixed on the grey line of the north shore where the mouth narrows.",
+      "degree": "success",
+      "at": "2026-12-16T00:09:46.893Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "the elder",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
+    },
+    {
+      "player": "Brace low against the rail and keep the pole ready as the swell hits the gap",
+      "summary": "The swell in the estuary gap slammed the bow; Brynjar lost the fending-pole over the side and cracked his ribs on the rail as the grey keel pushed through.",
+      "narration": "You drop low against the rail with the pole braced across your thighs, and the gap takes the keel all at once. The swell comes through white and heavy, and the bow climbs it, hangs, and drops. You are low. It does not matter. The pole is wedged crosswise when the wave slams the stem, and the shaft kicks back into your ribs like a mule's hoof, then wrenches sideways out of your hands. It skids along the planking and over the side, and the white water takes it before you have drawn breath to shout.\n\nYou go down on one knee with the whole length of your left side burning. The rail is the only thing keeping you aboard. Salt water pours off your shoulders. Freki is braced against your hip, soaked and snarling, and his growl has not stopped. He is still looking at the north shore, where the land narrows to a grey line past the breaking water. You cannot tell what he sees.\n\nAstern, the elder has turned his head at last. He looks at the empty rail where the pole was, and then at you. He says nothing. The keel shudders and starts to clear the gap, the swell easing under her, and you are on the bow with nothing in your hands and a rib that catches on every breath.",
+      "degree": "crit_failure",
+      "at": "2026-12-16T00:10:57.809Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        },
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "the elder",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Take the grey keel's spare boathook off the rail rack and hold the bow with that instead",
+      "summary": "Brynjar tried to hold the bow with the spare boathook, fumbled it on the rolling deck, and knelt winded on the bow as the grey keel cleared the estuary gap with Freki growling at the north shore.",
+      "narration": "You tear the spare boathook off its rack at the base of the mast and drive for the bow, but the keel pitches in the same instant and the deck drops from under your good side. The hook's iron head catches the rail and skids. Instead of biting the water, it clatters across the wet planking and fetches up against your boot. Your cracked ribs lock on the breath, and you are down on one knee again with nothing in your hands but a loose length of ash.\n\nThe gap is behind you now. The swell is easing and the white water is falling astern, but the bow rides bare and nobody is fending it. A mat of reed-wrack slides along the hull and the stem noses through it with a long dragging hiss. Freki has not moved from your hip. He is rigid, the growl a steady thread in his chest, and his yellow-green eyes are fixed on the grey line of the north shore.\n\nAt the stern the elder has turned fully around. He looks at the empty rail, then at you kneeling with the hook beside you, and says nothing at all. The second crewman looks up from his coil of rope, takes in the same picture, and bends back to his work.",
+      "degree": "failure",
+      "at": "2026-12-16T00:13:27.586Z",
+      "day": 8
+    },
+    {
+      "player": "Stay low and quiet on the bow and watch what Freki does, trusting his read of the shore",
+      "summary": "Brynjar kept low on the bow and followed Freki's gaze to two still figures watching the grey keel from the north shore slipway.",
+      "narration": "You stay low against the rail and keep your hands empty, one palm flat on the wet planking to steady yourself against the roll. You have nothing to fend with and nothing to say. Freki is the only watcher on the bow worth following, and you follow him.\n\nHis head is turned hard toward the north shore, ears forward, the growl a steady rumble you feel through your hip more than hear. The shore here is a grey line of shale and tide-wrack, a slipway cut into the bank, a cluster of black stakes where nets once dried. His eyes do not wander. They go to the slipway and stay. Then his weight shifts forward onto his front paws, and the growl climbs by a hair.\n\nYou look where he is looking. At first it is only the bank. Then something near the slipway resolves out of the grey: two shapes standing too still for rocks, one taller than the other, turned toward the keel. Neither moves as the bow swings past. Freki's hackles stay up all the way through the narrows.",
+      "at": "2026-12-16T00:16:14.360Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
+    },
+    {
+      "player": "Call it aft to the elder: two figures on the north slipway, watching the keel",
+      "summary": "Brynjar called the two watchers on the north slipway aft; the elder had already marked them and ordered the bow held quiet.",
+      "narration": "You get the words out through the burn in your ribs, pitched to carry aft over the wash: \"Two on the north slipway. Standing. Watching us.\"\n\nTorvald does not turn his head at once. His eyes were on the water; they move to the slipway and rest there, the way a man looks at a thing he had already half-counted. A long breath goes by. Then he lifts two fingers off the stern frame and brings them down flat, and the second crewman stops working the rope and straightens beside him.\n\n\"I saw them at the narrows,\" he says. He says it low, to the slipway and not to you. \"Hold the bow. Keep your hands where I can see them and your hound off the rail.\" It is as near to a thank-you as he will give you, and it comes without the weight he put on you at the mud. The keel runs on, the slipway slides toward the quarter, and the two figures have not moved.",
+      "degree": "success",
+      "at": "2026-12-16T00:17:19.274Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Set your shield on the bow rail and your axe within reach, ready for whatever they send out after the keel, and I ask Torvald Brannock Heath to walk with me",
+      "summary": "Brynjar set shield and axe at the bow rail and read the two on the slipway as watchers waiting on someone else. Torvald came forward, heard him ask him to travel north, and answered not yet — ask again when the keel puts in.",
+      "narration": "You wedge the Round Shield upright against the bow rail, boss to the shore, and lay the Hand-Axe along the planking where your right hand falls to it. The cracked ribs catch on every breath, but the work steadies you. Your eyes go over the two figures on the slipway the way they would go over a line forming across a field. Neither carries anything in the open. They stand a pace apart with no boat drawn up behind them. The nearer one has his weight set back on his heels. The farther one keeps looking along the bank toward the narrows, not at the keel. They are waiting for someone to join them, not about to come out after you.\n\nTorvald hands the stern frame to the second crewman with a nod and walks forward along the rail, steady on the wet planking, and stops half a step from your shoulder. His eyes go to the shield, to the axe, to your hands, and he says nothing about any of it. \"What do you want from me up here.\" He says it flat, and he is still measuring you.\n\nYou tell him straight. You want him at the bow with you, because the two on the slipway have not moved and the keel is committed to this channel. Then you ask whether he will come north with you past this keel's run, the way you asked the hull to float. Freki presses against your hip, hackles flat now, and watches the elder's face.\n\nTorvald lets the question sit while the keel carries you past the slipway. The two figures turn their heads to follow her, no more than that. \"I have a stern to keep and a crew that sails with this hull,\" he says at last. \"I'm not for the road. But you set that shield without being told, and your hound reads the shore better than my boy at the rope. Stay at the bow until the narrows are behind us. When we put in north, ask me again.\"\n\n*✦ Freki has changed — **Pack**. The distance is gone — it sleeps against you, fights beside you without being asked, and grieves your hurts as its own. What it gives now, it gives whole.*",
+      "degree": "success",
+      "at": "2026-12-16T00:18:57.220Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
+    },
+    {
+      "player": "Stay at the bow and read the north shore as the keel passes the slipway",
+      "summary": "Brynjar read the two on the north slipway as watchers signalling to someone up the bank, not a threat to the keel, and Torvald agreed as the keel slid past.",
+      "narration": "You hold your place at the bow with one hand on the rail and let your eyes work the north shore the way they would work a field before a line closes. The near one on the slipway has not moved his feet. The far one has turned his head from the narrows and is looking at the keel now, at the shield against the rail, at your empty hands, and then at the hound. His gaze stays on Freki longest. Neither has a boat drawn up, a bow, or a pole in reach. The slipway behind them is bare shale and old net-stakes, and a path climbs from it between two low banks, trampled flat. Whoever they were waiting on was meant to come down that path, and nobody has.\n\nThe keel slides on past them at a steady walking pace. The far one lifts a hand and drops it, a small signal toward the top of the bank, not toward you. A moment later something answers up there, a flash of a pale cloak or a hand, gone behind the bank before you can fix it. By then the slipway is falling astern.\n\nTorvald has come the last half step to the rail beside you, and his eyes are on the same bank. \"Narrows man's looking back at us now,\" he says, low. \"Means whoever he was waiting on isn't coming that way anymore.\" He watches the path a breath longer, then lets his weight settle against the planking. \"They're not after the keel. They were waiting on somebody, and it wasn't us.\"",
+      "degree": "success",
+      "at": "2026-12-16T00:19:46.446Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        },
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Take the Round Shield down off the rail and the axe off the planking, and stand easy with them for the open water ahead",
+      "summary": "Past the north slipway and into open water, Brynjar stood down from the bow watch with shield and axe, and Torvald approved with few words.",
+      "narration": "You take the shield down off the rail and settle the strap over your forearm, then pick the axe off the planking and let it hang from your belt. The cracked ribs catch once as you straighten, and you ride it out with a hand on the rail.\n\nThe north shore falls away astern, the slipway shrinking to a grey notch in the bank, and ahead the water opens into long slate swells with white only at their lips. Torvald watches you stand easy with the shield low and his eyes move off you to the water ahead. \"Good,\" he says. \"Keep it close and off the rail. Open water earns nothing till it earns it.\" He puts his weight on the bow rail beside you, a little slower about it than a younger man would be, and says no more.\n\nFreki has stopped growling. He turns once on the planking, drops with a grunt against your shin and sets his chin on his paws, one ear still angled back toward the bank. The second crewman works the rope at the stern in an easy rhythm, and the keel settles into a steady northward walk.",
+      "at": "2026-12-16T00:21:46.904Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "o",
+          "id": "Round Shield",
+          "name": "Round Shield",
+          "said": "shield",
+          "card": "thing"
+        },
+        {
+          "k": "o",
+          "id": "Hand-Axe",
+          "name": "Hand-Axe",
+          "said": "axe",
+          "card": "thing"
+        },
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
+    },
+    {
+      "player": "Take your place at the stern rope beside the second crewman and put your back into the keel's pace",
+      "summary": "Brynjar took his place at the stern rope beside the second crewman and held the keel's pace across the open swell while Torvald kept the bow.",
+      "narration": "You go aft along the planking and take the stern rope in both hands beside the second crewman. He gives you a short look at the ribs you are favoring and shifts down the line to make room. Then you find the keel's pace and settle into it: haul on the swell's rise, ease on its fall, never gripping harder than the rope asks. Your breath stays shallow and even, and the crack in your side stops catching on every pull.\n\nAfter a dozen hauls the second crewman has stopped glancing over. He sets his feet to match yours and the rope runs level between you. Astern the north slipway has shrunk to a smear of grey, and the water ahead is clean slate with white only along the swell crests. Freki has followed you aft and lies across the planking behind your heels, chin on his paws.\n\nForward, Torvald keeps his place at the bow rail, weight easy, eyes on the water ahead. He does not turn when you leave him, and he does not need to. \"Stenn's yours,\" he calls back over the creak of the rigging. \"I'll keep the bow.\"",
+      "degree": "success",
+      "at": "2026-12-16T00:24:33.677Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Read the line of the crew as you haul and judge who is tiring and where the keel's weight sits",
+      "summary": "Brynjar read the stern crew's strain and balance on the swell while Freki growled at a light boat putting out from the north shore into the keel's wake.",
+      "narration": "You haul on the swell's rise and let your eyes run along the line while your hands do the work. The second crewman is the first to show it: his shoulders have crept up toward his ears and his hauls come a half-beat late on every fall, with the whole drag landing on the rope's left side. The keel's weight is pooling aft, because the sacks lashed on the planking sit heavy behind the mast and she is squatting a hand's breadth in the water. Torvald keeps the bow rail with his weight easy and his eyes on the water ahead, and he has not turned once to check on either of you.\n\nYou ease your own pull a fraction on the fall and he steadies against it, his breath evening out as the rope runs level again. Then Freki lifts his chin from his paws. A low growl comes up through the planking into your heels. He is not looking at the water. His head is turned back past the stern toward the north shore, and the hair along his spine has risen in a ridge. It is the same sound he made at the slipway, only longer.\n\nAstern, where the shore has shrunk to a grey seam, a pale shape has come off the bank. It is a smaller hull, rigged light, with a single dark figure standing in the stern. It is a long way off and it is already under way, and it is pointed at the keel's wake.",
+      "degree": "success",
+      "at": "2026-12-16T00:25:09.511Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        }
+      ]
+    },
+    {
+      "player": "Shift the stern weight and re-lash the sacks forward so the keel lifts and runs faster",
+      "summary": "Brynjar shifted and re-lashed the stern sacks on one count, lifting the keel's stern and quickening her run; Torvald asked whether he read the dog or the wake as the light boat kept coming.",
+      "narration": "You leave the rope to the second crewman and go to the sacks behind the mast, setting your feet wide and calling it low and flat: \"On my count, one lift.\" The Single Count carries the way it always has. Three hands come off the planking together and the whole lashing shifts as one. You walk the heavy sacks forward a pace at a time and re-cinch them in front of the mast. Each sack lands where you meant it to, and not one slips against another.\n\nThe keel answers before you have finished knotting. The stern comes up out of its squat and the bow settles a finger's breadth, and the swell that was slapping aft slides under her instead of over. The rope runs light in the second crewman's hands. He blinks at it, then at you, and his hauls come level again. Freki has stopped growling and stands braced against the new trim, nose still turned to the north shore. The cracked ribs catch once on the last knot, and you let it pass.\n\nTorvald has turned from the bow rail for the first time since the slipway. He looks at the sacks, at the water running clean off the stern, and then at you. \"You read the dog or the wake?\" he asks, easy, and his eyes go back to the bow water before you answer. Astern, past the lighter wake, the small boat from the north shore is still coming on, a little nearer than it was.",
+      "degree": "crit_success",
+      "at": "2026-12-16T00:25:41.691Z",
+      "day": 8,
+      "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Freki",
+          "said": "Freki"
+        },
+        {
+          "k": "p",
+          "id": "grey-keel-elder",
+          "name": "Torvald Brannock Heath",
+          "said": "Torvald",
+          "card": "npc"
+        }
+      ],
+      "over": "The Coast Road Toward The Mudrun",
+      "cut": true
+    }
+  ],
   "_ends": {
     "days": [
       {
@@ -15854,11 +15906,5 @@
     }
   ],
   "_chronicleBusy": false,
-  "_chronicleError": null,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "_chronicleError": null
 }

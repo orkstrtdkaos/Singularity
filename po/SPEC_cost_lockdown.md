@@ -61,6 +61,13 @@ CCode is right (`po/REPLY_ccode_cost_lockdown.md`): a turn built from a hand-mad
 
 **The same cassettes.** One file format for both: a §1 cassette can be uploaded as a recording, and a recording can be pulled down as a cassette.
 
+### 2b · Built at the door, 2026-12-16 17:0x (rating-apps 972c11d) [A]
+
+- A `replay` run is answered from `recordings` under the game's `hash` (CCODE-930's `x-request-hash`, handed over by the edge), or refused with a 404 that says nothing was sent. It never reaches a model. A hit counts as a zero-token call under `replay`.
+- Whole answers on playtest and dev runs are recorded (a cut-off answer isn't kept: replaying it would replay the cut; nothing over 400 KB). **One change from §2:** recording is on by default for playtest and dev, with a "record for replay" switch per run on the models page, not opt-in. Play, Spend up and Replay never record.
+- The page shows each run's recordings and how often replay used them.
+- **So a replay run is safe to schedule now.** It plays only what an earlier paid run of the same script recorded.
+
 ## 3 · Retelling and Rich on Sonnet [E]
 
 Done on the models page at 15:58: `gm-retell` ("Tell it again, richer") and `gm-narrate-rich` (the ✦ Rich toggle) were on Fable 5.2 (Erik's 12-11 choice, $8 in / $40 out). Both now follow Sonnet's newest. **Left for CCode:** the game's own table (own key, door down) is in the model-table queue entry already; those two rows go to Sonnet 5.5 with the rest.

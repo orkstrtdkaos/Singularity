@@ -9,6 +9,12 @@
 
 ## ⛔ OPEN
 
+### 🎨 2026-12-16 10:00 · §28.2 PEOPLES WHO PAINT LIKE THEIR MASTERS: RULED (Erik: "i approve all your painters looks")
+Told Erik: 2026-12-16 07:27–08:10. He asked to see the painters against the peoples, and I built the comparison page (each people's canon look, the painter, why it fits, a sample). He approved all eight at 09:52.
+Review: pending (yours first; issues to `po/REPLY_ccode_28_2_painters.md`, and if there are none, build it)
+
+The table and four build notes are in spec §28.2. The most important note: the image service won't take William Blake's name, so the Numinous line describes his manner without naming him, and any painter's name the service refuses falls back to its description. The two drifted backdrops (Stillhold, Threnodists) are my lines to fix.
+
 ### 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING
 Told Erik: 2026-12-16 10:0x, in chat. The spec is `rating-apps/docs/SPEC_cost_modes.md` (claude-ask's half is mine). Ruled 09:50: playtest $5/day, dev $5/day, alert at $20/day of play; auto on for every unpinned task; playtests keep the full telling. Review both halves; I build mine once your review is clean.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if there are none, build your half.)

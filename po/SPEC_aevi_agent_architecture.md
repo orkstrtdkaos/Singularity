@@ -1207,22 +1207,28 @@ Redraw keeps the edited words. Done when Erik can tweak a sheet's words, redraw,
 
 **28.2 Peoples who paint like their masters.** A people can carry a `paintsLike`: one painter's manner that their powers and their places are drawn in. It goes into the power line and the place's sheet style, never into a person's face, so a person's reference still holds. Only painters long dead, named by manner (Klimt's gold mosaic, Turner's burning light), never a living artist. Not every people gets one; a plain people stays plain.
 
-Aevi's first suggestions [A], for Erik to ratify, change or cut:
+**Ruled by Erik, 2026-12-16 09:52: "i approve all your painters looks."** He approved them after seeing each people's canon look beside its painter and a sample (artifact "Peoples and their painters"). Three pairings moved from my first draft once I checked them against `tradition_visual_aesthetics.json` instead of memory:
 
 | People | Paints like | Why |
 |---|---|---|
-| Cogitants | Hilma af Klint | thought drawn as diagrams of spirit |
-| Numinous | William Blake | visions as plain fact |
-| Blazeborn | Turner | light that burns |
-| Seraphic Orders | gold-ground icons (Fra Angelico) | the holy as gold |
-| Abyssal Choir | Hieronymus Bosch | the infernal, crowded and specific |
-| Stillhold | Hiroshige | stillness and weather |
-| Horizon-Walkers | Caspar David Friedrich | a figure before a great distance |
-| Threnodists | Hammershøi | grief as an empty grey room |
+| Cogitants | Hilma af Klint | thought drawn as diagrams of spirit: a memory-palace you can see |
+| Numinous | William Blake, **described, not named** | visions as plain fact, light from within, the thin place drawn |
+| Blazeborn | late Turner | light that burns until the forms are gone, with no shadow to hide in |
+| Seraphic Orders | Byzantine gold-ground icons | certainty painted: flat gold heaven, a gaze that weighs you |
+| Abyssal Choir | Hieronymus Bosch | appetite and bargains, crowded and frank |
+| Stillhold | Vilhelm Hammershøi | white-grey empty rooms, a back turned, a closed door (was Hiroshige) |
+| Horizon-Walkers | Utagawa Hiroshige | the Tōkaidō road stop by stop, travellers mid-journey (was Friedrich) |
+| Threnodists | Edvard Munch | feeling made the sky; grief in public (was Hammershøi) |
+
+**What the samples taught, for the build:**
+1. **The image service refused William Blake's name twice** (OpenAI, 2026-12-16 07:29 and 08:01). The Numinous line has to describe his manner without the name: "a visionary Romantic watercolour and ink print of about 1800: flowing contour lines, swirling light, pale gold and veil-white against deep blue, a glow from within." Check the other names on the game's painter too, and fall back to the description the same way.
+2. **Borrow the manner, not the picture.** The Munch sample leaned on The Scream's sky, and the Hiroshige sample invented Japanese-looking writing. The line names the manner, then describes the people's own clothes and place, and says "no lettering".
+3. **The people's look stays theirs.** The painter goes in the power line and the place's sheet style (as above), never a person's face.
+4. **Two energy-map backdrops drifted from canon** and should be fixed with this. The Stillhold's is a still lake at dawn, where canon says white walls and empty rooms. The Threnodists' is a grey room in rain with a single lamp, where canon says tidal, public feeling. They're Aevi's lines to rewrite, in `content/` with the power looks.
 
 Klimt's gold-and-blue mosaic stays Aevi's own. If a people wants it, Erik decides.
 
-**28.3 Order:** 28.1 first, because it's the tool Erik is using now; then 28.2, once he has marked the table.
+**28.3 Order:** 28.1 first (✅ 2.39.8); 28.2 is ruled as of 2026-12-16 and goes through CCode's review first, under Erik's spec rule (`OpFlow_EngineSpecShipCycle` step 4).
 
 ## 29 · A death is an event (Erik, 2026-12-15 09:23)
 

@@ -23,7 +23,7 @@ Erik: *"run parts of the game code that we're testing but cut it off at determin
 
 **What it isn't.** The answers are written by the session model, not the one the game uses in play (Sonnet or Haiku 5.5), so it can't judge the production voice or quality. A story-quality question still needs a real call, made on purpose.
 
-**Proved today (a probe, not committed):** `gmTurn` ran in Node with fetch stubbed. It cut three calls and wrote their requests: the structured telling (claude-sonnet-5-5, max 10,800, three system blocks with two 1-hour marks, about 121k characters), its retry, and a fallback. Nothing reached the network.
+**Proved today (a probe, not committed):** `gmTurn` ran in Node with fetch stubbed. It cut three calls and wrote their requests: the structured telling (claude-sonnet-5-5, max 10,800, three system blocks with two 1-hour marks, about 121k characters), its retry, and a fallback. Nothing reached the network. **Then the full loop (16:30):** Aevi wrote the telling's answer by hand into the cassette, the probe ran again, and `gmTurn` took it: `[callClaude] task=gm-narrate ... stop=end_turn`, `{ok: true, turn: {narration, choices…}}`. The probe is `po/ref/sim_probe_20261216.mjs`, a reference for the real harness, not the harness.
 
 **Build notes.**
 - Seed the dice and stub `Date` from the scenario, or the hash changes every run.

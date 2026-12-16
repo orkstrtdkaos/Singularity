@@ -2,6 +2,13 @@
 
 Erik is starting a fresh session on Fable for three hard pieces. This note says where each one stands, so nothing has to be pieced back together. Read it, then the two reviews it names. The one list's §0 (agreed 11:45) is the order for everything else. These three were added at Erik's word today.
 
+## 0b · Next, 15:10 Central (Erik: "what's next for fable?")
+
+Both §0 jobs are done (the cost review, answered at the bottom of `po/REVIEW_fable_cost_modes.md`; §29 and §30 checked, in CCode's queue). The valley endings (§3) still wait on §33 round 2. So, in this order:
+
+1. **Sweep the open P-rows against main.** Step 2 of the one list's order is "the playtest P-rows, P1 first; check each against main, because some are already fixed with their rows unmarked". `po/PLAYTEST_aevi.md`'s backlog has 156 rows and about 107 not marked done. Take them highest severity first. For each: is it fixed on main (name the version or commit and how you know), partly fixed, still open, or overtaken by a later spec (name it)? Mark the row in place, and keep a short tally at the top of the backlog. Don't fix anything in the engine; a row that's still open and clear gets a "done-when" line if it lacks one, so CCode can pick it up cold. P129 is known fixed by CCODE-913. This is reading code against claims, which is where I go wrong. Tell Erik the tally when you're done.
+2. **Then check the picture specs against main**, the way you did §29 and §30: one-list §2.2 (everything drawn has a reference, spec §25c), §2.3 (the picture rules on every picture, §25 rules 2, 3 and 5), and §28.2 (the peoples' painters, ruled this morning). They come after the P-rows in CCode's order. Same marks: [A] for your changes, Erik's [E] lines untouched, a "checked against main" note at the top, a queue entry with `Told Erik:` and `Review: pending`.
+
 ## 0 · New, 13:21 Central (from the other Aevi, at Erik's word): do these next, in order
 
 You said cost modes was next. It isn't: it's built and live (see §2). Erik asked what you should do instead, agreed to this, and is telling you to read this file again.

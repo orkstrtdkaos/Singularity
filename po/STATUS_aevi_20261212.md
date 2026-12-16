@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–61; last 2026-12-16 05:06 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–62; last 2026-12-16 07:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -212,6 +212,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
 | main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S61 |
 | main (no bump) | PR #49: the next character's box opens on Act, not Ask GM (F359) | ✅ Merged, S61: smoke, how_it_works (7063 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ✅ Live, S61, both ways round |
+| main (no bump) | PR #50: no capital after an apostrophe in a place's name (F362) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. LIVE50 |
+| main (no bump) | PR #51: the question before a journey opens on "Stay here", not on "Take the road" (F363) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px, sent by Enter. LIVE51 |
 | 2.39.42 | CCODE-918: a woman's words stay hers beside Marrow (P134); a one-beat win says it's won (P135) | ◐ **S58:** P134 ✅ over two beats with both of them there; eleven more, S59 ✅. **S59:** P135 ◐, "the chase is over: you got away" with the meter full ✅; a one-beat win ⬜ |
 | 2.39.41 | CCODE-917: crafts, places and creatures say what they are | ⬜ Read in passing on Level Up, S58 (nothing wrong); none compared with its old words |
 | 2.39.39, 2.39.40 | CCODE-915, 916: somebody against you rolls too | ✅ **S58, live:** won against Motet, lost to Egan, each told by who won. ❌ A typed contest is also "hard" (**F346 → P136**); no offered choice names anybody (**F347 → P137**). **S60:** a lie ✅ (seen through with Egan's insight, 38 vs 40, and no "hard" on top). ⬜ A race, a helper's |
@@ -307,7 +309,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - ✅ *Ruled, built in 2.39.17 (CCODE-872).* **U54 (Session 32): does a level-up heal a wound the story is carrying?** `applyLevelUps` refills health and energy; it landed on the turn whose telling says Maren's rib "is not set" (12 → 43/43). Keep, refill energy only, or tell the GM the wound stands. Details in the log's Session 32 notes. **S34:** a rest also filled her to 43/43 with the rib still unset in the telling.
 - ~~**F212 (Session 34): may I close Maren's stale Day-3 promise?**~~ **Gone, S42:** the first-light promise was kept on Day 3 and "Still to come" is empty. Was: CCode left her save as it was; the dawn visit it stood for is kept ("kept once" on Carol's page), but "At first light tomorrow · day 3" is still open and would count as broken if she isn't at the sheds. Close it as kept, through 🔧 Repair or ⚙ Author if either can, else a logged hand edit. Your word.
 - ✅ *Ruled, built in 2.39.19 (CCODE-874).* **U55 (Session 33): whose dice when somebody else does the skilled work?** "Ask Carol to set the rib" rolled on Maren's dice at a hidden 25 and the failure was told as Carol's slip. The NPC's sheet, or the player's roll for the asking only? With U48, P6, P17. **S34:** plain asks now carry rolls (asking Carol 50 and 80, Ilse 50, and her own companion Marrow 50).
-- **F209 (Session 33): "Back to the valley"** on the Quest Log and the Codex, for a character on the feeling coast. Is "the valley" the world's word, or should it read "Back to the story"? A one-line fix either way once you say.
+- **F209 (Session 33; still so, S62): "Back to the valley"** on the Quest Log and the Codex, for a character on the feeling coast. Is "the valley" the world's word, or should it read "Back to the story"? A one-line fix either way once you say.
 - **CCODE-814's question: should a second attack in the same scene open a fight?** Today "Put them down / End it" is asked once a scene. CCode wants a word first because it makes more fights.
 - **F224 (Session 38): new pictures are still refused.** The art worker answers 502 "4006: you have used up your daily free allocation of 10,000 neurons" (13:00 UTC, 12-14); CCode's handoff of 12-13 (§0) measured about 57 pictures a day free. For players the scene picture simply vanishes. Your call: the paid Workers plan (CCode: ~$0.0019 a picture plus the fee), a cheaper model, or fewer draws.
 - **The GM's prompt in slots: make `slots=2` the default?** (Sessions 49 and 50, CCODE-827.) About 38% less to read per turn than today's order, the prose as good, nothing against the record in 14. P101 is answered: it files promises as today's order does. My word: yes, with today's order kept behind a switch for a week.
@@ -327,6 +329,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 62 (2.39.42, Maren); details in the log, rows P147 to P149:**
+- **P109 / F297 (P1; first; places):** the fifth card for a walk inside the town (S52, S53, S57, S61, S62), now on typed words. It and P147 cost three tries to walk back to a friend. Fold the two ghosts (`gen-the-strand-road`, `gen-the-far-landing-of-the-chain-ferry`) into Wellspring's rooms; a room of the town she's in wins over a place of the same name.
+- **P147 / F364 (P2; places):** "back to Aubade at his winch" is asked about as a journey, with Aubade on the Nearby list. What belongs to somebody in this town is near.
+- **P148 / F365 (P2; the clock):** "I ask whether we can sleep here until first light" moves the clock to dawn, eight hours, and nobody has slept. One line in `waitsUntil`, with the two sentences to test it.
+- **P149 / F366 (P3; words):** "not what you're best at" over a 95; the fight's paragraph in every roll's "why?".
+- **P145 again:** Motet offered up to be read twice more; a ferryman hauling with an emotional ward.
+- *Fixed:* F362 (PR #50), F363 (PR #51).
 
 **From Session 61 (2.39.42, Maren); details in the log, row P146:**
 - **P146 / F358 (P2; what the player is told):** a name is read aloud beside Maren, and she says it herself, and the player is never told it; Ask GM refuses. Done when the beat prints the name, and Ask GM gives it back.

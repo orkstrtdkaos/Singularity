@@ -67,7 +67,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Read the page with `get_page_text` or a screenshot, not a script that returns page text.** The extension refused one of my `javascript_tool` reads in Session 59, and my next try rewrote the characters so it would pass. Don't: that's going round a guard, and it was rightly stopped. Scripts are for clicks, clocks and measurements that return a few numbers.
 - **Reload** when the game says a tab is stale or another device has a newer copy. Then check the save's `rev` didn't go backwards.
 - **A new version can land while you play.** From then on your turns stay on this device. Reload, open your character by name, take one more turn, and check on origin that the save's `rev` is the one you have (Session 51: a turn and a retelling sat here until that was done; opening her alone hadn't sent them half a minute later).
-- **If a road card offers to take you where the telling has just put you, press Stay** and write it down (F297). Set out would spend days and coin on a second copy of the place. The same card can come when you walk *back* to such a place by name: press Stay, then write the walk by who is there instead ("back down the middle track to Aubade", Session 52).
+- **If a road card offers to take you where the telling has just put you, press Stay** and write it down (F297). Set out would spend days and coin on a second copy of the place. The same card can come when you walk *back* to such a place by name: press Stay, then write the walk by who is there instead ("back down the middle track to Aubade", Session 52). Name only the person: "to Aubade" went through, "to Aubade at his winch" raised a second card (Session 62).
 - **If a won roll gets you no answer, suspect the game before the person.** Read the console for "the GM emitted …, discarded" and the turn's `summary` in the save. "Tell it again, richer" won't bring back what was dropped; ask again in the story (Session 56, F331).
 - Never use the in-game Feedback form or post to the family feed. Those are the family's.
 
@@ -81,6 +81,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 "You don't really express a direction or a want to do specific things yourself, so Vell doesn't really go anywhere." For a day and a half I followed the clue in front of me (rope, felt, print, knot, singer, cuff, board), because the choices offered the next clue and I took it.
 
 - **Know what your character is for, right now.** Before every few turns, say it in one line: *Vell is going to the Choir; the rope is in her way.* If the last five turns didn't move that, the next act does: leave, ask the question that ends it, or type your own act.
+- **Before you name a road, check you haven't walked it.** Read the last two or three sessions' story lines and the place's notes first. Maren asked to be ferried to the middle track, which she had followed to its end three days before (Session 62).
 - **Three clues without a door is a spiral.** If three turns in a row have only added detail to the same small thing, close it. Write it down, give it to someone else, or walk on.
 - **Type your own act** when no choice goes where your character wants. The four choices follow the scene; your character follows their want.
 

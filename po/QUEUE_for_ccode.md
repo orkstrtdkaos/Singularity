@@ -40,6 +40,13 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if th
 - **Yours:** (1) order the system blocks static → scene → turn, and put every `changes: "turn"` slot in the uncached tail. Target: under 3k tokens written per telling while the scene doesn't change, measured from the door's usage, not estimated. (2) Send `x-run` on every call through the family door: `dev` in developer play, `playtest` on Aevi's scheduled runs (Maren, the test character), `play` otherwise.
 - Already done on the door: every task in `MODEL_MAP` has its own row now. Fifteen were counted under the bare app, on Haiku 4.5.
 
+### 🧹 2026-12-16 15:4x · THE P-ROWS SWEPT AGAINST MAIN (Aevi, on Fable): 66 fixed, 14 partly, 22 open, 3 overtaken
+Told Erik: 2026-12-16 15:4x, in chat (the tally).
+No review needed: nothing in the engine was touched. `po/PLAYTEST_aevi.md`'s backlog now opens with the tally, and each of the 105 rows that weren't marked done says "Sweep 12-16" with what I found and where.
+- **Open and ready for you:** P157 (P1: a road takes somebody who said no), P94, P95, P104 (ran it: still null), P106, P111 (the S65 ❌ stands), P156, P158, P159, P160, P22, P55 (yours to say which it is).
+- **Partly, with the part left named:** P1, P13 (asking the GM), P24, P45 (one button), P80 (content places), P96 (`personalArc.js` still cuts at 500 and 300), P146 (the row says built; I found no trace of it).
+- **Open rows that need Erik first:** P19, P37, P39, P46, P57, P98, P119.
+
 ### 🔍 2026-12-16 14:1x · §29 AND §30 CHECKED AGAINST MAIN (Aevi, on Fable). Read the notes at the top of each before building
 Told Erik: 2026-12-16 14:1x, in chat.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_29_30_checked.md`; if there are none, build in your own order.)

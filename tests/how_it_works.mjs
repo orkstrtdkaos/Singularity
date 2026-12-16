@@ -45529,10 +45529,10 @@ console.log("\n── §583 · A chase says what it does (CCODE-898) ──");
     && /does not start again/.test(fns.letGoSaid(hunt, "Tess")) && /label: letGoLabel\(d\), attribute: "practical"/.test(A));
 
   // (5) the colour of how it went
-  check("§583: a lost beat isn't drawn in the good colour: both receipts carry how it went, and a failure is drawn in the danger colour",
+  check("§583: a lost beat isn't drawn in the good colour: both receipts carry how it went, and a failure is drawn in the danger ink (`--bad`; `--danger` is a dot colour and fails as text, F337)",
     /enc-frame-receipt\$\{st\._lastDegree \? ` deg-\$\{esc\(st\._lastDegree\)\}` : ""\}/.test(A) && /rr\.state\._lastDegree = resolution\.degree \|\| null;/.test(A)
     && /<div class="enc-receipt\$\{r\.degree \? ` deg-\$\{esc\(r\.degree\)\}` : ""\}">/.test(A)
-    && /\.enc-receipt\.deg-failure, \.enc-receipt\.deg-crit_failure \{ color: var\(--danger/.test(css) && /\.enc-receipt\.deg-partial \{ color: var\(--warn/.test(css));
+    && /\.enc-receipt\.deg-failure, \.enc-receipt\.deg-crit_failure \{ color: var\(--bad/.test(css) && /\.enc-receipt\.deg-partial \{ color: var\(--warn/.test(css));
   const F583 = await import("../engine/encounterFrame.js"), ex583 = d => Object.fromEntries(F583.frameExits("chase", d, { stageIndex: 0 }).map(x => [x.role, x]));
   const prey583 = ex583({ type: "challenge", stages: [{}], direction: "fleeing" }), hunter583 = ex583({ type: "challenge", stages: [{}], direction: "pursuing" }), fromFight583 = ex583(F583.chaseFromFight({ id: "f", opponent: { name: "x" } }));
   check(`§583: each way out says what it does in THIS chase: prey583 isn't told "Let them go" ("${prey583.flee.means}"), a lost beat "${prey583.fail.means}", and only a chase out of a fight goes back to it`,

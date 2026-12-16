@@ -10543,8 +10543,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797404059792,
-  "rev": 783,
+  "updatedAt": 1797404077619,
+  "rev": 786,
   "corrections": [
     {
       "kind": "purse",
@@ -15302,27 +15302,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 139,
+    "asked": 140,
     "failed": 0,
-    "ms": 200188,
-    "read": 430985,
-    "wrote": 11137,
+    "ms": 201514,
+    "read": 434800,
+    "wrote": 11218,
     "against": 3,
     "out": 8,
     "untold": 0,
     "dropped": 76,
     "log": [
-      {
-        "day": 4,
-        "at": "2026-12-15T10:52:44.821Z",
-        "kind": "out",
-        "words": "a ledger's boards laid shut",
-        "so": "What lies behind \"whether to go on past where the light turns\", and Maren Tollaway doesn't know: The hand that tied the closed ring sealed itself in the opened seam before the Threnodist halls were built, choosing to hold the made thing's ending patience rather than let it loose or bind it shut forever. It waits still, worn smooth by centuries of choice held in suspension—to release or to endure—unable to decide…",
-        "why": "This reveals the hand is still present and mobile, contradicting the SECRET that it waits sealed in suspension, unable to decide.",
-        "of": 4,
-        "secret": true,
-        "told": true
-      },
       {
         "day": 4,
         "at": "2026-12-15T10:52:44.821Z",
@@ -15566,6 +15555,14 @@
         "words": "a shelf of broken grey rock with a long fan of loose scree beneath it",
         "thread": "m77",
         "so": "where the first keeper went after walking out by the cold side of the hill"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T06:54:20.868Z",
+        "kind": "new",
+        "words": "The chamber-cold air is not running through the gap. It runs out from beside it, low along the foot of the old wall",
+        "thread": "m77",
+        "so": "where the first keeper went after walking out by the cold side of the hill"
       }
     ],
     "refused": [
@@ -15630,7 +15627,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 24
+    "new": 25
   },
   "braids": [
     {
@@ -16901,7 +16898,7 @@
         "costed": 66,
         "plain": 1427613,
         "kept": 1102891,
-        "checked": 65,
+        "checked": 66,
         "read": 3063787,
         "out": 3
       }
@@ -19269,7 +19266,38 @@
       "at": "wellspring",
       "room": "The Broken Shelf",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "The gap in the old wall was cut to seal what lies behind it—a second keeping, set whole and finished by the first keeper before they walked down the cold side of the hill. It was made as a finished work, not a place to tend. The first keeper needed to leave two keepings, not one: the chamber above holds what must be witnessed in silence; what lies behind the wall holds what must never be opened.",
+      "clues": [
+        {
+          "what": "A seam of newer stone filling a wider gap, left rough on the outside where the first keeper did not finish it for passing eyes",
+          "where": "The face of the old wall beside the gap, at hand height"
+        },
+        {
+          "what": "A second mark of the same kind as the hook-and-pit, cut into the stone just inside the gap before it was sealed",
+          "where": "The inner face of the wall, visible if the gap is widened enough to see past the seal"
+        },
+        {
+          "what": "A piece of the walker's cord, the same pale knotted kind Ysenkar carried, laid across the threshold of the gap before the seal was set",
+          "where": "Caught in the joint of the seal, visible if Maren traces her fingers along the crack"
+        },
+        {
+          "what": "A second leaf of the closed-ring kind, newer paper than the chamber's leaf but bound in the same way, lying on a shelf just inside where the gap opens into a small passage",
+          "where": "Reachable if Maren widens the gap enough to look through without crossing it"
+        }
+      ],
+      "why": "The two keepings are the same keeping, seen from two ends. One is the work of ending; the other is the work of stopping before the end. Together they hold the full line.",
+      "herring": "Marrow's refusal to cross the gap seems to mean danger or an ending within; the spur and watercourse seem like the more likely paths a keeper would choose to continue.",
+      "really": "Marrow will not cross because the keeping behind the wall has already acknowledged Maren's presence on the shelf—it has responded as the chamber did, silently—and to enter would be to break a second silence. Marrow reads it as made and…",
+      "end": "Maren widens the gap carefully and finds the second leaf inside, where Ysenkar's margin line said it would be: proof that the first keeper set two keepings, and that the keeping was never meant to end—only to hold still.",
+      "left": {
+        "how": "cold",
+        "what": "The gap remains sealed. The second keeping waits unwitnessed. Only Marrow knows it is there.",
+        "days": 7
+      },
+      "since": 8,
+      "filed": 46
     }
   ],
   "_caseNo": 78,
@@ -19701,12 +19729,12 @@
     },
     "n": 120,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 121,
-    "asked": 119,
+    "beats": 122,
+    "asked": 120,
     "failed": 0,
-    "ms": 197047,
-    "read": 162872,
-    "wrote": 14780,
+    "ms": 198102,
+    "read": 164115,
+    "wrote": 14858,
     "up": 22,
     "down": 31,
     "held": 31,

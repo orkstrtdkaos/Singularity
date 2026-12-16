@@ -76,7 +76,7 @@
   "maxHealth": 56,
   "health": 43,
   "maxEnergy": 118,
-  "energy": 88,
+  "energy": 85,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -12406,8 +12406,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380546163,
-  "rev": 449,
+  "updatedAt": 1797380600610,
+  "rev": 450,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12986,7 +12986,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 62,
+    "the_center": 63,
     "the_palelands": 3
   },
   "practice": {
@@ -12994,7 +12994,7 @@
     "uses": {
       "order_sense": 5,
       "read_the_fight": 9,
-      "long_road": 1,
+      "long_road": 2,
       "stand": 3,
       "held_line": 2
     },
@@ -13003,18 +13003,18 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 11
+        "progress": 12
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 11
+        "progress": 12
       }
     ],
     "lastUsed": {
       "order_sense": 168,
       "read_the_fight": 169,
-      "long_road": 168,
+      "long_road": 169,
       "stand": 169,
       "held_line": 168
     },
@@ -13338,16 +13338,16 @@
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380444513,
+  "syncedAt": 1797380546163,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
     "lattice": "lat_standing"
   },
   "chronicleCache": {
-    "hash": "d0|b|c|q|L2|They were forced to flee from the raid that kill",
-    "text": "You have become a man shaped by ash and obligation — the son of Andyr, whose name you now carry like a blade unsheathed, sworn in blood against Jarl Kjotve Olafsson for the raid that burned your village to its foundations and left your father among the dead. You fled that fire not as a coward but as a survivor who understood that vengeance requires a living hand, and you have been building that hand ever since: walking into the Marchers' territory without flinching, meeting a Redline Warrior eye to eye, naming your need without apology, and earning both his name and his presence at your side. You have no close ties yet — only the dead behind you, one hard-won ally beside you, and an oath that won't let you sleep easy.",
-    "at": "2026-09-09T20:47:47.388Z"
+    "hash": "d0|b|c|q|L3|They were forced to flee from the raid that kill",
+    "text": "You have become a man who carries his father's name like a blade still in its sheath. The raid that killed Andyr and burned your village drove you out, and you swore in blood on his name to seek honorable vengeance against Jarl Kjotve Olafsson. Yet the road has shown what else is in you. Turned away for passage at Mudrun, you fed the whole boat-yard from your own kill, then steadied a failing crew with a single count and floated the stuck grey keel off the mud. You approached a Redline Warrior as a peer, named the task plainly, and earned his name and his company. The Marchers know you now.",
+    "at": "2026-12-16T00:23:20.610Z"
   },
   "_opEmitted": {
     "sceneSummary": 93,
@@ -14230,9 +14230,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 21,
+    "acts": 22,
     "sent": {
-      "scene": 20,
+      "scene": 21,
       "journey": 1
     },
     "missed": 1,
@@ -15373,12 +15373,12 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 4,
+    "asked": 5,
     "failed": 0,
-    "ms": 5439,
-    "read": 11548,
-    "wrote": 173,
-    "gave": 23,
+    "ms": 6463,
+    "read": 14406,
+    "wrote": 218,
+    "gave": 29,
     "untold": 6,
     "over": 2,
     "last": [
@@ -15494,6 +15494,31 @@
             "text": "Torvald Brannock Heath: Heard your call of the two on the slipway; he had already marked them at the narrows, and…"
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:24:17.317Z",
+        "ms": 1024,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About Torvald Brannock Heath: took the count and the weight of the stern quarter, and held it"
+          },
+          {
+            "text": "About Torvald Brannock Heath: read the two on the slipway as waiting on someone who is no longer coming from the narrows"
+          },
+          {
+            "text": "About Torvald Brannock Heath: has quiet authority over a crew"
+          },
+          {
+            "text": "Brynjar asked Torvald Brannock Heath to travel north with him past this keel's run; Torvald declined for now and said…"
+          },
+          {
+            "text": "The two watchers on the north slipway were waiting on someone else; one signalled up the bank as the keel passed and…"
+          },
+          {
+            "text": "The grey keel is afloat off the Mudrun mudbank; Brynjar steadied her crew on one count and she slid free of the mud…"
+          }
+        ]
       }
     ]
   },
@@ -15552,11 +15577,11 @@
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
-    "ms": 16258,
-    "read": 8275,
-    "wrote": 614,
+    "ms": 20566,
+    "read": 11344,
+    "wrote": 771,
     "last": [
       {
         "at": "2026-12-16T00:18:37.761Z",
@@ -15599,6 +15624,18 @@
         "does": "watches him take the shield down, lets his eyes move to the water ahead, says nothing for a breath",
         "says": "Good. Keep them close but off the rail. Open water earns nothing till it earns it.",
         "hides": "that I am slower on wet deck than I was ten years ago, and I know it"
+      },
+      {
+        "at": "2026-12-16T00:24:20.613Z",
+        "who": "Torvald Brannock Heath",
+        "ms": 4308,
+        "wants": "to watch the bow and the water ahead now that the shore is clear, undistracted",
+        "feels": "settled, easy—the slipway trouble came to nothing and the keel is running clean",
+        "fears": "",
+        "refuses": "",
+        "does": "stays at the bow rail, weight easy, eyes ahead on the swells, lets Brynjar go without ceremony",
+        "says": "\"Stern's yours. I'll keep the bow.\"",
+        "hides": "that I am slower on wet deck than I was ten years ago, and I know it"
       }
     ],
     "pairs": [],
@@ -15608,9 +15645,9 @@
       "same": 0
     },
     "scenes": {
-      "turns": 3,
-      "people": 3,
-      "ms": 16259,
+      "turns": 4,
+      "people": 4,
+      "ms": 20568,
       "over": 1,
       "last": [
         {
@@ -15633,6 +15670,13 @@
           "short": 0,
           "ms": 4219,
           "slowest": 4218
+        },
+        {
+          "at": "2026-12-16T00:24:20.613Z",
+          "full": 1,
+          "short": 0,
+          "ms": 4309,
+          "slowest": 4308
         }
       ]
     }
@@ -15719,5 +15763,13 @@
       "beat": 94,
       "uses": 0
     }
-  ]
+  ],
+  "_chronicleBusy": false,
+  "_chronicleError": null,
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

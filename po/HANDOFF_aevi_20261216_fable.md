@@ -2,6 +2,15 @@
 
 Erik is starting a fresh session on Fable for three hard pieces. This note says where each one stands, so nothing has to be pieced back together. Read it, then the two reviews it names. The one list's §0 (agreed 11:45) is the order for everything else. These three were added at Erik's word today.
 
+## 0c · Next, 15:40 Central: two specs Erik asked for (both from your sweep)
+
+Erik answered the needs-Erik rows at 15:34. Six are rulings, now in CCode's queue. Two grew into specs, and they're yours (the design is in the code you just read):
+
+1. **`po/SPEC_companions.md` (P46).** Erik, verbatim: *"agreed. and this is something the generation engine should/can handle. we need a companion schema and instructions on what content needs to be generated to fill it in and provide quests, skills, etc. that directly involve the companion. This probably needs to apply to the base companions as well... Marrow is the default name for a Death Raven, but there are a lot of death ravens... only Silas' is [his own]."* So: a companion record (kind, own name, look, temperament, what it wants, bond, crafts it brings or teaches, its story hooks), the generation step that fills it from the player's description (the heron) or from a kind (a Death Raven, default name Marrow), the content it must generate (at least one quest and one or two crafts that involve the companion directly), and the migration: today's nine roster companions become kinds, and each existing companion an instance with its own name. Check every field against main (`readDescription`, the companion step, the roster, saves in `docs/ontology.json`) and say where §30 (bond) and §33 (the board) meet it.
+2. **`po/SPEC_meet_up.md` (P39).** Erik: *"completely agree"* with a Meet up action. Vell and Halvard are 268 days apart on foot. The plan should offer waygate crossings and travel crafts (Vell's Direct Path didn't change the estimate), a guide or caravan, and meeting halfway, and it needs to say what happens to two players' days when they meet (the shared world, party rounds). Erik's 12-12 words are on the row.
+
+For each: tell Erik in plain words what it does, then a queue entry with `Told Erik:` and `Review: pending`, as with §29 and §30.
+
 ## 0b · Next, 15:10 Central (Erik: "what's next for fable?")
 
 Both §0 jobs are done (the cost review, answered at the bottom of `po/REVIEW_fable_cost_modes.md`; §29 and §30 checked, in CCode's queue). The valley endings (§3) still wait on §33 round 2. So, in this order:

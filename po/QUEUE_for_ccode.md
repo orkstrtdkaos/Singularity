@@ -9,6 +9,17 @@
 
 ## ⛔ OPEN
 
+### ✅ 2026-12-16 15:34 · ERIK RULED SIX OPEN ROWS: BUILD THEM WITH THE SWEEP'S READY ONES
+Told Erik: 2026-12-16 15:2x, in chat (each with Aevi's lean); he answered "ok" or "agreed" to each.
+Review: rulings, not a spec. They fold into the one list's step 2 (the playtest P-rows) beside the sweep's ready rows.
+- **P119** the roll card: a partial reads "partly succeeds", not "FAILURE (partial)".
+- **P98** three crafts sharing names: The Long Watch (`long_watch`), Hush's Dark (`the_kept_dark`), The Lid Off (`dread`); ids unchanged.
+- **P57** the opening door: two counted crafts at level 1, as the describe door.
+- **P37** the wheel on a phone: List view first below phone width, with a "See the wheel" button.
+- **P19** the family feed for a family-rated player: a softened one-line summary, never a bare placeholder.
+- **The one list's "2.0 claim"**: struck.
+- **Not yet yours:** P46 (a described creature becomes the companion) and P39 (Meet up) grew into specs. Erik: P46 should be a companion schema the generation engine fills, with quests and crafts that involve the companion, and base companions become kinds with a default name ("Marrow is the default name for a Death Raven, but there are a lot of death ravens"). Both specs are with Aevi on Fable; they'll come to you for review.
+
 ### 🔁 2026-12-16 13:45 · THE GAME'S OWN MODEL TABLE STILL NAMES SONNET 4.6 AND HAIKU 4.5 (Erik: no older model that costs more and does less)
 Told Erik: 2026-12-16 13:45, in chat.
 Review: not a spec; a small change. Yours to size.

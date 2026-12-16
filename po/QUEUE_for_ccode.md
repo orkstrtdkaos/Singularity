@@ -9,6 +9,15 @@
 
 ## ⛔ OPEN
 
+### 🧭 2026-12-16 09:00 · §33 THE PLOT AGENT (Erik): ONE BOARD OF WHAT'S IN PLAY, A PUSH WHEN THE STORY SWIRLS, A FINISH THAT LANDS, AN EMERGENCY THAT INTERRUPTS, ENDINGS YOU EARNED
+Told Erik: 2026-12-16 08:4x and 09:0x, in chat. Ruled 08:51: swirl is 4 beats; the player sees the board as "what's in motion"; an emergency keeps the free-text box; every finish gets a picture.
+Review: pending (yours first. Issues go to `po/REPLY_ccode_plot_agent.md`; if there are none, build it.)
+- **The board** (33.1): arcs in reach (proximity, no spine) and plot points, each with where it stands and beats since it moved. Built in code from existing records.
+- **Movement and swirl** (33.2): 4 eventful beats with nothing on the board moving → one push in one GM slot. `pacing.js` keeps quiet.
+- **Weight** (33.3): finish (sized, with a picture) / emergency (short, all responses, a visible clock, stays open) / ordinary. Read from events first.
+- **Endings** (33.5): offered only if `needs` are met (the plain one always is); shut ones shown greyed with the reason; each open ending gets up to three effect lines (people, arcs, world), as many as the character can see. The `needs` lists and effects on the 7 valley quests are mine to author after your review.
+- Full: `po/SPEC_aevi_agent_architecture.md` §33.
+
 ### 🗝 2026-12-16 08:15 · THE PROCESS KEEPER (`po/SPEC_process_keeper.md`). Erik: "an agent or two that keeps all the procedure and holds us to it"
 Told Erik: 2026-12-16 08:1x, in chat. It's a read-only script in the pre-push hook. It blocks a queue entry with no review line, a build before its review is clean, and a ship that doesn't write its version into the one list, and it reports the rest.
 Review: pending (yours first, by Erik's new rule in spec §2. Issues go to `po/REPLY_ccode_process_keeper.md`; if there are none, build Phase 2 once Phase 1 lands)

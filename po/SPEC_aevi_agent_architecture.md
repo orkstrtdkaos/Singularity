@@ -1442,7 +1442,7 @@ Erik, with the picture of the Choirmaster Who Would Not Return against Halcyon, 
 - Its caption says what his power did to her hammer and what it cost her.
 - Two ordinary fighters still read as two whole people (no regression).
 
-## 33 · PROPOSAL: the Plot agent keeps the story moving (Erik, 2026-12-16 08:33)
+## 33 · The Plot agent keeps the story moving (Erik, 2026-12-16 08:33; ruled 08:51)
 
 *Erik: "we need a Narrative/Plot Agent... something that keeps tabs on the story, the arcs, the big powers, the area, and keeps things moving and fresh. It would also make sure that when you accomplish something it's a big finish and when someone does something against you it reads and is treated as an emergency and hectic. there are small plot points and the larger Arcs... it would be this agent's job to ensure movement and stop local swirling."*
 
@@ -1513,8 +1513,31 @@ Small points and large arcs are on the same board, and each small point names th
 4. An attack on the character gets emergency treatment: a short telling, all choices as responses, a visible clock, and still open on the next turn if it wasn't handled. At a table, both members see it.
 5. On Maren's save, after it ships, the board names which arc the first keeper's road feeds (or says *local*), and within six beats either the road moves or a push lands.
 
-**Erik's calls** (leans are mine [A]):
-- **Swirl threshold.** Lean: 4 beats.
-- **Does the player see the board?** Lean: yes, as "what's in motion": only what the character knows, in plain words, beside the quests.
-- **Emergency and the free-text box.** Lean: keep it; only the choices change.
-- **A picture for every finish?** Lean: medium and up.
+**Erik's calls, ruled 08:51:**
+- **Swirl threshold:** 4 beats.
+- **The player sees the board** as "what's in motion": only what the character knows, in plain words, beside the quests.
+- **An emergency keeps the free-text box.** Only the choices change.
+- **Every finish gets a picture.** (Asked as "a picture for every finish?", answered yes. My lean had been medium and up; small finishes get one too.)
+
+**33.5 A finish offers only the endings you earned, and says what each one does (Erik, 08:51).**
+
+*Erik: "in the quest finish options — of which you should really only get to choose between the ones your actions made viable for you — you should have some understanding of the effects of the action you're taking on your allies, on the arcs etc."*
+
+**What's there now.** A structured quest ends through one of its `outcomes` (2–4 endings). A stage choice can `forecloses` an ending or `opens` one (`stageChoice`, quests.js), and foreclosure comes only from having chosen otherwise. So the default is backwards from Erik's rule: **every ending is open unless something closed it.** At the decision, an ending shows its `summary` and nothing else (`endingHint`, CCODE-831). Most endings' effects are a single `world_fact` sentence. Nothing tells the player what happens to the people with them, or to the arcs on the board.
+
+**The rule.**
+- **Earned, not left open.** An ending is offered only if the character's own play made it possible. Each ending carries a `needs` list, read from the record: a person won over (standing, a want fed), a thing found or carried, a clue placed (§18), a craft they hold, a place reached, a stage choice taken (`opens` stays). An ending with no `needs` is the plain one anybody can reach, and every quest keeps at least one, so a finish is never locked. The Plot agent checks `needs` against the board when the decision comes up. That's code, not a model call.
+- **What you didn't earn shows, shut.** It isn't hidden. The decision lists the endings you can take, then, greyed, the ones you could have had and the reason in plain words (*"you never won Dray's trust"*, *"the seal stone stayed in the hut"*). That's how a player learns that what they do along the way matters. Foreclosed endings show the same way, with the choice that closed them (the existing `you chose …` reason).
+- **Each ending says what it does, as the character understands it.** Under each open ending, up to three lines, read from its effects and the board:
+  - **your people:** each companion or ally it touches, and how (*"Motet loses the sill"*, *"Sol will hear you chose the reach over her"*), from their wants (§11) and trust (§30);
+  - **the arcs:** which board entry it moves, and which way (*"the Second River closes in the Accord's favour"*, *"the Choir hears your name"*);
+  - **the world:** the power, place or people it changes.
+- **How much the character sees is theirs** (§14). A perceptive or knowing character reads more of the consequences. A blunt one sees the obvious line and *"…and something else you can't make out."* What isn't shown still happens. Nothing shown is false: the lines come from the ending's own effects, never invented at the decision.
+- **The finish then lands** as 33.3 says, and the board updates: the arcs it moved, the people it touched, and what's next.
+
+**Authoring.** The 7 valley quests' endings need `needs` lists and effects that name people and arcs, not just a sentence. That's mine, and I'll do it after CCode's review. Generated and personal quests get `needs` from the same writer that makes their endings.
+
+**Done when (adds to 33):**
+6. A quest whose ending needs a person won over doesn't offer that ending until the record shows them won. A test covers both sides, and the plain ending is always offered.
+7. The decision shows shut endings with a plain reason, and open ones with up to three effect lines (people, arcs, world). No line names an effect the ending doesn't carry (a test checks every line against `effects`).
+8. Two characters at the same decision, one perceptive and one not, see different numbers of effect lines for the same ending.

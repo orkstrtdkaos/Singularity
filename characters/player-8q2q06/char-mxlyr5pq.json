@@ -10461,8 +10461,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797397833582,
-  "rev": 761,
+  "updatedAt": 1797397838492,
+  "rev": 764,
   "corrections": [
     {
       "kind": "purse",
@@ -15204,37 +15204,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 133,
+    "asked": 134,
     "failed": 0,
-    "ms": 189611,
-    "read": 408100,
-    "wrote": 10369,
+    "ms": 192039,
+    "read": 411656,
+    "wrote": 10559,
     "against": 3,
     "out": 8,
     "untold": 0,
-    "dropped": 71,
+    "dropped": 72,
     "log": [
-      {
-        "day": 2,
-        "at": "2026-12-14T08:50:52.350Z",
-        "kind": "against",
-        "words": "the gap faced the arcade",
-        "so": "A soundless gap lies at the far end of the arcade, lit at the same wrong angle as the spiral on the Tide Steps landing.",
-        "why": "Line 5 says the spiral is 'lit at the same wrong angle as the spiral on the Tide Steps landing' but doesn't state which direction the gap faces. The telling now states the landing gap faces the…",
-        "of": 1,
-        "told": true
-      },
-      {
-        "day": 3,
-        "at": "2026-12-14T20:52:52.715Z",
-        "kind": "out",
-        "words": "Marrow settles on the bench rail a cloak's width from you",
-        "so": "What lies behind \"where in Wellspring a figurist or cogitant who reads closing paths can be found\", and Maren Tollaway doesn't know: Marrow is a threnodist or cogitant who reads closing paths. It lives in the net-menders' shed, perched on a rack behind where Maren stands. The net-mender knows this and has kept it hidden; it has not spoken aloud to Maren, only shifted and clacked its beak. Marrow is bound to the…",
-        "why": "Line 1 says Marrow is perched on a rack behind where Maren stands, not on the bench rail",
-        "of": 2,
-        "secret": true,
-        "told": true
-      },
       {
         "day": 3,
         "at": "2026-12-14T22:56:18.957Z",
@@ -15482,15 +15461,25 @@
         "words": "Motet has watched all of it with the strap still in her left hand. She says nothing, but her fingers close on the leather a little, and she looks at the track the way you do when you have begun to…",
         "thread": "m75",
         "so": "whether Motet will follow the walker's road past what her teacher taught"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T05:10:35.959Z",
+        "kind": "new",
+        "words": "the slope bends left, the air runs colder against your face",
+        "thread": "m34",
+        "so": "what wore the trough into the floor"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T05:10:35.959Z",
+        "kind": "new",
+        "words": "the slab ends in a gully of fresh slide",
+        "thread": "m34",
+        "so": "what wore the trough into the floor"
       }
     ],
     "refused": [
-      {
-        "day": 8,
-        "kind": "out",
-        "words": "That is not my teacher's hand. It is older than anything she taught.",
-        "why": "somebody only says it"
-      },
       {
         "day": 8,
         "kind": "new",
@@ -15544,9 +15533,15 @@
         "kind": "new",
         "words": "the cold side of the hill is the side the cut steps climbed and the track ran round, to the shelf where a strap lay buckled and square",
         "why": "that is a clue on its file"
+      },
+      {
+        "day": 8,
+        "kind": "against",
+        "words": "Marrow tried to read the cold side of the hill from the high ledge for the walker's next mark and could not find one.",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 19
+    "new": 21
   },
   "braids": [
     {
@@ -16817,7 +16812,7 @@
         "costed": 60,
         "plain": 1294150,
         "kept": 1020108,
-        "checked": 59,
+        "checked": 60,
         "read": 2757277,
         "out": 3
       }
@@ -19132,7 +19127,46 @@
       "at": "wellspring",
       "room": "The High Ledge",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "The first keeper walked out by the cold side of the hill and continued living, leaving the keeping set whole and finished. They left three marks—at the chamber, the high ledge, and the second shelf—each placed to be found by whoever came after, and a leather strap set square as a finished thing, not a tired one. The marks and the strap are what remained: the keeping itself…. The first keeper needed to leave the keeping in hands they could trust by absence rather than by staying. Setting it whole and walking out was the only way to make the silence real: a keeper cannot tend what they…",
+      "clues": [
+        {
+          "what": "A second set of marks and a strap, each placed at a stopping point along the walker's route, each set square and finished.",
+          "where": "The high ledge and the second shelf, already found and read."
+        },
+        {
+          "what": "The groove worn into the notch floor, running in one direction only, deeper at the mouth where the walker climbed out.",
+          "where": "In the notch itself, between the chamber and the high ledge steps."
+        },
+        {
+          "what": "Cold air flowing stronger along the walker's path than through the chamber, and Marrow's sense for endings finding no death-mark anywhere along the track.",
+          "where": "The cut steps and the track round the hill, where Marrow tested and found only walking, not stopping."
+        },
+        {
+          "what": "The margin line, read aloud at the first mark's place: a keeper's own words saying 'I walked out' and 'went on living.'",
+          "where": "Ysenkar's leaf, opened at the high ledge where Motet read it."
+        },
+        {
+          "what": "The track continuing round the hill past the second shelf, worn but still passable, leading further away from the cairns and the strand road.",
+          "where": "Beyond the shelf where the strap was set, in the direction the walker went."
+        }
+      ],
+      "why": "The first keeper's departure is not a question to solve but a path to follow. Whoever the walker was, they moved beyond the keeping and out into living. That is not an ending to find but a direction to track, and it…",
+      "herring": "The keeping in the chamber, which looked like an ending because it was silent and cold and set in stone. That a thing is finished does not mean the hand that made it died there.",
+      "really": "The first keeper was a person who chose to stop counting and start living, and they left the keeping behind as a gift so that choice would be real. The marks and the strap are breadcrumbs not for finding them, but for proving they went.",
+      "end": "Maren will follow the track further and find older marks or a shelter, or she will reach a place where the first keeper's hand touched stone one last time and then stopped leaving signs. Either way, the walker will become certain: someone who reached a point and chose to go on…",
+      "left": {
+        "how": "somebody",
+        "what": "Motet Tidewell, once she has opened the leaf's margin and held the strap, will find other marks on her own. She will follow the cold side where Marrow could not. The keeping will pass to her in a new way: not as a silence to tend, but as a path to walk.",
+        "who": "Motet Tidewell",
+        "days": 7
+      },
+      "by": [
+        "The first keeper"
+      ],
+      "since": 8,
+      "filed": 45
     }
   ],
   "_caseNo": 77,
@@ -19564,12 +19598,12 @@
     },
     "n": 114,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 115,
-    "asked": 113,
+    "beats": 116,
+    "asked": 114,
     "failed": 0,
-    "ms": 191066,
-    "read": 154973,
-    "wrote": 14340,
+    "ms": 192316,
+    "read": 156254,
+    "wrote": 14418,
     "up": 22,
     "down": 31,
     "held": 31,

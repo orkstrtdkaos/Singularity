@@ -12446,8 +12446,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382058184,
-  "rev": 561,
+  "updatedAt": 1797382060682,
+  "rev": 563,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14532,12 +14532,12 @@
     },
     "n": 54,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 38,
-    "asked": 38,
+    "beats": 39,
+    "asked": 39,
     "failed": 1,
-    "ms": 63941,
-    "read": 56792,
-    "wrote": 4346,
+    "ms": 65280,
+    "read": 58401,
+    "wrote": 4438,
     "up": 8,
     "down": 5,
     "held": 12,
@@ -14875,6 +14875,13 @@
         "day": 8,
         "name": "Torvald Brannock Heath",
         "by": "you asked plainly who changed the landing",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 8,
+        "name": "Torvald Brannock Heath",
+        "by": "you asked me to read the water once more before commit",
         "why": "that was talk",
         "mind": true
       }
@@ -16329,15 +16336,15 @@
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 25,
+    "asked": 26,
     "failed": 1,
-    "ms": 48933,
-    "read": 71130,
-    "wrote": 3264,
+    "ms": 51640,
+    "read": 74477,
+    "wrote": 3439,
     "against": 1,
     "out": 13,
     "untold": 0,
-    "dropped": 15,
+    "dropped": 16,
     "log": [
       {
         "day": 8,
@@ -16520,15 +16527,17 @@
         "words": "Torvald catches it too, and says nothing about it, and that is its own kind of answer.",
         "thread": "m23",
         "so": "Torvald wants the second landing's depth, or someone to sound the shallows, before he drives the keel in"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T00:47:40.681Z",
+        "kind": "new",
+        "words": "He's on the rock above the landing. Put in on the slack and walk up by the cut, and he'll say the rest himself",
+        "thread": "m19",
+        "so": "the oarsman says Ragnar waits at the second landing and will not wait past the next tide"
       }
     ],
     "refused": [
-      {
-        "day": 8,
-        "kind": "out",
-        "words": "I'm already half-decided the man is clean; I want to hear Brynjar say it first.",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 8,
         "kind": "out",
@@ -16582,9 +16591,15 @@
         "kind": "out",
         "words": "the wet scramble up that stone worries me more than the channel does",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "Ragnar waits north of the narrows at the second landing, not the first, but the wind took most of the rest of his word",
+        "why": "those words aren't in the telling"
       }
     ],
-    "new": 5,
+    "new": 6,
     "error": "Load failed"
   },
   "_mindTrial": {

@@ -88,7 +88,7 @@ string, both reading this file.**
 
 **10 of the 17 content-CI failures are map or geography.** Beyond §1b:
 
-- ⛔ **`SNG-391`: the regenerated world is NOT byte-identical to the shipped asset.** A determinism gate is
+- ~~⛔ **`SNG-391`: the regenerated world is NOT byte-identical to the shipped asset.** A determinism gate is~~ ← stale, see po/AUDIT_20261214.md:724 (one list §5)
   red — **that is a foundation crack, and every geography number below it is provisional until it is green.**
 - **`SNG-393` / `394`: names not binding.** *The Echo, the Stiltfen, the Echofen* are called **load-bearing**
   by their own gate and do not resolve. `The Middle Run` and `The Burnwater` have no candidate within 3°.

@@ -120,7 +120,7 @@ SNG-010 recipe layer pre-authored at `content/packs/core/rules/emergence_recipes
 3. ⚠️ **Review perceive and control tags per rank** — keep where the player receives information they act
    on / where restricting is the point; strip where it is the internal mechanism or a consequence of
    damage.
-4. ⛔ **AUTHOR ONE OBSCURE CRAFT.** Ten traditions have none, and the sense slot is currently
+4. ~~⛔ **AUTHOR ONE OBSCURE CRAFT.** Ten traditions have none, and the sense slot is currently~~ ← duplicate of A32 obscure crafts for the 10 listed traditions, see po/AUDIT_20261214.md:745 (one list §5)
    Dark-and-Mind only. **This is the biggest live gap.**
 5. ⚠️ **Confirm sense coverage** — 27 crafts are tagged and 13 of 14 traditions have one; only **Spirit**
    lacks it, which may be correct.
@@ -228,7 +228,7 @@ well: the base craft is a professional finishing a job; the braid is someone who
 **Erik: *"for a feeling people, where are the other emotions? Rage, love — yes, needed to be worked in.
 Not sure exactly how yet."*** ⚠️ **MEASURED ACROSS ALL 15 THRENODIST CRAFTS:**
 
-| emotion | crafts |
+| ~~emotion~~ | crafts ← duplicate of A43-A45, see po/AUDIT_20261214.md:745 (one list §5) |
 |---|---|
 | grief | ⛔ **12** |
 | fear | 6 |
@@ -342,7 +342,7 @@ dead person walked back up are adjacent ideas and should not collide.**
 | ⛔ **`greyhearth` foothill** | ✅ **RATIFIED 2026-08-16** — Erik: *"if we don't have a Foothill for the GRAVE-CALLERS, ASHWARDENS, NECROMANCERS and their adjacents, then yes there needs to be a Foothill."* Parents `ashwarden .5 / threnodist .3 / wright .2`, craft **The Burying Trades**, ⛔ **`abilities: 0`** |
 | **the Grave-Callers as a people** | ✅ authored as FOES — five of them in `sunk_assay_intake`, with `targetPolicy`, typed soak layers and design notes |
 | **the Necromancy school** | ✅ authored in `death_domain.json` — *"what remains of a person, ADDRESSED"* |
-| **two crafts that make undead** | ✅ `raised_hand` (labour, and it grabs and slams and bites) · `driven_shade` (one purpose, pursues, wears to silhouette) |
+| ~~**two crafts that make undead**~~ | ✅ `raised_hand` (labour, and it grabs and slams and bites) · `driven_shade` (one purpose, pursues, wears to silhouette) ← duplicate of B15, see po/AUDIT_20261214.md:745 (one list §5) |
 
 ⛔ **SO THE PLACE IS RATIFIED AND EMPTY, THE PEOPLE EXIST ONLY AS ENEMIES, AND THE CRAFTS SIT IN ASHWARDEN.**
 
@@ -388,6 +388,8 @@ people, not just labour.**
 
 #### ⛔ THE MECHANISM FOR "NEAR DUPLICATE" ALREADY EXISTS: IT IS DEPTH
 
+*~~stale, see po/AUDIT_20261214.md:514~~. Nobody works this one again (one list §5).*
+
 **`engine/death.js` grades how far a person has sunk — Threshold (a day) · Near Dark (a month) · Deep Dark
 (months) · Sealed. ⛔ THAT LADDER ALREADY MEASURES HOW MUCH PERSON IS LEFT.**
 
@@ -420,7 +422,7 @@ stop* the longer it has walked — **I authored that as flavour and it is the ac
 ⚠️ **"LASH OUT FROM THE BODY" IS A MECHANIC AND SHOULD BE ONE:** a strike that does not come from the
 creature's reach or its limbs — ⛔ **it comes from INSIDE the shell, past armour, past position, from a
 thing you have not met yet.** **The corpse is the delivery system and it is not the threat.**
-
+ ← duplicate of B21 P1, see po/AUDIT_20261214.md:745 (one list §5)
 #### ⛔ TWO END STATES, NOT ONE SPECTRUM — Erik's correction
 
 > *"Purpose-driven is the NARROWING END CASE where undead become UNMINDED PURPOSE. Those are very
@@ -440,7 +442,7 @@ full personality, cold and tireless and not healing, working the dykes because t
 **WHAT DECIDES WHICH: not ruled.** ⚠️ **Candidates: the depth they were raised from · whether they were
 GIVEN a purpose or merely set · whether anyone attended them · whether a name was kept for them
 (`names_of_the_lost` already claims to hold someone reachable).**
-
+ ← duplicate of B27 P7, see po/AUDIT_20261214.md:745 (one list §5)
 #### ⛔ DEATHSENSE IS THE UNDEAD DETECTOR — Erik 2026-08-24
 
 > *"Deathsense would read the NEGATIVE LIFE POWER — it would make a great undead detector."*
@@ -456,7 +458,7 @@ FALLING in the dying, ⛔ AND INVERTED IN THE UNDEAD.** **A warden with Deathsen
 knows which of the people in it are not alive, without asking and without being subtle about it** — and
 against a stable Afterling that is a social problem, not a tactical one.
 
-
+ ← stale, see po/AUDIT_20261214.md:516 (one list §5)
 #### ⚠️ THE TWO ROUTES DIFFER, WHICH IS THE GOOD PART
 
 - **THE RETURNED WERE RETRIEVED** — someone paid to bring them back, and they are who they were, minus what
@@ -483,15 +485,15 @@ against a stable Afterling that is a social problem, not a tactical one.
 - ⛔ **DOES IT DISPLACE `driven_shade` AND `raised_hand` OUT OF ASHWARDEN?** ⚠️ Possibly not — a foothill is
   ACCESS, not ancestry (§30.6). **The crafts may stay Ashwarden and be LEARNABLE at greyhearth.**
 - **What does the trade look like from the inside?** The Sunk Assay foreman *bargains for passage* rather
-  than fighting — ⚠️ **these people negotiate, and Death now has `bargain`.**
+~~  than fighting — ⚠️ **these people negotiate, and Death now has `bargain`.**~~ ← duplicate of A41, see po/AUDIT_20261214.md:745 (one list §5)
 - ⛔ **THE ASHWARDEN SCHISM (backlogged separately) IS PROBABLY THE SAME STORY.** Marrow will not hasten an
   ending, ever — **and somewhere there are the ones who chose otherwise.** ⚠️ **Greyhearth may be where they
-  live, and the schism may be the tradition's founding rather than a side note.**
+~~  live, and the schism may be the tradition's founding rather than a side note.**~~ ← duplicate of B25, see po/AUDIT_20261214.md:745 (one list §5)
 - **The retrieval ladder gives it a moral edge nothing else has:** ⛔ **a people who can raise the body and
   cannot walk the person back** — they have the cheap half of death and not the dear one.
 
 ### ⛔ ERIK 2026-08-24 — FOUR RULINGS THAT MAKE UNDEATH MECHANICAL
-
+ ← duplicate of B23 P3, see po/AUDIT_20261214.md:745 (one list §5)
 #### 1. ⛔ HEALING HARMS THE UNDEAD
 
 > *"Straight healing applied to an undead is like straight necrotic to the living."*
@@ -505,7 +507,7 @@ amount — the blow HEALS its target — rather than becoming zero, which would 
 ⛔ **THE OTHER DIRECTION IS NOT BUILT: a HEAL that lands as HARM.** Affinity applies to damage types; healing
 is not a damage type. **Needed: applying `heal` to an entity flagged undead deals its magnitude as `decay`
 instead.** ⚠️ **A cleric mercy-healing an Afterling burns it, and does not find out until it is done.**
-
+ ← duplicate of B25 P5, see po/AUDIT_20261214.md:745 (one list §5)
 #### 2. ⛔ RAISING GETS HARDER EACH TIME — AND THAT IS WHY OLD HEROES ARE UNDEAD
 
 > *"I don't agree with cannot be raised twice — however there should be a difficulty that increases per
@@ -588,7 +590,7 @@ to.** **Gate it on the BREACHING phase so the phases mean something.**
 ### P5 · CCode — divergent raise/retrieve curves (§48.7)
 **`death.js` has the ladder; it does not have the two curves.** ⛔ **This is what produces the setting's
 Afterlings, so it is worldbuilding wearing a difficulty modifier.**
-
+ ← stale, see po/AUDIT_20261214.md:527 (one list §5)
 ### P6 · Aevi — `wither` cocoon outcomes (§48.8)
 ⚠️ **Next in the Death walkthrough anyway.** ⛔ **Three outcomes by phase, and the warden does not choose.**
 
@@ -638,7 +640,7 @@ or requires holding.** ⛔ **Erik's call.**
 ⚠️ Surfaced while writing `PLAYERS_GUIDE` Part XI: I could describe what each of the nine companions
 BRINGS and what their loss COSTS, and could not describe **what it looks like when one stops trusting you**
 — because nobody has authored it.
-
+ ← duplicate of B32-B33, see po/AUDIT_20261214.md:745 (one list §5)
 **What exists to build from:**
 - ⚠️ **Two cases the content already implies:** `ember` is half-wild and *"whether it returns is a real
   question"*; `hush` *"had not finished deciding about you."*
@@ -736,7 +738,7 @@ necessarily because it is broad.
 ### What the first pass has already shown, and what to re-run at the end
 
 **As of four traditions — Death (ashwarden+threnodist), Mind (cogitant), Body (somatic), Light (blazeborn):**
-
+ ← duplicate of C8, C10, see po/AUDIT_20261214.md:745 (one list §5)
 | | crafts | harm | verbs | families |
 |---|---|---|---|---|
 | **DEATH** | 37 | 15 | ⛔ **24/28** | vital 5 · intrinsic 3 · physics 2 · elemental 1 |
@@ -793,7 +795,7 @@ craft already declared `shape: hobble`, so the shape said it impairs and no rank
 **Erik: *"Fix the curve — make a note to check this GLOBALLY."***
 
 ### ✅ THE CURVE ITSELF IS HEALTHY — measured across all 397 crafts
-
+ ← duplicate of C15-C17, see po/AUDIT_20261214.md:745 (one list §5)
 | level | crafts | avg damage | spread |
 |---|---|---|---|
 | L1 | 17 | 3.6 | 2.5–7.0 |
@@ -855,7 +857,7 @@ numinous one). **A veil-powered craft inside another tradition is not a new idea
    answer to `arc_the_disagreement`?
 3. ⚠️ **Which existing crafts are ALREADY spirit-touched and mislabelled?** `uttered_name` (veil, umbral),
    `deathless`, the retrieval ladder, the Thinnings crafts. ⛔ **Measure before authoring — this may be a
-   RECLASSIFICATION rather than new content**, which would fix the imbalance without a single new craft.
+~~   RECLASSIFICATION rather than new content**, which would fix the imbalance without a single new craft.~~ ← stale, see po/AUDIT_20261214.md:566 (one list §5)
 4. **Does it change the 14?** ⚠️ If spirit permeates, Spirit-as-a-primary may be the wrong shape entirely —
    and that is a merger question, so it wants deciding BEFORE the migration runs, not after.
 
@@ -956,7 +958,7 @@ measuring the wrong field, which is why the habit survived being caught twice.**
 
 **✅ NOT A DEFECT — an r1 sharing its own craft's name.** ⛔ **That is the CONVENTION**, and ~140 crafts do
 it. A gate must exclude it or it will report the whole corpus.
-
+ ← stale, see po/AUDIT_20261214.md:578 (one list §5)
 **⚠️ 23 RANK NAMES USED BY TWO DIFFERENT CRAFTS** — `Word That Holds` is on three (`verity` r3,
 `set_word` r2, `turning_word` r2). Also `Clean Break` · `Deep Road` · `Nothing Hidden` · `Open Door` ·
 `Reckoning` · `Scattering` · `Set Stance` · `Hour Given` and others. **Mostly harmless; a GM says the craft
@@ -1224,9 +1226,9 @@ Retires the buried `_folkNativeGrant_20260830` underscore doc key.
 | OI-1 | Background id-mismatch bug SNG-272 ship status | CCode confirm |
 | OI-2 | Aptitudes descriptions table | Aevi author |
 | OI-3 | Wits `novelPenalty` milestone (penalty doesn't exist) | Erik ruling |
-| OI-4 | `presence`/`rapport` milestones 14–20 | Holdings model SNG-358 |
+| ~~OI-4~~ | `presence`/`rapport` milestones 14–20 | Holdings model SNG-358 ← stale, see po/AUDIT_20261214.md:614 (one list §5) |
 | OI-5 | Minted NPC baseline kit repurpose | Erik ruling |
-| OI-6 | 29 crafts bare-string `intensity` | Aevi sweep |
+| OI-6 | ~~29 crafts bare-string `intensity`~~ | Aevi sweep ← stale, see po/AUDIT_20261214.md:615 (one list §5) |
 | OI-7 | 6 missing sense crafts (syllogist, verist, umbral, veilwright, threnodist, wright) | Domain review first |
 | OI-8 | Non-human form kits | CCode confirm what exists |
 | OI-9 | `folkAccessible` flag wiring | CCode build — ruled |
@@ -1248,7 +1250,7 @@ Retires the buried `_folkNativeGrant_20260830` underscore doc key.
 **Blocked by:** `po/SPEC_starting_grants_and_creation_revamp.md` — the NPC sheet is a REDUCTION
 of the PC sheet. We cannot know what to reduce until the PC starting number is built and played.
 **Ruled 2026-08-31:** proceed only after the build overhaul lands.
-
+ ← stale, see po/AUDIT_20261214.md:622 (one list §5)
 ### Measured state (2026-08-31)
 
 Two NPC layers exist. **Neither has a mechanical sheet — no skills, no attributes, no crafts.**
@@ -1293,7 +1295,7 @@ NPC evolves through attention and deeds. A promotion arc, not a terminal conditi
 
 ### Immediate follow-on when unblocked
 - Author `npcs/pell.json` and `npcs/veth_ondra.json` — both currently have interiority with no
-  characterization file
+~~  characterization file~~ ← duplicate of D29, see po/AUDIT_20261214.md:745 (one list §5)
 - Derive sheets for the 43 from `domains`/`spectrum`
 
 ---
@@ -1308,13 +1310,13 @@ NPC evolves through attention and deeds. A promotion arc, not a terminal conditi
 ### Ruled this session
 - **R20** — tier gate on training REMOVED; training unlocks at **L10**. R19 retracted (reached 3% of Silas's stuck crafts).
 - **R21** — adjacent 3 / acquired 2 confirmed. Ladder complete.
-- **R22** — tomes, artifacts, quest items, miracle grants are **one mechanism**: an object grants craft ACCESS; the character still pays skill points. Unblocks build step 8.
+- ~~**R22** — tomes, artifacts, quest items, miracle grants are **one mechanism**: an object grants craft ACCESS; the character still pays skill points. Unblocks build step 8.~~ ← duplicate of A43-A45 Threnody joy/rage/love, see po/AUDIT_20261214.md:745 (one list §5)
 - **R23** — Threnody: author emotional abilities beyond grief; cross-connect with the romance/attraction spec. ⛔ Blocked on C6.
 
 ### ⛔ Two findings from tracing live saves
 - **OI-24 — saves were never migrated.** 22 of 142 ability rows across 16 saves carry pre-audit ids. `ability_rename_map.json` (SNG-501, 377 entries) resolves all of them. **Zero genuinely orphaned.** Must precede any audit reading sheets as ground truth.
 - **OI-25 — generative pipeline has no path to the corpus.** 13 `customAbilities` from braiding and bond-teaching (`marrow-s-wings`, Ashen Meridian) are full craft records living on one sheet each. Prior art: `SPEC_SNG-369`, `SPEC_SNG-370`.
-
+ ← stale, see po/AUDIT_20261214.md:634 (one list §5)
 ### Play data (16 saves, L1–30)
 | | |
 |---|---|
@@ -1325,7 +1327,7 @@ NPC evolves through attention and deeds. A promotion arc, not a terminal conditi
 
 ### Open
 | OI | item | owner |
-|---|---|---|
+|---|---|--- ← stale, see po/AUDIT_20261214.md:635 (one list §5) |
 | OI-19 | Thin domains (Life 3, Spirit 4, Angelic 5, Demonic 5 tier-1 crafts) | Aevi |
 | OI-20 | Per-rank `backlashRung` — ~88 crafts | Aevi |
 | OI-21 | T4/T5 trainable? | Erik, deferred |
@@ -1449,7 +1451,7 @@ whole value. ⚠️ **Giving every slot a number is how a kit becomes a spreadsh
 | **hold-made goods** | ⬜ **`SPEC_hold_store.md`** — what a thriving forge or mine actually produces as an item |
 
 ---
-
+ ← duplicate of C46 Spirit already permeates, see po/AUDIT_20261214.md:745 (one list §5)
 ## ⛔ SPIRIT MAY NOT SURVIVE AS A DOMAIN — measure before authoring in it again
 
 **Erik 2026-09-04:** *"we had also discussed the fact that Spirit might be absorbed into the other
@@ -1493,7 +1495,7 @@ and probably better than authoring Spirit up to parity.**
 ## ⬜ OWED BY AEVI — from CCode's 2026-09-04 landing
 
 | # | item | why |
-|---|---|---|
+|---|---|--- ← stale, see po/AUDIT_20261214.md:652 (one list §5) |
 | **1** | ⛔ **Q15 — the lethal-rung sweep** | ⚠️ **53 crafts carry `lethal` or atrocity, 22 of them TIER 1, and only `the_cut_thread` has a `killCost`.** ➡️ **Under R35 a rank-1 sling now offers the same insta-kill on a landed hit.** ⛔ **This is a consequence of Aevi's own ruling and hers to sweep** |
 | **2** | `notForClasses` for the death save | which targets cannot be stopped at all — ⚠️ `the_cut_thread`'s `notFor` already says *"what has no thread: a machine, a figure, a Precursor working"* |
 | **3** | `mechanic.meaning: "none"` on body crafts | ⚠️ **Aevi raised it herself: a shrine should not make someone punch harder.** `ki_wield` is metaphysical and is a body craft |
@@ -1617,7 +1619,7 @@ ally stops fighting as a hardcoded `HARM, MARTIAL` stub**
 `the_mercy_that_wont_ask` — **matching raw finds nothing for any of your ten quests**."*
 
 ⚠️ **THE SAME SPLIT WAS LIVE IN THE NPC REGISTRY, FROM AEVI'S OWN AUTHORING PASS HOURS EARLIER.**
-
+ ← duplicate of E23, see po/AUDIT_20261214.md:745 (one list §5)
 | measured | |
 |---|---|
 | **content ids** | ⚑ **snake, near-universally** — quests 17/17 · npcs 38/42 · items 43/45 · abilities 355/429 |
@@ -1728,7 +1730,7 @@ five.**
 **Erik 2026-09-07:** *"make sure the npc authoring is in the backlog too — we need to have those sheets
 either authored, or **more likely generated**. We need to make sure the **npc sheet generation and evolution
 engine is really good**."*
-
+ ← duplicate of E40, E43, E44, see po/AUDIT_20261214.md:745 (one list §5)
 ### ⚠️ MEASURED 2026-09-07
 
 | | |
@@ -1779,7 +1781,7 @@ is the right population to have done by hand.**
 
 **Logged 2026-09-08 at Erik's direction.** ⚠️ **This is a BALANCE job and it must not be conflated with the
 vocation design, which is done.**
-
+ ← duplicate of E47, E48, see po/AUDIT_20261214.md:745 (one list §5)
 ⛑ **`scripts/encounter_matrix.mjs`, re-run after the family archetypes and the fifteen effect rows:**
 
 | | |
@@ -1900,7 +1902,7 @@ arises from autonomous ordering needs autonomous ordering to exist.**
 | ⬜ **`autonomous` — the fourth nanite state** | ⛑ **two ways to be ordered, and the second cannot be told to stop.** ⚠️ Archive Hollow is the case: *"sealed before the Transition and never opened"*, currently rendering as feral |
 | ⚠️ **ITEMS: WELLS, SINKS, CONDITIONERS, TRANSFORMERS** | ⛑ **Erik ruled they MAY beat the ground — *"that makes those items TARGETS."*** ⛔ **The big ones belong in `holdFeatures`: a power generator is a hold feature that emits a field and can be taken out** |
 | ⚠️ **THE MADE GATE, AND EVERY `gen-` ID WITHOUT A POSITION** | ⛔ **36 directed connection refs point at unplaced locations — 18 undirected road edges that cannot be drawn.** ⚑ **This is why CCode counted 182 adjacency edges and Aevi counted 164** |
-| ⬜ **THE OPPONENT'S THIRD MOOD** | ⛔ **`opponentPolicy` is press/protect with no support behaviour — Aevi-the-Watcher strikes 12 of 12 rounds when behind.** ⚑ CCode calls it the bigger prize |
+| ~~⬜ **THE OPPONENT'S THIRD MOOD**~~ | ⛔ **`opponentPolicy` is press/protect with no support behaviour — Aevi-the-Watcher strikes 12 of 12 rounds when behind.** ⚑ CCode calls it the bigger prize ← stale, see po/AUDIT_20261214.md:716 (one list §5) |
 | ⚠️ **R25a SLOTS 5–6 SHIPPED EARLY** | ⛑ against their own *"do not ship until"*. ⛔ **A sequencing error, not a live defect — the party is worth joining now** |
 
 ## ⬜ PINNED OPTION — CROWDING BY THE OPPOSING SOURCE (Erik, 2026-09-11: *"put a pin in the crowding question, document it as a dial or option"*)
@@ -1940,7 +1942,7 @@ metaphysical and veil crowd"). Aevi's ruling stands: keep today's crowding (opti
 
 > ⛔ **Erik:** *"backlog the retrieval roll — but yes, there are skills meant to be used for resurrection, so they have a
 > pass/fail chance."*
-
+ ← stale, see po/AUDIT_20261214.md:719 (one list §5)
 **Today:**
 - `death.js` `resolveRetrieval(entity, outcome)` takes `return` / `seal` / `fail` **from its caller**. Nothing rolls.
 - `canReach` answers only whether an attempt may be made at a depth (rank + bond rungs vs `deathDepth`).

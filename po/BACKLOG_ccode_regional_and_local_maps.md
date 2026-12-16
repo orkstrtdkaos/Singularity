@@ -41,18 +41,18 @@ and on screen with Silas's save at the Whistling Woman Post.
 
 ## A proposed order — for Erik to reorder
 
-1. **Every settlement on its region's map.** Nest only SITES (SNG-398: within a day of their parent); a settlement draws on the
-   region map whatever its parent chain. Measured first, gated after: the count of places a region's map can show.
+1. ~~**Every settlement on its region's map.** Nest only SITES (SNG-398: within a day of their parent); a settlement draws on the~~ ← duplicate of Map defect 1, see po/AUDIT_20261214.md:840 (one list §5)
+~~   region map whatever its parent chain. Measured first, gated after: the count of places a region's map can show.~~ ← duplicate of Map defect 2, see po/AUDIT_20261214.md:840 (one list §5)
 2. **Plan a journey to any place you know, from the map.** The place panel offers *Plan the journey* for every known place, with
-   the road and gate options, the days, and the route by name — the same `planJourney` the GM directive uses.
+~~   the road and gate options, the days, and the route by name — the same `planJourney` the GM directive uses.~~ ← duplicate of Map defect 4, see po/AUDIT_20261214.md:840 (one list §5)
 3. **One region view.** The ground becomes the clickable view — glyphs select, clusters expand on click — and the connections draw
-   as a toggleable layer over it.
-4. **Find a place.** A region list in the tier bar and a search by name, both opening the region with the place selected.
+~~   as a toggleable layer over it.~~ ← duplicate of Map defect 3, see po/AUDIT_20261214.md:840 (one list §5)
+4. ~~**Find a place.** A region list in the tier bar and a search by name, both opening the region with the place selected.~~ ← duplicate of Map defect 6, see po/AUDIT_20261214.md:840 (one list §5)
 5. **Inside a place, the authored ground** where a local layout exists; the ring where none does.
 
 ## ⬜ Two calls that are Erik's
 
-- **What the region map is FOR first**: finding and planning a trip (the diagram's job), or reading the land (the ground's)? The
+- ~~**What the region map is FOR first**: finding and planning a trip (the diagram's job), or reading the land (the ground's)? The~~ ← stale, see po/AUDIT_20261214.md:837 (one list §5)
   order above assumes the first.
 - **Whether a gate route can be planned from the map** for a place the character has only heard of — the planner restricts gates
   to ones the character knows, and the map shows places heard of too.

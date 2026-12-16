@@ -37,15 +37,15 @@ Engine-needing work from the 2026-07 content-expansion sessions. ALL content for
 **Ratified-and-waiting:** SNG-BATCH-5 (soft class-cost + branch forks; verify prior CCode state before re-run).
 
 ## Suggested batches
-- **BATCH-6 (Foundation):** SNG-019 + SNG-022. ✅ CLOSED GREEN 2026-07-10 (v1.7.2).
+- ~~**BATCH-6 (Foundation):** SNG-019 + SNG-022. ✅ CLOSED GREEN 2026-07-10 (v1.7.2).~~ ← duplicate of SNG-019 + SNG-022, see po/AUDIT_20261214.md:430 (one list §5)
 - **BATCH-7 (Trustworthy player state):** identity + per-char style + cross-device + inventory/quest hardening. ✅ SHIPPED v1.7.5 — awaiting Erik legs.
-- **BATCH-8 (Fast high-impact):** gambit surfacing + completion-XP + narrative time. ✅ SHIPPED v1.7.6 — awaiting Erik legs.
+- ~~**BATCH-8 (Fast high-impact):** gambit surfacing + completion-XP + narrative time. ✅ SHIPPED v1.7.6 — awaiting Erik legs.~~ ← duplicate of SNG-031 + SNG-030 + SNG-032, see po/AUDIT_20261214.md:430 (one list §5)
 - **SNG-041 (Absolute world dating — one world, one clock):** shared real-time epoch for the far world + play-paced local frame + consequence coupling. ✅ ANCHOR RESOLVED — **NEXT BUILD, ahead of BATCH-9** (so the generative world is born date-coherent).
 - **BATCH-9 (Living spine / generative anchor):** Phase 1 = generate(type,context) + NPCs/locations/arcs + engagement governor + weight-realness + content-rating (R+). ON DECK. Ph2 (offscreen advance + ⭐ + nomination) / Ph3 (shared promotion + rating-lens) designed. The strategic build.
 - **SNG-042 (Legends & Villains):** power-tiered recurring heroes + villains (epic→riffraff) + dramatic-beat deployment. RIDES BATCH-9 (after Ph1, best with Ph2). Aevi owes authored anchors.
-- **BATCH-10 (Player systems):** SNG-017 origins + martial (036) + SNG-018 + 023 + 027 + money/Game/recruitment + 026.
-- **BATCH-11 (Multiplayer + polish):** SNG-033 party v2 + 037 + 038 + 035 imagery.
-- **BATCH-0 (Hygiene, anytime):** SNG-040 content CI now; SNG-039 onboarding once creation lands.
+- ~~**BATCH-10 (Player systems):** SNG-017 origins + martial (036) + SNG-018 + 023 + 027 + money/Game/recruitment + 026.~~ ← duplicate of SNG-017/036/018/023/027/money/026, see po/AUDIT_20261214.md:430 (one list §5)
+- ~~**BATCH-11 (Multiplayer + polish):** SNG-033 party v2 + 037 + 038 + 035 imagery.~~ ← duplicate of SNG-033/037/038/035, see po/AUDIT_20261214.md:430 (one list §5)
+- ~~**BATCH-0 (Hygiene, anytime):** SNG-040 content CI now; SNG-039 onboarding once creation lands.~~ ← duplicate of SNG-040 + SNG-039, see po/AUDIT_20261214.md:430 (one list §5)
 
 *Renumbered 2026-07-10 (Aevi): resolved the dual-BATCH-7 collision — trustworthy-state kept 7, living-spine → 9, downstream +1. Build order per the dependency spine unchanged; labels now unambiguous.*
 
@@ -231,7 +231,7 @@ Erik 2026-07-07: image generation is good — want more, showing the character, 
 ### BUILD-READY CONSOLIDATION (Aevi 2026-07-11 — Erik wants this NOW: "start seeing the characters"). 🔧 CCode.
 Verified at HEAD: the game has NO image pipeline yet (0 portrait/imagegen refs); `schemas/location.json` already has an `image` field, `schemas/npc.json` has `appearance` (text). So this is FOUNDATION-then-CONSUMERS, and it UNIFIES SNG-035 + SNG-046 Layer 3 into ONE visual pipeline (build once).
 - **Phase 1 — the image pipeline (imageOps foundation).** One path: assemble a prompt (character: appearance+origin+gear+arc; location: disposition+tags+seedFiction; a shared world/region STYLE-PREFIX for consistency) → call the image endpoint → **persist-once-and-CACHE** (born-with-image, same discipline as the per-location/NPC generate pattern — never regenerate) → display in-app + save to the character's gallery/Saga (ties SNG-023). Toggleable; cost-aware (default-off on metered accounts, on where Erik runs it).
-  - **✅ ENDPOINT = POLLINATIONS (settled — Erik 2026-07-11; already in use and working). NOT a decision to re-open.** The pipeline uses the existing Pollinations image endpoint the game already calls successfully — CCode extends that same working path (prompt-assembly + persist-once/cache + display on top of it), does NOT swap it or introduce a new provider. No key/proxy problem to solve — Pollinations is keyless and client-callable, which is why it already works from Pages. CCode: read how the current Pollinations call is wired and build the portrait/location/moment consumers on it.
+  - ~~**✅ ENDPOINT = POLLINATIONS (settled — Erik 2026-07-11; already in use and working). NOT a decision to re-open.** The pipeline uses the existing Pollinations image endpoint the game already calls successfully — CCode extends that same working path (prompt-assembly + persist-once/cache + display on top of it), does NOT swap it or introduce a new provider. No key/proxy problem to solve — Pollinations is keyless and client-callable, which is why it already works from Pages. CCode: read how the current Pollinations call is wired and build the portrait/location/moment consumers on it.~~ ← stale, see po/AUDIT_20261214.md:341 (one list §5)
 - **Phase 2 — consumers (all ride the ONE pipeline):**
   - **CHARACTER PORTRAITS** — at creation + on milestone (level tier, evolution stage). The headline "seeing the characters."
   - **NPC PORTRAITS** — authored + generated NPCs + SNG-042 legends; a GENERATED NPC is BORN with its portrait (folds into the BATCH-9 generate path).
@@ -248,7 +248,7 @@ Erik: "my ent can't choose resonant skills, why?" DIAGNOSED in progression.js ef
 
 ## SNG-036 — Martial paths (baseline defense + form-kits + martial backgrounds)
 Erik 2026-07-07: every character needs some way to defend itself; the Ent needs branch-clubs and root-skills; martial backgrounds should exist across the axes (a chaos-warrior and an order-warrior: same basic skills, expressed novelly through their Reach combos). Content DONE at content/packs/core/rules/martial_paths.json + 7 signature combos added to combination_recipes.json:
-- **Baseline defense kit** (Brace/Strike/Break Away/Raise the Alarm) — 4 free zero-cost abilities, powerSystem 'baseline', granted at creation; SNG-022 reconcile-grants to existing characters (Erik's Ent gets them next login). Expression follows FORM (an Ent's Strike = branch-club; Brace = barkskin).
+- ~~**Baseline defense kit** (Brace/Strike/Break Away/Raise the Alarm) — 4 free zero-cost abilities, powerSystem 'baseline', granted at creation; SNG-022 reconcile-grants to existing characters (Erik's Ent gets them next login). Expression follows FORM (an Ent's Strike = branch-club; Brace = barkskin).~~ ← stale, see po/AUDIT_20261214.md:342 (one list §5)
 - **Form-kits** — origin-form ability sets: ENT (Branch-Club, Barkskin, Root-Hold, Root-Reach), Blocklands-native (Quick Wall); more authorable per form. Granted free by origin form.
 - **8 martial backgrounds** — Warrior role × Reach = distinct tradition: Marcher (violence+order), Churn-Reaver (violence+chaos), Temple Guardian (body+peace), War-Thinker (mind+order), Umbral Blade (violence+dark), Thorn-Warden (life+violence — the Ent's natural path), Blaze-Lance (light+violence), Pale Reaper (death+peace). Each grants home-Reach martial abilities + a signature combo (all 7 new braids authored + Unseen Cut). Generation (SNG-020) can author more by the same grammar.
 - **Engine (composition, no new systems):** grant baseline at creation + via SNG-022; form-kit by origin form; background as origins.json entry (SNG-017) granting homeReach + signature combo; combos discoverable per SNG-026.
@@ -276,6 +276,8 @@ Erik 2026-07-07: rather than strict round-robin, each party member CHOOSES an ac
 - **Smoke:** two players submit actions; GM writes one beat resolving both, each sees it in first-person; AID/TALK/GUARD don't cost a beat; a slow player is auto-held not blocking; two players can COMBINE abilities; no turn-lock "seems broken" state.
 
 ## SNG-039 — First-session onboarding (teach the deep system by play)
+
+*~~duplicate of SNG-062, see po/AUDIT_20261214.md:430~~. Nobody works this one again (one list §5).*
 The game is deep (tiers, gates, poles, gambits, combinations, martial paths) and a new player lands with no ramp — unspecced entirely. Add a guided first session that teaches through play, not a manual.
 - **Model:** a short scripted-ish opening arc (3-5 beats) that introduces ONE mechanic at a time in fiction: first a plain choice + a skill check (learn the d100 feel), then an ability use (learn functions), then a small encounter (learn the encounter loop), then a moment that invites a novel typed action (teach that freeform is rewarded), then hand off to open play. Diegetic — a mentor NPC or a low-stakes situation, not tooltips.
 - **Progressive disclosure:** advanced surfaces (gambit builder, cross-domain combos, the skill graph) stay hidden/quiet until the player has the basics; the gambit chip (SNG-031) and combination discovery already gate themselves — lean on that.
@@ -370,7 +372,7 @@ Net: two clocks reconciled on the absolute — real-time governs the far world +
 ## SNG-043 — Gambit refinement (surface less, build better)
 
 **Refines SNG-031 (BATCH-8, shipped). Erik-found in live play 2026-07-11** (hint fires on ~every rich scene; builder unchanged by surfacing; no energy feedback). Aevi PO; only Aevi closes. **🔧 BUILD OWNER: CCode** (engine/UI code).
-
+ ← stale, see po/AUDIT_20261214.md:363 (one list §5)
 **Part A — Tighten the surfacing heuristic (quick; fixes "every turn").** `isGambitApt` (app.js ~315) currently returns true on `tagged || abilityChoices >= 2 || nonTrivial >= 4`. The `abilityChoices >= 2` and `nonTrivial >= 4` fallbacks fire on almost every substantive scene, so the hint shows constantly. A gambit is a MULTI-STEP PLAN; the hint should appear only when SEQUENCING actions toward a goal against obstacles is genuinely apt — not merely when a scene is rich.
 - Require a real plan signal: strict plan-intent tags (**plan / scout / prepare** — DROP investigate/analyze, single-action) OR an explicit staged / multi-obstacle objective in the turn.
 - DROP the loose `abilityChoices >= 2` and `nonTrivial >= 4` fallbacks (or gate them behind a plan signal AND raise thresholds). Rich ≠ plan-apt.
@@ -426,8 +428,8 @@ Net: two clocks reconciled on the absolute — real-time governs the far world +
 
 **Erik-directed 2026-07-11.** Aevi PO; only Aevi closes. **ALREADY BUILT (renderMap, app.js ~1310):** SVG map from `location.map.x/y` + connection edges; current-location "you are here"; visited-vs-heard-of for PLACES (placeMemory) AND sub-places (satellites, visited/heard grammar); reachability, danger, travel button, details panel (description/vectors/notes/visit-history). So position + discovered/heard for PLACES works and is per-character. This spec adds only what's missing.
 
-**RENDERING DIRECTION (Erik-clarified 2026-07-11):** the target is a RENDERED, ILLUSTRATED map with per-location/scene ICONOGRAPHY — NOT the current abstract circles-and-lines node graph. Upgrade the visual layer to: terrain/region fills tinted by disposition (poleIntensity), per-location ICONS derived from tags (market/stall, shrine/sacred, ruin/precursor, churn/unstable, waystation, danger, etc.), connection paths drawn as trails/roads/rivers — THEN the Phase-1 KG overlay and Phase-2 multi-area on top. **RENDERING RESOLVED (Erik 2026-07-11) — THREE LAYERS, not a choice:**
-- **Layer 1 — Foundation (a): data-driven SVG map.** Positions, tag-derived icons, connection paths, KG overlay, discovery states, multi-area auto-positioning. ALWAYS present; scales to BATCH-9 generated locations; the interactive/structural layer. The buildable core. 🔧 CCode.
+~~**RENDERING DIRECTION (Erik-clarified 2026-07-11):** the target is a RENDERED, ILLUSTRATED map with per-location/scene ICONOGRAPHY — NOT the current abstract circles-and-lines node graph. Upgrade the visual layer to: terrain/region fills tinted by disposition (poleIntensity), per-location ICONS derived from tags (market/stall, shrine/sacred, ruin/precursor, churn/unstable, waystation, danger, etc.), connection paths drawn as trails/roads/rivers — THEN the Phase-1 KG overlay and Phase-2 multi-area on top. **RENDERING RESOLVED (Erik 2026-07-11) — THREE LAYERS, not a choice:**~~ ← stale, see po/AUDIT_20261214.md:368 (one list §5)
+- ~~**Layer 1 — Foundation (a): data-driven SVG map.** Positions, tag-derived icons, connection paths, KG overlay, discovery states, multi-area auto-positioning. ALWAYS present; scales to BATCH-9 generated locations; the interactive/structural layer. The buildable core. 🔧 CCode.~~ ← stale, see po/AUDIT_20261214.md:369 (one list §5)
 - **Layer 2 — Base image (b): authored big-picture Valley base-map art** sitting UNDER the SVG as the backdrop for the authored region. Graceful: where a region has no base art (far/generated areas), Layer-1 terrain fills stand in. Content asset — Aevi sources (authored or a one-time generation).
 - **Layer 3 — Per-location art (c): generated-and-PERSISTED location images.** Each place gets its OWN illustrated image, generated ONCE on discovery/visit and CACHED (persists — never regenerated), shown in the location detail / when you're there. Bounded per-place, NOT a whole-map generation → no geographic-consistency problem (Erik's key insight). Ties the image-gen infra (Z-Image) + SNG-035 imagery; a BATCH-9 generated location is born with BOTH its data AND its image. 🔧 CCode pipeline (generate-once-and-cache) + image-gen.
 Build order: **Layer 1 first (foundation, UNBLOCKED, CCode).** Layer 2 = a content asset (Aevi). Layer 3 = generate-once-and-cache pipeline + image-gen; pairs with BATCH-9 + SNG-035. Content-safe: original environment art only (no IP, no people). **UNBLOCKED — Layer 1 buildable now.**
@@ -505,7 +507,7 @@ Build order: **Layer 1 first (foundation, UNBLOCKED, CCode).** Layer 2 = a conte
 *GM-contract change — small, HIGH felt-impact (it colors every scene). Off the BATCH-9/dating critical path but worth doing soon.*
 
 ---
-
+ ← stale, see po/AUDIT_20261214.md:376 (one list §5)
 ## SNG-050 — Pole-as-civilization refactor + cultural generation [DESIGN STAGE — awaiting Erik's steer]
 
 **⚠️ CANON ALREADY HOLDS THE SPINE (Aevi correction 2026-07-11):** `the_twelve_reaches.json` + `world_framing.json` ALREADY document pole-as-civilization (two peoples/crafts per axis — the Umbrals ARE the dark people opposite Radiant/Blazeborn), axes-as-disposition, adjacency=kinship, world-not-just-Valley, and individual pole-variance. This entry is NOT a greenfield refactor — the model exists (authored by Aevi previously). What's genuinely NEW tonight and now documented in world_framing.json: **bearers_vary** (civ/religion/cult-of-purity; cult=foreclosure at the pure locus), **cultures_are_profiles** (multi-axis; Radiant=light+order), **cultures_are_distributions** (heterodox tails). The remaining work is: reconcile Harmonic's axis (flagged in world_framing), flesh the 6 unbuilt Reaches (emotional_logical, falsehood_truth, demonic_angelic, concrete_abstract, space_time, destruction_creation), and wire the access gates + generation to the EXISTING reach model — not rebuild it.
@@ -616,7 +618,7 @@ The learn-screen lists `Learn Reach_dark_light (13)` etc. — but a Reach is an 
 - **Combination pass: 17 → 44 recipes**, with a tier taxonomy: **within-tradition** (one people's own crafts) → **kin-civilization** (peoples who share a secondary lean and therefore a border) → **cross-axis** (rare, strange, mostly discovered by use) → **cross-pole** (the braids that require holding an axis WHOLE instead of choosing an end — harbored_flame / meaning_engine / the_turning_word). The tiering IS the world's logic: what's learnable tracks what's adjacent.
 - **🐛 FOUND (pre-existing, not mine):** 2 combination recipes reference abilities that don't exist — `strike_basic` and `root_hold`. Likely placeholders for planned content (`strike_basic` may be SNG-036's baseline martial attack). **CCode/Aevi: either author them or repoint the recipes — and this is exactly the class of bug SNG-040 (content CI) would catch at commit.**
 - **🔧 CCode next:** regroup the learn-screen + skill-graph by `traditionId` from traditions.json (NOT the reach_* files); migrate existing characters' abilities by id→tradition lookup (nobody loses a skill); enforce the access gates in `meetsLearnGate`/`effectiveLevelReq`; THEN Phase 2 viz against the now-final corpus.
-
+ ← duplicate of SNG-073, see po/AUDIT_20261214.md:430 (one list §5)
 ### Phase 2 — VISUALIZATION (after Phase 1 settles). 🔧 CCode.
 Only once the corpus is final: redesign the tree/graph around the civilization structure — group by PEOPLE, show tradition identity (color/aesthetic per civilization, consistent with the map), make combinations visible as braids between trees, legible at desktop scale. Erik: *"THEN we can figure out how to visualize."* Design the viz to the finished corpus, not to the current mess.
 
@@ -723,7 +725,7 @@ Only once the corpus is final: redesign the tree/graph around the civilization s
 *Priority: this is the new-player surface, and a real new player is about to hit it.*
 
 ---
-
+ ← stale, see po/AUDIT_20261214.md:388 (one list §5)
 ## SNG-060 — The world beyond the Valley (regions as playable content) ✍️ AEVI CONTENT
 
 **Aevi-flagged 2026-07-11 (verified at HEAD).** The world has 24 traditions with named homelands, a great circle, a generative engine, a multi-region map, and region-gated skill access — **but only ONE playable region exists.** `content/packs/valley` (26 locations) is the only pack. Every other homeland is lore.
@@ -883,7 +885,7 @@ Everything else — 26 pre-existing Valley/Marches/Churn/Deepwood locations, all
 ## SNG-BATCH-10 — Plug In The World (the content exists; the engine doesn't read it)
 
 **Aevi PO, 2026-07-11. Verified at HEAD v1.8.21.** CCode has shipped the Prologue, the Library, portraits, born-with-image, legends, tradition-grouped skills and zoom. But **three major systems Aevi authored are sitting at origin unread by the engine.** This batch connects them. Nothing here needs new content — it all exists and is manifest-registered.
-
+ ← duplicate of SNG-055, see po/AUDIT_20261214.md:430 (one list §5)
 ### Phase 1 — THE DOMAIN GATES (the great circle does not actually gate anything) 🔧 CCode
 **Probe at HEAD: `primaryDomain`/`secondaryDomain` → 0 refs.** SNG-055 was never built. Skills now GROUP by tradition (good) but nothing GATES them — the "learn any Reach's capstone by picking it" hole Erik found is still open, and the great circle is currently decoration.
 - Character carries **primary / secondary / tertiary** domains. In the Prologue they CRYSTALLIZE from play (the tradition-tags on the 48 paths, tallied — `prologue.json → closingReveal`); in quick-start the player picks them. Confirm-before-commit either way.
@@ -891,20 +893,20 @@ Everything else — 26 pre-existing Valley/Marches/Churn/Deepwood locations, all
 - **The only crossings:** combination abilities (above all the cross-pole braids) and artifact/extreme-circumstance grants. *A Blazeborn can never learn Umbracraft — but a Blazeborn who has held both can carry The Harbored Flame.* That is the payoff and it does not exist until this ships.
 - Also honor the tradition-access gates: native (origin) / in-region / teacher-or-tome; folk traditions OPEN; capstones need standing.
 - **Migrate** existing characters: infer domains from what they hold; grandfather anything now out-of-domain. Nobody loses a skill.
-
+ ← duplicate of SNG-060 / SNG-017, see po/AUDIT_20261214.md:430 (one list §5)
 ### Phase 2 — STARTING LOCATION (19 homelands exist; nobody can start in one) 🔧 CCode
 **Probe at HEAD: `startingRegion` → 0 refs.** `origins.json` maps all 27 origins to a homeland across 24 regions — and creation still puts everyone in the Valley.
 - Creation offers **STARTING LOCATION**, defaulting to the origin's homeland (`origin.startingRegion` / `startingLocation`), and always also offering **the Valley** (a character who already left — their `whyYouAreHere` is the reason) and **The Crossing** (the center — where nobody is from and everybody is).
 - Feed the origin's `whyYouAreHere` to the GM as opening context. Nobody is anywhere by accident.
 - This also unblocks SNG-055's **in-region** access path (currently unreachable) and SNG-046 Phase-2's multi-area map (nothing to show).
-
+ ← duplicate of SNG-065, see po/AUDIT_20261214.md:430 (one list §5)
 ### Phase 3 — QUESTS (authored quests do not load; quests have no structure) 🔧 CCode
 **Probe at HEAD: `provides.quests` in `state.js` → 0 refs.** `content/packs/valley/quests.json` exists and IS manifest-registered and **will not load** — there is no loader branch for it.
 - Add the `quests` loader branch (same shape as npcs/locations).
 - Implement **SNG-065 structured quests** in `engine/quests.js`: stakes, engine-testable stage conditions, multiple routes, **branched outcomes**, and a `consequences` block the engine APPLIES on resolution (codex writes · NPC state · people/faction disposition · location state · a propagating world-event dated on the shared clock). Schema: `content/packs/core/rules/quest_structure.json`.
 - **The rule:** a quest that changes nothing durable is not allowed to be a quest. Quest log shows stakes + stage objective, not just a title.
 - Authored and waiting: **The Edge District Ledger** (Grael/Fendt — *live in Erik's game*; 6 routes, 4 outcomes, including "you walked away" as a real outcome with a real cost) and **The Tree That Waits**. NPCs `fendt` + `keeper_ilma` exist.
-
+ ← duplicate of SNG-040 + SNG-064, see po/AUDIT_20261214.md:430 (one list §5)
 ### Phase 4 — CONTENT CI (SNG-040/064 — the insurance) 🔧 CCode
 The manifest bug (the live game ran on **six locations** for weeks, silently) is the argument. Fail the build on:
 - a content file on disk not listed in a manifest · a manifest path with no file · **a `provides.*` key the loader does not handle** (← this is exactly what bit quests) · a dangling connection · a one-way edge · an unreachable location · a content file failing its schema (this would have caught Aevi's poleIntensity bug at commit).

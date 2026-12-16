@@ -731,7 +731,7 @@ working papers; **this is the answer.**
 | 12-13 | 🎚️ **YOU SAY HOW YOUR CHOICES LEAN (CCODE-807; Aevi's §14f)** | Erik: "We may want a mode selector so players can favor novel approaches, or have their best skill options first, or be aggressive or protective... like in the party battles. As an option... might keep the loop from being too repetitive." | Two settings on the character (`lean`), set in the Play-style section beside the game or tapped above the choices. **Lead with**: my best, a mix, something new. **Stance**: cautious, balanced, aggressive, with the order of battle's own weights. The GM is told, and `leadWith` puts the list in that order whatever the GM did; nothing is added or taken off, and only the character's own choices move. Something new finds crafts never used, not used for a week, or not in this kind of place (`practice.grounds`), and two never used together. A craft that led three turns running steps back a place. Companions with no stance of their own start a fight in yours. | §492 |
 | 12-13 | 🎯 **ONE CHOICE IS AMBITIOUS, AND AN EVEN ROUND DRAWS NO BLOOD (CCODE-806; Aevi's sessions 30 and 31)** | On the real GM the hardest thing Vell was offered in three turns landed 80 times in 100; a round that hurt nobody was told as a wound reopening; a companion's words on a button weren't what she then said; and Ilse, who had said no, was back on the list by evening. | The GM is told what "hard" comes to for this character in numbers, and that one is owed after two lists without one. What they're worst at doesn't open the list while something they're good at is on it. A round that took nothing from somebody says so to the GM (`unhurt`). The words on a companion's button go to the telling as said. A no holds for the whole day it was said, whatever a fight does to the friendship since. The pronoun repair leaves threads alone, and a setting with a stranger in it. A place's name isn't taken for a person's. | §491 |
 
-**Last verified: 2026-12-16 · v2.39.33 · 432 crafts.**
+**Last verified: 2026-12-16 · v2.39.34 · 432 crafts.**
 
 ---
 
@@ -1023,7 +1023,7 @@ specialist banking every point affords 87 crafts against a cap of 101.
 ```
 1. the rank's own authored number          ← always wins
 1b. the craft's own authored rankDelta      ← kind + dimension; the AMOUNT comes from the dial
-2. a value DERIVED from the rank's gainAxes    ← PROPOSED
+2. a value DERIVED from the rank's gainAxes    ← PROPOSED   (duplicate of 991a (gainAxes rank derivation), see po/AUDIT_20261214.md:1213; one list §5)
 3. the craft's mechanic block
 4. the shape's family defaults
 5. nothing — the craft does not use that dimension
@@ -1058,7 +1058,7 @@ PRESENCE, not for content.**
 identically to rank 1. The proposal is a default curve — **+50% at r2, +33% at r3** — that fills those in,
 **with any authored number overriding it.** Fifteen authored values in five ladders survive untouched.
 
-⛔ **PROPOSED: derivation is gated on the field's KIND.**
+~~⛔ **PROPOSED: derivation is gated on the field's KIND.**~~ ← duplicate of 991a (gainAxes rank derivation), see po/AUDIT_20261214.md:1213 (one list §5)
 - **MAGNITUDE** — scales by the curve (`damage`, `duration`, `resistDrop`)
 - **ORDINAL** — steps by 1 (`targets`, `stage`) — *there is no such thing as 1.5 people*
 - **INDEX** — steps by 1 and is never multiplied (`reachesDepth`) — *its base is 0*

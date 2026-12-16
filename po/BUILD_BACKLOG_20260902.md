@@ -44,10 +44,10 @@ supplies what production omits. ⛔ **Same shape as `sheetFor`'s `authored` flag
 | spec | state | waiting on |
 |---|---|---|
 | `SPEC_body_source.md` | ✅ §0 built — `craftSource` reads the craft | ⬜ §2 marcher/somatic; §4 **per-rank source** |
-| `SPEC_meaning_density.md` | ⬜ ROUND 2 | §2 ruling 3 and 6 |
+| ~~`SPEC_meaning_density.md`~~ | ⬜ ROUND 2 | §2 ruling 3 and 6 ← duplicate of Ruling 6, see po/AUDIT_20261214.md:840 (one list §5) |
 | `SPEC_holdings_migration.md` | ⬜ ROUND 2 | ⛔ **BLOCKS the economy — Silas's `holdings` is EMPTY** |
 | `SPEC_holding_release_transfer.md` | ⬜ ROUND 2 | ⚠️ **release already exists unguarded as a bare `.filter()`** |
-| `SPEC_holdings_economy.md` | ⬜ NEW | migration first |
+| ~~`SPEC_holdings_economy.md`~~ | ⬜ NEW | migration first ← duplicate of Ruling 7, see po/AUDIT_20261214.md:840 (one list §5) |
 | `SPEC_npc_level_balance.md` | ⬜ NEW | §2 rulings 4 and 5 |
 | `SPEC_progressive_sheets.md` | ✅ mostly built | ⛔ storing a gained craft needs the charge rate |
 | `SPEC_npc_sheet_architecture.md` | ✅ R30–R32 built | — |
@@ -61,7 +61,7 @@ supplies what production omits. ⛔ **Same shape as `sheetFor`'s `authored` flag
 
 ⚠️ **CCode 2026-09-04 — state of this table after the backlog pass (v1.9.345):** §1 built (`§60`); `holding_release_transfer` built (`§61`); `holdings_migration` was already built (the offers exist — Silas's array is empty because his four offers are unanswered in his save); `one_source_of_truth` §4 built (`§62`); `associativity` §4.1 built (`§63`); `progressive_sheets`, `npc_character_sheets`, `npc_sheet_architecture` built; `generative_pipeline` §5.1 built. Every remaining ⬜ waits on a row in `docs/RULINGS.md` → RULINGS OWED, with the evidence in `po/DECISIONS_OWED_20260904.md`.
 
-✅ **And the five follow-ups (v1.9.346, `§64`–`§67`):** the ratchet counts a crash; the holdings join, sentence and `provides`/`upkeep` reader (pass one of `SPEC_holding_attributes`); the PC's authored armour reaches the fight seat; TRUTH ↔ DATA subject markers; `byTradition.mix` finally has a reader.
+✅ **And the five follow-ups (v1.9.346, `§64`–`§67`):** the ratchet counts a crash; the holdings join, sentence and `provides`/`upkeep` reader (pass one of `SPEC_holding_attributes`); the PC's authored armour reaches the fight seat; TRUTH ↔ DATA subject markers; `byTradition.mix` finally has a reader. ← ~~Follow-up: holdings join, sentence,…~~ is a duplicate of SPEC_holding_attributes, see po/AUDIT_20261214.md:840; ~~Follow-up: TRUTH to DATA subject markers~~ is a duplicate of SPEC_associativity, see po/AUDIT_20261214.md:840 (one list §5)
 
 ---
 
@@ -70,7 +70,7 @@ supplies what production omits. ⛔ **Same shape as `sheetFor`'s `authored` flag
 | # | item | note |
 |---|---|---|
 | 1 | **50 NPC sheets** (`docs/ROSTER.md`) | ⚠️ companions first — they fight beside you |
-| 2 | ✅ ~~Veth's crafts~~ — **WITHDRAWN, NO WORK OWED** | ⛔ **THE CONTENT IS CORRECT AND AEVI'S DUEL WAS WRONG.** `ashwarden` is authored `primary: metaphysical` **0.94** — *"palework tends endings; what tends endings does not hold a charge."* ⚠️ **And Erik's own Abyssal line settles it: *"they ALONE reach for what is on the far side."* If the Abyssals are alone in it, Ashwarden works THIS side.** Conjuring a bone spike is mind-past-matter, not the far side answering. ⛔ **Aevi invented `ashwarden → veil` for the duel and never checked it** |
+| 2 | ✅ ~~Veth's crafts~~ — **WITHDRAWN, NO WORK OWED** | ⛔ **THE CONTENT IS CORRECT AND AEVI'S DUEL WAS WRONG.** `ashwarden` is authored `primary: metaphysical` **0.94** — *"palework tends endings; what tends endings does not hold a charge."* ⚠️ **And Erik's own Abyssal line settles it: *"they ALONE reach for what is on the far side."* If the Abyssals are alone in it, Ashwarden works THIS side.** Conjuring a bone spike is mind-past-matter, not the far side answering. ⛔ **Aevi invented `ashwarden → veil` for the duel and never checked it** ← stale, see po/AUDIT_20261214.md:794 (one list §5) |
 | 3 | **six Sovereign seats** | ⛔ **do not fill in one pass** |
 | 4 | **Threnody emotional crafts** (R23) | blocked on the attraction gate |
 | 5 | **`physicality` for epics/legends** | 73 figures, none has one |
@@ -115,14 +115,14 @@ supplies what production omits. ⛔ **Same shape as `sheetFor`'s `authored` flag
 
 | she assumed | the engine |
 |---|---|
-| pools 171/248 and 214/309 | ⛔ **81/40 and 99/40** — an NPC is `level×3` health, **40 energy flat** |
-| the forge at density 0.88 | ⛔ **the forge does not exist.** Millbrook resolves **0.47** |
-| `ashwarden → veil`, four crafts gated off | ⛔ **false** — every Veth craft declares `metaphysical` |
-| ground penalises the roll | ⛔ **NO SUBSTRATE TERM ENTERS A SKILL-BATTLE ROLL AT ALL.** Ground decides free actions only |
+| ~~pools 171/248 and 214/309~~ | ⛔ **81/40 and 99/40** — an NPC is `level×3` health, **40 energy flat** ← duplicate of Ruling 2, see po/AUDIT_20261214.md:840 (one list §5) |
+| ~~the forge at density 0.88~~ | ⛔ **the forge does not exist.** Millbrook resolves **0.47** ← stale, see po/AUDIT_20261214.md:807 (one list §5) |
+| ~~`ashwarden → veil`, four crafts gated off~~ | ⛔ **false** — every Veth craft declares `metaphysical` ← duplicate of Content: Veth's crafts, see po/AUDIT_20261214.md:840 (one list §5) |
+| ground penalises the roll | ~~⛔ **NO SUBSTRATE TERM ENTERS A SKILL-BATTLE ROLL AT ALL.** Ground decides free actions only~~ ← duplicate of Ruling 3, see po/AUDIT_20261214.md:840 (one list §5) |
 | a gated craft spends its energy | ⛔ refused **before** the cost |
 | surge backlash on crit-fail | ⛔ **any degree** — 50/37.5/25/7.5% — and **free-action path only** |
 | a critical doubles the dice | ⛔ **never.** The margin raises the floor, capped at the dice ceiling |
-| `harmRung: lethal` kills | ⛔ **does nothing in a round.** And `keystone_blow` is `damaging`, not lethal |
+| `harmRung: lethal` kills | ~~⛔ **does nothing in a round.** And `keystone_blow` is `damaging`, not lethal~~ ← duplicate of Ruling 1, see po/AUDIT_20261214.md:840 (one list §5) |
 
 ⚠️ **2,000 seeded duels: Pell wins 80%, 1,595 by PRESSURE, 8 by health. NOBODY DIES OF DICE.**
 

@@ -1107,13 +1107,13 @@ Plus: suites + `parse_probe` green, **fresh-port boot check** (a temporal-dead-z
 - **Creation has no commit boundary** (Law 9 violated) — `SNG_UPDATE_v1.9.0` P1.
 - **Quests do not load** (no `provides.quests` branch) — v1.9.0 P4a.
 - **No starting-location choice** — 19 homelands nobody can start in — v1.9.0 P4b.
-- **No `check_pipeline.py`** — v1.9.0 P5.
+- ~~**No `check_pipeline.py`** — v1.9.0 P5.~~ ← stale, see po/AUDIT_20261214.md:243 (one list §5)
 - **The skill screen is a flat list, not the wheel** — v1.9.0 P6.
 - **`discoveryBonus` = +20** — balance Q parked for sensitivity testing (§4).
 - **2 combination recipes reference abilities that do not exist** (`strike_basic`, `root_hold`).
 - **`SPEC_BACKLOG.md` / `ALERT.md` are append-only sediment (~100KB+)** — retire as primary surfaces; versioned specs + current-status-only alert.
 - **Thin regions** (riven_marches / somatic_reaches / unspooling at 3–4 locations) want ~6.
-- **✅ RESOLVED by BATCH-10 (v1.8.22–25):** domain gates now ENGINE-ENFORCED (antipode blocked) · starting location offered · quests load + resolve with durable consequences · Content CI exists (`tests/content_ci.mjs`).
+- **✅ RESOLVED by BATCH-10 (v1.8.22–25):** domain gates now ENGINE-ENFORCED (antipode blocked) · starting location offered · quests load + resolve with durable consequences · Content CI exists (`tests/content_ci.mjs`). ← ~~BATCH-10: starting location offered~~ is a duplicate of Starting-location choice, see po/AUDIT_20261214.md:303; ~~BATCH-10: quests load + resolve with…~~ is a duplicate of Quests load / BOUNDARY-1 effects[], see po/AUDIT_20261214.md:303 (one list §5)
 - **🐛 CAUGHT BY THE NEW CI ON DAY ONE:** `valley.provides.items` (19 definitions, **including the Waystaff**) was never loaded — a third instance of the Law-10 disease, found by its own insurance. Fixed.
 - **✅ BOUNDARY-1 CLOSED (v1.8.26).** Quest outcomes now carry machine-readable `effects[]` (`npc_state · disposition · codex_fact · world_event{delayDays} · location_state · quest_seed · ally · xp`) alongside `narration`, and `quest_structure.json` **requires both**. `resolveStructuredQuest` applies the effects **deterministically** (exact authored deltas, not a prose guess — e.g. an elliptical "Veilwright: lowered" that the old parser dropped now applies as −1); prose-only legacy outcomes still resolve via a fallback parser; the chronicle write is the findable floor. `content_ci.mjs` now fails a build whose outcome lacks a durable effect.
 - **Content CI is a LOCAL `npm test` gate, not a GitHub Action.** A gate that only fires when someone remembers to run it is weak against exactly the failure it exists to prevent. **Follow-up: a GH Action on push running `npm test`.**

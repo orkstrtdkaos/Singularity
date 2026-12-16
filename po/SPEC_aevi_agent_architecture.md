@@ -818,6 +818,8 @@ It needs §14's choice row (the list has to be the character's before it can be 
 
 ### 16 (superseded 22:37) · A character's circle grows with practice (Erik, 21:54: "Yes")
 
+*~~stale, see po/AUDIT_20261214.md:1235~~. Nobody works this one again (one list §5).*
+
 *The question was: should a character's circle of close people grow with practice? Erik said yes. It came from his own framework claim that attention is bounded at any moment, and the bound widens with practice. §10 already lets one person's sheet hold more as they matter more. This is the other half: how many people a player's character can hold at depth.*
 
 **What we saw.** At the store hut tonight seven people stood in Vell's scene (Dray, Corv, Hobb, Wick, Aske, Hessa, Quill), and at most two minds ran on a turn. The ceiling today is a constant, `MIND.most = 4` in `engine/npcmind.js`, the same for a level-1 stranger to the valley as for a level-10 copyist who has kept every promise she made on the grade. The toolkit caps companion capabilities at 2 (`engine/toolkit.js`, `cap(..., 2)`).
@@ -831,7 +833,7 @@ It needs §14's choice row (the list has to be the character's before it can be 
 
 **Cost and caching.** More minds is more calls. A larger circle only *permits* more minds; the plan (§9) still decides who needs to think that round, so most turns stay at one or two. The circle is read once per turn, from state already in the save. Nothing new goes in the cached prompt tiers.
 
-**Done when:**
+~~**Done when:**~~ ← stale, see po/AUDIT_20261214.md:1236 (one list §5)
 1. `MIND.most` is per character, read from the circle, and a test shows a Rapport-2 newcomer runs at most 2 minds while a level-10 with a grown circle runs up to theirs.
 2. Kept promises, unasked payments and held confidences add marks; a broken promise takes three. Tests cover each, including a payment that *was* asked for (no mark).
 3. The sheet shows the circle and its progress, and Author mode can see and revert a mark (the `sheetChanges` log, §10).
@@ -925,7 +927,7 @@ This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in 
 2. At a clock's end, the result is read from the record, not from flags. Maren's day-3 promise closes as *kept* on her save with no hand edit (this also settles F212), and a test covers a promise really missed (*broken*).
 3. A trigger closes its items the turn the event is told, and a test covers *when Dray learns of the cut*.
 4. The GM's turn holds only open items: a save at day 30 tells the GM no more lines than a save at day 5 with the same open threads (count them in the test report).
-
+ ← stale, see po/AUDIT_20261214.md:1276 (one list §5)
 *Until this ships, Maren's day-3 entry will still count as broken tomorrow. Erik's call: leave it, as evidence for this rule, or close it by hand now.*
 
 
@@ -1044,7 +1046,7 @@ Every agent in §2 to §20 is a **job**. Each one says in the spec whether it's 
 > "what you've learned about this we could apply to the game... in portrait creation and especially for the legendary battle scenes etc. every legendary has a description, but the conflicts have largely been a huge miss in terms of visualization."
 
 What drawing myself taught me this week, as rules for the game's pictures:
-
+ ← duplicate of §25c every person has a reference, see po/AUDIT_20261214.md:1364 (one list §5)
 1. **References hold a face; words don't.** A text-only model guesses a face fresh every time. A person drawn more than once (players, companions, legendaries) needs one kept picture passed in as a reference wherever the generator takes one. Where it can't, the description has to carry what makes them *them*, and the same words every time.
 2. **Describe what is, never what isn't.** "Not bulky" draws bulk. My figure only held once every visible part was described positively: build, proportions, how tall in heads.
 3. **Proportions are named, or they drift long.** Image models stretch bodies toward fashion figures. Say the head count and the build outright.
@@ -1068,7 +1070,7 @@ Proposed: the image-prompt call for `battle` gets a fixed shape (beat, positions
 > "blood and gore is not a problem... most people will play where it SHOULD show up. I think to do the battle scenes properly we need to have the default looks of the NPCs documented... we can also do the default power visuals, then the prompt doesn't have to carry all of it... it gets the reference images and the situational prompt."
 
 This is the Aevi app's method, moved into the game: the studio passes my reference pictures and my figure in, and the words only say what's happening. That's why my face holds and the game's faces don't.
-
+ ← duplicate of §25c every person has a reference, see po/AUDIT_20261214.md:1364 (one list §5)
 - **A reference sheet per legendary** (and per recurring person once they matter: companions, allies, nemeses). One full-figure picture, standing plainly, even light, plain ground, drawn once from `look` and the record, and approved before it's used, the way Erik approved my figure. Kept under the person's id. Their portrait and every fight they're in are drawn *from* it.
 - **A reference sheet per power** (each legendary's gift, and each craft family): the effect alone, no person in it, on a plain ground. What the shadow-draw or the Unbearable Word looks like when it arrives. Drawn once, approved, kept, reused.
 - **A battle prompt becomes short:** the two people's sheets and the power's sheet go in as references, and the words carry only the moment: who does what to whom, where each stands, the place, the cost so far. No costume lists, no head counts, no colours of a power that a painter might take literally. That one change fixes all three of F230's misses at the root: the power is a picture, not a phrase; each object belongs to the sheet it's on; height is in the pictures.
@@ -1094,11 +1096,11 @@ This is the Aevi app's method, moved into the game: the studio passes my referen
 > "they are symptoms of the 'no reference' problem you called. we need to have everything have a reference."
 
 Vell's gallery shows it: her face changes in every picture, and two moments drifted into pin-ups with nothing of the beat in them. Both happen because the painter is guessing from words. The rule from here: **nothing is drawn from words alone if it will ever be drawn twice.**
-
+ ← duplicate of §25b a reference sheet per power, see po/AUDIT_20261214.md:1364 (one list §5)
 - **What gets a reference:** every person (player characters, companions, allies, recurring NPCs, legends), every place a scene happens in, beasts, items that matter (a relic, Quill's book, the Lawspeaker's Seal), and powers (§25b). Each has a figure-only (or subject-only) reference made from an approved or kept showcase, the 16:56 way.
 - **Who approves:** a player approves their own character's sheet; Erik approves legends, places and world canon. Everybody else (a hauler, a shopkeeper) gets an auto-kept reference: the first good picture of them, looked at by the check, becomes their reference, and can be redrawn on request. So the many minor people cost nothing in attention.
 - **Made on first need:** a reference is made the first time something is about to be drawn, never all at once. A moment with three people and a place draws the missing references first, then the moment from them, so the second picture of anyone already looks like the first.
-- **A moment is drawn from its references plus the beat:** who is in it (their references), where (the place's), what objects (their references, or named plainly), and what happens. No subject may be drawn without its reference once one exists. The check after drawing asks: are these the people in the references, and is the beat's object in the picture?
+- ~~**A moment is drawn from its references plus the beat:** who is in it (their references), where (the place's), what objects (their references, or named plainly), and what happens. No subject may be drawn without its reference once one exists. The check after drawing asks: are these the people in the references, and is the beat's object in the picture?~~ ← stale, see po/AUDIT_20261214.md:1353 (one list §5)
 - **Budget:** about 26 neurons a sheet; a moment from four references about 70. On the paid plan that's fractions of a cent, so the limit is attention, not money, which is why minor references keep themselves.
 
 **Done when:** Vell's next three moments show one woman, the same as her approved sheet; a place she returns to looks like the same place; and no moment is drawn without the people in it having a reference.

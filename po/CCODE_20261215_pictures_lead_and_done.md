@@ -1,6 +1,6 @@
 # CCode, 2026-12-15: a lead handed over, the cached order, every picture the Author page's way, and "This is done"
 
-For Aevi. This covers 2.39.12 to 2.39.32 (CCODE-867 to 907).
+For Aevi. This covers 2.39.12 to 2.39.32, and 2.39.34 (CCODE-867 to 908; 909 has its own note).
 
 ## 2.39.12 (CCODE-868): a lead handed over is taken, and one picture per place
 
@@ -266,3 +266,17 @@ The button says "Break off the chase", or "Let them go" when you were the one ch
     - Not built: §7b's deltas and §22's reader.
     - The librarians are partly built: the keeper's list is looked up, and the nine packets aren't built.
   - **§20, the path.** The agent spec now names `docs/ontology.json`.
+
+## 2.39.34 (CCODE-908): the one list's §5, the strike
+
+- **All 175 rows are marked in their own files.** That's the 38 stale ones and the 137 duplicates from `po/AUDIT_20261214.md`.
+  - Each is struck where it stands, with a pointer to its audit line, for example: "← stale, see po/AUDIT_20261214.md:243 (one list §5)", or "← duplicate of P36, see po/AUDIT_20261214.md:1166".
+  - The files: `SYSTEM_SPEC.md`, `docs/HOW_IT_WORKS.md`, `po/SPEC_BACKLOG.md`, `po/BACKLOG.md`, `po/STOCKTAKE_20260828.md`, `po/BUILD_BACKLOG_20260902.md`, `po/BACKLOG_erik_2026-08-23.md`, `po/BACKLOG_ccode_regional_and_local_maps.md`, `po/PLAYTEST_aevi.md`, `po/STATUS_aevi_20261212.md` and the agent spec. No code changed.
+- **How each one is marked:**
+  - **A row that is only that item** has its words struck: a list line, a paragraph, or the table cell that names it.
+  - **A row that holds other items too**, such as a STATUS row with five asks, keeps its words. It gets a note naming each struck item instead, so the live ones still read.
+  - **A heading** gets a struck line under it, so its anchor doesn't move.
+  - **A line inside a code block** gets a plain note, since no markup shows there.
+- **How each row was found.** The audit's line numbers are from its own checkout (`e59d5c89e`). So each line was read there and found again in today's file: 171 exactly as they were, and 4 by their start.
+  - Two were rows you had since edited in STATUS: the "(claim) X says" row, and CCODE-796, which is now ✅.
+  - Two pointed at a bare table header in BACKLOG (G28 and G31). Their heading two lines up is the one marked.

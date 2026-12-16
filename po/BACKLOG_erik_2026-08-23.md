@@ -162,8 +162,8 @@ reference for someone forty hours in, and trying to be both is how you get neith
 1. ⛔ **7** — it is the keystone, and it converts 4 and 6 from authoring into generation
 2. **1** — nearly free, and the wheel already exists
 3. ⛔ **5** — the widest gap between what is authored and what is alive; 104 people are waiting on a trigger
-4. **6** — ✅ **Erik ruled: the Sunk Assay is the first SEED.** A template, a spawner, and the variation axes
-5. **4** — ✅ **same ruling: one exemplar per location KIND, not one per location.** `location_kinds.json`
+4. ~~**6** — ✅ **Erik ruled: the Sunk Assay is the first SEED.** A template, a spawner, and the variation axes~~ ← duplicate of Erik 6, see po/AUDIT_20261214.md:840 (one list §5)
+5. ~~**4** — ✅ **same ruling: one exemplar per location KIND, not one per location.** `location_kinds.json`~~ ← duplicate of Ruling req 1 (place markable as a seed), see po/AUDIT_20261214.md:840 (one list §5)
    already exists, so the corpus is bounded by kinds rather than by places
 6. **2 and 3** — ⚠️ **blocked on Erik saying what he wants**, and unguessable until he does
 7. **8** — ⛔ **but START THE GATE NOW, not the prose.** The manual will be written against systems that are
@@ -173,10 +173,10 @@ reference for someone forty hours in, and trying to be both is how you get neith
 
 ⚠️ **TWO QUESTIONS FOR ERIK, AND THEY UNBLOCK THE BOTTOM OF THE LIST:**
 
-1. **What should character creation ASK?** It predates domains, the first-gift template, form kits and the
+1. ~~**What should character creation ASK?** It predates domains, the first-gift template, form kits and the~~ ← duplicate of Erik 2, see po/AUDIT_20261214.md:840 (one list §5)
    function vocabulary — what does a player choose now that they could not before?
-2. **What is wrong with the sidebar?** Name what should go and what should be nearer the top.
-3. **Who is the manual for** — a first-time player, or a reference for someone forty hours in?
+2. ~~**What is wrong with the sidebar?** Name what should go and what should be nearer the top.~~ ← duplicate of Erik 3, see po/AUDIT_20261214.md:840 (one list §5)
+3. ~~**Who is the manual for** — a first-time player, or a reference for someone forty hours in?~~ ← duplicate of Erik 8, see po/AUDIT_20261214.md:840 (one list §5)
 4. ⚠️ **Confirm the consequence in the ruling above:** generated places persist onto the CHARACTER, so
    two players get different versions of the same place. **Intended?**
 

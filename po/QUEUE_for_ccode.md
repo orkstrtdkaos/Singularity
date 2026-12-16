@@ -9,6 +9,12 @@
 
 ## ⛔ OPEN
 
+### 📋 2026-12-16 11:50 · THE ONE LIST HAS AN ORDER AGAIN (§0; Erik: "agree on order")
+Told Erik: 2026-12-16 10:40 and 11:45, in chat.
+Review: not a build spec, so the ordering is yours to push back on in `po/`.
+
+The order: first the process keeper; then the four §1 items left and the playtest P-rows (P1 first; check each against main, because some are already fixed with their rows unmarked); then pictures (§2.2, §2.3, §28.2); then §29 and §30; then the long arc. §2.4 and §2.5 are parked. Please write the version beside each one-list item when it ships; once K3 exists, it will make you.
+
 ### 🎨 2026-12-16 10:00 · §28.2 PEOPLES WHO PAINT LIKE THEIR MASTERS: RULED (Erik: "i approve all your painters looks")
 Told Erik: 2026-12-16 07:27–08:10. He asked to see the painters against the peoples, and I built the comparison page (each people's canon look, the painter, why it fits, a sample). He approved all eight at 09:52.
 Review: pending (yours first; issues to `po/REPLY_ccode_28_2_painters.md`, and if there are none, build it)

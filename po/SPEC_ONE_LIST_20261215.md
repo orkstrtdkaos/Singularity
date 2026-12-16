@@ -16,6 +16,34 @@ Erik's decisions are in a section of their own (§6). Each one carries my lean, 
 
 ---
 
+## 0 · The order from here (Erik agreed 2026-12-16 11:45: "agree on order")
+
+The list went stale within a day: CCode stopped writing versions beside items, and new work landed in the spec and the playtest log instead. This section re-sets the order and folds that new work in. The sections below stay as the detail.
+
+1. **The process keeper** (`po/SPEC_process_keeper.md`). It's small, and it's what keeps this list current: K3 blocks a ship that doesn't write its version here. It goes first so everything after it stays honest without anyone remembering. *Status:* waiting on CCode's review (Erik's 12-16 rule: CCode reviews every spec first, builds it if it's clean, and sends issues back to Aevi).
+2. **What players see that isn't true.**
+   - The four items left in §1: the forced sense pick (D1), `last_gift` (C37), the rank name in the GM's voice (F267), and the 2.0 claim (Erik's word, §6.6).
+   - Then the open rows in the backlog table of `po/PLAYTEST_aevi.md`: P1 rows before P2, P2 before P3. Check each against main first. Some are already fixed without their row saying so. For example, P129 ("the answer was told, and thrown away") was built in CCODE-913, and its row doesn't say so yet.
+3. **Pictures.**
+   - §2.2, everything has a reference: Vell's face first.
+   - §2.3, the picture rules on every picture.
+   - Spec §28.2, the painters: ruled 12-16 and queued for CCode's review. The two drifted energy-map backdrops (Stillhold, Threnodists) are Aevi's lines to fix.
+4. **Death as an event** (spec §29), **then trust, fear, love and duty** (spec §30, which is CCode's to time and shape).
+5. **The long arc** (§4 below), starting with players changing the world.
+
+**Parked by this order:**
+- §2.4, plain words layer 2: its approval batches need Erik's sittings.
+- §2.5, the prompt-slot A/B: it needs a measured 20-turn run.
+
+Neither changes what a player feels yet. Picked up when 1 to 4 are through.
+
+**Shipped since the list was made, so nothing reads as open:**
+- Spec §28.1 (2.39.8, CCODE-863)
+- Spec §31 (2.39.10, CCODE-865)
+- Spec §32 (CCODE-913; Erik's redraw of the Choirmaster fight is the live check)
+- §2.7 (CCODE-905 to 907)
+- §5 (CCODE-908)
+
 ## 1 · Where the game says something that isn't true
 
 **1.1 Settings ticks three things a player doesn't have** (F261). ✅ **2.39.2** (CCODE-849). The page shows "People who think for themselves", "The Canon keeper" and "Each telling checked" as switched on, but minds run only in developer play. Show what's actually on for this player. This is first because a player reads it as a promise.

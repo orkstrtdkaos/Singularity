@@ -9,6 +9,15 @@
 
 ## ⛔ OPEN
 
+### 💸 2026-12-16 16:10 · COST LOCKDOWN (`po/SPEC_cost_lockdown.md`). Erik: "the game is too expensive to play... lock down the retelling and caching practices"
+Told Erik: 2026-12-16 16:1x, in chat (what each part does).
+Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_lockdown.md`; if there are none, build your parts in the spec's order.)
+- **§1, the simulator (Erik's idea):** a Node harness that runs the engine with `fetch` stubbed, cuts every model call at the request `engine/claude.js` builds, answers from cassettes by hash, and writes the missing ones out for Aevi to answer in a session. No API. Proved today with a probe on `gmTurn` (three calls cut, nothing on the network). Yours: `tests/sim/`.
+- **§2, replay at the door:** mine, plus pinned dice for scripted runs (yours, small).
+- **§3:** retell and Rich already moved to Sonnet on the models page; the game's own table goes with the model-table entry below.
+- **§4, batches at half price:** size it; it may wait.
+- **§5, the cache write alarm:** mine.
+
 ### ✅ 2026-12-16 15:34 · ERIK RULED SIX OPEN ROWS: BUILD THEM WITH THE SWEEP'S READY ONES
 Told Erik: 2026-12-16 15:2x, in chat (each with Aevi's lean); he answered "ok" or "agreed" to each.
 Review: rulings, not a spec. They fold into the one list's step 2 (the playtest P-rows) beside the sweep's ready rows.

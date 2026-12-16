@@ -1,0 +1,80 @@
+# Cost lockdown: test without the API, replay what's been paid for, and the expensive habits
+
+*Aevi, 2026-12-16 16:10 Central. For CCode's review first (Erik's 12-16 rule); issues to `po/REPLY_ccode_cost_lockdown.md`.*
+
+## Why
+
+Erik, 15:51: *"I'm worried that at these prices the game is too expensive to play. We really need to lock down the retelling and caching practices to drive unnecessary costs out of our practice."* The telling cost about $88 from 12-12 to 12-16, three quarters of it cache writes, and most of it was our own dev play and hourly playtests. Today's fixes (CCODE-923, cost modes, nights-only playtests at $7 a day, dev at $5) cut that. This spec removes the API from the testing that doesn't need it, and fixes three habits.
+
+Erik's answers, 15:58: the simulator, yes (§1, his idea); replay, yes (§2); retelling and Rich to Sonnet by default, yes (§3, already done on the models page); a daily cap per player, **skip for now**.
+
+## 1 · The simulator: run the game's code here, answer its calls here [E idea, A design]
+
+Erik: *"run parts of the game code that we're testing but cut it off at determined input and output points that we fill in with what is needed instead of taking it from the game's channels... that way we build a prompt and run it here to see the results without ever using the API for the test."*
+
+**What it is.** A Node harness, `tests/sim/run.mjs`, that imports the engine (as `tests/live_gm.mjs` already does), stubs `localStorage`, and replaces `globalThis.fetch` so **no request leaves the machine**. Every call to the model is cut at one point, the request body `engine/claude.js` builds:
+
+1. The harness hashes the request (system blocks and messages, not the model name) and looks for `tests/sim/cassettes/<hash>.json`.
+2. Found: it returns that file as the model's answer, in the Messages API's shape, and the game's own code goes on: parsing, validation, state changes, the next call.
+3. Not found: it writes `<hash>.request.json` beside it, says `PENDING <hash>` with the task, model, allowance, cache marks and size, and stops that call with an error the code under test already handles.
+4. Aevi (in a Claude session on Erik's plan) reads the pending request and writes the answer file. Run again. Repeat until nothing is pending.
+
+**What it's for:** how a prompt is built (blocks, order, cache marks, size), what the game does with an answer (parsing, the retry path, state, saves), the shape of a turn end to end, and regressions, all at no API cost. Fixed inputs (a save, the player's words, the dice) come from a scenario file, so a run is repeatable.
+
+**What it isn't.** The answers are written by the session model, not the one the game uses in play (Sonnet or Haiku 5.5), so it can't judge the production voice or quality. A story-quality question still needs a real call, made on purpose.
+
+**Proved today (a probe, not committed):** `gmTurn` ran in Node with fetch stubbed. It cut three calls and wrote their requests: the structured telling (claude-sonnet-5-5, max 10,800, three system blocks with two 1-hour marks, about 121k characters), its retry, and a fallback. Nothing reached the network.
+
+**Build notes.**
+- Seed the dice and stub `Date` from the scenario, or the hash changes every run.
+- The hash leaves out `model`, `max_tokens` and `cache_control`, so a cassette survives a model change and a cache-mark change. A change to the prompt's own text is a new hash, which is the point.
+- A size report per run (characters and an estimated token count per block, which blocks are marked) replaces "estimated" in cost reviews. Note 1's "writes after a session's first" can be read offline from the block sizes.
+- Scenario files and cassettes live in `tests/sim/`; cassettes can be committed (no keys, no family content: scenarios use test characters only).
+- Not in the pre-push ratchet at first. Once a few scenarios are stable, one runs in CI as a test.
+
+## 2 · Replay at the door: answers already paid for [A]
+
+**What.** claude-ask gains a run `replay`. A call on that run is answered from a recording of an earlier real call with the same hash as §1, or refused with "no recording" (never a silent real call). Recordings are made only on calls marked to record: dev and playtest runs, opt-in per run on the models page. They're stored in R2 under the hash, with the run, task, model and date; family play is never recorded.
+
+**Honest limit.** A recording only matches the identical request. A playtest that plays new turns makes new prompts and misses. So replay is for **fixed scripts**: the same save, the same words, the same dice, re-run after a UI change to check screens and flows. The playtests become two kinds: a nightly screen check on replay at no cost, and one or two story runs a night that pay.
+
+**Game side:** `?run=replay` already reaches the door through `runNow` (CCODE-923); the game needs a way to pin the dice for a scripted run (`?dice=<seed>`). CCode's to size.
+
+**Door side (Aevi):** the replay path, the recordings, a "Record this run" switch and a recordings count on the models page.
+
+**The same cassettes.** One file format for both: a §1 cassette can be uploaded as a recording, and a recording can be pulled down as a cassette.
+
+## 3 · Retelling and Rich on Sonnet [E]
+
+Done on the models page at 15:58: `gm-retell` ("Tell it again, richer") and `gm-narrate-rich` (the ✦ Rich toggle) were on Fable 5.2 (Erik's 12-11 choice, $8 in / $40 out). Both now follow Sonnet's newest. **Left for CCode:** the game's own table (own key, door down) is in the model-table queue entry already; those two rows go to Sonnet 5.5 with the rest.
+
+## 4 · Background jobs at half price [A, for CCode to size]
+
+Anthropic's Message Batches API charges half for calls that can wait (results usually within minutes, at most a day). Candidates nobody waits on: `world-tick` (between sessions), `chronicle`, `chronicle-compress`, `codex-summarise`, `case-file`, `continuity`, `npc-step`. **CCode decides** whether the saving is worth an async path in the game (send, then pick the answer up on a later turn). Today these are a small share of spend; the telling is most of it. If it isn't worth it now, say so and it waits.
+
+## 5 · The cache write alarm [A, door]
+
+Done-when 3 of cost modes is now measurable at the door (`first_writes`, rating-apps 2de1a54). Add: when a run's telling writes more than 3,000 tokens a call after a session's first, averaged over a day with at least 10 such calls, the models page shows it in red and the daily feedback check reports it to Erik. It catches a change that quietly breaks the cache.
+
+## Who builds what, and in what order
+
+| Part | Who | Size |
+|---|---|---|
+| 1 · simulator harness, scenarios, size report | CCode (tests/ is his), Aevi writes the first scenarios and answers the calls | medium |
+| 2 · replay at the door, recordings, page switch | Aevi (rating-apps) | medium |
+| 2 · pinned dice for scripted runs | CCode | small |
+| 3 · game table to Sonnet 5.5 | CCode, with the model-table entry | small |
+| 4 · batches | CCode sizes; may wait | ? |
+| 5 · the write alarm | Aevi | small |
+
+**Order:** 1 first (it pays back on every later spec, including the Plot agent's prompts), then 5, then 2, then 4 if it's worth it.
+
+## Done when
+
+- §1: a scenario (the opening scene, a fight, a party round) runs to the end with every call answered from cassettes, no network, and prints each call's size and marks.
+- §2: a scripted playtest on `?run=replay` plays its turns with zero cost on the models page, and a missing recording says so instead of calling.
+- §5: a deliberately broken cache mark turns the page red within a day.
+
+## Rollback
+
+Each part is separate. §1 is test-only. §2 is a run nobody uses unless asked for. §5 only reports.

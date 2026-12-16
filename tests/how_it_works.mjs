@@ -42840,7 +42840,7 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
 
   // the words
   const w = B.battleWords(s, f), at = t => w.toLowerCase().indexOf(t.toLowerCase());
-  check("§514: ⛔ how many and the moment come first, then the power, then who they are, word for word", w.startsWith("Two people in a furious fight") && at(s.beat) > 0 && at(s.beat) < at(s.power) && at(s.power) < at(f.a.look) && at(f.a.look) < at(f.b.look) && at(f.b.look) < at(s.stand), w);
+  check("§514: ⛔ how many and the moment come first, then the power, then who they are, word for word", w.startsWith("Two people fighting, caught at the instant it is decided") && at(s.beat) > 0 && at(s.beat) < at(s.power) && at(s.power) < at(f.a.look) && at(f.a.look) < at(f.b.look) && at(f.b.look) < at(s.stand), w);
   check("§514: what there is no room for is left out whole, never cut", w.length <= 860 && !w.includes("…") && all.every(x => all.slice(0, 12).every(y => { const g = B.battleFacts({ victim: x, killer: y, outcome: "wounded" }), t = B.battleWords(B.plainBattle(g), g), fits = (z) => { const p = B.wholePieces(z.look, 200); return z.look.startsWith(p) && (p === z.look || z.look[p.length] === ",") && p.length > 60 && t.includes(p); }; return t.length <= 1000 && fits(x) && fits(y); })));
   const twice = B.battleWords(s, f, { again: true }); check("§514: asked again, it says the moment twice and drops the rest", twice.split(s.beat.slice(4)).length === 3 && !twice.includes(s.stand));
   check("§514: ⛔ with nobody to ask, the same shape is filled from the records, and no two ways it can end give the same words", new Set(["killed", "wounded", "stopped", "stalemate"].map(o => { const g = B.battleFacts({ ...blaze, outcome: o }); return B.battleWords(B.plainBattle(g), g); })).size === 4 && !/Valen|Kesh/.test(B.battleWords(B.plainBattle(f), f)));
@@ -45882,14 +45882,62 @@ console.log("\n── §595 · every player row has its way there, any \"+N more
     /\.\.\.\(wholeParty\(\)\?\.party \|\| \[\]\)\.filter\(m => m\.characterId && m\.characterId !== character\.id\)\.map\(m => one\(m\.characterId, m\.name, null,/.test(A595) && !/one\(m\.id, m\.name, null\)/.test(A595));
   check("§595: …the storyteller is given each one's id and told to tag them like anyone on record, never as somebody new",
     /on record as char-b\)/.test(PA595.partyBlockForGM(sc, "char-s")) && /\[\[p:Brynjar Andyrsson\|Brynjar\]\]\. Whatever you call them, they are that player's character: never a new person, and never in npcUpdates\./.test(PA595.partyBlockForGM(sc, "char-s")));
-  check("§595: …the short of a first name is that player at the table (\"Bryn\" is Brynjar Andyrsson), and is never written down as a townsperson; \"Bry\", \"Brynn\" and folding a record away still want more",
-    PB595.playerCalled(silas, sc, ["Bryn"])?.characterId === "char-b" && !PB595.playerCalled(silas, sc, ["Bry"]) && !PB595.playerCalled(silas, sc, ["Brynn"]) && !PB595.playerCalled(silas, sc, ["Bryn"], { exact: true })
-    && JSON.stringify(PB595.withoutPlayers(silas, sc, [{ name: "Bryn" }, { name: "Halvra Stenn" }]).map(u => u.name)) === '["Halvra Stenn"]');
+  // ✅ ERIK 12-15 (CCODE-913): "Bryn in silas's save is a completely different person and an NPC." CCODE-912 took "Bryn" to be Brynjar; a part of a name is never a player.
+  check("§595: …a word of their whole name is that player at the table, and a part of one is not (\"Bryn\" is Bryn Calowell, whom Silas met, and what the telling says of him is kept)",
+    PB595.playerCalled(silas, sc, ["Brynjar"])?.characterId === "char-b" && !PB595.playerCalled(silas, sc, ["Bryn"]) && !PB595.playerCalled(silas, sc, ["Brynjar"], { exact: true })
+    && JSON.stringify(PB595.withoutPlayers(silas, sc, [{ name: "Bryn" }, { name: "Brynjar" }, { name: "Halvra Stenn" }]).map(u => u.name)) === '["Bryn","Halvra Stenn"]'
+    && !/shortOf/.test(rd("engine/partybond.js")));
   const s2 = { id: "char-s", npcRegistry: {} };
   check("§595: …and whatever the telling called them, a tag naming them by id makes that word theirs, kept beside their name before anything asks who a name is",
     PB595.knownAsPlayer(s2, "char-b", "the big Norseman") === "the big Norseman" && PB595.knownAsPlayer(s2, "char-b", "The Big Norseman") === null && !PB595.knownAsPlayer(s2, "char-s", "me")
+    // CCODE-913: …but never a name somebody they have met goes by, whole or a word of it: a telling that once tagged Brynjar "Bryn" doesn't make Bryn Calowell a player
+    && (() => { const s3 = { id: "char-s", npcRegistry: { "bryn-calowell": { id: "bryn-calowell", name: "Bryn Calowell" } } }; return PB595.knownAsPlayer(s3, "char-b", "Bryn") === null && PB595.knownAsPlayer(s3, "char-b", "Bryn Calowell") === null && !PB595.playerCalled(s3, sc, ["Bryn"]); })()
     && PB595.playerCalled(s2, sc, ["the big Norseman"])?.characterId === "char-b"
     && A595.indexOf("knownAsPlayer(character, n.id, n.said)") > 0 && A595.indexOf("knownAsPlayer(character, n.id, n.said)") < A595.indexOf("turn.npcUpdates = withoutPlayers(character, wholeParty(), turn.npcUpdates)"));
+}
+
+/* ═════ §596 — A TELLING UNDER ANOTHER NAME IS KEPT; A FIGHT PICTURE SAYS WHAT HAPPENED, WITH BODIES AS THEIR LOOKS HAVE THEM; LOOK-ALIKE NAMES APART; ONLY THE SUITES A CHANGE ANSWERS TO (CCODE-913) ═════ */
+// Aevi F331 (P129, P1): the storyteller put the whole telling under `narration_full`; the game printed four sentences and threw Motet's answer away.
+// Aevi §32 (Erik 12-15: "i don't think 'bested' is a good enough description for what happens. and the choirmaster's lower half reappeared").
+// Erik 12-15: "Bryn in silas's save is a completely different person and an NPC... we might consider only runing the tests that make sense."
+console.log("\n── §596 · a telling under another name is kept; a fight picture says what happened, bodies as their looks have them; look-alikes apart; the suites a change answers to (CCODE-913) ──");
+{
+  const A596 = rd("app.js"), G596 = await import("../engine/gm.js"), B596 = await import("../engine/battlescene.js"), S596 = await import("../engine/sheets.js"), P596 = await import("../engine/party.js"), GS596 = rd("engine/gm.js");
+  const told = G596.wholeTelling({ narration: "She sets the cup down. The line stays stopped.", narration_full: "She sets the cup down. The line stays stopped. Then Motet answers: the line runs back to the pre-hall hand, and no further.", choices: [] });
+  const after = G596.wholeTelling({ narration: "Rain on the sill.", narrationFull: "Motet answers: the first keeper had no name, and she says so, which is its own answer.", choices: [] });
+  const plain = G596.wholeTelling({ narration: "Only this.", choices: [] }), shorter = G596.wholeTelling({ narration: "The real telling, longer than the other one.", narration_short: "short", choices: [] });
+  check("§596: ⛔ a telling sent under \"narration_full\" is the telling (Motet's answer is shown), still counted as a name the game has no use for; a short opening it starts with is replaced, one it doesn't is kept before it",
+    /Then Motet answers/.test(told.narration) && told.narration.split("The line stays stopped").length === 2 && told._tellingFrom === "narration_full" && told.narration_full
+    && after.narration.startsWith("Rain on the sill.\n\nMotet answers") && JSON.stringify(plain) === '{"narration":"Only this.","choices":[]}' && shorter.narration === "The real telling, longer than the other one." && !shorter._tellingFrom
+    && (GS596.match(/untagTurn\(wholeTelling\(parseLooseJSON\(/g) || []).length === 2 && /k === result\.turn\._tellingFrom \?/.test(A596));
+  const victim = { id: "halcyon_the_finished", name: "Halcyon, Who Built One Perfect Thing", look: "a broad-shouldered artisan woman past seventy, a silver braid, calm heavy hands and bracers, heavy hammer" };
+  const killer = { id: "the_unbodied_choir_master", name: "The Choirmaster Who Would Not Return", look: "a gaunt tall male genie, in white robes, missing lower half, transitions into streaming white light, shaved head, ecstatic face", personality: "entirely at peace" };
+  const f = B596.battleFacts({ victim, killer, outcome: "wounded" }), { system, user } = B596.battleAsk(f);
+  const raw = { beat: "a blue-white burst from the gaunt genie arrives at the broad-shouldered woman's raised hammer arm, driving her hand back", stand: "close, he floats higher", power: "blue-white light", answer: "a gold ribbon", scale: "", cost: "her hammer arm wrenched back", body: "below the ribs only streaming white light, floating above the ground", faces: "his face ecstatic and calm, hers set and stern", caption: "The Choirmaster's blue-white burst drove Halcyon's hammer back and snuffed its light; she withdrew, hurt" };
+  const r = B596.readBattle(JSON.stringify(raw), f), w = B596.battleWords(r.scene, f), sw = S596.sheetFightWords(r.scene, f);
+  check("§596: ⛔ a fight picture's caption says what happened, with their names, from the fight's own scene; then the world's line of it; \"bested\" only when there is neither",
+    /"caption": at most 26 words, for the gallery, with their names/.test(system) && r.scene.caption === `${raw.caption}.` && !r.scene.beat.includes("Choirmaster")
+    && /function battleCaption\(victim, killer, outcome, \{ told = "", said = "" \} = \{\}\) \{/.test(A596) && A596.indexOf("if (told) return told;") < A596.indexOf("return `${k} bested ${v}`")
+    && (A596.match(/battleCaption\([^)]*\{ (?:told|said):/g) || []).length >= 4);
+  check("§596: ⛔ bodies as their looks have them: the look the world filed for them is who they are in a fight, the scene says a body that isn't a plain human shape as what is there, and nothing asks for \"whole\" or \"furious\"",
+    /show = filedSheet\("show", id\), pw = filedSheet\("power", id\)/.test(A596) && /show\?\.appearance && !x\.look \? \{ look: show\.appearance \}/.test(A596)
+    && /"body": at most 24 words/.test(system) && /never feet, legs, a stance or a weight a look doesn't give them/.test(system)
+    && w.toLowerCase().indexOf(raw.body) > w.indexOf(f.a.look) && !/furious|seen whole/.test(w) && sw.toLowerCase().includes(raw.body) && !/furious|seen whole/.test(sw) && /each with exactly the body from their own picture/.test(sw));
+  check("§596: ⛔ each face from who they are, never one shared scream", /"faces": at most 20 words\. Each one's face in this instant, as it is for who they are/.test(system) && /Who they are: entirely at peace\./.test(user) && w.toLowerCase().includes(raw.faces) && sw.toLowerCase().includes(raw.faces));
+  { let asked = 0; const call = async () => { asked++; return JSON.stringify(raw); }, cache = { "battle:k": { beat: "the gaunt genie leaps, weight forward on the balls of his feet, at the woman", stand: "x" } };
+    const a = await B596.composeBattle({ victim, killer, outcome: "wounded" }, { key: "k", cache, call }), b = await B596.composeBattle({ victim, killer, outcome: "wounded" }, { key: "k", cache, call });
+    const c = await B596.composeBattle({ victim, killer: { ...killer, look: `${killer.look}, long open hands` }, outcome: "wounded" }, { key: "k", cache, call });
+    check("§596: …a fight written before a look was filed is written again, once, from that look, and kept from then on",
+      asked === 2 && a.scene.body === raw.body && b.scene === a.scene && Array.isArray(cache["battle:k"]._looks) && c.composed && !/balls of his feet/.test(a.prompt)); }
+  const sc = { party: [{ characterId: "char-s", name: "Silas Weir" }, { characterId: "char-b", name: "Brynjar Andyrsson" }], beats: [], encounters: {} };
+  const block = P596.partyBlockForGM(sc, "char-s", { "bryn-calowell": { name: "Bryn Calowell" }, x: { name: "Halvra Stenn" } });
+  check("§596: ⛔ somebody on record whose name starts as a player's does is named apart for the storyteller (Brynjar Andyrsson is not Bryn Calowell), and nobody else is",
+    /Brynjar Andyrsson is not Bryn Calowell, whom the character has on record\. Call each by their own name/.test(block) && !/Halvra/.test(block) && !/ is not /.test(P596.partyBlockForGM({ ...sc, party: [sc.party[0], { characterId: "char-p", name: "Splarf" }] }, "char-s", { a: { name: "Bryn Calowell" } }))
+    && /partyBlockForGM\(env\.sharedScene, env\.character\.id, env\.character\.npcRegistry\)/.test(rd("engine/gm_registry.js")));
+  const RT = rd("scripts/run_tests.mjs"), always = (RT.match(/const ALWAYS = \[([^\]]+)\]/)?.[1] || "").match(/"[^"]+"/g)?.map(s => s.slice(1, -1)) || [];
+  check("§596: ⛔ `run_tests --changed` runs the gates every change answers to, and the other suites only when a changed file is theirs; a content change adds what loads content, a change to the runner runs them all, and a baseline is only ever written from all of them",
+    always.length === 11 && always.every(n => RT.includes(`["${n}", "node"`)) && /merge-base", base, "HEAD"/.test(RT) && /if \(g !== "app\.js"\) reach\.add\(g\)/.test(RT)
+    && /\^\(content\|schemas\|world\)/.test(RT) && /scripts\\\/run_tests\\\.mjs\|tests\\\/suite_baseline\\\.json/.test(RT) && /a baseline is written from a run of every suite/.test(RT) && /process\.argv\.includes\("--list"\)/.test(RT), always);
 }
 
 /* ══════════ REPORT ══════════ */

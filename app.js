@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.36";
+const APP_VERSION = "2.39.37";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1752,8 +1752,13 @@ async function downloadImage(url, caption = "", kind = "image") {
  *  Returns { url, prompt, key, kind } or null when there is nothing honest to draw. */
 /** One sentence for what happened, used by the gallery tile and the lightbox alike — two spellings of the
  *  same caption is how a stack comes to hold two subjects (CCODE-187). */
-function battleCaption(victim, killer, outcome) {
+// ⛔ AEVI §32a (Erik 12-15: "i don't think 'bested' is a good enough description for what happens"). What happened first: the sentence the fight's own
+// scene wrote with their names (`told`), then the line the world told of it (`said`); the one verb only when there is neither.
+function battleCaption(victim, killer, outcome, { told = "", said = "" } = {}) {
   const v = victim?.name || "someone", k = killer?.name || null;
+  if (told) return told;
+  const line = String(said || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0] || "";
+  if (line && k && line.includes(String(k).split(/[\s,]+/)[0]) && line.length <= 240) return line;
   if (!k) return `${v} — the end`;
   if (outcome === "killed") return `${v} — killed by ${k}`;
   if (outcome === "wounded") return `${k} bested ${v}`;
@@ -1770,7 +1775,11 @@ function fightOf(item) {
   if (!victim || !killer) return null;
   const told = it.text ? it : newsLogOf(character).find(n => n && (n.victimId || n.loserId) === b && (n.killerId || n.winnerId) === a && n.worldDay === it.worldDay) || it;
   const craft = it.abilityId ? CONTENT.rules?.abilityRenames?.[it.abilityId]?.to || it.abilityId : null, at = told.locationId ? CONTENT.locations?.[told.locationId] : null;
-  return { victim, killer, ability: craft ? fullCatalog()[craft] || null : null, place: at?.name || "", placeLook: at ? at.appearance || at.descriptionSeed || "" : "", outcome: it.kind === "death" ? "killed" : it.outcome || "wounded", said: told.text || "", strike: told.strike || null };
+  // ⛔ AEVI §32b: the look the world filed for them (Erik's own words for the Choirmaster: "missing lower half, transitions into streaming white light") is who they are
+  // in a fight too; their record's "thinner than a person should be" let the scene give him legs. Their filed power look, the same.
+  const filed = x => { const id = authoredSubjectId("person", x.id) || x.id, show = filedSheet("show", id), pw = filedSheet("power", id);
+    return { ...x, ...(show?.appearance && !x.look ? { look: show.appearance } : {}), ...(pw?.appearance && !x.powerLook ? { powerLook: pw.appearance } : {}) }; };
+  return { victim: filed(victim), killer: filed(killer), ability: craft ? fullCatalog()[craft] || null : null, place: at?.name || "", placeLook: at ? at.appearance || at.descriptionSeed || "" : "", outcome: it.kind === "death" ? "killed" : it.outcome || "wounded", said: told.text || "", strike: told.strike || null };
 }
 /** …drawn, from their reference pictures when `sheets`. The words are written once for a fight and kept with the save; the floors come after them, as for every picture. `attempt`: another go at it. `again`: the first go missed, so the moment is said twice. `beat`: the player's own words for the moment. */
 async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sheets = false } = {}) {
@@ -2048,7 +2057,7 @@ async function lookOverFight(item, key, onAnother = null) {
       if (small) {
         const better = !then || then.missed < saw.missed, other = better ? { url: two.url, prompt: two.prompt } : { url: rec.url, prompt: rec.prompt }; rec.other = better ? { url: rec.url, prompt: rec.prompt } : { url: two.url, prompt: two.prompt };
         Object.assign(rec, other); if (better) rec.looked = !then || then.ok ? "yes" : then.why; notePromptFor(two.url, two.prompt);
-        addGalleryImage(me, { kind: "battle", prompt: two.prompt, url: two.url, worldDay: item.worldDay, caption: battleCaption(fight.victim, fight.killer, fight.outcome), subjectKind: "battle", subjectId: key });
+        addGalleryImage(me, { kind: "battle", prompt: two.prompt, url: two.url, worldDay: item.worldDay, caption: battleCaption(fight.victim, fight.killer, fight.outcome, { told: scene?.caption, said: fight.said }), subjectKind: "battle", subjectId: key });
         onAnother?.({ url: two.url, prompt: two.prompt, better });
       }
     }
@@ -2087,7 +2096,7 @@ async function battleImageFor(item) {
   if (fight) {
     const drawn = await drawFight(fight, key), rec = { url: drawn.url, prompt: drawn.prompt, kind: "battle" };
     character.battleImages[key] = rec; notePromptFor(rec.url, rec.prompt);
-    addGalleryImage(character, { kind: "battle", prompt: rec.prompt, url: rec.url, worldDay: item.worldDay, caption: battleCaption(victim, killer, outcome), subjectKind: "battle", subjectId: key });
+    addGalleryImage(character, { kind: "battle", prompt: rec.prompt, url: rec.url, worldDay: item.worldDay, caption: battleCaption(victim, killer, outcome, { told: character.promptCompositions?.[`battle:${key}`]?.caption, said: fight.said }), subjectKind: "battle", subjectId: key });
     saveCharacter(character);
     return { ...rec, key };
   }
@@ -2104,7 +2113,7 @@ async function battleImageFor(item) {
   character.battleImages[key] = rec;
   notePromptFor(url, safe);                                    // SNG-401: so it can be redrawn and re-described
   addGalleryImage(character, { kind: built.kind, prompt: safe, url, worldDay: item.worldDay,
-    caption: battleCaption(victim, killer, outcome),
+    caption: battleCaption(victim, killer, outcome, { said: item.text }),
     subjectKind: built.kind, subjectId: key });
   saveCharacter(character);
   return { ...rec, key };
@@ -2884,7 +2893,7 @@ async function regenLightboxItem(it, attempt, describe = null) {
   const key829 = it.regen.kind === "battle" ? String(it.regen.subjectId || "") : "", fight829 = key829 ? fightOf(key829) : null;
   if (fight829) {
     const drawn = await drawFight(fight829, key829, { attempt: attempt + 1, beat: describe || "", sheets: !!it.regen.sheets }); if (!drawn) return null;
-    return { url: drawn.url, caption: it.caption, prompt: drawn.prompt, seedKey: `${key829}#r${attempt + 1}`, regen: { ...it.regen, prompt: drawn.prompt }, isDraw: true, rebuilt: !!describe, ...(describe ? { words: describe } : {}), versionOf: it.versionOf || it.url, meta: it.meta };
+    return { url: drawn.url, caption: character.promptCompositions?.[`battle:${key829}`]?.caption || it.caption, prompt: drawn.prompt, seedKey: `${key829}#r${attempt + 1}`, regen: { ...it.regen, prompt: drawn.prompt }, isDraw: true, rebuilt: !!describe, ...(describe ? { words: describe } : {}), versionOf: it.versionOf || it.url, meta: it.meta };
   }
   // prompt-only kinds (and a subject that has since gone) fall back to the prompt the tile carried
   const stored = it.regen.prompt || _regenPrompts.get(String(it.url)) || it.prompt || null;
@@ -8615,7 +8624,7 @@ function wireBattleNews(root) {
     const killer = (item.killerId || item.winnerId) ? roster.find(f => f.id === (item.killerId || item.winnerId)) : null;
     const page = (p, note = "", sheets = false) => ({
       url: p.url, prompt: p.prompt, note,
-      caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome),
+      caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome, { told: character.promptCompositions?.[`battle:${img.key}`]?.caption, said: item.text }),
       regen: { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt, ...(sheets ? { sheets } : {}) }
     });
     // CCODE-829: the other try at it, when there was one, is an arrow away
@@ -13628,7 +13637,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
     for (const k of unknownOpsIn(result.turn, OP_VOCABULARY)) {
       character._opUnknown = character._opUnknown || {};
       character._opUnknown[k] = (character._opUnknown[k] || 0) + 1;
-      console.warn(`[turn] the GM emitted "${k}", which this engine has no op for — discarded.`);
+      console.warn(k === result.turn._tellingFrom ? `[turn] the GM sent its telling under "${k}"; it was kept as the telling (F331).` : `[turn] the GM emitted "${k}", which this engine has no op for — discarded.`);
     }
     const misfiled = opsFromNarration(result.turn?.narration);
     const took = Object.keys(misfiled).filter(k => result.turn[k] === undefined);

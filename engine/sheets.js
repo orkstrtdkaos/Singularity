@@ -140,8 +140,8 @@ export const withKey = (url, key) => (/^[0-9a-f]{40}$/.test(String(key || "")) ?
 export function sheetFightWords(scene, f, { power = false } = {}) {
   const who = (x, n) => (shortLook(f.a.look) === shortLook(f.b.look) ? `the ${x.bodies > 1 ? "people" : "person"} of image ${n}` : shortLook(x.look)), a = who(f.a, 1), b = who(f.b, 2);
   const is = (x, n, w) => (w.startsWith("the p") ? "" : `${up(w)} ${x.bodies > 1 ? "are the people" : "is the person"} in image ${n}`);
-  return [is(f.a, 1, a), is(f.b, 2, b), "One painting of them in a furious fight, caught mid-blow, close together, everybody seen whole, with the faces, clothes and weapons from their own pictures",
-    up(scene.beat), power ? `The power in image 3 pours from ${a} and reaches ${b}` : up(scene.power), up(scene.stand), f.place ? `Behind them, ${f.place}` : "", up(scene.cost)].filter(Boolean).join(". ");
+  return [is(f.a, 1, a), is(f.b, 2, b), "One painting of them fighting, at the instant it is decided, close together, each with exactly the body from their own picture, and the faces, clothes and weapons from it",   // §32: never "seen whole", never "furious"
+    up(scene.beat), power ? `The power in image 3 pours from ${a} and reaches ${b}` : up(scene.power), up(scene.body), up(scene.faces), up(scene.stand), f.place ? `Behind them, ${f.place}` : "", up(scene.cost)].filter(Boolean).join(". ");
 }
 /** The same fight, drawn from the approved sheets of the two in it. `made`: what `composeBattle` made. `filed(kind, id)`: the world's look. `floor`: the viewer's own rating, over the words.
  *  Null until both people have one. Pure. */

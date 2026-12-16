@@ -841,7 +841,7 @@ export const GM_CONTEXT = [
     build: (env) => env.app.activeEnc() ? null : env.app.listAvailableEncounters() },
   { key: "partyDetail", slot: "people", changes: "turn", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats", "the party's one hour and place", "the party's one cast and what its stories hold about them"],
     reachedBy: "shared scene join", spec: "§18", views: ["turn"],
-    build: (env) => [strandsForGM(env.partyWhole, env.character.id), partyBlockForGM(env.sharedScene, env.character.id), partyTimeForGM(env.sharedScene, env.character.id), tableForGM(env.sharedScene),
+    build: (env) => [strandsForGM(env.partyWhole, env.character.id), partyBlockForGM(env.sharedScene, env.character.id, env.character.npcRegistry), partyTimeForGM(env.sharedScene, env.character.id), tableForGM(env.sharedScene),
       partnerActionForGM(env.resolution?.action?.label || env.exactWords || env.playerInput, partnersOf(env.sharedScene, env.character.id))].filter(Boolean).join("\n\n") || null },   // CCODE-771: one hour, one place
   { key: "ratingDetail", slot: "telling", changes: "static", builder: "app.ratingLineForGM (rating + bluntness)", carries: ["content ceiling + register"],
     reachedBy: "settings", spec: "§17", views: ["turn"],

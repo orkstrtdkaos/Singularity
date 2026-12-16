@@ -42,7 +42,7 @@ export function shortLook(look) {
 /** WHAT THE PICTURE IS MADE FROM, chosen by code. `a` did it and stands left; `b` had it done to them and stands right. `kept`: looks written down earlier for somebody whose file has none. Pure. */
 export function battleFacts({ victim = {}, killer = {}, ability = null, place = "", placeLook = "", outcome = "killed", said = "", strike = null, kept = {} } = {}) {
   const who = (f, mine) => { const look = one(wholePieces(offTheThrone(plainForArt(f?.look || kept?.[f?.id] || "")), 200), 200), from = figureLook(f || {});
-    return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
+    return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, temper: one([f?.personality, f?.physicality].filter(x => typeof x === "string").join("; "), 160), power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
   return { a: who(killer, true), b: who(victim, false), how: HOW[outcome] ? outcome : "wounded", craft: ability ? one(`${ability.name}: ${ability.description || ability.narrationHints || ""}`, 260) : "", place: one(place, 60), placeLook: one(plainForArt(placeLook), 200), said: one(said, 300), strike: strike || null };
 }
 
@@ -57,18 +57,21 @@ Reply with one JSON object and nothing else:
 "power": at most 22 words. What A's power looks like as it arrives: its light, its colour, what it does to the air and the ground.
 "answer": at most 18 words. What B's own power, weapon or guard looks like in the same instant.
 "scale": at most 14 words. How big they are against each other, and against the place.
-"cost": at most 18 words. What the fight has already broken, on the two of them and around them.${want.length ? `\n${want.map(k => `"look_${k}"`).join(" and ")}: at most 32 words. ${want.map(k => k.toUpperCase()).join(" and ")} ${want.length > 1 ? "have" : "has"} no look on file, and this one will be kept: build, age, how many heads tall, face and hair, clothes, one mark, and what they hold.` : ""}
+"cost": at most 18 words. What the fight has already broken, on the two of them and around them.
+"body": at most 24 words, and only when one of them has a body that isn't a plain human shape (a half that is light or smoke, more limbs, no fixed form): what is there, said as what is there, as "below the ribs only streaming white light, floating above the ground". Otherwise "".
+"faces": at most 20 words. Each one's face in this instant, as it is for who they are (their look and temper), never one shared scream.
+"caption": at most 26 words, for the gallery, with their names: what A's power did to B, and what it cost B, in one plain sentence. The only part that names them.${want.length ? `\n${want.map(k => `"look_${k}"`).join(" and ")}: at most 32 words. ${want.map(k => k.toUpperCase()).join(" and ")} ${want.length > 1 ? "have" : "has"} no look on file, and this one will be kept: build, age, how many heads tall, face and hair, clothes, one mark, and what they hold.` : ""}
 ⛔ Only what can be seen. Say what is there: the painter paints every word, so "unhurt" paints a wound and "no helmet" paints a helmet. No names, no feelings, no history, no rules of a game.
-⛔ It fits how the fight came out, and their looks as given.`;
-  const row = (k, x) => `${k}, on the ${k === "A" ? "left" : "right"}: ${x.look}.${x.power ? ` When their power works: ${x.power}.` : ""}`;
+⛔ It fits how the fight came out, and their looks as given. Each body is exactly as its look says: never feet, legs, a stance or a weight a look doesn't give them.`;
+  const row = (k, x) => `${k}, on the ${k === "A" ? "left" : "right"}: ${x.look}.${x.temper ? ` Who they are: ${x.temper}.` : ""}${x.power ? ` When their power works: ${x.power}.` : ""}`;
   const user = [row("A", f.a), row("B", f.b), `HOW IT CAME OUT: ${HOW[f.how].tell}`, f.craft ? `WHAT A USED: ${f.craft}` : "", f.strike ? `IT WAS: ${String(f.strike).replace(/_/g, " ")}` : "", f.said ? `WHAT THE WORLD SAYS OF IT: ${f.said}` : "", f.place || f.placeLook ? `WHERE: ${[f.place, f.placeLook].filter(Boolean).join(". ")}` : ""].filter(Boolean).join("\n");
   return { system, user };
 }
-const PARTS = { beat: 200, stand: 150, power: 170, answer: 150, scale: 110, cost: 150 };
+const PARTS = { beat: 200, stand: 150, power: 170, answer: 150, scale: 110, cost: 150, body: 170, faces: 150 };
 /** The same shape from the records alone, for when nobody answers. Pure. */
 export function plainBattle(f) {
   const h = HOW[f.how], said = h.stand.replace(/\bA\b/g, shortLook(f.a.look)).replace(/\bB\b/g, shortLook(f.b.look));
-  return { beat: h.beat(shortLook(f.a.look), shortLook(f.b.look)), stand: said, power: f.a.power, answer: f.b.power, scale: "", cost: "the ground between them broken, dust and splinters in the air" };
+  return { beat: h.beat(shortLook(f.a.look), shortLook(f.b.look)), stand: said, power: f.a.power, answer: f.b.power, scale: "", cost: "the ground between them broken, dust and splinters in the air", body: "", faces: "" };
 }
 /** Words with no name in them: each of the two called by their look. Pure. */
 export function inLooks(text, f) {
@@ -82,15 +85,18 @@ export function readBattle(raw, f) {
   const get = (k, n) => (typeof o?.[k] === "string" ? one(onlyWhatIs(inLooks(o[k], f).replace(/\bA(?=['’]s)|(?<=[\p{Ll},;] )A\b/gu, shortLook(f.a.look)).replace(/\bB\b/g, shortLook(f.b.look))), n) : "");
   const plain = plainBattle(f), scene = Object.fromEntries(Object.entries(PARTS).map(([k, n]) => [k, get(k, n) || plain[k] || ""])); if (get("beat", PARTS.beat).split(" ").length < 6) return null;
   const looks = {}; for (const k of ["a", "b"]) { const l = get(`look_${k}`, 190); if (!f[k].filed && f[k].id && l.split(" ").length >= 8) looks[f[k].id] = l; }
+  // §32a: the gallery's caption keeps their names, so it is read as written
+  const caption = typeof o?.caption === "string" ? one(o.caption, 220) : ""; if (caption && [f.a, f.b].some(x => caption.includes(String(x.name).split(/[\s,]+/)[0]))) scene.caption = /[.!?]$/.test(caption) ? caption : `${caption}.`;
   return { scene, looks };
 }
 /** THE WORDS, in the order a painter needs them: how many, the moment and the power in it, who is who, and then the rest, as much as there is room for. (Tried on the painter the game uses: a power told last was left out of the picture.) `again`: the first picture missed it, so the moment is said twice and the rest is left out. Pure. */
 export function battleWords(scene, f, { again = false, max = 860 } = {}) {
   const up = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : ""), n = f.a.bodies + f.b.bodies, count = ["", "", "Two", "Three", "Four"][n] || "Two";
-  const lead = `${count} people in a furious fight, caught mid-blow, close together, seen whole from low down, cloth and dust flying`, who = [`On the left, ${f.a.look}`, `On the right, ${f.b.look}`];
-  if (again) return [lead, up(scene.beat), ...who, `They are in contact: ${scene.beat}`, up(scene.power)].filter(Boolean).join(". ");
-  let out = [lead, up(scene.beat), up(scene.power), ...who].filter(Boolean).join(". ");
-  for (const s of [scene.stand, scene.answer, f.place ? `Behind them, ${f.placeLook ? one(f.placeLook, 90) : f.place}` : "", scene.cost, scene.scale].filter(Boolean)) if (out.length + s.length + 2 <= max) out += `. ${up(s)}`;
+  // ⛔ AEVI §32 (Erik 12-15: "the choirmaster's lower half reappeared"): "seen whole" asked the painter to finish a body that is half light, and "furious" put one scream on both faces
+  const lead = `${count} people fighting, caught at the instant it is decided, close together, seen from low down, each with exactly the body their own look gives them, cloth and dust flying`, who = [`On the left, ${f.a.look}`, `On the right, ${f.b.look}`];
+  if (again) return [lead, up(scene.beat), ...who, up(scene.body), `They are in contact: ${scene.beat}`, up(scene.power)].filter(Boolean).join(". ");
+  let out = [lead, up(scene.beat), up(scene.power), ...who, up(scene.body)].filter(Boolean).join(". ");
+  for (const s of [scene.faces, scene.stand, scene.answer, f.place ? `Behind them, ${f.placeLook ? one(f.placeLook, 90) : f.place}` : "", scene.cost, scene.scale].filter(Boolean)) if (out.length + s.length + 2 <= max) out += `. ${up(s)}`;
   return out;
 }
 
@@ -98,11 +104,13 @@ export function battleWords(scene, f, { again = false, max = 860 } = {}) {
 export async function composeBattle(input, { key, cache = null, call = callClaude } = {}) {
   const kept = {}; for (const x of [input.killer, input.victim]) if (x?.id && typeof cache?.[`look:${x.id}`] === "string") kept[x.id] = cache[`look:${x.id}`];
   let f = battleFacts({ ...input, kept }); const at = `battle:${key}`, had = cache?.[at];
-  if (had && typeof had === "object" && had.beat) return { scene: had, facts: f, prompt: battleWords(had, f), composed: true };
+  // §32b: a scene written before a look was filed for one of them is written again, once: the Choirmaster's was written from "thinner than a person should be", and stood him on the balls of his feet
+  if (had && typeof had === "object" && had.beat && Array.isArray(had._looks) && had._looks.join("|") === [f.a.look, f.b.look].join("|")) return { scene: had, facts: f, prompt: battleWords(had, f), composed: true };
   let got = null; try { const { system, user } = battleAsk(f); got = readBattle(await call([{ role: "user", content: user }], { task: "battle-scene", system }), f); } catch (err) { console.warn("[battle] told from the records:", err?.message); }
   if (!got) return { scene: plainBattle(f), facts: f, prompt: battleWords(plainBattle(f), f), composed: false };
   if (cache) { cache[at] = got.scene; for (const [id, l] of Object.entries(got.looks)) cache[`look:${id}`] = l; }
   if (Object.keys(got.looks).length) f = battleFacts({ ...input, kept: { ...kept, ...got.looks } });
+  got.scene._looks = [f.a.look, f.b.look];   // §32b: what it was written from (the kept copy too): a look filed later writes it again
   return { scene: got.scene, facts: f, prompt: battleWords(got.scene, f), composed: true };
 }
 

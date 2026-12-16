@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.37",
+      "date": "2026-12-16",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The whole answer",
+          "summary": "When the storyteller sent its whole telling under a second name, only the opening was shown. Now the whole telling is."
+        },
+        {
+          "kind": "fix",
+          "title": "Fight pictures",
+          "summary": "A fight's caption says what happened. Fighters are drawn with the bodies their own pictures give them, and each face fits who they are."
+        },
+        {
+          "kind": "fix",
+          "title": "Names that start alike",
+          "summary": "Somebody you've met whose name starts like another player's character ('Bryn' and Brynjar) stays their own person."
+        }
+      ]
+    },
+    {
       "version": "2.39.36",
       "date": "2026-12-16",
       "entries": [
@@ -43,7 +64,7 @@
         {
           "kind": "fix",
           "title": "Other players",
-          "summary": "Every player in the side panel has a → to go to them, even somewhere only their game knows. Any \"+N more\" opens to the full list. A friend's character called by a short name (\"Bryn\") is still them, not somebody new."
+          "summary": "Every player in the side panel has a → to go to them, even somewhere only their game knows. Any \"+N more\" opens to the full list. A friend's character the storyteller names by their id is still them, not somebody new."
         }
       ]
     },

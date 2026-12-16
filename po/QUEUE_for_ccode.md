@@ -9,7 +9,7 @@
 
 ## ⛔ OPEN
 
-### ⛔ 2026-12-15 20:20 · §32 FIGHT PICTURES (Erik): THE CAPTION SAYS WHAT HAPPENED; BODIES AS THEIR PICTURES HAVE THEM; NO "FURIOUS"
+### ⛔ 2026-12-15 20:20 · §32 FIGHT PICTURES (Erik): THE CAPTION SAYS WHAT HAPPENED; BODIES AS THEIR PICTURES HAVE THEM; NO "FURIOUS" · ✅ built in CCODE-913, ⬜ Erik to redraw the Choirmaster–Halcyon fight
 - **The caption:** "bested" says who won, not what happened. Build it from the fight's own composition (`beat` + `cost`, in names), then from the news text; "bested" only as a last resort.
 - **Bodies:** `composeBattle` never sees the canon world look (the Choirmaster: "missing lower half, transitions into streaming white light"), so it wrote "balls of his feet". `sheetFightWords` says "everybody seen whole". Give the composer the canon look, and say "exactly the body from their own picture".
 - **Faces:** "a furious fight" put the same scream on both faces. Take each face from the person.

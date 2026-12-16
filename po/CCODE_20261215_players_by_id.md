@@ -18,7 +18,7 @@
   - The tag list holds the other players by their character id.
   - The party block says "on record as <id>" for each one, and tells the storyteller to tag them like anyone on record, never as somebody new and never in npcUpdates.
   - Whatever word a tag ties to them ("Bryn", "the big Norseman") is kept beside their name. It's kept in this game's party bonds, the list the table already shares, before anything asks who a name is, so the next telling that says it plainly is understood too.
-  - At the table, the short of a first name is that player: four letters or more that the first name begins with. That never applies when folding a record away, which still wants the whole name.
+  - ~~At the table, the short of a first name is that player.~~ **Taken out in CCODE-913.** Erik: "Bryn in silas's save is a completely different person and an NPC." A part of a name is never a player.
 - **Any "+N more" opens.** It stays open when the screen is drawn again. This covers:
   - the other players
   - what is still to come
@@ -35,4 +35,4 @@
 
 ## For you
 
-- **A "Bryn" already written down** in Silas's codex stays until it's folded. On Bryn's card, merge → "Brynjar Andyrsson · played by somebody else, here with you" while in the shared scene.
+- ~~Fold "Bryn" into Brynjar.~~ **Wrong (CCODE-913): Bryn Calowell is his own person, a messenger Silas met on day 18. Don't fold him.**

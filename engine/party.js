@@ -462,7 +462,7 @@ export function setEncounterState(scene, characterId, receipt) {
 export const THEIRS = "Narrate the other players' characters freely: their reactions, gestures and short lines. Two things stay their player's. What they have established: never rename what they have named, and keep who somebody is as they have told it. And their big decisions: handing something over, an oath, a yes or no that changes their story, falling for someone. Bring such a moment right up to them, and leave it there for their own turn.";
 
 /** Party block for the GM: who else is here, what they last did, any encounter they're in. */
-export function partyBlockForGM(scene, myCharacterId) {
+export function partyBlockForGM(scene, myCharacterId, met = {}) {
   if (!scene) return null;
   const others = scene.party.filter(m => m.characterId !== myCharacterId);
   if (!others.length) return null;
@@ -506,7 +506,17 @@ export function partyBlockForGM(scene, myCharacterId) {
       + (pool.down ? " IT IS DOWN." : "")
     : "";
   const recent = scene.beats.slice(-4).map(b => `[${b.name}] ${b.summary}`).join("\n");
-  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. ${THEIRS}\nIn the telling, tag them like anyone on record, their whole name or the id above before the | (NAM): ${others.map(m => `[[p:${m.name}|${String(m.name).split(" ")[0]}]]`).join(", ")}. Whatever you call them, they are that player's character: never a new person, and never in npcUpdates.`;   // CCODE-912
+  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. ${THEIRS}\nIn the telling, tag them like anyone on record, their whole name or the id above before the | (NAM): ${others.map(m => `[[p:${m.name}|${String(m.name).split(" ")[0]}]]`).join(", ")}. Whatever you call them, they are that player's character: never a new person, and never in npcUpdates.${lookAlikes(others, met)}`;   // CCODE-912
+}
+
+/** ⛔ ERIK 12-15 (CCODE-913): "Bryn in silas's save is a completely different person and an NPC." Brynjar Andyrsson sat down in Silas's game, where Bryn Calowell
+ *  is a messenger he met on day 18, and the telling took one for the other. Somebody on record whose name starts as a player's does, or the other way round
+ *  (three letters at least), is named apart, once. `met`: the character's npcRegistry. "" when nobody is. Pure. */
+function lookAlikes(others, met = {}) {
+  const first = s => String(s || "").trim().split(/\s+/)[0].toLowerCase(), alike = (a, b) => a.length >= 3 && b.length >= 3 && a !== b && (a.startsWith(b) || b.startsWith(a));
+  const pairs = [];
+  for (const m of others || []) for (const r of Object.values(met || {})) if (r?.name && !r.nameUnknown && alike(first(m.name), first(r.name)) && !pairs.some(p => p[1] === r.name)) pairs.push([m.name, r.name]);
+  return pairs.length ? `\n${pairs.slice(0, 4).map(([p, n]) => `${p} is not ${n}, whom the character has on record.`).join(" ")} Call each by their own name; what one does is never the other's.` : "";
 }
 
 // ---------- transport (thin; every failure degrades to solo play) ----------

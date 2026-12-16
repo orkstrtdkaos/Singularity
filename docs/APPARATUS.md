@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-16 · v2.39.36 · 117 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-16 · v2.39.37 · 117 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -133,7 +133,7 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/how_it_works` | ✅ GATE | 6877 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 6884 | CCODE-285 |
 | `tests/smoke` | ✅ GATE | 3912 | — |
 | `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |
@@ -187,8 +187,8 @@ worthless.
 | `scripts/verify_scene_merge` | 🔧 TOOL+SELFTEST | 8 | BATCH-11 146a live acceptance test (Law 7) |
 | `scripts/bump_version` | 🔧 TOOL+SELFTEST | 6 | SNG-274: the version moves, and it moves in ONE step |
 | `scripts/safe_delete` | 🔧 TOOL+SELFTEST | 5 | CCODE-283 |
+| `scripts/run_tests` | 🔧 TOOL+SELFTEST | 4 | EVERY SUITE RUNS, EVEN AFTER ONE GOES RED |
 | `scripts/roster` | 🔧 TOOL+SELFTEST | 3 | ONE ROSTER, DERIVED, ACROSS SIX FILES THAT MUST NOT BE MERGED |
-| `scripts/run_tests` | 🔧 TOOL+SELFTEST | 3 | EVERY SUITE RUNS, EVEN AFTER ONE GOES RED |
 | `scripts/sizes_inject` | 🔧 TOOL+SELFTEST | 3 | ⛔ THE THIRD INSTANCE OF A DEFECT THIS REPO HAS ALREADY NAMED TWICE |
 | `scripts/skills_inject` | 🔧 TOOL+SELFTEST | 3 | regenerate the derived half of docs/SKILLS |
 | `scripts/apply_changeset` | 🔧 TOOL+SELFTEST | 2 | APPLY A CHANGE SET'S `added` RECORDS TO CONTENT, AND REGISTER THEM |

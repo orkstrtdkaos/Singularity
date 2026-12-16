@@ -965,6 +965,22 @@ export function emptyClaim(turn) {
 
 const PROSE_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG in the Valley of Echoes. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state provided. Reply with PROSE ONLY — no JSON, no lists, no headers.`;
 
+/** ⛔ AEVI F331 (P129, P1; CCODE-913): "The answer was told, and thrown away." The storyteller put the whole telling under `narration_full` and four
+ *  opening sentences under `narration`; the game printed the four and dropped the rest, Motet's answer with it. A field that starts with "narration"
+ *  (any case: `_full`, `Full`, `2`) and holds more than `narration` is the telling: it takes the short one's place, or follows it when it doesn't begin
+ *  with its words. The field stays, so it is still counted as a name the game has no use for. A turn with only `narration` is unchanged. Changes the turn. */
+export function wholeTelling(turn) {
+  if (!turn || typeof turn !== "object" || Array.isArray(turn)) return turn;
+  const short = typeof turn.narration === "string" ? turn.narration.trim() : "";
+  const key = Object.keys(turn).filter(k => k !== "narration" && /^narration/i.test(k) && typeof turn[k] === "string" && turn[k].trim().length > short.length)
+    .sort((a, b) => turn[b].length - turn[a].length)[0];
+  if (!key) return turn;
+  const long = turn[key].trim(), head = s => s.replace(/\s+/g, " ").slice(0, 60).toLowerCase();
+  turn.narration = !short || head(long).startsWith(head(short).slice(0, Math.min(40, head(short).length))) ? long : `${short}\n\n${long}`;
+  turn._tellingFrom = key;
+  return turn;
+}
+
 export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`); CCODE-869: the cached one unless asked
   const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
@@ -986,7 +1002,7 @@ export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {
   let raw = "", meta = null;
   try {
     raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
-    const turn = untagTurn(parseLooseJSON(raw));   // CCODE-822: the names' tags come out here, and nothing after this has one
+    const turn = untagTurn(wholeTelling(parseLooseJSON(raw)));   // CCODE-822: the names' tags come out here, and nothing after this has one; CCODE-913: the telling under another name
     if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
     const used = meta?.usage || null;   // before the rest is asked for: the count is of this telling
     await finishTelling(turn, { raw, userContent, opts: gmOpts });
@@ -1012,7 +1028,7 @@ export async function gmTurn(ctx, { tier = "standard", order = "cheap" } = {}) {
         { role: "assistant", content: String(raw).slice(0, 4000) },
         { role: "user", content: "Your reply was invalid or truncated JSON. Emit the SAME turn again as a single complete valid JSON object only — no fences, no prose outside it." }
       ], retryOpts);
-      const retryTurn = untagTurn(parseLooseJSON(retryRaw));
+      const retryTurn = untagTurn(wholeTelling(parseLooseJSON(retryRaw)));
       if (String(retryTurn.narration || "").trim() && Array.isArray(retryTurn.choices)) {
         return { ok: true, turn: retryTurn, retried: true, shown: shownTo(t) };
       }

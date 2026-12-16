@@ -93,7 +93,33 @@ const SUITES = [
 
 const only = process.argv.slice(2).filter(a => !a.startsWith("-"));
 const quiet = process.argv.includes("--quiet");
-const run = only.length ? SUITES.filter(s => only.some(o => s[0].includes(o))) : SUITES;
+// ✅ ERIK 12-15 (CCODE-913): "we might consider only runing the tests that make sense." `--changed[=<base>]` (base: origin/main) runs the gates
+// every change answers to, and the other suites only when a changed file is one they import, or one their engine modules import. A change to
+// content, schemas or the world adds every suite that loads content; a change to this runner or the baseline runs them all.
+const changedArg = process.argv.find(a => a === "--changed" || a.startsWith("--changed="));
+const ALWAYS = ["import_integrity", "smoke", "parse_probe", "content_ci", "wiring_audit", "schema_census", "how_it_works", "save_fixtures", "changeset_check", "plain_words", "engine_map --check"];
+async function suitesForChange(base) {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const from = spawnSync("git", ["merge-base", base, "HEAD"], { encoding: "utf8" }).stdout.trim() || base;   // what this work changed, not what landed on main since
+  const files = spawnSync("git", ["diff", "--name-only", from], { encoding: "utf8" }).stdout.split(/\r?\n/).filter(Boolean)
+    .concat(spawnSync("git", ["ls-files", "--others", "--exclude-standard"], { encoding: "utf8" }).stdout.split(/\r?\n/).filter(Boolean));
+  const named = (f) => { let t; try { t = readFileSync(f, "utf8"); } catch { return []; }
+    return [...new Set([...t.matchAll(/["`]((?:\.\.?\/)*(?:engine|scripts|tests)\/[\w./-]+\.m?js|(?:\.\.\/)?app\.js)["`]/g)].map(m => m[1].replace(/^(\.\.?\/)+/, ""))
+      .concat([...t.matchAll(/from\s+["`]\.\/([\w-]+\.js)["`]|import\(["`]\.\/([\w-]+\.js)["`]\)/g)].map(m => `engine/${m[1] || m[2]}`)))]; };
+  const all = files.some(f => /^(scripts\/run_tests\.mjs|tests\/suite_baseline\.json|package\.json)$/.test(f)), data = files.some(f => /^(content|schemas|world)\//.test(f));
+  const picked = SUITES.filter(([name, , args]) => {
+    if (all || ALWAYS.includes(name) || files.includes(args[0])) return true;
+    const own = named(args[0]), reach = new Set(own);
+    for (const f of own) if (f.startsWith("engine/") && existsSync(f)) for (const g of named(f)) if (g !== "app.js") reach.add(g);   // app.js named by an engine module is a comment, not an import
+    if (files.some(f => reach.has(f))) return true;
+    return data && /content|headless_content/.test(readFileSync(args[0], "utf8"));
+  });
+  if (!quiet) process.stdout.write(`      --changed against ${base}: ${files.length} file(s) changed, ${picked.length} of ${SUITES.length} suites answer to them\n`);
+  return picked;
+}
+const run = changedArg ? await suitesForChange(changedArg.split("=")[1] || "origin/main") : only.length ? SUITES.filter(s => only.some(o => s[0].includes(o))) : SUITES;
+if (process.argv.includes("--list")) { console.log(run.map(s => s[0]).join("\n")); process.exit(0); }   // which suites a run would be, without running them
+if (process.argv.includes("--rebaseline") && run.length < SUITES.length) { console.log("⛔ a baseline is written from a run of every suite: drop --changed and the names"); process.exit(1); }
 
 const results = [];
 // ✅ 2026-09-12 (Erik: "please explain the 5 minute ratchet necessity... this seems to be slowing us down quite a bit" — "do the plan"):

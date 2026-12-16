@@ -678,7 +678,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |
 | `energyCost` | 414 | `root`×414 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `company.js` |
-| `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `capabilities.js`, `choosing.js` |
+| `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `battlescene.js`, `capabilities.js` |
 | `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `practice.js` |
 | `duration` | 330 | `mechanic`×330 | ✅ READ | `capabilities.js`, `claims.js`, `craftmechanics.js` |
 | `magnitude` | 319 | `mechanic`×319 | ✅ READ | `capabilities.js`, `conditions.js`, `craftmechanics.js` |

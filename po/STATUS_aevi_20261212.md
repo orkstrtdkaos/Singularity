@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–57; last 2026-12-15 21:10 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–58; last 2026-12-15 23:15 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -209,13 +209,18 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.0 | CCODE-847: a person who stays gets skills of their own | ✅ **S46, Maren:** Carol, Sol (three) and Corvane had theirs written within three beats, 3.5–8.5 s after the telling; plain trades at first rank; News says they took them up the same day. Small: the person page doesn't show them |
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
-| main (no bump) | PR #46: your own name isn't a namesake's (F340); a far player's distance is whole (F341); a note that gave a companion away (F342) | ✅ Merged, S57: smoke, how_it_works (7032 ok) and CI green; looked at headless at 1264 and 390 px. ⬜ Live on the site |
+| main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
+| 2.39.42 | CCODE-918: a woman's words stay hers beside Marrow (P134); a one-beat win says it's won (P135) | ◐ **S58:** P134 ✅ over two beats with both of them there. ⬜ P135 needs a chase |
+| 2.39.41 | CCODE-917: crafts, places and creatures say what they are | ⬜ Read in passing on Level Up, S58 (nothing wrong); none compared with its old words |
+| 2.39.39, 2.39.40 | CCODE-915, 916: somebody against you rolls too | ✅ **S58, live:** won against Motet, lost to Egan, each told by who won. ❌ A typed contest is also "hard" (**F346 → P136**); no offered choice names anybody (**F347 → P137**). ⬜ A lie, a race, a helper's |
+| 2.39.38 | CCODE-914: cooled once a scene; a question isn't their work; who is running; a kept promise as past; a craft in the news | ⬜ S58: nobody cooled, no chase, no strike news |
+| main (no bump) | PR #46: your own name isn't a namesake's (F340); a far player's distance is whole (F341); a note that gave a companion away (F342) | ✅ Merged, S57: smoke, how_it_works (7032 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S58 |
 | 2.39.37 | CCODE-913: a telling under another name is kept (P129); fight pictures; "Bryn"; which suites run | ⬜ S57: no second narration field came in nine tellings. Fight pictures: Erik's (redraw the Choirmaster and Halcyon) |
 | 2.39.35 | CCODE-912: every player row has its way there; any "+N more" opens; a player's character by id | ✅ **S57:** the arrows are there (read, not pressed), and "+5 more" opens to all eight. Left: F341, fixed on PR #46. ⬜ "go meet them" pressed, and the party chip's list: the live session's |
 | 2.39.36 | CCODE-910, 911: a chase says what it's for; the opposite people; Marrow stays "it" | ◐ **S57:** the ribbon ✅; both circles ✅ (1264, 768, 390 px). ❌ The "it" repair gave Motet's hand and her line to Marrow (**F339 → P134, P1**) |
 | main (no bump) | PR #45: a lost beat's line in a chase can be read (F337). PR #44: somebody else's work isn't "a reach" for you (F332) | ✅ Merged, S56: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. ⬜ Live on the site |
 | 2.39.34 | CCODE-908, 909: the one list struck; another player's made-up place on their card; Machine jumps to a player | ⬜ Needs two players near each other (the live session's; don't press the jump on Maren) |
-| 2.39.32 | CCODE-903 to 907: Level Up's sums; nothing "closed"; jobs come down; the check catches invented clues | ◐ **S56, Maren:** the false sums are gone ✅; "your own people's… a figurist" is still in the kept reading (look again at level 10); the clue check found three, all real ✅. ⬜ "Describe yourself" read again; ⬜ a posted job coming down |
+| 2.39.32 | CCODE-903 to 907: Level Up's sums; nothing "closed"; jobs come down; the check catches invented clues | ◐ **S56, Maren:** the false sums are gone ✅; "your own people's… a figurist" gone too at level 10 ✅ (S58); the clue check found three, all real ✅. ⬜ "Describe yourself" read again; ⬜ a posted job coming down |
 | 2.39.31 | CCODE-898 to 902: a chase; the same craft twice; a promise in two halves; the news | ✅ **S56:** the chase lets go in one press; Corvane's sheet closed as kept. Left: **F338** (in P127), **F336 → P133**. ⬜ Corvane's second sighting (P128) |
 | 2.39.30 | CCODE-895 to 897: who helped you; whose hands; Power looks | ◐ **S56:** an offered ask is Marrow's roll with its own craft ✅. Cooling ❌ (**F333 → P130**); questions offered as work ❌ (**F334 → P131**). **S57:** a typed ask ❌ (P124, twice); a typed invitation ✅ (P125). Power looks: pictures, Erik's |
 | 2.39.29 | CCODE-889 to 894: a quiet beat's cost; the ground's words; the room kept; the answer to the question | ◐ **S56:** the room stays when a scene closes ✅; "less power in this ground than Pattern-Sense wants" ✅; "-8 against" ✅. ⬜ "Energy −2: the strain of…" (none met) |
@@ -319,20 +324,28 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 58 (2.39.41 and 2.39.42, Maren); details in the log, rows P136 to P139:**
+- **P136 / F346 (P2; first; contests):** a typed act against somebody is "hard" as well, so they count twice (2 of 2). One sentence the storyteller has and the typed act's call doesn't. Done when both acts in the row come back "normal".
+- **P137 / F347 (P3; contests):** 0 of 37 offered choices name anybody against them.
+- **P138 / F348 (P3; crafts):** Made Elegy, used for what it says it does, was charged as new.
+- **P139 / F349 (P3; Level Up):** the suggestion goes on counting points already spent.
+- **P111, F267 again,** one line in the log.
+- *Fixed on PR #47:* F344, F345.
+
 **From Session 57 (2.39.37, Maren and the test character); details in the log, rows P134, P135:**
-- **P134 / F339 (P1; first; pronouns):** the new repair that keeps Marrow "it" rewrites a woman's words: Motet's hand became "its hand", and "she says" became "it says". One function, with the failing sentence in the row. Done when that sentence comes back unchanged.
-- **P124 again (P2; whose dice):** typed, "I ask Marrow to read…" and "Marrow, will you read…" both roll the player's dice and take her energy. Done when both are Marrow's.
+- ✅ *2.39.42, two clean beats in S58.* **P134 / F339 (P1; first; pronouns):** the new repair that keeps Marrow "it" rewrites a woman's words: Motet's hand became "its hand", and "she says" became "it says". One function, with the failing sentence in the row. Done when that sentence comes back unchanged.
+- **P124 again (P2; whose dice):** typed, "I ask Marrow to read…" and "Marrow, will you read…" both roll the player's dice and take her energy. Done when both are Marrow's. *◐ S58: one typed "I ask Marrow plainly… find the next mark" was Marrow's.*
 - **P109 again (P1; places):** a road refused in Session 53 is still on her map, and caught a new telling: 2.2 days to a path in her own town. Done when a place she never went to, and said Stay to, is forgotten.
-- **P135 / F343 (P3; a chase):** won in one beat, the receipt says "you're gaining".
+- *Built in 2.39.42; ⬜ to see.* **P135 / F343 (P3; a chase):** won in one beat, the receipt says "you're gaining".
 - **P130, P127 again,** one line each in the log.
 - *Fixed on PR #46:* F340, F341, F342.
 
 **From Session 56 (2.39.34, Maren); details in the log, rows P129 to P133:**
 - *Built in 2.39.37; ⬜ to see.* **P129 / F331 (P1):** the storyteller sent the telling under `narration_full`; the game printed the four opening sentences and threw the answer away. Done when that turn shows the whole telling.
-- **P130 / F333 (P2; regard, P92's other half):** one evening cooled Sol twice, for wants written to fit. 19 up, 30 down on this save. Done when a scene cools somebody once, and only against a want already known.
-- **P131 / F334 (P2; whose dice, after P124):** "…and say what the mark looked like", and "stand the count with you tomorrow", are offered as the person's work, with any craft they have.
-- **P127 / F338 (P3; what is left):** the one chasing reads "you get away clean"; the storyteller isn't told who is being chased.
-- **P132 / F335, P133 / F336 (P3):** a kept promise handed on as a plan; a craft in the news that links to a town, and one sentence used twice.
+- *Built in 2.39.38; ⬜ to see.* **P130 / F333 (P2; regard, P92's other half):** one evening cooled Sol twice, for wants written to fit. 19 up, 30 down on this save. Done when a scene cools somebody once, and only against a want already known.
+- *Built in 2.39.38; ⬜ to see.* **P131 / F334 (P2; whose dice, after P124):** "…and say what the mark looked like", and "stand the count with you tomorrow", are offered as the person's work, with any craft they have.
+- *Built in 2.39.38; ⬜ to see.* **P127 / F338 (P3; what is left):** the one chasing reads "you get away clean"; the storyteller isn't told who is being chased.
+- *Built in 2.39.38; ⬜ to see.* **P132 / F335, P133 / F336 (P3):** a kept promise handed on as a plan; a craft in the news that links to a town, and one sentence used twice.
 - *Fixed on PRs #44 and #45:* F332, F337. **P104 again,** one line in the log.
 
 **From Session 55 (2.39.27, Maren); details in the log, rows P124 to P128:**

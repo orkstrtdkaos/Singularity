@@ -8,7 +8,7 @@
   "whyHere": "You put down the blade, or you were sent away from it, or you are looking for a line worth holding that isn't theirs.",
   "background": "war_leader",
   "level": 3,
-  "xp": 218,
+  "xp": 223,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -69,9 +69,9 @@
   },
   "attunement": 3,
   "maxHealth": 56,
-  "health": 56,
+  "health": 55,
   "maxEnergy": 118,
-  "energy": 118,
+  "energy": 113,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -241,133 +241,157 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Haul the freed prop-rope in with the second crewman and coil it before the swell takes it",
+        "summary": "Brynjar hauled in the freed prop-rope with the second crewman and lost the last fathom to the swell before it was recovered; the grey keel rides free and casts off north.",
+        "narration": "You take the freed rope from the second crewman's hands and haul it in, hand over hand, wet and heavy with estuary water, while he works the loose coils into a flat loop on the stern planking. The swell is lifting the keel in longer swings now, and the rope wants to go with it. You get most of it. The last fathom slips through your grip, drags a hard line across your palm, and trails over the side before the crewman snatches the end and hauls it back, swearing low. He does not thank you, and he does not curse you either. He coils on.\n\nThe elder is at the stern frame with his back to you, reading the estuary mouth, where the white is showing in the grey. The lamp swings once on its hook. Freki wades up the hull's flank in the shallows and shakes mud from his coat, then plants himself between your boots and the stern rail, ears forward, watching the bank slide away. Down the bank, Wren has her prop shouldered again and does not look up. Tamsin is at her own hull. Aldous has his arms unfolded and his lamp held a little higher than he needs to.\n\nYour palm stings where the rope took the skin, and your breath is coming harder than the work should cost. The coil lies flat and ready, the keel rides free, and nobody has told you where to stand. The elder's eyes come off the estuary for the length of one breath and rest on you, then go back to the water.",
+        "degree": "partial",
+        "at": "2026-12-16T00:06:18.000Z",
+        "day": 8
       }
     ],
     "lastTurn": {
-      "narration": "You do not shout. You call them in low and flat, the way you once steadied a line, and they turn to you because the voice asks nothing and promises only the count. The elder first, then the second crewman, then Wren, who has left her prop to listen. \"One count,\" you say. \"On the lift. Not before it, not after.\" You set your boots wide in the mud, put your shoulder to the stern quarter, and tell each of them where to stand. The elder takes the frame. The second crewman takes the rope-turn at the prop. You take the weight.\n\nThen you wait with them. The swell comes up under the hull, a finger's width, and you feel it through your shoulder, the keel going light for a breath. \"Now,\" you say. They heave as one body. The turn of rope jerks free of the prop-frame with a wet crack, the mud lets go of her with a long sucking groan, and the grey keel slides a full arm's length down the bank and floats. Nobody had to hold you up. The line held because you held it.\n\nSomething settles in you as she goes. You know now what the count was: a way of lending your footing to people who had none, and it has the shape of a thing you could do again. The elder looks at you for the first time without weighing you. Freki is already wading to the stern, shaking mud from his coat. Down the bank, Aldous unfolds his arms at his lamp, and Tamsin straightens from her own hull and watches the keel ride. The crewmen are not waiting any longer. The elder jerks his chin at the stern planking and starts to haul in the slack.\n\n*✦ New technique discovered: **The Single Count** — it's yours now, ready to use.*\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "sceneSummary": "Brynjar steadied the grey keel's crew on a single count and floated her off the mud; the elder let him aboard for the northward run.",
+      "narration": "You take the freed rope from the second crewman's hands and haul it in, hand over hand, wet and heavy with estuary water, while he works the loose coils into a flat loop on the stern planking. The swell is lifting the keel in longer swings now, and the rope wants to go with it. You get most of it. The last fathom slips through your grip, drags a hard line across your palm, and trails over the side before the crewman snatches the end and hauls it back, swearing low. He does not thank you, and he does not curse you either. He coils on.\n\nThe elder is at the stern frame with his back to you, reading the estuary mouth, where the white is showing in the grey. The lamp swings once on its hook. Freki wades up the hull's flank in the shallows and shakes mud from his coat, then plants himself between your boots and the stern rail, ears forward, watching the bank slide away. Down the bank, Wren has her prop shouldered again and does not look up. Tamsin is at her own hull. Aldous has his arms unfolded and his lamp held a little higher than he needs to.\n\nYour palm stings where the rope took the skin, and your breath is coming harder than the work should cost. The coil lies flat and ready, the keel rides free, and nobody has told you where to stand. The elder's eyes come off the estuary for the length of one breath and rest on you, then go back to the water.",
+      "sceneSummary": "Brynjar hauled in the freed prop-rope with the second crewman and lost the last fathom to the swell before it was recovered; the grey keel rides free and casts off north.",
       "choices": [
         {
-          "label": "Climb aboard over the stern and take your place on the deck-room as promised",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "travel",
-            "help"
-          ],
-          "spend": "conserve",
-          "trivial": true,
-          "_n": 0
-        },
-        {
-          "label": "Haul the freed prop-rope in with the second crewman and coil it before the swell takes it",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "help",
-            "craft"
-          ],
-          "spend": "conserve",
-          "ownWork": "trade",
-          "_n": 1
-        },
-        {
-          "label": "Offer the elder the rest of the duck and coot now that she floats, and ask where the grey keel makes landfall",
+          "label": "Ask the elder where he wants you for the run out through the estuary mouth",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
             "negotiate",
-            "persuade"
+            "careful"
           ],
+          "abilityId": null,
           "spend": "conserve",
-          "_n": 2
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
         },
         {
-          "label": "Turn back to the bank and look once more along the Mudrun road for any sign of Ragnar before the keel casts off",
+          "label": "Take the stern sweep from the second crewman and hold her head to the channel until she clears the bar",
+          "attribute": "physical",
+          "subAttribute": "strength",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "lead",
+            "endure"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Read the swell and the white water at the estuary mouth to judge how rough the crossing out will be",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
           "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "study"
+          ],
+          "abilityId": "order_sense",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Look back along the bank to see whether anyone on the Mudrun saw which way Ragnar went",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
             "scout",
             "careful"
           ],
+          "abilityId": null,
           "spend": "conserve",
-          "_n": 3
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "from": "reach"
         }
       ],
-      "deeds": [
-        {
-          "description": "Steadied a failing crew with a single count and floated the stuck grey keel off the Mudrun mud",
-          "tags": [
-            "valor",
-            "leadership"
-          ],
-          "weight": 1,
-          "communityId": "valley.millbrook"
-        }
-      ],
+      "deeds": [],
       "characterDeltas": {
-        "xp": 8
+        "health": -1,
+        "energy": 0,
+        "xp": 2
       },
-      "ledgerEvents": [
-        {
-          "what": "Brynjar floated the grey keel off the Mudrun mudbank by steadying her crew on a single count",
-          "tags": [
-            "help",
-            "leadership"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": false
-        }
-      ],
+      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "brynjar-andyrsson-thread",
-          "note": "Floated the grey keel off the mud and secured deck-room north; the road to Javiksholm opens."
+          "note": "Aboard the grey keel as she casts off north from the Mudrun; the road toward Javiksholm and Kjotve opens."
         }
       ],
+      "stageOps": [],
       "scene": {
-        "setting": "Outdoors at first light at the stern of the grey keel on the Mudrun mudbank. The keel is now afloat in the lifting tide, her stern lamp lit, slate-silver light on the estuary. The fire behind is cold, the mud slick, the air wet and cold.",
+        "setting": "Outdoors at first light at the stern of the grey keel as she floats off the Mudrun mudbank. The tide is lifting, the stern lamp lit, slate-silver light on the estuary, swell showing white at the mouth. The fire behind is cold. The air is wet and cold.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Freki",
-            "state": "wading to the stern, shaking mud from his coat"
+            "state": "stands at the stern rail, mud shaken from his coat, watching the bank recede"
           },
           {
-            "name": "the grey keel's elder crewman",
-            "state": "hauling in slack at the stern, looking at you without weighing you"
+            "name": "Torvald Brannock Heath",
+            "state": "at the stern frame, reading the estuary mouth"
           },
           {
             "name": "the grey keel's second crewman",
-            "state": "freed from the rope-turn, coiling line"
+            "state": "coiling the recovered rope flat on the stern planking"
           },
           {
             "name": "Wren Fenwick",
-            "state": "back at her prop down the bank, watching the keel ride"
+            "state": "down the bank hauling her prop, not looking up"
           },
           {
             "name": "Tamsin Reedwright",
-            "state": "straightened from her own hull, watching the grey keel float"
+            "state": "at her own hull on the bank"
           },
           {
             "name": "Aldous Fenwick",
-            "state": "at his lamp, arms unfolded"
+            "state": "on the bank at his lamp, arms unfolded"
           }
         ],
         "objects": [
           "the grey keel, afloat",
           "the stern lamp",
-          "the freed prop-rope",
+          "the coiled prop-rope",
           "Waterskin",
           "Traveler's Pack",
           "Hand-Axe",
@@ -383,119 +407,61 @@
           "op": "update",
           "npcId": "grey-keel-elder",
           "here": true,
-          "note": "Watched you steady his crew on a single count and float the keel; he looks at you now without weighing you.",
-          "learned": [
-            "took the count and the weight of the stern quarter, and held it",
-            "has quiet authority over a crew"
-          ],
-          "skillsObserved": [
-            "leadership under pressure"
-          ]
+          "note": "Eyes on the estuary mouth as the keel rides free; has not yet said where he wants you.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "mudrun-prop-girl",
+          "here": true,
+          "note": "Back at her prop down the bank, not looking up."
         },
         {
           "op": "update",
           "npcId": "mudrun-mallet-woman",
           "here": true,
-          "note": "Watched the grey keel ride free of the mud from her own hull.",
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "to see the grey keel off the mud and on her way north",
-            "did": "you gave the crew one clean count and floated her off"
-          }
-        },
-        {
-          "op": "update",
-          "npcId": "mudrun-stooped-man",
-          "here": true,
-          "note": "Unfolded his arms at his lamp as the keel floated.",
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "his brother's boat to sail north at first light",
-            "did": "you floated the grey keel off the mud before the swell made it impossible"
-          }
+          "note": "At her own hull on the bank."
         }
       ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "The grey keel is afloat off the Mudrun mudbank; Brynjar steadied her crew on one count and she slid free of the mud, and the elder crewman now lets him aboard for the northward run.",
-          "by": "Brynjar",
-          "to": "the grey keel",
-          "at": "the Mudrun mudbank"
-        }
-      ],
-      "threadOps": [
-        {
-          "op": "clue",
-          "id": "m9",
-          "clue": 1
-        }
-      ],
-      "discovery": {
-        "name": "The Single Count",
-        "description": "A steadying word that gathers a wavering crew onto one moment of effort, so every hand lands together. It lends your footing to those beside you; it does not multiply their strength, and a crew that does not trust the voice will not move on it."
-      },
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a few moments hauling and pushing off the mud at first light"
+        "why": "hauling the rope as the keel lifts and casts off"
       },
-      "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        },
-        {
-          "k": "p",
-          "id": "mudrun-stooped-man",
-          "name": "Aldous Fenwick",
-          "said": "Aldous",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "mudrun-mallet-woman",
-          "name": "Tamsin Reedwright",
-          "said": "Tamsin",
-          "card": "npc"
-        }
-      ]
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors at first light at the stern of the grey keel on the Mudrun mudbank. The keel is now afloat in the lifting tide, her stern lamp lit, slate-silver light on the estuary. The fire behind is cold, the mud slick, the air wet and cold.",
+      "setting": "Outdoors at first light at the stern of the grey keel as she floats off the Mudrun mudbank. The tide is lifting, the stern lamp lit, slate-silver light on the estuary, swell showing white at the mouth. The fire behind is cold. The air is wet and cold.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Freki",
-          "state": "wading to the stern, shaking mud from his coat"
+          "state": "stands at the stern rail, mud shaken from his coat, watching the bank recede"
         },
         {
-          "name": "the grey keel's elder crewman",
-          "state": "hauling in slack at the stern, looking at you without weighing you"
+          "name": "Torvald Brannock Heath",
+          "state": "at the stern frame, reading the estuary mouth"
         },
         {
           "name": "the grey keel's second crewman",
-          "state": "freed from the rope-turn, coiling line"
+          "state": "coiling the recovered rope flat on the stern planking"
         },
         {
           "name": "Wren Fenwick",
-          "state": "back at her prop down the bank, watching the keel ride"
+          "state": "down the bank hauling her prop, not looking up"
         },
         {
           "name": "Tamsin Reedwright",
-          "state": "straightened from her own hull, watching the grey keel float"
+          "state": "at her own hull on the bank"
         },
         {
           "name": "Aldous Fenwick",
-          "state": "at his lamp, arms unfolded"
+          "state": "on the bank at his lamp, arms unfolded"
         }
       ],
       "objects": [
         "the grey keel, afloat",
         "the stern lamp",
-        "the freed prop-rope",
+        "the coiled prop-rope",
         "Waterskin",
         "Traveler's Pack",
         "Hand-Axe",
@@ -506,15 +472,14 @@
         "the keel is afloat and casting off for the north; you have deck-room, no berth, no pay"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 7,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 8,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -576,14 +541,14 @@
         "s2"
       ],
       "progress": [
-        "Brynjar left the carters' fire and pressed on up the coast road toward the Mudrun and a northbound boat.",
         "Brynjar kept to the coast road past the fork and reached the Mudrun's mouth by evening, the northbound boats in sight.",
         "Brynjar reached the Mudrun's mouth at evening, filled his waterskin at a clean run, and is looking over the northbound boats.",
         "Turned away by every Mudrun crew; the boats leave at first light and Brynjar has no berth yet.",
         "Offered to guard every hull on the Mudrun mudbank through the night for a berth; refused by the crews. Still no passage north, and the boats leave at first light.",
         "The Mudrun crews were fed from the hunt; one brother's boat sails north at first light, the grey keel.",
         "Won deck-room on the grey keel for the northward run from the Mudrun, with no berth and no pay.",
-        "Floated the grey keel off the mud and secured deck-room north; the road to Javiksholm opens."
+        "Floated the grey keel off the mud and secured deck-room north; the road to Javiksholm opens.",
+        "Aboard the grey keel as she casts off north from the Mudrun; the road toward Javiksholm and Kjotve opens."
       ],
       "aliases": [],
       "startedAt": "2026-07-19T16:06:41.716Z",
@@ -1223,7 +1188,8 @@
         "[d7] Ate with you at the fire and pointed you to her neighbour's brother at the grey keel.",
         "[d8] Down at her own hull as the lines come off; does not look up.",
         "[d8] At her own hull, not watching you push.",
-        "[d8] Watched the grey keel ride free of the mud from her own hull."
+        "[d8] Watched the grey keel ride free of the mud from her own hull.",
+        "[d8] At her own hull on the bank."
       ],
       "knownFacts": [
         "knows every crew on the Mudrun bank"
@@ -1244,7 +1210,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 4,
+      "met": 5,
       "regard": {
         "days": [
           8
@@ -1406,7 +1372,8 @@
         "[d7] Ate a drumstick standing, one eye on Freki.",
         "[d8] Hauling a prop and watching Freki.",
         "[d8] Stopped hauling to watch you slip in the mud.",
-        "[d8] Went back to hauling her prop hard; no longer watching you."
+        "[d8] Went back to hauling her prop hard; no longer watching you.",
+        "[d8] Back at her prop down the bank, not looking up."
       ],
       "knownFacts": [],
       "skillsObserved": [
@@ -1429,7 +1396,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 4,
+      "met": 5,
       "craftsAsked": {
         "hull-propping": 168
       },
@@ -1495,7 +1462,8 @@
         "[d8] Took the duck and the coot and granted you deck-room, not a berth, to push and bail as ordered.",
         "[d8] Told you to push only on the rock after your first heave failed; short with you, but still giving you the chance.",
         "[d8] Watched your second push fail on the wrong beat; told you not yet, eyes on the estuary and the prop.",
-        "[d8] Watched you steady his crew on a single count and float the keel; he looks at you now without weighing you."
+        "[d8] Watched you steady his crew on a single count and float the keel; he looks at you now without weighing you.",
+        "[d8] Eyes on the estuary mouth as the keel rides free; has not yet said where he wants you."
       ],
       "knownFacts": [
         "took the count and the weight of the stern quarter, and held it",
@@ -1517,7 +1485,7 @@
         "locationId": "gen-the-coast-road-toward-the-mudrun",
         "day": 8
       },
-      "met": 3,
+      "met": 4,
       "craftsAsked": {
         "leadership under pressure": 168
       },
@@ -1932,7 +1900,7 @@
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-16T00:01:08.027Z",
+    "lastSharedReadAt": "2026-12-16T00:05:24.873Z",
     "lastTickWorldDay": 169,
     "lastCanonWorldDay": 169,
     "lastGenCount": 4056,
@@ -2046,7 +2014,7 @@
         "lastOutcome": "problem"
       }
     },
-    "turnsSinceOffer": 24,
+    "turnsSinceOffer": 25,
     "recentOffers": [
       {
         "thing": "Maret beginning to open — the shape of what she carries is about to become real",
@@ -8097,8 +8065,8 @@
           "encounterId": "beast_pale_reader",
           "name": "a pale reader"
         },
-        "addedDay": 4,
-        "locationId": "the_crossing"
+        "addedDay": 8,
+        "locationId": "gen-the-coast-road-toward-the-mudrun"
       },
       {
         "source": "threat-attack",
@@ -10883,17 +10851,17 @@
     ]
   },
   "tendencies": {
-    "leadership": 4.552683213644219,
-    "cerebral": 7.192302685079601,
-    "strategic": 8.683609899857935,
-    "ruthless": 0.6533133113215772,
-    "social": 9.601404075338117,
-    "cautious": 13.424014989931592,
-    "generous": 4.022123539821314,
-    "patient": 1.555627377945772,
-    "risky": 0.6502471642142047,
-    "craft": 1.6006440805403597,
-    "carousing": 1.6757201046876522
+    "leadership": 4.438866133303113,
+    "cerebral": 7.012495117952611,
+    "strategic": 8.466519652361486,
+    "ruthless": 0.6369804785385378,
+    "social": 9.361368973454663,
+    "cautious": 13.088414615183302,
+    "generous": 4.921570451325781,
+    "patient": 1.5167366934971278,
+    "risky": 0.6339909851088495,
+    "craft": 2.560627978526851,
+    "carousing": 1.633827102070461
   },
   "aptitudes": [
     "silver_tongue",
@@ -10901,7 +10869,7 @@
     "stalwart",
     "banner"
   ],
-  "actionCount": 85,
+  "actionCount": 86,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12063,8 +12031,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797379282928,
-  "rev": 401,
+  "updatedAt": 1797379578000,
+  "rev": 404,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12643,7 +12611,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 52,
+    "the_center": 53,
     "the_palelands": 3
   },
   "practice": {
@@ -12893,10 +12861,10 @@
     {
       "id": "sess-9",
       "startedAt": "2026-12-15T23:23:10.261Z",
-      "lastAt": "2026-12-15T23:46:23.163Z",
+      "lastAt": "2026-12-16T00:06:17.986Z",
       "startDay": 168,
-      "endDay": 168,
-      "beats": 22
+      "endDay": 169,
+      "beats": 23
     }
   ],
   "_pendingArrival": null,
@@ -12912,21 +12880,21 @@
     "at": "2026-09-09T20:47:47.388Z"
   },
   "_opEmitted": {
-    "sceneSummary": 83,
-    "choices": 83,
-    "scene": 83,
-    "npcUpdates": 67,
+    "sceneSummary": 84,
+    "choices": 84,
+    "scene": 84,
+    "npcUpdates": 68,
     "placeUpdates": 8,
     "generateRequest": 4,
     "moveTo": 13,
-    "timeOps": 74,
+    "timeOps": 75,
     "codexUpdates": 47,
-    "sceneEnded": 35,
-    "characterDeltas": 43,
+    "sceneEnded": 36,
+    "characterDeltas": 44,
     "offer": 9,
     "deeds": 3,
     "standingOps": 1,
-    "questUpdates": 20,
+    "questUpdates": 21,
     "stageOps": 2,
     "factUpdates": 6,
     "names": 16,
@@ -12938,7 +12906,7 @@
     "discovery": 1,
     "_suggest": 1
   },
-  "_opTurns": 83,
+  "_opTurns": 84,
   "_opLedger": {
     "offer": {
       "applied": 10,
@@ -13067,7 +13035,7 @@
   "skillUses": {
     "negotiate": 14,
     "careful": 18,
-    "help": 6,
+    "help": 7,
     "plan": 4,
     "guard": 2,
     "sustain": 3,
@@ -13083,7 +13051,7 @@
     "analyze": 1,
     "persuade": 3,
     "risky": 1,
-    "craft": 2,
+    "craft": 3,
     "gamble": 2,
     "defend": 1,
     "command": 1
@@ -13368,7 +13336,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 4
@@ -13424,9 +13392,9 @@
       },
       "lastVerb": "crusade",
       "lastVerbDay": 8,
-      "losses": 0,
-      "lossFrom": null,
-      "lossHow": null,
+      "losses": 1,
+      "lossFrom": "power_harvest_hand",
+      "lossHow": "feud",
       "lost": {
         "0": 32
       },
@@ -13439,7 +13407,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_grand_lattice": {
@@ -13472,7 +13440,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_deepwood_moot": {
@@ -13530,7 +13498,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_the_ceaseless": {
@@ -13543,7 +13511,7 @@
         "0": 22
       },
       "shrankDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_long_choir": {
@@ -13584,7 +13552,7 @@
     "power_wayhouse_compact": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 4
@@ -13596,7 +13564,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 4
@@ -13632,7 +13600,7 @@
     "power_the_ones_called": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 4
@@ -13640,7 +13608,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 4
@@ -13648,7 +13616,7 @@
     "power_anvilhall": {
       "lastVerb": "recruit",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -13682,7 +13650,7 @@
     "power_windspire": {
       "lastVerb": "recruit",
       "lastVerbDay": 8,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_coral_court": {
@@ -13771,9 +13739,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 14,
+    "acts": 15,
     "sent": {
-      "scene": 13,
+      "scene": 14,
       "journey": 1
     },
     "missed": 1,
@@ -13797,7 +13765,7 @@
         "over": true
       }
     },
-    "n": 22,
+    "n": 23,
     "since": "2026-12-15T23:26:35.639Z",
     "beats": 7,
     "asked": 7,
@@ -13906,17 +13874,17 @@
       }
     ]
   },
-  "_ideaAgo": 5,
-  "_safeFor": 1,
+  "_ideaAgo": 6,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 22,
-    "choices": 79,
-    "fitting": 48,
-    "hardestFits": 11,
-    "hard": 19,
-    "withCompany": 22,
+    "turns": 23,
+    "choices": 82,
+    "fitting": 51,
+    "hardestFits": 12,
+    "hard": 20,
+    "withCompany": 23,
     "theirs": 5,
-    "reach": 2
+    "reach": 3
   },
   "_choiceLed": [
     "",
@@ -13925,11 +13893,11 @@
   ],
   "_namesTold": {
     "since": "2026-12-15T23:23:10.257Z",
-    "read": 22,
+    "read": 23,
     "found": 0,
     "last": []
   },
-  "_sincePair": 27,
+  "_sincePair": 28,
   "filmsUnlocked": {
     "film_arcs_and_powers": 168,
     "film_breaking_building": 168,
@@ -14233,7 +14201,7 @@
         "the keel is afloat and casting off for the north; you have deck-room, no berth, no pay"
       ],
       "day": 8,
-      "beats": 2,
+      "beats": 3,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
       "seen": 8,
@@ -14308,21 +14276,6 @@
   ],
   "_caseNo": 9,
   "storyBefore": [
-    {
-      "player": "Bank the fire, shoulder the pack, and keep on up the coast road toward the Mudrun",
-      "summary": "Brynjar banked the carters' fire and walked on up the coast road toward the Mudrun, coming to a fork where Freki caught something in the alders.",
-      "narration": "You kick the coals apart and stamp them flat, then pour the dregs of the mess tin over what still glows until the hiss stops. Freki is already on his feet and facing up the road before you have the pack's straps cinched.\n\nThe coast road runs on past the cairn through marsh grass bent flat by the wind, rutted clay with standing water in the low wheel-tracks. The estuary shows between the reeds as a long grey shine, and the wind off it brings mud, weed and a thin salt cold. You walk the Hard Mile pace again, steady and unlovely, with your belly quieter than it was this morning. The sea-beet is doing its work, and the road feels shorter for it. A mile on, the first heron you have seen lifts out of a ditch and flaps off low over the water. Freki watches it go and does not give chase.\n\nBy the time the sun has climbed past its midmorning slant, the road forks around a broken post. One rut bends left toward a stand of black alder, where the ground smells wetter and there is a low, regular knocking you cannot place. The other keeps straight along the water. Freki stops at the fork with one forepaw lifted, nose working toward the alder.",
-      "at": "2026-12-15T23:33:13.211Z",
-      "day": 6,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Freki",
-          "said": "Freki"
-        }
-      ]
-    },
     {
       "player": "Keep to the water road and hold the pace until the Mudrun",
       "summary": "Brynjar left the fork and walked the coast road on to the Mudrun's mouth at evening, the Hard Mile pace carrying him the whole way.",
@@ -14706,7 +14659,6 @@
     "level": 3,
     "beat": 85
   },
-  "_caseAside": "m9 clue 1 is still to be found: the telling said it wasn't so (\"The crewmen are not waiting any longer.\"). It is found when a telling shows it as it is, and not before.",
   "refPicture": {
     "go": 1,
     "waits": null,

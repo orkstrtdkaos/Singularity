@@ -76,7 +76,7 @@
   "maxHealth": 61,
   "health": 61,
   "maxEnergy": 131,
-  "energy": 91,
+  "energy": 88,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1413,7 +1413,7 @@
         "worldDay": 168
       },
       "mintedWorldDay": 168,
-      "relationship": 1,
+      "relationship": 0,
       "history": [
         "[d8] Counted the light boat from the bow in the same terms Brynjar read it: one man, riding light, no second shadow; did not turn from the water ahead.",
         "[d8] Turned from the bow to look down the keel at Brynjar and asked which way he was calling it before touching the sheet.",
@@ -1543,17 +1543,6 @@
           {
             "day": 8,
             "scene": "7:8",
-            "turn": 29,
-            "did": "served",
-            "by": 0,
-            "how": "you called out two watchers on the north slipway",
-            "want": "to know what happens around his boat and crew",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
-          {
-            "day": 8,
-            "scene": "7:8",
             "turn": 31,
             "did": "served",
             "by": 0,
@@ -1670,6 +1659,17 @@
             "want": "to hear every word the man says and watch his hands the whole time",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 8,
+            "scene": "9:8",
+            "turn": 49,
+            "did": "crossed",
+            "by": -1,
+            "how": "you called the landing order wrong, and now ask him to fix it",
+            "want": "to hear the oarsman's answer straight before the keel moves one length closer",
+            "from": "mind",
+            "secret": true
           }
         ],
         "against": {
@@ -12290,8 +12290,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797381790555,
-  "rev": 532,
+  "updatedAt": 1797381794445,
+  "rev": 534,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12877,7 +12877,7 @@
     "schemaVersion": 1,
     "uses": {
       "order_sense": 5,
-      "read_the_fight": 15,
+      "read_the_fight": 16,
       "long_road": 2,
       "stand": 4,
       "held_line": 4,
@@ -12888,12 +12888,12 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 21
+        "progress": 22
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 21
+        "progress": 22
       }
     ],
     "lastUsed": {
@@ -14296,9 +14296,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 37,
+    "acts": 38,
     "sent": {
-      "scene": 36,
+      "scene": 37,
       "journey": 1
     },
     "missed": 1,
@@ -14324,14 +14324,14 @@
     },
     "n": 49,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 33,
-    "asked": 33,
+    "beats": 34,
+    "asked": 34,
     "failed": 0,
-    "ms": 56948,
-    "read": 50301,
-    "wrote": 3947,
+    "ms": 58688,
+    "read": 51842,
+    "wrote": 4056,
     "up": 7,
-    "down": 4,
+    "down": 5,
     "held": 11,
     "talk": 1,
     "moves": [
@@ -14602,6 +14602,19 @@
         "how": "you held the shield low and read the man's body for tells",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 1,
+        "by": -1,
+        "now": 0,
+        "want": "to hear the oarsman's answer straight before the keel moves one length closer",
+        "how": "you called the landing order wrong, and now ask him to fix it",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [
@@ -15926,38 +15939,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 21,
+    "asked": 22,
     "failed": 0,
-    "ms": 24476,
-    "read": 65363,
-    "wrote": 889,
-    "gave": 114,
-    "untold": 17,
+    "ms": 25718,
+    "read": 68684,
+    "wrote": 934,
+    "gave": 120,
+    "untold": 18,
     "over": 4,
     "last": [
-      {
-        "at": "2026-12-16T00:38:17.161Z",
-        "ms": 1025,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Torvald Brannock Heath: Declined to ease the sheet on a bare order; asked Brynjar for his reason before slowing the…"
-          },
-          {
-            "text": "The bare-headed man in the light boat says Ragnar is waiting north of the grey keel, and will give Ragnar's second…"
-          },
-          {
-            "text": "Torvald Brannock Heath: Counted the light boat from the bow in the same terms Brynjar read it: one man, riding light…",
-            "untold": true
-          },
-          {
-            "text": "Freki read the scent of the light boat astern and settled calm, neither warning nor growling, which Torvald marked…"
-          },
-          {
-            "text": "Torvald Brannock Heath: Heard Brynjar name Ragnar's word and the first landing, but no reason; held the sheet and…"
-          }
-        ]
-      },
       {
         "at": "2026-12-16T00:39:36.933Z",
         "ms": 926,
@@ -16074,20 +16064,46 @@
             "untold": true
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:43:24.982Z",
+        "ms": 1242,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Torvald Brannock Heath: Turned aft at the botched count and held the sheet, asking for the second landing's depth…"
+          },
+          {
+            "text": "Ragnar Solmyr left before first light and drew pursuit west on purpose, to keep it off Brynjar's road; he changed the…"
+          },
+          {
+            "text": "Brynjar gave Torvald the plain reason for slowing: the light boat's man carries Ragnar's second word, which names…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Heard Brynjar name Ragnar's word and the first landing, but no reason; held the sheet and…",
+            "untold": true
+          },
+          {
+            "text": "Brynjar called the keel in for the second landing and botched the count; Torvald refused to drive in blind and asked…"
+          },
+          {
+            "text": "The light boat's oarsman is unarmed and alone. Nothing is hidden in the boat, his hands stay on the oars, and he ships…"
+          }
+        ]
       }
     ]
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 20,
+    "asked": 21,
     "failed": 0,
-    "ms": 35323,
-    "read": 57079,
-    "wrote": 2161,
+    "ms": 39276,
+    "read": 60532,
+    "wrote": 2484,
     "against": 1,
-    "out": 10,
+    "out": 11,
     "untold": 0,
-    "dropped": 9,
+    "dropped": 11,
     "log": [
       {
         "day": 8,
@@ -16200,15 +16216,27 @@
         "why": "Reveals Torvald's read of the oarsman's body language, which line 2 says Torvald keeps back from Brynjar.",
         "secret": true,
         "told": true
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T00:43:14.445Z",
+        "kind": "out",
+        "words": "You call the order to put in at the second landing, and the count comes out of you wrong. It lands a breath late and a note flat",
+        "so": "Torvald Brannock Heath keeps back, and Brynjar Andyrsson doesn't know: that I am slower on wet deck than I was ten years ago, and I know it.",
+        "why": "This reveals Brynjar is slower, less certain in his calling. Line 1 says Torvald keeps back that Brynjar is slower on wet deck and knows it.",
+        "secret": true,
+        "told": true
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T00:43:14.445Z",
+        "kind": "new",
+        "words": "the oarsman sits with his oars shipped and his palms open, watching how you answer",
+        "thread": "m19",
+        "so": "Torvald wants to know whether the landing changed because Ragnar changed his plan or because someone got to the oarsman first"
       }
     ],
     "refused": [
-      {
-        "day": 8,
-        "kind": "out",
-        "words": "Freki senses a person or persons waiting on the north shore—likely a watcher or pursuit sent ahead to intercept the keel.",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 8,
         "kind": "out",
@@ -16256,8 +16284,21 @@
         "kind": "out",
         "words": "Left before first light, drew off west so the pursuit would follow him and not your road. He said you'd come asking.",
         "why": "somebody only says it"
+      },
+      {
+        "day": 8,
+        "kind": "against",
+        "words": "Brynjar lost the grey keel's fending-pole over the side in the estuary gap and cracked his ribs",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "new",
+        "words": "Torvald turns from the bow and says 'I know the first landing. I do not know the second.'",
+        "why": "those words aren't in the telling"
       }
-    ]
+    ],
+    "new": 1
   },
   "_mindTrial": {
     "since": "2026-12-16T00:18:37.761Z",
@@ -16549,5 +16590,11 @@
       "beat": 94,
       "uses": 0
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

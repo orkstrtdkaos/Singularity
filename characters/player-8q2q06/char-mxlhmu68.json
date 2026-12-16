@@ -930,6 +930,17 @@
             "cost": "your thigh wound",
             "big": true,
             "held": "an ally takes three days of knowing each other (1 so far), and help on two different days (1 so far)"
+          },
+          {
+            "day": 2,
+            "scene": "2:2",
+            "turn": 13,
+            "did": "served",
+            "by": 0,
+            "how": "you used the reset slab as a barrier to stop the animal",
+            "want": "protect the flood-marks and dressed stone from the boar",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ],
         "big": 1
@@ -1044,7 +1055,7 @@
         "day": 2,
         "worldDay": 168
       },
-      "relationship": 1,
+      "relationship": 0,
       "history": [
         "[d2] Came out of the dark after the crate was opened and now stands three strides off with a club held low, waiting.",
         "[d2] You yielded the contest; he lowered his club to his shoulder and spoke for the first time, saying the crate was knocked and he was the answer.",
@@ -1126,9 +1137,26 @@
             "want": "keep the hiding place secret and unwatched",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 2,
+            "scene": "2:2",
+            "turn": 13,
+            "did": "crossed",
+            "by": -1,
+            "how": "you folded the causeway and cracked the mortar joint open",
+            "want": "keep the cache or passage hidden",
+            "from": "mind",
+            "secret": true
           }
         ],
-        "big": 1
+        "big": 1,
+        "against": {
+          "quest": "the-oar-kept-end-for-end",
+          "title": "The Oar Kept End for End",
+          "day": 2,
+          "want": "the slab's secret stays sealed"
+        }
       },
       "statusSince": 168
     }
@@ -1420,7 +1448,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.39.37",
+    "updatesToldTo": "2.39.41",
     "quarteredAtCount": 3990,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1451,7 +1479,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4059,
+    "lastGenCount": 4060,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1520,9 +1548,12 @@
       ],
       "char-mxlyr5pq::2026-12-15T22:57:06.979Z": [
         "threnodist.griefhouse"
+      ],
+      "char-mxlyr5pq::2026-12-16T04:52:10.913Z": [
+        "threnodist.deep"
       ]
     },
-    "lastSharedReadAt": "2026-12-16T03:07:32.632Z",
+    "lastSharedReadAt": "2026-12-16T04:54:36.405Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -3095,6 +3126,14 @@
         "worldDay": 169,
         "text": "The game was updated to v2.39.37 — 6 fixed, 1 changed.",
         "loggedAt": "2026-12-16T03:07:38.245Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.41",
+        "worldDay": 169,
+        "text": "The game was updated to v2.39.41 — 6 fixed, 2 changed.",
+        "loggedAt": "2026-12-16T04:54:41.895Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -7809,7 +7848,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -7910,7 +7949,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -8002,7 +8041,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -8014,7 +8053,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -8026,7 +8065,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -8092,7 +8131,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -8128,7 +8167,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -8192,9 +8231,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_glass_assembly",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -8211,7 +8250,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -8226,7 +8265,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
@@ -8234,7 +8273,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -8253,7 +8292,7 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 2
@@ -8269,7 +8308,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -8545,8 +8584,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797390525154,
-  "rev": 146,
+  "updatedAt": 1797396881897,
+  "rev": 151,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10710,9 +10749,9 @@
         "costed": 13,
         "plain": 158180,
         "kept": 352243,
-        "checked": 6,
+        "checked": 7,
         "read": 414741,
-        "out": 2
+        "out": 3
       }
     }
   },
@@ -10724,15 +10763,15 @@
     },
     "n": 13,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 5,
-    "asked": 5,
+    "beats": 6,
+    "asked": 6,
     "failed": 0,
-    "ms": 9891,
-    "read": 7321,
-    "wrote": 766,
+    "ms": 12148,
+    "read": 9052,
+    "wrote": 961,
     "up": 3,
-    "down": 1,
-    "held": 2,
+    "down": 2,
+    "held": 3,
     "talk": 0,
     "moves": [
       {
@@ -10809,6 +10848,31 @@
         "held": "",
         "from": "mind",
         "secret": true
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": 1,
+        "by": -1,
+        "now": 0,
+        "want": "keep the cache or passage hidden",
+        "how": "you folded the causeway and cracked the mortar joint open",
+        "held": "",
+        "from": "mind",
+        "secret": true
+      },
+      {
+        "day": 2,
+        "id": "ysolt-brandreth",
+        "name": "Ysolt Brandreth",
+        "was": 3,
+        "by": 0,
+        "now": 3,
+        "want": "protect the flood-marks and dressed stone from the boar",
+        "how": "you used the reset slab as a barrier to stop the animal",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": []
@@ -11217,15 +11281,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
-    "ms": 13485,
-    "read": 16430,
-    "wrote": 890,
+    "ms": 15888,
+    "read": 20007,
+    "wrote": 1107,
     "against": 0,
-    "out": 2,
+    "out": 3,
     "untold": 0,
-    "dropped": 8,
+    "dropped": 10,
     "log": [
       {
         "day": 2,
@@ -11245,6 +11309,17 @@
         "words": "The growl has already gone out of him",
         "so": "What lies behind \"the crate was built to knock, and Egan is what answered it\", and Test — describe 2026-12-13 doesn't know: A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived. Egan was sent to guard it and answer the knock; the crate's contents were bait or a signal. The slab was reset with fresh mortar recently enough that it still crumbles, but the original…",
         "why": "Line 1 is SECRET. The telling states what it says—Bristle's growl is gone, Egan is honest now—which reveals the concealed content.",
+        "of": 2,
+        "secret": true,
+        "told": true
+      },
+      {
+        "day": 2,
+        "at": "2026-12-16T03:08:47.350Z",
+        "kind": "out",
+        "words": "a dark seam shows beneath the stone's edge, no wider than two fingers",
+        "so": "What lies behind \"the crate was built to knock, and Egan is what answered it\", and Test — describe 2026-12-13 doesn't know: A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived. Egan was sent to guard it and answer the knock; the crate's contents were bait or a signal. The slab was reset with fresh mortar recently enough that it still crumbles, but the original…",
+        "why": "The SECRET states 'what lies beneath is still unseen'; the telling reveals the dark seam itself—what is behind it remains hidden, but the seam is now visible.",
         "of": 2,
         "secret": true,
         "told": true
@@ -11297,6 +11372,18 @@
         "day": 2,
         "kind": "new",
         "words": "Egan has pushed himself up against the reset slab, knee stuck out stiff... He is careful not to lean on it.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "the pale mortar in the joint has crumbled where the boar struck it, and a dark seam shows beneath the stone's edge",
+        "why": "that is a clue on its file"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "The boar meets the slab shoulder-first... skids sideways on the wet, and lands against the stone lip above the river drop",
         "why": "those words aren't in the telling"
       }
     ]

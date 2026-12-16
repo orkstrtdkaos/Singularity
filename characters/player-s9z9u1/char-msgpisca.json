@@ -12886,8 +12886,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797379939857,
-  "rev": 427,
+  "updatedAt": 1797379957176,
+  "rev": 429,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16113,7 +16113,7 @@
         "costed": 2,
         "plain": 20543,
         "kept": 73751,
-        "checked": 1,
+        "checked": 2,
         "read": 45447
       }
     }
@@ -16442,7 +16442,34 @@
       "beats": 0,
       "at": "longshore",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "A sentinel or watcher from the deep forest moves at the forest's edge below—something drawn by the sealed waygate's hum, or by Cevaine's presence and the wound she carries. It does not attack or cross into the shelter's threshold, but holds vigil as they hold vigil, watching what the veil contains. Whatever tends the sealed places, or hunts what breaks them, has marked this threshold and means to know what emerges when the veil breaks or when the vigil ends.",
+      "clues": [
+        {
+          "what": "A print in the damp earth at the forest's fringe—too large for any common thing, with marks that do not match a beast's weight or gait",
+          "where": "The lowest point of the switchback where it enters the dense wood below the overhang"
+        },
+        {
+          "what": "Cevaine's hand tightens when the dark shifts, and she names it aloud in the old tongue—a word for a thing that keeps thresholds",
+          "where": "Spoken between her and Splarf in the quiet of the shelter"
+        },
+        {
+          "what": "A gift left at the shelter mouth at first light—a stone marked with the same rune that burned into Cevaine's shoulder when the veil sealed",
+          "where": "Placed on the bench beside the banked fire, where only something that walks the forest's deep edge could leave it and…"
+        }
+      ],
+      "why": "The forest's dark and the waygate's sealed hum are the same tension; what moves there is part of what Cevaine stands sentinel against, and it recognizes her as one who belongs to both sides of the boundary.",
+      "herring": "The movement seems like a threat or a stalking thing, something that means to cross the threshold and reach them in the shelter.",
+      "really": "It is a sentinel kin to Cevaine, drawn by her wound and the sealed waygate's pulse, keeping its own watch to see what breaks the boundary between the forest's dark and the world above.",
+      "end": "Cevaine recognizes it and speaks to it in the old tongue, learning that the forest's deep places sent it to know whether the seal holds and whether she will return or stay.",
+      "left": {
+        "how": "obvious",
+        "what": "By the third dawn, the forest's edge stills and the vigil ends—the sentinel departs, the dark loosens, and Splarf learns that Cevaine has been weighed and claimed by both worlds, and must choose which one will have her.",
+        "days": 3
+      },
+      "since": 6,
+      "filed": 2
     },
     {
       "id": "m3",
@@ -16454,7 +16481,35 @@
       "beats": 0,
       "at": "longshore",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "Cevaine's unspoken answer is yes, but not to begin in hurry or in the shelter's small dark. She is asking Splarf to wait one more night—to hold her as she is holding them, hand in hand on this bench, until the forest's watch is done and she knows which side of the threshold she belongs to, so that when she steps toward Splarf, it is entirely her own choice and not borrowed…. She needs to be certain that her desire is not the lattice-shaped permission of her training, nor the pull of the dark sentinel's watch, nor the shelter's false safety—but her own will, complete and unchosen by…",
+      "clues": [
+        {
+          "what": "Cevaine's hand shifts in Splarf's grip, and her thumb traces a slow circle on Splarf's wrist—the gesture of someone who is deciding in real time, not responding to pressure",
+          "where": "On the bench beneath the overhang, in the quiet between the fire and the dark"
+        },
+        {
+          "what": "She speaks, low and steady: 'If I move toward you now, I need to know it is because I am choosing to, not because I am afraid of what waits below, or because you need me to.'",
+          "where": "Said directly to Splarf in the shelter, where only they can hear it and bear witness to it"
+        },
+        {
+          "what": "She leans her head back against the stone and closes her eyes, still holding Splarf's hand—a gesture that means she is choosing patience over urgency, and trust over proof",
+          "where": "On the bench as the fire burns down and the forest's dark deepens around them"
+        }
+      ],
+      "why": "Cevaine's freedom is not in whether she touches Splarf, but in knowing that she decides when and what it means, and that nothing—not duty, not the forest's claim, not Splarf's need—shapes that choice but her own hand.",
+      "herring": "Her silence seems like hesitation or refusal, as though she has decided against touching Splarf at all, or is waiting for Splarf to persuade her.",
+      "really": "Her silence is the space she is making for her own answer to come clear—not a refusal, but a commitment to choose on her own terms, in her own time, with no urgency but her own.",
+      "end": "Cevaine speaks the answer aloud in the small hours before dawn, telling Splarf that she will, but on the morning after the vigil ends and she has passed through the forest's watch and knows herself whole.",
+      "left": {
+        "how": "somebody",
+        "what": "If Splarf turns away or presses the choice before Cevaine is ready, she will make the answer herself and in secret, taking her own step into the dark and leaving Splarf to find the note she has written in the shelter's cold hearth.",
+        "who": "Cevaine",
+        "days": 2
+      },
+      "since": 6,
+      "filed": 3
     }
   ],
   "_caseNo": 3,
@@ -16687,11 +16742,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 0,
-    "ms": 9404,
-    "read": 19908,
-    "wrote": 171,
+    "ms": 10149,
+    "read": 22172,
+    "wrote": 188,
     "against": 0,
     "out": 0,
     "untold": 0,

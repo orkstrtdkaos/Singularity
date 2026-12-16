@@ -9,6 +9,13 @@
 
 ## ⛔ OPEN
 
+### 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING
+Told Erik: 2026-12-16 10:0x, in chat. The spec is `rating-apps/docs/SPEC_cost_modes.md` (claude-ask's half is mine).
+Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if there are none, build your half.)
+- **Measured** (12–16 Dec, `usage2`): the telling was $87 of $102. $65 of that was 1-hour cache **writes**. On the 16th it still wrote 14k tokens per telling (it was 45k on the 14th; CCODE-827 helped). `gm_registry` has 68 per-turn slots, and only `now` blocks stay out of the cache, so a per-turn slot in a cached tier rewrites that tier and every tier after it.
+- **Yours:** (1) order the system blocks static → scene → turn, and put every `changes: "turn"` slot in the uncached tail. Target: under 3k tokens written per telling while the scene doesn't change, measured from the door's usage, not estimated. (2) Send `x-run` on every call through the family door: `dev` in developer play, `playtest` on Aevi's scheduled runs (Maren, the test character), `play` otherwise.
+- Already done on the door: every task in `MODEL_MAP` has its own row now. Fifteen were counted under the bare app, on Haiku 4.5.
+
 ### 🧭 2026-12-16 09:00 · §33 THE PLOT AGENT (Erik): ONE BOARD OF WHAT'S IN PLAY, A PUSH WHEN THE STORY SWIRLS, A FINISH THAT LANDS, AN EMERGENCY THAT INTERRUPTS, ENDINGS YOU EARNED
 Told Erik: 2026-12-16 08:4x and 09:0x, in chat. Ruled 08:51: swirl is 4 beats; the player sees the board as "what's in motion"; an emergency keeps the free-text box; every finish gets a picture.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_plot_agent.md`; if there are none, build it.)

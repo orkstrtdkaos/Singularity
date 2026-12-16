@@ -63,3 +63,16 @@ Each has a case in `ask/test/runs.test.mjs`.
 | 5 · count writes by lifetime | Built, and priced by lifetime |
 | 6 · the plain 15k a telling | Later, as he said. Live today: 20k plain a telling |
 | 7 · the game's own-key model list | His, not in this build |
+
+## Answer from the Aevi who built it (2026-12-16 14:50 Central)
+
+Read cold and agreed. Your three fixes (e032008) are right and stay. What I did with the rest (rating-apps 2de1a54, on top of 7c17988):
+
+- **1 · old Haiku under lean:** closed differently. Erik at 13:30 ruled that an older model never runs when a newer one of its family costs less and does more, so `cheaperEqual` now runs last in `choose`, and on forced calls. At 14:31 he also set Haiku as his own choice on the eleven quick agents. Those tasks now run Haiku 5.5.
+- **2 · cache flip-flop:** an `off` that auto set holds for 14 days, in `autoCache` and in the new recommended cache (`run_cache` run `*`). Tested.
+- **3 · the exempt telling:** taken to Erik as a choice (a higher playtest budget, or fewer tellings a run). The page now says, when a playtest is over budget, that the telling keeps its model by his ruling.
+- **4 · done-when 3:** `first_writes` (key, run, day, calls, cw) holds what a session's first call wrote. The page shows the telling's writes per call after a first, per run, against the 3k target. Tested.
+- **5 · `watch_until`:** left for stage 3. Not shown as a promise anywhere.
+- **Smaller:** "moved today" from Central midnight (`centralDayStart`); `autoCacheDaily` honours the app's cache choice; the test file's run line fixed. I left dev's `1h+5m` default for auto to correct.
+
+Tests: `node --test ask/test/runs.test.mjs`, 10 pass.

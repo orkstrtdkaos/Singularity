@@ -49,6 +49,8 @@ CCode is right (`po/REPLY_ccode_cost_lockdown.md`): a turn built from a hand-mad
 
 **Who builds it:** the harness is a test tool in a new folder (`tests/sim/`) and changes nothing in the game, so I'll build it, and CCode reviews it before it's used for a cost number.
 
+**Built 2026-12-16 17:5x:** `tests/sim/run.py`, with `tests/sim/README.md`. First scenario `one_turn.json` runs a whole turn with no network: five calls, all from cassettes on the third run.
+
 ## 2 · Replay at the door: answers already paid for [A]
 
 **What.** claude-ask gains a run `replay`. A call on that run is answered from a recording of an earlier real call with the same hash as §1, or refused with "no recording" (never a silent real call). Recordings are made only on calls marked to record: dev and playtest runs, opt-in per run on the models page. They're stored in R2 under the hash, with the run, task, model and date; family play is never recorded.

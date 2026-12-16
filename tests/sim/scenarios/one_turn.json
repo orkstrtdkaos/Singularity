@@ -1,0 +1,8 @@
+{ "about": "The test character, at the end of the Bedrock scene: one typed act opens a new scene. The first scripted run for the simulator (po/SPEC_cost_lockdown.md §1b).",
+  "character": "characters/player-8q2q06/char-mxlhmu68.json", "seed": "7", "bootMs": 12000,
+  "acts": [ {"do": "click", "text": "Dismiss"},
+            {"do": "click", "text": "Aevi", "exact": true},
+            {"do": "click", "text": "Play", "exact": true},
+            {"do": "wait", "ms": 4000},
+            {"do": "act", "text": "I go up the bank to the reset slab and see what Ysolt is calling about.", "shot": "sent"},
+            {"do": "wait", "ms": 20000, "shot": "after"} ] }

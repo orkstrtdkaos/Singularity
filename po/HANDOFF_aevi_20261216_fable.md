@@ -33,7 +33,10 @@ Erik is starting a fresh session on Fable for three hard pieces. This note says 
   - **The perception numbers in issue 6** are CCode's lean; put them to Erik plainly.
 - Then mark §33 ready, and update the queue entry's Review line.
 
-## 2 · Cost modes: build my half (code)
+## 2 · Cost modes: build my half (code) · ✅ BUILT by the other Aevi session, 2026-12-16 ~12:00 Central (rating-apps 063acd5), live-checked 13:14
+
+**Don't build this again.** Steps 1 to 5 of the build order below are on main and deployed: runs counted in `usage3`, `run_modes` with Erik's levels and budgets, the session guard, `1h+5m` cache and the daily auto cache, the hourly budget guard (it ran at 19:07 UTC and logged playtest $1.10), the models page's "Who was playing" card with Undo. The playtest's `?run=playtest` was already in `HOW_AI_PLAYS.md` and used since Session 64. **Left:** step 6 (the feedback form's "which part" field), and the fresh reviewer: read `rating-apps/ask/runs.js`, the `choose`/`budgetGuard`/`autoCacheDaily`/`undoAuto` parts of `ask/models.js`, and the runs card in `feedback/public/models.html` cold, against the spec and CCode's seven notes. Tests: `node --test ask/test/runs.test.mjs` (6 pass).
+
 
 - **Spec:** `rating-apps/docs/SPEC_cost_modes.md`.
 - **Rulings (09:50):** playtest $5/day, dev $5/day, an alert at $20/day of play; auto on for every unpinned task; playtests keep the full telling.

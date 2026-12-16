@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.50";
+const APP_VERSION = "2.39.51";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13336,7 +13336,8 @@ function lookBehind() {
     const record = recordOfCase(mine, rows, { secrets: secretsOf(mine, { here: people, drives, day: absoluteWorldDay(), rung: mindRung }), locationId: mine.currentLocationId, placeName });
     _looking = true;
     askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()), company: goingAlong() }).then(r => {
-      const lines = r.cases ? fileCases(mine, rows, r.cases, { day, quests: questsNow() }) : [];   // CCODE-883: never into a story that is over mine._cases = noteCases(mine._cases, { r, lines, day });
+      const lines = r.cases ? fileCases(mine, rows, r.cases, { day, quests: questsNow() }) : [];   // CCODE-883: never into a story that is over
+      mine._cases = noteCases(mine._cases, { r, lines, day });   // ⛔ CCODE-927: from 12-15 to 12-16 this stood at the end of the comment above, and no call was counted
       for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error || r.cut) console.warn(`[threads] ${r.error || "the answer was cut off; what was finished is kept"}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
     }).finally(() => { _looking = false; });

@@ -42542,7 +42542,7 @@ console.log("\n── §509 · an open question knows its own answer (CCODE-824)
 
   // the call, and the page
   { let seen = null; const c = vell(), { fresh } = K.keepOpen(c, [ROPE], { day: 7 }), r = await K.askCases(c, fresh, K.actingOn(c, { quests: c.quests }), [], {}, { call: async (m, o) => { seen = o; o.onMeta({ usage: { input_tokens: 10, output_tokens: 5 } }); return JSON.stringify({ cases: [answer()] }); } }), bad = await K.askCases(c, fresh, [], [], {}, { call: async () => { throw new Error("529"); } });
-    check("§509: it is one small call on the cheap model, with a name the player can see, and it never throws", r.cases[0].is === "mystery" && seen.task === "case-file" && /"case-file": "claude-haiku/.test(AI) && /"case-file": 3200/.test(AI) && bad.error === "529" && bad.cases === null && /"case-file": \{ icon/.test(rd("engine/atwork.js")));
+    check("§509: it is one small call on the cheap model, with a name the player can see, and it never throws", r.cases[0].is === "mystery" && seen.task === "case-file" && /"case-file": "claude-haiku/.test(AI) && /"case-file": 4000/.test(AI) && bad.error === "529" && bad.cases === null && /"case-file": \{ icon/.test(rd("engine/atwork.js")));
     check("§509: ⛔ a call that fails costs the question nothing: it is asked again after the next telling", fresh[0].tries === undefined && K.freshCases(c).length === 1 && /r\.cases \? fileCases\(/.test(A)); }
   check("§509: nobody waits for it, and it isn't asked in a fight or at a table others share", /\n  lookBehind\(\);/.test(A) && !/await lookBehind/.test(A) && /const casesNow = \(\) => casesOn\(\) && !!character && !activeEnc\(\) && !tableOn\(\);/.test(A));
   const page = A.slice(A.indexOf("function casesHTML()"), A.indexOf("/* ── CCODE-814 · SOMEBODY YOU FIGHT"));
@@ -42636,7 +42636,7 @@ console.log("\n── §511 · a case file that was cut off (CCODE-826) ──")
     check("§511: a question nobody has decided spends none of its tellings while it waits, and can't be closed", rows.every(r => r.beats === 0 && !r.over) && K.closingNow(c) === null && K.freshCases(c).length === 5); K.fileCases(c, rows, K.readCases(JSON.stringify({ cases: [file(1)] }), rows, []), { day: 7 }); K.keepOpen(c, ASKS, { day: 7 });
     check("§511: …and from its answer on, it does", c.caseFiles[0].beats === 1 && c.caseFiles[1].beats === 0); }
   { const c = c0(), rows = rowsOf(c), { system } = K.caseAsk(c, rows, [], [], {});
-    check("§511: it sees all five, and is told to write out two", rows.length === 5 && K.CASE.full === 2 && /Write out at most TWO mysteries in full/.test(system) && /"is": "later"/.test(system));
+    check("§511: it sees all five, and is told to write out two (CCODE-927: which two is decided before it is asked, §611)", rows.length === 5 && K.CASE.full === 2 && /THERE IS ROOM FOR TWO FILES AND NO MORE/.test(system) && /"is": "later"/.test(system));
     const room = Number(/"case-file": (\d+)/.exec(AI)[1]); check("§511: …with room for two and more", room >= 3000 && K.CASE.wait_ms >= room / 80 * 1000, room); }
 
   { const c = c0(), rows = rowsOf(c), ask = (text, meta) => K.askCases(c, rows, [], [], {}, { call: async (_, o) => { o.onMeta(meta); if (text === null) throw new Error("offline"); return text; } });
@@ -46617,6 +46617,45 @@ console.log("\n── §610 · a companion's running is a stage; only somebody w
     && S610.resolveSaveConflict(local, theirs, { ownPush: [150, 200] }).conflict === true
     && /_syncInFlight = true; noteTrying\(id, sent\);/.test(A610) && /noteTrying\(id, sent\);   \/\/ AEVI P111: written down before it goes/.test(A610)
     && /const ownPushOf = id => \{ const p = lastPushInfo\(id\), s = \[p\?\.lastOkSent, p\?\.trying\]/.test(A610));
+}
+
+/* ═════ §611 — THE CASE FILE IS TOLD WHICH TWO TO WRITE, AND HAS ROOM FOR THEM (CCODE-927, Aevi's P79 again) ═════
+ * Aevi, 12-16, from the door's log: `case-file`, `output_tokens: 3200`, `stop: max_tokens`, with five questions waiting. Told "write out at most TWO", the cheap model wrote four or
+ * five. And on Vell, Maren and the test character the calls that were cut off had ONE to three waiting: a lone question ran to 3,200 too. The example showed four entries, and the files
+ * ran past what the game keeps (29 of Maren's 50 answers were trimmed). Now the first two are DECIDE NOW and the rest can only be named, the example has as many entries as there are
+ * questions, each part says how long it may be, there is room for two files more, and every answer's shape (never its words) is in the log. And the log is kept again: from CCODE-883
+ * on, the line that counted each call stood at the end of a comment. */
+console.log("\n── §611 · the case file is told which two to write, and has room for them (CCODE-927) ──");
+{
+  const K = await import("../engine/casefile.js"), AI = rd("engine/claude.js"), A = rd("app.js").replace(/\r\n/g, "\n");
+  const ASKS = ["where Ansel took the coil", "what the Choir is to Ansel", "who the thin man in the grey coat is", "whether the spare rope was signed out and hidden", "who retied the tuck and sawed the line"];
+  const c0 = () => ({ id: "v", name: "Vell Saumblau", npcRegistry: {}, quests: [] }), rowsOf = (c, asks = ASKS) => { K.keepOpen(c, asks, { day: 7 }); return K.freshCases(c); };
+  const file = n => ({ n, is: "mystery", to: null, answer: `A man took the thing for reason number ${n} and said nothing of it to anybody.`, because: "He was paid for it.", by: ["A Man"], why: "Its own.", clues: [{ what: "A mark cut on the post", where: "the yard" }, { what: "A receipt with his hand on it", where: "the hut" }], herring: null, end: "He owns up." });
+  { const c = c0(), rows = rowsOf(c), { system, user } = K.caseAsk(c, rows, [], [], {});
+    check("§611: with five waiting, the first two are to be decided now and the other three are only named, numbered on from them", /\nDECIDE NOW, as the storyteller wrote them down:\n1\. where Ansel took the coil\n2\. what the Choir is to Ansel\nALSO OPEN, to be decided after the next telling\. A short line each, and never written out:\n3\. who the thin man in the grey coat is\n4\. whether the spare rope\b.*\n5\. who retied the tuck/.test(user), user.slice(0, 600));
+    check("§611: …and it is told there is room for two files and no more, and why it may never write out one of the others", /THERE IS ROOM FOR TWO FILES AND NO MORE\. Write out in full only the questions under DECIDE NOW/.test(system) && /"same" with "as" when an answer you write now, or a file already there, answers it too; "owed" or "mood" when it is that; "later" when it is a mystery of its own/.test(system) && /Never write one of them out, however much it seems to matter: there is no room/.test(system) && !/at most TWO mysteries/.test(system)); }
+  { const c = c0(), rows = rowsOf(c, ASKS.slice(0, 2)), { system, user } = K.caseAsk(c, rows, [], [], {});
+    check("§611: with two or fewer, it is asked as before: the one list, and nothing about room", rows.length === 2 && /\nTHE OPEN QUESTIONS, as the storyteller wrote them down:\n1\. where Ansel took the coil\n2\. what the Choir/.test(user) && !/DECIDE NOW|ALSO OPEN|THERE IS ROOM/.test(system + user) && /Put a question that another one's answer covers down as "same"\./.test(system)); }
+  { const room = Number(/"case-file": (\d+)/.exec(AI)[1]);
+    check("§611: there is room for the two it is asked for and two more besides, at up to 900 tokens a file (the stored ones run 1,700 to 3,100 characters), and it comes back inside its wait", room >= (K.CASE.full + 2) * 900 && K.CASE.wait_ms >= room / 80 * 1000, room); }
+  { const c = c0(), rows = rowsOf(c), got = K.readCases(JSON.stringify({ cases: [file(1), file(2), { n: 3, is: "same", as: 1 }, { n: 4, is: "mood" }, { n: 5, is: "later" }] }), rows, []), lines = K.fileCases(c, rows, got, { day: 7 });
+    check("§611: an answer in the new shape files two, folds one into the first, lets a mood be, and the last waits with nothing held against it", K.openCases(c).length === 2 && lines.filter(l => l.is === "mystery").length === 2 && lines.some(l => l.is === "same" && l.to === "m1") && K.freshCases(c).map(r => r.ask).join() === ASKS[4] && !K.freshCases(c)[0].tries && c.caseFiles.find(r => r.ask === ASKS[3]).is === "mood", lines); }
+  { const c = c0(), rows = rowsOf(c), got = K.readCases(JSON.stringify({ cases: [{ n: 1, is: "same", as: 3 }, file(2), { n: 3, is: "later" }, { n: 4, is: "later" }, { n: 5, is: "same", as: 2 }] }), rows, []); K.fileCases(c, rows, got, { day: 7 });
+    check("§611: ⛔ one put down as the same as a question that waits its turn waits with it, and isn't counted a try", K.freshCases(c).map(r => r.ask).join("|") === [ASKS[0], ASKS[2], ASKS[3]].join("|") && K.freshCases(c).every(r => !r.tries) && K.openCases(c).length === 1, c.caseFiles); }
+  { const c = c0(), rows = rowsOf(c), got = K.readCases(JSON.stringify({ cases: [file(1), file(2), file(3), { n: 4, is: "later" }, { n: 5, is: "later" }] }), rows, []); K.fileCases(c, rows, got, { day: 7 });
+    check("§611: a third it wrote out anyway is kept: it was paid for, and it fit", K.openCases(c).length === 3 && K.freshCases(c).length === 2); }
+  { const c = c0(), rows = rowsOf(c, ASKS.slice(0, 1)), { system } = K.caseAsk(c, rows, [], [], {}), ex = system.slice(system.indexOf("Like this: "));
+    check("§611: ⛔ with one question the example has one entry, and it is told to write nothing for what isn't numbered", (ex.match(/"n": \d/g) || []).length === 1 && /one entry for each numbered question, in its order, and none for anything that isn't numbered there \(not the files already there, nor what is acting on Vell Saumblau\)\. No words before it or after it\./.test(system));
+    check("§611: …and with five it shows all four kinds", (K.caseAsk(c0(), rowsOf(c0()), [], [], {}).system.split("Like this: ")[1].match(/"n": \d/g) || []).length === 4); }
+  { const { system } = K.caseAsk(c0(), rowsOf(c0()), [], [], {});
+    check("§611: each part says how long it may be, no longer than the game keeps of it", [/One sentence, at most 30 words\. A deed/, /One line, at most 30 words\. Name/, /three to five things still to be found, never more,/, /"what" is at most 25 words, and "where" at most 10\./, /as Vell Saumblau would take it, in at most 30 words\./, /what that thing really is, in at most 30 words\./, /"what" is how, in one sentence of at most 40 words\./].every(re => re.test(system))); }
+  { const whole = "```json\n" + JSON.stringify({ cases: [file(1), { n: 2, is: "mood" }] }) + "\n```\nI chose the first because the thin man did it.", sh = K.shapeOf(whole, 2), cut = K.shapeOf(whole.slice(0, 120), 2);
+    check("§611: an answer's shape says how long it ran, what came after the list, and each entry's number, kind, length and clues", sh.asked === 2 && sh.closed && sh.before === 0 && sh.after === 46 && sh.entries.length === 2 && sh.entries[0].n === 1 && sh.entries[0].is === "mystery" && sh.entries[0].clues === 2 && sh.entries[0].chars > 200 && sh.entries[1].is === "mood" && cut.closed === false && cut.after === null && cut.entries.length === 0, sh);
+    const l = K.noteCases(K.noteCases(null, { r: { ms: 1, read: 2, wrote: 3, shape: sh } }), { r: { ms: 1, read: 2, wrote: 3200, cut: true, shape: cut } });
+    check("§611: ⛔ the log keeps the last answers' shapes, and not one word of them", l.shapes.length === 2 && l.shapes[1].cut === true && l.shapes[1].wrote === 3200 && !/thin man|reason number|receipt|owns up/.test(JSON.stringify(l)), l.shapes); }
+  { const c = c0(), rows = rowsOf(c), r = await K.askCases(c, rows, [], [], {}, { call: async (_, o) => { o.onMeta({ stop_reason: "end_turn", usage: { output_tokens: 1500 } }); return JSON.stringify({ cases: [file(1), { n: 2, is: "later" }] }); } });
+    check("§611: the call hands its shape back with its answer", r.shape?.asked === 5 && r.shape.entries.length === 2 && !r.cut); }
+  check("§611: ⛔ every call is counted again: the line that counts it is code, not the end of a comment", /\n      mine\._cases = noteCases\(mine\._cases, \{ r, lines, day \}\);/.test(A) && !/\/\/[^\n]*mine\._cases = noteCases\(mine\._cases, \{ r, lines/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

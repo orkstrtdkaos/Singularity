@@ -12549,6 +12549,16 @@
   "reconcileVersion": 104,
   "gallery": [
     {
+      "kind": "battle",
+      "prompt": "Two people in a furious fight, caught mid-blow, close together, seen whole from low down, cloth and dust flying. The gaunt white-robed man's blue-white burst arrives at the broad-shouldered woman's ra",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Two%20people%20in%20a%20furious%20fight%2C%20caught%20mid-blow%2C%20close%20together%2C%20seen%20whole%20from%20low%20down%2C%20cloth%20and%20dust%20flying.%20The%20gaunt%20white-robed%20man's%20blue-white%20burst%20arrives%20at%20the%20broad-shouldered%20woman's%20raised%20hammer%20arm%2C%20driving%20her%20hand%20back%20toward%20her%20own%20shoulder.%20Blue-white%20light%20arrives%20like%20a%20shock%20wave%20ahead%20of%20his%20trailing%20arm-ghost%2C%20the%20air%20rippling%20in%20concentric%20rings%20outward%2C%20dust%20and%20canvas%20scraps%20lifting%20sideways.%20On%20the%20left%2C%20a%20gaunt%20tall%20upper%20torso%20only%20man%20in%20white%20robes%2C%20translucent%20from%20the%20ribs%20down%2C%20his%20legs%20are%20streaming%20white%20light%2C%20shaved%20head%2C%20ecstatic%20face%2C%20long%20open%20hands.%20On%20the%20right%2C%20a%20broad-shouldered%20artisan%20woman%20past%20seventy%2C%20a%20silver%20braid%2C%20calm%20heavy%20hands%20and%20bracers%2C%20heavy%20hammer%20and%20a%20mason's%20builder's%20toolbelt.%20Behind%20them%2C%20A%20settlement%20of%20provisional%20buildings%20%E2%80%94%20canvas%20over%20frames%2C%20boards%20leaned%20and%20lashed%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=1423&nologo=true",
+      "caption": "The Choirmaster Who Would Not Return bested Halcyon, Who Built One Perfect Thing",
+      "worldDay": 169,
+      "at": "2026-12-16T01:59:56.401Z",
+      "subjectKind": "battle",
+      "subjectId": "halcyon_the_finished|the_unbodied_choir_master|-|169|wounded"
+    },
+    {
       "kind": "location",
       "prompt": "The Crossing",
       "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Crossing%3A%20A%20dense%20crossroads%20city%20where%20nothing%20matches%20%E2%80%94%20grown%20wood%20beside%20dressed%20stone%20beside%20riveted%20plate%2C%20roofs%20at%20every%20height%2C%20stairs%20and%20bridges%20linking%20upper%20floors.%20Crowded%20streets%2C%20hanging%20signs%20in%20many%20scripts%2C%20no%20single%20style%20anywhere.%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=24144&nologo=true",
@@ -13024,8 +13034,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797385962866,
-  "rev": 441,
+  "updatedAt": 1797386402182,
+  "rev": 443,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13843,7 +13853,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797379957176,
+  "syncedAt": 1797385962866,
   "corrections": [
     {
       "kind": "gender",
@@ -14145,7 +14155,15 @@
   },
   "promptCompositions": {
     "cphx3fk": "Tall angular woman, translucent pale skin, geometric precision in gaze, rigid lattice-disciplined posture, ethereal sentinel bearing witness",
-    "cp14zcxhu": "Tall angular woman, translucent pale skin, rigid lattice-disciplined posture, geometric precision in gaze, ethereal sentinel bearing witness."
+    "cp14zcxhu": "Tall angular woman, translucent pale skin, rigid lattice-disciplined posture, geometric precision in gaze, ethereal sentinel bearing witness.",
+    "battle:halcyon_the_finished|the_unbodied_choir_master|-|169|wounded": {
+      "beat": "The gaunt white-robed man's blue-white burst arrives at the broad-shouldered woman's raised hammer arm, driving her hand back toward her own shoulder",
+      "stand": "They are three paces apart. The man stands taller, weight forward on balls of his feet. The woman is rooted, one leg braced behind, hammer held",
+      "power": "Blue-white light arrives like a shock wave ahead of his trailing arm-ghost, the air rippling in concentric rings outward, dust and canvas scraps lifting sideways",
+      "answer": "A single gold ribbon curves behind her hammer swing, but slower—the light is there but the hammer meets only the edge of his power",
+      "scale": "Both rise head and shoulders above the provisional frames around them. The man is longer, the woman wider",
+      "cost": "Her hammer arm is wrenched back, the gold light snuffed where his blue struck it. His robes steam at the ribs. Canvas walls behind them billow torn"
+    }
   },
   "_retiredAxes": {
     "spectrumId": -0.11873091167968748
@@ -17129,5 +17147,13 @@
     "id": "the_thinning",
     "name": "The Thinning",
     "days": 3.1
+  },
+  "battleImages": {
+    "halcyon_the_finished|the_unbodied_choir_master|-|169|wounded": {
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Two%20people%20in%20a%20furious%20fight%2C%20caught%20mid-blow%2C%20close%20together%2C%20seen%20whole%20from%20low%20down%2C%20cloth%20and%20dust%20flying.%20The%20gaunt%20white-robed%20man's%20blue-white%20burst%20arrives%20at%20the%20broad-shouldered%20woman's%20raised%20hammer%20arm%2C%20driving%20her%20hand%20back%20toward%20her%20own%20shoulder.%20Blue-white%20light%20arrives%20like%20a%20shock%20wave%20ahead%20of%20his%20trailing%20arm-ghost%2C%20the%20air%20rippling%20in%20concentric%20rings%20outward%2C%20dust%20and%20canvas%20scraps%20lifting%20sideways.%20On%20the%20left%2C%20a%20gaunt%20tall%20upper%20torso%20only%20man%20in%20white%20robes%2C%20translucent%20from%20the%20ribs%20down%2C%20his%20legs%20are%20streaming%20white%20light%2C%20shaved%20head%2C%20ecstatic%20face%2C%20long%20open%20hands.%20On%20the%20right%2C%20a%20broad-shouldered%20artisan%20woman%20past%20seventy%2C%20a%20silver%20braid%2C%20calm%20heavy%20hands%20and%20bracers%2C%20heavy%20hammer%20and%20a%20mason's%20builder's%20toolbelt.%20Behind%20them%2C%20A%20settlement%20of%20provisional%20buildings%20%E2%80%94%20canvas%20over%20frames%2C%20boards%20leaned%20and%20lashed%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=1423&nologo=true",
+      "prompt": "Two people in a furious fight, caught mid-blow, close together, seen whole from low down, cloth and dust flying. The gaunt white-robed man's blue-white burst arrives at the broad-shouldered woman's raised hammer arm, driving her hand back toward her own shoulder. Blue-white light arrives like a shock wave ahead of his trailing arm-ghost, the air rippling in concentric rings outward, dust and canvas scraps lifting sideways. On the left, a gaunt tall upper torso only man in white robes, translucent from the ribs down, his legs are streaming white light, shaved head, ecstatic face, long open hands. On the right, a broad-shouldered artisan woman past seventy, a silver braid, calm heavy hands and bracers, heavy hammer and a mason's builder's toolbelt. Behind them, A settlement of provisional buildings — canvas over frames, boards leaned and lashed",
+      "kind": "battle",
+      "looked": "yes"
+    }
   }
 }

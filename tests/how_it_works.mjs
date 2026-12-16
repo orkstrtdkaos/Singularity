@@ -46078,6 +46078,26 @@ console.log("\n── §600 · crafts, places and creatures say what they are, a
     && /made things, never the living/.test(said("reforging (notFor)")) && /with no vector and no contact, so there is nothing to block/.test(said("psychic_lance (description)")));
 }
 
+/* ═════ §601 — A WOMAN'S WORDS STAY HERS NEAR A COMPANION WHO SEEMS IT; A ONE-BEAT WIN SAYS IT'S WON (CCODE-918) ═════ */
+// Aevi's Session 57: P134 (F339) the "it" repair turned Motet's hand and line into Marrow's; P135 (F343) a chase won in one beat was printed as "you're gaining".
+console.log("\n── §601 · a woman's words stay hers near a companion who seems it; a one-beat win says it's won (CCODE-918) ──");
+{
+  const C601 = await import("../engine/companions.js"), F601 = await import("../engine/encounterFrame.js"), A601 = rd("app.js");
+  const motet = 'Motet walks with one palm trailing the cleft wall, and halfway along the dark she stops short where the groove runs deepest. Marrow stopped at the same place yesterday. Her hand has gone flat against the stone. "It\'s dry here," she says.';
+  const rep = C601.keepItsSeeming(motet, { it: ["Marrow"], others: ["Motet Tidewell"] }), told = t => C601.keepItsSeeming(t, { it: ["Marrow"], others: ["Motet", "Maren"] }).text;
+  check("§601: ⛔ one sentence about the companion doesn't make the woman the paragraph is about into it: Aevi's repro comes back unchanged", rep.fixed === 0 && rep.text === motet);
+  check("§601: …with her near, only what is plainly the companion's changes, in a sentence that names it; never a hand, a boot or a sleeve; never \"she says\" after a quote",
+    told("Motet nods. Marrow shakes the rain off her feathers.") === "Motet nods. Marrow shakes the rain off its feathers." && told("Motet nods. Marrow settles. She closes her eyes.") === "Motet nods. Marrow settles. She closes her eyes."
+    && told("Marrow lands. Her hand is cold.") === "Marrow lands. Her hand is cold." && told('Marrow lands. "Here," she says.') === 'Marrow lands. "Here," she says.'
+    && told("Marrow lands. She shakes the water off her feathers, and you watch her.") === "Marrow lands. It shakes the water off its feathers, and you watch it.");
+  const chase = d => ({ flavor: "chase", type: "challenge", direction: d, stages: [{}, {}, {}] });
+  check("§601: ⛔ a beat that ends it in the character's favour says so, by kind and by who was running, and nothing else does",
+    F601.overWords("chase", chase("fleeing"), "completed") === "the chase is over: you got away" && F601.overWords("chase", chase("pursuing"), "completed") === "the chase is over: you caught them"
+    && F601.overWords("puzzle", {}, "solved") === "solved: the way opens" && F601.overWords("hazard", {}, "completed") === "you're across" && F601.overWords("chase", chase("fleeing"), "abandoned") === null && F601.overWords("chase", chase("fleeing"), null) === null);
+  check("§601: …and the receipt takes it, with its meter full, before the line is written",
+    /const over = overWords\(kind, enc\.def, outcome\);/.test(A601) && /bag\.actorEffect = over; bag\.finishHint = "";/.test(A601) && A601.indexOf("const over = overWords(kind, enc.def, outcome);") < A601.indexOf("resolution.encReceiptLine = playerReceiptLine(kind, bag, CONTENT.receiptLine);"));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

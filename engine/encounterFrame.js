@@ -443,6 +443,14 @@ export function frameModel(def, state = {}, entry = null, kinds = null) {
 // beside the prose (never merged), so the player KNOWS the result and doesn't infer it from narration. Pure.
 // `data` carries the round's computed facts { degree, actorEffect, meterFrom, meterTo, energyDelta, healthDelta,
 // finishHint }; `format` is CONTENT.receiptLine (Aevi's per-kind template). Returns "" when nothing to show.
+/** ⛔ AEVI P135 (F343): a chase won in one beat printed "you make ground · ground 0→1 · you're gaining" over a chase that was over. What the receipt says when the
+ *  beat ended it in the character's favour, by kind and, for a chase, by who was running. Null when the outcome isn't a win. Pure. */
+export function overWords(kind, def, outcome) {
+  if (!["completed", "solved", "opponent_fell", "opponent_yielded"].includes(outcome)) return null;
+  if (kind === "chase") { const dir = chaseDirection(def); return dir === "pursuing" ? "the chase is over: you caught them" : dir === "fleeing" ? "the chase is over: you got away" : "the chase is over, and it went your way"; }
+  return ({ hazard: "you're across", standoff: "the point is yours: they give way", puzzle: "solved: the way opens" })[kind]
+    || (outcome === "opponent_yielded" ? "it's over: they yield" : "it's over: they're down");
+}
 export function playerReceiptLine(kind, data = {}, format = {}) {
   if (!data || data.degree == null) return "";
   const di = (format.degreeIcons || {})[data.degree] || "";

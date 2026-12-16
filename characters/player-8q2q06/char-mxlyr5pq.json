@@ -838,7 +838,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 0,
+      "relationship": -1,
       "history": [
         "[d8] Heard Marrow say the walker set the mark whole, to be found by the next, and did not step toward the mark or the track.",
         "[d8] Stayed on the high ledge, watching Maren go round the hill, still counting short under her breath.",
@@ -885,17 +885,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 4,
-            "scene": "6:4",
-            "turn": 17,
-            "did": "crossed",
-            "by": -1,
-            "how": "you asked her to name the hand that shut the door, pressing for what she guards",
-            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-            "from": "mind",
-            "secret": true
-          },
           {
             "day": 4,
             "scene": "9:4",
@@ -1010,6 +999,16 @@
             "how": "you looked inside them without asking",
             "want": "",
             "from": "record"
+          },
+          {
+            "day": 8,
+            "scene": "17:8",
+            "turn": 123,
+            "did": "crossed",
+            "by": -1,
+            "how": "you read her face to learn what she knows instead of asking",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
           }
         ],
         "days": [
@@ -10609,8 +10608,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797411211806,
-  "rev": 803,
+  "updatedAt": 1797411213143,
+  "rev": 805,
   "corrections": [
     {
       "kind": "purse",
@@ -15395,11 +15394,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 142,
+    "asked": 143,
     "failed": 0,
-    "ms": 206746,
-    "read": 443130,
-    "wrote": 11689,
+    "ms": 207484,
+    "read": 447188,
+    "wrote": 11718,
     "against": 3,
     "out": 8,
     "untold": 0,
@@ -16988,7 +16987,7 @@
         "costed": 69,
         "plain": 1495114,
         "kept": 1236963,
-        "checked": 68,
+        "checked": 69,
         "read": 3125089,
         "out": 3
       }
@@ -19886,29 +19885,17 @@
     },
     "n": 123,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 124,
-    "asked": 122,
+    "beats": 125,
+    "asked": 123,
     "failed": 0,
-    "ms": 200471,
-    "read": 167051,
-    "wrote": 15017,
+    "ms": 201799,
+    "read": 168411,
+    "wrote": 15110,
     "up": 23,
-    "down": 31,
+    "down": 32,
     "held": 31,
     "talk": 9,
     "moves": [
-      {
-        "day": 6,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -8,
-        "by": 1,
-        "now": -7,
-        "want": "knowledge of who passed this way and their state",
-        "how": "you read the ruts and reeds to learn who went before",
-        "held": "",
-        "from": "mind"
-      },
       {
         "day": 6,
         "id": "sol-tidewell-old-counts",
@@ -20379,6 +20366,18 @@
         "now": 1,
         "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
         "how": "you read the wall's true shape and what the gap was made for",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 0,
+        "by": -1,
+        "now": -1,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you read her face to learn what she knows instead of asking",
         "held": "",
         "from": "mind"
       }

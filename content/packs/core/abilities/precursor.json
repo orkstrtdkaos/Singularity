@@ -47,7 +47,7 @@
      "rank": 2,
      "name": "Deeper Grammar",
      "grants": "Ask a mechanism to perform its function once, on its terms; read a lattice node's state (dormant/cycling/waking) with certainty; safely interface at the edge of live systems.",
-     "cannot": "It performs its OWN function, not yours; one ask before it closes; waking systems still refuse.",
+     "cannot": "It does only the work it was built for; one ask before it closes; waking systems still refuse.",
      "functions": [
       "reveal"
      ],
@@ -139,7 +139,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A puzzle/investigate action that reveals information or sets up a later action. Its strength is rated 6 out of 10, and lasts for about 3 hours Ranks: rank 2 deepens fidelity; rank 3 extends reach. Limit: iT Performs Its Own Function, Not Yours.",
+   "plainly": "A puzzle/investigate action that reveals information or sets up a later action. Its strength is rated 6 out of 10, and lasts for about 3 hours Ranks: rank 2 deepens fidelity; rank 3 extends reach. Limit: it does only the work it was built for.",
    "_functionsWas": [
     "bind",
     "reveal"
@@ -171,13 +171,13 @@
    "peril": "You rouse more than you aimed at; what wakes does not go back to sleep on your schedule.",
    "narrationHints": "A buried alignment shivers to life underfoot, running to the horizon. Light that was never lamplight. The line remembers being a road.",
    "description": "Rouse a stretch of the dormant lattice — reactivating an old road, conduit, or working across an area. Powerful, imprecise, hard to recall.",
-   "notFor": "Precision (this is area, not a switch); recalling what you wake at will; anything already live (that's not waking, that's provoking).",
+   "notFor": "Precision (it wakes a whole area at once); recalling what you wake at will; anything already live (touching that is provoking it).",
    "tree": [
     {
      "rank": 1,
      "name": "Stir the Buried",
      "grants": "Wake a short buried alignment to partial function — a conduit carries again, a marker lights, a door remembers opening.",
-     "cannot": "Partial and brief; you can't choose exactly what function returns; it sleeps again on its own timing, not yours.",
+     "cannot": "Partial and brief; you can't choose exactly what function returns; it sleeps again when it chooses.",
      "functions": [
       "open",
       "summon"
@@ -459,8 +459,8 @@
     {
      "rank": 2,
      "name": "Deep Doors",
-     "grants": "Open major seals — vaults, containments, the doors the valley learned to walk around; sense a seal's PURPOSE-shadow (prison? dam? mercy?) before opening. The shadow is a warning, not a formality: a seal set as a prison has something in it, and it has had a very long time to want out.",
-     "cannot": "Purpose-shadow is a hint, not certainty; some doors notice being opened and remember you; grave seals still refuse.",
+     "grants": "Open major seals — vaults, containments, the doors the valley learned to walk around; sense a seal's PURPOSE-shadow (prison? dam? mercy?) before opening. Take the shadow as a warning: a seal set as a prison has something in it, and it has had a very long time to want out.",
+     "cannot": "Purpose-shadow is a hint and can be wrong; some doors notice being opened and remember you; grave seals still refuse.",
      "functions": [
       "open",
       "break"
@@ -625,7 +625,7 @@
      "rank": 2,
      "name": "Against the Tendency",
      "grants": "Hold open something larger — a way that wants to seal, an outcome the lattice is foreclosing, a person the machinery is writing out; others can act through the gap you hold. Using this REVERSES drift — it pulls your vector toward life/creation/light.",
-     "cannot": "The push-back is relentless and real; hold too much too long and it costs health, not just energy; you cannot hold and act freely at once.",
+     "cannot": "The push-back is relentless and real; hold too much too long and it costs health as well as energy; you cannot hold and act freely at once.",
      "functions": [
       "open",
       "ward",
@@ -760,8 +760,8 @@
     {
      "rank": 2,
      "name": "Coordinate Read",
-     "grants": "Read a person's deep vector — their standing alignment, not their mood; sense when a place's vector has recently SHIFTED and roughly toward what.",
-     "cannot": "Not mind-reading — vector is disposition, not thought; shift-sense gives direction, not cause.",
+     "grants": "Read a person's deep vector: their standing alignment, the bent they carry over time. It shows nothing of their passing mood. Sense when a place's vector has recently SHIFTED and roughly toward what.",
+     "cannot": "Vector is disposition, the bent of a person, and their thoughts stay their own; shift-sense gives direction, and the cause is yours to find.",
      "functions": [
       "reveal"
      ],
@@ -772,7 +772,7 @@
      "rank": 3,
      "name": "Address Itself",
      "grants": "Perceive the unrepeatable coordinate of a thing — its cosmic address, the point it alone occupies; find your way to a place or person by their vector alone across any distance.",
-     "cannot": "The address is felt, not spoken — you can navigate to it but not name it; the drift-cost compounds; the Precursors' own addresses read as holes in the field.",
+     "cannot": "The address is felt: you can navigate to it but never name it; the drift-cost compounds; the Precursors' own addresses read as holes in the field.",
      "functions": [
       "reveal",
       "track"

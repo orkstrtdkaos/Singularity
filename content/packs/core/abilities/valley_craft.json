@@ -61,7 +61,7 @@
     {
      "rank": 3,
      "name": "Country Speaks",
-     "grants": "One look at open country reveals routes, hazards, and anything recently unusual; anticipate where quarry is HEADED, not just where it went.",
+     "grants": "One look at open country reveals routes, hazards, and anything recently unusual; anticipate where quarry is HEADED as well as where it went.",
      "cannot": "Prediction fails against quarry that knows you're tracking; not mind-reading — a feint can still fool you.",
      "functions": [
       "travel"
@@ -502,7 +502,7 @@
      "rank": 1,
      "name": "Field Fix",
      "grants": "Repair common tools, gear, and mechanisms with scrounged parts; improvise a simple tool on the spot; judge what broke something.",
-     "cannot": "Fixes are temporary under hard use; no locks, no Precursor work.",
+     "cannot": "Fixes are temporary under hard use; locks and Precursor work are beyond it.",
      "functions": [
       "mend",
       "make"
@@ -666,7 +666,7 @@
      "rank": 2,
      "name": "Working Trust",
      "grants": "Ask simple tasks of animals that know you (carry, guard, find); a companion beast may take you on; sense what nearby animals sense.",
-     "cannot": "Companion is a partner, not a tool — mistreat it and it's gone; borrowed senses are impressions, not sight.",
+     "cannot": "Companion is a partner: mistreat it and it's gone; borrowed senses come as impressions, and never as sight.",
      "functions": [
       "command",
       "bind"
@@ -799,7 +799,7 @@
    ],
    "narrationHints": "Reading load paths and old repairs in a wall like a mason's diary. Knowing which ledge holds and which lies.",
    "description": "Read stone, structure, and ground: what holds, what's about to fail, what was built and why.",
-   "notFor": "X-ray sight (reads surfaces and stresses, not hidden rooms directly); metallurgy; speed — a proper read takes minutes.",
+   "notFor": "X-ray sight (it reads surfaces and stresses, and a hidden room only through them); metallurgy; speed — a proper read takes minutes.",
    "canon": {
     "reads": {
      "was": {
@@ -827,7 +827,7 @@
      "rank": 2,
      "name": "Mason's Eye",
      "grants": "Date construction and read its story (repairs, sieges, haste); detect voids by resonance tap; find the weak point that brings a structure down — or the brace that saves it. Named to a crew with hammers, that point breaks a wall in one session, and whatever is standing under it comes down with it.",
-     "cannot": "Void detection gives presence, not layout; Precursor materials read as 'wrong' without detail.",
+     "cannot": "Void detection tells you a hollow is there and keeps its layout from you; Precursor materials read as 'wrong' without detail.",
      "functions": [
       "mend",
       "break"
@@ -845,7 +845,7 @@
      "rank": 3,
      "name": "Bones of the World",
      "grants": "Read geology like architecture: predict collapse, slide, or sinkhole; navigate caves by stone-sense; Precursor construction yields its structural logic (not its purpose).",
-     "cannot": "Prediction is hours-scale, not weeks; living rock keeps some secrets — margin of error the GM holds.",
+     "cannot": "Prediction reaches hours ahead; living rock keeps some secrets — margin of error the GM holds.",
      "functions": [
       "mend",
       "break"
@@ -923,7 +923,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A explore/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens structuralRead; rank 3 extends foresight. Limit: void Detection Gives Presence, Not Layout.",
+   "plainly": "A explore/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens structuralRead; rank 3 extends foresight. Limit: void detection tells you a hollow is there; its layout stays unknown.",
    "_functionsWas": [
     "break",
     "foresee",
@@ -966,7 +966,7 @@
      "rank": 1,
      "name": "River Legs",
      "grants": "Handle small craft in rough water; find the safe ford; read tomorrow's weather from sky and water; swim strongly burdened.",
-     "cannot": "Rapids beyond class of your craft still say no; weather-sense is a day out, not a week.",
+     "cannot": "Rapids beyond class of your craft still say no; weather-sense reaches a day out.",
      "functions": [
       "move",
       "reveal"
@@ -979,7 +979,7 @@
      "rank": 2,
      "name": "Current's Confidant",
      "grants": "Run water others portage; read what the river carries and where from (debris, silt, bodies of news); night navigation by sound of water alone.",
-     "cannot": "The gray water reads as silence — a gap, not a message; can't read still water's depths.",
+     "cannot": "The gray water reads as silence, a gap where a message should be; can't read still water's depths.",
      "functions": [
       "move",
       "travel"
@@ -1141,7 +1141,7 @@
      "rank": 3,
      "name": "Unseen Errand",
      "grants": "Enter and leave watched places as if the watch blinked; move a small party quietly using your reads; once per day, break line-of-sight and be simply gone.",
-     "cannot": "'Gone' means escaped, not teleported — the GM places you plausibly; Precursor sensors don't blink.",
+     "cannot": "'Gone' means escaped, and never teleported: the GM places you plausibly; Precursor sensors don't blink.",
      "functions": [
       "conceal",
       "move"
@@ -1265,7 +1265,7 @@
      "rank": 2,
      "name": "Table Peace",
      "grants": "Meals you host suspend quarrels at the fire — hostile parties will eat together; overnight recovery also clears one minor condition; travelers remember your camps and owe small warmth.",
-     "cannot": "Peace lasts as long as the meal plus the night; deep feuds are suspended, not settled.",
+     "cannot": "Peace lasts as long as the meal plus the night; deep feuds are suspended, and wake again in the morning.",
      "functions": [
       "sustain",
       "heal",
@@ -1397,13 +1397,13 @@
    ],
    "narrationHints": "A feel for where the old world's bones run. Straight lines under crooked fields; doors that were never doors.",
    "description": "Sense, follow, and safely approach Precursor traces — the old roads under the valley's skin.",
-   "notFor": "Understanding Precursor PURPOSE (only presence and pattern); activating anything; safety guarantees — this craft finds the door, not what's behind it.",
+   "notFor": "Understanding Precursor PURPOSE (only presence and pattern); activating anything; safety guarantees: this craft finds the door, and what's behind it is a surprise.",
    "tree": [
     {
      "rank": 1,
      "name": "Straight Feeling",
      "grants": "Sense Precursor material and workings nearby (direction and rough distance); recognize safe salvage from live remnant; follow a buried alignment across country.",
-     "cannot": "Sense, not sight — no detail; depth beyond a few meters muddies the read.",
+     "cannot": "A sense, never sight: it gives outline without detail; depth beyond a few meters muddies the read.",
      "functions": [
       "reveal"
      ],
@@ -1420,7 +1420,7 @@
      "rank": 2,
      "name": "Reading the Bones",
      "grants": "Map a site's Precursor layout by walking it; judge whether a remnant is dormant, cycling, or waking; salvage from the edge of live systems without triggering them.",
-     "cannot": "Judgment is craft, not certainty — 'waking' can lie; nothing here opens what's sealed.",
+     "cannot": "Judgment is craft, and craft can be wrong: 'waking' can lie; nothing here opens what's sealed.",
      "functions": [
       "travel"
      ],
@@ -1439,7 +1439,7 @@
      "rank": 3,
      "name": "Where They Walked",
      "grants": "The deep net reveals itself: perceive the valley's whole Precursor lattice from any node; sense when the lattice CHANGES state anywhere on it; approach places that repel others.",
-     "cannot": "The lattice's purpose stays dark — pattern without meaning; state-changes arrive as feeling, not fact; some doors notice being noticed.",
+     "cannot": "The lattice's purpose stays dark — pattern without meaning; state-changes arrive as a feeling you must check; some doors notice being noticed.",
      "functions": [
       "travel"
      ],
@@ -1513,7 +1513,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A explore/investigate action that reveals information or sets up a later action. Its strength is rated 4 out of 10, and lasts for about 2 hours. Range is 30. Ranks: rank 2 deepens precursorSense; rank 3 adds to special. Limit: sense, Not Sight — no detail; depth beyond a few meters muddies.",
+   "plainly": "A explore/investigate action that reveals information or sets up a later action. Its strength is rated 4 out of 10, and lasts for about 2 hours. Range is 30. Ranks: rank 2 deepens precursorSense; rank 3 adds to special. Limit: a sense of what is there, never sight; it gives outline without detail, and depth beyond a few meters muddies.",
    "_functionsWas": [
     "reveal",
     "track",
@@ -1679,7 +1679,7 @@
      "rank": 1,
      "name": "Boundary-Stone",
      "grants": "Ward a camp or dwelling against animals, weather, and casual intrusion.",
-     "cannot": "A determined person walks through it; it deters, not stops.",
+     "cannot": "A determined person walks through it; it deters, and that is all.",
      "functions": [
       "ward"
      ],
@@ -1774,7 +1774,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A survive/explore action that reduces incoming harm. Its strength is rated 4 out of 10 and absorbs 3 harm per hit (rank 1 armour), and lasts for about 7 days Ranks: rank 2 deepens ward; rank 3 adds to autonomy. Limit: a Determined Person Walks Through IT — it Deters, not stops.",
+   "plainly": "A survive/explore action that reduces incoming harm. Its strength is rated 4 out of 10 and absorbs 3 harm per hit (rank 1 armour), and lasts for about 7 days Ranks: rank 2 deepens ward; rank 3 adds to autonomy. Limit: a determined person walks through it; it deters, and that is all.",
    "_wardTypes": "⛔ SNG-512. Small beasts, weather, casual trespass. A plain threshold ward.\n⚠️ `wardTypes` WAS ZERO ACROSS THE CORPUS — 26 crafts carried a `damageType` and nothing answered any of them. `answers(l)` already matches a layer to a kind; this is the missing half.",
    "_powerSystemWas": "valley_craft",
    "_powerSystemFix": "⛔ SNG-524. Was `valley_craft` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ DERIVED. ⚠️ THE FOLK COLLECTION, NOT A POLE. Valley crafts are what ordinary people do without a tradition's apparatus — which canon defines as innate metaphysical current, more thinly. ⛔ ERIK'S CALL IF HE WANTS THEM SOURCELESS INSTEAD, but `body` was eliminated and there is no fifth source.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -1817,7 +1817,7 @@
      "rank": 2,
      "name": "Clean Kill",
      "grants": "Strike where a thing actually ends — quickly, without waste, without suffering you did not need.",
-     "cannot": "Clean is a discipline, not a mercy. The animal is still dead, and you still did it.",
+     "cannot": "Clean is a discipline, and never a mercy. The animal is still dead, and you still did it.",
      "harmRung": "lethal",
      "functions": [
       "strike"
@@ -1833,7 +1833,7 @@
      "rank": 3,
      "name": "Strike That Feeds",
      "grants": "Nothing is wasted — the strike, the taking, the use. The old Valley ethic made into a single motion.",
-     "cannot": "It is a hunter's craft, not a soldier's. Turned on people it is exactly as ugly as it sounds.",
+     "cannot": "It is a hunter's craft, made for animals. Turned on people it is exactly as ugly as it sounds.",
      "harmRung": "lethal",
      "functions": [
       "strike"
@@ -1932,7 +1932,7 @@
    ],
    "narrationHints": "Not Harmonic craft — the folk version, learned by living downstream of it. A call pitched to carry: over water, around a bend, through a mill's noise. Every valley child can do a little of this and nobody calls it a craft.",
    "description": "The valley's borrowed sound-work. Generations beside the Choir and the echo-crossings, and what came of it is a way of shouting that works.",
-   "notFor": "Anything a Harmonic would recognise as craft — no barriers, no shattering, no woven overtones; carrying a message nobody is listening for; working where there is nothing to carry along (open flat ground kills it).",
+   "notFor": "Anything a Harmonic would recognise as craft: barriers, shattering, woven overtones; carrying a message nobody is listening for; working where there is nothing to carry along (open flat ground kills it).",
    "tree": [
     {
      "rank": 1,
@@ -2061,8 +2061,8 @@
     "make"
    ],
    "narrationHints": "Not Radiant craft — the folk version. Valley glass, valley mirrors, valley lamps: catching light, throwing it where you need it, and knowing by eye what a piece of glass will do before you cut it.",
-   "description": "What a people learn from living under the plateau edge. No coherent beams, no mirage — a lens, a signal, a lamp that gets light down a mineshaft.",
-   "notFor": "Anything a Radiant would call craft — no bending light around a body, no searing beam, no spectra-sight; making light where there is none; working in true dark.",
+   "description": "What a people learn from living under the plateau edge: a lens, a signal, a lamp that gets light down a mineshaft. It cannot make a coherent beam or a mirage.",
+   "notFor": "Anything a Radiant would call craft: bending light around a body, a searing beam, spectra-sight; making light where there is none; working in true dark.",
    "tree": [
     {
      "rank": 1,
@@ -2191,7 +2191,7 @@
    ],
    "narrationHints": "The glance that inventories a room. Worth, wear, provenance, and the one thing that doesn't belong.",
    "description": "See what's actually there: value, provenance, condition, and the detail everyone else missed.",
-   "notFor": "Speed-reading people's intent (objects and scenes, not minds); magic-sense; appraising the truly unique without comparables.",
+   "notFor": "Speed-reading people's intent (it reads objects and scenes); magic-sense; appraising the truly unique without comparables.",
    "canon": {
     "reads": {
      "was": {
@@ -2204,7 +2204,7 @@
      "rank": 1,
      "name": "True Worth",
      "grants": "Price goods accurately at a glance; spot forgery, shoddy work, and hidden damage; notice the one detail out of place in a scene.",
-     "cannot": "Exotic and Precursor items read as 'beyond scale'; the detail is noticed, not explained.",
+     "cannot": "Exotic and Precursor items read as 'beyond scale'; the detail is noticed and left unexplained.",
      "functions": [
       "reveal"
      ],

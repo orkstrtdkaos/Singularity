@@ -23,13 +23,13 @@
     "reveal"
    ],
    "narrationHints": "Something in the room admits what it wants, and the admitting has teeth.",
-   "description": "Name what a person actually wants — not what they claim, not what they should — and speak it aloud so they hear it. The demonic-pole mastery: appetite named, bargains struck. Not evil, the honest hunger.",
-   "notFor": "Pretending you do not want what you want (that is the Orders' failure, not the Choir's); mercy without price; anything that requires you to be innocent.",
+   "description": "Name what a person actually wants, under what they claim and what they should want, and speak it aloud so they hear it. The demonic-pole mastery: appetite named, bargains struck, the honest hunger. It is not evil.",
+   "notFor": "Pretending you do not want what you want (that is the Orders' failure, and never the Choir's); mercy without price; anything that requires you to be innocent.",
    "tree": [
     {
      "rank": 1,
      "name": "Named Want",
-     "grants": "Name what a person actually wants — not what they claim, not what they should — and speak it aloud so they hear it.",
+     "grants": "Name what a person actually wants, under what they claim and what they should want, and speak it aloud so they hear it.",
      "cannot": "Naming a want is not granting it. Some people will hate you forever for the naming.",
      "functions": [
       "reveal"
@@ -216,7 +216,7 @@
     {
      "rank": 3,
      "name": "True Cost",
-     "grants": "Name what a course of action will ultimately cost — not the ledger price, the real one, years out.",
+     "grants": "Name what a course of action will ultimately cost: the real price, years out, past anything on a ledger.",
      "cannot": "People do not believe true costs. The Choir's oldest grief is being right and ignored.",
      "functions": [
       "reveal",
@@ -319,14 +319,14 @@
     "reveal"
    ],
    "narrationHints": "The light here does not warm. It measures.",
-   "description": "See a person's moral weight — what they have done, what it cost others, what they carry. The angelic-pole mastery, where the light does not warm but measures.",
+   "description": "See a person's moral weight — what they have done, what it cost others, what they carry. The angelic-pole mastery, where the light measures and gives no warmth.",
    "notFor": "Doubt (the Orders have very little); mercy that costs the giver nothing; being wrong gracefully.",
    "tree": [
     {
      "rank": 1,
      "name": "Measuring Eye",
      "grants": "See a person's moral weight — what they have done, what it cost others, what they carry.",
-     "cannot": "It measures the deed, not the person. The Orders forget this distinction constantly and catastrophically.",
+     "cannot": "It measures the deed alone and never weighs the person. The Orders forget this distinction constantly and catastrophically.",
      "functions": [
       "reveal"
      ],
@@ -432,7 +432,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A social/investigate/fight action that strengthens someone. Its strength is rated 5 out of 10 across a scope of 2, and lasts for about 8 hours Ranks: rank 2 adds to special; rank 3 adds to special. Limit: iT Measures The Deed, Not The Person.",
+   "plainly": "A social/investigate/fight action that strengthens someone. Its strength is rated 5 out of 10 across a scope of 2, and lasts for about 8 hours Ranks: rank 2 adds to special; rank 3 adds to special. Limit: it measures the deed alone.",
    "_descriptionWas": "The angelic-pole mastery: mercy given, judgment pronounced, the luminous certainty that both heals and terrifies. Not good in the flat sense — certainty is a danger.",
    "_functionsWas": [
     "bind",
@@ -602,8 +602,8 @@
    ],
    "harmRung": "incapacitating",
    "narrationHints": "She didn't hit the person. She hit what the person was protecting.",
-   "description": "Strike at a person's hunger — not the body, but what they've been keeping safe by not admitting it.",
-   "notFor": "It needs them to have something they are keeping safe by not admitting it — a person with no hidden want, or one who has already said it out loud, is armoured against this by honesty. And it harms the want, not the body: it will not open a door, break a bone, or stop someone who has decided to die doing this. Nothing without appetite is touched — a mechanism, a raised body, a thing driven by an errand rather than a hunger.",
+   "description": "Strike at a person's hunger, never their body: what they've been keeping safe by not admitting it.",
+   "notFor": "It needs them to have something they are keeping safe by not admitting it — a person with no hidden want, or one who has already said it out loud, is armoured against this by honesty. And it harms the want alone: it will not open a door, break a bone, or stop someone who has decided to die doing this. Nothing without appetite is touched — a mechanism, a raised body, a thing driven by an errand rather than a hunger.",
    "tradition": "abyssal",
    "functions": [
     "strike"
@@ -639,7 +639,7 @@
     {
      "rank": 2,
      "name": "Named and Struck",
-     "grants": "Name the appetite and hit it — not the body, what the body has been protecting. The wound is real and lands where they cannot wall it out.",
+     "grants": "Name the appetite and hit it: what the body has been protecting, never the body itself. The wound is real and lands where they cannot wall it out.",
      "cannot": "One appetite per strike, and you must have read it. Guessing wrong hits nothing and tells them you were looking.",
      "functions": [
       "strike"
@@ -750,7 +750,7 @@
    "harmRung": "none",
    "narrationHints": "The price is paid. So is the wound.",
    "description": "Offer a wound or pain to the deep — it will be taken. What the abyss eats doesn't come back, but neither does the hurt.",
-   "notFor": "What the abyss eats does not come back — the hurt goes, and so does whatever the hurt was attached to. A grief given up takes the memory that made it. And it must be offered, not taken: you cannot use this on someone who has not agreed, and agreement given under pressure is the Maw's habit, not the Choir's. It eats wounds and weight, not disease, not poison, and not a working that is still running.",
+   "notFor": "What the abyss eats does not come back — the hurt goes, and so does whatever the hurt was attached to. A grief given up takes the memory that made it. And it must be offered: you cannot use this on someone who has not agreed. Agreement given under pressure is the Maw's habit, never the Choir's. It eats wounds and weight; disease, poison and a working that is still running are beyond it.",
    "tradition": "abyssal",
    "functions": [
     "bargain",
@@ -926,7 +926,7 @@
     {
      "rank": 2,
      "name": "Real Weight",
-     "grants": "The dread around you is a genuine deterrent — not fear you project but weight others feel before they decide. Those who press anyway do it weakened: the nerve goes out of the approach, the first move comes slower and worse than they meant it to.",
+     "grants": "The dread around you is a genuine deterrent. You project no fear: it is a weight others feel before they decide. Those who press anyway do it weakened: the nerve goes out of the approach, the first move comes slower and worse than they meant it to.",
      "cannot": "It works on those who can read what you carry. The oblivious are unbothered.",
      "functions": [
       "ward"
@@ -1201,7 +1201,7 @@
    "harmRung": "none",
    "narrationHints": "The way down is always there. You just have to be willing to look for it.",
    "description": "Find or make the passage to the below — the literal underground, the hidden layer, the place others don't know to reach.",
-   "notFor": "There must be a below — solid rock, open water and a building with no undercroft offer nothing, and the craft will tell you so rather than inventing one. It finds the way down, not the way back: many Abyssal deaths are people who took a passage this found and could not retrace it. And what uses a passage is not always what made it.",
+   "notFor": "There must be a below — solid rock, open water and a building with no undercroft offer nothing, and the craft will tell you so rather than inventing one. It finds only the way down, never the way back. Many Abyssal deaths are people who took a passage this found and could not retrace it. And what uses a passage is not always what made it.",
    "tradition": "abyssal",
    "functions": [
     "open",
@@ -1397,7 +1397,7 @@
     {
      "rank": 3,
      "name": "Unexhausted Deep",
-     "grants": "The communion sustains indefinitely in conditions of deprivation — as long as the connection holds, you and yours hold. And the communion gives more than endurance: those who share it are steadier of hand and clearer of head than they were before it took them — better at what they do, not merely still able to do it.",
+     "grants": "The communion sustains indefinitely in conditions of deprivation — as long as the connection holds, you and yours hold. And the communion gives more than endurance: those who share it are steadier of hand and clearer of head than they were before it took them, and better at what they do.",
      "cannot": "As long as the connection holds — and it is held from the other end.",
      "functions": [
       "sustain",
@@ -1621,7 +1621,7 @@
    "harmRung": "none",
    "narrationHints": "She didn't just build it. She raised it. There's a difference.",
    "description": "Make through seraphic authority — what is raised embodies proper order and organizes what surrounds it.",
-   "notFor": "What is raised embodies order, which means it organises whether you want it to or not — set one in a place with its own arrangement and you have started an argument. And it must be maintained by someone who holds to the same order; abandoned, it becomes a ruin that still insists. It builds nothing physical — the form is authority, not masonry.",
+   "notFor": "What is raised embodies order, which means it organises whether you want it to or not — set one in a place with its own arrangement and you have started an argument. And it must be maintained by someone who holds to the same order; abandoned, it becomes a ruin that still insists. It builds nothing physical: the form is authority.",
    "tradition": "seraphic",
    "functions": [
     "command",
@@ -1749,7 +1749,7 @@
    "harmRung": "none",
    "narrationHints": "The way up is always there for those who are meant to go.",
    "description": "Ascend past what should be a physical limit — and open the ascent path for others.",
-   "notFor": "Up and not down, and never across. The ascent is past a physical limit, not a substitute for a road. Those who follow must be willing to — someone dragged onto the path does not rise. And it ends where you stop attending it, which for anyone still climbing is a long way down.",
+   "notFor": "Up only, and never across. The ascent carries you past a physical limit; for getting somewhere, take a road. Those who follow must be willing to — someone dragged onto the path does not rise. And it ends where you stop attending it, which for anyone still climbing is a long way down.",
    "tradition": "seraphic",
    "functions": [
     "move",
@@ -1780,7 +1780,7 @@
      "rank": 2,
      "name": "Opened Way",
      "grants": "Show the ascent path and others can follow — the route up that wasn't there before is there now for those you lead.",
-     "cannot": "They must follow within the hour and by the same route. It is a road, not a door.",
+     "cannot": "They must follow within the hour and by the same route. It is a road, walked step by step.",
      "functions": [
       "move",
       "open",
@@ -1882,7 +1882,7 @@
    "harmRung": "none",
    "narrationHints": "She wasn't doing it alone. She hadn't been for a while.",
    "description": "Sustain through participation in the hierarchy — the order holds those who hold to it.",
-   "notFor": "It holds those who hold to it. A seraph in doubt, in dissent, or acting against the hierarchy gets nothing from it, at the moment they need it most. And it sustains the will, not the body. It cannot be extended to someone outside the order, however much they need it.",
+   "notFor": "It holds those who hold to it. A seraph in doubt, in dissent, or acting against the hierarchy gets nothing from it, at the moment they need it most. And it sustains the will only, never the body. It cannot be extended to someone outside the order, however much they need it.",
    "tradition": "seraphic",
    "functions": [
     "empower",
@@ -1911,7 +1911,7 @@
     {
      "rank": 2,
      "name": "What the Order Provides",
-     "grants": "Sustain your party through the hierarchy's resources — not comfort but genuine sustaining authority; what the order gives, you carry some of.",
+     "grants": "Sustain your party through the hierarchy's resources. It gives no comfort, only real sustaining authority; what the order gives, you carry some of.",
      "cannot": "The party is sustained BY the hierarchy, which now knows their names.",
      "functions": [
       "sustain",
@@ -2101,7 +2101,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A social action that binds someone to a pact which shapes their choices afterward — invitation, not domination, and they agreed. Rated 7 of 10, scope 2, and it lasts about thirty days. Rank 2 extends scope. It needs a lever — a want, a debt, a person they will not lose. The unwilling with nothing to lose are genuinely outside it, and they are rarer than anyone hopes.",
+   "plainly": "A social action that binds someone to a pact which shapes their choices afterward: they were invited and agreed, and it never dominates them. Rated 7 of 10, scope 2, and it lasts about thirty days. Rank 2 extends scope. It needs a lever — a want, a debt, a person they will not lose. The unwilling with nothing to lose are genuinely outside it, and they are rarer than anyone hopes.",
    "_descriptionWas": "The Abyssal art of the binding pact — a covenant offered so precisely to the hollow in someone that refusing it feels like refusing themselves. Not domination. Invitation, with a hook already set.",
    "_nameWas": "The Deep Covenant",
    "_idWas": "the_deep_covenant",
@@ -2249,7 +2249,7 @@
     {
      "rank": 2,
      "name": "Light That Carries",
-     "grants": "The ward extends from a person to a company, and from a stand to a march — it moves with those it covers. Those inside are not merely shielded but sustained: they do not tire as they should, and wounds taken within it do not worsen while the light holds. and they are made better by it rather than merely preserved — hands steadier, aim truer, fear further off than it has any right to be.",
+     "grants": "The ward extends from a person to a company, and from a stand to a march — it moves with those it covers. Those inside are shielded and sustained: they do not tire as they should, and wounds taken within it do not worsen while the light holds. And they are made better by it — hands steadier, aim truer, fear further off than it has any right to be.",
      "cannot": "It still cannot strike, at any mastery. It still burns you before it burns anything else. Extending it to a company means feeling each of them, continuously. And if you fall now, considerably more falls with you than before.",
      "functions": [
       "ward",
@@ -2428,7 +2428,7 @@
     "sustain"
    ],
    "narrationHints": "You open the hollow in yourself — the one your people never filled, never closed, never gave up — and for a moment it is not an absence but a MOUTH, and the substrate pours through it, and you are the deepest thing in any room.",
-   "description": "The Abyssal capstone, and it is a far-side act. The deep hollow the Abyssals kept — where their ancestors declined to give up what was theirs — opened not as a channel to the lattice but as an open line to one of the Satiated Sovereigns. Something answers. It is courteous. It is not interested in you, and it is being fed by someone.",
+   "description": "The Abyssal capstone, and it is a far-side act. The deep hollow the Abyssals kept — where their ancestors declined to give up what was theirs — opened as a line straight to one of the Satiated Sovereigns. It is no channel to the lattice. Something answers. It is courteous. It is not interested in you, and it is being fed by someone.",
    "notFor": "It draws the substrate through the kept hollow — power past the ordinary tiers, at a standing cost, and let it lapse and the hollow does not simply close, it HUNGERS. Only a people who kept the deep can channel it without being swallowed by it.",
    "tree": [
     {
@@ -2689,7 +2689,7 @@
      "rank": 1,
      "name": "Lifted Word",
      "grants": "Rise and hold above a place, under control, for as long as you can pay. Everyone present sees.",
-     "cannot": "Doing it unseen. Travelling far — this is presence, not distance.",
+     "cannot": "Doing it unseen. Travelling far: this works by presence over one place, where people can see you.",
      "functions": [
       "transform"
      ],
@@ -3058,7 +3058,7 @@
      "rank": 3,
      "name": "Standing Term",
      "grants": "A bargain that keeps — an ongoing arrangement someone entered willingly and cannot simply stop paying. The Bargainers' actual power in the foothills.",
-     "cannot": "It BINDS YOU TOO, and the Bargainers keep their terms; you have entered a relationship, not won an exchange. Break your side once and no one in the foothills sits at your table again.",
+     "cannot": "It BINDS YOU TOO, and the Bargainers keep their terms; you have entered a relationship that runs on after the exchange. Break your side once and no one in the foothills sits at your table again.",
      "functions": [
       "strike"
      ],
@@ -3164,7 +3164,7 @@
      "rank": 1,
      "name": "Introduction",
      "grants": "Show a nearby hunger a target — a beast, a thing in the water, something in the walls, a person's own worst want. It goes and it takes, and what it takes does not grow back.",
-     "cannot": "IT IS NOT COMMANDED. Once shown, it eats on its own judgement and stops when it is done, not when you are. There must be an appetite present to show.",
+     "cannot": "IT IS NOT COMMANDED. Once shown, it eats on its own judgement and stops when it is done. There must be an appetite present to show.",
      "functions": [
       "strike"
      ],
@@ -3459,7 +3459,7 @@
      "rank": 1,
      "name": "Name Laid Over",
      "grants": "Name a person as under your name's protection, aloud, in front of people. Those who credit it will not move against them — and often will not let others.",
-     "cannot": "Works only where the name is BELIEVED. It shelters from PEOPLE, not from the world. And it costs the name: shelter someone the crowd thinks unworthy and the name is thinner afterward.",
+     "cannot": "Works only where the name is BELIEVED. It shelters from PEOPLE alone; weather, beasts and falling stone come on regardless. And it costs the name: shelter someone the crowd thinks unworthy and the name is thinner afterward.",
      "functions": [
       "ward",
       "shield"
@@ -3581,7 +3581,7 @@
      "rank": 1,
      "name": "Word Given",
      "grants": "Tell people, as the name, that they can do this. A line holds that was breaking; a crew goes back into the water; someone says the thing they have not been able to say.",
-     "cannot": "They must CREDIT the name, and it grants PERMISSION, not ability — a frightened man who cannot swim still cannot swim. If it goes badly they will remember who told them.",
+     "cannot": "They must CREDIT the name, and it grants PERMISSION, and the ability must already be there: a frightened man who cannot swim still cannot swim. If it goes badly they will remember who told them.",
      "functions": [
       "empower",
       "sustain"
@@ -3822,7 +3822,7 @@
      "rank": 1,
      "name": "Question Weighed",
      "grants": "Ask a question aloud with the light on it, and everyone present — you included — SEES whether the answer given was honest. Not what is true: whether they believe it.",
-     "cannot": "It reads honesty, not accuracy. A sincere fool weighs clean. Silence is allowed and reads as silence. And the Orders require you to announce it before asking — an unannounced weighing is the thing that gets an Order-bearer stripped.",
+     "cannot": "It reads honesty, and an honest answer can be wrong. A sincere fool weighs clean. Silence is allowed and reads as silence. And the Orders require you to announce it before asking — an unannounced weighing is the thing that gets an Order-bearer stripped.",
      "functions": [
       "reveal"
      ],
@@ -4193,7 +4193,7 @@
      "rank": 1,
      "name": "Appetite-Sense",
      "grants": "Feel what a person actually wants, beneath what they are asking for.",
-     "cannot": "It reads want, not intent. What they will DO about the want is a different craft.",
+     "cannot": "It reads want. What they will DO about the want is a different craft.",
      "functions": [
       "reveal"
      ],
@@ -4267,7 +4267,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 deepens perceptionDepth; rank 3 extends scope. Limit: iT Reads Want, Not Intent — what they will DO about it is their own.",
+   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 deepens perceptionDepth; rank 3 extends scope. Limit: it reads want; what they will DO about it is their own.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_demonic_angelic",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_demonic_angelic` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `abyssal` — ⛔ Canon: the demonic/angelic split IS the Precursor disagreement — 'an ancient disagreement between two entities of one people.' Demons draw on the al\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -4402,7 +4402,7 @@
    ],
    "narrationHints": "You see what someone actually wants, which is reliably not what they are asking for. The Bargainers' whole trade rests on this and they will tell you so without embarrassment.",
    "description": "Look at a person in conversation and see the want beneath the request — the man asking for money who wants to be taken seriously, the one asking for justice who wants an apology. The Bargainers' first craft: read the want before naming the price.",
-   "notFor": "Reading anything but WANT (not plans, not lies, not history); people who genuinely want nothing; using it without their knowing you can — Bargainers announce it.",
+   "notFor": "Reading anything but WANT (plans, lies, history); people who genuinely want nothing; using it without their knowing you can — Bargainers announce it.",
    "canon": {
     "reads": {
      "is": {
@@ -4530,7 +4530,7 @@
      "rank": 1,
      "name": "Weighing Look",
      "grants": "See roughly what a person carries — the harm done, the harm borne.",
-     "cannot": "It sees weight, not story. A heavy person may be heavy for good reasons.",
+     "cannot": "It sees weight, and the story behind it stays untold. A heavy person may be heavy for good reasons.",
      "functions": [
       "reveal"
      ],
@@ -4604,7 +4604,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 20. Ranks: rank 2 deepens perceptionDepth; rank 3 extends range. Limit: iT Sees Weight, Not Story — a heavy person may be heavy for good reasons.",
+   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 20. Ranks: rank 2 deepens perceptionDepth; rank 3 extends range. Limit: it sees weight, and the story behind it stays untold; a heavy person may be heavy for good reasons.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_demonic_angelic",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_demonic_angelic` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `seraphic` — 'Mercy ADMINISTERED from above.' Administration is machinery — the Seraphim run an apparatus and call it grace.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -4648,7 +4648,7 @@
    ],
    "description": "Take a thing off someone and carry it yourself. Guilt, grief, a debt of conscience, the specific weight of a specific act — lifted, genuinely and permanently. And it does not go anywhere: a Seraph who grants mercy carries what they lifted. Mercy House is full of people who have taken on other people's worst things and are still standing, which is the Order's whole argument about itself.",
    "narrationHints": "He stops mid-sentence, and whatever he was about to confess is no longer in him to confess. ⚠️ She does not say anything. ⛔ Mercy House is full of Order-bearers who have done this often, and you can tell which ones by looking at them — WHICH IS NARRATION, NOT A COST.",
-   "notFor": "It lifts what a person carries, not what they did — the act stands, the consequences stand, and anyone owed is still owed. And it must be accepted: mercy taken from someone who did not ask for it is the sentence wearing a kinder face, and the Orders know the difference exactly. It closes no wound and cures nothing — this is weight, not injury.",
+   "notFor": "It lifts what a person carries: the act stands, the consequences stand, and anyone owed is still owed. And it must be accepted: mercy taken from someone who did not ask for it is the sentence wearing a kinder face, and the Orders know the difference exactly. It closes no wound and cures nothing: it works on weight alone.",
    "plainly": "A social/survive action. Lift a thing someone is carrying — guilt, grief, a conscience-debt — permanently. Rated 5, one person. Rank 2 lifts several, or something very old; rank 3 lifts what a person could not have survived carrying. It must be accepted. The act stands and the debts stand — only the weight moves.",
    "intensity": {
     "conserve": "a corner of it — they are lighter and they still know what they did",
@@ -4774,7 +4774,7 @@
    ],
    "description": "Stop pretending to be a person. The wings open, the halo takes light that is not in the room, the blood behind the skin goes gold, and everyone who can see you understands at once what has been standing among them. 'Be not afraid' is said because it is needed, and it does not help. It is a display and it is purchased — centuries of ordered nanite, a congregation's whole investment, worn as a body. The beauty is manufactured and it is not fake.",
    "narrationHints": "She does not raise her voice. ⚠️ The hall gets brighter, and then too bright, and the men at the door are on their knees without having decided to be. ⛔ One of them is crying and could not tell you why.",
-   "notFor": "They must be able to see you — this is a display, and a closed door answers it completely. And it reaches what can be awed: something with no self is unmoved, and a person who has served an Order for thirty years has largely stopped being impressed. It compels nothing — they are overwhelmed, not obedient, and a brave person who acts anyway acts. And it ends any pretence that you are ordinary: everyone who saw it tells someone.",
+   "notFor": "They must be able to see you — this is a display, and a closed door answers it completely. And it reaches what can be awed: something with no self is unmoved, and a person who has served an Order for thirty years has largely stopped being impressed. It compels nothing: they are overwhelmed, and a brave person who acts anyway acts. And it ends any pretence that you are ordinary: everyone who saw it tells someone.",
    "plainly": "A social/fight action. Reveal what you are — wings, halo, golden blood, light that is not in the room. Everyone who can see you takes 2d6 feeling and acts worse for it. Rated 6, a hall's worth, about four rounds. Rank 2 holds them still rather than merely shaken; rank 3 reaches everyone who can see you at all, and the effect keeps after you look away. They must see you. It compels nothing. Nothing without a self is moved.",
    "intensity": {
     "conserve": "a glimpse of it — they know, and they are not overwhelmed",
@@ -4849,7 +4849,7 @@
       "quality",
       "duration"
      ],
-     "grants": "They do not act at all while it holds — not cowering, Stopped, the way people stop in front of something they have no procedure for. Fights end here without a blow more often than the Orders admit.",
+     "grants": "They do not act at all while it holds: Stopped, the way people stop in front of something they have no procedure for. Fights end here without a blow more often than the Orders admit.",
      "cannot": "Anyone who has served an Order for years is largely proof against it. And it still compels nothing."
     },
     {
@@ -4906,9 +4906,9 @@
     "command",
     "sustain"
    ],
-   "description": "Reach up the ladder and take what is above you, early. Every Order-bearer stands directly beneath someone, and the succession is not a courtesy — it is a wiring: the understudy is already partly keyed to the ordered nanite their superior carries. This draws on it while they are still alive and still using it. For a while you have their reach. And a dead Seraph is a promotion, which is why nobody in the Orders discusses this craft in front of the person above them.",
+   "description": "Reach up the ladder and take what is above you, early. Every Order-bearer stands directly beneath someone, and the succession is a wiring: the understudy is already partly keyed to the ordered nanite their superior carries. This draws on it while they are still alive and still using it. For a while you have their reach. And a dead Seraph is a promotion, which is why nobody in the Orders discusses this craft in front of the person above them.",
    "narrationHints": "Something in her posture changes, and the light behind her is a half-tone brighter than her rank allows. ⚠️ Two rooms away, a much older man stops what he is doing and looks at a wall.",
-   "notFor": "You must be somebody's understudy, named and seated — this is a position in a real hierarchy, not an ambition, and a Seraph outside the Orders has nothing above them to draw on. And they feel it: the one you draw from knows the moment it happens, knows who did it, and is not obliged to be gracious. It lends reach, not knowledge — you can carry what they carry and you do not know what they know, which is how understudies are caught.",
+   "notFor": "You must be somebody's understudy, named and seated — this is a position in a real hierarchy, held and named, and a Seraph outside the Orders has nothing above them to draw on. And they feel it: the one you draw from knows the moment it happens, knows who did it, and is not obliged to be gracious. It lends reach alone: you can carry what they carry and you do not know what they know, which is how understudies are caught.",
    "plainly": "A fight/social action. Borrow the effects of the rank above you — for a few rounds your crafts resolve at your superior's standing rather than your own. Rated 6, about three rounds. Rank 2 holds it for a scene; rank 3 reaches two rungs up. They know you did it. You must be a seated understudy, and it lends reach rather than knowledge.",
    "intensity": {
     "conserve": "a moment of it — one craft at their standing, and they may not notice",
@@ -4957,7 +4957,7 @@
      "gains": "broaden",
      "harmRung": "none",
      "gainAxes": [],
-     "grants": "For a few rounds your crafts resolve at your superior's Standing, not your own — the reach of the rank above you, in your hands. They feel it go.",
+     "grants": "For a few rounds your crafts resolve at your superior's Standing: the reach of the rank above you, in your hands. They feel it go.",
      "cannot": "A seated understudy only. Three rounds. And they know exactly who did it."
     },
     {
@@ -4991,7 +4991,7 @@
       "quality",
       "conditions"
      ],
-     "grants": "Reach past your superior to the one above them. Both feel it. The Orders have a word for an Order-bearer who does this and it is not a compliment, and they say it about people who are about to be very senior.",
+     "grants": "Reach past your superior to the one above them. Both feel it. The Orders have a word for an Order-bearer who does this, an insult, and they say it about people who are about to be very senior.",
      "cannot": "Two rungs is the limit, and the top of a hierarchy has nothing to Draw on. A Seraph at the summit is, for the first time, only as strong as they are."
     }
    ],
@@ -5035,7 +5035,7 @@
     "empower",
     "summon"
    ],
-   "description": "Someone asks, and it is granted. The Orders' powers were built to serve the people who supply them, and this is the transaction working: a wound closes, a house is not burned, a frightened company holds. The asking is part of the craft — it does not fire unprompted, and a Seraph who answers before being asked is doing something else. At its height the answer is not a gift but an arrival: another of the Orders comes.",
+   "description": "Someone asks, and it is granted. The Orders' powers were built to serve the people who supply them, and this is the transaction working: a wound closes, a house is spared the fire, a frightened company holds. The asking is part of the craft — it does not fire unprompted, and a Seraph who answers before being asked is doing something else. At its height the answer is an arrival: another of the Orders comes.",
    "narrationHints": "The woman does not finish saying what she needs. ⚠️ The bleeding has already stopped and the Seraph is looking at the next person in the line. ⛔ There are forty more people in the line.",
    "notFor": "It must be asked for, by someone who means it — no ambush mercy, and no answering a prayer nobody made. And it answers one thing: a wound, a threat, a failing effort. It does not fix a situation, settle a war, or give anyone what they actually want underneath what they asked for. The Orders choose who is answered, and that choosing is the whole of their politics — the craft has no opinion, and the Seraph does.",
    "plainly": "A social/defend action, and it must be asked for. Grant one of three: mend a person for 2d6 vitality, ward them from one kind of harm, or empower a failing effort. Rated 6, one petitioner. Rank 2 answers a whole congregation's worth at once; rank 3 summons another of the Orders to assist, so the answer arrives as a person. It answers what was asked and nothing underneath it.",
@@ -5093,7 +5093,7 @@
      "gains": "broaden",
      "harmRung": "none",
      "gainAxes": [],
-     "grants": "Grant what was asked, one of three: Mend a person for 2d6 `vitality`, Ward them against one kind of harm, or empower a failing effort. Whichever they asked for, not whichever you would have chosen.",
+     "grants": "Grant what was asked, one of three: Mend a person for 2d6 `vitality`, Ward them against one kind of harm, or empower a failing effort. Whichever they asked for, even if you would have chosen another.",
      "cannot": "It must be asked. One petitioner, one thing. And the line can see who you picked."
     },
     {
@@ -5129,7 +5129,7 @@
       "autonomy"
      ],
      "grants": "The answer arrives as a person — another of the Orders comes, and helps. They are real, they are senior to nobody in particular, and they have their own view of what you have been doing here.",
-     "cannot": "They come because the Order Sent them, not because you Called — you do not command them, and they may take an interest in your affairs. One, and not quickly."
+     "cannot": "They come because the Order Sent them; your call alone does not bring them. You do not command them, and they may take an interest in your affairs. One, and not quickly."
     }
    ],
    "_authored": "⛔ ERIK 2026-08-30 — the exchange the tradition runs on, and the first craft that makes the Orders useful to ordinary people.",
@@ -5180,9 +5180,9 @@
     "restore",
     "summon"
    ],
-   "description": "Give back what was taken, in front of witnesses. A death undone, a ruin made whole, a thing everyone present knows was finished and is not. It is not a negotiation and it is not a retrieval — where an Ashwarden walks down and leads someone back, a Seraph simply grants it, publicly, on authority. And the public part is not decoration: a miracle nobody saw does not do what a miracle is for.",
+   "description": "Give back what was taken, in front of witnesses. A death undone, a ruin made whole, a thing everyone present knows was finished and is not. Where an Ashwarden walks down and leads someone back, a Seraph simply grants it, publicly, on authority. And the public part is the point: a miracle nobody saw does not do what a miracle is for.",
    "narrationHints": "He has been dead since morning and the room has stopped pretending otherwise. ⚠️ The Seraph says something short. ⛔ Forty people will tell this story for the rest of their lives and none of them will agree about what was said.",
-   "notFor": "Witnesses are required. A miracle worked alone is a Seraph wasting everything they have — the craft needs to be seen, and the Orders are entirely candid about why. It returns what was lost, not what was never there: no new life, no invention, no undoing of a choice. And it is one thing, once, for everything you have. Nor can it reach what an Ashwarden calls a true ending — some deaths are correct, and the light does not argue with those.",
+   "notFor": "Witnesses are required. A miracle worked alone is a Seraph wasting everything they have — the craft needs to be seen, and the Orders are entirely candid about why. It returns what was lost and only that: new life, invention and an undone choice are beyond it. And it is one thing, once, for everything you have. Nor can it reach what an Ashwarden calls a true ending — some deaths are correct, and the light does not argue with those.",
    "plainly": "A social/survive action, and the Seraphic capstone. Undo a death or a ruin, publicly — the person returns, whole, and everyone present saw it happen. Costs your whole pool; once per day at most. Witnesses are required. It returns what was lost, never what never was, and it cannot reach a true ending. Single rank: there is no lesser version of a miracle.",
    "intensity": {
     "conserve": "a smaller restoration, still public — a ruin, a maiming, a thing everyone had written off",
@@ -5275,7 +5275,7 @@
    ],
    "description": "Take what is ungoverned and put it in order. Wild nanite is everywhere and answers to nobody; ordered nanite is finite, human-made, and does not replenish itself. The Orders bridge that gap by hand — the citadels are refineries, and an Order-bearer in the field is doing on a small scale what the Choir-Height does at industrial one. It is the tradition's thesis performed on matter: they take what is wild and impose proper order on it, and they do it to nanites exactly as they do it to people.",
    "narrationHints": "She spends the evening with a sealed jar and a light nobody else can quite look at. ⚠️ In the morning the jar is a quarter fuller and she is tired in a way that sleep did not fix.",
-   "notFor": "It needs wild nanite to work on, and it is not everywhere in useful density — it thrives in the unreached gaps, which is a long way from anywhere an Order keeps a citadel. And it is slow: this is refining, not conjuring, and nothing about it works inside a fight. The yield is poor in the field — a citadel does this properly, and a Seraph with a jar does it badly and knows it.",
+   "notFor": "It needs wild nanite to work on, and it is not everywhere in useful density — it thrives in the unreached gaps, which is a long way from anywhere an Order keeps a citadel. And it is slow: this is refining, and nothing about it works inside a fight. The yield is poor in the field — a citadel does this properly, and a Seraph with a jar does it badly and knows it.",
    "plainly": "A create action, out of combat. Refine wild nanite into ordered, restoring the stores a Seraph's crafts run on. Rated 5, and it takes hours. Rank 2 refines enough to supply a small company; rank 3 you can work from poor sources and carry more than you should be able to. It needs wild nanite present, it never works in a fight, and the field yield is bad.",
    "intensity": {
     "conserve": "a careful small batch — clean, and barely worth the evening",
@@ -5537,7 +5537,7 @@
    ],
    "description": "Set yourself over someone, and when they are struck you are already there. Not standing beside them — elsewhere, across a city, and then between the blow and them, having crossed the distance in the moment the blow was decided. And this is the most political craft in the Orders. Every superior wants their subordinates keeping it on them. Every subordinate wants it on someone they need something from. A guardian is a gift and a claim at the same time, and everyone involved knows it.",
    "narrationHints": "The knife does not arrive. ⚠️ She is standing in front of him with it in her shoulder and she was four streets away a heartbeat ago. ⛔ He thanks her. Both of them understand that something has just been entered into.",
-   "notFor": "You must know them and they must have accepted it — no unasked guardianship, and a Seraph who sets this on someone unwilling has done something the Orders have a hearing for. And you take the blow in full, wherever you were and whatever you were doing, arriving mid-sentence, mid-fight, mid-anything. It answers aimed harm: a blade, a bolt, a working aimed at them. Not poison already drunk, not a building already falling, not a thing that was never coming at them. And it runs on stores — held over several people, across days, it is the fastest way a Seraph empties themselves in the field.",
+   "notFor": "You must know them and they must have accepted it: guardianship is asked for, and a Seraph who sets this on someone unwilling has done something the Orders have a hearing for. And you take the blow in full, wherever you were and whatever you were doing, arriving mid-sentence, mid-fight, mid-anything. It answers aimed harm: a blade, a bolt, a working aimed at them. Poison already drunk, a building already falling and harm that was never coming at them are all beyond it. And it runs on stores — held over several people, across days, it is the fastest way a Seraph empties themselves in the field.",
    "plainly": "A defend/social action, set in advance. Place yourself over a person who accepts it. When they are struck you arrive — from anywhere — and take the blow instead, on your soak. Rated 6, one charge, holds about a day. Rank 2 holds two people and several charges; rank 3 you arrive even against a blow that would have killed them outright, and it does not lapse. They must accept it. You take it in full.",
    "intensity": {
     "conserve": "one charge, one day, one person — and you may not be near enough to matter afterwards",

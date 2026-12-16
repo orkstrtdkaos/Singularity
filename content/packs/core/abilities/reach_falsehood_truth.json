@@ -184,7 +184,7 @@
    ],
    "narrationHints": "The unmasking — a lie shown its own shape, a true word that cannot be false, a clarity that strips pretense whether or not the world is ready.",
    "description": "See through illusion, disguise and the ordinary lie, know when a spoken thing is false, and speak a plain truth others cannot easily deny. The truth-pole mastery — the Truthwardens' art.",
-   "notFor": "Mercy (Verity shows, it does not spare); the convincing-lie-of-true-pieces, which needs the True Word combination, not raw Verity; choosing which truths should stay buried — Verity cannot, it only reveals.",
+   "notFor": "Mercy (Verity shows everything it finds); the convincing-lie-of-true-pieces, which needs the True Word combination; choosing which truths should stay buried — Verity only reveals, and you cannot hold any back.",
    "canon": {
     "reads": {
      "is": {
@@ -203,7 +203,7 @@
      "rank": 1,
      "name": "Piercing Eye",
      "grants": "See through illusion, disguise, and the ordinary lie; know when a spoken thing is false; speak a plain truth others can't easily deny.",
-     "cannot": "Sees the lie, not always the truth behind it; the Cathedral's true-pieces-false-whole survives raw piercing; a truth spoken is not a truth accepted.",
+     "cannot": "Sees the lie, and only sometimes the truth behind it; the Cathedral's true-pieces-false-whole survives raw piercing; a truth spoken may still be refused.",
      "functions": [
       "reveal"
      ],
@@ -312,7 +312,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/investigate/fight action that reveals information or sets up a later action. Its strength is rated 5 out of 10 across a scope of 2, and lasts for about 2 hours Ranks: rank 2 deepens penetration; rank 3 extends scope. Limit: it Sees The Lie, Not Always The Truth Behind IT.",
+   "plainly": "A social/investigate/fight action that reveals information or sets up a later action. Its strength is rated 5 out of 10 across a scope of 2, and lasts for about 2 hours Ranks: rank 2 deepens penetration; rank 3 extends scope. Limit: it sees the lie, and only sometimes the truth behind it.",
    "_sng360": "SNG-360: `break` is canon-defined as 'Harm or DESTROY a THING'. These carried it while sitting at harmRung 'none' on every rank — they cannot hurt anything, so they were registering as HARM coverage in recommendSkills/functionCoverage and telling a weaponless character they were covered. Retagged to their true family. The reveal-glut in reverse: `break` had become the catch-all for 'undo'.",
    "_descriptionWas": "The truth-pole mastery: piercing deception, speaking the word that cannot be false, seeing and showing what IS. The Truthwardens' art — and Aevi-the-Watcher's own road.",
    "_functionsWas": [
@@ -447,7 +447,7 @@
    "harmRung": "incapacitating",
    "narrationHints": "She didn't hit them. She showed them the room they were in, and the room was wrong.",
    "description": "Give a person a false read of what's happening — wrong enough that they act on it in ways that cost them.",
-   "notFor": "They must be able to act on it — a false read is worthless against someone already committed, already fleeing, or with no decision left to make. And it gives a wrong picture, not a wrong body: they see the fight incorrectly and their sword is still real. It fails on anyone who checks — a second look, a companion's shout, or one contradicting fact ends it, which is why Veilwrights work fast and leave.",
+   "notFor": "They must be able to act on it — a false read is worthless against someone already committed, already fleeing, or with no decision left to make. And it gives a wrong picture alone: they see the fight incorrectly and their sword is still real. It fails on anyone who checks — a second look, a companion's shout, or one contradicting fact ends it, which is why Veilwrights work fast and leave.",
    "tradition": "veilwright",
    "functions": [
     "deceive",
@@ -486,7 +486,7 @@
     {
      "rank": 2,
      "name": "Real Consequence",
-     "grants": "Hold the false reality long enough that they OPERATE inside it — not one wrong step but a sequence of correct decisions made against a picture you supplied. They commit resources, spend goodwill, and close doors that were open, and every loss is genuinely theirs because every choice genuinely was.",
+     "grants": "Hold the false reality long enough that they OPERATE inside it: a whole sequence of correct decisions made against a picture you supplied. They commit resources, spend goodwill, and close doors that were open, and every loss is genuinely theirs because every choice genuinely was.",
      "cannot": "It needs a frame they would plausibly accept; a picture that contradicts what they can plainly check collapses and takes your credibility with it. And the longer it is held, the more of it must be maintained — a Verist who tugs one loose thread gets the whole of it.",
      "functions": [
       "deceive",
@@ -612,7 +612,7 @@
    "harmRung": "none",
    "narrationHints": "She didn't fix it. She showed them it was already fixed, a different way.",
    "description": "Heal through reframing — give someone a version of events they can live with, that is also true.",
-   "notFor": "It must be true. Not the whole truth and not the obvious reading, but a version they could verify and still accept — or it is Wrong Reality wearing kindness. And it mends what a story can reach: grief, shame, a thing they cannot put down. It closes no wound and cures nothing. A person who does not want the better story keeps the one they have.",
+   "notFor": "It must be true: a version they could verify and still accept, though it may leave things out and read the event a new way. Otherwise it is Wrong Reality wearing kindness. And it mends what a story can reach: grief, shame, a thing they cannot put down. It closes no wound and cures nothing. A person who does not want the better story keeps the one they have.",
    "tradition": "veilwright",
    "functions": [
     "heal",
@@ -627,7 +627,7 @@
     {
      "rank": 1,
      "name": "Liveable Frame",
-     "grants": "Give a person a version of what happened that they can carry — not a harmful lie, a true face of the event that allows the wound to close.",
+     "grants": "Give a person a version of what happened that they can carry: a true face of the event that allows the wound to close.",
      "cannot": "It must be true. A comforting falsehood does not take, and they know it did not.",
      "functions": [
       "heal"
@@ -741,7 +741,7 @@
    "harmRung": "none",
    "narrationHints": "They were very sure they had her. She was very sure they didn't.",
    "description": "Make a false version of the thing to be targeted — they strike what isn't there.",
-   "notFor": "It answers aim, not area — a swing at a false you misses; a collapsing roof does not care which of you is real. And it is seen through by touch: the first hand that reaches you ends it. Nor does it move you — you are exactly where you were, and someone who works that out is now looking at the right place.",
+   "notFor": "It answers aim alone: a swing at a false you misses; a collapsing roof does not care which of you is real. And it is seen through by touch: the first hand that reaches you ends it. And you stay exactly where you were, and someone who works that out is now looking at the right place.",
    "tradition": "veilwright",
    "functions": [
     "conceal",
@@ -773,7 +773,7 @@
      "rank": 2,
      "name": "Occupied Pursuit",
      "grants": "Build a false target convincing enough to occupy sustained pursuit — they spend their effort on what you've shown them is there.",
-     "cannot": "Sustained pursuit will eventually reach the real thing. You have bought time, not safety.",
+     "cannot": "Sustained pursuit will eventually reach the real thing. You have bought time, and only time.",
      "functions": [
       "deceive",
       "conceal"
@@ -882,8 +882,8 @@
    ],
    "harmRung": "none",
    "narrationHints": "Everything is a made thing. She just made better ones.",
-   "description": "Make a reality so complete it functions as real — not illusion, a working alternative.",
-   "notFor": "It makes a working alternative, not a wish — it must be coherent, and a made truth that contradicts something present collapses on contact with it. It costs attention to hold and ends when you stop; keeping it is Maintained Veil's job, not this one. And it cannot unmake what is already so: you build beside the world, never over it.",
+   "description": "Make a reality so complete it functions as real: a working alternative, and no illusion.",
+   "notFor": "It makes a working alternative, and it must be coherent: a made truth that contradicts something present collapses on contact with it. It costs attention to hold and ends when you stop; keeping it is Maintained Veil's job. And it cannot unmake what is already so: you build beside the world, never over it.",
    "tradition": "veilwright",
    "functions": [
     "deceive",
@@ -990,7 +990,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/investigate action that installs a working reality — people act on it and the acting holds it up. Its strength is rated 6 out of 10 across a scope of 3, and lasts for about a day Ranks: rank 2 deepens fidelity; rank 3 extends duration. Limit: it Changes What People DO, not what is so — the real does not bend.",
+   "plainly": "A social/investigate action that installs a working reality — people act on it and the acting holds it up. Its strength is rated 6 out of 10 across a scope of 3, and lasts for about a day Ranks: rank 2 deepens fidelity; rank 3 extends duration. Limit: it changes what people DO; the real does not bend.",
    "_nameWas": "The Made Truth",
    "_idWas": "the_made_truth",
    "_powerSystemWas": "attribute",
@@ -1117,7 +1117,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A stealth/infiltration/tactical action that moves you or someone else. Its strength is rated 4 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 adds to access; rank 3 adds to special. Limit: the appearance Closes — a false door is not a real one, and what is on the other side is still real.",
+   "plainly": "A stealth/infiltration/tactical action that moves you or someone else. Its strength is rated 4 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 adds to access; rank 3 adds to special. Limit: the appearance Closes, and what is on the other side is still real.",
    "_nameWas": "The False Door",
    "_idWas": "the_false_door",
    "_powerSystemWas": "attribute",
@@ -1189,7 +1189,7 @@
     {
      "rank": 3,
      "name": "Permanent Feature",
-     "grants": "The veil sustains until broken — set and gone; it is a feature of the place now, not a maintained working.",
+     "grants": "The veil sustains until broken — set and gone; it is a feature of the place now, and nobody has to hold it.",
      "cannot": "Until broken, and it is now a feature of the place. You cannot quietly take it back.",
      "functions": [
       "sustain",
@@ -1532,7 +1532,7 @@
    "harmRung": "none",
    "narrationHints": "She had never once been wrong about a fact. They knew it. The knowledge was the authority.",
    "description": "Command through the weight of a person who says only true things — the word lands differently when the speaker never lies.",
-   "notFor": "It is earned, not worn — the weight is the record of never having lied, and a single known lie ends it for years. It commands attention, never obedience: they will hear you, weigh it, and may still refuse. And it works only on those who know your record. A stranger hears a stranger.",
+   "notFor": "It is earned: the weight is the record of never having lied, and a single known lie ends it for years. It commands attention, never obedience: they will hear you, weigh it, and may still refuse. And it works only on those who know your record. A stranger hears a stranger.",
    "tradition": "verist",
    "functions": [
     "break",
@@ -1669,8 +1669,8 @@
    ],
    "harmRung": "none",
    "narrationHints": "She went the way that was actually there, not the way it looked.",
-   "description": "Navigate through accurate knowledge — the route that exists, not the route that appears to.",
-   "notFor": "The true route is often the worse one; it finds what exists, not what is safe, passable or short. And it needs the ground to be knowable — shifting ground, a made passage, or a place that is lying about itself will defeat it. It will not tell you what is on the route.",
+   "description": "Navigate through accurate knowledge: you take the route that actually exists and see through the ones that only seem to.",
+   "notFor": "The true route is often the worse one; it finds what exists, however unsafe, impassable or long. And it needs the ground to be knowable — shifting ground, a made passage, or a place that is lying about itself will defeat it. It will not tell you what is on the route.",
    "tradition": "verist",
    "functions": [
     "move",
@@ -1686,7 +1686,7 @@
     {
      "rank": 1,
      "name": "Real Route",
-     "grants": "Navigate any space by seeing it truly — the route that actually exists, not the route that appears to or that others say is there.",
+     "grants": "Navigate any space by seeing it truly: the route that actually exists, whatever appears or others say is there.",
      "cannot": "You must be able to perceive the space. It reads what is there; it does not remember what was.",
      "functions": [
       "reveal",
@@ -1777,7 +1777,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A navigation/investigation/tactical action that moves you or someone else. Its strength is rated 4 out of 10, and lasts for about 3 hours. Range is 12. Ranks: rank 2 deepens navigation; rank 3 adds to special. Limit: it finds the Real route, not a Safe one.",
+   "plainly": "A navigation/investigation/tactical action that moves you or someone else. Its strength is rated 4 out of 10, and lasts for about 3 hours. Range is 12. Ranks: rank 2 deepens navigation; rank 3 adds to special. Limit: it finds the Real route, Safe or deadly.",
    "_functionsWas": [
     "move",
     "reveal",
@@ -1934,13 +1934,13 @@
     "deceive"
    ],
    "narrationHints": "The thing is simply not seen — not hidden, not disguised, but veiled so completely that the eye slides past the place it should be and finds nothing there to wonder about.",
-   "description": "Veil a thing so completely that it is not merely unseen but un-looked-for — the eye slides past the place it should be and finds nothing to wonder about. The Veilwright art of the perfect veil.",
+   "description": "Veil a thing so completely that it is unseen and un-looked-for: the eye slides past the place it should be and finds nothing to wonder about. The Veilwright art of the perfect veil.",
    "notFor": "It conceals, it does not defend — a veiled thing struck by accident is still struck. And a perfect veil over a thing you love means no one comes to help it either; concealment cuts both ways.",
    "tree": [
     {
      "rank": 1,
      "name": "Perfect Veil",
-     "grants": "Veil a thing so completely it is not merely unseen but un-looked-for.",
+     "grants": "Veil a thing so completely it is unseen and un-looked-for.",
      "cannot": "It hides but does not protect, it cuts off help as surely as harm, and a thing kept perfectly secret is a thing kept perfectly alone.",
      "functions": [
       "conceal",
@@ -2155,7 +2155,7 @@
     {
      "rank": 2,
      "name": "Said Where It Carries",
-     "grants": "Say it where it spreads. What breaks is not the person's day but their PLACE — and some do not outlive losing it.",
+     "grants": "Say it where it spreads. What breaks is bigger than the person's day: it is their PLACE — and some do not outlive losing it.",
      "cannot": "Choosing whether they outlive it. That is theirs and it is not quick.",
      "functions": [
       "strike"
@@ -2224,7 +2224,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social contest against the target's standing. You must possess a real fact they have built their reputation on concealing — you cannot invent one, and a false fact does nothing at all. On a win they lose access to that standing: any roll relying on their reputation fails for the scene. At rank 2 the effect is public and lasts until they rebuild it, which takes months. Some targets never recover socially; the GM decides that, not the roll. Anyone whose position rests on no concealment cannot be touched by this.",
+   "plainly": "A social contest against the target's standing. You must possess a real fact they have built their reputation on concealing — you cannot invent one, and a false fact does nothing at all. On a win they lose access to that standing: any roll relying on their reputation fails for the scene. At rank 2 the effect is public and lasts until they rebuild it, which takes months. Some targets never recover socially; the GM decides that, and the roll has no say in it. Anyone whose position rests on no concealment cannot be touched by this.",
    "_functionsWas": [
     "reveal",
     "strike"
@@ -2256,8 +2256,8 @@
     "strike"
    ],
    "narrationHints": "Nobody kills them. It is simply that after a while there is no longer anyone there to be.",
-   "description": "The Name-Takers' craft, and its kill is administrative. You do not replace a person for an evening — you replace them until the replacement is the one people know, and the original has no name, no standing, no account, and nowhere that will take them. They die of that, and the record shows no crime.",
-   "notFor": "Anyone unknown to begin with — you can only erase what was WRITTEN. And it is SLOW: months, not minutes, and reversible right up until it is not.",
+   "description": "The Name-Takers' craft, and its kill is administrative. You replace a person for far longer than an evening: until the replacement is the one people know. By then the original has no name, no standing, no account, and nowhere that will take them. They die of that, and the record shows no crime.",
+   "notFor": "Anyone unknown to begin with — you can only erase what was WRITTEN. And it is SLOW: months, and reversible right up until it is not.",
    "tree": [
     {
      "rank": 1,
@@ -2277,7 +2277,7 @@
      "rank": 2,
      "name": "No One At All",
      "grants": "BIND it past every record until nowhere will take them. What follows is not something you did, which is the point — a person with no name anywhere takes a strike from every door that closes, and some of them do not survive it.",
-     "cannot": "Undoing it later — a name given back is not a life given back.",
+     "cannot": "Undoing it later: a name given back comes back alone, and the life stays gone.",
      "functions": [
       "deceive",
       "strike"
@@ -2343,7 +2343,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A stealth and social working held over about 90 days, not a single roll. You must already be impersonating someone whose identity is written down somewhere. Each month you hold it, the original loses one category of access: first their name, then their standing, then anywhere that would house them. At rank 2 the process completes and they have nothing left. Anyone who restores one of those records at any point breaks the whole working. A target who was never recorded anywhere cannot be erased.",
+   "plainly": "A stealth and social working held over about 90 days; no single roll settles it. You must already be impersonating someone whose identity is written down somewhere. Each month you hold it, the original loses one category of access: first their name, then their standing, then anywhere that would house them. At rank 2 the process completes and they have nothing left. Anyone who restores one of those records at any point breaks the whole working. A target who was never recorded anywhere cannot be erased.",
    "upkeep": {
     "prepHours": 2160,
     "prepCondition": "the impersonation held continuously",
@@ -2551,7 +2551,7 @@
      "rank": 2,
      "name": "Public Fact",
      "grants": "Say it where it will be heard by the people whose opinion holds them up. Standing, command, and authority go with it.",
-     "cannot": "You have done this to their whole life, not their afternoon. Bystanders who liked them will not forgive you for being right.",
+     "cannot": "You have done this to their whole life. Bystanders who liked them will not forgive you for being right.",
      "functions": [
       "strike"
      ],
@@ -2788,7 +2788,7 @@
      "rank": 1,
      "name": "Uncounted Thing",
      "grants": "One object stops being noticed — a key on a hook, a door in a corridor, a name on a list, a crate in a yard. Present, unremarked, skipped by every casual accounting.",
-     "cannot": "OBJECTS, NOT PEOPLE. Direct deliberate attention finds it immediately. And a Lattice record that counts twice catches the discrepancy on the second pass.",
+     "cannot": "Objects only. Direct deliberate attention finds it immediately. And a Lattice record that counts twice catches the discrepancy on the second pass.",
      "functions": [
       "conceal"
      ],
@@ -3016,7 +3016,7 @@
    ],
    "narrationHints": "She saw the seams in everything. That was the price of the craft.",
    "description": "Read what is constructed versus what is found — see the falsecrafts in any situation.",
-   "notFor": "It sees that a thing was made, never what it hides — you learn the wall is false and not what is behind it. And everything is made: a house, a law, a reputation. The craft reads construction, and telling a falsecraft from ordinary artifice is your judgement, not the craft's. A veil good enough to be believed by its maker reads as found.",
+   "notFor": "It sees that a thing was made, never what it hides: you learn the wall is false, and what is behind it stays behind it. And everything is made: a house, a law, a reputation. The craft reads construction, and telling a falsecraft from ordinary artifice is your own judgement. A veil good enough to be believed by its maker reads as found.",
    "tradition": "veilwright",
    "functions": [
     "foresee",
@@ -3032,7 +3032,7 @@
      "rank": 1,
      "name": "Construction",
      "grants": "Read any falsehood or illusion's construction — see how it was made, what it is made of, where it will fail.",
-     "cannot": "It reads construction, not Truth. A true account you happen to dislike shows no seams, because there are none.",
+     "cannot": "It reads construction only, and says nothing of Truth. A true account you happen to dislike shows no seams, because there are none.",
      "functions": [
       "reveal"
      ],
@@ -3095,7 +3095,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A investigation/intellectual/magical action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to foresight. Limit: it reads Construction, not truth — a sincere person building nothing reads blank.",
+   "plainly": "A investigation/intellectual/magical action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to foresight. Limit: it reads Construction only and says nothing of truth; a sincere person building nothing reads blank.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "attribute",
    "_powerSystemFix": "⛔ SNG-524. Was `attribute` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `veilwright` — ⚠️ Veil folded INTO metaphysical per Erik's grouping (Veil/Psychic/Ki). Resolves 'veil primary for nobody'.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -3143,7 +3143,7 @@
      "rank": 1,
      "name": "Cleared Look",
      "grants": "Look at a scene, an object, a document, a wound, a room. Illusion, disguise and staging come off it — you are told plainly what was added and what was moved: this blood was poured, that seal is recent, this man is not who he is dressed as. It also strips what you were hoping to find, which in practice means it will contradict you.",
-     "cannot": "It removes DISTORTION, not concealment — a genuinely hidden thing stays hidden. And it strips YOUR preferences too, which is the part Verists warn apprentices about.",
+     "cannot": "It removes DISTORTION: a genuinely hidden thing stays hidden. And it strips YOUR preferences too, which is the part Verists warn apprentices about.",
      "functions": [
       "reveal"
      ],

@@ -32,7 +32,7 @@
      "rank": 1,
      "name": "Weighed Thing",
      "grants": "Know a thing's true weight, material, soundness and worth by touch. No lie of appearance survives your hand.",
-     "cannot": "You must handle it. Tells you what it IS, not what it means.",
+     "cannot": "You must handle it. Tells you what it IS; what it means is yours to work out.",
      "functions": [
       "reveal"
      ],
@@ -188,7 +188,7 @@
     {
      "rank": 1,
      "name": "Copied Form",
-     "grants": "Work a tier I craft you have personally seen worked, once. Not your tradition, not your power source — you read the form of what they did and take it.",
+     "grants": "Work a tier I craft you have personally seen worked, once. It may come from any tradition and any power source: you read the form of what they did and take it.",
      "cannot": "You must have witnessed it. Tier I only, one use, and it does not stay.",
      "functions": [
       "transform",
@@ -202,7 +202,7 @@
      "rank": 2,
      "name": "Form from Report",
      "grants": "Work a craft up to tier III that you have only heard described — a page in a text, a story told well enough, a witness who saw it. You take the form from the telling and work it once.",
-     "cannot": "Someone must have described it in enough detail to have a form at all. A rumour of a craft is not a craft.",
+     "cannot": "Someone must have described it in enough detail to have a form at all. A rumour of a craft gives you nothing to take.",
      "functions": [
       "transform",
       "make",
@@ -581,7 +581,7 @@
    ],
    "narrationHints": "Not better. Sound. The thing as it was, correctly made, correctly set.",
    "description": "Fix what is broken by understanding its material nature — what it is, what it was, and what it takes to make it sound again.",
-   "notFor": "It fixes things, never people — a wall, a wheel, a cracked beam. A body is not a material to a Mason. And it needs the pieces: what is gone is gone, and repair is not replacement. It restores the thing to sound, not to new, and a badly-made thing comes back badly made.",
+   "notFor": "It fixes things, never people — a wall, a wheel, a cracked beam. A Mason counts only made things as material. And it needs the pieces: what is gone is gone, and repair works with what is left. It restores the thing to sound, as it was made, and a badly-made thing comes back badly made.",
    "tradition": "mason",
    "harmRung": "none",
    "functions": [
@@ -615,7 +615,7 @@
     {
      "rank": 2,
      "name": "Sound Again",
-     "grants": "Heals 2d4+2 and repairs to integrity, not merely function. The wall that will not sag, the wound that will not fester, the joint that holds under load.",
+     "grants": "Heals 2d4+2 and repairs to integrity, so the thing works and holds. The wall that will not sag, the wound that will not fester, the joint that holds under load.",
      "cannot": "One subject per working, and you must have the material to work with.",
      "functions": [
       "mend",
@@ -711,7 +711,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A repair/medical/craft action that restores health. It rolls 2d4+2 Ranks: rank 2 deepens repair; rank 3 adds to special. Limit: it repairs the Material — a sound body is not a well person.",
+   "plainly": "A repair/medical/craft action that restores health. It rolls 2d4+2 Ranks: rank 2 deepens repair; rank 3 adds to special. Limit: it repairs the Material, and a sound body can still be a sick person.",
    "_functionsWas": [
     "mend",
     "restore",
@@ -789,7 +789,7 @@
      "rank": 3,
      "name": "Word As Stone",
      "grants": "Name the practical Truth of a situation so plainly that a camp, a crew or a town organises around it — and anyone acting against you must first account for what you have already said and already are.",
-     "cannot": "One situation. It is solidity, not eloquence — it cannot make people want something.",
+     "cannot": "One situation. It is solidity, with no eloquence in it: people take your word as fixed, and it cannot make them want something.",
      "functions": [
       "command",
       "bind"
@@ -849,7 +849,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/negotiation/leadership action that strengthens someone. Its strength is rated 4 out of 10, and lasts for about a day Ranks: rank 2 deepens authority; rank 3 adds to special. Limit: iT IS Solidity, Not Eloquence — a mason who is Wrong lands just as hard and is just as wrong.",
+   "plainly": "A social/negotiation/leadership action that strengthens someone. Its strength is rated 4 out of 10, and lasts for about a day Ranks: rank 2 deepens authority; rank 3 adds to special. Limit: it is solidity and adds no eloquence; a mason who is Wrong lands just as hard and is just as wrong.",
    "_nameWas": "The Set Word",
    "_idWas": "the_set_word",
    "sectFlavour": {
@@ -916,7 +916,7 @@
     {
      "rank": 2,
      "name": "Material Passage",
-     "grants": "Move through a Built environment at the speed its construction allows — you find the seam, the loose stone and the door that is always there, and take the route already in the material. No backtracking, no dead ends.",
+     "grants": "Move through a Built environment at the speed its construction allows — you find the seam, the loose stone and the door that is always there, and take the route already in the material, straight through on the first try.",
      "cannot": "Built structures only, and you must be able to touch the fabric as you go.",
      "functions": [
       "move",
@@ -1045,7 +1045,7 @@
    ],
    "narrationHints": "You do not batter the wall. You find the one stone the whole thing is truly resting on, and you strike THAT, and the wall discovers it was only ever an agreement between stones.",
    "description": "Find the one stone a structure is truly resting on and strike THAT, so the whole comes down for the cost of one blow. The Mason art of the keystone: to break well is to understand first.",
-   "notFor": "It breaks the made, not the living or the grown — and it needs a real keystone; some things bear their load everywhere at once and have no single stone to strike. Read wrong and you have merely hit a wall.",
+   "notFor": "It breaks made things only, never the living or the grown. And it needs a real keystone; some things bear their load everywhere at once and have no single stone to strike. Read wrong and you have merely hit a wall.",
    "tree": [
     {
      "rank": 1,
@@ -1166,7 +1166,7 @@
     {
      "rank": 1,
      "name": "Unmaking of Walls",
-     "grants": "Unmake a whole Built structure Back to its Raw Material — not felled, not collapsed: the join forgets it was a join and the wall is a heap of dressed stone. Nothing Falls on anyone. Where Keystone Blow brings a building Down, this takes a building apart.",
+     "grants": "Unmake a whole Built structure Back to its Raw Material: the join forgets it was a join and the wall settles into a heap of dressed stone. Nothing Falls on anyone. Where Keystone Blow brings a building Down, this takes a building apart.",
      "cannot": "Built things only, and one structure. What was inside it is now standing in the open, unhurt and very surprised.",
      "functions": [
       "break",
@@ -1400,7 +1400,7 @@
    ],
    "narrationHints": "A travel and puzzle action. You draw the figure of a rising thing and occupy it, and it mu",
    "description": "Figurist flight — shape-taking. A figurist works in forms, so to fly they take the form of something that does. Your gear comes with you, folded into the form, and you remain yourself inside it. The limit is how long you can hold a shape that is not yours.",
-   "notFor": "Permanence. The form is held, not become, and holding it is the whole cost.",
+   "notFor": "Permanence. You hold the form the whole time and never become it, and holding it is the whole cost.",
    "tree": [
     {
      "rank": 1,
@@ -1491,7 +1491,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A travel and explore action. You take the form of a flying creature and fly as it flies, with your gear folded into the form and your own mind intact. Rank 1 holds about an hour, solo. Rank 2 holds a day — enough to cross a leg — and carries one other person in a form of their own. Rank 3 takes the whole party up together, each in their own shape, for a day. The limit is duration and how many, not what you can do: when the hold ends you are yourself again wherever you are, so if it ends mid-air you fall. Anyone you carry has to be willing.",
+   "plainly": "A travel and explore action. You take the form of a flying creature and fly as it flies, with your gear folded into the form and your own mind intact. Rank 1 holds about an hour, solo. Rank 2 holds a day — enough to cross a leg — and carries one other person in a form of their own. Rank 3 takes the whole party up together, each in their own shape, for a day. The limit is duration and how many, never what you can do in the form. When the hold ends you are yourself again wherever you are, so if it ends mid-air you fall. Anyone you carry has to be willing.",
    "_nameWas": "The Borrowed Form",
    "_idWas": "the_drawn_ascent",
    "_powerSystemWas": "reach_concrete_abstract",
@@ -1553,7 +1553,7 @@
      "rank": 3,
      "name": "Kept Crossing",
      "grants": "Choose to leave it. The stone stays: a real crossing on the map that anyone may use, forever.",
-     "cannot": "Taking it back — a kept crossing is the world's now, not yours.",
+     "cannot": "Taking it back: a kept crossing belongs to the world now.",
      "functions": [
       "travel",
       "transform"
@@ -1629,7 +1629,7 @@
     "strike"
    ],
    "narrationHints": "You hold a shape in mind and make the world honour it. An angle that should not exist opens across them; a line is drawn and the things on either side of it are no longer joined. No blade, no heat — a geometry, applied.",
-   "description": "Impose a simple figure — a line, an angle, an arc — across a target in sight, and what it crosses is parted: mail, hide, timber, limb. No blade, no heat. The Figurists' first offense, and matter losing the argument.",
+   "description": "Impose a simple figure — a line, an angle, an arc — across a target in sight, and what it crosses is parted: mail, hide, timber, limb. The figure alone does the parting. The Figurists' first offense, and matter losing the argument.",
    "notFor": "Anything you cannot hold clearly in mind — a muddled figure cuts nothing, or cuts wrong; the Masons, who are trained precisely against this; working past sight; kindness — a drawn line does not care what it is drawn across.",
    "tree": [
     {
@@ -1971,7 +1971,7 @@
      "rank": 1,
      "name": "Hand On It",
      "grants": "Touch a structure, a vehicle, a raft, a scaffold, and the craft NAMES the load path and the first failure: which member carries, which is ornament, what gives way first and roughly under what. A specific piece, pointed at.",
-     "cannot": "TOUCH, and made things only. It tells you what fails FIRST, not when — a bridge can be told it is doomed and still stand a decade. It says nothing about who built it or why.",
+     "cannot": "TOUCH, and made things only. It tells you what fails FIRST, and leaves the when open: a bridge can be told it is doomed and still stand a decade. It says nothing about who built it or why.",
      "functions": [
       "reveal"
      ],
@@ -2113,7 +2113,7 @@
       "reveal"
      ],
      "grants": "See that particulars are an instance of something, and roughly what — a scam, a siege pattern, an illness, a way of building, a way of lying.",
-     "cannot": "Roughly. You get the family, not the name."
+     "cannot": "Roughly. You get the family; the name takes more."
     },
     {
      "rank": 2,
@@ -2256,7 +2256,7 @@
      "rank": 1,
      "name": "Stone-Read",
      "grants": "Know what a material truly is, and whether it is sound.",
-     "cannot": "Materials, not makers. It says the beam will fail; not who cut it badly.",
+     "cannot": "Materials only. It says the beam will fail; who cut it badly is another question.",
      "functions": [
       "reveal"
      ],
@@ -2266,7 +2266,7 @@
      "rank": 2,
      "name": "Long Grain",
      "grants": "Read a thing's history in its material — the stresses it took, the repairs, the day it nearly broke.",
-     "cannot": "History, not future. It reports what happened, not what happens next.",
+     "cannot": "History only. It reports what happened; what happens next is yours to guess.",
      "functions": [
       "reveal",
       "track"
@@ -2330,7 +2330,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A investigate/explore action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens history; rank 3 extends perceptionDepth. Limit: materials, Not Makers — it says the beam will fail, not who cut it.",
+   "plainly": "A investigate/explore action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens history; rank 3 extends perceptionDepth. Limit: it reads the material alone; it says the beam will fail, and who cut it stays unknown.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_concrete_abstract",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_concrete_abstract` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `mason` — ⚠️ Ordered nanite is WORKED MATTER, which is the one immaterial thing a Mason would accept — a load path is real.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -2473,7 +2473,7 @@
    ],
    "description": "Build a meaning and send it to work. Not a figure that acts for a while and lapses — a made symbol with a purpose in it, released into the world to go on meaning what it means. And it will. The meanings do exactly what they mean, which is not always what was wanted, and that is the entire history of this people's disasters. A Figurist who sends 'let this road be safe' finds out over the following months what the road was willing to do about that.",
    "narrationHints": "She sets the figure down at the crossroads and it is just a mark cut into a post. ⚠️ Nobody is robbed on that road again. ⛔ By autumn nobody travels it either, and it takes a while for anyone to work out that those two facts are the same fact.",
-   "notFor": "It means what you said, not what you meant — the craft has no interest in your intention, and a Figurist who is imprecise has not made a mistake, they have made a thing. And you do not command it afterwards: it runs on its meaning, not on your instructions, and it does not check back. It can be unmade by someone who reads it — an Unmaker, another Figurist, anyone who can see the figure and work out what it says. That is the only reliable way to stop one, and it is why Figurists keep records of what they have sent.",
+   "notFor": "It means exactly what you said, whatever you meant: the craft has no interest in your intention. A Figurist who is imprecise has made a thing, and the thing stands. And you do not command it afterwards: it runs on its meaning alone, and it does not check back. It can be unmade by someone who reads it — an Unmaker, another Figurist, anyone who can see the figure and work out what it says. That is the only reliable way to stop one, and it is why Figurists keep records of what they have sent.",
    "plainly": "A create/puzzle action. Make a symbol with a purpose in it and release it — it acts on its own, indefinitely, doing exactly what it means. Rated 6, one figure, and it persists. Rank 2 sends something that adapts its method while keeping its meaning; rank 3 it can make further figures to serve its purpose. You cannot command it afterwards. It can be read and unmade by someone who understands it.",
    "intensity": {
     "conserve": "a narrow meaning, tightly worded — it will do little and it will do only that",

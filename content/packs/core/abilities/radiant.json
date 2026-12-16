@@ -54,7 +54,7 @@
      "rank": 3,
      "name": "Second Sun",
      "grants": "Full mirage-craft: a moving figure, a wall that isn't there, daylight in a cellar; split your image into three. And a soundless flash that blinds a group for a breath — while it lasts they cannot aim, cannot follow a movement, and every act that needs their eyes is badly weakened until the glare clears.",
-     "cannot": "Bent light still stops no arrow. The flash takes friend and foe alike unless they knew to look away, and a Prism-Sight adept reads the bend coming. Blinding is a breath, not a scene — plan what you do with it before you spend it.",
+     "cannot": "Bent light still stops no arrow. The flash takes friend and foe alike unless they knew to look away, and a Prism-Sight adept reads the bend coming. Blinding lasts a breath: plan what you do with it before you spend it.",
      "functions": [
       "conceal",
       "deceive",
@@ -223,7 +223,7 @@
      "rank": 3,
      "name": "Sunlance",
      "grants": "A single devastating coherent strike — through a stone wall's weak point, a Harmonic shield's first rank, an engine block; can be flared wide as a blinding nonlethal burst instead.",
-     "cannot": "The line of light is visible to everyone, always — there is no quiet way to do this. Mirror-finish and running water still defeat it. And at full focus it is a killing tool: a Sunlance put through a person is not a wound, and the Blazeborn who carry it are taught to flare it wide before they are taught to narrow it.",
+     "cannot": "The line of light is visible to everyone, always — there is no quiet way to do this. Mirror-finish and running water still defeat it. And at full focus it is a killing tool: a Sunlance put through a person kills them, and the Blazeborn who carry it are taught to flare it wide before they are taught to narrow it.",
      "functions": [
       "strike",
       "break"
@@ -385,7 +385,7 @@
      "rank": 3,
      "name": "Standard of Dawn",
      "grants": "Become a beacon a crowd will follow through danger — organize a panicked evacuation, hold a line of frightened volunteers, make a mob hesitate before violence.",
-     "cannot": "Leadership, not control — where you lead them matters; afterward you are the most identifiable person in the valley.",
+     "cannot": "People follow you by choice, so where you lead them matters; afterward you are the most identifiable person in the valley.",
      "functions": [
       "empower",
       "shield",
@@ -1013,7 +1013,7 @@
    ],
    "narrationHints": "Air itself curved into a reading glass — the world's small print made legible.",
    "description": "Shape light into a floating lens: magnify, steady, and brighten fine detail.",
-   "notFor": "Seeing through anything; distance (this is close-work, not a spyglass beyond r2); reading in true darkness.",
+   "notFor": "Seeing through anything; distance (this is close-work, within r2); reading in true darkness.",
    "tree": [
     {
      "rank": 1,
@@ -1047,7 +1047,7 @@
      "rank": 3,
      "name": "Patient Eye",
      "grants": "A fixed lens that KEEPS watching — set it on a door and know later what crossed the light; pair with Glimmer Script to log what it saw in faint marks.",
-     "cannot": "One standing eye at a time; it is findable by anyone with light-craft; it records light only — no sound, no dark.",
+     "cannot": "One standing eye at a time; it is findable by anyone with light-craft; it records light only, and in the dark it records nothing.",
      "functions": [
       "reveal",
       "empower",
@@ -1171,7 +1171,7 @@
      "rank": 2,
      "name": "Keyed Hand",
      "grants": "Marks keyed to a specific person's light or a time of day; a week's persistence; a door-sign that flares warning only to your circle.",
-     "cannot": "The key travels by teaching, not by wish; a determined prism-reader breaks it with an hour's work.",
+     "cannot": "The key travels only by teaching; a determined prism-reader breaks it with an hour's work.",
      "functions": [
       "make",
       "conceal",
@@ -1456,7 +1456,7 @@
    ],
    "narrationHints": "A blade of light finer than any steel, cauterizing as it parts — medicine at the edge of what the field permits.",
    "description": "Operate with focused light: clean cuts, sealed vessels, sight into the wound.",
-   "notFor": "Battlefield speed (this is slow, prepared work); curing sickness (it is a knife, not a physic); working on yourself beyond a forearm's reach.",
+   "notFor": "Battlefield speed (this is slow, prepared work); curing sickness (it is a knife for what can be cut); working on yourself beyond a forearm's reach.",
    "tree": [
     {
      "rank": 1,
@@ -1613,7 +1613,7 @@
    ],
    "narrationHints": "A lattice of faint light strung across a threshold — anything that crosses is written in color on your mind.",
    "description": "String a standing lattice that reports whatever crosses it.",
-   "notFor": "Stopping anything outright (it slows and dazzles; it is not a wall — that is Sun-Seal's work); warding in bright noon (the lattice drowns); more thresholds than you can hold.",
+   "notFor": "Stopping anything outright (it slows and dazzles; a wall is Sun-Seal's work); warding in bright noon (the lattice drowns); more thresholds than you can hold.",
    "tree": [
     {
      "rank": 1,
@@ -1837,7 +1837,7 @@
     {
      "rank": 3,
      "name": "Seal That Holds",
-     "grants": "A seal nothing breaks by force — it must be opened by right, not by strength.",
+     "grants": "A seal nothing breaks by force: it opens to whoever has the right to open it.",
      "cannot": "Sealed by right means someone with the right can always open it. There is no seal against the rightful.",
      "functions": [
       "ward",
@@ -2045,7 +2045,7 @@
    ],
    "narrationHints": "Splitting light into revealing spectra — seeing heat traces, hidden markings, tampering, recent presence, and through glamours.",
    "description": "See the hidden spectra — heat traces, concealed marks, tampering, and lies of light.",
-   "notFor": "Seeing through solid barriers (it reads light, not matter); reading thoughts; working with eyes closed or in absolute darkness.",
+   "notFor": "Seeing through solid barriers (it reads light alone); reading thoughts; working with eyes closed or in absolute darkness.",
    "canon": {
     "reads": {
      "was": {
@@ -2068,7 +2068,7 @@
      "rank": 2,
      "name": "Layered Reading",
      "grants": "Read a scene's last hour of light-history in still places; see through rank-1 veils and mirages; catch the micro-flush of a lie on a face in good light.",
-     "cannot": "Lie-reading is a hint, not proof (one reroll of a social sense, not a truth machine); crowded scenes smear.",
+     "cannot": "Lie-reading gives a hint you still have to prove (one reroll of a social sense); crowded scenes smear.",
      "functions": [
       "reveal"
      ]

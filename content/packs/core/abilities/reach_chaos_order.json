@@ -196,7 +196,7 @@
      "rank": 1,
      "name": "Sure Plan",
      "grants": "Build a plan that holds under pressure; predict a system's next move; impose enough order on chaos to act cleanly in it.",
-     "cannot": "Prediction fails on the truly chaotic; a plan is not a guarantee, only good odds.",
+     "cannot": "Prediction fails on the truly chaotic; a plan gives good odds, and odds can fail.",
      "functions": [
       "make"
      ],
@@ -637,7 +637,7 @@
     {
      "rank": 2,
      "name": "Long Tilt",
-     "grants": "Tilt the odds of a whole sequence, not one roll — the run of luck bends your way. Inside that run everything you attempt comes off better than your skill alone should manage — the throw lands, the grip holds, the word arrives right.",
+     "grants": "Tilt the odds of a whole sequence of rolls: the run of luck bends your way. Inside that run everything you attempt comes off better than your skill alone should manage — the throw lands, the grip holds, the word arrives right.",
      "cannot": "Tilted odds are still odds. The Churn keeps its right to the improbable.",
      "functions": [
       "empower"
@@ -1009,7 +1009,7 @@
    ],
    "narrationHints": "Every break falls your way at once — the impossible escape, the pursuit that always closes.",
    "description": "The chase capstone: in flight or pursuit, bend a whole cascade of chance — the gate that's open, the guard that looks away, the ledge that holds. The escape (or the catch) that shouldn't have been possible.",
-   "notFor": "Guaranteed outcomes (it's improbable, not certain); stationary situations; use twice quickly.",
+   "notFor": "Guaranteed outcomes (it makes the unlikely possible, and possible can still fail); stationary situations; use twice quickly.",
    "tree": [
     {
      "rank": 1,
@@ -1122,7 +1122,7 @@
     {
      "rank": 1,
      "name": "Correct Assessment",
-     "grants": "Diagnose exactly what's wrong with a broken body, object, or system and apply the precise intervention — no guessing, no waste.",
+     "grants": "Diagnose exactly what's wrong with a broken body, object, or system. Apply the precise intervention, right the first time and with exactly what it needs.",
      "cannot": "You must be able to examine it. A vague fault gets a vague fix.",
      "functions": [
       "mend"
@@ -1139,7 +1139,7 @@
     {
      "rank": 2,
      "name": "Structural Repair",
-     "grants": "Restore not just function but the underlying conditions for continued function — the body that heals cleanly, the mechanism that runs without further adjustment.",
+     "grants": "Restore function along with the underlying conditions that keep it going: the body that heals cleanly, the mechanism that runs without further adjustment.",
      "cannot": "The conditions for continued function — which may require changing things nobody asked you to change.",
      "functions": [
       "mend",
@@ -1163,7 +1163,7 @@
      "rank": 3,
      "name": "Full Restoration",
      "grants": "Return a thing fully to its intended state — a person to health, a plan to viability, a structure to integrity — through methodical, exhaustive work.",
-     "cannot": "Its intended state, not the state it was in. Those differ more often than people expect.",
+     "cannot": "It restores the state the thing was made to be in. That differs from the state it was in more often than people expect.",
      "functions": [
       "mend",
       "heal",
@@ -1420,8 +1420,8 @@
     "endurance"
    ],
    "narrationHints": "The entropy is always working. You are working harder.",
-   "description": "Hold a structure in function across time — not by force but by constant, precise correction of everything that drifts.",
-   "notFor": "Constant precise correction means constant attention — a lattice-worker holding a structure is doing that and not much else. It holds what is already functioning: a thing already failed is a repair, not a maintenance. And what it holds becomes dependent on being held. Drop it after long enough and it fails worse than if you never had.",
+   "description": "Hold a structure in function across time without force, by constant, precise correction of everything that drifts.",
+   "notFor": "Constant precise correction means constant attention — a lattice-worker holding a structure is doing that and not much else. It holds what is already functioning; a thing already failed needs a repair first. And what it holds becomes dependent on being held. Drop it after long enough and it fails worse than if you never had.",
    "tradition": "lattice",
    "harmRung": "none",
    "functions": [
@@ -1451,7 +1451,7 @@
      "rank": 2,
      "name": "Against Entropy",
      "grants": "Maintain order in a decaying situation across days — a failing supply line, a fragmenting group, a plan that keeps getting attacked — through constant, precise intervention.",
-     "cannot": "Against decay, not against a determined breaker.",
+     "cannot": "It holds against decay; a determined breaker gets through.",
      "functions": [
       "sustain",
       "bind"
@@ -1554,8 +1554,8 @@
     "protection"
    ],
    "narrationHints": "Can't hit what isn't where it was.",
-   "description": "Move so unpredictably that aimed force misses — not by blocking but by not being there.",
-   "notFor": "Aimed force only — a swing, a shot, a thrown thing. An area, a collapse or a spreading fire does not aim, and finds you exactly where you are. And unpredictable is unpredictable to everyone: your own people cannot coordinate with you while you are doing it, and a formation with you in it is not a formation.",
+   "description": "Move so unpredictably that aimed force misses: you are somewhere else when it lands.",
+   "notFor": "Aimed force only — a swing, a shot, a thrown thing. An area, a collapse or a spreading fire does not aim, and finds you exactly where you are. And unpredictable is unpredictable to everyone: your own people cannot coordinate with you while you are doing it, and a formation with you in it falls apart.",
    "tradition": "churnfolk",
    "harmRung": "none",
    "functions": [
@@ -1572,7 +1572,7 @@
     {
      "rank": 1,
      "name": "Unpredictable",
-     "grants": "Move so erratically that aimed attacks lose you — not blocking, not armoring, just not being where they land.",
+     "grants": "Move so erratically that aimed attacks lose you. You do not block them or armour against them: you are just somewhere else when they land.",
      "cannot": "Aimed attacks only. An area, a collapse or a spreading thing finds you exactly where you are.",
      "functions": [
       "move",
@@ -1601,7 +1601,7 @@
     {
      "rank": 3,
      "name": "Chaos Armor",
-     "grants": "The disorder around you actively deflects organized harm — not just you moving unpredictably, but the situation itself refusing to cooperate with anyone trying to fix you in place.",
+     "grants": "The disorder around you actively deflects organized harm: you move unpredictably, and the situation itself refuses to cooperate with anyone trying to fix you in place.",
      "cannot": "The disorder deflects — including allies' aim, and their plans.",
      "functions": [
       "move",
@@ -1714,7 +1714,7 @@
      "rank": 1,
      "name": "False Signal",
      "grants": "Create a distraction or misdirection convincing enough to buy one clean move — for you, or for a friend.",
-     "cannot": "One clean move. It buys a beat, not an escape.",
+     "cannot": "One clean move. It buys a beat, and the escape is yours to make.",
      "functions": [
       "deceive",
       "move"
@@ -1817,7 +1817,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A stealth/social/combat action that weakens or restricts a target. Its strength is rated 3 out of 10 It affects 1 target, and lasts for about an hour Ranks: rank 2 extends targets+duration; rank 3 adds to special. Limit: it buys a Move, not a victory.",
+   "plainly": "A stealth/social/combat action that weakens or restricts a target. Its strength is rated 3 out of 10 It affects 1 target, and lasts for about an hour Ranks: rank 2 extends targets+duration; rank 3 adds to special. Limit: it buys a Move, and the rest is up to you.",
    "_nameWas": "The Misdirect",
    "_idWas": "the_misdirect",
    "obscure": true,
@@ -1893,7 +1893,7 @@
      "rank": 3,
      "name": "Chaos Supply",
      "grants": "The disorder that strips others bare is your supply line. In total disorder, you and yours have what you need — because you have learned to need what the chaos has.",
-     "cannot": "Enduring, not thriving. Nobody gets comfortable.",
+     "cannot": "You get by and endure. Nobody gets comfortable.",
      "functions": [
       "sustain",
       "restore"
@@ -2021,7 +2021,7 @@
      "rank": 3,
      "name": "Long Odds",
      "grants": "The genuinely unlikely thing. The keystone, the powder, the flood-gate, the one animal that could have ended this. It comes in. AND YOU CAN STAND OUTSIDE THE RUN NOW — you and anyone you name are exempt from the misfortune you spend.",
-     "cannot": "You still do not choose WHAT. The Churn takes what it takes, and the unlikely thing may cost a bridge, a building, or someone you needed alive — it is exempt from harming you, not from ruining your plans.",
+     "cannot": "You still do not choose WHAT. The Churn takes what it takes, and the unlikely thing may cost a bridge, a building, or someone you needed alive — it never harms you, and it may well ruin your plans.",
      "functions": [
       "strike",
       "break"
@@ -2416,7 +2416,7 @@
      "rank": 3,
      "name": "Impossible Out",
      "grants": "The one nobody believed existed — off a besieged wall, out of a sealed hold, away from a thing that does not lose people.",
-     "cannot": "The price is Named by the situation, not by you, and at this rank it is real: something is left behind, and the craft does not let you choose what.",
+     "cannot": "The price is Named by the situation, never by you. At this rank it is real: something is left behind, and the craft does not let you choose what.",
      "functions": [
       "move",
       "conceal"
@@ -2638,7 +2638,7 @@
      "rank": 1,
      "name": "Arrangement Set",
      "grants": "Take a disordered effort — a bucket-line, a triage, a load-out, a search, a market queue — and set an order that roughly doubles what it accomplishes. It HOLDS after you stop directing it.",
-     "cannot": "They must be WILLING and able to see the shape. It orders WORK, not combat. And an order set on bad information is followed faithfully off a cliff.",
+     "cannot": "They must be WILLING and able to see the shape. It orders WORK, and only work; combat is outside it. And an order set on bad information is followed faithfully off a cliff.",
      "functions": [
       "make",
       "bind"
@@ -2753,7 +2753,7 @@
      "rank": 1,
      "name": "Chaos-Sense",
      "grants": "Feel where and roughly when something will break down; find the loose thread.",
-     "cannot": "Feel, not detail; the truly stable reads quiet.",
+     "cannot": "A feel, in outline; the truly stable reads quiet.",
      "functions": [
       "reveal",
       "foresee"
@@ -2830,7 +2830,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A investigate/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens foresight; rank 3 adds to special. Limit: feel, Not Detail — the truly stable reads quiet.",
+   "plainly": "A investigate/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens foresight; rank 3 adds to special. Limit: a feel, in outline; the truly stable reads quiet.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_chaos_order",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_chaos_order` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `churnfolk` — Improvised everything, luck-riding, nothing twice. Definitional.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -2856,7 +2856,7 @@
      "rank": 1,
      "name": "Order-Sense",
      "grants": "See a system's structure, rules, and load-bearing points at a glance.",
-     "cannot": "Reads structure, not intent; pure chaos returns noise.",
+     "cannot": "Reads structure alone, and intent stays hidden; pure chaos returns noise.",
      "functions": [
       "reveal"
      ],
@@ -2935,7 +2935,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A investigate/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10 across a scope of 1, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to special. Limit: reads Structure, not Intent.",
+   "plainly": "A investigate/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10 across a scope of 1, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to special. Limit: reads Structure alone, and intent stays hidden.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_chaos_order",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_chaos_order` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `lattice` — Perfect prediction, the binding of possibility. Definitional.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",

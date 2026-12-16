@@ -571,7 +571,7 @@
     {
      "rank": 3,
      "name": "Scattering",
-     "grants": "Throw into a group: everyone in the path goes over, not just the first.",
+     "grants": "Throw into a group: everyone in the path goes over, the first and all behind.",
      "functions": [
       "strike",
       "break"
@@ -959,10 +959,10 @@
     "command",
     "foresee"
    ],
-   "description": "A line is not a party, and the drill does not transfer. A soldier trained to hold shoulder-to-shoulder with forty others has to learn to fight beside four people who each do something entirely different — a shadow-worker, a mender, someone who talks to the dead. This is that training. Read what the people beside you actually do, and place yourself so their work lands. It is the craft that turns a soldier into someone worth taking on a quest.",
+   "description": "A party fights differently from a line, and the drill has to be learned again. A soldier trained to hold shoulder-to-shoulder with forty others has to learn to fight beside four people who each do something entirely different — a shadow-worker, a mender, someone who talks to the dead. This is that training. Read what the people beside you actually do, and place yourself so their work lands. It is the craft that turns a soldier into someone worth taking on a quest.",
    "narrationHints": "He does not tell them what to do — they are better at their own work than he is. ⚠️ He simply keeps ending up in the place where their work becomes possible, and none of them notice him doing it.",
    "notFor": "It is not command and they are not yours — nobody in a party takes orders, and a Marcher who tries discovers that immediately. It works on a handful: five, six, the size of a party. Give it a company and it does nothing, which is the exact inverse of Held Line. And you must have seen them work — it reads people you know, and a stranger who joined this morning is a stranger.",
-   "plainly": "A fight/travel action. Position yourself so your companions' own crafts land better — a named advantage for each ally acting this round, chosen for what they actually do. Rated 4, up to five companions, holds through a fight. Rank 2 works while travelling and out of combat; rank 3 the party keeps the advantage when you are down. Not orders, not command, and useless on a formation.",
+   "plainly": "A fight/travel action. Position yourself so your companions' own crafts land better — a named advantage for each ally acting this round, chosen for what they actually do. Rated 4, up to five companions, holds through a fight. Rank 2 works while travelling and out of combat; rank 3 the party keeps the advantage when you are down. It works by where you stand, gives no orders and commands no one, and a formation gains nothing from it.",
    "intensity": {
     "conserve": "one companion, one exchange",
     "surge": "read the whole party at once; ⛔ YOU WILL DO NOTHING ELSE THIS ROUND BUT PUT PEOPLE WHERE THEY SHOULD BE"
@@ -1037,7 +1037,7 @@
       "duration"
      ],
      "grants": "The party holds the advantage while you are Down — you have taught it to them without either side calling it teaching. This is the rank where a soldier stops being a companion and starts being the reason the company survives.",
-     "cannot": "It lasts the fight, not the campaign. And it cannot help a party that has stopped trusting each other."
+     "cannot": "It lasts until the fight ends. And it cannot help a party that has stopped trusting each other."
     }
    ],
    "_authored": "⛔ ERIK 2026-08-29 — the questing-soldier's transition craft. Answers the structural gap that soldiering topped out at L2."
@@ -1197,7 +1197,7 @@
    ],
    "description": "You have held a line, so you know what holds one. A formation is not strong because of the men in it — it is strong because each of them believes the two beside him will still be there. Take that away and the rest follows: a shove at the joint, a shout in the wrong voice, one man pulled out of the rank at the moment the press comes. This is Held Line read from the other side, and only someone who has done the holding can do it.",
    "narrationHints": "She does not attack the shield wall. ⚠️ She hits the third man from the end twice, steps back, and waits. ⛔ Eleven seconds later the whole right flank is a crowd.",
-   "notFor": "It breaks formations, not people — every one of them is still armed, still angry, and now unformed and much harder to predict. A broken line is not a routed one: they can re-form, and a good serjeant will. And it needs a formation to break: a mob is already a crowd, and three people in a corridor are not a line. Nor does it touch anything that does not believe in the man beside it — the raised, the driven, a mechanism.",
+   "notFor": "It breaks formations and leaves the people whole: every one of them is still armed, still angry, and now unformed and much harder to predict. A broken line can re-form, and a good serjeant will see to it. And it needs a formation to break: a mob is already a crowd, and three people in a corridor are just three people. It touches only those who believe in the man beside them, so the raised, the driven and a mechanism are past its reach.",
    "plainly": "A fight/defend action. Break an enemy formation — they lose the benefits of holding together and fight as individuals. Rated 6, a line's worth, about four rounds. Rank 2 stops them re-forming while you hold it; rank 3 breaks a formation you are not engaged with, from across the field. They are still armed. It does nothing to the raised, the driven, or anything that does not rely on the man beside it.",
    "intensity": {
     "conserve": "break one section — a flank, a gate-rank, the end of a wall",
@@ -1322,9 +1322,9 @@
     "empower",
     "foresee"
    ],
-   "description": "Look at a group and know who it cannot afford to lose. Not the biggest, not the loudest — the one whose absence takes something the rest cannot replace: the mender, the one carrying the signal, the only person there who can open the gate. A Marcher knows this because they have been in the unit that lost that person, and remembers what the next hour was like. It cuts both ways and the tradition teaches it as one skill: the same read tells you who to put behind you.",
+   "description": "Look at a group and know who it cannot afford to lose. Size and noise do not decide it. It is the one whose absence takes something the rest cannot replace: the mender, the one carrying the signal, the only person there who can open the gate. A Marcher knows this because they have been in the unit that lost that person, and remembers what the next hour was like. It cuts both ways and the tradition teaches it as one skill: the same read tells you who to put behind you.",
    "narrationHints": "He looks at nine armed men for about two seconds. ⚠️ 'The thin one at the back with the satchel,' he says. ⛔ Nobody else had noticed the satchel.",
-   "notFor": "It names who matters; it does not help you reach them — the answer is usually the person standing furthest back behind the most people, which is the whole reason they are placed there. And it reads capability, not value: it will name a stranger's mender and say nothing about the man's children. It is blind to anything it has no reference for — a craft nobody in the unit has seen used reads as nothing at all.",
+   "notFor": "It names who matters; it does not help you reach them — the answer is usually the person standing furthest back behind the most people, which is the whole reason they are placed there. And it reads what a person can do for the group: it will name a stranger's mender and say nothing about the man's children. It is blind to anything it has no reference for — a craft nobody in the unit has seen used reads as nothing at all.",
    "plainly": "A fight/defend action. Name the member of a group whose loss costs them most, and take a named advantage on acting against them — or on protecting that person, if they are yours. Rated 5, one group. Rank 2 names the order: first, second, third. Rank 3 reads a group you have only heard described. It tells you who, never how to get there.",
    "intensity": {
     "conserve": "one group, one name",
@@ -1383,7 +1383,7 @@
       "quality",
       "targets"
      ],
-     "grants": "The Order, not just the name — first, second, third, and what each loss opens. A Marcher at this rank can tell you what a fight will look like four losses from now.",
+     "grants": "The whole Order: first, second, third, and what each loss opens. A Marcher at this rank can tell you what a fight will look like four losses from now.",
      "cannot": "The order changes when the fight does. And it assumes they do not adapt, which good ones do."
     },
     {
@@ -1443,7 +1443,7 @@
    ],
    "description": "Put something else where the blow is going. A shove at the right instant, a grip on a strap, a table kicked into the lane — the harm meant for you arrives somewhere else and you are still standing. A Marcher learns this the same way they learn everything: by watching it work. It is the exact inverse of the Stillhold's Step Between, and both traditions know it. One steps in front of someone; the other puts someone in front.",
    "narrationHints": "The bolt takes the man he was arguing with a moment earlier. ⚠️ Nobody saw him move and he did not move much — half a step and a hand on a shoulder, at the right instant.",
-   "notFor": "It needs something to put there — a person, an animal, a heavy object, within reach and not braced against you. An empty lane offers nothing. And it answers one incoming thing, aimed: a blow, a bolt, a thrown weapon. Not an area, not a working laid on the ground, not something that was never coming at you. Whoever you put there takes it in full, and if they live they know exactly what you did.",
+   "notFor": "It needs something to put there — a person, an animal, a heavy object, within reach and not braced against you. An empty lane offers nothing. And it answers one thing coming at you, aimed: a blow, a bolt, a thrown weapon. An area, a working laid on the ground, or anything that was never coming at you is beyond it. Whoever you put there takes it in full, and if they live they know exactly what you did.",
    "plainly": "A fight/duel action. Redirect one aimed attack meant for you into something else within reach — a person, an animal, a heavy object. Rated 5, once per exchange, about four rounds. Rank 2 redirects onto a chosen target rather than the nearest; rank 3 redirects an attack meant for an ally as well as one meant for you. Whoever ends up there takes it in full.",
    "intensity": {
     "conserve": "a partial deflection — they take some of it and so do you",
@@ -1512,7 +1512,7 @@
       "quality",
       "targets"
      ],
-     "grants": "You choose who — not the nearest, the one you want it to hit. Combined with knowing who a group cannot afford to lose, this is a way to kill someone with their own side's arrow.",
+     "grants": "You choose who: the one you want it to hit, wherever they stand. Combined with knowing who a group cannot afford to lose, this is a way to kill someone with their own side's arrow.",
      "cannot": "They must be within reach and not braced. And everyone sees where it went.",
      "interceptDamage": {
       "allies": 1,
@@ -1533,7 +1533,7 @@
       "targets",
       "range"
      ],
-     "grants": "Redirect what was aimed at an ally, not only at you — a Marcher at this rank decides who in the room takes the incoming, and it need not be either of the two people it concerned.",
+     "grants": "Redirect what was aimed at an ally as well as at you: a Marcher at this rank decides who in the room takes the incoming, and it need not be either of the two people it concerned.",
      "cannot": "Still one aimed thing at a Time, still needs a body within reach. And an ally you save this way watches you put it into someone else.",
      "interceptDamage": {
       "allies": 2,
@@ -1659,7 +1659,7 @@
       "quality",
       "targets"
      ],
-     "grants": "The Strike staggers — they lose the initiative, not just the hit — and you may take a Blow meant for one companion, on your shield, resolved against your soak. This is what a shield is for beyond your own skin, and it is why two of them are worth more than two people.",
+     "grants": "The Strike staggers: they lose the initiative as well as the hit, and you may take a Blow meant for one companion, on your shield, resolved against your soak. This is what a shield is for beyond your own skin, and it is why two of them are worth more than two people.",
      "cannot": "One companion, and you must be able to reach the blow. You take it in full, on your soak, and striking moves the shield.",
      "interceptDamage": {
       "allies": 1,
@@ -1729,7 +1729,7 @@
    ],
    "description": "A Marcher cannot change what a blade is. They can change what is on it. Pitch and oil for burning, vitriol from a dyer's shop, grave-filth from the ditch behind a field hospital — dress the edge before the fight and it stops being only steel. The weapon loses nothing: it keeps its own damage and adds half again in whatever you put on it. This is not magic and the Marchers are particular about that — it is quartermastery, taught beside cooking and boot-repair, and it is the only answer this tradition has to a thing that does not care about steel.",
    "narrationHints": "She spends the evening before with a pot and a rag and does not explain. ⚠️ In the morning the thing that shrugs off spears comes apart where she touches it.",
-   "notFor": "You must have the material and the time — pitch, oil, vitriol, filth: real substances, carried or found, and an evening to prepare. Nothing here is conjured. It wears off: a coating lasts a fight, not a campaign, and a blade wiped down or driven through three bodies is bare steel again. And it does not stack — one dressing at a time, and putting acid over pitch gets you a ruined weapon and a lesson.",
+   "notFor": "You must have the material and the time — pitch, oil, vitriol, filth: real substances, carried or found, and an evening to prepare. Nothing here is conjured. It wears off: a coating lasts one fight, and a blade wiped down or driven through three bodies is bare steel again. And it does not stack — one dressing at a time, and putting acid over pitch gets you a ruined weapon and a lesson.",
    "plainly": "A fight/create action, used with a weapon craft. The weapon keeps all its own damage and type, and the dressing adds half again in heat, corrosive or decay — a 2d6 blade becomes 2d6 physical plus 1d6 of the dressing. Rated 5, one weapon, lasts a fight. Rank 2 dresses the whole party's weapons; rank 3 the dressing holds for days and you carry materials for all three. It deals nothing on its own.",
    "intensity": {
     "conserve": "a thin dressing — it holds for the opening exchanges only",

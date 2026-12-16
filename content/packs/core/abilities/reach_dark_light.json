@@ -23,7 +23,7 @@
     "harbor"
    ],
    "narrationHints": "The dark that hides and the dark that harbors — sight without light, the unseen made ally, the sheltering of what the blaze would burn.",
-   "description": "See truly in lightlessness, wrap yourself and a small space in concealment, and use the shadows any place already holds. The dark-pole mastery — not evil, the necessary shadow.",
+   "description": "See truly in lightlessness, wrap yourself and a small space in concealment, and use the shadows any place already holds. The dark-pole mastery: the necessary shadow. It is not evil.",
    "notFor": "Harming from the dark for its own sake (that's a corruption Umbrals themselves fear); revealing (that's Radiance); places with no shadow to work.",
    "tree": [
     {
@@ -193,14 +193,14 @@
     "expose"
    ],
    "narrationHints": "Light that reveals and light that burns — the hidden dragged into day, the lie shown its own shape, the beam that ends what can't bear seeing.",
-   "description": "Throw light that shows things as they are — no illusion, no disguise, no shadow holds — or focus it to a beam that burns and blinds. The light-pole mastery the Valley's Prism Sight only foreshadows.",
+   "description": "Throw light that shows things as they are, stripping illusion, disguise and shadow, or focus it to a beam that burns and blinds. The light-pole mastery the Valley's Prism Sight only foreshadows.",
    "notFor": "Concealment (that's Umbracraft); mercy (Radiance shows, it does not spare); truths that should stay harbored — it cannot choose, only reveal.",
    "tree": [
     {
      "rank": 1,
      "name": "Revealing Light",
-     "grants": "Throw light that shows things as they are — no illusion, no disguise, no shadow holds; a focused beam that can burn or blind.",
-     "cannot": "Reveals surfaces and shapes, not hearts; light spent blinds you too.",
+     "grants": "Throw light that shows things as they are, stripping illusion, disguise and shadow; a focused beam that can burn or blind.",
+     "cannot": "Reveals surfaces and shapes; hearts stay hidden; light spent blinds you too.",
      "functions": [
       "reveal",
       "strike"
@@ -331,7 +331,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A fight/investigate action that deals damage. It rolls 2d6 Ranks: rank 2 adds to area; rank 3 adds to area+scale. Limit: reveals surfaces and shapes, Not hearts.",
+   "plainly": "A fight/investigate action that deals damage. It rolls 2d6 Ranks: rank 2 adds to area; rank 3 adds to area+scale. Limit: reveals surfaces and shapes; hearts stay hidden.",
    "_descriptionWas": "The light-pole mastery: revelation, exposure, and the burning beam. The full craft the Valley's Prism Sight only foreshadows.",
    "_functionsWas": [
     "break",
@@ -368,7 +368,7 @@
      "rank": 1,
      "name": "Darksight",
      "grants": "See clearly in lightlessness; move sure through the dark.",
-     "cannot": "Total light defeats it; sees dark, not hidden intent.",
+     "cannot": "Total light defeats it; it sees the dark, and intent stays hidden.",
      "functions": [
       "reveal",
       "move"
@@ -381,7 +381,7 @@
      "rank": 2,
      "name": "Deep Sight",
      "grants": "See far and fine without light — read a face across a black room, follow a trail by the shape of the air in it.",
-     "cannot": "Sudden light still blinds you; you see the dark, not the intent moving through it.",
+     "cannot": "Sudden light still blinds you; you see the dark, and the intent moving through it stays hidden.",
      "functions": [
       "reveal",
       "move"
@@ -466,7 +466,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A explore/stealth/fight action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 20. Ranks: rank 2 extends range; rank 3 adds to special. Limit: total Light Defeats IT — sees dark, not hidden intent.",
+   "plainly": "A explore/stealth/fight action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 20. Ranks: rank 2 extends range; rank 3 adds to special. Limit: total light defeats it; it sees the dark, and intent stays hidden.",
    "sense": true,
    "_senseNote": "⛔ SNG-470: USABLE IN THE SENSE SLOT. sees in lightlessness, which is a read others cannot make\n⚠️ Erik: 'you're not quite right about the sense abilities — they're probably listed as REVEAL. Check again.' ⛔ HE WAS RIGHT: 56 crafts carry reveal/foresee/track and EVERY tradition has one. My 'only 3 sense crafts' was counting the tag I had hand-applied, not the corpus. ⚠️ THE FILTER IS WHETHER IT READS A LIVE OPPONENT IN THE MOMENT — terrain, objects, history and the dead do not qualify.",
    "_powerSystemWas": "reach_dark_light",
@@ -961,7 +961,7 @@
     {
      "rank": 2,
      "name": "Stripping Light",
-     "grants": "Strip concealment from a place, not merely a thing — every shadow in a room gives up what it held. And everyone in it is dazzled: the glare is not aimed and does not sort.",
+     "grants": "Strip concealment from a whole place: every shadow in a room gives up what it held. And everyone in it is dazzled, because the glare falls on all alike.",
      "cannot": "It reveals indiscriminately: yours, theirs, and things nobody wanted found.",
      "functions": [
       "reveal",
@@ -1436,7 +1436,7 @@
     "deceive"
    ],
    "narrationHints": "Not hidden — unhappened. You were never in the room; there is no trail because there was no one.",
-   "description": "The stealth capstone: an infiltration so complete it leaves no trace, no memory, no gap — not concealment but erasure of your passage. The Umbral master's highest work.",
+   "description": "The stealth capstone: an infiltration so complete it leaves no trace, no memory, no gap. It erases your passage. The Umbral master's highest work.",
    "notFor": "Acting openly (any overt act breaks it); fooling a Verity-master mid-act; concealing others easily.",
    "tree": [
     {
@@ -1642,8 +1642,8 @@
    ],
    "harmRung": "none",
    "narrationHints": "The dark holds still, and what cannot be seen can still be mended.",
-   "description": "Tend wounds in darkness with an umbral's sure-handedness — the dark is a healing environment, not an obstacle.",
-   "notFor": "It needs the dark. In full light this craft does nothing at all — an umbral surgeon works by touch and certainty, and a lamp held helpfully over the patient takes both away. It mends; it does not purify, so rot, poison and a working already taken hold are outside it. And it is slow: this is tending, not a battlefield closing.",
+   "description": "Tend wounds in darkness with an umbral's sure-handedness: the dark is a healing environment, and it never gets in the way.",
+   "notFor": "It needs the dark. In full light this craft does nothing at all — an umbral surgeon works by touch and certainty, and a lamp held helpfully over the patient takes both away. It mends; it does not purify, so rot, poison and a working already taken hold are outside it. And it is slow: this is tending, and it cannot close a wound in the middle of a battle.",
    "tradition": "umbral",
    "functions": [
     "heal",
@@ -1658,7 +1658,7 @@
     {
      "rank": 1,
      "name": "Sure Hands",
-     "grants": "Treat wounds and illness in total lightlessness — what cannot be seen is still felt, and in the dark the umbral's hands are steadier, not less.",
+     "grants": "Treat wounds and illness in total lightlessness — what cannot be seen is still felt, and in the dark the umbral's hands are steadier.",
      "cannot": "Total lightlessness. Half-dark heals like half-dark.",
      "functions": [
       "heal"
@@ -1772,7 +1772,7 @@
    "harmRung": "none",
    "narrationHints": "She had her hands in the dark the way a potter has hands in clay.",
    "description": "Shape shadow into functional form — darkness as a material that can be worked.",
-   "notFor": "Shadow is a material and it is not a strong one — a worked shadow holds a shape and a weight for a while, and will not hold an edge. And it must be cast by something: you shape shadow, you do not conjure it, so you need a light somewhere and an object for it to fall on. Nothing made this way survives being brightly lit from every side at once.",
+   "notFor": "Shadow is a weak material: a worked shadow holds a shape and a weight for a while, and will not hold an edge. And it must be cast by something: you shape the shadow that is there, so you need a light somewhere and an object for it to fall on. Nothing made this way survives being brightly lit from every side at once.",
    "tradition": "umbral",
    "functions": [
     "conceal",
@@ -1918,7 +1918,7 @@
     {
      "rank": 1,
      "name": "No Fear of Dark",
-     "grants": "Function fully in total lightlessness indefinitely — no fear, no disorientation, no degradation of capability in the complete absence of light.",
+     "grants": "Function fully in total lightlessness indefinitely: calm, oriented, and as capable as in daylight.",
      "cannot": "It must be TRUE lightlessness. A dim room gives you nothing and half-dark is the worst of both.",
      "functions": [
       "resist"
@@ -2029,7 +2029,7 @@
    "harmRung": "none",
    "narrationHints": "Light doesn't heal the way a poultice does. It burns the wrong thing out and leaves.",
    "description": "Heal by exposing wound, corruption, or poison to radiance — light doesn't soothe, it purifies.",
-   "notFor": "It purifies; it does not soothe. There is no comfort in it — a wound cleaned this way hurts more, not less, and a patient who cannot bear that is a patient you cannot treat. And it cannot replace what is gone: it burns away infection, corruption and poison, and a severed thing stays severed. Nor will it work on what is not false or fouled — clean flesh has nothing for the light to take, and grief and exhaustion are not corruption.",
+   "notFor": "It purifies, and it hurts. A wound cleaned this way hurts more, and a patient who cannot bear that is a patient you cannot treat. And it cannot replace what is gone: it burns away infection, corruption and poison, and a severed thing stays severed. It works only on what is false or fouled: clean flesh has nothing for the light to take, and grief and exhaustion are wounds of another kind.",
    "tradition": "blazeborn",
    "functions": [
     "break",
@@ -2162,8 +2162,8 @@
    ],
    "harmRung": "none",
    "narrationHints": "You could not look at it. You certainly could not walk through it.",
-   "description": "A wall of light so total it cannot be passed — not merely dazzling, genuinely impassable.",
-   "notFor": "It stops approach, not harm — an arrow, a thrown thing, a working or a shout crosses it freely; what it refuses is a body trying to walk through. And it is not a roof or a floor: it is a wall, it has edges, and anyone patient goes around. Nor does it discriminate — your own people are stopped exactly as well, and a wall thrown in a doorway you may need is a wall you must drop.",
+   "description": "A wall of light so total it cannot be passed: it dazzles, and it bars the way.",
+   "notFor": "It stops approach: an arrow, a thrown thing, a working or a shout crosses it freely; what it refuses is a body trying to walk through. And it stands upright like any wall: it has edges, and anyone patient goes around. It stops everyone alike: your own people are stopped exactly as well, and a wall thrown in a doorway you may need is a wall you must drop.",
    "tradition": "blazeborn",
    "functions": [
     "shield",
@@ -2191,7 +2191,7 @@
     {
      "rank": 2,
      "name": "Radiant Barrier",
-     "grants": "A held brightness that genuinely repels sustained approach — not merely dazzling but impassable for those who cannot bear the full blaze.",
+     "grants": "A held brightness that genuinely repels sustained approach: it dazzles, and it bars anyone who cannot bear the full blaze.",
      "cannot": "Those with a blazeborn's tolerance walk through it unbothered.",
      "functions": [
       "shield",
@@ -2297,7 +2297,7 @@
    "harmRung": "none",
    "narrationHints": "Everything they make starts as sand or stone and ends as glass. The land is the evidence.",
    "description": "Shape glass and other heat-worked material with the blazeborn's mastery — light and heat as tools.",
-   "notFor": "Heat-worked material only — glass, metal, crystal, sand. Wood chars, flesh burns, and neither becomes a shape you chose. And it is slow work made fast, not work made free: you must know what you are making. A blazeborn who cannot picture the joint cannot form it, and the light does not know smithing on your behalf.",
+   "notFor": "Heat-worked material only — glass, metal, crystal, sand. Wood chars, flesh burns, and neither becomes a shape you chose. And it is slow work made fast, and the knowing is still yours: you must know what you are making. A blazeborn who cannot picture the joint cannot form it, and the light does not know smithing on your behalf.",
    "tradition": "blazeborn",
    "functions": [
     "make",
@@ -2327,7 +2327,7 @@
      "rank": 2,
      "name": "Any Heat-Made Thing",
      "grants": "Work any material susceptible to intense light and heat — glass, metal, crystal — into any form you need with blazeborn precision.",
-     "cannot": "You must have the material and a place to work. It is a craft, not a conjuring.",
+     "cannot": "You must have the material and a place to work. It is a craft, worked on what is there; it conjures nothing.",
      "functions": [
       "make",
       "transform"
@@ -2418,7 +2418,7 @@
    "harmRung": "none",
    "narrationHints": "In full light, there is nothing to take back and nowhere to hide the taking back.",
    "description": "Speak with the authority of the blaze — what is said openly, in full light, cannot be quietly undone.",
-   "notFor": "It must be said in the open, in full light, in front of witnesses — that is the whole mechanism, and a word spoken privately carries nothing at all. It binds what was said, not what was meant: a promise made carefully in the blaze holds to its exact wording, and so does a promise made carelessly. And it binds you too. It does not make anyone agree — a person can hear it, be held to it, and hate you.",
+   "notFor": "It must be said in the open, in full light, in front of witnesses — that is the whole mechanism, and a word spoken privately carries nothing at all. It binds the exact words: a promise made carefully in the blaze holds to its exact wording, and so does a promise made carelessly. And it binds you too. It does not make anyone agree — a person can hear it, be held to it, and hate you.",
    "tradition": "blazeborn",
    "functions": [
     "bind",
@@ -2462,7 +2462,7 @@
     {
      "rank": 3,
      "name": "Spoken In Blaze",
-     "grants": "Declare something in the blaze and it is real — not a promise, an established fact that those who witnessed the light cannot pretend they didn't see.",
+     "grants": "Declare something in the blaze and it is real: an established fact that those who witnessed the light cannot pretend they didn't see.",
      "cannot": "Those who did not witness it are not bound, and will not believe those who were.",
      "functions": [
       "command",
@@ -2542,7 +2542,7 @@
    "harmRung": "none",
    "narrationHints": "Where the light goes, she can follow. She is faster than the light is useful.",
    "description": "Move along the line of light — arrive at any point the light touches in a committed crossing.",
-   "notFor": "You must be able to light the destination and see it — no line, no crossing, and a corner is a wall. It is a committed crossing: you arrive where you aimed, at speed, and you cannot stop partway or turn aside. And arriving somewhere is not arriving safely — the light shows you the point, not what is standing on it.",
+   "notFor": "You must be able to light the destination and see it: the crossing needs the line, and a corner is a wall. It is a committed crossing: you arrive where you aimed, at speed, and you cannot stop partway or turn aside. And you arrive however the place is: the light shows you the point, and whatever is standing on it is there when you land.",
    "tradition": "blazeborn",
    "functions": [
     "move",
@@ -2558,7 +2558,7 @@
      "rank": 1,
      "name": "Lit Crossing",
      "grants": "Move as fast as a thrown light across any space you can illuminate — arrive at any visible point in a single committed crossing.",
-     "cannot": "You must be able to illuminate the point AND see it. Round a corner is not a destination.",
+     "cannot": "You must be able to illuminate the point AND see it. A place round a corner is out of reach.",
      "functions": [
       "move"
      ],
@@ -2642,7 +2642,7 @@
      "class": "soft"
     }
    ],
-   "plainly": "A tactical/exploration/stealth action that moves you or someone else. It affects 1 target. Range is 8. Ranks: rank 2 adds to range; rank 3 adds to targets+uses. Limit: requires a Lit path — no light, no road.",
+   "plainly": "A tactical/exploration/stealth action that moves you or someone else. It affects 1 target. Range is 8. Ranks: rank 2 adds to range; rank 3 adds to targets+uses. Limit: requires a Lit path; the road runs only where the light does.",
    "_nameWas": "The Line of Light",
    "_idWas": "the_line_of_light",
    "_powerSystemWas": "attribute",
@@ -2667,7 +2667,7 @@
    ],
    "harmRung": "none",
    "narrationHints": "The wastes are glass and the sun is always up and she was home.",
-   "description": "Draw sustenance from intense radiance — light is fuel for the blazeborn, not drain.",
+   "description": "Draw sustenance from intense radiance: light is fuel for the blazeborn.",
    "notFor": "It needs intense light, and there is none in the unlit deep, at night, or in cloud (a kept sun is daylight; see the_deep_below) — the craft that makes a blazeborn tireless in the desert does nothing in a cellar. It reduces need; it does not remove it. You still eat, still sleep, still die of thirst — later than others, and you still do. And it feeds only you: a party sheltering in the same glare gets the heat and none of the sustenance.",
    "tradition": "blazeborn",
    "functions": [
@@ -2683,7 +2683,7 @@
     {
      "rank": 1,
      "name": "Light as Fuel",
-     "grants": "Sustain yourself in conditions of intense light that exhaust others — radiance feeds rather than drains; the blaze wastes are home, not hazard.",
+     "grants": "Sustain yourself in conditions of intense light that exhaust others — radiance feeds you; the blaze wastes are home.",
      "cannot": "Intense light must be present. Ordinary daylight sustains nothing.",
      "functions": [
       "resist"
@@ -2697,7 +2697,7 @@
      "rank": 2,
      "name": "Radiant Meal",
      "grants": "Draw genuine sustenance from intense light — reduced need for food, rest, and shelter in conditions of full radiance.",
-     "cannot": "Reduced need, not absent need — and the light is doing something to you the whole time.",
+     "cannot": "You need less, and you still need some — and the light is doing something to you the whole time.",
      "functions": [
       "resist",
       "sustain"
@@ -2795,7 +2795,7 @@
    ],
    "narrationHints": "The fire does not spread — it CLARIFIES, burning away everything false in a space until only what is truly there remains, standing in the light of its own burning.",
    "description": "Burn away everything false in a place — disguise, illusion, concealment — leaving only what is truly there, standing in the light of its own burning. The Blazeborn art in which to burn is to uncover.",
-   "notFor": "It burns away concealment, not flesh by default — but truth exposed can wound worse than fire, and you do not get to choose what the burn reveals. Sometimes it is your own thing that stands revealed.",
+   "notFor": "It burns away concealment and leaves flesh alone by default — but truth exposed can wound worse than fire, and you do not get to choose what the burn reveals. Sometimes it is your own thing that stands revealed.",
    "tree": [
     {
      "rank": 1,
@@ -3354,7 +3354,7 @@
      "rank": 1,
      "name": "Read Dark",
      "grants": "Know a lightless space entire — its shape, its exits, its drop-offs, and whether something living is in it and roughly where. Better in the dark than most people manage lit.",
-     "cannot": "It is worse in light, not better — a lit room is full of noise for this craft. It cannot read colour, writing, or a face. Loud places flood it.",
+     "cannot": "It is worse in light: a lit room is full of noise for this craft. It cannot read colour, writing, or a face. Loud places flood it.",
      "functions": [
       "reveal"
      ],
@@ -3481,7 +3481,7 @@
    ],
    "narrationHints": "Fire that stays where you put it and does what you said. Not conjured — kept: it burns on less, in wet, in wind, and it does not spread past the line you drew.",
    "description": "The Blazeborn's first craft, and the unromantic one. Anyone can start a fire; keeping one is the trade.",
-   "notFor": "Fire from nothing (a source must exist, however small); burning what will not burn; making it hotter — this is CONTROL, not power; keeping a fire you cannot see.",
+   "notFor": "Fire from nothing (a source must exist, however small); burning what will not burn; making it hotter (this is CONTROL of a fire as it is); keeping a fire you cannot see.",
    "tree": [
     {
      "rank": 1,
@@ -3518,7 +3518,7 @@
      "rank": 3,
      "name": "Long Burning",
      "grants": "A fire kept for days — a beacon through a siege, a forge through a working, a burn that clears exactly what you meant and stops at the boundary.",
-     "cannot": "When you let go it is just fire, in whatever state you left it, and it has been building for days. Blazeborn are taught to put a long burning Down, not to walk away from one.",
+     "cannot": "When you let go it is just fire, in whatever state you left it, and it has been building for days. Blazeborn are taught to put a long burning Down before they leave it.",
      "functions": [
       "sustain",
       "make",
@@ -3593,7 +3593,7 @@
    ],
    "narrationHints": "You look at heat and it tells you. What burned here, how hot, how long ago, and — looking forward — where this fire goes next and how fast.",
    "description": "The Blazeborn's seeing-craft. Half of fire-work is knowing what a fire is about to do.",
-   "notFor": "Reading anything cold or long-cold (days, not seasons); who set it or why; anything that did not involve heat.",
+   "notFor": "Reading anything cold or long-cold (it reads back days, never seasons); who set it or why; anything that did not involve heat.",
    "canon": {
     "reads": {
      "was": {
@@ -3607,7 +3607,7 @@
      "rank": 1,
      "name": "Heat Read",
      "grants": "Read a burned place or a live fire and the craft NAMES it: what it started in, roughly how hot, how long ago it began — or, on a live one, where it goes next, how fast, and which way is survivable.",
-     "cannot": "HEAT ONLY, and recent — a season-old burn is cold and silent. It says nothing about who or why. On a live fire it reads the NEXT few minutes, not the hour.",
+     "cannot": "HEAT ONLY, and recent — a season-old burn is cold and silent. It says nothing about who or why. On a live fire it reads only the NEXT few minutes.",
      "functions": [
       "reveal"
      ],
@@ -3742,7 +3742,7 @@
      "rank": 2,
      "name": "Spectrum-Read",
      "grants": "Read light's whole spectrum — residual heat, the age of a scorch, the flush of a lie rising in a face.",
-     "cannot": "It reports what the light says, not what is true; a good liar with cold blood defeats it.",
+     "cannot": "It reports what the light says, and the light can be wrong; a good liar with cold blood defeats it.",
      "functions": [
       "reveal"
      ]
@@ -3848,7 +3848,7 @@
    ],
    "description": "Light that someone else throws, made worse. Set lenses, mirrors and standing glass so that another blazeborn's working arrives further, harder and where it was not expected. This is what the Lensward is — the great focusing arrays, and the beam-craft that makes the Blazeborn feared rather than merely bright.",
    "narrationHints": "The array takes an hour to set and half a heartbeat to use. ⚠️ What arrives at the far end is not bigger, it is NARROWER — and a thing narrow enough goes through what a wide thing would have washed over.",
-   "notFor": "It makes no light of its own — without someone to throw a working into it, an array is furniture. And it must be set in advance, in place, with line of sight: it is a fortification, not a manoeuvre. It cannot be moved once aligned, and an army that walks around it has beaten it.",
+   "notFor": "It makes no light of its own — without someone to throw a working into it, an array is furniture. And it must be set in advance, in place, with line of sight: it is a fortification. It cannot be moved once aligned, and an army that walks around it has beaten it.",
    "plainly": "A create/fight action. Spend time setting lenses and mirrors; afterwards any blazeborn working thrown into the array reaches much further and lands harder. Rated 4 of 10, three beneficiaries, and it holds until broken. It makes no light itself, cannot move, and needs line of sight.",
    "intensity": {
     "conserve": "a single lens — half the reach, and one person may use it",
@@ -3906,7 +3906,7 @@
       "targets"
      ],
      "grants": "A Field of Mirrors and Standing Glass — several throwers may use it, from cover, and the light arrives from an angle nobody was watching. This is how a handful of Blazeborn hold a border.",
-     "cannot": "It must be set before the fight. An enemy who arrives from off-axis meets people, not an array."
+     "cannot": "It must be set before the fight. An enemy who arrives from off-axis meets only the people standing by it."
     },
     {
      "rank": 3,
@@ -3923,7 +3923,7 @@
       "range"
      ],
      "grants": "An Array that reaches beyond Sight — set with measurement rather than eye, and worked by people who cannot see what they are hitting. The lensward's own craft: light delivered to a place named on a chart.",
-     "cannot": "And you will not see what you hit either. A named place is not a known one, and the array does not ask who is standing there."
+     "cannot": "And you will not see what you hit either. A place you can name may still be one you do not know, and the array does not ask who is standing there."
     }
    ],
    "_authored": "⛔ ERIK 2026-08-29: 'think about the RADIANT PEOPLES — what do they DO? Then make sure they can do the things this world needs, with skills.' ⚠️ MEASURED FIRST: blazeborn had 14 crafts and NO force-multiplier, while `the_lensward` — an authored PLACE — describes exactly this and says it is what makes them FEARED. ⛔ THE PLACE EXISTED AND THE CRAFT DID NOT.",
@@ -4037,7 +4037,7 @@
       "duration",
       "quality"
      ],
-     "grants": "A light that burns for a season without tending and can be walked toward from over the horizon. On ground with no landmarks this is not a signal, it is a place — and places on the glass are made, not found.",
+     "grants": "A light that burns for a season without tending and can be walked toward from over the horizon. On ground with no landmarks this becomes a place in its own right, and on the glass every place is made.",
      "cannot": "It cannot be hidden and cannot be moved. A waymark tells your enemies where the road is, exactly as clearly as it tells everyone else."
     }
    ],
@@ -4081,7 +4081,7 @@
    ],
    "description": "Hold a dark against someone who has already found it. Umbracraft hides; this keeps. Set a threshold on a deep place and name what may not cross it, and the dark stops being a place people fail to find and becomes a place they cannot enter. This is the craft the Underlight is built on — it harbours what the light would destroy, and harbouring is not hiding, it is refusing to give someone up.",
    "narrationHints": "The searchers reach the stair and stop at the top of it. ⚠️ Nothing bars them. The dark below simply does not admit them, and they can see perfectly well that it is only a stair.",
-   "notFor": "It keeps a place, not a person — walk out of the kept dark and you are as findable as anyone. And it refuses by name or by kind, declared when the threshold is set: the Blaze's people, anyone carrying a lit flame, the man who was here yesterday. Something you did not name walks in. Nor does it conceal — a kept dark is found easily and entered with difficulty, which is the opposite of everything else this tradition does.",
+   "notFor": "It keeps a place: walk out of the kept dark and you are as findable as anyone. And it refuses by name or by kind, declared when the threshold is set: the Blaze's people, anyone carrying a lit flame, the man who was here yesterday. Something you did not name walks in. And anyone can find it: a kept dark is found easily and entered with difficulty, which is the opposite of everything else this tradition does.",
    "plainly": "A defend/survive action. Set a threshold on a dark place and name what cannot cross it — by name or by kind. Rated 5 of 10, holds about twelve hours, and shelters up to six. Rank 2 holds without you present; rank 3 holds for a season and admits whoever you have named as welcome, even if they arrive alone and unannounced. It does not hide the place and does not protect anyone outside it.",
    "intensity": {
     "conserve": "one doorway, one night",
@@ -4163,7 +4163,7 @@
       "duration",
       "conditions"
      ],
-     "grants": "A keeping that holds for a season — and it knows who is welcome as surely as who is refused. Someone you named arrives alone, unannounced, in the dark, and the way opens for them. This is how a People harbours another: not by hiding them, but by having somewhere that will let them in and will not let the others follow.",
+     "grants": "A keeping that holds for a season — and it knows who is welcome as surely as who is refused. Someone you named arrives alone, unannounced, in the dark, and the way opens for them. This is how a People harbours another. It does not hide them: it gives them somewhere that will let them in and will not let the others follow.",
      "cannot": "It is Still a place. It cannot travel with a refugee, cannot be moved once set, and cannot keep out someone you never thought to name."
     }
    ],
@@ -4267,7 +4267,7 @@
       "range"
      ],
      "grants": "Know who is not there who should be, and which way they went — an Umbral host counts a room by breathing and knows before anyone else that someone has slipped out. And the reading follows them for a while.",
-     "cannot": "It follows a person, not a plan — you learn the direction, not the errand. Still bodies only."
+     "cannot": "It follows a person and never their plan: you learn the direction they went and nothing of the errand. Still bodies only."
     },
     {
      "rank": 3,
@@ -4283,7 +4283,7 @@
       "quality",
       "targets"
      ],
-     "grants": "Fight at full effect in total darkness — no penalty, no fumbling, no advantage given to anyone who can see. And those beside you do the same: you call the room to them as it happens, and a handful of Umbrals in an unlit corridor are not fighting blind, they are fighting at Home.",
+     "grants": "Fight at full effect in total darkness, sure-handed, with nothing given to anyone who can see. And those beside you do the same: you call the room to them as it happens, and a handful of Umbrals in an unlit corridor are fighting at Home.",
      "cannot": "They must be able to hear you. And a construct in the room is a hole in everything you are telling them."
     }
    ],
@@ -4372,7 +4372,7 @@
      "gains": "broaden",
      "harmRung": "none",
      "gainAxes": [],
-     "grants": "Choose a place and set yourself in it — no stiffness, no fatigue, hard to notice because nothing about you is moving. Your first Strike Out of the wait crits automatically and they do not act that round. Minutes or hours; the craft does not care which.",
+     "grants": "Choose a place and set yourself in it, loose and rested however long it lasts, and hard to notice because nothing about you is moving. Your first Strike Out of the wait crits automatically and they do not act that round. Minutes or hours; the craft does not care which.",
      "cannot": "It ends when you move, and someone looking directly at you sees you."
     },
     {
@@ -4407,7 +4407,7 @@
       "quality"
      ],
      "grants": "The opening carries pierce — armour does not answer the first blow out of a set wait. And the setting no longer needs an end: hold a place until the thing arrives, whenever that is. A road watched this way stops being a road, and nobody can say where the column stopped.",
-     "cannot": "You Still have to eat eventually — the craft spares you the discomfort, not the need. And a long set is a commitment: whatever else was happening, happened without you."
+     "cannot": "You Still have to eat eventually: the craft spares you the discomfort and leaves the need. And a long set is a commitment: whatever else was happening, happened without you."
     }
    ],
    "_authored": "⛔ ERIK 2026-08-29: 'how do these people HUNT… FIGHT?' ⚠️ MEASURED: 15 crafts, `conceal` on eleven, and NOTHING FOR WAITING — while the culture says the kill is unremarkable and the sitting is the craft, and that an Umbral war is attrition rather than a line. ⛔ IT IS DELIBERATELY NOT A CONCEALMENT CRAFT: the tradition has six of those. This is ENDURANCE AND POSITION, which is what an ambush actually costs.",
@@ -4452,7 +4452,7 @@
    "description": "A name you did not learn. The Unlit do not discover true names — they are given them, from the other side of the Veil, by something that knows what a thing is called because it was there when the calling started. Speak the given name and the thing it names must stop, turn, and attend. This is the Unlit's central craft and the reason they are feared: they are the only people in the world who can ask the other side a question and be answered.",
    "narrationHints": "She says two syllables that are not in any language and the man's face empties. ⚠️ He has never heard them before. He knows immediately that they are his.",
    "notFor": "You do not choose what you are given — the name arrives, or it does not, and asking for a specific one is not how the exchange works. One name, one holder: a given name works on the thing it names and nothing else, and once spoken aloud in front of others it begins to spread. And it is received, which means something gave it to you. The Unlit consider that a fair trade. Nobody else does.",
-   "plainly": "A social/duel action. Speak a true name received from beyond the Veil: the named thing must stop, turn and attend to you, and cannot act against you while held. Rated 6 of 10, one target, about three rounds. Rank 2 holds without your attention; rank 3 the name compels rather than merely holds. You must have the name, and names are given, not found.",
+   "plainly": "A social/duel action. Speak a true name received from beyond the Veil: the named thing must stop, turn and attend to you, and cannot act against you while held. Rated 6 of 10, one target, about three rounds. Rank 2 holds without your attention; rank 3 the name compels rather than merely holds. You must have the name, and names come only as gifts.",
    "intensity": {
     "conserve": "a fragment of the name — they falter rather than stop",
     "surge": "the whole name, aloud, in front of everyone; ⛔ EVERYONE WHO HEARS IT NOW KNOWS IT TOO"
@@ -4578,9 +4578,9 @@
     "hinder",
     "conceal"
    ],
-   "description": "Take away what sound travels through. A voice needs air to move it; the void has none, and an Unlit can put a piece of that back. They speak and the sound goes nowhere — not muffled, not quietened: there is nothing for it to cross.",
+   "description": "Take away what sound travels through. A voice needs air to move it; the void has none, and an Unlit can put a piece of that back. They speak and the sound goes nowhere, because there is nothing for it to cross.",
    "narrationHints": "He gives the order twice before he understands. ⚠️ The second time he is shouting, and the men four paces away are watching his face and hearing nothing at all.",
-   "notFor": "It takes sound, not meaning — signed words, written notes and a hand on a shoulder all cross it freely, and a practised pair will get their message through. And it takes a voice, not a thought: they know exactly what they meant to say and can act on it. Nor does it stop a working that needs no voice — and a silenced person is very obviously silenced, which is its own kind of announcement.",
+   "notFor": "It takes sound alone: signed words, written notes and a hand on a shoulder all cross it freely, and a practised pair will get their message through. And it takes a voice and leaves the thought: they know exactly what they meant to say and can act on it. A working that needs no voice goes ahead — and a silenced person is very obviously silenced, which is its own kind of announcement.",
    "plainly": "A social/stealth action. Take one person's voice — they speak and nothing comes out, in front of everyone, while the room hears normally. Rated 5, about four rounds. Rank 2 takes several at once, so a group cannot call to each other; rank 3 holds a place silent without you present. Writing, signing and touch all still work.",
    "intensity": {
     "conserve": "one voice, and only for a moment of it",
@@ -4655,8 +4655,8 @@
       "duration",
       "scope"
      ],
-     "grants": "Hold it on a Room, without you in it — set it and leave; it keeps. Inside, nothing carries: not a shout, not a struck bell, not a scream. A person a pace away hears nothing, and neither does anyone listening at the door. The Unlit set these on rooms where things are decided — what is said inside reaches nobody who was not in it.",
-     "cannot": "Light Still crosses it — you can be seen through a window, read by a lip-reader, and signed to. And it takes sound, not air: people breathe normally, which is the only reason anyone survives a long meeting in one."
+     "grants": "Hold it on a Room, without you in it — set it and leave; it keeps. Inside, a shout, a struck bell and a scream all die where they start. A person a pace away hears nothing, and neither does anyone listening at the door. The Unlit set these on rooms where things are decided — what is said inside reaches nobody who was not in it.",
+     "cannot": "Light Still crosses it — you can be seen through a window, read by a lip-reader, and signed to. And it takes sound alone: people breathe normally, which is the only reason anyone survives a long meeting in one."
     }
    ],
    "_authored": "⛔ ERIK 2026-08-29: 'silence is another option.' ⚠️ Void-craft: it RESTORES an absence rather than working a relative dark.",
@@ -4852,7 +4852,7 @@
    ],
    "description": "Be the thing that does not move. A Fathomless takes the stillness of deep water and stands in it — and the pressure that would push anyone else does not reach the one behind them. This is why they are hired. The killing is what the school is known for; the standing is what it is paid for, and a Fathomless bodyguard is the most expensive protection in the world because the same training does both.",
    "narrationHints": "The crowd surges and she is simply where she was. ⚠️ People rebound off her without quite understanding what they hit. ⛔ Her charge has not noticed the crowd at all.",
-   "notFor": "One person, and you must be able to reach them — this is standing in front of someone, not a working laid on them from across a room. It does not make you harder to kill: you take everything you catch, in full. And you cannot advance while doing it. A Fathomless holding this is a wall, and a wall does not chase.",
+   "notFor": "One person, and you must be able to reach them: this is standing in front of someone, in body, close enough to touch. It does not make you harder to kill: you take everything you catch, in full. And you cannot advance while doing it. A Fathomless holding this is a wall, and a wall does not chase.",
    "plainly": "A defend/fight action. Nothing moves you — you cannot be pushed, dragged, swept, grabbed or repositioned, and neither can the one you are covering. Rated 5, one charge, about six rounds. Rank 2 covers two and answers grapples outright; rank 3 you cannot be moved by any means, including workings and the ground giving way. You still take every blow you catch.",
    "intensity": {
     "conserve": "a moment of it — one push refused",
@@ -4976,9 +4976,9 @@
     "bind",
     "make"
    ],
-   "description": "Rope is how you get down and how you come back. The Fathomless work the deep on lines — descending shafts nobody has measured, rappelling past ledges, hauling out what they went for. And the same hands tie people: a knot laid by someone who rigs for a living is not a knot you work out of. Every Fathomless learns both ends of this, and does not think of them as different skills.",
+   "description": "Rope is how you get down and how you come back. The Fathomless work the deep on lines — descending shafts nobody has measured, rappelling past ledges, hauling out what they went for. And the same hands tie people: a knot laid by someone who rigs for a living is one the bound person cannot work out of. Every Fathomless learns both ends of this, and does not think of them as different skills.",
    "narrationHints": "She descends forty feet in about four seconds and stops dead a handspan from the floor. ⚠️ Later the same coil is around a man's wrists and elbows in a shape he cannot see, and he understands he is not getting out of it.",
-   "notFor": "You must have line, and enough of it — this is skill with rope, not rope conjured from nothing, and a cut line is a cut line. It needs an anchor: something to tie to that will hold, and a bad anchor is the most common way a Fathomless dies. And a bound person is still a person — they can shout, they can be found, they can be untied by someone else, and the knot does nothing about any of that.",
+   "notFor": "You must have line, and enough of it: this is skill with real rope, and a cut line is a cut line. It needs an anchor: something to tie to that will hold, and a bad anchor is the most common way a Fathomless dies. And a bound person is still a person — they can shout, they can be found, they can be untied by someone else, and the knot does nothing about any of that.",
    "plainly": "An explore/stealth action. Descend, rappel and climb on line at speed and in the dark, with a controlled stop; and bind a person so they cannot work free unaided. Rated 5, one line, one subject. Rank 2 rigs for a group and binds two; rank 3 the rigging holds without you, and a bound person cannot be freed by anyone who does not know the knot. You must have rope and a real anchor.",
    "intensity": {
     "conserve": "a short drop, or a quick binding that will hold for a while",
@@ -5054,7 +5054,7 @@
       "quality",
       "duration"
      ],
-     "grants": "The rigging holds without you — set it and leave it, and it is still good when you come back. And a binding nobody can undo who does not know the Knot: not a friend, not a blade in a hurry, not the bound person at any length of time. The Fathomless teach the knot to very few.",
+     "grants": "The rigging holds without you — set it and leave it, and it is still good when you come back. And a binding only someone who knows the Knot can undo: a friend, a blade in a hurry and the bound person at any length of time all fail. The Fathomless teach the knot to very few.",
      "cannot": "A knife and Time Still beats it — 'cannot be undone' is not 'cannot be cut', and cutting takes long enough to matter. And you still need the rope."
     }
    ],
@@ -5096,7 +5096,7 @@
     "make",
     "strike"
    ],
-   "description": "A made thing casts a shadow, and a shadow-worker can pick it up. Take something already made — a blade, a key, a lantern-frame, a spear — and call its shadow into your hand as a second of itself. It is not an illusion and it is not a copy: it is the thing's own shadow, given enough substance to be held and used. This is shadow work applied to something that already exists — you are not shaping darkness into a shape, you are picking up a shape darkness was already making.",
+   "description": "A made thing casts a shadow, and a shadow-worker can pick it up. Take something already made — a blade, a key, a lantern-frame, a spear — and call its shadow into your hand as a second of itself. It is neither an illusion nor a copy: it is the thing's own shadow, given enough substance to be held and used. This is shadow work applied to something that already exists. You shape no darkness into a shape: you pick up a shape darkness was already making.",
    "narrationHints": "He is holding the spear. ⚠️ Then he is holding two, and one of them is the colour of the gap under a door. ⛔ Both move when he moves. Only one of them has any weight.",
    "notFor": "The original must exist, be made, and be present — you cannot twin a thought, a living thing, or an object you merely remember. A tree casts a shadow and is not made; it will not answer. And it needs light to have cast a shadow in the first place: in a lightless room there is nothing to pick up. The twin is shadow all the way through — it weighs nothing, it cannot be handed to someone who does not work shadow, and full light from every side ends it wherever it is.",
    "plainly": "A fight/create action. Summon the shadow-twin of a made object you hold — a second of the same thing, wieldable, dealing shadow rather than the original's damage. Rated 5, one twin, about six rounds. Rank 2 keeps it without your attention and lets you hand it to another shadow-worker; rank 3 twins something you can see rather than hold, and the twin persists until light takes it. The original must be a made thing, present, and have a shadow to pick up.",
@@ -5149,7 +5149,7 @@
      "harmRung": "damaging",
      "gainAxes": [],
      "grants": "Call the shadow-twin of a made thing you are holding — a second of it, wieldable, dealing 2d6 Shadow. It moves as the original moves and weighs nothing at all.",
-     "cannot": "It must be made, held, and casting. Six rounds, and your attention. It deals shadow, not what the original deals."
+     "cannot": "It must be made, held, and casting. Six rounds, and your attention. It deals shadow, whatever the original would deal."
     },
     {
      "rank": 2,

@@ -298,7 +298,7 @@
    ],
    "narrationHints": "The distance was their advantage. He closed it in the throwing.",
    "description": "Attack at range or in motion — the horizon fighter's harm is always the far brought suddenly close.",
-   "notFor": "It needs distance or motion — a horizon fighter cornered in a room has nothing to bring from far away. And it arrives one thing at a time: what is far is brought close, not everything that is far. It does not cross what cannot be crossed — a wall, a closed door, a warded threshold all end the reach.",
+   "notFor": "It needs distance or motion — a horizon fighter cornered in a room has nothing to bring from far away. And it arrives one thing at a time: one far thing is brought close, and the rest stay far. It does not cross what cannot be crossed — a wall, a closed door, a warded threshold all end the reach.",
    "tradition": "horizon",
    "harmRung": "damaging",
    "functions": [
@@ -408,7 +408,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A combat/ranged/tactical action that deals damage. It rolls 2d6. Range is 20. Ranks: rank 2 deepens damage; rank 3 extends range. Limit: it extends Reach, not power — the same blow, from further.",
+   "plainly": "A combat/ranged/tactical action that deals damage. It rolls 2d6. Range is 20. Ranks: rank 2 deepens damage; rank 3 extends range. Limit: it extends Reach alone: the same blow, from further.",
    "_nameWas": "The Long Reach",
    "_idWas": "the_long_reach",
    "_powerSystemWas": "attribute",
@@ -434,7 +434,7 @@
    ],
    "narrationHints": "The next ridge. The next valley. The sight of more ahead is what keeps them going.",
    "description": "Distance restores — a journey that heals, the sight of the next horizon renewing the will to go on.",
-   "notFor": "It needs somewhere to go. A journey that heals is still a journey, and a party besieged, imprisoned or holding a position gets nothing. It mends will and weariness, not wounds — an exhausted company arrives able, a bleeding one arrives bleeding. And it cannot be taken twice on the same road.",
+   "notFor": "It needs somewhere to go. A journey that heals is still a journey, and a party besieged, imprisoned or holding a position gets nothing. It mends will and weariness: an exhausted company arrives able, a bleeding one arrives bleeding. And it cannot be taken twice on the same road.",
    "tradition": "horizon",
    "harmRung": "none",
    "functions": [
@@ -467,7 +467,7 @@
      "rank": 2,
      "name": "Road Restores",
      "grants": "A journey restores the party — physically and otherwise; the movement is the medicine, and you know how to pace it so it heals rather than depletes.",
-     "cannot": "The journey must be real travel, not a walk to the next room.",
+     "cannot": "The journey must be real travel; a walk to the next room does not count.",
      "functions": [
       "heal",
       "restore",
@@ -485,7 +485,7 @@
      "rank": 3,
      "name": "Always More Ahead",
      "grants": "Show someone the next horizon and it fills them again — despair fails against the sight of further to go, and you can make that sight real.",
-     "cannot": "It works against despair, not against wounds. A man restored by the horizon is still bleeding.",
+     "cannot": "It works against despair alone. A man restored by the horizon is still bleeding.",
      "functions": [
       "heal",
       "restore",
@@ -713,8 +713,8 @@
     "open"
    ],
    "narrationHints": "A gap is a statement about what the land thinks is possible. He disagreed.",
-   "description": "Create a crossing where there was none — not by building but by knowing where the distance can be made to yield.",
-   "notFor": "The distance must be able to yield — a chasm, a river, a broken road. A sealed vault and a warded threshold are not distances and will not open. It makes a crossing, not a bridge: it lasts the crossing, and what comes behind you finds nothing. And you must know where the far side is.",
+   "description": "Create a crossing where there was none, by knowing where the distance can be made to yield. Nothing is built.",
+   "notFor": "The distance must be able to yield — a chasm, a river, a broken road. A sealed vault and a warded threshold are closed things, and they stay shut. It makes a crossing: it lasts for the crossing itself, and what comes behind you finds nothing. And you must know where the far side is.",
    "tradition": "horizon",
    "harmRung": "none",
    "functions": [
@@ -746,7 +746,7 @@
     {
      "rank": 2,
      "name": "Where the Gap Yields",
-     "grants": "Identify and exploit the specific point where an obstacle can be crossed — not the obvious attempt but the place where the distance relents.",
+     "grants": "Identify and exploit the specific point where an obstacle can be crossed: the place where the distance relents, instead of the obvious attempt.",
      "cannot": "You find the point. Committing to it is still a physical act with a physical failure.",
      "functions": [
       "reveal"
@@ -853,7 +853,7 @@
    ],
    "narrationHints": "She knew where the pass was before anyone asked. That was enough.",
    "description": "Command through knowing what others don't — the terrain, the route, the distances that change everything about what's possible.",
-   "notFor": "It commands through knowing, which means you must actually know — a horizon-walker in country they have not walked has nothing to lead with. And it buys following, not obedience: they go where you say because you are right, and they stop when you are wrong. It carries no weight indoors, in a city, or anywhere the terrain has stopped mattering.",
+   "notFor": "It commands through knowing, which means you must actually know — a horizon-walker in country they have not walked has nothing to lead with. And it buys following: they go where you say because you are right, and they stop when you are wrong. It carries no weight indoors, in a city, or anywhere the terrain has stopped mattering.",
    "tradition": "horizon",
    "harmRung": "none",
    "functions": [
@@ -1097,7 +1097,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A endurance/survival/travel action that strengthens someone. Its strength is rated 3 out of 10 It affects 1 target, and lasts for about a day Ranks: rank 2 extends targets; rank 3 extends duration. Limit: it needs Ground Ahead — this sustains Movement, not a siege.",
+   "plainly": "A endurance/survival/travel action that strengthens someone. Its strength is rated 3 out of 10 It affects 1 target, and lasts for about a day Ranks: rank 2 extends targets; rank 3 extends duration. Limit: it needs Ground Ahead, and it sustains Movement alone.",
    "_nameWas": "The Road Ahead",
    "_idWas": "the_road_ahead",
    "_powerSystemWas": "attribute",
@@ -1122,8 +1122,8 @@
     "strike"
    ],
    "narrationHints": "She waited for the moment they couldn't answer. Then she acted.",
-   "description": "Strike or act at the precise moment when the other person cannot respond — the hourkeeper's harm is perfect timing, not force.",
-   "notFor": "You must be able to see the moment coming; a foe you cannot read, or one acting without deciding, offers no moment to take. And it is one moment — perfect timing against a single act, not a rhythm you can hold. It does not make the blow bigger, only unanswerable.",
+   "description": "Strike or act at the precise moment when the other person cannot respond — the hourkeeper's harm is perfect timing, and it adds no force.",
+   "notFor": "You must be able to see the moment coming; a foe you cannot read, or one acting without deciding, offers no moment to take. And it is one moment: perfect timing against a single act, gone once it passes. It makes the blow unanswerable and leaves it the size it was.",
    "tradition": "hourkeeper",
    "harmRung": "lethal",
    "functions": [
@@ -1264,7 +1264,7 @@
    ],
    "narrationHints": "She gave them the hour they needed that wasn't there.",
    "description": "Stretch a moment or buy time that wasn't available — so that what needed longer to heal or resolve has it.",
-   "notFor": "It gives time, not outcome. What needed longer gets longer, and if it was going to fail slowly it now fails slowly with more room. And the time is borrowed from the moment around it: everything else in that stretch is correspondingly hurried. It cannot be given to a thing that is already over.",
+   "notFor": "It gives time, and the outcome is still open. What needed longer gets longer, and if it was going to fail slowly it now fails slowly with more room. And the time is borrowed from the moment around it: everything else in that stretch is correspondingly hurried. It cannot be given to a thing that is already over.",
    "tradition": "hourkeeper",
    "harmRung": "none",
    "functions": [
@@ -1294,7 +1294,7 @@
     {
      "rank": 2,
      "name": "Hour Given",
-     "grants": "Create the time a person or situation needs — not by stopping anything, but by managing the duration so that what needs time to work has time to work.",
+     "grants": "Create the time a person or situation needs, by managing the duration so that what needs time to work has time to work. Nothing is stopped.",
      "cannot": "You buy time for ONE situation. Everything else runs at its own speed.",
      "functions": [
       "heal",
@@ -1397,7 +1397,7 @@
    ],
    "narrationHints": "She knew the blow was coming. She was elsewhere in it.",
    "description": "Protect through perfect foreknowledge of timing — make their moment of action count for nothing by not being in it.",
-   "notFor": "It answers a timed act — a swing, a shot, a spoken working at its moment. Not a standing hazard, not an area, and nothing that is simply always happening. And it costs you the position: not being there means being somewhere else, and you do not choose where as precisely as you would like.",
+   "notFor": "It answers a timed act — a swing, a shot, a spoken working at its moment. A standing hazard, an area, and anything simply always happening are beyond it. And it costs you the position: you end up somewhere else, and you do not choose where as precisely as you would like.",
    "tradition": "hourkeeper",
    "harmRung": "none",
    "functions": [
@@ -1413,7 +1413,7 @@
     {
      "rank": 1,
      "name": "Their Moment Wasted",
-     "grants": "See the attack forming early enough to be gone before it lands — not blocking, not armoring, but the exact move that empties the moment of consequence.",
+     "grants": "See the attack forming early enough to be gone before it lands: the exact move that empties the moment of consequence. It does not block and gives no armour.",
      "cannot": "You must see it forming. An attack from outside your attention lands normally.",
      "functions": [
       "foresee"
@@ -1533,7 +1533,7 @@
    ],
    "narrationHints": "The hour was not the same hour as before. She had worked on it.",
    "description": "Shape how long something takes — stretch a moment, compress an hour, make duration do what you need rather than what it would naturally do.",
-   "notFor": "It shapes how long, never what — a compressed hour of work is the same work, and stretching a moment does not improve what happens in it. And it works on processes, not people: a fermenting vat, a burning fuse, a setting mortar. A person's decision takes as long as it takes. Nothing already finished can be lengthened.",
+   "notFor": "It shapes how long, never what — a compressed hour of work is the same work, and stretching a moment does not improve what happens in it. And it works on processes, never on people: a fermenting vat, a burning fuse, a setting mortar. A person's decision takes as long as it takes. Nothing already finished can be lengthened.",
    "tradition": "hourkeeper",
    "harmRung": "incapacitating",
    "functions": [
@@ -1665,7 +1665,7 @@
    ],
    "narrationHints": "She stepped between the moments and was already through.",
    "description": "Open a gap in the flow of events to move through — the hourkeeper's passage happens between moments others don't see.",
-   "notFor": "The gap is between moments and it is small: you pass through what others do not see, and you arrive where you could have walked. It is not distance — that is Made Crossing's work, not this one's. And what is watching the flow of events, rather than the room, sees you do it.",
+   "notFor": "The gap is between moments and it is small: you pass through what others do not see, and you arrive where you could have walked. Distance is Made Crossing's work. And what is watching the flow of events, rather than the room, sees you do it.",
    "tradition": "hourkeeper",
    "harmRung": "none",
    "functions": [
@@ -1696,7 +1696,7 @@
      "rank": 2,
      "name": "Cleared Interval",
      "grants": "Open a window in time — a pause in a guard rotation, a silence in a conversation, a beat between alarms — and move through it cleanly.",
-     "cannot": "A window, not a stop. Everything is still happening; you have found where it is not looking.",
+     "cannot": "A window: everything is still happening; you have found where it is not looking.",
      "functions": [
       "move",
       "open"
@@ -1765,7 +1765,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A stealth/navigation/tactical action that moves you or someone else. Its strength is rated 6 out of 10 It affects 1 target, and lasts for about an hour. Range is 5. Ranks: rank 2 deepens access; rank 3 extends targets. Limit: it moves you through Time'S gaps, not space's — a locked door is still locked.",
+   "plainly": "A stealth/navigation/tactical action that moves you or someone else. Its strength is rated 6 out of 10 It affects 1 target, and lasts for about an hour. Range is 5. Ranks: rank 2 deepens access; rank 3 extends targets. Limit: it moves you through the gaps in time and never through space; a locked door is still locked.",
    "_nameWas": "The Opened Moment",
    "_idWas": "the_opened_moment",
    "_powerSystemWas": "attribute",
@@ -1790,7 +1790,7 @@
    ],
    "narrationHints": "She felt time differently. Waiting was not the hardship it was for others.",
    "description": "Endure through understanding duration — the hourkeeper who feels time differently can wait, hold, or persist longer than anyone else.",
-   "notFor": "It endures duration, not hardship. You can hold a watch for days and still freeze, starve or bleed on schedule. And the time still passes for everyone else: what you outwait, you outwait alone. It cannot be shared, and it does not speed anything up.",
+   "notFor": "It endures duration alone, and hardship is outside it. You can hold a watch for days and still freeze, starve or bleed on schedule. And the time still passes for everyone else: what you outwait, you outwait alone. It cannot be shared, and it does not speed anything up.",
    "tradition": "hourkeeper",
    "harmRung": "none",
    "functions": [
@@ -1807,7 +1807,7 @@
      "rank": 1,
      "name": "Patient Duration",
      "grants": "Hold a position, a vigil, a watch — past the point where others have lost focus or given in — because the passage of time does not wear on you as it does on them.",
-     "cannot": "Holding, not acting. A watch you have held for two days is not a rested body.",
+     "cannot": "It helps you hold, and only that; acting gets nothing from it. After two days on watch your body is as tired as two days make it.",
      "functions": [
       "sustain"
      ],
@@ -1891,7 +1891,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A endurance/stealth/hardship action that strengthens someone. Its strength is rated 3 out of 10, and lasts for about 2 days Ranks: rank 2 deepens upkeepRelief; rank 3 adds to special. Limit: it sustains Waiting, not moving — a march gets nothing from it.",
+   "plainly": "A endurance/stealth/hardship action that strengthens someone. Its strength is rated 3 out of 10, and lasts for about 2 days Ranks: rank 2 deepens upkeepRelief; rank 3 adds to special. Limit: it sustains Waiting and never moving; a march gets nothing from it.",
    "_nameWas": "The Long Watch",
    "_idWas": "the_long_watch",
    "_powerSystemWas": "attribute",
@@ -1917,7 +1917,7 @@
    ],
    "narrationHints": "You take one step and the horizon that was a day's walk is under your feet — distance folding to meet a will that simply declined to accept it.",
    "description": "Take one step and cross a great visible or known distance, arriving where the eye could only reach. The Horizon art of the far step: distance folding to meet a will that declined to accept it.",
-   "notFor": "It moves you, not others or things beyond what you carry — and it needs a place you can see or truly know; you cannot far-step to a horizon you have never met. Arrive somewhere unready and you arrive alone and far from help.",
+   "notFor": "It moves you and what you carry, and nothing and no one else. It needs a place you can see or truly know; you cannot far-step to a horizon you have never met. Arrive somewhere unready and you arrive alone and far from help.",
    "tree": [
     {
      "rank": 1,
@@ -2014,7 +2014,7 @@
     "travel"
    ],
    "narrationHints": "You step past the last known place, off the edge of every map, and stand somewhere the world had not gotten around to deciding yet — and by standing there, you help it decide.",
-   "description": "The Horizon capstone — the step beyond the known world entirely, into the unmapped, where the traveller does not just find new places but helps CALL them into being by arriving. The furthest gift of the wandering kind.",
+   "description": "The Horizon capstone — the step beyond the known world entirely, into the unmapped, where the traveller finds new places and helps CALL them into being by arriving. The furthest gift of the wandering kind.",
    "notFor": "One passage beyond the known, at enormous cost — and where you arrive is not yet fixed; you shape it by arriving, which means you cannot know what you are stepping into, only that your step will help make it. There is no far-step home from the edge; you walk back.",
    "tree": [
     {
@@ -2116,7 +2116,7 @@
      "rank": 2,
      "name": "Long Span",
      "grants": "Walk across open air for a whole Crossing — a gorge, a flood, a closed border, a lake — one span at a time at walking pace.",
-     "cannot": "Carrying much: the span holds you and what you can lift, not a caravan.",
+     "cannot": "Carrying much: the span holds you and what you can lift, and never a caravan.",
      "functions": [
       "travel"
      ],
@@ -2165,7 +2165,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A travel and explore action. A bridge forms one pace ahead of your foot and unmakes behind you, so you walk across open air in a straight line at ordinary walking pace. It removes obstacles rather than distance — a leg blocked by a gorge, flood or closed border becomes passable, but takes exactly as many days as walking it would. At rank 2 you can hold it for a whole crossing. It carries you and what you can lift, not a group.",
+   "plainly": "A travel and explore action. A bridge forms one pace ahead of your foot and unmakes behind you, so you walk across open air in a straight line at ordinary walking pace. It removes obstacles rather than distance — a leg blocked by a gorge, flood or closed border becomes passable, but takes exactly as many days as walking it would. At rank 2 you can hold it for a whole crossing. It carries you and what you can lift, and never a group.",
    "_nameWas": "The Stepped Span",
    "_idWas": "the_stepped_span",
    "_powerSystemWas": "reach_space_time",
@@ -2438,7 +2438,7 @@
    ],
    "narrationHints": "You take time off a thing. Not from its future — from it, now. Steel ages through in the swing, a rope goes to dust in the grip, a wound arrives having already gone bad, a man spends years standing still.",
    "description": "Take time off what a target relies on, or off the target — gear ages through at the moment of use, a wound presents days old and septic, a body pays years in a breath and feels every one. The Hourkeepers' first offense: duration levied.",
-   "notFor": "Giving time back (it is spent, not moved); the timeless and the Precursor-warded; taking time from something you are not touching or holding in sight; doing it fast — the Hourkeepers' craft is patient even when it is violent.",
+   "notFor": "Giving time back (spent time is gone); the timeless and the Precursor-warded; taking time from something you are not touching or holding in sight; doing it fast — the Hourkeepers' craft is patient even when it is violent.",
    "tree": [
     {
      "rank": 1,
@@ -2824,7 +2824,7 @@
      "rank": 1,
      "name": "Way Known",
      "grants": "Name a destination and the craft GIVES YOU THE ROUTE: the forks, the fords, where footing fails, the true travel time, and whether it is passable at all for what you are carrying.",
-     "cannot": "It reads the GROUND, not the traffic — it will not tell you the bridge fell yesterday or who is waiting at the ford. And if there is genuinely no way through, it says so, which people dislike.",
+     "cannot": "It reads the GROUND alone: it will not tell you the bridge fell yesterday or who is waiting at the ford. And if there is genuinely no way through, it says so, which people dislike.",
      "functions": [
       "travel",
       "reveal"
@@ -2943,7 +2943,7 @@
    ],
    "narrationHints": "The distance is what it is; you simply spend less of yourselves crossing it. Ground goes under faster than legs explain, and everyone arrives with something left.",
    "description": "The Horizon-Walkers' carrying-craft. Not folding space — spending it more cheaply.",
-   "notFor": "Instant arrival (this is TRAVEL, not translocation); crossing what has no way across; carrying anyone who will not keep up; using it to flee something faster than you.",
+   "notFor": "Instant arrival (this is TRAVEL, every mile of it); crossing what has no way across; carrying anyone who will not keep up; using it to flee something faster than you.",
    "tree": [
     {
      "rank": 1,
@@ -3449,7 +3449,7 @@
      "rank": 3,
      "name": "Behind the Beat",
      "grants": "Everyone held loses their next action. They resume a beat late, still braced for a world that has moved — and you have had the whole of it to arrange what they resume into.",
-     "cannot": "It costs them a turn, not their footing: nothing is knocked down, disarmed or hurt by the stopping itself. And it still takes everyone, so your own people lose the beat too unless you carried them.",
+     "cannot": "It costs them a turn, and only that: nothing is knocked down, disarmed or hurt by the stopping itself. And it still takes everyone, so your own people lose the beat too unless you carried them.",
      "functions": [
       "bind",
       "sustain",

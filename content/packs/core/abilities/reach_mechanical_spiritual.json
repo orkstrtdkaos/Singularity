@@ -47,7 +47,7 @@
      "rank": 2,
      "name": "System-Speaker",
      "grants": "Command a machine-system to reconfigure toward your intent; chain devices into working wholes; repair or repurpose Precursor works at the component level.",
-     "cannot": "The system does what its mechanism allows, not what you wish; the numinous layer stays opaque — you move the body, not the meaning.",
+     "cannot": "The system does what its mechanism allows, whatever you wish; the numinous layer stays opaque: you move the body and leave the meaning.",
      "functions": [
       "make",
       "command",
@@ -362,7 +362,7 @@
     {
      "rank": 2,
      "name": "True Mend",
-     "grants": "Mend a thing so it works as it was meant to — not patched, but restored to its intent.",
+     "grants": "Mend a thing so it works as it was meant to, restored to its intent.",
      "cannot": "You must know what it was FOR. A mend against the true intent will not hold.",
      "functions": [
       "mend"
@@ -617,7 +617,7 @@
      "rank": 2,
      "name": "Larger Engine",
      "grants": "Command engines beyond the small — a mill, a lock-system, a Precursor door that still half-listens.",
-     "cannot": "Commanding a thing is not understanding it. Engines obey the words, not the wish.",
+     "cannot": "Commanding a thing leaves you no wiser about it. Engines obey the words, exactly as said.",
      "functions": [
       "command"
      ],
@@ -629,7 +629,7 @@
     {
      "rank": 3,
      "name": "Engine Obeys",
-     "grants": "Mechanism answers you as if you were its maker — it does what you mean, not merely what you say.",
+     "grants": "Mechanism answers you as if you were its maker — it does what you mean.",
      "cannot": "Halvex Coil began exactly here, and did not stop. The Enginewrights teach this rank with a warning attached.",
      "functions": [
       "command",
@@ -765,7 +765,7 @@
     {
      "rank": 3,
      "name": "Open Door",
-     "grants": "Open a thin place where there was none, in a room that had no reason to be sacred. And a door opened is a door BOTH ways: what waits on the other side can be let through onto something you point it at, and what it does to a living body is not a working you are performing — it is a thing with its own appetite, arriving, and it strikes whatever it was pointed at.",
+     "grants": "Open a thin place where there was none, in a room that had no reason to be sacred. And a door opened is a door BOTH ways: what waits on the other side can be let through onto something you point it at. What it does to a living body is no working of yours. It is done by a thing with its own appetite, arriving, and it strikes whatever it was pointed at.",
      "cannot": "You cannot choose what answers, you cannot call it off, and it does not leave when you are finished — it is here now, in a place that had no reason to be thin, and it knows exactly who opened the way. The Numinous Reach does not forbid this. It simply keeps a list of everyone who has done it.",
      "functions": [
       "summon",
@@ -878,7 +878,7 @@
     "mend"
    ],
    "narrationHints": "The machine runs on why, not just how.",
-   "description": "Run a deep Precursor work by both its mechanism AND its meaning — the way to treat with What Sleeps Under. The braid-craft: the machine runs on why, not just how.",
+   "description": "Run a deep Precursor work by both its mechanism AND its meaning — the way to treat with What Sleeps Under. The braid-craft: the machine runs on why as well as how.",
    "notFor": "Pure-mechanism or pure-spirit approaches; shallow substrate.",
    "tree": [
     {
@@ -1210,7 +1210,7 @@
    "harmRung": "incapacitating",
    "narrationHints": "He didn't hit the person. He hit the load-bearing piece.",
    "description": "Strike at the known structural weak point — the joint, the fault, the critical piece — for maximum effect from minimum force.",
-   "notFor": "You must know the fault — this strikes a known weak point, and an enginewright who has not studied the thing is swinging at a joint they guessed at. It works on made and structured things; a body has joints and it is not a mechanism, and the craft does much less against one. And a fault struck and not broken is a fault they now know you know.",
+   "notFor": "You must know the fault — this strikes a known weak point, and an enginewright who has not studied the thing is swinging at a joint they guessed at. It works on made and structured things; a body has joints, and the craft still does much less against one than against a mechanism. And a fault struck and not broken is a fault they now know you know.",
    "tradition": "enginewright",
    "functions": [
     "break",
@@ -1244,7 +1244,7 @@
     {
      "rank": 2,
      "name": "Controlled Failure",
-     "grants": "Hit a mechanism's fault so precisely it fails in the way you need — not just broken, stopped; not just damaged, disabled at the point that matters.",
+     "grants": "Hit a mechanism's fault so precisely it fails in the way you need: stopped, and disabled at the point that matters.",
      "cannot": "It fails the mechanism in the way you named. Naming badly breaks it usefully for someone else.",
      "functions": [
       "strike",
@@ -1328,7 +1328,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A combat/technical/tactical action that deals damage. It rolls 2d6 Ranks: rank 2 deepens precision; rank 3 adds to special. Limit: it is Precision, not power — a thing with no fault to find resists it.",
+   "plainly": "A combat/technical/tactical action that deals damage. It rolls 2d6 Ranks: rank 2 deepens precision; rank 3 adds to special. Limit: it works by Precision alone, and a thing with no fault to find resists it.",
    "_functionsWas": [
     "break",
     "hinder",
@@ -1362,7 +1362,7 @@
    ],
    "harmRung": "none",
    "narrationHints": "The blow arrives. Something redirects it. She engineered for this.",
-   "description": "Protection through engineered response — interlocking parts and redirected force, not brute resistance.",
+   "description": "Protection through engineered response: interlocking parts and redirected force.",
    "notFor": "It redirects force, which means there must be force to redirect — a poison, a fear, a rot and a working aimed at your mind all arrive unopposed. And it is a mechanism: it can be jammed, fouled, or broken by something bigger than it was built for, and then you are wearing it. It must be prepared in advance.",
    "tradition": "enginewright",
    "functions": [
@@ -1408,8 +1408,8 @@
     {
      "rank": 3,
      "name": "Active System",
-     "grants": "A defense that adapts — interlocking protections that cover the group and respond to the threat's form, not just its direction.",
-     "cannot": "It adapts to form, not to intent. A patient enemy simply changes what they are doing.",
+     "grants": "A defense that adapts — interlocking protections that cover the group and respond to the threat's form as well as its direction.",
+     "cannot": "It adapts to form alone. A patient enemy simply changes what they are doing.",
      "functions": [
       "shield",
       "ward",
@@ -1528,7 +1528,7 @@
     {
      "rank": 2,
      "name": "Maintained Function",
-     "grants": "Keep working through damage and deprivation by knowing exactly what the mechanism needs — no panic, no waste, no unnecessary expenditure.",
+     "grants": "Keep working through damage and deprivation by knowing exactly what the mechanism needs, and spending exactly that, calmly.",
      "cannot": "Working through damage is still damage being worked through.",
      "functions": [
       "sustain",
@@ -1625,7 +1625,7 @@
    "harmRung": "incapacitating",
    "narrationHints": "The significance drained out of it. What remained was just a thing.",
    "description": "Strip numinous weight from a working, a symbol, or a belief — when meaning departs, what it was holding falls.",
-   "notFor": "It strips numinous weight, not function — a warded door with its meaning dimmed is still a door, still locked, still made of oak. And what it dims, it dims for everyone including you: a symbol you may need later is a symbol you have emptied. It cannot touch a thing whose weight is not numinous — a debt, a law, a grudge are heavy in a different way.",
+   "notFor": "It strips numinous weight alone: a warded door with its meaning dimmed is still a door, still locked, still made of oak. And what it dims, it dims for everyone including you: a symbol you may need later is a symbol you have emptied. It cannot touch a thing whose weight is of another kind: a debt, a law, a grudge.",
    "tradition": "numinous",
    "functions": [
     "break",
@@ -1654,7 +1654,7 @@
      "rank": 2,
      "name": "Broken Meaning",
      "grants": "Break a thing's significance so completely that those who relied on it lose orientation — the sacred desecrated in ways they feel immediately.",
-     "cannot": "The thing still exists. You have taken what it meant, not what it is.",
+     "cannot": "The thing still exists. You have taken what it meant, and what it is remains.",
      "functions": [
       "break"
      ],
@@ -1730,7 +1730,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A magical/intellectual/combat action that weakens or restricts a target. Its strength is rated 4 out of 10 across a scope of 2, and lasts for about 4 hours Ranks: rank 2 extends scope; rank 3 extends scope. Limit: it drains Meaning, not function — the thing still exists and still works.",
+   "plainly": "A magical/intellectual/combat action that weakens or restricts a target. Its strength is rated 4 out of 10 across a scope of 2, and lasts for about 4 hours Ranks: rank 2 extends scope; rank 3 extends scope. Limit: it drains Meaning; the thing still exists and still works.",
    "_functionsWas": [
     "break",
     "hinder"
@@ -1761,8 +1761,8 @@
    ],
    "harmRung": "none",
    "narrationHints": "She didn't say anything commanding. She was there. That was enough.",
-   "description": "The gravity of someone who has dissolved deeply into practice — not commanded, simply present; people organize around it.",
-   "notFor": "It is presence, not command — people attend, defer and quiet down, and none of that is doing what you asked. And it cannot be performed: a numinous who reaches for it has already stopped having it, which practitioners describe as the craft's whole lesson. It works on those who can feel such things and nothing else does.",
+   "description": "The gravity of someone who has dissolved deeply into practice: uncommanded, simply present; people organize around it.",
+   "notFor": "It is presence: people attend, defer and quiet down, and none of that is doing what you asked. And it cannot be performed: a numinous who reaches for it has already stopped having it, which practitioners describe as the craft's whole lesson. It works on those who can feel such things and nothing else does.",
    "tradition": "numinous",
    "functions": [
     "bind",
@@ -1790,8 +1790,8 @@
     {
      "rank": 2,
      "name": "Deep Pull",
-     "grants": "Bind a person or group to a truth they have been avoiding — not manipulation, the simple pull of someone who has been further in.",
-     "cannot": "It pulls them toward a truth THEY have been avoiding — not toward yours.",
+     "grants": "Bind a person or group to a truth they have been avoiding, without manipulation: only the simple pull of someone who has been further in.",
+     "cannot": "It pulls them toward a truth THEY have been avoiding, and never toward yours.",
      "functions": [
       "command",
       "bind"
@@ -1809,7 +1809,7 @@
     {
      "rank": 3,
      "name": "Organizing Presence",
-     "grants": "Your presence is simply the authority in the room — not commanded, not explained, present; people naturally arrange themselves relative to where you stand.",
+     "grants": "Your presence is simply the authority in the room, uncommanded and unexplained; people naturally arrange themselves relative to where you stand.",
      "cannot": "The authority in the room, which means the room now expects things of you.",
      "functions": [
       "command",
@@ -1920,7 +1920,7 @@
     {
      "rank": 2,
      "name": "Endurance of Attendance",
-     "grants": "The form holds you in conditions that break people who have nothing to return to — not will, the practice; not trying harder, attending more fully.",
+     "grants": "The form holds you in conditions that break people who have nothing to return to. The practice holds you, never willpower, and you attend more fully instead of trying harder.",
      "cannot": "It holds you functional; it does not make the conditions better.",
      "functions": [
       "sustain",
@@ -2018,7 +2018,7 @@
    ],
    "narrationHints": "You build the repair INTO the thing — so that when it breaks, and it will, it knows how to find its own way back to whole without you.",
    "description": "Build a mechanism or structure with its own repair folded in, so that when it breaks it finds its own way back to whole without you. The Enginewright art of the work that mends itself — and survives its maker.",
-   "notFor": "It makes durable things, not living ones — a self-mending work is still a work, patient and unfeeling. And building the mending in costs far more than building the thing; you pay the whole future's repairs up front.",
+   "notFor": "It makes durable things, never living ones: a self-mending work is still a work, patient and unfeeling. And building the mending in costs far more than building the thing; you pay the whole future's repairs up front.",
    "tree": [
     {
      "rank": 1,
@@ -2122,7 +2122,7 @@
    ],
    "narrationHints": "It is too large to see the whole of at once — a work of such scale and precision that finishing it is less like building and more like agreeing to spend a piece of your life becoming the kind of person who could.",
    "description": "The Enginewright capstone — a great work of the deep kind, a mechanism or edifice at the scale the dwarven-mechanical peoples are named for. The making of it changes the maker; you do not finish a Deep Work the same person who began it.",
-   "notFor": "One great work, built over real time and enormous cost — it is not a thing you produce in a beat but a thing you commit a season of yourself to. And a Deep Work, once made, is a fact of the world; it cannot be quietly unmade.",
+   "notFor": "One great work, built over real time and enormous cost: a thing you commit a season of yourself to. And a Deep Work, once made, is a fact of the world; it cannot be quietly unmade.",
    "tree": [
     {
      "rank": 1,
@@ -2211,7 +2211,7 @@
      "rank": 1,
      "name": "Open Threshold",
      "grants": "Hold the way open for someone at THE THRESHOLD or THE NEAR DARK. They may come back if they will.",
-     "cannot": "Making them come. Some do not, and the Attenders teach that this is information, not failure.",
+     "cannot": "Making them come. Some do not, and the Attenders teach that this is information, and count it no failure.",
      "functions": [
       "summon"
      ],
@@ -2507,7 +2507,7 @@
      "rank": 1,
      "name": "Seized At Load",
      "grants": "Seize a worked mechanism at the moment of maximum strain. The crossbow's limbs come apart into the shooter's face; the buckle binds and the strap crushes; the winch's pawl snaps and the load falls on them.",
-     "cannot": "MADE THINGS ONLY, and it must be UNDER LOAD — a mechanism at rest just stops, which is useful and is not this. You must perceive it. The force goes where the mechanism sends it, not where you want.",
+     "cannot": "MADE THINGS ONLY, and it must be UNDER LOAD — a mechanism at rest just stops, which is useful, and is a different thing. You must perceive it. The force goes where the mechanism sends it, and you cannot steer it.",
      "functions": [
       "strike",
       "break"
@@ -2646,7 +2646,7 @@
      "rank": 1,
      "name": "Numen-Sense",
      "grants": "Feel the significance-density of a place or moment; know where the world is 'thin.'",
-     "cannot": "Feel, not command; barren places read empty.",
+     "cannot": "You feel it, and command nothing; barren places read empty.",
      "functions": [
       "reveal"
      ],
@@ -2721,7 +2721,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A investigate/explore action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 20. Ranks: rank 2 deepens perceptionDepth; rank 3 adds to special. Limit: feel, Not Command — barren places read empty.",
+   "plainly": "A investigate/explore action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 20. Ranks: rank 2 deepens perceptionDepth; rank 3 adds to special. Limit: it feels, and commands nothing; barren places read empty.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_mechanical_spiritual",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_mechanical_spiritual` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `numinous` — Meaning without matter. Definitional.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -2757,7 +2757,7 @@
      "rank": 1,
      "name": "Mechanism-Sense",
      "grants": "Understand a device or machine-system's function and flaws at a glance.",
-     "cannot": "Function, not purpose; the numinous stays dark.",
+     "cannot": "Function only; purpose and the numinous stay dark.",
      "functions": [
       "reveal"
      ],
@@ -2767,7 +2767,7 @@
      "rank": 2,
      "name": "Whole Mechanism",
      "grants": "Read a machine entire — what it does, what it was FOR, where it will fail, and what someone changed.",
-     "cannot": "It reads mechanism. What a machine MEANS is the Numinous's country, not yours.",
+     "cannot": "It reads mechanism. What a machine MEANS is the Numinous's country.",
      "functions": [
       "reveal"
      ]
@@ -2828,7 +2828,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A investigate/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to history. Limit: function, Not Purpose — the numinous stays dark.",
+   "plainly": "A investigate/puzzle action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to history. Limit: it reads function; the purpose and the numinous stay dark.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_mechanical_spiritual",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_mechanical_spiritual` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `enginewright` — ⛔ STRUCTURED NANITE AT ITS PRIME. Aesthetic line updated per Erik — was 'the Precursor arts at their most literal', which contradicted this allocation\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -2857,7 +2857,7 @@
     {
      "rank": 1,
      "name": "Hallowed Ground",
-     "grants": "Stand somewhere and make it mean something, and hostile workings weaken inside it — one rung lower on anything that runs on hunger, the dark, rot, or borrowed significance. You act normally while it holds; it costs your attention, not your turn.",
+     "grants": "Stand somewhere and make it mean something, and hostile workings weaken inside it — one rung lower on anything that runs on hunger, the dark, rot, or borrowed significance. You act normally while it holds; it costs your attention and leaves your turn free.",
      "cannot": "Ground, never a person. It covers where you can see, and a purely physical blow is unaffected.",
      "functions": [
       "ward"
@@ -3076,7 +3076,7 @@
      "rank": 1,
      "name": "Thin Step",
      "grants": "Step out of where you are and into somewhere you can see — past a door, across a gap, out of a closing ring. You can always tell whether the step is there before you spend anything, and near anything that matters it usually is.",
-     "cannot": "You must SEE the arrival. And the thinness is the world's, not yours — in a place that means nothing to anyone, there is no step and you will know it before you try.",
+     "cannot": "You must SEE the arrival. And the thinness belongs to the world: in a place that means nothing to anyone, there is no step and you will know it before you try.",
      "functions": [
       "move"
      ],
@@ -3186,7 +3186,7 @@
    ],
    "narrationHints": "A shrine that reads as a shed. The awe does not arrive, and nobody can say why they walked past.",
    "description": "Numenwork obscure-craft. Take the significance off a thing until it reads as ordinary.",
-   "notFor": "Hiding an OBJECT — it hides what a thing MEANS, not where it is. A watchman still sees the door; he simply does not care about it.",
+   "notFor": "Hiding an OBJECT: it hides what a thing MEANS, and the thing stays in plain sight. A watchman still sees the door; he simply does not care about it.",
    "mechanic": {
     "range": 10,
     "note": "SOCIAL attribute — meaning is social, and so is its absence"
@@ -3309,7 +3309,7 @@
      "rank": 3,
      "name": "Standing Answer",
      "grants": "The asking limit is gone: rank 1 could not reach someone closed, and this can. You attend what a person will not admit to carrying, and it eases anyway. A tradition, a household or a whole watch can be attended at once.",
-     "cannot": "It never becomes command. They are eased, not moved, and they may spend the ease on something you would not choose. And it costs you: what you attend, you carry a little of, until you set it down.",
+     "cannot": "It never becomes command. They are eased, and what they do with the ease is theirs: they may spend it on something you would not choose. And it costs you: what you attend, you carry a little of, until you set it down.",
      "functions": [
       "soothe",
       "persuade"

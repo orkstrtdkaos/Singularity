@@ -1,23 +1,23 @@
 # What players read, in plain words
 
-<!-- counts {"tooltip":0,"hint":0,"help page":0,"craft":1188,"thing":15,"place":168,"creature":26,"where you are from":9} -->
+<!-- counts {"tooltip":0,"hint":0,"help page":0,"craft":1133,"thing":14,"place":163,"creature":26,"where you are from":9} -->
 
 *Written by `node tests/plain_words.mjs --write` (CCODE-825, SPEC_aevi_agent_architecture §22). Don't edit it by hand: the numbers are what the check holds the next push to.*
 
-5,121 lines were read. A line is flagged for a **house word** with no plain word beside it, for a **sentence over 25 words**, or for a sentence with **nobody in it**.
+5,182 lines were read. A line is flagged for a **house word** with no plain word beside it, for a **sentence over 25 words**, or for a sentence with **nobody in it**.
 
 | What | Lines | Flags |
 |---|---:|---:|
-| tooltip | 261 | 0 |
-| hint | 542 | 0 |
+| tooltip | 270 | 0 |
+| hint | 593 | 0 |
 | help page | 78 | 0 |
-| craft *(needs Erik)* | 3722 | 1188 |
-| thing *(needs Erik)* | 59 | 15 |
-| place *(needs Erik)* | 183 | 168 |
+| craft *(needs Erik)* | 3722 | 1133 |
+| thing *(needs Erik)* | 59 | 14 |
+| place *(needs Erik)* | 184 | 163 |
 | creature *(needs Erik)* | 182 | 26 |
 | where you are from *(needs Erik)* | 94 | 9 |
 
-House words met without a meaning: precursor 74 · pole 44 · lattice 31 · rung 27 · foreclosure 24 · substrate 23 · capstone 18 · nanite 16 · held 14 · resonance 14 · signal 11 · braid 9 · axis 7 · spectrum 6 · attunement 3 · lean 1 · antipode 1 · aura 1 · register 1.
+House words met without a meaning: precursor 73 · pole 44 · lattice 31 · rung 27 · foreclosure 24 · substrate 23 · capstone 18 · nanite 16 · held 14 · resonance 13 · signal 10 · braid 9 · axis 7 · spectrum 6 · attunement 3 · lean 1 · antipode 1 · aura 1 · register 1.
 
 ## The app's own words (CCode puts these right)
 
@@ -62,9 +62,9 @@ Crafts, things, places, creatures and where people are from are the world's voic
 | place: harmonic_heights_terrace (description) | **resonance**: two things that strengthen each other | The lowest terrace of the Harmonic Heights, where the sonic civilization meets the valley floor. Buildings grown from phononic crystal hum at frequencies you feel in your teeth. Wind chimes the size of trees tune the weather. Everything resonates — the streets… |
 | place: radiant_plateau_edge (description) | **braid**: two crafts made into one | The rim of the Radiant Plateau, where photonic-crystal towers catch and braid the sunlight into working beams. Streets are paved with light-guides; at dusk the whole district glows from below like standing on a slow aurora. The Radiant people prize clarity and… |
 | place: spindrift_hollow (description) | **axis**: a pair of opposites | Here the chaos rides on TIME instead of matter — a hollow where moments don't queue politely. You'll meet someone before you're introduced, hear the end of a conversation first, wait an hour that costs a day or a day that costs an hour. The Hollow-folk have ma… |
-| place: the_blaze (description) | **pole**: one of two opposites | The pure pole, and it is expanding. A light so total it has sterilized the land to glass and is still going — and the ones who live IN it are not a civilization anymore, they are a devotion. They have burned away everything that could cast a shadow, including … |
-| place: the_bloodless_hold (description) | **signal**: how clearly your craft comes through | The pure pole: reason purified of all feeling, which turns out not to be reason at all but something with reason's face. The Bloodless have derived, rigorously, that suffering is a signal-processing error and that the beings who exhibit it should be corrected.… |
-| place: the_bloodless_hold (description) | **pole**: one of two opposites | The pure pole: reason purified of all feeling, which turns out not to be reason at all but something with reason's face. The Bloodless have derived, rigorously, that suffering is a signal-processing error and that the beings who exhibit it should be corrected.… |
+| place: the_blaze (description) | **pole**: one of two opposites | The pure pole, and it is expanding. A light so total it has sterilized the land to glass and is still going — and the ones who live IN it have become a devotion. They have burned away everything that could cast a shadow, including most of what made them people… |
+| place: the_bloodless_hold (description) | **signal**: how clearly your craft comes through | The pure pole: reason purified of all feeling, which turns out to be something else wearing reason's face. The Bloodless have derived, rigorously, that suffering is a signal-processing error and that the beings who exhibit it should be corrected. Their argumen… |
+| place: the_bloodless_hold (description) | **pole**: one of two opposites | The pure pole: reason purified of all feeling, which turns out to be something else wearing reason's face. The Bloodless have derived, rigorously, that suffering is a signal-processing error and that the beings who exhibit it should be corrected. Their argumen… |
 | place: the_ceaseless (description) | **pole**: one of two opposites | The pure pole: making that cannot stop to ask whether it should. The Ceaseless build continuously, over each other, over the ground, over anything that is there — and they are joyous and they will not stop and the making has begun to include things that were n… |
 | place: the_cogitarium (description) | **pole**: one of two opposites | Floating thought-halls where the Cogitants have nearly left their bodies behind for pure mind — and are dying of it. What rides with the mind-pole here is ABSTRACT and a growing DARK: brilliance shading into a cold that forgets warmth, forgets the body, forget… |
 | place: the_crossing_gate_yard (description) | **pole**: one of two opposites | Every road in the network comes home here, and the Crossing learned long ago not to let them come home into its streets. The Hub Yard is where the world arrives: traders from every pole, pilgrims, delegations, all sorted, registered and walked in by porters wh… |
@@ -88,7 +88,6 @@ Crafts, things, places, creatures and where people are from are the world's voic
 | thing: warden_ash (description) | 30 words | A twist of grey powder in waxed paper — the residue of something an Ashwarden attended all the way to its end, kept because an ending witnessed properly leaves something behind. |
 | thing: the_unfinished_spear (description) | 27 words | Ash haft, iron head, and runes that are load-bearing rather than decorative — pressed into the places where the spear already had an opinion about what it was. |
 | thing: pass_cloak (description) | 27 words | A heavy oiled cloak from the Roost, cut for the mountain trails — sheds rain, breaks wind, and hides a lot of a person on an exposed switchback. |
-| thing: pells_brigandine (description) | 26 words | In the outer ring a Shielding Word is seated — begun, not finished, and the gap in it is visible to anyone who can read the work. |
 | where you are from: harmonic (description) | **resonance**: two things that strengthen each other | Raised in the resonance-halls of the Heights — tuned stone, sung joints, sound as a working craft. A Valley folk-tradition, a foothill of the great mechanical and ordered peoples. |
 | where you are from: enginewright (whyYouAreHere) | **precursor**: left by those who were here before anybody | There is Precursor work in the Valley that nobody there understands, and you understand it, and that is dangerous for everyone including you. |
 | where you are from: syllogist (description) | **signal**: how clearly your craft comes through | Raised in the Axiom, reasoning from first principles, taught that emotion is noise in the signal. |

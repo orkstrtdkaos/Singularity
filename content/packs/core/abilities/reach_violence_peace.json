@@ -24,13 +24,13 @@
    ],
    "narrationHints": "Violence as a discipline, not a rage — economical, decisive, terrible in its precision. The Marchers do not brawl; they end.",
    "description": "Strike with trained decisiveness, stand where others break, and end a fight fast once you commit. The violence-pole mastery: not fury, force made exact.",
-   "notFor": "Cruelty (the Edge is decisive, not sadistic — that's a different corruption); winning without cost; anything that must be gentle.",
+   "notFor": "Cruelty (the Edge is decisive; sadism is a different corruption); winning without cost; anything that must be gentle.",
    "tree": [
     {
      "rank": 1,
      "name": "First Cut",
      "grants": "Strike with trained decisiveness — the fighter's discipline applied cleanly. Stand where others break. End a fight fast once you commit.",
-     "cannot": "Force is force — it makes enemies and consequences; the Edge cannot un-hurt. Reading the fight is Read the Fight's territory, not this one.",
+     "cannot": "Force is force — it makes enemies and consequences; the Edge cannot un-hurt. Reading the fight is Read the Fight's territory.",
      "harmRung": "damaging",
      "functions": [
       "strike"
@@ -57,7 +57,7 @@
     {
      "rank": 3,
      "name": "Every Reach",
-     "grants": "Strike every enemy in reach in the same Motion — not a flurry and not a spin: one stroke, read across three or four bodies, arriving at each of them at once. This is what the Redline means by mastery of the edge: not a bigger blow, the same blow answering everyone who stepped inside it.",
+     "grants": "Strike every enemy in reach in the same Motion: one stroke, read across three or four bodies, arriving at each of them at once. This is what the Redline means by mastery of the edge: the same blow, no bigger, answering everyone who stepped inside it.",
      "cannot": "In reach means in reach — one stroke's worth of ground, and anyone a pace beyond it is untouched. And it does not sort: whoever is inside the arc is inside it. The wielder drifts violence-hot — an Ender who forgets peace becomes the thing the Marches are fleeing.",
      "harmRung": "damaging",
      "functions": [
@@ -169,7 +169,7 @@
     "truce"
    ],
    "narrationHints": "Peace as an act, not an absence — the will to hold a room, a feud, a war from tipping, one breath at a time.",
-   "description": "Halt a rising conflict before it breaks, read what each side truly needs, and make yourself the still point a room organizes around. The peace-pole mastery: peace as an act, not an absence.",
+   "description": "Halt a rising conflict before it breaks, read what each side truly needs, and make yourself the still point a room organizes around. The peace-pole mastery: peace as something you do.",
    "notFor": "Forcing calm on the unwilling (Stillcraft opens the door, never shoves through it); winning a fight (it prevents them); a peace built on a lie holds only until the lie breaks.",
    "tree": [
     {
@@ -193,7 +193,7 @@
      "rank": 2,
      "name": "Binding Truce",
      "grants": "Broker truces that HOLD — agreements weighted by your standing; bind two enemies to a peace neither wanted but both can live in; feel a truce start to fray before it snaps.",
-     "cannot": "A truce is only as true as its terms; brokering a peace over an injustice buys time, not resolution — and Stillcraft knows the difference.",
+     "cannot": "A truce is only as true as its terms; brokering a peace over an injustice buys time while the injustice waits — and Stillcraft knows it.",
      "functions": [
       "bind",
       "sustain",
@@ -342,7 +342,7 @@
      "rank": 2,
      "name": "Emptied Hand",
      "grants": "Take the weapon rather than the life — cleanly, from a committed strike, without opening yourself.",
-     "cannot": "An emptied hand is not an ended fight. Some fighters are worse without the weapon.",
+     "cannot": "An emptied hand can still fight. Some fighters are worse without the weapon.",
      "functions": [
       "break"
      ],
@@ -361,7 +361,7 @@
      "rank": 3,
      "name": "Ended Fight",
      "grants": "End a fight by taking everything it needed to continue — the weapon, the footing, the will, in one motion.",
-     "cannot": "It ends the fight, not the enmity. What you disarm today comes back better armed.",
+     "cannot": "It ends the fight, and the enmity goes on. What you disarm today comes back better armed.",
      "functions": [
       "break"
      ],
@@ -431,7 +431,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A fight/duel action that weakens or restricts a target. Its strength is rated 4 out of 10 It affects 1 target, and lasts for about 2 hours Ranks: rank 2 deepens disable; rank 3 adds to special. Limit: aN Emptied Hand IS Not AN Ended Fight.",
+   "plainly": "A fight/duel action that weakens or restricts a target. Its strength is rated 4 out of 10 It affects 1 target, and lasts for about 2 hours Ranks: rank 2 deepens disable; rank 3 adds to special. Limit: an emptied hand can still fight.",
    "_functionsWas": [
     "break",
     "hinder"
@@ -478,7 +478,7 @@
      "rank": 2,
      "name": "Cooling Word",
      "grants": "Cool a room off a violence it had already decided on — the raised hand comes down, unsure why.",
-     "cannot": "It cools the heat, not the cause. What made them raise the hand is still sitting there.",
+     "cannot": "It cools the heat. What made them raise the hand is still sitting there.",
      "functions": [
       "heal",
       "command"
@@ -559,7 +559,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/fight action that strengthens someone. Its strength is rated 3 out of 10 It affects 1 target, and lasts for about 2 hours Ranks: rank 2 extends targets; rank 3 adds to special. Limit: iT Cools The Heat, Not The Cause — what made them raise the hand is still there.",
+   "plainly": "A social/fight action that strengthens someone. Its strength is rated 3 out of 10 It affects 1 target, and lasts for about 2 hours Ranks: rank 2 extends targets; rank 3 adds to special. Limit: it cools the heat; what made them raise the hand is still there.",
    "_nameWas": "The Calming Word",
    "_powerSystemWas": "reach_violence_peace",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_violence_peace` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `stillhold` — Inner stillness as a held power, not an absence of one.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -732,7 +732,7 @@
      "rank": 1,
      "name": "Broker Truce",
      "grants": "Get two hostile parties to a truce that holds while its terms hold.",
-     "cannot": "Only as true as its terms; injustice buried buys time, not peace.",
+     "cannot": "Only as true as its terms; injustice buried buys time, and a real peace still has to be made.",
      "functions": [
       "bind"
      ],
@@ -743,7 +743,7 @@
     {
      "rank": 2,
      "name": "Kept Truce",
-     "grants": "Broker a truce that HOLDS — bound to something both sides actually value, not merely agreed to.",
+     "grants": "Broker a truce that HOLDS, bound to something both sides actually value.",
      "cannot": "A truce holds until one side's need outgrows what it was bound to. Then it holds nothing.",
      "functions": [
       "bind",
@@ -822,7 +822,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A social/fight action that stops a fight by agreement, and the agreement holds as far as your standing does. Its strength is rated 6 out of 10, and lasts for about 30 days Ranks: rank 2 deepens bindStrength; rank 3 adds to special. Limit: only AS True AS Its Terms — injustice buried buys time, not peace.",
+   "plainly": "A social/fight action that stops a fight by agreement, and the agreement holds as far as your standing does. Its strength is rated 6 out of 10, and lasts for about 30 days Ranks: rank 2 deepens bindStrength; rank 3 adds to special. Limit: only as true as its terms; injustice buried buys time, and a real peace still has to be made.",
    "_powerSystemWas": "reach_violence_peace",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_violence_peace` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `stillhold` — Inner stillness as a held power, not an absence of one.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
    "_plainlyWas": "A social/fight action that makes or animates something. Its strength is rated 6 out of 10, and lasts for about 30 days Ranks: rank 2 deepens bindStrength; rank 3 adds to special. Limit: only AS True AS Its Terms — injustice buried buys time, not peace.",
@@ -1081,7 +1081,7 @@
    ],
    "narrationHints": "Not kind. The wound is closed. You're still in this. The marcher's care is functional — bind it tight, make the call, keep them moving.",
    "description": "Field triage and battlefield restoration: the marcher heals because they understand wounds, and strengthens because they know what a body can still do.",
-   "notFor": "Tenderness — this is not comfort medicine. Someone given the Soldier's Hand gets the minimum to stay in the fight, not the most to recover. Rest is still required.",
+   "notFor": "Tenderness: this is field medicine. Someone given the Soldier's Hand gets the minimum to stay in the fight. Rest is still required.",
    "tree": [
     {
      "rank": 1,
@@ -1103,7 +1103,7 @@
      "rank": 2,
      "name": "Counted Cost",
      "grants": "Keep two people functional through a sustained engagement; read a companion's condition in a glance and act correctly; turn a fight by putting someone back in it who should be down. Someone you put back in a fight does not merely return to it: they come back steadier and clearer than they were before they went down, because you have told them exactly what their body can still do.",
-     "cannot": "You cannot heal what was never whole. The Soldier's Hand works on wounds, not on illness, curse, or damage from inside.",
+     "cannot": "You cannot heal what was never whole. The Soldier's Hand works on wounds alone; illness, curse and damage from inside are beyond it.",
      "functions": [
       "heal",
       "empower"
@@ -1122,7 +1122,7 @@
      "rank": 3,
      "name": "No One Falls While I Stand",
      "grants": "Keep a group fighting past what they should survive; bring a companion back from the edge of a fight and put them where they need to be. In a crisis — right now, this moment — push your own body past what it should be able to do: one more swing, one more decision, one more act before you fall.",
-     "cannot": "This is acute performance in a crisis, not chronic endurance. The Long Road handles the march; Soldier's Hand handles the moment. Pushing this hard in the moment always costs something when it's over.",
+     "cannot": "This is acute performance in a crisis. The Long Road handles the march; Soldier's Hand handles the moment. Pushing this hard in the moment always costs something when it's over.",
      "functions": [
       "heal",
       "empower"
@@ -1232,7 +1232,7 @@
    ],
    "narrationHints": "It will hold. One fight. Maybe two. That's enough. The marcher sees every room as an armory — a staff from a post, a blade from a shard, a shield from a door.",
    "description": "Improvise tools of violence from the environment. The discipline of force includes making the instruments of it — the marcher does not need a blade, they need physics.",
-   "notFor": "Fine craft — what the marcher makes is fit for purpose, not beauty. It will not outlast its use. This is not the Wright's art.",
+   "notFor": "Fine craft: what the marcher makes is fit for purpose and plain to look at. It will not outlast its use. Fine work is the Wright's art.",
    "tree": [
     {
      "rank": 1,
@@ -1250,7 +1250,7 @@
     {
      "rank": 2,
      "name": "Ready in Any Room",
-     "grants": "Improvise multiple tools at once; make something that will last the whole engagement, not just the opening blow; see what someone else needs and have it ready for them.",
+     "grants": "Improvise multiple tools at once; make something that will last the whole engagement; see what someone else needs and have it ready for them.",
      "cannot": "Your tools still bear the mark of improvisation. Anyone who sees them knows what they are and what they're not.",
      "functions": [
       "make",
@@ -1268,7 +1268,7 @@
      "rank": 3,
      "name": "Marcher's Forge",
      "grants": "Turn a whole environment into an armory; improvise something with lasting utility — a barricade that holds, a sealed door, a weapon that outlives the fight it was made for. Arm a group from nothing.",
-     "cannot": "The marcher makes weapons, not wonders. What comes from this is always recognizable as having been something else first.",
+     "cannot": "The marcher makes weapons, rough and fit for use. What comes from this is always recognizable as having been something else first.",
      "functions": [
       "make",
       "strike",
@@ -1346,7 +1346,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A fight/survive/explore action that deals damage. It rolls 2d6 Ranks: rank 2 extends improvisation; rank 3 adds to special. Limit: the Marcher Makes Weapons, Not Wonders.",
+   "plainly": "A fight/survive/explore action that deals damage. It rolls 2d6 Ranks: rank 2 extends improvisation; rank 3 adds to special. Limit: the marcher makes weapons, rough and fit for use.",
    "_powerSystemWas": "reach_violence_peace",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_violence_peace` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `marcher` — ⚠️ Ki-warrior. 'Honed steel, the line that holds' is carried, not drawn.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
    "_typed_20260829": "⛔ `physical` — PHYSICS family. improvised weapons from the environment. ⚠️ A chair leg is `physical` whatever else it is. ⚠️ EIGHT MARCHER HARM CRAFTS WERE UNTYPED, the most of any tradition, and they are the game's most ORDINARY damage — which is exactly why typing them matters: `damage_types` calls `physical` 'the default when no type is named', and a default left implicit is a default no ward can answer deliberately.",
@@ -1372,14 +1372,14 @@
     "presence"
    ],
    "narrationHints": "Nobody moved. Not because they couldn't. Because they looked at her and did the math. The threat doesn't need to be spoken when everyone in the room already knows what it costs.",
-   "description": "Influence through credible threat and demonstrated capacity. The marcher commands not through charisma but through the understood fact of what they are capable of.",
-   "notFor": "Warmth — the Weight builds compliance, not trust; a room obeying out of fear is not a room that loves you. This forecloses on relationships the marcher never bothered to build.",
+   "description": "Influence through credible threat and demonstrated capacity. The marcher commands through the understood fact of what they are capable of.",
+   "notFor": "Warmth: the Weight builds compliance; a room obeying out of fear obeys, and that is all it does. This forecloses on relationships the marcher never bothered to build.",
    "tree": [
     {
      "rank": 1,
      "name": "Stand Down",
      "grants": "Stop a situation from becoming a fight — reactive, in the moment. Someone is about to start something; your presence, your posture, one word is enough. The room reads you correctly and decides not to.",
-     "cannot": "Works in the moment violence is still a choice. Past that point — once it has started — this is The Advance's territory, not The Weight's.",
+     "cannot": "Works in the moment violence is still a choice. Past that point — once it has started — this is The Advance's territory.",
      "functions": [
       "command"
      ],
@@ -1498,7 +1498,7 @@
     "control"
    ],
    "narrationHints": "She didn't run. She advanced. The fight arranged itself around where she chose to be. Marcher movement is not speed — it is geometry.",
-   "description": "Tactical positioning as a violence-discipline: close distance, deny ground, control the space between you and threat. The marcher moves with intent, not haste.",
+   "description": "Tactical positioning as a violence-discipline: close distance, deny ground, control the space between you and threat. The marcher moves with intent, never hastily.",
    "notFor": "Distance — this is a fight's worth of movement; the Advance does not span leagues. The marcher does not outrun horses.",
    "tree": [
     {
@@ -1516,8 +1516,8 @@
     {
      "rank": 2,
      "name": "Pressure",
-     "grants": "Shape where OTHERS go: force opponents into positions they didn't choose, move a companion through a fight without losing them, close off a retreat before it opens. You are controlling the geometry, not just occupying it.",
-     "cannot": "Two people's movement at once divides attention. You can manage yourself and a companion or yourself and opponent pressure — not both.",
+     "grants": "Shape where OTHERS go: force opponents into positions they didn't choose, move a companion through a fight without losing them, close off a retreat before it opens. You are controlling the geometry of the fight.",
+     "cannot": "Two people's movement at once divides attention. You can manage yourself and a companion, or yourself and opponent pressure, one pair at a time.",
      "functions": [
       "move"
      ],
@@ -1629,12 +1629,12 @@
    ],
    "narrationHints": "They had been moving for three days. She was still making decisions. The marcher sustains not through comfort but through conditioning — the long patience of surviving.",
    "description": "Endurance as a violence-discipline: the marcher sustains through hardship because hardship is the other face of the craft. They march when others sit; fight when others sleep; eat what others won't.",
-   "notFor": "Comfort — this is not rest, not recovery, not warmth. The marcher on a Long Road is functional, not comfortable. The body is spending something real.",
+   "notFor": "Comfort: rest, recovery and warmth are all outside it. The marcher on a Long Road keeps working, functional and never comfortable. The body is spending something real.",
    "tree": [
     {
      "rank": 1,
      "name": "Hard Ground",
-     "grants": "Sustain yourself through extended hardship — days, not moments: poor rations, bad weather, wounds walked on, short sleep, the cold miles of a campaign. The Long Road is chronic endurance, not crisis performance. The marcher keeps moving when others stop.",
+     "grants": "Sustain yourself through extended hardship over days: poor rations, bad weather, wounds walked on, short sleep, the cold miles of a campaign. The Long Road is chronic endurance and does nothing for a crisis of the moment. The marcher keeps moving when others stop.",
      "cannot": "This is not for moments of acute crisis — when you need to push through the last ten seconds of a fight, that is Soldier's Hand. Long Road is about days. The body is still spending something real.",
      "functions": [
       "sustain"
@@ -1662,8 +1662,8 @@
     {
      "rank": 3,
      "name": "Long Campaign",
-     "grants": "Sustain a full group through extended hardship; plan resource management across days; outlast an opponent not by being stronger but by still being there when they are not.",
-     "cannot": "Outlasting requires that something is over eventually. The Long Campaign is not a life — it is a duration. Even the marcher has a limit; this only extends it.",
+     "grants": "Sustain a full group through extended hardship; plan resource management across days; outlast an opponent by still being there when they are gone.",
+     "cannot": "Outlasting requires that something is over eventually. The Long Campaign is a duration, with an end. Even the marcher has a limit; this only extends it.",
      "functions": [
       "sustain",
       "empower"
@@ -1739,7 +1739,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A survive/explore action that strengthens someone. Its strength is rated 4 out of 10 It affects 4 targets, and lasts for about 3 days Ranks: rank 2 extends targets; rank 3 extends targets. Limit: not For Acute Crisis — this is days, not moments.",
+   "plainly": "A survive/explore action that strengthens someone. Its strength is rated 4 out of 10 It affects 4 targets, and lasts for about 3 days Ranks: rank 2 extends targets; rank 3 extends targets. Limit: it works over days; a crisis of the moment is the Soldier's Hand's.",
    "_powerSystemWas": "reach_violence_peace",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_violence_peace` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `marcher` — ⚠️ Ki-warrior. 'Honed steel, the line that holds' is carried, not drawn.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
    "_renamed_20260830": "⚠️ `Long Road` → `Hard Mile`. ⛔ ERIK 2026-08-30: 'make the skill names better and MORE FANTASTIC — like BREACH instead of break the line. But otherwise if the skill name is good we should update the RANK NAME in the dup craft.' ✅ This craft was the weaker side of a name collision, so the CRAFT was renamed rather than the rank."
@@ -1762,8 +1762,8 @@
     "truth"
    ],
    "narrationHints": "Not a blow. What the peace-worker does to violence is show it to itself. The fighter who truly sees what they are about to do sometimes cannot do it.",
-   "description": "Show someone the real cost of the violence they are about to commit — not a threat, an honest reckoning. The truth is the only weapon the Stillhold uses.",
-   "notFor": "Violence already underway — this works before the act, not during it. Those who already know the cost and are choosing it anyway are not stopped by this. The Weight stops them; the Price is for those who haven't looked yet.",
+   "description": "Show someone the real cost of the violence they are about to commit: an honest reckoning, and never a threat. The truth is the only weapon the Stillhold uses.",
+   "notFor": "Violence already underway: this works before the act. Those who already know the cost and are choosing it anyway are not stopped by this. The Weight stops them; the Price is for those who haven't looked yet.",
    "tree": [
     {
      "rank": 1,
@@ -1804,7 +1804,7 @@
     {
      "rank": 3,
      "name": "Unseen Thing",
-     "grants": "Make the reckoning complete and lasting. The person carries it — not a feeling, a settled knowledge they can't unthink. The violence becomes practically impossible for them because they cannot make it smaller than it is.",
+     "grants": "Make the reckoning complete and lasting. The person carries it as settled knowledge they can't unthink. The violence becomes practically impossible for them because they cannot make it smaller than it is.",
      "cannot": "What you show has to be TRUE — a reckoning assembled from exaggeration collapses and takes your standing with it. And it does not come off: you have put something in a person that they will carry, and the Stillhold is clear that doing this to someone is an act of force, performed by people who have chosen not to use any other kind.",
      "functions": [
       "hinder"
@@ -1910,13 +1910,13 @@
     "sanctuary"
    ],
    "narrationHints": "A place can hold peace the way a bowl holds water — by being shaped right. The Stillhold does not merely call for peace; they build the container for it.",
-   "description": "Designate a place as peace-ground: not an illusion, not a feeling — a ward that makes violence practically harder in this space. The peace-worker makes the conditions, and conditions shape acts.",
-   "notFor": "Peace by force — the ground does not compel, it creates cost. The desperate or the certain can still cross it. This is not a prison.",
+   "description": "Designate a place as peace-ground: a real ward, and no mere feeling, that makes violence practically harder in this space. The peace-worker makes the conditions, and conditions shape acts.",
+   "notFor": "Peace by force: the ground puts a cost on violence and compels nobody. The desperate or the certain can still cross it, and anyone can walk out.",
    "tree": [
     {
      "rank": 1,
      "name": "Marked Place",
-     "grants": "Designate a space as peace-ground while you are present: violence becomes harder here, not impossible. A neutral meeting room, a truce-fire camp, a single room carved out of a war.",
+     "grants": "Designate a space as peace-ground while you are present: violence becomes harder here, and still possible. A neutral meeting room, a truce-fire camp, a single room carved out of a war.",
      "cannot": "The ward requires your presence and attention. It lapses when you leave.",
      "functions": [
       "make",
@@ -2053,14 +2053,14 @@
     "interpose"
    ],
    "narrationHints": "The Stillhold practitioner moves toward violence, not away from it. The movement IS the protection — your body, your presence, the simple fact that they must go through you.",
-   "description": "Move to interpose yourself between people about to harm each other. The act of placement is the act of protection — not a barrier, a choice.",
+   "description": "Move to interpose yourself between people about to harm each other. The act of placement is the act of protection: you choose to stand there.",
    "notFor": "Protecting yourself — this moves you toward violence. A Stillhold practitioner who Steps Between for their own safety has inverted the craft.",
    "tree": [
     {
      "rank": 1,
      "name": "Step Between",
      "grants": "Place yourself Between two parties at the moment before harm and take the next Blow meant for the one you are covering — it resolves against your body, your soak, your resist. One blow, one person, and you must already be able to reach the space between them.",
-     "cannot": "One ally, one Blow. You must be able to reach the space between them — this is placement, not a working, and a wall or a distance ends it. It takes what was aimed, not what has already landed.",
+     "cannot": "One ally, one Blow. You must be able to reach the space between them. This is placement done with your body, never a working, and a wall or a distance ends it. It takes what was aimed, and only before it lands.",
      "functions": [
       "move",
       "shield"
@@ -2098,7 +2098,7 @@
      "rank": 3,
      "name": "Already There",
      "grants": "You are where the harm is going before it arrives. Read the moment forming and step — a hop of a few paces, no further, and only ever into the path of a blow. That is why you can cover three People at once: you are not standing in front of all of them, you are arriving in front of each in turn, faster than the strikes land. And your soak rises again — the whole mastered frame set against what it catches.",
-     "cannot": "The step only ever goes where a Blow is arriving — it is not travel, not escape, and not a way across a room. You cannot step out of a fight, only further into one. Three is the limit, it is still your body that takes it, and you cannot do it for yourself at any rank.",
+     "cannot": "The step only ever goes where a Blow is arriving, and it is never travel, escape or a way across a room. You cannot step out of a fight, only further into one. Three is the limit, it is still your body that takes it, and you cannot do it for yourself at any rank.",
      "functions": [
       "move",
       "shield"
@@ -2731,13 +2731,13 @@
    ],
    "narrationHints": "You look at ground and see the fight it will produce — where a charge must funnel, where a line will break first, which approach a sensible enemy takes and which a frightened one does.",
    "description": "Look at terrain and know the fight it will produce — chokepoints, dead angles, where footing fails, which line is holdable with what you have. The Marchers' seeing-craft: the March holds because it chose the ground first.",
-   "notFor": "Reading people's intentions (this reads GROUND); anything indoors and small; a fight already joined — read it before, not during.",
+   "notFor": "Reading people's intentions (this reads GROUND); anything indoors and small; a fight already joined (read it before).",
    "tree": [
     {
      "rank": 1,
      "name": "Ground Read",
      "grants": "Look at terrain and know its fight: chokepoints, dead angles, where footing fails, which line is holdable with what you have.",
-     "cannot": "It reads GROUND, not enemies. Numbers, morale and surprise are yours to find elsewhere. And it needs open enough country — a stairwell is not a field.",
+     "cannot": "It reads GROUND, and never enemies. Numbers, morale and surprise are yours to find elsewhere. And it needs open enough country; a stairwell is too small.",
      "functions": [
       "reveal"
      ],
@@ -2863,7 +2863,7 @@
      "rank": 1,
      "name": "Read the Fight",
      "grants": "See a fight's shape and a foe's tell a beat early; know when violence is about to erupt.",
-     "cannot": "Reads, not wins; the truly wild are harder to call.",
+     "cannot": "It reads, and the winning is yours; the truly wild are harder to call.",
      "functions": [
       "reveal",
       "foresee"
@@ -2874,7 +2874,7 @@
      "rank": 2,
      "name": "Whole Field",
      "grants": "Read every fighter at once — who is committed, who is looking for the door, where the line will fail first.",
-     "cannot": "Reading the fight is not surviving it. The field tells you where it breaks, not how to be elsewhere.",
+     "cannot": "You can read a fight well and still die in it. The field tells you where it breaks; getting clear is up to you.",
      "functions": [
       "reveal",
       "foresee"
@@ -2945,7 +2945,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A fight/duel/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to foresight. Limit: reads, Not Wins — the truly wild are harder to call.",
+   "plainly": "A fight/duel/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to foresight. Limit: it reads, and the winning is yours; the truly wild are harder to call.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_violence_peace",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_violence_peace` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `marcher` — ⚠️ Ki-warrior. 'Honed steel, the line that holds' is carried, not drawn.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -2997,7 +2997,7 @@
      "rank": 1,
      "name": "Read the Room",
      "grants": "Read the social tensions and true feeling in a gathering; find who's about to break the peace.",
-     "cannot": "Reads, not calms; the disciplined mask well.",
+     "cannot": "It reads, and the calming is yours; the disciplined mask well.",
      "functions": [
       "reveal"
      ],
@@ -3007,7 +3007,7 @@
      "rank": 2,
      "name": "Room's True Weather",
      "grants": "Read what a room is actually doing under what it is saying — the alliance forming, the grudge about to speak.",
-     "cannot": "It reads the room, not the world. What is decided elsewhere arrives regardless of how well you read this table.",
+     "cannot": "It reads this room alone. What is decided elsewhere arrives regardless of how well you read this table.",
      "functions": [
       "reveal"
      ]
@@ -3071,7 +3071,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to special. Limit: reads, Not Calms — the disciplined mask well.",
+   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour Ranks: rank 2 deepens perceptionDepth; rank 3 adds to special. Limit: it reads, and the calming is yours; the disciplined mask well.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_violence_peace",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_violence_peace` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `stillhold` — Inner stillness as a held power, not an absence of one.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",

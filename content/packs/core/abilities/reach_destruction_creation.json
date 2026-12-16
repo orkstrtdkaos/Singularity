@@ -469,7 +469,7 @@
      "rank": 2,
      "name": "Sound Work",
      "grants": "What you make holds under pressure — weather, weight, time, a fight. Others would not have to repair it.",
-     "cannot": "Sound is not finished. The restlessness is not a flaw the Wrights want trained out of you.",
+     "cannot": "Sound is only the start. The Wrights count the restlessness as no flaw and have no wish to train it out of you.",
      "functions": [
       "make",
       "mend"
@@ -576,7 +576,7 @@
    ],
    "narrationHints": "She looked at what was there and it was already a weapon. It just needed making.",
    "description": "Build a functional weapon from whatever is to hand — quickly, correctly, with enough craft that it will do what it needs to.",
-   "notFor": "It needs material and a moment — bare ground and an immediate fight give you nothing. What you build is functional, not good: it does the job and it does not last, and a wright who trusts one past its second fight is being sentimental. And building is not wielding — it arms you, it does not train you.",
+   "notFor": "It needs material and a moment — bare ground and an immediate fight give you nothing. What you build is functional and never good: it does the job and it does not last. A wright who trusts one past its second fight is being sentimental. And building a weapon arms you; it leaves your training as it was.",
    "tradition": "wright",
    "harmRung": "damaging",
    "functions": [
@@ -606,8 +606,8 @@
     {
      "rank": 2,
      "name": "Made to Harm",
-     "grants": "Build a weapon fast enough to matter in a fight and good enough to be dangerous — not a masterwork, but the right thing for what you're facing right now.",
-     "cannot": "Good enough to be dangerous, not good. It will not survive the fight and neither will its edge.",
+     "grants": "Build a weapon fast enough to matter in a fight and good enough to be dangerous. It is no masterwork: it is the right thing for what you're facing right now.",
+     "cannot": "Good enough to be dangerous, and rough. It will not survive the fight and neither will its edge.",
      "functions": [
       "make",
       "strike"
@@ -679,7 +679,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A combat/craft/survival action that deals damage. It rolls 2d6 Ranks: rank 2 deepens speed; rank 3 adds to special. Limit: it makes a Weapon, not a warrior — it does not swing itself.",
+   "plainly": "A combat/craft/survival action that deals damage. It rolls 2d6 Ranks: rank 2 deepens speed; rank 3 adds to special. Limit: it makes a Weapon, and the swinging is yours.",
    "_nameWas": "The Weapon at Hand",
    "_idWas": "the_weapon_at_hand",
    "_powerSystemWas": "attribute",
@@ -706,7 +706,7 @@
    ],
    "narrationHints": "She didn't say anything. She showed them what she'd built. The argument was over.",
    "description": "Let the made thing speak. The quality of your work commands a kind of authority no argument reaches.",
-   "notFor": "The work must be present and must be yours; a description of a thing you built elsewhere carries nothing. It commands respect, not agreement — they will grant that you know your trade and may still refuse you. And it says nothing about anything outside the making.",
+   "notFor": "The work must be present and must be yours; a description of a thing you built elsewhere carries nothing. It commands respect: they will grant that you know your trade and may still refuse you. And it says nothing about anything outside the making.",
    "tradition": "wright",
    "harmRung": "none",
    "functions": [
@@ -844,7 +844,7 @@
    ],
    "narrationHints": "There was no crossing. Now there is. She built it.",
    "description": "Build a path where none existed — bridge a gap, span a drop, cut a stair into a cliff — fast enough to matter.",
-   "notFor": "Fast is not free. What you build stands, and it stands as well as you built it in that time. It needs anchors and material: a bridge wants two sides and something to make it of. And it is a path, not a fortification — it carries people across and stops nobody.",
+   "notFor": "Fast is not free. What you build stands, and it stands as well as you built it in that time. It needs anchors and material: a bridge wants two sides and something to make it of. And it is a path: it carries people across and stops nobody.",
    "tradition": "wright",
    "harmRung": "none",
    "functions": [
@@ -876,7 +876,7 @@
     {
      "rank": 2,
      "name": "Made Passage",
-     "grants": "Open a way through or across any natural or built obstacle by constructing what's needed — not by force, by craft.",
+     "grants": "Open a way through or across any natural or built obstacle by constructing what's needed. It works by craft, never by force.",
      "cannot": "It bears what you built it to bear. Weight beyond that is a second problem.",
      "functions": [
       "make",
@@ -1093,7 +1093,7 @@
     "purify"
    ],
    "narrationHints": "Remove what should not be there and what should be there can exist again.",
-   "description": "Restore by precise subtraction — not by adding what's missing but by ending what's corrupting, blocking, or consuming the thing that needs to heal.",
+   "description": "Restore by precise subtraction: end what is corrupting, blocking, or consuming the thing that needs to heal. It adds nothing that is missing.",
    "notFor": "It restores by subtraction, which means something goes — you cannot use it to add, replace or mend. And you must know what to remove: an unmaker who guesses removes the wrong thing precisely. What is taken does not come back, and a corruption threaded through something whole cannot be removed without the whole.",
    "tradition": "unmaker",
    "harmRung": "none",
@@ -1245,7 +1245,7 @@
     "protection"
    ],
    "narrationHints": "He saw where it was going. He ended it before it arrived.",
-   "description": "Protect by ending the threat before it can act — not blocking but prevention through precise, early intervention.",
+   "description": "Protect by ending the threat before it can act, through precise, early intervention. It prevents; it does not block.",
    "notFor": "It must be early. This ends a thing before it acts, and a threat already in motion is past it. And you must have read it right: ending the wrong thing early is indistinguishable from an unprovoked attack, and everyone watching agrees. It does not block and it does not defend — there is no second chance in it.",
    "tradition": "unmaker",
    "harmRung": "incapacitating",
@@ -1277,7 +1277,7 @@
     {
      "rank": 2,
      "name": "Stopped Thing",
-     "grants": "Protect someone by finding and breaking the specific thing that would harm them — not deflecting the blow but ending the arm that swings it. The threat is not turned aside; it is disabled at the point it was coming from, and whoever was carrying it is weakened out of the fight rather than merely stopped.",
+     "grants": "Protect someone by finding and breaking the specific thing that would harm them: you end the arm that swings the blow. It does not deflect the blow or turn it aside. The threat is disabled at the point it was coming from, and whoever was carrying it is weakened out of the fight.",
      "cannot": "It breaks the specific thing. Whoever wanted it done still wants it done.",
      "functions": [
       "break",
@@ -1564,7 +1564,7 @@
     {
      "rank": 3,
      "name": "Final Authority",
-     "grants": "You are the person who decides what ends. In a situation where endings are at stake, your word is the one that stands — not because you outranked anyone, but because everyone knows you can do what you say.",
+     "grants": "You are the person who decides what ends. In a situation where endings are at stake, your word is the one that stands, because everyone knows you can do what you say.",
      "cannot": "It commands the terms of endings. It does not make anyone like you.",
      "functions": [
       "command",
@@ -1663,7 +1663,7 @@
      "rank": 1,
      "name": "Cut",
      "grants": "Identify precisely what is consuming your capacity — exhaustion, fear, a specific obligation — and end it cleanly so you can continue.",
-     "cannot": "You must name what is consuming you, exactly. 'Everything' is not a thing that can be ended.",
+     "cannot": "You must name what is consuming you, exactly. 'Everything' is no single thing, so it cannot be ended.",
      "functions": [
       "restore"
      ],
@@ -1680,7 +1680,7 @@
     {
      "rank": 2,
      "name": "What You Don't Need",
-     "grants": "Sustain yourself by releasing everything non-essential across a hard stretch — not forcing through with more, but needing less through precise subtraction.",
+     "grants": "Sustain yourself by releasing everything non-essential across a hard stretch: you need less, through precise subtraction.",
      "cannot": "Non-essential by your judgment, and you are tired while making it.",
      "functions": [
       "sustain",
@@ -1792,7 +1792,7 @@
    ],
    "narrationHints": "You speak the undoing of one thing — not destroy it, UNMAKE it, so that it does not fall or burn but simply stops having been assembled, and is only its parts again.",
    "description": "Unmake an assembled thing back to its unbound parts — it does not fall or burn, it simply stops having been assembled. The Unmaker art of the undoing.",
-   "notFor": "It unmakes the assembled, not the living or the truly singular — you cannot unmake a person, a soul, a genuine unity. And unmaking is not free of grief just because it is clean; a thing un-done is still gone.",
+   "notFor": "It unmakes what was assembled, and never the living or the truly singular: you cannot unmake a person, a soul, a genuine unity. And clean unmaking still brings grief; a thing un-done is still gone.",
    "tree": [
     {
      "rank": 1,
@@ -1810,7 +1810,7 @@
     {
      "rank": 2,
      "name": "Longer Unmaking",
-     "grants": "The word reaches what is BOUND as well as what is built — a working, a ward, a seal, a pact held by craft rather than by will. And the scale rises: not a thing but an assembly, a mechanism, a gate, the whole of something that was put together.",
+     "grants": "The word reaches what is BOUND as well as what is built — a working, a ward, a seal, a pact held by craft rather than by will. And the scale rises from a thing to an assembly, a mechanism, a gate, the whole of something that was put together.",
      "cannot": "Still never the living, never the truly singular. Unmaking a binding releases whatever that binding held, and the GM decides what that was. And the cost climbs with the scale — Unmakers who reach too far come apart along the seams they opened.",
      "functions": [
       "break"
@@ -1990,14 +1990,14 @@
     "mend"
    ],
    "narrationHints": "You make the thing properly — not quickly, not cleverly, but TRULY, so that it is exactly what it should be and will hold because it was made right the first time.",
-   "description": "Make a thing truly and completely, sound to its core, so it endures because nothing in it was cut short. The Wright art of true making: not fast, but right.",
-   "notFor": "It makes sound things, not living or magical ones — a true making is still a made thing. And making truly costs time and care; you cannot rush a true making and have it stay true.",
+   "description": "Make a thing truly and completely, sound to its core, so it endures because nothing in it was cut short. The Wright art of true making: slow, and right.",
+   "notFor": "It makes sound things: a true making is still a made thing, without life or a working in it. And making truly costs time and care; you cannot rush a true making and have it stay true.",
    "tree": [
     {
      "rank": 1,
      "name": "True Making",
      "grants": "Make a thing truly and completely, sound to its core and enduring.",
-     "cannot": "It makes the made, not the living; it cannot be hurried without ceasing to be true; and a thing made right outlasts its maker, with all that carries.",
+     "cannot": "It makes made things alone, never the living. It cannot be hurried without ceasing to be true, and a thing made right outlasts its maker, with all that carries.",
      "functions": [
       "make"
      ],
@@ -2009,7 +2009,7 @@
     {
      "rank": 2,
      "name": "Set Sound",
-     "grants": "Bring a made thing back to true rather than merely patching it — find where the making was cut short or has failed, and remake that part as it should have been. A true repair is not a seam; the thing is sound again to its core.",
+     "grants": "Bring a made thing back to true: find where the making was cut short or has failed, and remake that part as it should have been. A true repair leaves no seam; the thing is sound again to its core.",
      "cannot": "It repairs the made, never the living; it needs enough of the original left to read the maker's intent; and a true repair takes the same care the true making did — you cannot hurry it either.",
      "functions": [
       "make",
@@ -2088,7 +2088,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A craft action that makes a thing sound to its core, so it outlasts the person who made it. Its strength is rated 6 out of 10 across a scope of 3, and lasts for about 12 months Ranks: rank 2 deepens quality; rank 3 extends scope. Limit: iT Makes The Made, Not The Living.",
+   "plainly": "A craft action that makes a thing sound to its core, so it outlasts the person who made it. Its strength is rated 6 out of 10 across a scope of 3, and lasts for about 12 months Ranks: rank 2 deepens quality; rank 3 extends scope. Limit: it makes made things alone, never the living.",
    "_descriptionWas": "The Wright art of true making — building a thing correctly and completely, so it is sound to its core and endures because nothing in it was cut short. The maker's first real mastery: not fast, but right.",
    "_nameWas": "The True Making",
    "_idWas": "the_true_making",
@@ -2117,13 +2117,13 @@
    ],
    "narrationHints": "You take the broken thing and do not merely mend it — you reforge it, so that where it broke is now where it is strongest, the break itself made into the making.",
    "description": "Remake a broken thing so that where it broke is now where it is strongest — the break itself worked into the making. The Wright art of reforging, for makers who know broken is not ruined.",
-   "notFor": "It reforges the made, not the living — a broken bone or a broken heart is not a Wright's work. And reforging asks the thing be truly broken first; you cannot reforge what has only been scratched.",
+   "notFor": "It reforges made things, never the living: a broken bone or a broken heart is for other hands than a Wright's. And reforging asks the thing be truly broken first; you cannot reforge what has only been scratched.",
    "tree": [
     {
      "rank": 1,
      "name": "Reforging",
      "grants": "Reforge a broken thing so its break becomes its strength.",
-     "cannot": "It works on the made, not the living; it needs a true break to work with; and the reforged thing is changed — stronger, but no longer the thing it was before it broke.",
+     "cannot": "It works on made things alone, never the living. It needs a true break to work with, and the reforged thing is changed — stronger, and a different thing from the one that broke.",
      "functions": [
       "make",
       "mend"
@@ -2137,7 +2137,7 @@
      "rank": 2,
      "name": "Deep Reforging",
      "grants": "Work breaks that should be past working — a thing shattered rather than cracked, a thing broken many times over, a thing broken so long ago its maker is forgotten. The reforged piece carries every break as a line of strength, and a Wright who reads it can recite the whole history from the metal.",
-     "cannot": "Still the made, never the living. The more breaks worked in, the further the thing travels from what it was — at some point it is a new thing wearing an old name, and the Wrights argue about where that point falls. And a reforging this deep takes days, not hours.",
+     "cannot": "Still made things alone, never the living. The more breaks worked in, the further the thing travels from what it was — at some point it is a new thing wearing an old name, and the Wrights argue about where that point falls. And a reforging this deep takes days.",
      "functions": [
       "make",
       "mend"
@@ -2193,7 +2193,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A craft action that remakes a broken thing so the break becomes the strongest part of it. Its strength is rated 7 out of 10, and lasts for about 12 months Ranks: rank 2 adds to special. Limit: iT Works ON The Made, Not The Living.",
+   "plainly": "A craft action that remakes a broken thing so the break becomes the strongest part of it. Its strength is rated 7 out of 10, and lasts for about 12 months Ranks: rank 2 adds to special. Limit: it works on made things alone, never the living.",
    "_descriptionWas": "The Wright art of reforging — remaking a broken thing so that its breaking becomes its strength, the flaw worked into a truer form. The deep gift of makers who know that broken is not the same as ruined.",
    "_nameWas": "The Reforging",
    "_idWas": "the_reforging",
@@ -2221,7 +2221,7 @@
    ],
    "narrationHints": "You make the one thing — the work that holds everything you have ever learned about making, so complete and so right that it will teach the next maker who studies it long after you are gone.",
    "description": "The Wright capstone — the masterwork, the single making that gathers a lifetime's craft into one true thing, sound enough to teach across generations. The maker's greatest gift and their legacy both: to make a thing that outlasts and instructs.",
-   "notFor": "One masterwork, once, over real time and enormous cost — it is not produced in a beat but committed to; and a masterwork, once made, is a fact and a teacher in the world. It cannot be casually surpassed, even by you.",
+   "notFor": "One masterwork, once, over real time and enormous cost — a thing you commit to for a long while; and a masterwork, once made, is a fact and a teacher in the world. It cannot be casually surpassed, even by you.",
    "tree": [
     {
      "rank": 1,
@@ -2304,12 +2304,12 @@
    ],
    "narrationHints": "Everything has a fault. They have been looking at yours since you sat down.",
    "description": "The Last Ones' craft, and the tradition's own capstone problem made explicit. Unmaking finds the fault in a thing and opens it. A person is a thing with a fault. The Enders-Well hold this should be reserved for what should end; the Last Ones hold that the fault is reason enough.",
-   "notFor": "Anything faultless, which is nothing. It is not selective — you open the fault you found, not the one you wanted, so a Last One aiming at a leg sometimes gets a life. And it cannot be stopped partway.",
+   "notFor": "Anything faultless, which is nothing. It opens the fault it finds, whatever you wanted, so a Last One aiming at a leg sometimes gets a life. And it cannot be stopped partway.",
    "tree": [
     {
      "rank": 1,
      "name": "Last Fault",
-     "grants": "Find the fault in a living thing and BREAK it open. What follows follows the fault, not your intent.",
+     "grants": "Find the fault in a living thing and BREAK it open. What follows follows the fault, whatever you intended.",
      "cannot": "Choosing what the fault does. Anything already ended.",
      "functions": [
       "break",
@@ -2434,7 +2434,7 @@
      "rank": 2,
      "name": "Clean Break",
      "grants": "Take the fault that matters rather than the nearest one — the load-bearing member, the keystone, the axle. Structures come down where you decide they come down.",
-     "cannot": "A structure comes Down on what is under it: anyone else in the area is struck one rung Lower. You choose where it falls, not who is there.",
+     "cannot": "A structure comes Down on what is under it: anyone else in the area is struck one rung Lower. You choose where it falls; whoever is there is there.",
      "functions": [
       "break",
       "strike"
@@ -2705,7 +2705,7 @@
      "rank": 1,
      "name": "Joins Found",
      "grants": "Take a made object apart in minutes and RECOVER ITS PARTS INTACT AND REUSABLE — a lock into its pins, a wagon into its timber and iron, a lantern into glass, wick and frame. You have the pieces and they are good.",
-     "cannot": "ASSEMBLED things only — a cast or carved single piece has no joins. It takes MINUTES, not a moment, and you must be able to handle the thing. Broken parts come away broken.",
+     "cannot": "ASSEMBLED things only — a cast or carved single piece has no joins. It takes MINUTES, and you must be able to handle the thing. Broken parts come away broken.",
      "functions": [
       "make",
       "open"
@@ -2735,7 +2735,7 @@
      "rank": 3,
      "name": "Whole Unbuilding",
      "grants": "A building, an engine, a bridge — reduced to its materials, sorted, and nothing ruined. Communities relocate on this.",
-     "cannot": "What you take apart is apart. There is no half-measure and no putting it back without building it again — and you are an Unmaker, not a Wright.",
+     "cannot": "What you take apart is apart. There is no half-measure and no putting it back without building it again — that is a Wright's work, and you are an Unmaker.",
      "functions": [
       "make",
       "open"
@@ -2823,7 +2823,7 @@
      "rank": 1,
      "name": "Way Given",
      "grants": "Open one deliberately-closed thing without damage: a lock, a bar, a lashed knot, a wax seal, a barred shutter. It is OPEN and it still works — it can be closed again behind you.",
-     "cannot": "It must have been CLOSED ON PURPOSE by a method. A collapsed tunnel is not shut, it is fallen. And it leaves the honest trace of having been opened; concealment is Veilcraft, not this.",
+     "cannot": "It must have been CLOSED ON PURPOSE by a method. A collapsed tunnel has fallen in, and only a shut thing answers. And it leaves the honest trace of having been opened; concealment is Veilcraft.",
      "functions": [
       "open"
      ],

@@ -215,7 +215,7 @@
     {
      "rank": 3,
      "name": "Motion Without Thought",
-     "grants": "The body acts before the decision — a second physical action this round, and the strikes come as a flurry: stance and breath and timing arriving together, each blow set up by the last. It wounds Far past what the same arm could do untrained — not because you are stronger, but because nothing is wasted and nothing is telegraphed.",
+     "grants": "The body acts before the decision — a second physical action this round, and the strikes come as a flurry: stance and breath and timing arriving together, each blow set up by the last. It wounds Far past what the same arm could do untrained. You are no stronger: every motion goes into the blow and none of it shows coming.",
      "cannot": "Once per round. The body chooses — if you have trained it badly, it will do that beautifully.",
      "functions": [
       "move",
@@ -305,7 +305,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A duel/chase/explore action. It is evasion, not armour — rated 4, evasion rank 2, soaking nothing: you are not where the blow goes. Lasts about four hours. Rank 2 makes every motion cost nothing; rank 3 grants a second physical action and a flurry of strikes that wound past what the arm alone could. Efficiency is not power — a perfect motion still loses to a strong enough one.",
+   "plainly": "A duel/chase/explore action. It is evasion, rated 4, evasion rank 2, soaking nothing: you are somewhere else when the blow arrives. Lasts about four hours. Rank 2 makes every motion cost nothing; rank 3 grants a second physical action and a flurry of strikes that wound past what the arm alone could. Efficiency has a ceiling: a perfect motion still loses to a strong enough one.",
    "sectFlavour": {
     "somatic": "THE FLESH-TEMPLES' FUSION — perception, decision and motion as one instant. Absorbs Whole Act.",
     "mason": "ECONOMY OF EFFORT LEARNED FROM MATERIAL — nothing spent that the work did not need."
@@ -652,7 +652,7 @@
      "functions": [
       "make"
      ],
-     "grants": "Hold one thing's Working Shape and show it — a lock, a brace, a splint, a door, a cart-repair, a small room. It is not a description. The shape stands where the others can see it, and they can point at the part they mean.",
+     "grants": "Hold one thing's Working Shape and show it — a lock, a brace, a splint, a door, a cart-repair, a small room. It is the shape itself, standing where the others can see it, and they can point at the part they mean.",
      "cannot": "One object or one small space at a time. You must be able to examine it.",
      "gains": "broaden",
      "harmRung": "none",
@@ -821,7 +821,7 @@
    ],
    "narrationHints": "Train the body past what the body thinks it can be. A new configuration, held.",
    "description": "Condition the body until it stops taking harm the way bodies do — soaking blows, shrugging off cold and venom, and finally giving crafts poor purchase.",
-   "notFor": "It is conditioning, not armour — it does not stack with worn plate, and the better of the two answers. And it answers what a body meets: blows, venom, rot. It does nothing against force, nothing against anything intrinsic — a fear, a grief, a judgement reaches you exactly as it reaches anyone — and nothing against a working aimed at the ground you stand on rather than at you. Nor is it rest: a conditioned body still tires.",
+   "notFor": "It is conditioning and does not count as armour: it does not stack with worn plate, and the better of the two answers. And it answers what a body meets: blows, venom, rot. It does nothing against force, nothing against anything intrinsic — a fear, a grief, a judgement reaches you exactly as it reaches anyone — and nothing against a working aimed at the ground you stand on rather than at you. It does not stand in for rest: a conditioned body still tires.",
    "tradition": "somatic",
    "harmRung": "none",
    "functions": [
@@ -838,7 +838,7 @@
     {
      "rank": 1,
      "name": "Hardened",
-     "grants": "Soak damage outright. Sustained conditioning gives you a standing reduction on every physical blow you take — not a dodge, not armour, the body itself.",
+     "grants": "Soak damage outright. Sustained conditioning gives you a standing reduction on every physical blow you take. The blow still lands, and nothing you wear does this: it is the body itself that takes it.",
      "cannot": "Physical harm only. It does not stack with worn armour of the same weight.",
      "functions": [
       "resist",
@@ -1011,7 +1011,7 @@
      "rank": 2,
      "name": "Stillness While Moving",
      "grants": "Hold a Stillness nothing reaches while you act. Fear, pain and distraction slide off while you are fighting, walking, negotiating or climbing — the clarity comes with you instead of costing you the scene.",
-     "cannot": "You are calm, not faster. It does not help you win, only stop losing to yourself.",
+     "cannot": "You are calm, at your usual speed. It stops you losing to yourself, and the winning is still yours to do.",
      "functions": [
       "resist"
      ],
@@ -1026,7 +1026,7 @@
      "rank": 3,
      "name": "Nothing Lands",
      "grants": "A lie, a feint, a shock or a Working meant to unseat you slides off, as fear and pain already do — and you read the attempt as it fails, which tells you what they wanted.",
-     "cannot": "A true thing you cannot bear is still true. This turns aside what is AIMED at you, not what is so.",
+     "cannot": "A true thing you cannot bear is still true. This turns aside only what is aimed at you, and what is so stays so.",
      "functions": [
       "resist"
      ],
@@ -1277,7 +1277,7 @@
     "strike"
    ],
    "narrationHints": "You read the body's next movement in the movement before it, and put your hand exactly where that movement is going. Joints go the wrong way. Weight arrives where they were not standing. Nothing wasted, nothing telegraphed, all of it at contact range.",
-   "description": "Meet a committed movement and finish it wrong — an elbow past its travel, a knee folded inward, a wrist that will not close on a weapon again today. Real breakage at contact range, and the Somatics' first offense: not force but ANSWER.",
+   "description": "Meet a committed movement and finish it wrong — an elbow past its travel, a knee folded inward, a wrist that will not close on a weapon again today. Real breakage at contact range, and the Somatics' first offense. It does not work by force: it is an ANSWER to the movement the other body already made.",
    "notFor": "Reach (this is a hand's length; a spear is a real answer to it); the motionless (a set, braced, patient opponent gives you almost nothing); crowds — it is one body at a time; anything whose body you cannot read.",
    "tree": [
     {
@@ -1439,7 +1439,7 @@
     "strike"
    ],
    "narrationHints": "You give them the whole of your attention and refuse to give it back. Under a regard that complete the body starts dropping the things it was doing unattended — balance, breath, the grip on a weapon, the clotting of a wound.",
-   "description": "Fix the whole of your attention on one person in sight and refuse to give it back. Balance, breath, grip and the clotting of a wound all falter. No vector, no contact — the Cogitants' first offense.",
+   "description": "Fix the whole of your attention on one person in sight and refuse to give it back. Balance, breath, grip and the clotting of a wound all falter. It reaches them through your attention alone: the Cogitants' first offense.",
    "notFor": "Anything you cannot see or have not met; several at once (it is ALL of your attention, that is the whole mechanism); acting well yourself while you hold it; the disciplined, who can hold their own attention against yours.",
    "tree": [
     {
@@ -1602,7 +1602,7 @@
      "rank": 1,
      "name": "Body-Read",
      "grants": "Read another's physical condition, hidden hurts, and capacities at a glance.",
-     "cannot": "Body, not mind; the trained conceal tells.",
+     "cannot": "The body alone; the trained conceal tells.",
      "functions": [
       "reveal"
      ],
@@ -1676,7 +1676,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A investigate/fight action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 deepens perceptionDepth; rank 3 adds to foresight. Limit: body, Not Mind — the trained conceal tells.",
+   "plainly": "A investigate/fight action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 deepens perceptionDepth; rank 3 adds to foresight. Limit: it reads the body alone, and the trained conceal tells.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_body_mind",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_body_mind` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `somatic` — Ki, definitional — 'the body as the only instrument.'\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",
@@ -1696,7 +1696,7 @@
     "reveal"
    ],
    "narrationHints": "The turn of a mind inferred from a hundred small signs.",
-   "description": "Infer another's thoughts and intent from micro-signals — not magic, mastery of tells.",
+   "description": "Infer another's thoughts and intent from micro-signals: an ordinary mastery of tells, learned by watching.",
    "notFor": "Actual telepathy; the disciplined/alien.",
    "canon": {
     "reads": {
@@ -1722,7 +1722,7 @@
      "rank": 1,
      "name": "Cold-Read",
      "grants": "Deduce a person's likely thoughts and next move from their signals.",
-     "cannot": "Inference, not certainty; masters and non-humans resist.",
+     "cannot": "Inference, which can be wrong; masters and non-humans resist.",
      "functions": [
       "reveal",
       "foresee"
@@ -1733,7 +1733,7 @@
      "rank": 2,
      "name": "Cold Line",
      "grants": "Follow a mind's reasoning as it happens — where it is going, what it has already ruled out.",
-     "cannot": "You follow the reasoning, not the reasons. A mind moving on feeling is opaque to a cold line.",
+     "cannot": "You follow the reasoning; the reasons under it stay hidden. A mind moving on feeling is opaque to a cold line.",
      "functions": [
       "reveal",
       "foresee"
@@ -1799,7 +1799,7 @@
      "class": "cost"
     }
    ],
-   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 deepens inference; rank 3 adds to special. Limit: inference, Not Certainty — masters and non-humans resist.",
+   "plainly": "A social/investigate action that reveals information or sets up a later action. Its strength is rated 3 out of 10, and lasts for about an hour. Range is 10. Ranks: rank 2 deepens inference; rank 3 adds to special. Limit: it infers, and can be wrong; masters and non-humans resist.",
    "_fromTemplate": "first_gift_template",
    "_powerSystemWas": "reach_body_mind",
    "_powerSystemFix": "⛔ SNG-524. Was `reach_body_mind` — a REACH ID, the field name `attribute`, or a tradition name. NONE OF THOSE ARE POWER SOURCES; there are four.\n⛔ canon primary for `cogitant` — ⛔ Psychic. Erik 2026-08-15, overturning his own earlier worked example.\n⚠️ 321 of 373 carried a wrong value. `aestheticFor` resolves `powerSystems[ps]` and was falling through to the house palette for all of them, and every nexus and density calculation keyed on source was reading a reach id.",

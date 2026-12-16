@@ -1578,17 +1578,6 @@
       {
         "day": 5,
         "worldDay": 168,
-        "text": "The Hundred Hands has dug in over The Poles Pull.",
-        "tier": "murmur",
-        "section": "world",
-        "figureId": "the_hundred_hands",
-        "arcId": "arc_the_poles_pull",
-        "locationId": "the_flesh_temple",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 5,
-        "worldDay": 168,
         "text": "The Glad Dissolution has stopped spending themselves on The Second Manifestation.",
         "tier": "murmur",
         "section": "world",
@@ -1778,11 +1767,18 @@
         "section": "elsewhere",
         "regionId": "the_numinous_reach",
         "communityId": "numinous.numen"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
     "lastGenCount": 4056,
-    "lastSharedReadAt": "2026-12-16T00:16:01.502Z",
+    "lastSharedReadAt": "2026-12-16T00:17:19.147Z",
     "lastTickWorldDay": 169,
     "lastCanonWorldDay": 169,
     "pressureQueue": [
@@ -9451,7 +9447,7 @@
       }
     },
     "fatesReadWorldDay": 169,
-    "updatesToldTo": "2.39.30",
+    "updatesToldTo": "2.39.31",
     "newsLog": [
       {
         "day": 4,
@@ -11008,6 +11004,22 @@
         "regionId": "the_numinous_reach",
         "communityId": "numinous.numen",
         "loggedAt": "2026-12-16T00:16:11.933Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 169,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-16T00:17:24.342Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.39.31",
+        "worldDay": 169,
+        "text": "The game was updated to v2.39.31 — 6 fixed, 1 changed.",
+        "loggedAt": "2026-12-16T00:17:24.342Z"
       }
     ],
     "seatsTaken": {
@@ -12942,8 +12954,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380180838,
-  "rev": 433,
+  "updatedAt": 1797380244353,
+  "rev": 438,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14141,8 +14153,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 4,
+      "grewDay": 6
     },
     "power_glass_assembly": {
       "known": {
@@ -14194,7 +14208,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 5
@@ -14293,14 +14307,14 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 5,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1
     },
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "lossFrom": null,
       "lossHow": null,
@@ -14328,8 +14342,8 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "wins": 0,
-      "winHow": null
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_harvest_hand": {
       "lastVerb": "patrol",
@@ -14384,13 +14398,13 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_keepers_of_the_told_ground": {
@@ -14436,7 +14450,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_anvilhall": {
@@ -14496,7 +14510,7 @@
     "power_tidewrought": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 5
@@ -16234,8 +16248,9 @@
         "costed": 3,
         "plain": 30574,
         "kept": 95982,
-        "checked": 2,
-        "read": 90894
+        "checked": 3,
+        "read": 90894,
+        "out": 1
       }
     }
   },
@@ -16879,16 +16894,28 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 10,
+    "asked": 11,
     "failed": 0,
-    "ms": 10149,
-    "read": 22172,
-    "wrote": 188,
+    "ms": 11965,
+    "read": 24385,
+    "wrote": 305,
     "against": 0,
-    "out": 0,
+    "out": 1,
     "untold": 0,
     "dropped": 0,
-    "log": [],
+    "log": [
+      {
+        "day": 6,
+        "at": "2026-12-16T00:16:22.453Z",
+        "kind": "out",
+        "words": "Something moves at the forest's edge below",
+        "so": "What lies behind \"Something moving at the forest's edge below\", and Splarf doesn't know: A sentinel or watcher from the deep forest moves at the forest's edge below—something drawn by the sealed waygate's hum, or by Cevaine's presence and the wound she carries. It does not attack or cross into the shelter's threshold, but holds vigil as they hold vigil, watching what the veil contains. Whatever tends the sealed…",
+        "why": "Line 1 SECRET states what moves: a sentinel or watcher from the deep forest, drawn by the waygate's hum or Cevaine's presence. The telling reveals this to Splarf through the movement itself and…",
+        "of": 6,
+        "secret": true,
+        "told": true
+      }
+    ],
     "refused": []
   },
   "_cases": {

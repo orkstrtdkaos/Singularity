@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skill world (Crossing prototype)</title>
+<meta name="claude:search" content="A prototype map of a fantasy role-playing game's crafts, laid out around a central city with twelve roads running out to the homes of twenty-four traditions. Zoom from the whole world into one tradition's walk from the city gate to its seat, then into a single craft shown in use. Like a skill tree drawn as a map and a side-on scene.">
 <style>
 :root{color-scheme:dark;--bg:#070a14;--ink:#ece4d2;--dim:#9a9cb0;--gold:#f2c46b;--line:rgba(236,228,210,.16)}
 *{box-sizing:border-box}
@@ -226,7 +227,7 @@ function drawWorld(now) {
       g.beginPath(); g.arc(p.x, p.y, s, 0, 7); g.fill();
       if (c.tier === 5) { g.strokeStyle = "rgba(255,240,200,.8)"; g.lineWidth = 1; g.stroke(); }
       if (showNames && (c.tier >= 4 || cam.z > 3)) label(c.name, p.x, p.y - s - 4, "rgba(236,228,210,.85)", 10);
-      hits.push({ x: p.x, y: p.y, r: Math.max(6, s + 2), kind: "craft", id: c.id, tip: `${c.name} · tier ${c.tier} · ${t ? t.name : ""}<br><span class=dim>${esc(c.where)}</span>` });
+      hits.push({ x: p.x, y: p.y, r: Math.max(6, s + 2), kind: "craft", id: c.id, tip: `${esc(c.name)} · tier ${c.tier} · ${t ? esc(t.name) : ""}<br><span class=dim>${esc(c.where)}</span>` });
     }
   }
 }
@@ -342,7 +343,7 @@ function drawPlate(t, now) {
     g.strokeStyle = on ? "#fff" : FAM[c.fam] || "#aaa"; g.lineWidth = on ? 3 : 2; g.stroke();
     if (pcam.z > 1.5 || on) label(c.name, p.x, p.y - s - 8, "#fff", 11.5, on);
     pc.sx = p.x; pc.sy = p.y;
-    hits.push({ x: p.x, y: p.y, r: s + 5, kind: "craft", id: c.id, tip: `${c.name} · tier ${c.tier}${pc.kind === "borrowed" ? ` · ${c.fh.name}` : pc.kind === "commons" ? " · the commons" : ""}` });
+    hits.push({ x: p.x, y: p.y, r: s + 5, kind: "craft", id: c.id, tip: `${esc(c.name)} · tier ${c.tier}${pc.kind === "borrowed" ? ` · ${c.fh.name}` : pc.kind === "commons" ? " · the commons" : ""}` });
   }
   if (state.mode === "skill") { const pc = state.placed.find(q => q.c.id === state.craft); if (pc) effect(pc, t, sec); }
 }

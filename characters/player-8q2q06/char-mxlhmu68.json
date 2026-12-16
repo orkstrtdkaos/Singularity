@@ -829,9 +829,22 @@
             "want": "protect the flood-marks and dressed stone from the boar",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 2,
+            "scene": "3:2",
+            "turn": 21,
+            "did": "served",
+            "by": 0,
+            "how": "you bound her palm tight with hemp rope and cloth",
+            "want": "stop the bleeding, save her hand from ruin",
+            "from": "mind",
+            "cost": "you gave up rope that held you, loosened your own binding",
+            "big": true,
+            "held": "an ally takes three days of knowing each other (1 so far), and help on two different days (1 so far)"
           }
         ],
-        "big": 1
+        "big": 2
       },
       "craftsAsked": {
         "flood-mark surveying with plumb-line and brass rule": 168,
@@ -8495,8 +8508,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797404291700,
-  "rev": 181,
+  "updatedAt": 1797404294107,
+  "rev": 183,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10991,9 +11004,9 @@
         "costed": 21,
         "plain": 264739,
         "kept": 491594,
-        "checked": 9,
+        "checked": 10,
         "read": 750768,
-        "out": 3
+        "out": 4
       }
     }
   },
@@ -11005,15 +11018,15 @@
     },
     "n": 21,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 8,
-    "asked": 8,
+    "beats": 9,
+    "asked": 9,
     "failed": 0,
-    "ms": 15524,
-    "read": 12295,
-    "wrote": 1271,
+    "ms": 17926,
+    "read": 13933,
+    "wrote": 1471,
     "up": 3,
     "down": 2,
-    "held": 4,
+    "held": 5,
     "talk": 0,
     "moves": [
       {
@@ -11128,9 +11141,30 @@
         "held": "one scene cools them once",
         "from": "mind",
         "secret": true
+      },
+      {
+        "day": 2,
+        "id": "ysolt-brandreth",
+        "name": "Ysolt Brandreth",
+        "was": 3,
+        "by": 0,
+        "now": 3,
+        "want": "stop the bleeding, save her hand from ruin",
+        "how": "you bound her palm tight with hemp rope and cloth",
+        "held": "an ally takes three days of knowing each other (1 so far), and help on two different days (1 so far)",
+        "from": "mind",
+        "cost": "you gave up rope that held you, loosened your own binding"
       }
     ],
-    "refused": []
+    "refused": [
+      {
+        "day": 2,
+        "name": "Egan Rubbelow",
+        "by": "you bound her hand so she cannot work the chisel into the seam",
+        "why": "it named nothing they want",
+        "mind": true
+      }
+    ]
   },
   "_safeFor": 0,
   "_choiceLed": [
@@ -11666,13 +11700,13 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 0,
-    "ms": 18344,
-    "read": 26762,
-    "wrote": 1309,
+    "ms": 20092,
+    "read": 30349,
+    "wrote": 1434,
     "against": 0,
-    "out": 3,
+    "out": 4,
     "untold": 0,
     "dropped": 13,
     "log": [
@@ -11716,6 +11750,17 @@
         "words": "lime on his sleeves",
         "thread": "m4",
         "so": "Egan has not said who sent him"
+      },
+      {
+        "day": 2,
+        "at": "2026-12-16T06:58:13.249Z",
+        "kind": "out",
+        "words": "The rope that was biting your own thigh is shorter now, and the knot at your leg slackens a thumb's width.",
+        "so": "What lies behind \"the crate was built to knock, and Egan is what answered it\", and Test — describe 2026-12-13 doesn't know: A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived. Egan was sent to guard it and answer the knock; the crate's contents were bait or a signal. The slab was reset with fresh mortar recently enough that it still crumbles, but the original…",
+        "why": "States the rope used to bind Test's wound is now shorter because torn away to bind Ysolt's hand, revealing how much rope was used and its location on Test's body.",
+        "of": 2,
+        "secret": true,
+        "told": true
       }
     ],
     "refused": [

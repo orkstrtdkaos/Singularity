@@ -94,6 +94,13 @@ export function opposedOdds(myRaw, theirRaw, rules = {}) {
  *  would be better for the character than their own number, they roll their own number, as if the person were not there; when it would be worse,
  *  the contest decides. `myChance` is the character's own chance for this act (capped, with the person named, so an easy act's floor and the
  *  own-work band stay off, P6/P17). The button, its order and the roll all ask this one question. Pure. */
+/** ⛔ AEVI P155 (F378: "no match for this" over Egan, 40 against Ysenkar's 35). The ceiling leaves a low number its own whoever is in the way, so the roll
+ *  being the character's own says nothing about who is stronger. Outmatched is only somebody whose number is under the character's. A save's old receipt
+ *  without the two numbers reads as before. Pure. */
+export function outmatched(theirRaw, myRaw) {
+  const t = Number(theirRaw), m = Number(myRaw);
+  return theirRaw == null || myRaw == null || !Number.isFinite(t) || !Number.isFinite(m) ? true : t < m;
+}
 export function againstOdds(myChance, myRaw, theirRaw, rules = {}) {
   const odds = opposedOdds(myRaw, theirRaw, rules), mine = Math.round(Number(myChance) || 0);
   if (odds.win * 100 < mine) return { ...odds, contest: true };
@@ -112,6 +119,7 @@ export function resolveAgainst(ctx, them = {}, rng = Math.random) {
   const r = resolveAction(ctx, rng);
   return { ...r, opposed: { id: side.id ?? null, name: side.name || "they", level: side.level ?? null, resist: side.subAttribute || side.attribute || null, how: side.how || null,
     craft: side.craft?.name || null, craftWhy: side.craft?.why || null, gear: side.gear?.items?.[0] || null, chance: side.chance ?? null, raw: side.raw ?? null, myRaw, noMatch: true, odds: pick.pct,
+    outmatched: outmatched(side.raw, myRaw),   // ⛔ AEVI P155 (F378): only somebody under the character's number is "no match"; one at or over it holds, and it was hard enough already
     ...(reflex ? { reflex } : {}) } };
 }
 

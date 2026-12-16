@@ -6,7 +6,7 @@ import { takeGate, releaseGate, gatesHeldBy, gateHoldReadout, isLatticeGate, GAT
 import { loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, getPlayerKey, listPlayers, listCharacters, saveCharacter as persistCharacter, loadCharacter, deleteCharacter, saveProfile, loadProfile, exportSave, importSave, adoptRemoteCharacter, preserveRecovery, findProfileByName, choosePlayer, charactersForPlayer, repairOwnership, lastPlayerKey, resolveLocationId, canTravelBetween, locationRefToString, isCoercedObjectName } from "./engine/state.js";
 import { mergeRecovery, mergeReceiptLine } from "./engine/recovery.js";   // the door to the snapshots the sync kept and nobody could reach
 import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds, novelStretch } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
-import { resistAgainst, againstOdds, resolveAgainst } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
+import { resistAgainst, againstOdds, resolveAgainst, outmatched } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
 import { workingOf, upEntry, raiseUp, liveUp, dropUp, upCfg, hoursLeftWords, upLine } from "./engine/activecrafts.js";   // ⛔ CCODE-924: what is up, and the ward thrown up by reflex
 import { senseAction, senseTier, senseOpponent, appraiseOpponent, sensedOdds } from "./engine/sense.js"; // CCODE-44: size a fight up BEFORE taking it · CCODE-415: the bar, as the character can read it
 import { foeChose, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.49";
+const APP_VERSION = "2.39.50";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -898,7 +898,7 @@ function showBreakdownPopover(bd) {
   const verb = theirs ? "succeeds" : "succeed";
   const subj = theirs ? nm : "You";
   // Aevi's F344: against a person (CCODE-916) the bigger margin wins, so a roll over your number can win and one under it can lose. Both rolls, said as the rule.
-  const out = bd.contest?.noMatch ? String(bd.contest.name).split(/[ ,(]/)[0] : "", vs = out ? null : bd.contest, by = m => `${Math.abs(Math.round(m))} ${m >= 0 ? "under" : "over"}`, foe = vs ? String(vs.name).split(/[ ,(]/)[0] : "";
+  const out = bd.contest?.noMatch ? String(bd.contest.name).split(/[ ,(]/)[0] : "", holds = out && !outmatched(bd.contest.raw, bd.contest.myRaw), vs = out ? null : bd.contest, by = m => `${Math.abs(Math.round(m))} ${m >= 0 ? "under" : "over"}`, foe = vs ? String(vs.name).split(/[ ,(]/)[0] : "";
   const beat = /success/.test(String(bd.degree || "")), tookIt = beat ? `${subj} beat ${foe}` : bd.degree === "partial" ? `${foe} held, narrowly` : `${foe} held`;
   const rolled = vs ? `\n\n${subj} rolled ${bd.roll}, ${by(vs.myMargin)}. ${foe} rolled ${vs.roll}, ${by(vs.margin)}. ${tookIt} (${String(bd.degree).replace("_", " ")}).`
     : bd.roll != null
@@ -908,7 +908,7 @@ function showBreakdownPopover(bd) {
   showPopoverText(
     `${title}\n\n`
     + (vs ? `${foe} is against this, so ${theirs ? "they" : "you"} both roll a d100. ${theirs ? `${nm}’s number` : "Your number"} is ${Math.round(vs.myRaw)} and ${foe}’s is ${Math.round(vs.raw)}. Whoever does better against their own number wins.${rolled}\n\n`
-      : `${out ? `${out} is against this but is no match for it, so this is ${theirs ? "their" : "your"} own roll. ` : ""}${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`)
+      : `${out ? holds ? `${out} holds against this, but it was hard enough already, so this is ${theirs ? "their" : "your"} own roll. ` : `${out} is against this but is no match for it, so this is ${theirs ? "their" : "your"} own roll. ` : ""}${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`)   // AEVI P155
     + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}${pays}${vs || activeEnc() ? "\n\n" : ""}`
     + (vs ? `────────────\nHOW OFTEN THAT WINS\nWith ${Math.round(vs.myRaw)} against ${Math.round(vs.raw)}, ${theirs ? nm : "you"} would beat ${foe} about ${Math.max(5, Math.min(95, vs.odds))} times in 100.`
       : !activeEnc() ? "" : `────────────\nTWO NUMBERS, TWO QUESTIONS — this is the first one.\n`
@@ -1277,8 +1277,14 @@ function noteLastPush(id, info) {
   const okSent = info.ok ? (info.sent ?? null) : (prev.lastOkSent ?? (prev.ok ? prev.sent ?? null : null));
   try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev, lastOkSent: okSent })); } catch { /* best-effort */ }
 }
-/** ⛔ CCODE-849 (Aevi's P89): the `updatedAt` of the copy this device last saw land, or null. A remote that is exactly this is our own. */
-const ownPushOf = id => { const s = Number(lastPushInfo(id)?.lastOkSent); return Number.isFinite(s) && s > 0 ? s : null; };
+/** ⛔ AEVI P111 (F373, a third way): a tab that closes sends its save as it goes, and the save lands, but nobody is left to note that it did, so the next opening took
+ *  this device's own copy for another device's. The stamp is written down before sending (`trying`), and the next successful note clears it. */
+function noteTrying(id, sent) {
+  if (!(Number(sent) > 0)) return;
+  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...(lastPushInfo(id) || {}), trying: Number(sent) })); } catch { /* best-effort */ }
+}
+/** ⛔ CCODE-849 (Aevi's P89): the `updatedAt` of the copies this device sent, the last it saw land and the one it was sending (P111), or null. A remote that is exactly one of these is our own. */
+const ownPushOf = id => { const p = lastPushInfo(id), s = [p?.lastOkSent, p?.trying].map(Number).filter(n => Number.isFinite(n) && n > 0); return s.length ? s : null; };
 /** …and the save itself learns it: the copy up there and the one here were the same at `sent`. It goes down with the next save. */
 const landed = (c, sent) => { if (c && sent > (Number(c.syncedAt) || 0)) c.syncedAt = sent; };
 
@@ -1312,7 +1318,7 @@ function queueSync({ now = false } = {}) {
 async function sendOwed() {
   if (!_syncOwed.size || _syncInFlight || !syncEnabled()) return;
   const [id, c] = [..._syncOwed][0], rev = c.rev || 0, sent = Number(c.updatedAt) || 0;
-  _syncOwed.delete(id); _syncInFlight = true;
+  _syncOwed.delete(id); _syncInFlight = true; noteTrying(id, sent);   // AEVI P111
   try { const r = await backupSaves(c, null); noteLastPush(id, { at: Date.now(), rev, sent, ok: !!r?.ok, reason: r?.reason || null }); if (r?.ok) landed(c, sent); }
   catch (err) { noteLastPush(id, { at: Date.now(), rev, ok: false, reason: err?.message || "the push failed" }); }
   finally { _syncInFlight = false; }
@@ -1325,6 +1331,7 @@ async function flushSync() {
   if (!c || !syncEnabled() || _syncInFlight || !_syncDirty) return;
   _syncInFlight = true; _syncDirty = false;
   const id = c.id, rev = c.rev || 0, sent = Number(c.updatedAt) || 0;
+  noteTrying(id, sent);   // AEVI P111: written down before it goes, in case this tab is gone before the answer comes
   try {
     const r = await backupSaves(c, profile);
     const ok = !!r?.ok;
@@ -16263,10 +16270,12 @@ function againstTip(action, hide = false) {
   const o = action.opposer, k = action._contest, head = `${o.name}, level ${o.level}`;
   if (!k) return `${head}, rolls against you.`;
   const t = k.them, gear = t.gear ? `, with ${t.gear}` : "", craft = t.craft ? ` and ${t.craft}${craftWhyWords(t.craftWhy, t.craftUntil)}` : "";
-  const base = !k.contest ? `${head}, is working against this, but is no match for you here${t.resist ? ` (their ${t.resist}${craft}${gear})` : ""}: your own odds hold`
+  const base = !k.contest ? (k.outmatched === false   // ⛔ AEVI P155: somebody at or over your number holds; it is already as hard as their resisting would make it
+      ? `${head}, holds against this${t.resist ? ` (their ${t.resist}${craft}${gear})` : ""}, but it is hard enough already: your own odds hold`
+      : `${head}, is working against this, but is no match for you here${t.resist ? ` (their ${t.resist}${craft}${gear})` : ""}: your own odds hold`)
     : `${head}, rolls against you, ${t.how} with their ${t.resist || "own skill"}${craft}${gear}${hide ? "" : `: you beat them about ${k.reflex ? k.without : k.shown} times in 100`}`;
   if (!k.reflex) return `${base}.`;
-  const then = !k.reflex.contest ? "they are still no match for you" : hide ? "it is harder" : `it is about ${k.reflex.shown}`;
+  const then = !k.reflex.contest ? (k.reflex.outmatched === false ? "your own odds still hold" : "they are still no match for you") : hide ? "it is harder" : `it is about ${k.reflex.shown}`;
   return `${base}. If they feel your working coming and get ${k.reflex.craft} up in time${hide ? "" : ` (about ${k.reflex.chance} in 100)`}, ${then}.`;
 }
 /** ⛔ CCODE-924 — the reflex, said on the receipt: whether they felt the working, and whether their ward went up in time. */
@@ -16278,7 +16287,9 @@ function reflexWords(o) {
 function opposedLineHtml(r) {
   const o = r?.opposed; if (!o) return "";
   // ⛔ CCODE-920: somebody no match for it was in the way and changed nothing; the roll above was the character's own
-  if (o.noMatch) return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}: no match for this${o.resist && o.raw != null ? ` (their ${esc(o.resist)}${o.craft ? ` and ${esc(o.craft)}` : ""} ${Math.round(o.raw)})` : ""}, so the roll was ${r.doneBy?.name && r.doneBy.asked !== "refused" ? `${esc(String(r.doneBy.name).split(/\s+/)[0])}’s own` : "your own"}.${esc(reflexWords(o))}</div>`;
+  // ⛔ AEVI P155 (F378): …and only somebody under the character's number is called no match; one at or over it holds, and it was hard enough already
+  if (o.noMatch) { const whose = r.doneBy?.name && r.doneBy.asked !== "refused" ? `${esc(String(r.doneBy.name).split(/\s+/)[0])}’s own` : "your own", theirs = o.resist && o.raw != null ? ` (their ${esc(o.resist)}${o.craft ? ` and ${esc(o.craft)}` : ""} ${Math.round(o.raw)})` : "";
+    return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}: ${outmatched(o.raw, o.myRaw) ? `no match for this${theirs}, so the roll was ${whose}` : `${esc(String(o.name).split(/[ ,(]/)[0])} holds against this${theirs}. It was hard enough already, so the roll was ${whose}`}.${esc(reflexWords(o))}</div>`; }
   const by = m => (m >= 0 ? `made it by ${Math.round(m)}` : `missed it by ${Math.round(-m)}`), first = esc(String(o.name).split(/[ ,(]/)[0]);
   const hand = r.doneBy?.name && r.doneBy.asked !== "refused" ? esc(String(r.doneBy.name).split(/\s+/)[0]) : "";   // Aevi's F344: a helper's roll is theirs here too, as on the line above
   const verdict = /success/.test(r.degree) ? `${hand || "you"} beat them` : r.degree === "partial" ? "they held, narrowly" : "they held";
@@ -16368,9 +16379,9 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
   const pct = rf ? Math.round((1 - p) * odds.pct + p * withWard.pct) : odds.pct;
   // the number it SAYS keeps inside the table's limits, as every chance the game says does (CCODE-528); the order and the roll keep the true one
   const shown = n => Math.max(rules.d100?.floorChance ?? 5, Math.min(rules.d100?.ceilingChance ?? 95, n));
-  action._contest = { ...odds, pct, shown: shown(pct), without: shown(odds.pct),
+  action._contest = { ...odds, pct, shown: shown(pct), without: shown(odds.pct), outmatched: outmatched(them.raw, myRaw),   // AEVI P155
     them: { name: them.name, level: them.level, chance: them.chance, resist: them.subAttribute || them.attribute, how: them.how, craft: them.craft?.name || null, craftWhy: them.craft?.why || null, craftUntil: them.craft?.until ?? null, gear: them.gear?.items?.[0] || null },
-    reflex: rf ? { craft: rf.craft.name, chance: rf.chance, shown: shown(withWard.pct), contest: withWard.contest } : null };
+    reflex: rf ? { craft: rf.craft.name, chance: rf.chance, shown: shown(withWard.pct), contest: withWard.contest, outmatched: outmatched(rf.with.raw, myRaw) } : null };
   return pct;   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
     // CCODE-746: and how hard it will be spent
 }
@@ -16394,6 +16405,15 @@ function workerFor(choice, action) {
 }
 /** ⛔ CCODE-896 (Aevi's P124/F325: "my asking, 63, 'hard −15', at bond 6" for Marrow reading the pit) — whether the asking is rolled: when the GM says they might say no,
  *  but never for a companion asked to do what a craft of their own is for. */
+/** ⛔ AEVI P154 (F375: "Your asking: 9 vs 12 · Ysolt agreed", to ask a friendly mason already at the slab to go on with it). The asking is its own act: none of the
+ *  work's difficulty, tags, planning or opposition, so it reads the same for an easy cut and a hard one. Its band is what they make of you (Erik: "Asking a friend
+ *  should make it much easier… if they are wary it's more guarded and neutral… hostile it would be harder"): `rules.asking`, by `relationshipBand`. */
+function askingAction(action, helper, { registry = character?.npcRegistry, rules = CONTENT.rules } = {}) {
+  const a = rules?.asking || {}, regard = helper?.companion ? "a companion" : relationshipBand(Number(registry?.[helper?.id]?.relationship) || 0);
+  const band = (helper?.companion ? a.companion : a.byRegard?.[regard]) || "normal";
+  return { ...action, label: `Ask ${helper.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null,
+    difficulty: band, bandWhy: band === "normal" ? null : `${helper.short} is ${regard}`, difficultySource: null, opposedDifficulty: 0, opposer: null, tags: [], planned: false, novel: false, stretch: null };
+}
 function inDoubt(choice, helper) {
   return !!choice?.askInDoubt && !(helper?.companion && helper?.action?.craft);
 }
@@ -16907,7 +16927,7 @@ async function onChoice(choice) {
   // ⛔ CCODE-874 (Erik, U55: "The helper's sheet rolls the work. The player rolls only the asking, and only if the asking is in doubt."). Somebody here asked
   // to do the work does it on their own sheet; when they might say no, the player's asking is rolled first, and a refusal is the beat.
   const helper874 = usesAbility ? null : workerFor(choice, action);
-  const asking874 = helper874 && inDoubt(choice, helper874) ? resolveAction({ character, action: { ...action, label: `Ask ${helper874.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null }, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
+  const asking874 = helper874 && inDoubt(choice, helper874) ? resolveAction({ character, action: askingAction(action, helper874), location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
   const refused874 = !!asking874 && /failure/.test(asking874.degree);
   // ⛔ CCODE-916: somebody here against it rolls too, and the bigger margin wins, as in a fight's exchange; the asking above is never opposed
   const them916 = !refused874 && action.opposer ? themFor(action, helper874 ? helperCrafts(helper874) : spend.crafts) : null, roll916 = ctx => (them916 ? resolveAgainst(ctx, them916) : resolveAction(ctx));   // CCODE-920: never better than alone · CCODE-924: the working, for their reflex

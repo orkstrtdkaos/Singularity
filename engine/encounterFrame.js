@@ -456,11 +456,16 @@ export function overWords(kind, def, outcome) {
  *  ground; a tag or a word for it. Somebody else's work never is. The encounter's own buttons always are. Pure. */
 const CHASE_FAMILIES = new Set(["MOVE", "PROTECT", "SHIELD", "HARM"]), CHASE_TAGS = new Set(["flee", "escape", "evade", "run", "hide", "stealth", "sneak", "chase", "pursue", "climb", "jump", "dodge", "sprint", "retreat", "travel", "move", "athletic", "fight", "strike", "attack", "harm", "defend", "block", "protect", "feint", "distract"]);
 const CHASE_WORDS = /\b(?:run|runs|running|flee|sprint|dash|bolt|race|duck|hide|crouch|climb|scramble|jump|leap|vault|dodge|swerve|weave|double back|cut (?:across|through|left|right|back)|turn (?:and|on)|outpace|outrun|lose (?:it|him|her|them)|shake (?:it|him|her|them)|throw|hurl|block|bar the|barricade|trip|strike|stab|swing at|slash|fight|face (?:it|him|her|them)|stand and|lure|decoy|keep (?:going|running|moving)|push on|press on|catch|corner|head (?:it|him|her|them) off|close the gap|follow|track|keep after)\b/i;
+// ⛔ AEVI P153 (F374): "Send Bristle after the mare to turn her and slow the rider", offered by the chase itself, asked whether to give the chase up. Going after,
+//  turning, slowing, heading off and cutting off are the running too, whoever does them.
+const CHASE_MORE = /\b(?:(?:go|goes|going|went|run|runs|ride|rides|send|sends|set|sets|loose|looses|slip|slips)\s+(?:[A-Za-z]+\s+)?after|turn(?:s|ing)? (?:him|her|them|it)\b(?! (?:over|on|off|up|in|out)\b)|slow(?:s|ing)? (?:him|her|them|it|down|the (?:rider|runner|beast|boar|horse|mare|pony|mule|pack|herd|man|woman|dog|hound|wolf|wolves|thing|cart|wagon)s?\b)|head(?:s|ing)? (?:(?:him|her|them|it|the [a-z]+) )?off|cut(?:s|ting)? (?:(?:him|her|them|it) off|off (?:his|her|their|its|the) (?:way|path|escape|retreat|line|road)))/i;
 const THE_GROUND = /\b(?:ground|route|path|way through|way out|track|trail|terrain|footing|shortcut|cover)\b/i;
 export function chaseMove(choice, families = [], { others = false } = {}) {
   if (!choice || choice.encounterAction) return true;
-  if (others) return false;
   const words = String(choice.label || choice.exactWords || ""), fams = families.map(f => String(f).toUpperCase());
+  // AEVI P153: somebody else's work is a stage when its own words are the running (it is rolled on their sheet); only work that has nothing to do with it asks
+  if (others) return CHASE_WORDS.test(words) || CHASE_MORE.test(words);
+  if (CHASE_MORE.test(words)) return true;
   if (fams.some(f => CHASE_FAMILIES.has(f)) || (fams.includes("KNOW") && THE_GROUND.test(words))) return true;
   return (choice.intentTags || []).some(t => CHASE_TAGS.has(String(t).toLowerCase())) || CHASE_WORDS.test(words);
 }

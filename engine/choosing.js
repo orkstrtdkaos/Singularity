@@ -330,7 +330,16 @@ export function askedToDo(words, people = []) {
     const names = [...new Set([p?.name, ...(p?.aliases || []), String(p?.name || "").split(/[ ,(]/)[0]].filter(n => n && String(n).length >= 3))].sort((a, b) => b.length - a.length);
     for (const n of names) {
       const m = new RegExp(`\\b(?:${ASK_VERBS})\\s+(?:the\\s+)?${escRx(n)}\\b(?:,[^,.;]{1,40},)?\\s+(?:[a-z]+ly\\s+)?(?:to\\s+)?([a-z]+)`, "i").exec(s);
-      if (!m) continue;
+      if (!m) {
+        // ⛔ AEVI P153 (F374): "Send Bristle after the mare to turn her" is Bristle's work: the work after the sending, or the going after somebody itself
+        const sent = new RegExp(`\\b(?:send|sends|sending)\\s+(?:the\\s+)?${escRx(n)}\\b`, "i").exec(s);
+        if (!sent) continue;
+        const rest = s.slice(sent.index + sent[0].length).split(/[.;!?]/)[0];
+        if (askingNotWork(rest)) break;
+        const v = workAfterGoing(rest) || (/^\s*(?:on\s+)?(?:after|ahead)\b/i.test(rest) ? "chase" : null);
+        if (v) return { id: p.id || null, name: p.name, verb: v };
+        break;
+      }
       const rest = s.slice(m.index + m[0].length).split(/[.;!?]/)[0];
       if (askingNotWork(rest)) break;   // CCODE-914 (Aevi's P131)
       if (!NOT_WORK.has(m[1].toLowerCase())) return { id: p.id || null, name: p.name, verb: m[1].toLowerCase() };

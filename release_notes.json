@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.50",
+      "date": "2026-12-16",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A companion can help in a chase",
+          "summary": "Sending your companion after whoever is running, to turn them or head them off, is now part of the chase, on their own roll, instead of asking whether you want to give the chase up."
+        },
+        {
+          "kind": "fix",
+          "title": "\"No match\" only for somebody weaker",
+          "summary": "When somebody stronger than you is in the way and your roll is your own, the game now says they hold against it, and no longer calls them no match."
+        },
+        {
+          "kind": "change",
+          "title": "Asking a friend is easier",
+          "summary": "Asking somebody to do the work is its own roll now: much easier with a friend, plain with somebody neutral or wary, harder with somebody hostile, and never as hard as the work itself."
+        },
+        {
+          "kind": "fix",
+          "title": "No \"other device\" after closing a tab",
+          "summary": "Closing the game right after a turn and opening it again no longer says another device's copy was kept, when there is only one device."
+        }
+      ]
+    },
+    {
       "version": "2.39.49",
       "date": "2026-12-16",
       "entries": [

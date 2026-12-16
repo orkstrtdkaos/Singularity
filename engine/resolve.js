@@ -240,6 +240,7 @@ export function successChance(ctx) {
   const against = !!((!bandKey && Number(action.difficulty)) || Number(action.opposedDifficulty) || action.difficultySource || action.opposer);   // CCODE-916: a person rolling against it is somebody against it
   const own = against ? null : ownWorkBand(action, rules);
   let bandSaid = bandKey ? bandKey.replace(/_/g, " ") : null;
+  if (bandSaid && action.bandWhy) bandSaid = `${bandSaid}: ${action.bandWhy}`;   // AEVI P154: the asking says why ("very easy: Ysolt is friendly")
   if (own && (bands[own] ?? 0) > ((bandKey ? bands[bandKey] : 0) ?? 0)) { bandKey = own; bandSaid = `${own.replace(/_/g, " ")}: your own work`; }
   if (bandKey) {
     // ⛔ AN UNKNOWN BAND IS NEVER SILENTLY ZERO. The GM emits this field; a typo or a band nobody defined

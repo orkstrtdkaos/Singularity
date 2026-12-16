@@ -14423,7 +14423,7 @@ console.log("\n── §190 · the push rides on the save, a failure says so, an
     // CCODE-782: the queue itself, run: A is saved, B is opened inside the minute, and both go up, each once and A first
     const at = A190.indexOf("const _syncOwed = new Map();"), part = (name) => { const i = A190.indexOf(name), j = A190.indexOf("\n}\n", i); return A190.slice(i, j + 3); };
     const run = new Function("backupSaves", `let _fireTestDry = 0, _syncTimer = null, _syncInFlight = false, _syncDirty = false, _syncTarget = null, character = null, profile = { playerKey: "p" }; const SYNC_IDLE_MS = 5, _syncOwed = new Map();
-      const persistCharacter = () => {}, keepPartyStep = () => {}, syncEnabled = () => true, noteLastPush = () => {}, tellTheWorld = () => {}, clearSyncNote = () => {}, showSyncNote = () => {};
+      const persistCharacter = () => {}, keepPartyStep = () => {}, syncEnabled = () => true, noteLastPush = () => {}, noteTrying = () => {}, tellTheWorld = () => {}, clearSyncNote = () => {}, showSyncNote = () => {};   // noteTrying: AEVI P111
       ${part("function saveCharacter(c, opts) {")}\n${part("function queueSync(")}\n${part("async function sendOwed() {")}\n${part("async function flushSync() {")}\nreturn saveCharacter;`);
     const went = [], save = run(async (c, p) => { await new Promise(r => setTimeout(r, 3)); went.push(`${c.id}${c.rev}${p ? "+profile" : ""}`); return { ok: true }; });
     save({ id: "A", rev: 1 }); save({ id: "A", rev: 2 }); save({ id: "B", rev: 1 }); await new Promise(r => setTimeout(r, 60));
@@ -46055,7 +46055,7 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
     && /rolls against you, \$\{t\.how\} with their \$\{t\.resist \|\| "own skill"\}/.test(A599) && /you beat them about \$\{k\.reflex \? k\.without : k\.shown\} times in 100/.test(A599) && /const shown = n => Math\.max\(rules\.d100\?\.floorChance \?\? 5, Math\.min\(rules\.d100\?\.ceilingChance \?\? 95, n\)\);/.test(A599) && /pct, shown: shown\(pct\), without: shown\(odds\.pct\),/.test(A599));
   // Aevi's F344 (S58): "Why this number?" said "You succeed on 49 or under… SUCCESS" over a contest, where a 16 against 13 can win; and a helper's roll read "You made it by"
   const fn599 = (name, args) => { const i = A599.indexOf(`function ${name}(`), j = A599.indexOf("\n}\n", i) + 2; return new Function(...args, `${A599.slice(i, j)}\nreturn ${name};`); };
-  let pop599 = "", fight599 = true; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays", "activeEnc"])(t => { pop599 = t; }, () => "", () => fight599), line599 = fn599("opposedLineHtml", ["esc", "reflexWords"])(x => String(x), fn599("reflexWords", [])());
+  let pop599 = "", fight599 = true; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays", "activeEnc", "outmatched"])(t => { pop599 = t; }, () => "", () => fight599, O599.outmatched), line599 = fn599("opposedLineHtml", ["esc", "reflexWords", "outmatched"])(x => String(x), fn599("reflexWords", [])(), O599.outmatched);   // AEVI P155: who is outmatched
   const egan = { name: "Egan Rubbelow", level: 7, resist: "presence", how: "standing firm", roll: 60, raw: 40, margin: -20, myRaw: 13, myMargin: -3, odds: 26 };
   why599({ total: 13, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 16, degree: "success", contest: egan });
   const over = pop599; why599({ total: 49, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 23, degree: "success" });
@@ -46162,10 +46162,10 @@ console.log("\n── §603 · a person against an act can only make it harder; 
   check("§603: …and over 20,000 rolls against a weak person it lands as often as the character's own number, not more", Math.abs(Math.round(wins / N * 100) - mine) <= 2, `${Math.round(wins / N * 100)} vs ${mine}`);
   check("§603: the button, its order and the roll ask the one question (`againstOdds` / `resolveAgainst`); the button says when they are no match and your own odds hold",
     /const myRaw = ctx\._breakdown\?\.clampedFrom \?\? alone, odds = againstOdds\(alone, myRaw, them\.raw, rules\);/.test(A603) && /roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A603)
-    && /is working against this, but is no match for you here/.test(A603) && /: your own odds hold/.test(A603) && !/resolveOpposed\(ctx, them916\)/.test(A603));
+    && /is working against this, but is no match for you here/.test(A603) && /: your own odds hold/.test(A603) && !/resolveOpposed\(ctx, them916\)/.test(A603));   // §610: and only when they are under your number
   check("§603: the receipt and the storyteller say they were in the way, outmatched, and that the roll was the character's own",
-    /if \(o\.noMatch\) return `<div class="roll-affinity against-line">Against \$\{esc\(o\.name\)\}/.test(A603) && /no match for this/.test(A603)
-    && /if \(resolution\.opposed\?\.noMatch\) block \+= `\\nAGAINST: \$\{resolution\.opposed\.name\} was working against this but is no match for it here; the result above is the character's own roll/.test(G603));
+    /if \(o\.noMatch\) \{ const whose = [\s\S]{0,400}return `<div class="roll-affinity against-line">Against \$\{esc\(o\.name\)\}/.test(A603) && /no match for this/.test(A603)   // §610: AEVI P155
+    && /if \(resolution\.opposed\?\.noMatch\) block \+= [\s\S]{0,700}`\\nAGAINST: \$\{resolution\.opposed\.name\} was working against this but is no match for it here; the result above is the character's own roll/.test(G603));
 }
 
 /* ═════ §604 — A CHASE THE TELLING ENDED IS OVER; WHAT IS ASKED ISN'T DONE; A CRAFT ON A CHOICE IS THE ONE IT USES (CCODE-921) ═════ */
@@ -46558,6 +46558,65 @@ console.log("\n── §609 · a craft that is up stands against plain words too
     U609.upWhat({ function: "resist" }) === "withstands any working, and being talked round or fooled" && /or tries to talk them round or fool them, when it stands against that\./.test(A609));
   check("§609: the kinds are Aevi's and Erik's to tune: `opposed.plainKinds` in resolution.json, read by `upCfg`",
     JSON.stringify(rules.opposed?.plainKinds) === JSON.stringify(cfg.plainKinds) && U609.upCfg({ opposed: { plainKinds: { firm: ["judgement"] } } }).plainKinds.see[0] === "deception");
+}
+
+/* ═════ §610 — A COMPANION'S RUNNING IS A STAGE; ONLY SOMEBODY WEAKER IS "NO MATCH"; ASKING IS ITS OWN ACT; A CLOSING TAB'S SAVE IS OURS (CCODE-926) ═════ */
+// Aevi's Session 64 (2.39.47 and 2.39.48): P153 (F374), P155 (F378), P154 (F375), and a third way to P111 (F373).
+console.log("\n── §610 · a companion's running is a stage; only somebody weaker is \"no match\"; asking is its own act; a closing tab's save is ours (CCODE-926) ──");
+{
+  const E610 = await import("../engine/encounterFrame.js"), C610 = await import("../engine/choosing.js"), O610 = await import("../engine/opposed.js"), S610 = await import("../engine/sync.js");
+  const A610 = rd("app.js"), G610 = rd("engine/gm.js");
+  const c = label => ({ label }), ppl = [{ id: "bristle", name: "Bristle" }, { id: "ysolt-brandreth", name: "Ysolt Brandreth" }];
+
+  // P153 (F374): "Send Bristle after the mare to turn her and slow the rider", offered by the chase itself, asked whether to give up the chase
+  const send = C610.askedToDo("Send Bristle after the mare to turn her and slow the rider", ppl);
+  check("§610: ⛔ AEVI P153: a companion sent after the one running is a stage of the chase, rolled on their sheet; somebody's work that has nothing to do with the running still asks",
+    E610.chaseMove(c("Send Bristle after the mare to turn her and slow the rider"), [], { others: true }) === true && E610.chaseMove(c("Have Bristle run the boar down the strip"), [], { others: true }) === true
+    && E610.chaseMove(c("Ask Ysolt to chisel it"), [], { others: true }) === false && E610.chaseMove(c("Ask Ysolt to chisel it after the boar has gone"), [], { others: true }) === false
+    && E610.chaseMove(c("Slow the bleeding with a strip of cloth"), []) === false && E610.chaseMove(c("Cut off a strip of cloth"), []) === false && E610.chaseMove(c("Turn the key in the lock"), []) === false
+    && E610.chaseMove(c("Go after him along the dyke"), []) === true && E610.chaseMove(c("Head the rider off at the ford"), []) === true);
+  check("§610: …and \"Send Bristle…\" is asking Bristle, so the button says Bristle's roll; sending somebody home with nothing to do is still the player's act",
+    send?.id === "bristle" && send.verb === "turn" && C610.askedToDo("Send Bristle after him", ppl)?.verb === "chase" && C610.askedToDo("Send Bristle home", ppl) === null
+    && C610.askedToDo("Send Bristle ahead to head the rider off", ppl)?.verb === "head" && C610.askedToDo("Ask Ysolt to chisel it", ppl)?.verb === "chisel", JSON.stringify(send));
+
+  // P155 (F378): "no match for this" over Egan, 40 against the character's 35
+  const egan = { name: "Egan Rubbelow", level: 10, resist: "presence", raw: 40, myRaw: 35, noMatch: true, odds: 35 }, carol = { ...egan, name: "Carol Lyall", raw: 20, myRaw: 70 };
+  const fn = (name, args) => { const i = A610.indexOf(`function ${name}(`), j = A610.indexOf("\n}\n", i) + 2; return new Function(...args, `${A610.slice(i, j)}\nreturn ${name};`); };
+  const line = fn("opposedLineHtml", ["esc", "reflexWords", "outmatched"])(x => String(x), () => "", O610.outmatched);
+  const strong = line({ degree: "failure", opposed: egan }), weak = line({ degree: "success", opposed: carol }), old = line({ degree: "success", opposed: { name: "Carol Lyall", noMatch: true } });
+  check("§610: ⛔ AEVI P155: 35 against 40 never reads as no match: Egan holds against it, and it was hard enough already; 70 against 20 still does, and an old receipt reads as before",
+    /Egan holds against this \(their presence 40\)\. It was hard enough already, so the roll was your own\./.test(strong) && !/no match/.test(strong)
+    && /no match for this \(their presence 20\), so the roll was your own\./.test(weak) && /no match for this, so the roll was your own/.test(old)
+    && O610.outmatched(40, 35) === false && O610.outmatched(35, 35) === false && O610.outmatched(20, 70) === true && O610.outmatched(null, 70) === true, strong);
+  check("§610: …the roll itself says which (`opposed.outmatched`), the button and \"why?\" say it the same way, and the storyteller is told they are a match for it and held as hard as they could",
+    /outmatched: outmatched\(side\.raw, myRaw\),/.test(rd("engine/opposed.js")) && /outmatched: outmatched\(them\.raw, myRaw\),   \/\/ AEVI P155/.test(A610)
+    && /holds against this\$\{t\.resist \? ` \(their \$\{t\.resist\}\$\{craft\}\$\{gear\}\)` : ""\}, but it is hard enough already: your own odds hold/.test(A610)
+    && /holds = out && !outmatched\(bd\.contest\.raw, bd\.contest\.myRaw\)/.test(A610) && /holds against this, but it was hard enough already, so this is/.test(A610)
+    && /resolution\.opposed\.outmatched === false[\s\S]{0,300}is a match for it; it was already as hard as their resisting would make it, so the result above is the character's own roll/.test(G610));
+
+  // P154 (F375): "Your asking: 9 vs 12 · Ysolt agreed", with the cut's own "hard −15"
+  // …and its band is what they make of the character (Erik 12-16: "Asking a friend should make it much easier… if they are wary it's more guarded and neutral… hostile it would be harder")
+  const N610 = await import("../engine/npcs.js"), rules610 = JSON.parse(rd("content/packs/core/rules/resolution.json")), ask = fn("askingAction", ["relationshipBand", "character", "CONTENT"])(N610.relationshipBand, null, { rules: rules610 });
+  const work = d => ({ label: "Cut the cured mortar", attribute: "practical", difficulty: d, tags: ["craft", "force"], planned: true, opposer: { name: "Egan" }, ownWork: "trade" }), ysolt = { id: "ysolt", short: "Ysolt" };
+  const at = (rel, d = "hard", who = ysolt) => ask(work(d), who, { registry: { ysolt: { relationship: rel } }, rules: rules610 });
+  const asking = at(2);
+  check("§610: ⛔ AEVI P154: the asking is its own act, none of the work's difficulty, tags, planning or opposition, so asking for an easy cut and a hard one read the same",
+    asking.tags.length === 0 && asking.planned === false && asking.opposer === null && asking.attribute === "social" && asking.subAttribute === "rapport" && asking.label === "Ask Ysolt: Cut the cured mortar"
+    && at(2, "easy").difficulty === at(2, "very_hard").difficulty && at(0, "easy").difficulty === "normal" && at(0, "very_hard").difficulty === "normal"
+    && /const asking874 = helper874 && inDoubt\(choice, helper874\) \? resolveAction\(\{ character, action: askingAction\(action, helper874\),/.test(A610), JSON.stringify(asking));
+  check("§610: ⛔ …and Erik's sizes: a friend makes it much easier, somebody wary or neutral leaves it plain, somebody hostile makes it harder; a companion is a friend; the roll says why",
+    asking.difficulty === "very_easy" && asking.bandWhy === "Ysolt is friendly" && at(5).difficulty === "very_easy" && at(-2).difficulty === "normal" && at(-2).bandWhy === null && at(-5).difficulty === "hard" && at(-8).difficulty === "very_hard"
+    && ask(work("hard"), { id: "bristle", short: "Bristle", companion: true }, { registry: {}, rules: rules610 }).difficulty === "very_easy"
+    && rules610.asking?.byRegard?.friendly === "very_easy" && rules610.asking?.byRegard?.wary === "normal" && rules610.asking?.byRegard?.hostile === "hard"
+    && /if \(bandSaid && action\.bandWhy\) bandSaid = `\$\{bandSaid\}: \$\{action\.bandWhy\}`;/.test(rd("engine/resolve.js")), `${at(-2).difficulty} ${at(-5).difficulty}`);
+
+  // P111, a third way (F373): the save a closing tab sends lands, and nobody is left to note that it did
+  const local = { id: "c", updatedAt: 300, syncedAt: 100, rev: 5 }, mine = { id: "c", updatedAt: 200, rev: 4 }, theirs = { id: "c", updatedAt: 250, rev: 4 };
+  check("§610: ⛔ AEVI P111: the stamp of a save is written down before it is sent, and a copy up there with that stamp is this device's own, not another device's",
+    S610.resolveSaveConflict(local, mine, { ownPush: [150, 200] }).conflict === false && S610.resolveSaveConflict(local, mine, { ownPush: 200 }).conflict === false
+    && S610.resolveSaveConflict(local, theirs, { ownPush: [150, 200] }).conflict === true
+    && /_syncInFlight = true; noteTrying\(id, sent\);/.test(A610) && /noteTrying\(id, sent\);   \/\/ AEVI P111: written down before it goes/.test(A610)
+    && /const ownPushOf = id => \{ const p = lastPushInfo\(id\), s = \[p\?\.lastOkSent, p\?\.trying\]/.test(A610));
 }
 
 /* ══════════ REPORT ══════════ */

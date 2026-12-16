@@ -461,7 +461,8 @@ export function resolveSaveConflict(local, remote, { ownPush = null } = {}) {
   // device's last push looked like another device's work, the player read "the other device's copy was saved as a recovery copy" on a
   // phone that was the only device, and 330 KB went into the browser each time. `ownPush` is the `updatedAt` this device last saw land;
   // a remote that is exactly that is the common point. Another device's push has a stamp of its own, and still makes a conflict.
-  const synced = Math.max(local.syncedAt || 0, ownPush != null && Number(ownPush) === ru ? ru : 0);
+  // AEVI P111: `ownPush` may be several stamps (the last that landed, and the one a closing tab was sending); a remote that is any of them is ours
+  const synced = Math.max(local.syncedAt || 0, ownPush != null && [].concat(ownPush).some(s => Number(s) === ru) ? ru : 0);
   const conflict = synced > 0 && lu > synced && ru > synced && lu !== ru; // both moved since last common sync
   // ⛔ A DECISIVE REV LEAD BEATS THE CLOCK, because `rev` is the stronger evidence and was never consulted.
   // `saveCharacter` increments it on every write — "a monotonic rev so cross-device load-latest can tell

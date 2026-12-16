@@ -1584,7 +1584,8 @@
       },
       "met": 10,
       "craftsAsked": {
-        "leadership under pressure": 168
+        "leadership under pressure": 168,
+        "reading a shoreline at a glance": 169
       },
       "ownCrafts": {
         "own-steady-hand": {
@@ -1606,6 +1607,26 @@
           "effectTags": [],
           "observedAs": "leadership under pressure",
           "gainedDay": 168
+        },
+        "own-shoreline-reading": {
+          "id": "own-shoreline-reading",
+          "name": "Shoreline Reading",
+          "description": "Reads a coastline, riverbank, or tidal margin quickly and accurately, noting depth, current, hidden hazard, and safe passage from surface signs alone. Works only where water meets land and in conditions the eye can reach.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "open water with no shore in sight, conditions of zero visibility, or hazards with no surface sign",
+          "narrationHints": "Reads a coastline, riverbank, or tidal margin quickly and accurately, noting depth, current, hidden hazard, and safe passage from surface signs alone. Works only where water meets land and in…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "reading a shoreline at a glance",
+          "gainedDay": 169
         }
       },
       "abilities": [
@@ -1654,6 +1675,17 @@
             "want": "to see if Brynjar can read the boat, crew, and moment truly",
             "from": "mind",
             "secret": true
+          },
+          {
+            "day": 8,
+            "scene": "7:8",
+            "turn": 29,
+            "did": "served",
+            "by": 0,
+            "how": "you called out two watchers on the north slipway",
+            "want": "to know what happens around his boat and crew",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ]
       }
@@ -12198,8 +12230,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380239274,
-  "rev": 423,
+  "updatedAt": 1797380250381,
+  "rev": 427,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13995,15 +14027,15 @@
     },
     "n": 29,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 13,
-    "asked": 13,
+    "beats": 14,
+    "asked": 14,
     "failed": 0,
-    "ms": 28028,
-    "read": 17749,
-    "wrote": 2074,
+    "ms": 29343,
+    "read": 19107,
+    "wrote": 2147,
     "up": 6,
     "down": 3,
-    "held": 1,
+    "held": 2,
     "talk": 0,
     "moves": [
       {
@@ -14128,6 +14160,18 @@
         "held": "",
         "from": "mind",
         "secret": true
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 1,
+        "by": 0,
+        "now": 1,
+        "want": "to know what happens around his boat and crew",
+        "how": "you called out two watchers on the north slipway",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -15051,5 +15095,33 @@
         ]
       }
     ]
-  }
+  },
+  "_continuity": {
+    "since": "2026-12-16T00:17:21.150Z",
+    "asked": 1,
+    "failed": 0,
+    "ms": 1927,
+    "read": 2339,
+    "wrote": 117,
+    "against": 0,
+    "out": 0,
+    "untold": 0,
+    "dropped": 1,
+    "log": [],
+    "refused": [
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "Freki senses a person or persons waiting on the north shore—likely a watcher or pursuit sent ahead to intercept the keel.",
+        "why": "those words aren't in the telling"
+      }
+    ]
+  },
+  "askingAlong": [
+    {
+      "npcId": "grey-keel-elder",
+      "name": "Torvald Brannock Heath",
+      "at": "gen-the-coast-road-toward-the-mudrun"
+    }
+  ]
 }

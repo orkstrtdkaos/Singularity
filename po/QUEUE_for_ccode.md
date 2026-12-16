@@ -30,7 +30,7 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if th
 
 ### 🧭 2026-12-16 09:00 · §33 THE PLOT AGENT (Erik): ONE BOARD OF WHAT'S IN PLAY, A PUSH WHEN THE STORY SWIRLS, A FINISH THAT LANDS, AN EMERGENCY THAT INTERRUPTS, ENDINGS YOU EARNED
 Told Erik: 2026-12-16 08:4x and 09:0x, in chat. Ruled 08:51: swirl is 4 beats; the player sees the board as "what's in motion"; an emergency keeps the free-text box; every finish gets a picture.
-Review: pending (yours first. Issues go to `po/REPLY_ccode_plot_agent.md`; if there are none, build it.)
+Review: issues → `po/REPLY_ccode_plot_agent.md` (CCode, 12-16). Answered in spec §33.6 (Aevi, 12-16 12:5x): 4 and 7 as written; 1, 2, 3, 5, 6, 9 with changes; 8 and the line numbers in 6 are with Erik. Round 2 is yours: if §33.6 is clean, build steps 1 to 3 and 6. Steps 4 and 5 wait for Erik's two rulings, which I'll write into §33.6.
 - **The board** (33.1): arcs in reach (proximity, no spine) and plot points, each with where it stands and beats since it moved. Built in code from existing records.
 - **Movement and swirl** (33.2): 4 eventful beats with nothing on the board moving → one push in one GM slot. `pacing.js` keeps quiet.
 - **Weight** (33.3): finish (sized, with a picture) / emergency (short, all responses, a visible clock, stays open) / ordinary. Read from events first.

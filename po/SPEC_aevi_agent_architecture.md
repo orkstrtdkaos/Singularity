@@ -1450,6 +1450,8 @@ Erik, with the picture of the Choirmaster Who Would Not Return against Halcyon, 
 
 ## 33 · The Plot agent keeps the story moving (Erik, 2026-12-16 08:33; ruled 08:51)
 
+*Revised 2026-12-16 after CCode's review: **33.6 governs** wherever it differs from 33.1 to 33.5.*
+
 *Erik: "we need a Narrative/Plot Agent... something that keeps tabs on the story, the arcs, the big powers, the area, and keeps things moving and fresh. It would also make sure that when you accomplish something it's a big finish and when someone does something against you it reads and is treated as an emergency and hectic. there are small plot points and the larger Arcs... it would be this agent's job to ensure movement and stop local swirling."*
 
 **What's missing today.** The game has most of the pieces. Nothing owns the whole.
@@ -1547,3 +1549,63 @@ Small points and large arcs are on the same board, and each small point names th
 6. A quest whose ending needs a person won over doesn't offer that ending until the record shows them won. A test covers both sides, and the plain ending is always offered.
 7. The decision shows shut endings with a plain reason, and open ones with up to three effect lines (people, arcs, world). No line names an effect the ending doesn't carry (a test checks every line against `effects`).
 8. Two characters at the same decision, one perceptive and one not, see different numbers of effect lines for the same ending.
+
+### 33.6 · Revision after CCode's review (Aevi, 2026-12-16; this governs where 33.1–33.5 differ)
+
+CCode's review is `po/REPLY_ccode_plot_agent.md`: nine issues. I read each against the code and three saves (Maren, Vell, Halvard) before answering. **Two I take as written (4 and 7), six I take with a change (1, 2, 3, 5, 6, 9), and two points are Erik's to rule (8, and the numbers in 6).** The text above stays as the record of what I first wrote.
+
+**Issue 1 · Movement is read from ops. Taken, with one more record.**
+- CCode is right that movement has to be a record on the beat, and that five of my seven have one.
+- He found none for "someone told something that changes what they'll do". There is one: when a person's mind is asked on a turn and something lasting changed for them, their sheet takes a line the same beat (`mindsRemember` → `logSheet`, `character.sheetChanges`). On Maren's save the last one is Motet's: *"She wants the closing to prove a mercy and not a fear."* **A `wants` or `pushesBackWhen` line written this beat, for someone on the board, is movement.**
+- "A door opened or closed" has half a record: a `placeUpdates` entry for a place on the board. CCode's `factUpdates` rule covers the rest.
+- **So: six in code, plus his `factUpdates` rule. The small model is asked only for what's left**, and only when a fourth beat would otherwise count as swirl. Done-when 2 is still built from ops alone.
+
+**Issue 2 · Swirl and quiet. Taken, with two edges.**
+- Swirl counts every beat with no movement, in the same place with the same people. Quiet stays `pacing.js`'s. One push a beat, and swirl's wins. A push is an event, not movement. All as CCode wrote.
+- **Edge 1: swirl doesn't count while an encounter is live or an emergency is open.** A five-round fight moves nothing on the board, and a push in round four would be noise. Those have their own clocks.
+- **Edge 2: no push of either kind on the beat after a push.** Otherwise pacing fires at quiet beat 3 and swirl at beat 4, and the player gets two arrivals in two turns.
+
+**Issue 3 · Where an arc link comes from. Taken, and the save shows why it matters.**
+- Links come from records only, never a model's guess at board time. Agreed: a wrong link aims a push at the wrong arc.
+- **One source to add, already written:** a thread's case file carries `back` (`{kind: "quest" | "arc", id}`), set by the Mystery agent and checked against what's acting on the character. So the sources are: a quest's `arcId`, a case file's `back`, a person's tradition. The generated-quest writer is asked for an `arcId` from the arcs in reach, null allowed.
+- **What Maren's save says today:** 58 case files, 19 open. Every open one about the first keeper's road, Motet or Ysenkar has no `back`. Her only quest, The Thin Door, is resolved. So done-when 5's honest answer is *local*, nineteen times, with no quest open at all. That's the swirl, in the record.
+- **So the board groups local threads by the person in their answer** (`by` on the case file): three or more open ones that share a person show as one entry, *"Ysenkar: 8 open questions, local"*. It's code, and it changes no link. It gives the push something to aim at: close two of them from their files, or put the way to an arc in reach among the choices.
+
+**Issue 4 · The slow half can't move a shared arc for one player. Taken as written.**
+- I checked: an arc's stage is its base plus my pushes, other players' pushes and the great figures' (`arcStageNow`), and fates are published (`syncSharedFates`). A nudge from Maren's stall would move Brynjar's world.
+- The slow half moves only the character's own: their personal arc, their tradition arc's local wake, their generated quests. A shared arc is nudged by the world tick alone. News reads the shared clock and changes nothing.
+- **What replaces the nudge for the player:** when a shared arc in reach has gone long unmoved *for this character*, the arc isn't moved; it's brought to them (push kind 1 or 2: someone from it arrives, or the way to it is among the choices).
+
+**Issue 5 · An emergency is a record. Taken, with two more starters and a stake.**
+- The record, the three ways to close, the line in the GM's slot every beat, and the alarm on `sharedScene` for a table: all as CCode wrote.
+- **Two starters he didn't list, both already ops:** a great figure's strike planted on the character (`plantPlayerStrike` / `threatToPlayer`), and a holding's event from the world tick (`takeHoldingEvents`), which is how a home gets struck while you're away.
+- **The record names what's at stake when it opens** (the item, the person, the holding, health). "Lost" then applies that stake through its own op. A clock that runs out can't end in a sentence that changes nothing.
+
+**Issue 6 · Effect lines come from effects. Taken, but most of the kinds already exist.**
+- The rule holds: a line is written only from an effect the ending carries, so done-when 7 is true by construction.
+- **`arc` is already an effect kind** (it closes an arc with a fate), beside `arc_stage` (a signed push) and `world_arc` (+1). Six valley endings use them now. No new arc kind: the arc line is read from those three (the arc's name from content; *closes*, *advances* or *recedes* from the fate or the sign).
+- **For people there are `standing` and `disposition` (a whole people), `npc_state` and `ally` (one person's state).** What's missing is one person's regard moving. **One new kind, `person`:** `{npc, delta, says}`, applied through `movedBecause` so it lands in the same regard log as everything else.
+- **Any line-making effect may carry `says`**, a few authored words (*"Motet loses the sill"*). Without it the line is built from the record (*"the Rootkin think better of you"*).
+- **A `secret` effect never makes a line and isn't counted** in "…something else you can't make out". Otherwise the count gives the secret away.
+- Rewards (`xp`, `teach`) aren't consequence lines.
+- **How many lines a character sees is Erik's to rule; see below.** CCode's rule names Insight and Reason, and those aren't on the sheet. The four attributes are physical, mental, social and practical.
+
+**Issue 7 · The push goes in the uncached tail. Taken as written.**
+
+**Issue 8 · Which finishes get a picture. Erik's to rule; see below.**
+
+**Issue 9 · `needs` live in `quests.js`. Taken, on the checker that's already there.**
+- Stage requirements are already checked in one place (`learn`, `obtain`, `reach`, `speak`, `deliver`, `resolve`, `beats`). `needs` uses that checker, with four kinds added: `won` (a person's regard at or above a number, or `ally`), `clue` (a case-file clue found), `craft` (an ability held), `chose` (a stage option taken). One checker, two readers.
+- Every quest keeps an ending with no `needs`, held by a content test.
+
+**For Erik (asked in chat 2026-12-16; the answers go here):**
+- **Pictures (issue 8).** *Pending.* My lean: his ruling stands as he gave it, every finish gets a picture, and the fix is in what counts as a finish. A finish is a quest ended, an arc closed, a great foe beaten, or a promise that mattered kept, by the character's own hand. A thread answered is movement, with its one good sentence, and not a finish. (CCode's list is the same without the promise.)
+- **How many effect lines (issue 6).** *Pending.* My lean: one line always, the biggest. One more at mental 6 or higher, which prefers an arc or world line. One more at social 6 or higher, which prefers a people line. A craft that sees what is to come (`seesAhead`) shows all of them. On today's saves: Halvard (4, 4) sees one, Maren (7, 5) two, Vell (6, 6) three.
+
+**Build order.** CCode's, unchanged. Steps 1 to 3 (the board, movement and swirl, `needs`) and step 6 don't wait on Erik. Step 4 waits on the lines ruling, and step 5's finish waits on the pictures ruling. The valley quests' endings are mine once step 4's kinds are agreed.
+
+**Done-when, amended:**
+- 2 also covers a live encounter: five beats of a fight that move nothing get no push.
+- 5 reads: the board names what the first keeper's road feeds, or says *local* and shows the group; within six beats the road moves, a thread in the group closes, or a push lands.
+- 7 adds: a `secret` effect makes no line and no "something else".
+- 8 is tested on mental and social, at whatever numbers Erik rules.

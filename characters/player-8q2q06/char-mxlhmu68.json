@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 3,
-  "xp": 211,
+  "xp": 226,
   "attributes": {
     "physical": 5,
     "mental": 2,
@@ -66,7 +66,7 @@
   "alignment": {
     "chaos_order": 0.010000000000000002,
     "concrete_abstract": -0.04278749999999999,
-    "violence_peace": -0.024548125,
+    "violence_peace": -0.033320718750000006,
     "falsehood_truth": 0.015
   },
   "attunement": 3,
@@ -186,25 +186,55 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Run the boar along the strip, tire it out, and lead it clear of Egan and the slab",
+        "summary": "You ran the winded boar down the strip and led it off the causeway, clear of Egan and the slab.",
+        "narration": "You run the strip. The boar comes after you in short, grunting rushes, and each one you cut wider than the last: left onto the dry slab, right across the soft spoil, then back along the wet stone where its hooves skid. Loose-limbed, you vault the high middle of the strip without touching it, and the boar plows straight through it, shoulder-deep in dragged spoil, tusks hooking at nothing. Every stride on the gored thigh sends a hot wire up through the rope, but your feet find the dry places and the boar's do not.\n\nBristle works the far flank, snapping and falling back, snapping and falling back, and between you the two of you pull the beast's line away from the reset slab. Ysolt has stepped in front of Egan with the brass rule held out like a bar, and she does not need it. The boar's chest is heaving now. Foam hangs from its jaw, and its charges shorten to lurching half-steps along the bend of the causeway, nose swinging between you and the hound.\n\nYou ease back along the stone and let it follow. It lowers its head once more, thinks better of the effort, and turns instead toward the open ground where the causeway bends away from the river. It goes at a heavy trot, scarred flank rolling, and the bend takes it out of sight. Behind you the slab stands where it stood, the dark seam under its edge still open, and Egan has not moved from beside it.",
+        "degree": "success",
+        "at": "2026-12-16T06:56:45.195Z",
+        "day": 2,
+        "names": [
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Bristle",
+            "said": "Bristle"
+          },
+          {
+            "k": "p",
+            "id": "ysolt-brandreth",
+            "name": "Ysolt Brandreth",
+            "said": "Ysolt",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "hooded-causeway-stranger",
+            "name": "Egan Rubbelow",
+            "said": "Egan",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You fold the causeway ahead of you and take the pace in a single step. The strip of dragged spoil slides past and the boar's charge goes into the place you were standing. It scores the soft ground with its tusks, skids on the wet slabs, and turns its whole bulk around with a grunt, three strides behind you now and facing the wrong way.\n\nThe landing jars your gored thigh and the rope bites, but you are clear of the high middle of the strip and standing on dressed stone. Ysolt is level with you, brass rule low, breathing hard. Behind the boar, Bristle has got his feet under him and is circling wide, hackles up, trying to get between the beast and the reset slab where Egan sits hurt. The boar paws once at the spoil and swings its head from you to the hound.\n\nThe causeway bends away left toward the river, and the drop at its lip is open. The boar has the strip behind it and nothing in front of it but you, and it is working out which of you to charge.",
-      "sceneSummary": "You folded a pace of causeway to clear the boar's charge and landed three strides beyond it, with the boar now turning to pick its next target.",
+      "narration": "You run the strip. The boar comes after you in short, grunting rushes, and each one you cut wider than the last: left onto the dry slab, right across the soft spoil, then back along the wet stone where its hooves skid. Loose-limbed, you vault the high middle of the strip without touching it, and the boar plows straight through it, shoulder-deep in dragged spoil, tusks hooking at nothing. Every stride on the gored thigh sends a hot wire up through the rope, but your feet find the dry places and the boar's do not.\n\nBristle works the far flank, snapping and falling back, snapping and falling back, and between you the two of you pull the beast's line away from the reset slab. Ysolt has stepped in front of Egan with the brass rule held out like a bar, and she does not need it. The boar's chest is heaving now. Foam hangs from its jaw, and its charges shorten to lurching half-steps along the bend of the causeway, nose swinging between you and the hound.\n\nYou ease back along the stone and let it follow. It lowers its head once more, thinks better of the effort, and turns instead toward the open ground where the causeway bends away from the river. It goes at a heavy trot, scarred flank rolling, and the bend takes it out of sight. Behind you the slab stands where it stood, the dark seam under its edge still open, and Egan has not moved from beside it.",
+      "sceneSummary": "You ran the winded boar down the strip and led it off the causeway, clear of Egan and the slab.",
       "choices": [
         {
-          "label": "Run the boar along the strip, tire it out, and lead it clear of Egan and the slab",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Kneel at the reset slab and work the dark seam open with the channel pole",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {
-            "violence_peace": -0.2
+            "concrete_abstract": -0.3
           },
           "difficulty": "normal",
           "intentTags": [
-            "travel",
-            "careful"
+            "study",
+            "craft"
           ],
-          "abilityId": "loose_limbed",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -216,39 +246,38 @@
           "_n": 0
         },
         {
-          "label": "Pull the boar toward the open river lip and fold the causeway again as it charges, so it goes over the edge",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Ask Ysolt to read the seam and the crumbled joint with her brass rule",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "violence_peace": -0.5
+            "concrete_abstract": -0.3
           },
-          "difficulty": "hard",
+          "difficulty": "easy",
           "intentTags": [
-            "attack",
-            "risky"
+            "study"
           ],
-          "abilityId": "folded_pace",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
-          "doneBy": null,
+          "doneBy": "Ysolt Brandreth",
           "askInDoubt": false,
           "emergenceId": null,
           "_n": 1
         },
         {
-          "label": "Hold the channel pole low and set your feet to take the next charge on the wood",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Sit down beside Egan, wait out his silence, and ask what he heard answer the crate",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "violence_peace": -0.4
+            "violence_peace": 0.3
           },
           "difficulty": "normal",
           "intentTags": [
-            "defend",
-            "attack"
+            "persuade",
+            "comfort"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -262,17 +291,19 @@
           "_n": 2
         },
         {
-          "label": "Call Bristle off and back toward you, so the boar has only one of you to chase",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
+          "label": "Fold the causeway after the boar's trail and follow where the road bends away from the river",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "space_time": 0.3
+          },
+          "difficulty": "hard",
           "intentTags": [
-            "guard",
-            "careful"
+            "travel",
+            "scout"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "folded_pace",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -286,37 +317,39 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0
+        "energy": 0,
+        "xp": 10
       },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "standingOps": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-oar-kept-end-for-end",
+          "note": "You drove the boar off the causeway and cleared Egan and the reset slab; the seam beneath the slab is the next thing to answer."
+        }
+      ],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, midday, flat grey light with the morning wet drying off the slabs. You stand on dressed stone three strides past the dragged spoil strip, gored thigh bound in hemp rope, channel pole in hand. The boar has turned about and faces back down the strip.",
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, midday, flat grey light with the morning wet drying off the slabs. You stand on dressed stone a few strides along from the reset slab, gored thigh bound in hemp rope, channel pole in hand. The boar has gone off round the bend and out of sight.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Egan Rubbelow",
-            "state": "sitting hurt against the reset slab with his wrenched knee out, watching the boar and silent"
+            "state": "sitting hurt against the reset slab with his wrenched knee out, silent"
           },
           {
             "name": "Ysolt Brandreth",
-            "state": "standing level with you, brass rule held low, breathing hard"
+            "state": "standing in front of Egan with the brass rule held low, getting her breath back"
           },
           {
             "name": "Bristle",
-            "state": "circling wide around the boar's flank, hackles up, trying to get between it and the slab"
-          },
-          {
-            "name": "the scarred boar",
-            "state": "turned about on the strip, pawing the spoil, deciding between you and the hound"
+            "state": "coming back along the strip, hackles settling, pressing in against your leg"
           }
         ],
         "objects": [
           "the reset slab, one joint crumbled and a dark seam showing under its edge",
           "Egan's iron-shod club just out of his reach",
           "the opened crate with its lid sprung",
-          "the dragged strip of spoil, high in the middle",
+          "the dragged strip of spoil, torn through in the middle where the boar plowed it",
           "the open drop to the river",
           "your channel pole",
           "the hemp rope cinched round your thigh"
@@ -326,43 +359,44 @@
           "a lightless cart took this fork and has not returned",
           "Egan has not said who sent him",
           "the causeway ahead bends away from the river",
-          "the boar did not come down onto dressed stone by itself"
+          "the boar did not come down onto dressed stone by itself",
+          "the dark seam under the reset slab is still unread"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "hooded-causeway-stranger",
+          "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Sat hurt against the slab while you folded clear of the boar, silent.",
-          "status": "injured",
-          "statusNote": "Sitting hurt against the reset slab with a wrenched knee, silent on his paymaster."
+          "note": "Stood in front of Egan with the brass rule low while you ran the boar off.",
+          "relationshipDelta": 0
         },
         {
           "op": "update",
-          "npcId": "ysolt-brandreth",
+          "npcId": "hooded-causeway-stranger",
           "here": true,
-          "note": "Stood level with you with the brass rule low as the boar turned about."
+          "note": "Stayed against the slab while you led the boar clear of him.",
+          "relationshipDelta": 0
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.1,
-        "why": "a few heartbeats of the chase"
+        "hoursPassed": 0.25,
+        "why": "a short, hard run along the strip"
       },
       "sceneEnded": false,
       "names": [
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Bristle",
+          "said": "Bristle"
+        },
         {
           "k": "p",
           "id": "ysolt-brandreth",
           "name": "Ysolt Brandreth",
           "said": "Ysolt",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Bristle",
-          "said": "Bristle"
         },
         {
           "k": "p",
@@ -381,31 +415,27 @@
       }
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, midday, flat grey light with the morning wet drying off the slabs. You stand on dressed stone three strides past the dragged spoil strip, gored thigh bound in hemp rope, channel pole in hand. The boar has turned about and faces back down the strip.",
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, midday, flat grey light with the morning wet drying off the slabs. You stand on dressed stone a few strides along from the reset slab, gored thigh bound in hemp rope, channel pole in hand. The boar has gone off round the bend and out of sight.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Egan Rubbelow",
-          "state": "sitting hurt against the reset slab with his wrenched knee out, watching the boar and silent"
+          "state": "sitting hurt against the reset slab with his wrenched knee out, silent"
         },
         {
           "name": "Ysolt Brandreth",
-          "state": "standing level with you, brass rule held low, breathing hard"
+          "state": "standing in front of Egan with the brass rule held low, getting her breath back"
         },
         {
           "name": "Bristle",
-          "state": "circling wide around the boar's flank, hackles up, trying to get between it and the slab"
-        },
-        {
-          "name": "the scarred boar",
-          "state": "turned about on the strip, pawing the spoil, deciding between you and the hound"
+          "state": "coming back along the strip, hackles settling, pressing in against your leg"
         }
       ],
       "objects": [
         "the reset slab, one joint crumbled and a dark seam showing under its edge",
         "Egan's iron-shod club just out of his reach",
         "the opened crate with its lid sprung",
-        "the dragged strip of spoil, high in the middle",
+        "the dragged strip of spoil, torn through in the middle where the boar plowed it",
         "the open drop to the river",
         "your channel pole",
         "the hemp rope cinched round your thigh"
@@ -418,7 +448,7 @@
         "the boar did not come down onto dressed stone by itself"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -429,7 +459,8 @@
     "schemaVersion": 1,
     "day": 2,
     "hour": 13,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "bristle"
@@ -586,14 +617,14 @@
         "s1"
       ],
       "progress": [
-        "Whoever sent the crate has sent someone to meet whoever opened it; the causeway above the Weighgate gate yard is no longer empty.",
         "The man who answered the crate has shown himself; he waits on the causeway for whoever opened it.",
         "Read the road behind with Way-Sense: the causeway bends away from the river, and Egan has not yet said who sent him.",
         "Egan Rubbelow has moved against you on the causeway; whoever sent him still unnamed.",
         "Egan Rubbelow yielded on the causeway; he waits hurt beside the reset slab, still unnamed as to who sent him.",
         "The boar broke its charge on the reset slab; the struck joint crumbled and showed a dark seam beneath the stone.",
         "Egan refused to name who paid him; the paying hand stays hidden, and the dark seam under the reset slab is the next thing to answer.",
-        "Egan stays silent on his paymaster; Bristle would not be set on him, and the dark seam under the reset slab remains the next thing to answer."
+        "Egan stays silent on his paymaster; Bristle would not be set on him, and the dark seam under the reset slab remains the next thing to answer.",
+        "You drove the boar off the causeway and cleared Egan and the reset slab; the seam beneath the slab is the next thing to answer."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T06:54:20.796Z",
@@ -619,7 +650,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d2] Stepped clear of the crate with the brass rule raised as Egan advanced.",
         "[d2] Kept the brass rule raised and her eyes on the club through the finish, saying nothing.",
         "[d2] Lowered the brass rule slightly once the hound settled, still watching Egan.",
         "[d2] Held the brass rule between the boar and Egan and did not move.",
@@ -628,7 +658,8 @@
         "[d2] Stood beside Egan with the brass rule low, watching the seam and judging he will not talk.",
         "[d2] Kept the brass rule low and her eyes on the dark seam while the hound refused you.",
         "[d2] Shouted a warning about the high middle of the spoil as the boar recovered.",
-        "[d2] Stood level with you with the brass rule low as the boar turned about."
+        "[d2] Stood level with you with the brass rule low as the boar turned about.",
+        "[d2] Stood in front of Egan with the brass rule low while you ran the boar off."
       ],
       "knownFacts": [
         "Learned the paper that posted her went out under the Warden-Registrar's hand on a day the Registrar was not in the yard",
@@ -657,7 +688,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 37,
+      "met": 38,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone.",
       "regard": {
         "days": [
@@ -813,7 +844,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d2] Closed on you across the causeway with the club and began to circle, keeping the spoil strip on his left.",
         "[d2] Yielded after you folded the causeway under his knee; sits hurt, hand open, eyes drifting to the reset slab.",
         "[d2] Bristle read him and settled; he offered to answer what he is asked and kept glancing at the reset slab.",
         "[d2] Stopped dragging himself toward the slab and watched the road behind the boar.",
@@ -822,7 +852,8 @@
         "[d2] Held firm against being pressed for the name of whoever paid him, and pointed you at the stone instead.",
         "[d2] Watched Bristle decline to be set on him and eased back against the slab, still silent about who paid him.",
         "[d2] Dragged himself clear of the slab as the boar came back to its feet.",
-        "[d2] Sat hurt against the slab while you folded clear of the boar, silent."
+        "[d2] Sat hurt against the slab while you folded clear of the boar, silent.",
+        "[d2] Stayed against the slab while you led the boar clear of him."
       ],
       "knownFacts": [
         "He has waited on the causeway through the night and is tired.",
@@ -846,7 +877,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 13,
+      "met": 14,
       "regard": {
         "days": [
           2
@@ -2919,7 +2950,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 44,
+    "turnsSinceOffer": 45,
     "lastEpicDeathDay": 168,
     "offscreenCursor": 8,
     "retrievalWanted": [],
@@ -8119,15 +8150,15 @@
     }
   },
   "tendencies": {
-    "craft": 5.919499243960609,
-    "risky": 12.750903086879074,
-    "cautious": 13.910789683467478,
-    "cerebral": 10.821865607995697,
-    "social": 8.362019877703938,
-    "generous": 1.1181314624935446,
-    "strategic": 4.072400127210236,
-    "ruthless": 2.5132454882136224,
-    "physical": 0.7379983458266509
+    "craft": 5.771511762861594,
+    "risky": 12.432130509707097,
+    "cautious": 14.56301994138079,
+    "cerebral": 10.551318967795805,
+    "social": 8.15296938076134,
+    "generous": 1.090178175931206,
+    "strategic": 3.97059012402998,
+    "ruthless": 2.450414351008282,
+    "physical": 0.7195483871809846
   },
   "aptitudes": [
     "scholar",
@@ -8135,7 +8166,7 @@
     "stalwart",
     "artisan"
   ],
-  "actionCount": 34,
+  "actionCount": 35,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8362,8 +8393,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797404189570,
-  "rev": 174,
+  "updatedAt": 1797404205195,
+  "rev": 175,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -9318,13 +9349,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-15T18:58:49.203Z",
-      "lastAt": "2026-12-16T06:56:16.117Z",
+      "lastAt": "2026-12-16T06:56:45.024Z",
       "startDay": 168,
       "endDay": 169,
-      "beats": 17
+      "beats": 18
     }
   ],
-  "_sincePair": 49,
+  "_sincePair": 50,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -9333,35 +9364,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": null,
-      "summary": "A scarred boar surges onto the causeway bend, blocking the road ahead, and a chase begins with Egan hurt and Ysolt and Bristle beside you.",
-      "narration": "The sound comes from the river side before you see it: a wet scrape of claws on dressed stone, then a low, tearing huff. Something big has come up out of the reeds below the causeway edge and is standing on the slab at the bend, where the first grey barely reaches. A boar, tusked and heavy through the shoulder, mud to the belly, one flank scored as if it had run through wire. It looks at the knocking crate, then at the open drop behind you, then at you.\n\nBristle is up off the slab with his hackles raised and his weight low, a growl building in his chest. Egan swears under his breath and drags himself a hand's width toward the reset stone, useless on the knee. Ysolt steps in front of him with the brass rule held out like a bar. The boar's head swings to the movement and it paws once, hard. It does not charge yet. It is deciding which of you is the fastest thing on the road.\n\nThe causeway runs on past it, bending away from the river, and the beast stands squarely across that bend. You have the wet slabs underfoot, the spoil strip to one side and the drop to the other. You could outrun it, or break its line, or let Bristle try to reach whatever frightened it into the open.",
-      "at": "2026-12-15T23:05:14.295Z",
-      "day": 2,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Bristle",
-          "said": "Bristle"
-        },
-        {
-          "k": "p",
-          "id": "hooded-causeway-stranger",
-          "name": "Egan Rubbelow",
-          "said": "Egan",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "ysolt-brandreth",
-          "name": "Ysolt Brandreth",
-          "said": "Ysolt",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Walk Bristle forward slowly, hands low, and let him settle the boar before it charges",
       "summary": "Bristle's slow approach on the boar failed; it gored your thigh, overran, and wheeled to charge again at the bend of the causeway.",
@@ -9675,8 +9677,8 @@
   "forkChoices": {},
   "backfillVersion": 1,
   "skillUses": {
-    "travel": 5,
-    "careful": 16,
+    "travel": 6,
+    "careful": 17,
     "study": 13,
     "persuade": 10,
     "risky": 10,
@@ -9697,28 +9699,28 @@
     "threaten": 2
   },
   "_opEmitted": {
-    "choices": 36,
-    "sceneSummary": 36,
-    "scene": 36,
+    "choices": 37,
+    "sceneSummary": 37,
+    "scene": 37,
     "stageOps": 1,
-    "npcUpdates": 29,
-    "timeOps": 27,
-    "characterDeltas": 29,
-    "sceneEnded": 29,
-    "questUpdates": 19,
+    "npcUpdates": 30,
+    "timeOps": 28,
+    "characterDeltas": 30,
+    "sceneEnded": 30,
+    "questUpdates": 20,
     "factUpdates": 15,
     "placeUpdates": 8,
     "codexUpdates": 6,
     "moveTo": 1,
     "_engineClosedScene": 3,
     "newEncounter": 1,
-    "names": 14,
-    "_order": 17,
-    "_tags": 17,
+    "names": 15,
+    "_order": 18,
+    "_tags": 18,
     "_beats": 2,
     "ledgerEvents": 1
   },
-  "_opTurns": 36,
+  "_opTurns": 37,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-16T06:55:49.730Z",
@@ -10084,7 +10086,7 @@
   },
   "_namesTold": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 20,
+    "read": 21,
     "found": 0,
     "last": []
   },
@@ -10274,14 +10276,14 @@
       }
     ]
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_choiceFit": {
-    "turns": 18,
-    "choices": 66,
-    "fitting": 46,
-    "hardestFits": 17,
-    "hard": 17,
-    "withCompany": 18,
+    "turns": 19,
+    "choices": 70,
+    "fitting": 47,
+    "hardestFits": 18,
+    "hard": 18,
+    "withCompany": 19,
     "theirs": 6,
     "reach": 0
   },
@@ -10913,12 +10915,12 @@
     "since": "2026-12-15T18:58:49.166Z",
     "by": {
       "cheap": {
-        "turns": 17,
-        "costed": 17,
-        "plain": 212919,
-        "kept": 473076,
+        "turns": 18,
+        "costed": 18,
+        "plain": 225783,
+        "kept": 475093,
         "checked": 9,
-        "read": 531623,
+        "read": 588945,
         "out": 3
       }
     }
@@ -10929,7 +10931,7 @@
         "n": 1
       }
     },
-    "n": 17,
+    "n": 18,
     "since": "2026-12-15T18:58:51.597Z",
     "beats": 8,
     "asked": 8,
@@ -11060,9 +11062,9 @@
   },
   "_safeFor": 0,
   "_choiceLed": [
-    "",
     "loose_limbed",
-    "loose_limbed"
+    "loose_limbed",
+    ""
   ],
   "_nameTags": [
     {
@@ -11167,9 +11169,19 @@
       "tagged": 3,
       "said": 3,
       "bad": 0
+    },
+    {
+      "tagged": 3,
+      "said": 3,
+      "bad": 0
     }
   ],
   "_placeNames": [
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    },
     {
       "ok": 0,
       "fixed": 0,
@@ -11521,7 +11533,7 @@
   ],
   "_caseNo": 7,
   "_wordsTold": {
-    "tellings": 17,
+    "tellings": 18,
     "said": 1,
     "bare": 1,
     "words": {
@@ -11721,7 +11733,7 @@
       }
     ]
   },
-  "syncedAt": 1797404109903,
+  "syncedAt": 1797404189570,
   "_framesTold": {
     "warned": 1,
     "again": 0,
@@ -11777,11 +11789,5 @@
       "beat": 33,
       "uses": 0
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

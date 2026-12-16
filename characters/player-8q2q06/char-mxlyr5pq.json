@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 11,
-  "xp": 1091,
+  "xp": 1099,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -114,7 +114,7 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.05241141812939704,
+    "emotional_logical": 0.0697908472229272,
     "falsehood_truth": 0.28789726775959007,
     "concrete_abstract": 0.07840483009373378,
     "death_life": 0.08474436615841499,
@@ -341,19 +341,29 @@
         "degree": "failure",
         "at": "2026-12-16T18:54:42.961Z",
         "day": 9
+      },
+      {
+        "player": "\"Then here's the road, and you can say no to it properly.\" I draw it for Motet while she watches: out along the coast with the water beside us, and up at the far end to the Grief House. \"Near two months on foot. You went still when I said the name. Do you know it?\"",
+        "summary": "Maren drew the coastal road to the Grief House for Motet and asked if she knew it; Motet admitted her teacher named it once as the first place closings were read, and declined the road plainly.",
+        "narration": "You draw it on the clean page against your knee, slowly enough that Motet can follow each stroke: the strand road out of the city with the water on its left hand, the line bending outward and spinward, and a small square at the far end that you label in the old hand your people used. Under it you write the figure, near two months on foot, and turn the notebook round to her.\n\nMotet looks at the page for the length of a full breath. Her thumb finds the edge of the leaf under her arm and rests there. \"I know the name,\" she says. \"My teacher said it once in all the years I sat with her, and she said it as if she were setting something down that she had been carrying too long. It was where the closings were first read before there was a stair to read them on.\" She does not touch the drawing. \"That is all I was given. A road would have been more than that, and I have never seen one drawn.\"\n\nShe lifts her eyes to you, and her face is open in a way it was not a moment ago. \"You asked me properly, and I'll answer properly. No. Not this road, and not now. But I would rather you went knowing I know the name than thinking it meant nothing to me.\" Sol, at your shoulder, has stopped winding the cord. Marrow shifts on the stone and says nothing, its calm eye on the page.",
+        "degree": "success",
+        "at": "2026-12-16T18:56:59.120Z",
+        "day": 9
       }
     ],
     "lastTurn": {
-      "narration": "You tell them plainly that you mean to go, and then you ask Motet whether she would walk a little of the way with you. The words come out smaller than you meant them. Motet's hand tightens once on the leaf and strap, and she looks down the stair toward the netting sheds before she answers.\n\n\"No,\" she says. \"Not yet. I read closings at this sill, and I've left it twice this week already.\" She says it without heat, the way she would give a tide hour. \"Ask me when you know which road, and I'll tell you whether it is one I can walk.\"\n\nSol has not moved. She winds the cord twice round her wrist and says to the page rather than to you, \"The soundless gap is the nearest. You could be standing in it before the lamps are lit.\" Marrow shifts on the stone at your feet and looks at the arcade, and then, deliberately, at you.",
-      "sceneSummary": "Maren said she means to leave and asked Motet to walk part of the way; Motet declined, saying she reads closings only at the Brine Stair sill. Sol pointed her to the soundless gap as the nearest road.",
+      "narration": "You draw it on the clean page against your knee, slowly enough that Motet can follow each stroke: the strand road out of the city with the water on its left hand, the line bending outward and spinward, and a small square at the far end that you label in the old hand your people used. Under it you write the figure, near two months on foot, and turn the notebook round to her.\n\nMotet looks at the page for the length of a full breath. Her thumb finds the edge of the leaf under her arm and rests there. \"I know the name,\" she says. \"My teacher said it once in all the years I sat with her, and she said it as if she were setting something down that she had been carrying too long. It was where the closings were first read before there was a stair to read them on.\" She does not touch the drawing. \"That is all I was given. A road would have been more than that, and I have never seen one drawn.\"\n\nShe lifts her eyes to you, and her face is open in a way it was not a moment ago. \"You asked me properly, and I'll answer properly. No. Not this road, and not now. But I would rather you went knowing I know the name than thinking it meant nothing to me.\" Sol, at your shoulder, has stopped winding the cord. Marrow shifts on the stone and says nothing, its calm eye on the page.",
+      "sceneSummary": "Maren drew the coastal road to the Grief House for Motet and asked if she knew it; Motet admitted her teacher named it once as the first place closings were read, and declined the road plainly.",
       "choices": [
         {
-          "label": "Ask Motet what she would need to know about a road before she could walk it",
+          "label": "Ask Motet whether her teacher ever said who last kept the first house",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "emotional_logical": -0.3
+          },
           "difficulty": "normal",
-          "against": "motet-tidewell-brine-stair",
+          "against": null,
           "intentTags": [
             "persuade",
             "careful"
@@ -368,42 +378,20 @@
           "_n": 0
         },
         {
-          "label": "Take your notebook and go alone to the soundless gap at the arcade's far end, and stand in it before the lamps are lit",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "against": null,
-          "intentTags": [
-            "travel",
-            "scout",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Walk the quiet wall past the ledger desks to the eastward seam and map every lamp-niche of it, setting the tilt of the wall against the old counts' ending",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
+          "label": "Copy the road fair into the notebook, leaving the last stretch blank until someone who has walked it can fill it",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
           "difficulty": "easy",
           "against": null,
           "intentTags": [
-            "scout",
-            "study",
-            "travel"
+            "craft",
+            "careful"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "ownWork": "trade",
@@ -411,58 +399,95 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Ask Sol to read the seam beside you and name what the old counts mean by ending toward it, and set that against what the soundless gap keeps silent",
+          "label": "Offer to lay out rations and a way of crossing the reed-flats for a road that long, and see what Sol makes of it",
           "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
+          "subAttribute": "reason",
+          "axes": {
+            "chaos_order": 0.2
+          },
+          "difficulty": "normal",
           "against": null,
           "intentTags": [
-            "study",
-            "persuade",
-            "plan"
+            "plan",
+            "travel"
           ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "craftOff": "solved_route",
+          "_n": 2
+        },
+        {
+          "label": "Ask Marrow whether anything on that road is ending, and say the answer aloud for all three of you",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": "Marrow",
+          "askInDoubt": false,
+          "emergenceId": null,
+          "doneByCraft": "the_attended_end",
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          }
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 0
+        "health": 0,
+        "energy": 0,
+        "xp": 3
       },
       "ledgerEvents": [],
-      "questUpdates": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "journey-the_grief_house-169",
+          "note": "Maren drew the coastal road for Motet; Motet knows the name from her teacher but declined the road for now.",
+          "title": "",
+          "summary": "",
+          "giver": "",
+          "place": "",
+          "xpReward": 0
+        }
+      ],
       "scene": {
         "setting": "Afternoon on the worn sill of the Brine Stair, a dim, cold doorway at the foot of the east stair wall; the light has gone long and gold along the stone.",
         "room": "The Brine Stair",
         "npcsPresent": [
           {
             "name": "Sol Tidewell",
-            "state": "seated on the sill, the cord wound round her wrist, looking at the open notebook page"
+            "state": "seated on the sill at your shoulder, the cord stilled in her lap, watching the drawn road"
           },
           {
             "name": "Motet Tidewell",
-            "state": "on the stair below, the leaf and strap under her arm, her hand tight after declining to walk with Maren"
+            "state": "on the stair below, the leaf and strap under her arm, her eyes on the notebook page"
           },
           {
             "name": "Marrow",
-            "state": "on the stone at Maren's feet, watching the arcade and then Maren"
+            "state": "on the stone at your feet, watching the page and then you"
           }
         ],
         "objects": [
-          "Maren's open notebook with the Pale Reach, the soundless gap and the quiet wall",
-          "the tally-cord on Sol's wrist",
+          "Maren's open notebook with the coastal road and the Grief House drawn out",
+          "the tally-cord in Sol's lap",
           "the leaf and strap under Motet's arm",
           "the stair door standing open on its dim cold hollow"
         ],
@@ -474,31 +499,55 @@
         {
           "op": "update",
           "npcId": "motet-tidewell-brine-stair",
-          "here": "true",
-          "note": "Declined to walk any of the way with Maren; reads closings only at the Brine Stair sill and asked to be asked again once Maren knows which road.",
+          "here": true,
+          "note": "Admitted she knows the Grief House name from her teacher, who called it where closings were first read; declined the road itself.",
           "learned": [
-            "Will not leave the Brine Stair sill again this week unless the road is one she can walk"
-          ]
+            "knows the Grief House as the place her teacher said closings were first read, and knows no road to it"
+          ],
+          "relationshipDelta": 0,
+          "status": "active"
         },
         {
           "op": "update",
           "npcId": "sol-tidewell-old-counts",
-          "here": "true",
-          "note": "Named the soundless gap as the nearest of the unwalked roads, reachable before the lamps are lit."
+          "here": true,
+          "note": "Watched the road drawn and said nothing.",
+          "relationshipDelta": 0,
+          "status": "active"
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Motet Tidewell declined to walk any of the way with Maren, saying she reads closings only at the Brine Stair sill and has left it twice already this week, and asked to be asked again once Maren knows which road.",
+          "text": "Motet Tidewell told Maren that her teacher named the Grief House once, as the place where closings were first read before there was a stair to read them on; she knows no road to it and declined to walk the coastal road now.",
           "by": "Motet Tidewell",
           "to": "Maren Tollaway",
-          "at": "The Brine Stair"
+          "at": "The Brine Stair",
+          "seenBy": [
+            "Maren Tollaway",
+            "Sol Tidewell",
+            "Motet Tidewell",
+            "Marrow"
+          ]
         }
       ],
+      "codexUpdates": [
+        {
+          "topic": "the-grief-house",
+          "label": "Grief House",
+          "kind": "place",
+          "entityId": "the_grief_house",
+          "fact": "Motet Tidewell's teacher named it once as the place where closings were first read, before there was a stair to read them on; Maren has drawn the coastal road to it, near two months on foot.",
+          "links": [
+            "wellspring",
+            "motet-tidewell-brine-stair"
+          ]
+        }
+      ],
+      "threadOps": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a brief exchange on the sill"
+        "why": "drawing the road and a short exchange"
       },
       "sceneEnded": false,
       "_order": "cheap",
@@ -517,20 +566,20 @@
       "npcsPresent": [
         {
           "name": "Sol Tidewell",
-          "state": "seated on the sill, the cord wound round her wrist, looking at the open notebook page"
+          "state": "seated on the sill at your shoulder, the cord stilled in her lap, watching the drawn road"
         },
         {
           "name": "Motet Tidewell",
-          "state": "on the stair below, the leaf and strap under her arm, her hand tight after declining to walk with Maren"
+          "state": "on the stair below, the leaf and strap under her arm, her eyes on the notebook page"
         },
         {
           "name": "Marrow",
-          "state": "on the stone at Maren's feet, watching the arcade and then Maren"
+          "state": "on the stone at your feet, watching the page and then you"
         }
       ],
       "objects": [
-        "Maren's open notebook with the Pale Reach, the soundless gap and the quiet wall",
-        "the tally-cord on Sol's wrist",
+        "Maren's open notebook with the coastal road and the Grief House drawn out",
+        "the tally-cord in Sol's lap",
         "the leaf and strap under Motet's arm",
         "the stair door standing open on its dim cold hollow"
       ],
@@ -538,7 +587,7 @@
         "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-brine-stair",
       "name": "The Brine Stair",
@@ -550,7 +599,7 @@
     "day": 9,
     "hour": 16,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "marrow"
@@ -822,7 +871,6 @@
       },
       "relationship": 4,
       "history": [
-        "[d9] Spoke to Ysenkar at six paces: told her the leaf was opened where the hook was cut and the name said aloud, asked nothing of her, and began the count again when asked to say the fourth place.",
         "[d9] Said the count again at six paces, stopped at the gap, and drew breath to answer Ysenkar's question about the fourth place.",
         "[d9] Answered Ysenkar at six paces: she leaves the fourth place empty, and Sol keeps it so at the sill.",
         "[d9] Stood silent beside Maren while Ysenkar answered that the keeping is allowed to stop.",
@@ -831,17 +879,18 @@
         "[d9] Named the soundless gap at the arcade's far end as the road Maren has never drawn.",
         "[d9] Said nothing while Sol named the Pale Reach; her hand tightened on the leaf and strap.",
         "[d9] Went still at the mention of the Grief House and said nothing.",
-        "[d9] Declined to walk any of the way with Maren; reads closings only at the Brine Stair sill and asked to be asked again once Maren knows which road."
+        "[d9] Declined to walk any of the way with Maren; reads closings only at the Brine Stair sill and asked to be asked again once Maren knows which road.",
+        "[d9] Admitted she knows the Grief House name from her teacher, who called it where closings were first read; declined the road itself."
       ],
       "knownFacts": [
-        "Asked that the first keeper's name be held by what is done and left unwritten",
         "Will not ask Ysenkar to come back or to call the closing right; will leave it as it was left",
         "Aubade says Ysenkar asked the tide's hour at the shingle bend on the strand road",
         "walks toward the shape by her own choice, not led",
         "Ysenkar set the strap down for whoever came next and did not expect it to be Motet",
         "Told Ysenkar that Sol also stops where she stops, so the count is carried by two, one short",
         "Told Maren the soundless gap is the one doorway in the city where the grief doesn't carry, and that nobody goes through it",
-        "Will not leave the Brine Stair sill again this week unless the road is one she can walk"
+        "Will not leave the Brine Stair sill again this week unless the road is one she can walk",
+        "knows the Grief House as the place her teacher said closings were first read, and knows no road to it"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -858,7 +907,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 73,
+      "met": 74,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -1413,7 +1462,6 @@
       },
       "relationship": -2,
       "history": [
-        "[d7] Watched Motet fail to place the mark; lifted the cord an inch and set it down.",
         "[d7] Dozed upright on the sill through the night beside Maren, count left unfinished.",
         "[d8] Stayed at the Brine Stair sill to keep the incomplete count while Maren and Motet go up to the chamber.",
         "[d9] Maren came back to the sill and told her she and Motet are crossing to look for Ysenkar; Sol said she will keep the sill and the count stays one short until one of them says otherwise.",
@@ -1422,7 +1470,8 @@
         "[d9] Named the seam past the ledger desks, where the quiet wall tilts east, as the road the old counts all end toward.",
         "[d9] Answered Maren's press for what lies outside the walls: the three land roads out of Wellspring, and the inland reed-flat road toward the Pale Reach.",
         "[d9] Told Maren the Grief House lies about nineteen days outward and spinward, that no one she knows has walked it, and that she has never heard an old count end toward it.",
-        "[d9] Named the soundless gap as the nearest of the unwalked roads, reachable before the lamps are lit."
+        "[d9] Named the soundless gap as the nearest of the unwalked roads, reachable before the lamps are lit.",
+        "[d9] Watched the road drawn and said nothing."
       ],
       "knownFacts": [
         "Maren read the sheet and spoke to the kept one herself in the chamber, and the room took it",
@@ -1454,7 +1503,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 54,
+      "met": 55,
       "regard": {
         "days": [
           3,
@@ -4471,7 +4520,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 85,
+    "turnsSinceOffer": 86,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -9743,11 +9792,13 @@
         "label": "Grief House",
         "kind": "place",
         "facts": [
-          "[d9] Sol Tidewell says the Grief House lies outward and spinward of Wellspring, about nineteen days' walk, and that the Threnodists' first house stood there before the halls; no one she knows has walked it, and the old counts do not end toward it."
+          "[d9] Sol Tidewell says the Grief House lies outward and spinward of Wellspring, about nineteen days' walk, and that the Threnodists' first house stood there before the halls; no one she knows has walked it, and the old counts do not end toward it.",
+          "[d9] Motet Tidewell's teacher named it once as the place where closings were first read, before there was a stair to read them on; Maren has drawn the coastal road to it, near two months on foot."
         ],
         "links": [
           "wellspring",
-          "sol-tidewell-old-counts"
+          "sol-tidewell-old-counts",
+          "motet-tidewell-brine-stair"
         ],
         "aliases": [],
         "createdDay": 9,
@@ -10372,18 +10423,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.67588556942108,
-    "risky": 1.1765332733909464,
-    "social": 24.39279251908558,
-    "cautious": 15.777392219278934,
-    "strategic": 6.538604515570346,
-    "generous": 10.798308497973448,
-    "craft": 0.691582678682031,
-    "carousing": 0.04328077526805354,
-    "patient": 0.43586867047209715,
-    "devotion": 0.13280766134798722,
-    "amorous": 0.8215547633370478,
-    "physical": 0.13532082603784878
+    "cerebral": 22.133988430185553,
+    "risky": 1.1471199415561726,
+    "social": 25.782972706108442,
+    "cautious": 15.38295741379696,
+    "strategic": 6.3751394026810875,
+    "generous": 10.528350785524111,
+    "craft": 0.6742931117149803,
+    "carousing": 0.0421987558863522,
+    "patient": 0.4249719537102947,
+    "devotion": 0.12948746981428752,
+    "amorous": 0.8010158942536216,
+    "physical": 0.13193780538690256
   },
   "aptitudes": [
     "silver_tongue",
@@ -10394,7 +10445,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 212,
+  "actionCount": 213,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10696,8 +10747,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797447396755,
-  "rev": 930,
+  "updatedAt": 1797447419120,
+  "rev": 931,
   "corrections": [
     {
       "kind": "purse",
@@ -13830,6 +13881,20 @@
         "motet-tidewell-brine-stair",
         "marrow"
       ]
+    },
+    {
+      "id": "f195",
+      "text": "Motet Tidewell told Maren that her teacher named the Grief House once, as the place where closings were first read before there was a stair to read them on; she knows no road to it and declined to walk the coastal road now.",
+      "day": 9,
+      "subjectId": null,
+      "by": "Motet Tidewell",
+      "to": "Maren Tollaway",
+      "at": "The Brine Stair",
+      "saw": [
+        "sol-tidewell-old-counts",
+        "motet-tidewell-brine-stair",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -14523,13 +14588,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T18:54:42.772Z",
+      "lastAt": "2026-12-16T18:56:58.926Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 221
+      "beats": 222
     }
   ],
-  "_sincePair": 19,
+  "_sincePair": 20,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -14538,28 +14603,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Keep your three paces and stay silent behind her as she walks toward the shape",
-      "summary": "Maren kept her three paces and her silence behind Motet as she walked the shingle toward the seated figure at the water's edge.",
-      "narration": "You hold your three paces and say nothing. Motet goes down the shingle with the leaf and strap under her arm, and the stones grind under her boots at the same even pace the whole way. The tide-wash slides up ahead of her, thins to nothing and draws back, and she walks through the wet edge of it without breaking step.\n\nThe low dark shape at the water sorts itself as you close. It is a person sitting on a flat rock with the sea at their feet, in a grey coat gone black along the hem with salt. They sit with their back to you, still, facing the turning tide. Marrow stops hopping beside you and walks the last stretch on foot, wings folded tight. Gulls on the stones ahead lift and resettle further along.\n\nTwenty paces out, Motet's lips make the six and the four, and nothing after. The person on the rock does not turn their head. One hand lifts from their knee and settles again, the way a hand does when it has heard something it expected. The wash comes up, thins and draws back.",
-      "at": "2026-12-16T14:54:02.227Z",
-      "day": 9,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Stay where you are, three paces behind, and let Motet walk the last stretch alone",
       "summary": "Maren held her three paces and let Motet walk the last stretch of shingle alone; Motet stopped six paces from the seated figure and said nothing yet.",
@@ -14698,20 +14741,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 214,
-    "choices": 213,
-    "characterDeltas": 184,
-    "scene": 213,
-    "npcUpdates": 184,
-    "codexUpdates": 104,
+    "sceneSummary": 215,
+    "choices": 214,
+    "characterDeltas": 185,
+    "scene": 214,
+    "npcUpdates": 185,
+    "codexUpdates": 105,
     "placeUpdates": 50,
-    "timeOps": 185,
-    "sceneEnded": 191,
-    "questUpdates": 74,
+    "timeOps": 186,
+    "sceneEnded": 192,
+    "questUpdates": 75,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 164,
+    "factUpdates": 165,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -14720,10 +14763,10 @@
     "moveTo": 29,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 167,
+    "_tags": 168,
     "ledgerEvents": 5,
     "_beats": 16,
-    "_order": 163,
+    "_order": 164,
     "names": 126,
     "debtOps": 1,
     "threadOps": 39,
@@ -14734,7 +14777,7 @@
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 214,
+  "_opTurns": 215,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T18:52:09.231Z",
@@ -14844,13 +14887,13 @@
     ]
   },
   "skillUses": {
-    "persuade": 51,
+    "persuade": 52,
     "careful": 103,
     "study": 72,
     "scout": 24,
     "travel": 47,
     "help": 40,
-    "rapport": 22,
+    "rapport": 23,
     "craft": 4,
     "plan": 20,
     "obey": 1,
@@ -14860,7 +14903,7 @@
     "heal": 2,
     "give": 6,
     "rescue": 2,
-    "investigate": 47,
+    "investigate": 48,
     "discipline": 2,
     "gamble": 2,
     "risky": 8,
@@ -15204,7 +15247,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 217,
+    "read": 218,
     "found": 2,
     "last": [
       {
@@ -15455,19 +15498,19 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 4,
-  "_safeFor": 0,
+  "_ideaAgo": 0,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 194,
-    "choices": 734,
-    "fitting": 481,
-    "hardestFits": 156,
+    "turns": 195,
+    "choices": 737,
+    "fitting": 482,
+    "hardestFits": 157,
     "hard": 169,
-    "withCompany": 194,
-    "theirs": 47,
+    "withCompany": 195,
+    "theirs": 48,
     "reach": 6,
     "against": 3,
-    "craftOff": 2,
+    "craftOff": 4,
     "listsAgainst": 3
   },
   "_choiceLed": [
@@ -17294,11 +17337,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
-    {
       "tagged": 1,
       "said": 1,
       "bad": 0
@@ -17556,6 +17594,14 @@
       "bare": [
         "Motet"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -17581,15 +17627,15 @@
         "against": 2
       },
       "cheap": {
-        "turns": 100,
-        "costed": 100,
-        "plain": 2209215,
-        "kept": 1616789,
+        "turns": 101,
+        "costed": 101,
+        "plain": 2234856,
+        "kept": 1635980,
         "checked": 100,
-        "read": 4764053,
+        "read": 4810070,
         "out": 4,
-        "midCosted": 6,
-        "midKept": 4281
+        "midCosted": 7,
+        "midKept": 23472
       }
     },
     "pairs": [
@@ -19976,10 +20022,10 @@
         "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
       ],
       "day": 8,
-      "beats": 8,
+      "beats": 9,
       "at": "wellspring",
       "room": "The Broken Shelf",
-      "on": true,
+      "on": false,
       "seen": 9,
       "is": "mystery",
       "answer": "The gap in the old wall was cut to seal what lies behind it—a second keeping, set whole and finished by the first keeper before they walked down the cold side of the hill. It was made as a finished work, not a place to tend. The first keeper needed to leave two keepings, not one: the chamber above holds what must be witnessed in silence; what lies behind the wall holds what must never be opened.",
@@ -20015,7 +20061,11 @@
       },
       "since": 8,
       "filed": 46,
-      "nag": 2
+      "nag": 3,
+      "over": {
+        "day": 9,
+        "by": "let go"
+      }
     },
     {
       "id": "m79",
@@ -20393,7 +20443,7 @@
   ],
   "_caseNo": 86,
   "_wordsTold": {
-    "tellings": 163,
+    "tellings": 164,
     "said": 8,
     "bare": 8,
     "words": {
@@ -20540,7 +20590,7 @@
     "clues": 30,
     "loose": 3,
     "answered": 20,
-    "letGo": 2,
+    "letGo": 3,
     "left": 0,
     "cold": 1,
     "moved": 7,
@@ -20548,14 +20598,6 @@
     "read": 282385,
     "wrote": 85053,
     "log": [
-      {
-        "day": 6,
-        "id": "m53",
-        "ask": "whether anyone keeps the daily asking at the sill",
-        "is": "over",
-        "by": "told",
-        "beats": 0
-      },
       {
         "day": 6,
         "id": "m54",
@@ -20786,6 +20828,14 @@
         "is": "over",
         "by": "told",
         "beats": 7
+      },
+      {
+        "day": 9,
+        "id": "m78",
+        "ask": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House",
+        "is": "over",
+        "by": "let go",
+        "beats": 9
       }
     ],
     "bent": 16
@@ -20825,9 +20875,12 @@
       "the-thin-door": {
         "n": 3,
         "over": true
+      },
+      "journey-the_grief_house-169": {
+        "n": 0
       }
     },
-    "n": 154,
+    "n": 155,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 156,
     "asked": 154,
@@ -21478,14 +21531,6 @@
       "fixed": 0,
       "flag": 1,
       "odd": [
-        "The Brine Stair"
-      ]
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 1,
-      "odd": [
         "Aubade's winch"
       ]
     },
@@ -21556,6 +21601,11 @@
       "odd": [
         "Brine Stair"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -21786,11 +21836,8 @@
       }
     }
   },
-  "_lastToldAt": 1797447282630,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "_lastToldAt": 1797447418828,
+  "_questMatchNotes": [
+    "(couldn't match a quest for \"journey-the_grief_house-169\" — not applied)"
+  ]
 }

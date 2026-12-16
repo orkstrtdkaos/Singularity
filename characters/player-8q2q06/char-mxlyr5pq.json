@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 9,
-  "xp": 843,
+  "xp": 848,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -101,8 +101,8 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.05613570278571195,
-    "falsehood_truth": 0.27082540075056694,
+    "emotional_logical": 0.043328917646426345,
+    "falsehood_truth": 0.2872841307130386,
     "concrete_abstract": 0.02743095672921851,
     "death_life": 0.0813958979319232,
     "violence_peace": 0.048401178391015626,
@@ -298,99 +298,86 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "\"You went quiet when I asked who came first, Motet. If there was never a name, tell me that. I'd sooner carry an honest blank than a guess.\" I keep my eyes on her hand and not her face.",
+        "summary": "Maren asked Motet outright whether the first keeper ever had a name; Motet admitted she was told one existed and was deliberately not given it, and that Ysenkar called the question right but the answer not hers to find.",
+        "narration": "Motet's palm stays where it is. For a while she looks at the sill, and the only sound is the tide working at the foot of the stair and a lamp-flame ticking somewhere above. You keep your eyes on her hand, the way you said you would, and the hand tells you more than her face would: the fingers press down once, hard, then ease.\n\n\"I was told there was a name,\" she says. \"Not the name itself. That there was one, and that it was set down, and that the setting-down was the whole of the keeping. Ysenkar said her own teacher said it the same way. Somewhere in the line somebody decided a name was not what the count carried.\" She still does not look up. \"I didn't tell you that before because I was not sure I should have it either. I asked her once. She said the question was the right one and the answer was not mine to find.\"\n\nSol has gone very still with the slack cord across her knees. \"She never said that to me,\" she says, and it is not quite an accusation. Marrow turns its head toward her, then back to you, and settles on the sill with its feet drawn in. Motet lifts her palm from the stone at last and looks at the pale worn place under it. \"So it isn't a blank. It's a name that was kept from us on purpose, or kept so well it went. I can't tell you which. I'd sooner you carried that than a guess.\"",
+        "degree": "success",
+        "at": "2026-12-16T00:53:42.654Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You ask Marrow to read the sill under Motet's palm, and it hops down from the lip of the stone without a sound, as if it had been waiting to be asked. It sets one foot near the edge of her hand and lowers its head. The eye, calm as ever, goes half-lidded. For a breath the stair is very quiet: the tide below, a lamp-flame ticking above, Sol's cord shifting once against her knee.\n\nThen Marrow lifts its head, shakes it, and tries again. The beak taps the sill, twice, near the pale worn place at the sill's centre. Whatever it is reaching for does not come up. It tilts toward you the way it does when it has nothing to say and wants you to know it is not hiding something. You read the answer in the set of its feathers: the sill is too worn, too walked, too many hands and heels laid on it for one old keeping to be picked out from the rest. What was kept here first has been trodden under all that came after.\n\nMotet has not moved her palm. She watched the bird the whole time, and now she watches you. \"It's a doorstep,\" she says, not unkindly. \"Everyone who ever came down the stair has stood on it.\" Beside her Sol lifts the slack cord an inch off her knee and lets it fall, and says nothing, which is its own way of saying she hoped.",
-      "sceneSummary": "Maren asked Marrow to read the Brine Stair sill for what was kept there first; the sill was too worn by years of feet to give it up.",
+      "narration": "Motet's palm stays where it is. For a while she looks at the sill, and the only sound is the tide working at the foot of the stair and a lamp-flame ticking somewhere above. You keep your eyes on her hand, the way you said you would, and the hand tells you more than her face would: the fingers press down once, hard, then ease.\n\n\"I was told there was a name,\" she says. \"Not the name itself. That there was one, and that it was set down, and that the setting-down was the whole of the keeping. Ysenkar said her own teacher said it the same way. Somewhere in the line somebody decided a name was not what the count carried.\" She still does not look up. \"I didn't tell you that before because I was not sure I should have it either. I asked her once. She said the question was the right one and the answer was not mine to find.\"\n\nSol has gone very still with the slack cord across her knees. \"She never said that to me,\" she says, and it is not quite an accusation. Marrow turns its head toward her, then back to you, and settles on the sill with its feet drawn in. Motet lifts her palm from the stone at last and looks at the pale worn place under it. \"So it isn't a blank. It's a name that was kept from us on purpose, or kept so well it went. I can't tell you which. I'd sooner you carried that than a guess.\"",
+      "sceneSummary": "Maren asked Motet outright whether the first keeper ever had a name; Motet admitted she was told one existed and was deliberately not given it, and that Ysenkar called the question right but the answer not hers to find.",
       "choices": [
         {
-          "label": "Quiet the room, so what Motet fears about the nameless line can be said aloud without the stair taking it up",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
+          "label": "Ask Sol what the old counts do at the fourth band if a name was meant to go there",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
           "difficulty": "normal",
-          "opposedDifficulty": null,
           "intentTags": [
-            "calm",
-            "comfort"
+            "study",
+            "careful"
           ],
-          "abilityId": "quiet_the_room",
+          "abilityId": null,
           "spend": "conserve",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
-          "_n": 2
-        },
-        {
-          "label": "Ask Sol whether the fourth band of her count has ever felt like it was being held back for someone, and listen for what she wants it to mean",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "comfort",
-            "study"
-          ],
-          "abilityId": "the_true_feeling",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Sit with them a while and keep the count's silence with them, saying nothing until one of them does",
+          "label": "Ask Motet whether the line ever meant for somebody alive to find it, or only to keep counting",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": false,
+          "_n": 2
+        },
+        {
+          "label": "Leave it as it is, thank them both, and sit with the count until the lamps burn low",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": 0.3
+          },
           "difficulty": "easy",
-          "opposedDifficulty": null,
           "intentTags": [
             "comfort",
             "devote"
           ],
           "abilityId": null,
           "spend": "conserve",
-          "energyCost": null,
           "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 3
         },
         {
-          "label": "Draw the whole sill, lintel and stair-foot together, and lay it over your four rings to see whether the doorway itself carries the count's shape",
+          "label": "Lay the Writing Case's copied spiral beside the sill and look for where a name would sit",
           "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
+          "subAttribute": "reason",
+          "axes": {
+            "concrete_abstract": 0.3
+          },
+          "difficulty": "normal",
           "intentTags": [
             "study",
             "plan"
           ],
           "abilityId": "pattern_sense",
           "spend": "standard",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
           "_n": 1
         }
       ],
@@ -408,15 +395,15 @@
         "npcsPresent": [
           {
             "name": "Sol Tidewell",
-            "state": "seated on the sill with the tally-cord slack across her knees, count stopped, watching you"
+            "state": "seated on the sill with the tally-cord slack across her knees, still, looking at Motet"
           },
           {
             "name": "Motet Tidewell",
-            "state": "seated beside her with her palm flat on the sill stone, watching you after the bird's reading came to nothing"
+            "state": "seated beside her, palm lifted from the sill, looking at the worn pale place on the stone"
           },
           {
             "name": "Marrow",
-            "state": "on the sill by Motet's hand, head turned toward you, having failed to read the worn stone"
+            "state": "on the sill with its feet drawn in, head turned toward Maren"
           }
         ],
         "objects": [
@@ -428,7 +415,6 @@
         "threads": [
           "the held patience at the opened seam, and what it wants now",
           "Ysenkar's silence at the basin",
-          "what Marrow would not read in the chamber",
           "who the first keeper was, and whether anyone alive can name them"
         ]
       },
@@ -437,25 +423,60 @@
           "op": "update",
           "npcId": "motet-tidewell-brine-stair",
           "here": true,
-          "note": "Watched Marrow fail to read the sill and told Maren it is only a doorstep, trodden by everyone.",
+          "note": "Admitted she was told the first keeper had a name that was deliberately withheld, and chose to give Maren that rather than a guess.",
           "learned": [
-            "the sill cannot be read for its first keeping; it is too walked"
-          ]
+            "Was told by Ysenkar that the first keeper's name existed and was set down, and that the question was the right one but the answer was not hers to find"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "did": "you asked for an honest blank over a guess and kept your eyes off her face while she decided"
+          }
         },
         {
           "op": "update",
           "npcId": "sol-tidewell-old-counts",
           "here": true,
-          "note": "Lifted the slack cord an inch and let it fall when the sill gave nothing; said nothing."
+          "note": "Heard Motet say Ysenkar told her something Sol was never told, and said so quietly.",
+          "learned": [
+            "Ysenkar never told her that the first keeper's name was withheld on purpose"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Settled on the sill, watching Maren, after the name was spoken of as kept."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Marrow tried to read the Brine Stair sill under Motet's palm for what was kept there first and could not: the sill is too worn by years of feet for any first keeping to be picked out.",
-          "by": "Marrow",
-          "to": "the Brine Stair sill",
+          "text": "Motet Tidewell told Maren that she was taught the first keeper had a name that was set down and then deliberately kept from the line, and that Ysenkar called Maren's kind of question the right one but said the answer was not Motet's to find.",
+          "by": "Motet Tidewell",
+          "to": "Maren Tollaway",
           "at": "The Brine Stair"
+        }
+      ],
+      "placeUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Motet Tidewell says the first keeper had a name that was set down and then deliberately withheld from the line; she was told by Ysenkar that the question was right and the answer was not hers to find.",
+          "links": [
+            "motet-tidewell-brine-stair",
+            "ysenkar-vael",
+            "wellspring"
+          ]
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "clue",
+          "id": "m70",
+          "clue": 2
         }
       ],
       "timeOps": {
@@ -463,27 +484,14 @@
         "why": "a quiet exchange on the sill"
       },
       "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        }
-      ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 2,
+        "tagged": 0,
         "said": 2,
-        "bare": [],
+        "bare": [
+          "Ysenkar",
+          "Motet"
+        ],
         "bad": 0
       }
     },
@@ -493,15 +501,15 @@
       "npcsPresent": [
         {
           "name": "Sol Tidewell",
-          "state": "seated on the sill with the tally-cord slack across her knees, count stopped, watching you"
+          "state": "seated on the sill with the tally-cord slack across her knees, still, looking at Motet"
         },
         {
           "name": "Motet Tidewell",
-          "state": "seated beside her with her palm flat on the sill stone, watching you after the bird's reading came to nothing"
+          "state": "seated beside her, palm lifted from the sill, looking at the worn pale place on the stone"
         },
         {
           "name": "Marrow",
-          "state": "on the sill by Motet's hand, head turned toward you, having failed to read the worn stone"
+          "state": "on the sill with its feet drawn in, head turned toward Maren"
         }
       ],
       "objects": [
@@ -513,11 +521,10 @@
       "threads": [
         "the held patience at the opened seam, and what it wants now",
         "Ysenkar's silence at the basin",
-        "what Marrow would not read in the chamber",
         "who the first keeper was, and whether anyone alive can name them"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-brine-stair",
       "name": "The Brine Stair",
@@ -529,7 +536,7 @@
     "day": 7,
     "hour": 22,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -788,7 +795,6 @@
       },
       "relationship": -3,
       "history": [
-        "[d4] Gave Maren the four places the tide-gossip sends Ysenkar, unsworn, and said a story that will not change may be one somebody is keeping still.",
         "[d6] read Maren's partial count and the line that the last knot was tied shut on purpose; her hand went still",
         "[d6] Told plainly that Ysenkar will not return and that the unfinished count was left on purpose; she showed relief under the stillness.",
         "[d6] Handed the cord to Sol and agreed to read the sill while Sol keeps the count to the fourth band.",
@@ -797,17 +803,18 @@
         "[d7] Sat beside Sol on the sill reading the stone as Maren came to the door at dusk.",
         "[d7] Heard Maren's account; named the slowing as not a stopping, then looked toward the stair door.",
         "[d7] Answered Maren's question about the first keeper with what she was taught and no more; kept her palm on the sill while she spoke.",
-        "[d7] Watched Marrow fail to read the sill and told Maren it is only a doorstep, trodden by everyone."
+        "[d7] Watched Marrow fail to read the sill and told Maren it is only a doorstep, trodden by everyone.",
+        "[d7] Admitted she was told the first keeper had a name that was deliberately withheld, and chose to give Maren that rather than a guess."
       ],
       "knownFacts": [
-        "Named the salt-works, the chain-ferry landing, the old counting-house and the water end as the four places the gossip sends Ysenkar",
         "Ysenkar finished the cord and left it at the water end with her coat",
         "Knows now that Ysenkar chose not to come back and left the count unfinished deliberately",
         "Will share the keeping of the count with Sol and leave the silence where Ysenkar left it",
         "Believes the old counts run opposite the rings and that Corvane has read the pages from before the halls",
         "The air in the cleft slowed but did not stop after Maren spoke to the kept one",
         "Was taught the reading of closings by Ysenkar, who was taught by someone Ysenkar never named; the line runs back past the halls and every teacher called the first one only 'the hand that stopped…",
-        "the sill cannot be read for its first keeping; it is too walked"
+        "the sill cannot be read for its first keeping; it is too walked",
+        "Was told by Ysenkar that the first keeper's name existed and was set down, and that the question was the right one but the answer was not hers to find"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -824,7 +831,7 @@
         "locationId": "wellspring",
         "day": 7
       },
-      "met": 28,
+      "met": 29,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -1386,7 +1393,6 @@
       },
       "relationship": -3,
       "history": [
-        "[d5] Left holding the sill alone at your request, with her thumb moving once on the stone.",
         "[d6] matched Maren's figures to her own count up to the place it has always stopped, and laid a finger on it",
         "[d6] Told plainly that Ysenkar will not return; the place her count stops is no longer a flaw to hide.",
         "[d6] Took the cord from Motet and named the fourth band as where her part ends and theirs begins.",
@@ -1395,17 +1401,18 @@
         "[d7] Sat on the Brine Stair sill with the cord, counting low, when Maren came back down at dusk.",
         "[d7] Heard from Maren that the room took the naming and the air slowed; stopped her count to listen.",
         "[d7] Kept her count stopped and listened while Motet answered; did not interrupt.",
-        "[d7] Lifted the slack cord an inch and let it fall when the sill gave nothing; said nothing."
+        "[d7] Lifted the slack cord an inch and let it fall when the sill gave nothing; said nothing.",
+        "[d7] Heard Motet say Ysenkar told her something Sol was never told, and said so quietly."
       ],
       "knownFacts": [
-        "Maren will not cross but will stand at the sill and ask it each day",
         "Her count runs out at the same place every time and may have been stopped on purpose.",
         "She has begun to suspect the place where her count stops was left that way on purpose.",
         "Maren's count agrees with hers up to the fourth band",
         "Knows now that the stopped count was left unfinished on purpose, and that Ysenkar is not coming back",
         "Her count was never a flaw in her; it stops where Ysenkar's part of the work ended",
         "Maren read the sheet and spoke to the kept one herself in the chamber, and the room took it",
-        "Learned from Motet's answer that the old counts have never had a first teacher's name attached to them"
+        "Learned from Motet's answer that the old counts have never had a first teacher's name attached to them",
+        "Ysenkar never told her that the first keeper's name was withheld on purpose"
       ],
       "skillsObserved": [
         "counts a ring's bands by their wind",
@@ -1427,7 +1434,7 @@
         "locationId": "wellspring",
         "day": 7
       },
-      "met": 44,
+      "met": 45,
       "regard": {
         "days": [
           3,
@@ -4220,7 +4227,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 27,
+    "turnsSinceOffer": 28,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -9215,7 +9222,8 @@
           "[d7] Corvane wrote the broken word of the pre-hall sheet in as 'told' (his reading, in the old hand's habit): the second keeper's work is to stay and count one short so the kept one is 'never told' it is alone. With Marrow's word that nobody has spoken to it, Corvane doubted the silence was a kindness.",
           "[d7] Inside the chamber, Marrow would not read whether the keeping had shifted after the sheet was read aloud; it started, stopped, and turned its back on the pit, so whether it cannot or will not is not known.",
           "[d7] Maren told the kept one aloud, in her own words, that someone is still counting; the chamber took the naming without a spoken answer, and the cold air slowed.",
-          "[d7] The line of teaching in Wellspring runs from Ysenkar back to a hand she never named; the keepers' name for the first keeper is only 'the hand that stopped counting short', and no personal name survives."
+          "[d7] The line of teaching in Wellspring runs from Ysenkar back to a hand she never named; the keepers' name for the first keeper is only 'the hand that stopped counting short', and no personal name survives.",
+          "[d7] Motet Tidewell says the first keeper had a name that was set down and then deliberately withheld from the line; she was told by Ysenkar that the question was right and the answer was not hers to find."
         ],
         "links": [
           "pell-anselm",
@@ -10090,18 +10098,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.696896118462565,
-    "risky": 1.8934433740923604,
-    "social": 22.295168308611295,
-    "cautious": 19.3109957773335,
-    "strategic": 7.781389559771167,
-    "generous": 8.933727646405707,
-    "craft": 0.06425115906656387,
-    "carousing": 0.18794350461742135,
-    "patient": 1.8927268509889148,
-    "devotion": 0.5767072599600154,
-    "amorous": 1.1418320316362498,
-    "physical": 0.5876204882136226
+    "cerebral": 30.929473715501,
+    "risky": 1.8461072897400514,
+    "social": 22.737789100896013,
+    "cautious": 19.828220882900162,
+    "strategic": 7.586854820776888,
+    "generous": 8.710384455245563,
+    "craft": 0.06264488008989977,
+    "carousing": 0.1832449170019858,
+    "patient": 1.845408679714192,
+    "devotion": 0.562289578461015,
+    "amorous": 1.1132862308453435,
+    "physical": 0.572929976008282
   },
   "aptitudes": [
     "strategist",
@@ -10113,7 +10121,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 154,
+  "actionCount": 155,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10415,8 +10423,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382397181,
-  "rev": 688,
+  "updatedAt": 1797382422654,
+  "rev": 689,
   "corrections": [
     {
       "kind": "purse",
@@ -12794,6 +12802,20 @@
         "motet-tidewell-brine-stair",
         "marrow"
       ]
+    },
+    {
+      "id": "f144",
+      "text": "Motet Tidewell told Maren that she was taught the first keeper had a name that was set down and then deliberately kept from the line, and that Ysenkar called Maren's kind of question the right one but said the answer was not Motet's to find.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Motet Tidewell",
+      "to": "Maren Tollaway",
+      "at": "The Brine Stair",
+      "saw": [
+        "sol-tidewell-old-counts",
+        "motet-tidewell-brine-stair",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -13483,13 +13505,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T00:53:14.891Z",
+      "lastAt": "2026-12-16T00:53:42.461Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 163
+      "beats": 164
     }
   ],
-  "_sincePair": 24,
+  "_sincePair": 25,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -13498,29 +13520,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I put the pencil down and tell Corvane plainly what is out there, because he asked to be told: the round chamber, the hollow worn by somebody standing, the hook cut in the wall and the pit at its end with nothing in it. Then I ask Corvane to finish the broken last word for me, from the way this hand makes its letters.",
-      "summary": "Maren told Corvane what lies in the chamber above the salt-works and asked him to finish the broken last word of the pre-hall sheet; he read it as 'told', declined to write it in, and judged the break deliberate.",
-      "narration": "You put the pencil down and tell him plainly, the way you would walk a stranger through a house: the cut in the hillside with the cold air coming out of it, the groove in its floor, the round chamber no wider than a shed. The hollow worn by someone standing, feet toward the mouth. The hook in the wall and the pit at the end of it, clean, with nothing in it. Corvane listens without writing. When you reach the pit his finger stops on the sheet, and stays there.\n\nThen you ask him to finish the last word. He draws the sheet nearer and looks at the broken stroke a long while, at how the hand lifts its pen and where it leans before the stroke goes. \"This hand closes its words from the inside,\" he says. \"The bowl first, then the tail. Here it stopped with the bowl open.\" He sets his nib a hair above the paper, not touching. \"It begins like the word for *alone*. And it has the long tail of the word for *told*. I'd put it at *told*, and I won't write it in. I think the writer was breaking off on purpose: *the one kept is never told it is alone.*\"\n\nHe lays the sheet down beside your drawing of the hook, where the open bowl of the last letter sits near the open end of the line you copied from the wall. Marrow hops from the notebook's corner to the desk, looks at the broken word, then at the pit on your page, and clacks its beak once, softly. Corvane doesn't look up. \"Somebody has kept this a very long time,\" he says. \"I'd like to know whether anybody has told them.\"\n\n*You feel it settle into you — a new steadiness. (Level 9: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and a skill point.)*",
-      "degree": "success",
-      "at": "2026-12-15T22:51:08.584Z",
-      "day": 7,
-      "names": [
-        {
-          "k": "p",
-          "id": "corvane-ledgerlow",
-          "name": "Corvane Ledgerlow",
-          "said": "Corvane",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "Ask Marrow whether the one kept in the chamber can be told anything, or only tended",
       "summary": "Maren asked Marrow whether the one kept in the chamber can be told anything; Marrow answered that it is tended in two places and has only been heard, never spoken to, and Corvane, hearing it, set down his pen and said the count may have been a rule about silence all along.",
@@ -13696,20 +13695,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 156,
-    "choices": 155,
-    "characterDeltas": 139,
-    "scene": 155,
-    "npcUpdates": 132,
-    "codexUpdates": 82,
+    "sceneSummary": 157,
+    "choices": 156,
+    "characterDeltas": 140,
+    "scene": 156,
+    "npcUpdates": 133,
+    "codexUpdates": 83,
     "placeUpdates": 37,
-    "timeOps": 130,
-    "sceneEnded": 137,
+    "timeOps": 131,
+    "sceneEnded": 138,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 6,
-    "factUpdates": 120,
+    "factUpdates": 121,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -13718,20 +13717,20 @@
     "moveTo": 17,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 109,
+    "_tags": 110,
     "ledgerEvents": 3,
     "_beats": 11,
-    "_order": 105,
+    "_order": 106,
     "names": 83,
     "debtOps": 1,
-    "threadOps": 24,
-    "_suggest": 14,
+    "threadOps": 25,
+    "_suggest": 15,
     "gambitApt": 2,
     "deeds": 1,
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 156,
+  "_opTurns": 157,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T00:53:15.402Z",
@@ -13841,8 +13840,8 @@
     ]
   },
   "skillUses": {
-    "persuade": 39,
-    "careful": 81,
+    "persuade": 40,
+    "careful": 82,
     "study": 63,
     "scout": 17,
     "travel": 30,
@@ -13857,7 +13856,7 @@
     "heal": 2,
     "give": 5,
     "rescue": 1,
-    "investigate": 32,
+    "investigate": 33,
     "discipline": 1,
     "gamble": 2,
     "risky": 6,
@@ -14132,7 +14131,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 159,
+    "read": 160,
     "found": 2,
     "last": [
       {
@@ -14384,22 +14383,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 4,
-  "_safeFor": 0,
+  "_ideaAgo": 5,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 136,
-    "choices": 510,
-    "fitting": 316,
-    "hardestFits": 109,
+    "turns": 137,
+    "choices": 514,
+    "fitting": 319,
+    "hardestFits": 110,
     "hard": 127,
-    "withCompany": 136,
+    "withCompany": 137,
     "theirs": 36,
     "reach": 5
   },
   "_choiceLed": [
-    "the_attended_end",
     "",
-    "quiet_the_room"
+    "quiet_the_room",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -16010,15 +16009,6 @@
   "_nameTags": [
     {
       "tagged": 0,
-      "said": 2,
-      "bad": 0,
-      "bare": [
-        "Storm-Glass",
-        "Aubade"
-      ]
-    },
-    {
-      "tagged": 0,
       "said": 1,
       "bad": 0,
       "bare": [
@@ -16262,6 +16252,15 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Ysenkar",
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -16287,12 +16286,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 42,
-        "costed": 42,
-        "plain": 901918,
+        "turns": 43,
+        "costed": 43,
+        "plain": 923798,
         "kept": 761528,
         "checked": 42,
-        "read": 1852972,
+        "read": 1917177,
         "out": 1
       }
     },
@@ -16568,7 +16567,7 @@
       "beats": 0,
       "at": "wellspring",
       "room": "The Ledger Desks",
-      "on": true,
+      "on": false,
       "seen": 7,
       "is": "owed"
     },
@@ -17652,7 +17651,7 @@
         "the held patience at the opened seam, and what it wants now"
       ],
       "day": 6,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "room": "The Water End Basin",
       "on": true,
@@ -18311,7 +18310,7 @@
         "Ysenkar's silence at the basin"
       ],
       "day": 7,
-      "beats": 2,
+      "beats": 3,
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
@@ -18363,7 +18362,7 @@
         "who the first keeper was, and whether anyone alive can name them"
       ],
       "day": 7,
-      "beats": 1,
+      "beats": 2,
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
@@ -18377,7 +18376,8 @@
         },
         {
           "what": "The moment when Motet was first taught to read closings—what her teacher said about the first keeper, and whether she was told a name or only the phrase.",
-          "where": "In Motet's memory, or in what Ysenkar said to Motet when she was learning."
+          "where": "In Motet's memory, or in what Ysenkar said to Motet when she was learning.",
+          "found": 7
         },
         {
           "what": "The difference between 'the hand that stopped counting short' and any other description—whether anyone has ever tried to give the first keeper a different title, and what happened when they did.",
@@ -18400,7 +18400,7 @@
   ],
   "_caseNo": 70,
   "_wordsTold": {
-    "tellings": 105,
+    "tellings": 106,
     "said": 6,
     "bare": 6,
     "words": {
@@ -18508,7 +18508,7 @@
     "owed": 4,
     "mood": 5,
     "same": 14,
-    "clues": 19,
+    "clues": 20,
     "loose": 0,
     "answered": 14,
     "letGo": 2,
@@ -18773,10 +18773,10 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797375373992,
+  "syncedAt": 1797382397181,
   "_opLedger": {
     "threadOps": {
-      "applied": 27,
+      "applied": 28,
       "rejected": 0,
       "lastWhy": null
     },
@@ -18798,7 +18798,7 @@
         "over": true
       }
     },
-    "n": 96,
+    "n": 97,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 98,
     "asked": 96,
@@ -19465,11 +19465,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 2,
       "fixed": 0,
       "flag": 1,
@@ -19535,6 +19530,11 @@
     },
     {
       "ok": 1,
+      "fixed": 0,
+      "flag": 0
+    },
+    {
+      "ok": 0,
       "fixed": 0,
       "flag": 0
     },
@@ -19626,11 +19626,5 @@
   "levelRefill": {
     "level": 9,
     "beat": 143
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

@@ -897,7 +897,7 @@ function showBreakdownPopover(bd) {
   const verb = theirs ? "succeeds" : "succeed";
   const subj = theirs ? nm : "You";
   // Aevi's F344: against a person (CCODE-916) the bigger margin wins, so a roll over your number can win and one under it can lose. Both rolls, said as the rule.
-  const vs = bd.contest, by = m => `${Math.abs(Math.round(m))} ${m >= 0 ? "under" : "over"}`, foe = vs ? String(vs.name).split(/[ ,(]/)[0] : "";
+  const out = bd.contest?.noMatch ? String(bd.contest.name).split(/[ ,(]/)[0] : "", vs = out ? null : bd.contest, by = m => `${Math.abs(Math.round(m))} ${m >= 0 ? "under" : "over"}`, foe = vs ? String(vs.name).split(/[ ,(]/)[0] : "";
   const beat = /success/.test(String(bd.degree || "")), tookIt = beat ? `${subj} beat ${foe}` : bd.degree === "partial" ? `${foe} held, narrowly` : `${foe} held`;
   const rolled = vs ? `\n\n${subj} rolled ${bd.roll}, ${by(vs.myMargin)}. ${foe} rolled ${vs.roll}, ${by(vs.margin)}. ${tookIt} (${String(bd.degree).replace("_", " ")}).`
     : bd.roll != null
@@ -907,10 +907,10 @@ function showBreakdownPopover(bd) {
   showPopoverText(
     `${title}\n\n`
     + (vs ? `${foe} is against this, so ${theirs ? "they" : "you"} both roll a d100. ${theirs ? `${nm}’s number` : "Your number"} is ${Math.round(vs.myRaw)} and ${foe}’s is ${Math.round(vs.raw)}. Whoever does better against their own number wins.${rolled}\n\n`
-      : `${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`)
-    + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}${pays}\n\n`
+      : `${out ? `${out} is against this but is no match for it, so this is ${theirs ? "their" : "your"} own roll. ` : ""}${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`)
+    + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}${pays}${vs || activeEnc() ? "\n\n" : ""}`
     + (vs ? `────────────\nHOW OFTEN THAT WINS\nWith ${Math.round(vs.myRaw)} against ${Math.round(vs.raw)}, ${theirs ? nm : "you"} would beat ${foe} about ${Math.max(5, Math.min(95, vs.odds))} times in 100.`
-      : `────────────\nTWO NUMBERS, TWO QUESTIONS — this is the first one.\n`
+      : !activeEnc() ? "" : `────────────\nTWO NUMBERS, TWO QUESTIONS — this is the first one.\n`
     + `· ${bd.total}% (here) — whether ${theirs ? "their" : "your"} own roll succeeds at all.\n`
     + `· the % on a move card — whether that move BEATS the other side's move this round. It weighs both stacks against each other, so it is almost never the same number.`)
     + `${critBlock}`);
@@ -14458,7 +14458,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (by < 0 && resolution?.energyTaken != null && !why) console.info(`[turn] the GM charged ${-by} energy again for an action already paid for — not taken`);
     else {
       character.energy = Math.max(0, Math.min(character.maxEnergy, had + by));
-      if (by < 0 && had > character.energy) { const dr = { why: why || "the scene", cost: had - character.energy }; if (resolution) (resolution.energyDrains ||= []).push(dr); else (turn._drains ||= []).push(dr); }   // CCODE-889 (Aevi's P97): a beat with no roll says it too
+      if (by < 0 && had > character.energy) { const dr = { why: why || "the scene", cost: had - character.energy }; if (resolution && resolution.degree !== "auto") (resolution.energyDrains ||= []).push(dr); else (turn._drains ||= []).push(dr); }   // CCODE-889 (Aevi's P97): a beat with no roll says it too. Her F368: a "no roll — just do it" choice does carry a resolution, "auto", and it is never drawn
     }
   }
   if (d.xp) character.xp += Math.max(0, Math.min(25, d.xp | 0));
@@ -32992,7 +32992,7 @@ function renderPlay(turn, opts = {}) {
       ${character._pendingIntent.resume?.choice?.label ? `<div class="hint">${character._pendingIntent.resume.choice.exactWords ? "You wrote" : "You chose"}: ${esc(character._pendingIntent.resume.choice.playerWords || character._pendingIntent.resume.choice.exactWords || character._pendingIntent.resume.choice.label)}</div>` : ""}
       <div>${esc(character._pendingIntent.act)}</div>${character._pendingIntent.cost ? `<div class="hint">${esc(character._pendingIntent.cost)}</div>` : ""}
       <div class="intent-answers">${character._pendingIntent.options.map(o =>
-        `<button class="btn${o.id === character._pendingIntent.default ? " secondary" : ""}" data-intentopt="${esc(o.id)}">${esc(o.label)}</button>`).join("")}
+        `<button class="btn${o.id === (character._pendingIntent.options.some(x => x.id === "stay") ? "stay" : character._pendingIntent.default) ? " secondary" : ""}" data-intentopt="${esc(o.id)}">${esc(o.label)}</button>`).join("")}
       </div></div>` : "";
   // SNG-145 trigger 3: a world-scale consequence that would reach ANOTHER player waits for confirm.
   if (character?._pendingLedger?.length) {

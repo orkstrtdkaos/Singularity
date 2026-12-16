@@ -46109,6 +46109,25 @@ console.log("\n── §601 · a woman's words stay hers near a companion who se
     /const over = overWords\(kind, enc\.def, outcome\);/.test(A601) && /bag\.actorEffect = over; bag\.finishHint = "";/.test(A601) && A601.indexOf("const over = overWords(kind, enc.def, outcome);") < A601.indexOf("resolution.encReceiptLine = playerReceiptLine(kind, bag, CONTENT.receiptLine);"));
 }
 
+/* ═════ §602 — EVERY SUITE GETS THE MEMORY IT NEEDS FROM THE RUNNER, NOT FROM WHOEVER REMEMBERS (CCODE-919) ═════ */
+// 12-16: how_it_works peaks near 5.8 GB of heap and Node's default limit here is 4.3 GB. Every push that did not set NODE_OPTIONS by hand ran it out
+// of memory, and the pre-push hook read the crash as a REGRESSION and blocked the push (CCODE-917; P9). The runner now gives every suite the limit.
+console.log("\n── §602 · every suite gets the memory it needs from the runner (CCODE-919) ──");
+{
+  const RT602 = rd("scripts/run_tests.mjs"), HOOK602 = rd(".githooks/pre-push");
+  const a = RT602.indexOf("function heapOptions("), b = RT602.indexOf("\nconst suiteEnv", a);
+  const heap = a >= 0 && b > a ? new Function("HEAP_MB", RT602.slice(a, b) + "; return heapOptions;")(12000) : () => null;
+  check("§602: with nothing set, a suite is given 12,000 MB; a smaller limit is raised to it, a larger one is kept, and other flags stay",
+    heap(undefined) === "--max-old-space-size=12000" && heap("") === "--max-old-space-size=12000" && heap("--max-old-space-size=4096") === "--max-old-space-size=12000"
+    && heap("--max-old-space-size=16000") === "--max-old-space-size=16000" && heap("--trace-warnings --max-old-space-size=2048") === "--trace-warnings --max-old-space-size=12000"
+    && heap("--trace-warnings") === "--trace-warnings --max-old-space-size=12000", JSON.stringify([heap(undefined), heap("--max-old-space-size=16000")]));
+  check("§602: ⛔ BOTH ways the runner starts a suite carry it, the pool and the one-at-a-time run, and RUN_TESTS_HEAP_MB can change the default",
+    /p = spawn\(cmd, args, \{ shell: false, windowsHide: true, env: suiteEnv\(env\) \}\)/.test(RT602) && /spawnSync\(cmd, args, \{ encoding: "utf8", maxBuffer: 64 \* 1024 \* 1024, env: suiteEnv\(\) \}\)/.test(RT602)
+    && /const suiteEnv = \(env = \{\}\) => \(\{ \.\.\.process\.env, \.\.\.env, NODE_OPTIONS: heapOptions\(/.test(RT602) && /Number\(process\.env\.RUN_TESTS_HEAP_MB\) \|\| 12000/.test(RT602)
+    && !/^export function heapOptions/m.test(RT602));
+  check("§602: …and the pre-push hook runs its suites through the runner, so a push needs nothing set by hand", /^node scripts\/run_tests\.mjs --ratchet --quiet$/m.test(HOOK602));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

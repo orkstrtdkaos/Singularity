@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.43",
+      "date": "2026-12-16",
+      "entries": [
+        {
+          "kind": "internal",
+          "title": "The tests get the memory they need",
+          "summary": "The test runner gives every suite a 12,000 MB memory limit, so a push no longer needs one set by hand."
+        }
+      ]
+    },
+    {
       "version": "2.39.42",
       "date": "2026-12-16",
       "entries": [

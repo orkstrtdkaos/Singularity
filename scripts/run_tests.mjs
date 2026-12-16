@@ -132,6 +132,19 @@ const results = [];
 const READS = { verification_ledger: ["smoke", "content_ci", "wiring_audit"] };
 const handover = mkdtempSync(joinPath(tmpdir(), "suites-"));
 process.on("exit", () => { try { rmSync(handover, { recursive: true, force: true }); } catch { /* the system clears its own temp folder */ } });
+// ⛔ CCODE-919 — EVERY SUITE GETS THE MEMORY IT NEEDS FROM THE RUNNER, NOT FROM WHOEVER REMEMBERS TO ASK FOR IT.
+// how_it_works peaks near 5.8 GB of heap (measured 12-16, 7,063 checks) and Node's default limit on this machine is 4.3 GB. So every push
+// that did not set NODE_OPTIONS=--max-old-space-size=12000 by hand ran it out of memory, and the hook read the crash as a REGRESSION and
+// blocked the push (CCODE-917, 12-16; P9). Sessions had been passing the number along in notes. ⛑ The runner now puts it on every suite it
+// starts. A larger limit the caller already set is kept; RUN_TESTS_HEAP_MB changes the default. It is a ceiling, not an allocation:
+// a suite that needs 200 MB still takes 200 MB.
+const HEAP_MB = Math.max(1, Math.round(Number(process.env.RUN_TESTS_HEAP_MB) || 12000));
+function heapOptions(given = process.env.NODE_OPTIONS, mb = HEAP_MB) {
+  const opts = String(given || ""), set = [...opts.matchAll(/--max-old-space-size=(\d+)/g)].map(m => Number(m[1]));
+  if (set.length && Math.max(...set) >= mb) return opts;
+  return `${opts.replace(/--max-old-space-size=\d+/g, " ").replace(/\s+/g, " ").trim()} --max-old-space-size=${mb}`.trim();
+}
+const suiteEnv = (env = {}) => ({ ...process.env, ...env, NODE_OPTIONS: heapOptions(env.NODE_OPTIONS ?? process.env.NODE_OPTIONS) });
 const runOne = ([name, cmd, args], env = {}) => new Promise((resolve) => {
   const t0 = Date.now(); let out = "", said = "", done = false;
   const finish = (status, err) => {
@@ -150,7 +163,7 @@ const runOne = ([name, cmd, args], env = {}) => new Promise((resolve) => {
     resolve({ name, ok, fails, lineCount, crashed, ms: Date.now() - t0, out, said });
   };
   let p;
-  try { p = spawn(cmd, args, { shell: false, windowsHide: true, env: { ...process.env, ...env } }); } catch (err) { return finish(1, err); }
+  try { p = spawn(cmd, args, { shell: false, windowsHide: true, env: suiteEnv(env) }); } catch (err) { return finish(1, err); }
   p.stdout.setEncoding("utf8"); p.stderr.setEncoding("utf8");   // a letter split between two chunks is one letter
   p.stdout.on("data", (d) => { out += d; said += d; }); p.stderr.on("data", (d) => { out += d; });
   p.on("error", (err) => finish(1, err));
@@ -185,7 +198,7 @@ if (!serial) {
 }
 for (const [name, cmd, args] of (serial ? run : [])) {
   const t0 = Date.now();
-  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(cmd, args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, env: suiteEnv() });
   const out = (r.stdout || "") + (r.stderr || "");
   const ok = r.status === 0;
   // ⚠️ THE FAILURE COUNT IS READ FROM THE SUITE'S OWN OUTPUT where it prints one, so the table says HOW

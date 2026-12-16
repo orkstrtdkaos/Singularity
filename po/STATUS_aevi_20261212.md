@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–64; last 2026-12-16 11:20 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–64; last 2026-12-16 11:22 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -210,12 +210,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
 | main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
-| 2.39.48 | CCODE-924: a craft counts when it's up; a ward by reflex; the tracker; whoever is against a choice reaches the roll (P137's cause) | @@924@@ |
+| 2.39.48 | CCODE-924: a craft counts when it's up; a ward by reflex; the tracker; whoever is against a choice reaches the roll (P137's cause) | ◐ **S64, one turn:** a plain act meets their sheet alone ✅. ⬜ A craft up on the tracker; a reflex; an offered choice that names who is against it |
 | 2.39.47 | CCODE-923: the fixed rules cached for everybody; whose run each call is; what each telling wrote to the cache | ✅ **S64:** Maren about 1,400 a telling after the first (target 3,000); `run=playtest` holds in the tab. To look at: the visit's first telling wrote about 64,700, over the 17,000 to 46,000 named. The door's own count can't be seen from play |
 | 2.39.46 | CCODE-922: crafts and gear on both sides of a contest | ◐ S64: no contest came; a helper's tools count only if they're on their record (Ysolt's chisel isn't). The craft half is replaced by 2.39.48 |
-| 2.39.45 | CCODE-921: my seventeen rows, P131 to P152 | ◐ **S64, live:** P140 ✅ (a companion's part ❌, **F374 → P153**); P147, P109 ✅; P148 ✅; P152 ✅; P145 ✅ so far. ❌ P131, a question to Marrow is mine again. ⬜ P136, P138, P139, P141, P142, P143, P144, P146, P149, P150, P151 |
-| main (no bump) | PR #53: the act box in a chase says its line whole (F376); the world's count and a silent ground's chip over 4.5:1 (F377) | ✅ Merged, S64: smoke, how_it_works (7131 ok) and CI green on the tree with 2.39.48; looked at headless at 1264, 768 and 390 px. @@LIVE53@@ |
-| 2.39.44 | CCODE-920: somebody against you never makes it easier; the button and the roll say when they're no match | ◐ **S63:** a harder contest still decides ✅ live (Aubade, level 8, 55, named from typed words). The ceiling: line and button headless ✅; its "why?" said "NaN over" ❌, fixed on PR #52 (F369). ⬜ Live, against somebody weaker |
+| 2.39.45 | CCODE-921: my seventeen rows, P131 to P152 | ◐ **S64, live:** P140 ✅ (a companion's part ❌, **F374 → P153**); P147, P109 ✅; P148 ✅; P152 ✅; P145 ✅ so far. ❌ P131, a question to Marrow is mine again. P136 ✅ (S64). ⬜ P138, P139, P141, P142, P143, P144, P146, P149, P150, P151 |
+| main (no bump) | PR #53: the act box in a chase says its line whole (F376); the world's count and a silent ground's chip over 4.5:1 (F377) | ✅ Merged, S64: smoke, how_it_works (7131 ok) and CI green on the tree with 2.39.48; looked at headless at 1264, 768 and 390 px. Served live, read in the files; not looked at in play yet |
+| 2.39.44 | CCODE-920: somebody against you never makes it easier; the button and the roll say when they're no match | ◐ **S63:** a harder contest still decides ✅ live (Aubade, level 8, 55, named from typed words). The ceiling: line and button headless ✅; its "why?" said "NaN over" ❌, fixed on PR #52 (F369). **S64: the ceiling ✅ live (Egan), but "no match" was said of somebody stronger: 40 against my 35 (F378 → P155)** |
 | 2.39.43 | CCODE-919: every suite gets its memory from the runner | Nothing to see in play; CI green on PR #52 |
 | main (no bump) | PR #52: a quiet beat's energy is said (F368); "why?" against somebody outmatched (F369), and no move cards outside a fight (F366 b); Stay is the quiet answer on the journey card (F367) | ✅ Merged, S63: smoke, how_it_works (7075 ok) and CI green on the merged tree; looked at headless at 1264, 768 and 390 px. ✅ F368 live, S64 ("Energy −4: a long walk back…"); the other three not met again live |
 | main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S61 |
@@ -340,8 +340,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
-**From Session 64 (2.39.47, Maren and the test character); details in the log, rows P153, P154 and P111:**
+**From Session 64 (2.39.47, Maren and the test character); details in the log, rows P153 to P155 and P111:**
 - **P153 / F374 (P2; first; chases):** "Send Bristle after the mare", offered by the chase itself, asks whether to give up the chase. A companion can't help in one. Done when it runs a stage on Bristle's roll, and "Ask Ysolt to chisel it" still asks.
+- **P155 / F378 (P2; contests, words):** "no match for this" over a man at 40 against my 35, and the storyteller told he's "outmatched". Done when only somebody under your number is called that.
 - **P154 / F375 (P2; whose dice):** asking a friend carries the work's own "hard −15": 12 in 100 to ask Ysolt to go on with what she was doing. Done when the asking reads the same for an easy cut and a hard one.
 - **P111 / F373 (P3; saves):** a third way to "the other device's copy": the save a closing tab sends lands and is never marked as ours.
 - **P131 again:** "…and ask it whether anything else on the Strand Road is ending" is Marrow's craft, and charged to Maren.
@@ -384,7 +385,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P138, P137, F338 again,** one line each in the log.
 
 **From Session 58 (2.39.41 and 2.39.42, Maren); details in the log, rows P136 to P139:**
-- *Built in 2.39.45; ⬜.* **P136 / F346 (P2; first; contests):** a typed act against somebody is "hard" as well, so they count twice (2 of 2). One sentence the storyteller has and the typed act's call doesn't. Done when both acts in the row come back "normal".
+- ✅ *Built in 2.39.45, seen live S64.* **P136 / F346 (P2; first; contests):** a typed act against somebody is "hard" as well, so they count twice (2 of 2). One sentence the storyteller has and the typed act's call doesn't. Done when both acts in the row come back "normal".
 - *Cause fixed in 2.39.48; ⬜.* **P137 / F347 (P3; contests):** 0 of 37 offered choices name anybody against them.
 - *Built in 2.39.45; ⬜.* **P138 / F348 (P3; crafts):** Made Elegy, used for what it says it does, was charged as new.
 - *Built in 2.39.45; ⬜.* **P139 / F349 (P3; Level Up):** the suggestion goes on counting points already spent.

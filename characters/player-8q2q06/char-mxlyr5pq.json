@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 11,
-  "xp": 1055,
+  "xp": 1060,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -128,7 +128,7 @@
   "maxHealth": 88,
   "health": 88,
   "maxEnergy": 182,
-  "energy": 147,
+  "energy": 159,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -376,62 +376,54 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "\"Then we'll have the kettle, and an hour with our eyes shut, and when you're ready I'd like you to haul the three of us over, Aubade. She looked up the middle track. So will I.\"",
+        "summary": "At the winch hut Maren, Motet and Marrow rested over the kettle until the light came up; Aubade then led them out to the chain to ferry them across to the far landing.",
+        "narration": "Aubade sets the splice down across the bucket and looks at the three of you, then at the pale square of the door. \"Kettle first,\" he says, and he says it to the room. He lifts the lid, tips a little water from a skin into it, and sets it back on its hook over the lantern's last warmth. \"The chain's slack till the light's full. I'll not put anyone on the apron half asleep.\"\n\nYou sit against the planking with the folded tarpaulin under you and your notebook shut on your knee. Marrow tucks its head under a wing on the winch-post. Motet has not moved her hand from the leaf, but her shoulders have come down a little, and when the kettle starts to tick she closes her eyes. Nobody speaks. You shut yours, and the sound of the hut is the chain shifting outside, the lantern wick, and Aubade's knife working at the cut end of the rope.\n\nWhen you open them the door gap has gone from grey to the colour of weak tea, and a mug is already steaming at your elbow. Aubade is on his feet with his coat off the latch. \"Up, then. She looked up the middle track and you'll look up it too, and I'll have you there before the reeds are dry.\" He holds the door for Motet, who gets up stiff and unhurried, leaf and strap under her arm, and for the bird, which drops from the post and is out ahead of all of you before the hinge has finished its noise.",
+        "degree": "success",
+        "at": "2026-12-16T12:54:48.378Z",
+        "day": 9,
+        "names": [
+          {
+            "k": "p",
+            "id": "motet-tidewell-brine-stair",
+            "name": "Motet Tidewell",
+            "said": "Motet",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You wait until Aubade has bitten off the end of his splice, then ask him plainly whether Ysenkar ever stayed a night in this hut. Outside, the grey is coming up behind the reeds, and the lantern has gone pale on its hook.\n\nHe turns the splice over once before he answers. \"She waited out the weather here, twice that I remember. Sat where Motet is sitting now, back to the planking. She never slept that I saw.\" His thumb rubs the tarred rope. \"She was always gone by the time I put the kettle on. Left the door shut behind her, which nobody does.\"\n\nOn the tarpaulin, Motet has stopped moving. Her hand has gone flat on the folded leaf, and she looks at the planking beside her as if it might have kept a shape. Marrow shifts on the winch-post and settles again, still facing the door.",
-      "sceneSummary": "Maren asked Aubade whether Ysenkar ever stayed a night in the winch hut; he said she waited out weather there twice, never slept, and left before he rose.",
+      "narration": "Aubade sets the splice down across the bucket and looks at the three of you, then at the pale square of the door. \"Kettle first,\" he says, and he says it to the room. He lifts the lid, tips a little water from a skin into it, and sets it back on its hook over the lantern's last warmth. \"The chain's slack till the light's full. I'll not put anyone on the apron half asleep.\"\n\nYou sit against the planking with the folded tarpaulin under you and your notebook shut on your knee. Marrow tucks its head under a wing on the winch-post. Motet has not moved her hand from the leaf, but her shoulders have come down a little, and when the kettle starts to tick she closes her eyes. Nobody speaks. You shut yours, and the sound of the hut is the chain shifting outside, the lantern wick, and Aubade's knife working at the cut end of the rope.\n\nWhen you open them the door gap has gone from grey to the colour of weak tea, and a mug is already steaming at your elbow. Aubade is on his feet with his coat off the latch. \"Up, then. She looked up the middle track and you'll look up it too, and I'll have you there before the reeds are dry.\" He holds the door for Motet, who gets up stiff and unhurried, leaf and strap under her arm, and for the bird, which drops from the post and is out ahead of all of you before the hinge has finished its noise.",
+      "sceneSummary": "At the winch hut Maren, Motet and Marrow rested over the kettle until the light came up; Aubade then led them out to the chain to ferry them across to the far landing.",
       "choices": [
         {
-          "label": "Ask Aubade whether Ysenkar ever left anything in the hut, or said where the road went after the far apron",
+          "label": "Use the ferry crossing to read Motet's fear before she reaches the water, so you know whether she can bear the last stretch of road",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.2
+            "emotional_logical": -0.5
           },
-          "difficulty": "easy",
+          "difficulty": "normal",
           "intentTags": [
-            "persuade",
+            "study",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
+          "abilityId": "the_true_feeling",
+          "spend": "standard",
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
+          "_n": 2
         },
         {
-          "label": "Turn to Motet and ask what Ysenkar's sitting here twice suggests about where she goes after a keeping",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.2
-          },
-          "difficulty": "easy",
-          "intentTags": [
-            "persuade",
-            "comfort"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Let the pot of tea come first, rest until first light, then take the strand road with Motet",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Drink the tea standing at the door, then step onto the apron and take your place on the ferry",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
           "difficulty": "very easy",
           "intentTags": [
@@ -439,94 +431,83 @@
           ],
           "abilityId": null,
           "spend": "conserve",
-          "energyCost": null,
           "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 3
+          "_n": 0
         },
         {
-          "label": "Use Under-Song to hear what Aubade feels under his answer, since he has carried this a long time",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "emotional_logical": -0.4
-          },
-          "difficulty": "normal",
+          "label": "Tell Aubade, while the chain is still slack, what the middle track ended at, so he knows where he is sending the three of you",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
           "intentTags": [
-            "study",
+            "persuade",
             "careful"
           ],
-          "abilityId": "shared_grief",
+          "abilityId": null,
           "spend": "standard",
-          "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
+          "_n": 1
+        },
+        {
+          "label": "Ask Motet whether she would rather cross this one alone with the leaf and meet you on the far apron",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
+          "intentTags": [
+            "comfort",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "from": {
+            "id": "motet-tidewell-brine-stair",
+            "name": "Motet Tidewell"
+          }
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "health": 2,
+        "energy": 12
       },
       "ledgerEvents": [],
       "questUpdates": [],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "aubade-rondel-ferryman",
-          "here": true,
-          "note": "Answered plainly that Ysenkar waited out weather in the hut twice and never slept.",
-          "learned": [
-            "Ysenkar sat at the dry end of the winch hut twice, against the planking, and left before he woke, shutting the door behind her"
-          ],
-          "relationshipDelta": 0
-        },
-        {
-          "op": "update",
-          "npcId": "motet-tidewell-brine-stair",
-          "here": true,
-          "note": "Went still hearing where Ysenkar sat in the hut."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Aubade Rondel told Maren that Ysenkar waited out weather in the winch hut twice, sitting where Motet now sits, never sleeping, and left before he rose with the door shut behind her.",
-          "by": "Aubade Rondel",
-          "to": "Maren Tollaway",
-          "at": "The Chain-Ferry Landing"
-        }
-      ],
       "scene": {
-        "setting": "Indoors in the chain-ferry winch hut at the east landing, dawn. Grey light is coming through the door gap and the lantern has gone pale. The chain hangs slack outside, and the dry end of the hut is stacked with folded tarpaulin.",
+        "setting": "Indoors in the chain-ferry winch hut at the east landing, early morning. The door stands open on weak tea-coloured light, and the chain hangs slack outside. A kettle still ticks over the lantern's last warmth.",
         "room": "The Chain-Ferry Landing",
         "npcsPresent": [
           {
             "name": "Aubade Rondel",
-            "state": "sitting on an upturned bucket, finishing a splice across his knees"
+            "state": "on his feet, taking his coat from the latch and holding the door for the others"
           },
           {
             "name": "Motet Tidewell",
-            "state": "sitting on the tarpaulin with her back to the planking, hand flat on the shut leaf, staring at the wall beside her"
+            "state": "rising stiffly from the tarpaulin with the leaf and strap under her arm"
           },
           {
             "name": "Marrow",
-            "state": "perched on the winch-post, face turned to the door"
+            "state": "gone out ahead of the others, already over the threshold"
           }
         ],
         "objects": [
           "the shut leaf and the walker's strap in Motet's keeping",
-          "a lidded kettle by the lantern",
+          "a mug of tea at Maren's elbow",
+          "the lidded kettle on its hook",
           "folded tarpaulin at the dry end",
           "the chain-board by the door",
           "Maren's shut notebook"
@@ -536,68 +517,73 @@
           "whether Ysenkar waits at the water, or has already gone"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "aubade-rondel-ferryman",
+          "here": true,
+          "note": "Put the kettle on, let the three of you rest, and agreed to ferry you over at full light.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "motet-tidewell-brine-stair",
+          "here": true,
+          "note": "Shut her eyes over the kettle and rose stiffly at the call to cross, leaf and strap under her arm."
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short exchange at first light"
+        "hoursPassed": 1,
+        "why": "an hour with their eyes shut over the kettle while the light came up"
       },
+      "threadOps": [
+        {
+          "op": "closed",
+          "id": "m52",
+          "how": "Sol and Motet will carry the unfinished count between them, each holding what the other cannot read alone; the quarter knows Ysenkar chose to tend the basin"
+        }
+      ],
       "sceneEnded": false,
       "names": [
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "ysenkar-vael",
-          "name": "Ysenkar Vael",
-          "said": "Ysenkar",
-          "card": "npc"
-        },
         {
           "k": "p",
           "id": "motet-tidewell-brine-stair",
           "name": "Motet Tidewell",
           "said": "Motet",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
         }
       ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 4,
-        "said": 4,
-        "bare": [],
+        "tagged": 1,
+        "said": 2,
+        "bare": [
+          "Aubade"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Indoors in the chain-ferry winch hut at the east landing, dawn. Grey light is coming through the door gap and the lantern has gone pale. The chain hangs slack outside, and the dry end of the hut is stacked with folded tarpaulin.",
+      "setting": "Indoors in the chain-ferry winch hut at the east landing, early morning. The door stands open on weak tea-coloured light, and the chain hangs slack outside. A kettle still ticks over the lantern's last warmth.",
       "room": "The Chain-Ferry Landing",
       "npcsPresent": [
         {
           "name": "Aubade Rondel",
-          "state": "sitting on an upturned bucket, finishing a splice across his knees"
+          "state": "on his feet, taking his coat from the latch and holding the door for the others"
         },
         {
           "name": "Motet Tidewell",
-          "state": "sitting on the tarpaulin with her back to the planking, hand flat on the shut leaf, staring at the wall beside her"
+          "state": "rising stiffly from the tarpaulin with the leaf and strap under her arm"
         },
         {
           "name": "Marrow",
-          "state": "perched on the winch-post, face turned to the door"
+          "state": "gone out ahead of the others, already over the threshold"
         }
       ],
       "objects": [
         "the shut leaf and the walker's strap in Motet's keeping",
-        "a lidded kettle by the lantern",
+        "a mug of tea at Maren's elbow",
+        "the lidded kettle on its hook",
         "folded tarpaulin at the dry end",
         "the chain-board by the door",
         "Maren's shut notebook"
@@ -607,7 +593,7 @@
         "whether Ysenkar waits at the water, or has already gone"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-chain-ferry-landing",
       "name": "The Chain-Ferry Landing",
@@ -617,7 +603,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 9,
-    "hour": 6,
+    "hour": 7,
     "realAnchor": null,
     "part": 0.25
   },
@@ -878,7 +864,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d8] Maren apologised for reading her and asked outright; Motet answered that she did not know the gap was Ysenkar's, only that Ysenkar went out by the cold side.",
         "[d8] Maren told her the twice-tied cord was a kindness, not a fright, and asked where Ysenkar goes; Motet reconsidered the cord and gave Ysenkar's habit of waiting out the tide and walking the strand road.",
         "[d8] Agreed to come down to the water at the turn of the tide with Maren, bringing the strap and the shut leaf; promised to bring the leaf, not to read it there.",
         "[d8] She led the way down the cut steps and onto the strand road, pointing toward the water, without looking back.",
@@ -887,7 +872,8 @@
         "[d8] Heard Maren say the first keeper's name back to the water, and asked her to leave it out of the book.",
         "[d8] Heard Maren's promise to keep the name out of the book and her aim to find Ysenkar only to say the leaf was opened right; agreed to walk the strand road with her.",
         "[d8] Settled to rest on the tarpaulin beside the winch, leaf and strap kept in her lap.",
-        "[d9] Went still hearing where Ysenkar sat in the hut."
+        "[d9] Went still hearing where Ysenkar sat in the hut.",
+        "[d9] Shut her eyes over the kettle and rose stiffly at the call to cross, leaf and strap under her arm."
       ],
       "knownFacts": [
         "The first keeper's road ends at a deliberate seal of newer stone with a cord and hook-and-pit left in its joint, and Maren left it shut.",
@@ -914,7 +900,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 54,
+      "met": 55,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -1779,7 +1765,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d4] Went into his hut and shut the light out while Maren kept watch on the apron; he left her to it.",
         "[d4] Came out of the hut at first light, said nobody came, told her the one dusk crossing wanted nothing of hers, and lifted two fingers off the winch in farewell.",
         "[d5] Worked the chain alongside you all day, gave you bread, and left your unsettled question alone.",
         "[d5] Asked plainly at dusk whether Ysenkar meant someone to start the count again, he answered that he does not know her meaning, only that she tested which road he would correct and he corrected neither.",
@@ -1788,7 +1773,8 @@
         "[d6] Hauled the chain across with you at first light and told you Ysenkar looked up the middle track, toward the water end. He would not say what he did not see, and pushed off again as soon as you stood on the far apron.",
         "[d6] Maren told him Ysenkar is not coming back over; he took it quietly and offered to keep the chain tight for Maren, not for her.",
         "[d8] Let Maren, Motet and Marrow sleep at the dry end of the winch hut until first light, and pushed a kettle toward the lantern.",
-        "[d9] Answered plainly that Ysenkar waited out weather in the hut twice and never slept."
+        "[d9] Answered plainly that Ysenkar waited out weather in the hut twice and never slept.",
+        "[d9] Put the kettle on, let the three of you rest, and agreed to ferry you over at full light."
       ],
       "knownFacts": [
         "The crossing after dusk wanted nothing from Maren and carried no passenger",
@@ -1814,7 +1800,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 12,
+      "met": 13,
       "regard": {
         "days": [
           4,
@@ -4464,7 +4450,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 64,
+    "turnsSinceOffer": 65,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10338,18 +10324,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.39301557780762,
-    "risky": 2.002199203379769,
-    "social": 22.244431196330005,
-    "cautious": 16.189847252549153,
-    "strategic": 7.848169410481479,
-    "generous": 9.182342792324977,
-    "craft": 1.1769206359438817,
-    "carousing": 0.07365429922232274,
-    "patient": 0.7417519967643507,
-    "devotion": 0.22600924237976283,
-    "amorous": 1.3981043544526326,
-    "physical": 0.23028609238800818
+    "cerebral": 25.73319018836243,
+    "risky": 1.9521442232952748,
+    "social": 21.688320416421753,
+    "cautious": 15.785101071235424,
+    "strategic": 7.651965175219442,
+    "generous": 9.952784222516852,
+    "craft": 1.1474976200452847,
+    "carousing": 0.07181294174176467,
+    "patient": 0.7232081968452418,
+    "devotion": 0.22035901132026875,
+    "amorous": 1.3631517455913167,
+    "physical": 0.22452894007830798
   },
   "aptitudes": [
     "silver_tongue",
@@ -10360,7 +10346,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 191,
+  "actionCount": 192,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10662,8 +10648,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797425652100,
-  "rev": 848,
+  "updatedAt": 1797425688378,
+  "rev": 849,
   "corrections": [
     {
       "kind": "purse",
@@ -14306,13 +14292,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T12:54:10.003Z",
+      "lastAt": "2026-12-16T12:54:48.188Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 200
+      "beats": 201
     }
   ],
-  "_sincePair": 16,
+  "_sincePair": 17,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -14321,23 +14307,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I leave the seal shut. It's finished work, and it isn't mine to open. I climb back up to Motet on the ledge and tell her what Marrow and I found: they got this far, set the last thing down, and walked on.",
-      "summary": "Maren left the sealed gap on the Broken Shelf unopened, climbed back to the high ledge, and told Motet Tidewell what she and Marrow found: the first keeper's road ends at a deliberate seal, and the keeping was left whole behind it.",
-      "narration": "You close the notebook on the unfinished page and put your hand flat to the newer stone one last time, as you would to a door you mean to leave shut. Then you take your hand away. Marrow is already on your shoulder before you turn, a weight settling without a word, and the two of you go back up the way you came: the buried tread, the dressed slab, the pale worn place at hand height, the gully where the slide has crept another palm's width over your own boot-marks.\n\nThe climb is slow and your thigh complains on the steep steps, but the leg holds. When you come out onto the high ledge, Motet is sitting with her back against the rock, the strap across her knees and the leaf still shut in her fist. She stands before you reach her. You do not make her ask. You tell it in order: the broken shelf and the three ways, the spur and the watercourse with nothing in them, the gap in the old wall that Marrow named only as made. You tell her about the newer stone packed into the opening and left rough on its outer face, the pale cord knotted twice and caught in the joint, and the hook and pit cut small beside it. \"They walked out alive,\" you say. \"They left the keeping whole behind that seal and set the last thing down where whoever came after would find it. I did not open it. It isn't mine to open.\"\n\nMotet listens with her eyes on the leaf and does not interrupt. When you finish she says nothing for a long time. Then her thumb moves on the paper, once, and her lips shape a number you cannot hear and let go of it. \"One short,\" she says at last, to the ledge more than to you. \"Walk out the same way.\" She looks down the cold side of the hill, then at the strap in her other hand. \"Ysenkar told me never to open this until I stood where the hook was cut. She never said it would end in a wall somebody had closed on purpose.\" She does not sound disappointed. Marrow hops down to the lip of the ledge and turns its back to the drop, and for once its silence reads as company.\n\n*You feel it settle into you — a new steadiness. (Level 11: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "degree": "crit_success",
-      "at": "2026-12-16T08:51:36.500Z",
-      "day": 8,
-      "names": [
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "\"The stone in that gap is newer than the wall, Motet. And the cord in the joint is tied the way Ysenkar ties hers.\" I say it, and I use Cold-Read on her face while it lands: did she already know who closed it?",
       "summary": "Maren told Motet the seal's stone was newer and the cord tied like Ysenkar's, and tried to read her face; the read gave nothing, and Motet felt it and called it out.",
@@ -14520,15 +14489,15 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 193,
-    "choices": 192,
-    "characterDeltas": 169,
-    "scene": 192,
-    "npcUpdates": 164,
+    "sceneSummary": 194,
+    "choices": 193,
+    "characterDeltas": 170,
+    "scene": 193,
+    "npcUpdates": 165,
     "codexUpdates": 98,
     "placeUpdates": 49,
-    "timeOps": 164,
-    "sceneEnded": 171,
+    "timeOps": 165,
+    "sceneEnded": 172,
     "questUpdates": 74,
     "partyOps": 4,
     "stageOps": 2,
@@ -14542,20 +14511,20 @@
     "moveTo": 25,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 146,
+    "_tags": 147,
     "ledgerEvents": 5,
     "_beats": 14,
-    "_order": 142,
-    "names": 111,
+    "_order": 143,
+    "names": 112,
     "debtOps": 1,
-    "threadOps": 35,
+    "threadOps": 36,
     "_suggest": 24,
     "gambitApt": 2,
     "deeds": 2,
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 193,
+  "_opTurns": 194,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T05:10:01.565Z",
@@ -14670,8 +14639,8 @@
     "careful": 95,
     "study": 72,
     "scout": 24,
-    "travel": 40,
-    "help": 33,
+    "travel": 41,
+    "help": 34,
     "rapport": 21,
     "craft": 4,
     "plan": 18,
@@ -15025,7 +14994,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 196,
+    "read": 197,
     "found": 2,
     "last": [
       {
@@ -15273,22 +15242,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 7,
-  "_safeFor": 1,
+  "_ideaAgo": 0,
+  "_safeFor": 2,
   "_choiceFit": {
-    "turns": 173,
-    "choices": 654,
-    "fitting": 422,
-    "hardestFits": 139,
+    "turns": 174,
+    "choices": 657,
+    "fitting": 424,
+    "hardestFits": 140,
     "hard": 156,
-    "withCompany": 173,
-    "theirs": 42,
+    "withCompany": 174,
+    "theirs": 43,
     "reach": 6
   },
   "_choiceLed": [
-    "stone_read",
     "",
-    ""
+    "",
+    "the_true_feeling"
   ],
   "lean": {
     "lead": "new",
@@ -17071,14 +17040,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 2,
-      "said": 3,
-      "bad": 0,
-      "bare": [
-        "Corvane"
-      ]
-    },
-    {
       "tagged": 1,
       "said": 2,
       "bad": 0,
@@ -17322,6 +17283,14 @@
       "tagged": 4,
       "said": 4,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Aubade"
+      ]
     }
   ],
   "_orderTrial": {
@@ -17347,12 +17316,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 79,
-        "costed": 79,
-        "plain": 1723540,
+        "turns": 80,
+        "costed": 80,
+        "plain": 1747154,
         "kept": 1394812,
         "checked": 79,
-        "read": 3621288,
+        "read": 3686375,
         "out": 3
       }
     },
@@ -18816,7 +18785,7 @@
         "id": "the-thin-door",
         "name": "The Thin Door"
       },
-      "heard": 1,
+      "heard": 3,
       "over": {
         "day": 9,
         "by": "obvious",
@@ -19875,7 +19844,7 @@
         "where along the strand road Ysenkar might be found"
       ],
       "day": 8,
-      "beats": 2,
+      "beats": 3,
       "at": "wellspring",
       "on": true,
       "seen": 9,
@@ -19913,7 +19882,7 @@
   ],
   "_caseNo": 81,
   "_wordsTold": {
-    "tellings": 142,
+    "tellings": 143,
     "said": 8,
     "bare": 8,
     "words": {
@@ -20322,10 +20291,10 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797425594043,
+  "syncedAt": 1797425652100,
   "_opLedger": {
     "threadOps": {
-      "applied": 39,
+      "applied": 40,
       "rejected": 2,
       "lastWhy": "rejected-not-shown"
     },
@@ -20347,7 +20316,7 @@
         "over": true
       }
     },
-    "n": 133,
+    "n": 134,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 135,
     "asked": 133,
@@ -21028,11 +20997,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "the high ledge"
@@ -21093,6 +21057,11 @@
       "odd": [
         "Aubade's winch"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -21192,11 +21161,5 @@
         "rolled": 8
       }
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

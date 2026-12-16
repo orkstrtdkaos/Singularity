@@ -369,62 +369,61 @@
         "degree": "success",
         "at": "2026-12-16T04:51:16.400Z",
         "day": 8
+      },
+      {
+        "player": "Go back along the track to the high ledge and tell Motet what the strap says",
+        "summary": "Maren carried the strap back to the high ledge and told Motet what it said; Motet took it and held both her silence and the leaf.",
+        "narration": "You walk back along the trodden track with the strap still in your hand, the hill's shoulder on your left and the reed-flats dropping away on your right. Marrow keeps pace on the stone. The grey has lifted a little; the ledge comes into view with Motet standing exactly where you left her, the shut leaf in her fist, her lips moving on the count.\n\nShe stops counting when you come up the last few feet of track. You hold out the strap, buckle done up, loop closed, and tell her what it said: that it was worn at one length for years, that it lay square to the third mark with its tongue home, set down by someone who was finished and not by someone tired. You tell her the cairn stands over a third hook-and-pit, and that the track ends there.\n\nMotet takes the strap and does not turn it over. Her thumb finds the stretched hole and rests on it. She looks at the cut steps behind you, then at the track you came by, and for a long moment her jaw works on something she does not say. \"Ysenkar never mentioned a strap,\" she says at last. Her voice is level. The hand with the leaf has not opened.",
+        "at": "2026-12-16T04:51:42.061Z",
+        "day": 8,
+        "names": [
+          {
+            "k": "p",
+            "id": "motet-tidewell-brine-stair",
+            "name": "Motet Tidewell",
+            "said": "Motet",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You crouch on the slab and lift the strap. It is leather the colour of strong tea, stiff at the ends and soft in the middle, and it weighs almost nothing. The cold of the stone has gone into it. You turn it over in your palms and run your thumb along its length, as you would run it along a contour line.\n\nThe wear tells you what it carried. A pale band, rubbed shiny, runs across the middle where it bore against a shoulder or a collarbone, and the leather there has taken a slight curve. The buckle end has a row of punched holes. Only the second hole from the tongue is stretched oval and dark with handling; the others are clean and round. Whoever wore it wore it at one length for years. The far end is not cut or frayed. The tongue is bent back through its keeper and the loop is closed, the way a person closes a strap when they unbuckle a load and mean to find it as it was. A thing was slung from it, steady and not heavy, and the pale band is the width of a pack-frame's edge.\n\nYou set it down on the slab beside the cairn and it lies flat. The strap was not dropped and not cast aside. The buckle is done up, the loop laid straight, and the whole length is placed square to the third mark's hook. That is the care of someone who had settled something, whatever tiredness they carried. Marrow, at your elbow, bends its head to the strap, then to the cairn. It makes no sound.\n\nMotet is still on the high ledge behind you. You can feel her there, and you do not turn round yet.",
-      "sceneSummary": "At the second shelf Maren examined the worn leather strap beside the cairn and read it as laid down by someone finished, not tired: buckle done up, loop closed, set square to the third mark.",
+      "narration": "You walk back along the trodden track with the strap still in your hand, the hill's shoulder on your left and the reed-flats dropping away on your right. Marrow keeps pace on the stone. The grey has lifted a little; the ledge comes into view with Motet standing exactly where you left her, the shut leaf in her fist, her lips moving on the count.\n\nShe stops counting when you come up the last few feet of track. You hold out the strap, buckle done up, loop closed, and tell her what it said: that it was worn at one length for years, that it lay square to the third mark with its tongue home, set down by someone who was finished and not by someone tired. You tell her the cairn stands over a third hook-and-pit, and that the track ends there.\n\nMotet takes the strap and does not turn it over. Her thumb finds the stretched hole and rests on it. She looks at the cut steps behind you, then at the track you came by, and for a long moment her jaw works on something she does not say. \"Ysenkar never mentioned a strap,\" she says at last. Her voice is level. The hand with the leaf has not opened.",
+      "sceneSummary": "Maren carried the strap back to the high ledge and told Motet what it said; Motet took it and held both her silence and the leaf.",
       "choices": [
         {
-          "label": "Ask Marrow to read the third mark and the cairn for endings: is anyone buried under these stones, or was it only closed?",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Read Motet's guarded stillness with Feeling-Sense: is it fear of the shelf, or fear of what her teacher left unsaid?",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "death_life": -0.2
+            "emotional_logical": -0.5
           },
-          "difficulty": "easy",
+          "difficulty": "normal",
           "intentTags": [
             "study",
             "careful"
           ],
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Marrow",
-          "askInDoubt": false,
-          "emergenceId": null,
-          "doneByCraft": "the_attended_end",
-          "_n": 0
-        },
-        {
-          "label": "Draw the shelf, the cairn, the third mark and the strap's resting place into the notebook, then lift the top stones of the cairn to see what they cover",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "the_true_feeling",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
-          "ownWork": "trade",
+          "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 1
+          "_n": 2
         },
         {
-          "label": "Go back along the track to the high ledge and tell Motet what the strap says",
+          "label": "Ask Motet what she means to do: follow the walker's track to the shelf, or go back down to the Stair",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "emotional_logical": -0.3
+          },
           "difficulty": "easy",
           "intentTags": [
-            "help",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
@@ -436,19 +435,21 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "_n": 0
         },
         {
-          "label": "Work out from the three marks, the steps and the track where the walker went from this shelf, and follow the line on past it",
+          "label": "Turn the strap's buckled loop to the light with Pattern-Sense and see whether its wear closes in the six-four-six count",
           "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "hard",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.3
+          },
+          "difficulty": "easy",
           "intentTags": [
-            "plan",
-            "scout"
+            "study",
+            "careful"
           ],
-          "abilityId": "solved_route",
+          "abilityId": "pattern_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -457,8 +458,54 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "novel": true,
-          "_n": 2
+          "_n": 1
+        },
+        {
+          "label": "Lay your whole notebook of rings, marks, steps and shelf before Motet and Marrow and ask them to read the walker's road with you, start to finish",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "hard",
+          "intentTags": [
+            "plan",
+            "study"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": "trade",
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Ask Marrow whether the walker is still ending somewhere past the shelf, since it has read every mark so far",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": "Marrow",
+          "askInDoubt": false,
+          "emergenceId": null,
+          "doneByCraft": "the_attended_end",
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          }
         }
       ],
       "deeds": [],
@@ -469,126 +516,127 @@
       },
       "ledgerEvents": [],
       "questUpdates": [],
-      "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
-      "offer": null,
       "scene": {
-        "setting": "Outdoors on a second, wider shelf of rock round the shoulder of the hill, in grey morning light; a low cairn of flat stones stands at its center and the track ends here. Maren is crouched at the slab's foot beside the cairn.",
+        "setting": "Outdoors on the high ledge above the notch, doorway-wide, grey morning light, the reed-flats and Wellspring below; the hook-and-pit mark is cut at the back wall and a trodden track leaves the far corner round the hill.",
         "room": null,
         "npcsPresent": [
           {
-            "name": "Marrow",
-            "state": "at Maren's elbow, head bent over the strap and then the cairn, silent"
+            "name": "Motet Tidewell",
+            "state": "holding the strap in one hand and the closed leaf in the other, silent, her eyes moving between the track and the steps"
           },
           {
-            "name": "Motet Tidewell",
-            "state": "left behind on the high ledge, watching the track Maren took, leaf shut in her fist"
+            "name": "Marrow",
+            "state": "on the ledge floor near Maren's boot, head turned toward the track round the hill"
           }
         ],
         "objects": [
-          "the low cairn of flat stones",
-          "the third hook-and-pit mark cut level into the slab at the cairn's foot",
-          "the worn leather strap, buckled and laid square to the mark",
-          "Maren's notebook, with the ledge, steps and track drawn in",
-          "the track running back round the hill"
+          "the strap, buckled and closed, now in Motet's hand",
+          "the hook-and-pit mark cut at the ledge's back wall",
+          "Maren's notebook, with the ledge, steps and shelf drawn in",
+          "the cut steps dropping toward the notch",
+          "the track running round the hill"
         ],
         "threads": [
           "where the walker's track round the hill leads",
           "whether Motet will follow the walker's road past what her teacher taught"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "motet-tidewell-brine-stair",
+          "here": true,
+          "note": "Maren came back from the second shelf and told her what the strap said; she took it and held both her silence and the closed leaf.",
+          "learned": [
+            "The strap at the second shelf was laid down square by someone who was finished, beside a third hook-and-pit mark under a cairn"
+          ]
+        }
+      ],
       "factUpdates": [
         {
-          "op": "add",
-          "text": "The worn leather strap at the second shelf is a pack or frame strap worn at one length for years (second hole stretched, pale shine across the middle); it is buckled, its loop closed, and laid straight and square to the third hook-and-pit mark, set down deliberately by someone who was finished, not dropped.",
-          "by": "unknown maker",
-          "to": "the leather strap beside the third mark",
-          "at": "the second shelf round the hill",
+          "op": "tell",
+          "text": "The worn leather strap at the second shelf is a pack or frame strap worn at one length for years (second hole stretched, pale shine across the middle); it is buckled, its loop closed, and laid straight and square to the third hook-and-pit mark, set down deliberately by someone who was finished…",
           "seenBy": [
-            "Maren Tollaway",
-            "Marrow"
+            "Motet Tidewell",
+            "Marrow",
+            "Maren Tollaway"
           ]
-        }
-      ],
-      "npcUpdates": [],
-      "codexUpdates": [
+        },
         {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "At the second shelf, a worn pack strap lies buckled and laid square to the third hook-and-pit mark; it was set down by someone who was finished, which fits the walker setting each mark whole, to be found by the next.",
-          "links": [
-            "wellspring",
-            "ysenkar-vael"
+          "op": "tell",
+          "text": "A track leaves the high ledge round the hill's shoulder and ends at a second, wider shelf, where a low cairn of flat stones stands over a third hook-and-pit mark cut level into a slab, with a worn leather strap lying beside it",
+          "seenBy": [
+            "Motet Tidewell",
+            "Marrow",
+            "Maren Tollaway"
           ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "The second shelf holds a buckled leather strap laid square to the third hook-and-pit mark at the cairn's foot; Maren has handled and replaced it.",
-          "subPlace": {
-            "name": "The Second Shelf",
-            "parent": "Wellspring",
-            "note": "A wider shelf round the hill from the high ledge, with a low cairn over a third hook-and-pit mark and a laid-down strap.",
-            "visited": true
-          }
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a few minutes handling and reading the strap"
+        "why": "a short walk back round the hill and a quick telling"
+      },
+      "moveTo": {
+        "location": "The High Ledge",
+        "why": "walked back along the track from the second shelf"
       },
       "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "motet-tidewell-brine-stair",
+          "name": "Motet Tidewell",
+          "said": "Motet",
+          "card": "npc"
+        }
+      ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 0,
-        "said": 1,
+        "tagged": 1,
+        "said": 2,
         "bare": [
-          "Motet"
+          "Ysenkar"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Outdoors on a second, wider shelf of rock round the shoulder of the hill, in grey morning light; a low cairn of flat stones stands at its center and the track ends here. Maren is crouched at the slab's foot beside the cairn.",
+      "setting": "Outdoors on the high ledge above the notch, doorway-wide, grey morning light, the reed-flats and Wellspring below; the hook-and-pit mark is cut at the back wall and a trodden track leaves the far corner round the hill.",
       "room": null,
       "npcsPresent": [
         {
-          "name": "Marrow",
-          "state": "at Maren's elbow, head bent over the strap and then the cairn, silent"
+          "name": "Motet Tidewell",
+          "state": "holding the strap in one hand and the closed leaf in the other, silent, her eyes moving between the track and the steps"
         },
         {
-          "name": "Motet Tidewell",
-          "state": "left behind on the high ledge, watching the track Maren took, leaf shut in her fist"
+          "name": "Marrow",
+          "state": "on the ledge floor near Maren's boot, head turned toward the track round the hill"
         }
       ],
       "objects": [
-        "the low cairn of flat stones",
-        "the third hook-and-pit mark cut level into the slab at the cairn's foot",
-        "the worn leather strap, buckled and laid square to the mark",
-        "Maren's notebook, with the ledge, steps and track drawn in",
-        "the track running back round the hill"
+        "the strap, buckled and closed, now in Motet's hand",
+        "the hook-and-pit mark cut at the ledge's back wall",
+        "Maren's notebook, with the ledge, steps and shelf drawn in",
+        "the cut steps dropping toward the notch",
+        "the track running round the hill"
       ],
       "threads": [
         "where the walker's track round the hill leads",
         "whether Motet will follow the walker's road past what her teacher taught"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
-      "slug": "the-second-shelf",
-      "name": "The Second Shelf",
+      "slug": "the-high-ledge",
+      "name": "The High Ledge",
       "day": 8
     }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 8,
-    "hour": 9,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 10,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -847,7 +895,6 @@
       },
       "relationship": -1,
       "history": [
-        "[d7] Admitted she was told the first keeper had a name that was deliberately withheld, and chose to give Maren that rather than a guess.",
         "[d7] Tried to place the hook against her memory of her teacher's mark for 'set down', could not, and refused to guess.",
         "[d7] Said 'It keeps' once in the dark; slept beside Maren on the sill.",
         "[d8] Agreed to leave her sill and walk up to the chamber with Maren, reasoning that someone taught by the same hand should stand in the room; she left Sol keeping the sill.",
@@ -856,17 +903,18 @@
         "[d8] Saw the side way and did not step onto it; held her silence and did not stop Maren.",
         "[d8] Climbed the walker's steps behind Maren, silent, hand on the wall; stopped at the first tread before stepping on.",
         "[d8] Heard Marrow say the walker set the mark whole, to be found by the next, and did not step toward the mark or the track.",
-        "[d8] Stayed on the high ledge, watching Maren go round the hill, still counting short under her breath."
+        "[d8] Stayed on the high ledge, watching Maren go round the hill, still counting short under her breath.",
+        "[d8] Maren came back from the second shelf and told her what the strap said; she took it and held both her silence and the closed leaf."
       ],
       "knownFacts": [
-        "Believes the old counts run opposite the rings and that Corvane has read the pages from before the halls",
         "The air in the cleft slowed but did not stop after Maren spoke to the kept one",
         "Was taught the reading of closings by Ysenkar, who was taught by someone Ysenkar never named; the line runs back past the halls and every teacher called the first one only 'the hand that stopped…",
         "the sill cannot be read for its first keeping; it is too walked",
         "Was told by Ysenkar that the first keeper's name existed and was set down, and that the question was the right one but the answer was not hers to find",
         "Remembers Ysenkar's hand moving when she cut, not the mark it made",
         "Has never read a closing anywhere but the Brine Stair sill and is going up anyway",
-        "The oldest mark in the chamber is not in her teacher's hand and is older than anything Ysenkar taught"
+        "The oldest mark in the chamber is not in her teacher's hand and is older than anything Ysenkar taught",
+        "The strap at the second shelf was laid down square by someone who was finished, beside a third hook-and-pit mark under a cairn"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -883,7 +931,7 @@
         "locationId": "wellspring",
         "day": 8
       },
-      "met": 37,
+      "met": 38,
       "regard": {
         "against": {
           "quest": "the-thin-door",
@@ -2037,8 +2085,8 @@
         }
       },
       "lastEntered": {
-        "slug": "the-second-shelf",
-        "name": "The Second Shelf",
+        "slug": "the-high-ledge",
+        "name": "The High Ledge",
         "day": 8
       },
       "vectorsKnown": [
@@ -4366,7 +4414,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 39,
+    "turnsSinceOffer": 40,
     "offscreenCursor": 12,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10236,18 +10284,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 33.10353358625672,
-    "risky": 1.3973580779965948,
-    "social": 18.864962109178954,
-    "cautious": 19.40721930853095,
-    "strategic": 8.548199888968895,
-    "generous": 7.452144526138622,
-    "craft": 1.0224172491085692,
-    "carousing": 0.1387019955165205,
-    "patient": 1.3968292851315054,
-    "devotion": 0.4256090038767117,
-    "amorous": 0.8426701505594364,
-    "physical": 0.43366294827550256
+    "cerebral": 32.2759452466003,
+    "risky": 1.3624241260466798,
+    "social": 18.39333805644948,
+    "cautious": 19.922038825817676,
+    "strategic": 8.334494891744672,
+    "generous": 8.265840912985157,
+    "craft": 0.996856817880855,
+    "carousing": 0.13523444562860748,
+    "patient": 1.3619085530032178,
+    "devotion": 0.4149687787797939,
+    "amorous": 0.8216033967954505,
+    "physical": 0.42282137456861496
   },
   "aptitudes": [
     "silver_tongue",
@@ -10258,7 +10306,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 166,
+  "actionCount": 167,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10560,8 +10608,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797396677600,
-  "rev": 739,
+  "updatedAt": 1797396702061,
+  "rev": 740,
   "corrections": [
     {
       "kind": "purse",
@@ -13097,6 +13145,9 @@
       "at": "the second shelf round the hill",
       "saw": [
         "marrow"
+      ],
+      "told": [
+        "motet-tidewell-brine-stair"
       ]
     },
     {
@@ -13122,6 +13173,9 @@
       "at": "the second shelf round the hill",
       "saw": [
         "marrow"
+      ],
+      "told": [
+        "motet-tidewell-brine-stair"
       ]
     }
   ],
@@ -13812,13 +13866,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-16T04:51:16.185Z",
+      "lastAt": "2026-12-16T04:51:42.028Z",
       "startDay": 166,
       "endDay": 169,
-      "beats": 175
+      "beats": 176
     }
   ],
-  "_sincePair": 5,
+  "_sincePair": 6,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -13827,14 +13881,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "\"You went quiet when I asked who came first, Motet. If there was never a name, tell me that. I'd sooner carry an honest blank than a guess.\" I keep my eyes on her hand and not her face.",
-      "summary": "Maren asked Motet outright whether the first keeper ever had a name; Motet admitted she was told one existed and was deliberately not given it, and that Ysenkar called the question right but the answer not hers to find.",
-      "narration": "Motet's palm stays where it is. For a while she looks at the sill, and the only sound is the tide working at the foot of the stair and a lamp-flame ticking somewhere above. You keep your eyes on her hand, the way you said you would, and the hand tells you more than her face would: the fingers press down once, hard, then ease.\n\n\"I was told there was a name,\" she says. \"Not the name itself. That there was one, and that it was set down, and that the setting-down was the whole of the keeping. Ysenkar said her own teacher said it the same way. Somewhere in the line somebody decided a name was not what the count carried.\" She still does not look up. \"I didn't tell you that before because I was not sure I should have it either. I asked her once. She said the question was the right one and the answer was not mine to find.\"\n\nSol has gone very still with the slack cord across her knees. \"She never said that to me,\" she says, and it is not quite an accusation. Marrow turns its head toward her, then back to you, and settles on the sill with its feet drawn in. Motet lifts her palm from the stone at last and looks at the pale worn place under it. \"So it isn't a blank. It's a name that was kept from us on purpose, or kept so well it went. I can't tell you which. I'd sooner you carried that than a guess.\"",
-      "degree": "success",
-      "at": "2026-12-16T00:53:42.654Z",
-      "day": 7
-    },
     {
       "player": "I open the notebook to the page with the hook and the pit and turn it so the lamp falls on it. \"Set down,\" she said. Not written. Set down. I use Pattern-Sense on the hook I copied from the chamber wall: is this a tally mark at all, or is it the name?",
       "summary": "Maren turned the copied hook and pit to the lamp and tried to read whether it was a tally mark or a name; she could not tell, and said so.",
@@ -13934,33 +13980,33 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 168,
-    "choices": 167,
-    "characterDeltas": 149,
-    "scene": 167,
-    "npcUpdates": 142,
+    "sceneSummary": 169,
+    "choices": 168,
+    "characterDeltas": 150,
+    "scene": 168,
+    "npcUpdates": 143,
     "codexUpdates": 90,
     "placeUpdates": 42,
-    "timeOps": 142,
-    "sceneEnded": 147,
+    "timeOps": 143,
+    "sceneEnded": 148,
     "questUpdates": 74,
     "partyOps": 3,
     "stageOps": 2,
     "imagePrompt": 6,
-    "factUpdates": 131,
+    "factUpdates": 132,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 6,
-    "moveTo": 20,
+    "moveTo": 21,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 121,
+    "_tags": 122,
     "ledgerEvents": 3,
     "_beats": 12,
-    "_order": 117,
-    "names": 92,
+    "_order": 118,
+    "names": 93,
     "debtOps": 1,
     "threadOps": 26,
     "_suggest": 17,
@@ -13969,7 +14015,7 @@
     "offer": 1,
     "narration_full": 1
   },
-  "_opTurns": 168,
+  "_opTurns": 169,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-16T04:51:16.691Z",
@@ -14080,11 +14126,11 @@
   },
   "skillUses": {
     "persuade": 40,
-    "careful": 87,
+    "careful": 88,
     "study": 69,
     "scout": 20,
     "travel": 34,
-    "help": 28,
+    "help": 29,
     "rapport": 20,
     "craft": 3,
     "plan": 17,
@@ -14394,7 +14440,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 171,
+    "read": 172,
     "found": 2,
     "last": [
       {
@@ -14630,22 +14676,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 148,
-    "choices": 557,
-    "fitting": 352,
-    "hardestFits": 119,
-    "hard": 137,
-    "withCompany": 148,
-    "theirs": 38,
+    "turns": 149,
+    "choices": 561,
+    "fitting": 356,
+    "hardestFits": 120,
+    "hard": 138,
+    "withCompany": 149,
+    "theirs": 39,
     "reach": 5
   },
   "_choiceLed": [
     "",
     "",
-    ""
+    "the_true_feeling"
   ],
   "lean": {
     "lead": "new",
@@ -16351,14 +16397,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 0,
-      "said": 1,
-      "bad": 0,
-      "bare": [
-        "Corvane"
-      ]
-    },
-    {
       "tagged": 2,
       "said": 2,
       "bad": 0
@@ -16602,6 +16640,14 @@
       "bare": [
         "Motet"
       ]
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Ysenkar"
+      ]
     }
   ],
   "_orderTrial": {
@@ -16627,12 +16673,12 @@
         "against": 2
       },
       "cheap": {
-        "turns": 54,
-        "costed": 54,
-        "plain": 1160208,
+        "turns": 55,
+        "costed": 55,
+        "plain": 1181893,
         "kept": 931942,
         "checked": 54,
-        "read": 2456579,
+        "read": 2521147,
         "out": 1
       }
     },
@@ -18795,7 +18841,7 @@
         "where the walker's track round the hill leads"
       ],
       "day": 8,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "on": true,
       "seen": 8,
@@ -18836,7 +18882,7 @@
         "whether Motet will follow the walker's road past what her teacher taught"
       ],
       "day": 8,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "on": true,
       "seen": 8,
@@ -18877,7 +18923,7 @@
   ],
   "_caseNo": 75,
   "_wordsTold": {
-    "tellings": 117,
+    "tellings": 118,
     "said": 6,
     "bare": 6,
     "words": {
@@ -19278,7 +19324,7 @@
     },
     "unasked": 1
   },
-  "syncedAt": 1797389632866,
+  "syncedAt": 1797396677600,
   "_opLedger": {
     "threadOps": {
       "applied": 29,
@@ -19303,7 +19349,7 @@
         "over": true
       }
     },
-    "n": 108,
+    "n": 109,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 110,
     "asked": 108,
@@ -19951,14 +19997,6 @@
       "fixed": 0,
       "flag": 1,
       "odd": [
-        "the chamber"
-      ]
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 1,
-      "odd": [
         "The Chamber Above the Salt-Works"
       ]
     },
@@ -20027,6 +20065,11 @@
       "odd": [
         "the chamber above the salt-works"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -20140,11 +20183,5 @@
         "rolled": 8
       }
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

@@ -81,7 +81,7 @@
   "maxHealth": 61,
   "health": 61,
   "maxEnergy": 131,
-  "energy": 69,
+  "energy": 65,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1648,16 +1648,6 @@
           {
             "day": 8,
             "scene": "8:8",
-            "turn": 35,
-            "did": "served",
-            "by": 1,
-            "how": "you read the water and crew without shouting, shifting weight to lift the keel",
-            "want": "to watch the water ahead undisturbed and let Brynjar find his own read of the crew",
-            "from": "mind"
-          },
-          {
-            "day": 8,
-            "scene": "8:8",
             "turn": 36,
             "did": "served",
             "by": 0,
@@ -1772,6 +1762,17 @@
             "by": 0,
             "how": "you read the water without shouting, waited for the slack, and named the moment clearly",
             "want": "to hold her off until I know who will walk that wet scramble first and whether Brynjar has thought past the channel",
+            "from": "mind",
+            "held": "one scene moves them once"
+          },
+          {
+            "day": 8,
+            "scene": "9:8",
+            "turn": 55,
+            "did": "served",
+            "by": 0,
+            "how": "you read the water exact and spoke it clear, no shouting",
+            "want": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
             "from": "mind",
             "held": "one scene moves them once"
           }
@@ -12430,8 +12431,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382114931,
-  "rev": 565,
+  "updatedAt": 1797382136798,
+  "rev": 568,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13010,7 +13011,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 85,
+    "the_center": 86,
     "the_palelands": 3
   },
   "practice": {
@@ -13021,19 +13022,20 @@
       "long_road": 2,
       "stand": 4,
       "held_line": 4,
-      "the-single-count": 2
+      "the-single-count": 2,
+      "advance": 1
     },
     "coActivations": {},
     "aspirations": [
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 22
+        "progress": 23
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 22
+        "progress": 23
       }
     ],
     "lastUsed": {
@@ -13042,7 +13044,8 @@
       "long_road": 169,
       "stand": 169,
       "held_line": 169,
-      "the-single-count": 169
+      "the-single-count": 169,
+      "advance": 169
     },
     "grounds": {
       "order_sense": [
@@ -13062,6 +13065,9 @@
         "village"
       ],
       "the-single-count": [
+        "village"
+      ],
+      "advance": [
         "village"
       ]
     }
@@ -14500,9 +14506,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 43,
+    "acts": 44,
     "sent": {
-      "scene": 42,
+      "scene": 43,
       "journey": 1
     },
     "missed": 1,
@@ -14528,15 +14534,15 @@
     },
     "n": 55,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 39,
-    "asked": 39,
+    "beats": 40,
+    "asked": 40,
     "failed": 1,
-    "ms": 65280,
-    "read": 58401,
-    "wrote": 4438,
+    "ms": 66652,
+    "read": 59765,
+    "wrote": 4532,
     "up": 8,
     "down": 5,
-    "held": 12,
+    "held": 13,
     "talk": 1,
     "moves": [
       {
@@ -14841,6 +14847,18 @@
         "now": 1,
         "want": "to hold her off until I know who will walk that wet scramble first and whether Brynjar has thought past the channel",
         "how": "you read the water without shouting, waited for the slack, and named the moment clearly",
+        "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 1,
+        "by": 0,
+        "now": 1,
+        "want": "a crew that reads water and reads each other without being shouted at, and work that is worth the cold",
+        "how": "you read the water exact and spoke it clear, no shouting",
         "held": "one scene moves them once",
         "from": "mind"
       }
@@ -15720,7 +15738,42 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Ragnar Solmyr changed the landing himself to draw pursuit west and clear Brynjar's road north. He waits on the rock above the second landing, not at the water's edge, to give Brynjar his second word face to face. Ragnar owes Brynjar the truth of what lies ahead in the valley, and he has bought time and clear passage by paying a price in the Hub's attention.",
+      "clues": [
+        {
+          "what": "The oarsman's answer naming the second landing after he has said the first—the shift in his word from one breath to the next",
+          "where": "The light boat astern, hailing distance, the oarsman's mouth"
+        },
+        {
+          "what": "Ragnar's name written on the Hub Hall chalk-board in Brynjar's hand, and the oarsman's plain knowledge of it",
+          "where": "The Hub Hall chalk-board at The Crossing, and the oarsman's memory of it"
+        },
+        {
+          "what": "The cut up the landing and the rock above it where Ragnar stands, not at the water's edge",
+          "where": "The second landing itself, visible from the keel when she comes in on the slack"
+        }
+      ],
+      "back": {
+        "kind": "want",
+        "id": "grey-keel-elder",
+        "name": "what Torvald Brannock Heath wants"
+      },
+      "why": "What Ragnar knows and what Brynjar must decide before the valley will shape whether Brynjar becomes what they were or what they choose.",
+      "herring": "The oarsman's changed word seems like a lie or a trap—Torvald reads it as deception at first, and Brynjar cannot read the man's shoulders for a falsehood. It looks like the light boat has turned against them.",
+      "really": "It is Ragnar's deliberate signal, spoken through the oarsman's mouth: the first landing was the Hub's expectation, the second landing is Ragnar's true word. The change is proof that Ragnar sent the oarsman and holds his tongue.",
+      "end": "Ragnar stands on the rock above the second landing when Brynjar and Torvald walk up by the cut, and speaks the second word himself.",
+      "left": {
+        "how": "obvious",
+        "what": "Ragnar's presence on the rock and his known preparation of the landing become known to whoever holds the cord's debt over Maret; pursuit follows north within four days.",
+        "days": 4
+      },
+      "by": [
+        "Ragnar Solmyr"
+      ],
+      "since": 8,
+      "filed": 17
     }
   ],
   "_caseNo": 25,
@@ -16152,41 +16205,15 @@
   },
   "_keeperTrial": {
     "since": "2026-12-16T00:17:03.259Z",
-    "asked": 27,
+    "asked": 28,
     "failed": 0,
-    "ms": 32078,
-    "read": 85297,
-    "wrote": 1165,
-    "gave": 148,
-    "untold": 18,
+    "ms": 33249,
+    "read": 88571,
+    "wrote": 1216,
+    "gave": 154,
+    "untold": 19,
     "over": 5,
     "last": [
-      {
-        "at": "2026-12-16T00:43:24.982Z",
-        "ms": 1242,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Torvald Brannock Heath: Turned aft at the botched count and held the sheet, asking for the second landing's depth…"
-          },
-          {
-            "text": "Ragnar Solmyr left before first light and drew pursuit west on purpose, to keep it off Brynjar's road; he changed the…"
-          },
-          {
-            "text": "Brynjar gave Torvald the plain reason for slowing: the light boat's man carries Ragnar's second word, which names…"
-          },
-          {
-            "text": "Torvald Brannock Heath: Heard Brynjar name Ragnar's word and the first landing, but no reason; held the sheet and…",
-            "untold": true
-          },
-          {
-            "text": "Brynjar called the keel in for the second landing and botched the count; Torvald refused to drive in blind and asked…"
-          },
-          {
-            "text": "The light boat's oarsman is unarmed and alone. Nothing is hidden in the boat, his hands stay on the oars, and he ships…"
-          }
-        ]
-      },
       {
         "at": "2026-12-16T00:44:31.646Z",
         "ms": 1067,
@@ -16311,16 +16338,42 @@
             "text": "Brynjar gave Torvald the plain reason for slowing: the light boat's man carries Ragnar's second word, which names…"
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:49:33.734Z",
+        "ms": 1171,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About Torvald Brannock Heath: Brynjar's second read of the set matches his own count: a half-beat after the fourth…"
+          },
+          {
+            "text": "The slack off the second landing opens a half-beat after the fourth set breaks and runs one long breath and a half…"
+          },
+          {
+            "text": "Off the second landing the swell comes in sets of four, the fourth steepest, and the smooth run to the right goes…"
+          },
+          {
+            "text": "Torvald Brannock Heath: counted the same four-and-a-slack rhythm Brynjar read, and now wants a clean count and a name…"
+          },
+          {
+            "text": "Torvald Brannock Heath: Heard Brynjar's plain reason, eased the sheet on one count, slowed the keel, and said he will…",
+            "untold": true
+          },
+          {
+            "text": "The oarsman says Ragnar waits on the rock above the second landing; put in on the slack and walk up by the cut."
+          }
+        ]
       }
     ]
   },
   "_continuity": {
     "since": "2026-12-16T00:17:21.150Z",
-    "asked": 26,
+    "asked": 27,
     "failed": 1,
-    "ms": 51640,
-    "read": 74477,
-    "wrote": 3439,
+    "ms": 52443,
+    "read": 77512,
+    "wrote": 3468,
     "against": 1,
     "out": 13,
     "untold": 0,
@@ -16872,5 +16925,11 @@
       "beat": 113,
       "uses": 0
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

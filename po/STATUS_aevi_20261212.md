@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–63; last 2026-12-16 09:10 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–64; last 2026-12-16 11:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -210,9 +210,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
 | main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
+| 2.39.48 | CCODE-924: a craft counts when it's up; a ward by reflex; the tracker; whoever is against a choice reaches the roll (P137's cause) | @@924@@ |
+| 2.39.47 | CCODE-923: the fixed rules cached for everybody; whose run each call is; what each telling wrote to the cache | ✅ **S64:** Maren about 1,400 a telling after the first (target 3,000); `run=playtest` holds in the tab. To look at: the visit's first telling wrote about 64,700, over the 17,000 to 46,000 named. The door's own count can't be seen from play |
+| 2.39.46 | CCODE-922: crafts and gear on both sides of a contest | ◐ S64: no contest came; a helper's tools count only if they're on their record (Ysolt's chisel isn't). The craft half is replaced by 2.39.48 |
+| 2.39.45 | CCODE-921: my seventeen rows, P131 to P152 | ◐ **S64, live:** P140 ✅ (a companion's part ❌, **F374 → P153**); P147, P109 ✅; P148 ✅; P152 ✅; P145 ✅ so far. ❌ P131, a question to Marrow is mine again. ⬜ P136, P138, P139, P141, P142, P143, P144, P146, P149, P150, P151 |
+| main (no bump) | PR #53: the act box in a chase says its line whole (F376); the world's count and a silent ground's chip over 4.5:1 (F377) | ✅ Merged, S64: smoke, how_it_works (7131 ok) and CI green on the tree with 2.39.48; looked at headless at 1264, 768 and 390 px. @@LIVE53@@ |
 | 2.39.44 | CCODE-920: somebody against you never makes it easier; the button and the roll say when they're no match | ◐ **S63:** a harder contest still decides ✅ live (Aubade, level 8, 55, named from typed words). The ceiling: line and button headless ✅; its "why?" said "NaN over" ❌, fixed on PR #52 (F369). ⬜ Live, against somebody weaker |
 | 2.39.43 | CCODE-919: every suite gets its memory from the runner | Nothing to see in play; CI green on PR #52 |
-| main (no bump) | PR #52: a quiet beat's energy is said (F368); "why?" against somebody outmatched (F369), and no move cards outside a fight (F366 b); Stay is the quiet answer on the journey card (F367) | ✅ Merged, S63: smoke, how_it_works (7075 ok) and CI green on the merged tree; looked at headless at 1264, 768 and 390 px. Served live; none of the four met again live yet |
+| main (no bump) | PR #52: a quiet beat's energy is said (F368); "why?" against somebody outmatched (F369), and no move cards outside a fight (F366 b); Stay is the quiet answer on the journey card (F367) | ✅ Merged, S63: smoke, how_it_works (7075 ok) and CI green on the merged tree; looked at headless at 1264, 768 and 390 px. ✅ F368 live, S64 ("Energy −4: a long walk back…"); the other three not met again live |
 | main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S61 |
 | main (no bump) | PR #49: the next character's box opens on Act, not Ask GM (F359) | ✅ Merged, S61: smoke, how_it_works (7063 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ✅ Live, S61, both ways round |
 | main (no bump) | PR #50: no capital after an apostrophe in a place's name (F362) | ✅ Merged, S62: smoke, how_it_works and CI green; looked at headless at 1264 and 390 px. Served live; the card itself not met again live |
@@ -230,7 +235,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.32 | CCODE-903 to 907: Level Up's sums; nothing "closed"; jobs come down; the check catches invented clues | ◐ **S56, Maren:** the false sums are gone ✅; "your own people's… a figurist" gone too at level 10 ✅ (S58); "trains by cog unaided" is back at level 11 ❌ (S60, P38); the clue check found three, all real ✅. ⬜ "Describe yourself" read again; ⬜ a posted job coming down |
 | 2.39.31 | CCODE-898 to 902: a chase; the same craft twice; a promise in two halves; the news | ✅ **S56:** the chase lets go in one press; Corvane's sheet closed as kept. Left: **F338** (in P127), **F336 → P133**. ⬜ Corvane's second sighting (P128) |
 | 2.39.30 | CCODE-895 to 897: who helped you; whose hands; Power looks | ◐ **S56:** an offered ask is Marrow's roll with its own craft ✅. Cooling ❌ (**F333 → P130**); questions offered as work ❌ (**F334 → P131**). **S57:** a typed ask ❌ (P124, twice); a typed invitation ✅ (P125). Power looks: pictures, Erik's |
-| 2.39.29 | CCODE-889 to 894: a quiet beat's cost; the ground's words; the room kept; the answer to the question | ◐ **S56:** the room stays when a scene closes ✅; "less power in this ground than Pattern-Sense wants" ✅; "-8 against" ✅. ❌ "Energy −2: the strain of…": met in S63 and not shown, it never could be (F368); fixed on PR #52, ⬜ live |
+| 2.39.29 | CCODE-889 to 894: a quiet beat's cost; the ground's words; the room kept; the answer to the question | ◐ **S56:** the room stays when a scene closes ✅; "less power in this ground than Pattern-Sense wants" ✅; "-8 against" ✅. ❌ "Energy −2: the strain of…": met in S63 and not shown, it never could be (F368); fixed on PR #52, ✅ live S64 |
 | 2.39.28 | CCODE-886 to 888: the herring and the truth apart; a clue held against the telling; a choice that asks | ◐ **S56:** no choice that asked Marrow gave its answer away ✅ (one "Marrow's idea" in words, rightly). Nothing given away by a clue in seven turns ✅. ⬜ A clue refused |
 | main (no bump) | PR #43: the chase panel's small print; "Hide moves" 24 px; FAIL and Read aloud readable (F329) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px, the fight panel with it. ⬜ Not yet seen live |
 | main (no bump) | PR #42: a choice that asks somebody to do the work shows their odds and "…'s roll" (F324) | ✅ Merged, S55: smoke, how_it_works and CI green; looked at headless at 1264, 768 and 390 px with the save it went wrong on (70, the number the live roll used). ⬜ Not yet seen live (no such choice came) |
@@ -292,6 +297,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### A. Waiting on Erik (decisions)
 
+- **P154's sizes (Session 64): how much easier is it to ask a friend, and how much harder to ask somebody wary?** Today what they make of you isn't in the number at all. CCode can drop the work's own difficulty without you; the sizes are yours.
 - **The prices of the 107 crafts 2.30.0 unlocked.**
 - **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
 - **P26** (a cheaper model set for testing).
@@ -334,46 +340,54 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 64 (2.39.47, Maren and the test character); details in the log, rows P153, P154 and P111:**
+- **P153 / F374 (P2; first; chases):** "Send Bristle after the mare", offered by the chase itself, asks whether to give up the chase. A companion can't help in one. Done when it runs a stage on Bristle's roll, and "Ask Ysolt to chisel it" still asks.
+- **P154 / F375 (P2; whose dice):** asking a friend carries the work's own "hard −15": 12 in 100 to ask Ysolt to go on with what she was doing. Done when the asking reads the same for an easy cut and a hard one.
+- **P111 / F373 (P3; saves):** a third way to "the other device's copy": the save a closing tab sends lands and is never marked as ours.
+- **P131 again:** "…and ask it whether anything else on the Strand Road is ending" is Marrow's craft, and charged to Maren.
+- **CCODE-923:** a visit's first telling wrote about 64,700 to the cache.
+- *Fixed on PR #53:* F376, F377.
+
 **From Session 63 (2.39.44, Maren); details in the log, rows P150 to P152:**
-- **P152 / F372 (P2; first; pacing, with §33):** an offered wait ("Keep listening…") tells the same moment again, gestures and all; three times on one shingle. The same wait typed with its end in it did the whole scene. And the scene was closed halfway through the walk.
-- **P151 / F371 (P3; words):** a new person's card is cut mid-word at 140 letters, and the list beside it says "neutral" while the card says "friendly".
-- **P150 / F370 (P3; pronouns, after P134):** "Marrow… goes over its head", which was Motet's head.
+- ✅ *Built in 2.39.45, seen live S64.* **P152 / F372 (P2; first; pacing, with §33):** an offered wait ("Keep listening…") tells the same moment again, gestures and all; three times on one shingle. The same wait typed with its end in it did the whole scene. And the scene was closed halfway through the walk.
+- *Built in 2.39.45; ⬜.* **P151 / F371 (P3; words):** a new person's card is cut mid-word at 140 letters, and the list beside it says "neutral" while the card says "friendly".
+- *Built in 2.39.45; ⬜.* **P150 / F370 (P3; pronouns, after P134):** "Marrow… goes over its head", which was Motet's head.
 - **P131 and P145 again:** "Ask Marrow, low, what it reads at the rock" charged to Maren; Motet offered up to be read once more.
 - *Fixed on PR #52:* F368, F369, F366 (b), F367.
 
 **From Session 62 (2.39.42, Maren); details in the log, rows P147 to P149:**
-- **P109 / F297 (P1; first; places):** the sixth card for a walk inside the town (S52, S53, S57, S61, S62 twice), now on typed words, the last of them for a ferry crossing the story had loaded. It and P147 cost three tries to walk back to a friend. Fold the two ghosts (`gen-the-strand-road`, `gen-the-far-landing-of-the-chain-ferry`) into Wellspring's rooms; a room of the town she's in wins over a place of the same name.
-- **P147 / F364 (P2; places):** "back to Aubade at his winch" is asked about as a journey, with Aubade on the Nearby list. What belongs to somebody in this town is near.
-- **P148 / F365 (P2; the clock):** "I ask whether we can sleep here until first light" moves the clock to dawn, eight hours, and nobody has slept. One line in `waitsUntil`, with the two sentences to test it.
-- **P149 / F366 (P3; words):** "not what you're best at" over a 95. *(The fight's paragraph and the two gold buttons: fixed on PR #52.)*
+- *✅ S64: one long walk, no card.* **P109 / F297 (P1; first; places):** the sixth card for a walk inside the town (S52, S53, S57, S61, S62 twice), now on typed words, the last of them for a ferry crossing the story had loaded. It and P147 cost three tries to walk back to a friend. Fold the two ghosts (`gen-the-strand-road`, `gen-the-far-landing-of-the-chain-ferry`) into Wellspring's rooms; a room of the town she's in wins over a place of the same name.
+- ✅ *Built in 2.39.45, seen live S64.* **P147 / F364 (P2; places):** "back to Aubade at his winch" is asked about as a journey, with Aubade on the Nearby list. What belongs to somebody in this town is near.
+- ✅ *Built in 2.39.45, seen live S64.* **P148 / F365 (P2; the clock):** "I ask whether we can sleep here until first light" moves the clock to dawn, eight hours, and nobody has slept. One line in `waitsUntil`, with the two sentences to test it.
+- *Built in 2.39.45; ⬜.* **P149 / F366 (P3; words):** "not what you're best at" over a 95. *(The fight's paragraph and the two gold buttons: fixed on PR #52.)*
 - **P145 again:** Motet offered up to be read twice more; a ferryman hauling with an emotional ward.
 - *Fixed:* F362 (PR #50), F363 (PR #51).
 
 **From Session 61 (2.39.42, Maren); details in the log, row P146:**
-- **P146 / F358 (P2; what the player is told):** a name is read aloud beside Maren, and she says it herself, and the player is never told it; Ask GM refuses. Done when the beat prints the name, and Ask GM gives it back.
-- **P145 / F361 (now P2; crafts):** "Ask Motet what…" offered with Feeling-Sense, which reads her and can cost with her. An act that asks somebody shouldn't carry a craft that reads them.
+- *Built in 2.39.45; ⬜.* **P146 / F358 (P2; what the player is told):** a name is read aloud beside Maren, and she says it herself, and the player is never told it; Ask GM refuses. Done when the beat prints the name, and Ask GM gives it back.
+- *Built in 2.39.45; ✅ so far, S64.* **P145 / F361 (now P2; crafts):** "Ask Motet what…" offered with Feeling-Sense, which reads her and can cost with her. An act that asks somebody shouldn't carry a craft that reads them.
 - **P109 again (P1; places):** the third card from the same ghost: 2.2 days for a flight of steps. A move of an hour or less is never a journey.
 - **P144 / F360, P141, P128 again,** one line each in the log.
 - *Fixed on PR #49:* F359.
 
 **From Session 60 (2.39.42, Maren and the test character); details in the log, rows P143 to P145:**
-- **P143 / F354 (P2; first after P140; people):** one look that's felt cools somebody twice (Motet, 1 → 0 → −1). The trespass is logged with no scene or beat, so the once-a-beat rule can't see it. Done when a felt look costs once.
-- **P144 / F353, F355 (P2; what was shown):** an open gap told as packed with stone one beat later; a margin opened and read aloud is shut again, because "has kept it shut" never ended. Done when neither comes back.
+- *Built in 2.39.45; ⬜.* **P143 / F354 (P2; first after P140; people):** one look that's felt cools somebody twice (Motet, 1 → 0 → −1). The trespass is logged with no scene or beat, so the once-a-beat rule can't see it. Done when a felt look costs once.
+- *Built in 2.39.45; ⬜.* **P144 / F353, F355 (P2; what was shown):** an open gap told as packed with stone one beat later; a margin opened and read aloud is shut again, because "has kept it shut" never ended. Done when neither comes back.
 - **P145 / F357 (P3; crafts):** a choice carries a craft it doesn't use (a question with Physician's Tome).
 - **P136, P137, P139 again,** one line each in the log.
 
 **From Session 59 (2.39.42, Maren and the test character); details in the log, rows P140 to P142:**
-- **P140 / F350 (P1; first; chases):** the telling sent the boar away at 2 of 3, and the chase went on under it: three beats about a slab and a cut hand cost 16 energy and 8 health and ended "you got away". Done when a chase whose telling ends has no panel under it.
-- **P141 / F351 (P2; crafts):** Solved Route, offered, is charged as new every time (5 of 5), and so was healing with Physician's Tome. One function, `markStretched`. Done when those six come back unmarked.
+- ✅ *Built in 2.39.45, seen live S64; left: P153.* **P140 / F350 (P1; first; chases):** the telling sent the boar away at 2 of 3, and the chase went on under it: three beats about a slab and a cut hand cost 16 energy and 8 health and ended "you got away". Done when a chase whose telling ends has no panel under it.
+- *Built in 2.39.45; ⬜.* **P141 / F351 (P2; crafts):** Solved Route, offered, is charged as new every time (5 of 5), and so was healing with Physician's Tome. One function, `markStretched`. Done when those six come back unmarked.
 - **P131 again (P2; whose dice):** "Ask Marrow plainly what it meant by 'made'" is offered as Marrow's roll. `doneBy` from the storyteller isn't checked against `asksThem`.
-- **P142 / F352 (P3; receipts):** "you +0 en" on a beat that cost 6.
+- *Built in 2.39.45; ⬜.* **P142 / F352 (P3; receipts):** "you +0 en" on a beat that cost 6.
 - **P138, P137, F338 again,** one line each in the log.
 
 **From Session 58 (2.39.41 and 2.39.42, Maren); details in the log, rows P136 to P139:**
-- **P136 / F346 (P2; first; contests):** a typed act against somebody is "hard" as well, so they count twice (2 of 2). One sentence the storyteller has and the typed act's call doesn't. Done when both acts in the row come back "normal".
-- **P137 / F347 (P3; contests):** 0 of 37 offered choices name anybody against them.
-- **P138 / F348 (P3; crafts):** Made Elegy, used for what it says it does, was charged as new.
-- **P139 / F349 (P3; Level Up):** the suggestion goes on counting points already spent.
+- *Built in 2.39.45; ⬜.* **P136 / F346 (P2; first; contests):** a typed act against somebody is "hard" as well, so they count twice (2 of 2). One sentence the storyteller has and the typed act's call doesn't. Done when both acts in the row come back "normal".
+- *Cause fixed in 2.39.48; ⬜.* **P137 / F347 (P3; contests):** 0 of 37 offered choices name anybody against them.
+- *Built in 2.39.45; ⬜.* **P138 / F348 (P3; crafts):** Made Elegy, used for what it says it does, was charged as new.
+- *Built in 2.39.45; ⬜.* **P139 / F349 (P3; Level Up):** the suggestion goes on counting points already spent.
 - **P111, F267 again,** one line in the log.
 - *Fixed on PR #47:* F344, F345.
 

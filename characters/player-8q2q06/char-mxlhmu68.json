@@ -323,26 +323,64 @@
         "degree": "success",
         "at": "2026-12-16T16:55:31.611Z",
         "day": 2
+      },
+      {
+        "player": "I sit back on my heels and ask Ysolt whether we can sleep dry in the gatehouse tonight until first light, or whether Hale would turn us out.",
+        "summary": "You asked Ysolt whether you could shelter in the gatehouse; she offered her posting key and pointed out that Egan, who cannot walk, forces a choice about what to do with him.",
+        "narration": "You sit back on your heels and the gored thigh lets you know it. The cut along the slab's edge is clean now, and the cold coming out of it smells of wet stone and something older. Ysolt has set the chisel down on the slab and is holding her bound hand against her chest, her breath coming short through her nose.\n\n\"Dry tonight, you mean, and the light going.\" She looks at the sky over the river, then at your leg, then at Egan, who hasn't moved from his place against the stone. \"The gatehouse has a hearth and a roof, and I hold a posting key for the side door. Hale doesn't lock out a posted warden, and I'll say you're mine.\" She turns the brass rule over once in her good hand. \"He won't like it, mind. He'd sooner count every foot that crosses his yard. But he told you about the cart, and a man who tells that much is a man who wants someone nearer than he is.\"\n\nShe doesn't ask about Egan. Her eyes go to him and come back, and what she says next is quiet. \"He can't walk on that knee. If we leave him here the causeway keeps him, and if we bring him he sleeps under the Weighmaster's roof beside the people who'd want to know who he answered to.\" Bristle has laid his chin on your boot, one yellow-green eye on the open seam, and Egan watches the hound and says nothing at all. The cold breath goes on rising between the slabs, steady as a sleeper's.",
+        "at": "2026-12-16T16:56:44.967Z",
+        "day": 2,
+        "names": [
+          {
+            "k": "p",
+            "id": "ysolt-brandreth",
+            "name": "Ysolt Brandreth",
+            "said": "Ysolt",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "hooded-causeway-stranger",
+            "name": "Egan Rubbelow",
+            "said": "Egan",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "gate-yard-clerk",
+            "name": "Hale Ostrander",
+            "said": "Hale",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "bristle",
+            "name": "Bristle",
+            "said": "Bristle"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You let the mare go. The hoofbeats thin along the causeway and the gap stops mattering; the rider was never yours to catch. You turn back on the gored leg, and the rope bites a little less than it did.\n\nYsolt is still kneeling at the slab. You crouch and take the brass rule from her good hand, and she gives it up without a word. You lay its edge flat along the dark seam where the joint crumbled, tight against the stone, and set your palm over the far end to hold it true. \"Along the rule,\" you say. \"Short strokes. Let the iron find the joint.\"\n\nShe lifts the chisel in her right hand and sets the point where the mortar has already broken. This time her grip is steadier than before. The iron rides the rule, bites the cured joint, and a thin line of pale grit peels back ahead of it. One short stroke, then another. A hairline channel opens along the slab's edge, clean and straight. The seam beneath gapes a little wider, and a breath of cold, damp air comes up out of it. Her bound left hand stays pressed to her chest, the rope dark with blood, and she does not take her eyes off the cut.\n\nEgan has not moved from where he sits against the slab, knee out stiff. He watches the chisel go in, and his jaw works once.",
-      "sceneSummary": "You let the gate-runner ride on, turned back, and held Ysolt's rule while she cut the reset slab's joint clean along it; a cold breath rose from the widening seam.",
+      "narration": "You sit back on your heels and the gored thigh lets you know it. The cut along the slab's edge is clean now, and the cold coming out of it smells of wet stone and something older. Ysolt has set the chisel down on the slab and is holding her bound hand against her chest, her breath coming short through her nose.\n\n\"Dry tonight, you mean, and the light going.\" She looks at the sky over the river, then at your leg, then at Egan, who hasn't moved from his place against the stone. \"The gatehouse has a hearth and a roof, and I hold a posting key for the side door. Hale doesn't lock out a posted warden, and I'll say you're mine.\" She turns the brass rule over once in her good hand. \"He won't like it, mind. He'd sooner count every foot that crosses his yard. But he told you about the cart, and a man who tells that much is a man who wants someone nearer than he is.\"\n\nShe doesn't ask about Egan. Her eyes go to him and come back, and what she says next is quiet. \"He can't walk on that knee. If we leave him here the causeway keeps him, and if we bring him he sleeps under the Weighmaster's roof beside the people who'd want to know who he answered to.\" Bristle has laid his chin on your boot, one yellow-green eye on the open seam, and Egan watches the hound and says nothing at all. The cold breath goes on rising between the slabs, steady as a sleeper's.",
+      "sceneSummary": "You asked Ysolt whether you could shelter in the gatehouse; she offered her posting key and pointed out that Egan, who cannot walk, forces a choice about what to do with him.",
       "choices": [
         {
-          "label": "Work the cut joint open with the channel pole and the rope, lifting the slab's edge",
-          "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
-          "difficulty": "normal",
+          "label": "Tell Ysolt to bring Egan along, and take his arm over your shoulder for the walk back",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": 0.3
+          },
+          "difficulty": "easy",
           "intentTags": [
-            "craft",
-            "risky"
+            "help",
+            "careful"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
@@ -351,16 +389,19 @@
           "_n": 0
         },
         {
-          "label": "Fold the pace of space between you and the dark seam and lift the slab's far edge clear in one pull",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "hard",
+          "label": "Crouch at the open seam and push your hand and the lantern-less dark in as far as the Way-Sense will reach, before the light goes",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": -0.2
+          },
+          "difficulty": "normal",
           "intentTags": [
-            "craft",
+            "scout",
+            "study",
             "risky"
           ],
-          "abilityId": "folded_pace",
+          "abilityId": "way_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -372,16 +413,19 @@
           "_n": 1
         },
         {
-          "label": "Press Egan again about who paid him, now that the joint is open under his hand",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
+          "label": "Run the causeway bend alone while there is light left, and see where the left-hand fork really goes, then be back by the bell",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "body_mind": -0.3
+          },
           "difficulty": "hard",
           "intentTags": [
-            "persuade",
-            "threaten"
+            "scout",
+            "travel",
+            "risky"
           ],
-          "abilityId": null,
+          "abilityId": "loose_limbed",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -393,63 +437,55 @@
           "_n": 2
         },
         {
-          "label": "Ask Ysolt what she makes of the cold air and the cut mortar",
+          "label": "Ask Egan, now he's heard Ysolt's plan, what he expects Hale to do when he's carried in under the arch",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
           "intentTags": [
+            "persuade",
             "study"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "ownWork": null,
           "encounterId": null,
-          "doneBy": "ysolt-brandreth",
+          "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
           "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "Ysolt cut the reset slab's joint clean along your rule; the seam beneath now breathes cold air."
-        }
-      ],
-      "stageOps": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, afternoon, flat grey light. You crouch at the reset slab, gored thigh bound in shortened hemp rope. The gate-runner's hoofbeats have faded away along the causeway. A clean cut now runs along the slab's edge and a cold breath rises from the seam.",
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, late afternoon, flat grey light thinning toward dusk. You sit back on your heels at the reset slab, gored thigh bound in shortened hemp rope. A clean cut runs along the slab's edge and a cold breath rises from the seam.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "kneeling at the slab, chisel in her right hand, left hand bound against her chest, watching the seam"
+            "state": "kneeling at the slab, left hand bound against her chest, brass rule in her right, working out where the three of you will sleep"
           },
           {
             "name": "Egan Rubbelow",
-            "state": "sitting hurt against the slab with his wrenched knee out, silent, watching the chisel"
+            "state": "sitting hurt against the slab with his wrenched knee out, silent, watching Bristle and the seam"
           },
           {
             "name": "Bristle",
-            "state": "standing close at your side, hackles settling, nose toward the cold seam"
+            "state": "chin on your boot, one eye on the open seam"
           }
         ],
         "objects": [
-          "the reset slab with its widened dark seam and fresh-cut joint",
+          "the reset slab with its fresh-cut joint and the dark seam",
           "your channel pole",
-          "the mason's chisel in Ysolt's right hand",
-          "Ysolt's brass rule under your hand",
+          "the mason's chisel set down on the slab",
+          "Ysolt's brass rule",
           "Egan's iron-shod club",
           "the opened crate",
           "the dragged spoil strip",
@@ -460,7 +496,8 @@
           "a lightless cart took this fork and has not returned",
           "Egan has not said who sent him",
           "the causeway ahead bends away from the river",
-          "what lies in the dark seam under the reset slab"
+          "what lies in the dark seam under the reset slab",
+          "where the three of you sleep tonight"
         ]
       },
       "npcUpdates": [
@@ -468,75 +505,103 @@
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Cut the slab's joint clean along the rule with her good hand while you steadied it.",
+          "note": "You asked about shelter; she offered her posting key to the gatehouse side door and said she would vouch for you to Hale.",
           "learned": [
-            "Her good hand holds the chisel true when the rule is under it."
-          ],
-          "skillsObserved": [
-            "cutting a mortar joint with a chisel along a rule"
-          ],
-          "statusNote": "Kneeling at the slab with her left hand bound in hemp rope, cutting the joint open with her right."
+            "Holds a posting key for the gatehouse side door and will say you are hers",
+            "Knows Hale would sooner count every foot across his yard",
+            "Worries that leaving Egan on the causeway means the causeway keeps him"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "gate-yard-clerk",
+          "here": false,
+          "note": "Named by Ysolt as the one who would be asked to open the gatehouse to you."
         },
         {
           "op": "update",
           "npcId": "hooded-causeway-stranger",
           "here": true,
-          "note": "Watched the chisel cut the joint open and said nothing."
+          "note": "He listened to Ysolt plan for his knee and said nothing."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Ysolt Brandreth cut the reset slab's joint clean along the brass rule with the chisel in her right hand, opening a straight channel along the slab's edge; the seam beneath gapes wider and a cold, damp breath rises out of it.",
+          "text": "Ysolt Brandreth holds a posting key to the gatehouse side door and has offered to shelter you there tonight, saying she will vouch for you to Hale Ostrander.",
           "by": "Ysolt Brandreth",
-          "to": "the reset slab",
-          "at": "the left-hand causeway fork beyond the gate yard arch"
+          "to": "you",
+          "at": "the left-hand causeway fork beyond the gate yard arch",
+          "due": "tonight, once the light goes",
+          "seenBy": [
+            "Egan Rubbelow"
+          ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "On the left-hand causeway fork the reset slab's joint has been cut clean along its edge; the dark seam beneath breathes cold air."
-        }
-      ],
-      "codexUpdates": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "turned back and cut the joint"
+        "why": "a short exchange at the slab"
       },
       "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "ysolt-brandreth",
+          "name": "Ysolt Brandreth",
+          "said": "Ysolt",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "hooded-causeway-stranger",
+          "name": "Egan Rubbelow",
+          "said": "Egan",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "gate-yard-clerk",
+          "name": "Hale Ostrander",
+          "said": "Hale",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "bristle",
+          "name": "Bristle",
+          "said": "Bristle"
+        }
+      ],
       "_order": "cheap",
       "_tags": {
-        "tagged": 0,
-        "said": 2,
-        "bare": [
-          "Ysolt",
-          "Egan"
-        ],
+        "tagged": 4,
+        "said": 4,
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, afternoon, flat grey light. You crouch at the reset slab, gored thigh bound in shortened hemp rope. The gate-runner's hoofbeats have faded away along the causeway. A clean cut now runs along the slab's edge and a cold breath rises from the seam.",
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, late afternoon, flat grey light thinning toward dusk. You sit back on your heels at the reset slab, gored thigh bound in shortened hemp rope. A clean cut runs along the slab's edge and a cold breath rises from the seam.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "kneeling at the slab, chisel in her right hand, left hand bound against her chest, watching the seam"
+          "state": "kneeling at the slab, left hand bound against her chest, brass rule in her right, working out where the three of you wil"
         },
         {
           "name": "Egan Rubbelow",
-          "state": "sitting hurt against the slab with his wrenched knee out, silent, watching the chisel"
+          "state": "sitting hurt against the slab with his wrenched knee out, silent, watching Bristle and the seam"
         },
         {
           "name": "Bristle",
-          "state": "standing close at your side, hackles settling, nose toward the cold seam"
+          "state": "chin on your boot, one eye on the open seam"
         }
       ],
       "objects": [
-        "the reset slab with its widened dark seam and fresh-cut joint",
+        "the reset slab with its fresh-cut joint and the dark seam",
         "your channel pole",
-        "the mason's chisel in Ysolt's right hand",
-        "Ysolt's brass rule under your hand",
+        "the mason's chisel set down on the slab",
+        "Ysolt's brass rule",
         "Egan's iron-shod club",
         "the opened crate",
         "the dragged spoil strip",
@@ -550,7 +615,7 @@
         "what lies in the dark seam under the reset slab"
       ]
     },
-    "beats": 9,
+    "beats": 10,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -560,9 +625,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 14,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 15,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -752,7 +816,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d2] Stood beside Egan with the brass rule low, watching the seam and judging he will not talk.",
         "[d2] Kept the brass rule low and her eyes on the dark seam while the hound refused you.",
         "[d2] Shouted a warning about the high middle of the spoil as the boar recovered.",
         "[d2] Stood level with you with the brass rule low as the boar turned about.",
@@ -761,17 +824,18 @@
         "[d2] She tried to cut the slab's joint with a chisel, slipped, and drove it through her left hand.",
         "[d2] You bound her cut hand with the hemp rope; she let you, and the bleeding slowed.",
         "[d2] She watched you try the lie and watched it fail.",
-        "[d2] Cut the slab's joint clean along the rule with her good hand while you steadied it."
+        "[d2] Cut the slab's joint clean along the rule with her good hand while you steadied it.",
+        "[d2] You asked about shelter; she offered her posting key to the gatehouse side door and said she would vouch for you to Hale."
       ],
       "knownFacts": [
-        "The strip sits too high in the middle, so something still lies under it.",
-        "The wrapped shape is a lidded crate with an iron bar wired inside, made to knock",
-        "She did not take her eyes off the crate even when the stranger came out of the dark.",
         "She does not think the boar came down onto the causeway by itself.",
         "The reset slab's mortar is cured too hard for a pole; it needs a bar, a second back on it, or a chisel to cut the joint clean.",
         "The reset slab's mortar is cured harder than the dressing around it.",
         "Her hand will hold a rule but not a chisel today.",
-        "Her good hand holds the chisel true when the rule is under it."
+        "Her good hand holds the chisel true when the rule is under it.",
+        "Holds a posting key for the gatehouse side door and will say you are hers",
+        "Knows Hale would sooner count every foot across his yard",
+        "Worries that leaving Egan on the causeway means the causeway keeps him"
       ],
       "skillsObserved": [
         "flood-mark surveying with plumb-line and brass rule",
@@ -791,7 +855,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 43,
+      "met": 44,
       "statusNote": "Kneeling at the slab with her left hand bound in hemp rope, cutting the joint open with her right.",
       "regard": {
         "days": [
@@ -958,7 +1022,8 @@
         "[d2] Refused to name the seal-holder and grew visibly afraid, watching the causeway behind you.",
         "[d2] You stopped pressing about the seal and asked only what came down the road; he relaxed and told you about the lightless cart.",
         "[d2] Stayed behind under the arch as you took the causeway fork.",
-        "[d2] Still left behind under the gate-yard arch."
+        "[d2] Still left behind under the gate-yard arch.",
+        "[d2] Named by Ysolt as the one who would be asked to open the gatehouse to you."
       ],
       "knownFacts": [
         "Knows more about who held the seal that day than he will say",
@@ -993,7 +1058,6 @@
       },
       "relationship": -1,
       "history": [
-        "[d2] Held firm against being pressed for the name of whoever paid him, and pointed you at the stone instead.",
         "[d2] Watched Bristle decline to be set on him and eased back against the slab, still silent about who paid him.",
         "[d2] Dragged himself clear of the slab as the boar came back to its feet.",
         "[d2] Sat hurt against the slab while you folded clear of the boar, silent.",
@@ -1002,7 +1066,8 @@
         "[d2] He watched Ysolt's hand and the seam while she worked, and said nothing.",
         "[d2] He watched you bind Ysolt's hand and said nothing; his eyes went to the chisel and the seam.",
         "[d2] You bluffed him with a made-up name from the weighmaster's man; he saw through it and pointed you at the stone again.",
-        "[d2] Watched the chisel cut the joint open and said nothing."
+        "[d2] Watched the chisel cut the joint open and said nothing.",
+        "[d2] He listened to Ysolt plan for his knee and said nothing."
       ],
       "knownFacts": [
         "He has waited on the causeway through the night and is tired.",
@@ -1029,7 +1094,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 19,
+      "met": 20,
       "regard": {
         "days": [
           2
@@ -3161,7 +3226,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 51,
+    "turnsSinceOffer": 52,
     "lastEpicDeathDay": 168,
     "offscreenCursor": 8,
     "retrievalWanted": [],
@@ -8361,16 +8426,16 @@
     }
   },
   "tendencies": {
-    "craft": 6.915801424055324,
-    "risky": 10.953896651384612,
-    "cautious": 15.708898527657311,
-    "cerebral": 10.200409592410969,
-    "social": 8.158546209479667,
-    "generous": 3.8380356708073644,
-    "strategic": 3.498469858378082,
-    "ruthless": 2.159049531619405,
-    "physical": 0.6339909851088495,
-    "deception": 0.975
+    "craft": 6.742906388453941,
+    "risky": 10.680049235099997,
+    "cautious": 15.316176064465878,
+    "cerebral": 10.945399352600694,
+    "social": 8.954582554242675,
+    "generous": 3.7420847790371803,
+    "strategic": 3.4110081119186297,
+    "ruthless": 2.10507329332892,
+    "physical": 0.6181412104811282,
+    "deception": 0.9506249999999999
   },
   "aptitudes": [
     "scholar",
@@ -8378,7 +8443,7 @@
     "stalwart",
     "artisan"
   ],
-  "actionCount": 40,
+  "actionCount": 41,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8605,8 +8670,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797440135928,
-  "rev": 209,
+  "updatedAt": 1797440204968,
+  "rev": 210,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -9665,13 +9730,13 @@
     {
       "id": "sess-4",
       "startedAt": "2026-12-16T16:54:16.508Z",
-      "lastAt": "2026-12-16T16:55:31.386Z",
+      "lastAt": "2026-12-16T16:56:44.753Z",
       "startDay": 169,
       "endDay": 169,
-      "beats": 2
+      "beats": 3
     }
   ],
-  "_sincePair": 56,
+  "_sincePair": 57,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -9680,36 +9745,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Fold a pace of causeway to put the reset slab between you and the boar",
-      "summary": "Test folded a pace of causeway to put the reset slab between herself and the charging boar; it crashed against the slab and lay stunned at the river lip while Bristle pinned it.",
-      "narration": "You fold a pace of causeway out from under your own feet and the world answers cleanly. The strip between you and the reset slab simply is not there, and then it is, and you are standing on the far side of the slab with the high-middle bulge of the spoil between you and the boar. The wrenched ground gives off a smell like struck flint. Your gored thigh takes the landing without a scream, and for a breath you feel nothing but the rope cinched tight and the pole steady in your hands.\n\nThe boar cannot stop. It has built its whole weight toward the place you stood, and it comes down the strip with its tusks low, hooves hammering the dressed stone. It meets the slab shoulder-first. The reset slab, a finger proud of its neighbours, is the one thing on the causeway that does not move, and the animal goes up and over its edge in a tangle, skids sideways on the wet, and lands against the stone lip above the river drop with a grunt that knocks the fight out of it. It lies there blowing, one foreleg scrabbling, no longer looking at you.\n\nBristle is on it at once, not biting, pinning, forty pounds of wire-coat leaned across the boar's neck, growling low. Ysolt has taken two quick steps toward Egan with the brass rule up, and Egan has flattened himself against the slab, knee wrenched, eyes wide. Under his hand, the pale mortar in the joint has crumbled where the boar struck it, and a dark seam shows beneath the stone's edge, no wider than two fingers.\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "degree": "crit_success",
-      "at": "2026-12-16T03:08:45.153Z",
-      "day": 2,
-      "names": [
-        {
-          "k": "p",
-          "id": "bristle",
-          "name": "Bristle",
-          "said": "Bristle"
-        },
-        {
-          "k": "p",
-          "id": "ysolt-brandreth",
-          "name": "Ysolt Brandreth",
-          "said": "Ysolt",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "hooded-causeway-stranger",
-          "name": "Egan Rubbelow",
-          "said": "Egan",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I crouch level with Egan, close, and I don't blink. \"Somebody paid you to swap that slab.\" I lean on him with my voice until he gives me the name, though he plainly means to keep it.",
       "summary": "You pressed Egan hard for the name of whoever paid him to swap the slab; he held firm and sent you toward the stone instead.",
@@ -9819,12 +9854,12 @@
     "travel": 6,
     "careful": 20,
     "study": 14,
-    "persuade": 11,
+    "persuade": 12,
     "risky": 10,
     "help": 5,
     "plan": 2,
     "prepare": 1,
-    "investigate": 3,
+    "investigate": 4,
     "scout": 4,
     "rapport": 1,
     "negotiate": 1,
@@ -9841,29 +9876,29 @@
     "deceive": 1
   },
   "_opEmitted": {
-    "choices": 43,
-    "sceneSummary": 43,
-    "scene": 43,
+    "choices": 44,
+    "sceneSummary": 44,
+    "scene": 44,
     "stageOps": 1,
-    "npcUpdates": 35,
-    "timeOps": 34,
+    "npcUpdates": 36,
+    "timeOps": 35,
     "characterDeltas": 34,
-    "sceneEnded": 33,
+    "sceneEnded": 34,
     "questUpdates": 24,
-    "factUpdates": 21,
+    "factUpdates": 22,
     "placeUpdates": 9,
     "codexUpdates": 6,
     "moveTo": 1,
     "_engineClosedScene": 3,
     "newEncounter": 2,
-    "names": 18,
-    "_order": 24,
-    "_tags": 24,
+    "names": 19,
+    "_order": 25,
+    "_tags": 25,
     "_beats": 2,
     "ledgerEvents": 1,
     "_suggest": 1
   },
-  "_opTurns": 43,
+  "_opTurns": 44,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-16T16:54:16.894Z",
@@ -10225,7 +10260,7 @@
   },
   "_namesTold": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 27,
+    "read": 28,
     "found": 0,
     "last": []
   },
@@ -10421,19 +10456,19 @@
       }
     ]
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 3,
   "_choiceFit": {
-    "turns": 25,
-    "choices": 92,
-    "fitting": 54,
-    "hardestFits": 23,
-    "hard": 24,
-    "withCompany": 25,
+    "turns": 26,
+    "choices": 96,
+    "fitting": 55,
+    "hardestFits": 24,
+    "hard": 25,
+    "withCompany": 26,
     "theirs": 8,
     "reach": 0,
-    "against": 1,
+    "against": 2,
     "craftOff": 0,
-    "listsAgainst": 1
+    "listsAgainst": 2
   },
   "_routes": {
     "acts": 5,
@@ -11088,15 +11123,15 @@
     "since": "2026-12-15T18:58:49.166Z",
     "by": {
       "cheap": {
-        "turns": 24,
-        "costed": 24,
-        "plain": 308412,
+        "turns": 25,
+        "costed": 25,
+        "plain": 324195,
         "kept": 571059,
         "checked": 12,
-        "read": 850675,
+        "read": 910427,
         "out": 5,
         "midKept": 1905,
-        "midCosted": 1
+        "midCosted": 2
       }
     }
   },
@@ -11106,7 +11141,7 @@
         "n": 1
       }
     },
-    "n": 24,
+    "n": 25,
     "since": "2026-12-15T18:58:51.597Z",
     "beats": 11,
     "asked": 11,
@@ -11283,8 +11318,8 @@
   },
   "_safeFor": 0,
   "_choiceLed": [
-    "",
     "loose_limbed",
+    "",
     ""
   ],
   "_nameTags": [
@@ -11441,6 +11476,11 @@
         "Ysolt",
         "Egan"
       ]
+    },
+    {
+      "tagged": 4,
+      "said": 4,
+      "bad": 0
     }
   ],
   "_placeNames": [
@@ -11553,7 +11593,7 @@
         "the crate was built to knock, and Egan is what answered it"
       ],
       "day": 2,
-      "beats": 11,
+      "beats": 12,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -11609,7 +11649,7 @@
         "a lightless cart took this fork and has not returned"
       ],
       "day": 2,
-      "beats": 11,
+      "beats": 12,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -11674,7 +11714,7 @@
         "Egan has not said who sent him"
       ],
       "day": 2,
-      "beats": 10,
+      "beats": 11,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -11722,7 +11762,7 @@
         "the causeway ahead bends away from the river"
       ],
       "day": 2,
-      "beats": 10,
+      "beats": 11,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -11814,7 +11854,7 @@
         "what lies in the dark seam under the reset slab"
       ],
       "day": 2,
-      "beats": 1,
+      "beats": 2,
       "at": "bedrock",
       "room": "Weighmaster's gate yard",
       "on": true,
@@ -11863,7 +11903,7 @@
   ],
   "_caseNo": 8,
   "_wordsTold": {
-    "tellings": 24,
+    "tellings": 25,
     "said": 1,
     "bare": 1,
     "words": {
@@ -11874,10 +11914,11 @@
     "days": [
       {
         "day": 2,
-        "open": 0,
+        "open": 1,
+        "soon": 1,
         "plans": 0,
         "closed": 0,
-        "told": 0
+        "told": 1
       }
     ]
   },
@@ -12109,7 +12150,7 @@
       }
     ]
   },
-  "syncedAt": 1797440114270,
+  "syncedAt": 1797440135928,
   "_framesTold": {
     "warned": 1,
     "again": 0,
@@ -12166,12 +12207,31 @@
       "uses": 0
     }
   ],
-  "_lastToldAt": 1797440131337,
+  "_lastToldAt": 1797440204721,
   "_pendingIntent": null,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "toCome": [
+    {
+      "id": "due-1",
+      "text": "Ysolt Brandreth holds a posting key to the gatehouse side door and has offered to shelter you there tonight, saying she will vouch for you to Hale Ostrander.",
+      "due": "tonight, once the light goes",
+      "day": 2,
+      "from": 68,
+      "till": 77,
+      "d": 2,
+      "part": "night",
+      "owes": {
+        "id": "ysolt-brandreth",
+        "name": "Ysolt Brandreth"
+      },
+      "to": {
+        "id": "you",
+        "name": "Test — describe 2026-12-13"
+      },
+      "at": "the left-hand causeway fork beyond the gate yard arch",
+      "saw": [
+        "hooded-causeway-stranger",
+        "ysolt-brandreth"
+      ]
+    }
+  ]
 }

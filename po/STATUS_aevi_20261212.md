@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–60; last 2026-12-16 03:05 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–61; last 2026-12-16 05:15 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -210,7 +210,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #30) | F251: Back on the sheet's Party, Legion, The World and News tabs | ✅ S46, live on 2.39.0 |
 | main (PR #31) | F262–F264: Settings names a button that exists; the Purse names the region; tick rows 24 px and up | ✅ Merged, Session 46: looked at in headless Chrome, 1264 and 390 px, on the tree with 2.39.1. No version bump. ✅ Live, S47 |
 | main (no bump) | PR #47: "Why this number?" says a contest's own rule, and fits a phone; a helper's contest is told as theirs (F344, F345) | ✅ Merged, S58: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264, 768 and 390 px, **and live** |
-| main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ⬜ Live on the site |
+| main (no bump) | PR #48: "Who worked on this turn" lets go of the last character's calls (F356; developer play only) | ✅ Merged, S60: smoke, how_it_works (7063 ok) and CI green; looked at headless at 1264 and 390 px. ✅ Live, S61 |
+| main (no bump) | PR #49: the next character's box opens on Act, not Ask GM (F359) | ✅ Merged, S61: smoke, how_it_works (7063 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ✅ Live, S61, both ways round |
 | 2.39.42 | CCODE-918: a woman's words stay hers beside Marrow (P134); a one-beat win says it's won (P135) | ◐ **S58:** P134 ✅ over two beats with both of them there; eleven more, S59 ✅. **S59:** P135 ◐, "the chase is over: you got away" with the meter full ✅; a one-beat win ⬜ |
 | 2.39.41 | CCODE-917: crafts, places and creatures say what they are | ⬜ Read in passing on Level Up, S58 (nothing wrong); none compared with its old words |
 | 2.39.39, 2.39.40 | CCODE-915, 916: somebody against you rolls too | ✅ **S58, live:** won against Motet, lost to Egan, each told by who won. ❌ A typed contest is also "hard" (**F346 → P136**); no offered choice names anybody (**F347 → P137**). **S60:** a lie ✅ (seen through with Egan's insight, 38 vs 40, and no "hard" on top). ⬜ A race, a helper's |
@@ -317,6 +318,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U57 (Session 44): "you can bring 1 forward" when nobody can.** The Party tab and the telling say it, but Sol's bond doesn't allow forward and her card says only "closeness is what earns". Wording: name the rung it takes ("comes forward at ally; she's friendly")? Your words, then CCode.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
+- **U66 (Session 61): can you make it right with somebody in the same scene?** Today a scene warms them once and cools them once, whichever came first, so Maren's answer to the very thing Motet wants counted for nothing until the scene closed. Proposed: count the scene's net, so a repair can bring them back to where it began, and no higher.
 - **U65 (Session 60): is reading somebody's face a trespass?** Cold-Read calls itself "an ordinary mastery of tells", and a felt one costs you with them like mind-reading; Body-Read and Read the Room never do. Proposed: harmless at ranks 1 and 2, a trespass at rank 3. Or leave it, and say so before somebody buys it.
 - **U63 (Session 55): a Threnodist pays the far price for the Threnodists' crafts** (Made Elegy 4 points, a Cogitant's Ignore Me 1), because her crafts are Figurist. Right by the wheel; should her own people count as near?
 - **P127, one line of it (Session 55): should a beast's chase draw blood?** The panel says "breath, not blood"; a lost beat takes health.
@@ -325,6 +327,13 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 61 (2.39.42, Maren); details in the log, row P146:**
+- **P146 / F358 (P2; what the player is told):** a name is read aloud beside Maren, and she says it herself, and the player is never told it; Ask GM refuses. Done when the beat prints the name, and Ask GM gives it back.
+- **P145 / F361 (now P2; crafts):** "Ask Motet what…" offered with Feeling-Sense, which reads her and can cost with her. An act that asks somebody shouldn't carry a craft that reads them.
+- **P109 again (P1; places):** the third card from the same ghost: 2.2 days for a flight of steps. A move of an hour or less is never a journey.
+- **P144 / F360, P141, P128 again,** one line each in the log.
+- *Fixed on PR #49:* F359.
 
 **From Session 60 (2.39.42, Maren and the test character); details in the log, rows P143 to P145:**
 - **P143 / F354 (P2; first after P140; people):** one look that's felt cools somebody twice (Motet, 1 → 0 → −1). The trespass is logged with no scene or beat, so the once-a-beat rule can't see it. Done when a felt look costs once.

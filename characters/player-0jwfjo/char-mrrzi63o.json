@@ -60,6 +60,10 @@
       "level": 1,
       "braided": false,
       "discovered": true
+    },
+    {
+      "abilityId": "advance",
+      "level": 1
     }
   ],
   "alignment": {
@@ -10073,7 +10077,7 @@
     "wits": 3
   },
   "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "skillPoints": 0,
   "discoveries": [
     {
       "key": "held_line",
@@ -12338,8 +12342,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797380388466,
-  "rev": 440,
+  "updatedAt": 1797380444513,
+  "rev": 442,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13270,7 +13274,7 @@
     }
   ],
   "_pendingArrival": null,
-  "syncedAt": 1797380281380,
+  "syncedAt": 1797380388466,
   "schools": {
     "marcher": "mar_plain",
     "somatic": "som_plain",
@@ -13472,30 +13476,40 @@
   "bands": [],
   "_silasGrantsRevoked": true,
   "_suggestCache": {
-    "level": 2,
+    "level": 3,
     "picks": [
       {
-        "abilityId": "steady_hands",
-        "why": "You already read every fight and every order around you — but when someone is coming apart (panicking, bleeding, about to swing), you currently have no way to act on what you see. Steady Hands closes that gap exactly: a social, non-violent intervention that fits your silver_tongue, your caution, and the cerebral read-first way you play.",
+        "abilityId": "second_wind",
+        "why": "You hold the line and outlast — Read the Fight, Stand, Held Line are all about surviving and reading — but nothing in your kit lets you push through the moment your body starts to fail. Second Wind closes that gap directly: a cautious, stalwart fighter who can gut through exhaustion and shock fits your play fingerprint far better than another offensive piece.",
         "fit": "gap"
       },
       {
-        "abilityId": "calm_word",
-        "why": "Your highest trait is social, you carry silver_tongue, and your most-used crafts are about reading — not acting. Calming Word gives you a direct lever for the moments your reading tells you violence is about to happen: a 1pt folk-Stillcraft de-escalation that is exactly what a cautious, high-social character reaches for.",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "ordered_record",
-        "why": "Your banner aptitude and lattice domain signal someone who organises and leads — and Ordered Record is the Lattice-Cities' administrative spine. It pairs with your existing Order-Sense (you see the structure; now you can document and wield it as influence), and it fits the cerebral/strategic side of your fingerprint without asking you to be physical.",
-        "fit": "synergy"
-      },
-      {
-        "abilityId": "body_read",
-        "why": "Read the Fight is your signature craft — you live in observation. Body-Read deepens exactly that vein: where Read the Fight gives you the flow of a conflict, Body-Read gives you the person — hidden injury, exhaustion, tells — so you walk into every social or dangerous moment knowing more than anyone else in the room.",
+        "abilityId": "chosen_ground",
+        "why": "Your most-used crafts are about reading the fight and holding position, and the Strategist in you picks terrain instinctively — but you have no craft that lets you *set* the engagement on your terms before it starts. Chosen Ground is your own people's answer to that, turning your high-insight read of a situation into an active advantage rather than a reactive one.",
         "fit": "strength"
+      },
+      {
+        "abilityId": "in_the_way",
+        "why": "You have Held Line to anchor a position and Stand to absorb pressure, but nothing that lets you physically intercede for someone else in the moment a blow is already moving. In the Way fills that specific gap in your defender's kit — it's your own people's craft, it rolls on your agility 4, and it matches the banner-carrying, stalwart identity the world already names you by.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "steady_hands",
+        "why": "Calming Word is flagged as something you want to use more, and your social score and silver-tongue aptitude already lean that way — but your kit is otherwise silent on steadying a person in crisis. Steady Hands is the physical complement to that impulse: hands on someone coming apart, rolling on your agility 4, and it costs only 1 point. It's a reach outside your own people, but nothing in the Marcher pool does this.",
+        "fit": "synergy"
       }
     ],
-    "note": "No aspiration craft is directly reachable yet (Hearthbinding and Beastfriend both need more groundwork), so this level is about shaping the social-cerebral core — either giving your reading ability a voice (Steady Hands, Calm Word) or deepening what makes you formidable at the table (Body-Read, Ordered Record)."
+    "note": "Two points means you can take two 1-point crafts or one 2-point craft — Second Wind at 1pt and Steady Hands at 1pt would round out your survival and social instincts together, while Chosen Ground at 2pt is the single pick if you want to deepen your strategic signature.",
+    "uses": {
+      "disarm": 0,
+      "order_sense": 5,
+      "read_the_fight": 9,
+      "held_line": 2,
+      "long_road": 1,
+      "edge": 0,
+      "stand": 3,
+      "the-single-count": 0
+    }
   },
   "abilityImages": {
     "steady_hands": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Steady%20Hands%3A%20Put%20hands%20on%20someone%20coming%20apart%20%E2%80%94%20panicking%2C%20shaking%2C%20bleeding%20out%2C%20about%20to%20swing%20%E2%80%94%20and%20steady%20them%20enough%20to%20act.%20%E2%80%94%20rendered%20in%20the%20aesthetic%20of%20the%20somatic%20tradition%3A%20warm%20skin-tones%2C%20sweat-sheen%2C%20earth%3B%20breath%2C%20sinew%2C%20bare%20movement%2C%20no%20tools%3B%20warm%20side-light%20modelling%20muscle%20and%20motion%3B%20the%20body%20as%20the%20only%20instrument%20%E2%80%94%20kinetic%2C%20present%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20warm%20skin-tones%2C%20sweat-sheen%2C%20earth%2C%20warm%20side-light%20modelling%20muscle%20and%20motion%2C%20the%20body%20as%20the%20only%20instrument?width=1024&height=512&seed=95974&nologo=true",
@@ -15588,6 +15602,14 @@
       "id": "hides-169-0-that-i-am-slower-on-wet-deck-tha",
       "text": "that I am slower on wet deck than I was ten years ago, and I know it",
       "why": "first"
+    }
+  ],
+  "_justLearned": [
+    {
+      "abilityId": "advance",
+      "cost": 2,
+      "beat": 94,
+      "uses": 0
     }
   ]
 }

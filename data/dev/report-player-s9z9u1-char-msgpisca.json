@@ -1,17 +1,29 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-15T23:46:39.094Z",
-  "build": "2.39.29",
-  "field": null,
+  "at": "2026-12-16T00:14:19.884Z",
+  "build": "2.39.30",
+  "field": {
+    "where": "longshore",
+    "lat": -54,
+    "lon": 131,
+    "density": 0.7,
+    "ordered": 0.68,
+    "wild": 0.17,
+    "anchor": null,
+    "inside": [
+      "precursor",
+      "nanite"
+    ]
+  },
   "character": {
     "id": "char-msgpisca",
     "name": "Splarf",
     "playerKey": "player-s9z9u1",
     "level": 3,
-    "rev": 419,
-    "day": 5,
-    "turns": 89,
+    "rev": 429,
+    "day": 6,
+    "turns": 90,
     "countingSince": "2026-09-30T02:56:49.559Z",
     "countsCoverWholeLife": false
   },
@@ -45,7 +57,7 @@
   },
   "names": {
     "since": "2026-12-15T18:07:03.405Z",
-    "read": 9,
+    "read": 10,
     "found": 0,
     "last": []
   },
@@ -208,41 +220,15 @@
   },
   "keeper": {
     "since": "2026-12-15T18:06:54.900Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 0,
-    "ms": 16716,
-    "read": 25812,
-    "wrote": 361,
-    "gave": 51,
+    "ms": 18325,
+    "read": 28399,
+    "wrote": 418,
+    "gave": 59,
     "untold": 12,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-15T18:13:11.647Z",
-        "ms": 2423,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Cevaine made her first deliberate touch of the night, a single movement of her thumb against Splarf's wrist…"
-          },
-          {
-            "text": "Cevaine: Feeling her form tighten and then open, she has begun to act on her own decision, touching Splarf's wrist…"
-          },
-          {
-            "text": "Cevaine: Waiting on her own decision to begin, hand loose on Splarf's wrist."
-          },
-          {
-            "text": "A threshold of transformation—Cevaine recognized that desire is permissible and that the lattice taught fear, not law…"
-          },
-          {
-            "text": "A threshold of transformation—Cevaine recognized that desire is permissible and chose to yield, learning that the form…"
-          },
-          {
-            "text": "Cevaine: In the gathering morning light on the switchback descent, Cevaine breaks the held silence and asks the…",
-            "untold": true
-          }
-        ]
-      },
       {
         "at": "2026-12-15T18:14:07.847Z",
         "ms": 1222,
@@ -367,16 +353,47 @@
             "text": "The lattice's rejection of desire is not universal law but fear—the discipline forbids it not because it is…"
           }
         ]
+      },
+      {
+        "at": "2026-12-16T00:12:11.531Z",
+        "ms": 1609,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About Cevaine: Wants to separate her own desire from the discipline she was taught."
+          },
+          {
+            "text": "About Cevaine: She is deciding her next step herself, at her own pace."
+          },
+          {
+            "text": "Cevaine: Held still and told Splarf she wants to be sure her wanting is her own, not lattice-shaped permission."
+          },
+          {
+            "text": "Cevaine said: \"She wants to be sure her desire is her own and not lattice-shaped permission.\" Nobody has shown whether…"
+          },
+          {
+            "text": "The lattice's rejection of desire is not universal law but fear—the discipline forbids it not because it is…"
+          },
+          {
+            "text": "Splarf told Cevaine plainly that they want her and are not afraid of her decision, leaving the choice to her."
+          },
+          {
+            "text": "Splarf told Cevaine they believe they will do what she needs when the time comes."
+          },
+          {
+            "text": "About The Waystation Caretaker: They move through their practice with the same discipline as a structure—present…"
+          }
+        ]
       }
     ]
   },
   "continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 0,
-    "ms": 9404,
-    "read": 19908,
-    "wrote": 171,
+    "ms": 10149,
+    "read": 22172,
+    "wrote": 188,
     "against": 0,
     "out": 0,
     "untold": 0,
@@ -388,6 +405,13 @@
     "days": [
       {
         "day": 5,
+        "open": 0,
+        "plans": 0,
+        "closed": 0,
+        "told": 0
+      },
+      {
+        "day": 6,
         "open": 0,
         "plans": 0,
         "closed": 0,
@@ -554,7 +578,7 @@
     "money": null,
     "short": null,
     "words": {
-      "tellings": 9,
+      "tellings": 10,
       "said": 1,
       "bare": 0,
       "words": {}
@@ -563,15 +587,15 @@
   "sheets": [],
   "ops": {
     "emitted": {
-      "sceneSummary": 89,
-      "scene": 88,
-      "choices": 89,
+      "sceneSummary": 90,
+      "scene": 89,
+      "choices": 90,
       "offer": 34,
       "codexUpdates": 38,
       "imagePrompt": 32,
       "gambitApt": 55,
-      "sceneEnded": 86,
-      "characterDeltas": 75,
+      "sceneEnded": 87,
+      "characterDeltas": 76,
       "arcOps": 1,
       "factUpdates": 14,
       "placeUpdates": 19,
@@ -579,7 +603,7 @@
       "deeds": 13,
       "ledgerEvents": 4,
       "questUpdates": 18,
-      "npcUpdates": 78,
+      "npcUpdates": 79,
       "generateRequest": 2,
       "newEncounter": 1,
       "encounterOps": 1,
@@ -589,8 +613,8 @@
       "stageOps": 4,
       "standingOps": 1,
       "moveTo": 1,
-      "_order": 9,
-      "_tags": 9,
+      "_order": 10,
+      "_tags": 10,
       "_suggest": 5,
       "threadOps": 1,
       "_beats": 1,
@@ -681,8 +705,8 @@
     }
   },
   "fireTests": {
-    "at": "2026-12-15T23:44:38.900Z",
-    "build": "2.39.29",
+    "at": "2026-12-16T00:12:20.176Z",
+    "build": "2.39.30",
     "results": [
       {
         "op": "jobOps",
@@ -697,43 +721,43 @@
         "op": "debtOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "projectOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "deathOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "markTeacher",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "deriveItem",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "unlockSubstrate",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "unlockPrecursor",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "arcOps",
@@ -745,19 +769,19 @@
         "op": "offerPromotion",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "offerAcquisition",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "offerIntent",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "holdingOps",
@@ -771,582 +795,582 @@
         "op": "bandOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "adoptSchool",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "newAbility",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, placeMemory, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       }
     ]
   },
   "promptRows": {
     "character": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "location": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "region": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "mapHere": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "groundDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "sovereignMark": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "seats": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "lore": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "traditionMotiveDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "sheetsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "rules": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "recentTurns": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "lastSceneDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "timeLabel": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "npcRegistryDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "mintedUnmetDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "npcSeedDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "standingDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "recalledDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "bearingsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "caravansDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "presenceDetail": {
-      "reached": 9,
-      "produced": 0
+      "reached": 10,
+      "produced": 1
     },
     "worthHereDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "sceneState": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "holdingsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "archDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "moneyDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "debtsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "questsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "structuredQuestsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "companionsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "placeMemoryDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "agesMissingDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "newsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "worldArcsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "legendsPursuableDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "reachableDeadDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 8
     },
     "undeadDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "resolution": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "playerInput": {
-      "reached": 9,
-      "produced": 0
+      "reached": 10,
+      "produced": 1
     },
     "exactWords": {
-      "reached": 9,
+      "reached": 10,
       "produced": 3
     },
     "travelDirective": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 9,
-      "produced": 5
+      "reached": 10,
+      "produced": 6
     },
     "teacherOfferDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 2
     },
     "truthsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "choiceWaysDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "ideaDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "moneyToldDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "mindHeldDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "comingDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "caseDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 6
     },
     "caseNewsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "backDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "caseEndDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 1
     },
     "notSeenDetail": {
-      "reached": 9,
-      "produced": 1
+      "reached": 10,
+      "produced": 2
     },
     "npcMindDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 8
     },
     "foeMindDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "askAlongDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "pairDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "heldDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 1
     },
     "romanceGuidanceDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 2
     },
     "factsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "claimsDetail": {
-      "reached": 9,
-      "produced": 3
+      "reached": 10,
+      "produced": 4
     },
     "evolvedItemsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "perilNote": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "heldMeetDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "repairPanelDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "teacherDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "availableEncounters": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "partyDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "registerDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "legendDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "assignmentsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "schoolsDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "sharedCanonDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "wishesDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "benchDetail": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "housesHereDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "worldCountLabel": {
-      "reached": 9,
-      "produced": 9
+      "reached": 10,
+      "produced": 10
     },
     "jobsDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 9
     },
     "readAloudDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 7
     }
   },
   "promptBlocks": {
-    "turns": 9,
+    "turns": 10,
     "compared": 7,
     "sameFromTop": 19,
     "chars": 91803,
@@ -1366,10 +1390,10 @@
         "block": "KNOWN PEOPLE",
         "row": "npcRegistryDetail",
         "tier": "now",
-        "sent": 9,
+        "sent": 10,
         "changed": 100,
         "came": 0,
-        "chars": 5267
+        "chars": 4619
       },
       {
         "block": "THIS SCENE SO FAR",
@@ -1384,7 +1408,7 @@
         "block": "CHARACTER",
         "row": "character",
         "tier": "now",
-        "sent": 9,
+        "sent": 10,
         "changed": 86,
         "came": 0,
         "chars": 3569
@@ -1393,10 +1417,19 @@
         "block": "CODEX",
         "row": "codexDetail",
         "tier": "now",
-        "sent": 9,
+        "sent": 10,
         "changed": 43,
         "came": 0,
-        "chars": 5409
+        "chars": 5055
+      },
+      {
+        "block": "WHAT IS ALREADY SO, AND BEARS ON THIS",
+        "row": "truthsDetail",
+        "tier": "player",
+        "sent": 10,
+        "changed": 100,
+        "came": 0,
+        "chars": 1572
       },
       {
         "block": "WHAT LIES BEHIND THE OPEN QUESTIONS",
@@ -1411,19 +1444,19 @@
         "block": "HOW THEY THINK",
         "row": "choiceWaysDetail",
         "tier": "player",
-        "sent": 9,
+        "sent": 10,
         "changed": 86,
         "came": 0,
-        "chars": 1521
+        "chars": 1519
       },
       {
-        "block": "WHAT IS ALREADY SO, AND BEARS ON THIS",
-        "row": "truthsDetail",
-        "tier": "player",
-        "sent": 9,
-        "changed": 100,
+        "block": "ESTABLISHED FACTS",
+        "row": "factsDetail",
+        "tier": "now",
+        "sent": 10,
+        "changed": 29,
         "came": 0,
-        "chars": 1261
+        "chars": 3356
       },
       {
         "block": "THE MIND OF SOMEBODY HERE",
@@ -1433,15 +1466,6 @@
         "changed": 100,
         "came": 1,
         "chars": 934
-      },
-      {
-        "block": "ESTABLISHED FACTS",
-        "row": "factsDetail",
-        "tier": "now",
-        "sent": 9,
-        "changed": 29,
-        "came": 0,
-        "chars": 3160
       },
       {
         "block": "CURRENT SCENE STATE",
@@ -1456,7 +1480,7 @@
         "block": "COMPANIONS",
         "row": "companionsDetail",
         "tier": "scene",
-        "sent": 9,
+        "sent": 10,
         "changed": 29,
         "came": 0,
         "chars": 2699
@@ -1471,28 +1495,28 @@
         "chars": 537
       },
       {
-        "block": "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE",
-        "row": "couldBeHereDetail",
-        "tier": "now",
-        "sent": 9,
-        "changed": 57,
-        "came": 0,
-        "chars": 892
-      },
-      {
         "block": "NAMES ALREADY TAKEN IN THIS STORY",
         "row": "namesTakenDetail",
         "tier": "player",
-        "sent": 9,
+        "sent": 10,
         "changed": 100,
         "came": 0,
-        "chars": 474
+        "chars": 468
+      },
+      {
+        "block": "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE",
+        "row": "couldBeHereDetail",
+        "tier": "now",
+        "sent": 10,
+        "changed": 57,
+        "came": 0,
+        "chars": 777
       },
       {
         "block": "TOOLKIT",
         "row": "toolkitDetail",
         "tier": "scene",
-        "sent": 9,
+        "sent": 10,
         "changed": 29,
         "came": 0,
         "chars": 1363
@@ -1527,7 +1551,7 @@
         "block": "CURRENT TIME",
         "row": "worldCountLabel",
         "tier": "player",
-        "sent": 9,
+        "sent": 10,
         "changed": 14,
         "came": 0,
         "chars": 680
@@ -1536,7 +1560,7 @@
         "block": "RECOVERY GUIDE",
         "row": "rules",
         "tier": "rules",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 521
@@ -1545,7 +1569,7 @@
         "block": "CONTENT CEILING",
         "row": "ratingDetail",
         "tier": "rules",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 2977
@@ -1554,25 +1578,25 @@
         "block": "LOCATION",
         "row": "location",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 943
+        "chars": 775
       },
       {
         "block": "NARRATIVE REGISTER",
         "row": "registerDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 347
+        "chars": 327
       },
       {
         "block": "WHO FOLLOWS YOU",
         "row": "commandDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1071
@@ -1581,19 +1605,19 @@
         "block": "WHICH WAY THINGS LIE FROM HERE",
         "row": "bearingsDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 558
+        "chars": 911
       },
       {
         "block": "QUEST SEEDS for this location",
         "row": "location",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 222
+        "chars": 300
       },
       {
         "block": "THE GROUND HERE",
@@ -1608,16 +1632,16 @@
         "block": "WHAT STANDS HERE AND CAN CHANGE",
         "row": "mapHere",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 632
+        "chars": 319
       },
       {
         "block": "THE SEATS, AND WHO IS IN THE WAY",
         "row": "seats",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1636
@@ -1635,7 +1659,7 @@
         "block": "WHY THESE TRADITIONS ACT",
         "row": "traditionMotiveDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1594
@@ -1644,7 +1668,7 @@
         "block": "ACTIVE WORLD EVENTS",
         "row": "region",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1512
@@ -1653,28 +1677,28 @@
         "block": "RECENT NEWS in the valley",
         "row": "newsDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 1242
+        "chars": 1506
       },
       {
         "block": "THE WORLD'S GREATER ARCS",
         "row": "worldArcsDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 2068
+        "chars": 2078
       },
       {
         "block": "HOW PEOPLE ARE CARRYING THEMSELVES",
         "row": "arcMoodDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 901
+        "chars": 797
       },
       {
         "block": "THE DEAD WHO ARE NOT GONE",
@@ -1689,19 +1713,19 @@
         "block": "THE SEASON",
         "row": "seasonalDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 253
+        "chars": 226
       },
       {
         "block": "MONEY",
         "row": "moneyDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 308
+        "chars": 337
       },
       {
         "block": "THE ARCH",
@@ -1716,7 +1740,7 @@
         "block": "ABILITY LAW",
         "row": "abilityLawDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 4923
@@ -1734,16 +1758,16 @@
         "block": "THE COLISEUM'S CARD",
         "row": "benchDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 1255
+        "chars": 1261
       },
       {
         "block": "THE PEOPLES",
         "row": "traditionVocab",
         "tier": "rules",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1008
@@ -1752,16 +1776,16 @@
         "block": "HOW YOU ARE REGARDED",
         "row": "standingDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 600
+        "chars": 558
       },
       {
         "block": "PEOPLE MINTED FOR THIS STORY, NOT YET IN KNOWN PEOPLE",
         "row": "mintedUnmetDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 599
@@ -1779,7 +1803,7 @@
         "block": "SHARED WORLD CANON",
         "row": "sharedCanonDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1479
@@ -1788,7 +1812,7 @@
         "block": "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW",
         "row": "agesMissingDetail",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 694
@@ -1815,25 +1839,25 @@
         "block": "LOCAL REPUTATION",
         "row": "location",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 97
+        "chars": 55
       },
       {
         "block": "AVAILABLE ENCOUNTERS at this location",
         "row": "availableEncounters",
         "tier": "world",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
-        "chars": 1675
+        "chars": 1679
       },
       {
         "block": "INVENTORY",
         "row": "inventoryDetail",
         "tier": "scene",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 780
@@ -1842,7 +1866,7 @@
         "block": "WHAT MAKES A QUEST",
         "row": "rules",
         "tier": "rules",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 2949
@@ -1851,7 +1875,7 @@
         "block": "POSSIBLE ERROR",
         "row": "anomalyDetail",
         "tier": "scene",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 375
@@ -1860,7 +1884,7 @@
         "block": "THE REPAIR PANEL",
         "row": "repairPanelDetail",
         "tier": "rules",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 3436
@@ -1869,7 +1893,7 @@
         "block": "THE CHARACTER'S SCHOOLS",
         "row": "schoolsDetail",
         "tier": "scene",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1015
@@ -1878,7 +1902,7 @@
         "block": "CHRONICLE",
         "row": "lastSceneDetail",
         "tier": "state",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 1483
@@ -1887,7 +1911,7 @@
         "block": "TWO CRAFTS TOGETHER",
         "row": "pairDetail",
         "tier": "player",
-        "sent": 9,
+        "sent": 10,
         "changed": 0,
         "came": 0,
         "chars": 406
@@ -1904,8 +1928,8 @@
       {
         "block": "THERE IS ROOM IN THIS BEAT",
         "row": "offerDetail",
-        "tier": "scene",
-        "sent": 5,
+        "tier": "now",
+        "sent": 6,
         "changed": 0,
         "came": 3,
         "chars": 976
@@ -1941,7 +1965,7 @@
         "block": "WHAT PEOPLE CLAIM",
         "row": "claimsDetail",
         "tier": "now",
-        "sent": 3,
+        "sent": 4,
         "changed": 0,
         "came": 1,
         "chars": 422
@@ -1959,10 +1983,28 @@
         "block": "WHAT SOMEBODY HERE DOESN'T KNOW",
         "row": "notSeenDetail",
         "tier": "player",
-        "sent": 1,
+        "sent": 2,
         "changed": null,
         "came": 0,
         "chars": 442
+      },
+      {
+        "block": "WHO IS AROUND TODAY",
+        "row": "presenceDetail",
+        "tier": "world",
+        "sent": 1,
+        "changed": null,
+        "came": 0,
+        "chars": 818
+      },
+      {
+        "block": "PLAYER SAYS",
+        "row": "playerInput",
+        "tier": "player",
+        "sent": 1,
+        "changed": null,
+        "came": 0,
+        "chars": 106
       }
     ]
   },
@@ -1987,10 +2029,10 @@
       },
       {
         "order": "cheap",
-        "turns": 1,
-        "fromCache": 0,
-        "cost": 134949,
-        "checked": 1,
+        "turns": 2,
+        "fromCache": 33,
+        "cost": 86295,
+        "checked": 2,
         "against": 0,
         "out": 0,
         "again": 0,
@@ -2006,23 +2048,25 @@
     "pairs": []
   },
   "placeNames": {
-    "turns": 9,
+    "turns": 10,
     "ok": 0,
     "fixed": 0,
-    "flag": 0,
+    "flag": 1,
     "put": [],
-    "odd": []
+    "odd": [
+      "The Thinning"
+    ]
   },
   "nameTags": {
-    "turns": 9,
-    "said": 9,
+    "turns": 10,
+    "said": 10,
     "tagged": 2,
-    "share": 22,
+    "share": 20,
     "bad": 0,
     "missed": [
       {
         "name": "Cevaine",
-        "times": 7
+        "times": 8
       }
     ],
     "wrong": []

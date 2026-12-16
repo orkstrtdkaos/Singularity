@@ -1229,7 +1229,7 @@
           "quest": "the-oar-kept-end-for-end",
           "title": "The Oar Kept End for End",
           "day": 2,
-          "want": "the slab left sealed, Egan's presence and purpose unreported"
+          "want": "the slab's secret stays hidden, Egan's role unrevealed"
         }
       },
       "statusSince": 168,
@@ -8731,8 +8731,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797441705212,
-  "rev": 216,
+  "updatedAt": 1797441707492,
+  "rev": 218,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -9950,8 +9950,8 @@
   "_opTurns": 45,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
-    "at": "2026-12-16T16:54:16.894Z",
-    "build": "2.39.47",
+    "at": "2026-12-16T17:21:45.922Z",
+    "build": "2.39.48",
     "results": [
       {
         "op": "jobOps",
@@ -11203,9 +11203,9 @@
         "costed": 26,
         "plain": 340857,
         "kept": 631040,
-        "checked": 13,
+        "checked": 14,
         "read": 910427,
-        "out": 6,
+        "out": 7,
         "midKept": 61886,
         "midCosted": 3
       }
@@ -11219,12 +11219,12 @@
     },
     "n": 26,
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 12,
-    "asked": 12,
+    "beats": 13,
+    "asked": 13,
     "failed": 0,
-    "ms": 24530,
-    "read": 18864,
-    "wrote": 2046,
+    "ms": 26800,
+    "read": 20480,
+    "wrote": 2223,
     "up": 3,
     "down": 3,
     "held": 7,
@@ -12026,13 +12026,13 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 13,
+    "asked": 14,
     "failed": 0,
-    "ms": 25410,
-    "read": 41737,
-    "wrote": 1858,
+    "ms": 27249,
+    "read": 45453,
+    "wrote": 1972,
     "against": 0,
-    "out": 6,
+    "out": 7,
     "untold": 0,
     "dropped": 13,
     "log": [
@@ -12149,6 +12149,17 @@
         "words": "the cold breath goes on rising between the slabs, steady as a sleeper's",
         "thread": "m2",
         "so": "a lightless cart took this fork and has not returned"
+      },
+      {
+        "day": 2,
+        "at": "2026-12-16T17:21:46.817Z",
+        "kind": "out",
+        "words": "The pale grit under his nails is the only thing about him that talks.",
+        "so": "What lies behind \"a lightless cart took this fork and has not returned\", and Test — describe 2026-12-13 doesn't know: The lightless cart carried something to the causeway and was sent away empty or with a signal that its task was done…",
+        "why": "This reveals the substance of line 5 (fresh pale grit under nails) as mortar, connecting it to the slab work—a SECRET clue about who reset it.",
+        "of": 2,
+        "secret": true,
+        "told": true
       }
     ],
     "refused": [

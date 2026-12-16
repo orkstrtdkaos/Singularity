@@ -107,7 +107,21 @@ const called = (character, m) => [m.name, ...(Array.isArray(m.aka) ? m.aka : [])
 /** The other player at this table whom a name means, or null. `exact` wants the whole of a name they go by: folding a record away asks for more than a first name. Pure. */
 export function playerCalled(character, scene, names, { exact = false } = {}) {
   const said = [].concat(names || []).filter(n => typeof n === "string" && normName(n));
-  return (scene?.party || []).find(m => m.characterId !== character?.id && m.name && called(character, m).some((n, i) => said.some(x => normName(x) === normName(n) || (!exact && !i && namesMatch(n, x))))) || null;
+  return (scene?.party || []).find(m => m.characterId !== character?.id && m.name && called(character, m).some((n, i) => said.some(x => normName(x) === normName(n) || (!exact && !i && (namesMatch(n, x) || shortOf(n, x)))))) || null;
+}
+/** ⛔ CCODE-912 (ERIK 12-15: "he gets flagged as Bryn"). The short of a first name is that name at a table this small: "Bryn" is Brynjar Andyrsson. One word of four
+ *  letters or more that the first name begins with. Only for the players sitting at this table, who are few, and never when folding a record away (`exact`). Pure. */
+const shortOf = (name, said) => { const f = normName(name).split(" ")[0] || "", s = normName(said); return s.length >= 4 && !s.includes(" ") && f.length > s.length && f.startsWith(s); };
+
+/** ⛔ CCODE-912 — A NAME THE TELLING TIED TO A PLAYER'S CHARACTER BY ITS ID IS THEIRS. Kept beside their name in this game (`partyBonds[id].aka`, the list
+ *  `seatKnownAs` already shares with the table), so the next telling that says it plainly is understood too. Returns the name if it was new to them, else null. */
+export function knownAsPlayer(character, id, said) {
+  const word = String(said || "").trim();
+  if (!id || id === character?.id || !word || word.length > 40) return null;
+  const bonds = ensurePartyBonds(character), prev = bonds[id] || { score: 0, heardIn: [] };
+  if ([prev.name, ...(prev.aka || [])].some(n => n && normName(n) === normName(word))) return null;
+  bonds[id] = { ...prev, aka: [...(prev.aka || []), word].slice(-6) };
+  return word;
 }
 
 /** ⛔ THE ONE WRITER: a townsperson's record that is really another player's character. The record leaves the registry, everything that pointed at it points at

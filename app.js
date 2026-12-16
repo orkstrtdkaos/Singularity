@@ -202,7 +202,7 @@ import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatF
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, sameClock, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { STRANDS, isSplit, viewOf, inStrand, stepApart, walkTo, waitingToJoin, comeInNow, tellAndPart, hoursAhead, leavesTheOthers, nearBy, walkHours, meanwhileSince, setTrouble, elsewhere, strandsForGM } from "./engine/strands.js";   // CCODE-792: split up, stay a party
 import { STORY, keepMeanwhile, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore, scenesSoFar } from "./engine/story.js";   // CCODE-778: the story scrolls back
-import { noteHeard, noteParty, unheardOf, unheardBeat, partyBondOf, playerCalled, foldPlayer, foldPlayers, withoutPlayers, seatKnownAs } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
+import { noteHeard, noteParty, unheardOf, unheardBeat, partyBondOf, playerCalled, foldPlayer, foldPlayers, withoutPlayers, knownAsPlayer, seatKnownAs } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
 import { locationAffinity, affinityReceipt } from "./engine/affinities.js";
@@ -251,7 +251,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, wouldPursue, enc
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.34";
+const APP_VERSION = "2.39.35";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -687,7 +687,7 @@ function namedThings() {
   const one = (id, name, card, more = {}) => ({ id, name, ...(card ? { card } : {}), ...more }), reg = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name);
   return {
     p: [...reg.map(([id, n]) => one(n.id || id, n.name, "npc", { aliases: [...(n.aliases || []), n.fullName, n.trueName].filter(Boolean) })), ...Object.values(CONTENT.companions || {}).map(c => one(c.id, character.companionNames?.[c.id] || character.npcRegistry?.[c.id]?.name || c.name, paged(c.id) ? "codex" : null, { aliases: [c.name] })),
-      ...worldRoster(character.worldState || {}, CONTENT).map(f => one(f.id, f.name, "figure")), ...(wholeParty()?.party || []).map(m => one(m.id, m.name, null)), ...Object.values(CONTENT.npcs || {}).map(n => one(n.id, n.name, null))],
+      ...worldRoster(character.worldState || {}, CONTENT).map(f => one(f.id, f.name, "figure")), ...(wholeParty()?.party || []).filter(m => m.characterId && m.characterId !== character.id).map(m => one(m.characterId, m.name, null, { aliases: [...(m.aka || []), ...(character.partyBonds?.[m.characterId]?.aka || [])] })),   /* CCODE-912: by their id; it read `m.id`, which a seat doesn't have, so no tag ever found a player */ ...Object.values(CONTENT.npcs || {}).map(n => one(n.id, n.name, null))],
     l: Object.values(CONTENT.locations || {}).map(l => one(l.id, l.name, "place")),
     o: [...(character.inventory || []).map(it => one(it.customName || it.name, it.customName || it.name, "thing", { aliases: [it.name, it.id] })), ...(sceneState?.objects || []).map(o => one(`here:${o}`, String(o), null))],
     c: ((CONTENT.bestiary?.roster) || (Array.isArray(CONTENT.bestiary) ? CONTENT.bestiary : [])).map(b => one(b?.id, b?.name, "creature")),
@@ -1075,6 +1075,14 @@ function sec(key, title, body, { defaultOpen = true, summary = "" } = {}) {
   const open = sectionOpen(key, defaultOpen);
   return `<details class="sidebar-sec" data-sec="${esc(key)}"${open ? " open" : ""}><summary><span class="sec-title">${title}</span>${summary ? ` <span class="sec-sum">${summary}</span>` : ""}</summary><div class="sec-body">${body}</div></details>`;
 }
+/** ✅ ERIK 12-15 (CCODE-912): "we should be able to click any 'and 6 more' to expand the full list." A count that stands for things you could be shown
+ *  opens to them, and stays open when the screen is drawn again (after every beat), by its key. `inline` keeps it inside a sentence. */
+const moreOpened = new Set();
+function moreList(key, label, rest, { inline = false } = {}) {
+  if (!rest) return label;
+  return `<details class="more-open${inline ? " inline" : ""}" data-more="${esc(key)}"${moreOpened.has(key) ? " open" : ""}><summary>${label}</summary>${inline ? `<span class="more-rest">${rest}</span>` : rest}</details>`;
+}
+if (typeof document !== "undefined") document.addEventListener("toggle", e => { const d = e.target; if (d?.matches?.("details[data-more]")) { if (d.open) moreOpened.add(d.dataset.more); else moreOpened.delete(d.dataset.more); } }, true);
 let gambitDraft = null;  // in-progress plan: {goal, steps: [{text, fallback}], assessed}
 let pendingGambitProposal = null; // SNG-088B: a plan the GM sketched this turn, to open the builder pre-filled
 let lastPlayerText = ""; // last freeform/ask input — restored into the box if the GM errors
@@ -6012,7 +6020,9 @@ function ownPeoplesMissing(byTrad, learnable) {
     if (!left.length) return `${who}: not listed, because you already know every craft they teach.`;
     if (learnable.some(ab => abilityGroupKey(ab) === t)) return `${who}: not listed, because nothing of theirs is within your points yet.`;
     const open = left.map(learnLevelReq).filter(n => n != null && n > character.level);
-    return open.length ? `${who}: nothing to learn at your level. ${open.length === 1 ? "Their next craft opens" : `${open.length} more crafts open`} from level ${Math.min(...open)}.`
+    if (open.length > 1) { const later = left.filter(ab => (learnLevelReq(ab) ?? 0) > character.level).map(ab => esc(ab.name || ab.id));   // CCODE-912: which ones, on a click
+      return { html: `${esc(who)}: nothing to learn at your level. ${moreList(`later-${t}`, `${open.length} more crafts open`, later.join(", "), { inline: true })} from level ${Math.min(...open)}.` }; }
+    return open.length ? `${who}: nothing to learn at your level. Their next craft opens from level ${Math.min(...open)}.`
       : `${who}: the crafts of theirs you don't have are not open to you yet.`;
   });
 }
@@ -14407,6 +14417,10 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   try { touchSession(character, { nowISO: new Date().toISOString(), worldDay: absoluteWorldDay() }); } catch { /* session marker is best-effort */ }
 
   if (sharedScene) {   // CCODE-777: another player's character is met as themself, and never written down as one of the townspeople
+    // ⛔ CCODE-912 (ERIK 12-15: "he gets flagged as Bryn. So PC characters need an ID like the NPCs to make sure the name is matched to the codex"). Whatever the telling
+    // called a player's character, a tag that names them by their id makes that word theirs, before anything below asks who a name is.
+    { const seated = new Set((wholeParty()?.party || []).map(m => m.characterId).filter(id => id && id !== character.id));
+      for (const n of turn.names || []) if (n?.k === "p" && seated.has(n.id) && n.said) knownAsPlayer(character, n.id, n.said); }
     if (turn.npcUpdates) turn.npcUpdates = withoutPlayers(character, wholeParty(), turn.npcUpdates);
     if (Array.isArray(turn.scene?.npcsPresent)) turn.scene.npcsPresent = turn.scene.npcsPresent.filter(n => !playerCalled(character, wholeParty(), typeof n === "string" ? n : n?.name));
   }
@@ -24226,7 +24240,7 @@ function renderLevelUp(status = "") {
       ${Object.keys(byTrad).length
         ? `<details class="learn-list-fallback" data-fold="learn:list"${sectionOpen("learn:list", false) ? " open" : ""}><summary class="hint">Or browse as a plain list ↴</summary><div style="margin-top:6px">${Object.keys(byTrad).sort((a, b) => traditionLabel(a).localeCompare(traditionLabel(b))).map(k => `<details class="learn-group" data-fold="learn:${esc(k)}"${sectionOpen("learn:" + k, false) ? " open" : ""}><summary>${esc(traditionLabel(k))} <span class="cost">(${byTrad[k].length})</span></summary>${byTrad[k].sort((a, b) => (a.levelReq || 1) - (b.levelReq || 1)).map(learnRow).join("")}</details>`).join("")}</div></details>`
         : "<div class='insight'>nothing new to learn at this level — play on; the crafts you hold deepen as you use them</div>"}
-      ${ownPeoplesMissing(byTrad, learnable).map(w => `<div class="hint learn-own-why" style="margin-top:6px">${esc(w)}</div>`).join("")}
+      ${ownPeoplesMissing(byTrad, learnable).map(w => `<div class="hint learn-own-why" style="margin-top:6px">${w?.html || esc(w)}</div>`).join("")}
     </div>
 
     <button class="btn secondary" id="lvl-back">Done</button>
@@ -25813,14 +25827,14 @@ function renderHoldingsTab(manageId = null, tab = null) {
                 // six kinds, so naming one of them would be the sort order speaking, not the person — the same defect I
                 // fixed in the power generator this morning, where a stable sort let declaration order decide a seat.
                 const tied = scored.filter(s => Math.round(s.p * 100) === Math.round(top.p * 100));
-                const words = tied.slice(0, 2).map(s => String(s.label).toLowerCase());
-                const more = tied.length - words.length;
-                return `good at ${words.join(" and ")}${more > 0 ? ` and ${more} more` : ""} (${Math.round(top.p * 100)}% a good day)`;
+                const words = tied.slice(0, 2).map(s => String(s.label).toLowerCase()), rest = tied.slice(2).map(s => String(s.label).toLowerCase());
+                return { said: `good at ${words.join(" and ")}`, rest, pct: `(${Math.round(top.p * 100)}% a good day)` };   // CCODE-912: the rest open
               } catch { return null; }
             })();
-            const bits = [heads > 1 ? `${heads} heads` : null, best].filter(Boolean);
+            const bestHtml = best ? `${esc(best.said)}${best.rest.length ? ` and ${moreList(`good-${id}`, `${best.rest.length} more`, esc(best.rest.join(", ")), { inline: true })}` : ""} ${esc(best.pct)}` : null;
+            const bits = [heads > 1 ? `${heads} heads` : null, bestHtml].filter(Boolean);
             return `<div class="hw-hand"><span class="hw-hand-n">${esc(workerName(id))}</span>${
-              bits.length ? `<span class="hint hw-hand-is">${esc(bits.join(" · "))}</span>` : ""}
+              bits.length ? `<span class="hint hw-hand-is">${bits.join(" · ")}</span>` : ""}
               <button class="hw-chip-x" data-job-drop="${esc(h.id)}" data-kind="${esc(kind)}" data-id="${esc(id)}" title="Take them off this">✕</button></div>`;
           };
           // ✅ AEVI item 14 — AND A CHARGE THAT NAMES THIS PLACE IS WORK AT THIS PLACE. ⛔ ERIK saw the legs being built
@@ -28698,7 +28712,7 @@ function deathWishesHtml() {
   const coming = pledged.filter(r => r.canAtAll);
   const shortR = pledged.filter(r => !r.canAtAll);
   const couldAsk = rows.filter(r => !r.pledge && r.would && r.canAtAll);
-  const ableOnly = rows.filter(r => !r.pledge && !r.would && r.canAtAll).length;
+  const ableRows = rows.filter(r => !r.pledge && !r.would && r.canAtAll), ableOnly = ableRows.length;
   const mine = pledged.filter(r => r.mutual);
 
   // ✅ CCODE-504 (ERIK: "Yes on the rolls for return from death") — the % is the one `rollRetrieval` pays, asked
@@ -28767,8 +28781,8 @@ function deathWishesHtml() {
       ${coming.length ? `<div class="wc-group"><span class="wc-head">Coming for you</span>${coming.map(r => line(r)).join("")}</div>` : ""}
       ${shortR.length ? `<div class="wc-group"><span class="wc-head">Would come, cannot reach</span>${shortR.map(r => line(r)).join("")}</div>` : ""}
       ${!pledged.length ? `<p class="hint" style="margin:4px 0"><strong>Nobody has said they will come for you.</strong> That is a conversation, and these are the people who could have it.</p>` : ""}
-      ${couldAsk.length ? `<div class="wc-group"><span class="wc-head">Could come, hasn\u2019t said</span>${couldAsk.slice(0, 5).map(r => line(r, `<button class="opt wc-ask" data-wc-ask="${esc(r.id)}" title="Start a scene with them about this">Ask them</button>`)).join("")}</div>` : ""}
-      ${ableOnly ? `<p class="hint" style="margin:4px 0">${ableOnly} more could reach you, but have no reason to.</p>` : ""}
+      ${couldAsk.length ? `<div class="wc-group"><span class="wc-head">Could come, hasn\u2019t said</span>${couldAsk.slice(0, 5).map(r => line(r, `<button class="opt wc-ask" data-wc-ask="${esc(r.id)}" title="Start a scene with them about this">Ask them</button>`)).join("")}${couldAsk.length > 5 ? moreList("ask", `+${couldAsk.length - 5} more`, couldAsk.slice(5).map(r => line(r, `<button class="opt wc-ask" data-wc-ask="${esc(r.id)}" title="Start a scene with them about this">Ask them</button>`)).join("")) : ""}</div>` : ""}
+      ${ableOnly ? moreList("able", `${ableOnly} more could reach you, but have no reason to`, `<div class="wc-group">${ableRows.map(r => line(r)).join("")}</div>`) : ""}
       ${mine.length ? `<p class="hint" style="margin:6px 0 0">\u21c4 <strong>You have promised to go for:</strong> ${esc(mine.map(r => r.name).join(", "))}. That is your road when they are the one who falls.</p>` : ""}
     </div>` : ""}
     ${st.willing === false ? `<p class="hint" style="margin:6px 0 0;color:var(--warn,#e0b25a)">You have refused to be brought back. That is yours to say and it is honoured.</p>` : ""}
@@ -28865,7 +28879,7 @@ function renderPartyTab() {
     ${/* ⛑ HER CHIPS, in place of the grey summary line: how many walk with you, where you are, how many have a named
           place. Each is a reading this tab already had and buried in one dim sentence. */""}
     <div class="ob-chips">
-      <span class="ob-chip on">${esc(character.name)} and ${allies.length} more</span>
+      <span class="ob-chip on">${esc(character.name)} and ${allies.length ? moreList("allies", `${allies.length} more`, allies.map(x => esc(x.a?.name || "someone")).join(", "), { inline: true }) : "nobody else"}</span>
       ${allies.length ? `<span class="ob-chip">${split.everyoneActs ? "everyone acts" : `${fwdAllies.length} of ${Math.max(0, split.slots - 1)} brought forward`}</span>` : ""}
     </div>
     ${/* ✅ AEVI item 11 — Capacity and Personnel, moved here from the bottom of Holdings. */""}
@@ -29902,7 +29916,7 @@ const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());
 function comingHtml({ most = 4, done = 0 } = {}) {
   const c = comingShown(character, storyHour()), open = c.open.slice(0, most), past = c.done.slice(0, done);
   if (!open.length && !past.length) return "";
-  return `<div class="coming-list"><div class="sys-label">Still to come</div>${open.length ? open.map(comingRow).join("") : `<div class="insight">nothing you know of</div>`}${c.open.length > open.length ? `<div class="hint">${c.open.length - open.length} more in the Quest Log</div>` : ""}${past.length ? `<details class="codex-details"><summary class="hint">How the last ones came out (${past.length})</summary>${past.map(comingRow).join("")}</details>` : ""}</div>`;
+  return `<div class="coming-list"><div class="sys-label">Still to come</div>${open.length ? open.map(comingRow).join("") : `<div class="insight">nothing you know of</div>`}${c.open.length > open.length ? moreList("coming", `+${c.open.length - open.length} more`, c.open.slice(open.length).map(comingRow).join("")) : ""}${past.length ? `<details class="codex-details"><summary class="hint">How the last ones came out (${past.length})</summary>${past.map(comingRow).join("")}</details>` : ""}</div>`;
 }
 /** One quiet line over the scene when something the character knows of is within half a day, so nobody sleeps through their own promise. */
 function nextUpHtml() {
@@ -32282,7 +32296,7 @@ function renderPlay(turn, opts = {}) {
             const ripe = (character.practice?.aspirations || []).filter(a => aspirationRipe(character, a.abilityId, CONTENT.rules));
             if (!ripe.length) return "";
             const nm = fullCatalog()[ripe[0].abilityId]?.name || "something you have practiced";
-            return ` · <strong>${esc(nm)}</strong> is practiced — free on the wheel${ripe.length > 1 ? `, and ${ripe.length - 1} more` : ""}`;
+            return ` · <strong>${esc(nm)}</strong> is practiced — free on the wheel${ripe.length > 1 ? `, and ${moreList("ripe", `${ripe.length - 1} more`, ripe.slice(1).map(a => esc(fullCatalog()[a.abilityId]?.name || "a craft")).join(", "), { inline: true })}` : ""}`;
           } catch { return ""; }
         })()}
         · <button class="link-btn" id="sidebar-wheel" title="The great circle: every people, every craft, and what you could take now">Open the wheel</button>
@@ -32394,8 +32408,8 @@ function renderPlay(turn, opts = {}) {
         // name and place (cut with an ellipsis), the distance as a badge, a compact → to plan the way. Three nearest; the rest counted.
         const short = (d) => d == null ? "" : d < 0.05 ? "here" : d < 1.5 ? "a day" : `${Math.round(d)} d`;
         const place = (c) => c.where.placeName || c.where.settlementName || "somewhere";
-        const row = (c) => `<div class="company-row" title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${CONTENT.locations?.[c.where.locationId] && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
-        return `<div class="sys-label">Other players</div>${all.slice(0, 3).map(row).join("")}${all.length > 3 ? `<div class="hint">+${all.length - 3} more, farther off</div>` : ""}`;
+        const row = (c) => `<div class="company-row" title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
+        return `<div class="sys-label">Other players</div>${all.slice(0, 3).map(row).join("")}${all.length > 3 ? moreList("players", `+${all.length - 3} more, farther off`, all.slice(3).map(row).join("")) : ""}`;   // CCODE-912: it opens
       })()}`}</div>` : "";
       // SNG-135: ONE tight flex row per member — name · inline badge · compact action. Roster/roles/recruit
       // gating (SNG-126) unchanged; the companion description moves to the row title (hover) instead of a
@@ -32583,7 +32597,7 @@ function renderPlay(turn, opts = {}) {
           `${feeds}, and it stands at ${pct1(r.fieldValue)} here${r.state ? ` and ${r.state}` : ""}.`,
           r.ceiling != null ? `Meaning sets the ceiling and the substrate (${pct1(r.substrateValue)}) sets the penalty — a craft gets the lower of the two.` : "",
           r.ground ? `${r.ground[0].toUpperCase()}${r.ground.slice(1)}.` : "",
-          r.powers.length ? `Powers ${r.powers.slice(0, 4).join(", ")}${r.powers.length > 4 ? ` and ${r.powers.length - 4} more` : ""}.` : "",
+          r.powers.length ? `Powers ${r.powers.join(", ")}.` : "",   // CCODE-912: a tooltip can't be opened further, so it names them all
           g.bastion?.reason && r.field === "substrate" ? g.bastion.reason : "",
         ].filter(Boolean).join(" ");
         // ⛔ CCODE-356: THE NUMBER BESIDE THE WORD — and it is the FACTOR, the same number the roll uses, which is what the word was
@@ -32690,7 +32704,7 @@ function renderPlay(turn, opts = {}) {
             if (!fin.length) return "";
             const own = [...new Set(fin.map(x => x.s.name))];   // Aevi's F322: one craft with two finishing moves read "Folded Pace or Folded Pace"
             const named = own.slice(0, 2).map(n => esc(n)).join(" or ");
-            const more = own.length > 2 ? ` (+${own.length - 2} more)` : "";
+            const more = own.length > 2 ? ` ${moreList("finishers", `(+${own.length - 2} more)`, own.slice(2).map(n => esc(n)).join(", "), { inline: true })}` : "";
             return `<div class="enc-frame-collapse">⚡ <strong>${named}</strong>${more} could end this in one beat — declare it as your ACTION. All or nothing: a clean crit collapses it, a botch turns it worse.</div>`;
           })()
         : `<div class="enc-frame-collapse dim">⚑ Too great to end in one stroke — you'll have to work it through.</div>`;

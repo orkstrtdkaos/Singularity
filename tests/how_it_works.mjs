@@ -35327,7 +35327,7 @@ console.log("\n── §407 · a levy splits, and nobody is named ──");
   // fixed in the power generator the same day.
   check("§407: ⛔ …and a TIE is said out loud, never broken by the sort order",
     /const tied = scored\.filter\(s => Math\.round\(s\.p \* 100\) === Math\.round\(top\.p \* 100\)\);/.test(A407)
-    && /and \$\{more\} more/.test(A407));
+    && /and \$\{moreList\(`good-\$\{id\}`, `\$\{best\.rest\.length\} more`/.test(A407));   // CCODE-912: the rest open
   // ⛑ AND BOTH CONTROLS ARE WIRED, with the refusal shown rather than swallowed.
   check("§407: ⛑ …and Split and Combine are wired, with the engine's refusal shown",
     /data-cg-split="/.test(A407) && /data-cg-join="/.test(A407)
@@ -39313,7 +39313,8 @@ console.log("\n── §451 · a name written as an id, the copy folded in, and 
   check("§451: …under a header that says near and not here, and the rule against doubles", /## ANOTHER TRAVELER IS NEAR/.test(turn(near)) && !/TRAVELER IS HERE/.test(turn(near)) && /NO DOUBLES/.test(turn(near)) && /## ANOTHER TRAVELER IS HERE/.test(turn(brief({ h: hal }, { locationId: "b", settlementId: "b", settlementName: "B" }))));
   check("§451: the card says the trade, and a card without one is due again", T.travelerCard({ id: "h", name: "H", background: "lawspeaker" }, { now }).background === "lawspeaker" && T.cardChanged({ ...hal, background: undefined }, hal, { now }));
   const app = rd("app.js");
-  check("§451: a walk that ends the scene is asked about first, never mid-fight, and a place this world has no record of has no button", /if \(activeEnc\(\)\) \{[^}]*Finish here first/.test(app) && /if \(await askYes\(`Walk to \$\{to\.name\}\?/.test(app) && /CONTENT\.locations\?\.\[c\.where\.locationId\] && c\.where\.locationId !== character\.currentLocationId \?/.test(app));
+  // ✅ ERIK 12-15 (CCODE-912): "there's no -> next to Brynjar on the sidepanel". A place this world has no record of now has its button when their card carries the place (§595).
+  check("§451: a walk that ends the scene is asked about first, never mid-fight, and a place this world has no record of has a button only when their card carries it", /if \(activeEnc\(\)\) \{[^}]*Finish here first/.test(app) && /if \(await askYes\(`Walk to \$\{to\.name\}\?/.test(app) && /\(CONTENT\.locations\?\.\[c\.where\.locationId\] \|\| c\.where\.place\) && c\.where\.locationId !== character\.currentLocationId \?/.test(app));
 }
 
 /* ═════ §452 — SAID, AND SHOWN (CCODE-764) ═════ */
@@ -45817,6 +45818,36 @@ console.log("\n── §593 · another player's made-up place goes on their card
   check("§593: …and Machine lists every other player's character where they last were, with a jump to that very place (read from their save in developer play when an older card doesn't carry it)",
     /<span class="mach-label">Go to a player<\/span>/.test(A593) && /const id = await takeInTheirPlace\(card, \{ dev: true \}\);/.test(A593) && /fetchRemoteCharacter\(card\.playerKey, card\.id\)\)\?\.generated\?\.location\?\.\[id\]/.test(A593)
     && /fetchRepoJSON\(TRAVELERS_PATH\)/.test(A593));
+}
+
+/* ═════ §595 — EVERY PLAYER ROW HAS ITS WAY THERE, ANY "+N MORE" OPENS, AND A PLAYER'S CHARACTER IS KNOWN BY ITS ID (CCODE-912) ═════ */
+// Erik, 12-15, in Silas's save: "there's no -> next to Brynjar on the sidepanel so i can't go from there… and he get's flagged as Bryn. So PC characters need an ID like the NPCs
+// to make sure the name is matched to teh codex. Also, we should be able to click any 'and 6 more' to expand the full list."
+console.log("\n── §595 · every player row has its way there, any \"+N more\" opens, and a player's character is known by its id (CCODE-912) ──");
+{
+  const A595 = rd("app.js"), S595 = rd("style.css");
+  const PB595 = await import("../engine/partybond.js"), PA595 = await import("../engine/party.js");
+  check("§595: ⛔ a row in Other players has its → to a place only their game made, as the line above the story does (it showed only for places this game already knew)",
+    /\(CONTENT\.locations\?\.\[c\.where\.locationId\] \|\| c\.where\.place\) && c\.where\.locationId !== character\.currentLocationId \? `<button class="company-action" type="button" data-meet-loc="\$\{esc\(c\.where\.locationId\)\}" data-meet-card="\$\{esc\(c\.id\)\}"/.test(A595)
+    && /await takeInTheirPlace\(card\)/.test(A595));
+  const uses = (A595.match(/moreList\("|moreList\(`/g) || []).length;
+  check("§595: ⛔ a \"+N more\" opens to the rest, and stays open when the screen is drawn again: the other players, what is still to come, who could come for you or be asked, the party, finishing moves, practiced crafts, what a hand is good at, and the crafts a people of yours teach later",
+    /function moreList\(key, label, rest, \{ inline = false \} = \{\}\)/.test(A595) && /moreOpened\.has\(key\) \? " open" : ""/.test(A595) && /document\.addEventListener\("toggle"/.test(A595)
+    && uses >= 9 && /moreList\("players", `\+\$\{all\.length - 3\} more, farther off`, all\.slice\(3\)\.map\(row\)\.join\(""\)\)/.test(A595)
+    && !/more in the Quest Log<\/div>/.test(A595) && !/r\.powers\.slice\(0, 4\)/.test(A595) && /\.more-open > summary \{ cursor: pointer;/.test(S595), { uses });
+  const sc = { party: [{ characterId: "char-s", name: "Silas Vane" }, { characterId: "char-b", name: "Brynjar Andyrsson" }], beats: [], encounters: {} }, silas = { id: "char-s", npcRegistry: {} };
+  check("§595: ⛔ the people a tag is checked against hold the other players by their character id (it read `m.id`, which a seat doesn't have, so no tag ever found a player)",
+    /\.\.\.\(wholeParty\(\)\?\.party \|\| \[\]\)\.filter\(m => m\.characterId && m\.characterId !== character\.id\)\.map\(m => one\(m\.characterId, m\.name, null,/.test(A595) && !/one\(m\.id, m\.name, null\)/.test(A595));
+  check("§595: …the storyteller is given each one's id and told to tag them like anyone on record, never as somebody new",
+    /on record as char-b\)/.test(PA595.partyBlockForGM(sc, "char-s")) && /\[\[p:Brynjar Andyrsson\|Brynjar\]\]\. Whatever you call them, they are that player's character: never a new person, and never in npcUpdates\./.test(PA595.partyBlockForGM(sc, "char-s")));
+  check("§595: …the short of a first name is that player at the table (\"Bryn\" is Brynjar Andyrsson), and is never written down as a townsperson; \"Bry\", \"Brynn\" and folding a record away still want more",
+    PB595.playerCalled(silas, sc, ["Bryn"])?.characterId === "char-b" && !PB595.playerCalled(silas, sc, ["Bry"]) && !PB595.playerCalled(silas, sc, ["Brynn"]) && !PB595.playerCalled(silas, sc, ["Bryn"], { exact: true })
+    && JSON.stringify(PB595.withoutPlayers(silas, sc, [{ name: "Bryn" }, { name: "Halvra Stenn" }]).map(u => u.name)) === '["Halvra Stenn"]');
+  const s2 = { id: "char-s", npcRegistry: {} };
+  check("§595: …and whatever the telling called them, a tag naming them by id makes that word theirs, kept beside their name before anything asks who a name is",
+    PB595.knownAsPlayer(s2, "char-b", "the big Norseman") === "the big Norseman" && PB595.knownAsPlayer(s2, "char-b", "The Big Norseman") === null && !PB595.knownAsPlayer(s2, "char-s", "me")
+    && PB595.playerCalled(s2, sc, ["the big Norseman"])?.characterId === "char-b"
+    && A595.indexOf("knownAsPlayer(character, n.id, n.said)") > 0 && A595.indexOf("knownAsPlayer(character, n.id, n.said)") < A595.indexOf("turn.npcUpdates = withoutPlayers(character, wholeParty(), turn.npcUpdates)"));
 }
 
 /* ══════════ REPORT ══════════ */

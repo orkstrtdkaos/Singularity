@@ -1545,6 +1545,15 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 
 /* SNG-120 — collapsible sidebar sections */
 .sidebar-sec { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 8px; }
+/* CCODE-912 (Erik 12-15): any "+N more" opens to the rest. */
+.more-open > summary { cursor: pointer; list-style: none; color: var(--ink-dim); font-size: .9em; text-decoration: underline dotted; text-underline-offset: 3px; }
+.more-open > summary::-webkit-details-marker { display: none; }
+.more-open[open] > summary { margin-bottom: 2px; }
+.more-open.inline { display: inline; }
+.more-open.inline::details-content { display: inline; }   /* a details element lays its contents out as a block; inside a sentence they stay on the line */
+.more-open.inline > summary { display: inline; font-size: inherit; color: inherit; }
+.more-open.inline[open] > summary { margin: 0; }
+.more-open.inline > .more-rest::before { content: ": "; }
 .sidebar-sec > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 6px; }
 .sidebar-sec > summary::-webkit-details-marker { display: none; }
 .sidebar-sec > summary::before { content: "▸"; color: var(--ink-dim); font-size: 10px; transition: transform .15s; }

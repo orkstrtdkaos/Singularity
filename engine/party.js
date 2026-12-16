@@ -470,7 +470,7 @@ export function partyBlockForGM(scene, myCharacterId) {
     const last = [...scene.beats].reverse().find(b => b.by === m.characterId);
     const enc = scene.encounters?.[m.characterId];
     const seen = [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";   // Aevi's F125
-    return `- ${m.name} (${seen}) is HERE with the character (party member, another player). ` +
+    return `- ${m.name} (${seen}) is HERE with the character (party member, another player; on record as ${m.characterId}). ` +
       (last ? `Their last action: ${last.label}${last.degree ? ` (${last.degree.replace("_", " ")})` : ""} — ${last.summary}` : "They just arrived.") +
       (m.with?.length ? `\n  With ${m.name}, and here too: ${m.with.join(", ")}. Those are their names; give them no others.` : "") +   // CCODE-773: an ally one GM had never heard of
       (enc ? `\n  ${m.name} is mid-encounter (witnessed, not joined): ${enc}` : "");
@@ -506,7 +506,7 @@ export function partyBlockForGM(scene, myCharacterId) {
       + (pool.down ? " IT IS DOWN." : "")
     : "";
   const recent = scene.beats.slice(-4).map(b => `[${b.name}] ${b.summary}`).join("\n");
-  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. ${THEIRS}`;
+  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. ${THEIRS}\nIn the telling, tag them like anyone on record, their whole name or the id above before the | (NAM): ${others.map(m => `[[p:${m.name}|${String(m.name).split(" ")[0]}]]`).join(", ")}. Whatever you call them, they are that player's character: never a new person, and never in npcUpdates.`;   // CCODE-912
 }
 
 // ---------- transport (thin; every failure degrades to solo play) ----------

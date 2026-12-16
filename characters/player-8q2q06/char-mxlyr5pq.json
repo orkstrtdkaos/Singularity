@@ -10578,8 +10578,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797425457664,
-  "rev": 837,
+  "updatedAt": 1797425528581,
+  "rev": 840,
   "corrections": [
     {
       "kind": "purse",
@@ -19786,7 +19786,37 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Ysenkar waits at the water's edge where the strand road bends toward the sea. She sits alone on the dark shingle, counting the tide as it turns, the way she has counted every tide since she was taught to read closings. She does not hide. She is waiting for someone to come and tell her that the leaf was opened where it should have been. Ysenkar sealed the second keeping and walked out of the city by the cold side, but she cannot know if the margin line was read aloud or burned unspoken. If it was opened at the right place, the keeping is finished and…",
+      "clues": [
+        {
+          "what": "A dark shape sitting motionless on the shingle where the tide line creases, facing the water, in a tide-grey coat with its collar turned up against the sea wind.",
+          "where": "Along the strand road where it ends closest to the water, where a keeper would wait for the tide to turn and then to…"
+        },
+        {
+          "what": "A second cord, twice-tied the same way as the one in the gap, coiled loose on the stones beside a folded length of cloth, as if someone has been sitting there long enough to untie their wrist binding.",
+          "where": "Within an arm's reach of where the dark shape sits, on the shingle still wet from the last tide."
+        },
+        {
+          "what": "The moment when Ysenkar turns her head at the sound of footsteps on the shingle and sees that Motet has come too, and her jaw works on the count before her breath goes still.",
+          "where": "In Ysenkar's face when she turns, plain as the name that was not supposed to be said aloud."
+        }
+      ],
+      "why": "The keeping was set whole and meant to be kept. Ysenkar walked it to its root and learned the first keeper's name, but she could not carry it alone. She sealed the gap to protect what could not be spoken and went to…",
+      "herring": "Ysenkar is gone, walked out into the tide and not coming back—that is what a keeper does when the keeping is finished and there is no one left to tend it. The twice-tied cord and the absence of the coat would point that way if you found….",
+      "really": "Ysenkar is waiting. She has waited through every tide since she closed the gap because she needs to know if the work held. The cord and the coat are what she left behind so that if she was wrong, there would be a sign that someone walked…",
+      "end": "Maren reaches Ysenkar before the tide turns again, and tells her that the leaf was opened where it should have been, and that the first keeper's name was said to the water twice—once by Motet, and once by Maren. Ysenkar hears it and can let the keeping go.",
+      "left": {
+        "how": "obvious",
+        "what": "If Maren does not go to find her, Ysenkar will count the tides until dawn and then fold the cord into the cloth and leave it on the stones for whoever comes next, so that the mercy will not be alone. By then it will be too late for Motet to know whether the keeping was real or…",
+        "days": 2
+      },
+      "by": [
+        "Ysenkar"
+      ],
+      "since": 8,
+      "filed": 49
     }
   ],
   "_caseNo": 81,
@@ -20186,14 +20216,14 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 109,
+    "acts": 110,
     "sent": {
       "scene": 104,
-      "journey": 5
+      "journey": 6
     },
     "unasked": 2
   },
-  "syncedAt": 1797418430639,
+  "syncedAt": 1797425457664,
   "_opLedger": {
     "threadOps": {
       "applied": 39,

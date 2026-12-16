@@ -46049,8 +46049,19 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
     && /helper874 \? roll916\(\{ character: helper874\.body/.test(A599) && /aptitudeMods: \{\} \}\) : roll916\(\{ character, action, location/.test(A599)
     && /partialBand: action\._contest \? action\._contest\.partialPct : rules\.d100\?\.partialBand/.test(A599));
   check("§599: the receipt says who rolled against it, both rolls, and who beat theirs; the button says how they resist and how often you beat them",
-    /function opposedLineHtml\(r\) \{/.test(A599) && /\$\{ask896\}\$\{opposedLineHtml\(r\)\}/.test(A599) && /You \$\{by\(o\.myMargin\)\}, \$\{first\} \$\{by\(o\.margin\)\}: \$\{verdict\}/.test(A599)
+    /function opposedLineHtml\(r\) \{/.test(A599) && /\$\{ask896\}\$\{opposedLineHtml\(r\)\}/.test(A599) && /\$\{hand \|\| "You"\} \$\{by\(o\.myMargin\)\}, \$\{first\} \$\{by\(o\.margin\)\}: \$\{verdict\}/.test(A599)
     && /rolls against you\$\{k \? `, \$\{esc\(k\.them\.how\)\} with their/.test(A599) && /you beat them about \$\{k\.shown\} times in 100/.test(A599) && /shown: Math\.max\(rules\.d100\?\.floorChance \?\? 5, Math\.min\(rules\.d100\?\.ceilingChance \?\? 95, odds\.pct\)\)/.test(A599));
+  // Aevi's F344 (S58): "Why this number?" said "You succeed on 49 or under… SUCCESS" over a contest, where a 16 against 13 can win; and a helper's roll read "You made it by"
+  const fn599 = (name, args) => { const i = A599.indexOf(`function ${name}(`), j = A599.indexOf("\n}\n", i) + 2; return new Function(...args, `${A599.slice(i, j)}\nreturn ${name};`); };
+  let pop599 = ""; const why599 = fn599("showBreakdownPopover", ["showPopoverText", "noveltyPays"])(t => { pop599 = t; }, () => ""), line599 = fn599("opposedLineHtml", ["esc"])(x => String(x));
+  const egan = { name: "Egan Rubbelow", level: 7, resist: "presence", how: "standing firm", roll: 60, raw: 40, margin: -20, myRaw: 13, myMargin: -3, odds: 26 };
+  why599({ total: 13, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 16, degree: "success", contest: egan });
+  const over = pop599; why599({ total: 49, components: [{ label: "presence 3", value: 30 }], base: "presence", roll: 23, degree: "success" });
+  check("§599: ⛔ \"why?\" on a contest says the contest's rule, both numbers and both rolls, and never that you succeed on your number or under; an act alone reads as it did",
+    /Egan is against this, so you both roll a d100\. Your number is 13 and Egan’s is 40\./.test(over) && /You rolled 16, 3 over\. Egan rolled 60, 20 over\. You beat Egan \(success\)\./.test(over) && /beat Egan about 26 times in 100/.test(over)
+    && !/or under, on a d100|FAILURE|move card/.test(over) && /You succeed on 49 or under, on a d100\. You rolled 23 — SUCCESS/.test(pop599) && /move card/.test(pop599), over.slice(0, 400));
+  check("§599: …and when somebody else did the work, the line says they made it, not you",
+    /: d100 60 vs 40\. Bristle missed it by 3, Egan missed it by 20: Bristle beat them\./.test(line599({ degree: "success", opposed: egan, doneBy: { name: "Bristle", asked: "agreed" } })) && /You missed it by 3, Egan missed it by 20: you beat them\./.test(line599({ degree: "success", opposed: egan })));
   check("§599: the storyteller is told they roll as a foe in a fight does (so they stay out of the band), and who rolled against it and how it came out",
     /they roll against the character as a foe does in a fight, so leave them out of the band/.test(G599) && !/ACTIVELY against you — a person,/.test(G599)
     && /if \(resolution\.opposed\) block \+= `\\nAGAINST: \$\{resolution\.opposed\.name\} rolled too/.test(G599));

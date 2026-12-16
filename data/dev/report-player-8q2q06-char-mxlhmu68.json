@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-16T04:55:47.778Z",
+  "at": "2026-12-16T04:56:25.883Z",
   "build": "2.39.41",
   "field": null,
   "character": {
@@ -9,9 +9,9 @@
     "name": "Test — describe 2026-12-13",
     "playerKey": "player-8q2q06",
     "level": 3,
-    "rev": 155,
+    "rev": 158,
     "day": 2,
-    "turns": 32,
+    "turns": 33,
     "countingSince": "2026-12-13T07:51:11.740Z",
     "countsCoverWholeLife": false
   },
@@ -23,7 +23,7 @@
   },
   "names": {
     "since": "2026-12-13T20:55:51.723Z",
-    "read": 16,
+    "read": 17,
     "found": 0,
     "last": []
   },
@@ -207,15 +207,15 @@
   },
   "continuity": {
     "since": "2026-12-15T18:58:50.136Z",
-    "asked": 7,
+    "asked": 8,
     "failed": 0,
-    "ms": 15888,
-    "read": 20007,
-    "wrote": 1107,
+    "ms": 17348,
+    "read": 23447,
+    "wrote": 1233,
     "against": 0,
     "out": 3,
     "untold": 0,
-    "dropped": 10,
+    "dropped": 12,
     "log": [
       {
         "day": 2,
@@ -249,21 +249,17 @@
         "of": 2,
         "secret": true,
         "told": true
+      },
+      {
+        "day": 2,
+        "at": "2026-12-16T04:55:59.308Z",
+        "kind": "new",
+        "words": "lime on his sleeves",
+        "thread": "m4",
+        "so": "Egan has not said who sent him"
       }
     ],
     "refused": [
-      {
-        "day": 2,
-        "kind": "out",
-        "words": "A slab under the spoil was lifted to conceal something—likely a cache or passage—before the crate arrived.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 2,
-        "kind": "against",
-        "words": "Closed on you across the causeway with the club and began to circle",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 2,
         "kind": "against",
@@ -311,8 +307,21 @@
         "kind": "new",
         "words": "The boar meets the slab shoulder-first... skids sideways on the wet, and lands against the stone lip above the river drop",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "Where the coin came from is mine to keep",
+        "why": "that is a clue on its file"
+      },
+      {
+        "day": 2,
+        "kind": "new",
+        "words": "one hand flat on the reset slab beside the crumbled joint",
+        "why": "that is a clue on its file"
       }
-    ]
+    ],
+    "new": 1
   },
   "ends": {
     "days": [
@@ -327,15 +336,15 @@
   },
   "regard": {
     "since": "2026-12-15T18:58:51.597Z",
-    "beats": 6,
-    "asked": 6,
+    "beats": 7,
+    "asked": 7,
     "failed": 0,
-    "ms": 12148,
-    "read": 9052,
-    "wrote": 961,
+    "ms": 13928,
+    "read": 10675,
+    "wrote": 1125,
     "up": 3,
     "down": 2,
-    "held": 3,
+    "held": 4,
     "talk": 0,
     "moves": [
       {
@@ -437,6 +446,19 @@
         "how": "you used the reset slab as a barrier to stop the animal",
         "held": "one scene moves them once",
         "from": "mind"
+      },
+      {
+        "day": 2,
+        "id": "hooded-causeway-stranger",
+        "name": "Egan Rubbelow",
+        "was": 0,
+        "by": 0,
+        "now": 0,
+        "want": "keep the slab's secret sealed",
+        "how": "you pressed him to name who paid him",
+        "held": "one scene cools them once",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": []
@@ -506,12 +528,12 @@
     ]
   },
   "choices": {
-    "turns": 14,
-    "choices": 51,
-    "fitting": 38,
-    "hardestFits": 13,
-    "hard": 13,
-    "withCompany": 14,
+    "turns": 15,
+    "choices": 55,
+    "fitting": 40,
+    "hardestFits": 14,
+    "hard": 14,
+    "withCompany": 15,
     "theirs": 5,
     "reach": 0
   },
@@ -524,7 +546,7 @@
     "money": null,
     "short": null,
     "words": {
-      "tellings": 13,
+      "tellings": 14,
       "said": 1,
       "bare": 1,
       "words": {
@@ -535,24 +557,24 @@
   "sheets": [],
   "ops": {
     "emitted": {
-      "choices": 32,
-      "sceneSummary": 32,
-      "scene": 32,
+      "choices": 33,
+      "sceneSummary": 33,
+      "scene": 33,
       "stageOps": 1,
-      "npcUpdates": 25,
-      "timeOps": 23,
-      "characterDeltas": 25,
-      "sceneEnded": 25,
-      "questUpdates": 17,
-      "factUpdates": 13,
+      "npcUpdates": 26,
+      "timeOps": 24,
+      "characterDeltas": 26,
+      "sceneEnded": 26,
+      "questUpdates": 18,
+      "factUpdates": 14,
       "placeUpdates": 8,
       "codexUpdates": 6,
       "moveTo": 1,
       "_engineClosedScene": 2,
       "newEncounter": 1,
-      "names": 10,
-      "_order": 13,
-      "_tags": 13,
+      "names": 11,
+      "_order": 14,
+      "_tags": 14,
       "_beats": 1,
       "ledgerEvents": 1
     },
@@ -637,13 +659,14 @@
     }
   },
   "fireTests": {
-    "at": "2026-12-16T03:08:10.173Z",
-    "build": "2.39.37",
+    "at": "2026-12-16T04:55:58.195Z",
+    "build": "2.39.41",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
+          "chronicle",
           "jobs",
           "storyBefore"
         ],
@@ -1911,10 +1934,10 @@
     "rows": [
       {
         "order": "cheap",
-        "turns": 13,
-        "fromCache": 45,
-        "cost": 69549,
-        "checked": 7,
+        "turns": 14,
+        "fromCache": 41,
+        "cost": 74144,
+        "checked": 8,
         "against": 0,
         "out": 3,
         "again": 0,
@@ -1930,7 +1953,7 @@
     "pairs": []
   },
   "placeNames": {
-    "turns": 13,
+    "turns": 14,
     "ok": 0,
     "fixed": 0,
     "flag": 0,
@@ -1938,10 +1961,10 @@
     "odd": []
   },
   "nameTags": {
-    "turns": 13,
-    "said": 35,
-    "tagged": 28,
-    "share": 80,
+    "turns": 14,
+    "said": 38,
+    "tagged": 31,
+    "share": 82,
     "bad": 0,
     "missed": [
       {

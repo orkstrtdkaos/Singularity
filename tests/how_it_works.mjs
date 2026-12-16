@@ -45940,6 +45940,14 @@ console.log("\n── §596 · a telling under another name is kept; a fight pic
     && /\^\(content\|schemas\|world\)/.test(RT) && /scripts\\\/run_tests\\\.mjs\|tests\\\/suite_baseline\\\.json/.test(RT) && /a baseline is written from a run of every suite/.test(RT) && /process\.argv\.includes\("--list"\)/.test(RT), always);
 }
 
+/* ═════ F340, F341 — YOUR OWN NAME ISN'T A NAMESAKE'S, AND A FAR PLAYER'S DISTANCE IS WHOLE (Aevi, Session 57) ═════ */
+{
+  const A = rd("app.js"), at = A.indexOf("function linkifyKnown("), link = A.slice(at, at + 1400);
+  check("F340: ⛔ a part of the player's own name is never linked as somebody else's short name, and a place or a thing of that name still is",
+    at > 0 && /const own = new Set\(String\(character\.name \|\| ""\)\.split\(\/\\s\+\/\)\);/.test(link) && /\(e\.kind === "figure" \|\| e\.kind === "npc"\) && own\.has\(e\.name\)/.test(link));
+  check("F341: the distance on an Other players row is never cut short", /<div class="company-row" data-far title=/.test(A) && /\.company-row\[data-far\] \.company-badge \{ flex: 0 0 auto; \}/.test(rd("style.css")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

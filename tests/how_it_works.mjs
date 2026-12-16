@@ -40885,7 +40885,7 @@ console.log("\n── §481 · the ＋ asks, with the next thing the player does
   const typed = me(); C.applyPartyOps(typed, [{ op: "decline", npcId: "ilse", why: "no" }], { day: 10 }); const out = C.applyPartyOps(me(), [{ op: "join", npcId: "ilse" }], { day: 10 });
   check("§481: somebody asked in the player's own typed words can say no the same way, and one who offers is still the player's to take", C.turnedYouDown(typed.npcRegistry.ilse, 10) && out.proposed.length === 1);
   const withHer = me(); C.recruit(withHer, "ilse", { day: 1 }); C.applyPartyOps(withHer, [{ op: "decline", npcId: "ilse", why: "x" }], { day: 10 });
-  check("§481: somebody already walking with you can't decline to", !withHer.npcRegistry.ilse.wontCome && C.activeCompany(withHer).length === 1);
+  check("§481: somebody already walking with you who declines stays with you, and it is a no to the road ahead (CCODE-932, P157)", withHer.npcRegistry.ilse.wontCome?.road === true && C.activeCompany(withHer).length === 1);
   check("§481: what the player did is kept with the question in it, so the GM's memory has both", C.withAsk("I climb down.", { name: "Ilse" }) === "I climb down, and I ask Ilse to walk with me" && C.withAsk("I ask Ilse to walk with me.", { name: "Ilse", alone: true }) === "I ask Ilse to walk with me." && C.withAsk("x", null) === "x");
 
   const handler = A.slice(A.indexOf('for (const btn of app.querySelectorAll("[data-recruit]"))'), A.indexOf('for (const btn of app.querySelectorAll("[data-partally]"))'));
@@ -45365,7 +45365,7 @@ console.log("\n── §578 · The answer is to the question asked (CCODE-893) �
 console.log("\n── §579 · Who of the company is here (CCODE-894) ──");
 {
   const A = rd("app.js").replace(/\r\n/g, "\n"), fn = A.match(/const companyHere = \(\) => \{[\s\S]*?\n\};/)?.[0];
-  const make = list => new Function("sceneState", "activeCompany", "character", "CONTENT", `${fn}; return companyHere;`)(list ? { npcsPresent: list } : null, () => [{ npcId: "sol-tidewell" }], { npcRegistry: { "sol-tidewell": { name: "Sol Tidewell" } } }, { npcs: {} })().map(p => p.name).join();
+  const make = list => new Function("sceneState", "activeCompany", "withYou", "character", "CONTENT", `${fn}; return companyHere;`)(list ? { npcsPresent: list } : null, () => [{ npcId: "sol-tidewell" }], () => [{ npcId: "sol-tidewell" }], { npcRegistry: { "sol-tidewell": { name: "Sol Tidewell" } } }, { npcs: {} })().map(p => p.name).join();
   check(`§579: ⛔ SOL, LEFT AT THE BRINE STAIR, ISN'T AT THE LANDING: with Aubade and Marrow told there, the company here is "${make([{ name: "Aubade Rondel" }, { name: "Marrow" }])}"; told by her first name she is; with no list, she is`,
     make([{ name: "Aubade Rondel" }, { name: "Marrow" }]) === "" && make([{ name: "Sol" }]) === "Sol Tidewell" && make(["Sol Tidewell"]) === "Sol Tidewell" && make(null) === "Sol Tidewell" && make([]) === "Sol Tidewell");
   const readers = ["function lookInto(", "async function truthsForThis(", "function checkTelling(", "function comeToThink(", "async function peopleStep(", "async function mindsOfWhoIsHere("].map(h => { const i = A.indexOf(h), j = A.indexOf("\nfunction ", i + 10), k = A.indexOf("\nasync function ", i + 10); return A.slice(i, Math.min(...[j, k].filter(x => x > 0))); });
@@ -46809,6 +46809,84 @@ console.log("\n── §614 · a scripted run rolls the same dice, asks as repla
   } finally { console.log = realLog; }
   check("§614: the edge hands the door the run \"replay\" and the game's hash, and nothing in place of a hash that isn't one",
     heard.length === 3 && heard[0].run === "replay" && heard[0].hash === mine && heard[1].run === "replay" && heard[1].hash === undefined && heard[2].run === "play", heard.map(h => ({ run: h.run, hash: h.hash })));
+}
+
+/* ═════ §616 — A ROAD TAKES ONLY WHO GOES: A TICK EACH, AND WHOEVER STAYS IS THERE WHEN YOU COME BACK (CCODE-932, Aevi's P157/F381) ═════
+ * Motet said "No. Not this road, and not now." The journey card right above it read "with Marrow, Sol Tidewell and Motet Tidewell", three horses to
+ * hire, and Set out would have carried both, because a road took everybody in the line. Now the card lists who walks with you with a tick each:
+ * on for somebody who agreed or was never asked, off for somebody whose last word about going was no. Whoever is unticked stays where the character
+ * stands, still of the company; the horses, the rations and "with…" follow the ticks, the storyteller is told who stayed, and coming back to the place
+ * finds them there. A no from somebody already with you is a no to the road (it was dropped before), and a yes after it, or going, spends it. */
+console.log("\n── §616 · a road takes only who goes: a tick each, and whoever stays is there when you come back (CCODE-932) ──");
+{
+  const CO = await import("../engine/company.js"), P = await import("../engine/pace.js"), JP = await import("../engine/journeyplan.js"), FE = await import("../engine/fellowship.js");
+  const { loadContentHeadless: lch616 } = await import("./headless_content.mjs");
+  const C = await lch616();
+  const reg = () => ({ sol: { id: "sol", name: "Sol Tidewell", relationship: 20, abilities: [] }, motet: { id: "motet", name: "Motet Tidewell", relationship: 20, abilities: [] } });
+  const maren = (o = {}) => ({ id: "m", name: "Maren", level: 6, energy: 40, maxEnergy: 40, health: 20, maxHealth: 20, currentLocationId: "harmonic_heights_terrace", abilities: [], inventory: [], companions: ["marrow"],
+    company: [{ npcId: "sol", roles: [] }, { npcId: "motet", roles: [] }], npcRegistry: reg(), placeMemory: {}, ...o });
+  const plan = (c, o = {}) => JP.planJourney({ character: c, destId: "millbrook", content: C, locations: C.locations, rules: C.rules, catalog: C.items, abilities: C.abilities, npcs: C.npcs, companionIds: Object.keys(C.companions || {}), worldDay: 9, ...o });
+
+  // ── a no from somebody already with you is a no to the road ──
+  const m1 = maren();
+  const out = CO.applyPartyOps(m1, [{ op: "decline", npcId: "motet", why: "not this road, and not now" }], { day: 9 });
+  const no = m1.npcRegistry.motet.wontCome;
+  check("§616: ⛔ somebody already with you who says no is kept as a no to the road ahead, said back to the player, and told to the storyteller as that (it was dropped before)",
+    no?.road === true && no.day === 9 && /^Motet Tidewell won't come on the road ahead — not this road, and not now\. When you set out, they stay\.$/.test(out.notes.join(" ")) && CO.activeCompany(m1).length === 2
+    && /ASKED TO GO ON THE ROAD AHEAD WITH Maren, THEY SAID NO: not this road, and not now\./.test(CO.noForGM(m1.npcRegistry.motet, "Maren", 9)), { no, notes: out.notes });
+  check("§616: who goes unless the player says: everybody, less whoever's last word was no; the tick decides over both, and a no stands its days, as every no does",
+    CO.roadStays(m1, null, 9).join() === "motet" && CO.roadStays(m1, { motet: true }, 9).join() === "" && CO.roadStays(m1, { sol: false }, 9).join() === "sol,motet"
+    && CO.goesOnRoad(m1, "motet", null, 9 + CO.NO_STANDS) && !CO.goesOnRoad(m1, "motet", null, 10));
+  const m2 = maren(); CO.applyPartyOps(m2, [{ op: "decline", npcId: "motet", why: "no" }], { day: 9 }); CO.applyPartyOps(m2, [{ op: "join", npcId: "motet" }], { day: 9 });
+  check("§616: …and a yes after it, from somebody already with you, spends it", !m2.npcRegistry.motet.wontCome && CO.roadStays(m2, null, 9).length === 0);
+
+  // ── the horses, the rations and "with…" follow the ticks ──
+  const all = plan(maren()), two = plan(maren(), { stay: ["motet"] }), alone = plan(maren(), { stay: ["sol", "motet"], picked: { sol: false } });
+  check("§616: ⛔ the road is priced and fed for who goes: three of you need three horses, two need two, and Maren alone needs one",
+    all.buy?.count === 3 && two.buy?.count === 2 && alone.buy?.count === 1 && all.riders === 3 && two.riders === 2 && alone.riders === 1, { all: all.buy, two: two.buy, alone: alone.buy });
+  check("§616: the plan keeps who stays, by id and by name, and the player's ticks; the card's line says who stays",
+    two.stay.join() === "motet" && two.stayNames.join() === "Motet Tidewell" && !all.stay && alone.picked?.sol === false
+    && / · Motet Tidewell stays here/.test(JP.journeyLine(two)) && /Sol Tidewell and Motet Tidewell stay here/.test(JP.journeyLine(alone)) && !/stays? here/.test(JP.journeyLine(all)));
+  check("§616: what carries you counts only who goes", P.ridersOf(maren(), { companionIds: Object.keys(C.companions), stay: ["motet"] }).count === 2
+    && P.carriersFor(maren(), { fromId: "harmonic_heights_terrace", rules: C.rules, abilities: C.abilities, npcs: C.npcs, companionIds: Object.keys(C.companions), stay: ["sol", "motet"] }).riders === 1);
+
+  // ── setting out, being away, and coming back ──
+  const m3 = maren(); m3.npcRegistry.sol.wontCome = { day: 8, rel: 20, road: true };
+  const left = CO.leaveBehind(m3, ["motet"], { day: 9, placeName: "Harmonic Heights Terrace" });
+  check("§616: ⛔ setting out leaves whoever stays where the character stands, still of the company; whoever goes has spent their no by going",
+    left.join() === "Motet Tidewell" && m3.company[1].staysAt?.locationId === "harmonic_heights_terrace" && m3.company[1].staysAt.day === 9 && !m3.company[0].staysAt && !m3.npcRegistry.sol.wontCome && CO.activeCompany(m3).length === 2);
+  m3.currentLocationId = "millbrook";
+  const away = CO.stayedBehind(m3);
+  check("§616: away from there, they walk with nobody: not with you, not riding, not at your side; still an ally, and the storyteller hears where they are",
+    CO.withYou(m3).map(m => m.npcId).join() === "sol" && P.ridersOf(m3, { companionIds: Object.keys(C.companions) }).count === 2 && away.length === 1 && away[0].name === "Motet Tidewell" && away[0].locationId === "harmonic_heights_terrace"
+    && CO.companyRoster(m3).find(r => r.npcId === "motet")?.stayedAt?.locationId === "harmonic_heights_terrace" && !CO.companyRoster(m3).find(r => r.npcId === "sol")?.stayedAt
+    && / STAYED BEHIND at [^.]+ on day 9 when the character went on: still of their company, but not here and not on the road with them\./.test(CO.stayedForGM(m3, "motet", C.locations)) && CO.stayedForGM(m3, "sol", C.locations) === "", away);
+  const at = FE.wherePerson({ stayed: { locationId: "harmonic_heights_terrace", day: 9 }, entry: { lastSeen: { locationId: "millbrook", day: 10 } } }, { locations: C.locations, hereId: "millbrook", worldDay: 10 });
+  check("§616: the company's list says where you left them, before anywhere they were last seen", at.basis === "stayed behind" && /^stayed at /.test(at.line) && at.locationId === "harmonic_heights_terrace", at);
+  const arrived = JP.journeyArrivalPrompt({ ...two, left: ["Motet Tidewell"], company: ["Marrow", "Sol Tidewell"] }, { days: 2 });
+  check("§616: the arrival is told with who came and who stayed", /, with Marrow and Sol Tidewell\. Motet Tidewell stayed behind at [^.]+ and is not here\./.test(arrived), arrived.slice(0, 400));
+  m3.currentLocationId = "harmonic_heights_terrace";
+  const back = CO.withYou(m3).map(m => m.npcId).join();
+  CO.takeAlongFrom(m3, "harmonic_heights_terrace");
+  check("§616: ⛔ come back, and she is there and with you again; step away from there, and she comes along", back === "sol,motet" && !m3.company[1].staysAt);
+
+  // ── the game: the card, the ticks, setting out, a step, and the storyteller ──
+  const A = rd("app.js"), fn616 = (sig) => { const i = A.indexOf(sig); return i < 0 ? "" : A.slice(i, A.indexOf("\n}\n", i)); };
+  check("§616: ⛔ the planned card shows who goes, a tick each, and a tick lays the road again for who goes",
+    /\$\{whoGoesHtml\(j\)\}\s*<div class="jc-actions"><button class="btn" id="journey-go">Set out for/.test(A) && /data-journey-who="\$\{esc\(id\)\}"\$\{stay\.has\(id\) \? "" : " checked"\}/.test(fn616("function whoGoesHtml("))
+    && /\(said no to this road\)/.test(fn616("function whoGoesHtml(")) && /j\.picked = \{ \.\.\.\(j\.picked \|\| \{\}\), \[b\.dataset\.journeyWho\]: !!b\.checked \};\s*relayForStays\(\); saveCharacter\(character\);/.test(A));
+  check("§616: the plan is laid for who goes (the ticks, else each one's word), and a beat that changed it lays it again",
+    /const stay = same932 && character\.journey\.underway \? \[\] : roadStays\(character, picked, absoluteWorldDay\(\)\);/.test(fn616("function journeyPlanFor(")) && /withYou\(character\)\.filter\(m => !stay\.includes\(String\(m\?\.npcId\)\)\)/.test(fn616("function journeyPlanFor(")) && /, stay, picked,/.test(fn616("function journeyPlanFor("))
+    && /applyStep\("partyOps"[\s\S]{0,400}?\n  try \{ relayForStays\(\); \} catch \(err\)/.test(A));
+  const so = fn616("async function setOutOnJourney(");
+  check("§616: ⛔ Set out looks again before anyone pays or leaves, then leaves whoever stays here and writes it on the road",
+    so.indexOf("relayForStays()") > 0 && so.indexOf("relayForStays()") < so.indexOf("payAt(") && so.indexOf("leaveBehind(character, plan.stay || []") > so.indexOf("beginRoadOn(plan") && /plan\.left = left; noteRoadOn\(/.test(so));
+  const tt = fn616("async function travelTo(");
+  check("§616: a step from where somebody stayed takes them along", tt.indexOf("takeAlongFrom(character, character.currentLocationId)") > 0 && tt.indexOf("takeAlongFrom(") < tt.indexOf("character.currentLocationId = locId"));
+  check("§616: who is here and who walks with you, for the storyteller and the beat, are the ones with you now",
+    /const companyHere = \(\) => \{[\s\S]{0,300}return withYou\(character\)/.test(A) && /const walkingWithMe = \(\) => \[[^\n]*withYou\(character\)/.test(A) && /const goingAlong = \(\) => \[[^\n]*withYou\(character\)/.test(A) && !/const walkingWithMe = \(\) => \[[^\n]*activeCompany\(/.test(A));
+  check("§616: the storyteller is told a no from somebody with you is the decline op, and hears who stayed beside what it knows of them",
+    /Somebody already travelling with them who won't come on the road ahead is the same op: they stay where they are when the character sets out\./.test(rd("engine/gm.js")) && /saidNo: \(n, me\) => noForGM\(n, me, env\.worldDay \?\? null\) \+ stayedForGM\(env\.character, n\.id,/.test(rd("engine/gm_registry.js")));
 }
 
 /* ══════════ REPORT ══════════ */

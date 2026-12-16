@@ -23,7 +23,7 @@ import { battleSkillsForCharacter, personOpponentFor, personThreatForLevel } fro
 import { personRecordFor, sheetFor as personSheetFor, npcGear } from "./npcsheet.js";   // CCODE-881: a companion's working body · CCODE-922: and what they carry
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: work is weighed against who did it
 import { levelOfPerson, poolRows, atSideRows, wherePerson } from "./fellowship.js";
-import { activeCompany } from "./company.js";
+import { withYou, stayedBehind } from "./company.js";
 import { routeBetween } from "./journey.js";
 import { journeyCraftsOf, mountedFrom } from "./journeyplan.js";   // CCODE-432: a team setting out from a stable rides
 import { abilityTier } from "./skilltree.js";
@@ -477,7 +477,8 @@ export function jobPoolOf(character, ctx = {}) {
   };
   add("player", here, "you");
   for (const c of character?.companions || []) add(c?.id || c, here, "at your side");
-  for (const m of activeCompany(character)) add(m.npcId || m.id, here, "at your side");
+  for (const m of withYou(character)) add(m.npcId || m.id, here, "at your side");
+  for (const s of stayedBehind(character)) add(s.npcId, s.locationId, "stayed behind");   // ⛔ CCODE-932: where you left them
   const opts = { content, worldDay };
   for (const r of atSideRows(character, opts)) if (r.id) add(r.id, here, "at your side");
   for (const r of poolRows(character, opts)) {
@@ -833,7 +834,7 @@ export function bandMemberAway(character, band, c, i, { leaving = false } = {}) 
   const w = workAt(character, id);
   if (w) return `at work at ${w.holdName}`;
   if (!leaving) return null;
-  if (activeCompany(character).some(m => String(m.npcId) === id) || (character?.companions || []).some(x => String(x?.id || x) === id)) return "at your side";
+  if (withYou(character).some(m => String(m.npcId) === id) || (character?.companions || []).some(x => String(x?.id || x) === id)) return "at your side";
   if (Object.values(character?.worldState?.assignments || {}).some(a => a && a.status !== "done" && String(a.npcId) === id)) return "on a charge of their own";
   const post = postedAt(character, id);
   return post ? `keeping their post at ${post.name || "a hold"}` : null;

@@ -102,6 +102,50 @@ export function activeCompany(character) {
   return (character?.company || []).filter(m => m && !m.leftDay);
 }
 
+/** ⛔ CCODE-932 (Aevi's P157/F381) — WHO STAYED BEHIND. Motet said "No. Not this road", and the journey card still read "with Marrow, Sol Tidewell and Motet Tidewell",
+ *  three horses to hire, because a road took everybody in the line. Somebody of the company can now stay where they are while the character goes on: still of the
+ *  company and still an ally, but not walking with them. `staysAt` on their company entry says where. Being there again, they walk with the character again. */
+export const stayedAway = (m, hereId) => !!m?.staysAt?.locationId && m.staysAt.locationId !== hereId;
+/** Who of the company walks with the character now: the company, less anybody who stayed somewhere else. */
+export function withYou(character) { return activeCompany(character).filter(m => !stayedAway(m, character?.currentLocationId)); }
+/** Who of the company stayed somewhere else: `[{ npcId, name, locationId, placeName, day }]`. */
+export function stayedBehind(character, nameOf = id => character?.npcRegistry?.[id]?.name || id) {
+  return activeCompany(character).filter(m => stayedAway(m, character?.currentLocationId))
+    .map(m => ({ npcId: String(m.npcId), name: nameOf(m.npcId), locationId: m.staysAt.locationId, placeName: m.staysAt.placeName || null, day: m.staysAt.day ?? null }));
+}
+/** Whether somebody walking with them goes on the road ahead. The player's tick decides (`picked`, by id); with none, yes, unless their last word about going was no. */
+export function goesOnRoad(character, npcId, picked = null, day = null) {
+  if (picked && Object.prototype.hasOwnProperty.call(picked, String(npcId))) return !!picked[String(npcId)];
+  return !turnedYouDown(character?.npcRegistry?.[npcId], day);
+}
+/** The ids of those walking with them who stay when the road begins. */
+export function roadStays(character, picked = null, day = null) {
+  return withYou(character).map(m => String(m.npcId)).filter(id => !goesOnRoad(character, id, picked, day));
+}
+/** The road begins: whoever stays is left where the character stands, and whoever goes walks with them, wherever they had stayed before. A no to the road is spent
+ *  by going on it. Changes the company; returns the names of those who stayed. */
+export function leaveBehind(character, stay = [], { day = null, placeName = null } = {}) {
+  const here = character?.currentLocationId || null, off = new Set((stay || []).map(String)), left = [];
+  for (const m of withYou(character)) {
+    const rec = character?.npcRegistry?.[m.npcId];
+    if (here && off.has(String(m.npcId))) { m.staysAt = { locationId: here, day, ...(placeName ? { placeName } : {}) }; left.push(rec?.name || String(m.npcId)); continue; }
+    delete m.staysAt;
+    if (rec?.wontCome?.road) delete rec.wontCome;
+  }
+  return left;
+}
+/** A step away from where somebody stayed takes them along: the character came back for them. */
+export function takeAlongFrom(character, hereId) {
+  for (const m of activeCompany(character)) if (hereId && m?.staysAt?.locationId === hereId) delete m.staysAt;
+}
+/** …as the storyteller is told it, beside what it knows of them. "" for anybody else. */
+export function stayedForGM(character, npcId, locations = {}) {
+  const m = activeCompany(character).find(x => String(x.npcId) === String(npcId));
+  if (!stayedAway(m, character?.currentLocationId)) return "";
+  const at = locations?.[m.staysAt.locationId]?.name || m.staysAt.placeName || "the place the character left them";
+  return ` STAYED BEHIND at ${at}${m.staysAt.day != null ? ` on day ${m.staysAt.day}` : ""} when the character went on: still of their company, but not here and not on the road with them.`;
+}
+
 /** ⛔ CCODE-511 — THE TWO TIERS OF A PARTY, derived in ONE place so the tab, the fight and the GM agree.
  *
  *  ⛑ Erik: closeness buys a NAMED PLACE, not entry. `forward` are the ones you can bring forward — bonded
@@ -235,6 +279,7 @@ export function companyRoster(character, { rules = null } = {}) {
     const n = reg[m.npcId] || {};
     const e = byId[m.npcId] = mk(m.npcId, n);
     e.roles = [...m.roles]; e.teaches = m.teaches || null; e.liaisonFor = m.liaisonFor || null; e.recruited = true;
+    if (stayedAway(m, character?.currentLocationId)) e.stayedAt = { ...m.staysAt };   // CCODE-932: still an ally, staying where they were left
   }
   for (const [id, n] of Object.entries(reg)) {
     if (!isPartnerAdjacent(n, rules)) continue;
@@ -425,7 +470,12 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
     } else if (op === "decline") {
       // CCODE-797: they were asked along and said no. It stands for a while, so the ＋ doesn't go over their head.
       const who = findExistingNpc(reg, npcId, String(raw?.name || ""));
-      if (!who || activeCompany(character).some(m => m.npcId === who.id)) continue;
+      if (!who) continue;
+      if (activeCompany(character).some(m => m.npcId === who.id)) {   // ⛔ CCODE-932 (P157): somebody with you who won't come on the road ahead stays when it begins
+        who.wontCome = { day, why: smartClamp(String(raw?.why || ""), 160) || null, rel: Number(who.relationship) || 0, road: true };
+        out.notes.push(`${who.name || who.id} won't come on the road ahead${who.wontCome.why ? ` — ${who.wontCome.why}` : ""}. When you set out, they stay.`);
+        continue;
+      }
       // ⛔ CCODE-848 (Aevi's F254): "Tonight, yes. After the last bell" is not a no. Motet's was filed as one, and the GM went on being told she refused after she had walked up with Maren. A not yet that names when is kept as
       // their word to come (`later`, which the beat writes into what is to come), and a no they gave before it is gone.
       const when = smartClamp(String(raw?.when || "").replace(/\s+/g, " ").trim(), 120);
@@ -444,7 +494,7 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
       // op lands on the person the rest of the game already knows, whatever the GM called them.
       const resolved = findExistingNpc(reg, npcId, String(raw?.name || "")) || null;
       const personId = resolved?.id ? String(resolved.id) : npcId;
-      if (activeCompany(character).some(m => m.npcId === personId)) continue;   // already with you
+      if (activeCompany(character).some(m => m.npcId === personId)) { if (reg[personId]?.wontCome?.road) delete reg[personId].wontCome; continue; }   // already with you; and coming on the road after all (CCODE-932)
       // ⚠️ THE CAP COUNTS PROPOSALS TOO. Two joins in one turn against one free place would both pass
       // a check against the CURRENT roster and put the player one over without either op being wrong.
       // ✅ CCODE-511 · ERIK’S RULING — THE CAP NO LONGER REFUSES THE JOIN. It used to: "X would travel with
@@ -503,7 +553,7 @@ export const turnedYouDown = (entry, day = null, { band = false } = {}) => {
   return (Number(entry.relationship) || 0) <= (Number(no.rel) || 0) && (day == null || no.day == null || day - no.day < NO_STANDS);
 };
 /** …as the GM is told it, so that the telling and the choices don't ask again tomorrow's question tonight. "" when there is none. */
-export const noForGM = (entry, me, day = null) => (turnedYouDown(entry, day, { band: !!entry?.wontCome?.band }) ? ` ASKED TO ${entry.wontCome.band ? `STAND IN ${me}'S BAND, ${entry.wontCome.band}` : `TRAVEL WITH ${me}`}, THEY SAID NO${entry.wontCome.why ? `: ${smartClamp(entry.wontCome.why, 160).replace(/[.\s]+$/, "")}` : ""}. It still stands: don't offer asking them again.` : "");
+export const noForGM = (entry, me, day = null) => (turnedYouDown(entry, day, { band: !!entry?.wontCome?.band }) ? ` ASKED TO ${entry.wontCome.band ? `STAND IN ${me}'S BAND, ${entry.wontCome.band}` : entry.wontCome.road ? `GO ON THE ROAD AHEAD WITH ${me}` : `TRAVEL WITH ${me}`}, THEY SAID NO${entry.wontCome.why ? `: ${smartClamp(entry.wontCome.why, 160).replace(/[.\s]+$/, "")}` : ""}. It still stands: don't offer asking them again.` : "");
 
 // ⛔ CCODE-843 (Aevi's F247, F248): one question could wait, so asking Corv quietly dropped the one to Ilse; a band took anybody in at a tap, strangers too; and what the player asked in words of their own was
 // no ask at all. Up to three wait together now, a band asks through the same door, and the words count.

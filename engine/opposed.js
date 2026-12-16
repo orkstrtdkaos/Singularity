@@ -10,7 +10,7 @@
 // the character's margin beats theirs = success; a narrow loss, within the partial band = partial; anything worse = failure; and the
 // same second roll a lone act takes turns a success or a failure critical. Pure, `rng` injected.
 
-import { successChance, critProfile } from "./resolve.js";
+import { successChance, critProfile, resolveAction } from "./resolve.js";
 import { pDiffExceeds } from "./skill_battle.js";
 
 const PARENT = { insight: "mental", reason: "mental", rapport: "social", presence: "social", strength: "physical", agility: "physical", craft: "practical", wits: "practical" };
@@ -46,6 +46,28 @@ export function opposedOdds(myRaw, theirRaw, rules = {}) {
   const band = Math.max(0, Number(rules?.d100?.partialBand ?? 15)), g = Math.round((Number(theirRaw) || 0) - (Number(myRaw) || 0));
   const win = pDiffExceeds(g), partial = Math.max(0, pDiffExceeds(g - band) - win);
   return { win, partial, lose: Math.max(0, 1 - win - partial), pct: Math.round(win * 100), partialPct: Math.round(partial * 100) };
+}
+
+/** ⛔ CCODE-920 — THE ODDS OF DOING IT ALONE ARE THE CEILING. Erik, 12-16, shown that a weak person made an act easier than doing it with nobody
+ *  there (Maren reading a careless Carol went from 70 to 82): "Use the ceiling." A person against an act can only make it harder. When the contest
+ *  would be better for the character than their own number, they roll their own number, as if the person were not there; when it would be worse,
+ *  the contest decides. `myChance` is the character's own chance for this act (capped, with the person named, so an easy act's floor and the
+ *  own-work band stay off, P6/P17). The button, its order and the roll all ask this one question. Pure. */
+export function againstOdds(myChance, myRaw, theirRaw, rules = {}) {
+  const odds = opposedOdds(myRaw, theirRaw, rules), mine = Math.round(Number(myChance) || 0);
+  if (odds.win * 100 < mine) return { ...odds, contest: true };
+  return { ...odds, contest: false, pct: mine, partialPct: Math.max(0, Math.min(Math.round(Number(rules?.d100?.partialBand ?? 15)), 100 - mine)) };
+}
+
+/** ROLL IT AGAINST THEM, WITH THE CEILING (CCODE-920): the contest when they are a match for it, else the character's own roll, with who was in the
+ *  way beside it (`opposed.noMatch`). Same receipt either way. Pure, `rng` injected. */
+export function resolveAgainst(ctx, them = {}, rng = Math.random) {
+  const probe = { ...ctx }, chance = successChance(probe), myRaw = probe._breakdown?.clampedFrom ?? chance;
+  const pick = againstOdds(chance, myRaw, them.raw, ctx.rules);
+  if (pick.contest) return resolveOpposed(ctx, them, rng);
+  const r = resolveAction(ctx, rng);
+  return { ...r, opposed: { id: them.id ?? null, name: them.name || "they", level: them.level ?? null, resist: them.subAttribute || them.attribute || null, how: them.how || null,
+    chance: them.chance ?? null, raw: them.raw ?? null, myRaw, noMatch: true, odds: pick.pct } };
 }
 
 /** ROLL IT. `ctx` is the character's (or whoever does the work), exactly as `resolveAction` takes it; `them` is `resistStack`'s answer

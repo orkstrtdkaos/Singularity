@@ -44763,7 +44763,7 @@ console.log("\n── §560 · The helper's sheet rolls the work (CCODE-874) ─
     /const helper874 = usesAbility \? null : workerFor\(choice, action\);/.test(A)
     && /const asking874 = helper874 && inDoubt\(choice, helper874\) \? resolveAction\(/.test(A)   // CCODE-896: never for a companion's own craft
     && /const resolution = refused874 \? asking874 : helper874 \? roll916\(\{ character: helper874\.body, action: helper874\.action, location, rules: CONTENT\.rules, aptitudeMods: \{\} \}\) : roll916\(/.test(A)
-    && /roll916 = ctx => \(them916 \? resolveOpposed\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A)   // CCODE-916: the same roll, opposed only when somebody is against it
+    && /roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A)   // CCODE-916: the same roll, opposed only when somebody is against it
     && /jobPersonFor\(character, who\.id, \{ content: CONTENT, abilityCatalog: fullCatalog\(\), worldDay: absoluteWorldDay\(\) \}\)/.test(A));
   check("§560: …their work costs the player no energy and is not the player's practice; the card shows THEIR odds",
     /applyEnergyCost\(character, usesAbility \? energyCost : helper874 && !refused874 \? 0 : undefined, CONTENT\.rules\)/.test(A)
@@ -46044,8 +46044,8 @@ console.log("\n── §599 · an act against a person is an opposed check, roll
   const easyAgainst = R599.successChance({ character: green, action: { label: "x", attribute: "social", subAttribute: "presence", tags: [], axes: {}, difficulty: "easy", opposer: { id: "x", name: "x" } }, location: null, rules });
   check("§599: with somebody rolling against it an easy act has no floor and their own trade is not made easy (P6, P17: 'never with an opponent in it')", easyAlone === 65 && easyAgainst < 65, `${easyAlone} ${easyAgainst}`);
   check("§599: the button, its order and the roll read ONE answer: the odds of beating them, and the roll is the opposed roll for whoever does the work; the asking never is",
-    /const alone = successChance\(ctx\), them = action\.opposer \? themFor\(action\) : null;/.test(A599) && /const odds = opposedOdds\(ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A599) && /return odds\.pct;/.test(A599)
-    && /const them916 = !refused874 && action\.opposer \? themFor\(action\) : null, roll916 = ctx => \(them916 \? resolveOpposed\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A599)
+    /const alone = successChance\(ctx\), them = action\.opposer \? themFor\(action\) : null;/.test(A599) && /const odds = againstOdds\(alone, ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A599) && /return odds\.pct;/.test(A599)
+    && /const them916 = !refused874 && action\.opposer \? themFor\(action\) : null, roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A599)
     && /helper874 \? roll916\(\{ character: helper874\.body/.test(A599) && /aptitudeMods: \{\} \}\) : roll916\(\{ character, action, location/.test(A599)
     && /partialBand: action\._contest \? action\._contest\.partialPct : rules\.d100\?\.partialBand/.test(A599));
   check("§599: the receipt says who rolled against it, both rolls, and who beat theirs; the button says how they resist and how often you beat them",
@@ -46126,6 +46126,40 @@ console.log("\n── §602 · every suite gets the memory it needs from the run
     && /const suiteEnv = \(env = \{\}\) => \(\{ \.\.\.process\.env, \.\.\.env, NODE_OPTIONS: heapOptions\(/.test(RT602) && /Number\(process\.env\.RUN_TESTS_HEAP_MB\) \|\| 12000/.test(RT602)
     && !/^export function heapOptions/m.test(RT602));
   check("§602: …and the pre-push hook runs its suites through the runner, so a push needs nothing set by hand", /^node scripts\/run_tests\.mjs --ratchet --quiet$/m.test(HOOK602));
+}
+
+/* ═════ §603 — A PERSON AGAINST AN ACT CAN ONLY MAKE IT HARDER: THE ODDS OF DOING IT ALONE ARE THE CEILING (CCODE-920) ═════ */
+// Erik 12-16, shown that under CCODE-916 a weak person made an act easier than doing it with nobody there (Maren reading a careless Carol: 70 alone,
+// 82 against her): "Use the ceiling." When the contest would be better for the character than their own number, they roll their own number; when worse,
+// the contest decides. Against somebody as good as them it is still a coin flip, and against somebody better it is still the fight's odds.
+console.log("\n── §603 · a person against an act can only make it harder; the odds of doing it alone are the ceiling (CCODE-920) ──");
+{
+  const O603 = await import("../engine/opposed.js"), R603 = await import("../engine/resolve.js");
+  const rules = rj("content/packs/core/rules/resolution.json"), A603 = rd("app.js"), G603 = rd("engine/gm.js");
+  const weak = O603.againstOdds(70, 70, 30, rules), even = O603.againstOdds(70, 70, 70, rules), strong = O603.againstOdds(76, 76, 118, rules), capped = O603.againstOdds(95, 140, 60, rules);
+  check("§603: ⛔ SOMEBODY NO MATCH FOR IT CHANGES NOTHING: a careless Carol leaves Maren's 70 at 70 (CCODE-916 made it 82), on her own roll with its own partial band",
+    weak.contest === false && weak.pct === 70 && weak.partialPct === rules.d100.partialBand && O603.opposedOdds(70, 30, rules).pct === 82, JSON.stringify(weak));
+  check("§603: …somebody as good is still a coin flip, and somebody better is still the fight's odds (Veth seeing through Silas's lie: 17)",
+    even.contest === true && even.pct === 50 && strong.contest === true && strong.pct === 17 && strong.pct === O603.opposedOdds(76, 118, rules).pct, `${even.pct} ${strong.pct}`);
+  check("§603: …and a character already at the table's ceiling stays there, never above it: 95, not 99", capped.contest === false && capped.pct === 95, JSON.stringify(capped));
+  const me = { character: { attributes: { mental: 6 }, subAttributes: { insight: 8 }, alignment: {}, energy: 50, skills: {} }, action: { label: "x", attribute: "mental", subAttribute: "insight", tags: [], axes: {}, difficulty: "normal", opposer: { id: "carol", name: "Carol Lyall", level: 8 } }, location: null, rules };
+  const mine = R603.successChance({ ...me }), carol = { raw: 30, chance: 30, subAttribute: "insight", how: "meeting it on its own ground", id: "carol", name: "Carol Lyall", level: 8 };
+  const seq = xs => { let i = 0; return () => xs[i++ % xs.length]; }, d = n => (n - 1) / 100 + 0.0001;
+  const r78 = O603.resolveAgainst({ ...me }, carol, seq([d(mine + 8), d(62), d(99)])), r40 = O603.resolveAgainst({ ...me }, carol, seq([d(40), d(99)]));
+  const sharp = { ...carol, raw: 118, chance: 95, name: "Veth" }, rv = O603.resolveAgainst({ ...me }, sharp, seq([d(30), d(20), d(99)]));
+  check("§603: ROLLED SO: against Carol, a roll 8 over her own number is a partial, as alone (CCODE-916 called it a win), and the receipt names Carol as no match",
+    r78.degree === "partial" && r78.roll === mine + 8 && r78.opposed?.noMatch === true && r78.opposed.name === "Carol Lyall" && r40.degree === "success" && !("roll" in (r78.opposed || {})),
+    `${r78.degree} ${JSON.stringify(r78.opposed)}`);
+  check("§603: …and against somebody better it is the contest: making her own number by 40 still loses to Veth making hers by 98", rv.degree === "failure" && rv.opposed?.noMatch !== true && rv.opposed?.roll === 20, `${rv.degree} ${JSON.stringify(rv.opposed)}`);
+  let s = 11; const rng = () => ((s = (s * 16807) % 2147483647) / 2147483647); let wins = 0; const N = 20000;
+  for (let i = 0; i < N; i++) if (/success/.test(O603.resolveAgainst({ ...me }, carol, rng).degree)) wins++;
+  check("§603: …and over 20,000 rolls against a weak person it lands as often as the character's own number, not more", Math.abs(Math.round(wins / N * 100) - mine) <= 2, `${Math.round(wins / N * 100)} vs ${mine}`);
+  check("§603: the button, its order and the roll ask the one question (`againstOdds` / `resolveAgainst`); the button says when they are no match and your own odds hold",
+    /const odds = againstOdds\(alone, ctx\._breakdown\?\.clampedFrom \?\? alone, them\.raw, rules\);/.test(A603) && /roll916 = ctx => \(them916 \? resolveAgainst\(ctx, them916\) : resolveAction\(ctx\)\);/.test(A603)
+    && /is working against this, but is no match for you here/.test(A603) && /: your own odds hold/.test(A603) && !/resolveOpposed\(ctx, them916\)/.test(A603));
+  check("§603: the receipt and the storyteller say they were in the way, outmatched, and that the roll was the character's own",
+    /if \(o\.noMatch\) return `<div class="roll-affinity against-line">Against \$\{esc\(o\.name\)\}/.test(A603) && /no match for this/.test(A603)
+    && /if \(resolution\.opposed\?\.noMatch\) block \+= `\\nAGAINST: \$\{resolution\.opposed\.name\} was working against this but is no match for it here; the result above is the character's own roll/.test(G603));
 }
 
 /* ══════════ REPORT ══════════ */

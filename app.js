@@ -5,8 +5,8 @@ import { grantMartialKit } from "./engine/martial.js";
 import { takeGate, releaseGate, gatesHeldBy, gateHoldReadout, isLatticeGate, GATE_ACTS } from "./engine/gatehold.js";   // ✅ SNG-663 §2c: the 26 inherited arches, and what holding one costs
 import { loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, getPlayerKey, listPlayers, listCharacters, saveCharacter as persistCharacter, loadCharacter, deleteCharacter, saveProfile, loadProfile, exportSave, importSave, adoptRemoteCharacter, preserveRecovery, findProfileByName, choosePlayer, charactersForPlayer, repairOwnership, lastPlayerKey, resolveLocationId, canTravelBetween, locationRefToString, isCoercedObjectName } from "./engine/state.js";
 import { mergeRecovery, mergeReceiptLine } from "./engine/recovery.js";   // the door to the snapshots the sync kept and nobody could reach
-import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds, novelStretch } from "./engine/resolve.js";
-import { resistStack, opposedOdds, resolveOpposed } from "./engine/opposed.js";   // ⛔ CCODE-916: an act against a person rolls as a fight's exchange does   // CCODE-414: the five ways a roll lands
+import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds, novelStretch } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
+import { resistStack, againstOdds, resolveAgainst } from "./engine/opposed.js";   // ⛔ CCODE-916/920: an act against a person rolls as a fight's exchange does, never better than alone
 import { senseAction, senseTier, senseOpponent, appraiseOpponent, sensedOdds } from "./engine/sense.js"; // CCODE-44: size a fight up BEFORE taking it · CCODE-415: the bar, as the character can read it
 import { foeChose, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
 import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine/reputation.js";
@@ -252,7 +252,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, overWords, would
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.43";
+const APP_VERSION = "2.39.44";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -16168,6 +16168,8 @@ function groundWords(r) {
 /** ⛔ CCODE-916 — WHO ROLLED AGAINST IT, and how both rolls came out: each side's d100 against its own number, and who beat theirs by more. */
 function opposedLineHtml(r) {
   const o = r?.opposed; if (!o) return "";
+  // ⛔ CCODE-920: somebody no match for it was in the way and changed nothing; the roll above was the character's own
+  if (o.noMatch) return `<div class="roll-affinity against-line">Against ${esc(o.name)}${o.level ? ` (level ${o.level})` : ""}: no match for this${o.resist && o.raw != null ? ` (their ${esc(o.resist)} ${Math.round(o.raw)})` : ""}, so the roll was ${r.doneBy?.name && r.doneBy.asked !== "refused" ? `${esc(String(r.doneBy.name).split(/\s+/)[0])}’s own` : "your own"}.</div>`;
   const by = m => (m >= 0 ? `made it by ${Math.round(m)}` : `missed it by ${Math.round(-m)}`), first = esc(String(o.name).split(/[ ,(]/)[0]);
   const hand = r.doneBy?.name && r.doneBy.asked !== "refused" ? esc(String(r.doneBy.name).split(/\s+/)[0]) : "";   // Aevi's F344: a helper's roll is theirs here too, as on the line above
   const verdict = /success/.test(r.degree) ? `${hand || "you"} beat them` : r.degree === "partial" ? "they held, narrowly" : "they held";
@@ -16208,7 +16210,7 @@ function choiceRoll(c = {}) {
 /** ⛔ CCODE-915 — WHO HERE IS AGAINST THIS ACT. Named on the choice as "against", by the GM or the parser, by id or name. Never the player, never a
  *  companion at their side, and never inside a fight, whose foe is on the dice already. {} when nobody here with a sheet is named, so an act with
  *  nobody against it rolls exactly as before. ⛔ CCODE-916 (Erik: "the equal should follow the rules of the opposed checks in fight and challenges"):
- *  they no longer take a number off the act; they roll against it (`themFor`, `resolveOpposed`). The button, its order and the roll read one answer. */
+ *  they no longer take a number off the act; they roll against it (`themFor`, `resolveAgainst`; never better than alone, CCODE-920). The button, its order and the roll read one answer. */
 function againstOf(c) {
   const raw = String(c?.against || "").replace(/^\[|\]$/g, "").trim();
   if (!raw || /^(?:null|none|nobody|no one)$/i.test(raw) || activeEnc()) return {};
@@ -16238,8 +16240,9 @@ function chanceOnCard(c, action, { location, rules, mods, sp }) {
   })();
   const alone = successChance(ctx), them = action.opposer ? themFor(action) : null;
   if (!them) { delete action._contest; return alone; }
-  // ⛔ CCODE-916: against somebody, the chance is the chance of beating them, priced as a fight prices an exchange, from both totals before the cap
-  const odds = opposedOdds(ctx._breakdown?.clampedFrom ?? alone, them.raw, rules);
+  // ⛔ CCODE-916: against somebody, the chance is the chance of beating them, priced as a fight prices an exchange, from both totals before the cap.
+  // ⛔ CCODE-920 (Erik: "Use the ceiling"): never better than doing it alone. Somebody no match for it leaves the character's own odds as they are.
+  const odds = againstOdds(alone, ctx._breakdown?.clampedFrom ?? alone, them.raw, rules);
   // the number it SAYS keeps inside the table's limits, as every chance the game says does (CCODE-528); the order and the roll keep the true one
   action._contest = { ...odds, shown: Math.max(rules.d100?.floorChance ?? 5, Math.min(rules.d100?.ceilingChance ?? 95, odds.pct)), them: { name: them.name, level: them.level, chance: them.chance, resist: them.subAttribute || them.attribute, how: them.how } };
   return odds.pct;   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
@@ -16769,7 +16772,7 @@ async function onChoice(choice) {
   const asking874 = helper874 && inDoubt(choice, helper874) ? resolveAction({ character, action: { ...action, label: `Ask ${helper874.short}: ${action.label}`, attribute: "social", subAttribute: "rapport", abilityLevel: 0, ownWork: null }, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint) }) : null;
   const refused874 = !!asking874 && /failure/.test(asking874.degree);
   // ⛔ CCODE-916: somebody here against it rolls too, and the bigger margin wins, as in a fight's exchange; the asking above is never opposed
-  const them916 = !refused874 && action.opposer ? themFor(action) : null, roll916 = ctx => (them916 ? resolveOpposed(ctx, them916) : resolveAction(ctx));
+  const them916 = !refused874 && action.opposer ? themFor(action) : null, roll916 = ctx => (them916 ? resolveAgainst(ctx, them916) : resolveAction(ctx));   // CCODE-920: never better than alone
   const resolution = refused874 ? asking874 : helper874 ? roll916({ character: helper874.body, action: helper874.action, location, rules: CONTENT.rules, aptitudeMods: {} }) : roll916({ character, action, location, rules: CONTENT.rules, aptitudeMods: modsWith(mods, joint), skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
     helps: [{ label: "your companion", value: comp.bonus }, { label: "what this place favours", value: aff.bonus }, { label: `spent as ${intensity}`, value: iMod }], substratePenalty: substrate?.chancePenalty || 0 });
   // SNG-169 §2c: keep the ITEM helpers separately. `equipHelpers` mixes items and companions, and
@@ -33148,7 +33151,7 @@ function renderPlay(turn, opts = {}) {
         const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-915: who is in the way, said on the button, and what they take off it when the character can read it
-        if (action.opposer) { const k = action._contest; abilityHtml += `<span class="spend-tag against-tag" title="${esc(action.opposer.name)}, level ${action.opposer.level}, rolls against you${k ? `, ${esc(k.them.how)} with their ${esc(k.them.resist || "own skill")}` : ""}${mind808?.depth === "muddled" || !k ? "" : `: you beat them about ${k.shown} times in 100`}."> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`; }
+        if (action.opposer) { const k = action._contest; abilityHtml += `<span class="spend-tag against-tag" title="${esc(action.opposer.name)}, level ${action.opposer.level}, ${k && !k.contest ? `is working against this, but is no match for you here${k.them.resist ? ` (their ${esc(k.them.resist)})` : ""}: your own odds hold` : `rolls against you${k ? `, ${esc(k.them.how)} with their ${esc(k.them.resist || "own skill")}` : ""}${mind808?.depth === "muddled" || !k ? "" : `: you beat them about ${k.shown} times in 100`}`}."> · ${esc(shortName(action.opposer.name) || action.opposer.name)} against you</span>`; }
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
         // ways it lands, drawn from the same rounded chance the words give (`sensedOdds`); below it, nothing more than the words.
         const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: action._contest ? action._contest.partialPct : rules.d100?.partialBand, rules });

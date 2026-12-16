@@ -71,7 +71,7 @@
   "maxHealth": 56,
   "health": 55,
   "maxEnergy": 118,
-  "energy": 108,
+  "energy": 103,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1550,6 +1550,17 @@
             "from": "mind",
             "cost": "your palm scraped raw",
             "big": true
+          },
+          {
+            "day": 8,
+            "scene": "7:8",
+            "turn": 25,
+            "did": "served",
+            "by": 0,
+            "how": "you held the bow steady, called clear warnings, read the water true",
+            "want": "to see if you can lead—read rope, tide, and crew without breaking",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ]
       }
@@ -12065,8 +12076,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797379786893,
-  "rev": 409,
+  "updatedAt": 1797379797414,
+  "rev": 411,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -12645,7 +12656,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "riven_marches": 39,
-    "the_center": 55,
+    "the_center": 56,
     "the_palelands": 3
   },
   "practice": {
@@ -12654,7 +12665,7 @@
       "order_sense": 5,
       "read_the_fight": 7,
       "long_road": 1,
-      "stand": 1,
+      "stand": 2,
       "held_line": 2
     },
     "coActivations": {},
@@ -12662,19 +12673,19 @@
       {
         "abilityId": "hearthbinding",
         "since": "2026-07-19T16:03:43.767Z",
-        "progress": 7
+        "progress": 8
       },
       {
         "abilityId": "beastfriend",
         "since": "2026-07-19T16:03:59.776Z",
-        "progress": 7
+        "progress": 8
       }
     ],
     "lastUsed": {
       "order_sense": 168,
       "read_the_fight": 71,
       "long_road": 168,
-      "stand": 168,
+      "stand": 169,
       "held_line": 168
     },
     "grounds": {
@@ -13786,9 +13797,9 @@
   },
   "damagesClosed": {},
   "_routes": {
-    "acts": 16,
+    "acts": 17,
     "sent": {
-      "scene": 15,
+      "scene": 16,
       "journey": 1
     },
     "missed": 1,
@@ -13814,15 +13825,15 @@
     },
     "n": 25,
     "since": "2026-12-15T23:26:35.639Z",
-    "beats": 9,
-    "asked": 9,
+    "beats": 10,
+    "asked": 10,
     "failed": 0,
-    "ms": 20499,
-    "read": 12114,
-    "wrote": 1622,
+    "ms": 22287,
+    "read": 13553,
+    "wrote": 1732,
     "up": 6,
     "down": 2,
-    "held": 0,
+    "held": 1,
     "talk": 0,
     "moves": [
       {
@@ -13922,6 +13933,18 @@
         "held": "",
         "from": "mind",
         "cost": "your palm scraped raw"
+      },
+      {
+        "day": 8,
+        "id": "grey-keel-elder",
+        "name": "Torvald Brannock Heath",
+        "was": 2,
+        "by": 0,
+        "now": 2,
+        "want": "to see if you can lead—read rope, tide, and crew without breaking",
+        "how": "you held the bow steady, called clear warnings, read the water true",
+        "held": "one scene moves them once",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -14386,7 +14409,37 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mystery",
+      "answer": "Freki senses a person or persons waiting on the north shore—likely a watcher or pursuit sent ahead to intercept the keel. The growl is not alarm at danger unknown, but recognition of a threat Freki has scented before: the same kind of threat that made them leave at speed in the dark. Someone in the chain from Brynjar's flight—Wardhouse, Kjotve's reach, or the debt written on the Hub Hall board—has moved faster than expected, or Ragnar's deliberate diversion was not enough.",
+      "clues": [
+        {
+          "what": "A figure or figures, still and watching, at the narrows of the estuary mouth where the north shore rises",
+          "where": "The grey line of the north shore, where the mouth narrows—the place Freki's eyes are fixed"
+        },
+        {
+          "what": "A horse's track in the mud or shale of the north shore, fresh enough to still hold water",
+          "where": "The slipway or landing ground on the north shore, visible as the keel swings through the gap"
+        },
+        {
+          "what": "A shout, a hail, or a figure stepping into sight as the keel clears the white water",
+          "where": "The north shore bank, at the moment the swell breaks hardest and the keel is most committed to the gap"
+        },
+        {
+          "what": "Freki's hackles stay raised and his growl does not stop until the keel is well past the narrows and into open water",
+          "where": "At Brynjar's heel on the bow, all the way through the gap"
+        }
+      ],
+      "herring": "The white water in the gap itself—a natural danger that could account for Freki's tension and the elder's sharp watch, and might seem reason enough for the growl without anything waiting on the shore.",
+      "really": "The growl is not at the water or the swell, but at the land beyond it. Freki knows the scent of watchers, and they are there.",
+      "end": "Either Brynjar sees them as the keel clears the gap, or they call out, or Torvald sees them and makes a choice about whether to acknowledge or flee. The answer comes before the keel is fifty fathoms into open water.",
+      "left": {
+        "how": "obvious",
+        "what": "If Brynjar leaves the keel in the open water and no one on shore moves to stop it, the watcher's presence and purpose will come to light within hours—either through word carried by another boat, or through Torvald's own crew gossiping about the figure they saw on the shore.",
+        "days": 2
+      },
+      "since": 8,
+      "filed": 10
     },
     {
       "id": "m12",
@@ -14398,7 +14451,8 @@
       "beats": 0,
       "at": "gen-the-coast-road-toward-the-mudrun",
       "on": true,
-      "seen": 8
+      "seen": 8,
+      "is": "mood"
     }
   ],
   "_caseNo": 12,
@@ -14763,5 +14817,11 @@
     "figure": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20same%20figure%20as%20in%20image%201%2C%20alone%2C%20whole%20from%20head%20to%20feet%2C%20standing%2C%20facing%20the%20viewer%2C%20with%20exactly%20the%20same%20face%2C%20build%20and%20colours%20and%20everything%20worn%20and%20carried.%20Plain%20dark%20ground%2C%20low%20light%20from%20one%20side.%20The%20same%20painting%20style?width=384&height=496&seed=1468&nologo=true&with=flux-2-klein-4b&ref=https%3A%2F%2Fsingularity-art.orkstrtdkaos.workers.dev%2Fprompt%2FStocky%252C%2520average-height%2520man%2520with%2520pale%2520skin%2520and%2520icy%2520blue%2520eyes.%2520Chestnut%2520hair%2520shaved%2520at%2520sides%2520and%2520back%252C%2520long%2520on%2520top%2520and%2520knotted.%2520Thick%2520beard%2520with%2520two%2520braids%2520flanking%2520the%2520mouth.%2520A%2520dark%2520blue%2520Norse%2520dragon-knot%2520tattoo%2520curls%2520fro%252C%2520full-body%2520character%2520portrait%252C%2520named%2520Brynjar%2520Andyrsson%252C%2520of%2520the%2520marcher%252C%2520war%2520leader%252C%2520carrying%2520Traveler's%2520Pack%252C%2520Waterskin%252C%2520They%2520were%2520forced%2520to%2520flee%2520from%2520the%2520raid%2520that%2520killed%2520their%2520father%2520and%2520razed%2520their%2520home%2520village.%252C%2520dark%252C%2520intense%252C%2520cinematic%252C%2520mature%2520dramatic%2520tone%252C%2520tasteful%252C%2520non-explicit%252C%2520no%2520nudity%252C%2520original%2520character%2520not%2520a%2520real%2520person%252C%2520no%2520copyrighted%2520characters%252C%2520no%2520text%252C%2520no%2520watermark%252C%2520no%2520signature%252C%2520digital%2520painting%252C%2520atmospheric%2520concept%2520art%252C%2520muted%2520earth%2520tones%2520with%2520teal%2520and%2520gold%2520accents%252C%2520painterly%252C%2520no%2520text%252C%2520no%2520watermark%3Fwidth%3D512%26height%3D640%26seed%3D53421%26nologo%3Dtrue#k=22e7a1f896816eb482918163b60f084a4c6490d0",
     "from": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Stocky%2C%20average-height%20man%20with%20pale%20skin%20and%20icy%20blue%20eyes.%20Chestnut%20hair%20shaved%20at%20sides%20and%20back%2C%20long%20on%20top%20and%20knotted.%20Thick%20beard%20with%20two%20braids%20flanking%20the%20mouth.%20A%20dark%20blue%20Norse%20dragon-knot%20tattoo%20curls%20fro%2C%20full-body%20character%20portrait%2C%20named%20Brynjar%20Andyrsson%2C%20of%20the%20marcher%2C%20war%20leader%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20They%20were%20forced%20to%20flee%20from%20the%20raid%20that%20killed%20their%20father%20and%20razed%20their%20home%20village.%2C%20dark%2C%20intense%2C%20cinematic%2C%20mature%20dramatic%20tone%2C%20tasteful%2C%20non-explicit%2C%20no%20nudity%2C%20original%20character%20not%20a%20real%20person%2C%20no%20copyrighted%20characters%2C%20no%20text%2C%20no%20watermark%2C%20no%20signature%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents%2C%20painterly%2C%20no%20text%2C%20no%20watermark?width=512&height=640&seed=53421&nologo=true",
     "at": 168
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
   }
 }

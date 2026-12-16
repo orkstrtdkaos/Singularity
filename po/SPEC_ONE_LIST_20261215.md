@@ -164,3 +164,14 @@ The full list, with every option, is in the audit's "Erik's decisions" section. 
 **6.7 The biggest open design question: what spirit is.** Is it a power system, a property of a craft, a sect across traditions, the substrate under all four powers, or nothing? Five audit rows hang on it, along with the fourth nanite state and folk access. Lean: not a quick call. A session of its own, where I bring the options drawn out.
 
 **Parked, by your word:** odds, costs and pace wait until you open difficulty again (19 rows). Adopting a person (SNG-621) waits too. My lean there, for when it opens, is narrow.
+
+## 7 · Aevi and Erik's own list (data and content, ours to fix together)
+
+Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.md`), 2026-12-16. None of it is CCode's. It's data that disagrees with itself, and each needs our word before anyone draws pictures from it.
+
+- **7.1 The Ashwardens have no seat.** Their locus in `traditions.json` is the unfilled `{{region:the_palelands}}`. The Greyhearth road runs to Greypool (`the_quiet_ground`), so the prototype uses that. Is the seat Greypool, or somewhere in the Palelands?
+- **7.2 The Flesh-Temples aren't a place.** The Somatics' seat has a name and no location record. It needs one at about 105°, near the pole.
+- **7.3 Two seats are on the wrong side of the world.** The Stillhold is at lon 84 and the Cogitarium at lon 99, but their ring bearings are 270° and 285°. Both are about 186° off, which looks like the two-longitude-conventions trap. Move the seats onto their bearings, the way SNG-676 moved the foothills.
+- **7.4 Two foothill folk have no `place`.** In `foothills.json`, god_named and bargainers have none. The lore puts them in Stair Hollow and the Low Market; write that into the file.
+- **7.5 Where is Entgrove?** The Crossing's measured layout puts it at 34° (near the Coliseum and the Hundred Markets). `crossing_wards.json` says the Green Ward, at 255°, "runs up to the edge of Entgrove". One of them moves.
+- **7.6 The scene kits.** `po/ref/crossing_skill_map/kits.js` gives every tradition a walk from its gate to its seat, with more than one motif (the Masons get scales, quarry terraces, cranes and the stepped Bedrock). They're my proposal [A]. Your eye on them comes before any picture prompts are written.

@@ -1441,3 +1441,80 @@ Erik, with the picture of the Choirmaster Who Would Not Return against Halcyon, 
 - The Choirmaster–Halcyon fight, redrawn, floats him on light from the ribs down, and his face is ecstatic or calm.
 - Its caption says what his power did to her hammer and what it cost her.
 - Two ordinary fighters still read as two whole people (no regression).
+
+## 33 · PROPOSAL: the Plot agent keeps the story moving (Erik, 2026-12-16 08:33)
+
+*Erik: "we need a Narrative/Plot Agent... something that keeps tabs on the story, the arcs, the big powers, the area, and keeps things moving and fresh. It would also make sure that when you accomplish something it's a big finish and when someone does something against you it reads and is treated as an emergency and hectic. there are small plot points and the larger Arcs... it would be this agent's job to ensure movement and stop local swirling."*
+
+**What's missing today.** The game has most of the pieces. Nothing owns the whole.
+- The GM's turn gets about 130 detail slots: quests, the region's arcs, latent arcs, wakes, powers that hold the ground, wants, threads, the Canon. **Everything is offered, and nothing chooses.** Whatever is nearest in the last few tellings wins.
+- `pacing.js` counts quiet turns and pushes when nothing happens. It doesn't ask whether the story *moved*. A turn of good talk and one more clue counts as something happening.
+- The Mystery agent (§18a) puts a budget on one thread. It doesn't see the other threads, or the arc that thread is supposed to feed.
+- The arc steward (layer 6) moves arcs on the world's clock, whether or not the player is anywhere near them.
+- How a moment *weighs* (a win, an attack) is up to the narrator, turn by turn. A finished quest and a found coin can read the same. Most of an ambush can be told before the player knows they're in one.
+
+**The played moments.**
+- Vell's thirty turns on the cut rope (§18), each clue new and none pointing anywhere.
+- Erik in the safest village, with nothing happening (SNG-080), which is why `pacing.js` exists.
+- Maren's last four sessions (59–62) stayed on one road: the first keeper's road, the closed wall, Motet and Ysenkar. They were good scenes, but from the log I can't say which arc they're moving. That's the symptom: if I can't, the game can't either.
+
+**The rule: one agent holds the board, measures movement, and sets the weight of the moment.**
+
+**33.1 The board.** For each character (and each party), the Plot agent keeps a short list of what's in play. It's built in code from records that already exist, not invented:
+- **Arcs in reach.** Proximity decides (`docs/ARCS.md`: there is no spine). These are the region's arcs and latent arcs that have surfaced, the character's own arc (`personalArc.js`), and their tradition's arc.
+- **Plot points.** Open quests and their stages, open threads with their budgets (§18), wants of the people around them (§11), a power or great figure moving here, and the Canon's `will` lines (§12) that touch the character.
+- For each entry: **where it stands** (stage, clue count, clock from §19) and **beats since it last moved.**
+
+Small points and large arcs are on the same board, and each small point names the larger one it feeds, or says it is *local*.
+
+**33.2 Movement.** After each telling, in code first: did anything on the board move? Moving means a stage advanced, a clue placed, a want fed or refused, a door opened or closed, a cost paid, someone told something that changes what they'll do, or a point closed. Talk that changes nothing is *texture*, not movement.
+- **Swirl** is several beats in a row (lean: 4) that were eventful but moved nothing on the board, all in the same place with the same people. Quiet is `pacing.js`'s job, and it stays there. Swirl is the new thing.
+- **When it sees swirl, it hands the GM one push**, in one slot, and only that push. It picks from these, in order of fit:
+  1. **A plot point acts on its own clock.** Someone arrives, a power moves, a latent arc surfaces, or a promise comes due.
+  2. **The way out made plain.** The next choices (§14) include a clear step toward the nearest point that *is* moving.
+  3. **A small thing closes** from its case file (§18), so it stops holding the scene.
+- It never takes control from the player. A push is something that happens in the world, or a door in the choices, never "you decide to leave." If the player chooses to stay, staying is a choice, and the world goes on without them (§19's clocks keep running).
+- **Fresh:** the same kind of push isn't used twice in a row, and the same person isn't used for it twice running.
+
+**33.3 The weight of the moment.** Each beat gets a **weight**, judged by what it's *worth to the character*, not by the dice. Code reads it from events first (a quest stage closed, a fight won or lost, a hostile act flagged by the adjudicator), and a small model judges only when the events don't settle it.
+- **A finish.** A plot point or arc closes by the character's own hand: a quest done, a great foe beaten, a seal opened, a promise that mattered kept. Its size is the size of the point (small, medium or large). A finish gets the landing:
+  - the full telling: what was done, what it cost, what changed, who saw;
+  - a line in the Chronicle;
+  - the world answers within a beat (news, a wake, standing);
+  - a picture, medium and up (§25);
+  - choices after it that open *what's next*, not more of the same.
+
+  A small finish gets one good sentence and one changed thing, not a parade.
+- **An emergency.** Someone acts against the character or what's theirs: an attack, a theft, a betrayal, a friend taken, a home struck, a curse laid. The telling goes short and fast and breaks into whatever they were doing. The choices are all *responses*, with a clock the player can see (*before the gate shuts*, *this beat*). The free-text box stays. The emergency **stays open until it's handled or lost**, and the next turn doesn't drift back to the market. At a party table, every member's screen gets the alarm.
+- **Everything else is ordinary,** and it should read ordinary. Weight means something only if most beats don't have it.
+
+**33.4 The slow half, between turns.** At a scene's end or on the world tick, the Plot agent looks wider: the region's arcs and the powers in earshot.
+- An arc that hasn't moved in a long while gets a nudge from the arc steward, or is closed.
+- When an arc closes, the next one rises from its wake, not from a list.
+- Something big changes somewhere the character could hear of it every so often (news), so the world feels larger than the scene.
+
+**Where it sits.** It's an Analyst (layer 2) on the turn, plus a steward (layer 6) between turns.
+- `pacing.js` becomes one of its inputs: quiet stays quiet's job.
+- The Mystery agent (§18a) reports to the board, and uses the board for its *points back* lean.
+- The Register analyst still owns rating and tone. Weight is a separate thing: it's about stakes, not content.
+
+**What it doesn't do:**
+- write prose (that's the Narrator);
+- decide outcomes (that's the Adjudicator and the dice);
+- decide what's true (that's the Canon);
+- pick the player's story for them.
+
+**Cost.** The board, movement and most weight calls are code. One small call (Haiku) runs only when there's swirl to break or a weight the events don't settle. Most turns cost nothing.
+
+**Done when:**
+1. The Machine tab, in dev play, shows the board: each point, where it stands, beats since it moved, the swirl count, the last push, and each beat's weight.
+2. A test feeds four eventful beats that move nothing on the board, and the fifth turn's GM slot carries exactly one push. A test where a clue lands each beat gets no push.
+3. A quest closed by the player gets finish treatment, sized right (a test for small and for large). The choices after it don't repeat the quest's own actions.
+4. An attack on the character gets emergency treatment: a short telling, all choices as responses, a visible clock, and still open on the next turn if it wasn't handled. At a table, both members see it.
+5. On Maren's save, after it ships, the board names which arc the first keeper's road feeds (or says *local*), and within six beats either the road moves or a push lands.
+
+**Erik's calls** (leans are mine [A]):
+- **Swirl threshold.** Lean: 4 beats.
+- **Does the player see the board?** Lean: yes, as "what's in motion": only what the character knows, in plain words, beside the quests.
+- **Emergency and the free-text box.** Lean: keep it; only the choices change.
+- **A picture for every finish?** Lean: medium and up.

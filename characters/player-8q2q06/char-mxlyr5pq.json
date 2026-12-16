@@ -1088,7 +1088,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": -4,
+      "relationship": -3,
       "history": [
         "[d6] Took the cord from Motet and named the fourth band as where her part ends and theirs begins.",
         "[d6] Checked Maren's clean copy against the cord and kept it on the sill beside it, calling it faithful enough.",
@@ -1138,21 +1138,11 @@
           4,
           5,
           6,
-          7
+          7,
+          8
         ],
         "big": 10,
         "log": [
-          {
-            "day": 7,
-            "scene": "13:7",
-            "turn": 77,
-            "did": "served",
-            "by": 0,
-            "how": "you walked the groove and marked what the stone told",
-            "want": "to see the counts laid bare and true",
-            "from": "mind",
-            "held": "one scene moves them once"
-          },
           {
             "day": 7,
             "scene": "13:7",
@@ -1269,6 +1259,16 @@
             "want": "to know what the mark truly is, not to guess",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 8,
+            "scene": "16:8",
+            "turn": 100,
+            "did": "served",
+            "by": 1,
+            "how": "you closed the notebook and sat the night without asking more",
+            "want": "to rest without being pressed for answers or counts",
+            "from": "mind"
           }
         ],
         "against": {
@@ -10155,8 +10155,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797382826465,
-  "rev": 700,
+  "updatedAt": 1797382830189,
+  "rev": 703,
   "corrections": [
     {
       "kind": "purse",
@@ -11156,7 +11156,11 @@
       "saw": [
         "marrow",
         "corvane-ledgerlow"
-      ]
+      ],
+      "over": {
+        "day": 8,
+        "came": "gone by"
+      }
     },
     {
       "id": "f43",
@@ -11264,7 +11268,12 @@
       ],
       "told": [
         "motet-tidewell-brine-stair"
-      ]
+      ],
+      "over": {
+        "day": 8,
+        "came": "kept",
+        "how": "Sol came to the Brine Stair with Maren and agreed with Motet to keep the incomplete count on day 6."
+      }
     },
     {
       "id": "f50",
@@ -11306,7 +11315,12 @@
         "motet-tidewell-brine-stair",
         "sol-tidewell-old-counts",
         "marrow"
-      ]
+      ],
+      "over": {
+        "day": 8,
+        "came": "kept",
+        "how": "Motet read the sill at the Brine Stair with the door at her back on day 6, asking for the order of what was counted."
+      }
     },
     {
       "id": "f53",
@@ -14701,11 +14715,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 119,
+    "asked": 120,
     "failed": 0,
-    "ms": 164578,
-    "read": 353480,
-    "wrote": 8427,
+    "ms": 166145,
+    "read": 357365,
+    "wrote": 8563,
     "against": 3,
     "out": 6,
     "untold": 0,
@@ -14830,6 +14844,22 @@
         "words": "She said the question was the right one and the answer was not mine to find.",
         "thread": "m70",
         "so": "who the first keeper was, and whether anyone alive can name them"
+      },
+      {
+        "day": 7,
+        "at": "2026-12-16T01:00:27.799Z",
+        "kind": "new",
+        "words": "Sometime past the turn of the night, Motet says, to no one, \"It keeps.\" Sol answers, \"It does\"",
+        "thread": "m51",
+        "so": "the held patience at the opened seam, and what it wants now"
+      },
+      {
+        "day": 7,
+        "at": "2026-12-16T01:00:27.799Z",
+        "kind": "new",
+        "words": "Sometime past the turn of the night, Motet says, to no one, \"It keeps.\" Sol answers, \"It does\"",
+        "thread": "m69",
+        "so": "Ysenkar's silence at the basin"
       }
     ],
     "refused": [
@@ -14894,7 +14924,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 3
+    "new": 5
   },
   "braids": [
     {
@@ -16169,7 +16199,7 @@
         "costed": 46,
         "plain": 990883,
         "kept": 784291,
-        "checked": 45,
+        "checked": 46,
         "read": 2087238,
         "out": 1
       }
@@ -18344,17 +18374,17 @@
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
-    "things": 3,
-    "kept": 2,
+    "things": 6,
+    "kept": 4,
     "broken": 0,
     "now": 0,
-    "quiet": 1,
+    "quiet": 2,
     "dropped": 1,
-    "ms": 7045,
-    "read": 6554,
-    "wrote": 414,
+    "ms": 10728,
+    "read": 9033,
+    "wrote": 734,
     "log": [
       {
         "day": 4,
@@ -18382,6 +18412,27 @@
         "came": "kept",
         "how": "Maren returned from the high seam above the salt-works on day 7 and asked Corvane for the loose pre-hall sheet.",
         "words": "Maren finished her plan of the chamber above the salt-works, including the oldest mark with its hook and pit, thanked the place, and returned by the groove, cairns and strand road to the Ledger…"
+      },
+      {
+        "day": 8,
+        "text": "A thin Threnodist ledger-keeper, Corvane Ledgerlow, keeps a desk on the quiet wall of the Public Arcade; closing paths are read from the ledgers of the old counts, which he will not hand to a stranger before the second bell, and he offered to name the one who keeps them.",
+        "came": "gone by",
+        "how": null,
+        "words": null
+      },
+      {
+        "day": 8,
+        "text": "Sol Tidewell agreed to come down to the Brine Stair with Maren and put her name to Maren's question before Motet Tidewell; she says Motet has never refused her.",
+        "came": "kept",
+        "how": "Sol came to the Brine Stair with Maren and agreed with Motet to keep the incomplete count on day 6.",
+        "words": "At the Brine Stair, Maren asked Motet what she would do with a count that stops at the fourth band. Motet gave the cord to Sol"
+      },
+      {
+        "day": 8,
+        "text": "Maren told Motet Tidewell how the way in shut behind her, and Motet agreed to read the closed ring only on the Brine Stair sill with the door at her back, asking for the order of what Maren saw rather than its meaning.",
+        "came": "kept",
+        "how": "Motet read the sill at the Brine Stair with the door at her back on day 6, asking for the order of what was counted.",
+        "words": "Motet Tidewell gave the tally-cord into Sol Tidewell's keeping; the two agreed to carry the count as it stands, Sol counting up to the fourth band and Motet reading the sill, leaving the silence…"
       }
     ]
   },
@@ -18687,30 +18738,17 @@
     },
     "n": 100,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 101,
-    "asked": 99,
+    "beats": 102,
+    "asked": 100,
     "failed": 0,
-    "ms": 173918,
-    "read": 136702,
-    "wrote": 13129,
-    "up": 19,
+    "ms": 175342,
+    "read": 137990,
+    "wrote": 13229,
+    "up": 20,
     "down": 30,
     "held": 31,
     "talk": 7,
     "moves": [
-      {
-        "day": 4,
-        "id": "aubade-rondel-ferryman",
-        "name": "Aubade Rondel",
-        "was": 2,
-        "by": 0,
-        "now": 2,
-        "want": "someone trustworthy keeping watch while defenses are down",
-        "how": "you sat vigil beside Marrow through the night",
-        "held": "one scene moves them once",
-        "from": "mind",
-        "cost": "your comfort and cracked rib's pain"
-      },
       {
         "day": 5,
         "id": "sol-tidewell-old-counts",
@@ -19184,6 +19222,18 @@
         "want": "to know what the mark truly is, not to guess",
         "how": "you showed them the hook you copied and tried to read it truly",
         "held": "one scene moves them once",
+        "from": "mind"
+      },
+      {
+        "day": 8,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": -4,
+        "by": 1,
+        "now": -3,
+        "want": "to rest without being pressed for answers or counts",
+        "how": "you closed the notebook and sat the night without asking more",
+        "held": "",
         "from": "mind"
       }
     ],

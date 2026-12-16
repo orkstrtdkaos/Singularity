@@ -1572,7 +1572,7 @@ CCode's review is `po/REPLY_ccode_plot_agent.md`: nine issues. I read each again
 - **So the board groups local threads by the person in their answer** (`by` on the case file): three or more open ones that share a person show as one entry, *"Ysenkar: 8 open questions, local"*. It's code, and it changes no link. It gives the push something to aim at: close two of them from their files, or put the way to an arc in reach among the choices.
 
 **Issue 4 · The slow half can't move a shared arc for one player. Taken as written.**
-- I checked: an arc's stage is its base plus my pushes, other players' pushes and the great figures' (`arcStageNow`), and fates are published (`syncSharedFates`). A nudge from Maren's stall would move Brynjar's world.
+- I checked: an arc's stage is its base plus my pushes, other players' pushes and the great figures' (`arcStageNow`; the others' pushes arrive as `othersPush` from `world/arcs/valley.json`). A nudge from Maren's stall would move Brynjar's world. *(Corrected 13:1x: I first cited `syncSharedFates` here. That publishes people's fates, not arcs'.)*
 - The slow half moves only the character's own: their personal arc, their tradition arc's local wake, their generated quests. A shared arc is nudged by the world tick alone. News reads the shared clock and changes nothing.
 - **What replaces the nudge for the player:** when a shared arc in reach has gone long unmoved *for this character*, the arc isn't moved; it's brought to them (push kind 1 or 2: someone from it arrives, or the way to it is among the choices).
 
@@ -1588,7 +1588,8 @@ CCode's review is `po/REPLY_ccode_plot_agent.md`: nine issues. I read each again
 - **Any line-making effect may carry `says`**, a few authored words (*"Motet loses the sill"*). Without it the line is built from the record (*"the Rootkin think better of you"*).
 - **A `secret` effect never makes a line and isn't counted** in "…something else you can't make out". Otherwise the count gives the secret away.
 - Rewards (`xp`, `teach`) aren't consequence lines.
-- **How many lines a character sees is Erik's to rule; see below.** CCode's rule names Insight and Reason, and those aren't on the sheet. The four attributes are physical, mental, social and practical.
+- **How many lines a character sees: CCode's rule, as he wrote it.** One line, one more at Insight 6 or higher, one more at Reason 6 or higher. *(My error, left on record: I first wrote here that Insight and Reason aren't on the sheet. I had read `attributes` and stopped. They're the two mental sub-attributes, in `subAttributes`, on a ladder to 20 that bends at 6. Erik corrected it at 12:45.)*
+- One thing added to his rule: **which** line each one opens. Insight reads people, so its line is a people line when there is one. Reason works out consequences, so its line is an arc or world line. A craft that sees what is to come (`seesAhead`) shows them all.
 
 **Issue 7 · The push goes in the uncached tail. Taken as written.**
 
@@ -1598,14 +1599,95 @@ CCode's review is `po/REPLY_ccode_plot_agent.md`: nine issues. I read each again
 - Stage requirements are already checked in one place (`learn`, `obtain`, `reach`, `speak`, `deliver`, `resolve`, `beats`). `needs` uses that checker, with four kinds added: `won` (a person's regard at or above a number, or `ally`), `clue` (a case-file clue found), `craft` (an ability held), `chose` (a stage option taken). One checker, two readers.
 - Every quest keeps an ending with no `needs`, held by a content test.
 
-**For Erik (asked in chat 2026-12-16; the answers go here):**
-- **Pictures (issue 8).** *Pending.* My lean: his ruling stands as he gave it, every finish gets a picture, and the fix is in what counts as a finish. A finish is a quest ended, an arc closed, a great foe beaten, or a promise that mattered kept, by the character's own hand. A thread answered is movement, with its one good sentence, and not a finish. (CCode's list is the same without the promise.)
-- **How many effect lines (issue 6).** *Pending.* My lean: one line always, the biggest. One more at mental 6 or higher, which prefers an arc or world line. One more at social 6 or higher, which prefers a people line. A craft that sees what is to come (`seesAhead`) shows all of them. On today's saves: Halvard (4, 4) sees one, Maren (7, 5) two, Vell (6, 6) three.
+**Erik's rulings on this revision (2026-12-16 12:45):**
+- **Pictures (issue 8).** *"Pictures already come several times a session... if you finish something, maybe we set a medium impact threshold, it should show you a picture and indicate things the journey took and the payoff. I agree completely on not needing one for every question answered."* So:
+  - **A finish of medium size or larger gets a picture.** This replaces 08:51's "every finish". A small finish gets its one good sentence and its one changed thing.
+  - **A question answered is not a finish.** It's movement.
+  - **A pictured finish also shows what the journey took and what it paid.** See 33.7.
+- **Insight and Reason** are the two mental attributes. The lines rule above stands on them.
+- **Effects that already exist:** *"we just need to make sure they're wired into how the game actually works and uses them."* See 33.8. Several aren't.
+- **Keep the agents' jobs, inputs and outputs in view.** See 33.9.
 
-**Build order.** CCode's, unchanged. Steps 1 to 3 (the board, movement and swirl, `needs`) and step 6 don't wait on Erik. Step 4 waits on the lines ruling, and step 5's finish waits on the pictures ruling. The valley quests' endings are mine once step 4's kinds are agreed.
+**Build order.** CCode's, with one step put first: **step 0 is 33.8's wiring**, because the board and the effect lines both read records that today have no reader. Nothing waits on Erik now. The valley quests' endings are mine once step 4's kinds are agreed.
 
 **Done-when, amended:**
 - 2 also covers a live encounter: five beats of a fight that move nothing get no push.
 - 5 reads: the board names what the first keeper's road feeds, or says *local* and shows the group; within six beats the road moves, a thread in the group closes, or a push lands.
 - 7 adds: a `secret` effect makes no line and no "something else".
-- 8 is tested on mental and social, at whatever numbers Erik rules.
+- 8 is tested on Insight and Reason at 6: Halvard (4, 4) sees one line; Vell (6, 6) and Maren (8, 6) see three.
+- 3 adds: a medium finish carries a picture brief and a finish card; a small one carries neither.
+
+### 33.7 · What a finish shows (Erik, 2026-12-16 12:45)
+
+**Size, read from the record, in code:**
+
+| Size | What closed, by the character's own hand | It gets |
+|---|---|---|
+| **Small** | a promise kept (`toCome`, a debt paid off), an errand, a generated quest with one stage | one good sentence and one changed thing |
+| **Medium** | a real quest ended (`isRealQuest`), a named foe beaten, an emergency handled | the full telling, a Chronicle line, a picture, the finish card |
+| **Large** | an arc closed or turned a stage by this ending, a structured quest's decision taken, a great figure beaten | the same, and the world answers within a beat (news, a wake, standing) |
+
+A thread answered is never a finish, whatever its budget was.
+
+**The finish card** sits under the picture. Both halves are read from records, never written fresh:
+- **What it took:** days and beats since the quest was taken up; coin and goods paid (`debtOps`, `exchangeOps` on its beats); health lost; who was crossed on the way (regard log entries marked `crossed` since it began); what was foreclosed (the stage choices' own `you chose …`).
+- **What it paid:** the ending's effects as they were actually applied. `applyEffects` already returns that list (`applied`); the card prints it with the same line-writer as 33.5's effect lines. At the decision the character saw as many lines as they could read. **On the card they see all of them**, except a `secret` one. *Example: at the decision Halvard saw one line, "the Rootkin think better of you". After it, the card shows that and "The Poles Pull recedes", and whatever else the ending carried.*
+
+The picture's brief is made from the same two halves (the cost in the body, the payoff in the scene), so the image and the card agree.
+
+### 33.8 · The effects that exist, and what reads them (measured 2026-12-16)
+
+Erik: make sure they're wired into how the game actually works. I traced each kind an ending can carry from where `quests.js` writes it to whoever reads it.
+
+| Effect | What it writes | Who reads it | State |
+|---|---|---|---|
+| `arc_stage`, `world_arc` | `worldState.arcStages[id].push` | `arcStageNow` (the arc's stage), the shared store | **Wired**, when the id is a real arc's |
+| `standing`, `disposition` | `peopleDisposition` | `standing.js`, `reputation.js` | **Wired** |
+| `world_fact`, `codex_fact` | facts, ledger, codex | the GM's facts every turn | **Wired** |
+| `arc` | `arcStages[id].fate`, `resolvedByQuest`, `note` | **nobody** | **Written, never read.** The valley quests carry nine of these, and nothing changes for the arc. |
+| `ally` | `ally: true`, `allyNote` on the person | **nobody** | **Written, never read.** |
+| `npc_state` | `questState`, `questNote` on the person | only as "has one" (it earns them a mind); the word itself goes nowhere | **Half wired** |
+
+**And two ids pointed at no arc.**
+- The Reaching Light and The Second Thread pushed `the_second_manifestation` and `the_poles_pull`. The arcs are `arc_manifestation_storm` (named *The Second Manifestation*) and `arc_the_poles_pull`.
+- It's live: Silas's ending pushed +1 on `the_second_manifestation`, the shared store published it (`world/arcs/valley.json`), and all sixteen saves now carry `othersPush: 1` under an id no arc has. The real arc never moved.
+- **Fixed today in content (mine):** the four ids, in both quest files.
+- **For CCode:** move the stranded push to the real id, in the saves and the shared store (a reconcile step); and a content test that every arc id on an effect is a defined arc, or the quest's own personal arc.
+
+**The wiring, as step 0 of the build:**
+1. **`arc` fate gets readers.** The board drops a closed arc and says how it closed; the arcs view shows the fate and the note; the arc steward doesn't nudge it; the Chronicle takes the line. For a personal arc (`…_personal_arc`, `saehara_prestige_arc`, `aelyn_father_arc`), `personalArc.js` reads the fate and offers no second one on top.
+2. **`ally` becomes a fact about the person, not a flag.** It goes through the regard door (`movedBecause`, to at least `REGARD.ally.from`), so the People packet, their mind and the `won` need all see the same thing.
+3. **`npc_state`'s word reaches the person.** `questState` and `questNote` go on the People card the GM gets and into what that person's mind is told about themselves.
+4. **`person`** (the one new kind) is applied through `movedBecause` from the start, so it's born wired.
+5. **A test per kind:** apply the effect, then ask the reader. An effect with no reader fails. This is the content-with-no-reader error, caught where it's made.
+
+### 33.9 · The Plot agent in the architecture (§2), and what changes for its neighbours
+
+**The Plot agent's own card.**
+
+| | |
+|---|---|
+| **Layer** | L2 Analyst on the turn (it replaces "Pacing choosing intrude, wait or lie" as the owner; `pacing.js` becomes its input). L6 steward between turns. |
+| **Job** | Hold the board, measure movement, hand out one push when the story swirls, set each beat's weight, check an ending's `needs`. |
+| **Reads** | Threads packet (quests, stages, case files with `back`, wakes); People packet (wants, regard log, `sheetChanges`); World Motion (arc stages and fates, `toCome`, Canon `will`); Danger (`threatToPlayer`, a live encounter); this beat's applied ops. |
+| **Writes** | `character.plot`: the board, swirl count, last push (kind and who), each beat's weight, an open emergency. One GM slot in the uncached tail. A flag for the Choice writer. A brief for the Scene painter. Nothing in the Canon. |
+| **Model** | Code. One small call only for swirl's leftovers, betrayal and a curse. |
+
+**What each neighbour gives or gets.**
+
+| Agent | Change |
+|---|---|
+| ⏱️ **Pacing** (L2) | Becomes an input. Yields the beat when swirl pushes; its streak resets on a swirl push. |
+| 🧵 **Threads librarian** (L1) | Builds the board's rows. Gains the grouping of local threads by person. |
+| 🕵️ **Mystery agent** (§18a) | Reports each file's `back`, beats and clues to the board. Reads the board for its *points back* lean. Closes a small file when asked (push kind 3). |
+| 🎭 **NPC minds** (L3) | A sheet line written this beat counts as movement. On push kind 1 the person who arrives is asked what they want first. |
+| ⚖️ **Adjudicator** (L2) | No new flag asked of it. Emergencies start from ops. |
+| ✒️ **Narrator** (L3) | Receives the weight: ordinary, finish (with its size) or emergency (short, breaks in). Decides nothing about it. |
+| 🧭 **Choice writer** (L3) | On push kind 2, one choice is the way to a moving point. In an emergency, every choice is a response and the clock shows. After a finish, choices open what's next. At a decision, it lists open endings with their lines and shut ones with their reason. |
+| 🖋️ **Scribes** (L3) | The Chronicle line for a medium or large finish. |
+| 🏞️ **Scene painter** (§8 maker) | Wakes on a medium or large finish, with the brief from the finish card. This is one of its "salient beats", not a new picture path. |
+| 🌊 **Consequence / Wake steward** | A large finish's wake is where the next arc rises (33.4). |
+| 🌀 **Arc steward** (L6) | Never nudges a shared arc for one player. Reads `fate` and leaves a closed arc alone. |
+| 🧬 **Quest writer** (generated and personal quests) | Emits `arcId` from the arcs in reach (or null), endings with `needs`, and effects in the same kinds, each checked against who and what exists. |
+| 📖 **Canon keeper** (L6) | Unchanged. An emergency's "lost" and an ending's effects reach the Canon through their own ops, as everything does. |
+| 👥 **People agent** (§9) | A `person` effect and an `ally` effect resolve their person through it, so no ending forks a second record (the `sister_vreni` error). |

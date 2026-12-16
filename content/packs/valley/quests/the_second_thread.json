@@ -164,7 +164,7 @@
       {
        "type": "arc_stage",
        "note": "a MADE gate is proof of the new domain's argument — nudges The Second Manifestation arc: a new way of making has manifested where none was",
-       "arcId": "the_second_manifestation",
+       "arcId": "arc_manifestation_storm",
        "push": 1,
        "weight": 2,
        "_migrated_20260913": "⛔ SNG-552 CORRECTED (Aevi 2026-09-13, on CCode's finding). Originally `world_arc` + `arc` + note. I measured it against `case \"arc_stage\"` — THE WRONG HANDLER — concluded 11 of 11 were inert, and renamed `arc`→`arcId`. ⚠️ `case \"world_arc\"` reads `e.arc`, so they WERE firing, as a flat unsigned +1 regardless of what their prose said; my rename then made them fire not at all. **I shipped a regression on a bad measurement.** ⛑ Now migrated to `arc_stage`, which already has the exact shape and signs by `to − from` or `push`, with `weight` 1–3 and `note` left free as prose."
@@ -320,7 +320,7 @@
       {
        "type": "arc_stage",
        "note": "a made-and-given gate quietly changes what's possible — the new way spreads without a name on it",
-       "arcId": "the_second_manifestation",
+       "arcId": "arc_manifestation_storm",
        "push": 1,
        "weight": 2,
        "_migrated_20260913": "⛔ SNG-552 CORRECTED (Aevi 2026-09-13, on CCode's finding). Originally `world_arc` + `arc` + note. I measured it against `case \"arc_stage\"` — THE WRONG HANDLER — concluded 11 of 11 were inert, and renamed `arc`→`arcId`. ⚠️ `case \"world_arc\"` reads `e.arc`, so they WERE firing, as a flat unsigned +1 regardless of what their prose said; my rename then made them fire not at all. **I shipped a regression on a bad measurement.** ⛑ Now migrated to `arc_stage`, which already has the exact shape and signs by `to − from` or `push`, with `weight` 1–3 and `note` left free as prose."

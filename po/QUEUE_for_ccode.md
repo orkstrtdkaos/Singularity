@@ -9,7 +9,7 @@
 
 ## ⛔ OPEN
 
-### ⚖ 2026-12-16 17:5x · THE PROMPT DIET: `po/SPEC_prompt_diet.md` (Erik, 17:11: tier it, audit it, what can go to agents). Widens cost lockdown §6
+### Q47 · ⚖ 2026-12-16 17:5x · THE PROMPT DIET: `po/SPEC_prompt_diet.md` (Erik, 17:11: tier it, audit it, what can go to agents). Widens cost lockdown §6
 Told Erik: 2026-12-16 17:5x, in chat.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_prompt_diet.md`.)
 - **Read §1 first:** the fixed rules are 56% of the characters and about 4% of the running cost. The money is in what's sent plain (41%) and in cached blocks being rewritten (15%).

@@ -859,7 +859,7 @@
         "day": 3,
         "worldDay": 168
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d8] Saw the side way and did not step onto it; held her silence and did not stop Maren.",
         "[d8] Climbed the walker's steps behind Maren, silent, hand on the wall; stopped at the first tread before stepping on.",
@@ -906,17 +906,6 @@
           "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud"
         },
         "log": [
-          {
-            "day": 3,
-            "scene": "6:3",
-            "turn": 14,
-            "did": "crossed",
-            "by": -1,
-            "how": "you asked her to believe your word on what the closing means",
-            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
-            "from": "mind",
-            "secret": true
-          },
           {
             "day": 4,
             "scene": "6:4",
@@ -1035,6 +1024,16 @@
             "from": "mind",
             "cost": "you risked her anger and trust to force the truth",
             "big": true
+          },
+          {
+            "day": 8,
+            "scene": "17:8",
+            "turn": 121,
+            "did": "served",
+            "by": 1,
+            "how": "you read the wall's true shape and what the gap was made for",
+            "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+            "from": "mind"
           }
         ],
         "days": [
@@ -10633,8 +10632,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797411050967,
-  "rev": 790,
+  "updatedAt": 1797411053689,
+  "rev": 792,
   "corrections": [
     {
       "kind": "purse",
@@ -15411,27 +15410,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 140,
+    "asked": 141,
     "failed": 0,
-    "ms": 201514,
-    "read": 434800,
-    "wrote": 11218,
+    "ms": 204482,
+    "read": 438910,
+    "wrote": 11517,
     "against": 3,
     "out": 8,
     "untold": 0,
-    "dropped": 76,
+    "dropped": 79,
     "log": [
-      {
-        "day": 4,
-        "at": "2026-12-15T10:52:44.821Z",
-        "kind": "out",
-        "words": "Sol does not look at the trough or at you. She looks at the dark past the edge of the light",
-        "so": "What lies behind \"what wore the trough into the floor\", and Maren Tollaway doesn't know: The trough in the stone floor was worn by the keeper's slow, deliberate pacing—or by the keeper's body, rocking in one place with the held thing pressing down, over centuries. It is the shape of waiting made into stone. Each passage of weight ground the channel deeper, one step at a time, until the stone itself became a record…",
-        "why": "This reveals Sol can see into the dark ahead, exposing the SECRET about what the light slot was cut for and what lies beyond.",
-        "of": 4,
-        "secret": true,
-        "told": true
-      },
       {
         "day": 6,
         "at": "2026-12-15T16:51:05.337Z",
@@ -15672,27 +15660,17 @@
         "words": "The chamber-cold air is not running through the gap. It runs out from beside it, low along the foot of the old wall",
         "thread": "m77",
         "so": "where the first keeper went after walking out by the cold side of the hill"
+      },
+      {
+        "day": 8,
+        "at": "2026-12-16T08:50:53.689Z",
+        "kind": "new",
+        "words": "cut small into the dressed face where the gap's edge once stood, is the hook and the pit",
+        "thread": "m78",
+        "so": "what was made at the gap in the old wall"
       }
     ],
     "refused": [
-      {
-        "day": 8,
-        "kind": "new",
-        "words": "Not left. Set. Whole. Not for return. Meant to be found. By the next.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 8,
-        "kind": "out",
-        "words": "Marrow read the second hook-and-pit mark on the high ledge: set whole, meant to be found by the next to come.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 8,
-        "kind": "new",
-        "words": "a line in the pre-hall script with a hook and pit drawn in the corner, written by Ysenkar the night she tied the ring",
-        "why": "those words aren't in the telling"
-      },
       {
         "day": 8,
         "kind": "out",
@@ -15734,9 +15712,27 @@
         "kind": "new",
         "words": "Cold air flowing stronger along the walker's path than through the chamber, and Marrow's sense for endings finding no death-mark anywhere along the track.",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 8,
+        "kind": "out",
+        "words": "A second leaf of the closed-ring kind, newer paper than the chamber's leaf but bound in the same way, lying on a shelf just inside where the gap opens into a small passage",
+        "why": "it named no line of the record"
+      },
+      {
+        "day": 8,
+        "kind": "new",
+        "words": "A length of pale cord is caught there, knotted twice, the same plain knotting Ysenkar carries at her belt. It was laid across the threshold before the seal went in",
+        "why": "that is a clue on its file"
+      },
+      {
+        "day": 8,
+        "kind": "new",
+        "words": "The first keeper did not die in the cold side of this hill. They walked it, marked it, and set the last thing down whole behind a wall where it could be kept without being tended. They went on past…",
+        "why": "that is a clue on its file"
       }
     ],
-    "new": 25
+    "new": 26
   },
   "braids": [
     {
@@ -17007,7 +17003,7 @@
         "costed": 67,
         "plain": 1449725,
         "kept": 1167853,
-        "checked": 66,
+        "checked": 67,
         "read": 3063787,
         "out": 3
       }
@@ -19845,30 +19841,17 @@
     },
     "n": 121,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 122,
-    "asked": 120,
+    "beats": 123,
+    "asked": 121,
     "failed": 0,
-    "ms": 198102,
-    "read": 164115,
-    "wrote": 14858,
-    "up": 22,
+    "ms": 199431,
+    "read": 165488,
+    "wrote": 14953,
+    "up": 23,
     "down": 31,
     "held": 31,
     "talk": 9,
     "moves": [
-      {
-        "day": 6,
-        "id": "aubade-rondel-ferryman",
-        "name": "Aubade Rondel",
-        "was": 3,
-        "by": 0,
-        "now": 3,
-        "want": "to know you mean to leave at first light and will not linger or betray his post",
-        "how": "you slept on his apron by the winch so the chain would wake you before dawn",
-        "held": "an ally takes three days of knowing each other (2 so far)",
-        "from": "mind",
-        "cost": "your comfort and sleep"
-      },
       {
         "day": 6,
         "id": "sol-tidewell-old-counts",
@@ -20341,6 +20324,18 @@
         "held": "",
         "from": "mind",
         "cost": "you risked her anger and trust to force the truth"
+      },
+      {
+        "day": 8,
+        "id": "motet-tidewell-brine-stair",
+        "name": "Motet Tidewell",
+        "was": 0,
+        "by": 1,
+        "now": 1,
+        "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
+        "how": "you read the wall's true shape and what the gap was made for",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": [

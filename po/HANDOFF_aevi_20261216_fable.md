@@ -7,7 +7,7 @@ Erik is starting a fresh session on Fable for three hard pieces. This note says 
 Everything you need is in this repo; nothing lives only in an artifact.
 
 - **The prototypes:** `po/ref/skill_globe_prototype.html` (Erik's idea, 12-14: a rough 3D globe to spin, from the real catalogue) and `po/ref/energy_map_prototype.html` (12-14: crafts placed where their energy lives, shown in use). Both are byte-for-byte the artifacts Erik has open (sha256 `d9c001ac…` and `7cdc82bf…`, checked 12-17 09:50), so the repo copy is current. Open them in a browser; they're self-contained.
-- **The spec:** `po/SPEC_ONE_LIST_20261215.md` §27 (the energy map) and the globe's section with it.
+- **The spec:** `po/SPEC_aevi_agent_architecture.md` §27 (the energy map); what's next for it is `po/SPEC_ONE_LIST_20261215.md` 2.1, "the energy map, steps 4 and 5". The globe's earlier gaps: `po/SPEC_SNG-409_globe_gaps.md`.
 - **What's already in the game from the energy map:** CCode built steps 1–3 as 2.39.3 (CCODE-850, `po/CCODE_20261215_energy_map.md`): `content/packs/core/rules/energy_map.json` (a row per tradition: layer, height, domain, motif), `engine/energymap.js`, `engine/energymap_draw.js`, the ⛰ Island view on the Skill Wheel and the Library's ✦ button, with the Mine lens on the real learn gate. **So the prototype is no longer the source of truth for what's built: the game is.** Prototype changes that should reach players go through a spec and CCode, as always.
 - **The skill globe isn't built.** It's still a prototype.
 - **What Erik wants next isn't written down beyond his one line.** Ask him one short question first: refine the prototypes as prototypes, or design the next build step.

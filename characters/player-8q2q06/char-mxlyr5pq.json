@@ -11563,8 +11563,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797495912740,
-  "rev": 1005,
+  "updatedAt": 1797495914018,
+  "rev": 1007,
   "corrections": [
     {
       "kind": "purse",
@@ -17383,15 +17383,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 187,
+    "asked": 188,
     "failed": 1,
-    "ms": 279829,
-    "read": 637334,
-    "wrote": 16450,
+    "ms": 281412,
+    "read": 642880,
+    "wrote": 16553,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 113,
+    "dropped": 114,
     "log": [
       {
         "day": 8,
@@ -17640,12 +17640,6 @@
       {
         "day": 9,
         "kind": "out",
-        "words": "the soundless gap",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 9,
-        "kind": "out",
         "words": "the one doorway in this city where the grief doesn't carry",
         "why": "that line is no secret"
       },
@@ -17695,6 +17689,12 @@
         "day": 11,
         "kind": "against",
         "words": "The Halls. Before the last pillar.",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 11,
+        "kind": "against",
+        "words": "The strand road to the Grief House lies open at first light on day 11",
         "why": "those words aren't in the telling"
       }
     ],
@@ -19071,7 +19071,7 @@
         "costed": 13,
         "plain": 120744,
         "kept": 301740,
-        "checked": 11,
+        "checked": 12,
         "read": 815418,
         "midCosted": 10,
         "money": 1,
@@ -22601,12 +22601,12 @@
     },
     "n": 168,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 171,
-    "asked": 166,
+    "beats": 172,
+    "asked": 167,
     "failed": 0,
-    "ms": 270604,
-    "read": 234940,
-    "wrote": 20464,
+    "ms": 271571,
+    "read": 236930,
+    "wrote": 20520,
     "up": 34,
     "down": 34,
     "held": 32,
@@ -23580,5 +23580,16 @@
       "source": "raised"
     }
   ],
-  "_pendingLedger": []
+  "_pendingLedger": [],
+  "_gmRefusals": [
+    {
+      "at": "2026-12-17T08:25:53.362Z",
+      "channel": "ask",
+      "kind": "refused-with-no-ops",
+      "phrase": "I can't",
+      "opsEmitted": [],
+      "asked": "Hesper Dunn hired me the grey mare for thirteen scrip and I've ridden her up here, but my journey card still says I'm go",
+      "locationId": "wellspring"
+    }
+  ]
 }

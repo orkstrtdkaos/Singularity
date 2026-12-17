@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 12,
-  "xp": 1120,
+  "xp": 1145,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -133,7 +133,7 @@
   "maxHealth": 93,
   "health": 93,
   "maxEnergy": 187,
-  "energy": 177,
+  "energy": 180,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -444,146 +444,149 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I count the four he's just given me back into his palm. \"You paid me at the winch before we crossed, Aubade. Four was the price, and I've had it. Keep these.\" Then I cross back with him for the bowl and the bread.",
+        "summary": "Maren handed Aubade's four coin back, saying she had already been paid at the winch, and crossed back with him on the chain flat; the tide turned as they landed, and a bowl of stew and bread waited at the near apron.",
+        "narration": "You count the four coin back into Aubade's palm one at a time and fold his fingers over them. \"Four was the price, and the winch was where I took it,\" you say. \"These are yours.\" He looks at his closed hand, then at the water pulling back from the shingle toward the channel mouth, and puts the coin away without a word. The nod he gives you is slow and short.\n\nThe flat is waiting at the far apron with the chain humming faintly in its guides. He steps aboard and takes the haul-line, and you take the other grip as you did at first light. Marrow settles on the bow rail, head turned downstream, and the shingle bend slides behind you with Ysenkar's rock bare in the last of the light. The chain bites and the far bank comes up wet and slow. The tide is turning under the planks, and Aubade hauls a little faster for it.\n\nAt the near apron the bowl is already on the lid of a crate by the winch-post, a lamp lit beside it. There is a heel of bread under a cloth, and stew gone thick and warm in a tin cup. \"Eat,\" he says, and goes to make the flat fast against the turn. You sit on the crate with the notebook shut across your knee while Marrow drops down to pick at a crust he tears off for it. The lamp throws your shadow long across the wet boards, and upriver the first of the evening bells starts counting.",
+        "degree": "success",
+        "at": "2026-12-17T04:26:55.014Z",
+        "day": 9,
+        "names": [
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "Aubade hauls the flat over on the slack chain, and the far apron comes up under your boots a little after the afternoon light has gone from amber to brass. Marrow rides the bow rail and drops onto the shingle first, walking the wet edge with its head cocked at the water.\n\nThe middle track is easy to find from here and harder to trust. The tide has cut three new channels across it since the rains, each one a hand deep and filled with grey silt, and the old line of pressed pebbles runs straight into the first and out of nowhere on the other side. You pace it in even strides, counting aloud under your breath, and Aubade walks a length behind you with a stick, pushing it into the sand wherever the footing firms. Where the stick sinks, you mark a dashed line in the notebook. Where it holds, you mark a solid one. The track bends twice. The second bend follows the foot of a low bank of reed-roots, and there Aubade says, without being asked, that the bank was a full stride further out last spring.\n\nBy the time the shingle bend comes into view you have the whole run down: four channels, two bends, one firm stretch of nearly sixty paces where a cart could pass if the driver kept to the left. The rock where Ysenkar sat is empty, the stone dry on top and darker where she leaned. Aubade glances at it once and says nothing. You close the notebook on the last line, and he checks the page over your shoulder, nods at the dashed stretches, and fishes the four coin from his coat. The bowl and bread are waiting back at the winch-post, he says. The tide turns within the hour, and he would rather have the flat on its own side before it does.",
-      "sceneSummary": "Maren crossed with Aubade and paced the washed shingle track off the far landing, drawing four channels, two bends and one firm stretch; Aubade paid four coin and promised bread on the near side before the tide turns.",
+      "narration": "You count the four coin back into Aubade's palm one at a time and fold his fingers over them. \"Four was the price, and the winch was where I took it,\" you say. \"These are yours.\" He looks at his closed hand, then at the water pulling back from the shingle toward the channel mouth, and puts the coin away without a word. The nod he gives you is slow and short.\n\nThe flat is waiting at the far apron with the chain humming faintly in its guides. He steps aboard and takes the haul-line, and you take the other grip as you did at first light. Marrow settles on the bow rail, head turned downstream, and the shingle bend slides behind you with Ysenkar's rock bare in the last of the light. The chain bites and the far bank comes up wet and slow. The tide is turning under the planks, and Aubade hauls a little faster for it.\n\nAt the near apron the bowl is already on the lid of a crate by the winch-post, a lamp lit beside it. There is a heel of bread under a cloth, and stew gone thick and warm in a tin cup. \"Eat,\" he says, and goes to make the flat fast against the turn. You sit on the crate with the notebook shut across your knee while Marrow drops down to pick at a crust he tears off for it. The lamp throws your shadow long across the wet boards, and upriver the first of the evening bells starts counting.",
+      "sceneSummary": "Maren handed Aubade's four coin back, saying she had already been paid at the winch, and crossed back with him on the chain flat; the tide turned as they landed, and a bowl of stew and bread waited at the near apron.",
       "choices": [
         {
-          "label": "Take the four coin and cross back with Aubade for the bowl and bread",
+          "label": "Eat the bowl, then ask Aubade how a mapmaker might earn horse-hire before the Grief House road",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "negotiate",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true,
+          "_n": 0
+        },
+        {
+          "label": "Eat, then walk back along the east stair to Corvane's desk and offer a day's fair-copying for the morning",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "chaos_order": 0.2
+          },
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "craft",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true,
+          "ownWork": "trade",
+          "_n": 1
+        },
+        {
+          "label": "Take your supper to the Brine Stair sill and tell Sol and Motet the shingle track is drawn",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.2
+          },
           "difficulty": "very easy",
           "against": null,
           "intentTags": [
-            "travel",
             "help"
           ],
           "abilityId": null,
           "spend": "conserve",
           "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
+          "_n": 2
         },
         {
-          "label": "Ask Aubade which channels are growing and which are silting up, and draw where the track will lie by next spring",
+          "label": "While the lamp burns, lay the shingle track beside the coastal road you drew and work out where the first night's camp falls",
           "attribute": "mental",
           "subAttribute": "reason",
           "axes": {
-            "space_time": 0.3
+            "concrete_abstract": 0.2
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "against": null,
           "intentTags": [
             "plan",
             "study"
           ],
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "craftOff": "solved_route",
-          "_n": 2
-        },
-        {
-          "label": "Offer to trace the whole strand road for Aubade as far as the salt-works, for a horse-hire's worth of coin",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "normal",
-          "against": null,
-          "intentTags": [
-            "negotiate",
-            "travel"
-          ],
-          "abilityId": null,
+          "abilityId": "solved_route",
           "spend": "standard",
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "aubade-rondel-ferryman",
-          "askInDoubt": true,
-          "emergenceId": null,
           "_n": 3
-        },
-        {
-          "label": "Walk out to the shingle bend and have Marrow read the empty rock for what Ysenkar left behind",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "death_life": 0.2
-          },
-          "difficulty": "normal",
-          "against": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_attended_end",
-          "spend": "standard",
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "health": 0,
+        "energy": 8,
+        "inventoryAdd": [],
+        "inventoryRemove": [],
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
-          "op": "progress",
+          "op": "complete",
           "questId": "aubade-shingle-track",
-          "note": "Maren paced and drew the full shingle track off the far landing; Aubade paid the four coin and owes the bowl and bread on the near side.",
-          "xpReward": 0
-        }
-      ],
-      "exchangeOps": [
-        {
-          "op": "receive",
-          "amount": 4,
-          "currency": "coin",
-          "with": "aubade-rondel-ferryman",
-          "origin": "paid"
+          "note": "Maren returned the four coin, saying it had already been paid at the winch, and crossed back with Aubade for the bowl and bread owed on completion.",
+          "xpReward": 20
         }
       ],
       "scene": {
-        "setting": "Late afternoon on the far shingle track below the chain-ferry's far landing, with the tide still out but about to turn, the shingle bend and Ysenkar's empty rock ahead, the reeds behind.",
+        "setting": "Evening at the near apron of the chain-ferry landing, lamplit beside the winch-post, the tide turning under the planks of the flat tied off at the apron.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Aubade Rondel",
-            "state": "standing a length behind Maren with his probing stick, handing over the four coin and watching the tide"
+            "state": "making the flat fast against the turn, coin back in his pocket"
           },
           {
             "name": "Marrow",
-            "state": "walking the wet edge of the shingle with its head cocked at the water"
+            "state": "on the crate picking at a torn crust"
           }
         ],
         "objects": [
+          "bowl of stew in a tin cup",
+          "heel of bread under a cloth",
+          "the winch-post lamp",
           "Maren's notebook with the track drawn",
-          "the four coin from Aubade",
-          "the probing stick",
-          "Ysenkar's empty rock at the shingle bend",
-          "the three new tide-cut channels"
+          "the chain-ferry flat"
         ],
         "threads": [
-          "Aubade's bowl and bread waiting at the near winch-post",
           "how Maren earns horse-hire before setting out for the Grief House",
-          "whether the empty rock at the shingle bend holds anything of Ysenkar"
+          "Sol's count at the Brine Stair sill tonight",
+          "Corvane's pre-hall sheets waiting for a fair copy"
         ]
       },
       "npcUpdates": [
@@ -591,62 +594,36 @@
           "op": "update",
           "npcId": "aubade-rondel-ferryman",
           "here": true,
-          "name": "Aubade Rondel",
-          "note": "Walked the shingle track with Maren, probing the footing, and paid her the four coin; the bowl and bread wait at the near apron.",
+          "note": "Took his four coin back without argument, hauled Maren across with the turn of the tide, and had the bowl and bread ready on the crate.",
           "learned": [
-            "Believes the tide will turn within the hour and wants the flat back on its own side before it does"
+            "Maren pays honest debts and refuses a second payment"
           ],
           "relationshipDelta": 1,
           "relationshipWhy": {
-            "want": "to have the washed shingle track drawn, as he has wanted since the rains",
-            "did": "you crossed with him, paced the track, and drew it whole"
+            "want": "to deal squarely and be dealt with squarely by the people who use his chain",
+            "did": "you refused to be paid twice for the shingle track and handed his coin back"
           }
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "name": "Marrow",
-          "note": "Walked the wet edge of the shingle ahead of Maren."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren paced and drew the washed shingle track off the far landing: four tide-cut channels, two bends, and one firm stretch of nearly sixty paces where a cart could pass keeping to the left.",
+          "text": "Maren returned the four coin Aubade Rondel offered a second time for the shingle track, saying she had already been paid at the winch, and crossed back with him on the flat for the bowl and bread.",
           "by": "Maren Tollaway",
-          "to": "the shingle track off the far landing",
-          "at": "The Far Landing",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
+          "to": "Aubade Rondel",
+          "at": "The Chain-Ferry Landing"
         },
         {
-          "op": "add",
-          "text": "Aubade Rondel paid Maren the four coin agreed for the drawn shingle track; the bowl and bread are owed on the near side.",
-          "by": "Aubade Rondel",
-          "to": "Maren Tollaway",
-          "at": "The Far Landing",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
-        },
-        {
-          "op": "add",
-          "text": "The tide is due to turn within the hour; Aubade Rondel wants the flat back on the near side before it does.",
-          "due": "within the hour",
-          "by": "Aubade Rondel",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
+          "op": "came",
+          "id": "due-16",
+          "kept": "kept",
+          "how": "Aubade Rondel hauled the flat back to the near apron as the tide turned."
         }
       ],
+      "codexUpdates": [],
       "timeOps": {
-        "hoursPassed": 2,
-        "why": "the crossing, the pacing of the track and the drawing of it"
+        "hoursPassed": 0.5,
+        "why": "the haul back across the channel and a bowl of stew at the apron"
       },
       "sceneEnded": false,
       "names": [
@@ -662,58 +639,51 @@
           "id": "marrow",
           "name": "Marrow",
           "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "ysenkar-vael",
-          "name": "Ysenkar Vael",
-          "said": "Ysenkar",
-          "card": "npc"
         }
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 3,
+        "tagged": 2,
         "said": 3,
-        "bare": [],
+        "bare": [
+          "Ysenkar"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Late afternoon on the far shingle track below the chain-ferry's far landing, with the tide still out but about to turn, the shingle bend and Ysenkar's empty rock ahead, the reeds behind.",
+      "setting": "Evening at the near apron of the chain-ferry landing, lamplit beside the winch-post, the tide turning under the planks of the flat tied off at the apron.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Aubade Rondel",
-          "state": "standing a length behind Maren with his probing stick, handing over the four coin and watching the tide"
+          "state": "making the flat fast against the turn, coin back in his pocket"
         },
         {
           "name": "Marrow",
-          "state": "walking the wet edge of the shingle with its head cocked at the water"
+          "state": "on the crate picking at a torn crust"
         }
       ],
       "objects": [
+        "bowl of stew in a tin cup",
+        "heel of bread under a cloth",
+        "the winch-post lamp",
         "Maren's notebook with the track drawn",
-        "the four coin from Aubade",
-        "the probing stick",
-        "Ysenkar's empty rock at the shingle bend",
-        "the three new tide-cut channels"
+        "the chain-ferry flat"
       ],
       "threads": [
-        "Aubade's bowl and bread waiting at the near winch-post",
         "how Maren earns horse-hire before setting out for the Grief House",
-        "whether the empty rock at the shingle bend holds anything of Ysenkar"
+        "Corvane's pre-hall sheets waiting for a fair copy"
       ]
     },
-    "beats": 9,
+    "beats": 10,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 9,
-    "hour": 19,
-    "realAnchor": null,
-    "part": 0.5
+    "hour": 20,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -924,13 +894,15 @@
       "giverEntityId": "aubade-rondel-ferryman",
       "locationId": null,
       "locationEntityId": null,
-      "status": "active",
+      "status": "completed",
       "progress": [
-        "Maren paced and drew the full shingle track off the far landing; Aubade paid the four coin and owes the bowl and bread on the near side."
+        "Maren paced and drew the full shingle track off the far landing; Aubade paid the four coin and owes the bowl and bread on the near side.",
+        "Maren returned the four coin, saying it had already been paid at the winch, and crossed back with Aubade for the bowl and bread owed on completion."
       ],
       "aliases": [],
       "startedBeat": 215,
-      "startedAt": "2026-12-17T04:24:12.809Z"
+      "startedAt": "2026-12-17T04:24:12.809Z",
+      "resolvedAt": "2026-12-17T04:26:54.983Z"
     }
   ],
   "npcRegistry": {
@@ -1905,7 +1877,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d8] Let Maren, Motet and Marrow sleep at the dry end of the winch hut until first light, and pushed a kettle toward the lantern.",
         "[d9] Answered plainly that Ysenkar waited out weather in the hut twice and never slept.",
         "[d9] Put the kettle on, let the three of you rest, and agreed to ferry you over at full light.",
         "[d9] Taking his coat from the latch, readying the chain at the east landing.",
@@ -1914,17 +1885,18 @@
         "[d9] Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend.",
         "[d9] Stayed with the flat at the far apron as you went up the middle track.",
         "[d9] Agreed to pay four coin now and a bowl and bread on completion for a drawn map of the washed shingle track; will cross with Maren to see it.",
-        "[d9] Walked the shingle track with Maren, probing the footing, and paid her the four coin; the bowl and bread wait at the near apron."
+        "[d9] Walked the shingle track with Maren, probing the footing, and paid her the four coin; the bowl and bread wait at the near apron.",
+        "[d9] Took his four coin back without argument, hauled Maren across with the turn of the tide, and had the bowl and bread ready on the crate."
       ],
       "knownFacts": [
-        "Watched Ysenkar stand on the far apron a long while and did not see her face",
         "Will not invent what he did not see",
         "knows Ysenkar will not return",
         "Ysenkar sat at the dry end of the winch hut twice, against the planking, and left before he woke, shutting the door behind her",
         "Ysenkar asked what hour the tide turns at the shingle bend where the strand road comes closest to the water",
         "Believes she will be sitting there in daylight, as she always sat in his hut",
         "Maren draws roads and will work for coin and food",
-        "Believes the tide will turn within the hour and wants the flat back on its own side before it does"
+        "Believes the tide will turn within the hour and wants the flat back on its own side before it does",
+        "Maren pays honest debts and refuses a second payment"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1940,7 +1912,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 18,
+      "met": 19,
       "regard": {
         "days": [
           4,
@@ -1948,7 +1920,7 @@
           6,
           9
         ],
-        "big": 4,
+        "big": 5,
         "log": [
           {
             "day": 4,
@@ -2030,7 +2002,12 @@
           "day": 5
         }
       ],
-      "statusNote": "at the far landing, told that Ysenkar will not return"
+      "statusNote": "at the far landing, told that Ysenkar will not return",
+      "creditedQuests": [
+        "aubade-shingle-track"
+      ],
+      "workCredit": 1.333,
+      "completions": 1
     },
     "ysenkar-vael": {
       "id": "ysenkar-vael",
@@ -2669,7 +2646,7 @@
         "mason.leaden"
       ]
     },
-    "lastSharedReadAt": "2026-12-17T04:20:37.018Z",
+    "lastSharedReadAt": "2026-12-17T04:26:14.330Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -4782,7 +4759,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 89,
+    "turnsSinceOffer": 90,
     "offscreenCursor": 1,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10011,10 +9988,6 @@
         "label": "Wellspring",
         "kind": "place",
         "facts": [
-          "[d1] A tidal city where feeling is public and amplified by its architecture; arrivals at the waygate below the Tide Steps are felt by the whole city, and the Threnodists greet them by asking what they actually feel.",
-          "[d1] The fishers' quarter lies below the east stair, where tide-nets are mended; the Brine Stair there is kept by Motet Tidewell, who notices who comes and goes.",
-          "[d1] A bonesetter named Carol Lyall works the netting sheds below the east stair in the fishers' quarter; the tide breaks more ribs here than knives do.",
-          "[d1] The arcade's wall side is quieter and level, with nine lamp-niches between the soundless gap and the tilt toward the east stair and the fishers' netting sheds.",
           "[d1] The arcade's lamp-niches are bunched and stretched unevenly, and the level stretches between the bunches make a shorter wall-side route than the nine-niche count Ilse gave; the arcade tilts toward the water at the ninth niche, above the fishers' netting sheds.",
           "[d1] The fishers' netting sheds below the east stair smell of tar and salt; Carol Lyall works at the lit bench there.",
           "[d3] The Threnodists' ledger-keepers sit at low desks on the arcade's quiet wall; closing paths are read from the ledgers of the old counts, not by the singers.",
@@ -10037,9 +10010,15 @@
         "createdDay": 1,
         "entityId": "wellspring",
         "updatedDay": 9,
-        "summary": "Wellspring is a tidal city where feeling is public and amplified by its architecture; arrivals at the waygate below the Tide Steps are felt by the whole city, and the Threnodists greet newcomers by asking what they actually feel. The fishers' quarter lies below the east stair, where tide-nets are mended and Motet Tidewell keeps the Brine Stair, noticing who comes and goes. Carol Lyall works as a bonesetter in the netting sheds there, which smell of tar and salt, and the tide breaks more ribs here than knives do. The arcade's wall side is quiet and level, with lamp-niches between the soundless gap and the eastward tilt toward the fishers' sheds, though the sources disagree: Ilse gave a…",
+        "summary": "Wellspring is a tidal city where feeling is public and amplified by its architecture, and arrivals at the waygate below the Tide Steps are felt city-wide; the Threnodists greet newcomers by asking what they actually feel. The fishers' quarter below the east stair is where tide-nets are mended, Motet Tidewell keeps the Brine Stair there and notices comings and goings, and bonesetter Carol Lyall works at the lit bench in the tar-and-salt netting sheds, where the tide breaks more ribs than knives do. The arcade's wall side is quieter and level; its lamp-niches are unevenly bunched, so the wall-side route is shorter than the nine-niche count Ilse gave, and the arcade tilts toward the water at…",
         "summarisedAt": 8,
-        "summaryDay": 3
+        "summaryDay": 9,
+        "archive": [
+          "[d1] A tidal city where feeling is public and amplified by its architecture; arrivals at the waygate below the Tide Steps are felt by the whole city, and the Threnodists greet them by asking what they actually feel.",
+          "[d1] The fishers' quarter lies below the east stair, where tide-nets are mended; the Brine Stair there is kept by Motet Tidewell, who notices who comes and goes.",
+          "[d1] A bonesetter named Carol Lyall works the netting sheds below the east stair in the fishers' quarter; the tide breaks more ribs here than knives do.",
+          "[d1] The arcade's wall side is quieter and level, with nine lamp-niches between the soundless gap and the tilt toward the east stair and the fishers' netting sheds."
+        ]
       },
       "the-thin-door": {
         "id": "the-thin-door",
@@ -10407,7 +10386,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -10417,7 +10396,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -10429,7 +10408,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -10469,7 +10448,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "lossFrom": null,
       "lossHow": null,
@@ -10560,7 +10539,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1,
@@ -10607,7 +10586,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -10619,7 +10598,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -10639,7 +10618,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -10651,7 +10630,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -10797,7 +10776,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -10837,7 +10816,7 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "lossFrom": null,
       "lossHow": null,
@@ -10877,7 +10856,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -10908,7 +10887,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -10916,7 +10895,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1,
@@ -10934,7 +10913,7 @@
       "losses": 0,
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 2,
@@ -10946,7 +10925,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -10962,7 +10941,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -10970,7 +10949,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -10987,18 +10966,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.465719682659014,
-    "risky": 1.0632188720807905,
-    "social": 24.847814968025727,
-    "cautious": 14.257838294203466,
-    "strategic": 6.908857722306866,
-    "generous": 9.758300628851636,
-    "craft": 2.599974892090952,
-    "carousing": 0.039112312506601965,
-    "patient": 0.39388923940845266,
-    "devotion": 0.12001667534240189,
-    "amorous": 0.7424290911129777,
-    "physical": 0.12228779183977612
+    "cerebral": 20.929076690592538,
+    "risky": 1.0366384002787707,
+    "social": 25.226619593825085,
+    "cautious": 13.90139233684838,
+    "strategic": 6.736136279249195,
+    "generous": 10.514343113130344,
+    "craft": 2.534975519788678,
+    "carousing": 0.038134504693936914,
+    "patient": 0.3840420084232413,
+    "devotion": 0.11701625845884184,
+    "amorous": 0.7238683638351533,
+    "physical": 0.11923059704378171
   },
   "aptitudes": [
     "silver_tongue",
@@ -11009,7 +10988,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 216,
+  "actionCount": 217,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11311,8 +11290,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797481504200,
-  "rev": 957,
+  "updatedAt": 1797481615014,
+  "rev": 961,
   "corrections": [
     {
       "kind": "purse",
@@ -14517,570 +14496,583 @@
         "aubade-rondel-ferryman",
         "marrow"
       ]
+    },
+    {
+      "id": "f200",
+      "text": "Maren returned the four coin Aubade Rondel offered a second time for the shingle track, saying she had already been paid at the winch, and crossed back with him on the flat for the bowl and bread.",
+      "day": 9,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Aubade Rondel",
+      "at": "The Chain-Ferry Landing",
+      "saw": [
+        "aubade-rondel-ferryman",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 225
+    "the_feeling_coast": 226
   },
   "_promptRows": {
     "character": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "location": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "region": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "mapHere": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "groundDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "seats": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "lore": {
-      "reached": 225,
-      "produced": 194
+      "reached": 226,
+      "produced": 195
     },
     "traditionMotiveDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "sheetsDetail": {
-      "reached": 225,
-      "produced": 172
+      "reached": 226,
+      "produced": 173
     },
     "rules": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "recentTurns": {
-      "reached": 225,
-      "produced": 214
+      "reached": 226,
+      "produced": 215
     },
     "timeLabel": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "npcRegistryDetail": {
-      "reached": 225,
-      "produced": 224
+      "reached": 226,
+      "produced": 225
     },
     "mintedUnmetDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 225,
-      "produced": 161
+      "reached": 226,
+      "produced": 162
     },
     "traditionVocab": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "standingDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "recalledDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 11
     },
     "bearingsDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "caravansDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "presenceDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 103
     },
     "worthHereDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "sceneState": {
-      "reached": 225,
-      "produced": 214
+      "reached": 226,
+      "produced": 215
     },
     "holdingsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "archDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "debtsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "questsDetail": {
-      "reached": 225,
-      "produced": 111
+      "reached": 226,
+      "produced": 112
     },
     "structuredQuestsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 107
     },
     "traditionArcDetail": {
-      "reached": 225,
-      "produced": 82
+      "reached": 226,
+      "produced": 83
     },
     "npcErrandsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "companionsDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "placeMemoryDetail": {
-      "reached": 225,
-      "produced": 214
+      "reached": 226,
+      "produced": 215
     },
     "agesMissingDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 86
     },
     "newsDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "worldArcsDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "legendsPursuableDetail": {
-      "reached": 225,
-      "produced": 2
+      "reached": 226,
+      "produced": 3
     },
     "wakesDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "reachableDeadDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 34
     },
     "undeadDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "resolution": {
-      "reached": 225,
-      "produced": 216
+      "reached": 226,
+      "produced": 217
     },
     "playerInput": {
-      "reached": 225,
+      "reached": 226,
       "produced": 9
     },
     "exactWords": {
-      "reached": 225,
-      "produced": 81
+      "reached": 226,
+      "produced": 82
     },
     "travelDirective": {
-      "reached": 225,
+      "reached": 226,
       "produced": 5
     },
     "itemAdvance": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 20
     },
     "encounterOfferDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 17
     },
     "fightFramingDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 2
     },
     "offerDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 82
     },
     "teacherOfferDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 59
     },
     "pairDetail": {
-      "reached": 225,
-      "produced": 174
+      "reached": 226,
+      "produced": 175
     },
     "heldDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 8
     },
     "placeSlipDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 3
     },
     "factsDetail": {
-      "reached": 225,
-      "produced": 214
+      "reached": 226,
+      "produced": 215
     },
     "claimsDetail": {
-      "reached": 225,
-      "produced": 190
+      "reached": 226,
+      "produced": 191
     },
     "evolvedItemsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "perilNote": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 225,
-      "produced": 124
+      "reached": 226,
+      "produced": 125
     },
     "bookkeepingRestate": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 225,
-      "produced": 224
+      "reached": 226,
+      "produced": 225
     },
     "heldMeetDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 225,
-      "produced": 82
+      "reached": 226,
+      "produced": 83
     },
     "repairPanelDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "teacherDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "availableEncounters": {
-      "reached": 225,
-      "produced": 219
+      "reached": 226,
+      "produced": 220
     },
     "partyDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "registerDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "legendDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 225,
-      "produced": 170
+      "reached": 226,
+      "produced": 171
     },
     "assignmentsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "schoolsDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "sharedCanonDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "wishesDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 225,
-      "produced": 4
+      "reached": 226,
+      "produced": 5
     },
     "journeyUnderwayDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 225,
-      "produced": 194
+      "reached": 226,
+      "produced": 195
     },
     "benchDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "housesHereDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "jobsDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 225,
-      "produced": 76
+      "reached": 226,
+      "produced": 77
     },
     "lastSceneDetail": {
-      "reached": 217,
+      "reached": 218,
       "produced": 10
     },
     "npcMindDetail": {
-      "reached": 217,
+      "reached": 218,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 217,
-      "produced": 217
+      "reached": 218,
+      "produced": 218
     },
     "askAlongDetail": {
-      "reached": 217,
+      "reached": 218,
       "produced": 6
     },
     "truthsDetail": {
-      "reached": 210,
-      "produced": 197
+      "reached": 211,
+      "produced": 198
     },
     "choiceWaysDetail": {
-      "reached": 202,
-      "produced": 202
+      "reached": 203,
+      "produced": 203
     },
     "mindHeldDetail": {
-      "reached": 202,
+      "reached": 203,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 197,
+      "reached": 198,
       "produced": 1
     },
     "framesUsedDetail": {
-      "reached": 197,
+      "reached": 198,
       "produced": 9
     },
     "notSeenDetail": {
-      "reached": 197,
-      "produced": 192
+      "reached": 198,
+      "produced": 193
     },
     "comingDetail": {
-      "reached": 192,
-      "produced": 191
+      "reached": 193,
+      "produced": 192
     },
     "foeMindDetail": {
-      "reached": 192,
+      "reached": 193,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 192,
+      "reached": 193,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 189,
+      "reached": 190,
       "produced": 4
     },
     "whichOneDetail": {
-      "reached": 171,
+      "reached": 172,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 167,
+      "reached": 168,
       "produced": 6
     },
     "caseDetail": {
-      "reached": 167,
-      "produced": 166
+      "reached": 168,
+      "produced": 167
     },
     "caseNewsDetail": {
-      "reached": 167,
+      "reached": 168,
       "produced": 13
     },
     "backDetail": {
-      "reached": 167,
+      "reached": 168,
       "produced": 2
     },
     "waresDetail": {
-      "reached": 167,
-      "produced": 11
+      "reached": 168,
+      "produced": 12
     },
     "caseEndDetail": {
-      "reached": 167,
+      "reached": 168,
       "produced": 38
     },
     "upDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     }
   },
@@ -15218,13 +15210,13 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-17T04:22:26.839Z",
-      "lastAt": "2026-12-17T04:25:02.559Z",
+      "lastAt": "2026-12-17T04:26:54.779Z",
       "startDay": 170,
       "endDay": 170,
-      "beats": 3
+      "beats": 4
     }
   ],
-  "_sincePair": 23,
+  "_sincePair": 24,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -15233,35 +15225,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Keep your three paces and your silence; this answer is Motet's to give",
-      "summary": "Motet answered Ysenkar at the water: she leaves the fourth place empty, and Sol keeps it so at the sill. Ysenkar half-turned, said 'Then it was heard,' and faced the tide again. Maren kept her three paces and her silence throughout.",
-      "narration": "You hold your place. The shingle is cold through your boot soles, and the notebook stays shut under your arm. Marrow stands on foot beside you with its wings folded tight and does not make a sound.\n\nMotet lets her breath out slowly, the whole length of it, and the held shoulders come down. She does not look back at you. When she speaks, her voice is low and plain and pitched for six paces. \"I leave it empty. Six, and four, and the place after that, and nothing in it. I do not fill it with a word and I do not fill it with a number. It is the place you left, and I keep it where you left it.\" She stops, and the tide-wash slides up and draws back before she adds, \"Sol keeps it too, at the sill, and she stops where I stop. That is how it is carried now: two of us, one short.\"\n\nOn the flat rock, Ysenkar says nothing for the length of two waves. The salt-black coat does not move. Then her shoulders shift, a small settling, like a person who has set down something they had braced to be handed back. Her head turns a quarter way toward the land, and no farther. The cracked, even voice comes over her shoulder, the vowels flat and careful. \"Then it was heard.\" A gull works the wet edge behind her. She faces the water again, her hand open on her knee, and does not ask for anything else.",
-      "at": "2026-12-16T16:50:43.579Z",
-      "day": 9,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "ysenkar-vael",
-          "name": "Ysenkar Vael",
-          "said": "Ysenkar",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I step up beside Motet and stop there, no nearer the rock than she is. \"I'm Maren. I copied your ring, and I left your gap in it. I've one question, and then I'll be quiet. Does this have to be kept by somebody after you, or is it allowed to stop?\"",
       "summary": "At the shingle bend Maren introduced herself to Ysenkar, said she copied the ring and left the gap in it, and asked whether the keeping must pass on or may stop; Ysenkar answered that it is allowed to stop, and that a keeper after her is a kindness and no debt.",
@@ -15311,20 +15274,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 218,
-    "choices": 217,
-    "characterDeltas": 188,
-    "scene": 217,
-    "npcUpdates": 188,
+    "sceneSummary": 219,
+    "choices": 218,
+    "characterDeltas": 189,
+    "scene": 218,
+    "npcUpdates": 189,
     "codexUpdates": 107,
     "placeUpdates": 50,
-    "timeOps": 189,
-    "sceneEnded": 195,
-    "questUpdates": 77,
+    "timeOps": 190,
+    "sceneEnded": 196,
+    "questUpdates": 78,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 168,
+    "factUpdates": 169,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -15333,21 +15296,21 @@
     "moveTo": 29,
     "discovery": 1,
     "exchangeOps": 5,
-    "_tags": 171,
+    "_tags": 172,
     "ledgerEvents": 5,
     "_beats": 16,
-    "_order": 167,
-    "names": 129,
+    "_order": 168,
+    "names": 130,
     "debtOps": 1,
     "threadOps": 39,
-    "_suggest": 28,
+    "_suggest": 29,
     "gambitApt": 2,
     "deeds": 2,
     "offer": 1,
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 218,
+  "_opTurns": 219,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-17T04:22:27.583Z",
@@ -15461,7 +15424,7 @@
     "careful": 103,
     "study": 72,
     "scout": 25,
-    "travel": 48,
+    "travel": 49,
     "help": 40,
     "rapport": 23,
     "craft": 6,
@@ -15469,9 +15432,9 @@
     "obey": 1,
     "calm": 2,
     "defend": 1,
-    "negotiate": 20,
+    "negotiate": 21,
     "heal": 2,
-    "give": 6,
+    "give": 7,
     "rescue": 2,
     "investigate": 49,
     "discipline": 2,
@@ -15825,7 +15788,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 221,
+    "read": 222,
     "found": 2,
     "last": [
       {
@@ -15844,18 +15807,7 @@
       }
     ]
   },
-  "_exchangeReceipts": [
-    {
-      "op": "receive",
-      "ok": true,
-      "currency": "coin",
-      "amount": 4,
-      "regionId": "the_feeling_coast",
-      "origin": "paid",
-      "settled": true,
-      "said": "Received 4 old coin"
-    }
-  ],
+  "_exchangeReceipts": [],
   "customEncounters": {
     "re-re_raider_duel": {
       "schemaVersion": 1,
@@ -15912,47 +15864,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 197,
+    "asked": 198,
     "failed": 0,
-    "ms": 210464,
-    "read": 696838,
-    "wrote": 8582,
-    "gave": 1175,
-    "untold": 117,
+    "ms": 211370,
+    "read": 701585,
+    "wrote": 8619,
+    "gave": 1181,
+    "untold": 120,
     "over": 10,
     "last": [
-      {
-        "at": "2026-12-16T18:53:38.477Z",
-        "ms": 1105,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Sol Tidewell: knows the old counts name those who cross the reed-flats by number and end on a day's walk and the…"
-          },
-          {
-            "text": "Sol Tidewell told Maren that people who leave Wellspring by land and do not return by dusk go inland across the…"
-          },
-          {
-            "text": "Motet Tidewell: Said nothing while Sol named the Pale Reach; her hand tightened on the leaf and strap."
-          },
-          {
-            "text": "Motet Tidewell: Named the soundless gap at the arcade's far end as the road Maren has never drawn."
-          },
-          {
-            "text": "Sol Tidewell: Named the seam past the ledger desks, where the quiet wall tilts east, as the road the old counts all…"
-          },
-          {
-            "text": "Sol Tidewell said: \"The hand that tied the closed ring taught the old counts to three people: one is dead, one is Sol…"
-          },
-          {
-            "text": "The pre-hall sheet, read aloud, says the keeping was done once, whole, by one hand at a place with a hook and a pit; a…",
-            "untold": true
-          },
-          {
-            "text": "Motet Tidewell opened her hand on the high ledge and showed Maren the closed-ring leaf: below the drawn ring, crowded…"
-          }
-        ]
-      },
       {
         "at": "2026-12-16T18:54:28.220Z",
         "ms": 1517,
@@ -16098,6 +16018,34 @@
             "untold": true
           }
         ]
+      },
+      {
+        "at": "2026-12-17T04:26:37.993Z",
+        "ms": 906,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Maren ate bread with Aubade in silence at the chain-ferry apron, then slept beside the winch-post so she would be…"
+          },
+          {
+            "text": "Maren owes Pell Anselm two scrip for his open-end mend lesson, payable at first light the next day along with a…",
+            "untold": true
+          },
+          {
+            "text": "Aubade Rondel agreed to ferry Maren across the chain-ferry channel at first light the next day, day 6. That was kept…",
+            "untold": true
+          },
+          {
+            "text": "Aubade Rondel: Walked the shingle track with Maren, probing the footing, and paid her the four coin; the bowl and…"
+          },
+          {
+            "text": "Aubade Rondel paid Maren the four coin agreed for the drawn shingle track; the bowl and bread are owed on the near side."
+          },
+          {
+            "text": "Aubade Rondel would ferry Maren over on the next haul so she can walk the shingle track and draw it. That was kept…",
+            "untold": true
+          }
+        ]
       }
     ]
   },
@@ -16105,15 +16053,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
-  "_safeFor": 0,
+  "_ideaAgo": 4,
+  "_safeFor": 1,
   "_choiceFit": {
-    "turns": 198,
-    "choices": 749,
-    "fitting": 488,
+    "turns": 199,
+    "choices": 753,
+    "fitting": 490,
     "hardestFits": 158,
     "hard": 172,
-    "withCompany": 198,
+    "withCompany": 199,
     "theirs": 48,
     "reach": 6,
     "against": 4,
@@ -16649,7 +16597,16 @@
       "saw": [
         "aubade-rondel-ferryman",
         "marrow"
-      ]
+      ],
+      "came": "kept",
+      "on": {
+        "day": 9,
+        "how": "Aubade Rondel hauled the flat back to the near apron as the tide turned.",
+        "saw": [
+          "aubade-rondel-ferryman",
+          "marrow"
+        ]
+      }
     }
   ],
   "_continuity": {
@@ -16984,12 +16941,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 171,
+    "turns": 172,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 5,
         "came": 0,
         "chars": 521,
@@ -16997,8 +16954,8 @@
       },
       "CONTENT CEILING": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -17006,8 +16963,8 @@
       },
       "LOCATION": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 2,
         "came": 0,
         "chars": 905,
@@ -17015,8 +16972,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -17024,8 +16981,8 @@
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "place",
-        "sent": 140,
-        "against": 103,
+        "sent": 141,
+        "against": 104,
         "changed": 0,
         "came": 1,
         "chars": 260,
@@ -17042,8 +16999,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 2,
         "came": 0,
         "chars": 1028,
@@ -17051,8 +17008,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 4,
         "came": 0,
         "chars": 687,
@@ -17060,8 +17017,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "place",
-        "sent": 140,
-        "against": 103,
+        "sent": 141,
+        "against": 104,
         "changed": 0,
         "came": 1,
         "chars": 241,
@@ -17069,8 +17026,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 4,
         "came": 0,
         "chars": 573,
@@ -17078,8 +17035,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -17087,8 +17044,8 @@
       },
       "LORE": {
         "tier": "place",
-        "sent": 140,
-        "against": 103,
+        "sent": 141,
+        "against": 104,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -17096,8 +17053,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -17105,8 +17062,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -17114,8 +17071,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 2,
         "came": 0,
         "chars": 1713,
@@ -17123,8 +17080,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 2097,
@@ -17132,8 +17089,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 797,
@@ -17141,8 +17098,8 @@
       },
       "THE SEASON": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 224,
@@ -17150,8 +17107,8 @@
       },
       "MONEY": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 2,
         "came": 0,
         "chars": 303,
@@ -17159,8 +17116,8 @@
       },
       "ABILITY LAW": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 7,
         "came": 0,
         "chars": 14988,
@@ -17168,8 +17125,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "place",
-        "sent": 140,
-        "against": 103,
+        "sent": 141,
+        "against": 104,
         "changed": 0,
         "came": 1,
         "chars": 1178,
@@ -17177,8 +17134,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 6,
         "came": 0,
         "chars": 1306,
@@ -17186,8 +17143,8 @@
       },
       "THE PEOPLES": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -17195,8 +17152,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 2,
         "came": 0,
         "chars": 247,
@@ -17204,8 +17161,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 108,
         "came": 0,
         "chars": 10791,
@@ -17213,8 +17170,8 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 117,
         "came": 0,
         "chars": 1392,
@@ -17222,8 +17179,8 @@
       },
       "CODEX": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 107,
         "came": 0,
         "chars": 5579,
@@ -17231,8 +17188,8 @@
       },
       "LIVING WORLD": {
         "tier": "place",
-        "sent": 140,
-        "against": 103,
+        "sent": 141,
+        "against": 104,
         "changed": 4,
         "came": 1,
         "chars": 513,
@@ -17240,8 +17197,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -17249,8 +17206,8 @@
       },
       "PLACE HISTORY": {
         "tier": "scene",
-        "sent": 161,
-        "against": 121,
+        "sent": 162,
+        "against": 122,
         "changed": 52,
         "came": 1,
         "chars": 4809,
@@ -17258,8 +17215,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 2,
         "came": 0,
         "chars": 95,
@@ -17267,8 +17224,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "place",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 1,
         "came": 0,
         "chars": 1672,
@@ -17276,26 +17233,26 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 163,
-        "against": 120,
-        "changed": 119,
+        "sent": 164,
+        "against": 121,
+        "changed": 120,
         "came": 6,
-        "chars": 1064,
+        "chars": 1225,
         "row": "sceneState"
       },
       "SCENE PACING": {
         "tier": "now",
-        "sent": 54,
-        "against": 35,
-        "changed": 35,
+        "sent": 55,
+        "against": 36,
+        "changed": 36,
         "came": 11,
         "chars": 203,
         "row": "scenePacingDetail"
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 9,
         "came": 0,
         "chars": 2573,
@@ -17303,8 +17260,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 475,
@@ -17312,8 +17269,8 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 57,
-        "against": 44,
+        "sent": 58,
+        "against": 45,
         "changed": 34,
         "came": 1,
         "chars": 479,
@@ -17321,8 +17278,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -17339,8 +17296,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -17348,8 +17305,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 7,
         "came": 0,
         "chars": 939,
@@ -17366,8 +17323,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -17375,8 +17332,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 94,
         "came": 0,
         "chars": 14379,
@@ -17384,8 +17341,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 18,
         "came": 0,
         "chars": 5853,
@@ -17393,8 +17350,8 @@
       },
       "CHARACTER": {
         "tier": "character",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 124,
         "came": 0,
         "chars": 1660,
@@ -17402,8 +17359,8 @@
       },
       "CHRONICLE": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 11,
         "came": 0,
         "chars": 2735,
@@ -17411,34 +17368,34 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 163,
-        "against": 120,
-        "changed": 120,
+        "sent": 164,
+        "against": 121,
+        "changed": 121,
         "came": 6,
-        "chars": 4805,
+        "chars": 4688,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 171,
-        "against": 131,
-        "changed": 29,
+        "sent": 172,
+        "against": 132,
+        "changed": 30,
         "came": 0,
-        "chars": 682,
+        "chars": 680,
         "row": "worldCountLabel"
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 171,
-        "against": 131,
-        "changed": 131,
+        "sent": 172,
+        "against": 132,
+        "changed": 132,
         "came": 0,
-        "chars": 612
+        "chars": 615
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 98,
         "came": 0,
         "chars": 525,
@@ -17446,26 +17403,26 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 162,
-        "against": 118,
-        "changed": 118,
+        "sent": 163,
+        "against": 119,
+        "changed": 119,
         "came": 5,
-        "chars": 1933,
+        "chars": 1757,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 171,
-        "against": 131,
-        "changed": 24,
+        "sent": 172,
+        "against": 132,
+        "changed": 25,
         "came": 0,
-        "chars": 922,
+        "chars": 1229,
         "row": "comingDetail"
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 85,
         "came": 0,
         "chars": 2084,
@@ -17473,8 +17430,8 @@
       },
       "HOW THEY THINK": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 100,
         "came": 0,
         "chars": 1971,
@@ -17482,8 +17439,8 @@
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 131,
-        "against": 92,
+        "sent": 132,
+        "against": 93,
         "changed": 0,
         "came": 6,
         "chars": 406,
@@ -17491,8 +17448,8 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "scene",
-        "sent": 141,
-        "against": 104,
+        "sent": 142,
+        "against": 105,
         "changed": 40,
         "came": 9,
         "chars": 449,
@@ -17518,11 +17475,11 @@
       },
       "PLAYER'S EXACT WORDS": {
         "tier": "player",
-        "sent": 73,
+        "sent": 74,
         "against": 20,
         "changed": 20,
-        "came": 36,
-        "chars": 467,
+        "came": 37,
+        "chars": 400,
         "row": "exactWords"
       },
       "AN ENCOUNTER IS UPON YOU": {
@@ -17536,17 +17493,17 @@
       },
       "THE SHOPS HERE TODAY": {
         "tier": "player",
-        "sent": 11,
+        "sent": 12,
         "against": 4,
         "changed": 1,
-        "came": 4,
-        "chars": 567,
+        "came": 5,
+        "chars": 1122,
         "row": "waresDetail"
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "scene",
-        "sent": 166,
-        "against": 127,
+        "sent": 167,
+        "against": 128,
         "changed": 98,
         "came": 1,
         "chars": 5013,
@@ -17688,8 +17645,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 124,
-        "against": 94,
+        "sent": 125,
+        "against": 95,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -17733,8 +17690,8 @@
       },
       "TRADITION ARC": {
         "tier": "scene",
-        "sent": 82,
-        "against": 61,
+        "sent": 83,
+        "against": 62,
         "changed": 0,
         "came": 0,
         "chars": 1096,
@@ -17742,8 +17699,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "now",
-        "sent": 82,
-        "against": 61,
+        "sent": 83,
+        "against": 62,
         "changed": 3,
         "came": 0,
         "chars": 494,
@@ -17760,8 +17717,8 @@
       },
       "A JOURNEY IS PLANNED": {
         "tier": "scene",
-        "sent": 4,
-        "against": 2,
+        "sent": 5,
+        "against": 3,
         "changed": 0,
         "came": 1,
         "chars": 859,
@@ -17769,28 +17726,23 @@
       },
       "CHARACTER, NOW": {
         "tier": "now",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
         "chars": 270
       },
       "SINCE THIS SCENE BEGAN": {
         "tier": "now",
-        "sent": 2,
-        "against": 1,
-        "changed": 1,
+        "sent": 3,
+        "against": 2,
+        "changed": 2,
         "came": 1,
-        "chars": 13408,
+        "chars": 14588,
         "row": "legendsPursuableDetail"
       }
     },
     "runs": [
-      {
-        "chars": 120435,
-        "same": 54120,
-        "first": "COMPANIONS"
-      },
       {
         "chars": 119552,
         "same": 58092,
@@ -17985,6 +17937,11 @@
         "chars": 143283,
         "same": 119327,
         "first": "SINCE THIS SCENE BEGAN"
+      },
+      {
+        "chars": 146161,
+        "same": 119032,
+        "first": "SINCE THIS SCENE BEGAN"
       }
     ]
   },
@@ -17999,11 +17956,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 0,
-      "said": 0,
-      "bad": 0
-    },
     {
       "tagged": 0,
       "said": 0,
@@ -18265,6 +18217,14 @@
       "tagged": 3,
       "said": 3,
       "bad": 0
+    },
+    {
+      "tagged": 2,
+      "said": 3,
+      "bad": 0,
+      "bare": [
+        "Ysenkar"
+      ]
     }
   ],
   "_orderTrial": {
@@ -18301,13 +18261,14 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 3,
-        "costed": 3,
-        "plain": 26623,
+        "turns": 4,
+        "costed": 4,
+        "plain": 38034,
         "kept": 85911,
         "checked": 3,
-        "read": 171822,
-        "midCosted": 2
+        "read": 257733,
+        "midCosted": 3,
+        "money": 1
       }
     },
     "pairs": [
@@ -18902,7 +18863,7 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "is": "owed",
-      "on": true,
+      "on": false,
       "seen": 9
     },
     {
@@ -21099,11 +21060,6 @@
           "where": "The near end of the far track, below the landing."
         }
       ],
-      "back": {
-        "kind": "quest",
-        "id": "aubade-shingle-track",
-        "name": "The Washed Shingle Track"
-      },
       "why": "It is its own small matter, soon over, and it resolves without drawing anyone further into the larger story.",
       "herring": "Aubade's wary glances at the notebook make it seem he is hiding a reason the track must not be drawn.",
       "really": "He is only shy about paying a stranger before seeing the work; the wariness is ordinary caution about coin.",
@@ -21114,7 +21070,12 @@
         "days": 3
       },
       "since": 9,
-      "filed": 55
+      "filed": 55,
+      "was": {
+        "kind": "quest",
+        "id": "aubade-shingle-track",
+        "name": "The Washed Shingle Track"
+      }
     },
     {
       "id": "m90",
@@ -21125,14 +21086,26 @@
       "day": 9,
       "beats": 0,
       "at": "wellspring",
-      "on": true,
+      "on": false,
       "seen": 9,
       "is": "owed"
+    },
+    {
+      "id": "m91",
+      "ask": "Corvane's pre-hall sheets waiting for a fair copy",
+      "asks": [
+        "Corvane's pre-hall sheets waiting for a fair copy"
+      ],
+      "day": 9,
+      "beats": 0,
+      "at": "wellspring",
+      "on": true,
+      "seen": 9
     }
   ],
-  "_caseNo": 90,
+  "_caseNo": 91,
   "_wordsTold": {
-    "tellings": 167,
+    "tellings": 168,
     "said": 9,
     "bare": 9,
     "words": {
@@ -21196,12 +21169,11 @@
       },
       {
         "day": 9,
-        "open": 3,
-        "due": 2,
-        "waits": 1,
+        "open": 1,
+        "due": 1,
         "plans": 4,
-        "closed": 17,
-        "told": 5
+        "closed": 19,
+        "told": 4
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -21592,9 +21564,9 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 123,
+    "acts": 124,
     "sent": {
-      "scene": 115,
+      "scene": 116,
       "journey": 8
     },
     "unasked": 2
@@ -21627,10 +21599,11 @@
         "n": 0
       },
       "aubade-shingle-track": {
-        "n": 0
+        "n": 0,
+        "over": true
       }
     },
-    "n": 158,
+    "n": 159,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 160,
     "asked": 158,
@@ -22324,15 +22297,15 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "Brine Stair"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -22587,8 +22560,14 @@
       }
     }
   },
-  "_lastToldAt": 1797481502450,
+  "_lastToldAt": 1797481614654,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-169\" — not applied)"
-  ]
+  ],
+  "_moneyTold": {
+    "op": "pay",
+    "amount": 4,
+    "currency": "coin",
+    "words": "You count the four coin back into Aubade's palm one at a time and fold his fingers over them."
+  }
 }

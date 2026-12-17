@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 12,
-  "xp": 1160,
+  "xp": 1165,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -119,7 +119,7 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.06223623961869179,
+    "emotional_logical": 0.0691244276377572,
     "falsehood_truth": 0.28789726775959007,
     "concrete_abstract": 0.059484588589047094,
     "death_life": 0.09050714785049424,
@@ -134,7 +134,7 @@
   "maxHealth": 93,
   "health": 93,
   "maxEnergy": 187,
-  "energy": 179,
+  "energy": 174,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -176,6 +176,24 @@
         "travel"
       ],
       "consumable": false
+    },
+    {
+      "id": null,
+      "name": "Salt Fish and Bread",
+      "kind": "consumable",
+      "qty": 1,
+      "description": "A cloth of salt fish and the heel of a loaf from Corvane's desk, supper that can be carried.",
+      "effects": {
+        "energy": 15
+      },
+      "consumable": true,
+      "_contract": {
+        "verdict": "reject",
+        "missing": [
+          "id"
+        ],
+        "vague": []
+      }
     }
   ],
   "deeds": [
@@ -260,287 +278,16 @@
     "Maren sat on the shingle with Motet Tidewell and Marrow through the turn of the tide, notebook shut, asking and counting nothing.",
     "At the edge of the reeds Maren told Motet she would wait three paces back and not count; Motet chose her own moment and walked out onto the shingle toward the dark shape at the water, Maren and Marrow following.",
     "At the shingle bend Maren thanked Ysenkar and let Motet have her private word with her, then walked back with Motet and Marrow, over the chain ferry and along the strand road, to Sol at the Brine Stair sill.",
-    "Maren carried the bread to the Brine Stair, sat between Sol and Motet through the counting of the fourth band, and told them she will earn the horse tomorrow and leave the morning after; Motet pointed her to Corvane's desk at first light."
+    "Maren carried the bread to the Brine Stair, sat between Sol and Motet through the counting of the fourth band, and told them she will earn the horse tomorrow and leave the morning after; Motet pointed her to Corvane's desk at first light.",
+    "Maren paid out her scrip at the horse yard and secured a grey mare for first light, to ride to the Grief House."
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
-  "activeScene": {
-    "locationId": "wellspring",
-    "turns": [
-      {
-        "player": "Sit the night out on the sill with them, notebook shut, and leave at first light",
-        "summary": "Maren kept the night on the Brine Stair sill with Sol, Motet and Marrow, notebook shut, and rose at first grey to go to Corvane's desk.",
-        "narration": "You stay where you are. The lamps along the east stair burn down a finger's width and the tide sounds change under the steps. Sol counts once more, low, and stops at the fourth band by her own choice. Motet's hand lies open on the sill now, and her breathing slows until it matches the water. Marrow tucks its head under a wing on the stair rail and keeps one eye out. Your notebook stays shut in your lap. The Long Watch holds you easy against the cold stone, so that the hours pass without wearing on you.\n\nSomewhere past the middle of the night Motet's head tips against the doorframe and she sleeps, a thing you have not seen her do. Sol does not sleep. She sits with her flat hand on her knee and her bread still beside her, and when the lamp at the stair-foot gutters she gets up, trims it, and sits back down without a word. You ask nothing. Once she looks at you for a long moment and then looks away, and that is all that passes between you.\n\nThe sky over the water goes from black to the grey of wet slate. A ferry-bell rings once, far off at the landing: Aubade, starting his day. Motet wakes all at once, the way people do who sleep rarely, and straightens her robe. Sol's eyes go to you and stay there. \"Corvane will have his desk open,\" Motet says, rubbing her face. \"Ask him plainly where the sheets are, and tell him where you're going when he asks. He'll know if you leave it out.\" You fold the bread cloth and get to your feet. The first thing the morning asks of you is the arcade and its quiet wall.",
-        "degree": "success",
-        "at": "2026-12-17T06:21:21.636Z",
-        "day": 10
-      },
-      {
-        "player": "I walk up to the Public Arcade with Marrow and stand in front of Corvane's desk with both hands where he can see them. \"Good morning. I'm going to the Grief House tomorrow, by the strand road, and I'm five scrip short of a horse. Motet says you have pre-hall sheets that want a fair copy. I'll copy from now until the light goes. Is that worth five scrip and supper to you?\"",
-        "summary": "Maren asked Corvane Ledgerlow for a day's fair-copying for five scrip and supper; he agreed, with strict rules about broken words, and she sat down to begin.",
-        "narration": "The arcade is half-lit and nearly empty at this hour, Marrow pacing the floor a step behind you, claws ticking on the stone. Corvane is already seated at the low desk on the quiet wall, a stack of loose sheets squared at his elbow and a pen drying across the inkpot. You stop in front of him with both hands open at your sides and say it all: the Grief House, the strand road, the five scrip, the whole of the day.\n\nHe does not look up until you have finished. Then he lifts his eyes to your hands, your pack, the bird, in the order he would check a stranger's injuries, and sets the pen down. \"The Grief House.\" He says it flatly, but his thumb stops moving on the desk edge. \"Sol told you what the sheets are, I take it. Pre-hall hand. Nobody has fair-copied them in a generation, and the ones on top are going soft at the folds.\" He draws the top leaf off the stack, turns it to face you, and lays it down with a ruler beside it. \"Copy exactly what is there. Where a word is broken, leave it broken and mark the break; do not mend it, do not guess it. A guessed word in a fair copy becomes the word.\"\n\n\"Five scrip is what I would pay for a day's honest work, and supper comes with it. You will eat at this desk, not at mine.\" He sets a clean quire and a pen in front of you, then takes up his own and does not watch you begin. Marrow hops onto the desk's far corner and settles, an eye on the sheet, and the nib catches the first thread of grey light from the arcade's east door.",
-        "degree": "success",
-        "at": "2026-12-17T06:22:05.558Z",
-        "day": 10,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "corvane-ledgerlow",
-            "name": "Corvane Ledgerlow",
-            "said": "Corvane",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "I use Order-Sense to keep every line where the old hand put it, and I copy until the light goes: each break left broken and marked, nothing guessed. When I can't see the nib any more I square the copies on Corvane's desk, beside the sheets they came from, and let him check them against each other before he pays me.",
-        "summary": "Maren copied Corvane's pre-hall sheets through the day, leaving every break broken and marked; Corvane checked each copy against its original and paid her five scrip and supper.",
-        "narration": "You copy through the day by the arcade's slow light. Order-Sense gives you each sheet as a frame first (margin, line-run, the old hand's spacing) and you rule your quire to match before the nib touches it. Where a word is broken you leave it broken: a short bar of ink in the gap, the length of what the eye can still count, and a mark in the margin so no later reader mistakes it for yours. Marrow walks the desk edge twice, then settles on the far corner and watches the pen.\n\nThe light climbs the east door, flattens, and starts down the west pillars. Your hand cramps and you shake it out between sheets. When the nib begins to lose the line, you stop. You square the copies on Corvane's desk, each one laid beside the sheet it came from, and slide the stack across to him without a word.\n\nHe checks them as he checks everything, slowly, finger under each line, eyes going from your page to the old one and back. He stops at the first broken word and looks at the bar and the margin mark for a long moment. He does not say anything. At the third sheet he turns your copy a quarter-turn to the lamp, then turns it back. When he reaches the last page he squares the stack with both hands, opens the drawer, counts five scrip onto the desk, and sets a wrapped heel of bread and a folded cloth of salt fish beside them. \"The breaks are where they were,\" he says. That is all, and from him it is a good deal.",
-        "degree": "success",
-        "at": "2026-12-17T06:22:50.235Z",
-        "day": 10,
-        "names": [
-          {
-            "k": "p",
-            "id": "marrow",
-            "name": "Marrow",
-            "said": "Marrow"
-          },
-          {
-            "k": "p",
-            "id": "corvane-ledgerlow",
-            "name": "Corvane Ledgerlow",
-            "said": "Corvane",
-            "card": "npc"
-          }
-        ]
-      }
-    ],
-    "lastTurn": {
-      "narration": "You copy through the day by the arcade's slow light. Order-Sense gives you each sheet as a frame first (margin, line-run, the old hand's spacing) and you rule your quire to match before the nib touches it. Where a word is broken you leave it broken: a short bar of ink in the gap, the length of what the eye can still count, and a mark in the margin so no later reader mistakes it for yours. Marrow walks the desk edge twice, then settles on the far corner and watches the pen.\n\nThe light climbs the east door, flattens, and starts down the west pillars. Your hand cramps and you shake it out between sheets. When the nib begins to lose the line, you stop. You square the copies on Corvane's desk, each one laid beside the sheet it came from, and slide the stack across to him without a word.\n\nHe checks them as he checks everything, slowly, finger under each line, eyes going from your page to the old one and back. He stops at the first broken word and looks at the bar and the margin mark for a long moment. He does not say anything. At the third sheet he turns your copy a quarter-turn to the lamp, then turns it back. When he reaches the last page he squares the stack with both hands, opens the drawer, counts five scrip onto the desk, and sets a wrapped heel of bread and a folded cloth of salt fish beside them. \"The breaks are where they were,\" he says. That is all, and from him it is a good deal.\n\n*▲ Practiced — **Order-Sense** is fluent now (rank 2), earned through use.*",
-      "sceneSummary": "Maren copied Corvane's pre-hall sheets through the day, leaving every break broken and marked; Corvane checked each copy against its original and paid her five scrip and supper.",
-      "choices": [
-        {
-          "label": "Take the scrip and the supper, and ask Corvane which stable on the strand road hires a horse to somebody leaving at first light",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "difficulty": "very easy",
-          "against": null,
-          "intentTags": [
-            "negotiate",
-            "travel"
-          ],
-          "abilityId": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Carry the bread to the Brine Stair and eat it on the sill with Sol and Motet, telling them the horse is earned",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "difficulty": "very easy",
-          "against": null,
-          "intentTags": [
-            "help",
-            "travel"
-          ],
-          "abilityId": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Offer to leave Corvane a second copy of the whole set, drawn so the breaks can be matched to the old hand's own spacing, before you go",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "difficulty": "normal",
-          "against": null,
-          "intentTags": [
-            "craft",
-            "plan"
-          ],
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
-          "craftOff": "pattern_sense",
-          "_n": 3
-        },
-        {
-          "label": "Ask Corvane to lay the copied line about the one kept beside the original a last time, and read it aloud to him so he can hear whether it still says 'told'",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "difficulty": "hard",
-          "against": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Corvane Ledgerlow",
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0
-      },
-      "ledgerEvents": [],
-      "questUpdates": [],
-      "exchangeOps": [
-        {
-          "op": "receive",
-          "amount": 5,
-          "currency": "scrip",
-          "regionId": "the_feeling_coast",
-          "with": "corvane-ledgerlow",
-          "origin": "paid"
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "came",
-          "id": "due-19",
-          "kept": "kept",
-          "how": "Corvane Ledgerlow checked Maren's fair copies against the originals at the end of the day and paid her five scrip and supper at his desk."
-        },
-        {
-          "op": "add",
-          "text": "Maren fair-copied Corvane Ledgerlow's pre-hall sheets in one day, leaving every broken word broken and marked in the margin; Corvane checked each copy against its original and found the breaks where they were.",
-          "by": "Maren Tollaway",
-          "to": "the pre-hall sheets",
-          "at": "The Ledger Desks"
-        }
-      ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "corvane-ledgerlow",
-          "here": true,
-          "note": "Checked Maren's copies line by line against the originals, said the breaks were where they were, and paid her five scrip and supper.",
-          "learned": [
-            "Maren leaves every break broken and marked, and guesses nothing."
-          ],
-          "skillsObserved": [
-            "careful comparison of hands"
-          ],
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "Corvane wants the old sheets copied exactly, with no word mended or guessed.",
-            "did": "you copied a full day's sheets, left every break broken and marked, and let him check them against the originals before he paid you."
-          }
-        }
-      ],
-      "scene": {
-        "setting": "The Public Arcade of Wellspring at the end of the day, at Corvane Ledgerlow's low desk on the quiet wall; the light is going down the west pillars and the arcade is emptying.",
-        "room": "The Ledger Desks",
-        "npcsPresent": [
-          {
-            "name": "Corvane Ledgerlow",
-            "state": "seated at his desk, squaring the checked stack, scrip and a wrapped supper laid out beside it"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on the far corner of the desk, watching the pen"
-          }
-        ],
-        "objects": [
-          "the original pre-hall sheets",
-          "Maren's fair copies, squared beside them",
-          "five scrip",
-          "a heel of bread and a cloth of salt fish",
-          "the inkpot and pen"
-        ],
-        "threads": [
-          "Maren leaves for the Grief House the morning after tomorrow"
-        ]
-      },
-      "timeOps": {
-        "hoursPassed": 9,
-        "why": "a full day's fair-copying at Corvane's desk, from first light until the light went"
-      },
-      "codexUpdates": [],
-      "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "corvane-ledgerlow",
-          "name": "Corvane Ledgerlow",
-          "said": "Corvane",
-          "card": "npc"
-        }
-      ],
-      "_order": "scene",
-      "_tags": {
-        "tagged": 2,
-        "said": 2,
-        "bare": [],
-        "bad": 0
-      }
-    },
-    "sceneState": {
-      "setting": "The Public Arcade of Wellspring at the end of the day, at Corvane Ledgerlow's low desk on the quiet wall; the light is going down the west pillars and the arcade is emptying.",
-      "room": "The Ledger Desks",
-      "npcsPresent": [
-        {
-          "name": "Corvane Ledgerlow",
-          "state": "seated at his desk, squaring the checked stack, scrip and a wrapped supper laid out beside it"
-        },
-        {
-          "name": "Marrow",
-          "state": "perched on the far corner of the desk, watching the pen"
-        }
-      ],
-      "objects": [
-        "the original pre-hall sheets",
-        "Maren's fair copies, squared beside them",
-        "five scrip",
-        "a heel of bread and a cloth of salt fish",
-        "the inkpot and pen"
-      ],
-      "threads": [
-        "Maren leaves for the Grief House the morning after tomorrow"
-      ]
-    },
-    "beats": 3,
-    "subPlace": {
-      "slug": "the-ledger-desks",
-      "name": "The Ledger Desks",
-      "day": 10
-    }
-  },
+  "activeScene": null,
   "clock": {
     "schemaVersion": 1,
     "day": 10,
-    "hour": 15,
+    "hour": 16,
     "realAnchor": null,
     "part": 0.75
   },
@@ -1186,7 +933,6 @@
       },
       "relationship": -1,
       "history": [
-        "[d7] Laid the sheet beside the drawing, compared hook and script, and honestly could not say one hand made both; offered to read the page aloud instead.",
         "[d7] Read the pre-hall sheet aloud while Maren wrote it down; he stopped before the unfinished last word.",
         "[d7] Read the broken last word from the writer's letter-habits as 'told'; refused to write it in; judged the break deliberate.",
         "[d7] Heard Marrow's answer, set down his pen, and began to doubt that the second keeper's silence was a kindness.",
@@ -1195,17 +941,18 @@
         "[d7] Declined to carry the sheet to the chamber and read the line aloud there; kept the page square under his hands and told Maren to carry it herself.",
         "[d9] Motet has told Maren to ask him plainly at first light and to tell him where she is going.",
         "[d10] Agreed to pay Maren five scrip and supper for a day's fair-copying of the pre-hall sheets, with the rule that broken words stay broken and marked.",
-        "[d10] Checked Maren's copies line by line against the originals, said the breaks were where they were, and paid her five scrip and supper."
+        "[d10] Checked Maren's copies line by line against the originals, said the breaks were where they were, and paid her five scrip and supper.",
+        "[d10] Paid Maren and sent her off with her supper; he went back to his sheets."
       ],
       "knownFacts": [
-        "The sheet names a keeping done once, whole, by one hand, and a second hand meant to stay and count one short",
         "The one kept in the chamber may never have been told it is not alone",
         "The one kept in the chamber has been tended in two places and never spoken to; the rule to count one short may have been a rule about silence.",
         "The line says the kept one is 'never told it is alone', and he took that for mercy and now thinks it may be only a rule",
         "taught Ysenkar to ask what the count is for nineteen years ago",
         "she wrote the sheet down while he read it and never asked for the last word",
         "knows Maren is going to the Grief House by the strand road and is five scrip short of a horse",
-        "Maren leaves every break broken and marked, and guesses nothing."
+        "Maren leaves every break broken and marked, and guesses nothing.",
+        "Maren took the scrip to the horse yard"
       ],
       "skillsObserved": [
         "reads a stranger's injuries and pack at a glance",
@@ -1984,13 +1731,51 @@
           }
         ]
       }
+    },
+    "wellspring-yard-keeper": {
+      "id": "wellspring-yard-keeper",
+      "name": "Hesper Marlowe Dunn",
+      "role": "yard-keeper",
+      "title": "Keeper of the Wellspring horse yard",
+      "description": "A heavy woman in a tide-grey coat who counts hay bales and keeps hire accounts on a slate.",
+      "firstMet": {
+        "locationId": "wellspring",
+        "day": 10,
+        "worldDay": 170
+      },
+      "mintedWorldDay": 170,
+      "relationship": 0,
+      "history": [
+        "[d10] Hired Maren the grey mare for thirteen scrip, on her word and Corvane's clean scrip, to be saddled at first light."
+      ],
+      "knownFacts": [
+        "Maren is bound for the Grief House",
+        "Maren is good for the hire because Corvane Ledgerlow's scrip is clean"
+      ],
+      "skillsObserved": [
+        "reads a traveller's means and word at a glance"
+      ],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 52,
+      "statusNote": "at the horse yard, has hired Maren the grey mare for first light",
+      "domains": {
+        "primary": "threnodist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "wellspring",
+        "day": 10
+      },
+      "met": 1
     }
   },
   "placeMemory": {
     "wellspring": {
       "visits": 2,
       "notes": [
-        "[d8] A flight of shallow cut steps climbs from the notch above the salt-works to a high ledge; the oldest mark is cut a second time there.",
         "[d8] Marrow read the second hook-and-pit mark on the high ledge: set whole, meant to be found by the next to come.",
         "[d8] The track from the high ledge runs round the hill's shoulder to a second shelf holding a cairn, a third hook-and-pit mark and a worn leather strap.",
         "[d8] The second shelf holds a buckled leather strap laid square to the third hook-and-pit mark at the cairn's foot; Maren has handled and replaced it.",
@@ -2001,7 +1786,8 @@
         "[d8] The buried path from the rib of old stone runs on down the cold side of the hill, marked by a dressed palm-sized stone in the gully wall, to a broken shelf above a scree fan where the trail goes under an older fall.",
         "[d8] The gap in the old wall on the Broken Shelf is a deliberate seal of newer stone over a threshold-laid cord and a hook-and-pit mark.",
         "[d8] Maren left the sealed gap on the Broken Shelf unopened on day 8 and reported it to Motet Tidewell on the high ledge.",
-        "[d9] Maren learned of an inland road across the reed-flats to the Pale Reach, a day's walk past the reeds, from Sol Tidewell."
+        "[d9] Maren learned of an inland road across the reed-flats to the Pale Reach, a day's walk past the reeds, from Sol Tidewell.",
+        "[d10] The Wellspring horse yard lies past the east stair; a yard-keeper there hires out horses at first light for scrip, taking a name left at the Halls as surety."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -2168,12 +1954,20 @@
           "lastSeen": 9,
           "visited": false,
           "note": "A hard grey plain a day's walk inland past the reed-flats, where the old counts say those who leave and do not return are kept."
+        },
+        "the-horse-yard": {
+          "name": "The Horse Yard",
+          "parentId": "wellspring",
+          "day": 10,
+          "lastSeen": 10,
+          "visited": true,
+          "note": "A muddy rail-and-lean-to yard past the east stair where Wellspring hires out its horses."
         }
       },
       "lastEntered": {
-        "slug": "the-brine-stair",
-        "name": "The Brine Stair",
-        "day": 9
+        "slug": "the-horse-yard",
+        "name": "The Horse Yard",
+        "day": 10
       },
       "vectorsKnown": [
         "emotional_logical",
@@ -4687,7 +4481,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 94,
+    "turnsSinceOffer": 95,
     "offscreenCursor": 1,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10275,6 +10069,19 @@
         "createdDay": 9,
         "entityId": "person-d64cc46f179b367f",
         "updatedDay": 9
+      },
+      "wellspring-yard-keeper": {
+        "id": "wellspring-yard-keeper",
+        "label": "Hesper Marlowe Dunn",
+        "kind": "person",
+        "facts": [
+          "[d10] yard-keeper"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 10,
+        "entityId": "wellspring-yard-keeper",
+        "updatedDay": 10
       }
     }
   },
@@ -10894,18 +10701,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.913353167250428,
-    "risky": 0.9367975692887966,
-    "social": 27.575709398343083,
-    "cautious": 14.51314491763705,
-    "strategic": 6.0873647851572406,
-    "generous": 9.501684549212255,
-    "craft": 2.2908266802638435,
-    "carousing": 0.03446169010689301,
-    "patient": 1.2976791125033873,
-    "devotion": 0.10574617577550059,
-    "amorous": 0.6541510748043597,
-    "physical": 0.10774724674045444
+    "cerebral": 19.415519338069167,
+    "risky": 0.9133776300565767,
+    "social": 28.886316663384505,
+    "cautious": 14.150316294696124,
+    "strategic": 5.93518066552831,
+    "generous": 9.264142435481949,
+    "craft": 2.2335560132572474,
+    "carousing": 0.033600147854220684,
+    "patient": 1.2652371346908027,
+    "devotion": 0.10310252138111307,
+    "amorous": 0.6377972979342508,
+    "physical": 0.10505356557194308
   },
   "aptitudes": [
     "silver_tongue",
@@ -10916,7 +10723,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 221,
+  "actionCount": 222,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10979,7 +10786,7 @@
     "paper": 0,
     "marks": 0,
     "scrip": {
-      "the_feeling_coast": 13.08
+      "the_feeling_coast": 0.08000000000000007
     }
   },
   "gallery": [
@@ -11218,8 +11025,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797488570236,
-  "rev": 980,
+  "updatedAt": 1797488615096,
+  "rev": 983,
   "corrections": [
     {
       "kind": "purse",
@@ -14526,571 +14333,584 @@
         "corvane-ledgerlow",
         "marrow"
       ]
+    },
+    {
+      "id": "f207",
+      "text": "The yard-keeper at Wellspring's horse yard hired Maren Tollaway a grey mare with a white blaze for thirteen scrip, to be saddled at first light tomorrow, on condition that a name is left at the Halls and the mare comes back.",
+      "day": 10,
+      "subjectId": null,
+      "by": "Hesper Marlowe Dunn",
+      "to": "Maren Tollaway",
+      "at": "The Horse Yard",
+      "saw": [
+        "marrow",
+        "wellspring-yard-keeper"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 230
+    "the_feeling_coast": 231
   },
   "_promptRows": {
     "character": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "location": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "region": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "mapHere": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "groundDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "seats": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "lore": {
-      "reached": 230,
-      "produced": 199
+      "reached": 231,
+      "produced": 200
     },
     "traditionMotiveDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "sheetsDetail": {
-      "reached": 230,
-      "produced": 176
+      "reached": 231,
+      "produced": 177
     },
     "rules": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "recentTurns": {
-      "reached": 230,
-      "produced": 218
+      "reached": 231,
+      "produced": 219
     },
     "timeLabel": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "npcRegistryDetail": {
-      "reached": 230,
-      "produced": 229
+      "reached": 231,
+      "produced": 230
     },
     "mintedUnmetDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 230,
-      "produced": 166
+      "reached": 231,
+      "produced": 167
     },
     "traditionVocab": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "standingDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "recalledDetail": {
-      "reached": 230,
-      "produced": 13
+      "reached": 231,
+      "produced": 14
     },
     "bearingsDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "caravansDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "presenceDetail": {
-      "reached": 230,
-      "produced": 105
+      "reached": 231,
+      "produced": 106
     },
     "worthHereDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "sceneState": {
-      "reached": 230,
-      "produced": 218
+      "reached": 231,
+      "produced": 219
     },
     "holdingsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "archDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "debtsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "questsDetail": {
-      "reached": 230,
-      "produced": 116
+      "reached": 231,
+      "produced": 117
     },
     "structuredQuestsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 107
     },
     "traditionArcDetail": {
-      "reached": 230,
-      "produced": 87
+      "reached": 231,
+      "produced": 88
     },
     "npcErrandsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "companionsDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "placeMemoryDetail": {
-      "reached": 230,
-      "produced": 219
+      "reached": 231,
+      "produced": 220
     },
     "agesMissingDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 86
     },
     "newsDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "worldArcsDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "legendsPursuableDetail": {
-      "reached": 230,
-      "produced": 7
+      "reached": 231,
+      "produced": 8
     },
     "wakesDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "reachableDeadDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 34
     },
     "undeadDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "resolution": {
-      "reached": 230,
-      "produced": 221
+      "reached": 231,
+      "produced": 222
     },
     "playerInput": {
-      "reached": 230,
+      "reached": 231,
       "produced": 9
     },
     "exactWords": {
-      "reached": 230,
-      "produced": 85
+      "reached": 231,
+      "produced": 86
     },
     "travelDirective": {
-      "reached": 230,
-      "produced": 5
+      "reached": 231,
+      "produced": 6
     },
     "itemAdvance": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 21
     },
     "encounterOfferDetail": {
-      "reached": 230,
-      "produced": 17
+      "reached": 231,
+      "produced": 18
     },
     "fightFramingDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 2
     },
     "offerDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 85
     },
     "teacherOfferDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 61
     },
     "pairDetail": {
-      "reached": 230,
-      "produced": 179
+      "reached": 231,
+      "produced": 180
     },
     "heldDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 8
     },
     "placeSlipDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 3
     },
     "factsDetail": {
-      "reached": 230,
-      "produced": 219
+      "reached": 231,
+      "produced": 220
     },
     "claimsDetail": {
-      "reached": 230,
-      "produced": 195
+      "reached": 231,
+      "produced": 196
     },
     "evolvedItemsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "perilNote": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 230,
-      "produced": 129
+      "reached": 231,
+      "produced": 130
     },
     "bookkeepingRestate": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 230,
-      "produced": 229
+      "reached": 231,
+      "produced": 230
     },
     "heldMeetDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 230,
-      "produced": 87
+      "reached": 231,
+      "produced": 88
     },
     "repairPanelDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "teacherDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "availableEncounters": {
-      "reached": 230,
-      "produced": 224
+      "reached": 231,
+      "produced": 225
     },
     "partyDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "registerDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "legendDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 230,
-      "produced": 175
+      "reached": 231,
+      "produced": 176
     },
     "assignmentsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "schoolsDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "sharedCanonDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "wishesDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 230,
-      "produced": 9
+      "reached": 231,
+      "produced": 10
     },
     "journeyUnderwayDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 230,
-      "produced": 199
+      "reached": 231,
+      "produced": 200
     },
     "benchDetail": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "housesHereDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 230,
-      "produced": 230
+      "reached": 231,
+      "produced": 231
     },
     "jobsDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 230,
+      "reached": 231,
       "produced": 78
     },
     "lastSceneDetail": {
-      "reached": 222,
+      "reached": 223,
       "produced": 11
     },
     "npcMindDetail": {
-      "reached": 222,
+      "reached": 223,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 222,
-      "produced": 222
+      "reached": 223,
+      "produced": 223
     },
     "askAlongDetail": {
-      "reached": 222,
+      "reached": 223,
       "produced": 6
     },
     "truthsDetail": {
-      "reached": 215,
+      "reached": 216,
       "produced": 202
     },
     "choiceWaysDetail": {
-      "reached": 207,
-      "produced": 207
+      "reached": 208,
+      "produced": 208
     },
     "mindHeldDetail": {
-      "reached": 207,
+      "reached": 208,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 202,
+      "reached": 203,
       "produced": 2
     },
     "framesUsedDetail": {
-      "reached": 202,
+      "reached": 203,
       "produced": 9
     },
     "notSeenDetail": {
-      "reached": 202,
-      "produced": 197
+      "reached": 203,
+      "produced": 198
     },
     "comingDetail": {
-      "reached": 197,
-      "produced": 196
+      "reached": 198,
+      "produced": 197
     },
     "foeMindDetail": {
-      "reached": 197,
+      "reached": 198,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 197,
+      "reached": 198,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 194,
+      "reached": 195,
       "produced": 4
     },
     "whichOneDetail": {
-      "reached": 176,
+      "reached": 177,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 172,
+      "reached": 173,
       "produced": 6
     },
     "caseDetail": {
-      "reached": 172,
-      "produced": 171
+      "reached": 173,
+      "produced": 172
     },
     "caseNewsDetail": {
-      "reached": 172,
-      "produced": 15
+      "reached": 173,
+      "produced": 16
     },
     "backDetail": {
-      "reached": 172,
+      "reached": 173,
       "produced": 2
     },
     "waresDetail": {
-      "reached": 172,
+      "reached": 173,
       "produced": 12
     },
     "caseEndDetail": {
-      "reached": 172,
+      "reached": 173,
       "produced": 38
     },
     "upDetail": {
-      "reached": 13,
-      "produced": 3
+      "reached": 14,
+      "produced": 4
     }
   },
   "localLayouts": {
@@ -15227,13 +15047,13 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-17T04:22:26.839Z",
-      "lastAt": "2026-12-17T06:22:50.035Z",
+      "lastAt": "2026-12-17T06:23:34.832Z",
       "startDay": 170,
       "endDay": 170,
-      "beats": 8
+      "beats": 9
     }
   ],
-  "_sincePair": 28,
+  "_sincePair": 29,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -15242,36 +15062,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "\"Those are both inside the walls,\" I say, and smile, and write them down anyway. \"I mean out, Sol. Past the last sheds, a day or more. When somebody leaves Wellspring by land and doesn't come back by dusk, where have they gone?\"",
-      "summary": "Maren pressed Sol past the walls for where those who leave Wellspring by land and never return have gone; Sol named the inland road across the reed-flats to the Pale Reach, a day's walk past the reeds.",
-      "narration": "Sol laughs, short and dry, the first laugh you have had out of her, and her thumb comes off the fourth band. \"Inside the walls. Yes. Put that way, it is.\" She looks past you down the length of the stair, toward the sheds and the reeds beyond them, and answers like someone who has counted it before. \"People who leave by land go three ways. Most take the strand road to the salt-flats and the coast towns, and they come back or they send word. Some go up through the notch and the hill villages and take a season. And a few go inland across the reed-flats and don't come back by dusk or by any dusk. Those are the ones the old counts mention by number and never by name.\"\n\nYou ask what the counts say about where. Sol turns the cord once on her wrist. \"One day out, the reeds give way to a hard grey plain the fishers call the Pale Reach. That's the way the quarter turns its head when it says someone has gone far. The count ends on a day's walk and a line: kept past the reeds. It doesn't say by whom.\" Motet, on the step below, does not look up, but her hand tightens on the leaf and strap under her arm. You write the Pale Reach and a day's walk past the reeds on the clean page, and Marrow shifts on the stone and watches the ink go down.",
-      "degree": "success",
-      "at": "2026-12-16T18:52:59.966Z",
-      "day": 9,
-      "names": [
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ]
-    },
     {
       "player": "\"The Pale Reach can wait for somebody braver.\" I turn the pencil round. \"There's one place I was told about as a child and have never seen drawn: the Grief House. My people built it. Is it by land from here, Sol, and how far?\"",
       "summary": "Maren asks Sol about the Grief House; Sol says it lies about nineteen days outward and spinward, that no one she knows has walked it, and that the old counts do not end toward it.",
@@ -15445,36 +15235,114 @@
         }
       ],
       "over": "Wellspring"
+    },
+    {
+      "player": "Sit the night out on the sill with them, notebook shut, and leave at first light",
+      "summary": "Maren kept the night on the Brine Stair sill with Sol, Motet and Marrow, notebook shut, and rose at first grey to go to Corvane's desk.",
+      "narration": "You stay where you are. The lamps along the east stair burn down a finger's width and the tide sounds change under the steps. Sol counts once more, low, and stops at the fourth band by her own choice. Motet's hand lies open on the sill now, and her breathing slows until it matches the water. Marrow tucks its head under a wing on the stair rail and keeps one eye out. Your notebook stays shut in your lap. The Long Watch holds you easy against the cold stone, so that the hours pass without wearing on you.\n\nSomewhere past the middle of the night Motet's head tips against the doorframe and she sleeps, a thing you have not seen her do. Sol does not sleep. She sits with her flat hand on her knee and her bread still beside her, and when the lamp at the stair-foot gutters she gets up, trims it, and sits back down without a word. You ask nothing. Once she looks at you for a long moment and then looks away, and that is all that passes between you.\n\nThe sky over the water goes from black to the grey of wet slate. A ferry-bell rings once, far off at the landing: Aubade, starting his day. Motet wakes all at once, the way people do who sleep rarely, and straightens her robe. Sol's eyes go to you and stay there. \"Corvane will have his desk open,\" Motet says, rubbing her face. \"Ask him plainly where the sheets are, and tell him where you're going when he asks. He'll know if you leave it out.\" You fold the bread cloth and get to your feet. The first thing the morning asks of you is the arcade and its quiet wall.",
+      "degree": "success",
+      "at": "2026-12-17T06:21:21.636Z",
+      "day": 10
+    },
+    {
+      "player": "I walk up to the Public Arcade with Marrow and stand in front of Corvane's desk with both hands where he can see them. \"Good morning. I'm going to the Grief House tomorrow, by the strand road, and I'm five scrip short of a horse. Motet says you have pre-hall sheets that want a fair copy. I'll copy from now until the light goes. Is that worth five scrip and supper to you?\"",
+      "summary": "Maren asked Corvane Ledgerlow for a day's fair-copying for five scrip and supper; he agreed, with strict rules about broken words, and she sat down to begin.",
+      "narration": "The arcade is half-lit and nearly empty at this hour, Marrow pacing the floor a step behind you, claws ticking on the stone. Corvane is already seated at the low desk on the quiet wall, a stack of loose sheets squared at his elbow and a pen drying across the inkpot. You stop in front of him with both hands open at your sides and say it all: the Grief House, the strand road, the five scrip, the whole of the day.\n\nHe does not look up until you have finished. Then he lifts his eyes to your hands, your pack, the bird, in the order he would check a stranger's injuries, and sets the pen down. \"The Grief House.\" He says it flatly, but his thumb stops moving on the desk edge. \"Sol told you what the sheets are, I take it. Pre-hall hand. Nobody has fair-copied them in a generation, and the ones on top are going soft at the folds.\" He draws the top leaf off the stack, turns it to face you, and lays it down with a ruler beside it. \"Copy exactly what is there. Where a word is broken, leave it broken and mark the break; do not mend it, do not guess it. A guessed word in a fair copy becomes the word.\"\n\n\"Five scrip is what I would pay for a day's honest work, and supper comes with it. You will eat at this desk, not at mine.\" He sets a clean quire and a pen in front of you, then takes up his own and does not watch you begin. Marrow hops onto the desk's far corner and settles, an eye on the sheet, and the nib catches the first thread of grey light from the arcade's east door.",
+      "degree": "success",
+      "at": "2026-12-17T06:22:05.558Z",
+      "day": 10,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "I use Order-Sense to keep every line where the old hand put it, and I copy until the light goes: each break left broken and marked, nothing guessed. When I can't see the nib any more I square the copies on Corvane's desk, beside the sheets they came from, and let him check them against each other before he pays me.",
+      "summary": "Maren copied Corvane's pre-hall sheets through the day, leaving every break broken and marked; Corvane checked each copy against its original and paid her five scrip and supper.",
+      "narration": "You copy through the day by the arcade's slow light. Order-Sense gives you each sheet as a frame first (margin, line-run, the old hand's spacing) and you rule your quire to match before the nib touches it. Where a word is broken you leave it broken: a short bar of ink in the gap, the length of what the eye can still count, and a mark in the margin so no later reader mistakes it for yours. Marrow walks the desk edge twice, then settles on the far corner and watches the pen.\n\nThe light climbs the east door, flattens, and starts down the west pillars. Your hand cramps and you shake it out between sheets. When the nib begins to lose the line, you stop. You square the copies on Corvane's desk, each one laid beside the sheet it came from, and slide the stack across to him without a word.\n\nHe checks them as he checks everything, slowly, finger under each line, eyes going from your page to the old one and back. He stops at the first broken word and looks at the bar and the margin mark for a long moment. He does not say anything. At the third sheet he turns your copy a quarter-turn to the lamp, then turns it back. When he reaches the last page he squares the stack with both hands, opens the drawer, counts five scrip onto the desk, and sets a wrapped heel of bread and a folded cloth of salt fish beside them. \"The breaks are where they were,\" he says. That is all, and from him it is a good deal.",
+      "degree": "success",
+      "at": "2026-12-17T06:22:50.235Z",
+      "day": 10,
+      "names": [
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "I thank him, take the scrip and the supper, and walk with Marrow to the yard where Wellspring hires out its horses. I count my scrip onto the rail in front of whoever keeps it. \"Thirteen and a bit. It's all I have, and I know a hire to the Grief House is thirteen and a third. Will you let me have a horse for this, at first light?\"",
+      "summary": "Maren paid out her scrip at the horse yard and secured a grey mare for first light, to ride to the Grief House.",
+      "narration": "You thank Corvane, fold the five scrip into your sleeve beside the rest and take the cloth of salt fish and the heel of bread. He nods once, already drawing the next sheet toward him, and does not look up again. Marrow hops from the desk corner to your shoulder, and you cross the arcade with the last of the light coming flat between the pillars.\n\nThe horse yard lies past the east stair, a muddy rectangle of rails and a sagging lean-to, with four horses nosing at a trough and a heavy woman in a tide-grey coat counting hay bales into a stack. You wait until she turns, then lay your scrip on the top rail in a row and count it aloud: thirteen and a bit. \"It's all I have, and I know a hire to the Grief House is thirteen and a third. Will you let me have a horse for this, at first light?\"\n\nThe yard-keeper looks at the coins and then at you, at the pack, at the bird on your shoulder. She says the rate is the rate, and she has turned travellers down for less. Then she pushes the odd coin back along the rail with one finger and tells you a hire has to come back, so she will want a name left at the Halls and a hand that has kept its word on the sheet. She says she knows Corvane's desk, and that his scrip is clean. You say yes to all of it, and she sweeps the row of coin into her palm, marks a slate by the lean-to door, and points to a lean grey mare with a white blaze. It will be saddled at first light, she says, and you will not be early.\n\nThe mare lifts her head to look at you and goes back to the trough. Behind you the arcade bells begin the evening count, and the horse yard smells of wet straw and salt. You have a horse for tomorrow, and a night to spend. The Brine Stair is a short walk away, and Sol and Motet will have the sill by now.\n\n*✦ Salt Fish and Bread — added to your pack.*",
+      "degree": "success",
+      "at": "2026-12-17T06:23:35.096Z",
+      "day": 10,
+      "names": [
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ],
+      "over": "Wellspring"
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 223,
-    "choices": 222,
-    "characterDeltas": 193,
-    "scene": 222,
-    "npcUpdates": 193,
+    "sceneSummary": 224,
+    "choices": 223,
+    "characterDeltas": 194,
+    "scene": 223,
+    "npcUpdates": 194,
     "codexUpdates": 107,
-    "placeUpdates": 50,
-    "timeOps": 194,
-    "sceneEnded": 199,
+    "placeUpdates": 51,
+    "timeOps": 195,
+    "sceneEnded": 200,
     "questUpdates": 79,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 173,
+    "factUpdates": 174,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 9,
-    "moveTo": 29,
+    "moveTo": 30,
     "discovery": 1,
-    "exchangeOps": 6,
-    "_tags": 176,
+    "exchangeOps": 7,
+    "_tags": 177,
     "ledgerEvents": 5,
-    "_beats": 17,
-    "_order": 172,
-    "names": 133,
+    "_beats": 18,
+    "_order": 173,
+    "names": 134,
     "debtOps": 1,
     "threadOps": 39,
     "_suggest": 30,
@@ -15484,7 +15352,7 @@
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 223,
+  "_opTurns": 224,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-17T06:21:22.969Z",
@@ -15594,11 +15462,11 @@
     ]
   },
   "skillUses": {
-    "persuade": 54,
+    "persuade": 55,
     "careful": 105,
     "study": 73,
     "scout": 25,
-    "travel": 50,
+    "travel": 51,
     "help": 40,
     "rapport": 25,
     "craft": 6,
@@ -15606,7 +15474,7 @@
     "obey": 1,
     "calm": 2,
     "defend": 1,
-    "negotiate": 22,
+    "negotiate": 23,
     "heal": 2,
     "give": 7,
     "rescue": 2,
@@ -15963,7 +15831,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 226,
+    "read": 227,
     "found": 2,
     "last": [
       {
@@ -15984,14 +15852,13 @@
   },
   "_exchangeReceipts": [
     {
-      "op": "receive",
+      "op": "pay",
       "ok": true,
       "currency": "scrip",
-      "amount": 5,
+      "amount": 13,
       "regionId": "the_feeling_coast",
-      "origin": "paid",
       "settled": true,
-      "said": "Received 5 Feeling Coast scrip"
+      "said": "Paid 13 Feeling Coast scrip to the yard-keeper"
     }
   ],
   "customEncounters": {
@@ -16276,15 +16143,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
+  "_ideaAgo": 4,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 203,
-    "choices": 768,
-    "fitting": 502,
-    "hardestFits": 161,
-    "hard": 175,
-    "withCompany": 203,
+    "turns": 204,
+    "choices": 772,
+    "fitting": 505,
+    "hardestFits": 162,
+    "hard": 176,
+    "withCompany": 204,
     "theirs": 49,
     "reach": 6,
     "against": 6,
@@ -16943,19 +16810,42 @@
           "marrow"
         ]
       }
+    },
+    {
+      "id": "due-20",
+      "text": "Maren left no name at the Halls yet; the yard-keeper expects one before first light.",
+      "due": "before first light tomorrow",
+      "day": 10,
+      "from": 256,
+      "till": 270,
+      "by": true,
+      "d": 11,
+      "part": "first light",
+      "owes": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "to": {
+        "id": "wellspring-yard-keeper",
+        "name": "Hesper Marlowe Dunn"
+      },
+      "saw": [
+        "marrow",
+        "wellspring-yard-keeper"
+      ]
     }
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 182,
+    "asked": 183,
     "failed": 1,
-    "ms": 273115,
-    "read": 610309,
-    "wrote": 16192,
+    "ms": 274306,
+    "read": 615970,
+    "wrote": 16254,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 110,
+    "dropped": 111,
     "log": [
       {
         "day": 8,
@@ -17203,12 +17093,6 @@
     "refused": [
       {
         "day": 9,
-        "kind": "out",
-        "words": "Motet's shoulders drop and her breath comes in slowly, as if she has been holding it since she first stopped at the gap",
-        "why": "that line is no secret"
-      },
-      {
-        "day": 9,
         "kind": "new",
         "words": "Her shoulders shift, a small settling, like a person who has set down something they had braced to be handed back.",
         "why": "that is a clue on its file"
@@ -17260,6 +17144,12 @@
         "kind": "new",
         "words": "Sol has not moved. She winds the cord twice round her wrist and says to the page rather than to you, 'The soundless gap is the nearest.'",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 10,
+        "kind": "new",
+        "words": "A wet footprint of a heavy boot leads from the desk toward the arcade's east door.",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 56,
@@ -17278,12 +17168,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 176,
+    "turns": 177,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 5,
         "came": 0,
         "chars": 521,
@@ -17291,8 +17181,8 @@
       },
       "CONTENT CEILING": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -17300,8 +17190,8 @@
       },
       "LOCATION": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 2,
         "came": 0,
         "chars": 905,
@@ -17309,8 +17199,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -17318,8 +17208,8 @@
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "place",
-        "sent": 145,
-        "against": 107,
+        "sent": 146,
+        "against": 108,
         "changed": 0,
         "came": 1,
         "chars": 260,
@@ -17336,8 +17226,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 2,
         "came": 0,
         "chars": 1028,
@@ -17345,8 +17235,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 4,
         "came": 0,
         "chars": 687,
@@ -17354,8 +17244,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "place",
-        "sent": 145,
-        "against": 107,
+        "sent": 146,
+        "against": 108,
         "changed": 0,
         "came": 1,
         "chars": 241,
@@ -17363,8 +17253,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 4,
         "came": 0,
         "chars": 573,
@@ -17372,8 +17262,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -17381,8 +17271,8 @@
       },
       "LORE": {
         "tier": "place",
-        "sent": 145,
-        "against": 107,
+        "sent": 146,
+        "against": 108,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -17390,8 +17280,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -17399,8 +17289,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -17408,8 +17298,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 2,
         "came": 0,
         "chars": 1713,
@@ -17417,8 +17307,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 2097,
@@ -17426,8 +17316,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 797,
@@ -17435,8 +17325,8 @@
       },
       "THE SEASON": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 224,
@@ -17444,8 +17334,8 @@
       },
       "MONEY": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 2,
         "came": 0,
         "chars": 312,
@@ -17453,8 +17343,8 @@
       },
       "ABILITY LAW": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 7,
         "came": 0,
         "chars": 15634,
@@ -17462,8 +17352,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "place",
-        "sent": 145,
-        "against": 107,
+        "sent": 146,
+        "against": 108,
         "changed": 0,
         "came": 1,
         "chars": 1178,
@@ -17471,8 +17361,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 6,
         "came": 0,
         "chars": 1306,
@@ -17480,8 +17370,8 @@
       },
       "THE PEOPLES": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -17489,8 +17379,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 2,
         "came": 0,
         "chars": 247,
@@ -17498,8 +17388,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 108,
         "came": 0,
         "chars": 9030,
@@ -17507,8 +17397,8 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 117,
         "came": 0,
         "chars": 1251,
@@ -17516,8 +17406,8 @@
       },
       "CODEX": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 107,
         "came": 0,
         "chars": 4840,
@@ -17525,8 +17415,8 @@
       },
       "LIVING WORLD": {
         "tier": "place",
-        "sent": 145,
-        "against": 107,
+        "sent": 146,
+        "against": 108,
         "changed": 4,
         "came": 1,
         "chars": 513,
@@ -17534,8 +17424,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -17543,8 +17433,8 @@
       },
       "PLACE HISTORY": {
         "tier": "scene",
-        "sent": 166,
-        "against": 125,
+        "sent": 167,
+        "against": 126,
         "changed": 52,
         "came": 1,
         "chars": 4809,
@@ -17552,8 +17442,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 2,
         "came": 0,
         "chars": 95,
@@ -17561,8 +17451,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "place",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 1,
         "came": 0,
         "chars": 1672,
@@ -17570,11 +17460,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 167,
-        "against": 123,
-        "changed": 122,
+        "sent": 168,
+        "against": 124,
+        "changed": 123,
         "came": 7,
-        "chars": 979,
+        "chars": 1051,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -17588,8 +17478,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 9,
         "came": 0,
         "chars": 2572,
@@ -17597,8 +17487,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 475,
@@ -17606,8 +17496,8 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 62,
-        "against": 48,
+        "sent": 63,
+        "against": 49,
         "changed": 34,
         "came": 1,
         "chars": 479,
@@ -17615,8 +17505,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -17633,8 +17523,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -17642,8 +17532,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 7,
         "came": 0,
         "chars": 944,
@@ -17660,8 +17550,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -17669,8 +17559,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 94,
         "came": 0,
         "chars": 14333,
@@ -17678,8 +17568,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 18,
         "came": 0,
         "chars": 5853,
@@ -17687,8 +17577,8 @@
       },
       "CHARACTER": {
         "tier": "character",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 124,
         "came": 0,
         "chars": 1687,
@@ -17696,8 +17586,8 @@
       },
       "CHRONICLE": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 11,
         "came": 0,
         "chars": 2804,
@@ -17705,34 +17595,34 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 167,
-        "against": 123,
-        "changed": 123,
+        "sent": 168,
+        "against": 124,
+        "changed": 124,
         "came": 7,
-        "chars": 2403,
+        "chars": 3659,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 176,
-        "against": 135,
-        "changed": 31,
+        "sent": 177,
+        "against": 136,
+        "changed": 32,
         "came": 0,
-        "chars": 678,
-        "row": "worldCountLabel"
+        "chars": 683,
+        "row": "timeLabel"
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 176,
-        "against": 135,
-        "changed": 135,
+        "sent": 177,
+        "against": 136,
+        "changed": 136,
         "came": 0,
-        "chars": 836
+        "chars": 723
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 98,
         "came": 0,
         "chars": 522,
@@ -17749,17 +17639,17 @@
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 176,
-        "against": 135,
-        "changed": 28,
+        "sent": 177,
+        "against": 136,
+        "changed": 29,
         "came": 0,
-        "chars": 1142,
+        "chars": 894,
         "row": "comingDetail"
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 86,
         "came": 0,
         "chars": 1438,
@@ -17767,8 +17657,8 @@
       },
       "HOW THEY THINK": {
         "tier": "scene",
-        "sent": 176,
-        "against": 135,
+        "sent": 177,
+        "against": 136,
         "changed": 100,
         "came": 0,
         "chars": 2082,
@@ -17776,8 +17666,8 @@
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 136,
-        "against": 96,
+        "sent": 137,
+        "against": 97,
         "changed": 0,
         "came": 6,
         "chars": 406,
@@ -17812,20 +17702,20 @@
       },
       "PLAYER'S EXACT WORDS": {
         "tier": "player",
-        "sent": 77,
-        "against": 22,
-        "changed": 22,
+        "sent": 78,
+        "against": 23,
+        "changed": 23,
         "came": 38,
-        "chars": 503,
+        "chars": 519,
         "row": "exactWords"
       },
       "AN ENCOUNTER IS UPON YOU": {
         "tier": "now",
-        "sent": 15,
+        "sent": 16,
         "against": 0,
         "changed": 0,
-        "came": 15,
-        "chars": 762,
+        "came": 16,
+        "chars": 770,
         "row": "encounterOfferDetail"
       },
       "THE SHOPS HERE TODAY": {
@@ -17839,8 +17729,8 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "scene",
-        "sent": 171,
-        "against": 131,
+        "sent": 172,
+        "against": 132,
         "changed": 98,
         "came": 1,
         "chars": 5013,
@@ -17848,11 +17738,11 @@
       },
       "RECALLED": {
         "tier": "now",
-        "sent": 12,
+        "sent": 13,
         "against": 3,
         "changed": 2,
-        "came": 7,
-        "chars": 765,
+        "came": 8,
+        "chars": 5135,
         "row": "recalledDetail"
       },
       "A MEET WAS HELD, NOT WRITTEN": {
@@ -17902,11 +17792,11 @@
       },
       "TRAVEL THIS TURN": {
         "tier": "player",
-        "sent": 4,
+        "sent": 5,
         "against": 0,
         "changed": 0,
-        "came": 3,
-        "chars": 1024,
+        "came": 4,
+        "chars": 1036,
         "row": "travelDirective"
       },
       "THE ARCH": {
@@ -17982,8 +17872,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 129,
-        "against": 98,
+        "sent": 130,
+        "against": 99,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -18009,8 +17899,8 @@
       },
       "WHAT BECAME OF WHAT THEY LEFT": {
         "tier": "player",
-        "sent": 15,
-        "against": 7,
+        "sent": 16,
+        "against": 8,
         "changed": 0,
         "came": 5,
         "chars": 3801,
@@ -18027,8 +17917,8 @@
       },
       "TRADITION ARC": {
         "tier": "scene",
-        "sent": 87,
-        "against": 65,
+        "sent": 88,
+        "against": 66,
         "changed": 0,
         "came": 0,
         "chars": 1096,
@@ -18036,8 +17926,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "now",
-        "sent": 87,
-        "against": 65,
+        "sent": 88,
+        "against": 66,
         "changed": 3,
         "came": 0,
         "chars": 494,
@@ -18054,8 +17944,8 @@
       },
       "A JOURNEY IS PLANNED": {
         "tier": "scene",
-        "sent": 9,
-        "against": 6,
+        "sent": 10,
+        "against": 7,
         "changed": 0,
         "came": 1,
         "chars": 859,
@@ -18063,25 +17953,25 @@
       },
       "CHARACTER, NOW": {
         "tier": "now",
-        "sent": 8,
-        "against": 6,
-        "changed": 6,
+        "sent": 9,
+        "against": 7,
+        "changed": 7,
         "came": 0,
         "chars": 47
       },
       "SINCE THIS SCENE BEGAN": {
         "tier": "now",
-        "sent": 6,
-        "against": 4,
-        "changed": 4,
+        "sent": 7,
+        "against": 5,
+        "changed": 5,
         "came": 2,
-        "chars": 14951,
+        "chars": 15548,
         "row": "couldBeHereDetail"
       },
       "THE GREAT FIGURES YOU COULD REACH": {
         "tier": "character",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 838,
@@ -18089,20 +17979,15 @@
       },
       "CRAFTS THAT ARE UP": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
-        "changed": 0,
+        "sent": 4,
+        "against": 3,
+        "changed": 1,
         "came": 0,
-        "chars": 486,
+        "chars": 485,
         "row": "upDetail"
       }
     },
     "runs": [
-      {
-        "chars": 124526,
-        "same": 249,
-        "first": "RECOVERY GUIDE"
-      },
       {
         "chars": 125076,
         "same": 59116,
@@ -18297,6 +18182,11 @@
         "chars": 147205,
         "same": 115156,
         "first": "SINCE THIS SCENE BEGAN"
+      },
+      {
+        "chars": 151654,
+        "same": 116474,
+        "first": "SINCE THIS SCENE BEGAN"
       }
     ]
   },
@@ -18311,14 +18201,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 3,
-      "said": 4,
-      "bad": 0,
-      "bare": [
-        "Ysenkar"
-      ]
-    },
     {
       "tagged": 3,
       "said": 6,
@@ -18582,6 +18464,16 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 2,
+      "said": 5,
+      "bad": 0,
+      "bare": [
+        "Salt Fish and Bread",
+        "Grief House",
+        "Motet"
+      ]
     }
   ],
   "_orderTrial": {
@@ -18618,13 +18510,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 8,
-        "costed": 8,
-        "plain": 76898,
+        "turns": 9,
+        "costed": 9,
+        "plain": 90797,
         "kept": 171506,
-        "checked": 6,
-        "read": 514834,
-        "midCosted": 6,
+        "checked": 7,
+        "read": 600429,
+        "midCosted": 7,
         "money": 1
       }
     },
@@ -18791,7 +18683,7 @@
         "id": "the-thin-door",
         "name": "The Thin Door"
       },
-      "heard": 2,
+      "heard": 3,
       "cold": 10,
       "coldHow": "If Maren leaves before understanding Carol's intent, Carol will finish the hoop and close it in private, and Maren will carry away only the puzzle of an incomplete work and a woman who would not speak."
     },
@@ -18841,7 +18733,7 @@
         "id": "the-thin-door",
         "name": "The Thin Door"
       },
-      "heard": 2,
+      "heard": 3,
       "cold": 10,
       "coldHow": "If Maren leaves Wellspring without going to the ledger-keepers or without asking them anything about the shed, the warning goes unanswered. Carol will know Maren kept the oath, but Maren will never know whether the warning was meant to protect her, the secret, or the compact…"
     },
@@ -20493,7 +20385,7 @@
       ],
       "since": 7,
       "filed": 35,
-      "heard": 2,
+      "heard": 3,
       "over": {
         "day": 10,
         "by": "somebody",
@@ -21490,13 +21382,14 @@
     },
     {
       "id": "m92",
-      "ask": "Maren leaves for the Grief House the morning after tomorrow",
+      "ask": "Maren leaves for the Grief House at first light tomorrow on the hired mare",
       "asks": [
         "Maren will start fair-copying at Corvane Ledgerlow's desk at first light",
-        "Maren leaves for the Grief House the morning after tomorrow"
+        "Maren leaves for the Grief House the morning after tomorrow",
+        "Maren leaves for the Grief House at first light tomorrow on the hired mare"
       ],
       "day": 10,
-      "beats": 2,
+      "beats": 3,
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
@@ -21544,7 +21437,7 @@
   ],
   "_caseNo": 93,
   "_wordsTold": {
-    "tellings": 172,
+    "tellings": 173,
     "said": 9,
     "bare": 9,
     "words": {
@@ -21616,10 +21509,11 @@
       },
       {
         "day": 10,
-        "open": 0,
+        "open": 1,
+        "soon": 1,
         "plans": 4,
         "closed": 23,
-        "told": 3
+        "told": 4
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -22060,9 +21954,9 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 127,
+    "acts": 128,
     "sent": {
-      "scene": 119,
+      "scene": 120,
       "journey": 8
     },
     "unasked": 2
@@ -22099,18 +21993,18 @@
         "over": true
       }
     },
-    "n": 163,
+    "n": 164,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 166,
-    "asked": 162,
+    "beats": 167,
+    "asked": 163,
     "failed": 0,
-    "ms": 265955,
-    "read": 226945,
-    "wrote": 20158,
+    "ms": 266987,
+    "read": 228951,
+    "wrote": 20232,
     "up": 33,
     "down": 34,
     "held": 32,
-    "talk": 13,
+    "talk": 14,
     "moves": [
       {
         "day": 7,
@@ -22604,20 +22498,6 @@
     "refused": [
       {
         "day": 9,
-        "name": "Sol Tidewell",
-        "by": "you told her where you and Motet were going",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 9,
-        "name": "Motet Tidewell",
-        "by": "you asked what she means to do if Ysenkar will not hear",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 9,
         "name": "Motet Tidewell",
         "by": "you told her she is allowed to want what she wants",
         "why": "that was talk",
@@ -22741,15 +22621,24 @@
         "by": "you gave me a day's copying and supper at my own desk",
         "why": "it named nothing they want",
         "mind": true
+      },
+      {
+        "day": 10,
+        "name": "Corvane Ledgerlow",
+        "delta": 1,
+        "by": "you copied a full day's sheets, left every break broken and marked, and let him check them against the originals before he paid you",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 10,
+        "name": "Corvane Ledgerlow",
+        "by": "you squared the copies beside the old sheets so he could check them",
+        "why": "it named nothing they want",
+        "mind": true
       }
     ]
   },
   "_placeNames": [
-    {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
     {
       "ok": 0,
       "fixed": 0,
@@ -22845,6 +22734,11 @@
     },
     {
       "ok": 0,
+      "fixed": 0,
+      "flag": 0
+    },
+    {
+      "ok": 1,
       "fixed": 0,
       "flag": 0
     }
@@ -23056,7 +22950,7 @@
       }
     }
   },
-  "_lastToldAt": 1797488569884,
+  "_lastToldAt": 1797488614682,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -23071,5 +22965,288 @@
       "until": 285,
       "source": "raised"
     }
-  ]
+  ],
+  "closedOn": {
+    "locationId": "wellspring",
+    "room": {
+      "slug": "the-horse-yard",
+      "name": "The Horse Yard",
+      "day": 10
+    },
+    "lastTurn": {
+      "narration": "You thank Corvane, fold the five scrip into your sleeve beside the rest and take the cloth of salt fish and the heel of bread. He nods once, already drawing the next sheet toward him, and does not look up again. Marrow hops from the desk corner to your shoulder, and you cross the arcade with the last of the light coming flat between the pillars.\n\nThe horse yard lies past the east stair, a muddy rectangle of rails and a sagging lean-to, with four horses nosing at a trough and a heavy woman in a tide-grey coat counting hay bales into a stack. You wait until she turns, then lay your scrip on the top rail in a row and count it aloud: thirteen and a bit. \"It's all I have, and I know a hire to the Grief House is thirteen and a third. Will you let me have a horse for this, at first light?\"\n\nThe yard-keeper looks at the coins and then at you, at the pack, at the bird on your shoulder. She says the rate is the rate, and she has turned travellers down for less. Then she pushes the odd coin back along the rail with one finger and tells you a hire has to come back, so she will want a name left at the Halls and a hand that has kept its word on the sheet. She says she knows Corvane's desk, and that his scrip is clean. You say yes to all of it, and she sweeps the row of coin into her palm, marks a slate by the lean-to door, and points to a lean grey mare with a white blaze. It will be saddled at first light, she says, and you will not be early.\n\nThe mare lifts her head to look at you and goes back to the trough. Behind you the arcade bells begin the evening count, and the horse yard smells of wet straw and salt. You have a horse for tomorrow, and a night to spend. The Brine Stair is a short walk away, and Sol and Motet will have the sill by now.\n\n*✦ Salt Fish and Bread — added to your pack.*",
+      "sceneSummary": "Maren paid out her scrip at the horse yard and secured a grey mare for first light, to ride to the Grief House.",
+      "choices": [
+        {
+          "label": "Go back to the Brine Stair and tell Sol and Motet the horse is hired",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "very easy",
+          "against": null,
+          "intentTags": [
+            "travel",
+            "comfort"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Ask the yard-keeper what she knows of the road to the Grief House",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "normal",
+          "against": null,
+          "intentTags": [
+            "persuade",
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Walk the mare's route to the strand road gate and draw it while the light holds",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "concrete_abstract": 0.1
+          },
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "scout",
+            "plan",
+            "careful"
+          ],
+          "abilityId": "solved_route",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": "trade",
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Take the last evening to read the old counts with Sol, to learn why the Grief House has no count that ends toward it",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "hard",
+          "against": null,
+          "intentTags": [
+            "study",
+            "plan"
+          ],
+          "abilityId": "the_true_figure",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 2
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "inventoryAdd": [
+          {
+            "name": "Salt Fish and Bread",
+            "kind": "consumable",
+            "description": "A cloth of salt fish and the heel of a loaf from Corvane's desk, supper that can be carried.",
+            "consumable": true,
+            "effects": {
+              "energy": 15
+            }
+          }
+        ],
+        "inventoryRemove": [],
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "scene": {
+        "setting": "The horse yard past the east stair in Wellspring, outdoors at the end of the day, with the light going flat and the evening bells beginning.",
+        "room": null,
+        "npcsPresent": [
+          {
+            "name": "the yard-keeper",
+            "state": "marking the hire on a slate by the lean-to door"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on your shoulder"
+          }
+        ],
+        "objects": [
+          "the rail where the scrip lay",
+          "four horses at a trough",
+          "the lean-to with its slate",
+          "the grey mare with the white blaze"
+        ],
+        "threads": [
+          "Maren leaves for the Grief House at first light tomorrow on the hired mare"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "wellspring-yard-keeper",
+          "here": true,
+          "name": "Hesper Marlowe Dunn",
+          "title": "Keeper of the Wellspring horse yard",
+          "role": "yard-keeper",
+          "age": 52,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A heavy woman in a tide-grey coat who counts hay bales and keeps hire accounts on a slate.",
+          "note": "Hired Maren the grey mare for thirteen scrip, on her word and Corvane's clean scrip, to be saddled at first light.",
+          "learned": [
+            "Maren is bound for the Grief House",
+            "Maren is good for the hire because Corvane Ledgerlow's scrip is clean"
+          ],
+          "skillsObserved": [
+            "reads a traveller's means and word at a glance"
+          ],
+          "status": "active",
+          "statusNote": "at the horse yard, has hired Maren the grey mare for first light"
+        },
+        {
+          "op": "update",
+          "npcId": "corvane-ledgerlow",
+          "here": false,
+          "note": "Paid Maren and sent her off with her supper; he went back to his sheets.",
+          "learned": [
+            "Maren took the scrip to the horse yard"
+          ]
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The yard-keeper at Wellspring's horse yard hired Maren Tollaway a grey mare with a white blaze for thirteen scrip, to be saddled at first light tomorrow, on condition that a name is left at the Halls and the mare comes back.",
+          "by": "Hesper Marlowe Dunn",
+          "to": "Maren Tollaway",
+          "at": "The Horse Yard"
+        },
+        {
+          "op": "add",
+          "text": "Maren left no name at the Halls yet; the yard-keeper expects one before first light.",
+          "due": "before first light tomorrow",
+          "by": "Maren Tollaway",
+          "to": "Hesper Marlowe Dunn"
+        }
+      ],
+      "exchangeOps": [
+        {
+          "op": "pay",
+          "amount": 13,
+          "currency": "scrip",
+          "regionId": "the_feeling_coast",
+          "to": "the yard-keeper",
+          "with": "wellspring-yard-keeper",
+          "origin": "paid"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The Wellspring horse yard lies past the east stair; a yard-keeper there hires out horses at first light for scrip, taking a name left at the Halls as surety.",
+          "subPlace": {
+            "name": "The Horse Yard",
+            "parent": "wellspring",
+            "note": "A muddy rail-and-lean-to yard past the east stair where Wellspring hires out its horses.",
+            "visited": true
+          }
+        }
+      ],
+      "moveTo": {
+        "location": "The Horse Yard",
+        "why": "Maren walked from the arcade to the horse yard past the east stair"
+      },
+      "timeOps": {
+        "hoursPassed": 1,
+        "why": "the walk from the arcade and the haggling at the rail, as evening came on"
+      },
+      "codexUpdates": [],
+      "sceneEnded": true,
+      "names": [
+        {
+          "k": "p",
+          "id": "corvane-ledgerlow",
+          "name": "Corvane Ledgerlow",
+          "said": "Corvane",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ],
+      "_order": "scene",
+      "_tags": {
+        "tagged": 2,
+        "said": 5,
+        "bare": [
+          "Salt Fish and Bread",
+          "Grief House",
+          "Motet"
+        ],
+        "bad": 0
+      },
+      "_beats": 4
+    },
+    "did": "I thank him, take the scrip and the supper, and walk with Marrow to the yard where Wellspring hires out its horses. I count my scrip onto the rail in front of whoever keeps it. \"Thirteen and a bit. It's all I have, and I know a hire to the Grief House is thirteen and a third. Will you let me have a horse for this, at first light?\"",
+    "scene": {
+      "setting": "The horse yard past the east stair in Wellspring, outdoors at the end of the day, with the light going flat and the evening bells beginning.",
+      "room": null,
+      "npcsPresent": [
+        {
+          "name": "the yard-keeper",
+          "state": "marking the hire on a slate by the lean-to door"
+        },
+        {
+          "name": "Marrow",
+          "state": "perched on your shoulder"
+        }
+      ],
+      "objects": [
+        "the rail where the scrip lay",
+        "four horses at a trough",
+        "the lean-to with its slate",
+        "the grey mare with the white blaze"
+      ],
+      "threads": [
+        "Maren leaves for the Grief House at first light tomorrow on the hired mare"
+      ]
+    }
+  }
 }

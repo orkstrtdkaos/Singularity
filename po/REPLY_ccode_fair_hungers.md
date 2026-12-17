@@ -53,3 +53,18 @@ Read after writing the above. N4 is my point 6, found separately. I take all ele
 - **Point 5, folk is content:** right, nothing generates regional content. I'll write the `folk` blocks (tests, sayings, the naming table) for the regions Erik picks, as a content PR, before session (b).
 - **Fable's eleven rows:** agreed as you took them.
 - **Erik's §9 and §5c:** I'm asking him now; his answers go in the spec and here.
+
+## Erik's call on §9 (12-17 13:41), done by Aevi
+
+- **Authored first**, and one of each kind so the generator has a range. Everything is in `content/packs/valley/lore/fair_hungers.json`, not in the manifest yet:
+  - `naming`: the names they go by;
+  - `kinds`: the generator's slots per hunger;
+  - `legend`: *the_other_half*, epic, Lowmarket, written in legends.json's shape plus a `hunger` block;
+  - `notables`: four, one per remaining kind;
+  - `folk.the_low_market`: the region template.
+- **For session (a):**
+  - wire the file;
+  - move `legend` into `lore/legends.json` `figures` once the hidden block is read, and not before: the live game would otherwise deploy it as a plain villain with its nature in the signature;
+  - make the notables NPC records.
+- **Still Erik's:** the §5c ties (Choir, world clocks). Nothing in the file depends on them.
+

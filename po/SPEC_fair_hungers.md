@@ -155,6 +155,18 @@ block (§6 of the cost lockdown).
 ## 9 · Who does what
 
 - **Erik:** the name; whether the first one is authored (a legend, like Halvex) or generated; which region knows them first.
+  **Ruled 12-17 13:41:** "you can probably write a needling legend, epic, or notable, w/e you choose to place in the world. use
+  that one's template for when the world meets others, but we'll need to know the variables they can go by too, so you might need
+  to make one of each kind". Done by Aevi in `content/packs/valley/lore/fair_hungers.json`:
+  - **The first one is authored:** *the Other Half of Lowmarket* (epic, a trust-leech). It is Hobb Tamsett, a plain witness at
+    the Table of Kept Terms who holds the other half of more tallies than anyone. Its lure is the Settling.
+  - **One of each kind** (trust, names, memory, coin, warmth), each with its slots for the generator: masks, rung order, tell pool,
+    `satisfied_by`, loss cost. Four notables are placed: Oren at Archive Hollow (memory), Corisande at the Hall of Mirrors (names),
+    Master Quell at the Hundred Markets (coin), and Ilse at the Grief House (warmth).
+  - **The variables they go by:** the `naming` block (common, by hunger, local).
+  - **The first region to know them is Lowmarket.** Its `folk` block is the template: split-a-tally as a folk test, sayings and
+    signs, Merrit as the false alarm, and Hobb playing along.
+  - The file isn't in the manifest: session (a) wires it, and moves the legend into `legends.json`.
 - **CCode:** review this first. Issues go to `po/REPLY_ccode_fair_hungers.md`; if it's clean, build it in two sessions: (a) the hidden
   block, tells, claims and ladder; (b) turning, folk culture and the checks.
 - **Aevi:** the first playtest (Vell meets one), and the done-when runs.

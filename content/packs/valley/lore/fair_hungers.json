@@ -1,0 +1,436 @@
+{
+ "schemaVersion": 1,
+ "id": "fair_hungers",
+ "kind": "content",
+ "_note": "Content for po/SPEC_fair_hungers.md (Q53), authored by Aevi 2026-12-17 on Erik's word (13:41): 'write a needling legend, epic, or notable, w/e you choose to place in the world. use that one's template for when the world meets others, but we'll need to know the variables they can go by too, so you might need to make one of each kind'. NOT IN THE MANIFEST: nothing reads this until CCode's session (a) builds the hidden `hunger` block. Then the legend moves into lore/legends.json `figures`, the four notables become NPC records, and `kinds` + `naming` + `folk` feed the generator. Every `hunger` block is GM-only and never shown to the player. Choir and world-clock ties (spec §5c) are left out, pending Erik.",
+ "principle": "A Fair Hunger is a person who wants something they can't stop wanting, and lies to get it. Trust is the food, doubt is the defence, the tells are fixed when it's made, and losing costs something without ending anything. Its mind reads the player through its hunger: what the player does is filtered through what it needs them to be (Erik 12:44).",
+ "naming": {
+  "_note": "The variables a Fair Hunger goes by. Who is speaking decides the word, so two towns can fear the same creature without knowing it. The generator picks by the speaker's place and kind.",
+  "common": {
+   "tavern": "a Needling (Old English nidling, 'one who serves of necessity, a bondman': bound to its hunger)",
+   "old_charm": "a scinn (Old English scin, 'a deceptive appearance, a phantom'; it sounds like skin)",
+   "codex": "a pellax, plural the Pellaces (Latin, seductive and deceitful at once); softer, an illecebra, the bait",
+   "where_feared_most": "never the name, only 'the Lovely' or 'the Kind Ones'; saying Needling aloud is bad luck there"
+  },
+  "by_hunger": {
+   "trust": "trust-leech",
+   "names": "name-reaver",
+   "memory": "mind-thief (Old English gemynd, memory)",
+   "coin": "coin-wight",
+   "warmth": "warmth-eater"
+  },
+  "local": "A place that has lost someone gives the one that did it a name of its own, from what it did there (Lowmarket: 'the Other Half'). The local name is the legend; the creature under it is usually someone nobody suspects."
+ },
+ "kinds": {
+  "_note": "One of each kind. The legend is the trust-leech; the other four are notables. Each kind gives the generator its slots: what it eats, the masks it favours, its rung order, a pool of tells (3 to 5 are drawn when it's made, then never change), what else would feed it, and what losing to it costs.",
+  "trust": {
+   "feeds": "being believed. Every word staked on it is a mouthful; the full meal is a person's faith in someone they love, eaten by being the one who 'proves' that person false.",
+   "masks": [
+    "a witness, a notary, a go-between",
+    "an old hand everybody vouches for",
+    "the one who settles disputes"
+   ],
+   "ladder": [
+    "help",
+    "owe",
+    "rescue",
+    "isolate",
+    "lure"
+   ],
+   "favourite_rung": "isolate",
+   "tell_pool": [
+    "its proof is always too clean",
+    "it never owes anyone anything, not even a drink",
+    "it remembers every term word for word and nobody's face",
+    "it is never itself the subject of a dispute",
+    "it's older than the records that mention it"
+   ],
+   "satisfied_by": [
+    "being trusted by someone who knows exactly what it is",
+    "keeping a true tally, faithfully, for someone who asks it to"
+   ],
+   "loss_costs": "a companion's or friend's trust in the player, broken by false proof (recoverable when the proof is shown false)"
+  },
+  "names": {
+   "feeds": "names: the name itself, and with it what others call you by. A person who loses theirs is greeted as a stranger, even at home.",
+   "masks": [
+    "a lavish host",
+    "a herald or registrar",
+    "a godparent, a namer of children"
+   ],
+   "ladder": [
+    "help",
+    "isolate",
+    "owe",
+    "lure",
+    "rescue"
+   ],
+   "favourite_rung": "help",
+   "tell_pool": [
+    "it never says its own name the same way twice",
+    "it asks your name three times, warmly",
+    "mirrors show it a half-beat late",
+    "it can't remember the names of the dead, only the living",
+    "people it greets go quiet for a moment after"
+   ],
+   "satisfied_by": [
+    "a name freely given: a new one, made for it, that nobody else wears",
+    "names of the forgotten, read aloud to it"
+   ],
+   "loss_costs": "the character's name, as others know it (written into the record as gone; people must be re-met; the way back is someone who remembers)"
+  },
+  "memory": {
+   "feeds": "memories, taken whole: usually one person the victim loves, gone from the mind as if never met.",
+   "masks": [
+    "an archivist or clerk",
+    "a teller of old stories",
+    "a healer of bad dreams"
+   ],
+   "ladder": [
+    "help",
+    "owe",
+    "lure",
+    "rescue",
+    "isolate"
+   ],
+   "favourite_rung": "owe",
+   "tell_pool": [
+    "its ink never dries",
+    "it quotes a letter it never saw",
+    "it never eats at the table",
+    "the lamp-cat won't come near it",
+    "it asks about your family in the past tense"
+   ],
+   "satisfied_by": [
+    "a memory freely told to it, not taken",
+    "lost records nobody else remembers"
+   ],
+   "loss_costs": "one memory, of one person (written into the record as gone, with a way back to find: someone else's account, a letter, the place it happened)"
+  },
+  "coin": {
+   "feeds": "owing. Coin is how it holds you; every debt to it is a thread it eats along. It needs you never to finish paying.",
+   "masks": [
+    "a lender who charges no interest",
+    "a generous patron",
+    "a factor who always finds you a buyer"
+   ],
+   "ladder": [
+    "owe",
+    "help",
+    "owe",
+    "rescue",
+    "lure"
+   ],
+   "favourite_rung": "owe",
+   "tell_pool": [
+    "it never takes the last payment",
+    "its ledger has no pages for anyone paid off",
+    "it refuses gifts, only loans",
+    "coins it handles come back warm",
+    "it knows what you owe other people"
+   ],
+   "satisfied_by": [
+    "a debt of honour that is never meant to be paid",
+    "keeping the town's common chest, honestly"
+   ],
+   "loss_costs": "a debt with teeth (the purse, a hold on property, a favour owed at a bad time)"
+  },
+  "warmth": {
+   "feeds": "warmth: comfort given and received, affection, the feeling of being held. Its victims stay polite and go cold.",
+   "masks": [
+    "a mourner who sits with the grieving",
+    "a nurse, a companion to the lonely",
+    "the friend who always has time"
+   ],
+   "ladder": [
+    "help",
+    "rescue",
+    "isolate",
+    "owe",
+    "lure"
+   ],
+   "favourite_rung": "rescue",
+   "tell_pool": [
+    "its hands are always cold, even by the fire",
+    "it is the only one in a room whose feeling you can't read",
+    "flowers near it close",
+    "the people it comforts can't remember being comforted",
+    "it never cries at funerals and always attends"
+   ],
+   "satisfied_by": [
+    "warmth given knowingly, a little at a time, by someone who can spare it",
+    "tending the fires of a place everyone has left"
+   ],
+   "loss_costs": "warmth between the player and a companion (bond drops; the way back is time and a shared hardship)"
+  }
+ },
+ "legend": {
+  "schemaVersion": 1,
+  "id": "the_other_half",
+  "name": "The Other Half of Lowmarket",
+  "tier": "epic",
+  "alignment": "villain",
+  "role": "Fair Hunger (trust-leech)",
+  "homeLocation": "the_low_market",
+  "people": "needling (wears a human man)",
+  "personality": {
+   "warmth": 0.6,
+   "trust": 0.0,
+   "candor": 0.2,
+   "patience": 1.0
+  },
+  "signature": "Lowmarket's notorious one. Everyone in the market has heard of the Other Half: somewhere in Lowmarket a Needling holds the other half of somebody's tally, and when the day comes the half says what it says. Nobody has ever found it, because they've been watching the pretty ones. It is Hobb Tamsett, a plain, kind, middle-aged witness at the Table of Kept Terms, who has held more tallies than anyone in the market for longer than anyone can remember.",
+  "presencePattern": {
+   "beats": [
+    "villain_escalation"
+   ],
+   "rarity": "met early as Hobb, a helpful nobody; known as the Other Half only when someone gets close"
+  },
+  "voiceHints": "Unhurried, a little dull, reassuring. Says 'no harm in writing it down' a lot. Jokes about the town's paranoia and is first to side-eye a lovely new broker.",
+  "knowledge": [
+   "the terms of thirty years of Lowmarket bargains, word for word",
+   "who in the market owes whom, and who would believe what",
+   "how the Table's witnessing works, from inside"
+  ],
+  "wants": "To be believed. Not paid, not loved: believed, as often and as completely as it can manage, and above all at the Settling, when its half of the tally decides who broke faith.",
+  "fears": "Someone who knows what it is and trusts it anyway. It doesn't know what that would do to it.",
+  "reactsToReputation": {
+   "any": "the more the market trusts the character, the hungrier it gets for them; a character known to doubt everyone bores it"
+  },
+  "threading": "Its 'proven' victims appear around Lowmarket as people who trust no one now: a broker who works without witnesses, a pair of former partners who won't share a street. The Table of Kept Terms is its feeding ground and its cover; the One Called Loki has never suspected it, and finding it would shame the Table.",
+  "personalVerbs": [
+   "holding someone's other half",
+   "witnessing a bargain he means to break",
+   "tutting about the town's paranoia"
+  ],
+  "placing": "A witness at the Table of Kept Terms who holds the other half of more tallies than anyone in Lowmarket.",
+  "appearance": "A plain man of middle years in a brown coat with ink on the cuff, thinning hair, a forgettable kind face. A belt-pouch of split tally-sticks, each half tied with a different coloured thread.",
+  "imagePrompt": "A plain middle-aged man in a brown coat at a plain table under a single lamp in an orderly stone market gallery, sorting split wooden tally-sticks tied with coloured thread; kind, forgettable face; caught mid-task, natural lamp light.",
+  "hunger": {
+   "kind": "trust",
+   "mask": "Hobb Tamsett, witness at the Table of Kept Terms; he holds the other half",
+   "nature": "a thing that wears the trustworthy and eats being believed",
+   "feeds": "being believed; the full meal is a person's faith in someone they love, eaten at the Settling when its half 'proves' that person broke faith",
+   "lure": "the Settling: a lamp-lit room under the Table where broken terms are heard. Hobb produces his half of the tally, it fits, and it says the player's companion (or partner, or patron) cheated them. The trap is the player believing it.",
+   "tells": [
+    "his half always fits, even tallies split in the dark",
+    "he has never split a tally of his own; he won't owe anyone, not even a drink",
+    "he remembers the terms of every bargain word for word, and can't remember the faces",
+    "in thirty years he has never once been called to the Settling himself"
+   ],
+   "satisfied_by": [
+    "being trusted by someone who knows exactly what he is (one person saying 'I know what you are, and I'll trust you with this anyway')",
+    "keeping a true tally, faithfully, for someone who asks him to knowing what he is"
+   ],
+   "ladder": {
+    "order": [
+     "help",
+     "owe",
+     "rescue",
+     "isolate",
+     "lure"
+    ],
+    "at": "help",
+    "beats": {
+     "help": "witnesses the player's first Lowmarket bargain for nothing, and introduces a broker who gets them a fair price",
+     "owe": "offers to hold the player's half 'for safekeeping, everyone does'",
+     "rescue": "stands witness for the player in a dispute he arranged, and wins it for them",
+     "isolate": "lets slip, kindly, that a companion has been seen with the other party's broker; he has a half that shows it",
+     "lure": "the Settling, where his half decides it"
+    }
+   },
+   "claims": [
+    {
+     "text": "Thirty years at the Table and never a tally wrong.",
+     "truth": false,
+     "speakerBelieves": false
+    },
+    {
+     "text": "Everyone gives the witness their half to hold; it's safer.",
+     "truth": false,
+     "speakerBelieves": false
+    }
+   ],
+   "loss_costs": "a companion's trust (they were accused on false proof and the player believed it), plus the Settling's judgment against them; recoverable when the half is shown false",
+   "turned_by_play": "If a player finds him and offers the trust instead of the fight, he is fed and stops luring them. Still a trust-leech: he may slip, may ask for more, the Table may hunt him, and Lowmarket may not forgive the player for walking with him."
+  }
+ },
+ "notables": [
+  {
+   "id": "oren_of_the_stacks",
+   "tier": "notable",
+   "homeLocation": "archive_hollow",
+   "localName": "the stack-ghost (what the Hollow's diggers call whatever took old Tam's wife out of his head)",
+   "hunger": {
+    "kind": "memory",
+    "mask": "Oren, under-archivist on the night shift",
+    "nature": "a thing that wears the lovely and eats the remembered",
+    "feeds": "one memory of one person the victim loves, taken whole",
+    "lure": "the sealed stacks after the bell, where the door only opens from outside",
+    "tells": [
+     "his ink never dries",
+     "he quotes a letter he never saw",
+     "he never eats at the table",
+     "the lamp-cat won't come near him"
+    ],
+    "satisfied_by": [
+     "a memory freely told to him, not taken",
+     "the archive's own lost letters, read to him"
+    ],
+    "ladder": {
+     "order": [
+      "help",
+      "owe",
+      "lure",
+      "rescue",
+      "isolate"
+     ],
+     "at": "help"
+    }
+   }
+  },
+  {
+   "id": "corisande_of_the_glass_porch",
+   "tier": "notable",
+   "homeLocation": "the_hall_of_mirrors",
+   "localName": "one of the Kind Ones (the Veiled Reach never says the word)",
+   "hunger": {
+    "kind": "names",
+    "mask": "Corisande, who greets guests at the end of the Glass Porch and writes their names in the visitors' roll",
+    "nature": "a thing that wears welcome and eats names",
+    "feeds": "the player's name, as others know it",
+    "lure": "the Roll Room, where the visitors' roll is kept; a name written there twice is hers",
+    "tells": [
+     "she never says her own name the same way twice",
+     "she asks your name three times, warmly",
+     "the Hall's mirrors show her a half-beat late"
+    ],
+    "satisfied_by": [
+     "a name made for her that nobody else wears",
+     "the names of the forgotten, read aloud to her"
+    ],
+    "ladder": {
+     "order": [
+      "help",
+      "isolate",
+      "owe",
+      "lure",
+      "rescue"
+     ],
+     "at": "help"
+    }
+   }
+  },
+  {
+   "id": "master_quell",
+   "tier": "notable",
+   "homeLocation": "the_hundred_markets",
+   "localName": "the free lender (said with a laugh, in the Hundred Markets, by people who still owe him)",
+   "hunger": {
+    "kind": "coin",
+    "mask": "Master Quell, who lends to stallholders at no interest at all",
+    "nature": "a thing that wears generosity and eats owing",
+    "feeds": "debts owed to it; it needs the paying never to finish",
+    "lure": "a warehouse lane where he asks for everything at once, on the one day you can't pay",
+    "tells": [
+     "he never takes the last payment",
+     "his ledger has no pages for anyone paid off",
+     "he refuses gifts, only loans"
+    ],
+    "satisfied_by": [
+     "a debt of honour never meant to be paid",
+     "keeping a common chest for the stallholders, honestly"
+    ],
+    "ladder": {
+     "order": [
+      "owe",
+      "help",
+      "owe",
+      "rescue",
+      "lure"
+     ],
+     "at": "owe"
+    }
+   }
+  },
+  {
+   "id": "the_quiet_mourner",
+   "tier": "notable",
+   "homeLocation": "the_grief_house",
+   "localName": "the cold bench (Wellspring's mourners leave one bench empty and won't say why)",
+   "hunger": {
+    "kind": "warmth",
+    "mask": "Ilse, a mourner who sits with anyone who comes, for as long as it takes",
+    "nature": "a thing that wears comfort and eats warmth",
+    "feeds": "comfort given and received; those she sits with leave polite and cold",
+    "lure": "the night room, where she offers to sit with the player alone",
+    "tells": [
+     "in a city where everyone's feeling shows, hers doesn't",
+     "her hands are cold even by the fire",
+     "the ones she comforted can't remember being comforted"
+    ],
+    "satisfied_by": [
+     "warmth given knowingly, a little at a time, by someone who can spare it",
+     "tending the Grief House fires after everyone leaves"
+    ],
+    "ladder": {
+     "order": [
+      "help",
+      "rescue",
+      "isolate",
+      "owe",
+      "lure"
+     ],
+     "at": "help"
+    }
+   }
+  }
+ ],
+ "folk": {
+  "the_low_market": {
+   "_note": "The first town that knows them (Aevi's pick, Erik's call delegated 13:41). Lowmarket's whole custom, bargains with the terms written down and witnessed, is older than the joke and partly because of it. The template for a region's `folk` block.",
+   "tests": [
+    {
+     "test": "offer to split a tally with a stranger over something small",
+     "works_against": [
+      "trust",
+      "coin"
+     ],
+     "why": "they won't owe, even a little"
+    },
+    {
+     "test": "ask a stranger's name three times",
+     "works_against": [
+      "names"
+     ]
+    },
+    {
+     "test": "share bread and watch them eat",
+     "works_against": [
+      "memory",
+      "warmth"
+     ]
+    },
+    {
+     "test": "a mirror hung behind the counter",
+     "works_against": [
+      "names"
+     ]
+    }
+   ],
+   "sayings": [
+    "Written, witnessed, and back in your own pouch.",
+    "Who holds your other half?",
+    "Too lovely to be honest.",
+    "A broker with a pretty face charges for it somewhere."
+   ],
+   "signs": [
+    "a board over a stall: NO WITNESS UNDER THIRTY YEARS STANDING",
+    "a chalk mark on doorposts, two lines that don't meet: 'the halves don't match here'"
+   ],
+   "false_alarms": "Most of it. A lovely new broker, Merrit, gets side-eyed by half the gallery and carries it with a little bitterness; a player who believes Merrit earns a friend in the market for it. Accusations without proof are rumour, open, under CLM.",
+   "plays_along": "Hobb tuts about the paranoia, splits nothing with nobody, and is first to say the new broker's prices are too good.",
+   "notorious": "the_other_half"
+  }
+ }
+}

@@ -1,45 +1,99 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-09-13T21:10:43.184Z",
-  "build": "1.9.502",
+  "at": "2026-12-17T00:12:24.382Z",
+  "build": "2.39.58",
+  "field": null,
   "character": {
     "id": "char-mr4ejo8c",
     "name": "Cellaceron",
     "playerKey": "player-s9z9u1",
     "level": 12,
-    "rev": 270,
+    "rev": 310,
     "day": 9,
-    "turns": 66,
-    "countingSince": null,
+    "turns": 67,
+    "countingSince": "2026-09-22T00:31:08.307Z",
     "countsCoverWholeLife": false
   },
+  "contract": {
+    "axesDropped": [
+      {
+        "at": "2026-09-22T00:29:53.279Z",
+        "key": "creation_destruction",
+        "value": 0.6,
+        "why": "not a spectrum id"
+      }
+    ],
+    "axesDroppedN": 1,
+    "handoverRefused": [],
+    "handoverRefusedN": 0
+  },
+  "names": null,
+  "minds": null,
+  "steps": {
+    "log": [],
+    "days": {
+      "elder-senna": {
+        "since": 9,
+        "rolled": 9
+      },
+      "sorel": {
+        "since": 9,
+        "rolled": 9
+      },
+      "tuning-warden-lower-terrace": {
+        "since": 9,
+        "rolled": 9
+      },
+      "farren": {
+        "since": 9,
+        "rolled": 9
+      },
+      "aevi_the_watcher": {
+        "since": 9,
+        "rolled": 9
+      },
+      "the_awakened_precursor": {
+        "since": 9,
+        "rolled": 9
+      }
+    }
+  },
+  "keeper": null,
+  "continuity": null,
+  "ends": null,
+  "regard": null,
+  "cases": null,
+  "choices": null,
+  "telling": null,
+  "sheets": [],
   "ops": {
     "emitted": {
-      "sceneSummary": 66,
-      "choices": 66,
-      "characterDeltas": 48,
-      "scene": 66,
-      "npcUpdates": 61,
-      "codexUpdates": 59,
-      "timeOps": 59,
-      "sceneEnded": 43,
+      "sceneSummary": 67,
+      "choices": 67,
+      "characterDeltas": 49,
+      "scene": 67,
+      "npcUpdates": 62,
+      "codexUpdates": 60,
+      "timeOps": 60,
+      "sceneEnded": 44,
       "placeUpdates": 30,
       "moveTo": 3,
-      "questUpdates": 40,
+      "questUpdates": 41,
       "stateOps": 1,
-      "factUpdates": 12,
+      "factUpdates": 13,
       "stageOps": 7,
       "scene_ended": 1,
-      "imagePrompt": 20,
+      "imagePrompt": 21,
       "generateRequest": 3,
       "deeds": 10,
-      "ledgerEvents": 4,
+      "ledgerEvents": 5,
       "offer": 12,
-      "gambitApt": 23,
+      "gambitApt": 24,
       "standingOps": 4,
       "itemUpdates": 2,
-      "partyOps": 1
+      "partyOps": 1,
+      "arcOps": 1
     },
     "outcomes": {
       "offer": {
@@ -47,46 +101,64 @@
         "rejected": 0,
         "lastWhy": null,
         "exceedsEmissions": true
+      },
+      "arcOps": {
+        "applied": 0,
+        "rejected": 1,
+        "lastWhy": "rejected-shape",
+        "exceedsEmissions": false
       }
     },
     "never": [
       "adoptSchool",
-      "arcOps",
       "bandOps",
+      "craftOps",
       "deathOps",
       "debtOps",
       "delegateOps",
       "deriveItem",
       "discovery",
       "encounterOps",
+      "exchangeOps",
       "gambitOps",
+      "goesTo",
+      "holdTrades",
       "holdingOps",
+      "imageMedium",
       "intentsHeard",
+      "jobOps",
+      "mapOps",
       "markDefiningMoment",
       "markTeacher",
+      "mindOps",
+      "names",
       "newAbility",
       "newEncounter",
       "offerAcquisition",
       "offerIntent",
       "offerPromotion",
+      "onlyYou",
+      "passageOps",
       "projectOps",
+      "strikeOps",
+      "threadOps",
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 22,
-    "knownCount": 43,
+    "neverCount": 34,
+    "knownCount": 57,
     "unknown": {
-      "sceneSummary": 1
+      "sceneSummary": 2
     },
     "inProse": {},
     "emptyClaims": 0
   },
   "coverage": {
     "npcRegistry": {
-      "n": 13,
+      "n": 14,
       "fields": {
         "age": 2,
-        "sex": 1,
+        "sex": 8,
         "gender": 9,
         "pronouns": 9,
         "role": 9,
@@ -94,10 +166,10 @@
         "bondType": 2,
         "relationship": 13,
         "status": 13,
-        "knownFacts": 8,
-        "skillsObserved": 8,
+        "knownFacts": 9,
+        "skillsObserved": 9,
         "deeds": 0,
-        "domains": 7,
+        "domains": 9,
         "inventory": 0
       }
     },
@@ -458,9 +530,14 @@
       "produced": 1
     }
   },
+  "promptBlocks": null,
+  "orders": null,
+  "placeNames": null,
+  "nameTags": null,
+  "route": null,
   "world": {
-    "locations": 138,
-    "abilities": 438,
-    "npcs": 149
+    "locations": 186,
+    "abilities": 441,
+    "npcs": 222
   }
 }

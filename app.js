@@ -130,7 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { applyHungerOps, seenThrough } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
-import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
+import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
 import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.46.1";
+const APP_VERSION = "2.46.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9357,6 +9357,8 @@ async function maybeThinkPowers() {
     // ⛔ CCODE-1117 (Q54 §4): a plan's step that sends people out makes a mission, by the road (P9). Only where a mind has an aim, and once for a step
     const road = (a, b) => { try { return routeBetween(a, b, locs, { rules: CONTENT.rules, content: CONTENT }); } catch { return null; } };
     for (const p of near) planMission(ws.powerMinds, p, { all, worldDay: day, route: road });
+    // ⛔ CCODE-1119 (Q54 §5): a lordship or a sovereignty here holds a gathering at its seat once a season, its guests from its own fields and stances
+    for (const p of near) planGathering(ws.powerMinds, p, { all, worldDay: day, season, npcs: CONTENT.npcs || {}, legends: CONTENT.legends?.roster || [], hungers: CONTENT.hungers || {} });
     if (shared) await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); for (const id of mine) if (minds[id]?.claim?.by === by) delete minds[id].claim; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} ${mine.length ? "thought" : "carried word"}`);
     ws.powerMindsDay = day; ws.powerMindsSeen = lastJolt();
     if (character === who) saveCharacter(who);
@@ -15242,6 +15244,13 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const t = character.worldState ? touchMission(character.worldState.powerMinds, o?.id, { by: character.name || "a traveler", did: o?.did, how: o?.how, day: absoluteWorldDay() }) : null; if (!t) continue;
     const p = powersFrom(CONTENT).find(x => x.id === t.powerId), by = { join: 3, help: 2, trade: 1, hinder: -4, misdirect: -5 }[String(o.did || "").toLowerCase().trim()] || 0;
     if (p && by) movePowerStanding(character, p, by, { why: o.how || `you ${o.did} their people on the road`, day: absoluteWorldDay() });
+  } });
+  // ⛔ CCODE-1119 (Q54 §5): what the character did at a gathering. Written on it (its story travels when it's over); a toast, a bargain or an insult moves their standing
+  //  with the host, and so does being caught coming in uninvited, by the host's temper. A crash nobody caught moves nothing
+  if (!ask) applyStep("feastOps", () => { for (const o of (Array.isArray(turn.feastOps) ? turn.feastOps : [])) {
+    const t = character.worldState ? touchGathering(character.worldState.powerMinds, o?.id, { by: character.name || "a traveler", did: o?.did, how: o?.how, found: o?.found === true, day: absoluteWorldDay() }) : null; if (!t) continue;
+    const p = powersFrom(CONTENT).find(x => x.id === t.powerId), did = String(o.did || "").toLowerCase().trim(), by = did === "crash" ? (o.found === true ? FEAST_STANDING.crash[p?.temper] ?? FEAST_STANDING.crash.fair : 0) : FEAST_STANDING[did] || 0;
+    if (p && by) movePowerStanding(character, p, by, { why: o.how || (did === "crash" ? "you were caught at their gathering uninvited" : `you ${did === "toast" ? "raised a toast" : did === "insult" ? "insulted them" : "struck a bargain"} at their gathering`), day: absoluteWorldDay() });
   } });
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   if (!ask) applyStep("craftOps", () => craftOpsLand(turn.craftOps || []));   // CCODE-924: a craft the telling raised or let go; never from a question

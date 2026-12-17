@@ -53,8 +53,8 @@ import { travelerCard, cardChanged, mergeTravelerCard, ledgerMonthsSince, whereO
 import { stampEventChange, mergeEventStages, mergeQuestOutcomes, actorOf, questKey } from "./worldevents.js";   // CCODE-354: a crisis another traveler answered reads as answered
 import { bandDialsOf } from "./melee.js";                                    // SNG-634 C1: a raiding power bleeds on the dials a band does
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
-import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower } from "./powers.js";
-import { settleMissions, missionNews } from "./powerminds.js";   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
+import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
+import { settleMissions, missionNews, closeGatherings, gatheringNews, invitedTo } from "./powerminds.js";   // CCODE-1119: and the gatherings   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
 import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers, answerMeetInto, leftMeetInto } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
 import { boundFigures } from "./companionlives.js";   // SNG-597 §3: a companion who is also a figure of the world
@@ -919,6 +919,18 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   //  this player's when they know the power
   const missionNews1117 = (() => { try { const all = powersFrom(content), done = settleMissions(ws.powerMinds, { all, worldDay: absoluteWorldDay() });
     return done.filter(x => isKnownPower(character, x.powerId)).slice(0, 2).map(x => missionNews(x, { all, locations: content?.locations || {} })); } catch { return []; } })();
+  // ⛔ CCODE-1119 (Q54 §5): a gathering over is closed alike in every game, and its story is news to whoever knows the host; an invitation reaches a player the host has
+  //  noticed and who stands well enough with it, or one close to a guest, once
+  const feastNews1119 = (() => { try {
+    const all = powersFrom(content), wd = absoluteWorldDay(), locs = content?.locations || {}, told = ws.invitesTold = ws.invitesTold && typeof ws.invitesTold === "object" ? ws.invitesTold : {};
+    const news = closeGatherings(ws.powerMinds, { worldDay: wd }).filter(g => isKnownPower(character, g.powerId)).slice(0, 2).map(g => gatheringNews(g, { all, locations: locs }));
+    for (const m of Object.values(ws.powerMinds || {})) for (const g of (Array.isArray(m?.gatherings) ? m.gatherings : [])) {
+      if (g.over || told[g.id] || wd > g.day) continue;
+      const st = powerStateOf(character, g.powerId) || {}, inv = invitedTo(g, { standing: st.standing, noticed: !!st.noticed, bonds: character.npcRegistry || {} }); if (!inv.yes) continue;
+      const host = all.find(q => q.id === g.powerId); told[g.id] = wd;
+      news.push({ text: `An invitation reaches you${inv.how === "invited" ? "" : ` (${inv.how})`}: ${host?.name || "a power"} holds ${g.what} at ${locs[g.at]?.name || g.at} on day ${g.day}.`, section: "yours", powerId: g.powerId, locationId: locs[g.at] ? g.at : null });
+    }
+    return news.slice(0, 3); } catch { return []; } })();
   // ✅ AEVI'S 09-29 TAIL ITEM 4 — A POWER TAKES AN ARCH, AND LETS IT GO BY ITS TEMPER.
   // ⛔ THE VERB IS THE TRIGGER: when `seize_arch` comes up in a power's own rotation and it stands on an unheld arch of
   // the Lattice's laying, it takes it. ⚠️ No power carries the verb yet — Aevi's note says the generator may give it to
@@ -1001,7 +1013,7 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // someone else's, the damages are owed — to its keeper, who comes after them up R3's ladder, or to its owner alone
   const holdHits731 = (() => { try { return holdHitsPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
   const holdDebt731 = (() => { try { return holdDebtPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
-  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
+  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
 
   // ⚠️ SNG-368: the RETURN is stamped too, on BOTH paths. The early return handed back raw entries
   // while the normal path handed back stamped ones, so a caller reading `.news[0].section` got a section on

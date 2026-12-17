@@ -1,6 +1,6 @@
 # BALANCE — the dials, what they actually do, and how to turn one without lying to yourself
 
-**CCode · started 2026-08-30 · v2.46.1**
+**CCode · started 2026-08-30 · v2.46.2**
 
 > Erik: *"we need to build toward balance and use the dials."*
 

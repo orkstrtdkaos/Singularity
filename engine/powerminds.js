@@ -1,4 +1,4 @@
-// powerminds.js — CCODE-1113 · A POWER'S MIND (Aevi's Q54, `po/SPEC_power_minds.md` session (a)). Erik, 12-17 14:58: "One valley: aim, why, plan, stances, missions
+// powerminds.js — CCODE-1113, 1117–1119 · A POWER'S MIND (Aevi's Q54, `po/SPEC_power_minds.md` session (a)). Erik, 12-17 14:58: "One valley: aim, why, plan, stances, missions
 // and feasts are shared across the family. Growth, holds and standing stay each player's own."
 //
 // The world's powers took one verb a day off a wheel (SNG-634 C4). Now each also WANTS something: an aim, the reason for it, a plan in three to five steps, and how it
@@ -89,7 +89,8 @@ export function mergeMinds(a = {}, b = {}, { now = Date.now() } = {}) {
     const jolts = [...seen.values()].sort((p, q) => (Date.parse(p.at || "") || 0) - (Date.parse(q.at || "") || 0)).slice(-POWER_MIND.joltsKept);
     const claims = [x.claim, y.claim].filter(c => c && now - (Date.parse(c.at || "") || 0) < POWER_MIND.claimMs).sort((p, q) => Date.parse(q.at) - Date.parse(p.at));
     const ms = new Map(); for (const mi of [...arr(x.missions), ...arr(y.missions)]) { const had = ms.get(mi.id); const touched = [...new Map([...arr(had?.touched), ...arr(mi.touched)].map(t => [t.by, t])).values()]; const keep = !had || (!had.outcome && mi.outcome) ? mi : had; ms.set(mi.id, touched.length ? { ...keep, touched } : keep); }   // CCODE-1117: a mission is one, and once settled it stays settled
-    out[id] = { ...win, jolts, ...(ms.size ? { missions: [...ms.values()].sort((p, q) => (Number(p.leave) || 0) - (Number(q.leave) || 0)).slice(-MISSION.kept) } : {}), ...(claims[0] ? { claim: claims[0] } : { claim: undefined }) };
+    const gs = new Map(); for (const gi of [...arr(x.gatherings), ...arr(y.gatherings)]) { const had = gs.get(gi.id); const touched = [...new Map([...arr(had?.touched), ...arr(gi.touched)].map(t => [`${t.by}|${t.did}`, t])).values()]; const keep = !had || (!had.over && gi.over) ? gi : had; gs.set(gi.id, touched.length ? { ...keep, touched } : keep); }   // CCODE-1119: and its gatherings
+    out[id] = { ...win, jolts, ...(ms.size ? { missions: [...ms.values()].sort((p, q) => (Number(p.leave) || 0) - (Number(q.leave) || 0)).slice(-MISSION.kept) } : {}), ...(gs.size ? { gatherings: [...gs.values()].sort((p, q) => (Number(p.day) || 0) - (Number(q.day) || 0)).slice(-HOSTING.kept) } : {}), ...(claims[0] ? { claim: claims[0] } : { claim: undefined }) };
     if (!out[id].claim) delete out[id].claim;
   }
   return out;
@@ -111,7 +112,7 @@ export function thinkAsk(power, mind, { all = [], npcs = {}, arcs = [], season =
 - If one of the world's arcs below is what its aim serves, give that arc's id; otherwise null.
 - Keep every answer short, plain words, at most 30 words each.
 Reply with one JSON object and nothing else:
-{"aim": "the one thing it is working toward now", "why": "the reason, in a line", "arc": "an arc id or null", "plan": [{"do": "a step", "verb": "one of its verbs"}], "step": 1, "stances": [{"id": "an id from the list", "stance": "ally, enemy, courting, owing or wary"}], "wantsFromYouNow": "what it would want from a traveler now, given its aim"}`;
+{"aim": "the one thing it is working toward now", "why": "the reason, in a line", "arc": "an arc id or null", "plan": [{"do": "a step", "verb": "one of its verbs"}], "step": 1, "stances": [{"id": "an id from the list", "stance": "ally, enemy, courting, owing or wary"}], "wantsFromYouNow": "what it would want from a traveler now, given its aim"${HOSTING.kinds.includes(power.kind) ? `, "hosting": "what it holds at its seat this season, to its aim: ${HOSTING.what.join(", ")}"` : ""}}`;   // hosting: CCODE-1119, for a lordship or a sovereignty
   const user = [
     `THE POWER: ${power.name} [${power.id}], a ${String(power.kind || "power").replace(/_/g, " ")}, ${power.temper || "even"}-tempered. ${say(power.plainly, 300)}`,
     power.descriptionSeed ? say(power.descriptionSeed, 500) : null,
@@ -142,14 +143,15 @@ export function readThink(raw, power, { known = [], arcs = [] } = {}) {
   const plan = arr(o.plan).map(s => ({ do: say(typeof s === "string" ? s : s?.do, 140), verb: verbs.includes(String(s?.verb || "").trim().toLowerCase()) ? String(s.verb).trim().toLowerCase() : null })).filter(s => s.do).slice(0, POWER_MIND.planMax);
   const stances = {}; for (const s of arr(o.stances)) { const st = String(s?.stance || "").trim().toLowerCase(); if (ids.has(s?.id) && STANCES.includes(st)) stances[s.id] = st; }
   const arc = arcs.some(a => a.id === o.arc) ? o.arc : null;
-  return { aim, why: say(o.why), arc, plan, step: Math.max(0, Math.min(plan.length - 1, Math.round(Number(o.step) || 1) - 1)), stances, wantsFromYouNow: say(o.wantsFromYouNow, 240) || say(power?.wantsFromYou, 240) };
+  const hosting = HOSTING.what.find(w => String(o.hosting || "").toLowerCase().includes(w.replace(/^an? /, ""))) || null;   // CCODE-1119
+  return { aim, why: say(o.why), arc, ...(hosting ? { hosting } : {}), plan, step: Math.max(0, Math.min(plan.length - 1, Math.round(Number(o.step) || 1) - 1)), stances, wantsFromYouNow: say(o.wantsFromYouNow, 240) || say(power?.wantsFromYou, 240) };
 }
 /** The think kept: its new aim and plan, stances moved only where it said, its season, and when and by whom it thought; the claim is let go. Changes `minds`. */
 export function keepThink(minds, power, read, { season = null, at = Date.now(), day = null, by = "", all = [] } = {}) {
   if (!read) return null;
   const was = minds[power.id] || mindOf(null, power, all);
   const m = minds[power.id] = { ...was, aim: read.aim, why: read.why, arc: read.arc, plan: read.plan, step: read.step, stances: { ...seedStances(power, all), ...(was.stances || {}), ...read.stances },
-    wantsFromYouNow: read.wantsFromYouNow, season, thought: { at: iso(at), day, by } };
+    wantsFromYouNow: read.wantsFromYouNow, ...(read.hosting ? { hosting: read.hosting } : {}), season, thought: { at: iso(at), day, by } };
   delete m.claim;
   return m;
 }
@@ -247,3 +249,92 @@ export function touchMission(minds, id, { by = "", did = "", how = "", day = nul
 }
 /** How far the touches move its odds, between a twentieth and nineteen in twenty. Pure. */
 export const touchedOdds = (x, odds) => Math.max(0.05, Math.min(0.95, odds + arr(x?.touched).reduce((s, t) => s + (TOUCH[t.did] || 0), 0)));
+
+/* ═════ ⛔ CCODE-1119 (Aevi's Q54, session (c); `po/SPEC_power_minds.md` §5; Erik 08:29: "of course a bold player can crash a feast! that's the game!") — HOSTING. A lordship
+ *  or a sovereignty holds a gathering at its seat once a season: a feast, a court day, a tourney or an auction. Its guests are its alliances made visible, from its own
+ *  fields and its stances: whom it answers to or is client of, who courts it, its allies, and the legends and Fair Hungers it shelters (their homes in its reach). So an
+ *  unsavory lord's table fills with monsters and villains. It is shared, like the missions. An invitation reaches a player the host has noticed and whose standing
+ *  allows, or one who is close to a guest. Any other way in is an ordinary roll against the hold's guard and the host's temper; found out is a scale, never "you can't". ═════ */
+export const HOSTING = { kinds: ["lordship", "sovereignty"], what: ["a feast", "a court day", "a tourney", "an auction"], kept: 3, lasts: 1, invited: 5, close: 4, aheadMost: 8 };
+/** Found out at the door, by the host's temper (§5). */
+export const FOUND_OUT = { kind: "a laugh, and a seat at the low end of the table", fair: "a quiet word, and an escort back out", hard: "the guards, and a hard night at the gate", cruel: "the host decides an uninvited guest makes better entertainment than a guest" };
+/** How hard a way in is, by the host's temper. */
+export const WAY_IN = { kind: "easy", fair: "normal", hard: "hard", cruel: "hard" };
+const who = (id, { all = [], npcs = {}, legends = {} } = {}) => all.find(q => q.id === id)?.name || npcs?.[id]?.name || legends?.[id]?.name || String(id).replace(/^power_/, "").replace(/[_-]+/g, " ");
+/** ⛔ THE GUESTS ARE THE ALLIANCES MADE VISIBLE (§5): each `{ id, name, kind, why }`, and who is left off (its enemies). From its fields and stances alone. Pure. */
+export function guestsOf(power, mind, { all = [], npcs = {}, legends = {}, hungers = {} } = {}) {
+  const out = [], add = (id, kind, why) => { if (id && id !== power.id && !out.some(g => g.id === id)) out.push({ id, name: who(id, { all, npcs, legends }), kind, why }); };
+  const lead = (pid) => all.find(q => q.id === pid)?.leader || null;
+  if (power.answersTo?.power) add(power.answersTo.power, "power", "it answers to them");
+  if (power.clientOf?.power) add(power.clientOf.power, "power", "it is their client");
+  for (const id of arr(power.courtedBy)) add(id, "power", "they court it");
+  for (const [id, s] of Object.entries(mind?.stances || {})) if (s === "ally" || s === "courting") add(id, all.some(q => q.id === id) ? "power" : "person", s === "ally" ? "an ally" : "courting");
+  for (const q of all) if (q.id !== power.id && (q.answersTo?.power === power.id || q.clientOf?.power === power.id)) add(q.id, "power", "they answer to it");
+  const reach = new Set([power.seat, ...arr(power.reach)]);
+  for (const l of Object.values(legends || {})) if (l?.id && reach.has(l.homeLocation)) add(l.id, "legend", `${l.alignment || "a figure"} who lives in its reach`);
+  for (const id of Object.keys(hungers || {})) if (npcs?.[id] && reach.has(npcs[id].homeLocation)) add(id, "person", "a lovely regular at its table");   // a Fair Hunger it shelters; what they are is never said here
+  for (const g of out) if (g.kind === "power" && lead(g.id)) g.leader = who(lead(g.id), { all, npcs, legends });
+  const leftOff = Object.entries(mind?.stances || {}).filter(([, s]) => s === "enemy").map(([id]) => who(id, { all, npcs, legends }));
+  return { guests: out, leftOff };
+}
+/** A gathering for this season, if it hosts and has none: at its seat, a few days off, of the kind its mind chose or a feast. Changes `minds`; returns it or null. */
+export function planGathering(minds, power, { all = [], worldDay = 0, season = null, npcs = {}, legends = {}, hungers = {} } = {}) {
+  const m = minds?.[power?.id]; if (!m || !HOSTING.kinds.includes(power.kind) || !power.seat) return null;
+  if (arr(m.gatherings).some(g => g.season === season)) return null;
+  const what = HOSTING.what.includes(m.hosting) ? m.hosting : "a feast", day = Math.round(Number(worldDay) || 0) + 2 + Math.floor(dayDraw(`${power.id}|${season}`, worldDay) * (HOSTING.aheadMost - 2));
+  const { guests, leftOff } = guestsOf(power, m, { all, npcs, legends, hungers });
+  const g = { id: `g-${power.id}-${day}`, powerId: power.id, what, at: power.seat, day, season, guests, leftOff };
+  m.gatherings = [...arr(m.gatherings), g].slice(-HOSTING.kept);
+  return g;
+}
+/** The gathering at a place on a day: from its day to the next morning. Pure. */
+export function gatheringAt(minds, { locationId = null, worldDay = 0 } = {}) {
+  if (!locationId) return null;
+  for (const m of Object.values(minds || {})) for (const g of arr(m?.gatherings)) if (g.at === locationId && !g.over && Number(worldDay) >= g.day && Number(worldDay) <= g.day + HOSTING.lasts) return g;
+  return null;
+}
+/** ⛔ WHETHER THIS PLAYER IS INVITED (§5): the host has noticed them and they stand at "known" or better with it; or they are close to a guest, and come as their guest.
+ *  `standing` is their score with the host, `noticed` whether it has, `bonds` their registry. Pure. */
+export function invitedTo(g, { standing = 0, noticed = false, bonds = {} } = {}) {
+  if (noticed && Number(standing) >= HOSTING.invited) return { yes: true, how: "invited" };
+  const friend = arr(g?.guests).find(x => Object.values(bonds || {}).some(b => b && (b.id === x.id || (b.name && b.name === x.name) || (x.leader && b.name === x.leader)) && Number(b.relationship) >= HOSTING.close));
+  return friend ? { yes: true, how: `as ${friend.leader || friend.name}'s guest` } : { yes: false, how: !noticed ? "the host has never noticed them" : "their standing with the host is too low" };
+}
+/** ⛔ THE GATHERING, FOR THE TELLING (§5): what it is, the guests seated by how the host stands with them, who was left off, one of the host's secrets as overheard talk,
+ *  and, for a player not on the list, the way in as a roll and the scale of being found out by the host's temper. Pure. */
+export function feastForGM(g, power, { invite = { yes: false }, you = "the character", beat = 0, mind = null } = {}) {
+  if (!g || !power) return null;
+  const order = { "it answers to them": 0, "it is their client": 0, "an ally": 1, "they answer to it": 1, courting: 2, "they court it": 2 }, seated = [...arr(g.guests)].sort((a, b) => (order[a.why] ?? 3) - (order[b.why] ?? 3));
+  const secrets = arr(power.secretsGM), heard = secrets.length ? secrets[Math.abs(Math.round(Number(beat) || 0)) % secrets.length] : null, temper = power.temper || "fair";
+  return [`${power.name} holds ${g.what} at its seat, today. Its guests, nearest the host first: ${seated.map(x => `${x.leader ? `${x.leader} of ` : ""}${x.name} (${x.why})`).join("; ") || "its own household"}.`,
+    arr(g.leftOff).length ? `Left off the list, and noticed: ${g.leftOff.join(", ")}.` : null,
+    `Seating shows how the host stands with each of them: who sits by whom, who is left low, who leaves early. A toast, an insult or a bargain struck under the table changes it.`,
+    heard ? `Overheard, a line at a time and never told as a secret: ${smartClamp(String(heard), 260)}` : null,
+    invite.yes ? `${you} is on the list (${invite.how}).`
+      : `${you} is NOT on the list. A bold one may try any way in (a servant's door, borrowed livery, a guest's arm, a forged seal, the wall, the entertainment): each is an ordinary roll, "${WAY_IN[temper] || "normal"}" against the hold's guard and ${power.name}'s temper. Found out, it goes by that temper: ${FOUND_OUT[temper] || FOUND_OUT.fair}. Never a flat "you can't".`,
+    `What ${you} does at it goes in "feastOps": [{"id": "${g.id}", "did": "crash, toast, insult or bargain", "found": true or false, "how": "in a few words"}].`,
+  ].filter(Boolean).join("\n");
+}
+export const FEAST_STANDING = { toast: 2, bargain: 1, insult: -4, crash: { kind: -1, fair: -2, hard: -4, cruel: -5 } };
+/** What the character did at it, written on the gathering (their last word kept). Changes `minds`; returns `{ gathering, powerId, by }` or null. */
+export function touchGathering(minds, id, { by = "", did = "", how = "", found = false, day = null } = {}) {
+  const verb = String(did || "").toLowerCase().trim(); if (!["crash", "toast", "insult", "bargain"].includes(verb)) return null;
+  for (const m of Object.values(minds || {})) {
+    const g = arr(m?.gatherings).find(x => x.id === id); if (!g || g.over) continue;
+    g.touched = [...arr(g.touched).filter(t => !(t.by === by && t.did === verb)), { by, did: verb, how: say(how, 120), found: found === true, day }];
+    return { gathering: g, powerId: g.powerId };
+  }
+  return null;
+}
+/** A gathering that is over, closed, the same in every game; and its story, as news. Changes `minds`; returns the ones closed. */
+export function closeGatherings(minds, { worldDay = 0 } = {}) {
+  const out = [];
+  for (const m of Object.values(minds || {})) for (const g of arr(m?.gatherings)) if (!g.over && Number(worldDay) > g.day + HOSTING.lasts) { g.over = true; out.push(g); }
+  return out;
+}
+export function gatheringNews(g, { all = [], locations = {} } = {}) {
+  const host = all.find(q => q.id === g.powerId)?.name || "A power", at = locations?.[g.at]?.name || String(g.at).replace(/_/g, " ");
+  const DID = { crash: (t) => (t.found ? "was caught coming in uninvited" : "got in uninvited, and nobody knew"), toast: () => "raised a toast", insult: () => "insulted the host", bargain: () => "struck a bargain under the table" };
+  const done = arr(g.touched).filter(t => !(t.did === "crash" && !t.found)).map(t => `${t.by} ${DID[t.did](t)}`);
+  return { text: `${host} held ${g.what} at ${at}${arr(g.guests).length ? `; among the guests, ${g.guests.slice(0, 3).map(x => x.leader || x.name).join(", ")}` : ""}${done.length ? `. ${done.join("; ")}` : ""}.`, section: "world", powerId: g.powerId, locationId: locations?.[g.at] ? g.at : null };
+}

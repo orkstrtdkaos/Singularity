@@ -123,7 +123,7 @@ import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
 import { hungersHere, hungerForGM } from "./hungers.js";
-import { missionsAt, passingForGM } from "./powerminds.js";   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
+import { missionsAt, passingForGM, gatheringAt, feastForGM, invitedTo } from "./powerminds.js";   // CCODE-1119: a gathering here   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
 
 const ALL = ["turn", "ask", "quest", "gambit"];
 
@@ -227,9 +227,17 @@ export const GM_CONTEXT = [
     reachedBy: "a power's mission on the road where the character is, today", spec: "Q54 / SPEC_power_minds §4", views: ALL,
     build: (env) => { const all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {});
       return passingForGM(missionsAt(env.character?.worldState?.powerMinds, { locationId: env.character?.currentLocationId, worldDay: env.worldDay }), { all, locations: env.CONTENT?.locations || {}, you: env.character?.name || "the character" }); } },
+  // ⛔ CCODE-1119 (Aevi's Q54 §5) — A GATHERING HERE, TODAY: the host's feast (or court day, tourney, auction), its guests seated by stance, who was left off, a secret as
+  //  overheard talk, and for a player not on the list the way in as a roll and the scale of being found out, by the host's temper.
+  { key: "feastDetail", slot: "people", changes: "turn", builder: "powerminds.feastForGM", carries: ["a power's gathering here today", "its guests", "the way in"],
+    reachedBy: "the character at a host's seat on the day of its gathering", spec: "Q54 / SPEC_power_minds §5", views: ALL,
+    build: (env) => { const c = env.character, g = gatheringAt(c?.worldState?.powerMinds, { locationId: c?.currentLocationId, worldDay: env.worldDay }); if (!g) return null;
+      const all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {}), p = all.find(q => q.id === g.powerId), st = c?.powerState?.[g.powerId] || {};
+      return feastForGM(g, p, { invite: invitedTo(g, { standing: st.standing, noticed: !!st.noticed, bonds: c?.npcRegistry || {} }), you: c?.name || "the character", beat: c?.plotBoard?.beat || 0 }); } },
   { key: "hungerDetail", slot: "people", changes: "turn", builder: "hungers.hungerForGM", carries: ["who here is not what they seem", "their ladder and tells"],
     reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
-    build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, (env.sceneState?.npcsPresent || []).map(n => n?.name)), env.character?.name || "the character") },
+    build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, [...(env.sceneState?.npcsPresent || []).map(n => n?.name),
+      ...((gatheringAt(env.character?.worldState?.powerMinds, { locationId: env.character?.currentLocationId, worldDay: env.worldDay })?.guests) || []).map(g => g.name)]), env.character?.name || "the character") },   // CCODE-1119: a guest at the table is here
   { key: "sheetsDetail", slot: "people", changes: "turn", builder: "npcsheet.sheetsForGM", carries: ["what the people in this scene can actually do"],
     reachedBy: "a scene with named people in it", spec: "§13 / sheet-architecture §2", views: ALL,
     build: (env) => {

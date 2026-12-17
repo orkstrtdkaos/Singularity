@@ -2105,6 +2105,7 @@ console.log("\n── §171 · the repair note measures the state ──");
       "mindOps",   // CCODE-808: and a mind taken or freed, never from a question
       "hungerOps",   // CCODE-1115 (Q53): a Fair Hunger's rung and the tells shown, written to `character.hungerSeen`; never from a question
       "missionOps",   // CCODE-1118 (Q54): what the character did about a power's people passing, written on the shared mission and their standing; never from a question
+      "feastOps",   // CCODE-1119 (Q54): what the character did at a power's gathering, written on the shared gathering and their standing; never from a question
       "emergencyOps",   // CCODE-996: an emergency opened or ended, written to `plotBoard`; never from a question
       "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
@@ -49898,7 +49899,7 @@ console.log("\n── §750 · the Fair Hungers, part 1 (CCODE-1115) ──");
   const C = await lch750(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js"), SL = rd("engine/slots.js"), G = rd("engine/gm.js");
   const b = C.hungers?.oren_of_the_stacks;
   check("§750: the four authored hidden blocks load by the id of the person each belongs to, tells and ladder as written; the loader invents no person",
-    Object.keys(C.hungers || {}).length === 4 && b?.mask?.startsWith("Oren") && b.tells.length === 4 && b.ladder.join() === "help,owe,lure,rescue,isolate" && b.startsAt === "help" && !C.npcs?.oren_of_the_stacks && /stack-ghost/.test(b.localName || ""));
+    Object.keys(C.hungers || {}).length === 4 && b?.mask?.startsWith("Oren") && b.tells.length === 4 && b.ladder.join() === "help,owe,lure,rescue,isolate" && b.startsAt === "help" && (!C.npcs?.oren_of_the_stacks || (C.npcs.oren_of_the_stacks.schemaVersion !== undefined && !("hunger" in C.npcs.oren_of_the_stacks))) && /stack-ghost/.test(b.localName || ""));   // CCODE-1119: Aevi's authored record of the mask is in npcs/ now; the loader still writes none
   const met = { id: "oren_of_the_stacks", name: "Oren", met: 1, role: "under-archivist" };
   const leak = (rec) => { const s = JSON.stringify(rec || {}); return [b.nature, b.lure, b.feeds, b.localName, ...b.tells].some(t => t && s.includes(t)) || /"hunger/.test(s); };
   const c = { id: "c750", name: "Vell", npcRegistry: { oren_of_the_stacks: met }, establishedFacts: [] };
@@ -50007,6 +50008,52 @@ console.log("\n── §753 · passing through (CCODE-1118) ──");
   check("§753: two games' touches on one mission are both kept", PM.mergeMinds(a, z)[p.id].missions[0].touched.map(u => u.by).sort().join() === "Ro,Vell" && PM.mergeMinds(a, z)[p.id].missions[0].outcome === "failed");
   const A = rd("app.js");
   check("§753: the game writes the character's touch and moves their standing, which jolts the power's mind", /applyStep\("missionOps", \(\) => \{/.test(A) && /touchMission\(character\.worldState\.powerMinds, o\?\.id/.test(A) && /movePowerStanding\(character, p, by, \{ why: o\.how/.test(A) && /worldDay: absoluteWorldDay\(\) \}\);   \/\/ worldDay: CCODE-1118/.test(A));
+}
+
+/* ═════ §754 — HOSTING: THE GUESTS ARE THE ALLIANCES MADE VISIBLE (CCODE-1119; Aevi's Q54, session (c); spec §5; Erik 08:29) ═════
+ * A lordship or a sovereignty holds a gathering at its seat once a season. Its guests come from its own fields and stances, and the legends and Fair Hungers in its reach,
+ * so an unsavory lord's table fills with monsters and villains. An invitation reaches a player it has noticed who stands well with it, or one close to a guest. Any other
+ * way in is an ordinary roll by the host's temper, and being found out is a scale, never "you can't". It is shared, and its story travels as news. */
+console.log("\n── §754 · hosting and feasts (CCODE-1119) ──");
+{
+  const { loadContentHeadless: lch754 } = await import("./headless_content.mjs");
+  const C = await lch754(), PM = await import("../engine/powerminds.js"), GR = await import("../engine/gm_registry.js");
+  const all = Array.isArray(C.powers) ? C.powers : Object.values(C.powers || {}), roster = C.legends?.roster || [];
+  const villainHost = all.find(p => PM.HOSTING.kinds.includes(p.kind) && roster.some(l => l.alignment === "villain" && [p.seat, ...(p.reach || [])].includes(l.homeLocation)));
+  const echo = all.find(p => p.id === "power_echo_bridge"), order = all.find(p => p.kind === "order");
+  const mind = { aim: "keep both suitors guessing", plan: [], step: 0, stances: { ...PM.seedStances(echo, all), power_keelmouth_slip: "ally", power_firstsight_barony: "enemy" } };
+  const gl = PM.guestsOf(echo, mind, { all, npcs: C.npcs, legends: roster, hungers: C.hungers || {} });
+  check("§754: ⛔ the guests come from its own fields and stances: who courts it, its allies; and its enemies are left off (done-when 5)",
+    gl.guests.some(g => g.id === "power_radiant_plateau" && g.why === "they court it") && gl.guests.some(g => g.id === "power_keelmouth_slip" && g.why === "an ally") && gl.leftOff.some(n => /Firstsight/i.test(n)) && !gl.guests.some(g => g.id === "power_firstsight_barony"), JSON.stringify(gl).slice(0, 400));
+  const vg = PM.guestsOf(villainHost, { stances: {} }, { all, npcs: C.npcs, legends: roster });
+  check("§754: ⛔ …so a lord whose reach shelters villains seats them at its table", !!villainHost && vg.guests.some(g => g.kind === "legend" && /villain/.test(g.why)), villainHost?.id);
+  const minds = { [echo.id]: { ...mind, hosting: "a tourney" }, [order.id]: { aim: "x", stances: {} } };
+  const g = PM.planGathering(minds, echo, { all, worldDay: 40, season: "mid-summer", npcs: C.npcs, legends: roster });
+  check("§754: a lordship holds one gathering a season, at its seat, a few days off, of the kind its mind chose; an order holds none",
+    g?.at === echo.seat && g.what === "a tourney" && g.day >= 42 && g.day < 40 + PM.HOSTING.aheadMost && PM.planGathering(minds, echo, { all, worldDay: 41, season: "mid-summer" }) === null && PM.planGathering(minds, order, { all, worldDay: 40, season: "mid-summer" }) === null);
+  check("§754: ⛔ an invitation reaches a player the host has noticed who stands at known or better, or one close to a guest; nobody else",
+    !PM.invitedTo(g, { standing: 30, noticed: false }).yes && !PM.invitedTo(g, { standing: 2, noticed: true }).yes && PM.invitedTo(g, { standing: 5, noticed: true }).yes
+    && /as .+'s guest/.test(PM.invitedTo(g, { standing: 0, noticed: false, bonds: { x: { id: "x", name: g.guests.find(x => x.leader)?.leader, relationship: 4 } } }).how || ""));
+  const out = PM.feastForGM(g, { ...echo, temper: "cruel", secretsGM: ["It pays both suitors' spies."] }, { invite: { yes: false }, you: "Vell" });
+  check("§754: ⛔ a player not on the list may try any way in, an ordinary roll by the host's temper, and being found out is a scale, never \"you can't\" (done-when 9)",
+    /Vell is NOT on the list\. A bold one may try any way in .+each is an ordinary roll, "hard" against the hold's guard/.test(out) && /better entertainment than a guest/.test(out) && /Never a flat "you can't"/.test(out)
+    && /Overheard, a line at a time and never told as a secret: It pays both suitors' spies\./.test(out) && /"feastOps": \[\{"id": "g-power_echo_bridge-/.test(out)
+    && /Vell is on the list \(invited\)/.test(PM.feastForGM(g, echo, { invite: { yes: true, how: "invited" }, you: "Vell" })) && PM.FOUND_OUT.kind.startsWith("a laugh"), out.slice(0, 300));
+  PM.touchGathering(minds, g.id, { by: "Vell", did: "crash", found: true, how: "over the wall" }); PM.touchGathering(minds, g.id, { by: "Ro", did: "crash", found: false });
+  const other = JSON.parse(JSON.stringify(minds)); PM.touchGathering(other, g.id, { by: "Sel", did: "toast" });
+  const merged = PM.mergeMinds(minds, other), shut = PM.closeGatherings(merged, { worldDay: g.day + 2 }), news = PM.gatheringNews(shut[0], { all, locations: C.locations }).text;
+  check("§754: ⛔ two games' doings at one gathering are both kept; when it's over its story travels, and a crash nobody caught stays unknown",
+    merged[echo.id].gatherings[0].touched.length === 3 && shut.length === 1 && /held a tourney at/.test(news) && /Vell was caught coming in uninvited/.test(news) && /Sel raised a toast/.test(news) && !/Ro /.test(news), news);
+  const read = PM.readThink({ aim: "a", plan: [{ do: "x", verb: "tax" }], hosting: "An auction of seized goods" }, { ...echo, verbs: ["tax"] }, { known: [] });
+  check("§754: a host's think may choose the occasion, and only from the four", read.hosting === "an auction" && /"hosting": "what it holds at its seat this season/.test(PM.thinkAsk(echo, mind, { all }).system) && !/"hosting"/.test(PM.thinkAsk(order, { stances: {} }, { all }).system));
+  const c = { id: "c754", name: "Vell", currentLocationId: echo.seat, npcRegistry: {}, powerState: { [echo.id]: { standing: 9, noticed: { trigger: "x" } } }, worldState: { powerMinds: { [echo.id]: { ...minds[echo.id], gatherings: [{ ...g, touched: [] }] } } } };
+  const row = GR.GM_CONTEXT.find(r => r.key === "feastDetail"), told = row.build({ character: c, CONTENT: C, worldDay: g.day });
+  check("§754: the storyteller gets the gathering at the host's seat on its day, with this player's invitation, and not on another day or elsewhere",
+    /holds a tourney at its seat, today/.test(told) && /Vell is on the list \(invited\)/.test(told) && row.build({ character: c, CONTENT: C, worldDay: g.day + 3 }) === null && row.build({ character: { ...c, currentLocationId: "millbrook" }, CONTENT: C, worldDay: g.day }) === null
+    && /"passingDetail", "feastDetail"/.test(rd("engine/slots.js")) && /if \(feastDetail\) world\.push\(`## A GATHERING HERE, TODAY/.test(rd("engine/gm.js")));
+  const A = rd("app.js"), W = rd("engine/worldtick.js");
+  check("§754: the game plans them after its powers think, writes what the character did and moves their standing by the host's temper; the tick closes them and sends the invitation",
+    /for \(const p of near\) planGathering\(ws\.powerMinds, p,/.test(A) && /applyStep\("feastOps"/.test(A) && /FEAST_STANDING\.crash\[p\?\.temper\]/.test(A) && /An invitation reaches you/.test(W) && /\.\.\.feastNews1119/.test(W));
 }
 
 /* ══════════ REPORT ══════════ */

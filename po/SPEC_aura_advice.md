@@ -90,6 +90,70 @@ Each a test that can fail:
 - A tap from a choice changes the odds shown on that choice before it's taken.
 - A typed act whose roll an aura cost says so on its result.
 
-## 6 · One question for Erik
+## 6 · Erik's rulings (12-17 08:00) [E], which change §2, §3.2 and §4
 
-**Should the game only tell you, or switch for you?** My lean is tell, with one tap. Stilling an aura is something the character does, and if the game always picks the better setting an aura can never cost you anything.
+*"A tap required. And don't make it too many places. The auras affect people near you depending on how powerful the aura. This includes party play for sure. So you might want it on but others skills might be hurt by it. Not all companions need auras."*
+
+### 6.1 A tap, always
+
+The game never switches an aura by itself. §4's first point is closed.
+
+### 6.2 Two places, not five
+
+§3.2's table is cut to these. The other three rows are withdrawn.
+
+| Where | What it says (examples) |
+|---|---|
+| **Where you pick the craft:** beside a choice's odds, and on a craft's row in a fight. One line, the same in both. | *"Aevi's aura is costing this 8. Still it?"* |
+| **On the switch itself:** the companion's row, and a charged item's. | *"Here: helps 5 of your crafts, hurts 2."* |
+
+A typed act gets no new line. The aura's cost is already a term in "Why this number?", and it stays there, named.
+
+Nothing on arriving. Nothing in the banner.
+
+### 6.3 An aura reaches the people near you, by how strong it is
+
+**This is not built.** Today each character's ground is their own carried sum and nobody else feels it.
+
+**The rule.** An aura's strength decides how far it reaches. First numbers, in `rules.ground.auraReach`, by the size of the number whichever its sign:
+
+| Strength | Reaches | Today's examples |
+|---|---|---|
+| under 0.05 | the one who carries it | Warden's Ash, Resonance Lantern, Ember |
+| 0.05 to under 0.15 | them, and whoever is with them: the party in the scene, and their companions | Marrow, Hush, Sprig, Coil, the Stillhold Veil, most charged items |
+| 0.15 and over | everybody in the scene: the party, the people present, and a foe | Aevi, the Waystaff |
+
+- **Inside its reach it's felt whole**, not thinned by distance. One number to explain.
+- **A foe inside it is on your ground.** A strong thinning aura starves a foe's craft as it would yours. The engine's notes already call a carried suppressor a legitimate weapon; this is that, at the size of one person.
+- **Each character's ground is then:** what they carry, plus every aura of anybody else's that reaches them, held between −1 and +1 as now.
+
+**So the others can work it out,** each seat in a party's scene carries what its character gives off and whether each is working: a short list of `{ name, of, delta, on }`. Every game then gets the same ground for the same person.
+
+### 6.4 The line says who else it touches
+
+In a party the advice names the others, because the tap is no longer only about you. Examples:
+
+- beside a choice: *"Aevi's aura is costing this 8. Still it? (It's giving Vell's Direct Path +5.)"*
+- on the switch: *"Here: helps 5 of your crafts and 2 of Silas's, hurts 2 of yours and 3 of Vell's."*
+
+It's worked out from the others' sheets, which the party's scene already holds.
+
+**Somebody else's aura on you** shows where a carried source already shows, in your craft's ground chip, with whose it is: *"thin ground −6: Silas's Huginn."* There's no tap on it. It isn't yours to switch, and asking them is what the table is for.
+
+### 6.5 Not every companion needs one
+
+Bristle, Quill and Tal stay as they are. §2's third open point is closed.
+
+### 6.6 Added to "done when"
+
+- With Usnea and Vell in one scene and Aevi's aura working, Vell's ground carries +0.2 and her chip names "Usnea's Aevi". Stilled, it doesn't.
+- Marrow's −0.05 reaches a party member and does not reach a foe. Aevi's +0.2 reaches both.
+- An aura under 0.05 moves nobody's ground but its carrier's.
+- The advice line for a craft in a party names every other member whose craft the flip would move by `adviceAt` or more, and nobody else.
+- Two games in one party get the same ground for the same character at the same moment.
+
+### 6.7 For CCode
+
+- §2's first open point still stands: whether a place made in play has ground at all.
+- Where the rolls of a party round are made (each player's own game) is where the others' auras now have to be read from the scene.
+

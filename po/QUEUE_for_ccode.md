@@ -40,7 +40,12 @@ Review: pending
 - **Checked on 2.40.14:** it works as built (one answer for the card, the free roll and the fight; stilled and switched-off sources left out). It matters more than a player can see: Usnea's Aevi helps some of her crafts and hurts others at 25 of 184 places, with a swing of up to 22 on one roll; Silas's Huginn at 128 places, up to 17. Silas has it stilled today, and waking it would cost nothing and give Wildcraft +3.
 - **The build:** one pure question, `auraAdvice(ability, character, where)`, on the same `groundCardFor` the roll uses; a line beside a choice's odds, in a fight's craft rows, on a typed act's result, on the companion's and item's row, and on arriving. A tap flips the record the switches already write.
 - **Three things I couldn't settle (§2):** whether a place made in play has ground at all; that in a party each character's ground is their own; Bristle, Quill and Tal carry no aura.
-- **One question is with Erik (§6):** tell, or switch by itself. Build the telling either way.
+- **Ruled, Erik 12-17 08:00 (spec §6, which governs over §2, §3.2 and §4):** *"A tap required. And don't make it too many places. The auras affect people near you depending on how powerful the aura. This includes party play for sure. So you might want it on but others skills might be hurt by it. Not all companions need auras."*
+  - **A tap, always.** Nothing switches by itself.
+  - **Two places only:** where you pick the craft (a choice's odds, a fight's craft row), and on the switch itself. No banner line, no arrival line, no new line on a typed act.
+  - **New engine work: an aura reaches others by its strength** (§6.3). Under 0.05 the carrier only; 0.05 to under 0.15 the party in the scene; 0.15 and over everybody in the scene, a foe included. Felt whole inside its reach. Each seat carries what its character gives off and whether it's working.
+  - **The line names who else the tap touches** (§6.4), from the sheets the scene holds.
+  - Bristle, Quill and Tal stay without one.
 
 ### Q51 · ⚖️ 2026-12-17 06:5x · THREE RULINGS FROM ERIK, each overturning something built last night (Last Gift's draught · the death picture's rating · who is open to romance)
 Told Erik: 2026-12-17 06:5x, in chat (the ordinary draught can save if it heals enough; a death picture isn't drawn at the lowest rating and each player can redraw at their own; people met in play are open to romance, and it's hard with somebody who is already with someone).

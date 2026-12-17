@@ -47645,8 +47645,8 @@ console.log("\n── §634 · the scene's own stored prompt (CCODE-950) ──"
   sent = null; await G.gmRound(ctx, played, { teller: "a" }, { call });
   check("§634: …and without a copy, the round is sent as before, from the teller's own game", sent?.length >= 4 && sent[0].text === SYS && sent.some(b => b.now) && !sent.some(b => b.text === copy.table));
 
-  check("§634: ⛔ it is off until Recall is in: the dial is false, and every piece of it waits on it",
-    rj("content/packs/core/rules/party.json").sceneCopy === false && /const sceneCopyOn = \(\) => CONTENT\.rules\?\.party\?\.sceneCopy === true;/.test(A)
+  check("§634: ⛔ it goes by the dial, and every piece of it waits on it (off until Recall was in; on since CCODE-952, §636)",
+    typeof rj("content/packs/core/rules/party.json").sceneCopy === "boolean" && /const sceneCopyOn = \(\) => CONTENT\.rules\?\.party\?\.sceneCopy === true;/.test(A)
     && /const held = sceneCopyOn\(\) \? await copyForRound\(claimed, ctx\) : null;/.test(A) && /await gmRound\(ctx, claimed, \{ \.\.\.\(held \|\| \{\}\), teller: me\.id,/.test(A)
     && /if \(sceneCopyOn\(\)\) postSeat\(\);/.test(A) && /if \(sceneCopyOn\(\) && !together\) postSeat\(\{ ctx \}\);/.test(A) && /if \(!sceneCopyOn\(\) \|\| !sharedScene/.test(A));
   check("§634: ⛔ the seat and the copy go through the compare-and-swap write, and a copy that can't be read or written leaves the round told as before",
@@ -47726,6 +47726,16 @@ console.log("\n── §635 · Recall (CCODE-951) ──");
     A.indexOf("checkRound(row, turn);   // CCODE-951") > 0 && A.indexOf("checkRound(row, turn);   // CCODE-951") < A.indexOf("await landTurn({ ok: true, turn }, { resolution: mine?.resolution")
     && /const against = r\.found\.filter\(f => f\.kind === "against" && !f\.secret\);/.test(A) && /if \(!recallOn\(\) \|\| !checkOn\(\) \|\| !getApiKey\(\)\) return;/.test(A) && /\$\{recallHTML\(\)\}<\/div>/.test(A));
   check("§635: its record is taken once a scene and place, so it is the same bytes each time it is asked", /if \(!recallHeld\.has\(key\)\) \{[^\n]*recallHeld\.set\(key, historyOf\(sectionsOf\(ctx\)\)\); \}/.test(A));
+}
+
+/* ═════ §636 — THE SCENE'S OWN COPY AND RECALL ARE ON (CCODE-952; Aevi's SPEC_party_cost §3; Erik, 12-16: "yes, build both and proceed with the rest") ═════
+ * §3 was built off (CCODE-950) so that the storyteller would not read a filter's lines in place of anybody's history. With Recall in (CCODE-951) both go on together. */
+console.log("\n── §636 · the scene's own copy and Recall, on (CCODE-952) ──");
+{
+  const P = rj("content/packs/core/rules/party.json"), A = rd("app.js").replace(/\r\n/g, "\n");
+  check("§636: ⛔ the scene's own copy is on, and with it each game's Recall: one dial for both, and the minds' own switch", P.sceneCopy === true && /const recallOn = \(\) => sceneCopyOn\(\) && mindOn\(\);/.test(A));
+  check("§636: the dial says what it does and how to go back", /On since CCODE-952; false tells each round from the teller's own game, as before\./.test(P._doc));
+  check("§636: ⛔ going back is still there: with no copy, the round is told from the teller's own game", /const held = sceneCopyOn\(\) \? await copyForRound\(claimed, ctx\) : null;/.test(A) && /told as before:", err\?\.message\); return null; \}/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

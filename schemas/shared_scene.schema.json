@@ -74,6 +74,7 @@
             "type": "string",
             "description": "The content ceiling this member's own game reads by. A telling the party shares goes by the strictest."
           },
+          "auras": { "type": "array", "maxItems": 8, "description": "CCODE-999 (Q52 §6.3): what this member gives off that reaches past them, for the others' ground. Written by their own game with each beat.", "items": { "type": "object", "required": ["name", "delta", "on"], "properties": { "name": { "type": "string" }, "of": { "type": "string" }, "delta": { "type": "number" }, "on": { "type": "boolean" }, "hidden": { "type": "boolean" } } } },
           "does": {
             "type": "array",
             "items": {

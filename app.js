@@ -169,7 +169,7 @@ import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, en
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
-import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, hereSaid, flipAura } from "./engine/aura.js";   // ⛔ CCODE-998 (Q52)
+import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, hereSaid, flipAura, givenOff, othersOn, othersSum, onFoe, whoseOn } from "./engine/aura.js";   // ⛔ CCODE-998, 999 (Q52)
 import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound, beforeLines } from "./engine/slowhalf.js";   // ⛔ CCODE-997 (§33.4)
 import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
 import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.0";
+const APP_VERSION = "2.44.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7268,7 +7268,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo())), character.id, character.activeScene?.lastTurn?.narration));
+  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo(), myAuras999())), character.id, character.activeScene?.lastTurn?.narration));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -7346,7 +7346,7 @@ async function lookForParty(none) {
 
 async function joinPartyScene(sceneId, at = {}) {
   const mine = walkingWithMe(), seat = seatMine();
-  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo())));
+  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo(), myAuras999())));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
   if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }   // CCODE-792: and whoever joins a party that is spread out joins its leader
   await meetParty(joined);
@@ -8212,7 +8212,7 @@ function seatMine() {
 function withMyHours(write) {
   countHours(character);
   const rep = partyReport(character, partyPlaceNow()), mine = walkingWithMe(), seat = seatMine();
-  return s => seat(freshenMember(applyPartyReport(write(s), rep), character, mine, whatIDo()));
+  return s => seat(freshenMember(applyPartyReport(write(s), rep), character, mine, whatIDo(), myAuras999()));
 }
 
 function publishPartyBeat(label, degree, summary, told) {
@@ -16563,7 +16563,7 @@ function substrateForAction(choice, location) {
   if (!ab) return null;
   const comps = activeCompanions(character, CONTENT.companions);
   // ✅ R46b: a hold's pool or sink is a STATIONARY aura — it rides the same term a carried charge does.
-  const carried = carriedSubstrate(character, CONTENT.items, comps) + holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items });
+  const cn = carriedNow999(location), carried = cn.carried;   // ⛔ CCODE-999 (Q52 §6.3): and the others' auras that reach me
   // ✅ Q3 (GO_LIST_20260904 §2, Erik): THE ROLL READS THE CRAFT, NOT THE TRADITION. This used to build its own band from
   // the tradition (`substrateBand[tradition]`) while the wheel's card read the craft's SOURCE (`craftSource` → the
   // school's extension, the craft's `powerSystem`, the tradition's primary, a foothill's parents) — two answers to
@@ -16582,7 +16582,7 @@ function substrateForAction(choice, location) {
   // say which thing. A ward that quietly halves your craft — or a staff that quietly saves it — is
   // the "cruellest possible bug" the SNG-090 round-2 note names. Attribution rides the verdict.
   // ⛔ CCODE-444: and a hold's own wells and sinks, and what its vault keeps switched on — they ride the same term, so they are named too
-  if (carried !== 0) verdict.carriedBy = [...carriedSubstrateSources(character, CONTENT.items, comps), ...holdingFieldSources(character, location?.id, holdCfgNow(), { items: CONTENT.items })];
+  if (carried !== 0) verdict.carriedBy = [...carriedSubstrateSources(character, CONTENT.items, comps), ...cn.others.map(x => ({ name: whoseOn(x), delta: x.delta, kind: "theirs" })), ...holdingFieldSources(character, location?.id, holdCfgNow(), { items: CONTENT.items })];
   verdict.carried = carried;
   return verdict;
 }
@@ -16990,7 +16990,8 @@ function oddsBarHtml(odds, { wide = false } = {}) {
  *  when the ground is full or the move has no source — silence is the good state. */
 function sbGroundChip(g) {
   const t = groundTag(g);
-  return t ? `<span class="sb-ground sb-ground-${t.tone}" title="${esc(t.tip)}">${esc(t.tag)}</span>` : "";
+  const by = g?.others?.length ? `: ${g.others.join(", ")}` : "";   // ⛔ CCODE-999 (Q52 §6.4): somebody else's aura on you, named, with no tap
+  return t ? `<span class="sb-ground sb-ground-${t.tone}" title="${esc(t.tip + (by ? ` What somebody near you gives off is on you too${by}.` : ""))}">${esc(t.tag + by)}</span>` : "";
 }
 
 /** ✅ ERIK 2026-09-11 — "THE GROUND MUST REACH A FIGHT. SKILL SUCCESS DEPENDS ON IT." WHERE a contest is, handed to
@@ -17010,9 +17011,9 @@ function fightForecast(def, oppSheet) {
 function sbGround() {
   const location = hereNow();
   if (!location || !CONTENT.substrateModel) return null;
-  const comps = activeCompanions(character, CONTENT.companions);
-  return { location,
-    carried: carriedSubstrate(character, CONTENT.items, comps) + holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items }),
+  const comps = activeCompanions(character, CONTENT.companions), cn = carriedNow999(location), d = auraDials(CONTENT.rules);
+  return { location, carried: cn.carried, carriedAlone: cn.alone, others: cn.others,   // ⛔ CCODE-999 (Q52 §6.3): the others' auras on me, and a strong one on the foe
+    foeCarried: onFoe(auraSources(character, CONTENT.items, comps, d), character?.sharedSceneId && sharedScene ? sharedScene.party : [], character.id, d),
     present: peoplePresentAt(location?.id, { registry: character?.npcRegistry || {}, npcs: CONTENT.npcs || {} }),
     meaningAura: holdingMeaningAura(character, location?.id, holdCfgNow()) };
 }
@@ -18108,9 +18109,18 @@ function finishesNow995(turn, since) {
  * roll asks (engine/aura.js), with the same carried term `substrateForAction` builds: what is carried, then a hold's field, which isn't switched. */
 function auraCtx998(location = hereNow()) {
   const comps = activeCompanions(character, CONTENT.companions), dials = auraDials(CONTENT.rules);
-  return { dials, sources: auraSources(character, CONTENT.items, comps, dials), extra: holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items }),
+  return { dials, sources: auraSources(character, CONTENT.items, comps, dials), extra: holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items }), others: othersSum(othersOnMe999()),
     ground: { schools: CONTENT.schools, substrate: CONTENT.substrateModel, location, locations: CONTENT.locations, powerSources: CONTENT.powerSources, foothills: CONTENT.foothills,
       present: peoplePresentAt(location?.id, { registry: character?.npcRegistry || {}, npcs: CONTENT.npcs || {} }), meaningAura: holdingMeaningAura(character, location?.id, holdCfgNow()) } };
+}
+/** ⛔ CCODE-999 (Q52 §6.3): the others' working auras that reach me, from my group of the party (whoever stands where I stand). Solo, none. */
+function othersOnMe999() { return character?.sharedSceneId && sharedScene ? othersOn(sharedScene.party, character.id, auraDials(CONTENT.rules)) : []; }
+/** What my seat gives off, for the others' games: written with my seat on every beat. */
+function myAuras999() { try { const d = auraDials(CONTENT.rules); return givenOff(character, auraSources(character, CONTENT.items, activeCompanions(character, CONTENT.companions), d), d); } catch { return []; } }
+/** My ground's carried term: what I carry and the others' auras on me, held to ±1, then a hold's field. → `{ carried, alone, others }`, `alone` without the others. */
+function carriedNow999(location) {
+  const own = carriedSubstrate(character, CONTENT.items, activeCompanions(character, CONTENT.companions)), others = othersOnMe999(), hold = holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items });
+  return { carried: Math.max(-1, Math.min(1, own + othersSum(others))) + hold, alone: own + hold, others };
 }
 /** §6.2: the one line, beside a choice that uses a craft and under a craft's row in a fight. Empty when nothing carried moves it by `adviceAt`. */
 function auraLineHtml998(abId) {
@@ -32220,6 +32230,7 @@ function sbPriceMove(allSkills, fog, st, sb) {
     const myAttr = Number((character.attributes || {})[s.attribute]) || 0;
     const mine = myAttr * 16 + ((s.rank ?? s.tier) || 1) * 5 + matchupBonus(s.function, theirFn, sb) - (gv?.chancePenalty || 0);   // DUEL §C.2: the rank term, not the tier · the ground
     const est = estimateExchange({ myStack: mine, theirStack, fogTier, counterCraft: counter, sb });
+    if (gv && where.others?.length && groundForDecl({ ...s, abilityId: s.id }, character, { content: CONTENT, location: where.location, carried: where.carriedAlone || 0, present: where.present || 0, meaningAura: where.meaningAura || 0 })?.chancePenalty !== gv.chancePenalty) gv.others = where.others.map(whoseOn);   // CCODE-999 (§6.4)
     if (gv && gv.chancePenalty) est.ground = gv;
     est.tip = est.show === "none"
       ? `Your senses do not reach this yet — read them first. ${counter ? "" : "A craft that counters what they are doing would also let you judge it."}`

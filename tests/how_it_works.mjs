@@ -25577,8 +25577,8 @@ console.log("\n── §323 · the vault, and the switch — a kept well works a
     && H323.vaultOf(hold).length === 1 && /SWITCHED OFF at the character's word/.test(gmPack), JSON.stringify({ full, back }));
   const A323 = rd("app.js").replace(/\r\n/g, "\n").split("\n").filter(l => !/^\s*\/\//.test(l)).join("\n");
   check("§323: ⛑ THE SCREEN AND THE ROLL — both ground readers hand the catalogue to the hold's field; the receipt names a hold's wells, sinks and kept charges; the vault, the item switch and the aura switch are wired",
-    (A323.match(/holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\)/g) || []).length === 3   // CCODE-998: the aura advice is a third reader, asking what the roll asks
-    && /verdict\.carriedBy = \[\.\.\.carriedSubstrateSources\(character, CONTENT\.items, comps\), \.\.\.holdingFieldSources\(/.test(A323)
+    (A323.match(/holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\)/g) || []).length === 2   // CCODE-998: the aura advice asks what the roll asks · CCODE-999: both rolls now take it through `carriedNow999`
+    && /verdict\.carriedBy = \[\.\.\.carriedSubstrateSources\(character, CONTENT\.items, comps\), (?:\.\.\.cn\.others\.map\([^\n]*?\), )?\.\.\.holdingFieldSources\(/.test(A323)   // CCODE-999: and the others' auras on me
     && /\[data-hold-vault\]"\)\) btn\.onclick = \(\) => showVaultDeposit\(/.test(A323) && /\[data-vault-take\]/.test(A323) && /\[data-vault-charge\]/.test(A323)
     && /\[data-item-charge\]"\)\) b\.onclick/.test(A323) && /\[data-aura-toggle\]"\)\) btn\.onclick/.test(A323));
 }
@@ -39972,7 +39972,7 @@ console.log("\n── §461 · who the others are, what a telling gave them, and
 
   // ── whose people are whose ──
   check("§461: ⛔ F122 — every GM in the party is told who walks with each player, and that is kept current by their own beats", /With Halvard Ness, and here too: Marrow, Ilse\./.test(P.partyBlockForGM(scene, "v"))
-    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)\)/.test(rd("app.js")));
+    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)(?:, myAuras999\(\))?\)/.test(rd("app.js")));   // CCODE-999: and what the seat gives off
   check("§461: F123, U38 — another player's telling says whose story the \"you\" belongs to, and the party list names you", /As \$\{esc\(shortName\(r\.name\) \|\| r\.name\)\}'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
 
   // ── an idle tab ──
@@ -49390,7 +49390,55 @@ console.log("\n── §683 · an aura says what it does, and a tap stills it (C
   check("§683: ⛔ in play: the line sits beside a choice that uses a craft and under a fight's craft row, with its tap; the company row has no switch on an aura that can't be stilled, the pack none on a thing with no switch, and each says what it does here",
     /\$\{askedOf\}<\/button>\$\{!helper && \(c\.abilityId \|\| \(c\.comboAbilities \|\| \[\]\)\[0\]\) \? auraLineHtml998\(/.test(A) && /\n\s+\$\{auraLineHtml998\(s\.id\)\}\s+<\/div>`;/.test(A)
     && /aura always<\/span>/.test(A) && /auraHereHtml998\(`companion:\$\{id\}`\)/.test(A) && /It has no switch: put it down to be rid of it\./.test(A) && /auraHereHtml998\(`item:\$\{\(character\.inventory \|\| \[\]\)\.indexOf\(it\)\}`\)/.test(A)
-    && /wireAuraTaps998\(app\);/.test(A) && /holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\),\s+ground: \{/.test(A));
+    && /wireAuraTaps998\(app\);/.test(A) && /holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\),(?: others: othersSum\(othersOnMe999\(\)\),)?\s+ground: \{/.test(A));
+}
+
+/* ═════ §684 — AN AURA REACHES THE PEOPLE NEAR YOU, BY HOW STRONG IT IS (CCODE-999; Q52, `po/SPEC_aura_advice.md` §6.3, §6.4's chip, §6.6, §7.4) ═════
+ * Erik 12-17 08:00: "The auras affect people near you depending on how powerful the aura. This includes party play for sure. So you might want it on but
+ * others skills might be hurt by it." Under 0.05 its carrier's alone; to 0.15 the party in the scene; from 0.15 everybody in it, a foe included. */
+console.log("\n── §684 · an aura reaches the people near you (CCODE-999) ──");
+{
+  const AU = await import("../engine/aura.js"), CO = await import("../engine/companions.js"), PA = await import("../engine/party.js");
+  const { loadContentHeadless: lch684 } = await import("./headless_content.mjs");
+  const C = await lch684(), A = rd("app.js"), E = rd("engine/encounters.js"), d = AU.auraDials(C.rules);
+  const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
+  const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json");
+  const src = (c) => AU.auraSources(c, C.items, CO.activeCompanions(c, C.companions), d);
+  check("§684: §6.3: the reach goes by size whichever its sign: under 0.05 its carrier's, to 0.15 the party, from 0.15 the whole scene; `rules.ground.auraReach` moves the lines",
+    AU.auraReach(0.03, d) === "self" && AU.auraReach(0.05, d) === "near" && AU.auraReach(-0.05, d) === "near" && AU.auraReach(0.149, d) === "near" && AU.auraReach(0.15, d) === "scene" && AU.auraReach(-0.2, d) === "scene"
+    && AU.auraReach(0.1, AU.auraDials({ ground: { auraReach: { scene: 0.1 } } })) === "scene");
+  const uSeat = AU.givenOff(usnea, src(usnea), d), sSeat = AU.givenOff(silas, src(silas), d);
+  check("§684: ⛔ §6.3: each seat says what it gives off, `{ name, of, delta, on }`: Usnea's Aevi working at +0.2; Silas's Huginn at −0.05, stilled",
+    uSeat.length === 1 && uSeat[0].name === "Aevi" && uSeat[0].of === "Usnea Beard" && uSeat[0].delta === 0.2 && uSeat[0].on === true
+    && sSeat.length === 1 && sSeat[0].name === "Huginn" && sSeat[0].delta === -0.05 && sSeat[0].on === false, [uSeat, sSeat]);
+  const vell = { characterId: "vell", name: "Vell" };
+  const party = [{ characterId: usnea.id, name: usnea.name, auras: uSeat }, vell];
+  const onVell = AU.othersOn(party, "vell", d);
+  check("§684: ⛔ done-when: with Usnea and Vell in one scene and Aevi's aura working, Vell's ground carries +0.2 and names \"Usnea's Aevi\"; stilled, it doesn't",
+    onVell.length === 1 && AU.othersSum(onVell) === 0.2 && AU.whoseOn(onVell[0]) === "Usnea's Aevi"
+    && AU.othersOn([{ ...party[0], auras: uSeat.map(x => ({ ...x, on: false })) }, vell], "vell", d).length === 0
+    && AU.carriedOf([], 0, AU.othersSum(onVell)) === 0.2 && AU.carriedOf([{ on: true, delta: 0.9 }], 0.1, 0.2) === 1.1, onVell);
+  const marrowOn = [{ characterId: silas.id, name: silas.name, auras: sSeat.map(x => ({ ...x, on: true })) }, vell];
+  check("§684: ⛔ done-when: Marrow's −0.05 reaches a party member and not a foe; Aevi's +0.2 reaches both; a strong aura of my own reaches my foe when I'm alone",
+    AU.othersSum(AU.othersOn(marrowOn, "vell", d)) === -0.05 && AU.onFoe([], marrowOn, "vell", d) === 0
+    && AU.onFoe([], party, "vell", d) === 0.2 && AU.onFoe(src(usnea), [], usnea.id, d) === 0.2 && AU.onFoe(src(silas), [], silas.id, d) === 0);
+  const ash = [{ characterId: "x", name: "Ash Carrier", auras: [{ name: "Warden's Ash", of: "Ash Carrier", delta: 0.03, on: true }] }, vell];
+  check("§684: ⛔ done-when: an aura under 0.05 moves nobody's ground but its carrier's: it isn't given off, and one listed anyway isn't felt",
+    AU.givenOff({ name: "Ash Carrier" }, [{ name: "Warden's Ash", delta: 0.03, on: true }], d).length === 0 && AU.othersOn(ash, "vell", d).length === 0 && AU.onFoe([], ash, "vell", d) === 0);
+  const two = [party[0], { characterId: silas.id, name: silas.name, auras: sSeat.map(x => ({ ...x, on: true })) }, vell], twoCopy = JSON.parse(JSON.stringify([...two].reverse()));
+  check("§684: ⛔ done-when: two games in one party get the same ground for the same character: it is read from the scene alone, in any order",
+    Math.abs(AU.othersSum(AU.othersOn(two, "vell", d)) - AU.othersSum(AU.othersOn(twoCopy, "vell", d))) < 1e-9 && Math.abs(AU.othersSum(AU.othersOn(two, "vell", d)) - 0.15) < 1e-9);
+  check("§684: ⛔ §7.4: a carrier the character doesn't know for what it is shows as \"something here\", with no name; my own isn't counted on me",
+    AU.whoseOn({ name: "a lovely stranger's pall", of: "Someone", delta: -0.2, hidden: true }) === "something here" && AU.othersOn(party, usnea.id, d).length === 0
+    && AU.whoseOn({ name: "Coil", of: "The Kestrel", delta: 0.1 }) === "The Kestrel's Coil");
+  const scene = { sceneId: "s", party: [{ characterId: usnea.id, name: usnea.name }] }, fresh = PA.freshenMember(scene, usnea, [], null, uSeat);
+  check("§684: the seat is written with the member's own beat (`freshenMember`), from every place the app writes it", fresh.party[0].auras?.[0]?.name === "Aevi"
+    && PA.freshenMember(scene, usnea, [], null).party[0].auras === undefined && (A.match(/whatIDo\(\), myAuras999\(\)\)\)/g) || []).length === 3);
+  check("§684: ⛔ in play: the free roll and the fight read the others' auras into the carried term (inside ±1), the foe's ground takes what reaches the whole scene, the receipt and the fight chip name whose it is",
+    /const cn = carriedNow999\(location\), carried = cn\.carried;/.test(A) && /\.\.\.cn\.others\.map\(x => \(\{ name: whoseOn\(x\), delta: x\.delta, kind: "theirs" \}\)\)/.test(A)
+    && /carried: cn\.carried, carriedAlone: cn\.alone, others: cn\.others,/.test(A) && /foeCarried: onFoe\(auraSources\(/.test(A) && /gv\.others = where\.others\.map\(whoseOn\)/.test(A)
+    && /const by = g\?\.others\?\.length \? `: \$\{g\.others\.join\(", "\)\}` : "";/.test(A) && /carried: where\.foeCarried \|\| 0/.test(E)
+    && /return \{ carried: Math\.max\(-1, Math\.min\(1, own \+ othersSum\(others\)\)\) \+ hold, alone: own \+ hold, others \};/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

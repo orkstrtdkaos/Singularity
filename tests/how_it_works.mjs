@@ -49737,6 +49737,30 @@ console.log("\n── §745 · the powers take one pass a day (CCODE-1110) ─�
   check("§745: …and the next day takes its own pass", c.worldState.powersPassDay === 6 && Object.values(c.powerState).some(s => s?.lastVerbDay === 6));
 }
 
+/* ═════ §746 — THE ROADS OUT OF A TOWN ARE KNOWN THERE (CCODE-1111; Aevi's P156, F380) ═════
+ * The compass block gave a direction and the straight-line days, and never said which places a road goes to: asked which road out of Wellspring, Sol invented a
+ * "Pale Reach", and the Grief House was "not on any road… nineteen days" while the map drew the road and the planner said 52.8. */
+console.log("\n── §746 · the roads out of a town are known there (CCODE-1111) ──");
+{
+  const GR = await import("../engine/gm_registry.js"), row = GR.GM_CONTEXT.find(r => r.key === "bearingsDetail");
+  const L = {
+    well: { id: "well", name: "Wellspring", worldPos: { colatitude: 80, longitude: 340, depth: 0 }, connections: ["grief", "gate"] },
+    grief: { id: "grief", name: "The Grief House", worldPos: { colatitude: 60, longitude: 352, depth: 0 } },
+    gate: { id: "gate", name: "The Gate Yard", worldPos: { colatitude: 80.3, longitude: 340.2, depth: 0 } },
+    mill: { id: "mill", name: "Millbrook", worldPos: { colatitude: 76, longitude: 337, depth: 0 } },
+    secret: { id: "secret", name: "The Hidden Hall", worldPos: { colatitude: 78, longitude: 342, depth: 0 } },
+  };
+  const env = (daysTo) => ({ location: L.well, CONTENT: { locations: L }, app: { isPlaceKnown: (id) => id !== "secret", daysTo } });
+  const out = row.build(env((id) => (id === "grief" ? 52.8 : id === "gate" ? 0.1 : null))) || "";
+  const lines = out.split("\n");
+  check("§746: ⛔ a place a road goes to is named first, by road, with the days the roads take now; the rest say no road is known",
+    /^Asked which roads leave here/.test(lines[0]) && /^- The Grief House: .+ — by road, about 52\.8 days as the roads are now$/.test(lines.find(l => l.includes("Grief House")) || "")
+    && lines.findIndex(l => l.includes("Grief House")) < lines.findIndex(l => l.includes("Millbrook")) && /^- Millbrook: .+ straight across, and no road you know of$/.test(lines.find(l => l.includes("Millbrook")) || ""), out);
+  check("§746: …a place the character doesn't know is still never named, and a road the planner can't price still says it is a road", !/Hidden Hall/.test(out)
+    && /The Grief House: .+ — by road, how long the road takes isn't known here/.test(row.build(env(() => null)) || ""));
+  check("§746: a place with no roads gets the compass as it was, without the line about roads", !/Asked which roads/.test(row.build({ ...env(() => 1), location: L.mill }) || "x"));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

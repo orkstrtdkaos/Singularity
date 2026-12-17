@@ -306,12 +306,24 @@ export const GM_CONTEXT = [
   { key: "bearingsDetail", slot: "world", changes: "scene", builder: "worldmap.bearingsToKnown (SNG-386 §4.3)", carries: ["which way known places lie", "how many days"],
     reachedBy: "always (empty until the character knows a second placed place)", spec: "SNG-386", views: ALL,
     build: (env) => {
-      const rows = bearingsToKnown(env.location, env.CONTENT.locations, { isKnown: env.app.isPlaceKnown || null });
-      if (!rows.length) return null;
+      // ⛔ CCODE-1111 (Aevi's P156, F380): NOBODY IN A TOWN KNEW THE ROADS OUT OF IT. The block gave a direction and the straight-line days, and never said which
+      //  places a road goes to: Sol, asked which road out of Wellspring, gave an invented "Pale Reach" a day inland, and the Grief House was "not on any road… nineteen days"
+      //  while the map drew the road and the planner said 52.8. A place this one connects to is named first, by road, with the days the roads take now (`daysTo`, the
+      //  planner's own way); the rest say no road is known. Still only places the character knows.
+      const here = typeof env.location === "string" ? env.CONTENT.locations?.[env.location] : env.location;
+      const roads = new Set((Array.isArray(here?.connections) ? here.connections : []).map(c => (typeof c === "string" ? c : c?.id || c?.to)).filter(Boolean));
+      const all = bearingsToKnown(env.location, env.CONTENT.locations, { isKnown: env.app.isPlaceKnown || null, limit: 99 });
+      const byRoad = all.filter(r => roads.has(r.id)), rest = all.filter(r => !roads.has(r.id)).slice(0, Math.max(0, 8 - byRoad.length));
+      if (!byRoad.length && !rest.length) return null;
       // "1 day's walk" / "1.4 days' walk" — the possessive moves with the number, because the GM reads
       // this line out as a sentence and "about 1 days' walk" is a thing no person has ever said.
-      const walk = (d) => `${d} ${d === 1 ? "day's" : "days'"} walk`;
-      return rows.map(r => `- ${r.name}: ${r.phrase} — about ${walk(r.days)}`).join("\n");
+      const walk = (d) => `${d} ${d === 1 ? "day's" : "days'"} walk`, dayN = (d) => `${d} ${d === 1 ? "day" : "days"}`;
+      const roadDays = (id) => { try { const d = Number(env.app.daysTo?.(id)); return Number.isFinite(d) && d > 0 ? Math.round(d * 10) / 10 : null; } catch { return null; } };
+      const lines = [
+        ...byRoad.map(r => { const d = roadDays(r.id); return `- ${r.name}: ${r.phrase} — by road, ${d != null ? `about ${dayN(d)} as the roads are now` : "how long the road takes isn't known here"}`; }),
+        ...rest.map(r => `- ${r.name}: ${r.phrase} — about ${walk(r.days)} straight across, and no road you know of`),
+      ];
+      return `${byRoad.length ? "Asked which roads leave here, name the ones by road first, with their days: people who live here know them. Make up a place only for somebody who asks after one that isn't here.\n" : ""}${lines.join("\n")}`;
     } },
 
   // ⚑ R49 — WHAT IS ON THE ROAD. A caravan the world never mentions is a number in a panel; one the GM can

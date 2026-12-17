@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.3";
+const APP_VERSION = "2.44.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2094,7 +2094,7 @@ async function lookOverMoment(turn, { url, words, likeness = null, faces = false
     const g = (me.gallery || []).find(x => x.url === url); if (g) g.looked = saw.ok ? "yes" : saw.why;
     if (!saw.ok) {
       const again = faces ? momentFromRefs(words, me, { mine: likeness, seedKey: `${moment.id}:2`, ratingLevel, isMinor }) : null;   // CCODE-986: from the same references
-      const two = again?.url || ensureImage({ id: `${moment.id}-2`, prompt: moment.prompt }, "moment", { ratingLevel, isMinor, field: "image" });
+      const two = again?.url || ensureImage({ id: `${moment.id}-2`, prompt: moment.prompt }, "moment", { ratingLevel, isMinor, field: "image", promptOpts: { person: whoIsInIt(words, me).length > 0 } });   // CCODE-1102
       const small = two ? await smallPicture(two) : null, then = small ? await lookAtMoment(small, words, { ref }) : null;
       if (small && character === me) {
         const better = !then || then.missed < saw.missed;
@@ -6591,7 +6591,7 @@ function ensureQuestArt(promptStr, cacheKey) {
   if (!imagesEnabled() || !promptStr || !cacheKey) return null;
   character.questImages = character.questImages || {};
   if (character.questImages[cacheKey]) return character.questImages[cacheKey]; // cached — never regen
-  const url = ensureImage({ id: cacheKey, prompt: String(promptStr) }, "moment", { ratingLevel: viewerRatingLevel(), field: "image" });
+  const url = ensureImage({ id: cacheKey, prompt: String(promptStr) }, "moment", { ratingLevel: viewerRatingLevel(), field: "image", promptOpts: { person: whoIsInIt(String(promptStr), character).length > 0 } });   // CCODE-1102
   if (url) {
     character.questImages[cacheKey] = url;
     try { addGalleryImage(character, { kind: "quest", prompt: String(promptStr), url, worldDay: absoluteWorldDay() }); } catch { /* gallery is a convenience — addGalleryImage clamps the prompt */ }
@@ -14248,7 +14248,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       const ref845 = !medium357 && hasFeature(profile, "likeness") ? likenessRef(character) : null;
       // ⛔ CCODE-986 (§25c): drawn from everybody's kept reference, four at most: the character's, then the people the words name, in the order they name them
       const faces986 = !medium357 && hasFeature(profile, "likeness"), drawn845 = faces986 ? momentFromRefs(said845 || moment.prompt, character, { mine: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
-      const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
+      const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : { person: whoIsInIt(said845 || moment.prompt, character).length > 0 } });   // ⛔ CCODE-1102: somebody in it, and no reference yet, is still drawn by FLUX.2
       if (url) {
         result.turn.momentArt = url;
         if (result.turn.finish995) { result.turn.finish995.picture = url; const kept995 = character.plotBoard?.cards?.[f995?.key]; if (kept995) kept995.picture = url; }

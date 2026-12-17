@@ -20198,7 +20198,7 @@ console.log("\n── §249 · an invitation comes to the door, and a painting i
     /"imageMedium": "ONLY when that picture IS something the character made/.test(GM249) && /set "imageMedium" to its medium/.test(GM249)
     && GMM249.SALVAGEABLE_OPS.includes("imageMedium") && !GMM249.ASK_OPS.includes("imageMedium"));
   check("§249: …and the game mints it in that medium and keeps it in her gallery as HER artwork",
-    /promptOpts: medium357 \? \{ medium: medium357 \} : \{\}/.test(APP249) && /kind: medium357 \? "artwork" : "moment"/.test(APP249)
+    /promptOpts: medium357 \? \{ medium: medium357 \} : \{(?: person: [^}]*)?\}/.test(APP249)   // CCODE-1102: and, when it isn't one, whether somebody is in it && /kind: medium357 \? "artwork" : "moment"/.test(APP249)
     && /medium: promptOpts\.medium \|\| null/.test(rd("engine/art.js")));
 
   /* ---- 3 · ⛔ THE ROUTES THAT WERE SAVED AS [object Object] ---- */
@@ -26100,7 +26100,7 @@ console.log("\n── §333 · the picture service — one host, an old address 
   const old1 = `${OLD}/prompt/Pell%3A%20a%20smith%2C%20soot%20on%20her%20forearms?width=1024&height=320&seed=94371&nologo=true`;
   const healed = `${OLD}/prompt/x?width=512&height=512&seed=7&nologo=true&_cb=1758300000000_1`;
   check("§333: ⛔ ONE HOST, AND THE SHAPE OF THE ADDRESS UNCHANGED — a mint is our service's `/prompt/<encoded>` with the same width, height, seed and `nologo`, which is what makes moving an old address a REWRITE rather than a re-mint",
-    minted.startsWith(`${S}/prompt/`) && /\?width=\d+&height=\d+&seed=\d+&nologo=true$/.test(minted) && decodeURIComponent(minted).includes("grey-haired smith")
+    minted.startsWith(`${S}/prompt/`) && /\?width=\d+&height=\d+&seed=\d+&nologo=true(?:&with=flux-2-klein-4b)?$/.test(minted)   // CCODE-1102: a person's is drawn by FLUX.2, the same shape with the painter named && decodeURIComponent(minted).includes("grey-haired smith")
     && !minted.includes("pollinations"), minted.slice(0, 120));
   check("§333: ⛑ AN OLD ADDRESS IS POINTED AT THE SERVICE, EXACTLY — path and whole query carried over, `_cb` INCLUDED (a healed record's good bytes live under its busted address); an address already ours, an authored path, and prose that merely names the old host are returned untouched",
     ART.servicedURL(old1) === `${S}${old1.slice(OLD.length)}` && ART.servicedURL(healed).endsWith("&_cb=1758300000000_1") && ART.servicedURL(healed).startsWith(`${S}/prompt/`)
@@ -43165,8 +43165,8 @@ console.log("\n── §519 · reference pictures: a look kept, approved, and dr
     const n = asked.length, bad = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-dev&width=512&height=512&seed=1`), lost = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-klein-4b&seed=1&ref=${"0".repeat(40)}`);
     delete env.IMAGES; kept.set("f".repeat(40), { bytes: jpg(9, 1024, 1024), type: "image/jpeg" }); const large = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-klein-4b&seed=1&ref=${"f".repeat(40)}`), far = await get(`${ART.ART_SERVICE}/prompt/x?with=flux-2-klein-4b&seed=1&ref=${encodeURIComponent("https://example.com/a.jpg")}`);
     check("§519: ⛔ it draws with the two it knows, from its own pictures only, and none of them too big, and a refusal costs nothing", [bad, lost, large, far].every(r => r.status === 400) && /smaller than 512/.test(await large.text()) && asked.length === n, [bad, lost, large, far].map(r => r.status).join());
-    const plain = ART.imageURLFor("npc", "a smith at an anvil", "pell"), r3 = await get(plain), byAddress = await get(ART.drawnFromURL("the smith again", { width: 384, height: 496, refs: [one] }));
-    check("§519: every other picture is drawn as it was, and a sheet can be named by its address too", r3.status === 200 && asked.at(-2).model === "@cf/black-forest-labs/flux-1-schnell" && !("seed" in asked.at(-2)) && byAddress.status === 200 && asked.at(-1).input_image_0);
+    const plain = ART.imageURLFor("item", "a smith's anvil", "pell"), r3 = await get(plain), byAddress = await get(ART.drawnFromURL("the smith again", { width: 384, height: 496, refs: [one] }));   // CCODE-1102: a person is FLUX.2 from the first picture now; a thing is drawn as it was
+    check("§519: every other picture is drawn as it was, and a sheet can be named by its address too", r3.status === 200 && asked.at(-2).model === "@cf/black-forest-labs/flux-1-schnell" && !("seed" in asked.at(-2)) && byAddress.status === 200 && asked.at(-1).input_image_0, JSON.stringify([r3.status, asked.at(-2)?.model, Object.keys(asked.at(-2) || {}), byAddress.status]));
   } finally { globalThis.fetch = was; }
   // ── a yes is the world's ──
   const hall = S.withKey(S.sheetURL("show", king), "b".repeat(40)), url = S.withKey(S.sheetURL("sheet", king, 1, hall), "a".repeat(40)), made = (b) => ART.canonLookRecord(b, { url, by: "erik", worldDay: 20 }), store = { entities: { [king.id]: { id: king.id, name: king.name, image: "face.png" } } }, put = K.applyCanonLook(store, { entityId: king.id, kind: "sheet", authored: true }, made);
@@ -48078,7 +48078,7 @@ console.log("\n── §650 · a place is painted the way its people paint (CCOD
     && /regionHomeTradition\(loc\?\.regionId \|\| loc\?\.region \|\| null, CONTENT\.traditionIndex, CONTENT\.regions, CONTENT\.substrateModel\?\.regionHomeTradition\)/.test(A)
     && /"location", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ aesthetic: placeAesthetic\(loc\), place: true \} \}\);/.test(A)
     && /promptOpts: rec => \(\{ aesthetic: rec \? placeAesthetic\(rec\) : null, place: true \}\),/.test(A)
-    && /medium: promptOpts\.medium \|\| null, place: kind === "location" && !!promptOpts\.place \}\);/.test(S)
+    && /medium: promptOpts\.medium \|\| null, place: kind === "location" && !!promptOpts\.place(?:, person: kind === "moment" && !!promptOpts\.person)? \}\);/.test(S)   // CCODE-1102
     && /aesthetic: promptOpts\.aesthetic \|\| null, place: kind === "location" && !!promptOpts\.place \}\), seedKey: nextKey/.test(S));
   check("§650: ⛔ a beat's banner may have somebody in it: it keeps the house medium in its people's palette; only the place's own picture takes the manner",
     /seed: sceneState\.setting, ratingLevel, aesthetic \}\);/.test(S) && /return locationImage\(location, \{ ratingLevel, aesthetic \}\);/.test(S)
@@ -49513,6 +49513,36 @@ console.log("\n── §736 · a sheet-drawn fight keeps its place and both powe
   check("§736: ⛔ in play: with no place on the record the painter gets the loser's home, the winner's after it, in words only (the caption is never told a place it guessed)",
     /const hl = made\.facts\?\.place \? null : \[fight\.victim, fight\.killer\]\.map\(x => CONTENT\.locations\?\.\[x\?\.homeLocation\]\)\.find\(Boolean\), home = hl \? hl\.appearance \|\| hl\.descriptionSeed \|\| "" : "";/.test(A)
     && /return fightFromSheets\(\{ \.\.\.made, scene \}, filedSheet, \{ key: attempt \? `\$\{key\}#r\$\{attempt\}` : key, floor, home \}\);/.test(A));
+}
+
+/* ═════ §737 — A PERSON IS DRAWN BY FLUX.2 FROM THE FIRST PICTURE ON (CCODE-1102; Q56, `po/REPLY_ccode_people_pictures.md` points 1, 3, 4, 6) ═════
+ * Erik 12-17: people are never drawn from words alone, and there's no plain first picture for a face. The portrait under every later picture was the weakest. */
+console.log("\n── §737 · a person is drawn by FLUX.2 from the first picture on (CCODE-1102) ──");
+{
+  const ART = await import("../engine/art.js"), A = rd("app.js"), W = rd("worker/src/index.js");
+  const flux = (u) => /&with=flux-2-klein-4b(?:&|$)/.test(u) && !/[?&]ref=/.test(u);
+  const u = (k, o) => ART.imageURLFor(k, "a tall woman with a grey braid", "seed-1", o || {});
+  check("§737: ⛔ point 1: a portrait (the player's and anybody's), a fight and a death are drawn by FLUX.2 from words; a place, a thing, a creature and a moment with nobody in it are not",
+    ["character", "npc", "battle", "death"].every(k => flux(u(k))) && ["location", "item", "beast", "moment", "ability"].every(k => !/with=/.test(u(k))), u("npc"));
+  const plain = (k) => String(u(k)).replace("&with=flux-2-klein-4b", "");
+  check("§737: ⛔ only the painter changes: the words with their style, the size and the seed are what the old address had",
+    ["character", "npc", "battle", "death"].every(k => { const was = plain(k), now = new URL(u(k)), at = new URL(was);
+      return now.pathname === at.pathname && ["width", "height", "seed", "nologo"].every(p => now.searchParams.get(p) === at.searchParams.get(p)); })
+    && new URL(u("npc")).searchParams.get("width") === "512" && new URL(u("npc")).searchParams.get("height") === "640");
+  check("§737: ⛔ point 3: a moment the app has found somebody in is drawn by FLUX.2; with nobody in it, the plain way stays", flux(u("moment", { person: true })) && !/with=/.test(u("moment", { person: false })) && !/with=/.test(u("location", { person: true })));
+  const rec = { id: "npc-x", name: "Ilse", appearance: "a tall woman with a grey braid" };
+  globalThis.localStorage = globalThis.localStorage || (() => { const d = {}; return { getItem: k => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: k => { delete d[k]; } }; })();
+  const was737 = localStorage.getItem("singularity.artMode"); ART.setArtMode("generate");
+  const kept = { id: "npc-y", name: "Bram", image: "https://example.test/kept.jpg" };
+  check("§737: ⛔ point 6: a face already kept doesn't change; a first one is minted through the floors and kept on the record",
+    ART.ensureImage(kept, "npc") === "https://example.test/kept.jpg" && flux(ART.ensureImage(rec, "npc", { ratingLevel: 2 })) && flux(rec.image) && /[?&]seed=/.test(rec.image));
+  if (was737 == null) localStorage.removeItem("singularity.artMode"); else localStorage.setItem("singularity.artMode", was737);
+  check("§737: no service change is needed: an address with a painter and no references is drawn from words, and never asked of the old cache",
+    /if \(flux\) \{[\s\S]{0,300}?drawFlux2\(env, store, key, flux, \{ prompt, width, height, seed \}\)/.test(W) && W.indexOf("if (flux) {") < W.indexOf("// ── 3 · preserve first"));
+  check("§737: ⛔ in play: a moment, its second go and a quest's picture say whether somebody is in them, from the words, and a thing a character made is left as it was",
+    /promptOpts: medium357 \? \{ medium: medium357 \} : \{ person: whoIsInIt\(said845 \|\| moment\.prompt, character\)\.length > 0 \} \}\);/.test(A)
+    && /"moment", \{ ratingLevel, isMinor, field: "image", promptOpts: \{ person: whoIsInIt\(words, me\)\.length > 0 \} \}\);/.test(A)
+    && /"moment", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ person: whoIsInIt\(String\(promptStr\), character\)\.length > 0 \} \}\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

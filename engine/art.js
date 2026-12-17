@@ -170,8 +170,8 @@ export function servicedURL(url) {
  *
  *  ⚠️ `raw` IS THE PRE-FLOOR LINE and `safe` is what the URL is built from. Compose before the floors,
  *  never after — the oldest law in this pipeline. */
-function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false }) {
-  const url = imageURLFor(kind, safe, seed, { aesthetic, medium, place });
+function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false, person = false }) {
+  const url = imageURLFor(kind, safe, seed, { aesthetic, medium, place, person });   // CCODE-1102: and whether somebody is in it
   if (!url) return url;
   const already = _composedFor ? _composedFor(url) : null;
   if (already) return already;
@@ -990,13 +990,21 @@ export function assembleImagePrompt(kind, subject = {}, ctx = {}) {
   return String(subject.name || subject || "");
 }
 
+/** ⛔ CCODE-1102 (Q56, `po/REPLY_ccode_people_pictures.md` points 1 and 3; Erik 12-17: people are never drawn from words alone, no plain first picture for a face).
+ *  A PERSON IS DRAWN BY FLUX.2 FROM THE FIRST PICTURE ON: a portrait, a fight and a death always have somebody in them, and a moment does when the app has found
+ *  somebody in its words (`person`). The words, the style and the seed are what they were; only the painter changes, so the floors, the keeps, the composer and
+ *  a kept picture all hold, and the service never asks the old cache for one (`worker/src/index.js`, the `with=` branch). Everything after the portrait (the
+ *  figure made from it, the moments drawn from figures) was already FLUX.2. Pure. */
+const FLUX_PEOPLE = new Set(["character", "npc", "battle", "death"]);
+export const drawnByFlux2 = (kind, person = false) => FLUX_PEOPLE.has(kind) || (!!person && kind === "moment");
 /** Build the endpoint URL for a floors-sanitized prompt at a kind's size, seeded stably. Pure. */
-export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, medium = null, place = false } = {}) {
+export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, medium = null, place = false, person = false } = {}) {
   const size = IMG_SIZES[kind] || IMG_SIZES.moment;
   // CCODE-179: the wrapper follows the PEOPLE when we know them; the medium never moves —
   // ⛔ CCODE-357: except for a picture a CHARACTER made, which is in the medium they made it in.
   // ⛔ CCODE-965: and a place's own picture, where its people paints like a master (Erik, 12-16)
   const style = artworkStyle(medium) || (place && kind === "location" ? placeStyle(aesthetic) : null) || houseStyleFor(aesthetic);
+  if (drawnByFlux2(kind, person)) return drawnFromURL(`${safePrompt}, ${style}`, { ...size, seedKey: String(seedKey) || safePrompt });   // ⛔ CCODE-1102: the same seed, by FLUX.2
   return pictureURL(safePrompt, { ...size, seed: seedFrom(String(seedKey) || safePrompt), style });
 }
 
@@ -1021,7 +1029,7 @@ export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, see
   const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind, beast: !!record.beast }); // THE FLOORS run AFTER every addition
   const usedSeed = seedKey || likenessSeed(promptOpts.keeps || []) || record.id || record.name || raw;
   const url = mintURL(kind, { raw: looked, safe, seed: usedSeed, record, field: key, ratingLevel, isMinor: minor,
-                              aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place });   // CCODE-965
+                              aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place, person: kind === "moment" && !!promptOpts.person });   // CCODE-965 · CCODE-1102
   record[key] = url;
   // ⛔ CCODE-193 — THE COMPOSER REACHES EVERY PICTURE, ONE BEAT LATE. Erik: "do this for every image
   // because i think it will be hugely valuable" — and it reached two paths out of fourteen, because

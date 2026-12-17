@@ -168,7 +168,7 @@ import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, sea
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
-import { boardEntries, trackBoard, boardNow, nextBeat, boardLines } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
+import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
@@ -258,7 +258,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.42.5";
+const APP_VERSION = "2.42.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1144,6 +1144,7 @@ let turnsSinceEncounter = 99;   // cooldown counter (turns since the last narrat
 // SNG-127: the cooldown is now the player's pacing (resolvePacing → cooldown), read per-turn from config.
 // SNG-080: the world must push. Track quiet turns; past a threshold, the world ACTS.
 let quietTurns = 0;             // consecutive uneventful GM turns
+let pendingPlotPush = null, pushedThisBeat991 = false;   // ⛔ CCODE-992 (§33.2): the swirl's push for the next telling; whether a push of either kind went out on this one
 let pressureStreak = 0;         // pressures applied in the current idle streak (escalation level)
 let pendingPressure = null;     // a world-pressure directive to weave into the next GM turn
 let pendingSubstrateNote = null; // SNG-090: a "the lattice is thin/crowded here" note for the next GM turn
@@ -3798,12 +3799,12 @@ async function runFireTests({ apply = false, only = null } = {}) {
  *  reach, and fails if one is neither here nor shut some other way — a list kept by hand is the list that goes stale. */
 function turnModuleState() {
   return { sceneTurns, sceneBeats, sceneState, sceneSubPlace, gambitHintCooldown, pendingBraidMoments, pendingEncounterOffer,
-    pendingGambitProposal, pendingPressure, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
+    pendingGambitProposal, pendingPressure, pendingPlotPush, pushedThisBeat991, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
     turnsSinceEncounter, sharedScene, seenBeats, setRightSaid, _applyPhase, _placeNotes };
 }
 function setTurnModuleState(s) {
   ({ sceneTurns, sceneBeats, sceneState, sceneSubPlace, gambitHintCooldown, pendingBraidMoments, pendingEncounterOffer,
-    pendingGambitProposal, pendingPressure, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
+    pendingGambitProposal, pendingPressure, pendingPlotPush, pushedThisBeat991, pendingStageReveal, pendingWeave, pressureStreak, quietTurns, sceneEncounterFired,
     turnsSinceEncounter, sharedScene, seenBeats, setRightSaid, _applyPhase, _placeNotes } = s);
 }
 
@@ -5243,7 +5244,7 @@ function renderMachine() {
     })()}
 
     ${(() => { let b = []; try { b = boardNow(character, boardEntries(character, boardCtx991())); } catch { b = []; }   // ⛔ CCODE-991 (§33.1, done-when 1)
-      return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))})</span></h3>`
+      return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))} · swirl ${esc(String(character?.plotBoard?.swirl?.n ?? 0))} of 4${character?.plotBoard?.push ? ` · last push: ${esc(character.plotBoard.push.kind)}, ${esc(character.plotBoard.push.name)}, beat ${esc(String(character.plotBoard.push.beat))}` : ""}${character?.plotBoard?.moved?.length ? ` · moved: ${esc(character.plotBoard.moved.join("; "))}` : ""})</span></h3>`
         + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`) + `</div>`; })()}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">⚡ Fire tests <span class="hint" style="text-transform:none">— the ops that have never fired, given an occasion</span></h3>
       <p class="hint" style="margin:0 0 8px">Each one builds a real turn and hands it to the same <code>applyTurn</code> a beat uses — no stub, no seam. It runs on a COPY of ${esc(character.name || "this character")}, so nothing here touches your save unless you say so. <strong>no-op</strong> means the op applied cleanly and wrote nothing, which is how a dead op looks. <strong>threw</strong> is a live defect. <strong>n/a</strong> means this character can't host the test, which is not a failure.</p>
@@ -12815,7 +12816,7 @@ function forgetLastCharacter() {
   _playedLast = character.id;
   if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
   setTurnModuleState({ sceneTurns: [], sceneBeats: 0, sceneState: null, sceneSubPlace: null, gambitHintCooldown: 0, pendingBraidMoments: [], pendingEncounterOffer: null,
-    pendingGambitProposal: null, pendingPressure: null, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
+    pendingGambitProposal: null, pendingPressure: null, pendingPlotPush: null, pushedThisBeat991: false, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
     turnsSinceEncounter: 99, sharedScene: null, seenBeats: 0, setRightSaid: new Set(), _applyPhase: null, _placeNotes: [] });
   _lastRoll = null; lastPlayerAction = null; gambitDraft = null; _playScroll = null; _codexListY = 0; _atWork = newTurn(); askMode = false;   // F356: "Who worked on this turn" showed the last character's calls · F359: and the box was still asking the GM, so the next one's act went as a question
 }
@@ -13229,13 +13230,14 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
     return `The player has just done real WORK upon "${it.customName || it.name}" — an item they are carrying — in their own words. This is an evolution beat, and it is the thing that has been silently failing: you MUST emit \`itemUpdates\` for it THIS TURN, not next time. Update its description to what it has become${it.customName ? "" : ", and give it a truer name if it has earned one"}, say what it now LOOKS like (\`imagePrompt\`) if its appearance changed, and — if the fiction genuinely earned power (a rune actually bound, a craft actually completed) — state that power EXPLICITLY as \`grants\`, each naming what it does and what it explicitly cannot do. ${budget.canEvolve ? `This item can take on new power today; the engine will clamp it to what is reasonable at ${ceiling.band} and refuse anything past ${ceiling.maxGrants} grants.` : `This item has already taken on all the power it can hold today — evolve its PROSE and its name, but grant no new mechanics this beat.`}${splitLine}${bandLine}`;
   })();
   const pushed = pendingPressure; pendingPressure = null; // SNG-080: a quiet-turn push
+  const plotPushDetail = pendingPlotPush; pendingPlotPush = null; pushedThisBeat991 = !!(pushed || plotPushDetail);   // ⛔ CCODE-992 (§33.2): the swirl's push, one beat
   // ⛔ CCODE-410 (Erik, of Courtney's Adelheid: "ship it") — AN INVITATION MEANT FOR THIS CHARACTER RIDES THE NEXT BEAT THAT HAS ROOM,
   // and is counted SAID only when that beat comes back (below, after `result.ok`). ⚑ Sister Vreni's had waited since day 2 on the
   // quiet-turn push, which her GM's quest updates reset on 19 of 22 beats; and the old line marked it delivered the moment it was SET,
   // so a reload or a failed call on the next beat would have lost it for good. Room is the hard floor only (pacing.roomForAnInvitation).
   const invitation410 = roomForAnInvitation({
     encounterActive: !!activeEnc(), gambitOpen: !!gambitDraft, intentPending: !!character._pendingIntent,
-    framing: !!(encounterWeaveDetail || encounterOfferDetail || fightFramingDetail), reveal: !!stageRevealDetail, worldActing: !!pushed,
+    framing: !!(encounterWeaveDetail || encounterOfferDetail || fightFramingDetail), reveal: !!stageRevealDetail, worldActing: !!(pushed || plotPushDetail),
     intense: !!sceneState?.intense, intimate: !!sceneState?.intimate, tender: tenderIntent(resolution)
   }) ? nextInvitation(ensurePressureQueue(character.worldState), character, e => pressureApplies(e, character)) : null;
   const worldPressureDetail = pushed || (invitation410 ? invitationDirective(invitation410.oneLineHook) : null) || null;
@@ -13315,7 +13317,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { plotPushDetail, mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -16399,7 +16401,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (road776) maybeNarrativeEncounter(turn, resolution);
   // SNG-080: the world must PUSH — if nothing has happened for a while, make it happen (woven next turn)
   if (road776) maybeWorldPressure(turn, resolution);
-  if (!ask) boardTick991();   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved
+  if (!ask) boardTick991(turn);   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved. CCODE-992: and the swirl
   if (gambitHintCooldown > 0) gambitHintCooldown--; // SNG-077: tick down the gambit-hint quiet period
   // SNG-190 §5 / SNG-189 §1: sceneSummary becomes the ONLY durable record of a scene, but the model
   // sometimes returns an OBJECT that still parses — pushed raw into the chronicle (below) it rendered
@@ -17994,9 +17996,23 @@ function runPressureProducers() {
 /** ⛔ CCODE-991 — THE BOARD (spec §33.1, Q12 step 1): built from the records each beat, kept with the beat each entry last moved. Read-only: nothing acts on
  *  it yet. Every player's game keeps its own character's board. */
 const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id) });
-function boardTick991() {
+function boardTick991(turn = null) {
   if (!character) return;
-  try { nextBeat(character); trackBoard(character, boardEntries(character, boardCtx991())); } catch (err) { console.warn("[board] skipped:", err?.message); }
+  try {
+    const pb = character.plotBoard || {}, before = Object.entries(pb.seen || {}).map(([key, v]) => ({ key, sig: v.sig })), since = pb.at || null;
+    nextBeat(character);
+    const after = trackBoard(character, boardEntries(character, boardCtx991()));
+    // ⛔ CCODE-992 (§33.2): what moved, and the swirl. A swirl push wins the beat over pacing's, and resets pacing's streak.
+    const sheet = (character.sheetChanges || []).filter(s => !since || String(s?.at || "") > since);
+    const moved = movedOn(turn, { before, after, sheet });
+    const sw = swirlStep(character, { moved: moved.length > 0, place: character.currentLocationId || null, people: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean),
+      held: !!activeEnc(), pushedLast: pushedThisBeat991 });
+    character.plotBoard.moved = moved.slice(0, 6); character.plotBoard.at = new Date().toISOString();
+    if (sw.due) {
+      const p = pickPush(after, { last: character.plotBoard.push || null });
+      if (p) { pendingPlotPush = pushLine(p, sw.n); pendingPressure = null; quietTurns = 0; pressureStreak = 0; character.plotBoard.push = { ...p, beat: character.plotBoard.beat }; character.plotBoard.swirl.n = 0; }
+    }
+  } catch (err) { console.warn("[board] skipped:", err?.message); }
 }
 function maybeWorldPressure(turn, resolution) {
   const woveEncounter = !!pendingWeave; // SNG-075 just set one → the world already acted this beat
@@ -18010,6 +18026,7 @@ function maybeWorldPressure(turn, resolution) {
   if (sceneState?.intense || sceneState?.intimate) return;
   if (tenderIntent(resolution)) return;
   quietTurns++;
+  if (pushedThisBeat991) return;   // ⛔ CCODE-992 (§33.6 issue 2, edge 2): no push of either kind on the beat after a push
   const tier = pressureTier(quietTurns, pressureStreak);
   if (tier <= 0) return;
   const loc = hereNow();

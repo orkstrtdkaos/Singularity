@@ -135,7 +135,7 @@
     "plotBoard": {
       "type": "object",
       "description": "CCODE-991 (engine/plotboard.js, spec §33.1): the Plot agent's board as it last saw it: the beat (one telling, one beat) and, per entry, its signature and the beat it last moved.",
-      "properties": { "beat": { "type": "number" }, "seen": { "type": "object", "additionalProperties": { "type": "object", "properties": { "sig": { "type": "string" }, "at": { "type": "number" } } } } }
+      "properties": { "beat": { "type": "number" }, "at": { "type": "string" }, "moved": { "type": "array", "items": { "type": "string" } }, "swirl": { "type": "object", "description": "CCODE-992: beats with nothing moving, in one place with the same people" }, "push": { "type": "object", "description": "CCODE-992: the last push: its kind, the entry, the beat" }, "seen": { "type": "object", "additionalProperties": { "type": "object", "properties": { "sig": { "type": "string" }, "at": { "type": "number" } } } } }
     },
     "caseFiles": {
       "type": "array",

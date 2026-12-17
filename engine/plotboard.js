@@ -81,7 +81,7 @@ export function boardEntries(character, { content = {}, regionId = null, stageOf
   for (const r of cases) {
     if (grouped.has(r)) continue;
     const k = backKey(r), feeds = k && onBoard.has(k) ? k : null, all = arr(r.clues).length;
-    out.push({ key: keyOf("thread", r.id), kind: "thread", name: plain(r.ask).slice(0, 120), stands: `${found(r)} of ${all} clues, ${leftOf(r)} beats left`, feeds, sig: `c${found(r)}` });
+    out.push({ key: keyOf("thread", r.id), kind: "thread", name: plain(r.ask).slice(0, 120), stands: `${found(r)} of ${all} clues, ${leftOf(r)} beats left`, feeds, sig: `c${found(r)}`, by: arr(r.by).map(plain).filter(Boolean), left: leftOf(r) });
   }
   return out;
 }
@@ -107,6 +107,67 @@ export function boardNow(character, entries) {
 }
 /** One telling has passed. Mutates; → the new beat. */
 export const nextBeat = (character) => { const pb = character.plotBoard || (character.plotBoard = { beat: 0, seen: {} }); pb.beat = (Number(pb.beat) || 0) + 1; return pb.beat; };
+
+// ═══ ⛔ CCODE-992 — MOVEMENT AND SWIRL (spec §33.2, §33.6 issues 1, 2 and 7; Q12 step 2; Erik ruled 08:51: "swirl is 4 beats") ═══
+// Movement is read from records on the beat, in code: an entry on the board changed (a stage taken, a clue found), opened or closed; a cost paid (`debtOps`,
+// `exchangeOps`); a promise came, or a fact was resolved or changed (`factUpdates`); a fact added whose words name something on the board; a line on the sheet of
+// someone on the board about what they want or won't stand (`wants`, `refuses`). Talk that changes none of that is texture.
+// Swirl counts beats with no movement in the same place with the same people. Moving resets it, and so does a change of place or company. It doesn't count
+// while a fight is live. At four, the storyteller gets ONE push, in the world, never in the character's place, and never on the beat after a push of either kind.
+// Quiet stays pacing's; a swirl push wins the beat over pacing's.
+// ⚑ Not yet: the small model for movement the records don't show (§33.6 issue 1 sends only what's left to it, and only on a fourth beat). Code alone for now.
+export const SWIRL = { beats: 4 };
+const FACT_MOVES = new Set(["came", "resolve", "change"]);
+const SHEET_MOVES = new Set(["wants", "refuses", "pushesBackWhen"]);
+/** The people on the board: those its groups and threads are about. Pure. */
+export const boardPeople = (entries) => new Set(entries.flatMap((e) => (e.kind === "group" ? [e.name] : arr(e.by))).map(nameKey).filter(Boolean));
+/** What moved on the board this beat. `before`/`after` are entries (or `{ key, sig }`); `sheet` the sheet lines written this beat. → the reasons; empty is none. Pure. */
+export function movedOn(turn, { before = [], after = [], sheet = [] } = {}) {
+  const why = [], was = new Map(before.map((e) => [e.key, e.sig])), now = new Set(after.map((e) => e.key));
+  for (const e of after) if (!was.has(e.key)) why.push(`opened: ${e.name}`); else if (was.get(e.key) !== e.sig) why.push(`moved: ${e.name}`);
+  for (const e of before) if (!now.has(e.key)) why.push(`closed: ${e.name || e.key}`);
+  if (arr(turn?.debtOps).length || arr(turn?.exchangeOps).length) why.push("a cost paid");
+  const names = after.map((e) => nameKey(e.name)).filter((n) => n.length > 3), people = boardPeople(after);
+  for (const u of arr(turn?.factUpdates)) {
+    const op = String(u?.op || "add").toLowerCase(), text = nameKey(u?.text || u?.fact || u?.now || "");
+    if (FACT_MOVES.has(op)) { why.push(`${op}: ${plain(u?.text || u?.id || "").slice(0, 60)}`); continue; }
+    const hit = [...names, ...people].find((n) => n.length > 3 && text.includes(n)); if (hit) why.push(`said: ${hit}`);
+  }
+  for (const s of arr(sheet)) if (SHEET_MOVES.has(String(s?.kind || "")) && people.has(nameKey(s?.who))) why.push(`changed: ${plain(s.who)}`);
+  return why;
+}
+/** One beat's swirl count. `held`: a fight is live (or an emergency open): the count holds. `pushedLast`: a push went out on this beat, so none is due on the
+ *  next. Mutates `plotBoard.swirl`; → `{ n, due }`. */
+export function swirlStep(character, { moved = false, place = null, people = [], held = false, pushedLast = false } = {}) {
+  const pb = character.plotBoard || (character.plotBoard = { beat: 0, seen: {} }), s = pb.swirl || { n: 0, place: null, with: "" };
+  const company = [...new Set(arr(people).map(nameKey).filter(Boolean))].sort().join("|");
+  if (held) { pb.swirl = s; return { n: s.n, due: false }; }
+  if (moved || s.place !== place || s.with !== company) s.n = 0; else s.n += 1;
+  s.place = place; s.with = company; pb.swirl = s;
+  return { n: s.n, due: s.n >= SWIRL.beats && !pushedLast };
+}
+/** §33.2's three pushes, in order of fit: a point on its own clock (the arc in reach longest unmoved), the way out made plain (a step toward the point that
+ *  moved most lately), a small thing closing from its case file (the thread, or group, with fewest beats left). Never the same kind twice running, never the same
+ *  point. → `{ kind, key, name, stands }` or null. Pure. */
+export function pickPush(entries, { last = null } = {}) {
+  const by = (f) => [...entries].sort(f), fresh = (e) => e && e.key !== last?.key;
+  const clock = by((a, b) => (b.since || 0) - (a.since || 0)).find((e) => e.kind === "arc" && fresh(e));
+  const way = by((a, b) => (a.since || 0) - (b.since || 0)).find((e) => (e.kind === "quest" || e.kind === "thread" || e.kind === "arc") && fresh(e));
+  const close = by((a, b) => (a.left ?? 99) - (b.left ?? 99)).find((e) => (e.kind === "thread" || e.kind === "group") && fresh(e));
+  const pick = [["clock", clock], ["way", way], ["close", close]].find(([k, e]) => e && k !== last?.kind) || [["clock", clock], ["way", way], ["close", close]].find(([, e]) => e);
+  return pick ? { kind: pick[0], key: pick[1].key, name: pick[1].name, stands: pick[1].stands } : null;
+}
+/** The push, as the storyteller hears it: in the world, never the character's choice. Pure. */
+export function pushLine(p, n = SWIRL.beats) {
+  if (!p) return null;
+  const head = `The story has circled here ${n} beats with nothing in play moving. One push, this beat, and only this one. It happens in the world, never in the character's place; if they choose to stay, staying is a choice.`;
+  if (p.kind === "clock") return `${head}
+${p.name} acts on its own clock: someone from it arrives, word of it comes, or its next sign shows here, now.`;
+  if (p.kind === "way") return `${head}
+Among this beat's choices, offer one clear step toward ${p.name} (${p.stands}). Offer it; don't take it for them.`;
+  return `${head}
+${p.name} has held this scene long enough. Let it come to an answer this beat, from what it already holds: a clue shows plainly, or somebody says what they know.`;
+}
 
 /** The board in a few lines, for the Machine tab and the storyteller's later use: each entry, where it stands, what it feeds, beats since it moved. Pure. */
 export function boardLines(entries, { most = BOARD.most } = {}) {

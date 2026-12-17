@@ -49022,9 +49022,57 @@ console.log("\n── §676 · the Plot agent's board (CCODE-991) ──");
   const lines = PB.boardLines(t4);
   check("§676: the board in plain lines: what it is, where it stands, what it feeds, beats since it moved",
     lines.some(l => /^· The Errand: active; local; 3 beats since it moved$/.test(l)) && lines.some(l => /^· The Door: stage 2 of 2, Open it; feeds .+; moved this beat$/.test(l)) && lines.some(l => /^◇ Ysenkar: 3 open questions, local; 3 beats since it moved$/.test(l)), lines);
+  // CCODE-992: the beat now hands the board its turn (movement is read from it), and keeps what it tracked
   check("§676: ⛔ in play: each telling is a beat and the board is kept; the Machine tab shows it (done-when 1)",
-    /if \(!ask\) boardTick991\(\);/.test(A) && /nextBeat\(character\); trackBoard\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A) && /🧭 The board/.test(A) && /boardNow\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A)
+    /if \(!ask\) boardTick991\((?:turn)?\);/.test(A) && /nextBeat\(character\);\s+(?:const after = )?trackBoard\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A) && /🧭 The board/.test(A) && /boardNow\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A)
     && !!rj("schemas/character.schema.json").properties.plotBoard);
+}
+
+/* ═════ §677 — MOVEMENT AND SWIRL (CCODE-992; spec §33.2, §33.6 issues 1, 2 and 7; Q12 step 2) ═════
+ * Erik ruled 08:51: swirl is 4 beats. Movement is read from records on the beat; four beats in one place with the same people and nothing moving bring ONE push,
+ * in the world, never in the character's place. Not while a fight is live, and never on the beat after a push of either kind. Done-when 2. */
+console.log("\n── §677 · movement and swirl (CCODE-992) ──");
+{
+  const PB = await import("../engine/plotboard.js"), A = rd("app.js"), G = rd("engine/gm.js"), R = rd("engine/gm_registry.js");
+  const clue = (found) => ({ what: "x", found });
+  const mk = () => ({ id: "s1", name: "Tester", currentLocationId: "stall", npcRegistry: {}, worldState: {},
+    quests: [{ id: "q1", title: "The Door", status: "active", stages: [{ name: "Find it" }, { name: "Open it" }], stageIndex: 0, completedStages: [] }],
+    caseFiles: ["a", "b", "c"].map((id, i) => ({ id, is: "mystery", ask: `Question ${id}`, by: ["Ysenkar"], clues: [clue(false), clue(false)], beats: i })) });
+  const ctx = { content: {}, regionId: null, stageOf: () => 1 };
+  // the app's beat, as boardTick991 runs it
+  const beat = (ch, turn = {}, { people = ["Motet"], held = false, pushedLast = false, sheet = [] } = {}) => {
+    const before = Object.entries(ch.plotBoard?.seen || {}).map(([key, v]) => ({ key, sig: v.sig }));
+    PB.nextBeat(ch); const after = PB.trackBoard(ch, PB.boardEntries(ch, ctx));
+    const moved = PB.movedOn(turn, { before, after, sheet });
+    const sw = PB.swirlStep(ch, { moved: moved.length > 0, place: ch.currentLocationId, people, held, pushedLast });
+    let push = null; if (sw.due) { const p = PB.pickPush(after, { last: ch.plotBoard.push || null }); if (p) { push = PB.pushLine(p, sw.n); ch.plotBoard.push = { ...p, beat: ch.plotBoard.beat }; ch.plotBoard.swirl.n = 0; } }
+    return { moved, sw, push };
+  };
+  const a = mk(); const first = beat(a);
+  const still = [1, 2, 3, 4].map(() => beat(a));
+  check("§677: ⛔ done-when 2: four eventful beats that move nothing bring exactly one push, on the fourth; the first beat (the board opening) is movement",
+    first.moved.length > 0 && still.map(r => r.sw.n).join() === "1,2,3,4" && still.filter(r => r.push).length === 1 && !!still[3].push && /circled here 4 beats/.test(still[3].push), still.map(r => r.sw.n));
+  const b = mk(); beat(b); let pushes = 0;
+  for (let i = 0; i < 6; i++) { b.caseFiles[i % 3].clues[i < 3 ? 0 : 1].found = true; if (beat(b).push) pushes++; }
+  check("§677: ⛔ …and a clue landing each beat brings none", pushes === 0 && b.plotBoard.swirl.n === 0);
+  const c = mk(); beat(c); beat(c); beat(c);
+  check("§677: ⛔ moving resets it, and so do another place or other company", beat(c, {}, { people: ["Motet", "Sol"] }).sw.n === 0 && beat(c).sw.n === 0 && (c.currentLocationId = "wall", beat(c).sw.n === 0));
+  const d = mk(); beat(d); beat(d); beat(d);
+  check("§677: ⛔ a live fight holds the count (edge 1); the beat after a push gets none (edge 2)", beat(d, {}, { held: true }).sw.n === 2 && beat(d).sw.n === 3 && beat(d, {}, { pushedLast: true }).sw.due === false);
+  const e0 = PB.boardEntries(mk(), ctx), turnWith = (t) => PB.movedOn(t, { before: e0, after: e0 });
+  check("§677: ⛔ movement from the records: a cost paid, a promise come, a fact naming something on the board, a want written for someone on the board; plain talk is texture",
+    turnWith({ debtOps: [{}] }).includes("a cost paid") && turnWith({ factUpdates: [{ op: "came", id: "due-3" }] }).length === 1 && turnWith({ factUpdates: [{ op: "add", text: "Ysenkar was at the wall that night" }] }).length === 1
+    && PB.movedOn({}, { before: e0, after: e0, sheet: [{ kind: "wants", who: "Ysenkar" }] }).length === 1 && PB.movedOn({}, { before: e0, after: e0, sheet: [{ kind: "wants", who: "Somebody Else" }] }).length === 0
+    && turnWith({ factUpdates: [{ op: "add", text: "The bread was warm" }] }).length === 0 && turnWith({}).length === 0);
+  const arcE = [{ key: "arc:x", kind: "arc", name: "The Long Sleep", stands: "stage 2 of 4", since: 9 }, { key: "quest:q1", kind: "quest", name: "The Door", stands: "stage 1 of 2", since: 1 }, { key: "group:ysenkar", kind: "group", name: "Ysenkar", stands: "3 open questions, local", since: 5 }];
+  const p1 = PB.pickPush(arcE), p2 = PB.pickPush(arcE, { last: p1 }), p3 = PB.pickPush(arcE.filter(e => e.kind !== "arc"), { last: p2 }), p4 = PB.pickPush(arcE, { last: p2 });
+  check("§677: ⛔ the pushes in order of fit, never the same kind or point twice running: the arc longest unmoved acts, then a step toward what's moving, then a small thing closes (or the arc again, which isn't the same kind running)",
+    p1.kind === "clock" && p1.key === "arc:x" && p2.kind === "way" && p2.key === "quest:q1" && p3.kind === "close" && p3.key === "group:ysenkar" && p4.kind === "clock"
+    && /The Long Sleep acts on its own clock/.test(PB.pushLine(p1)) && /offer one clear step toward The Door/.test(PB.pushLine(p2)) && /never in the character's place/.test(PB.pushLine(p3)), [p1, p2, p3].map(p => p?.kind));
+  check("§677: ⛔ in play: the push rides the next telling in its own slot in the uncached tail, wins the beat over pacing's, and pacing waits the beat after a push",
+    /const plotPushDetail = pendingPlotPush; pendingPlotPush = null; pushedThisBeat991 = !!\(pushed \|\| plotPushDetail\);/.test(A) && /ephemera: \{ plotPushDetail,/.test(A)
+    && /pendingPlotPush = pushLine\(p, sw\.n\); pendingPressure = null; quietTurns = 0; pressureStreak = 0;/.test(A) && /quietTurns\+\+;\n  if \(pushedThisBeat991\) return;/.test(A.replace(/\r\n/g, "\n"))
+    && /key: "plotPushDetail", slot: "rolled", changes: "turn"/.test(R) && /if \(plotPushDetail\) scene\.push\(`## THE STORY MOVES/.test(G) && /if \(!ask\) boardTick991\(turn\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -1,0 +1,171 @@
+{
+ "about": "A party of three at the Lower Terrace of Harmonic Heights: Vell (Aevi's, leading), Usnea and Silas (Erik's, at his word 2026-12-16 18:17). Measures the party round: its prompt, its cache, its output allowance, and the calls each player's own game makes around it. Copies of the saves live only in the fake repo and each seat's browser.",
+ "seats": [
+  {
+   "name": "vell",
+   "character": "characters/player-8q2q06/char-mxkh6igz.json"
+  },
+  {
+   "name": "usnea",
+   "character": "characters/player-s9z9u1/char-mr6eq1a5.json"
+  },
+  {
+   "name": "silas",
+   "character": "characters/player-s9z9u1/char-mrhs8286.json"
+  }
+ ],
+ "party": {
+  "locationId": "harmonic_heights_terrace"
+ },
+ "seed": "7",
+ "bootMs": 12000,
+ "acts": [
+  {
+   "do": "click",
+   "text": "Dismiss",
+   "seat": "vell"
+  },
+  {
+   "do": "click",
+   "text": "Aevi",
+   "exact": true,
+   "seat": "vell"
+  },
+  {
+   "do": "click",
+   "text": "Play",
+   "exact": true,
+   "seat": "vell"
+  },
+  {
+   "do": "wait",
+   "ms": 3000,
+   "seat": "vell"
+  },
+  {
+   "do": "click",
+   "text": "Dismiss",
+   "seat": "usnea"
+  },
+  {
+   "do": "click",
+   "text": "Erik",
+   "exact": true,
+   "seat": "usnea"
+  },
+  {
+   "do": "click",
+   "text": "Play",
+   "exact": true,
+   "seat": "usnea"
+  },
+  {
+   "do": "wait",
+   "ms": 3000,
+   "seat": "usnea"
+  },
+  {
+   "do": "click",
+   "text": "Dismiss",
+   "seat": "silas"
+  },
+  {
+   "do": "click",
+   "text": "Erik",
+   "exact": true,
+   "seat": "silas"
+  },
+  {
+   "do": "click",
+   "text": "Play",
+   "exact": true,
+   "seat": "silas"
+  },
+  {
+   "do": "wait",
+   "ms": 3000,
+   "seat": "silas"
+  },
+  {
+   "do": "click",
+   "text": "Join Vell",
+   "seat": "usnea",
+   "optional": true,
+   "role": "button",
+   "exact": true
+  },
+  {
+   "do": "click",
+   "text": "Join Vell",
+   "seat": "silas",
+   "optional": true,
+   "role": "button",
+   "exact": true
+  },
+  {
+   "do": "wait",
+   "ms": 45000
+  },
+  {
+   "do": "shots",
+   "shot": "joined"
+  },
+  {
+   "do": "act",
+   "seat": "vell",
+   "text": "I step to the foot of the stair and ask the warden in the counting-cap who sent for the lantern.",
+   "shot": "r1"
+  },
+  {
+   "do": "act",
+   "seat": "usnea",
+   "text": "I lean my roots into the terrace wall and listen to what the stone has heard tonight.",
+   "shot": "r1"
+  },
+  {
+   "do": "act",
+   "seat": "silas",
+   "text": "I look over the warden council's doorframe and its hinges, judging how it was built and who has forced it.",
+   "shot": "r1"
+  },
+  {
+   "do": "wait",
+   "ms": 90000
+  },
+  {
+   "do": "shots",
+   "shot": "after_r1"
+  },
+  {
+   "do": "act",
+   "seat": "vell",
+   "text": "I ask Ilse, quietly, whether the folded page was hers before it was the council's.",
+   "shot": "r2"
+  },
+  {
+   "do": "act",
+   "seat": "usnea",
+   "text": "I offer the young woman with the slate a seat on my roots and ask what she has written down.",
+   "shot": "r2"
+  },
+  {
+   "do": "act",
+   "seat": "silas",
+   "text": "I run my thumb along the door's iron strap and tell the wardens who forged it.",
+   "shot": "r2"
+  },
+  {
+   "do": "wait",
+   "ms": 90000
+  },
+  {
+   "do": "shots",
+   "shot": "after_r2"
+  }
+ ],
+ "decline": [
+  "world-tick",
+  "codex-summarise",
+  "person-crafts"
+ ]
+}

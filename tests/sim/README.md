@@ -55,3 +55,17 @@ python3 -I tests/sim/run.py tests/sim/scenarios/two_turns.json --wait 20 --dump 
   (the telling stops before the payment it carries). What the game did, 2026-12-16: wrong-field → asks for the whole
   telling again ("invalid or truncated JSON"); cut-off → asks for the whole telling again, fresh, 16,000 tokens of
   room; stops-short → asks for "the rest of it", prose only. See `po/SPEC_cost_lockdown.md` §7b.
+
+## Party scenarios (built 2026-12-16 evening)
+
+A scenario with `"seats"` (each a name and a character save) and `"party": {"locationId": …}` opens one browser
+context per seat, as if each player were on their own device, and plays them against a **fake repo**: `/api/me` says
+sync is on, and every `/api/gh/repos/…/contents/…` read and write goes to an in-memory overlay over the working tree,
+compare-and-swap on the blob sha the way GitHub does. The shared scene and each character's copy (moved to the party's
+place, `sharedSceneId` set) are seeded into that overlay. Nothing is written to disk or sent anywhere; the run ends
+with a count of the fake repo's writes. Acts take `"seat"`; `{"do": "shots"}` screenshots every seat; a click can be
+`"optional"` and can find a `"role"` (`button`) by name. `"decline": [tasks]` refuses side calls the scenario isn't
+about at once (529), so they don't hold the run. `autoanswer.py` answers a party round (`party-round`) too.
+
+`party_three.json`: Vell leading, Usnea and Silas joining at the Lower Terrace (Erik's word, 12-16 18:17), an
+arrival round and two rounds of choices. What it found is in `po/HANDOFF_aevi_20261216_fable.md` §0e.

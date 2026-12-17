@@ -46,6 +46,24 @@ def answer(r, n):
     if task == "regard":
         k = len(re.findall(r"(?m)^\d+\. ", um)) or 1
         return {"people": [{"n": i, "it": "neither", "want": "", "did": "", "cost": "", "against": "", "fails": "", "helped": False} for i in range(1, k + 1)]}
+    if task == "party-round" or "PEOPLE ARE PLAYING THIS SCENE" in um:
+        # One telling for the whole table: names come from the round's own roster ("- Name (…)" lines under its heading).
+        head = um.split("PEOPLE ARE PLAYING THIS SCENE", 1)[1]
+        names = re.findall(r"(?m)^- ([^(\n]+?) \(", head.split("\n\n", 1)[0])[:6] or ["Somebody"]
+        first = lambda nm: nm.split()[0]
+        ch = lambda label: {"label": label, "attribute": "mental", "subAttribute": "wits", "axes": {}, "difficulty": "normal", "against": None,
+                            "intentTags": ["investigate"], "abilityId": None, "spend": "standard", "energyCost": None, "trivial": False}
+        shared = "\n\n".join(f"{nm} keeps to the terrace wall while the lantern comes on, round {n}, and the wardens watch the steps. "
+                              f"{first(nm)} does what {first(nm)} came to do, and the others see it done." for nm in names)
+        return {"shared": f"(Stand-in round {n}.) " + shared, "summary": f"Stand-in round {n}: " + ", ".join(names) + " at the terrace.",
+                "private": {nm: f"You notice the lantern's light on the wet stone (round {n})." for nm in names},
+                "choices": {nm: [ch(f"{first(nm)}: look closer"), ch(f"{first(nm)}: ask the wardens"), ch(f"{first(nm)}: wait and watch")] for nm in names},
+                "ops": {nm: {"characterDeltas": {"health": 0, "energy": 0, "xp": 5}} for nm in names},
+                "world": {"scene": {"setting": f"The Lower Terrace in the evening, round {n}.", "npcsPresent": [], "objects": ["the lantern"], "threads": []},
+                          "placeUpdates": [{"note": f"A lantern set on the terrace wall in round {n}."}]},
+                "apart": {}, "people": [], "facts": [{"op": "add", "text": f"In round {n} a lantern was set on the terrace wall."}]}
+    if task == "world-tick":
+        return None
     if task.startswith("gm-narrate") or task == "party-round":
         who = [p for p in present(allsys) if p not in ("test-char",)][:2]
         ch = lambda label: {"label": label, "attribute": "mental", "subAttribute": "wits", "axes": {}, "difficulty": "normal", "against": None,
@@ -97,13 +115,20 @@ def main():
     a = ap.parse_args()
     t0, n, told, done = time.time(), 0, 0, set()
     while time.time() - t0 < a.seconds:
-        for f in sorted(glob.glob(str(CASS / "*.request.json")), key=lambda p: Path(p).stat().st_mtime):
-            r = json.loads(Path(f).read_text())
+        for f in sorted(glob.glob(str(CASS / "*.request.json")), key=lambda p: Path(p).stat().st_mtime if Path(p).exists() else 0):
+            try:
+                r = json.loads(Path(f).read_text())
+            except (ValueError, OSError):
+                continue   # still being written, or already gone: next pass
             h = r["hash"]
             if h in done or (CASS / f"{h}.json").exists():
                 continue
             n += 1
-            ans = answer(r, n)
+            try:
+                ans = answer(r, n)
+            except Exception as e:
+                print(f"error answering {r.get('task')} {h[:12]}: {e!r}", flush=True)
+                done.add(h); continue
             if ans is None:
                 print(f"skip {r['task']} {h[:12]} (no stand-in for this task)", flush=True)
                 done.add(h); continue

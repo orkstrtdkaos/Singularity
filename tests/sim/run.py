@@ -33,9 +33,9 @@ def load_scenario(p):
     return s
 
 
-def seed_script(s):
+def seed_script(s, char=None):
     """localStorage for the test player and a frozen copy of their character's save."""
-    char = json.loads((ROOT / s["character"]).read_text())
+    char = char or json.loads((ROOT / s["character"]).read_text())
     prof = json.loads((ROOT / "players" / char["playerKey"] / "profile.json").read_text())
     ls = {
         "singularity.characters": json.dumps([{"id": char["id"], "name": char.get("name"), "level": char.get("level"), "origin": char.get("origin"),
@@ -74,6 +74,7 @@ class Calls:
         self.steps = json.loads(Path(steps).read_text()) if steps and Path(steps).exists() else {}
         self.strict = strict
         self.seen = {}
+        self.decline = set()
 
     def answer(self, route, request):
         h = request.headers.get("x-request-hash") or ""
@@ -82,6 +83,10 @@ class Calls:
         if not h:
             self.log.append({"task": task, "hash": None, "result": "refused: no hash (play run?)"})
             return route.fulfill(status=400, content_type="application/json", body=json.dumps({"type": "error", "error": {"type": "invalid_request_error", "message": "sim: no x-request-hash; open the game with ?run=replay"}}))
+        if task in self.decline:
+            # A side call the scenario isn't about, refused at once, as an overloaded API would: the game carries on without it.
+            self.log.append({"task": task, "hash": h, "result": "declined"})
+            return route.fulfill(status=529, content_type="application/json", body=json.dumps({"type": "error", "error": {"type": "overloaded_error", "message": "sim: declined by the scenario"}}))
         self.seen[task] = self.seen.get(task, 0) + 1
         step = f"{task}#{self.seen[task]}"
         raw = json.loads(body).get("raw", json.loads(body))
@@ -167,6 +172,78 @@ def check(prints, baseline_file):
     return lines or ["no change to any prompt"]
 
 
+def blob_sha(data):
+    import hashlib
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+class FakeGitHub:
+    """The repo as the game's sync sees it (/api/gh/repos/<o>/<r>/contents/<path>), for party scenarios: reads come from an
+    in-memory overlay first and the working tree second; writes go to the overlay only, compare-and-swap on the blob sha the
+    way GitHub does (409 on a stale sha). Nothing is written to disk and nothing leaves the machine."""
+    def __init__(self, host):
+        self.host, self.over, self.writes = host, {}, []
+
+    def read(self, path):
+        if path in self.over:
+            return self.over[path]
+        f = ROOT / path
+        return f.read_bytes() if f.is_file() else None
+
+    def handle(self, route, req, path):
+        import base64
+        if path in ("", "/"):
+            return route.fulfill(status=200, content_type="application/json", body=json.dumps({"default_branch": "main"}))
+        if not path.startswith("contents/"):
+            return route.fulfill(status=404, content_type="application/json", body=json.dumps({"message": f"sim: {path} not faked"}))
+        rel = path[len("contents/"):].split("?")[0]
+        if req.method == "GET":
+            data = self.read(rel)
+            if data is None:
+                d = ROOT / rel
+                if d.is_dir():
+                    names = sorted(set([x.name for x in d.iterdir()] + [k[len(rel) + 1:].split("/")[0] for k in self.over if k.startswith(rel + "/")]))
+                    return route.fulfill(status=200, content_type="application/json", body=json.dumps(
+                        [{"name": n, "path": f"{rel}/{n}", "type": "dir" if (d / n).is_dir() else "file", "sha": blob_sha(self.read(f"{rel}/{n}") or b"")} for n in names]))
+                return route.fulfill(status=404, content_type="application/json", body=json.dumps({"message": "Not Found"}))
+            if "raw" in (req.headers.get("accept") or ""):
+                return route.fulfill(status=200, content_type="text/plain; charset=utf-8", body=data)
+            return route.fulfill(status=200, content_type="application/json", body=json.dumps({
+                "name": rel.split("/")[-1], "path": rel, "sha": blob_sha(data), "size": len(data), "encoding": "base64",
+                "content": base64.b64encode(data).decode(), "download_url": f"{self.host}/api/raw/{rel}"}))
+        if req.method == "PUT":
+            b = json.loads(req.post_data or "{}")
+            cur = self.read(rel)
+            if cur is not None and b.get("sha") != blob_sha(cur):
+                return route.fulfill(status=409, content_type="application/json", body=json.dumps({"message": f"{rel} does not match {b.get('sha')}"}))
+            data = base64.b64decode(b.get("content", ""))
+            self.over[rel] = data
+            self.writes.append(rel)
+            return route.fulfill(status=200, content_type="application/json", body=json.dumps({"content": {"path": rel, "sha": blob_sha(data)}, "commit": {"sha": "sim"}}))
+        return route.fulfill(status=405, content_type="application/json", body=json.dumps({"message": "sim: method not faked"}))
+
+
+def party_seed(s):
+    """A shared scene with every seat's character in it, at one place. Each save is a copy: the scene id and the place are set
+    in memory, and the copies only exist inside the fake repo and each seat's localStorage."""
+    p = s["party"]
+    chars = [json.loads((ROOT / seat["character"]).read_text()) for seat in s["seats"]]
+    sid = p.get("sceneId") or f"{p['locationId']}--{s['clock'].replace(':', '-').replace('.', '-')}"
+    for c in chars:
+        c["sharedSceneId"] = sid
+        c["currentLocationId"] = p["locationId"]
+        for k in ("tableLock", "tableSay", "partyTime"):
+            c.pop(k, None)
+    lead = chars[0]
+    scene = {"schemaVersion": 1, "sceneId": sid, "locationId": p["locationId"], "createdBy": lead["id"],
+             "party": [{"characterId": c["id"], "name": c.get("name"), "playerKey": c.get("playerKey"), "joinedAt": s["clock"]} for c in chars],
+             "beats": [], "turn": lead["id"], "encounters": {}, "updatedAt": s["clock"], "closedAt": None, "leader": lead["id"]}
+    files = {f"world/scenes/{sid}.json": json.dumps(scene, indent=1).encode()}
+    for c in chars:
+        files[f"characters/{c['playerKey']}/{c['id']}.json"] = json.dumps(c).encode()
+    return chars, files
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("scenario")
@@ -181,10 +258,17 @@ def main():
     s = load_scenario(a.scenario)
     CASS.mkdir(parents=True, exist_ok=True)
     os.makedirs(a.shots, exist_ok=True)
-    init, char = seed_script(s)
+    party = "seats" in s
+    if party:
+        chars, files = party_seed(s)
+        seats = [(seat["name"], seed_script(s, c)[0]) for seat, c in zip(s["seats"], chars)]
+    else:
+        init, char = seed_script(s)
+        seats = [("you", init)]
     if a.dump: os.makedirs(a.dump, exist_ok=True)
     name = Path(a.scenario).stem
     calls = Calls(a.wait, a.dump, steps=SIM / "steps" / f"{name}.json", strict=a.strict)
+    calls.decline = set(s.get("decline", []))
     refused, missing = [], []
 
     # The site's own files come from a local server (threaded, so the game's ~600 content files load at speed).
@@ -194,11 +278,22 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     host = f"http://127.0.0.1:{srv.server_address[1]}"
 
+    gh = FakeGitHub(host)
+    if party:
+        gh.over.update(files)
+
     def api(route):
         req = route.request
         u = urlparse(req.url)
         if u.path == "/api/me":
-            return route.fulfill(status=200, content_type="application/json", body=json.dumps({"family": True, "key": True, "sync": False, "email": "sim@sim.local"}))
+            # A party plays through the repo (the shared scene file), so party scenarios sync, against the fake repo.
+            return route.fulfill(status=200, content_type="application/json", body=json.dumps({"family": True, "key": True, "sync": party, "email": "sim@sim.local"}))
+        if party and u.path.startswith("/api/gh/repos/"):
+            rest = u.path[len("/api/gh/repos/"):].split("/", 2)
+            return gh.handle(route, req, rest[2] if len(rest) > 2 else "")
+        if party and u.path.startswith("/api/raw/"):
+            data = gh.read(u.path[len("/api/raw/"):])
+            return route.fulfill(status=200 if data is not None else 404, body=data or b"")
         if u.path == "/api/claude":
             return calls.answer(route, req)
         missing.append(u.path)
@@ -210,26 +305,39 @@ def main():
 
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        page = b.new_page(viewport={"width": s.get("width", 1264), "height": s.get("height", 900)})
-        page.route(lambda url: url.startswith(host + "/api/"), api)
-        page.route(lambda url: not url.startswith(host), outside)
-        page.add_init_script(init)
-        page.clock.set_fixed_time(CLOCK_MS(s) / 1000)   # Date is frozen; timers still run
-        page.on("console", lambda m: m.type in ("error", "warning") and "reconcile" not in m.text and print(f"[console.{m.type}] {m.text[:300]}", flush=True))
-        page.on("pageerror", lambda e: print(f"[pageerror] {str(e)[:400]}", flush=True))
-        page.on("requestfailed", lambda r: print(f"[failed] {r.url[:150]} {r.failure}", flush=True))
-        q = f"?run=replay&dice={s['seed']}&mind=0&art=off" + s.get("query", "")
-        page.goto(f"{host}/index.html{q}", wait_until="domcontentloaded")
-        page.wait_for_timeout(s.get("bootMs", 4000))
+        pages = {}
+        for seat, init in seats:
+            # One browser context per seat: its own localStorage, as if each player were on their own device.
+            ctx = b.new_context(viewport={"width": s.get("width", 1264), "height": s.get("height", 900)})
+            page = ctx.new_page()
+            page.route(lambda url: url.startswith(host + "/api/"), api)
+            page.route(lambda url: not url.startswith(host), outside)
+            page.add_init_script(init)
+            page.clock.set_fixed_time(CLOCK_MS(s) / 1000)   # Date is frozen; timers still run
+            tag = f"[{seat}] " if party else ""
+            page.on("console", lambda m, tag=tag: m.type in ("error", "warning") and "reconcile" not in m.text and print(f"{tag}[console.{m.type}] {m.text[:300]}", flush=True))
+            page.on("pageerror", lambda e, tag=tag: print(f"{tag}[pageerror] {str(e)[:400]}", flush=True))
+            page.on("requestfailed", lambda r, tag=tag: print(f"{tag}[failed] {r.url[:150]} {r.failure}", flush=True))
+            q = f"?run=replay&dice={s['seed']}&mind=0&art=off" + s.get("query", "")
+            page.goto(f"{host}/index.html{q}", wait_until="domcontentloaded")
+            pages[seat] = page
+        first = seats[0][0]
+        pages[first].wait_for_timeout(s.get("bootMs", 4000))
         n = 0
-        def shot(name):
+        def shot(name, seat):
             nonlocal n; n += 1
-            page.screenshot(path=f"{a.shots}/{n:02d}_{name}.png")
-        shot("boot")
+            pages[seat].screenshot(path=f"{a.shots}/{n:02d}_{seat + '_' if party else ''}{name}.png")
+        for seat in pages: shot("boot", seat)
         for act in s["acts"]:
-            kind = act.get("do")
+            kind, seat = act.get("do"), act.get("seat", first)
+            page = pages[seat]
             if kind == "click":
-                page.get_by_text(act["text"], exact=act.get("exact", False)).first.click(timeout=act.get("timeout", 15000))
+                try:
+                    loc = page.get_by_role(act["role"], name=act["text"], exact=act.get("exact", False)) if act.get("role") else page.get_by_text(act["text"], exact=act.get("exact", False))
+                    loc.first.click(timeout=act.get("timeout", 15000 if not act.get("optional") else 4000))
+                except Exception as e:
+                    if not act.get("optional"): raise
+                    print(f"(optional click {act['text']!r} on {seat}: not there)", flush=True)
             elif kind == "fill":
                 page.locator(act["selector"]).first.fill(act["value"])
             elif kind == "act":
@@ -242,8 +350,14 @@ def main():
                 page.wait_for_timeout(act["ms"])
             elif kind == "waitText":
                 page.get_by_text(act["text"]).first.wait_for(timeout=act.get("timeout", (a.wait + 60) * 1000))
-            shot(act.get("shot") or kind)
+            elif kind == "shots":
+                for st in pages: shot(act.get("shot") or "all", st)
+                continue
+            shot(act.get("shot") or kind, seat)
         b.close()
+    if party:
+        from collections import Counter
+        print("REPO WRITES (fake, in memory):", dict(Counter(gh.writes)), flush=True)
     calls.save_steps()
     print(json.dumps({"calls": calls.log, "refused": refused[:20], "missing": missing[:20]}, indent=1))
     if a.churn:

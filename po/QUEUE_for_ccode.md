@@ -53,6 +53,11 @@ Review: pending
   - **New engine work: an aura reaches others by its strength** (§6.3). Under 0.05 the carrier only; 0.05 to under 0.15 the party in the scene; 0.15 and over everybody in the scene, a foe included. Felt whole inside its reach. Each seat carries what its character gives off and whether it's working.
   - **The line names who else the tap touches** (§6.4), from the sheets the scene holds.
   - Bristle, Quill and Tal stay without one.
+- **Ruled again, Erik 12-17 08:20 (spec §7):** *"not all auras can be suppressed by action or direction... perhaps the ones with stronger auras? and lower cost items with auras can be either... some skills should be able to nullify the auras in the area either by nullification, direct targets suppression, or counter auras that effectively cancel."*
+  - **A strong companion aura (0.15 and over) can't be stilled:** Aevi's. The others can. A record can say otherwise.
+  - **A charged item has a switch or it doesn't** (`switch`), and a switch is worth a step of `worth`. Default: valuable and precious have one. Something with no switch stops only when it's put down.
+  - **Three new craft mechanics (§7.2):** nullify every carried aura in the scene while held; still one named source (rolled against somebody else's carrier); give off a counter-aura by rank. None exists today. First two to test with: `stillness_field` and `sustained_chord`. **The rest of the marking is mine, in content, after your review.**
+  - The advice has no tap on an aura that can't be stilled, and names a carried counter or a craft that would help.
 
 ### Q51 · ⚖️ 2026-12-17 06:5x · THREE RULINGS FROM ERIK, each overturning something built last night (Last Gift's draught · the death picture's rating · who is open to romance)
 Told Erik: 2026-12-17 06:5x, in chat (the ordinary draught can save if it heals enough; a death picture isn't drawn at the lowest rating and each player can redraw at their own; people met in play are open to romance, and it's hard with somebody who is already with someone).

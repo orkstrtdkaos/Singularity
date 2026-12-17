@@ -157,3 +157,45 @@ Bristle, Quill and Tal stay as they are. §2's third open point is closed.
 - §2's first open point still stands: whether a place made in play has ground at all.
 - Where the rolls of a party round are made (each player's own game) is where the others' auras now have to be read from the scene.
 
+---
+
+## 7 · Erik's second rulings (12-17 08:20) [E]: not every aura can be stilled, and crafts can answer one
+
+*"not all auras can be suppressed by action or direction. so some companions won't be able to... perhaps the ones with stronger auras? and lower cost items with auras can be either... it's a valuable feature to have the option to turn it off. and some skills should be able to nullify the auras in the area either by nullification, direct targets suppression, or counter auras that effectively cancel."*
+
+### 7.1 Whether its carrier can still it
+
+| | The rule | Today's |
+|---|---|---|
+| **A companion** | A strong aura can't be stilled at its companion's word or yours. It's what they are. The line is the same one that makes an aura reach the whole scene (§6.3: 0.15 and over), so one number says both "everybody feels it" and "it doesn't stop". A companion's record can say otherwise (`auraStills: true` or `false`). | **Aevi +0.2 can't be stilled.** Coil +0.14, Sprig, Hush, Marrow and Ember can. |
+| **An item** | Each charged item says whether it has a switch (`switch: true`). Having one is worth something: the same thing with a switch sits a step higher in `worth`. Where an item doesn't say, valuable and precious ones have a switch and common and useful ones don't. | With a switch by default: Waystaff, Stillhold Veil, Memory, Keystone Shard, Pre-Transition Cell, The Far Token, Truce-Token, Prism Lens, Choir-Shard. Without: Quiet Stone, Resonance Lantern, Prism Chip, Snarl Bead, Warden's Ash. **Which of the cheap ones get a switch anyway is mine to mark, in content.** |
+
+- **Something with no switch still stops when you put it down.** Leaving it at camp or in a hold is the way to be rid of it. It's the pack that carries the aura.
+- **A save that has an unstillable aura stilled** (any player who stilled Aevi's) gets it working again, and is told once, by name.
+- **The advice changes with it (§6.2's two places, no new ones):** where the aura can't be stilled there's no tap on it. The line says so and offers what would work, if you have it: *"Aevi's aura is costing this 8 and can't be stilled. Your Stillhold Veil would take 4 off that. Wake it?"* (an example). That falls out of §3.1, which already tries every combination of what you carry.
+
+### 7.2 Crafts that answer an aura
+
+Three ways, as Erik named them. None exists today: the function vocabulary has no verb for it, and no craft's `mechanic` does it. Each is a small `mechanic` on the crafts that get it, the way Last Gift's `grantsAction` is, not a new verb.
+
+| Way | What it does | First numbers, in `rules.ground.answers` |
+|---|---|---|
+| **Nullify** (`aura: "null"`) | For as long as it's held, every carried aura in the scene counts as nothing: yours, the party's, a foe's, strong ones included. The place's own ground is untouched, and so is a hold's field. | Held by sustaining it, at the craft's own cost each round or beat. Rank 3 also stills a hold's field while it lasts. |
+| **Suppress one** (`aura: "still"`) | One named source is stilled for the scene: a companion's, an item's, a person's own. It works on an aura its carrier can't still. | On your own party's, no roll. On somebody else's, your craft against the carrier, as any contested craft is rolled. Rank raises the strength it can reach: 0.1, 0.2, any. |
+| **Counter** (`aura: "counter"`) | The craft gives off an aura of its own, thickening or thinning as the caster chooses, and it adds to the rest like any other. Enough of it cancels. | Strength by rank: 0.05, 0.1, 0.2, with §6.3's reach for that strength. Sustained. |
+
+- **A foe can hold one too**, and use it on yours.
+- **In the scene's record** each of these is one more entry beside the seats' auras (§6.3), so every game gets the same ground.
+- **The advice names a craft you hold** only when there's no tap that would do as well: *"…can't be stilled. Your Stillness Field would quiet it (6 energy)."* (an example)
+
+**Which crafts get which is mine to write, in content**, once the shape is reviewed. Two to build and test against, from their own words: `stillness_field` (Threnodist, "a pocket of quiet") as **nullify**, and `sustained_chord` (Lattice, "everything attuned to it holds steady") as **counter**, thickening. I'll read the rest of the 432 for the others; a people that thins the ground should have a suppressor.
+
+### 7.3 Added to "done when"
+
+- Aevi's row has no switch; Marrow's has one. A save with Aevi's stilled reads as working after one load, with one line saying so.
+- A common charged item with no `switch` can't be switched off in the pack and stops counting when it's left behind.
+- With `stillness_field` held, every carried source in the scene reads 0 for everybody, and the place's own density is what it was.
+- A suppression on a foe's source is rolled; on a party member's it isn't.
+- A counter of +0.1 against a −0.1 Veil leaves the ground where the place has it.
+- The advice offers no tap on an aura that can't be stilled, and names a carried counter when one would help by `adviceAt` or more.
+

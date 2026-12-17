@@ -169,7 +169,7 @@ import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, en
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
-import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, hereSaid, flipAura, givenOff, othersOn, othersSum, onFoe, whoseOn } from "./engine/aura.js";   // ⛔ CCODE-998, 999 (Q52)
+import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, flipAura, givenOff, othersOn, othersSum, onFoe, whoseOn, seatSheet, othersMoved, othersSaid, hereSaidWith } from "./engine/aura.js";   // ⛔ CCODE-998, 999, 1100 (Q52)
 import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound, beforeLines } from "./engine/slowhalf.js";   // ⛔ CCODE-997 (§33.4)
 import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
 import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.1";
+const APP_VERSION = "2.44.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7268,7 +7268,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo(), myAuras999())), character.id, character.activeScene?.lastTurn?.narration));
+  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo(), myAuras999(), mySheet1100())), character.id, character.activeScene?.lastTurn?.narration));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -7346,7 +7346,7 @@ async function lookForParty(none) {
 
 async function joinPartyScene(sceneId, at = {}) {
   const mine = walkingWithMe(), seat = seatMine();
-  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo(), myAuras999())));
+  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo(), myAuras999(), mySheet1100())));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
   if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }   // CCODE-792: and whoever joins a party that is spread out joins its leader
   await meetParty(joined);
@@ -8212,7 +8212,7 @@ function seatMine() {
 function withMyHours(write) {
   countHours(character);
   const rep = partyReport(character, partyPlaceNow()), mine = walkingWithMe(), seat = seatMine();
-  return s => seat(freshenMember(applyPartyReport(write(s), rep), character, mine, whatIDo(), myAuras999()));
+  return s => seat(freshenMember(applyPartyReport(write(s), rep), character, mine, whatIDo(), myAuras999(), mySheet1100()));
 }
 
 function publishPartyBeat(label, degree, summary, told) {
@@ -18117,6 +18117,9 @@ function auraCtx998(location = hereNow()) {
 function othersOnMe999() { return character?.sharedSceneId && sharedScene ? othersOn(sharedScene.party, character.id, auraDials(CONTENT.rules)) : []; }
 /** What my seat gives off, for the others' games: written with my seat on every beat. */
 function myAuras999() { try { const d = auraDials(CONTENT.rules); return givenOff(character, auraSources(character, CONTENT.items, activeCompanions(character, CONTENT.companions), d), d); } catch { return []; } }
+/** ⛔ CCODE-1100 (Q52 §6.4): what my seat writes so the others' advice can work out my crafts' ground: crafts and ranks, schools, what I carry, a hold's field here. */
+function mySheet1100() { try { const loc = hereNow(); return seatSheet(character, carriedSubstrate(character, CONTENT.items, activeCompanions(character, CONTENT.companions)), holdingFieldDelta(character, loc?.id, holdCfgNow(), { items: CONTENT.items }), fullCatalog()); } catch { return null; } }
+const myGroup1100 = () => (character?.sharedSceneId && sharedScene ? sharedScene.party || [] : []);
 /** My ground's carried term: what I carry and the others' auras on me, held to ±1, then a hold's field. → `{ carried, alone, others }`, `alone` without the others. */
 function carriedNow999(location) {
   const own = carriedSubstrate(character, CONTENT.items, activeCompanions(character, CONTENT.companions)), others = othersOnMe999(), hold = holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items });
@@ -18127,8 +18130,10 @@ function auraLineHtml998(abId) {
   try {
     const ab = abId && CONTENT.substrateModel ? fullCatalog()[abId] : null; if (!ab) return "";
     const x = auraCtx998(); if (!x.sources.length) return "";
-    const l = auraLine(auraAdvice(ab, character, x.sources, x)); if (!l) return "";
-    return `<div class="aura-advice hint" style="text-transform:none;margin:2px 0 4px">${esc(l.text)}${l.tap ? ` <button class="opt aura-tap" data-aura-tap="${esc(l.tap.id)}">${l.tap.to === "wake" ? "Wake it" : "Still it"}</button>` : ""}</div>`;
+    const adv = auraAdvice(ab, character, x.sources, x), l = auraLine(adv); if (!l) return "";
+    const about = x.sources.find(s => s.id === (l.tap?.id || adv.stuck?.[0]?.id)), party = myGroup1100();   // ⛔ CCODE-1100 (§6.4): and who else it touches
+    const said = about && party.length > 1 ? othersSaid(othersMoved(about, x.sources, party, character.id, fullCatalog(), { ground: x.ground, dials: x.dials }), about.on) : "";
+    return `<div class="aura-advice hint" style="text-transform:none;margin:2px 0 4px">${esc(l.text)}${said ? ` ${esc(said)}` : ""}${l.tap ? ` <button class="opt aura-tap" data-aura-tap="${esc(l.tap.id)}">${l.tap.to === "wake" ? "Wake it" : "Still it"}</button>` : ""}</div>`;
   } catch (err) { console.warn("[aura]", err?.message); return ""; }
 }
 /** §6.2: on the switch itself, what this one does to their crafts here. */
@@ -18137,7 +18142,8 @@ function auraHereHtml998(srcId) {
     if (!CONTENT.substrateModel) return "";
     const x = auraCtx998(), src = x.sources.find(s => s.id === srcId); if (!src) return "";
     const crafts = (character.abilities || []).map(a => fullCatalog()[a?.abilityId || a?.id]).filter(Boolean);
-    return `<div class="aura-here hint" style="text-transform:none">${esc(hereSaid(auraHere(src, crafts, character, x.sources, x)))}</div>`;
+    const party = myGroup1100(), moved = party.length > 1 ? othersMoved(src, x.sources, party, character.id, fullCatalog(), { ground: x.ground, dials: x.dials }) : [];   // ⛔ CCODE-1100 (§6.4)
+    return `<div class="aura-here hint" style="text-transform:none">${esc(hereSaidWith(auraHere(src, crafts, character, x.sources, x), moved))}</div>`;
   } catch (err) { console.warn("[aura]", err?.message); return ""; }
 }
 /** A tap writes the record the switches write, and the odds redraw. */

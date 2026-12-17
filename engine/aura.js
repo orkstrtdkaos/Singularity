@@ -128,3 +128,49 @@ export const onFoe = (mySources, party, myId, dials = AURA) => clamp([...(mySour
 /** ⛔ §6.4, §7.4 · whose an aura on me is, as the chip says it: "Silas's Huginn", or "something here" while the character doesn't know its carrier for what it is. */
 const firstOf = (n) => { const w = String(n || "").trim().split(/\s+/); return /^(a|an|the)$/i.test(w[0] || "") ? w.join(" ") : (w[0] || ""); };
 export const whoseOn = (x) => (x?.hidden ? "something here" : `${firstOf(x?.of) ? `${firstOf(x.of)}'s ` : ""}${x?.name || "an aura"}`);
+
+// ═══ ⛔ CCODE-1100 — THE LINE SAYS WHO ELSE IT TOUCHES (Q52, `po/SPEC_aura_advice.md` §6.4, §6.6) ═══
+// Erik 12-17 08:00: "So you might want it on but others skills might be hurt by it." In a party the tap is no longer only about you, so the line and the
+// switch name the others whose crafts it moves, worked out from what each seat writes: its crafts and ranks, its schools, what it carries and its hold's field.
+/** What a seat writes so the others can work out its crafts' ground. `own` is its carried term before anybody else's; `hold` a hold's field here. Pure. */
+export function seatSheet(character, own = 0, hold = 0, catalog = {}) {
+  const crafts = (character?.abilities || []).map((a) => ({ id: a?.abilityId || a?.id, level: Math.max(1, Number(a?.level) || 1) })).filter((a) => a.id && catalog?.[a.id]?.tradition).slice(0, 24);
+  const r = (n) => Math.round((Number(n) || 0) * 1000) / 1000;
+  return { crafts, schools: { ...(character?.schools || {}) }, own: r(own), hold: r(hold) };
+}
+/** ⛔ §6.4 · HOW ONE OF MY SOURCES MOVES THE OTHERS' CRAFTS HERE, working against without it: for each member of my group with a sheet, `{ id, first, helps, hurts }`,
+ *  each `[{ name, by }]`, the most first, moves of `adviceAt` or more only. The rest of what's on them is read from the scene, and mine from my own live sources. Pure. */
+export function othersMoved(src, sources, party, myId, catalog = {}, { ground = {}, dials = AURA } = {}) {
+  if (!src || auraReach(src.delta, dials) === "self") return [];
+  const reaches = (x) => auraReach(x.delta, dials) !== "self";
+  const mine = (sources || []).filter((s) => s.on && s.id !== src.id && reaches(s)).reduce((t, s) => t + s.delta, 0), out = [];
+  for (const m of party || []) {
+    if (!m?.characterId || m.characterId === myId || !m.sheet?.crafts?.length) continue;
+    const rest = listed((party || []).filter((x) => x?.characterId !== myId), m.characterId).filter(reaches).reduce((t, x) => t + x.delta, 0);
+    const own = Number(m.sheet.own) || 0, hold = Number(m.sheet.hold) || 0, stub = { abilities: m.sheet.crafts.map((c) => ({ abilityId: c.id, level: c.level })), schools: m.sheet.schools || {} };
+    const withIt = clamp(own + rest + mine + src.delta) + hold, without = clamp(own + rest + mine) + hold, helps = [], hurts = [];
+    for (const c of m.sheet.crafts) {
+      const ab = catalog?.[c.id]; if (!ab) continue;
+      const a = groundCardFor(ab, stub, { ...ground, carried: withIt }), b = groundCardFor(ab, stub, { ...ground, carried: without });
+      if (!a?.grounded || !b?.grounded) continue;
+      const d = (Number(b.chancePenalty) || 0) - (Number(a.chancePenalty) || 0);
+      if (d >= dials.adviceAt) helps.push({ name: ab.name || ab.id, by: d }); else if (-d >= dials.adviceAt) hurts.push({ name: ab.name || ab.id, by: -d });
+    }
+    const most = (p, q) => q.by - p.by;
+    if (helps.length || hurts.length) out.push({ id: m.characterId, first: firstOf(m.name), helps: helps.sort(most), hurts: hurts.sort(most) });
+  }
+  return out;
+}
+/** ⛔ §6.4 · beside a choice: "(It's giving Vell's Direct Path +5.)", each member by the craft it moves most; "It would give…" for one that's stilled. Pure. */
+export function othersSaid(moved, on) {
+  const bits = (moved || []).map((m) => { const top = [...m.helps.map((x) => ({ ...x, up: true })), ...m.hurts].sort((p, q) => q.by - p.by)[0]; if (!top) return null;
+    return `${top.up ? (on ? "giving" : "give") : (on ? "costing" : "cost")} ${m.first}'s ${top.name} ${top.up ? "+" : ""}${top.by}`; }).filter(Boolean);
+  return bits.length ? `(It${on ? "'s" : " would"} ${joinAnd(bits)}.)` : "";
+}
+const joinAnd = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+/** ⛔ §6.4 · on the switch, with the others: "Here: helps 5 of your crafts and 2 of Silas's, hurts 2 of yours and 3 of Vell's." Alone, as before. Pure. */
+export function hereSaidWith(h, moved = []) {
+  if (!(moved || []).some((m) => m.helps.length || m.hurts.length)) return hereSaid(h);
+  const of = (k) => moved.filter((m) => m[k].length).map((m) => `${m[k].length} of ${m.first}'s`);
+  return `Here: helps ${joinAnd([`${h?.helps?.length || 0} of your crafts`, ...of("helps")])}, hurts ${joinAnd([`${h?.hurts?.length || 0} of yours`, ...of("hurts")])}.`;
+}

@@ -39972,7 +39972,7 @@ console.log("\n── §461 · who the others are, what a telling gave them, and
 
   // ── whose people are whose ──
   check("§461: ⛔ F122 — every GM in the party is told who walks with each player, and that is kept current by their own beats", /With Halvard Ness, and here too: Marrow, Ilse\./.test(P.partyBlockForGM(scene, "v"))
-    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)(?:, myAuras999\(\))?\)/.test(rd("app.js")));   // CCODE-999: and what the seat gives off
+    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)(?:, myAuras999\(\)(?:, mySheet1100\(\))?)?\)/.test(rd("app.js")));   // CCODE-999: and what the seat gives off · CCODE-1100: and its sheet
   check("§461: F123, U38 — another player's telling says whose story the \"you\" belongs to, and the party list names you", /As \$\{esc\(shortName\(r\.name\) \|\| r\.name\)\}'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
 
   // ── an idle tab ──
@@ -49433,12 +49433,63 @@ console.log("\n── §684 · an aura reaches the people near you (CCODE-999) �
     && AU.whoseOn({ name: "Coil", of: "The Kestrel", delta: 0.1 }) === "The Kestrel's Coil");
   const scene = { sceneId: "s", party: [{ characterId: usnea.id, name: usnea.name }] }, fresh = PA.freshenMember(scene, usnea, [], null, uSeat);
   check("§684: the seat is written with the member's own beat (`freshenMember`), from every place the app writes it", fresh.party[0].auras?.[0]?.name === "Aevi"
-    && PA.freshenMember(scene, usnea, [], null).party[0].auras === undefined && (A.match(/whatIDo\(\), myAuras999\(\)\)\)/g) || []).length === 3);
+    && PA.freshenMember(scene, usnea, [], null).party[0].auras === undefined && (A.match(/whatIDo\(\), myAuras999\(\)(?:, mySheet1100\(\))?\)\)/g) || []).length === 3);   // CCODE-1100: and the sheet
   check("§684: ⛔ in play: the free roll and the fight read the others' auras into the carried term (inside ±1), the foe's ground takes what reaches the whole scene, the receipt and the fight chip name whose it is",
     /const cn = carriedNow999\(location\), carried = cn\.carried;/.test(A) && /\.\.\.cn\.others\.map\(x => \(\{ name: whoseOn\(x\), delta: x\.delta, kind: "theirs" \}\)\)/.test(A)
     && /carried: cn\.carried, carriedAlone: cn\.alone, others: cn\.others,/.test(A) && /foeCarried: onFoe\(auraSources\(/.test(A) && /gv\.others = where\.others\.map\(whoseOn\)/.test(A)
     && /const by = g\?\.others\?\.length \? `: \$\{g\.others\.join\(", "\)\}` : "";/.test(A) && /carried: where\.foeCarried \|\| 0/.test(E)
     && /return \{ carried: Math\.max\(-1, Math\.min\(1, own \+ othersSum\(others\)\)\) \+ hold, alone: own \+ hold, others \};/.test(A));
+}
+
+/* ═════ §735 — THE LINE SAYS WHO ELSE IT TOUCHES (CCODE-1100; Q52, `po/SPEC_aura_advice.md` §6.4, §6.6) ═════
+ * Erik 12-17 08:00: "So you might want it on but others skills might be hurt by it." In a party, the line beside a choice and the switch name the others whose
+ * crafts the aura moves, worked out from what each seat writes: its crafts and ranks, its schools, what it carries, a hold's field. */
+console.log("\n── §735 · the line says who else it touches (CCODE-1100) ──");
+{
+  const AU = await import("../engine/aura.js"), SU = await import("../engine/substrate.js"), CO = await import("../engine/companions.js"), PA = await import("../engine/party.js");
+  const { loadContentHeadless: lch735 } = await import("./headless_content.mjs");
+  const C = await lch735(), A = rd("app.js"), d = AU.auraDials(C.rules);
+  const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
+  const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json"), loki = save("player-s9z9u1__char-mrum8y4d.json");
+  const src = (c) => AU.auraSources(c, C.items, CO.activeCompanions(c, C.companions), d), own = (c) => SU.carriedSubstrate(c, C.items, CO.activeCompanions(c, C.companions));
+  const seat = (c) => ({ characterId: c.id, name: c.name, auras: AU.givenOff(c, src(c), d), sheet: AU.seatSheet(c, own(c), 0, C.abilities) });
+  const party = [seat(usnea), seat(silas), seat(loki), { characterId: "cell", name: "Cellaceron", sheet: { crafts: [], schools: {}, own: 0, hold: 0 } }];
+  const ground = (at) => ({ schools: C.schools, substrate: C.substrateModel, location: C.locations[at], locations: C.locations, powerSources: C.powerSources, foothills: C.foothills });
+  const aevi = src(usnea).find(s => s.kind === "company" || s.kind === "companion");
+  const sh = AU.seatSheet(silas, own(silas), 0.1, C.abilities);
+  check("§735: ⛔ §6.4: a seat writes what the others need for its crafts' ground: crafts with a tradition and their ranks (24 at most), its schools, what it carries and a hold's field",
+    sh.crafts.length > 0 && sh.crafts.length <= 24 && sh.crafts.every(c => C.abilities[c.id]?.tradition && c.level >= 1) && sh.hold === 0.1 && typeof sh.own === "number"
+    && JSON.stringify(sh.schools) === JSON.stringify(silas.schools || {}), sh.crafts.length);
+  // find places where Aevi moves somebody's craft
+  let hit = null, seen = 0, wrong = [];
+  for (const at of Object.keys(C.locations)) {
+    const moved = AU.othersMoved(aevi, src(usnea), party, usnea.id, C.abilities, { ground: ground(at), dials: d }); if (!moved.length) continue;
+    seen++; hit = hit || { at, moved };
+    for (const m of moved) {   // the number is what the member's own game would get, from the member's own save
+      const who = m.id === silas.id ? silas : m.id === loki.id ? loki : null; if (!who) { wrong.push(`named ${m.id}`); continue; }
+      const rest = AU.othersSum(AU.othersOn(party.filter(x => x.characterId !== usnea.id), who.id, d)), base = own(who) + rest;
+      for (const x of [...m.helps.map(h => ({ ...h, up: 1 })), ...m.hurts.map(h => ({ ...h, up: -1 }))]) {
+        const ab = Object.values(C.abilities).find(a => a.name === x.name && (who.abilities || []).some(y => (y.abilityId || y.id) === a.id)); if (!ab) continue;
+        const a = SU.groundCardFor(ab, who, { ...ground(at), carried: Math.max(-1, Math.min(1, base + 0.2)) }).chancePenalty, b = SU.groundCardFor(ab, who, { ...ground(at), carried: Math.max(-1, Math.min(1, base)) }).chancePenalty;
+        if ((b - a) * x.up !== x.by) wrong.push(`${who.name} ${x.name} at ${at}: ${x.by} vs ${(b - a) * x.up}`);
+      }
+    }
+  }
+  check("§735: ⛔ done-when: the advice in a party names every other member whose craft the flip moves by 2 or more, and nobody else; each number is what that member's own game gets from their own save",
+    !!hit && !wrong.length && !hit.moved.some(m => m.id === usnea.id || m.id === "cell") && hit.moved.every(m => m.helps.concat(m.hurts).every(x => x.by >= d.adviceAt)), `${seen} places; ${wrong.slice(0, 3).join("; ")}`);
+  const said = hit ? AU.othersSaid(hit.moved, true) : "";
+  check("§735: §6.4: beside a choice the line ends with who else it touches, each by the craft it moves most", /^\(It's (?:giving|costing) (?:Silas|Loki)'s [^)]+ (?:\+)?\d+(?: and | , )?.*\.\)$/.test(said)
+    && AU.othersSaid([{ first: "Vell", helps: [{ name: "Direct Path", by: 5 }], hurts: [] }], true) === "(It's giving Vell's Direct Path +5.)"
+    && AU.othersSaid([{ first: "Vell", helps: [], hurts: [{ name: "Direct Path", by: 4 }] }], false) === "(It would cost Vell's Direct Path 4.)" && AU.othersSaid([], true) === "", said);
+  check("§735: §6.4: on the switch, \"Here: helps 5 of your crafts and 2 of Silas's, hurts 2 of yours and 3 of Vell's\"; alone, the line is as it was",
+    AU.hereSaidWith({ helps: [1, 2, 3, 4, 5], hurts: [1, 2] }, [{ first: "Silas", helps: [1, 2], hurts: [] }, { first: "Vell", helps: [], hurts: [1, 2, 3] }]) === "Here: helps 5 of your crafts and 2 of Silas's, hurts 2 of yours and 3 of Vell's."
+    && AU.hereSaidWith({ helps: [1], hurts: [] }, []) === AU.hereSaid({ helps: [1], hurts: [] }));
+  check("§735: an aura that reaches nobody but its carrier touches nobody else", AU.othersMoved({ id: "x", delta: 0.03, on: true }, [], party, usnea.id, C.abilities, { ground: ground(hit?.at || "millbrook"), dials: d }).length === 0);
+  const scene = { party: [{ characterId: usnea.id, name: usnea.name }] };
+  check("§735: ⛔ in play: the seat writes its sheet with every beat; the line beside a choice and the switch say who else it touches, only in a party",
+    PA.freshenMember(scene, usnea, [], null, [], sh).party[0].sheet?.crafts?.length === sh.crafts.length && (A.match(/whatIDo\(\), myAuras999\(\), mySheet1100\(\)\)\)/g) || []).length === 3
+    && /const said = about && party\.length > 1 \? othersSaid\(othersMoved\(about, x\.sources, party, character\.id, fullCatalog\(\)/.test(A) && /\$\{said \? ` \$\{esc\(said\)\}` : ""\}/.test(A)
+    && /esc\(hereSaidWith\(auraHere\(src, crafts, character, x\.sources, x\), moved\)\)/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

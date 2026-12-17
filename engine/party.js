@@ -102,10 +102,10 @@ const seenAs = (c) => ({ pronouns: c?.pronouns || null, look: smartClamp(String(
 
 /** CCODE-773 (Aevi's F122): WHO AND WHAT A MEMBER HAS WITH THEM NOW — their companions and allies by name, and what could carry the party. Written by their
  *  own game with each beat, so an ally asked along after joining is seen by everyone's GM. Pure. */
-export function freshenMember(scene, character, withNames = [], does = null, auras = null) {
+export function freshenMember(scene, character, withNames = [], does = null, auras = null, sheet = null) {
   if (!scene?.party?.some(m => m.characterId === character?.id)) return scene;
   const names = [...new Set((withNames || []).map(n => smartClamp(String(n || "").trim(), 60)).filter(Boolean))].slice(0, 8);
-  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), ...seenAs(character), with: names, ...(Array.isArray(does) ? { does } : {}), ...(Array.isArray(auras) ? { auras: auras.slice(0, 8) } : {}) } : m)) };   // `auras` (CCODE-999, Q52 §6.3): what they give off, for the others' ground   // `does` (CCODE-777): the families of help their crafts are, for whoever they go with
+  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), ...seenAs(character), with: names, ...(Array.isArray(does) ? { does } : {}), ...(Array.isArray(auras) ? { auras: auras.slice(0, 8) } : {}), ...(sheet && typeof sheet === "object" ? { sheet } : {}) } : m)) };   // `sheet` (CCODE-1100, §6.4): their crafts' ground, for the others' advice   // `auras` (CCODE-999, Q52 §6.3): what they give off, for the others' ground   // `does` (CCODE-777): the families of help their crafts are, for whoever they go with
 }
 
 export function addMember(scene, character) {

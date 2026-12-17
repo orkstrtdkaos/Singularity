@@ -1853,3 +1853,15 @@ His order for §30 stands. Step 1 (the gate, the carried kindness, the threat ma
 
 His "what I'd build first" stands as written. Step 1 (Vell's reference) is my press, and it's still owed.
 
+### 34.4 · Erik's rulings on three of the above (12-17 06:52) [E]
+
+*"Starting healing draught can work too... if it can heal enough vs how much you are damaged... Don't have death pictures made at the lowest setting. Each player has a option to redraw at their settling. People in play ate open to be romanced. It would be difficult for many that are already married or with someone though."*
+
+| Where | What I had | What governs now |
+|---|---|---|
+| 34.1 point 2, the shared death picture | Drawn once, at the lowest rating any player in the shared world holds; never redrawn upward. | **Drawn at the rating of the player whose game first draws it. Every player can redraw it at their own setting**, and their redraw is what their card shows. *[A]* One line of mine stays: nobody is shown a picture drawn above their own rating; their card shows the words and the redraw button. |
+| 34.2 point 10, the default for romance | Asked of Erik. | **Adults met in play are open to it by default.** Married or with someone: not barred, hard. First numbers in `rules`: the draw 2 lower, each stage's floor half again as high. |
+| Last Gift (Q50) | I agreed that the ordinary kit's draught doesn't count. | **It counts, if it heals enough against how badly they were hurt.** |
+
+My two calls that he overturned are left above as written. Built as Q51.
+

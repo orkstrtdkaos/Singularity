@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The world in a glass (skill concept)</title>
+<style>
+:root{color-scheme:dark;--ink:#efe7d6;--dim:#a3a4b8;--gold:#f2c46b;--line:rgba(239,231,214,.16);--panel:rgba(10,12,24,.82)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070f;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+#crumb{position:fixed;left:14px;top:12px;font-size:15px;text-shadow:0 1px 6px #000;z-index:3}
+#crumb button{background:none;border:0;padding:2px 0;color:var(--gold)}
+#crumb .here{color:var(--ink)}
+#bar{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:3;max-width:calc(100% - 24px)}
+#bar input,#bar button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);backdrop-filter:blur(6px)}
+#bar input{width:150px;outline:none}
+#bar button[aria-pressed=true]{background:var(--ink);color:#11131f;border-color:var(--ink)}
+#hint{color:var(--dim);font-size:12.5px;padding-left:4px;text-shadow:0 1px 4px #000}
+#card{position:fixed;right:12px;top:12px;width:min(330px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;backdrop-filter:blur(8px);display:none}
+#card h2{margin:0 0 2px;font-size:19px;font-weight:600}
+#card .sub{color:var(--dim);font-size:13px;margin-bottom:8px}
+#card p{margin:8px 0}
+#card .say{font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.5}
+#card h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 0 4px;font-weight:600}
+#card .row{display:flex;flex-wrap:wrap;gap:6px}
+#card .chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+#card .chip.mine{border-color:var(--gold);color:var(--gold)}
+#card .go{display:inline-block;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+#card .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:var(--dim)}
+@media (max-width:720px){#card{top:auto;bottom:64px;right:8px;left:8px;width:auto;max-height:42%}#hint{display:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="A glass orb holding the world of crafts. Drag to turn it, tap a people to go there."></canvas>
+<div id="crumb"></div>
+<div id="card"></div>
+<div id="bar">
+  <input id="q" placeholder="Find a craft" autocomplete="off" aria-label="Find a craft">
+  <button id="mine" aria-pressed="false"></button>
+  <button id="opp" style="display:none"></button>
+  <span id="hint">Drag to turn the glass. Tap a people to go there.</span>
+</div>
+<script>
+"use strict";
+const DATA = /*DATA*/;
+const TAU = Math.PI * 2, cv = document.getElementById("cv"), g = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let W = 0, H = 0, DPR = 1, F = 600;
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); F = Math.min(W, H) * 1.02; }
+addEventListener("resize", resize); resize();
+const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ss = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+
+/* ---------- the peoples: colour, bearing, the way their walk rises or sinks ---------- */
+const HSL = { umbral:[262,62,60], veilwright:[284,36,70], abyssal:[8,82,56], ashwarden:[212,14,70], threnodist:[192,72,68], churnfolk:[306,78,64], unmaker:[24,72,58], marcher:[352,74,58], somatic:[336,72,68], mason:[34,24,70], horizon:[205,72,66], enginewright:[40,72,58], lattice:[54,82,64], wright:[22,62,64], rootkin:[112,58,58], stillhold:[186,32,74], hourkeeper:[166,52,64], syllogist:[222,62,72], cogitant:[178,66,66], figurist:[250,62,76], blazeborn:[28,96,62], verist:[50,96,80], seraphic:[46,62,90], numinous:[150,76,68] };
+const RISE = { sky: 0.58, floating: 0.27, surface: 0, under: -0.58 };
+const T = DATA.traditions, TBY = {};
+T.forEach((t, i) => { t.i = i; t.th = t.bearing / 360 * TAU; t.hsl = HSL[t.id] || [200, 40, 70]; TBY[t.id] = t; t.crafts = []; });
+const col = (t, a = 1, dl = 0, ds = 0) => `hsla(${t.hsl[0]},${clamp(t.hsl[1] + ds, 0, 100)}%,${clamp(t.hsl[2] + dl, 0, 100)}%,${a})`;
+/** A point on a people's walk. s runs 0 (the city gate) to 1 (the seat). lat moves across the plate. */
+function walk(t, s, lat = 0, lift = 0) {
+  const th = t.th + lat, flat = t.layer === "surface", rho = 0.17 + (flat ? 0.75 : t.layer === "floating" ? 0.72 : 0.63) * s, y = RISE[t.layer] * ss(0.12, 1, s);
+  return [rho * Math.cos(th), y + lift + (flat ? 0.012 : 0), rho * Math.sin(th)];
+}
+const SAYS = { HARM: "strikes", PROTECT: "shields", RESTORE: "mends", MOVE: "moves", INFLUENCE: "sways a mind", KNOW: "reveals", SHAPE: "reshapes", SUSTAIN: "holds steady" };
+const C = DATA.crafts, CBY = {}, HEARTH = [];
+C.forEach((c, i) => { c.i = i; CBY[c.id] = c; const t = TBY[c.tr]; if (t) t.crafts.push(c); else HEARTH.push(c); });
+T.forEach(t => { const rows = [1, 2, 3, 4, 5].map(tier => t.crafts.filter(c => c.t === tier).sort((a, b) => a.n < b.n ? -1 : 1)), wsum = rows.reduce((a, r) => a + r.length + 1.2, 0); let at = 0.04; t.band = {};
+  rows.forEach((row, k) => { const w = (row.length + 1.2) / wsum * 0.9, b = [at + 0.012, at + w - 0.012]; t.band[k + 1] = b; at += w; row.forEach((c, j) => { c.s = lerp(b[0], b[1], (j + 0.5) / row.length); c.lane = j % 3; c.lat = (c.lane - 1) * 0.085; c.pos = walk(t, c.s, c.lat, [0.075, 0.018, 0.135][c.lane]); }); }); });
+HEARTH.forEach((c, j) => { const a = j / Math.max(1, HEARTH.length) * TAU; c.pos = [0.075 * Math.cos(a), 0.05, 0.075 * Math.sin(a)]; c.s = 0; });
+T.forEach(t => { const r = DATA.roads.slice().sort((a, b) => Math.abs(((a.bearing - t.bearing + 540) % 360) - 180) - Math.abs(((b.bearing - t.bearing + 540) % 360) - 180))[0]; t.road = r; });
+const MINE = new Set(DATA.mine.ids), NEXT = new Set();
+T.forEach(t => { const own = t.crafts.filter(c => MINE.has(c.id)); if (!own.length) return; const top = Math.max(...own.map(c => c.t)); t.crafts.forEach(c => { if (!MINE.has(c.id) && c.t <= top + 1) NEXT.add(c.id); }); });
+
+/* ---------- the camera ---------- */
+const cam = { yaw: 3.5, pitch: 0.36, dist: 2.7, tx: 0, ty: 0.02, tz: 0, focus: 0 };
+let fly = null, mode = "orb", cur = null, sel = null, mineOn = false, time = 0, idle = 0, query = "";
+function P(p) {
+  const x = p[0] - cam.tx, y = p[1] - cam.ty, z = p[2] - cam.tz, cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, d = cam.dist - z2;
+  if (d < 0.08) return null;
+  const f = F / d, wide = W > 720; return { x: W / 2 - (wide ? cam.focus * W * 0.13 : 0) + x1 * f, y: H * (0.5 - (wide ? 0.0 : 0.13) * cam.focus) - y1 * f, s: f, z: z2 };
+}
+function flyTo(to, ms = 1250, then = null) {
+  const from = { ...cam }; let dy = to.yaw - from.yaw; dy = ((dy + Math.PI) % TAU + TAU) % TAU - Math.PI; to = { ...to, yaw: from.yaw + dy };
+  fly = { from, to, t0: performance.now(), ms: reduce ? 1 : ms, then };
+}
+const plateDist = () => F * 0.8 / (W * (W > 720 ? 0.5 : 0.9));
+const plateCam = (t) => { const a = walk(t, 0), b = walk(t, 1), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; return { yaw: t.th, pitch: t.layer === "under" ? 0.07 : t.layer === "surface" ? 0.2 : 0.11, dist: plateDist(), tx: m[0], ty: m[1] + (t.layer === "surface" ? 0.1 : 0.04), tz: m[2], focus: 1 }; };
+const orbCam = () => ({ yaw: cam.yaw, pitch: 0.36, dist: 2.7, tx: 0, ty: 0.02, tz: 0, focus: 0 });
+
+/* ---------- small drawing helpers ---------- */
+function glow(x, y, r, c, a = 1) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, "rgba(0,0,0,0)"); const was = g.globalAlpha; g.globalAlpha = was * a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = was; }
+function poly(pts, fill, stroke, lw = 1) { let on = false; g.beginPath(); for (const p of pts) { const q = P(p); if (!q) continue; if (!on) { g.moveTo(q.x, q.y); on = true; } else g.lineTo(q.x, q.y); } if (fill) { g.closePath(); g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } }
+const circleAt = (y, r, n = 72) => { const o = []; for (let i = 0; i <= n; i++) { const a = i / n * TAU; o.push([r * Math.cos(a), y, r * Math.sin(a)]); } return o; };
+
+/* ---------- the emblems: each people's energy, small and alive. This is the craft's icon. ----------
+   Drawn inside a circle of radius r at (x,y). k is time, sd a steady random number for this one. */
+const EMB = {
+  shadow_wells(t, x, y, r, k, sd) { glow(x, y, r * 1.5, col(t, .35, -10)); g.fillStyle = "#020208"; g.beginPath(); g.arc(x, y, r * .62, 0, TAU); g.fill(); g.strokeStyle = col(t, .9); g.lineWidth = Math.max(1, r * .1); g.stroke();
+    for (let i = 0; i < 6; i++) { const u = (k * .35 + sd + i / 6) % 1, a = sd * 9 + i * 2.4 + u * 4.5, d = r * (1.55 - u * 1.05); g.fillStyle = `rgba(255,246,214,${(1 - u) * .95})`; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d * .8, Math.max(.7, r * .11 * (1 - u * .6)), 0, TAU); g.fill(); } },
+  drifting_veils(t, x, y, r, k, sd) { for (let i = 0; i < 3; i++) { g.strokeStyle = col(t, .28 + i * .16, i * 6); g.lineWidth = Math.max(1, r * .22); g.beginPath(); for (let j = 0; j <= 8; j++) { const u = j / 8, px = x + (u - .5) * r * 2.2 + Math.sin(k * .5 + i + sd * 6) * r * .25, py = y + (i - 1) * r * .5 + Math.sin(u * 5 + k * 1.1 + i * 2 + sd * 6) * r * .22; j ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); } },
+  pit_fire(t, x, y, r, k, sd) { glow(x, y + r * .2, r * 1.5, "rgba(255,90,30,.4)"); g.fillStyle = "#12040a"; g.beginPath(); g.ellipse(x, y + r * .45, r * .9, r * .32, 0, 0, TAU); g.fill();
+    for (let i = 0; i < 4; i++) { const w = r * .26, h = r * (.7 + .35 * Math.sin(k * 5 + i * 1.7 + sd * 9)), fx = x + (i - 1.5) * r * .34; g.fillStyle = i % 2 ? "rgba(255,170,60,.9)" : col(t, .92); g.beginPath(); g.moveTo(fx - w, y + r * .45); g.quadraticCurveTo(fx, y + r * .45 - h * 1.6, fx + w, y + r * .45); g.fill(); }
+    for (let i = 0; i < 4; i++) { const u = (k * .5 + sd + i / 4) % 1; g.fillStyle = `rgba(255,190,90,${1 - u})`; g.fillRect(x + Math.sin(i * 3 + sd * 7 + u * 3) * r * .6, y - u * r * 1.5, Math.max(1, r * .1), Math.max(1, r * .1)); } },
+  grave_ash(t, x, y, r, k, sd) { g.fillStyle = col(t, .9, -22); g.beginPath(); g.moveTo(x - r * .36, y + r * .7); g.lineTo(x - r * .36, y - r * .1); g.arc(x, y - r * .1, r * .36, Math.PI, 0); g.lineTo(x + r * .36, y + r * .7); g.fill(); g.strokeStyle = col(t, .8); g.lineWidth = 1; g.stroke();
+    for (let i = 0; i < 7; i++) { const u = (k * .16 + sd + i / 7) % 1; g.fillStyle = col(t, .75 * (1 - u * .5), 8); g.beginPath(); g.arc(x + Math.sin(i * 2.1 + sd * 5 + u * 2) * r, y - r + u * r * 1.9, Math.max(.6, r * .07), 0, TAU); g.fill(); } },
+  falling_tears(t, x, y, r, k, sd) { for (let i = 0; i < 3; i++) { const u = (k * .4 + sd + i / 3) % 1, px = x + (i - 1) * r * .55, py = y - r + u * r * 1.7; g.fillStyle = col(t, .95 * (1 - u * .3)); g.beginPath(); g.moveTo(px, py - r * .3); g.quadraticCurveTo(px + r * .22, py + r * .1, px, py + r * .16); g.quadraticCurveTo(px - r * .22, py + r * .1, px, py - r * .3); g.fill(); }
+    const u = (k * .4 + sd) % 1; g.strokeStyle = col(t, .7 * (1 - u)); g.lineWidth = 1; g.beginPath(); g.ellipse(x, y + r * .8, r * (.2 + u * .9), r * (.06 + u * .2), 0, 0, TAU); g.stroke(); },
+  wild_serpents(t, x, y, r, k, sd) { for (let s2 = 0; s2 < 2; s2++) { g.lineWidth = Math.max(1.2, r * .2); g.lineCap = "round"; for (let j = 0; j < 9; j++) { const u = j / 9, u2 = (j + 1) / 9, f = (u3) => [x + (u3 - .5) * r * 2 * (s2 ? -1 : 1), y + Math.sin(u3 * 7 + k * 3 + sd * 6 + s2 * 2) * r * .55 * (.4 + u3)]; const a = f(u), b = f(u2); g.strokeStyle = `hsla(${(t.hsl[0] + j * 26 + k * 40 + s2 * 120) % 360},85%,66%,.95)`; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } } g.lineCap = "butt"; },
+  coming_apart(t, x, y, r, k, sd) { const u = (k * .22 + sd) % 1; for (let i = 0; i < 9; i++) { const cx = (i % 3) - 1, cy2 = Math.floor(i / 3) - 1, h = hash(i + sd * 50), go = Math.max(0, u * 1.6 - h * .8), a = Math.max(0, 1 - go * 1.1); g.fillStyle = col(t, a * .95, (i % 2) * 8); const s2 = r * .44; g.save(); g.translate(x + cx * s2 * 1.05 + cx * go * r * 1.1 + go * r * .7 * (h - .3), y + cy2 * s2 * 1.05 - go * r * (.6 + h)); g.rotate(go * 3 * (h - .5)); g.fillRect(-s2 / 2, -s2 / 2, s2 * (1 - go * .4), s2 * (1 - go * .4)); g.restore(); } },
+  war_banners(t, x, y, r, k, sd) { g.strokeStyle = "rgba(230,220,200,.9)"; g.lineWidth = Math.max(1, r * .09); g.beginPath(); g.moveTo(x - r * .55, y + r * .9); g.lineTo(x - r * .55, y - r * .9); g.stroke(); g.fillStyle = col(t, .95); g.beginPath(); g.moveTo(x - r * .55, y - r * .85); for (let j = 0; j <= 6; j++) g.lineTo(x - r * .55 + j / 6 * r * 1.5, y - r * .85 + Math.sin(j * .9 - k * 5 + sd * 6) * r * .12 * (j / 6) * 2); for (let j = 6; j >= 0; j--) g.lineTo(x - r * .55 + j / 6 * r * 1.5, y - r * .05 + Math.sin(j * .9 - k * 5 + sd * 6 + .5) * r * .12 * (j / 6) * 2); g.fill(); },
+  heartbeat(t, x, y, r, k, sd) { const b = (k * 1.1 + sd) % 1, p = b < .12 ? b / .12 : b < .3 ? 1 - (b - .12) / .18 * .6 : b < .42 ? .4 + (b - .3) / .12 * .5 : Math.max(0, .9 - (b - .42) * 2.2), s2 = r * (.55 + p * .22); glow(x, y, r * (1.1 + p * .6), col(t, .45)); g.fillStyle = col(t, .95, -4); g.beginPath(); g.moveTo(x, y + s2); g.bezierCurveTo(x - s2 * 1.7, y - s2 * .2, x - s2 * .6, y - s2 * 1.3, x, y - s2 * .45); g.bezierCurveTo(x + s2 * .6, y - s2 * 1.3, x + s2 * 1.7, y - s2 * .2, x, y + s2); g.fill(); g.strokeStyle = col(t, .6 * (1 - b)); g.lineWidth = 1; g.beginPath(); g.arc(x, y, r * (.8 + b * 1.1), 0, TAU); g.stroke(); },
+  stone_pillars(t, x, y, r, k, sd) { for (let i = 0; i < 3; i++) { const h = r * (.9 + i * .45 - (i === 2 ? .5 : 0)), px = x + (i - 1) * r * .6; g.fillStyle = col(t, .95, -14 + i * 6); g.fillRect(px - r * .2, y + r * .8 - h, r * .4, h); g.fillStyle = col(t, 1, 8); g.fillRect(px - r * .26, y + r * .8 - h, r * .52, r * .14); } const u = (k * .25 + sd) % 1; g.fillStyle = col(t, .5 * (1 - u), 10); g.fillRect(x - r * .9, y + r * .8, r * 1.8, 1.5); },
+  long_roads(t, x, y, r, k, sd) { g.strokeStyle = col(t, .75); g.lineWidth = 1; g.beginPath(); g.moveTo(x - r, y + r * .7); g.lineTo(x + r * .9, y - r * .5); g.moveTo(x - r * .4, y + r * .9); g.lineTo(x + r * .9, y - r * .5); g.stroke(); const u = (k * .35 + sd) % 1, px = lerp(x - r * .7, x + r * .9, u), py = lerp(y + r * .8, y - r * .5, u); glow(px, py, r * .6 * (1 - u * .6), "rgba(255,244,210,.95)"); g.fillStyle = col(t, 1, 12); g.beginPath(); g.arc(x + r * .9, y - r * .5, Math.max(1, r * .12), 0, TAU); g.fill(); },
+  turning_gears(t, x, y, r, k, sd) { const gear = (cx, cy2, rr, a, n) => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const an = a + i / (n * 2) * TAU, rad = i % 2 ? rr : rr * .74; g.lineTo(cx + Math.cos(an) * rad, cy2 + Math.sin(an) * rad); } g.closePath(); g.fill(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(cx, cy2, rr * .28, 0, TAU); g.fill(); g.globalCompositeOperation = "source-over"; }; g.fillStyle = col(t, .95); gear(x - r * .25, y + r * .1, r * .72, k * 1.2 + sd, 8); g.fillStyle = col(t, .9, 12); gear(x + r * .55, y - r * .45, r * .42, -k * 2.06 + .3, 6); },
+  grid(t, x, y, r, k, sd) { const n = 3, st = r * .62; g.strokeStyle = col(t, .45); g.lineWidth = 1; for (let i = 0; i < n; i++) { g.beginPath(); g.moveTo(x - st, y + (i - 1) * st); g.lineTo(x + st, y + (i - 1) * st); g.moveTo(x + (i - 1) * st, y - st); g.lineTo(x + (i - 1) * st, y + st); g.stroke(); } const lit = Math.floor((k * 3 + sd * 9) % 9); for (let i = 0; i < 9; i++) { const on = i === lit || i === (lit + 4) % 9; g.fillStyle = on ? "#fffbe0" : col(t, .9); g.beginPath(); g.arc(x + ((i % 3) - 1) * st, y + (Math.floor(i / 3) - 1) * st, Math.max(1, r * (on ? .17 : .1)), 0, TAU); g.fill(); } },
+  new_making(t, x, y, r, k, sd) { const u = (k * .3 + sd) % 1, pts = [[-.7, .6], [0, -.75], [.7, .6], [-.7, .6]], seg = u * 3; g.strokeStyle = col(t, .95, 6); g.lineWidth = Math.max(1.2, r * .13); g.lineJoin = "round"; g.beginPath(); g.moveTo(x + pts[0][0] * r, y + pts[0][1] * r); let tip = pts[0]; for (let i = 0; i < 3; i++) { const f = clamp(seg - i, 0, 1); if (f <= 0) break; tip = [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)]; g.lineTo(x + tip[0] * r, y + tip[1] * r); } g.stroke(); glow(x + tip[0] * r, y + tip[1] * r, r * .6, "rgba(255,236,170,.95)"); for (let i = 0; i < 3; i++) { const a = sd * 9 + i * 2 + k * 9; g.fillStyle = "rgba(255,220,140,.9)"; g.fillRect(x + tip[0] * r + Math.cos(a) * r * .35, y + tip[1] * r + Math.sin(a) * r * .35, 1.4, 1.4); } },
+  trees(t, x, y, r, k, sd) { const sw = Math.sin(k * 1.1 + sd * 6) * r * .1; g.strokeStyle = "rgba(150,110,70,.95)"; g.lineWidth = Math.max(1.2, r * .16); g.beginPath(); g.moveTo(x, y + r * .9); g.quadraticCurveTo(x, y, x + sw, y - r * .2); g.stroke(); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + sd * 4; g.fillStyle = col(t, .92, (i % 2) * 10 - 4); g.beginPath(); g.arc(x + sw + Math.cos(a) * r * .38, y - r * .35 + Math.sin(a) * r * .3, r * .38, 0, TAU); g.fill(); } const u = (k * .2 + sd) % 1; g.fillStyle = col(t, 1 - u, 16); g.beginPath(); g.ellipse(x + r * .5 + Math.sin(u * 6) * r * .3, y - r * .2 + u * r, r * .1, r * .05, u * 5, 0, TAU); g.fill(); },
+  still_pool(t, x, y, r, k, sd) { g.fillStyle = col(t, .28, -20); g.beginPath(); g.ellipse(x, y + r * .2, r, r * .42, 0, 0, TAU); g.fill(); g.strokeStyle = col(t, .9); g.lineWidth = 1; g.stroke(); const u = (k * .07 + sd) % 1; g.strokeStyle = col(t, .7 * (1 - u), 10); g.beginPath(); g.ellipse(x, y + r * .2, r * u * .9, r * .42 * u * .9, 0, 0, TAU); g.stroke(); g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(x, y + r * .2, Math.max(.8, r * .07), 0, TAU); g.fill(); },
+  clock_face(t, x, y, r, k, sd) { g.strokeStyle = col(t, .95); g.lineWidth = Math.max(1, r * .1); g.beginPath(); g.arc(x, y, r * .82, 0, TAU); g.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; g.fillStyle = col(t, .8); g.fillRect(x + Math.cos(a) * r * .66 - .8, y + Math.sin(a) * r * .66 - .8, 1.6, 1.6); } const d = new Date(), sec = reduce ? 10 : d.getSeconds(), mn = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + mn / 60; const hand = (f, len, w, c) => { const a = f * TAU - Math.PI / 2; g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r * len, y + Math.sin(a) * r * len); g.stroke(); }; hand(hr / 12, .4, Math.max(1.2, r * .12), col(t, 1, 8)); hand(mn / 60, .62, Math.max(1, r * .08), col(t, 1, 8)); hand(sec / 60, .7, 1, "#fff6d8"); },
+  chain_of_reason(t, x, y, r, k, sd) { const lit = Math.floor((k * 1.6 + sd * 5) % 4); for (let i = 0; i < 3; i++) { g.strokeStyle = i <= lit - 0 && lit < 3 || lit === 3 ? "#f4f8ff" : col(t, .8); if (i > lit && lit < 3) g.strokeStyle = col(t, .55); g.lineWidth = Math.max(1.2, r * .15); g.beginPath(); g.ellipse(x + (i - 1) * r * .62, y, r * .42, r * .26, i % 2 ? .5 : -.5, 0, TAU); g.stroke(); } if (lit === 3) glow(x + r * .9, y, r * .7, "rgba(230,240,255,.9)"); },
+  rising_thoughts(t, x, y, r, k, sd) { for (let i = 0; i < 5; i++) { const u = (k * .28 + sd + i / 5) % 1, rr = r * (.14 + .22 * hash(i + sd * 30)) * (u > .88 ? 1 + (u - .88) * 6 : 1); g.strokeStyle = col(t, (u > .88 ? (1 - u) * 8 : .9)); g.lineWidth = 1.2; g.beginPath(); g.arc(x + Math.sin(i * 2.3 + u * 4 + sd * 6) * r * .5, y + r * .9 - u * r * 1.9, rr, 0, TAU); g.stroke(); } },
+  turning_figures(t, x, y, r, k, sd) { const a = k * .9 + sd * 6, v = []; for (let i = 0; i < 8; i++) { let px = (i & 1 ? 1 : -1), py = (i & 2 ? 1 : -1), pz = (i & 4 ? 1 : -1); const x1 = px * Math.cos(a) + pz * Math.sin(a), z1 = -px * Math.sin(a) + pz * Math.cos(a), y1 = py * Math.cos(a * .6) - z1 * Math.sin(a * .6); v.push([x + x1 * r * .52, y + y1 * r * .52]); } g.strokeStyle = col(t, .95); g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 8; i++) for (const b of [1, 2, 4]) { const j = i ^ b; if (j > i) { g.moveTo(v[i][0], v[i][1]); g.lineTo(v[j][0], v[j][1]); } } g.stroke(); },
+  flame_column(t, x, y, r, k, sd) { glow(x, y, r * 1.6, "rgba(255,150,50,.4)"); for (let i = 0; i < 3; i++) { const w = r * (.6 - i * .16), h = r * (1.7 - i * .35) * (.9 + .12 * Math.sin(k * 7 + i * 2 + sd * 9)), sway = Math.sin(k * 3 + i + sd * 5) * r * .12; g.fillStyle = ["rgba(255,110,30,.9)", "rgba(255,180,60,.95)", "rgba(255,246,200,.98)"][i]; g.beginPath(); g.moveTo(x - w, y + r * .8); g.quadraticCurveTo(x - w * .7 + sway, y + r * .8 - h * .5, x + sway, y + r * .8 - h); g.quadraticCurveTo(x + w * .7 + sway, y + r * .8 - h * .5, x + w, y + r * .8); g.fill(); } },
+  light_shaft(t, x, y, r, k, sd) { const gr = g.createLinearGradient(x, y + r, x, y - r * 2.4); gr.addColorStop(0, "rgba(255,252,230,.95)"); gr.addColorStop(1, "rgba(255,252,230,0)"); g.fillStyle = gr; g.fillRect(x - r * .16, y - r * 2.4, r * .32, r * 3.3); glow(x, y + r * .5, r * 1.1, "rgba(255,250,215,.8)"); g.fillStyle = "#fffdf0"; g.beginPath(); g.ellipse(x, y + r * .5, r * .62, r * .32, 0, 0, TAU); g.fill(); g.fillStyle = col(t, 1, -42, -10); g.beginPath(); g.arc(x + Math.sin(k * .6 + sd * 6) * r * .12, y + r * .5, r * .2, 0, TAU); g.fill(); },
+  halos(t, x, y, r, k, sd) { glow(x, y - r * .3, r * 1.5, "rgba(255,246,214,.35)"); g.strokeStyle = "rgba(255,244,205,.98)"; g.lineWidth = Math.max(1.3, r * .16); g.beginPath(); g.ellipse(x, y - r * .55 + Math.sin(k * 1.3 + sd * 6) * r * .06, r * .78, r * .26, 0, 0, TAU); g.stroke(); g.fillStyle = "rgba(255,250,235,.95)"; g.beginPath(); g.arc(x, y + r * .05, r * .2, 0, TAU); g.fill();
+    for (let i = 0; i < 3; i++) { const u = (k * .16 + sd + i / 3) % 1, px = x + (i - 1) * r * .6 + Math.sin(u * 7 + i) * r * .35, py = y - r * .3 + u * r * 1.6; g.save(); g.translate(px, py); g.rotate(Math.sin(u * 7 + i) * .9); g.fillStyle = `rgba(255,253,246,${.95 * (1 - u * .8)})`; g.beginPath(); g.ellipse(0, 0, r * .3, r * .09, 0, 0, TAU); g.fill(); g.strokeStyle = `rgba(210,200,180,${.7 * (1 - u)})`; g.lineWidth = .7; g.beginPath(); g.moveTo(-r * .3, 0); g.lineTo(r * .3, 0); g.stroke(); g.restore(); } },
+  aurora(t, x, y, r, k, sd) { for (let i = 0; i < 7; i++) { const px = x + (i - 3) * r * .3, h = r * (1 + .6 * Math.sin(k * 1.3 + i * .9 + sd * 6)), gr = g.createLinearGradient(px, y + r * .8, px, y + r * .8 - h * 1.6); gr.addColorStop(0, `hsla(${t.hsl[0] + i * 14},85%,70%,.85)`); gr.addColorStop(1, `hsla(${t.hsl[0] + 110},80%,70%,0)`); g.fillStyle = gr; g.fillRect(px - r * .14, y + r * .8 - h * 1.6, r * .28, h * 1.6); } },
+};
+function emblem(t, x, y, r, sd) { const f = EMB[t.motif]; if (f) f(t, x, y, r, reduce ? 0.3 : time, sd); else { g.fillStyle = col(t); g.beginPath(); g.arc(x, y, r * .5, 0, TAU); g.fill(); } }
+
+/* ---------- a craft in use: a small figure, and what the craft does, in its people's colour ---------- */
+function figure(x, y, h, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y - h * .86, h * .13, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - h * .2, y); g.lineTo(x - h * .08, y - h * .72); g.lineTo(x + h * .08, y - h * .72); g.lineTo(x + h * .2, y); g.fill(); }
+function inUse(c, t, q) {
+  const h = clamp(q.s * 0.075, 26, 74), x0 = q.x - h * 1.5, x1 = q.x + h * 1.5, y = q.y + h * 0.95, k = reduce ? 0.55 : (time * 0.55) % 1, cc = col(t, 1), fam = c.f;
+  g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(q.x, y + 3, h * 2.3, h * .2, 0, 0, TAU); g.fill();
+  figure(x0, y, h, "rgba(238,230,214,.95)"); const hand = [x0 + h * .22, y - h * .58];
+  if (fam === "HARM") { figure(x1, y, h, "rgba(170,170,186,.8)"); const u = Math.min(1, k * 2), px = lerp(hand[0], x1, u), py = lerp(hand[1], y - h * .5, u); g.strokeStyle = cc; g.lineWidth = 3; g.beginPath(); g.moveTo(lerp(hand[0], x1, Math.max(0, u - .3)), lerp(hand[1], y - h * .5, Math.max(0, u - .3))); g.lineTo(px, py); g.stroke(); emblem(t, px, py, h * .22, c.i); if (k > .5) { g.strokeStyle = col(t, 1 - (k - .5) * 2); g.lineWidth = 2; g.beginPath(); g.arc(x1, y - h * .5, h * (k - .5) * 1.3, 0, TAU); g.stroke(); } }
+  else if (fam === "PROTECT") { g.strokeStyle = col(t, .5 + .4 * Math.sin(k * TAU)); g.lineWidth = 3; g.beginPath(); g.arc(x0, y, h * 1.15, Math.PI, 0); g.stroke(); g.fillStyle = col(t, .12); g.fill(); const u = k, px = lerp(x1 + h * .4, x0 + h * 1.1, u); g.fillStyle = "rgba(200,200,215,.9)"; g.beginPath(); g.arc(px, y - h * .55, 4, 0, TAU); g.fill(); emblem(t, x0, y - h * 1.3, h * .2, c.i); }
+  else if (fam === "RESTORE") { figure(x1, y, h, "rgba(200,196,190,.85)"); for (let i = 0; i < 7; i++) { const u = (k + i / 7) % 1; g.fillStyle = col(t, 1 - u, 10); g.beginPath(); g.arc(x1 + Math.sin(i * 2 + u * 5) * h * .32, y - u * h * 1.25, 3 * (1 - u * .5), 0, TAU); g.fill(); } g.strokeStyle = col(t, .7); g.lineWidth = 1.5; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(hand[0], hand[1]); g.quadraticCurveTo(q.x, y - h * 1.5, x1, y - h * .9); g.stroke(); g.setLineDash([]); emblem(t, q.x, y - h * 1.35, h * .2, c.i); }
+  else if (fam === "MOVE") { const u = k, px = lerp(x0, x1, u); for (let i = 1; i < 5; i++) figure(lerp(x0, px, i / 5), y, h, col(t, .1 + i * .07)); figure(px, y, h, cc); emblem(t, px, y - h * 1.25, h * .2, c.i); }
+  else if (fam === "INFLUENCE") { figure(x1, y, h, "rgba(200,196,190,.85)"); for (let i = 0; i < 3; i++) { const u = (k + i / 3) % 1; g.strokeStyle = col(t, 1 - u); g.lineWidth = 2; g.beginPath(); g.arc(hand[0], hand[1], u * h * 2.9, -.5, .5); g.stroke(); } emblem(t, x1, y - h * 1.25, h * .2 * (.7 + .3 * Math.sin(k * TAU)), c.i); }
+  else if (fam === "KNOW") { const a = -0.55 + Math.sin(k * TAU) * .35; g.fillStyle = col(t, .2); g.beginPath(); g.moveTo(hand[0], hand[1] - h * .25); g.arc(hand[0], hand[1] - h * .25, h * 3.1, a - .2, a + .2); g.fill(); const hx = hand[0] + Math.cos(a) * h * 2.5, hy = hand[1] - h * .25 + Math.sin(a) * h * 2.5; g.strokeStyle = cc; g.lineWidth = 1.5; g.setLineDash([3, 4]); g.beginPath(); g.arc(hx, hy, h * .3, 0, TAU); g.stroke(); g.setLineDash([]); emblem(t, hx, hy, h * .2, c.i); }
+  else if (fam === "SHAPE") { const u = .5 + .5 * Math.sin(k * TAU), w = h * lerp(.5, 1, u), hh = h * lerp(1, .4, u); g.fillStyle = col(t, .85, -8); g.fillRect(x1 - w / 2, y - hh, w, hh); g.strokeStyle = cc; g.lineWidth = 1.5; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(hand[0], hand[1]); g.lineTo(x1 - w / 2, y - hh); g.stroke(); g.setLineDash([]); emblem(t, x1, y - hh - h * .35, h * .2, c.i); }
+  else { g.strokeStyle = col(t, .6 + .3 * Math.sin(k * TAU)); g.lineWidth = 2.5; g.beginPath(); g.ellipse(x0, y - h * .4, h * .9, h * .9, 0, 0, TAU); g.stroke(); emblem(t, x0, y - h * 1.5, h * .2, c.i); }
+}
+
+/* ---------- one frame ---------- */
+const STARS = [...Array(150)].map((_, i) => [hash(i) * TAU, (hash(i + 99) - .5) * 2.2, hash(i + 7)]);
+let hits = [], boxes = [], selQ = null;
+function label(txt, x, y, opt = {}) {
+  const size = opt.size || 12.5; g.font = `${opt.weight || 500} ${size}px system-ui,-apple-system,"Segoe UI",sans-serif`; const w = g.measureText(txt).width + 8, bx = { x: x - (opt.align === "left" ? 0 : w / 2), y: y - size, w, h: size + 5 };
+  if (!opt.force) for (const b of boxes) if (bx.x < b.x + b.w && bx.x + bx.w > b.x && bx.y < b.y + b.h && bx.y + bx.h > b.y) return false;
+  boxes.push(bx); g.textAlign = opt.align === "left" ? "left" : "center"; g.globalAlpha = opt.a ?? 1; g.lineJoin = "round"; g.lineWidth = 3; g.strokeStyle = "rgba(4,6,14,.85)"; g.strokeText(txt, x, y); g.fillStyle = opt.c || "#efe7d6"; g.fillText(txt, x, y); g.globalAlpha = 1; return true;
+}
+function backdrop() {
+  const f = cam.focus, t = cur;
+  let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#070a18"); gr.addColorStop(.6, "#0a1026"); gr.addColorStop(1, "#04050c"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (f < .98) for (const s of STARS) { const a = s[0] - cam.yaw * .25, x = ((a / TAU) % 1 + 1) % 1 * W, y = (s[1] * .5 + .5) * H; g.fillStyle = `rgba(255,255,255,${(.25 + s[2] * .6) * (1 - f) * (reduce ? 1 : .7 + .3 * Math.sin(time * 1.5 + s[2] * 20))})`; g.fillRect(x, y, 1.3, 1.3); }
+  if (f > .01 && t) { const h = t.hsl[0], L = t.layer; gr = g.createLinearGradient(0, 0, 0, H);
+    if (L === "sky") { gr.addColorStop(0, `hsla(214,62%,66%,${f})`); gr.addColorStop(.5, `hsla(${h},78%,84%,${f})`); gr.addColorStop(.8, `hsla(${h},60%,66%,${f})`); gr.addColorStop(1, `hsla(${h},35%,30%,${f})`); }
+    else if (L === "floating") { gr.addColorStop(0, `hsla(${(h + 30) % 360},48%,14%,${f})`); gr.addColorStop(.6, `hsla(${h},50%,40%,${f})`); gr.addColorStop(1, `hsla(${h},40%,14%,${f})`); }
+    else if (L === "under") { gr.addColorStop(0, `hsla(${h},30%,10%,${f})`); gr.addColorStop(.5, `hsla(${h},42%,6%,${f})`); gr.addColorStop(1, `hsla(${h},50%,2%,${f})`); }
+    else { gr.addColorStop(0, `hsla(212,46%,30%,${f})`); gr.addColorStop(.5, `hsla(${h},46%,52%,${f})`); gr.addColorStop(.62, `hsla(${h},40%,34%,${f})`); gr.addColorStop(1, `hsla(${h},40%,10%,${f})`); }
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // three ridges far behind, sliding against each other as the plate turns: the depth of a side-on scene
+    const turn = cam.yaw - t.th;
+    for (let i = 0; i < 3; i++) { const base = L === "under" ? H * (.02 + i * .05) : H * (.5 + i * .09), amp = H * (.05 + i * .02) * (L === "under" ? -1 : 1), sh = turn * (120 + i * 190) + i * 300;
+      g.fillStyle = L === "under" ? `hsla(${h},30%,${7 - i * 2}%,${f})` : L === "sky" ? `hsla(${h},60%,${97 - i * 3}%,${f * (.3 + i * .12)})` : `hsla(${(h + (L === "floating" ? 20 : 8)) % 360},${L === "floating" ? 30 : 34}%,${L === "floating" ? 30 - i * 7 : 26 - i * 6}%,${f * .92})`;
+      g.beginPath(); g.moveTo(0, L === "under" ? 0 : H); for (let x = 0; x <= W; x += 14) { const u = (x + sh) / W; g.lineTo(x, base - amp * (Math.sin(u * 5 + i * 2) * .5 + Math.sin(u * 11 + i) * .25 + .6)); } g.lineTo(W, L === "under" ? 0 : H); g.fill(); }
+  }
+}
+function drawGlass(front) {
+  const c = P([0, 0, 0]); if (!c) return; const R = F / Math.sqrt(Math.max(.2, cam.dist * cam.dist - 1)), a = 1 - cam.focus;
+  if (a < .02) return; g.globalAlpha = a;
+  if (!front) { const gr = g.createRadialGradient(c.x, c.y, R * .2, c.x, c.y, R); gr.addColorStop(0, "rgba(40,60,120,.10)"); gr.addColorStop(.85, "rgba(60,90,170,.07)"); gr.addColorStop(1, "rgba(150,190,255,.20)"); g.fillStyle = gr; g.beginPath(); g.arc(c.x, c.y, R, 0, TAU); g.fill(); }
+  else { g.strokeStyle = "rgba(190,215,255,.5)"; g.lineWidth = 1.2; g.beginPath(); g.arc(c.x, c.y, R, 0, TAU); g.stroke(); g.strokeStyle = "rgba(255,255,255,.38)"; g.lineWidth = 3; g.lineCap = "round"; g.beginPath(); g.arc(c.x, c.y, R * .93, -2.5, -1.9); g.stroke(); g.lineCap = "butt"; }
+  g.globalAlpha = 1;
+}
+function fadeFor(t) { if (!cur || cam.focus < .01) return 1; if (t === cur) return 1; return Math.max(0, 1 - cam.focus * 1.08); }
+function frame(now) {
+  requestAnimationFrame(frame); if (!reduce) time = now / 1000;
+  if (fly) { const u = clamp((now - fly.t0) / fly.ms, 0, 1), k = u * u * (3 - 2 * u); for (const key in fly.to) cam[key] = lerp(fly.from[key], fly.to[key], k); if (u >= 1) { const th = fly.then; fly = null; if (th) th(); } }
+  else if (mode === "orb" && !reduce && !drag && now - idle > 2500) cam.yaw += 0.0011;
+  hits = []; boxes = []; backdrop(); drawGlass(false);
+  const above = cam.pitch >= 0, items = [];
+  // contour rings of the glass: the dome above, the bowl below
+  const ringA = (1 - cam.focus) * .5;
+  if (ringA > .02) for (const y of [-.86, -.62, -.34, .34, .62, .86]) poly(circleAt(y, Math.sqrt(1 - y * y)), null, y < 0 ? `rgba(150,120,200,${ringA * .32})` : `rgba(160,200,255,${ringA * .22})`, 1);
+  const drawIsland = () => {
+    const isl = 1 - cam.focus * .86;
+    poly(circleAt(0, .94), `rgba(14,26,34,${.62 * isl})`, `rgba(120,160,170,${.35 * isl})`, 1);
+    for (const t of T) { const fd = fadeFor(t), a0 = t.th - TAU / 48, a1 = t.th + TAU / 48, pts = [[.15 * Math.cos(a0), 0, .15 * Math.sin(a0)]]; for (let j = 0; j <= 5; j++) { const a = lerp(a0, a1, j / 5); pts.push([.94 * Math.cos(a), 0, .94 * Math.sin(a)]); } pts.push([.15 * Math.cos(a1), 0, .15 * Math.sin(a1)]);
+      const own = t.layer === "surface" ? .3 : .13; poly(pts, col(t, own * fd * (t === cur ? isl : 1), -12), null);
+      if (t === cur && cam.focus > .05) { const f = cam.focus, L = t.layer, top = `hsla(${t.hsl[0]},${L === "under" ? 20 : 34}%,${L === "under" ? 13 : L === "sky" ? 46 : 30}%,${f * (L === "under" ? .55 : .96)})`, under = pts.map(p => [p[0], -.05, p[2]]);
+        for (let j = 0; j < pts.length; j++) { const k = (j + 1) % pts.length; poly([pts[j], pts[k], under[k], under[j]], `hsla(${t.hsl[0]},28%,${L === "under" ? 6 : 13}%,${f * .95})`, null); }
+        poly(pts, top, col(t, .5 * f), 1); } }
+    for (const r of DATA.roads) { const a = r.bearing / 360 * TAU; poly([[.15 * Math.cos(a), .003, .15 * Math.sin(a)], [.5 * Math.cos(a), .003, .5 * Math.sin(a)]], null, `rgba(242,196,107,${.42 * isl})`, 1.2); }
+    poly(circleAt(.004, .15, 36), "rgba(70,52,30,.9)", "rgba(242,196,107,.9)", 1.4);
+    const c0 = P([0, .03, 0]); if (c0) { glow(c0.x, c0.y, c0.s * .2 * (1 + .08 * Math.sin(time * 2)), "rgba(255,214,130,.75)"); glow(c0.x, c0.y, c0.s * .06, "rgba(255,250,230,.95)"); if (cam.focus < .5) label("The Crossing", c0.x, c0.y - c0.s * .1, { c: "#f2c46b", size: 12 }); hits.push({ x: c0.x, y: c0.y, r: c0.s * .12, kind: "home" }); }
+  };
+  // everything else is sorted far to near, and split by which side of the island it sits on
+  for (const t of T) {
+    const fd = fadeFor(t); if (fd < .05) continue;
+    const spine = []; for (let j = 0; j <= 18; j++) spine.push(walk(t, j / 18)); t._spine = spine;
+    const mid = P(walk(t, .6)); if (!mid) continue;
+    items.push({ z: mid.z - .5, y: walk(t, .6)[1], run() {
+      const inPlate = t === cur && cam.focus > .4;
+      // the walk itself: a ribbon of the people's light from the gate to the seat
+      const L = [], Rr = []; for (let j = 0; j <= 18; j++) { L.push(walk(t, j / 18, -.105)); Rr.push(walk(t, j / 18, .105)); }
+      poly(L.concat(Rr.reverse()), col(t, (inPlate ? .2 : .07) * fd, -8), null);
+      poly(spine, null, col(t, (inPlate ? .6 : .32) * fd), inPlate ? 1.6 : 1);
+      // the current: light leaving the hearth, each people moving its own way
+      const n = inPlate ? 22 : 10; for (let i = 0; i < n; i++) { let u = ((reduce ? 0 : time) * spd(t) + i / n + hash(t.i * 31 + i)) % 1; if (t.motif === "clock_face") u = Math.floor(u * 24) / 24; const wob = wobble(t, u, i), p = P(walk(t, u, wob[0], wob[1])), p2 = P(walk(t, Math.max(0, u - .035), wob[0], wob[1])); if (!p || !p2) continue; const a = (t.motif === "coming_apart" ? 1 - u : Math.sin(u * Math.PI) * .9 + .1) * fd; g.strokeStyle = col(t, a, 12); g.lineWidth = Math.max(1, p.s * .0035); g.lineCap = "round"; g.beginPath(); g.moveTo(p2.x, p2.y); g.lineTo(p.x, p.y); g.stroke(); g.lineCap = "butt"; if (inPlate) glow(p.x, p.y, p.s * .012, col(t, .5 * a, 14)); }
+    } });
+    // the seat, with the people's emblem large over it
+    const seatP = walk(t, 1.03), sq = P(seatP);
+    if (sq) items.push({ z: sq.z, y: seatP[1], run() { const r = clamp(sq.s * (cam.focus > .4 && t === cur ? .085 : .034), 7, 96); g.globalAlpha = fd; glow(sq.x, sq.y, r * 2.2, col(t, .3)); emblem(t, sq.x, sq.y, r, t.i * .37); g.globalAlpha = 1;
+      if (fd > .5) { if (mode === "orb") { if (sq.z > -.25) label(t.name.replace(/^The /, ""), sq.x, sq.y + r + 15, { c: col(t, 1, 10), a: clamp(.55 + sq.z * .6, .35, 1), size: 12.5 }); } else if (t === cur) label("Seat · " + t.seat, sq.x, sq.y + r + 16, { c: col(t, 1, 12), force: true, size: 13 }); }
+      hits.push({ x: sq.x, y: sq.y, r: Math.max(22, r * 1.4), kind: "t", t }); } });
+    // its crafts: a mote from far off, the emblem itself from near
+    for (const c of t.crafts) { const q = P(c.pos); if (!q) continue;
+      items.push({ z: q.z + .001, y: c.pos[1], run() {
+        const inPlate = t === cur && cam.focus > .4, isSel = sel === c, mine = MINE.has(c.id), next = NEXT.has(c.id), hitQ = query && c.n.toLowerCase().includes(query);
+        let a = fd * (mineOn ? (mine ? 1 : next ? .8 : .22) : 1) * (query ? (hitQ ? 1 : .15) : 1) * (mode === "craft" && sel && !isSel ? .3 : 1);
+        const r = inPlate ? clamp(q.s * (.017 + c.t * .0022), 9, 30) * (isSel ? 1.25 : 1) : clamp(q.s * (.0042 + c.t * .0011), 1.2, 9);
+        g.globalAlpha = a;
+        if (inPlate) { if (t.layer !== "surface") { const L = t.layer; g.fillStyle = L === "sky" ? "rgba(255,255,255,.62)" : L === "floating" ? `hsla(${t.hsl[0]},30%,30%,.85)` : `hsla(${t.hsl[0]},25%,13%,.92)`; g.beginPath(); g.ellipse(q.x, q.y + r * 1.15, r * 1.3, r * .34, 0, 0, TAU); if (L === "sky") { g.ellipse(q.x - r * .7, q.y + r * 1.22, r * .7, r * .26, 0, 0, TAU); g.ellipse(q.x + r * .75, q.y + r * 1.2, r * .6, r * .24, 0, 0, TAU); } g.fill(); if (L !== "sky") { g.strokeStyle = col(t, .7); g.lineWidth = 1; g.beginPath(); g.ellipse(q.x, q.y + r * 1.15, r * 1.3, r * .34, 0, 0, TAU); g.stroke(); } } else { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(q.x, q.y + r * 1.05, r * 1.1, r * .26, 0, 0, TAU); g.fill(); }
+          emblem(t, q.x, q.y, r, c.i * .618); }
+        else if (r > 5.5) emblem(t, q.x, q.y, r, c.i * .618);
+        else { glow(q.x, q.y, r * 2.6, col(t, .55)); g.fillStyle = col(t, 1, 12); g.beginPath(); g.arc(q.x, q.y, r, 0, TAU); g.fill(); }
+        if (mineOn && mine) { g.strokeStyle = "#f2c46b"; g.lineWidth = 1.6; g.beginPath(); g.arc(q.x, q.y, r * 1.45 + 2, 0, TAU); g.stroke(); }
+        if (mineOn && next) { const u = reduce ? .5 : (time * .7 + c.i * .13) % 1; g.strokeStyle = `rgba(242,196,107,${1 - u})`; g.lineWidth = 1.2; g.beginPath(); g.arc(q.x, q.y, r * (1.3 + u * 1.2) + 2, 0, TAU); g.stroke(); }
+        if (hitQ && !inPlate) { g.strokeStyle = "#fff"; g.lineWidth = 1.2; g.beginPath(); g.arc(q.x, q.y, r + 5, 0, TAU); g.stroke(); }
+        g.globalAlpha = 1;
+        if (inPlate && a > .2 && (mode === "plate" || isSel)) { const o = { c: isSel ? "#fff" : mine && mineOn ? "#f2c46b" : "#efe7d6", a: clamp(a, .4, 1), size: 12 }; if (isSel) label(c.n, q.x, q.y - r * 1.5 - 8, { ...o, force: true, size: 14, weight: 600 }); else label(c.n, q.x, q.y + r * 1.5 + 13, o) || label(c.n, q.x, q.y - r * 1.35 - 6, o); }
+        else if ((hitQ || (mineOn && mine)) && q.z > -.2) label(c.n, q.x, q.y - r - 7, { c: "#f2c46b", size: 11.5 });
+        if (a > .15) hits.push({ x: q.x, y: q.y, r: Math.max(inPlate ? 18 : 9, r * 1.3), kind: "c", c, t, z: q.z });
+        if (isSel && mode === "craft") selQ = q;
+      } }); }
+  }
+  for (const c of HEARTH) { const q = P(c.pos); if (q) items.push({ z: q.z, y: .05, run() { g.fillStyle = "rgba(255,226,160,.9)"; g.beginPath(); g.arc(q.x, q.y, clamp(q.s * .005, 1.2, 5), 0, TAU); g.fill(); } }); }
+  items.sort((a, b) => a.z - b.z);
+  const lower = items.filter(i => i.y < -0.005), upper = items.filter(i => i.y >= -0.005);
+  (above ? lower : upper).forEach(i => i.run()); drawIsland(); (above ? upper : lower).forEach(i => i.run());
+  // her road: the crafts she holds, joined in the order she'd have walked them
+  if (mineOn) for (const t of T) { const own = t.crafts.filter(c => MINE.has(c.id)).sort((a, b) => a.s - b.s); if (own.length < 1 || fadeFor(t) < .5) continue; g.strokeStyle = "rgba(242,196,107,.75)"; g.lineWidth = 1.6; g.setLineDash([2, 5]); g.beginPath(); const st = P(walk(t, 0)); if (st) g.moveTo(st.x, st.y); for (const c of own) { const q = P(c.pos); if (q) g.lineTo(q.x, q.y); } g.stroke(); g.setLineDash([]); }
+  // the stations of the walk, named, when you stand on a plate
+  if (cur && cam.focus > .6 && mode !== "orb") { const t = cur, marks = [[0, "Gate"], [.37, t.road ? "Road to " + t.road.town : "The road"], [.74, "Near the seat"]]; for (const [s, n] of marks) { const q = P(walk(t, s, .13, t.layer === "under" ? .02 : -.02)); if (q) label(n, q.x, q.y + 26, { c: "rgba(239,231,214,.75)", size: 11.5, a: cam.focus }); } for (let tier = 1; tier <= 5; tier++) { const q = P(walk(t, (t.band[tier][0] + t.band[tier][1]) / 2, .13, -.03)); if (q) label(["I", "II", "III", "IV", "V"][tier - 1], q.x, q.y + 12, { c: col(t, .85, 10), size: 14, weight: 600, a: cam.focus * .85 }); } }
+  if (sel && selQ && mode === "craft" && !fly) { const t = TBY[sel.tr], wide = W > 720, sx = wide ? W * .34 : W * .5, sy = wide ? H * .76 : H * .3, hh = clamp(H * .075, 36, 64); g.strokeStyle = col(t, .45); g.lineWidth = 1; g.setLineDash([2, 5]); g.beginPath(); g.moveTo(selQ.x, selQ.y + 14); g.lineTo(sx, sy - hh * 1.1); g.stroke(); g.setLineDash([]); g.fillStyle = "rgba(6,8,18,.78)"; g.strokeStyle = col(t, .5); g.beginPath(); g.ellipse(sx, sy, hh * 3.4, hh * 1.75, 0, 0, TAU); g.fill(); g.stroke(); inUse(sel, t, { x: sx, y: sy - hh * .55, s: hh / .075 }); label("It " + (SAYS[sel.f] || "works"), sx, sy + hh * 1.4, { c: col(t, 1, 12), force: true, size: 13 }); }
+  selQ = null;
+  drawGlass(true);
+}
+const spd = (t) => ({ still_pool: .012, grave_ash: .03, stone_pillars: .03, clock_face: .04, wild_serpents: .11, flame_column: .12, pit_fire: .1, long_roads: .13 }[t.motif] || .06);
+function wobble(t, u, i) { const k = reduce ? 0 : time, m = t.motif;
+  if (m === "wild_serpents") return [Math.sin(u * 18 + k * 2 + i) * .09, Math.sin(u * 11 + i) * .03];
+  if (m === "grid") return [((i % 3) - 1) * .07, 0];
+  if (m === "drifting_veils") return [Math.sin(u * 6 + k * .6 + i) * .08, Math.cos(u * 5 + i) * .03];
+  if (m === "rising_thoughts") return [Math.sin(i * 2.2) * .06, u * .08 * Math.abs(Math.sin(i))];
+  if (m === "aurora") return [Math.sin(u * 4 + k * .5 + i) * .1, 0];
+  if (m === "falling_tears" || m === "grave_ash") return [Math.sin(i * 1.7) * .08, .06 * (1 - ((k * .3 + i * .37) % 1))];
+  if (m === "coming_apart") return [Math.sin(i * 2.9) * .05 + u * u * Math.sin(i * 5) * .12, u * u * .1 * hash(i)];
+  return [Math.sin(i * 2.4) * .05, 0]; }
+
+/* ---------- going places ---------- */
+const $ = (id) => document.getElementById(id), card = $("card"), esc = (s) => String(s || "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+function crumb() { let h = mode === "orb" ? `<span class="here">The world in a glass</span>` : `<button data-go="orb">The world</button> › `; if (mode === "plate") h += `<span class="here">${esc(cur.name)}</span>`; if (mode === "craft") h += `<button data-go="plate">${esc(cur.name)}</button> › <span class="here">${esc(sel.n)}</span>`; $("crumb").innerHTML = h;
+  const o = $("opp"); if (mode !== "orb" && cur && TBY[cur.opposite]) { o.style.display = ""; o.textContent = "Through the Crossing to " + TBY[cur.opposite].name.replace(/^The /, "the "); } else o.style.display = "none";
+  $("hint").textContent = mode === "orb" ? "Drag to turn the glass. Tap a people to go there." : mode === "plate" ? "Drag to look round the plate. Tap a craft to see it used." : "Tap the plate's name to step back."; }
+function showCard() {
+  if (mode === "orb") { card.style.display = "none"; return; } const t = cur; let h = `<button class="x" data-go="${mode === "craft" ? "plate" : "orb"}" aria-label="Back">×</button>`;
+  if (mode === "plate") { h += `<h2>${esc(t.name)}</h2><div class="sub">${esc(t.craft)} · ${esc(t.domain)} · ${{ sky: "rises into the sky", floating: "floats above the ground", surface: "keeps to the ground", under: "goes down under the rock" }[t.layer]}</div><p class="say">${esc(t.expresses)}</p><p>${esc(t.brief)}</p>`;
+    for (let tier = 1; tier <= 5; tier++) { const row = t.crafts.filter(c => c.t === tier); if (!row.length) continue; h += `<h3>${["At the gate", "On the road", "Further out", "Near the seat", "At the seat"][tier - 1]} · tier ${tier}</h3><div class="row">` + row.map(c => `<button class="chip${MINE.has(c.id) ? " mine" : ""}" data-craft="${c.id}">${esc(c.n)}</button>`).join("") + `</div>`; } }
+  else { const c = sel; h += `<h2>${esc(c.n)}</h2><div class="sub">${esc(t.name)} · tier ${c.t} · it ${SAYS[c.f] || "works"}${c.at ? " · learned at a foothill" : ""}</div><p>${esc(c.p)}</p>` + (MINE.has(c.id) ? `<p class="sub" style="color:var(--gold)">${esc(DATA.mine.name)} holds this.</p>` : NEXT.has(c.id) ? `<p class="sub" style="color:var(--gold)">Within ${esc(DATA.mine.name)}'s reach (a stand-in for the game's own rule).</p>` : "") + `<button class="go" data-go="plate">Back to the plate</button>`; }
+  card.innerHTML = h; card.style.display = "block"; card.scrollTop = 0; }
+function goOrb() { mode = "orb"; sel = null; flyTo(orbCam(), 1200, () => { cur = null; }); crumb(); showCard(); }
+function goPlate(t) { sel = null; cur = t; mode = "plate"; flyTo(plateCam(t), 1350); crumb(); showCard(); }
+function goCraft(c) { const t = TBY[c.tr]; if (!t) return; cur = t; sel = c; mode = "craft"; const pc = plateCam(t); flyTo({ ...pc, dist: pc.dist * 0.62, tx: c.pos[0], ty: c.pos[1] - .06, tz: c.pos[2] }, 1000); crumb(); showCard(); }
+function goOpposite() { const o = cur && TBY[cur.opposite]; if (!o) return; const from = cur; mode = "plate"; sel = null; flyTo({ yaw: from.th, pitch: .1, dist: .5, tx: 0, ty: .03, tz: 0, focus: .35 }, 900, () => { cur = o; flyTo(plateCam(o), 1300); crumb(); showCard(); }); }
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-go],[data-craft]"); if (!b) return; if (b.dataset.craft) goCraft(CBY[b.dataset.craft]); else if (b.dataset.go === "orb") goOrb(); else if (cur) goPlate(cur); });
+$("opp").onclick = goOpposite;
+const mb = $("mine"); mb.textContent = DATA.mine.name.split(" ")[0] + "'s road"; mb.onclick = () => { mineOn = !mineOn; mb.setAttribute("aria-pressed", mineOn); if (mode !== "orb") showCard(); };
+$("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); });
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && query) { const c = C.find(c => c.n.toLowerCase().includes(query) && TBY[c.tr]); if (c) { e.target.blur(); goCraft(c); } } });
+
+/* ---------- hands on the glass ---------- */
+let drag = null; const pts = new Map(); let pinch = 0;
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, moved: 0, yaw: cam.yaw, pitch: cam.pitch }; idle = performance.now(); if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); } });
+cv.addEventListener("pointermove", (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); idle = performance.now();
+  if (pts.size === 2) { const a = [...pts.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pinch && !fly) cam.dist = clamp(cam.dist * pinch / d, mode === "orb" ? 1.6 : .35, mode === "orb" ? 5 : 2.4); pinch = d; if (drag) drag.moved = 99; return; }
+  if (!drag || fly) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+  if (mode === "orb") { cam.yaw = drag.yaw + dx * .0062; cam.pitch = clamp(drag.pitch + dy * .0055, -1.35, 1.35); }
+  else { cam.yaw = clamp(drag.yaw + dx * .0035, cur.th - .6, cur.th + .6); cam.pitch = clamp(drag.pitch + dy * .003, -.3, .55); } });
+const end = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; if (!drag) return; const d = drag; drag = null; idle = performance.now(); if (d.moved > 7 || fly) return;
+  const first = mode === "orb" ? "t" : "c"; let best = null; for (const h of hits) { const dd = Math.hypot(h.x - e.clientX, h.y - e.clientY); if (dd < h.r && (!best || (h.kind === first && best.kind !== first) || (h.kind === best.kind && dd < best.d))) best = { ...h, d: dd }; }
+  if (!best) { if (mode === "craft") goPlate(cur); return; }
+  if (best.kind === "home") { if (mode !== "orb") goOrb(); return; }
+  if (mode === "orb") goPlate(best.t); else if (best.kind === "c" && best.t === cur) goCraft(best.c); else if (best.kind === "t" && best.t !== cur) goPlate(best.t); else if (best.kind === "t" && mode === "craft") goPlate(cur); };
+cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+cv.addEventListener("wheel", (e) => { e.preventDefault(); if (fly) return; idle = performance.now(); cam.dist = clamp(cam.dist * Math.exp(e.deltaY * .0012), mode === "orb" ? 1.6 : .35, mode === "orb" ? 5 : 2.4); }, { passive: false });
+addEventListener("keydown", (e) => { if (e.key === "Escape") { if (mode === "craft") goPlate(cur); else if (mode === "plate") goOrb(); } });
+crumb(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

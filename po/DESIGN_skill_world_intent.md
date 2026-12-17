@@ -63,3 +63,34 @@ Three distances, and it's always the same place, closer:
 ## 6 · The prototype I'd build from this
 
 One self-contained file, real catalogue, no pictures: the glass orb with the island across it and all twenty-four currents moving; turn it any way, the under half included; fly into two plates done properly (one that rises and one that goes under, so the vertical rule is tested) and the rest as honest stand-ins; one craft in use on each. Enough to tell whether the idea is right before anything is drawn well.
+
+---
+
+## 7 · Erik's two additions (12-17 10:17) [E]
+
+*"i'm ok with side on... but I was thinking of a 3d side on view... so you get some depth but most of the benefit of side on. and I like the little animations in the energy map of the skills with the dark skills sucking light into the black hole, and the angelic skill with a halo and feathers dropping from them. we can use these as the skill icons to indicate which tradition they belong in."*
+
+- **A plate is side-on in three dimensions.** The walk runs left to right from the city gate to the seat, and you can turn it a little either way and tip it, so there is near and far. §5's third question is answered.
+- **A craft's icon is its people's emblem, alive.** A well of dark drawing motes of light in. A halo with feathers falling from it. Every craft of a people wears the same small living thing, so you know whose it is before you read its name. This is intent 2 and intent 3 done by one device, and it replaces the dot everywhere a craft is large enough to show it.
+
+## 8 · Concept prototype 1: `po/ref/skill_glass_prototype.html` [A, 12-17]
+
+Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no pictures. Source in `po/ref/skill_glass/` (`template.html`, `build.py`; run `python3 po/ref/skill_glass/build.py` from the repo root).
+
+**What's in it**
+- **The orb.** The glass, the island across it with the Crossing lit at its centre, twelve roads, and each people's walk running out on its own bearing: flat for the twelve on the ground, climbing into the sky half for seven, going down into the under half for five. Each walk carries a current of that people's light, moving in its own way (the Hourkeepers' ticks, the Churnfolk's writhes, the Unmakers' thins out as it goes, the Stillhold's barely moves). Turn it any way, the underside included.
+- **A plate, for all twenty-four.** Tap a people and you fly to their walk, side-on with depth. Their own slab of land comes forward and the rest of the world steps back. Crafts sit along the walk by tier, with more room where a tier has more crafts.
+- **Twenty-four living emblems**, one a people, used as every craft's icon and, large, as the mark over the seat.
+- **A craft in use.** Tap one: a small figure and what the craft does (strikes, shields, mends, moves, sways, reveals, reshapes, holds steady), in its people's colour with its emblem.
+- **"Through the Crossing to…"** flies from a people to its opposite by way of the city, so opposition is something you travel.
+- **Vell's road.** Her sixteen crafts ringed in gold and joined in the order of the walk, with what's next beckoning. The "next" rule is a stand-in, not the game's learn gate, and the card says so.
+- **Find a craft**, a phone layout, and stillness when reduced motion is on.
+
+**What it is not**
+- The plates have no scenery of their own yet beyond the emblem, the slab and a sky. No creatures, no buildings, no painting manner. That's the next thing to try, on two or three peoples.
+- Names crowd where a tier is full. The first tier of most peoples has seven or eight crafts.
+- Tested in a headless browser at desktop and phone sizes, with real taps. Not on a real phone, and I haven't felt it in the hand.
+- Its code is a sketch. If the idea is right, the game's version is a spec for CCode on top of the ⛰ Island view that's already built, not a port of this file.
+
+**Questions the prototype now lets Erik answer by looking** (§5's, restated): is the orb the right whole; does the under half read; is a plate a place yet; do the emblems carry the peoples.
+

@@ -640,5 +640,6 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - **F3:** `whoComesFor` ignores `companionBonds` (Silas's raven reads bond 2, not 10).
   - **F4:** one world (Erik 17:32), so a player's death is the world's.
   - **Build after Erik's one answer** (do they come on their own?): F3 now (a one-line fix); F1 and F2 as SNG-566's unbuilt half.
+  - *CCode, 12-17:* **F3 built (CCODE-1122):** `whoComesFor` reads the larger of the registry's relationship and `companionBonds` by the same id, so Marrow reads 10 and comes first. F1 and F2 wait on Erik's answer.
   - **Also ruled by Erik 17:32:** one world, not one family (Q53 and Q54 read that way); and new people should flow in at the rate people leave, measured first.
 

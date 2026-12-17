@@ -50126,6 +50126,16 @@ console.log("\n── §756 · service (CCODE-1121) ──");
     && /"feastDetail", "serviceDetail"/.test(rd("engine/slots.js")) && /if \(serviceDetail\) world\.push\(`## SERVICE/.test(rd("engine/gm.js")) && !!GR.GM_CONTEXT.find(r => r.key === "serviceDetail"));
 }
 
+/* ═════ §757 — A COMPANION'S BOND COUNTS WHEN THEY'D COME FOR THE DEAD (CCODE-1122; Aevi's death run, F3) ═════
+ * `whoComesFor` read only the registry's relationship. A companion's bond is kept apart, in `companionBonds` by the same id: Silas's raven Marrow read 2 instead of 10. */
+console.log("\n── §757 · a companion's bond counts (CCODE-1122) ──");
+{
+  const D = await import("../engine/death.js");
+  const c = { id: "c757", name: "Silas", companionBonds: { marrow: 10 }, npcRegistry: { marrow: { id: "marrow", name: "Maren (Marrow) Ossitide", relationship: 2 }, cael: { id: "cael", name: "Cael", relationship: 4 } } };
+  const rows = D.whoComesFor(c, c.npcRegistry, { rules: {}, currentDay: 10 });
+  check("§757: ⛔ the person behind a companion is read by the larger bond, so they come first", rows.find(r => r.id === "marrow")?.bond === 10 && rows[0].id === "marrow" && rows.find(r => r.id === "cael").bond === 4, JSON.stringify(rows.map(r => [r.id, r.bond])));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

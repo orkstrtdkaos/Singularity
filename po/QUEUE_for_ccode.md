@@ -11,7 +11,7 @@
 
 ### Q49 · 👥 2026-12-16 19:1x · PARTY ROUNDS' COST: `po/SPEC_party_cost.md` (Erik, 18:15: "what about party fights and party play? have we optimized those yet, should fable?"; handoff §0e)
 Told Erik: 2026-12-16 19:1x, in chat (one game tells a scene; the scene keeps its own stored prompt, the same whoever tells; arrivals don't buy a round; the full-price part shrinks).
-Review: pending
+Review: issues, all small → `po/REPLY_ccode_party_cost.md` (CCode, 12-16 19:3x). §2 is ready once the preferred teller polls at 7 s and "ready since" counts a member played as away; §3 saves only for players on the family door; §4 rule 1 must apply to arrivals only, and a kept choice must not be refunded as missed (rule 4).
 - **Measured again on 2.39.61** (`party_three.json --churn --dump`): round two, told by a different game from round one, stored 117,804 characters again. Block 3 (41–64k) shares 126 characters between the two tellers; block 1 shares a third; block 2 shares two thirds, and the rest is each game's own wording of the same world.
 - **At 2.5 characters a token** (today's solo tellings at the door): about 28¢ a round when the teller changes, 10¢ when it doesn't, 7¢ after the spec. The reply (a guessed 5¢) becomes the largest part; no real party round has gone through the door yet.
 - **Build in this order (§6):** one teller a scene (§2, small, `table.js`) → arrivals (§4) → names once and sheets at the seat (§3.6) → the scene's own copy in `world/scenes/<id>.held.json` (§3). The first three stand without the fourth.

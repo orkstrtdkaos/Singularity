@@ -43,6 +43,13 @@ def answer(r, n):
         return {"bears": nums, "over": []}
     if task == "continuity":
         return {"against": [], "out": []}
+    if task == "npc-sex":
+        return {}   # CCODE-943's read: a stand-in reads nobody, so the game moves on at once and guesses nothing
+    if task == "party-recall":
+        # CCODE-951: one line from a real entry, and one from an entry that isn't there, which the engine must drop and count
+        first = re.search(r"(?m)^(\d+)[.):] ", allsys)
+        return {"lines": ([{"from": int(first.group(1)), "text": f"Stand-in recall {n}: what that entry says."}] if first else [])
+                         + [{"from": 99999, "text": "A line from no entry, to be dropped."}]}
     if task == "regard":
         k = len(re.findall(r"(?m)^\d+\. ", um)) or 1
         return {"people": [{"n": i, "it": "neither", "want": "", "did": "", "cost": "", "against": "", "fails": "", "helped": False} for i in range(1, k + 1)]}

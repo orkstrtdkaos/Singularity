@@ -94,3 +94,29 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **Questions the prototype now lets Erik answer by looking** (§5's, restated): is the orb the right whole; does the under half read; is a plate a place yet; do the emblems carry the peoples.
 
+---
+
+## 9 · Erik on prototype 1 (12-17 10:50) [E], and what prototype 2 does about it
+
+*"I want a bit more movement in the poles... the death tradition should [not] just be down... it has a lot of interaction on the surface and perhaps a slight elevation at its foothill due to the celebrations. but it certainly has its darkness and violence which would be below ground level. The Seraphs seem like they would be all upward but they have a hidden darkness throughout that could be represented. the enginewrights dig underground as well but build up too. I want the geometric images to use a set... not all shapes the same, except maybe the lattice cities who would have different lattice structures. But all in all, i love it. Let's do the two or three plates."*
+
+**Added to the intent (after §3):**
+
+11. **No people is only up or only down.** Each walk has its own shape, and a people can have a side it doesn't show. Where a craft sits above or below its people's walk says something true about that craft.
+12. **A people's crafts are kin, not copies.** The emblem is a family of forms: the Figurists turn different solids, the Lattice-Cities build order four different ways, the Enginewrights' gears mesh differently craft to craft.
+
+**Prototype 2** (same file, `po/ref/skill_glass_prototype.html`):
+
+- **Every people's walk has a shape of its own** (`PROF` in the template). The Marchers climb to a ridge, the Masons go up in terraces, the Syllogists in steps, the Verists walk level and then go straight up, the Unmakers build up and are scraped away, the Abyssal Choir trades on a slope and then drops into the pit. **These are my proposals, for Erik's eye, one people at a time.** In the game this would be a `profile` on each row of `energy_map.json`.
+- **Crafts sit above or below the walk by what they are**, read from the catalogue's own functions:
+  - **The Ashwardens:** the walk stays on the ground, rises a little where the wakes are held, then goes down to Greypool. Their crafts that harm (Necrotic Strike, Wither, Grey Hand, Bone Lance and the like) hang below the graves, in the vaults.
+  - **The Seraphic Orders:** the stair climbs as before. Their crafts that strike, bind and command (Judged Strike, Burning Ones, Majesty and others) hang under the stair, in its shadow, each on a thread, with a darkened face.
+  - **The Enginewrights:** the walk is level. What makes, mends and shields stands on towers above it; what breaks, opens and binds is at the bottom of a shaft below it. Both reach further the further out you go.
+- **Sets:** six solids for the Figurists, four lattices for the Lattice-Cities, four gear-works for the Enginewrights, three kinds of stonework for the Masons.
+- **Three plates made into places**, drawn at real points in the plate so they have near and far:
+  - **Ashwardens:** two rows of grave markers, ward lamps, ash falling, crows, keepers with shovels; on the rise, a wake (poles strung with flags, a fire, a ring of dancers, lanterns let go into the sky); below, the vaults with something red burning low in each; Greypool at the bottom with one slow ripple.
+  - **Seraphic Orders:** the mountain under the stair, three shrines, the cloud the Choir-Height stands on, the temple with its turning halo, a winged choir circling, feathers of light falling. **And the hidden side:** a cell on a chain under every shrine, and under the cloud a dark twin of the temple, hanging upside down, its windows lit red.
+  - **Enginewrights:** the ground cut away to show three beds of rock; chimneys and smoke; gears on posts; lattice towers and a catwalk joining what's built; shafts with lift cages and a tunnel joining what's dug; brass automata walking the road; the Great Engine at the seat, three gears the size of towns, half in the ground.
+
+**Still true:** it's a sketch in code, tested in a headless browser at desktop and phone sizes and not on a real phone. The other twenty-one plates have their walk, their emblems and a sky, and no scenery. Which crafts count as a people's "hidden side" is read from function words by a rough rule; a real version would want it authored or at least checked, people by people.
+

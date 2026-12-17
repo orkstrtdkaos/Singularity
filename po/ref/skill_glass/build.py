@@ -14,7 +14,7 @@ for t in d["traditions"]:
     out["traditions"].append({k: t.get(k) for k in ("id", "name", "craft", "domain", "bearing", "layer", "motif", "expresses", "aesthetic", "seat", "opposite")} | {"brief": brief.get(t["id"], "")})
 for c in d["crafts"]:
     p = re.sub(r"\s+", " ", c.get("plainly") or "")
-    out["crafts"].append({"id": c["id"], "n": c["name"], "t": c["tier"], "tr": c["tradition"], "f": c["fam"], "at": c.get("learnedAt"), "p": p[:220] + ("…" if len(p) > 220 else "")})
+    out["crafts"].append({"id": c["id"], "n": c["name"], "t": c["tier"], "tr": c["tradition"], "f": c["fam"], "at": c.get("learnedAt"), "fn": c.get("fns") or [], "p": p[:220] + ("…" if len(p) > 220 else "")})
 # Vell's own crafts, read from her save, for the "her road" lens
 try:
     v = json.load(open(os.path.join(root, "characters/player-8q2q06/char-mxkh6igz.json"))); ch = v.get("character") or v

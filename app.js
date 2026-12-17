@@ -18437,6 +18437,16 @@ function replanHere() {
 function coversHere(value) {
   try { return !!payAt({ purse: structuredClone(character?.purse || {}) }, value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character?.worldState || null })?.ok; } catch { return true; }
 }
+/** Aevi's F396: how far short of a price the purse is, in the money of the place ("0.26 more than you have"); "" when it covers it. Asked of a copy, like coversHere. */
+function shortHere(value) {
+  try {
+    const eco = CONTENT.rules?.economy || null, r = payAt({ purse: structuredClone(character?.purse || {}) }, value, hereRegionId(), eco, { worldState: character?.worldState || null });
+    if (r?.ok) return "";
+    const at = v => priceHere(v, hereRegionId(), eco, { worldState: character?.worldState || null }), whole = at(value), own = whole.currency === "scrip" ? character?.purse?.scrip?.[whole.regionId] : character?.purse?.[whole.currency];
+    const by = Number(r?.short) > 0 ? Math.round(100 * Math.min(at(r.short).amount, whole.amount - (Number(own) || 0))) / 100 : 0;   // the player's own subtraction, unless other money here helps
+    return `${by > 0 ? `${by} ` : ""}more than you have`;
+  } catch { return ""; }
+}
 
 /** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
 function buyMounts() {
@@ -22447,7 +22457,7 @@ function wireWorldGlobe() {
         if (pv.mark) drawStateMark(ctx, pv.mark, p.x, p.y - 1, isHere ? 7.5 : 6);
       }
       // CCODE-962 (§29, §34.1 point 4): where a legend fell, at a real place only, a small mark beside it
-      if (fallenAt962.has(p.id)) { ctx.fillStyle = "#d9c6c6"; ctx.font = "9px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText("☠", p.x - 6, p.y - 4); }
+      if (fallenAt962.has(p.id)) { ctx.font = "13px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.lineWidth = 2; ctx.strokeStyle = "#14161c"; ctx.strokeText("☠", p.x - 11, p.y + 4); ctx.fillStyle = "#f3dede"; ctx.fillText("☠", p.x - 11, p.y + 4); }   // Aevi F397: 9 px and no edge, it was lost under the names
       const crowd = occupied.get(p.id);
       if (crowd && crowd.length) {
         // travellers stand BESIDE the place, not on it, so a marker never hides the ground it names
@@ -33655,10 +33665,10 @@ function renderPlay(turn, opts = {}) {
       ${openCountryLine(j) ? `<div class="jc-line hint">${esc(openCountryLine(j))}</div>` : ""}
       ${roadsYouKnowLine(j, CONTENT.rules) ? `<div class="jc-line hint">${esc(roadsYouKnowLine(j, CONTENT.rules))}</div>` : ""}
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
-      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => { const short = !!o.fee && !o.paid && !coversHere(o.fee); return `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}"${short ? " disabled" : ""}>${esc(wayWords(o))}${short ? ": more than you have" : ""}</button>`; }).join("")}</div>` : ""}
+      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => { const short = !!o.fee && !o.paid && shortHere(o.fee); return `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}"${short ? " disabled" : ""}>${esc(wayWords(o))}${short ? `: ${short}` : ""}</button>`; }).join("")}</div>` : ""}
       ${j.only?.length ? `<div class="jc-line hint">${esc(j.only.join(". "))}.</div>` : ""}
       ${whoGoesHtml(j)}
-      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy" ${coversHere(j.buy.value) ? "" : "disabled"}>Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}${coversHere(j.buy.value) ? "" : ": more than you have"}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
+      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy" ${coversHere(j.buy.value) ? "" : "disabled"}>Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}${shortHere(j.buy.value) ? `: ${shortHere(j.buy.value)}` : ""}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
     </div>`;
   }
   main += newBuildBannerHtml();   // ⛔ CCODE-396: a newer build is out, and the reload is the player's to take

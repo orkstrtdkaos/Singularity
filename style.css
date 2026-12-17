@@ -613,6 +613,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
    box on purpose — a heading that scrolls away takes the list's only label with it. */
 .news-flash .news-x { float: right; padding: 3px 10px; font-size: 12px; margin: -2px 0 4px 10px; }   /* CCODE-805 */
 .news-body { max-height: 40vh; overflow-y: auto; overscroll-behavior: contain; }
+.news-flash .news-body { clear: both; }   /* Aevi F395: it scrolls, so it stood beside Dismiss for its whole height: 177 px wide on a phone */
 /* SNG-364: the three news sections. Subordinate to .news-title on purpose — they divide one digest, they do not compete with it. */
 .news-section + .news-section { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line, rgba(255,255,255,0.08)); }
 .news-section-title { font-family: var(--font-ui); font-size: 10px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted, var(--ink)); opacity: 0.75; margin-bottom: 3px; }
@@ -1844,7 +1845,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 
 /* SNG-299 — a name the world can answer for. Underlined rather than coloured: these appear INSIDE prose,
    and a paragraph full of coloured words stops reading like prose. */
-.whois { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit;
+.whois { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit;   /* F395: a long name on two lines was centred */
   cursor: pointer; border-bottom: 1px dotted var(--accent); }
 .whois:hover, .whois:focus { color: var(--accent); }
 .whois-head { font-size: 15px; font-weight: 600; margin-bottom: 6px; }

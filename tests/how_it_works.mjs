@@ -49280,6 +49280,50 @@ console.log("\n── §681 · an emergency stays open (CCODE-996) ──");
     && !!rj("schemas/shared_scene.schema.json").properties.alarm);
 }
 
+/* ═════ §682 — THE SLOW HALF: THE PLOT AGENT LOOKS WIDER (CCODE-997; spec §33.4, §33.6 issue 4; Q12 step 6) ═════
+ * §33.4: "An arc that hasn't moved in a long while gets a nudge from the arc steward, or is closed. When an arc closes, the next one rises from its wake, not
+ * from a list." Issue 4: "The slow half moves only the character's own... A shared arc is nudged by the world tick alone... when a shared arc in reach has
+ * gone long unmoved for this character, the arc isn't moved; it's brought to them." */
+console.log("\n── §682 · the slow half (CCODE-997) ──");
+{
+  const S = await import("../engine/slowhalf.js"), PA = await import("../engine/personalArc.js"), A = rd("app.js");
+  const c = { name: "Vell", personalArc: { id: "the-salt-debt", arcId: "vell_personal_arc", name: "The Salt Debt", premise: "Vell owes the salt-wives a life." }, plotBoard: { beat: 50 } };
+  const own = S.ownKey(c);
+  const board = [{ key: "arc:vell_personal_arc", kind: "arc", name: "The Salt Debt", stands: "their own arc, stage 2 of 3", since: 22 },
+    { key: "quest:ferry", kind: "quest", name: "The Ferry Toll", stands: "stage 1 of 2", since: 30 }, { key: "tradition:ember", kind: "arc", name: "The Ember Way", stands: "kindled", since: 5 },
+    { key: "arc:drowned_bell", kind: "arc", name: "The Drowned Bell", stands: "stage 2 of 4", since: 60 }, { key: "thread:who", kind: "thread", name: "Who rang it?", stands: "open", since: 90 }];
+  check("§682: their own are their quests, their tradition's arc and their own arc; a shared arc and a question are not",
+    own("quest:ferry") && own("tradition:ember") && own("arc:vell_personal_arc") && !own("arc:drowned_bell") && !own("thread:who"));
+  const p1 = S.longStill(board, { own, beat: 50 });
+  check("§682: ⛔ their own, still longest past twenty turns, comes first, as a way back offered among the choices, never taken for them",
+    p1?.key === "quest:ferry" && p1.kind === "way" && p1.n === 1 && /offer one clear step toward The Ferry Toll/.test(S.slowLine(p1)) && /don't take it for them/.test(S.slowLine(p1)), p1);
+  S.noteNudge(c, p1, 50); const p2 = S.longStill(board, { own, nudged: c.plotBoard.nudged, beat: 51 });
+  check("§682: …one matter is pushed at most once in twenty turns, so the next still one comes up instead", p2?.key === "arc:vell_personal_arc" && S.longStill(board, { own, nudged: c.plotBoard.nudged, beat: 70 })?.key === "quest:ferry");
+  const shared = S.longStill(board.filter(e => !own(e.key)), { own, beat: 50 });
+  check("§682: ⛔ issue 4: a shared arc isn't moved for one player; it is brought to them, after thirty still turns; a question is never the slow half's",
+    shared?.kind === "clock" && shared.key === "arc:drowned_bell" && /isn't moved for them; it is brought to them/.test(S.slowLine(shared)) && !S.longStill([{ ...board[3], since: 29 }], { own, beat: 50 }));
+  const third = S.slowLine({ ...p1, n: 3 });
+  check("§682: ⛔ it doesn't decide outcomes: after two pushes that moved nothing, the storyteller is told the world may close it, through its own ops, never while they're on it",
+    /offered 2 times and nothing came of it/.test(third) && /questUpdates/.test(third) && /never close it for them while they are on it/.test(third) && !/nothing came of it/.test(S.slowLine({ ...p1, n: 2 })));
+  const q = { id: "the-salt-debt", status: "active" };
+  const done = S.arcEnded(c, { ...q, status: "completed", outcomeName: "Paid in full" }), fated = S.arcEnded(c, q, { fate: "closed", note: "the salt-wives forgave it" });
+  check("§682: their own story is over when an ending closed its arc or its quest is done, never while it is being lived",
+    !S.arcEnded(c, q) && done?.ending === "Paid in full" && fated?.ending === "closed" && /forgave it/.test(fated.said) && done.id === "vell_personal_arc");
+  const before = S.beforeLines(done), round = S.arcRound(c);
+  const prompt = PA.buildPersonalArcPrompt({ ...c, bio: { motivation: "pay what is owed" } }, { before });
+  check("§682: ⛔ the next story rises from what the last one left: the ask carries its name and ending, and says it is not the same story again",
+    round === 2 && prompt.user.endsWith(before) && /"The Salt Debt", which ended: Paid in full/.test(before) && /not the same story again/.test(before));
+  const raw = { name: "The Widow's Ledger", premise: "The salt-wives' debt was paid; their widow's was not.", stages: [{ name: "a", objective: "find her" }, { name: "b", objective: "hear her" }, { name: "c", objective: "settle it" }] };
+  const next = PA.sanitizePersonalArc(raw, { name: "Vell", bio: {} }, { round: 2 }), first = PA.sanitizePersonalArc(raw, { name: "Vell", bio: {} }, {});
+  S.keepArcPast(c, done, { day: 40 });
+  check("§682: …a second story has its own arc id, still ending _personal_arc, so the old quest isn't mistaken for it; the last is kept with the ones before, and isn't asked for twice",
+    next.arcId === "vell_2_personal_arc" && first.arcId === "vell_personal_arc" && c.personalArcsPast.length === 1 && S.arcRound(c) === 3 && !S.arcEnded(c, { ...q, status: "completed" }));
+  check("§682: ⛔ in play: the board tick runs the slow half on a beat with no other push, never in a fight or an emergency; the next story is asked for with what the last one left, twice at most, and a fallback is never taken; the Machine shows a slow push",
+    /if \(!pendingPlotPush && !pendingPressure && !pushedThisBeat991 && !activeEnc\(\) && !character\.plotBoard\.emergency\) \{/.test(A) && /longStill\(after, \{ own: ownKey\(character\), nudged: character\.plotBoard\.nudged/.test(A)
+    && /nextArc997\(\);/.test(A) && /before: beforeLines\(left\)/.test(A) && /sanitizePersonalArc\(raw, c, \{ locations: CONTENT\.locations, round \}\)/.test(A) && /!isFallbackArc\(arc\)/.test(A) && /if \(ask\.tries >= SLOW\.tries \|\| \(ask\.at && Date\.now\(\) - ask\.at < 180000\)\) return;/.test(A) && /if \(!c \|\| !pb \|\| _fireTestDry \|\| !getApiKey\(\)\) return;/.test(A)
+    && /last push: \$\{character\.plotBoard\.push\.slow \? "slow half, " : ""\}/.test(A) && !!rj("schemas/character.schema.json").properties.personalArcsPast);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

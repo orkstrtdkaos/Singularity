@@ -143,8 +143,11 @@
         "weights": { "type": "array", "items": { "type": "object" }, "description": "CCODE-995 (§33.3): each beat's weight, the last 12: ordinary, a finish by size, or the telling that lands one" },
         "emergency": { "type": ["object", "null"], "description": "CCODE-996 (engine/emergency.js, §33.3): the emergency open now: what, by whom, the stake (`{kind: health|item|person|holding, id, name, amount}`), turns left, whether a fight it opened holds the clock" },
         "emergencies": { "type": "array", "items": { "type": "object" }, "description": "CCODE-996: the last six closed: what, by whom, handled or lost, and what losing changed" },
+        "nudged": { "type": "object", "additionalProperties": { "type": "object" }, "description": "CCODE-997 (engine/slowhalf.js, §33.4): what the slow half pushed, by the board's key: the beat and how many times; nothing is pushed again inside 20 turns" },
+        "nextArc": { "type": "object", "description": "CCODE-997: the next story asked for, after their own story ended: which ending it follows, and how many asks (two at most)" },
         "cards": { "type": "object", "additionalProperties": { "type": "object" }, "description": "CCODE-995 (§33.7): each pictured finish's card by its key (`quest:id`, `foe:id:day`): size, what, what it took, what it paid, its picture; the last 30" } }
     },
+    "personalArcsPast": { "type": "array", "items": { "type": "object" }, "description": "CCODE-997 (§33.4): their own stories that are over, the last six: the arc id, its name, how it ended, what it was. The next arc rose from the last of them." },
     "encounterLog": {
       "type": "array",
       "description": "CCODE-995 (engine/battle_turn.js endBattle): each fight's end, the last 40: `{id, name, won, outcome, day}`. Read by a quest's `resolve` stage and an ending's `resolve` need.",

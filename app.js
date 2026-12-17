@@ -138,7 +138,7 @@ import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
 import { familyMapOf, typesOfFamily } from "./engine/damagetypes.js";   // CCODE-409: the ward types a contingent may carry   // SNG-541: the roster, the pool, and EVERY band rather than one
 import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, handsFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
 import { toolkitForGM } from "./engine/toolkit.js";
-import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
+import { fallbackPersonalArc, isFallbackArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
@@ -169,6 +169,7 @@ import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, en
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
+import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound, beforeLines } from "./engine/slowhalf.js";   // ⛔ CCODE-997 (§33.4)
 import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
 import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
 import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
@@ -261,7 +262,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.43.3";
+const APP_VERSION = "2.43.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5247,7 +5248,7 @@ function renderMachine() {
     })()}
 
     ${(() => { let b = []; try { b = boardNow(character, boardEntries(character, boardCtx991())); } catch { b = []; }   // ⛔ CCODE-991 (§33.1, done-when 1)
-      return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))} · swirl ${esc(String(character?.plotBoard?.swirl?.n ?? 0))} of 4${character?.plotBoard?.push ? ` · last push: ${esc(character.plotBoard.push.kind)}, ${esc(character.plotBoard.push.name)}, beat ${esc(String(character.plotBoard.push.beat))}` : ""}${character?.plotBoard?.moved?.length ? ` · moved: ${esc(character.plotBoard.moved.join("; "))}` : ""})</span></h3>`
+      return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))} · swirl ${esc(String(character?.plotBoard?.swirl?.n ?? 0))} of 4${character?.plotBoard?.push ? ` · last push: ${character.plotBoard.push.slow ? "slow half, " : ""}${esc(character.plotBoard.push.kind)}, ${esc(character.plotBoard.push.name)}, beat ${esc(String(character.plotBoard.push.beat))}` : ""}${character?.plotBoard?.moved?.length ? ` · moved: ${esc(character.plotBoard.moved.join("; "))}` : ""})</span></h3>`
         + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`)
         + `<div class="hint" style="text-transform:none;margin-top:4px">Weight of the last tellings: ${esc((character?.plotBoard?.weights || []).map(w => w.w).join(" · ") || "none yet")}${character?.plotBoard?.finish ? ` · last finish: ${esc(character.plotBoard.finish.what)} (${esc(character.plotBoard.finish.size)}${character.plotBoard.finish.told ? ", told" : ", waiting"})` : ""}${character?.plotBoard?.emergency ? ` · emergency open: ${esc(character.plotBoard.emergency.what)}, ${esc(String(character.plotBoard.emergency.left))} left` : ""}</div>` + `</div>`; })()}   ${/* CCODE-995: each beat's weight (done-when 1) */""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">⚡ Fire tests <span class="hint" style="text-transform:none">— the ops that have never fired, given an occasion</span></h3>
@@ -18044,6 +18045,13 @@ function boardTick991(turn = null) {
       const p = pickPush(after, { last: character.plotBoard.push || null });
       if (p) { pendingPlotPush = pushLine(p, sw.n); pendingPressure = null; quietTurns = 0; pressureStreak = 0; character.plotBoard.push = { ...p, beat: character.plotBoard.beat }; character.plotBoard.swirl.n = 0; }
     }
+    // ⛔ CCODE-997 (§33.4, §33.6 issue 4): THE SLOW HALF. Their own matter, still a long while, is offered again; a shared arc isn't moved for them, it is
+    // brought to them. Only on a beat with no other push (pacing's ran first), never in a fight or an emergency.
+    if (!pendingPlotPush && !pendingPressure && !pushedThisBeat991 && !activeEnc() && !character.plotBoard.emergency) {
+      const b = character.plotBoard.beat, p = longStill(after, { own: ownKey(character), nudged: character.plotBoard.nudged || {}, beat: b });
+      if (p) { pendingPlotPush = slowLine(p); character.plotBoard.push = { ...p, beat: b, slow: true }; noteNudge(character, p, b); }
+    }
+    nextArc997();   // …and when their own story is over, the next rises from what it left
   } catch (err) { console.warn("[board] skipped:", err?.message); }
 }
 /* ═════ ⛔ CCODE-995 (§33.3, §33.7; Q12 step 5) · A FINISH LANDS, SIZED FROM THE RECORD ═════
@@ -18093,6 +18101,26 @@ function finishesNow995(turn, since) {
   const R = { small: 1, medium: 2, large: 3 }, landed = [];
   for (const f of out.sort((a, b) => R[a.size] - R[b.size])) { const got = landFinish(character, f, { day }); if (got) { landed.push(got); if (got.card && pictured(got.size)) keepCard995(got.key, cardSaid995(got, got.card)); } }
   return landed;
+}
+/* ═════ ⛔ CCODE-997 (§33.4) · THE NEXT STORY RISES FROM THE LAST ONE'S ENDING ═════
+ * Their own story's quest is over (an ending closed its arc, or the quest is done): the next arc is asked for once, with what the last one left, and only
+ * with the author's key. A fallback is never taken for an answer; the old one stays until a real one comes. At most SLOW.tries asks for one ending. */
+async function nextArc997() {
+  const c = character, pb = c?.plotBoard; if (!c || !pb || _fireTestDry || !getApiKey()) return;   // a fire test's copy never asks
+  const pa = c.personalArc, left = arcEnded(c, ownStoryQuest(c), pa ? arcFateOf(c, pa.arcId) : null); if (!left) return;
+  const ask = pb.nextArc?.for === left.id ? pb.nextArc : (pb.nextArc = { for: left.id, tries: 0 });
+  if (ask.tries >= SLOW.tries || (ask.at && Date.now() - ask.at < 180000)) return;   // one ask in flight: its time is on the board, not in a module variable (§306)
+  ask.tries++; ask.at = Date.now();
+  try {
+    const round = arcRound(c), { system, user } = buildPersonalArcPrompt(c, { ratingLine: ratingLineForGM(), locations: CONTENT.locations, before: beforeLines(left) });
+    const raw = await callClaudeJSON([{ role: "user", content: user }], { task: "generate", system });
+    const arc = sanitizePersonalArc(raw, c, { locations: CONTENT.locations, round });
+    if (arc?.premise && !isFallbackArc(arc) && c === character && c.personalArc === pa) {
+      if (arc.id === pa.id) arc.id = `${arc.id}-${round}`;
+      keepArcPast(c, left, { day: storyDay() }); c.personalArc = arc; delete pb.nextArc;
+      saveCharacter(c);
+    }
+  } catch (err) { console.warn("[next story]", err?.message || err); }
 }
 /* ═════ ⛔ CCODE-996 (§33.3, §33.6 issue 5) · AN EMERGENCY IS A RECORD, AND IT STAYS OPEN ═════
  * engine/emergency.js keeps it on the board. Handled is a finish (medium); lost has changed something through the record already, and says what. */

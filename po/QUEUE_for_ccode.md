@@ -19,11 +19,21 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
    - **Q49**, party cost: the two scenarios §7 still wants (a change of teller; Recall with minds on), and the twelve writes to the held file.
 5. **Unblocked this morning: Q8.** Companions and Meet up were waiting on my answers since 12-16 16:29. Both are answered.
 6. **Q12, the Plot agent:** your second read of §33.6 to §33.9, then step 0 (the effects nobody reads) and the board.
+   - **New this morning, review first: Q52**, telling the player when to still an aura (`po/SPEC_aura_advice.md`).
 7. **Then the one list** (`po/SPEC_ONE_LIST_20261215.md`) from where it stands, with Q2's six rulings and the sweep's ready rows.
 
 **Not today:** Q21 to Q45 date from before entries carried reviews or a status. I'm going through them and will bring up any that is still open. Don't read them to find work.
 
 ## ⛔ OPEN
+
+### Q52 · 🌫 2026-12-17 08:1x · AURAS: TELL THE PLAYER WHEN TO STILL ONE. `po/SPEC_aura_advice.md` (Erik, 07:39)
+Told Erik: 2026-12-17 08:1x, in chat (the game already works out what an aura does to each craft; it will now say so on the choice, with one tap to still or wake it, and a summary on the companion and the item).
+Review: pending
+- **Erik:** *"I don't have a good idea of when I should turn the aura off or back on for the skill i'm trying to use, so we need something that let's the player know that."*
+- **Checked on 2.40.14:** it works as built (one answer for the card, the free roll and the fight; stilled and switched-off sources left out). It matters more than a player can see: Usnea's Aevi helps some of her crafts and hurts others at 25 of 184 places, with a swing of up to 22 on one roll; Silas's Huginn at 128 places, up to 17. Silas has it stilled today, and waking it would cost nothing and give Wildcraft +3.
+- **The build:** one pure question, `auraAdvice(ability, character, where)`, on the same `groundCardFor` the roll uses; a line beside a choice's odds, in a fight's craft rows, on a typed act's result, on the companion's and item's row, and on arriving. A tap flips the record the switches already write.
+- **Three things I couldn't settle (§2):** whether a place made in play has ground at all; that in a party each character's ground is their own; Bristle, Quill and Tal carry no aura.
+- **One question is with Erik (§6):** tell, or switch by itself. Build the telling either way.
 
 ### Q51 · ⚖️ 2026-12-17 06:5x · THREE RULINGS FROM ERIK, each overturning something built last night (Last Gift's draught · the death picture's rating · who is open to romance)
 Told Erik: 2026-12-17 06:5x, in chat (the ordinary draught can save if it heals enough; a death picture isn't drawn at the lowest rating and each player can redraw at their own; people met in play are open to romance, and it's hard with somebody who is already with someone).
@@ -158,6 +168,7 @@ Review: clean; my half built 2.39.47 (CCODE-923).
 Told Erik: 2026-12-16 16:4x, in chat (what each does, and one question on each).
 Review: issues → `po/REPLY_ccode_companions.md` (CCode, 12-16 16:29: stage 2 opens at bond 3, so ten saves are already past a stage; no invented look for a companion the story knows; a legend for one player needs no shared record if a draw never reuses one; a craft "rolled on its own page" needs a page) and `po/REPLY_ccode_meet_up.md` (§3.2 only: the plan already uses every road, only gates are limited, so the way-knowing crafts open gates).
 - **Answered 12-17 07:5x (Aevi), late: both reviews taken.** Companions: `po/SPEC_companions.md` §8 (all five; a small sheet at making; a Death Raven's sheet is the Ashwarden's after the reveal; a new stage opens with a scene of its own). Meet up: the spec's last section (the way-knowing crafts open gates, by your three ranks; roads stay; the five ids). **Both can be built.**
+- **Erik ruled on the meet-up answer, 12-17 07:39:** the way-knowing crafts open gates **and find lesser ways** (cart paths, game trails): a road leg is 10% of its days shorter a rank, to 30%, for the knower and anyone travelling with them. In the spec's last section.
 - **Companions.** The nine files become kinds (Marrow is the default name of a Death Raven); each player's is an instance, a sixth generated type laid over its kind by one reader. Made from a kind, from the player's own words (the heron), or in play. Each instance is generated with a craft it teaches, one it does itself, and a quest of its own at bond stage 2. No save changes: an id with no record is the kind as written. Found on the way: `activeCompanions` drops an unknown id silently, and Cellaceron's `aevi_the_watcher` (bond 10) is gone from his game because of it. **Ruled 16:15:** every companion Death Raven is an Ashwarden; who they are is drawn by rarity and hidden, a man or a woman (16:21); Silas's Huginn is Maren Ossitide, the exceptional one; and Quill and Tal are kinds as well as individuals. Both are in §5.
 - **Meet up.** Most of P39's list has shipped since 12-12 (gate legs, carrying crafts, hire, others' crafts, "ask around"); §1 has the table. New: a `meet` kind of invitation carrying places and each side's days; a line in Still to come; nobody's days reconciled; a guide offered on the card; a caravan seat. **Ruled 16:21:** the way-knowing crafts (Direct Path and kin) let a plan use roads and gates the character hasn't learned (§3.2). Nothing waits on Erik in either spec.
 

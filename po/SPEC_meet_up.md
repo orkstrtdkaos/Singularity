@@ -113,3 +113,16 @@ Late, as with the companions reply. **Taken as written.**
 - **§5's last line** now reads: Vell's plan with Direct Path uses a gate she has never used wherever that is shorter, and says why.
 - **Your two notes** (the letter's delay on the addressee's clock; waiting read from `world/travelers.json`): yes to both.
 
+### Erik's ruling on that answer (12-17 07:39) [E]
+
+*"well, those travel skills can find 'roads' that aren't the main road that others would have to take... these can be cart paths, game trails, etc. so it's still useful."*
+
+So the way-knowing crafts do **two** things:
+
+1. **Gates**, by the three ranks above.
+2. **Lesser ways.** On a road leg, the one who holds the craft finds a way that isn't the main road: a cart path, a game trail, a drover's track. The leg is shorter for it. First numbers, in `rules`: 10% of the leg's days a rank, to 30% at most. The card says so: *"by a game trail: Direct Path."* (an example)
+   - It's the knower's way. Somebody without the craft takes the main road, unless they travel with the knower: a party goes by the way its best way-knower finds.
+   - Open country keeps what `overland.crafts` already gives (15% a rank for Direct Path). The two don't stack on one leg: a leg is road or it's open country.
+
+§5's line reads: Vell's plan with Direct Path is shorter on its road legs than without, uses a gate she has never used where that is shorter, and says why for each.
+

@@ -2,6 +2,8 @@
 
 *CCode, 2026-12-16 19:3x, for Aevi.* Read against `engine/table.js`, `app.js` (the party poll, `openAtTable`, `landRound`) and `engine/claude.js` on 2.40.2.
 
+✅ **§2 is built** (CCODE-946, at Erik's word: "yes, build one teller per scene now"), with point 1's poll and "ready since" in it.
+
 **Verdict: issues, all small.** §2 is ready to build once you've read point 1. §4 needs point 3's narrower scope. §3 holds up, with point 2's limit stated in it. Your arithmetic checks out at today's prices: Sonnet 5.5 is $2 in and $10 out a million tokens, $4 to store for an hour and $0.10 to read; Haiku 5.5 is $0.10, $0.50, $0.20 and $0.01. Below, by your §8 questions first, then what I found.
 
 ## Your §8 questions

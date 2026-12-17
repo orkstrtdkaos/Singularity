@@ -298,11 +298,34 @@ export function needsTelling(scene) {
   const t = tableOf(scene), locks = Object.values(t.locks);
   return members(scene).length > 1 && !t.failed && ((!waitingOn(scene).length && locks.some(l => !l.called)) || t.events.some(e => e.now));
 }
+/* ✅ CCODE-946 — ONE GAME TELLS A SCENE (Aevi's `po/SPEC_party_cost.md` §2; ERIK, 2026-12-16: "yes, build one teller per scene now").
+ * Whichever game claimed first told the round, and it builds the prompt from its own character's history, so a change of teller stored the whole prompt again:
+ * 117,804 characters in Aevi's run, about 19¢ a round of three. With three games polling, a change was the usual case. Now the round belongs first to the game
+ * that told this scene's last round, or before any to the leader's, while that character is seated and not played as away. Anybody else may claim it only once
+ * it has been ready for the grace (`rules.party.tellerGraceSeconds`). A game that has gone is waited on once, and whoever tells is the preferred teller from then
+ * on. The three-minute takeover of a teller who claimed and vanished is as it was. */
+export const TELLER_GRACE_S = 20;
+/** Whose game should tell the round: the last round's teller, else the leader, while seated and not played as away; null when neither. Pure. */
+export function preferredTeller(scene) {
+  const t = tableOf(scene), ok = (id) => !!id && isMember(scene, id) && !t.awayPlayed[id], last = lastRound(scene)?.by, lead = leaderOf(scene);
+  return ok(last) ? last : ok(lead) ? lead : null;
+}
+/** When the round became ready to tell: the latest choice, tell-now event, or member played as away. Not `updatedAt`, which a line of chat moves. Pure. */
+export function readySince(scene) {
+  const t = tableOf(scene);
+  return [...Object.values(t.locks).map(l => l?.at), ...t.events.filter(e => e.now).map(e => e.at), ...Object.values(t.awayPlayed).map(a => a?.since)].filter(Boolean).map(String).sort().pop() || "";
+}
+/** May this game claim the round now? The preferred teller at once, and so anybody when nobody is preferred; everybody else once it has waited the grace. Pure. */
+export function mayClaim(scene, by, at, grace = TELLER_GRACE_S) {
+  const p = preferredTeller(scene), since = Date.parse(readySince(scene));
+  return !p || p === by || !Number.isFinite(since) || Date.parse(at) - since >= Math.max(0, Number(grace) || 0) * 1000;
+}
 /** ⛔ ONE GM CALL FOR A ROUND. Every client may ask to tell it, under the same compare-and-swap as a lock, and only the one whose name is on it calls. A teller who
- *  vanished is out of time after three minutes, and after three of those it stops and says so: a round that cannot be told must not be paid for all night. Pure. */
-export function claimTelling(scene, { by, at, round }) {
+ *  vanished is out of time after three minutes, and after three of those it stops and says so: a round that cannot be told must not be paid for all night.
+ *  ✅ CCODE-946: and it is the preferred teller's first (`mayClaim`). Pure. */
+export function claimTelling(scene, { by, at, round, grace = TELLER_GRACE_S }) {
   const t = tableOf(scene), tries = (t.telling?.round === round ? num(t.telling.tries) : 0) + 1;
-  if (round !== t.round || !isMember(scene, by) || !needsTelling(scene) || !late(t, at)) return scene;
+  if (round !== t.round || !isMember(scene, by) || !needsTelling(scene) || !late(t, at) || !mayClaim(scene, by, at, grace)) return scene;
   if (tries > TRIES) return withTable(scene, { telling: null, failed: { by, at, why: `asked ${TRIES} times and nothing came back` } }, at);
   return withTable(scene, { telling: { by, at, round, tries } }, at);
 }

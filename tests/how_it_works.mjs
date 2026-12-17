@@ -47365,6 +47365,57 @@ console.log("\n── §629 · Last Gift reaches the recently dead, and a healin
     && ![gift.description, gift.notFor, gift.plainly, gift.tree[0].grants, gift.tree[0].cannot].some(t => /postpone death|end comes on time/.test(t)) && /healing draught/.test(gift.tree[0].grants) && /healing draught/.test(gift.plainly));
 }
 
+/* ═════ §630 — ONE GAME TELLS A SCENE (CCODE-946; Aevi's SPEC_party_cost §2; Erik, 12-16: "yes, build one teller per scene now") ═════
+ * Whichever game claimed first told the round, from its own character's history, so a change of teller stored the whole prompt again: 117,804 characters in Aevi's
+ * run, about 19¢ a round of three, and with three games polling a change was the usual case. The round now belongs first to the game that told the scene's last
+ * round (before any, the leader's); anybody else may claim it once it has been ready for the grace. */
+console.log("\n── §630 · one game tells a scene (CCODE-946) ──");
+{
+  const TB = await import("../engine/table.js");
+  const T0 = Date.parse("2026-12-16T20:00:00.000Z"), iso = (s) => new Date(T0 + s * 1000).toISOString();
+  const party = [{ characterId: "v", name: "Vell" }, { characterId: "u", name: "Usnea" }, { characterId: "s", name: "Silas" }];
+  const lock = (by, s) => ({ by, name: by, label: "acts", at: iso(s) });
+  const scene = (extra = {}) => ({ sceneId: "sc", party, leader: "v", table: { round: 2, rounds: [{ n: 1, by: "u", at: iso(-120), shared: "…" }], locks: { v: lock("v", 1), u: lock("u", 2), s: lock("s", 4) }, ...extra } });
+  check("§630: the preferred teller is the game that told the last round, else the leader, never somebody gone or played as away",
+    TB.preferredTeller(scene()) === "u" && TB.preferredTeller(scene({ rounds: [] })) === "v"
+    && TB.preferredTeller(scene({ awayPlayed: { u: { since: iso(3), by: "timeout" } } })) === "v"
+    && TB.preferredTeller({ ...scene({ rounds: [{ n: 1, by: "gone", at: iso(-1), shared: "…" }] }) }) === "v"
+    && TB.preferredTeller(scene({ awayPlayed: { u: { since: iso(3) }, v: { since: iso(3) } } })) === null);
+  check("§630: a round is ready from its latest choice, tell-now event or member played as away, and a line of chat doesn't move it",
+    TB.readySince(scene()) === iso(4) && TB.readySince(scene({ events: [{ by: "s", text: "x", at: iso(9), now: true }, { by: "s", text: "y", at: iso(30) }] })) === iso(9)
+    && TB.readySince(scene({ awayPlayed: { s: { since: iso(12) } } })) === iso(12) && TB.readySince(scene({ chat: [{ by: "v", text: "hi", at: iso(50) }] })) === iso(4));
+  const claim = (sc, by, s, grace) => TB.claimTelling(sc, { by, at: iso(s), round: 2, ...(grace != null ? { grace } : {}) });
+  check("§630: ⛔ the preferred game claims at once; another is refused until the round has waited the grace, and then may",
+    claim(scene(), "u", 5).table.telling?.by === "u" && !claim(scene(), "v", 5).table.telling && !claim(scene(), "v", 23).table.telling && claim(scene(), "v", 24).table.telling?.by === "v"
+      && claim(scene(), "v", 14, 10).table.telling?.by === "v" && TB.TELLER_GRACE_S === 20);
+  check("§630: …with nobody preferred it is first come, as before; and a preferred teller who claimed and vanished is still taken over after three minutes",
+    claim(scene({ awayPlayed: { u: { since: iso(3) }, v: { since: iso(3) } } }), "s", 5).table.telling?.by === "s"
+    && claim(scene({ telling: { by: "u", at: iso(5), round: 2, tries: 1 } }), "v", 100).table.telling?.by === "u"
+    && claim(scene({ telling: { by: "u", at: iso(5), round: 2, tries: 1 } }), "v", 186).table.telling?.by === "v");
+  // ── three games, polling every 7 seconds from their own offsets, on one scene file (a claim is a compare-and-swap, so they land one at a time) ──
+  const play = (sc, polls, gone = []) => {
+    const ticks = [];
+    for (const [by, off] of Object.entries(polls)) if (!gone.includes(by)) for (let s = off; s < 120; s += 7) ticks.push([s, by]);
+    ticks.sort((a, b) => a[0] - b[0]);
+    for (const [s, by] of ticks) { if (TB.needsTelling(sc) && TB.mayClaim(sc, by, iso(s))) { const n = claim(sc, by, s); if (n.table.telling) return { by, s }; } }
+    return null;
+  };
+  const offsets = [{ v: 4.5, u: 6.5, s: 5 }, { v: 4.1, u: 10.9, s: 4.6 }, { v: 6, u: 8, s: 7 }];
+  const held = offsets.map(o => play(scene(), o));
+  check("§630: ⛔ three games racing: whatever their poll offsets, the game that told the last round tells this one",
+    held.every(r => r?.by === "u"), JSON.stringify(held));
+  const gone = offsets.map(o => play(scene(), o, ["u"]));
+  check("§630: …and when that game has gone, another tells it once the grace is past, within one poll of it, and is the preferred teller from then on",
+    gone.every(r => r && r.by !== "u" && r.s >= 24 && r.s < 31)
+    && TB.preferredTeller(scene({ rounds: [{ n: 1, by: "u", at: iso(-120), shared: "…" }, { n: 2, by: gone[0].by, at: iso(40), shared: "…" }] })) === gone[0].by, JSON.stringify(gone));
+  // ── the wiring ──
+  const A = rd("app.js"), PJ = JSON.parse(rd("content/packs/core/rules/party.json"));
+  check("§630: the game asks `mayClaim` before it tries, passes the grace from the rules to the claim, and the preferred teller looks every 7 seconds",
+    /needsTelling\(sharedScene\) && !beingTold\(sharedScene\) && mayClaim\(sharedScene, character\.id, new Date\(\)\.toISOString\(\), tellerGrace\(\)\)\) await tellTheRound\(\);/.test(A)
+    && /claimTelling\(sc, \{ by: me\.id, at, round, grace: tellerGrace\(\) \}\)/.test(A) && /beingTold\(sharedScene\) \|\| preferredTeller\(sharedScene\) === character\.id\)\)\) return;/.test(A)
+    && PJ.tellerGraceSeconds === 20 && /tellerGraceSeconds/.test(PJ._doc));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

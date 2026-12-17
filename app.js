@@ -200,7 +200,7 @@ import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { ownPart, sheetPart, turnOfRound, leadLine } from "./engine/round.js";   // CCODE-776
-import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
+import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, preferredTeller, mayClaim, TELLER_GRACE_S, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, sameClock, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { STRANDS, isSplit, viewOf, inStrand, stepApart, walkTo, waitingToJoin, comeInNow, tellAndPart, hoursAhead, leavesTheOthers, nearBy, walkHours, meanwhileSince, setTrouble, elsewhere, strandsForGM } from "./engine/strands.js";   // CCODE-792: split up, stay a party
 import { STORY, keepMeanwhile, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore, scenesSoFar } from "./engine/story.js";   // CCODE-778: the story scrolls back
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.2";
+const APP_VERSION = "2.40.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7548,7 +7548,7 @@ async function leavePartyScene() {
 
 async function pollPartyScene() {
   if (!character?.sharedSceneId || (busy && !_telling)) return;
-  if (Date.now() - _lastLook < 19000 && !(tableOn() && (myLock() || mySays().length || needsTelling(sharedScene) || beingTold(sharedScene)))) return;
+  if (Date.now() - _lastLook < 19000 && !(tableOn() && (myLock() || mySays().length || needsTelling(sharedScene) || beingTold(sharedScene) || preferredTeller(sharedScene) === character.id))) return;   // CCODE-946: the preferred teller looks every 7 seconds, so the others' grace is never spent waiting on a game that is there
   _lastLook = Date.now();
   const me = character, before = sharedScene, remote = myStrand(await fetchScene(character.sharedSceneId), me.id);
   if (!remote || character !== me || remote.sceneId !== me.sharedSceneId) return;
@@ -8230,15 +8230,16 @@ async function tableTurn() {
     const at = new Date().toISOString(), minutes = awayAfter();
     if (overdue(sharedScene, { at, minutes }).length) { await writeTable(sc => overdue(sc, { at, minutes }).reduce((s, id) => playAway(s, id, { by: "timeout", at }), sc)); renderPartyPanel(); }
   }
-  if (tableOn() && !activeEnc() && keepsPartyTime(character, sharedScene) && needsTelling(sharedScene) && !beingTold(sharedScene)) await tellTheRound();
+  if (tableOn() && !activeEnc() && keepsPartyTime(character, sharedScene) && needsTelling(sharedScene) && !beingTold(sharedScene) && mayClaim(sharedScene, character.id, new Date().toISOString(), tellerGrace())) await tellTheRound();   // CCODE-946: the preferred teller's first
 }
+const tellerGrace = () => { const g = Number(CONTENT.rules?.party?.tellerGraceSeconds); return Number.isFinite(g) && g >= 0 ? g : TELLER_GRACE_S; };
 /** ⛔ ONE CLIENT ASKS FOR THE ROUND. The claim, the telling and its landing are each a compare-and-swap on the scene file, so two who try make one call between them. */
 async function tellTheRound() {
   const me = character, round = tableOf(sharedScene).round, at = new Date().toISOString();
   _telling = true; busy = true;
   let next = null;
   try {
-    const claimed = await writeTable(withMyPart(sc => claimTelling(sc, { by: me.id, at, round })));
+    const claimed = await writeTable(withMyPart(sc => claimTelling(sc, { by: me.id, at, round, grace: tellerGrace() })));
     if (character !== me || !claimed || !isTeller(claimed, { by: me.id, at, round })) return;
     if (onPlayScreen()) redrawPlay(); else renderPartyPanel();
     const t = tableOf(claimed), told = { locks: Object.fromEntries(Object.entries(t.locks).map(([id, l]) => [id, l.at])), events: t.events.map(e => e.at) };

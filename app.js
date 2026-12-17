@@ -193,7 +193,7 @@ import { addAssignment, delegationRefusal, activeDelegates, MISSION_KINDS, MISSI
 import { setArcFate } from "./engine/latentarcs.js"; // SNG-191 §7: the player closing a surfaced arc (the handled/resolved fate)
 import { parseGambitSteps, assessGambit, adaptationPointsFor, executeGambit, rerollStep, gambitResolutionForGM } from "./engine/gambit.js";
 import { spectrumIdsOf, cleanAxes, driftAlignment } from "./engine/spectrum.js";   // CCODE-436: the twelve, and the one door into the fingerprint
-import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canGiveBack, giveBackCraft, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
+import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canGiveBack, giveBackCraft, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, senseSlotFor, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
 import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, fullerFacts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.5";
+const APP_VERSION = "2.44.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12055,7 +12055,10 @@ function renderCreate() {
     // SNG-192 §1: the by-right starter kit is computed HERE, not silently at commit, so a pick can never be
     // wasted on a craft the character already gets free. Grants are shown as a non-spendable group and
     // EXCLUDED from the choosable pool. (Recomputed on every entry, so a late attribute change is honoured.)
-    const grantIds = nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex);
+    // ⛔ CCODE-1104 (R3): one sense craft from the primary domain, chosen here; the people's own unless they take another (the three with none: the domain's first)
+    const sense1104 = senseSlotFor({ domains: state.domains, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex);
+    state.senseChoice = sense1104.pool.length ? (sense1104.pool.includes(state.senseChoice) ? state.senseChoice : (sense1104.own || sense1104.pool[0])) : null;
+    const grantIds = nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin, senseChoice: state.senseChoice }, CONTENT.rules, CONTENT.traditionIndex);
     const grantSet = new Set(grantIds);
     const choosable = creationChoosable(state, grantSet);
     state.abilities = state.abilities.filter(id => choosable.some(a => a.id === id)).slice(0, maxAbilities());
@@ -12109,7 +12112,9 @@ function renderCreate() {
       <p class="hint" style="margin-bottom:10px">Choose <strong>${maxAbilities()}</strong>. Nothing is barred. Your own people, their kin and the Valley's folk arts are the near ground. Anything further is a <em>reach</em>, and it is yours to take. The people opposite yours (your <strong>antipode</strong>) are the furthest reach of all.</p>
       ${grantIds.length ? `<div class="sys-group"><div class="sys-label">Yours by right of being ${esc(traditionLabel(state.domains?.primary || state.nativeTradition || state.origin))}</div>
         <p class="hint" style="margin:0 0 6px">Already yours — you don't spend a pick on these.</p>
-        <div class="opt-row">${grantIds.map(id => { const g = fullCatalog()[id]; return g ? `<span class="opt" style="opacity:.6;cursor:default;border-style:dashed" title="${abTitle(g)}">✓ ${esc(g.name)}</span>` : ""; }).join("")}</div></div>` : ""}
+        ${sense1104.pool.length > 1 ? `<p class="hint" style="margin:0 0 4px"><strong>Your sense</strong>: how you take in the world, one of ${esc(sense1104.domain)}'s ways of perceiving.${sense1104.own ? " Your people's own is chosen to start; take another if it suits you better." : " Your people have none of their own, so choose one."} It costs energy to use, like any craft.</p>
+        <div class="opt-row" style="margin-bottom:6px">${sense1104.pool.map(id => { const g = fullCatalog()[id]; return g ? `<button class="opt ${state.senseChoice === id ? "selected" : ""}" data-sense="${esc(id)}" title="${abTitle(g)}">${esc(g.name)}${id === sense1104.own ? ` <span class="hint" style="opacity:.75">(your people's)</span>` : ""}</button>` : ""; }).join("")}</div>` : ""}
+        <div class="opt-row">${grantIds.filter(id => !(sense1104.pool.length > 1 && id === state.senseChoice)).map(id => { const g = fullCatalog()[id]; return g ? `<span class="opt" style="opacity:.6;cursor:default;border-style:dashed" title="${abTitle(g)}">✓ ${esc(g.name)}</span>` : ""; }).join("")}</div></div>` : ""}
       ${archetypes.length ? `<div class="sys-group"><div class="sys-label">A shape to start from — optional, a lens not a class</div>
         <div class="opt-row">${archetypes.map(a => `<button class="opt ${state.archetype === a.archetype ? "selected" : ""}" data-arch="${esc(a.archetype)}" title="${esc(a.whatItIsHere)}">${esc(a.archetype)}</button>`).join("")}</div>
         ${selectedArch ? `<p class="hint" style="margin-top:6px">${esc(selectedArch.whatItIsHere)} <em>${esc(selectedArch.signature)}</em> The suggestions below lean toward this shape now — change any, or click ${esc(selectedArch.archetype)} again to clear.</p>` : `<p class="hint" style="margin-top:4px">Pick a shape — Magus, Shadow, Seer, Warden… — to see a build lean your way, or ignore it and choose freely.</p>`}</div>` : ""}
@@ -12139,6 +12144,7 @@ function renderCreate() {
     };
     for (const b of app.querySelectorAll("[data-ab]")) b.onclick = () => togglePick(b.dataset.ab);
     for (const g of app.querySelectorAll("[data-cwnode]")) g.onclick = () => togglePick(g.dataset.cwnode);
+    for (const b of app.querySelectorAll("[data-sense]")) b.onclick = () => { state.senseChoice = b.dataset.sense; renderAbilityStep(); };   // CCODE-1104
     // SNG-192 §4: the archetype lens toggles — it biases the suggestions, never touches the picks (never locks).
     for (const b of app.querySelectorAll("[data-arch]")) b.onclick = () => {
       state.archetype = (state.archetype === b.dataset.arch) ? null : b.dataset.arch;
@@ -12377,6 +12383,7 @@ function renderCreate() {
       worldState: { ...initWorldState(1), updatesToldTo: APP_VERSION },   // CCODE-439: a new character is current, and is not told of an update
       // SNG-055: the domains chosen on the great circle (what this character can ever learn)
       domains: (state.domains && state.domains.primary) ? { ...state.domains } : null,
+      senseChoice: state.senseChoice || undefined,   // CCODE-1104 (R3): the sense they chose, which the by-right grant reads
       // SNG-193b: each practised domain starts at its tradition's pure/root school (the orthodoxy). A
       // teacher or a hard turning (adoptSchool, story-gated) can move it to an augmented school, which
       // shifts that craft's best-ground — the whole point of §3.3.
@@ -12784,7 +12791,8 @@ function renderCreate() {
   function finishPrologue() {
     const reconciled = reconcileStartingAbilities(state.prologue.granted || [], state.domains, CONTENT.abilities, CONTENT.traditionIndex), { grantedFromPrimary } = reconciled;
     // ⛔ CCODE-939 (P57): the opening starts where the other door does, at two counted crafts; what is the character's by right takes no room
-    const free939 = new Set(nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex));
+    { const s = senseSlotFor({ domains: state.domains, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex); if (!s.pool.includes(state.senseChoice)) state.senseChoice = s.own || s.pool[0] || null; }   // CCODE-1104: the opening gives their people's sense
+    const free939 = new Set(nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin, senseChoice: state.senseChoice }, CONTENT.rules, CONTENT.traditionIndex));
     const { abilities, left: left939, faded: faded939 } = withinTheStartingCap(reconciled, { free: free939, cap: maxAbilities(), primary: state.domains?.primary || null, catalog: CONTENT.abilities, index: CONTENT.traditionIndex });
     const grandfathered = reconciled.grandfathered.filter(id => abilities.includes(id));
     state.abilities = abilities;

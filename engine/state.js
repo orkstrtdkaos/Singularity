@@ -496,6 +496,7 @@ export async function loadContent() {
   if (combinationRecipes) rules.combinationRecipes = combinationRecipes;
   rules.traditionNativeGrants = nativeGrants.traditionNativeGrants || {};
   rules.grantCap = nativeGrants.grantCap ?? 5;
+  rules.senseByDomain = nativeGrants.senseByDomain || {};   // CCODE-1104 (R3): the senses a primary domain offers at creation
   // SNG-263: the craft-mechanics config rides the rules bag so battleRound reads it off a value it already
   // carries — adding it as a battleRound OPTION would have to survive skillBattleRound's hand-built call,
   // and seam_battle_round_options records four separate times an option was silently dropped there.

@@ -10,7 +10,7 @@
 import { applyLadderGrants, applyLadderBonuses } from "./ladder.js";
 import { slugify } from "./quests.js";
 import { meetsLearnGate, meetsRank3Gate, atCapacity, skillPointCost, learnPointCost, rankExpression, forkPending, abilityTier, tierPrice, isPrecursorArt } from "./skilltree.js";
-import { domainAccess, traditionOf, isFolkTradition, antipodeOf, isPoleTradition, STATION_CEILING } from "./traditions.js";
+import { domainAccess, traditionOf, isFolkTradition, antipodeOf, isPoleTradition, STATION_CEILING, domainOfTradition } from "./traditions.js";
 import { standingWithPeople } from "./reputation.js";
 import { trainerFor } from "./company.js";
 import { smartClamp } from "./namematch.js"; // SNG-152
@@ -268,10 +268,37 @@ export function nativeGrantIdsFor(character, rules, traditionIndex = null) {
   for (const k of ["mental", "physical", "practical", "social"]) { const v = attrs[k] ?? 0; if (v > best) { best = v; leanKey = k; } }
   const out = [];
   const push = id => { if (id && !out.includes(id)) out.push(id); };
-  for (const a of table.anchors || []) push(a);                 // anchors: always, by right
+  for (const a of senseInAnchors(character, rules, table, traditionIndex)) push(a);   // anchors: always, by right (CCODE-1104: with the sense they chose)
   for (const a of (table.byLean?.[leanKey] || [])) push(a);     // lean-matched basics
   if (out.length < cap) for (const a of (table.byLean?.mental || [])) { if (out.length >= cap) break; push(a); } // fill from the caster spine
   return out.slice(0, cap);
+}
+
+/** ⛔ CCODE-1104 (R3, Erik 2026-08-31; the one list's D1): THE SENSE IS CHOSEN. HOW_IT_WORKS §1b promised a forced pick of one Tier-1 sense craft
+ *  from any sect in the primary domain, and creation had no such step: each people was handed its own. The ruling's table is `rules.senseByDomain`.
+ *  → { domain, own, pool }: `own` is the people's own sense (the anchor in the pool), or null for the three peoples with none. Pure. */
+export function senseSlotFor(character, rules, traditionIndex = null) {
+  const primary = character?.domains?.primary || character?.nativeTradition || character?.origin;
+  const domain = primary && traditionIndex ? domainOfTradition(primary, traditionIndex) : null;
+  const pool = Array.isArray(rules?.senseByDomain?.[domain]) ? [...rules.senseByDomain[domain]] : [];
+  const own = (rules?.traditionNativeGrants?.[primary]?.anchors || []).find(a => pool.includes(a)) || null;
+  return { domain, own, pool };
+}
+
+/** The anchors with the sense the character chose in place of their people's own. A choice is kept only from the same domain's list as the
+ *  people's own sense (or, for a people with none, the primary's domain when the index is at hand); anything else changes nothing, so a save
+ *  with no choice, or a choice from elsewhere, is granted what it always was. A people with no sense of its own takes the chosen one first. */
+function senseInAnchors(character, rules, table, traditionIndex) {
+  const anchors = [...(table?.anchors || [])], sc = character?.senseChoice;
+  if (!sc || anchors.includes(sc)) return anchors;
+  const lists = Object.values(rules?.senseByDomain || {}).filter(Array.isArray), home = lists.find(l => l.includes(sc));
+  if (!home) return anchors;
+  const own = anchors.find(a => home.includes(a));
+  if (own) return anchors.map(a => (a === own ? sc : a));
+  if (anchors.some(a => lists.some(l => l.includes(a)))) return anchors;           // their own sense is of another domain: the choice is not theirs to make
+  const primary = character?.domains?.primary || character?.nativeTradition || character?.origin, dom = traditionIndex ? domainOfTradition(primary, traditionIndex) : null;
+  if (dom && !(rules.senseByDomain[dom] || []).includes(sc)) return anchors;
+  return [sc, ...anchors];
 }
 
 /** Grant any MISSING primary-tradition native basics at rank 1. Law 14: only ADDS — never lowers an

@@ -49567,6 +49567,41 @@ console.log("\n── §738 · a move or a new scene keeps the character's tier 
   check("§738: in one place in one scene nothing is taken again, as before", S.sceneTiers(parts("the crossing"), {}, [], a.held, { key: "vell", where: "crossing" }).taken.length === 0);
 }
 
+/* ═════ §739 — THE SENSE IS CHOSEN AT CREATION (CCODE-1104; R3, Erik 2026-08-31; the one list's D1) ═════
+ * HOW_IT_WORKS §1b promised a forced pick of one Tier-1 sense craft from any sect in the primary domain, and creation had no such step: each people
+ * was handed its own. The ruling's table is `rules.senseByDomain`; the people's own sense is chosen unless the player takes another, and a save with
+ * no choice is granted what it always was. */
+console.log("\n── §739 · the sense is chosen at creation (CCODE-1104) ──");
+{
+  const { loadContentHeadless: lch739 } = await import("./headless_content.mjs");
+  const C739 = await lch739(), P739 = await import("../engine/progression.js"), T739 = await import("../engine/traditions.js");
+  const rules = C739.rules, idx = C739.traditionIndex, cat = C739.abilities, rd739 = rd;
+  const v2 = JSON.parse(rd739("content/packs/core/rules/traditions_v2.json")).traditions;
+  const doms = Object.keys(v2), sb = rules.senseByDomain || {};
+  check("§739: ⛔ every domain offers at least one sense, and every sense named is a Tier-1 craft of that domain",
+    doms.length === 14 && doms.every(d => Array.isArray(sb[d]) && sb[d].length) && doms.every(d => sb[d].every(id => cat[id]?.tier === 1 && T739.domainOfTradition(cat[id].tradition, idx) === d)),
+    JSON.stringify(doms.filter(d => !(sb[d] || []).every(id => cat[id]?.tier === 1 && T739.domainOfTradition(cat[id]?.tradition, idx) === d))));
+  const um = { domains: { primary: "umbral" }, attributes: { mental: 3 } }, slot = P739.senseSlotFor(um, rules, idx);
+  check("§739: an umbral's sense is one of the Dark's four, and their people's own is darksight", slot.domain === "Dark" && slot.own === "darksight" && slot.pool.length === 4 && slot.pool.includes("see_the_made_thing"), JSON.stringify(slot));
+  const before = P739.nativeGrantIdsFor(um, rules, idx), took = P739.nativeGrantIdsFor({ ...um, senseChoice: "see_the_made_thing" }, rules, idx);
+  check("§739: ⛔ a sense taken in place of their people's own is granted by right in its place, and the kit is no bigger",
+    before.includes("darksight") && took.includes("see_the_made_thing") && !took.includes("darksight") && took.length === before.length, JSON.stringify([before, took]));
+  check("§739: ⛔ a save with no choice, or a choice from another domain, is granted what it always was",
+    JSON.stringify(P739.nativeGrantIdsFor({ ...um, senseChoice: "lifesense" }, rules, idx)) === JSON.stringify(before) && JSON.stringify(P739.nativeGrantIdsFor({ ...um, senseChoice: "lifesense" }, rules)) === JSON.stringify(before));
+  const ve = { domains: { primary: "verist" }, attributes: { mental: 3 } }, vslot = P739.senseSlotFor(ve, rules, idx), vNo = P739.nativeGrantIdsFor(ve, rules, idx), vYes = P739.nativeGrantIdsFor({ ...ve, senseChoice: "the_plain_seeing" }, rules, idx);
+  check("§739: a people with no sense of its own (the verists) takes the one chosen first, within the cap; without a choice, nothing changes",
+    vslot.own === null && vslot.domain === "Light" && vYes[0] === "the_plain_seeing" && vYes.length <= rules.grantCap && !vNo.includes("the_plain_seeing") && !P739.nativeGrantIdsFor({ ...ve, senseChoice: "darksight" }, rules, idx).includes("darksight"), JSON.stringify([vNo, vYes]));
+  const c = { domains: { primary: "umbral" }, attributes: { mental: 3 }, senseChoice: "felt_room", abilities: [] };
+  P739.applyNativeGrants(c, rules, idx);
+  check("§739: what is granted at creation reads the choice", c.abilities.some(a => a.abilityId === "felt_room" && a.native) && !c.abilities.some(a => a.abilityId === "darksight"), JSON.stringify(c.abilities.map(a => a.abilityId)));
+  const A = rd739("app.js");
+  check("§739: ⛔ the craft step shows the sense as a choice, the people's own chosen, and the character keeps what was chosen; the opening gives their people's",
+    /const sense1104 = senseSlotFor\(/.test(A) && /data-sense="\$\{esc\(id\)\}"/.test(A) && /state\.senseChoice = b\.dataset\.sense; renderAbilityStep\(\);/.test(A)
+    && /senseChoice: state\.senseChoice \|\| undefined,/.test(A) && (A.match(/origin: state\.origin, senseChoice: state\.senseChoice \}/g) || []).length === 2
+    && /if \(!s\.pool\.includes\(state\.senseChoice\)\) state\.senseChoice = s\.own \|\| s\.pool\[0\] \|\| null;/.test(A)
+    && /"senseChoice": \{ "type": \["string", "null"\]/.test(rd739("schemas/character.schema.json")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

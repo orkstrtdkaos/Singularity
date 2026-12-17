@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–68; last 2026-12-17 02:37 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–69; last 2026-12-17 04:31 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,7 +71,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen; every creation door says what it's waiting for (F395, F396, F397, F403) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168).** S68: brought up to date with main, F403 added; the other 34 suites are green; looked at headless at 1264, 768 and 390 px. The next run merges it once main is green |
+| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen; every creation door says what it's waiting for; the quest counts the food you carry; the pack's names whole, and an item's card by keyboard (F395 to F397, F403 to F406) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168), and CI's `test` with it.** S69: brought up to date with main, F404 to F406 added; smoke green, `how_it_works` that one failure; looked at headless at 1264, 768 and 390 px. The next run merges it once main is green |
 | main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ◐ S67, live: the dark tick boxes ✅; ⬜ the news staying after a tick |
 | 2.40.13, 2.40.14 | CCODE-964, 965: pictures say what is there and how tall people are; a place is painted the way its people paint | ⬜ Pictures are off in these runs. The eight painters are Aevi's to write (C) |
 | 2.40.12 | CCODE-963: a legend's death has one picture, for everyone | ⬜ Needs a real death, with pictures on |
@@ -320,6 +320,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### A. Waiting on Erik (decisions)
 
 - **Maren's purse (Session 66):** it shows 8 old coin; four were handed back to Aubade in the story and never left (F388). May I put it right (8 → 4), or leave it until P162 is built? She won't spend them meanwhile.
+- **U69 (Session 69): do points buy depth, or not?** Level Up says "Depth comes from using a craft, never from points", and the panel beside the story sells "train to rank 2 — 1 point" (your R17 price), in one tap with no way back. I'd keep the training and change the words: "At capacity for new crafts. A point can still train one you have, or keep it for the next level", offered on Level Up too, with the same "give it back" a new craft gets.
 - **U68 (Session 65): is a friend easier to ask along, too?** Asking Motet, an ally, to walk part of the way was 73, with nothing in it for who she is to Maren. You gave +30 for asking a friend to do something; I'd give an invitation the same.
 - ~~**P154's sizes**~~ ruled 12-16 and built in 2.39.50; ✅ live, S65.
 - **The prices of the 107 crafts 2.30.0 unlocked.**
@@ -363,6 +364,11 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 69 (2.40.14, Maren); details in the log. Nothing new comes before P168, then P164 and P170.**
+- **P172 / F408 (P3; Level Up):** a suggestion names the better of a craft's two hands, not the one that does what it's sold for.
+- **P170 (P1), one more door:** "Consume" eats the whole ten days' bag for 15 energy.
+- **P164, P159, P106:** each seen again. **P156:** answered right, once.
 
 **From Session 68 (2.40.14, Maren); details in the log, rows P164, P109 and P169 to P171. P168 below still comes first, then P164: she can't take the road until it ships.**
 - **P164 / F402 (P1; with Session 67's row):** the GM, asked to put the hire on the road, says it's already on record and that it can't. It can; its instructions never name `passageOps`.

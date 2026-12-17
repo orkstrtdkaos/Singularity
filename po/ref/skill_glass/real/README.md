@@ -51,5 +51,16 @@ The Ashwardens' and the Somatics' seats have no record with a written look, so n
 
 ## Craft pictures
 
-`craft_*.jpg` are the four approved power references the shared canon holds for crafts (Answered Motion, Answered Prayer, Forced Bloom, Kindle). No other craft has a picture yet.
+`craft_<craft id>.jpg`, 175 of them, shrunk for the prototype (256 across; the Ashwardens' 384). Three sources:
 
+- **4 approved power references** the shared canon holds (Answered Motion, Answered Prayer, Forced Bloom, Kindle). Where a save also had one of these, the approved one was kept.
+- **162 from players' saves** (12-17 [A]). Every save's `abilityImages` was read, and each stored picture was fetched from the art service. Fetching a stored picture draws nothing. Saves that keyed a picture by a craft's old id were matched through the craft's `_idWas`. Two addresses answered 403 and were dropped. Ids that are in no catalogue today (Barkskin, Root Reach, Quick Wall and the like) were dropped.
+- **9 drawn 12-17 at Erik's word** ("Let's do the craft pictures for death"): Wither, Draw Down, Grey Road, Calling Back, Kept Vigil, Deathsense, Bone Lance, Deathless, The Unfinished. Each address was built by the game's own `ensureImage` for a craft, with the Ashwardens' written aesthetic and rating level 2, and asked for once from a page on localhost, the same way as the seats above. They have not been through the Author page.
+
+**Left out on purpose, six:** Body-Read, Perfect Motion, Steady Hands, Majesty, Prism Sight, Chord of Mending. The saved pictures show an unclothed figure. They were drawn at their player's own rating, and this file can be opened by anyone.
+
+**24 of the Ashwardens' 25 crafts have a picture.** The one without is `dread`, whose name is about to change (Q59); its picture should be asked for under its new name.
+
+**For Erik's eye, from the saves:** True Account's picture is a modern desk object, Palework's is a bare grey figure in a doorway, and Kept Breath's is a bride in white. None of the three reads as Ashwarden. They are in the prototype as the saves have them.
+
+Per people, pictures over crafts: Ashwardens 24/25, Marchers 21/26, Abyssal 18/23, Lattice 12/26, Masons 9/21, Seraphic 9/24, Rootkin 8/24, Enginewrights 8/12, Veilwrights 6/16, Unmakers 6/13, Verists 5/13, Blazeborn 5/24, Threnodists 5/20, Numinous 5/13, and four or fewer for the rest.

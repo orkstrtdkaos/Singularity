@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <input id="q" placeholder="Find a craft" autocomplete="off" aria-label="Find a craft">
   <button id="mine" aria-pressed="false"></button>
   <button id="opp" style="display:none"></button>
+  <button id="home" style="display:none">Re-centre</button>
   <span id="hint">Drag to turn the glass. Tap a people to go there.</span>
 </div>
 <script>
@@ -88,31 +89,39 @@ const PROF = {
   numinous: (s) => .56 * ss(.1, 1, s) + .04 * Math.sin(s * 10),
 };
 const T = DATA.traditions, TBY = {};
-T.forEach((t, i) => { t.i = i; if (/\{\{/.test(t.seat || "")) t.seat = t.id === "ashwarden" ? "Greypool" : "the seat"; t.th = t.bearing / 360 * TAU; t.hsl = HSL[t.id] || [200, 40, 70]; TBY[t.id] = t; t.crafts = []; });
+T.forEach((t, i) => { t.i = i; if (/\{\{/.test(t.seat || "")) t.seat = t.id === "ashwarden" ? "Greypool" : "the seat"; t.th = t.bearing / 360 * TAU; t.hsl = HSL[t.id] || [200, 40, 70]; TBY[t.id] = t; t.crafts = []; t.kids = t.kids || []; t.greats = t.greats || []; t.foots = t.foots || []; });
 const col = (t, a = 1, dl = 0, ds = 0) => `hsla(${t.hsl[0]},${clamp(t.hsl[1] + ds, 0, 100)}%,${clamp(t.hsl[2] + dl, 0, 100)}%,${a})`;
 /** A point on a people's walk. s runs 0 (the city gate) to 1 (the seat). lat moves across the plate. */
-const OPEN = { t: null, f: 0 };   // the plate that is chosen, and how far it has opened
+const OPEN = { t: null, f: 0 }, BELOW = new Set(["ashwarden", "enginewright", "rootkin", "seraphic"]);   // peoples with work under their own ground: their ground is drawn thin enough to see through   // the plate that is chosen, and how far it has opened
+const WEDGE = TAU / 48, TABLE = 2.5;   // half a plate's angle in the whole world; and how far across (per unit of lat) the chosen plate opens
+function across(t, rho, lat, e) { const c = Math.cos(t.th), sn = Math.sin(t.th), a = t.th + lat, d = lat * TABLE * (.3 + .7 * ss(.15, .4, rho)); return [lerp(rho * Math.cos(a), rho * c - d * sn, e), lerp(rho * Math.sin(a), rho * sn + d * c, e)]; }
 function walk(t, s, lat = 0, lift = 0, e = (OPEN.t === t ? OPEN.f : 0)) {
-  const th = t.th + lat * (1 + 1.6 * e), f = PROF[t.id], y = f ? f(s) : RISE[t.layer] * ss(0.12, 1, s), yEnd = f ? f(1) : RISE[t.layer];
-  const rho = 0.17 + (Math.min(0.92, Math.sqrt(Math.max(0.2, 0.96 - yEnd * yEnd))) - 0.17) * s;
-  return [rho * Math.cos(th), y + lift + 0.012, rho * Math.sin(th)];
+  const f = PROF[t.id], y = f ? f(s) : RISE[t.layer] * ss(0.12, 1, s), yEnd = f ? f(1) : RISE[t.layer];
+  const rho = 0.17 + (Math.min(0.92, Math.sqrt(Math.max(0.2, 0.96 - yEnd * yEnd))) - 0.17) * s * (1 + 0.45 * e);
+  const p = across(t, rho, lat, e); return [p[0], y + lift + 0.012, p[1]];
 }
 const DARKFN = new Set(["strike", "break", "hinder", "deceive", "command", "bind", "conceal"]), BUILDFN = new Set(["make", "mend", "empower", "shield", "sustain", "ward"]), DIGFN = new Set(["break", "strike", "open", "bind", "hinder", "track"]);
 const shadowOf = (c) => (c.f === "HARM" ? 2 : 0) + (c.fn || []).filter(x => DARKFN.has(x)).length;
 /** How far above or below its people's walk a craft sits. Most ride just over it. Some peoples have a hidden side. */
 function placeOf(t, c, j) {
-  const base = [0.075, 0.018, 0.135][c.lane];
-  if (t.id === "seraphic" && c.sh >= 2) { c.dark = true; return -(0.1 + c.lane * 0.035); }                  // the Orders' hidden dark: under the stair, in its shadow
-  if (t.id === "ashwarden" && c.sh >= 2 && c.s < 0.6) { c.dark = true; return -(0.17 + c.lane * 0.045); }   // what the Ashwardens do below ground
-  if (t.id === "rootkin" && c.sh >= 2) { c.rooty = true; return -(0.085 + c.lane * 0.04); }                                 // thorn and strangling root: under the moss
-  if (t.id === "enginewright") { const up = (c.fn || []).filter(x => BUILDFN.has(x)).length, dn = (c.fn || []).filter(x => DIGFN.has(x)).length, dir = up > dn ? 1 : dn > up ? -1 : (j % 2 ? 1 : -1); c.dir = dir; return dir * (0.07 + 0.2 * c.s + c.lane * 0.03); }
+  const base = 0.03 + c.lane * 0.014;
+  if (t.id === "seraphic" && c.sh >= 2) { c.dark = true; return -(0.1 + c.lane * 0.02); }                  // the Orders' hidden dark: under the stair, in its shadow
+  if (t.id === "ashwarden" && c.sh >= 2 && c.s < 0.6) { c.dark = true; return -(0.17 + c.lane * 0.02); }   // what the Ashwardens do below ground
+  if (t.id === "rootkin" && c.sh >= 2) { c.rooty = true; return -(0.085 + c.lane * 0.02); }                                 // thorn and strangling root: under the moss
+  if (t.id === "enginewright") { const up = (c.fn || []).filter(x => BUILDFN.has(x)).length, dn = (c.fn || []).filter(x => DIGFN.has(x)).length, dir = up > dn ? 1 : dn > up ? -1 : (j % 2 ? 1 : -1); c.dir = dir; return dir * (0.07 + 0.2 * c.s + c.lane * 0.02); }
   return base;
 }
 const SAYS = { HARM: "strikes", PROTECT: "shields", RESTORE: "mends", MOVE: "moves", INFLUENCE: "sways a mind", KNOW: "reveals", SHAPE: "reshapes", SUSTAIN: "holds steady" };
 const C = DATA.crafts, CBY = {}, HEARTH = [];
 C.forEach((c, i) => { c.i = i; CBY[c.id] = c; const t = TBY[c.tr]; if (t) t.crafts.push(c); else HEARTH.push(c); });
-T.forEach(t => { const rows = [1, 2, 3, 4, 5].map(tier => t.crafts.filter(c => c.t === tier).sort((a, b) => a.n < b.n ? -1 : 1)), wsum = rows.reduce((a, r) => a + r.length + 1.2, 0); let at = 0.04; t.band = {};
-  rows.forEach((row, k) => { const w = (row.length + 1.2) / wsum * 0.9, b = [at + 0.012, at + w - 0.012]; t.band[k + 1] = b; at += w; row.forEach((c, j) => { c.s = lerp(b[0], b[1], (j + 0.5) / row.length); c.lane = j % 3; c.lat = (c.lane - 1) * 0.085; c.sh = shadowOf(c); c.dy = placeOf(t, c, j); c.pos = walk(t, c.s, c.lat, c.dy); }); });
+const FOOT0 = .05, FOOT1 = .28;   // where a people's foothills sit on its walk, when it has any
+T.forEach(t => { t.crafts.forEach(c => { c.foot = c.at ? t.foots.findIndex(f => c.at.includes(f.id)) : -1; });
+  const wt = t.foots.map((f, n) => t.crafts.filter(c => c.foot === n).length * .5 + 2), wall = wt.reduce((a, b) => a + b, 0); let f0 = FOOT0;
+  t.foots.forEach((f, n) => { const own = t.crafts.filter(c => c.foot === n).sort((a, b) => a.n < b.n ? -1 : 1), per = Math.max(1, Math.ceil(own.length / 2)); f.s0 = f0; f.s1 = f0 + (FOOT1 - FOOT0) * wt[n] / wall - .012; f0 = f.s1 + .012; f.n = own.length;
+    own.forEach((c, j) => { const row = Math.floor(j / per), cj = j % per; c.s = lerp(f.s0 + .022, f.s1 - .022, (cj + .5) / per); c.lane = row; c.lat = own.length <= per ? 0 : (row ? .05 : -.05); c.sh = shadowOf(c); c.dy = .05 + row * .012; c.pos = walk(t, c.s, c.lat, c.dy); }); });
+  const rows = [1, 2, 3, 4, 5].map(tier => t.crafts.filter(c => c.t === tier && c.foot < 0).sort((a, b) => a.n < b.n ? -1 : 1)), wsum = rows.reduce((a, r) => a + Math.ceil(r.length / 3) + 1.2, 0), at0 = t.foots.length ? FOOT1 + .03 : 0.04; let at = at0; t.band = {};
+  rows.forEach((row, k) => { const L = row.length <= 3 ? Math.max(1, row.length) : row.length <= 15 ? 3 : 4, cols = Math.max(1, Math.ceil(row.length / L)), w = (Math.ceil(row.length / 3) + 1.2) / wsum * (0.95 - at0), b = [at + 0.014, at + w - 0.014]; t.band[k + 1] = b; at += w;
+    row.forEach((c, j) => { c.s = lerp(b[0], b[1], (Math.floor(j / L) + 0.5) / cols); c.lane = j % L; c.lat = (c.lane - (L - 1) / 2) * (L > 3 ? 0.062 : 0.08); c.sh = shadowOf(c); c.dy = placeOf(t, c, j); c.pos = walk(t, c.s, c.lat, c.dy); }); });
   let lo = 0, hi = 0; for (let j = 0; j <= 20; j++) { const y = walk(t, j / 20)[1]; lo = Math.min(lo, y); hi = Math.max(hi, y); } t.crafts.forEach(c => { lo = Math.min(lo, c.pos[1]); hi = Math.max(hi, c.pos[1]); }); t.lo = lo; t.hi = hi; });
 HEARTH.forEach((c, j) => { const a = j / Math.max(1, HEARTH.length) * TAU; c.pos = [0.075 * Math.cos(a), 0.05, 0.075 * Math.sin(a)]; c.s = 0; });
 T.forEach(t => { const r = DATA.roads.slice().sort((a, b) => Math.abs(((a.bearing - t.bearing + 540) % 360) - 180) - Math.abs(((b.bearing - t.bearing + 540) % 360) - 180))[0]; t.road = r; });
@@ -133,8 +142,7 @@ function flyTo(to, ms = 1250, then = null) {
   const from = { ...cam }; let dy = to.yaw - from.yaw; dy = ((dy + Math.PI) % TAU + TAU) % TAU - Math.PI; to = { ...to, yaw: from.yaw + dy };
   fly = { from, to, t0: performance.now(), ms: reduce ? 1 : ms, then };
 }
-const plateDist = () => F * 0.8 / (W * (W > 720 ? 0.6 : 0.92));
-const plateCam = (t) => { const a = walk(t, 0, 0, 0, 1), b = walk(t, 1, 0, 0, 1), tall = t.hi - t.lo + 0.3; return { yaw: t.th, pitch: tall > 0.6 ? 0.16 : 0.3, dist: Math.max(plateDist(), F * tall / (H * 0.74)), tx: (a[0] + b[0]) / 2, ty: (t.lo + t.hi) / 2 + 0.03, tz: (a[2] + b[2]) / 2, focus: 1 }; };
+const plateCam = (t) => { const a = walk(t, 0, 0, 0, 1), b = walk(t, 1, 0, 0, 1), tall = t.hi - t.lo + 0.3, len = Math.hypot(b[0] - a[0], b[2] - a[2]); return { yaw: t.th, pitch: tall > 0.6 ? 0.24 : 0.5, dist: Math.max(F * len * 1.16 / (W * (W > 720 ? 0.6 : 0.92)), F * tall / (H * 0.74)), tx: (a[0] + b[0]) / 2, ty: (t.lo + t.hi) / 2 + 0.03, tz: (a[2] + b[2]) / 2, focus: 1 }; };
 const orbCam = () => ({ yaw: cam.yaw, pitch: 0.36, dist: 2.7, tx: 0, ty: 0.02, tz: 0, focus: 0 });
 
 /* ---------- small drawing helpers ---------- */
@@ -233,7 +241,7 @@ function inUse(c, t, q) {
 
 
 /* ---------- three plates made into places. Everything is drawn at real points in the plate, so it has near and far. ---------- */
-function it(items, p3, run, bias = 0) { const q = P(p3); if (!q) return; const solid = bias <= -0.04;   // ground, rock and water stay; what stands on them parts
+function it(items, p3, run, bias = 0, keep = false) { const q = P(p3); if (!q) return; const solid = keep || bias <= -0.04;   // ground, rock and water stay; what stands on them parts
   items.push({ z: q.z + bias, y: p3[1], run: () => { if (!solid) { const d = Math.hypot(q.x - ptr.x, q.y - ptr.y), R = 100; if (d < R) { g.globalAlpha = .08 + .92 * ss(.3, 1, d / R); run(q); g.globalAlpha = 1; return; } } run(q); } }); }
 function temple(x, y, w, halo) { g.fillStyle = "rgba(250,246,236,.97)"; g.fillRect(x - w, y - w * .12, w * 2, w * .12); for (let i = 0; i < 4; i++) g.fillRect(x - w * .85 + i * w * .5, y - w, w * .2, w * .9); g.beginPath(); g.moveTo(x - w * 1.05, y - w); g.lineTo(x, y - w * 1.5); g.lineTo(x + w * 1.05, y - w); g.fill(); g.fillStyle = "rgba(30,20,36,.92)"; g.fillRect(x - w * .14, y - w * .62, w * .28, w * .5);
   if (halo) { const k = reduce ? 0 : time; glow(x, y - w * 1.4, w * 2.6, "rgba(255,244,200,.4)"); g.strokeStyle = "rgba(255,240,190,.96)"; g.lineWidth = Math.max(2, w * .09); g.beginPath(); g.ellipse(x, y - w * 1.95, w * 1.15, w * .3 * (.55 + .45 * Math.sin(k * .8)), 0, 0, TAU); g.stroke(); } }
@@ -342,12 +350,29 @@ SCENE.marcher = function (t, items) { const k = reduce ? 0 : time, red = (l, a =
 function plainScene(t, items) { const k = reduce ? 0 : time;
   for (let i = 0; i < 12; i++) { const s2 = .06 + i * .08, lat = (i % 2 ? -1 : 1) * (.15 + hash(i + t.i) * .07); it(items, walk(t, s2, lat, 0), q => { const r = q.s * (.012 + hash(i * 3 + t.i) * .02 + s2 * .012), was = g.globalAlpha; g.globalAlpha = was * .8; emblem(t, q.x, q.y - r, r, i * .37 + t.i); g.globalAlpha = was; }); }
   for (let i = 0; i < 26; i++) { const u = (k * .04 + hash(i)) % 1; it(items, walk(t, hash(i + 11), (hash(i + 70) - .5) * .5, .02 + u * .22), q => { g.fillStyle = col(t, .55 * Math.sin(u * Math.PI), 12); g.fillRect(q.x, q.y, 1.8, 1.8); }); } }
+function arch(x, y, h, k) { g.strokeStyle = "rgba(226,214,190,.95)"; g.lineWidth = Math.max(1.5, h * .1); g.lineJoin = "round"; g.beginPath(); g.moveTo(x - h * .36, y); g.lineTo(x - h * .36, y - h * .55); g.arc(x, y - h * .55, h * .36, Math.PI, 0); g.lineTo(x + h * .36, y); g.stroke();
+  const gr = g.createRadialGradient(x, y - h * .5, 0, x, y - h * .5, h * .42); gr.addColorStop(0, "rgba(255,244,210,.95)"); gr.addColorStop(.6, "rgba(242,196,107,.5)"); gr.addColorStop(1, "rgba(242,196,107,0)"); g.fillStyle = gr; g.beginPath(); g.moveTo(x - h * .3, y); g.lineTo(x - h * .3, y - h * .55); g.arc(x, y - h * .55, h * .3, Math.PI, 0); g.lineTo(x + h * .3, y); g.fill();
+  if (h > 12) { g.strokeStyle = "rgba(255,248,226,.8)"; g.lineWidth = 1; for (let i = 0; i < 3; i++) { const a = k * 1.3 + i * 2.1; g.beginPath(); g.arc(x, y - h * .5, h * (.07 + i * .07), a, a + 2.2); g.stroke(); } } }
+function hut(x, y, w, c) { g.fillStyle = c; g.fillRect(x - w / 2, y - w * .5, w, w * .5); g.beginPath(); g.moveTo(x - w * .66, y - w * .5); g.lineTo(x, y - w * 1.05); g.lineTo(x + w * .66, y - w * .5); g.fill(); g.fillStyle = "rgba(255,206,120,.95)"; g.fillRect(x - w * .1, y - w * .32, w * .2, w * .32); }
+const wrapText = (txt, n = 48) => { const out = []; let line = ""; for (const w of String(txt || "").split(" ")) { if ((line + " " + w).length > n && line) { out.push(line); line = w; } else line = line ? line + " " + w : w; } if (line) out.push(line); return out.slice(0, 4); };
+const gateS = (t) => t.gate.atSeat ? .9 : .6;
+function stations(t, items) { const k = reduce ? 0 : time, one = t.foots.length === 1;
+  for (let tier = 1; tier <= 5; tier++) { const s0 = t.band[tier][0] - .014, a = walk(t, s0, -.125, .004), b = walk(t, s0, .125, .004); items.push({ z: -9, y: .004, run() { poly([a, b], null, col(t, .4, 12), 1); } }); }
+  t.foots.forEach((f, n) => { const sm = (f.s0 + f.s1) / 2, sr = (f.s1 - f.s0) / 2, hw = .092, top = [], foot = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU; top.push(walk(t, sm + sr * Math.cos(a), hw * Math.sin(a), .03)); foot.push(walk(t, sm + sr * Math.cos(a), hw * Math.sin(a), -.008)); }
+    items.push({ z: -8, y: .007, run() { poly(foot, `hsla(${t.hsl[0]},22%,15%,.95)`, null); poly(top, `hsla(${t.hsl[0]},30%,36%,.95)`, "rgba(242,196,107,.9)", 1.5); } });
+    [[f.s0 + .012, -.5], [f.s0 + .02, .55], [f.s1 - .02, -.6], [f.s1 - .012, .5]].forEach(([s2, l], i) => it(items, walk(t, s2, l * hw, .03), q => hut(q.x, q.y, clamp(q.s * .016, 5, 15), `hsla(${t.hsl[0]},18%,${46 + i * 5}%,.97)`), 0, true));
+    it(items, walk(t, sm, f.n ? hw * .82 : 0, .03), q => glow(q.x, q.y - 2, clamp(q.s * .02, 6, 18) * (1 + .12 * Math.sin(k * 5 + n)), "rgba(255,190,90,.85)"), 0, true);
+    const lp = walk(t, sm, hw + .012, 0); items.push({ z: 8, y: .01, run() { const q = P(lp); if (!q) return; label("Foothill · " + f.name.replace(/ \(no town.*/, ""), q.x, q.y + 17, { c: "#f2c46b", size: 12.5, weight: 600, force: true }); if (f.with.length) label("shared with " + f.with.join(" and "), q.x, q.y + 32, { c: "rgba(239,231,214,.82)", size: 11 }); } }); });
+  if (t.gate) it(items, walk(t, gateS(t), -.118, 0), q => { const h = clamp(q.s * .075, 20, 64); arch(q.x, q.y, h, k); label("Waygate · " + t.gate.name + (t.gate.atSeat ? "" : ", at " + t.gate.at), q.x, q.y + 15, { c: "#f2c46b", size: 11.5, weight: 600, force: true }); }, .02, true);
+  t.kids.forEach((n, i) => it(items, walk(t, (t.gate && t.gate.atSeat ? .66 : .8) + i * .075, -.118, 0), q => { hut(q.x, q.y, clamp(q.s * .018, 6, 16), col(t, .96, -22, -12)); label(n, q.x, q.y + 13, { c: col(t, 1, 18), size: 11 }); }, 0, true));
+  t.greats.forEach((e, i) => it(items, walk(t, .98 - i * .085, .12, 0), q => { const h = clamp(q.s * .05, 14, 44), near = Math.hypot(q.x - ptr.x, q.y - h / 2 - ptr.y) < 44; glow(q.x, q.y - h * .5, h * (near ? 1.3 : .8), "rgba(242,196,107,.28)"); figure(q.x, q.y, h * (near ? 1.2 : 1), "rgba(246,208,128,.97)");
+    if (near) { const lines = wrapText(e.sig); let y = q.y - h * 1.2 - 8 - lines.length * 14; label(e.n, q.x, y, { c: "#f2c46b", size: 12.5, weight: 600, force: true }); for (const ln of lines) { y += 14; label(ln, q.x, y, { c: "#efe7d6", size: 11.5, force: true }); } } else label(e.n.split(",")[0].replace(/^The One Who /, "Who "), q.x, q.y - h - 5, { c: "rgba(242,196,107,.92)", size: 10.5 }); }, .01, true)); }
 const SKYOVER = { ashwarden: [[0, 218, 12, 30], [.4, 30, 14, 50], [.5, 220, 10, 20], [1, 225, 18, 5]], enginewright: [[0, 215, 35, 22], [.43, 32, 62, 54], [.55, 28, 42, 24], [1, 25, 35, 8]] };
 const LAYERSAY = { ashwarden: "lives on the ground, and works beneath it", seraphic: "rises into the sky, with a dark side under the stair", enginewright: "builds up and digs down" };
 
 /* ---------- one frame ---------- */
 const STARS = [...Array(150)].map((_, i) => [hash(i) * TAU, (hash(i + 99) - .5) * 2.2, hash(i + 7)]);
-let hits = [], boxes = [], selQ = null;
+let hits = [], boxes = [], selQ = null, HOV = null;
 function label(txt, x, y, opt = {}) {
   const size = opt.size || 12.5; g.font = `${opt.weight || 500} ${size}px system-ui,-apple-system,"Segoe UI",sans-serif`; const w = g.measureText(txt).width + 8, bx = { x: x - (opt.align === "left" ? 0 : w / 2), y: y - size, w, h: size + 5 };
   if (!opt.force) for (const b of boxes) if (bx.x < b.x + b.w && bx.x + bx.w > b.x && bx.y < b.y + b.h && bx.y + bx.h > b.y) return false;
@@ -385,7 +410,7 @@ function frame(now) {
   if (fly) { const u = clamp((now - fly.t0) / fly.ms, 0, 1), k = u * u * (3 - 2 * u); for (const key in fly.to) cam[key] = lerp(fly.from[key], fly.to[key], k); if (u >= 1) { const th = fly.then; fly = null; if (th) th(); } }
   else if (mode === "orb" && !reduce && !drag && now - idle > 2500) cam.yaw += 0.0011;
   OPEN.t = cur; OPEN.f = cur ? cam.focus : 0;
-  hits = []; boxes = []; backdrop(); drawGlass(false);
+  hits = []; boxes = []; HOV = null; backdrop(); drawGlass(false);
   const above = cam.pitch >= 0, items = [];
   // contour rings of the glass: the dome above, the bowl below
   const ringA = (1 - cam.focus) * .5;
@@ -393,11 +418,9 @@ function frame(now) {
   const drawIsland = () => {
     const isl = 1 - cam.focus * .86;
     poly(circleAt(0, .94), `rgba(14,26,34,${.62 * isl})`, `rgba(120,160,170,${.35 * isl})`, 1);
-    for (const t of T) { const fd = fadeFor(t), wd = TAU / 48 * (t === cur ? 1 + 1.6 * cam.focus : 1), a0 = t.th - wd, a1 = t.th + wd, pts = [[.15 * Math.cos(a0), 0, .15 * Math.sin(a0)]]; for (let j = 0; j <= 5; j++) { const a = lerp(a0, a1, j / 5); pts.push([.94 * Math.cos(a), 0, .94 * Math.sin(a)]); } pts.push([.15 * Math.cos(a1), 0, .15 * Math.sin(a1)]);
+    for (const t of T) { const fd = fadeFor(t), e = t === cur ? cam.focus : 0, RO = .19 + .77 * (1 + .45 * e), rs = [.15, .22, .3, .4, .6, RO], pts = rs.map(r => { const p = across(t, r, -WEDGE, e); return [p[0], 0, p[1]]; }).concat(rs.slice().reverse().map(r => { const p = across(t, r, WEDGE, e); return [p[0], 0, p[1]]; }));
       const own = t.layer === "surface" ? .3 : .13; poly(pts, col(t, own * fd * (t === cur ? isl : 1), -12), null);
-      if (t === cur && cam.focus > .05) { const f = cam.focus, L = SKYOVER[t.id] ? "surface" : t.layer, top = `hsla(${t.id === "ashwarden" ? 215 : t.hsl[0]},${L === "under" ? 20 : t.id === "ashwarden" ? 8 : 34}%,${L === "under" ? 13 : L === "sky" ? 46 : 30}%,${f * (L === "under" ? .55 : .96)})`, under = pts.map(p => [p[0], -.05, p[2]]);
-        for (let j = 0; j < pts.length; j++) { const k = (j + 1) % pts.length; poly([pts[j], pts[k], under[k], under[j]], `hsla(${t.hsl[0]},28%,${L === "under" ? 6 : 13}%,${f * .95})`, null); }
-        poly(pts, top, col(t, .5 * f), 1); } }
+      if (t === cur && cam.focus > .05) poly(pts, null, col(t, .3 * cam.focus), 1); }   // where ground level is; the plate's own ground is drawn by terrain()
     for (const r of DATA.roads) { const a = r.bearing / 360 * TAU; poly([[.15 * Math.cos(a), .003, .15 * Math.sin(a)], [.5 * Math.cos(a), .003, .5 * Math.sin(a)]], null, `rgba(242,196,107,${.42 * isl})`, 1.2); }
     poly(circleAt(.004, .15, 36), "rgba(70,52,30,.9)", "rgba(242,196,107,.9)", 1.4);
     const c0 = P([0, .03, 0]); if (c0) { glow(c0.x, c0.y, c0.s * .2 * (1 + .08 * Math.sin(time * 2)), "rgba(255,214,130,.75)"); glow(c0.x, c0.y, c0.s * .06, "rgba(255,250,230,.95)"); if (cam.focus < .5) label("The Crossing", c0.x, c0.y - c0.s * .1, { c: "#f2c46b", size: 12 }); hits.push({ x: c0.x, y: c0.y, r: c0.s * .12, kind: "home" }); }
@@ -410,9 +433,10 @@ function frame(now) {
     items.push({ z: mid.z - .5, y: walk(t, .6)[1], run() {
       const inPlate = t === cur && cam.focus > .4;
       // the walk itself: a ribbon of the people's light from the gate to the seat
-      const L = [], Rr = []; for (let j = 0; j <= 18; j++) { L.push(walk(t, j / 18, -.105)); Rr.push(walk(t, j / 18, .105)); }
+      const L = [], Rr = []; for (let j = 0; j <= 18; j++) { const rw = .105 * (1 - .78 * (t === cur ? cam.focus : 0)); L.push(walk(t, j / 18, -rw)); Rr.push(walk(t, j / 18, rw)); }
       poly(L.concat(Rr.reverse()), col(t, (inPlate ? .2 : .07) * fd, -8), null);
       poly(spine, null, col(t, (inPlate ? .6 : .32) * fd), inPlate ? 1.6 : 1);
+      if (t.gate && !inPlate && fd > .3) { const gs = gateS(t), arc = []; for (let j = 0; j <= 14; j++) { const u = j / 14, w = walk(t, gs * u); arc.push([w[0], w[1] * u + .17 * Math.sin(u * Math.PI), w[2]]); } g.setLineDash([1, 5]); poly(arc, null, `rgba(242,196,107,${.55 * fd})`, 1.1); g.setLineDash([]); const gq = P(walk(t, gs)); if (gq) { g.globalAlpha = fd; arch(gq.x, gq.y, clamp(gq.s * .04, 7, 15), time); g.globalAlpha = 1; } }
       // the current: light leaving the hearth, each people moving its own way
       const n = inPlate ? 22 : 10; for (let i = 0; i < n; i++) { let u = ((reduce ? 0 : time) * spd(t) + i / n + hash(t.i * 31 + i)) % 1; if (t.motif === "clock_face") u = Math.floor(u * 24) / 24; const wob = wobble(t, u, i), p = P(walk(t, u, wob[0], wob[1])), p2 = P(walk(t, Math.max(0, u - .035), wob[0], wob[1])); if (!p || !p2) continue; const a = (t.motif === "coming_apart" ? 1 - u : Math.sin(u * Math.PI) * .9 + .1) * fd; g.strokeStyle = col(t, a, 12); g.lineWidth = Math.max(1, p.s * .0035); g.lineCap = "round"; g.beginPath(); g.moveTo(p2.x, p2.y); g.lineTo(p.x, p.y); g.stroke(); g.lineCap = "butt"; if (inPlate) glow(p.x, p.y, p.s * .012, col(t, .5 * a, 14)); }
     } });
@@ -423,11 +447,13 @@ function frame(now) {
       hits.push({ x: sq.x, y: sq.y, r: Math.max(22, r * 1.4), kind: "t", t }); } });
     // its crafts: a mote from far off, the emblem itself from near
     for (const c of t.crafts) { const cpos = t === cur && cam.focus > 0 ? walk(t, c.s, c.lat, c.dy) : c.pos, q = P(cpos); if (!q) continue;
-      items.push({ z: q.z + .001, y: cpos[1], run() {
+      const near = t === cur && cam.focus > .4 && mode === "plate" && !fly ? 1 - ss(.15, 1, Math.hypot(q.x - ptr.x, q.y - ptr.y) / 120) : 0;
+      items.push({ z: q.z + .001 + near * .9, y: cpos[1], run() {
         const inPlate = t === cur && cam.focus > .4, isSel = sel === c, mine = MINE.has(c.id), next = NEXT.has(c.id), hitQ = query && c.n.toLowerCase().includes(query);
         let a = fd * (mineOn ? (mine ? 1 : next ? .8 : .22) : 1) * (query ? (hitQ ? 1 : .15) : 1) * (mode === "craft" && sel && !isSel ? .3 : 1);
-        const r = inPlate ? clamp(q.s * (.017 + c.t * .0022), 9, 30) * (isSel ? 1.25 : 1) : clamp(q.s * (.0042 + c.t * .0011), 1.2, 9);
-        g.globalAlpha = a;
+        const r = (inPlate ? clamp(q.s * (.0125 + c.t * .0017), 6.5, 30) * (isSel ? 1.3 : 1) : clamp(q.s * (.0042 + c.t * .0011), 1.2, 9)) * (1 + .7 * near);
+        if (near > .02) a = Math.max(a, Math.min(1, a + near)); g.globalAlpha = a;
+        if (near > .02) { glow(q.x, q.y, r * 2.6, col(t, .5 * near, 18)); g.globalAlpha = a; if (near > .6 && (!HOV || near > HOV.near)) HOV = { c, t, q, r, near }; }
         if (inPlate) { if (t.layer !== "surface") { const L = t.layer; g.fillStyle = L === "sky" ? "rgba(255,255,255,.62)" : L === "floating" ? `hsla(${t.hsl[0]},30%,30%,.85)` : `hsla(${t.hsl[0]},25%,13%,.92)`; g.beginPath(); g.ellipse(q.x, q.y + r * 1.15, r * 1.3, r * .34, 0, 0, TAU); if (L === "sky") { g.ellipse(q.x - r * .7, q.y + r * 1.22, r * .7, r * .26, 0, 0, TAU); g.ellipse(q.x + r * .75, q.y + r * 1.2, r * .6, r * .24, 0, 0, TAU); } g.fill(); if (L !== "sky") { g.strokeStyle = col(t, .7); g.lineWidth = 1; g.beginPath(); g.ellipse(q.x, q.y + r * 1.15, r * 1.3, r * .34, 0, 0, TAU); g.stroke(); } } else { g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(q.x, q.y + r * 1.05, r * 1.1, r * .26, 0, 0, TAU); g.fill(); }
           if (c.rooty) { const up = P(walk(t, c.s, c.lat, 0)); if (up) { g.strokeStyle = "rgba(120,86,54,.85)"; g.lineWidth = 2; g.beginPath(); g.moveTo(up.x, up.y); g.quadraticCurveTo(up.x + r * .8, (up.y + q.y) / 2, q.x, q.y - r); g.stroke(); } }
           if (c.dark) { const up = P(walk(t, c.s, c.lat, 0)); if (up) { g.strokeStyle = "rgba(30,18,34,.85)"; g.lineWidth = 1; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(up.x, up.y); g.lineTo(q.x, q.y - r); g.stroke(); g.setLineDash([]); } glow(q.x, q.y, r * 1.9, "rgba(170,40,60,.32)"); }
@@ -435,27 +461,37 @@ function frame(now) {
           if (c.dark) { g.fillStyle = "rgba(14,8,22,.42)"; g.beginPath(); g.arc(q.x, q.y, r * 1.15, 0, TAU); g.fill(); } }
         else if (r > 5.5) emblem(t, q.x, q.y, r, c.i * .618, c);
         else { glow(q.x, q.y, r * 2.6, col(t, .55)); g.fillStyle = col(t, 1, 12); g.beginPath(); g.arc(q.x, q.y, r, 0, TAU); g.fill(); }
-        if (inPlate && REALSRC["craft_" + c.id]) { const im = FADE["craft_" + c.id + ":raw"]; if (im) { const w = r * 2.2; g.save(); g.beginPath(); g.arc(q.x + r * 1.5, q.y - r * 1.3, w / 2, 0, TAU); g.clip(); g.drawImage(im, q.x + r * 1.5 - w / 2, q.y - r * 1.3 - w / 2, w, w); g.restore(); g.strokeStyle = col(t, 1, 10); g.lineWidth = 1.5; g.beginPath(); g.arc(q.x + r * 1.5, q.y - r * 1.3, w / 2, 0, TAU); g.stroke(); } }
+        if (inPlate && REALSRC["craft_" + c.id]) { g.fillStyle = "#f2c46b"; g.beginPath(); g.arc(q.x + r * .95, q.y - r * .95, Math.max(1.6, r * .16), 0, TAU); g.fill(); }   // a gold bead: this craft has a picture
         if (mineOn && mine) { g.strokeStyle = "#f2c46b"; g.lineWidth = 1.6; g.beginPath(); g.arc(q.x, q.y, r * 1.45 + 2, 0, TAU); g.stroke(); }
         if (mineOn && next) { const u = reduce ? .5 : (time * .7 + c.i * .13) % 1; g.strokeStyle = `rgba(242,196,107,${1 - u})`; g.lineWidth = 1.2; g.beginPath(); g.arc(q.x, q.y, r * (1.3 + u * 1.2) + 2, 0, TAU); g.stroke(); }
         if (hitQ && !inPlate) { g.strokeStyle = "#fff"; g.lineWidth = 1.2; g.beginPath(); g.arc(q.x, q.y, r + 5, 0, TAU); g.stroke(); }
         g.globalAlpha = 1;
-        if (inPlate && a > .2 && (mode === "plate" || isSel)) { const o = { c: isSel ? "#fff" : mine && mineOn ? "#f2c46b" : "#efe7d6", a: clamp(a, .4, 1), size: 12 }; if (isSel) label(c.n, q.x, q.y - r * 1.5 - 8, { ...o, force: true, size: 14, weight: 600 }); else label(c.n, q.x, q.y + r * 1.5 + 13, o) || label(c.n, q.x, q.y - r * 1.35 - 6, o); }
+        if (inPlate && a > .2 && (mode === "plate" || isSel)) { const o = { c: isSel ? "#fff" : mine && mineOn ? "#f2c46b" : "#efe7d6", a: clamp(a, .4, 1), size: 12 }; if (isSel) label(c.n, q.x, q.y - r * 1.5 - 8, { ...o, force: true, size: 14, weight: 600 }); else if (near < .5) { o.a *= .78; label(c.n, q.x, q.y + r * 1.5 + 12, o) || label(c.n, q.x, q.y - r * 1.35 - 5, o); } }
         else if ((hitQ || (mineOn && mine)) && q.z > -.2) label(c.n, q.x, q.y - r - 7, { c: "#f2c46b", size: 11.5 });
         if (a > .15) hits.push({ x: q.x, y: q.y, r: Math.max(inPlate ? 18 : 9, r * 1.3), kind: "c", c, t, z: q.z });
         if (isSel && mode === "craft") selQ = q;
       } }); }
   }
-  if (cur && cam.focus > .4 && fadeFor(cur) > .5) { (SCENE[cur.id] || plainScene)(cur, items); if (cur.pics.length) pictures(cur, items); }
+  if (cur && cam.focus > .4 && fadeFor(cur) > .5) { (SCENE[cur.id] || plainScene)(cur, items); stations(cur, items); if (cur.pics.length) pictures(cur, items); }
   for (const c of HEARTH) { const q = P(c.pos); if (q) items.push({ z: q.z, y: .05, run() { g.fillStyle = "rgba(255,226,160,.9)"; g.beginPath(); g.arc(q.x, q.y, clamp(q.s * .005, 1.2, 5), 0, TAU); g.fill(); } }); }
   items.sort((a, b) => a.z - b.z);
   const lower = items.filter(i => i.y < -0.005), upper = items.filter(i => i.y >= -0.005);
+  // the chosen plate's own ground: a table that follows its walk up or down, drawn before everything that stands on it
+  if (cur && cam.focus > .05) { const t = cur, f = cam.focus, L = SKYOVER[t.id] ? "surface" : t.layer, top = `hsla(${t.id === "ashwarden" ? 215 : t.hsl[0]},${L === "under" ? 20 : t.id === "ashwarden" ? 8 : 34}%,${L === "under" ? 13 : L === "sky" ? 46 : 30}%,${f * (L === "under" ? .6 : BELOW.has(t.id) ? .66 : .96)})`, Lp = [], Rp = [];
+    for (let j = 0; j <= 22; j++) { const s2 = -.03 + 1.1 * j / 22, y = walk(t, clamp(s2, 0, 1))[1] - .014, a = walk(t, s2, -WEDGE), b = walk(t, s2, WEDGE); Lp.push([a[0], y, a[2]]); Rp.push([b[0], y, b[2]]); }
+    for (const E of [Lp, Rp]) poly(E.concat(E.slice().reverse().map(p => [p[0], p[1] - .045, p[2]])), `hsla(${t.hsl[0]},28%,${L === "under" ? 6 : 12}%,${f * .9})`, null);
+    poly(Lp.concat(Rp.slice().reverse()), top, col(t, .55 * f), 1); }
   (above ? lower : upper).forEach(i => i.run()); drawIsland(); (above ? upper : lower).forEach(i => i.run());
   // her road: the crafts she holds, joined in the order she'd have walked them
   if (mineOn) for (const t of T) { const own = t.crafts.filter(c => MINE.has(c.id)).sort((a, b) => a.s - b.s); if (own.length < 1 || fadeFor(t) < .5) continue; g.strokeStyle = "rgba(242,196,107,.75)"; g.lineWidth = 1.6; g.setLineDash([2, 5]); g.beginPath(); const st = P(walk(t, 0)); if (st) g.moveTo(st.x, st.y); for (const c of own) { const q = P(walk(t, c.s, c.lat, c.dy)); if (q) g.lineTo(q.x, q.y); } g.stroke(); g.setLineDash([]); }
   // the stations of the walk, named, when you stand on a plate
-  if (cur && cam.focus > .6 && mode !== "orb") { const t = cur, marks = [[0, "Gate"], [.37, t.road ? "Road to " + t.road.town : "The road"], [.74, "Near the seat"]]; for (const [s, n] of marks) { const q = P(walk(t, s, .13, t.layer === "under" ? .02 : -.02)); if (q) label(n, q.x, q.y + 26, { c: "rgba(239,231,214,.75)", size: 11.5, a: cam.focus }); } for (let tier = 1; tier <= 5; tier++) { const q = P(walk(t, (t.band[tier][0] + t.band[tier][1]) / 2, .13, -.03)); if (q) label(["I", "II", "III", "IV", "V"][tier - 1], q.x, q.y + 12, { c: col(t, .85, 10), size: 14, weight: 600, a: cam.focus * .85 }); } }
+  if (cur && cam.focus > .6 && mode !== "orb") { const t = cur, marks = [[0, "The Crossing's gate" + (t.road ? " · road to " + t.road.town : "")]]; for (const [s, n] of marks) { const q = P(walk(t, s, .13, t.layer === "under" ? .02 : -.02)); if (q) label(n, q.x, q.y + 26, { c: "rgba(239,231,214,.75)", size: 11.5, a: cam.focus }); } for (let tier = 1; tier <= 5; tier++) { const q = P(walk(t, (t.band[tier][0] + t.band[tier][1]) / 2, .13, -.03)); if (q) label(["I", "II", "III", "IV", "V"][tier - 1], q.x, q.y + 12, { c: col(t, .85, 10), size: 14, weight: 600, a: cam.focus * .85 }); } }
   if (sel && selQ && mode === "craft" && !fly) { const t = TBY[sel.tr], wide = W > 720, sx = wide ? W * .34 : W * .5, sy = wide ? H * .76 : H * .3, hh = clamp(H * .075, 36, 64); g.strokeStyle = col(t, .45); g.lineWidth = 1; g.setLineDash([2, 5]); g.beginPath(); g.moveTo(selQ.x, selQ.y + 14); g.lineTo(sx, sy - hh * 1.1); g.stroke(); g.setLineDash([]); g.fillStyle = "rgba(6,8,18,.78)"; g.strokeStyle = col(t, .5); g.beginPath(); g.ellipse(sx, sy, hh * 3.4, hh * 1.75, 0, 0, TAU); g.fill(); g.stroke(); inUse(sel, t, { x: sx, y: sy - hh * .55, s: hh / .075 }); label("It " + (SAYS[sel.f] || "works"), sx, sy + hh * 1.4, { c: col(t, 1, 12), force: true, size: 13 }); }
+  // the craft under the pointer: what it does, played small, and its picture if it has one
+  if (HOV && mode === "plate" && !fly) { const { c, t, q, r } = HOV, hh = 26, up = q.y - r - 112 > 50, cy2 = up ? q.y - r - 62 : q.y + r + 66, im = FADE["craft_" + c.id + ":raw"];
+    g.fillStyle = "rgba(6,8,18,.88)"; g.strokeStyle = col(t, .75, 8); g.lineWidth = 1.2; g.beginPath(); g.ellipse(q.x, cy2, hh * 3, hh * 1.5, 0, 0, TAU); g.fill(); g.stroke();
+    inUse(c, t, { x: q.x, y: cy2 - hh * .62, s: hh / .075 }); label(c.n, q.x, cy2 - hh * 1.5 - 7, { c: "#fff", size: 14, weight: 600, force: true }); label("it " + (SAYS[c.f] || "works") + " · tier " + c.t, q.x, cy2 + hh * 1.5 + 14, { c: col(t, 1, 16), size: 11.5, force: true });
+    if (im) { const w = 62, px = q.x + (q.x > W * .5 ? -1 : 1) * (hh * 3 + w / 2 + 6), sc = Math.max(w / im.width, w / im.height); g.save(); g.beginPath(); g.arc(px, cy2, w / 2, 0, TAU); g.clip(); g.drawImage(im, px - im.width * sc / 2, cy2 - im.height * sc / 2, im.width * sc, im.height * sc); g.restore(); g.strokeStyle = col(t, 1, 10); g.lineWidth = 1.5; g.beginPath(); g.arc(px, cy2, w / 2, 0, TAU); g.stroke(); } }
   selQ = null;
   drawGlass(true);
 }
@@ -474,12 +510,16 @@ function wobble(t, u, i) { const k = reduce ? 0 : time, m = t.motif;
 const $ = (id) => document.getElementById(id), card = $("card"), esc = (s) => String(s || "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 function crumb() { let h = mode === "orb" ? `<span class="here">The world in a glass</span>` : `<button data-go="orb">The world</button> › `; if (mode === "plate") h += `<span class="here">${esc(cur.name)}</span>`; if (mode === "craft") h += `<button data-go="plate">${esc(cur.name)}</button> › <span class="here">${esc(sel.n)}</span>`; $("crumb").innerHTML = h;
   const o = $("opp"); if (mode !== "orb" && cur && TBY[cur.opposite]) { o.style.display = ""; o.textContent = "Through the Crossing to " + TBY[cur.opposite].name.replace(/^The /, "the "); } else o.style.display = "none";
-  $("hint").textContent = mode === "orb" ? "Drag to turn the glass. Tap a people to go there." : mode === "plate" ? "Drag to look round the plate. Tap a craft to see it used." : "Tap the plate's name to step back."; }
+  $("home").style.display = mode === "orb" ? "none" : "";
+  $("hint").textContent = mode === "orb" ? "Drag to turn the glass. Tap a people to go there." : mode === "plate" ? "Drag to spin, scroll or pinch to zoom, Shift-drag or two fingers to slide. Point at a craft to see it work; tap it to open it." : "Tap the plate's name to step back."; }
 function showCard() {
   if (mode === "orb") { card.style.display = "none"; return; } const t = cur; let h = `<button class="x" data-go="${mode === "craft" ? "plate" : "orb"}" aria-label="Back">×</button>`;
   if (mode === "plate") { h += `<h2>${esc(t.name)}</h2><div class="sub">${esc(t.craft)} · ${esc(t.domain)} · ${LAYERSAY[t.id] || { sky: "rises into the sky", floating: "floats above the ground", surface: "keeps to the ground", under: "goes down under the rock" }[t.layer]}</div><p class="say">${esc(t.expresses)}</p><p>${esc(t.brief)}</p>`;
+    for (const f of t.foots) { h += `<h3>Foothill · ${esc(f.name)}</h3><p>${f.say ? esc(f.say) + " " : ""}<span class="sub">Shared with ${esc(f.with.join(" and "))}.</span></p>`; const own = t.crafts.filter(c => c.foot === t.foots.indexOf(f)); if (own.length) h += `<div class="row">` + own.map(c => `<button class="chip${MINE.has(c.id) ? " mine" : ""}" data-craft="${c.id}">${esc(c.n)}</button>`).join("") + `</div>`; }
+    if (t.gate) h += `<h3>Waygate</h3><p>${esc(t.gate.name)}${t.gate.atSeat ? ", outside " + esc(t.gate.at) : ", at " + esc(t.gate.at) + ", short of the seat"}. It opens on ${esc(DATA.hub || "the Crossing")} at the Crossing.</p>`;
+    if (t.kids.length || t.greats.length) { h += `<h3>At ${esc(t.seat)}</h3>`; if (t.kids.length) h += `<p>${t.kids.map(esc).join(" · ")}</p>`; for (const e of t.greats) h += `<p><b>${esc(e.n)}</b><br><span class="sub">${esc(e.sig)}</span></p>`; }
     for (let tier = 1; tier <= 5; tier++) { const row = t.crafts.filter(c => c.t === tier); if (!row.length) continue; h += `<h3>${["At the gate", "On the road", "Further out", "Near the seat", "At the seat"][tier - 1]} · tier ${tier}</h3><div class="row">` + row.map(c => `<button class="chip${MINE.has(c.id) ? " mine" : ""}" data-craft="${c.id}">${esc(c.n)}</button>`).join("") + `</div>`; } }
-  else { const c = sel; h += `<h2>${esc(c.n)}</h2>${REALSRC["craft_" + c.id] ? `<img alt="" src="${REALSRC["craft_" + c.id]}" style="width:100%;border-radius:8px;display:block;margin:6px 0 8px">` : ""}<div class="sub">${esc(t.name)} · tier ${c.t} · it ${SAYS[c.f] || "works"}${c.at ? " · learned at a foothill" : ""}</div><p>${esc(c.p)}</p>` + (MINE.has(c.id) ? `<p class="sub" style="color:var(--gold)">${esc(DATA.mine.name)} holds this.</p>` : NEXT.has(c.id) ? `<p class="sub" style="color:var(--gold)">Within ${esc(DATA.mine.name)}'s reach (a stand-in for the game's own rule).</p>` : "") + (REALSRC["craft_" + c.id] ? "" : `<p class="sub">No picture has been drawn for this craft yet.</p>`) + `<button class="go" data-go="plate">Back to the plate</button>`; }
+  else { const c = sel; h += `<h2>${esc(c.n)}</h2>${REALSRC["craft_" + c.id] ? `<img alt="" src="${REALSRC["craft_" + c.id]}" style="width:100%;border-radius:8px;display:block;margin:6px 0 8px">` : ""}<div class="sub">${esc(t.name)} · tier ${c.t} · it ${SAYS[c.f] || "works"}${c.foot >= 0 ? " · learned at " + esc(t.foots[c.foot].name.replace(/ \(no town.*/, "")) : c.at ? " · learned at a foothill" : ""}</div><p>${esc(c.p)}</p>` + (MINE.has(c.id) ? `<p class="sub" style="color:var(--gold)">${esc(DATA.mine.name)} holds this.</p>` : NEXT.has(c.id) ? `<p class="sub" style="color:var(--gold)">Within ${esc(DATA.mine.name)}'s reach (a stand-in for the game's own rule).</p>` : "") + (REALSRC["craft_" + c.id] ? "" : `<p class="sub">No picture has been drawn for this craft yet.</p>`) + `<button class="go" data-go="plate">Back to the plate</button>`; }
   card.innerHTML = h; card.style.display = "block"; card.scrollTop = 0; }
 function goOrb() { mode = "orb"; sel = null; flyTo(orbCam(), 1200, () => { cur = null; }); crumb(); showCard(); }
 function goPlate(t) { sel = null; cur = t; mode = "plate"; flyTo(plateCam(t), 1350); crumb(); showCard(); }
@@ -487,19 +527,24 @@ function goCraft(c) { const t = TBY[c.tr]; if (!t) return; cur = t; sel = c; mod
 function goOpposite() { const o = cur && TBY[cur.opposite]; if (!o) return; const from = cur; mode = "plate"; sel = null; flyTo({ yaw: from.th, pitch: .1, dist: .5, tx: 0, ty: .03, tz: 0, focus: .35 }, 900, () => { cur = o; flyTo(plateCam(o), 1300); crumb(); showCard(); }); }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-go],[data-craft]"); if (!b) return; if (b.dataset.craft) goCraft(CBY[b.dataset.craft]); else if (b.dataset.go === "orb") goOrb(); else if (cur) goPlate(cur); });
 $("opp").onclick = goOpposite;
+$("home").onclick = () => { if (cur) { if (mode === "craft" && sel) goCraft(sel); else flyTo(plateCam(cur), 700); } };
 const mb = $("mine"); mb.textContent = DATA.mine.name.split(" ")[0] + "'s road"; mb.onclick = () => { mineOn = !mineOn; mb.setAttribute("aria-pressed", mineOn); if (mode !== "orb") showCard(); };
 $("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); });
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && query) { const c = C.find(c => c.n.toLowerCase().includes(query) && TBY[c.tr]); if (c) { e.target.blur(); goCraft(c); } } });
 
 /* ---------- hands on the glass ---------- */
-let drag = null; const pts = new Map(); let pinch = 0; const ptr = { x: -9999, y: -9999 }, CLOUD = [];
+const ZMIN = () => mode === "orb" ? 1.6 : .1, ZMAX = () => mode === "orb" ? 5 : 5;
+function slide(mx, my) { const f = F / cam.dist, cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch); cam.tx = clamp(cam.tx + (-mx * cy + my * sy * sp) / f, -1.6, 1.6); cam.ty = clamp(cam.ty + my * cp / f, -1.3, 1.3); cam.tz = clamp(cam.tz + (-mx * sy - my * cy * sp) / f, -1.6, 1.6); }
+let drag = null, pinchC = null; const pts = new Map(); let pinch = 0; const ptr = { x: -9999, y: -9999 }, CLOUD = [];
 cv.addEventListener("pointermove", (e) => { ptr.x = e.clientX; ptr.y = e.clientY; }); cv.addEventListener("pointerdown", (e) => { ptr.x = e.clientX; ptr.y = e.clientY; }); cv.addEventListener("pointerleave", () => { ptr.x = ptr.y = -9999; }); cv.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") ptr.x = ptr.y = -9999; });
-cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, moved: 0, yaw: cam.yaw, pitch: cam.pitch }; idle = performance.now(); if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); } });
+cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: 0, yaw: cam.yaw, pitch: cam.pitch, pan: mode !== "orb" && (e.shiftKey || e.button === 2 || e.button === 1) }; pinchC = null; idle = performance.now(); if (pts.size === 2) { const a = [...pts.values()]; pinch = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); } });
 cv.addEventListener("pointermove", (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); idle = performance.now();
-  if (pts.size === 2) { const a = [...pts.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pinch && !fly) cam.dist = clamp(cam.dist * pinch / d, mode === "orb" ? 1.6 : .35, mode === "orb" ? 5 : 2.4); pinch = d; if (drag) drag.moved = 99; return; }
+  if (pts.size === 2) { const a = [...pts.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); const mid = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2]; if (pinch && !fly) { cam.dist = clamp(cam.dist * pinch / d, ZMIN(), ZMAX()); if (pinchC && mode !== "orb") slide(mid[0] - pinchC[0], mid[1] - pinchC[1]); } pinch = d; pinchC = mid; if (drag) drag.moved = 99; return; }
   if (!drag || fly) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
   if (mode === "orb") { cam.yaw = drag.yaw + dx * .0062; cam.pitch = clamp(drag.pitch + dy * .0055, -1.35, 1.35); }
-  else { const home = drag.yaw + wrap(cur.th - drag.yaw); cam.yaw = clamp(drag.yaw + dx * .0035, home - .6, home + .6); cam.pitch = clamp(drag.pitch + dy * .003, -.3, .55); } });
+  else if (drag.pan) { slide(e.clientX - drag.lx, e.clientY - drag.ly); drag.lx = e.clientX; drag.ly = e.clientY; }
+  else { cam.yaw = drag.yaw + dx * .0045; cam.pitch = clamp(drag.pitch + dy * .0035, -1.3, 1.3); } });
+cv.addEventListener("contextmenu", (e) => e.preventDefault());
 const end = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; if (!drag) return; const d = drag; drag = null; idle = performance.now(); if (d.moved > 7 || fly) return;
   const first = mode === "orb" ? "t" : "c"; let best = null; for (const h of hits) { const dd = Math.hypot(h.x - e.clientX, h.y - e.clientY); if (dd < h.r && (!best || (h.kind === first && best.kind !== first) || (h.kind === best.kind && dd < best.d))) best = { ...h, d: dd }; }
   if (!best) { if (mode === "craft") goPlate(cur); return; }
@@ -507,8 +552,9 @@ const end = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = 0; if (!
   if (best.kind === "pic") { best.t.pick = best.t.pick === best.key ? null : best.key; return; }   // keep this picture behind the plate; tap it again to let them turn
   if (mode === "orb") goPlate(best.t); else if (best.kind === "c" && best.t === cur) goCraft(best.c); else if (best.kind === "t" && best.t !== cur) goPlate(best.t); else if (best.kind === "t" && mode === "craft") goPlate(cur); };
 cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-cv.addEventListener("wheel", (e) => { e.preventDefault(); if (fly) return; idle = performance.now(); cam.dist = clamp(cam.dist * Math.exp(e.deltaY * .0012), mode === "orb" ? 1.6 : .35, mode === "orb" ? 5 : 2.4); }, { passive: false });
-addEventListener("keydown", (e) => { if (e.key === "Escape") { if (mode === "craft") goPlate(cur); else if (mode === "plate") goOrb(); } });
+cv.addEventListener("wheel", (e) => { e.preventDefault(); if (fly) return; idle = performance.now(); cam.dist = clamp(cam.dist * Math.exp(e.deltaY * .0012), ZMIN(), ZMAX()); }, { passive: false });
+addEventListener("keydown", (e) => { if (e.target && e.target.tagName === "INPUT") { if (e.key !== "Escape") return; } else if (mode !== "orb" && !fly) { const st = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key]; if (st) { slide(st[0], st[1]); e.preventDefault(); return; } if (e.key === "+" || e.key === "=") cam.dist = clamp(cam.dist * .87, ZMIN(), ZMAX()); if (e.key === "-") cam.dist = clamp(cam.dist / .87, ZMIN(), ZMAX()); if (e.key === "0" && cur) flyTo(plateCam(cur), 700); }
+  if (e.key === "Escape") { if (mode === "craft") goPlate(cur); else if (mode === "plate") goOrb(); } });
 crumb(); requestAnimationFrame(frame);
 </script>
 </body>

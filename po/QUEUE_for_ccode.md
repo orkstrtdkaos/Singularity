@@ -28,6 +28,19 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q59 · ✏️ 2026-12-17 · THE ASHWARDENS' `dread` IS "DREAD MANTLE" AGAIN; THE ABYSSAL ONE NEEDS A NEW NAME (a rename; not a spec)
+
+- **Told Erik:** yes, 12-17. He said the death craft "likely needs to be the Dread Mantle" and that the other one then needs a rename. I told him the record: The Lid Off was my proposal under P98, and he ruled on it 12-16 15:34 together with the other two renames.
+- **Review:** none (not a spec: two names in the catalogue, by Erik's word)
+- **Waits on Erik for one thing:** the Abyssal craft's new name. My lean is **The Paid Price**. Its text is "Carry what you've been through as armor", and its people already have The Offered Price and Known Price. Don't build until he has said.
+- **What to change, ids unchanged:**
+  - `dread` (Ashwarden, `reach_death_life.json`): name **Dread Mantle**. Its `_nameWas` gains "The Lid Off".
+  - `dread_mantle` (Abyssal, `reach_demonic_angelic.json`): the new name. Its `_nameWas` gains "Dread Mantle". The id stays, though it will then read oddly; say so in a note on the craft.
+  - `deathless` says "Where Dread Mantle shows the ending…" about `dread`. That line becomes right again. Q58 item 3 falls away.
+  - `tests/how_it_works.mjs` §618 checks for "The Lid Off". `docs/ARCHETYPES.md` line 52 lists it.
+  - Hush's Dark and The Long Watch stay as ruled.
+- **After it lands:** `dread` has no picture in any save. It is the one Ashwarden craft without one.
+
 ### Q58 · 🖼 2026-12-17 13:5x · THREE THINGS FOUND WHILE DRAWING THE SEATS' FIRST PICTURES (small; not a spec)
 Told Erik: 2026-12-17 13:5x, in chat (most place pictures come back square though the game asks for wide; three seats were drawn by the old painter and carry its mark; Deathless still calls its sister craft by its old name).
 Review: none (not a spec: three findings, each small)

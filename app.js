@@ -24116,7 +24116,7 @@ function renderCraftList(selectedId = null, status = "") {
     </div>
   </div>`);
   for (const b of app.querySelectorAll("[data-craftrow]")) b.onclick = () => { const id = b.dataset.craftrow; renderCraftList(id === selectedId ? null : id);
-    app.querySelector(`[data-craftrow="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); };   // the list is drawn again: the keyboard stays on the row it opened
+    [...app.querySelectorAll("[data-craftrow]")].find(x => x.dataset.craftrow === id)?.focus({ preventScroll: true }); };   // the list is drawn again: the keyboard stays on the row it opened
   wireSkillSelectionActions((id, msg) => renderCraftList(id, msg));
   document.getElementById("craft-list-wheel").onclick = () => { wheelOnPhone = true; graphViews.wheel = null; renderSkillWheel(selectedId); };
   document.getElementById("craft-list-back").onclick = () => leaveWheel();

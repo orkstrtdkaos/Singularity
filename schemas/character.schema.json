@@ -157,6 +157,16 @@
         }
       }
     },
+    "meetups": {
+      "type": "array",
+      "description": "CCODE-989 (meet-up §2): meetings agreed with another player's character: who, where, both sides' days, and the line in Still to come (`coming`).",
+      "items": { "type": "object", "properties": { "id": { "type": "string" }, "with": { "type": "object", "properties": { "characterId": { "type": "string" }, "name": { "type": "string" } } }, "place": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }, "myDays": { "type": ["number", "null"] }, "theirDays": { "type": ["number", "null"] }, "day": { "type": ["number", "null"] }, "state": { "type": "string" }, "coming": { "type": "string" } } }
+    },
+    "meetLetters": {
+      "type": "object",
+      "description": "CCODE-989: letters asking to meet, as this character's game first saw them. `seen` and `at` are this character's own days; the letter arrives at `at`. `sent` is the meet's own `sentAt`, so a meet asked again is a new letter.",
+      "additionalProperties": { "type": "object", "properties": { "sent": { "type": "string" }, "seen": { "type": "number" }, "at": { "type": "number" } } }
+    },
     "toCome": {
       "type": "array",
       "description": "CCODE-811 (engine/tocome.js): what is still to come, and how the rest came out: promises, meetings, orders, threats with a day on them. Never trimmed.",

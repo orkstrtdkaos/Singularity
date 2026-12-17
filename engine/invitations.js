@@ -82,8 +82,8 @@ export function knowsCarrier(character, inv) {
 
 /** What has ARRIVED: addressed to her, unanswered, and carried by someone her own world knows. ⚠️ One carried by a stranger is
  *  still on the shared file and still true — it is said to nobody until she meets them. */
-export function incomingInvitations(store, character) {
-  return Object.values(store?.invitations || {}).filter(i => i && i.toCharacterId === character?.id && !i.answer && knowsCarrier(character, i));
+export function incomingInvitations(store, character, { day = null } = {}) {
+  return Object.values(store?.invitations || {}).filter(i => i && i.toCharacterId === character?.id && !i.answer && (knowsCarrier(character, i) || letterHere(character, i, day)));
 }
 
 /** What this character has SENT, answered or not. */
@@ -112,6 +112,7 @@ export function applyAnswers(character, store, { worldDay = null } = {}) {
     const mark = `${inv.answer}@${inv.answeredAt}`;
     if (!inv.answer || seen[inv.id] === mark) continue;
     seen[inv.id] = mark;
+    if (inv.kind === "meet") { news.push(meetAnswered(character, inv, { worldDay })); continue; }   // CCODE-989
     const band = (character.bands || []).find(b => b && String(b.id || b.name) === inv.bandId);
     if (inv.answer === "accepted") {
       if (band) {
@@ -129,10 +130,119 @@ export function applyAnswers(character, store, { worldDay = null } = {}) {
 }
 
 /** ⛔ THE GM: an invitation to deliver, in the carrier's voice. Null when none has arrived. */
-export function invitationsForGM(character, store) {
-  const inc = incomingInvitations(store, character);
+export function invitationsForGM(character, store, { day = null } = {}) {
+  const inc = incomingInvitations(store, character, { day });
   if (!inc.length) return null;
-  return inc.slice(0, 2).map(i => `- ${i.carrierName} carries word from ${i.fromName} (another traveler — a player's character): ${i.fromName} would welcome ${character.name} into ${bandPhrase(i.bandName)}.${i.line ? ` In ${i.fromName}'s words: "${i.line}"` : ""}`).join("\n");
+  return inc.slice(0, 2).map(i => i.kind === "meet" ? meetForGM(i, character) : `- ${i.carrierName} carries word from ${i.fromName} (another traveler — a player's character): ${i.fromName} would welcome ${character.name} into ${bandPhrase(i.bandName)}.${i.line ? ` In ${i.fromName}'s words: "${i.line}"` : ""}`).join("\n");
+}
+
+// ═══ ⛔ CCODE-989 — MEET UP (P39, `po/SPEC_meet_up.md` §2 steps 1 to 3 and §2.1; Erik 12-12: "If they want to meet up player to player that should be a feature
+// the game makes easy to do") ═══
+// A `meet` invitation carries places and the sender's days to each, never their route. It arrives as a band's does, by somebody both know; carried by nobody (or
+// by somebody the addressee doesn't know), it comes as a letter, after as many of the addressee's own days as the nearer of the two is from a town (Aevi 12-17:
+// "the letter's delay on the addressee's clock"). Their game works out its own days to the same places and shows three, where the slower of the two arrives
+// soonest. They pick one or say no; their days go back with the answer, and each side has the meeting on its save and a line in Still to come.
+export const MEET = { offered: 8, shown: 3, letterLeast: 1, letterMost: 10 };
+const num = (n) => (n == null || n === "" || !Number.isFinite(Number(n)) ? null : Math.round(Number(n) * 10) / 10);   // null is "no way there", never 0 days
+// The addressee's own day. The game passes it (`readClock(character.clock).day`, which can run on in real time); this is only the fallback, read without touching the clock.
+const ownDay = (character) => Number(character?.clock?.day) || 0;
+/** One meet a sender and an addressee: asking again reopens it. */
+export const meetId = (fromId, toId) => `meet-${fromId}-${toId}`.replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 140);   // prose-cap-ok: a record key, never shown
+
+/** §2.1, the places worth meeting, in its order: the hub gate, where each of them is, the gate towns the sender knows, the towns between them on the road.
+ *  `daysTo(id)`: the sender's own days there (0 where they stand), null where they can't go. → up to `MEET.offered` `{ id, name, days, why }`. Pure. */
+export function meetPlaces({ hereId = null, thereId = null, gates = [], between = [], hubId = null, locations = {}, daysTo = () => null } = {}) {
+  const out = [], seen = new Set();
+  const add = (id, why) => {
+    if (!id || seen.has(id) || !locations[id] || out.length >= MEET.offered) return;
+    seen.add(id); const d = num(daysTo(id)); if (d == null) return;
+    out.push({ id: String(id), name: String(locations[id].name || id), days: d, why });
+  };
+  add(hubId, "hub"); add(hereId, "from"); add(thereId, "to");
+  for (const g of gates || []) add(g, "gate");
+  for (const b of between || []) if (locations[b]?.communityId) add(b, "between");
+  return out;
+}
+
+/** Asking. Null without somebody to ask or somewhere to meet. */
+export function makeMeet({ from, to, carrier = null, places = [], hereId = null, townDays = null, worldDay = null, now = Date.now(), line = null } = {}) {
+  if (!from?.id || !to?.id || from.id === to.id || !(places || []).length) return null;
+  return {
+    id: meetId(from.id, to.id), kind: "meet",
+    fromCharacterId: String(from.id), fromName: String(from.name || from.id), fromPlayerKey: from.playerKey || null,
+    toCharacterId: String(to.id), toName: String(to.name || to.id),
+    carrierNpcId: carrier?.id ? String(carrier.id) : null, carrierName: carrier?.name ? String(carrier.name) : null,
+    places: places.slice(0, MEET.offered).map(p => ({ id: String(p.id), name: String(p.name || p.id), days: num(p.days) ?? 0, ...(p.why ? { why: p.why } : {}) })),
+    fromLocationId: hereId ? String(hereId) : null, townDays: num(townDays),
+    line: line && String(line).trim() ? smartClamp(String(line).trim(), 280) : null,
+    sentWorldDay: dayOrNull(worldDay), sentAt: new Date(Number(now) || Date.now()).toISOString(),
+    answer: null, answeredAt: null,
+  };
+}
+
+/** How many of the addressee's days a letter takes: as many as the nearer of the two is from a town, at least one, at most ten. Pure. */
+export function letterDays(inv, myTownDays = null) {
+  const near = [inv?.townDays, myTownDays].map(num).filter(n => n != null);
+  return Math.max(MEET.letterLeast, Math.min(MEET.letterMost, Math.round(near.length ? Math.min(...near) : MEET.letterMost)));
+}
+/** The addressee's game notes a letter the first time it sees one (`meetLetters`), on their own day. A meet resent is a new letter. Mutates; → how many it noted. */
+export function noteLetters(character, store, { day = null, townDays = null } = {}) {
+  let n = 0; const d = day ?? ownDay(character);
+  for (const i of Object.values(store?.invitations || {})) {
+    if (!i || i.kind !== "meet" || i.toCharacterId !== character?.id || i.answer || knowsCarrier(character, i)) continue;
+    const L = character.meetLetters || (character.meetLetters = {});
+    if (L[i.id]?.sent === i.sentAt) continue;
+    L[i.id] = { sent: i.sentAt, seen: d, at: d + letterDays(i, townDays) }; n++;
+  }
+  return n;
+}
+/** Has the letter come? Pure. */
+export function letterHere(character, inv, day = null) {
+  if (inv?.kind !== "meet") return false;
+  const L = character?.meetLetters?.[inv.id];
+  return !!L && L.sent === inv.sentAt && (day ?? ownDay(character)) >= L.at;
+}
+
+/** §2 step 3, the addressee's side: their own days to the places offered that they know, the hub, and where either of them is. → the three where the slower of the
+ *  two arrives soonest: `{ id, name, theirs, mine, wait }`. Pure. */
+export function meetChoices(inv, { daysTo = () => null, known = [], hubId = null, shown = MEET.shown } = {}) {
+  const ok = p => p.id === hubId || p.why === "hub" || p.why === "from" || p.why === "to" || (known || []).includes(p.id);
+  return (inv?.places || []).filter(ok).map(p => { const mine = num(daysTo(p.id)); return mine == null ? null : { id: p.id, name: p.name, theirs: num(p.days) ?? 0, mine, wait: Math.max(num(p.days) ?? 0, mine) }; })
+    .filter(Boolean).sort((a, b) => a.wait - b.wait || (a.mine + a.theirs) - (b.mine + b.theirs)).slice(0, shown);
+}
+/** The merge body for a meet's answer: only the addressee, only once; `choice` null is no. */
+export function answerMeetInto(remote, id, choice, { byCharacterId = null, now = Date.now() } = {}) {
+  const invitations = { ...(remote?.invitations || {}) }, cur = invitations[id];
+  if (cur?.kind === "meet" && byCharacterId && cur.toCharacterId === byCharacterId && !cur.answer) {
+    invitations[id] = { ...cur, answer: choice ? "accepted" : "declined", answeredAt: new Date(Number(now) || Date.now()).toISOString(),
+      ...(choice ? { meetAt: { id: String(choice.id), name: String(choice.name || choice.id), days: num(choice.mine) ?? 0 } } : {}) };
+  }
+  return { schemaVersion: 1, invitations };
+}
+/** A meeting agreed, on a save (`meetups`): who, where, and both days. One for each pair; a new answer replaces the old. Mutates; → the record. */
+export function agreeMeet(character, { id, withId, withName, place, myDays = null, theirDays = null, day = null } = {}) {
+  if (!character || !id || !place?.id) return null;
+  const was = (character.meetups || []).find(x => x?.id === String(id));
+  const m = { id: String(id), with: { characterId: String(withId || ""), name: String(withName || "") }, place: { id: String(place.id), name: String(place.name || place.id) },
+    myDays: num(myDays), theirDays: num(theirDays), day: dayOrNull(day), state: "agreed", ...(was?.coming && was.place?.id === String(place.id) ? { coming: was.coming } : {}) };
+  character.meetups = [...(character.meetups || []).filter(x => x?.id !== m.id), m];
+  return m;
+}
+const dayWords = (d) => (d == null ? "some days" : d < 0.5 ? "a short walk" : `about ${Math.round(d) || 1} day${Math.round(d) === 1 || d < 1.5 ? "" : "s"}`);
+/** The sender's side, when the answer comes back. → the news line. */
+function meetAnswered(character, inv, { worldDay = null } = {}) {
+  const how = inv.carrierName ? `Word came back through ${inv.carrierName}` : `A letter came back from ${inv.toName}`;
+  if (inv.answer !== "accepted" || !inv.meetAt?.id) return `${how}: ${inv.toName} can't meet you, not now.`;
+  const mine = (inv.places || []).find(p => p.id === inv.meetAt.id)?.days ?? null;
+  agreeMeet(character, { id: inv.id, withId: inv.toCharacterId, withName: inv.toName, place: inv.meetAt, myDays: mine, theirDays: inv.meetAt.days, day: worldDay });
+  return `${how}: ${inv.toName} will meet you at ${inv.meetAt.name}. That's ${dayWords(mine)} for you and ${dayWords(inv.meetAt.days)} for them.`;
+}
+/** The GM: word to deliver, in the carrier's voice or as a letter. */
+function meetForGM(i, character) {
+  const said = i.line ? ` In ${i.fromName}'s words: "${i.line}"` : "", name = character?.name || "them";
+  return knowsCarrier(character, i)
+    ? `- ${i.carrierName} carries word from ${i.fromName} (another traveler — a player's character): ${i.fromName} would like to meet ${name} somewhere on the road between them.${said} Deliver it in ${i.carrierName}'s voice. Where they meet is the player's to choose, on the card; don't choose it for them.`
+    : `- A letter has come for ${name} from ${i.fromName} (another traveler — a player's character), asking to meet somewhere on the road between them.${said} Let it reach them in the scene. Where they meet is the player's to choose, on the card; don't choose it for them.`;
 }
 
 /** ⛔ THE GM: the bands this character CHOSE to join — a member, not a subordinate. */

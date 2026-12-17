@@ -903,7 +903,7 @@ export const GM_CONTEXT = [
     build: (env) => homeForGM(env.character, env.CONTENT?.locations || {}) },
   { key: "invitationsDetail", slot: "people", changes: "turn", builder: "invitations.invitationsForGM (CCODE-360)", carries: ["an invitation from another traveler, carried by someone this character knows"],
     reachedBy: "always (empty unless an unanswered invitation's carrier is someone this character's own save knows)", spec: "CCODE-360", views: ["turn", "ask"],
-    build: (env) => invitationsForGM(env.character, env.app?.invitationsStore?.() || null) },
+    build: (env) => invitationsForGM(env.character, env.app?.invitationsStore?.() || null, { day: env.app?.ownDay?.() ?? null }) },   // CCODE-989: a letter comes on the character's own day
   { key: "bandsJoinedDetail", slot: "people", changes: "scene", builder: "invitations.bandsJoinedForGM (CCODE-360)", carries: ["bands this character chose to join, led by another traveler"],
     reachedBy: "always (empty unless the character accepted an invitation)", spec: "CCODE-360", views: ["turn", "ask"],
     build: (env) => bandsJoinedForGM(env.character) },

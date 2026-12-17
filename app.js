@@ -143,8 +143,8 @@ import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BU
 import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, reachesBeyond, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
-import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
-import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
+import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen, hubWaygate } from "./engine/waygate.js";
+import { routeBetween, routeLine, twoWayRoads, roadDays, roadRoute, roadDistances } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, craftOdds, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
 import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom, offerDays, goneLine } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
@@ -157,7 +157,7 @@ import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, np
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
@@ -168,7 +168,7 @@ import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, sea
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
-import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase } from "./engine/invitations.js";
+import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.42.2";
+const APP_VERSION = "2.42.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9414,7 +9414,7 @@ async function maybeTick() {
     try { const tr = await syncTrades({ character, economy: CONTENT.rules?.economy || null }); if (tr.synced && tr.store) sharedTrades = tr.store; } catch (err) { console.warn("[trades] tick skipped:", err?.message); }
     const tv = await syncTravelers({ character, profile, locations: CONTENT.locations });   // CCODE-359: and where they are
     // ⛔ CCODE-360: invitations — what has arrived for this character, and any answer come back to one they sent.
-    try { const iv = await syncInvitations({ character }); if (iv.synced) sharedInvites = iv.store; } catch (err) { console.warn("[invitations] tick skipped:", err?.message); }
+    try { const iv = await syncInvitations({ character }); if (iv.synced) { sharedInvites = iv.store; meetTick989(); } } catch (err) { console.warn("[invitations] tick skipped:", err?.message); }
     if (tv.synced) sharedTravelers = { index: tv.index || sharedTravelers.index, ledger: Array.isArray(tv.ledger) ? tv.ledger : sharedTravelers.ledger };
   } catch (err) { console.warn("[travelers] tick skipped:", err?.message); }
   // SNG-201: publish first-finder braids + adopt any the world found first; refresh the recipe cache.
@@ -13083,6 +13083,7 @@ function gmEnv(extra = {}) {
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
       invitationsStore: () => sharedInvites,   // CCODE-360
+      ownDay: () => readClock(character.clock).day,   // CCODE-989: the character's own day, for a letter
       isPlaceKnown: (id) => isPlaceKnown(character, id, CONTENT.locations)   // SNG-176: recall only what the character KNOWS
     },
     ...extra
@@ -21936,6 +21937,118 @@ async function loadTerrain() {
 
 /** ✅ I (CCODE-727): what the globe calls a pin — its name once the character has heard of it, the card's own words until then. */
 /** AEVI 12-12 (P34): the other players' characters, nearest first. */
+// ═══ ⛔ CCODE-989 — MEET UP (P39, `po/SPEC_meet_up.md` §2 steps 1 to 3). The engine is `invitations.js`; this is the asking, the letter and the answer. ═══
+/** This character's own days to a place, by the ways their plan would offer: 0 where they stand, null where no way goes. */
+function meetDaysTo(id) {
+  const here = character?.currentLocationId, L = CONTENT.locations || {};
+  if (!id || !here || !L[id]) return null;
+  if (id === here) return 0;
+  const p = journeyPlanFor(id);
+  if (p?.options?.length) return Math.min(...p.options.map(o => Number(o.days)).filter(Number.isFinite));
+  const w = walkingDays(L[here], L[id]);
+  return Number.isFinite(w) && w < 1 ? w : null;   // a step, not a journey
+}
+/** Road days from here to the nearest place people live: 0 in one. What a letter waits on. */
+function townDays989(locId = character?.currentLocationId) {
+  const L = CONTENT.locations || {};
+  if (!L[locId]) return null;
+  if (L[locId].communityId) return 0;
+  try { const { dist } = roadDistances(locId, L, { character, content: CONTENT }), ds = Object.entries(dist || {}).filter(([id]) => L[id]?.communityId).map(([, d]) => d); return ds.length ? Math.min(...ds) : null; } catch { return null; }
+}
+/** A meeting agreed gets its line in Still to come, once. */
+function meetLinesOn(ch = character) {
+  for (const m of ch?.meetups || []) if (m?.state === "agreed" && !m.coming) {
+    const r = addComing(ch, { text: `Meet ${m.with?.name || "them"} at ${m.place?.name || "the place agreed"}`, due: "when you are both there" }, { day: absoluteWorldDay() });
+    m.coming = r?.entry?.id || "noted";
+  }
+}
+/** After each read of the shared file: letters noted on this character's own days, and lines for meetings agreed. */
+function meetTick989() {
+  if (!character) return;
+  const n = noteLetters(character, sharedInvites, { day: readClock(character.clock).day, townDays: townDays989() }), had = (character.meetups || []).filter(m => !m.coming).length;
+  meetLinesOn(character);
+  if (n || had) saveCharacter(character);
+}
+const meetDays989 = (d) => (d == null ? "?" : d < 0.5 ? "a short walk" : `${Math.round(d) || 1} day${Math.round(d) === 1 || d < 1.5 ? "" : "s"}`);
+/** ⛔ ASKING (§2 step 1): where we could meet, by this character's own days; nothing of the route goes. Carried by somebody this character knows, or as a letter. */
+async function askToMeetUp(cardId) {
+  document.getElementById("help-pop")?.remove();
+  const card = sharedTravelers.index?.travelers?.[cardId];
+  if (!card || !character) return;
+  const L = CONTENT.locations || {}, here = character.currentLocationId, there = await takeInTheirPlace(card).catch(() => null);
+  const gates = (character.knownPlaces || []).filter(id => isNetworkGate(L[id]) || (L[id]?.gateYardId && isNetworkGate(L[L[id].gateYardId])));
+  let between = []; try { between = there ? (roadRoute(here, there, L, { character, content: CONTENT })?.path || []).slice(1, -1) : []; } catch { between = []; }
+  const places = meetPlaces({ hereId: here, thereId: there, gates, between, hubId: hubWaygate(L)?.id || null, locations: L, daysTo: meetDaysTo });
+  const carriers = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name && n.nameUnknown !== true && n.nameRevealed !== false && !/dead|deceased/i.test(String(n.status || "")))
+    .map(([id, n]) => ({ id, name: n.name })).sort((x, y) => String(x.name).localeCompare(String(y.name)));
+  const pop = document.createElement("div");
+  pop.id = "help-pop"; pop.className = "help-overlay";
+  pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Meet up" style="max-height:min(86vh,720px); overflow-y:auto">
+    <div class="whois-head">Meet up with ${esc(card.name)}</div>
+    ${!places.length ? `<div class="insight">None of your roads reach anywhere you could meet ${esc(card.name)} yet.</div>` : `
+    <p class="hint">Where you could meet, and how long each would take you. ${esc(card.name)}'s game adds their own days, and shows them the three where the slower of you gets there soonest.</p>
+    <ul class="meet-places">${places.map(p => `<li>${esc(p.name)}: ${esc(meetDays989(p.days))} for you</li>`).join("")}</ul>
+    <label class="hint" for="meet-carrier">Carried by</label>
+    <select id="meet-carrier" style="width:100%;margin-bottom:8px"><option value="">A letter (it takes a few of their days to arrive)</option>${carriers.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select>
+    <label class="hint" for="meet-line">In your words (optional)</label>
+    <textarea id="meet-line" rows="3" maxlength="280" style="width:100%;box-sizing:border-box" placeholder="What ${esc(character.name)} would want said"></textarea>
+    <p class="hint">Somebody you name carries it if ${esc(card.name)} knows them too; if not, it comes as a letter. Nothing of your route goes, only the places and your days.</p>`}
+    <div class="help-foot">${places.length ? `<button class="btn" id="meet-send">Send word</button>` : ""}<button class="btn secondary" id="help-close">Close</button></div>
+  </div>`;
+  document.body.appendChild(pop);
+  const close = () => pop.remove();
+  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  document.getElementById("help-close").onclick = close;
+  const send = document.getElementById("meet-send");
+  if (send) send.onclick = async () => {
+    const c = carriers.find(r => r.id === document.getElementById("meet-carrier").value) || null;
+    const inv = makeMeet({ from: { id: character.id, name: character.name, playerKey: profile?.playerKey || null }, to: { id: card.id, name: card.name }, carrier: c, places, hereId: here,
+      townDays: townDays989(), worldDay: absoluteWorldDay(), line: document.getElementById("meet-line").value });
+    if (!inv) return;
+    send.disabled = true; send.textContent = "Sending…";
+    try { sharedInvites = await sendInvitation(inv) || sharedInvites; }
+    catch (err) { send.disabled = false; send.textContent = "Send word"; alert(syncErrorMessage("The word did not go")); return; }
+    close();
+    renderPlay(character.activeScene?.lastTurn || null, { aside: c ? `${c.name} will carry word to ${card.name}.` : `Your letter is on its way to ${card.name}.` });
+  };
+}
+/** ⛔ ANSWERING (§2 step 3): this character's own days to the places offered, three shown with both counts; one chosen, or not now. */
+async function answerWhereToMeet(id) {
+  document.getElementById("help-pop")?.remove();
+  const inv = incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).find(i => i.id === id);
+  if (!inv) return;
+  const choices = meetChoices(inv, { daysTo: meetDaysTo, known: character.knownPlaces || [], hubId: hubWaygate(CONTENT.locations || {})?.id || null });
+  const pop = document.createElement("div");
+  pop.id = "help-pop"; pop.className = "help-overlay";
+  pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Where to meet" style="max-height:min(86vh,720px); overflow-y:auto">
+    <div class="whois-head">Where to meet ${esc(inv.fromName)}</div>
+    ${inv.line ? `<p class="hint">"${esc(inv.line)}"</p>` : ""}
+    ${choices.length ? `<p class="hint">Where the slower of you gets there soonest. The first one there goes on playing until the other arrives.</p>
+      ${choices.map(c => `<button class="opt" type="button" data-meet-at="${esc(c.id)}" style="display:block;width:100%;margin-bottom:6px">${esc(c.name)}: ${esc(meetDays989(c.mine))} for you, ${esc(meetDays989(c.theirs))} for ${esc(inv.fromName)}</button>`).join("")}`
+      : `<div class="insight">None of the places ${esc(inv.fromName)} offered can be reached from where you are yet.</div>`}
+    <div class="help-foot"><button class="btn secondary" id="meet-no">Not now</button><button class="btn secondary" id="help-close">Close</button></div>
+  </div>`;
+  document.body.appendChild(pop);
+  const close = () => pop.remove();
+  pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+  document.getElementById("help-close").onclick = close;
+  const by = inv.carrierName && knowsCarrier(character, inv) ? ` through ${inv.carrierName}` : "";
+  document.getElementById("meet-no").onclick = async () => {
+    try { sharedInvites = await answerMeet(id, null, character) || sharedInvites; } catch { alert(syncErrorMessage("Your answer did not go")); return; }
+    close(); saveCharacter(character);
+    renderPlay(character.activeScene?.lastTurn || null, { aside: by ? `You send word back${by}: not now.` : "You write back: not now." });
+  };
+  for (const b of pop.querySelectorAll("[data-meet-at]")) b.onclick = async () => {
+    const c = choices.find(x => x.id === b.dataset.meetAt);
+    if (!c) return;
+    b.disabled = true;
+    try { sharedInvites = await answerMeet(id, c, character) || sharedInvites; } catch { b.disabled = false; alert(syncErrorMessage("Your answer did not go")); return; }
+    agreeMeet(character, { id: inv.id, withId: inv.fromCharacterId, withName: inv.fromName, place: { id: c.id, name: c.name }, myDays: c.mine, theirDays: c.theirs, day: absoluteWorldDay() });
+    meetLinesOn(character); saveCharacter(character); close();
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You send word back${by || " by letter"}: ${c.name}. That's ${meetDays989(c.mine)} for you and ${meetDays989(c.theirs)} for ${inv.fromName}. It's in Still to come.` });
+  };
+}
+
 function otherTravelersNear(opts = {}) {
   try { return travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name,
     fromLocationId: character.currentLocationId, locations: CONTENT.locations || {}, ...opts }); } catch { return []; }
@@ -33307,7 +33420,7 @@ function renderPlay(turn, opts = {}) {
         // name and place (cut with an ellipsis), the distance as a badge, a compact → to plan the way. Three nearest; the rest counted.
         const short = (d) => d == null ? "" : d < 0.05 ? "here" : d < 1.5 ? "a day" : `${Math.round(d)} d`;
         const place = (c) => c.where.placeName || c.where.settlementName || "somewhere";
-        const row = (c) => `<div class="company-row" data-far title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
+        const row = (c) => `<div class="company-row" data-far title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${(CONTENT.locations?.[c.where.locationId] || c.where.place) && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-card="${esc(c.id)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}<button class="company-action" type="button" data-meetup="${esc(c.id)}" title="ask ${esc(c.name)} to meet up somewhere between you" aria-label="Meet up with ${esc(c.name)}">meet</button></span></div>`;   // ⛔ CCODE-989 (P39): meet up
         return `<div class="sys-label">Other players</div>${all.slice(0, 3).map(row).join("")}${all.length > 3 ? moreList("players", `+${all.length - 3} more, farther off`, all.slice(3).map(row).join("")) : ""}`;   // CCODE-912: it opens
       })()}`}</div>` : "";
       // SNG-135: ONE tight flex row per member — name · inline badge · compact action. Roster/roles/recruit
@@ -33860,7 +33973,13 @@ function renderPlay(turn, opts = {}) {
   // ⚠️ PROPOSING IS THE RIGHT DESIGN — who walks beside you is the player's call, the same rule travel has — so this
   // renders the offer rather than forcing the seat. Same one-tap shape as the arrival above.
   // ⛔ CCODE-360 — AN INVITATION HAS ARRIVED, carried by someone this character knows. Her choice, one tap, either way.
-  for (const inv of incomingInvitations(sharedInvites, character).slice(0, 2)) {
+  for (const inv of incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).slice(0, 2)) {
+    if (inv.kind === "meet") {   // ⛔ CCODE-989: somebody wants to meet up; where is the player's to choose
+      const by = inv.carrierName && knowsCarrier(character, inv) ? `<strong>${esc(inv.carrierName)}</strong> carries word from` : "A letter has come from";
+      main += `<div class="arrive-banner invite-banner">${by} <strong>${esc(inv.fromName)}</strong>, another traveler, who would like to meet up somewhere between you.${inv.line ? ` <span class="hint">"${esc(inv.line)}"</span>` : ""} `
+        + `<button class="btn arrive-btn" data-meet-answer="${esc(inv.id)}">Choose where</button> <button class="btn secondary" data-invite-no="${esc(inv.id)}">Not now</button></div>`;
+      continue;
+    }
     main += `<div class="arrive-banner invite-banner"><strong>${esc(inv.carrierName)}</strong> carries word from <strong>${esc(inv.fromName)}</strong> — another traveler — who would welcome you into <em>${esc(bandPhrase(inv.bandName))}</em>.${inv.line ? ` <span class="hint">"${esc(inv.line)}"</span>` : ""} `
       + `<button class="btn arrive-btn" data-invite-yes="${esc(inv.id)}">Accept</button> `
       + `<button class="btn secondary" data-invite-no="${esc(inv.id)}">Decline</button></div>`;
@@ -34303,7 +34422,7 @@ function renderPlay(turn, opts = {}) {
   for (const b of document.querySelectorAll("[data-invite-yes], [data-invite-no]")) b.onclick = async () => {
     const id = b.dataset.inviteYes || b.dataset.inviteNo;
     const answer = b.dataset.inviteYes ? "accepted" : "declined";
-    const inv = incomingInvitations(sharedInvites, character).find(i => i.id === id);
+    const inv = incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).find(i => i.id === id);   // CCODE-989: a letter too
     if (!inv) return;
     b.disabled = true;
     try { sharedInvites = await answerInvitation(id, answer, character) || sharedInvites; }
@@ -34312,7 +34431,7 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: answer === "accepted"
       ? `You send word back through ${inv.carrierName}: yes. You are one of ${bandPhrase(inv.bandName)} now.`
-      : `You send word back through ${inv.carrierName}: not now.` });
+      : inv.carrierName && knowsCarrier(character, inv) ? `You send word back through ${inv.carrierName}: not now.` : `You write back: not now.` });   // CCODE-989: a letter has no carrier
   };
   for (const b of document.querySelectorAll("[data-seat-no]")) b.onclick = () => {
     const id = b.getAttribute("data-seat-no");
@@ -34414,6 +34533,8 @@ function renderPlay(turn, opts = {}) {
     }
     if (await askYes(`Walk to ${to.name}? ${who} was last seen there. The scene here ends.`)) await travelTo(loc);
   });
+  document.querySelectorAll("[data-meetup]").forEach(b => b.onclick = () => { if (!busy) askToMeetUp(b.dataset.meetup); });   // ⛔ CCODE-989
+  document.querySelectorAll("[data-meet-answer]").forEach(b => b.onclick = () => { if (!busy) answerWhereToMeet(b.dataset.meetAnswer); });
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
   if (meetBtn) meetBtn.onclick = () => lookForParty("No shared scene is open here yet. Start one they can join?");
   const leaveBtn = document.getElementById("party-leave");

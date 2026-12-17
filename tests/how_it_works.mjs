@@ -20441,7 +20441,7 @@ console.log("\n── §252 · an invitation carried by someone you both know �
     && /## BANDS THIS CHARACTER CHOSE TO JOIN/.test(p252) && p252.includes(bj252));
   const A252 = rd("app.js").replace(/\r\n/g, "\n");
   check("§252: ⛔ the play screen offers the choice in one tap; her answer reaches the shared file BEFORE her save records a yes; the tick reads the file",
-    /incomingInvitations\(sharedInvites, character\)\.slice\(0, 2\)/.test(A252) && /data-invite-yes="/.test(A252) && /data-invite-no="/.test(A252)
+    /incomingInvitations\(sharedInvites, character(?:, \{ day: readClock\(character\.clock\)\.day \})?\)\.slice\(0, 2\)/.test(A252) && /data-invite-yes="/.test(A252)   // CCODE-989: and on her own day, for a letter && /data-invite-no="/.test(A252)
     && /sharedInvites = await answerInvitation\(id, answer, character\) \|\| sharedInvites; \}\n\s+catch \(err\) \{ alert\(syncErrorMessage\("Your answer did not go"\)\); b\.disabled = false; return; \}\n\s+if \(answer === "accepted"\) joinBandLocally\(/.test(A252)
     && /const iv = await syncInvitations\(\{ character \}\)/.test(A252) && /invitationsStore: \(\) => sharedInvites/.test(A252));
   // ⛔ CCODE-366 — Erik meant Edvar Crane: he works beside Silas, Adelheid knows him, and he is not on the Fellowship's roster.
@@ -48900,6 +48900,52 @@ console.log("\n── §673 · knowing the way (CCODE-988) ──");
   const k = P.wayKnowerOf(who, { rules, abilities }), mine = P.wayKnowerOf(withCraft(1), { rules, abilities });
   check("§673: ⛔ the party goes by its best way-knower, and the card names whose it is; nobody without one gets nothing",
     k?.rank === 3 && k.by === "Dray Coller" && k.name === "Old Roads" && mine.rank === 1 && mine.by === null && mine.name === "Direct Path" && P.wayKnowerOf(base, { rules }) === null && P.lesserShare(null) === 0, [k, mine]);
+}
+
+/* ═════ §674 — MEET UP: ASK, CARRY, ANSWER (CCODE-989; P39, po/SPEC_meet_up.md §2 steps 1 to 3 and §2.1) ═════
+ * Erik 12-12: "If they want to meet up player to player that should be a feature the game makes easy to do." A `meet` invitation carries places and the sender's
+ * days, never their route. It comes by somebody both know, or as a letter after the addressee's own days. Their game adds its own days and shows three, where the
+ * slower of the two arrives soonest; their answer carries their days back, and both saves have the meeting and a line in Still to come. */
+console.log("\n── §674 · meet up: ask, carry, answer (CCODE-989) ──");
+{
+  const I = await import("../engine/invitations.js"), A = rd("app.js"), W = rd("engine/worldtick.js");
+  const locs = { hub: { id: "hub", name: "The Crossing" }, mill: { id: "mill", name: "Millbrook", communityId: "c1" }, ford: { id: "ford", name: "Ford", communityId: "c2" }, bog: { id: "bog", name: "The Bog" },
+    axis: { id: "axis", name: "The Axis Gate" }, far: { id: "far", name: "Far Hall", communityId: "c3" } };
+  const myDays = { hub: 9, mill: 0, ford: 4, bog: 6, axis: 7, far: 31 };
+  const places = I.meetPlaces({ hereId: "mill", thereId: "far", gates: ["axis", "nowhere"], between: ["ford", "bog"], hubId: "hub", locations: locs, daysTo: id => myDays[id] ?? null });
+  check("§674: ⛔ a place with no way there is left out, never offered at 0 days", I.meetPlaces({ hereId: "mill", hubId: "hub", locations: locs, daysTo: id => (id === "hub" ? null : 0) }).map(p => p.id).join() === "mill");
+  check("§674: ⛔ the places worth meeting, in §2.1's order: the hub, where each is, the gate towns known, the towns between on the road (a place with no people is not one)",
+    places.map(p => p.id).join() === "hub,mill,far,axis,ford" && places.find(p => p.id === "far").days === 31 && places.every(p => p.name), places.map(p => `${p.id}:${p.days}`).join(" "));
+  const vell = { id: "v1", name: "Vell" }, spl = { id: "s1", name: "Splarf", npcRegistry: { mara: { name: "Mara Wells" } }, knownPlaces: ["ford"], clock: { day: 20 } };
+  const inv = I.makeMeet({ from: vell, to: spl, carrier: { id: "x", name: "Dray" }, places, hereId: "mill", townDays: 0, worldDay: 5, line: "Bring the map" });
+  check("§674: ⛔ asking carries the places and the sender's days, never the route; asking again is the same meet",
+    inv.kind === "meet" && inv.id === I.meetId("v1", "s1") && inv.places.length === 5 && !("path" in inv) && !JSON.stringify(inv).includes("legs") && I.makeMeet({ from: vell, to: vell, places }) === null && I.makeMeet({ from: vell, to: spl, places: [] }) === null);
+  const store = { invitations: { [inv.id]: inv } };
+  check("§674: ⛔ carried by somebody they don't know, it doesn't arrive by that person: it comes as a letter, on their own days",
+    I.incomingInvitations(store, spl, { day: 20 }).length === 0 && I.noteLetters(spl, store, { day: 20, townDays: 3 }) === 1 && spl.meetLetters[inv.id].at === 20 + 1
+    && I.incomingInvitations(store, spl, { day: 20 }).length === 0 && I.incomingInvitations(store, spl, { day: 21 }).length === 1 && I.noteLetters(spl, store, { day: 22 }) === 0, spl.meetLetters);
+  check("§674: …the letter takes as many days as the nearer of the two is from a town, one at least and ten at most",
+    I.letterDays({ townDays: 0 }, 6) === 1 && I.letterDays({ townDays: 4 }, 6) === 4 && I.letterDays({ townDays: 40 }, null) === 10 && I.letterDays({}, null) === 10);
+  const byMara = I.makeMeet({ from: vell, to: spl, carrier: { name: "Mara Wells" }, places, worldDay: 5 });
+  check("§674: …and carried by somebody both know, it arrives by them at once", I.incomingInvitations({ invitations: { [byMara.id]: byMara } }, { ...spl, meetLetters: {} }, { day: 20 }).length === 1);
+  const theirDays = { hub: 8, mill: 30, far: 0, axis: 2, ford: 3 };
+  const ch = I.meetChoices(inv, { daysTo: id => theirDays[id] ?? null, known: spl.knownPlaces, hubId: "hub" });
+  check("§674: ⛔ the answer shows three, with both day counts, where the slower of the two arrives soonest; places only the sender knows aren't offered",
+    ch.length === 3 && ch.map(c => c.id).join() === "ford,hub,mill" && ch[0].mine === 3 && ch[0].theirs === 4 && ch[0].wait === 4 && ch[1].wait === 9 && !ch.some(c => c.id === "axis"), ch.map(c => `${c.id}:${c.mine}/${c.theirs}`).join(" "));
+  const answered = I.answerMeetInto(store, inv.id, ch[0], { byCharacterId: "s1" }), notThem = I.answerMeetInto(store, inv.id, ch[0], { byCharacterId: "v1" });
+  check("§674: ⛔ only the addressee answers, once; their days go back with the place",
+    answered.invitations[inv.id].answer === "accepted" && answered.invitations[inv.id].meetAt.id === "ford" && answered.invitations[inv.id].meetAt.days === 3 && !notThem.invitations[inv.id].answer
+    && I.answerMeetInto(answered, inv.id, null, { byCharacterId: "s1" }).invitations[inv.id].answer === "accepted" && I.answerMeetInto(store, inv.id, null, { byCharacterId: "s1" }).invitations[inv.id].answer === "declined");
+  const me = { id: "v1", name: "Vell" }, news = I.applyAnswers(me, answered, { worldDay: 6 });
+  check("§674: ⛔ the sender hears it, and both sides have the meeting on the save: who, where, and both days",
+    /Splarf will meet you at Ford\. That's about 4 days for you and about 3 days for them/.test(news[0]) && me.meetups[0].place.id === "ford" && me.meetups[0].myDays === 4 && me.meetups[0].theirDays === 3 && me.meetups[0].state === "agreed"
+    && I.applyAnswers(me, answered, { worldDay: 7 }).length === 0, news);
+  const g = I.invitationsForGM({ ...spl, meetLetters: { [inv.id]: { sent: inv.sentAt, seen: 1, at: 1 } } }, store);
+  check("§674: the storyteller delivers it as a letter or in the carrier's voice, and never chooses the place", /A letter has come for Splarf from Vell/.test(g) && /Bring the map/.test(g) && /don't choose it for them/.test(g), g);
+  check("§674: ⛔ in play: \"meet\" on another player's row asks; the arrival asks where; the answer and the line in Still to come are kept; a letter is noted on each read",
+    /data-meetup="\$\{esc\(c\.id\)\}"/.test(A) && /askToMeetUp\(b\.dataset\.meetup\)/.test(A) && /data-meet-answer="\$\{esc\(inv\.id\)\}"/.test(A) && /await answerMeet\(id, c, character\)/.test(A)
+    && /text: `Meet \$\{m\.with\?\.name \|\| "them"\} at \$\{m\.place\?\.name/.test(A) && /if \(iv\.synced\) \{ sharedInvites = iv\.store; meetTick989\(\); \}/.test(A) && /export async function answerMeet\(id, choice, character\)/.test(W));
+  check("§674: the save declares the meeting and the letters", !!rj("schemas/character.schema.json").properties.meetups && !!rj("schemas/character.schema.json").properties.meetLetters && JSON.stringify(rj("docs/ontology.json")).includes('"meetLetters"'));
 }
 
 /* ══════════ REPORT ══════════ */

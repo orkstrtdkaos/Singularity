@@ -55,7 +55,7 @@ import { bandDialsOf } from "./melee.js";                                    // 
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
 import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass } from "./powers.js";  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
-import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
+import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers, answerMeetInto } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
 import { boundFigures } from "./companionlives.js";   // SNG-597 §3: a companion who is also a figure of the world
 import { decayWakes, wakeArcPush } from "./wake.js"; // SNG-204: wakes decay on the tick + lean on connected arcs
 import { FATES_PATH, WOUND_DAYS, STOP_DAYS, fatesOfWorld, foldFates, adoptFates, fateNews,   // CCODE-381: a legend's fate is the world's
@@ -1675,7 +1675,14 @@ export async function syncInvitations({ character } = {}) {
 export async function sendInvitation(inv) {
   if (!syncEnabled()) throw new Error("shared-world sync isn't set up");
   let merged = null;
-  await pushMergedFile(INVITES_PATH, (remote) => (merged = mergeInvitation(remote, inv)), `invitation: ${inv.fromName} → ${inv.toName} (${inv.bandName})`);
+  await pushMergedFile(INVITES_PATH, (remote) => (merged = mergeInvitation(remote, inv)), `invitation: ${inv.fromName} → ${inv.toName} (${inv.kind === "meet" ? "to meet up" : inv.bandName})`);
+  return merged;
+}
+/** ⛔ CCODE-989: answer a meet: the place chosen and the addressee's own days to it, or null for no. Only the addressee's answer lands, and only once. Throws on failure. */
+export async function answerMeet(id, choice, character) {
+  if (!syncEnabled()) throw new Error("shared-world sync isn't set up");
+  let merged = null;
+  await pushMergedFile(INVITES_PATH, (remote) => (merged = answerMeetInto(remote, id, choice, { byCharacterId: character?.id })), `meet answered: ${character?.name} — ${choice ? choice.name : "not now"}`);
   return merged;
 }
 

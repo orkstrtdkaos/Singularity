@@ -123,7 +123,10 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
   const temper = temperOf(personality || person.personality || null, { words: dialWords });
   const rel = Number(person.relationship) || 0;
   const beats = turns.filter(t => t && typeof t === "object" && t.narration && namedAt(person, `${t.narration} ${t.player || ""}`) >= 0).slice(-many);
-  const text = [
+  // ✅ CCODE-942 (Erik, 12-16: "do the caching minds... the mind might become more plentiful, so every little bit helps"). Who they are comes first and holds from one beat to
+  //  the next; what has happened, and what they were last thinking, comes after it and moves every beat. `held` goes beside the mind's rules, where it is cached with them; `text` is
+  //  the two together, word for word as before.
+  const heldLines = [
     `YOU: ${person.name}${person.title ? `, ${person.title}` : ""}${person.role ? `. ${smartClamp(person.role, 120)}` : ""}${person.pronouns ? ` (${person.pronouns})` : ""}. ${smartClamp(describedNow(person), 400)}`,
     person.trueName && person.nameUnknown ? `Your real name is ${person.trueName}. ${you} doesn't know it.` : null,
     temper ? `Your temper: ${temper}.` : null,
@@ -132,6 +135,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     list("What you want in life:", d.wants, 3 + much.wants), list("What you fear:", d.fears, 3 + much.fears), list("You push back when:", d.pushesBackWhen, 3), list("What you refuse, whoever asks it:", d.refuses, much.refuses), list(`What you keep to yourself, and ${you} doesn't know:`, d.keepsBack, 3 + much.hides),
     list(`What you know lies behind it all, and ${you} hasn't found out:`, caseOf(character, person), 2, 420),   // CCODE-824: whoever did it knows what they did
     rung === "legend" ? list("What you wanted once, and don't any more:", onceWanted(person), 3) : null,
+  ], restLines = [
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
     was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)}` : null,   // CCODE-818
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
@@ -143,8 +147,9 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     list(`You have fought ${you}:`, (character?.fought?.[person.id] || []).map(f => { const ago = since(f.day), said = `${f.place ? `At ${f.place}, ` : ""}${ENDED[f.how] || "it ended"}.${f.wanted ? ` You had wanted: ${f.wanted}${/[.!?]$/.test(f.wanted) ? "" : "."}` : ""}${f.hurtBy ? ` What told against you most: ${f.hurtBy}.` : ""}${f.worked ? ` What worked best for you: ${f.worked}.` : ""}`; return thing(`${said.replace(/^./, c => c.toUpperCase())}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: said, ago }); }), 3, 420),   // CCODE-814
     place ? `WHERE: ${String(place).replace(/[.\s]+(?=,|$)/g, "")}${when ? `, ${when}` : ""}.` : null,
     beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; what ${you} thinks or notices there, you can't see):\n${beats.map((t, i) => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, i === beats.length - 1 ? MIND.newest : 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
-  ].filter(Boolean).join("\n");
-  return { text, things, thing };
+  ];
+  const held = heldLines.filter(Boolean).join("\n"), rest = restLines.filter(Boolean).join("\n"), text = [held, rest].filter(Boolean).join("\n");
+  return { text, held, rest, things, thing };
 }
 
 /** How it went, in words a person in the scene could see. */
@@ -152,7 +157,7 @@ const WENT = { crit_success: "it works, better than anybody could expect", succe
 
 /** The question. `words` is what the player does or says now; `degree` is the engine's roll, already made. Pure. */
 export function mindAsk(character, person, { words = "", degree = null, ratingLine = "", reached = null, ...know } = {}) {
-  const you = character?.name || "the traveler", first = !hasInside(person, know.drives), { text, things, thing } = whatTheyKnow(character, person, know);
+  const you = character?.name || "the traveler", first = !hasInside(person, know.drives), { held, rest, things, thing } = whatTheyKnow(character, person, know);
   const system = `You are ${person.name}, one person in a story. You are not its narrator and you are nobody else.
 Decide what YOU want in this moment, and what you would do about it.
 - You know only what is written below. What isn't there, you don't know: say so to yourself, and never make up a place or an event. Somebody whose name isn't written below, you call by what they are to you ("my lead man"), never by a name.
@@ -166,8 +171,8 @@ Reply with one JSON object and nothing else:
 {"wants": "what you want right now", "feels": "what you feel", "fears": "what you are afraid of here, or empty", "refuses": "what you won't do or allow here, or empty", "does": "what you do", "says": "what you might say, in your own words, or empty", "hides": "what you keep back from ${you}, or empty", ${first
     ? `"underneath": {"wants": "...", "fears": "...", "refuses": "...", "hides": "..."}`
     : `"changed": null, or {"what": "wants, fears, refuses or hides", "now": "how it is from now on", "was": "the line above that it takes the place of, or empty", "because": the number}`}}`;
-  const user = `${text}\n\nNOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}${reached ? `\n${reached}` : ""}\n\nWhat do you want, and what do you do?`;
-  return { system, user, things };
+  const user = `${rest ? `${rest}\n\n` : ""}NOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}${reached ? `\n${reached}` : ""}\n\nWhat do you want, and what do you do?`;
+  return { system: `${system}\n\n${held}`, user, things };   // CCODE-942: who they are, cached with the rules
 }
 
 /** What the last telling showed them doing, in its own sentences. `here`: the names of the others in the scene, so a namesake who is elsewhere takes nothing from them. Pure. */
@@ -177,7 +182,7 @@ export function shownDoing(character, person, last, here = null) {
 }
 /** THE SHORT QUESTION (CCODE-818), for somebody at the edge of it. ⛔ The look they were given had a reason, and this is where it is found: in front of them, and never an event nobody wrote down. Pure. */
 export function shortAsk(character, person, { words = "", degree = null, ratingLine = "", ...know } = {}) {
-  const you = character?.name || "the traveler", { text } = whatTheyKnow(character, person, { ...know, rung: "passing", beats: MIND.shortBeats }), shown = shownDoing(character, person, [...(know.turns || [])].reverse().find(t => t?.narration)?.narration, know.here || null);
+  const you = character?.name || "the traveler", { held, rest } = whatTheyKnow(character, person, { ...know, rung: "passing", beats: MIND.shortBeats }), shown = shownDoing(character, person, [...(know.turns || [])].reverse().find(t => t?.narration)?.narration, know.here || null);
   const system = `You are ${person.name}, one person in a story, standing at the edge of what is going on. You are not its narrator and you are nobody else.
 ${shown ? "Say why you did what you were just shown doing, what YOU want right now, and the one small thing you do next." : "Say what YOU want right now, and the one small thing you do about it."}
 ${shown ? `- "why" is the reason under the look, the step or the silence: what you wonder, fear, hope or remember, or who you worry for. It is about you and not about the question everybody is busy with. ⛔ It is no new clue: if it turns on something you see, wonder about it, and don't say there is a mark or a thing there that nobody has described.
@@ -186,7 +191,7 @@ ${shown ? `- "why" is the reason under the look, the step or the silence: what y
 - What ${you} does, and how it goes, is already decided, and ${you} isn't yours to speak for. It isn't your moment: what you do is small, and doesn't take it over.
 - At most 20 words each. Plain words.${ratingLine ? `\n- ${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
 Reply with one JSON object and nothing else: {${shown ? `"why": "the reason for what you were just shown doing", ` : ""}"wants": "what you want right now", "would": "the one small thing you do next, which somebody could see or hear"${shown ? `, "keep": true if you would not want ${you} to know the why, false if you wouldn't mind` : ""}}`;
-  return { system, user: `${text}${shown ? `\n\nWHAT YOU WERE JUST SHOWN DOING: ${shown}` : ""}\n\nNOW: ${you} — ${smartClamp(words || "waits.", 500)}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}\n\nWhat do you want, and what do you do?`, things: [] };
+  return { system: `${system}\n\n${held}`, user: `${[rest, shown ? `WHAT YOU WERE JUST SHOWN DOING: ${shown}` : ""].filter(Boolean).join("\n\n")}\n\nNOW: ${you} — ${smartClamp(words || "waits.", 500)}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}\n\nWhat do you want, and what do you do?`, things: [] };
 }
 /** The short answer, bounded. Pure. */
 export function readShort(raw) {

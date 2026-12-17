@@ -40784,12 +40784,12 @@ console.log("\n── §479 · who thinks this round, sheets that grow by rule, 
   check("§479: ⛔ one answer from one mind writes nothing on their sheet", first.wrote.length === 0 && !e.grown && N.drivesOf === undefined && G.drivesOf(null, e) === null);
   const shown = dray(), { wrote } = M.rememberMind(shown, { wants: "", first: { wants: CREW } }, { day: 5 });
   check("§479: what is written has its day and why, and nobody is asked", wrote.length === 1 && wrote[0].op === "added" && shown.grown.wants[0].text === CREW && shown.grown.wants[0].day === 5 && shown.grown.wants[0].why === "first" && !shown.grown.keepsBack && !shown.grown.hides);
-  check("§479: what is written is theirs from then on: their mind has it, the GM has it, and they may come looking over it", /What you want in life:\n- to know whether my crew is being set up/.test(M.mindAsk(who(), shown, { words: "x" }).user) && /WANTS \(can pull against you\): to know whether my crew is being set up/.test(N.npcRegistryForGM({ name: "Vell", npcRegistry: { dray: shown } }, { sceneNpcNames: ["Dray Pell"] })) && S.wantsOf("dray", null, shown)[0] === CREW);
+  check("§479: what is written is theirs from then on: their mind has it, the GM has it, and they may come looking over it", /What you want in life:\n- to know whether my crew is being set up/.test(M.mindAsk(who(), shown, { words: "x" }).system) && /WANTS \(can pull against you\): to know whether my crew is being set up/.test(N.npcRegistryForGM({ name: "Vell", npcRegistry: { dray: shown } }, { sceneNpcNames: ["Dray Pell"] })) && S.wantsOf("dray", null, shown)[0] === CREW);
   const wrotten = { wants: ["a quiet road"], fears: ["fire"] }, before = JSON.stringify(wrotten);
   check("§479: ⛔ beside what was written for them, never in its place, and what was written already isn't written again", (() => { const d = G.drivesOf(wrotten, shown), x = dray(); const got = M.rememberMind(x, given("wants", "a quiet road for the crew"), { day: 1, drives: wrotten }); return d.wants.join("|") === `a quiet road|${CREW}` && d.fears[0] === "fire" && JSON.stringify(wrotten) === before && got.wrote.length === 0 && /written for them already/.test(got.refused) && S.wantsOf("dray", { npcs: { dray: wrotten } }, shown).length === 2; })());
   const turned = structuredClone(shown), [rep] = M.rememberMind(turned, given("wants", "the bundle opened in front of the hall", { was: "to know if his crew was being set up" }), { day: 9 }).wrote;
   check("§479: a want that takes another's place leaves the old one on the record, with what replaced it", rep.op === "replaced" && rep.was === CREW && turned.grown.wants.length === 2 && turned.grown.wants[0].over === turned.grown.wants[1].id && G.liveGrown(turned, "wants").map(l => l.text).join() === "the bundle opened in front of the hall");
-  check("§479: …and a legend is told what they wanted once", /What you wanted once, and don't any more:\n- to know whether my crew/.test(M.mindAsk(who(), turned, { words: "x", rung: "legend" }).user) && !/wanted once/.test(M.mindAsk(who(), turned, { words: "x" }).user));
+  check("§479: …and a legend is told what they wanted once", /What you wanted once, and don't any more:\n- to know whether my crew/.test(M.mindAsk(who(), turned, { words: "x", rung: "legend" }).system) && !/wanted once/.test(Object.values(M.mindAsk(who(), turned, { words: "x" })).join("\n")));
   const R = (o, at) => G.rungOf(person("a", "A", o), at);
   check("§479: how much they hold follows who they are: met once, known, bound to you, walking with you, a legend", R({ met: 1 }) === "passing" && R({ met: 2 }) === "known" && R({ met: 1 }, { tier: "notable" }) === "known" && R({ bondType: "romantic" }) === "significant" && R({}, { tier: "leader" }) === "significant" && R({}, { withYou: true }) === "close" && R({}, { tier: "Mythic" }) === "legend");
   const full = dray(); ["to mend the lower bridge", "a letter from the coast", "peace among the haulers", "an honest scale", "warm boots before winter", "his brother home", "a seat at council"].forEach((t, i) => M.rememberMind(full, given("wants", t), { day: i }));
@@ -40800,7 +40800,7 @@ console.log("\n── §479 · who thinks this round, sheets that grow by rule, 
   check("§479: …and so does one that ten turns of their own thinking never came back to", G.liveGrown(idle, "wants", { day: 5 }).every(l => l.text !== CREW) && G.growthOf(idle, { day: 5 }).find(l => l.text === CREW).state === "not on their mind now");
   const secret = dray(); M.rememberMind(secret, { wants: "", first: lasting }, { day: 1 });
   const other = M.mindAsk({ ...who(), npcRegistry: { ...who().npcRegistry, dray: secret } }, who().npcRegistry.ilse, { words: "x" });
-  check("§479: ⛔ a kept secret goes to their own mind, never into the GM's line about them, and never to another mind", /What you keep to yourself[^\n]*\n- that I am not certain/.test(M.mindAsk(who(), secret, { words: "x" }).user) && !/not certain/.test(N.npcRegistryForGM({ name: "Vell", npcRegistry: { dray: secret } }, { sceneNpcNames: ["Dray Pell"] })) && !/not certain/.test(other.user + other.system));
+  check("§479: ⛔ a kept secret goes to their own mind, never into the GM's line about them, and never to another mind", /What you keep to yourself[^\n]*\n- that I am not certain/.test(M.mindAsk(who(), secret, { words: "x" }).system) && !/not certain/.test(N.npcRegistryForGM({ name: "Vell", npcRegistry: { dray: secret } }, { sceneNpcNames: ["Dray Pell"] })) && !/not certain/.test(other.user + other.system));
   const off = structuredClone(shown), took = G.setGrown(off, off.grown.wants[0].id, false), c = { npcRegistry: { dray: off } }; G.logSheet(c, off, [{ ...wrote[0] }], { day: 5 }); G.logSheet(c, off, [], { day: 6 });
   check("§479: a line taken off stays off however often they say it, and can be put back", took.kind === "wants" && G.liveGrown(off, "wants").length === 0 && /took that off/.test(M.rememberMind(off, given("wants", CREW), { day: 8 }).refused) && G.liveGrown(off, "wants").length === 0 && !!G.setGrown(off, took.id, true) && G.liveGrown(off, "wants").length === 1 && G.setGrown(off, "nothing", true) === null);
   check("§479: every change is in the log with who, which line, why and when, and an empty one isn't", c.sheetChanges.length === 1 && c.sheetChanges[0].who === "Dray Pell" && c.sheetChanges[0].why === "first" && c.sheetChanges[0].day === 5 && c.sheetChanges[0].text === CREW);
@@ -41424,7 +41424,7 @@ console.log("\n── §493 · a mind can be clouded, swayed or commanded, and t
   const soft = who({ abilities: lord.abilities }), cast2 = M.applyMindOps(soft, [{ op: "hold", target: "dren", by: "you", does: "command", words: "Open the gate" }], ctx(soft, die(1), { made: won("crit_success") }));
   check("§493: …unless it landed so well they never felt it", cast2.trespass[0].noticed === false && soft.npcRegistry.dren.held.told === false);
   const asked = NM.mindAsk(lord, lord.npcRegistry.dren, { words: "Open it" });
-  check("§493: ⛔ their own mind is told it can't refuse, and that how it obeys is its own", /YOU ARE UNDER A COMMAND: "Open the gate"/.test(asked.user) && /to the letter, grudgingly and slowly, or by the words and not by what was meant/.test(asked.user));
+  check("§493: ⛔ their own mind is told it can't refuse, and that how it obeys is its own", /YOU ARE UNDER A COMMAND: "Open the gate"/.test(asked.system) && /to the letter, grudgingly and slowly, or by the words and not by what was meant/.test(asked.system));
   const line = M.mindsHeldForGM(lord, {}); M.applyMindOps(lord, [{ op: "did", target: "dren", what: "Opened the gate and looked away" }], ctx(lord));
   check("§493: …the GM is told too, and what they do under it goes on the record", /Dren Marr \[dren\] is under Tam Rill's command/.test(line) && lord.establishedFacts[0].under[0].what === "Opened the gate and looked away");
   const loose = M.mindsAtTurnStart(lord, ctx(lord, die(1)));
@@ -47218,6 +47218,31 @@ console.log("\n── §625 · the trials are everybody's: minds, the keeper and
   check("§625: ⛔ what the minds said and what the keeper handed over is shown under the telling in developer play only",
     /if \(isDevMode\(\)\) main \+= mindHTML\(turn\?\.narration, turn\);/.test(A) && !/\n\s*main \+= mindHTML\(/.test(A));
   check("§625: each of the three still has its switch, and Settings ticks all three", ["mind", "keeper", "check"].every(k => new RegExp(`get\\("${k}"\\)`).test(A)) && /const trying = f\.trial && !inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\);/.test(A));
+}
+
+/* ═════ §626 — A MIND'S SHEET IS CACHED WITH ITS RULES (CCODE-942; Erik, 12-16) ═════
+ * Erik: "do the caching minds... the mind might become more plentiful, so every little bit helps." Each person in a beat is asked by a call of their own, and was sent who
+ * they are in the message, beside what moves every beat. Who they are (their name and look, their temper, what drives them, what they want and fear and refuse and keep back)
+ * comes first and holds from one beat to the next, so it now goes beside the mind's rules, which are cached; the recent beats, what they were last thinking and NOW stay in the
+ * message. What they are told is word for word what it was. */
+console.log("\n── §626 · a mind's sheet is cached with its rules (CCODE-942) ──");
+{
+  const M = await import("../engine/npcmind.js");
+  const c = { name: "Vell", npcRegistry: { d: { id: "d", name: "Dray Pell", pronouns: "he/him", role: "foreman", knownFacts: ["Keeps no book"], history: ["[d4] Took the haul down before first grey."],
+    grown: { wants: [{ id: "w", text: "to bring his crew home whole", day: 1, seen: 1, why: "first" }], hides: [{ id: "h", text: "a brother lost on the lower switchback", day: 1, seen: 1, why: "first" }] }, mind: { wants: "to know who cut it" } } } };
+  const d = c.npcRegistry.d, at = { today: 6, day: 6, turns: [{ player: "I hold up the end.", narration: "Dray Pell looks at the sawn end." }] };
+  const k = M.whatTheyKnow(c, d, at), one = M.mindAsk(c, d, { words: "Whose knife?", ...at }), two = M.mindAsk(c, d, { words: "And then?", ...at, turns: [...at.turns, { narration: "Dray Pell says nothing." }] });
+  check("§626: who they are goes beside the rules, and what moves each beat stays in the message",
+    /\n\nYOU: Dray Pell\. foreman \(he\/him\)\./.test(one.system) && /What you want in life:\n- to bring his crew home whole/.test(one.system) && /What you keep to yourself[^\n]*\n- a brother lost/.test(one.system)
+    && !/YOU: Dray Pell|What you want in life/.test(one.user) && /THE LAST TIME Vell spoke with you/.test(one.user) && /- \(1\) \[d4\] Took/.test(one.user) && /WHAT HAS JUST HAPPENED/.test(one.user) && /NOW: \(\d\) Vell — Whose knife\?/.test(one.user)
+    && !/THE LAST TIME|WHAT HAS JUST HAPPENED|NOW:/.test(one.system));
+  check("§626: ⛔ the cached part is the same from one beat to the next, so the second beat reads it back", one.system === two.system && one.user !== two.user);
+  check("§626: ⛔ what they are told is word for word what it was: the sheet, whole, is who they are and then the rest",
+    k.text === [k.held, k.rest].filter(Boolean).join("\n") && k.held.startsWith("YOU: Dray Pell") && !/\(\d\)/.test(k.held) && /^THE LAST TIME/.test(k.rest));
+  const s = M.shortAsk(c, d, { words: "waits", ...at });
+  check("§626: somebody at the edge of it is asked the same way", /\n\nYOU: Dray Pell/.test(s.system) && !/YOU: Dray Pell/.test(s.user) && /WHAT YOU WERE JUST SHOWN DOING: Dray Pell looks at the sawn end\./.test(s.user) && /NOW: Vell — waits/.test(s.user));
+  check("§626: the rules and the sheet are sent as the one system block, which the call marks for the cache",
+    /else if \(opts\.system\) body\.system = \[\{ type: "text", text: opts\.system, cache_control: \{ type: "ephemeral", ttl: "1h" \} \}\];/.test(rd("engine/claude.js")) && /\{ task: short \? "mind-short" : "npc-mind", who: person\.name, system,/.test(rd("engine/npcmind.js")));
 }
 
 /* ══════════ REPORT ══════════ */

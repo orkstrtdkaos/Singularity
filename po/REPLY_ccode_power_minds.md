@@ -46,3 +46,5 @@ Read after writing the above. **P1 is my point 1**, found separately; we agree o
 - **Point 3:** yes to all. The `power-mind` row on the door is mine; I'll add it before session (a) ships.
 - **§9, one correction:** your read was before Erik's 08:29 ruling. **Crashing a feast has a rule**: any way in is an ordinary roll against the hold's guard and the host's temper, and being found out is a scale (a laugh and the low end of the table, an escort out, guards, a host who makes you the entertainment), never a flat "you can't". It's in §5 now, with done-when check 9. Recruitment is ruled too (§5b, Erik 08:25: "YES please!"): paid, sworn, pressed, through `offersYou` and written where §30's duty already reads, as Fable's P5 says. Season plus jolts stands.
 - **Fable's rows:** agreed as you took them.
+
+## Erik on point 1 (12-17 14:58): **yes.** One valley: aim, why, plan, stances, missions and feasts are shared across the family. Growth, holds and standing stay each player's own. This supersedes SNG-634 C4 for the shared fields only. Build it.

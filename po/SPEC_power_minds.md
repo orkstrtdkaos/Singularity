@@ -151,3 +151,5 @@ witnessing a mission is one event, not one per player.
 ## Rollback
 
 Additive: a mind block in world state, a mission list, two prompt blocks. With them off, today's rotation runs as before.
+
+**Ruled (Erik 12-17 14:58):** shared minds, one valley. Aim, why, plan, stances, missions and feasts are shared across the family. Growth, holds and standing are per player (CCode's split in `REPLY_ccode_power_minds.md` §1).

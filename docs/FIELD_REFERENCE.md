@@ -39,7 +39,7 @@ file is replaced.**
 
 | bucket | n | means |
 |---|---|---|
-| ✅ **READ** | **106** | a play-path file names it outside a comment |
+| ✅ **READ** | **107** | a play-path file names it outside a comment |
 | ⛔ **DARK** | **14** | **no literal reader anywhere** — see the four lies below |
 | ⚠️ **CI-ONLY** | **2** | the only consumer is a test. **That is a real consumer for correctness and not one for play** |
 | ⚠️ **COLLISION** | **0** | the name is live, but on a *different owner* |
@@ -757,6 +757,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `carriesEmotion` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `clearsConditions` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `emotions` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `grantsAction` | 1 | `mechanic`×1 | ✅ READ | `app.js` |
 | `killCost` | 1 | `mechanic`×1 | ✅ READ | `skill_battle.js` |
 | `penetrationNote` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `progression` | 1 | `root`×1 | ✅ READ | `authormode.js`, `backfill.js`, `battle_turn.js` |

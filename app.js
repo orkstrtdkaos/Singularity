@@ -230,7 +230,7 @@ import { capabilityMenu, resolveTier } from "./engine/capabilities.js";
 // from smoke.mjs: work banked, nothing advanced it, and `PROJECT_TICKS` was the one INERT verdict in the
 // effect audit. A threshold nothing counts toward is a duration that never elapses.
 import { tickAllProjects, openProject, projectProgress, interruptProject, resumeProject, sabotageProject, inheritProject } from "./engine/projects.js";   // CCODE-295: the four verbs the content already depends on
-import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
+import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
 import { deathDepth, DEATH_DEPTH_NAMES } from "./engine/death.js";   // §48.7: a raising reads the depth it is reaching into, and names it in the note
 import { enterUndeath, raiseOdds } from "./engine/undeath.js";       // §48: the OTHER road — `retrieve` brings them back to life, `raise` does not
 import { alliesOf } from "./engine/combatants.js"; // CCODE-276: the roster the party block renders
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.1";
+const APP_VERSION = "2.40.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15244,6 +15244,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   });
   applyStep("deathOps", () => {
+    let hoursGiven = 0;   // CCODE-945: Last Gift gives one hour a beat, and every dying person in the scene from Gathered Hour
     for (const op of (Array.isArray(turn.deathOps) ? turn.deathOps : []).slice(0, 3)) {
       const who = String(op?.npcId || "");
       const ent = (character.npcRegistry || {})[who];
@@ -15295,6 +15296,27 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         if (ent.undeath) ent.undeath.depthRaisedFrom = deathDepth(ent, day, CONTENT.rules);
         character._deathNotes = [...(character._deathNotes || []).slice(-2),
           `${ent.name || who} stands up — ${ent.undeath?.kind || "mindless"}, raised from ${DEATH_DEPTH_NAMES[ent.undeath?.depthRaisedFrom ?? 0] || "the threshold"} (${rolled} against ${ro.pct}%)`];
+      } else if (kind === "last_gift") {
+        // ✅ CCODE-945 (ERIK, 12-16: "last gift should let a recently dead person do something too... such as drink a healing potion and
+        // avoid death"). The craft must be the character's, and one that grants the dying an action (`mechanic.grantsAction`). Rank 1 gives
+        // one person their hour in a beat; from rank 2 (Gathered Hour) everyone dying in the scene, up to this loop's three.
+        const say = s => { character._deathNotes = [...(character._deathNotes || []).slice(-2), s]; };
+        const gab = fullCatalog()[String(op.abilityId || "last_gift")];
+        const gown = gab?.mechanic?.grantsAction ? (character.abilities || []).find(x => x.abilityId === gab.id) : null;
+        if (!gown) { say(`${ent.name || who} is not given an hour: that takes a craft like Last Gift, and the character has none`); continue; }
+        if (hoursGiven >= ((gown.level || 1) >= 2 ? 3 : 1)) { say(`${ent.name || who} waits: ${gab.name} gives one hour at a time until its second rank`); continue; }
+        // ⛔ THE DRAUGHT IS THE CHARACTER'S, PUT INTO THE DEAD HAND. `removeItem`, never `consumeItem`: that would heal the one who gave it.
+        const held = op.item ? findItem(character, String(op.item)) : null;
+        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: savesTheDying(held) ? held : null });
+        if (!res.ok) { say(res.why); continue; }
+        hoursGiven++;
+        if (res.averted) {
+          removeItem(character, held.customName || held.name, 1);
+          say(`${ent.name || who} drinks the ${res.gift.item} with the hour ${gab.name} gave them, and does not die`);
+        } else {
+          const why = held ? ` (the ${held.customName || held.name} would not have saved them)` : op.item ? ` (the character has no ${smartClamp(String(op.item), 40)} to give)` : "";
+          say(`${ent.name || who} is given their hour${res.gift.act ? `: ${res.gift.act}` : ""}${why}. The death stands`);
+        }
       } else if (kind === "retrieve") {
         // ⛔ RANK GATES THE REACH, and REFUSED IS NOT FAILED. A failure sinks them and can seal them, so a
         // reach the character simply cannot make must cost nothing — telling someone "that is past you" is

@@ -545,3 +545,38 @@ export function slowSink(entity, factor = 2) {
   return { ok: true, sinkFactor: f };
 }
 
+/* ✅ CCODE-945 — LAST GIFT REACHES THE RECENTLY DEAD, AND WHAT THEY DO WITH THE HOUR CAN SAVE THEM.
+ * ERIK, 2026-12-16: "last gift should let a recently dead person do something too... such as drink a healing potion and avoid
+ * death... that's what would make the skill useful as well as a beautiful narrative skill."
+ * The craft promised the dying one action, and nothing read it (Aevi's `_grantsAction_PROPOSED`, with no reader). It is now
+ * `mechanic.grantsAction`: it reaches the dead at THE THRESHOLD (depth 0, the first day; a way held open stays there), ONCE for each
+ * death. What they do with the hour is theirs: a name, a testimony, a thing put into the right hand. And if what is put into their
+ * hand is a draught that heals, they drink it and do not die.
+ * ⚠️ AN AVERTED DEATH IS NOT A RETURN. They never took the road back, so it costs them no raising (`priorRaisings` is untouched), and
+ * the death record goes as a return's does. Whether it should count against a later retrieval is a balance question for Erik and Aevi. */
+export function lastGiftGate(entity, { currentDay = null, rules = {} } = {}) {
+  const who = entity?.name || "they";
+  if (!entity || entity.status !== "dead") return { ok: false, why: "the gift is for the dying and the just-dead, and they are neither" };
+  const ds = entity.deathState || {};
+  if (ds.sealed) return { ok: false, why: `${who} is sealed, beyond any gift` };
+  if (ds.lastGift) return { ok: false, why: `${who} has had their hour already: a death is given one` };
+  const d = deathDepth(entity, currentDay, rules);
+  if (d > 0) return { ok: false, why: `${who} is past the threshold, in ${DEATH_DEPTH_NAMES[d]}: the gift reaches only the first day` };
+  return { ok: true, depth: d };
+}
+/** What gives the dead their life back: a draught that heals, put into their hand. Pure. */
+export const savesTheDying = item => !!(item && item.consumable && Number(item.effects?.health) > 0);
+/** Give a dead person at the threshold their hour. `item` is what was put into their hand, if anything; when it heals, they live
+ *  (`averted`). Otherwise the hour is recorded on their death (`deathState.lastGift`) and the death stands. Mutates the entity, as
+ *  `resolveRetrieval` does; the caller removes the item. */
+export function giveLastGift(entity, { currentDay = null, rules = {}, by = null, act = null, item = null } = {}) {
+  const g = lastGiftGate(entity, { currentDay, rules });
+  if (!g.ok) return g;
+  const gift = { day: currentDay, by: by || null, act: act ? smartClamp(String(act), 160) : null, item: item ? (item.customName || item.name || null) : null };
+  if (!savesTheDying(item)) { entity.deathState = { ...(entity.deathState || {}), lastGift: gift }; return { ok: true, averted: false, gift }; }
+  entity.status = "active";
+  entity.deathAverted = { ...gift, cause: entity.deathState?.cause || null };
+  delete entity.deathState;
+  delete entity.fateBy;   // as a return does (CCODE-381): the death this record was of did not happen
+  return { ok: true, averted: true, gift };
+}

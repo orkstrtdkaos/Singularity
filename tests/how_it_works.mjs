@@ -37735,7 +37735,7 @@ console.log("\n── §424 · undeath: three kinds, a cocoon, and two roads tha
     "a model nothing narrates is a model no player meets");
   check("§424: ⛔ THE WRITE DOOR — `deathOps` op `raise`, or nothing can ever BECOME undead and §48's population is zero forever",
     /kind === "raise"/.test(appSrc424) && /enterUndeath\(ent, \{ kind:/.test(appSrc424)
-    && /"hold \| slow \| retrieve \| release \| raise"/.test(gmSrc424),
+    && /"hold \| slow \| retrieve \| release \| raise(?: \| [a-z_]+)*"/.test(gmSrc424),   // CCODE-945: last_gift came after it
     "the retrieval ladder had four verbs and every one of them was about the road BACK");
   check("§424: ⛔ …and the GM is TOLD about the verb — a door nothing knows to knock on is not a door",
     /18d\. RAISING IS NOT RETRIEVING/.test(gmSrc424) && /HEALING HARMS THEM/.test(gmSrc424));
@@ -47315,6 +47315,54 @@ console.log("\n── §628 · on a phone the crafts are a list, and the wheel o
     (A.match(/= craftCardFor\(m, selectedId, (?:island|false)\);/g) || []).length === 2 && /function craftCardFor\(m, selectedId, island = false\) \{/.test(A) && /wireSkillSelectionActions\(\(id, msg\) => renderCraftList\(id, msg\)\);/.test(list));
   check("§628: ⛔ names are 16 px and every row and heading is at least 44 px tall, so a phone reads and taps them as they are",
     /\.craft-list \.craft-row \{[^}]*min-height: 44px;[^}]*font-size: 16px;/.test(CSS) && /\.craft-list \.craft-people > summary \{[^}]*min-height: 44px; font-size: 16px;/.test(CSS));
+}
+
+/* ═════ §629 — LAST GIFT REACHES THE RECENTLY DEAD, AND A HEALING DRAUGHT IN THEIR HAND SAVES THEM (CCODE-945; Erik, 12-16) ═════
+ * Erik: "last gift should let a recently dead person do something too... such as drink a healing potion and avoid death... that's what
+ * would make the skill useful as well as a beautiful narrative skill." The craft promised the dying one action, and nothing read it
+ * (`_grantsAction_PROPOSED` had no reader). Now `mechanic.grantsAction` is declared and read: the dead of a day or less get one action,
+ * once for each death, and if what is put into their hand is a draught that heals, they drink it and do not die. */
+console.log("\n── §629 · Last Gift reaches the recently dead, and a healing draught in their hand saves them (CCODE-945) ──");
+{
+  const D = await import("../engine/death.js");
+  const draught = { name: "Healing Draught", consumable: true, effects: { health: 8 } }, bread = { name: "Bread", consumable: true, effects: { energy: 3 } };
+  const dead = (diedDay, extra = {}) => ({ id: "x", name: "Mira", status: "dead", priorRaisings: 0, fateBy: "the-raid", deathState: { diedDay, bodyStatus: "intact", sealed: false, depthOverride: null, cause: "a fall", ...extra } });
+  // the saving act
+  const a = dead(10), ra = D.giveLastGift(a, { currentDay: 10, by: "Wren", act: "reaches for the draught", item: draught });
+  check("§629: ⛔ someone dead a day or less, given their hour with a healing draught in their hand, drinks it and does not die",
+    ra.ok && ra.averted && a.status === "active" && !a.deathState && !a.fateBy && a.deathAverted?.item === "Healing Draught" && a.deathAverted?.cause === "a fall" && a.deathAverted?.by === "Wren",
+    JSON.stringify(ra));
+  check("§629: …and it is not a return from death: it costs them no raising, so a later road back is priced as if they had never died",
+    a.priorRaisings === 0 && !a.returnedFromDeath);
+  // the hour without a saving act
+  const b = dead(10), rb = D.giveLastGift(b, { currentDay: 11, act: "names the one who pushed her", item: bread });
+  check("§629: an hour spent on anything else is theirs, recorded on the death, and the death stands; a second gift for the same death is refused",
+    rb.ok && !rb.averted && b.status === "dead" && b.deathState.lastGift?.act === "names the one who pushed her" && b.deathState.lastGift?.item === "Bread"
+    && !D.giveLastGift(b, { currentDay: 11, item: draught }).ok && b.status === "dead");
+  // the reach
+  const far = dead(10), held = dead(10, { heldOpenBy: "Wren" }), sealed = dead(10, { sealed: true }), alive = { name: "Tam", status: "active" };
+  check("§629: ⛔ it reaches only the threshold: past the first day it is refused and costs nothing, a way held open keeps them in reach, the sealed and the living are not its to touch",
+    !D.lastGiftGate(far, { currentDay: 12 }).ok && /past the threshold/.test(D.lastGiftGate(far, { currentDay: 12 }).why) && far.status === "dead" && !far.deathState.lastGift
+    && D.lastGiftGate(held, { currentDay: 40 }).ok && !D.lastGiftGate(sealed, { currentDay: 10 }).ok && !D.lastGiftGate(alive, { currentDay: 10 }).ok);
+  check("§629: only a draught that heals saves them; food, an empty hand or a harmful brew does not",
+    D.savesTheDying(draught) && !D.savesTheDying(bread) && !D.savesTheDying(null) && !D.savesTheDying({ name: "Bitter", consumable: true, effects: { health: -3 } }) && !D.savesTheDying({ name: "Charm", effects: { health: 5 } }));
+  // the wiring
+  const A = rd("app.js"), G = rd("engine/gm.js"), arm = A.slice(A.indexOf('} else if (kind === "last_gift") {'), A.indexOf('} else if (kind === "retrieve") {'));
+  check("§629: ⛔ the op is the character's craft at work: it must be theirs and declare `grantsAction`; one hour a beat, every dying person in the scene from rank 2",
+    /const gown = gab\?\.mechanic\?\.grantsAction \? \(character\.abilities \|\| \[\]\)\.find\(x => x\.abilityId === gab\.id\) : null;/.test(arm)
+    && /if \(hoursGiven >= \(\(gown\.level \|\| 1\) >= 2 \? 3 : 1\)\)/.test(arm) && /let hoursGiven = 0;/.test(A));
+  check("§629: ⛔ the draught is the character's, taken from their pack and not drunk by them: `removeItem`, never `consumeItem`, and only when it saved someone",
+    /const held = op\.item \? findItem\(character, String\(op\.item\)\) : null;/.test(arm) && /item: savesTheDying\(held\) \? held : null/.test(arm)
+    && /if \(res\.averted\) \{\n\s*removeItem\(character, held\.customName \|\| held\.name, 1\);/.test(arm) && !/consumeItem\(/.test(arm));
+  check("§629: the storyteller is told the op and its two fields, and that the engine decides whether the draught saves them",
+    /"op": "hold \| slow \| retrieve \| release \| raise \| last_gift"/.test(G) && /"act": "last_gift only: what they do with their hour"/.test(G)
+    && /LAST GIFT gives someone at the threshold \(dead a day or less\) one action: emit deathOps op "last_gift"/.test(G));
+  // the craft
+  const lg = JSON.parse(rd("content/packs/core/abilities/reach_death_life.json")), arr = Array.isArray(lg) ? lg : (lg.abilities || Object.values(lg)), gift = arr.find(x => x && x.id === "last_gift");
+  const S = JSON.parse(rd("schemas/ability.schema.json")).properties.mechanic.properties.grantsAction;
+  check("§629: ⛔ Last Gift declares it, the schema knows the field, the proposal is gone, and its words no longer say it cannot save anyone",
+    gift?.mechanic?.grantsAction?.reach === "threshold" && gift.mechanic.grantsAction.saves === "healing" && gift.mechanic._grantsAction_PROPOSED === undefined && !!S
+    && ![gift.description, gift.notFor, gift.plainly, gift.tree[0].grants, gift.tree[0].cannot].some(t => /postpone death|end comes on time/.test(t)) && /healing draught/.test(gift.tree[0].grants) && /healing draught/.test(gift.plainly));
 }
 
 /* ══════════ REPORT ══════════ */

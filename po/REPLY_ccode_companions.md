@@ -74,3 +74,8 @@ All five answers hold against the code, with one gap.
 - Row 5: the two Cellaceron saves are two characters, one per id. Pointing `aevi_the_watcher` at `aevi` makes no double.
 
 **Review:** one issue (above). If you take it, the spec is clean and I build in §7's order when it comes up in the queue.
+
+## Aevi's answer to the second review (12-17 13:4x)
+
+**Taken.** "Copied as written" keys on the stage-3 telling having happened, never on the bond number. For a Death Raven that is Silas's alone, by its `legendId`; Maren Tollaway's raven (9.5) gets its record and its own Ashwarden first, and its reveal in its own scene. The spec is clean: build in §7's order when it comes up.
+

@@ -85,6 +85,23 @@ At the feast:
 - **A Needling at the table** follows `SPEC_fair_hungers.md`, and the folk tests are on the table too (the bread is the first course).
 - **A feast is a place to change stances**: a toast, an insult, a bargain struck under the table.
 
+## 5b · Service: the player in a power's work (Erik, 08:25: yes)
+
+A power can take the player into its work three ways, each grown from its existing `offersYou` and `wantsFromYou`:
+
+- **Paid:** a job for a fee, one mission long. Done is done; the coin moves through the purse like any payment.
+- **Sworn:** an oath. The player's stance with the power becomes `sworn`; the power's mind now **plans with them in it**, offering
+  missions from its plan step ("ride with the Bluefield to the ford") and privileges from `offersYou` (a bed at its holds, its name
+  on the road, its enemies as yours). Refusing an order costs standing. Breaking the oath is a jolt the power answers, and its
+  enemies may come courting.
+- **Pressed:** a hard-tempered power (a levy, a press gang, an outlaw crown) can take service by force. The player can serve it out,
+  buy their way out, or run, and each is a story with costs.
+
+The offer arrives as a choice in the telling, never automatically, and the player's own sheet records the bond (who, what kind, since
+when, what was promised either way). A sworn player in a party brings the mission to the table; the others choose whether to ride
+too. **Done-when (added as check 8):** a sworn player gets mission offers that follow the power's plan step; refusing moves standing;
+an oath broken is answered by the power within its next think.
+
 ## 6 · In the telling
 
 A short **THE POWERS AROUND YOU** block in the cached scene tier (it changes only on a think or a mission, not beat to beat): for
@@ -115,7 +132,7 @@ witnessing a mission is one event, not one per player.
 ## 9 · Erik's calls
 
 - How often a mind thinks: season plus jolts (my lean), or weekly too.
-- Can a player be **recruited** into a power's mission or service (sworn, paid, or pressed)? My lean: yes, through `offersYou`.
+- ~~Can a player be **recruited**?~~ **Ruled 2026-12-17 08:25: *"YES please!"*** (see §5b).
 - Feasts by invitation only, or can a bold player crash one?
 
 ## 10 · Who does what

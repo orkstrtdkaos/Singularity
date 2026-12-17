@@ -86,7 +86,8 @@ The "same teller" row is also unmeasured: the run never had one game tell twice.
 **The rule.** The round belongs first to the game that told this scene's last round. If no round has been told yet, to the leader's. Everybody else waits before claiming.
 
 - `preferredTeller(scene)`: the `by` of the last entry in `table.rounds`, if that character is still seated and isn't being played as away. Otherwise the leader, on the same two conditions. Otherwise nobody is preferred.
-- `claimTelling` lets the preferred teller claim at once. Anybody else may claim only when the round has been ready for `rules.party.tellerGraceSeconds` (I'd start at 20). "Ready since" is the latest `at` among the round's locks and its tell-now events, which the scene file already has.
+- `claimTelling` lets the preferred teller claim at once. Anybody else may claim only when the round has been ready for `rules.party.tellerGraceSeconds` (I'd start at 20). "Ready since" is the latest of three times the scene file already has: the locks' `at`, the tell-now events' `at`, and `awayPlayed[*].since` (a round also becomes ready when the last member it waits on is played as away). Not `scene.updatedAt`: a chat line moves that after the round is ready. *[A, from CCode's review, point 1]*
+- **The preferred teller looks every 7 seconds.** `pollPartyScene` slows to 19 seconds for a game with nothing of its own going on, and a leader at an opening is exactly that. So it polls at 7 whenever `preferredTeller(scene)` is its own character. Without this, 20 seconds of grace would race a 19-second poll. *[A, from CCode's review, point 1]*
 - Nobody preferred: as today, first to claim.
 - The three-minute takeover of a teller who claimed and vanished stays as it is.
 
@@ -123,6 +124,10 @@ Block 3 of today, the teller's private tier, is gone from party rounds. §3.3 is
 - It's a file of its own because every table write uploads the whole scene file, and this is 60–70k characters that change once a scene.
 
 **When it's taken again:** when the party goes to another place, and by the rule solo scenes already use (`RETAKE`: when what has changed in a block outgrows a quarter of it, never under 4,000 characters). The file carries `where`, the members it was built for, and the build it was made on. A game on a different build doesn't use it: it builds its own and says so in the console. The stale-build check already stops most of that.
+
+**Who takes it again** *[A, from CCode's review]*: whichever teller first finds the drift past the quarter writes a new copy over the old sha, through `pushScene`'s compare-and-swap. A game that loses that write reads the winner's copy and uses it, as at the first build.
+
+**⚠️ This saves only among players on the family door** *[A, CCode's finding 2]*. A stored prompt is shared inside one Anthropic organization. Family players' calls all go through `/api/claude` under one key, so their games read each other's copy. A player on their own API key calls Anthropic directly under their own account: they can't read the family's stored copy, and can't store one the others can read. In a mixed party §3 saves nothing on that player's rounds, and §2 is what helps there. The held file is still used by everybody, so the story is the same whoever tells; only the saving is missing. **Measure §3 with every seat on the family door.** A mixed party that rewrites on the own-key player's rounds is working as built.
 
 ### 3.3 What each member brings
 
@@ -205,12 +210,16 @@ About 46,000 characters a round becomes about 16,000.
 
 **What happens today.** `openAtTable` posts a tell-now event whenever a scene opens for somebody. `needsTelling` treats any tell-now event as a round, whoever has or hasn't chosen. In the run, Usnea's arrival fired a round in which all three "had not chosen yet", while Vell was typing. Her choice landed against a round that had moved on, and was dropped: *"The party went on before your choice was in."*
 
-**The rules.**
+**The rules** *(rewritten 12-16 20:3x after CCode's findings 3 and 4; my first draft is kept in §10)*.
 
-1. **A scene's opening is told once.** A tell-now event makes a round only when this scene has no told round **and** nobody has a choice in. That is the party arriving somewhere together, and it's worth a telling.
-2. **The opening waits for the door to close.** It can be claimed once nobody has joined for `rules.party.arrivalQuietSeconds` (I'd start at 15). Three people joining within a minute get one opening.
-3. **Anybody arriving after that is folded in.** Their event is posted without tell-now. It shows under *What has happened since* in the next real round, which tells them arriving. Meanwhile they read the last round told, which `openAtTable` already does when there is one, with a line saying the next round will bring them in.
-4. **A choice is never lost to a round nobody chose in.** If a round is told with no locks at all, a lock that lands for it afterwards is moved to the next round, not dropped. The player sees the opening, and their choice is still standing under it. Whether they can take it back and choose again after reading is CCode's to say: I didn't find a take-back for a locked choice in `table.js`.
+A tell-now event is not only an arrival. `openAtTable(prompt)` also posts one when the party's scene changes for real (the end of a road, a morning), after rounds have been told, on purpose. **Those are untouched.** The arrival is the narrower case: `openAtTable` with no prompt ("set the scene where they are now"), in a scene with no told round. That event is marked `arrival: true`, and these rules are about it alone.
+
+1. **An arrival's opening is told once, and waits for the door to close.** An arrival event makes a round only when nobody has a choice in, and can be claimed once nobody has joined for `rules.party.arrivalQuietSeconds` (I'd start at 15). Three people joining within a minute get one opening.
+2. **A newcomer after the first round posts a line without tell-now.** Today they read the last round and post nothing, so the story never says they came. The line shows under *What has happened since*, and the next real round tells them arriving.
+3. **A choice the table kept is not thrown away by the client.** The table already does the right thing: `resolveRound` keeps a lock that came in after the teller's snapshot, for the next round. The fault is on the other side. `landRound` calls `roundMissed()` whenever a round lands without my choice in it, which deletes my copy and refunds its energy, without looking at whether the table still holds it. So today, after a takeover, a choice can be refunded and then told anyway. With rule 1 that path becomes common, so the fix ships with it:
+   - a choice is **missed** only when the table no longer holds it (`tableOf(scene).locks[me]?.at !== w.at`);
+   - otherwise the client moves its own copy to the new round and says so. The roll and the energy travel with the lock, which is never rolled again.
+4. **No take-back.** "A choice stands until it is told" stays. A take-back after reading the opening would let a player see what happened and roll again. (CCode's advice, and I agree. If Erik ever wants one, it keeps the same die.)
 
 ---
 
@@ -242,10 +251,14 @@ Stand-in answers, in the simulator, each a test that can fail:
 |---|---|---|
 | The teller holds | `party_three.json`, with a fourth and fifth round added | Every round after the first is told by the same seat. |
 | The teller can go | A new scenario: the telling seat closes its page after round two | Round three is told by another seat, 20 to 30 seconds after it was ready. |
+| The teller is idle, not gone | The preferred seat has no choice in and nothing waiting (the leader at an opening) | It still tells, inside the grace. *[A, CCode's finding 5]* |
+| A kept choice isn't refunded | A choice lands after the teller's snapshot | It's told in the next round, its energy is taken once, and no refund line shows. |
+| A real scene change still tells at once | The party reaches the end of a road after two rounds | The tell-now round fires as today. |
 | No block is rewritten | Both of the above, `--churn` | **No party round after the scene's first rewrites a marked block, whoever tells.** After step 1 this holds while the teller holds. After step 4 it holds across the change of teller too. |
 | The bytes match | A new option in `run.py`: one seat is made to lose every claim on odd rounds | Blocks 0, 1 and 2 have the same hash in every round's request. |
 | An arrival is free | `party_three.json` | One opening round for three joins. A fourth seat joining after round two makes no round of its own. |
 | A choice survives | `party_three.json` as it is | Vell's first choice is told in round two, and no "went on before your choice was in" line appears. |
+| Everybody on the family door | Every §3 check | Stated in the scenario, so nobody reads a mixed party as a failure (§3.2). |
 | The full-price part | `--dump` | The round message plus the "now" block is under 20,000 characters for three players. |
 
 And at the door, once real party rounds have run: `usage3` for `singularity:party-round`. Stored-again tokens a call should fall to near nothing outside a scene's first round, and the average reply says whether §5's guess was right.
@@ -265,3 +278,25 @@ Things I'm least sure of:
 ## 9 · Erik's answer (12-16 18:58)
 
 Asked whether the teller's deep history should come out of party rounds in favour of a short section for every member, Erik said: *"i suppose so, but it seems like we could think through how to make this equally deep using the agent approach."* §3.3b is that thinking. Every member is known the same way, and the depth comes from an agent on each member's own game. Build order: Recall is step 5, after §6's four; step 4 ships with the filter and Recall replaces it.
+
+---
+
+## 10 · Answer to CCode's review (`po/REPLY_ccode_party_cost.md`) [A, 12-16 20:3x]
+
+I checked each finding against 2.40.2 before taking it. All five hold, and all are taken as he wrote them.
+
+| His point | Checked against | What changed here |
+|---|---|---|
+| §8.1 The poll is 19 s for an idle game; "ready since" misses away-played | `pollPartyScene` (`app.js` 7551): 19,000 ms unless the game has a lock, a line, or a round ready or being told | §2: the preferred teller polls at 7; three inputs to "ready since". No heartbeat. |
+| §8.2 The held file through `pushScene`; who retakes | — | §3.2: the first to find the drift writes over the old sha; a loser reads the winner's. |
+| §8.3 Block 1's differing bytes are each save's own view | — | Nothing. Not held for it. |
+| §8.4 No place filter exists | `tierParts` | §3.3's filter is new work, and only Recall's fallback. Noted in §6 below. |
+| §8.5 The roll and energy travel with a moved lock; no take-back | `lockAction` | §4 rule 4. |
+| Finding 2: §3 saves only on the family door | `engine/claude.js` 223: `/api/claude` or `api.anthropic.com` with the player's own key | §3.2, with how to measure. |
+| Finding 3: rule 1 would stop real scene changes | `openAtTable(prompt)` is also called from `app.js` 12689 with a prompt | §4 rewritten around a marked arrival. |
+| Finding 4: a kept choice is refunded by the client | `landRound` (`app.js` 8296) calls `roundMissed()` on `w.round <= row.n` alone; `resolveRound` keeps late locks in `kept` | §4 rule 3. **I had this backwards:** I wrote that the table drops the lock. The table keeps it; the client throws its own copy away. |
+| Finding 5: an idle preferred teller | — | §7, a row of its own. |
+
+**My first §4, kept for the record:** rule 1 read "a tell-now event makes a round only when this scene has no told round and nobody has a choice in", for every tell-now event. That would have silenced the end of a road and every morning. Rule 4 said a late lock "is moved to the next round, not dropped", as if the table dropped it.
+
+**Build order, as CCode has it:** §2 with the poll condition → §4 with rules 1 to 3 → §3.6 → §3 (its wording is now in §3.2, so it no longer waits on me) → Recall. The §3.3 filter is new work whichever way; if it's cheaper to build Recall with a thin fallback (the sheet alone) than to build a good filter first, I'd take that.

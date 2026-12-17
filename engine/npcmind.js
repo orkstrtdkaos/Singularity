@@ -24,6 +24,7 @@ import { seatOf, describedNow } from "./npcs.js";
 import { sameThing } from "./claims.js";
 import { comingFor } from "./tocome.js"; // CCODE-811
 import { caseOf } from "./casefile.js"; // CCODE-824
+import { fearNow, fearLevel } from "./regard.js";   // ⛔ CCODE-981 (§30b)
 /** How a fight with them ended, as they would say it (CCODE-814). */
 export const ENDED = { opponent_fell: "they put you down", opponent_yielded: "you gave way to them", yielded: "they gave way to you", fled: "they broke away from you", player_overcome: "you beat them", incapacitated: "you put them down", stalemate: "neither of you could finish it" };
 
@@ -139,6 +140,8 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
     was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)}` : null,   // CCODE-818
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
+    // ⛔ CCODE-981 (§30b): fear, told to them as their own. It is not trust, and they know it
+    fearNow(person, day) ? `You are ${fearLevel(fearNow(person, day))} ${you}${person.regard?.fear?.of ? `, because of ${person.regard.fear.of}` : ""}. That is fear, not trust: you comply or step aside, and you may wait for your chance.` : null,
     // ⛔ CCODE-980 (§33.8 step 0, items 2 and 3): what a quest's ending made of them, told to them as their own
     person.questState ? `Where the end of a quest left you: ${smartClamp(String(person.questState), 60)}${person.questNote ? ` (${smartClamp(String(person.questNote), 200)})` : ""}.` : null,
     person.ally ? `You stood with ${you} to the end of something that mattered${person.allyNote ? `: ${smartClamp(String(person.allyNote), 200)}` : ""}.` : null,

@@ -18,6 +18,7 @@ import { smartClamp, namesMatch } from "./namematch.js";
 import { drivesOf, alike } from "./npcgrown.js";
 import { caseOf, behindWhat } from "./casefile.js";
 import { giverRegistryId } from "./quests.js";
+import { readClock } from "./worldtime.js";   // ⛔ CCODE-981: fear fades by the story's days
 
 /** `scene` and `cost`: the most one scene brings somebody up, and the most when it cost the character something. `fall`: the most one beat brings them down. `people`: how many are weighed in one beat. `ally`, `devoted`: from what standing on, how many
  *  days they have to have known the character, on how many different days they were helped, and how many times a promise was kept, a debt paid or something risked. */
@@ -25,6 +26,43 @@ import { giverRegistryId } from "./quests.js";
 export const REGARD = { scene: 1, cost: 2, fall: 2, people: 4, wants: 8, told: 3600, log: 24, moves: 40, refused: 20, wait: 30000, ally: { from: 4, days: 3, helped: 2, kept: 1 }, devoted: { from: 7, days: 10, helped: 4, kept: 3 } };
 
 const arr = x => (Array.isArray(x) ? x : []), say = (x, n = 160) => smartClamp(String(x ?? "").replace(/\s+/g, " ").trim(), n).replace(/[.\s]+$/, ""), num = x => Number(x) || 0, low = x => String(x || "").trim().toLowerCase();
+
+// ── FEAR (§30b, CCODE-981) ──
+/** The numbers I proposed and Aevi took (`po/REPLY_ccode_29_30_checked.md`): +2 for violence seen, +3 if somebody died, +2 for a threat that came off; at most +3 a scene,
+ *  halved for somebody who stands at the character's tier or above. It falls 1 every 3 quiet days, 2 for mercy, 1 for a promise kept or a threat not carried out.
+ *  Above 4 it holds trust where it is. Fear never raises trust. */
+export const FEAR = { scene: 3, seen: 2, died: 3, threat: 2, quiet: 3, mercy: 2, kept: 1, holds: 4 };
+/** How afraid of the character somebody is now: what was raised, less 1 for every `quiet` days since. `day`: the story's day. Pure. */
+export function fearNow(entry, day = null) {
+  const f = entry?.regard?.fear; if (!f || !(num(f.n) > 0)) return 0;
+  const gone = day != null && f.day != null ? Math.max(0, Math.floor((num(day) - num(f.day)) / FEAR.quiet)) : 0;
+  return Math.max(0, Math.min(10, num(f.n) - gone));
+}
+const dayOf = (character) => { try { return readClock(character?.clock).day; } catch { return null; } };
+/** ⛔ CCODE-981 (§30b): FEAR MOVES. `by` > 0 raises it, at most `FEAR.scene` a scene and halved when they are `brave` (at the character's tier or above); `by` < 0 lowers it.
+ *  `of` says why, as a short noun phrase with no pronoun in it ("the fight at the ford"), so it reads the same on their page, to the GM and in their own mind. Written in the same log as trust with `kind: "fear"`, which no trust reader counts.
+ *  Changes `entry`; returns the move, or null when nothing moved. */
+export function frighten(entry, by, { of = "", day = null, scene = "", turn = null, brave = false } = {}) {
+  if (!entry || !num(by) || /^dead/i.test(entry.status || "")) return null;
+  const r = entry.regard = entry.regard || {}, log = arr(r.log), was = fearNow(entry, day);
+  let step = num(by);
+  if (step > 0) {
+    if (brave) step = Math.floor(step / 2);
+    const got = log.filter(l => l.kind === "fear" && l.scene === scene && l.by > 0).reduce((n, l) => n + l.by, 0);
+    step = Math.max(0, Math.min(step, FEAR.scene - got));
+  }
+  const now = Math.max(0, Math.min(10, was + step)); if (now === was) return null;
+  r.fear = { n: now, of: step > 0 && of ? say(of) : (r.fear?.of || ""), day };
+  r.log = [...log, { day, scene, ...(turn != null ? { turn } : {}), kind: "fear", did: step > 0 ? "feared" : "eased", by: now - was, how: say(of) }].slice(-REGARD.log);
+  return { id: entry.id, name: entry.name, kind: "fear", was, now, by: now - was, of: r.fear.of };
+}
+/** How it is said: "afraid of", "wary of", "uneasy around", or "". Pure. */
+export const fearLevel = (n) => (n >= 7 ? "afraid of" : n >= 4 ? "wary of" : n > 0 ? "uneasy around" : "");
+/** Fear as words, for their page and the GM's card: "wary of you · because of the fight at the ford". `who`: whom they fear, as the reader is told it. "" when there is none. Pure. */
+export function fearWords(entry, day = null, who = "you") {
+  const n = fearNow(entry, day), of = entry?.regard?.fear?.of;
+  return n ? `${fearLevel(n)} ${who}${of ? ` · because of ${of}` : ""}` : "";
+}
 
 // ── WORDS AND DEEDS ──
 const PLEASANT = /^(?:(?:just|only|simply|openly|plainly|kindly|quietly|gently|warmly|politely|honestly|calmly|carefully|briefly|again|also|then|did|has|have|had|was|were|is|are|kept|by|for|while|in|with)\s+)*(?:talk\w*|chat\w*|convers\w*|sp[eo]a?k\w*|spoken|sa(?:y|id|ys|ying)(?! nothing)|t(?:ell|old|ells|elling)(?! (?:nobody|no one|nothing))|ask\w*|answer\w*|repl(?:y|ied|ies|ying)|listen\w*|hear(?:d|s|ing)?|thank\w*|prais\w*|compliment\w*|greet\w*|welcom\w*|nod\w*|smil\w*|laugh\w*|jok\w*|agree\w*|promis\w*|swore|swear\w*|vow\w*|explain\w*|introduc\w*|apologi\w*|assur\w*|reassur\w*|comfort\w*|encourag\w*|sympath\w*|acknowledg\w*|respect\w*|trust\w*|believ\w*|admir\w*|look\w*(?! (?:after|for|into|through))|sat|sit(?:s|ting)?|ate|eat(?:s|ing)?|dr[aiu]nk\w*|walk\w* (?:beside|with)|st(?:ood|and\w*) (?:beside|with|by)|honest\w*|friendl\w*|kind(?:ly|ness)?|polite\w*|courteous\w*|open\w* up to|patien\w*|shar(?:e|ed|es|ing) (?:a |an |the |some |her |his |their |your )?(?:meal|supper|breakfast|bread|tea|drink|cup|word|words|story|stories|joke|laugh|moment|silence|name|thought|thoughts|feeling|feelings)|offer\w*|g[ai]ve\w* (?:her|his|their|your|a|an) (?:name|word|compliment|honest answer|answer|promise|smile|nod)|treat\w* \w+ (?:with|as|kindly|fairly|well)|sh[eo]w\w* (?:\w+ )?(?:respect|interest|kindness|patience|trust|concern|sympathy))\b/i;
@@ -120,6 +158,7 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
     const side = sideOf(character, entry), got = here.reduce((n, l) => n + Math.max(0, l.by), 0), most = v.cost ? REGARD.cost : REGARD.scene;
     if (!v.face && !side && !v.carried) { if (day != null) r.days = [...new Set([...arr(r.days), day])].slice(-REGARD.log); if ((v.big || v.cost) && !v.promise && !here.some(l => l.big && same(l))) r.big = num(r.big) + 1; }
     if (side) held = `they are on the other side of “${side.title}”`;
+    else if (fearNow(entry, day) > FEAR.holds) held = "they are too afraid of you to warm to you";   // ⛔ CCODE-981 (§30b): above 4, fear holds trust where it is
     else if (got >= most) {
       held = "one scene moves them once";
       // ⛔ CCODE-960 (§30a): GOOD THAT WAS HELD ISN'T LOST. A second real service in a scene is carried, and counts the next day they meet (`carriedOver`). One is carried at a time.
@@ -156,14 +195,17 @@ export function byTheRule(character, entry, s, { day = null } = {}) {
 // ── WHAT THE RECORD SAYS BY ITSELF ──
 /** Every promise of the character's to somebody that has come out, and every quest brought further, since this was last looked at: `[{ entry, v }]` for `stand`. ⛔ The first look at a save counts nothing: what had happened before this rule has had its say.
  *  Changes the character (what has been counted). `paid`: the ids of people a debt was paid to in this beat. */
-export function fromTheRecord(character, { paid = [], here = null } = {}) {
+export function fromTheRecord(character, { paid = [], here = null, at = null } = {}) {
   // ⛔ CCODE-895 (Aevi's P92, S48): closing a stage by hand cooled Corvane, across town. Nobody cools for what they can't know of yet: with `here`, only who is there
   const lead = s => String(s || "").toLowerCase().trim().split(/\s+/)[0], heard = p => !Array.isArray(here) || here.some(n => lead(n) && lead(n) === lead(p?.name));
   const k = character._regard = character._regard || {}, first = !k.quests, reg = character.npcRegistry || {}, out = [], of = id => reg[id] || Object.values(reg).find(n => n?.id === id) || null;
   for (const e of arr(character.toCome)) {
     if (e.weighed || e.hidden || e.owes?.id !== "you" || !e.to?.id || (e.came !== "kept" && e.came !== "broken")) continue;
     e.weighed = true; const entry = of(e.to.id); if (first || !entry) continue;
-    if (e.threat) continue;   // ⛔ CCODE-960 (§30b): a threat carried out is not a word kept to them. It never warms anybody; fear will weigh it
+    // ⛔ CCODE-960 (§30b): a threat carried out is not a word kept to them. It never warms anybody.
+    // ⛔ CCODE-981 (§30b, Aevi's §34.2 point 13): fear weighs it. Carried out, +2; not carried out, fear falls 1 and trust doesn't move. A promise kept eases fear by 1.
+    if (e.threat) { if (at) frighten(entry, e.came === "kept" ? FEAR.threat : -FEAR.kept, { of: e.came === "kept" ? "a threat carried out" : "a threat not carried out", ...at }); continue; }
+    if (at && e.came === "kept") frighten(entry, -FEAR.kept, { of: "a promise kept", ...at });
     out.push({ entry, v: { did: e.came === "kept" ? "served" : "crossed", want: `what you promised them: ${promised(e.text, character?.name)}`, by: e.came === "kept" ? "you kept your word" : "you didn't keep your word", big: true, promise: true, from: "record" } });
   }
   for (const id of new Set(paid)) { const entry = of(id); if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
@@ -310,5 +352,7 @@ export function regardShown(entry, { all = false } = {}) {
 /** For the GM's line about somebody who is in the scene: whose side they are on, and what last moved them. Pure. */
 export function regardForGM(character, entry) {
   const side = sideOf(character, entry), l = trustRows(entry?.regard?.log).filter(x => x.by).at(-1);
-  return `${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+  // ⛔ CCODE-981 (§30b): what fear does. They comply, pay, talk, step aside; then they may leave, lie, warn others or wait for their chance. It is never trust.
+  const fw = fearWords(entry, dayOf(character), character?.name || "the character");
+  return `${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
 }

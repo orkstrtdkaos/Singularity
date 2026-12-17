@@ -45415,7 +45415,7 @@ console.log("\n── §580 · Who helped you do it isn't crossed by it (CCODE-8
   const sys = R.regardAsk(s, rows.map(r => ({ ...r, wants: r.wants })), { words: "went in", told: "Sol counted at the sill." }).system;
   check("§580: …the judge is told that what they said and did here outranks what they were thought to want, and asked who helped",
     /Somebody who told \$\{you\} to do it, or helped \$\{you\} do it, is never crossed by it/.test(rd("engine/regard.js")) && /is never crossed by it: set "helped": true for them/.test(sys) && /"helped": false\}\]\}/.test(sys)
-    && /counted = countRecord\(mine, paid, hereNow\)/.test(A) && /const moves = countRecord\(mine, \[\], \[\.\.\.\(sceneState\?\.npcsPresent \|\| \[\]\)\.map\(n => n\?\.name\), \.\.\.walkingHere\(\)\]\.filter\(Boolean\)\)/.test(A) && !/countRecord\(mine\)/.test(A) && /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)/.test(A));
+    && /counted = countRecord\(mine, paid, hereNow\)/.test(A) && /const moves = countRecord\(mine, \[\], \[\.\.\.\(sceneState\?\.npcsPresent \|\| \[\]\)\.map\(n => n\?\.name\), \.\.\.walkingHere\(\)\]\.filter\(Boolean\)\)/.test(A) && !/countRecord\(mine\)/.test(A) && /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here(?:, [^}]*)? \}\)/.test(A));   // CCODE-981/982: and the day, for fear and duty
 }
 
 /* ═════ §581 — WHOSE HANDS: AN ASKING IS THEIRS, AN INVITATION IS YOURS (CCODE-896) ═════ */
@@ -47816,7 +47816,7 @@ console.log("\n── §645 · trust, fear, love and duty: what comes first (CCO
   t1.came = "kept"; t3.came = "kept";
   const moved = RG.fromTheRecord(c4, { here: ["Sela"] });
   check("§645: ⛔ …and a threat carried out is never a word kept to them: it warms nobody", moved.length === 1 && /what you promised them/.test(moved[0].v.want) && /millstone/.test(moved[0].v.want) && t1.weighed === true, moved.map(x => x.v.want));
-  check("§645: the kindness held over is counted with the record, with who is there", /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)[^\n]*\.concat\(carriedOver\(mine, here \|\| \[\], regardAt\(mine\)\)\);/.test(A));
+  check("§645: the kindness held over is counted with the record, with who is there", /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here(?:, [^}]*)? \}\)[^\n]*\.concat\(carriedOver\(mine, here \|\| \[\], regardAt\(mine\)\)\);/.test(A));
 }
 
 /* ═════ §646 — A DEATH IS AN EVENT: HOW THEY FELL IS ON THE RECORD, AND A KILLER NOBODY SAW IS NAMED NOWHERE (CCODE-961; spec §29, §34.1) ═════
@@ -48612,6 +48612,41 @@ console.log("\n── §665 · an ending's effects are read (CCODE-980) ──")
   check("§665: ⛔ every arc id an ending pushes or closes is a defined arc, or the quest's own personal arc (the two creature sagas aside, named below)",
     bad.filter(b => !creatures.has(b.split(" ").pop())).length === 0 && arcIds.size > 5, bad.slice(0, 5).join(" · "));
   check("§665: ⚑ known, for Aevi: two creature sagas push an id no arc has (the_ashen_wyrm, the_unmoored_choir); a new one fails here", sagas.join(",") === "the_ashen_wyrm,the_unmoored_choir", sagas.join(","));
+}
+
+/* ═════ §666 — FEAR (CCODE-981; Q17, spec §30b, my numbers in `po/REPLY_ccode_29_30_checked.md`) ═════
+ * Fear is its own measure on the person, beside trust, in the same log with `kind: "fear"`. It rises for violence seen (+2, +3 for a death) and a threat carried out
+ * (+2), at most +3 a scene, halved for somebody at the character's tier or above. It falls 1 every 3 quiet days, and 1 for a promise kept or a threat not carried
+ * out. Above 4 it holds trust where it is. It never raises trust. It shows on their page, to the storyteller and in their own mind. */
+console.log("\n── §666 · fear (CCODE-981) ──");
+{
+  const R = await import("../engine/regard.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js");
+  const p = { id: "dren", name: "Dren Marr", relationship: 2 };
+  const a = R.frighten(p, 2, { of: "the fight at the ford", day: 10, scene: "s1" }), b = R.frighten(p, 2, { of: "the fight at the ford", day: 10, scene: "s1" });
+  check("§666: ⛔ fear rises for what they saw, at most 3 a scene, and is logged as fear, which no trust reader counts",
+    a.by === 2 && b.by === 1 && R.fearNow(p, 10) === 3 && p.regard.log.every(l => l.kind === "fear") && R.regardShown(p, { all: true }).length === 0 && p.relationship === 2, JSON.stringify(p.regard));
+  const q = { id: "lord", name: "The Lord", tier: "epic" };
+  check("§666: …halved for somebody who stands at the character's tier or above, and fading 1 every 3 quiet days",
+    R.frighten(q, 3, { of: "a death", day: 1, scene: "x", brave: true }).by === 1 && R.fearNow(p, 13) === 2 && R.fearNow(p, 19) === 0 && R.fearWords(p, 10) === "uneasy around you · because of the fight at the ford");
+  const s = { id: "s", name: "Sela", relationship: 1, regard: { fear: { n: 5, of: "a death at the mill", day: 20 }, log: [] } };
+  const m = R.stand({ name: "Vell", npcRegistry: { s } }, s, { did: "served", want: "help", by: "you carried her water" }, { day: 21, scene: "k" });
+  check("§666: ⛔ above 4, fear holds trust where it is: a kindness is written, and moves them nothing",
+    (!m || m.by === 0) && s.relationship === 1 && (!m || /too afraid of you/.test(m.held)), JSON.stringify(m));
+  const t = { id: "t", name: "Tam", relationship: 0 };
+  const ch = { name: "Vell", npcRegistry: { t }, _regard: { quests: {} }, quests: [],
+    toCome: [{ owes: { id: "you" }, to: { id: "t" }, came: "kept", threat: true, text: "burn the barn" }, { owes: { id: "you" }, to: { id: "t" }, came: "kept", text: "bring the salt" }] };
+  const rec = R.fromTheRecord(ch, { at: { day: 5, scene: "r" } });
+  check("§666: ⛔ a threat carried out raises fear by 2 and never trust; a promise kept eases fear by 1",
+    R.fearNow(t, 5) === 1 && t.relationship === 0 && rec.length === 1 && rec[0].v.by === "you kept your word" && t.regard.log.map(l => l.by).join() === "2,-1", JSON.stringify(t.regard));
+  const gm = R.regardForGM({ name: "Vell", clock: null }, s);
+  check("§666: ⛔ it reaches the storyteller, the person's own mind and their page",
+    /FEAR: wary of Vell · because of a death at the mill\. They comply, pay, talk or step aside/.test(gm)
+    && /You are \$\{fearLevel\(fearNow\(person, day\)\)\} \$\{you\}/.test(MIND) && /const fear981 = rec \? fearWords\(rec,/.test(A) && /if \(!rows\.length && !side && !fear981\) return "";/.test(A), gm.slice(0, 300));
+  check("§666: ⛔ violence seen is weighed once, when a fight the character won ends, for those on record who were there (companions aside)",
+    /const WON981 = new Set\(\["opponent_fell", "opponent_yielded"\]\);/.test(A) && /enc\?\.def\?\.type !== "duel"/.test(A)
+    && /try \{ fearAfterFight\(enc, outcome\); \} catch/.test(A) && /if \(mine\.some\(m => namesMatch\(m, nm\)\)\) continue;/.test(A)
+    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\) \}\)/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

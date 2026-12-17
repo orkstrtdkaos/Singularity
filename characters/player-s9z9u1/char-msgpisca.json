@@ -1304,6 +1304,11 @@
           "abilityId": "own-present-self-audit",
           "level": 1,
           "gainedDay": 5
+        },
+        {
+          "abilityId": "own-force-pattern-sensing",
+          "level": 1,
+          "gainedDay": 6
         }
       ]
     },
@@ -1798,15 +1803,6 @@
       {
         "day": 6,
         "worldDay": 169,
-        "text": "As far as numen: Stood vigil beside a wounded sentinel without demanding gratitude or refusal—held presence as its own form of work",
-        "tier": "event",
-        "section": "elsewhere",
-        "regionId": "the_numinous_reach",
-        "communityId": "numinous.numen"
-      },
-      {
-        "day": 6,
-        "worldDay": 169,
         "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
         "tier": "event",
         "section": "world"
@@ -1990,11 +1986,18 @@
         "tier": "ambient",
         "section": "world",
         "figureId": "the-appetite"
+      },
+      {
+        "day": 6,
+        "worldDay": 170,
+        "text": "Cevaine has taken up Force-Pattern Sensing — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
     "lastGenCount": 4098,
-    "lastSharedReadAt": "2026-12-17T18:25:40.498Z",
+    "lastSharedReadAt": "2026-12-17T18:55:48.657Z",
     "lastTickWorldDay": 170,
     "lastCanonWorldDay": 170,
     "pressureQueue": [],
@@ -9577,7 +9580,7 @@
       }
     },
     "fatesReadWorldDay": 170,
-    "updatesToldTo": "2.44.9",
+    "updatesToldTo": "2.44.11",
     "newsLog": [
       {
         "day": 4,
@@ -11372,6 +11375,22 @@
         "worldDay": 170,
         "text": "The game was updated to v2.44.9 — 8 new, 5 fixed.",
         "loggedAt": "2026-12-17T18:25:46.046Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 170,
+        "text": "Cevaine has taken up Force-Pattern Sensing — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-17T18:54:42.837Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.44.11",
+        "worldDay": 170,
+        "text": "The game was updated to v2.44.11 — 2 fixed.",
+        "loggedAt": "2026-12-17T18:54:42.837Z"
       }
     ],
     "seatsTaken": {
@@ -11507,7 +11526,8 @@
         "fate": "growing",
         "lastMovedCount": 4096
       }
-    }
+    },
+    "powersPassDay": 6
   },
   "domains": {
     "primary": "numinous",
@@ -13327,8 +13347,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797532859903,
-  "rev": 480,
+  "updatedAt": 1797533748109,
+  "rev": 484,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14599,7 +14619,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 6
@@ -14654,7 +14674,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 5
@@ -14764,7 +14784,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "lossFrom": null,
       "lossHow": null,
@@ -14794,7 +14814,7 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 6
@@ -14852,7 +14872,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 6
@@ -14860,7 +14880,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 6
@@ -14908,7 +14928,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 6
@@ -14970,7 +14990,7 @@
     "power_tidewrought": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 5

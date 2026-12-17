@@ -14,6 +14,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
   - **"Let it travel"** and other decisions folded into the telling.
   - **"Another device has a newer copy"** on the character list.
   - the **stale-version** notice.
+  - **"While you were away…"**, the news above the scene. Read it before you press anything under it (Session 66: I unticked a name on the road card and the seven lines were gone; they are in the news log if it happens to you).
   - **recruit lists**: "Here, and might come if asked" with a ＋.
   - **level-up points** in the side panel (see §2).
 - **If a click does nothing, don't click again.** Look for the gate. In the code, `onChoice` returns early on `_pendingIntent`, on `tableHolds()` and while `busy`. Three blind clicks and a reload cost us ten minutes on 12-13.

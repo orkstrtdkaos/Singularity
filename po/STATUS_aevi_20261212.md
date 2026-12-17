@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–65; last 2026-12-16 13:32 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–66; last 2026-12-16 22:45 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,8 +71,20 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| 2.39.57 | **The scene-order prompt (CCODE-935).** The telling's cached prompt is now a copy of the scene's first beat; what changed since is in a "SINCE THIS SCENE BEGAN" block that wins. Check on a real telling: after a payment, an item used or someone moving mid-scene, does the telling use the NEW purse, pack and situation, never the frozen ones? Look for any line that tells an old amount or a person where they no longer are. Also: on the models page, the playtest's later tellings should write well under 3,000 tokens each (cache alarm) | ⬜ Simulator, 12-16 18:3x: five beats with a payment, an item and people moving, **no cached block rewritten on any beat**; the plain part ~15,000 characters a beat against ~45,000 before. A real model hasn't seen it yet |
-| 2.39.58 | **The third try reads the cache; pictures off asks for no picture (CCODE-936).** With pictures off, no portrait or kept picture should load (watch the page's network: no singularity-art requests). A telling that fails twice should still arrive | ⬜ Not checked |
+| main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | @@PRROW@@ |
+| 2.40.8 | CCODE-946 to 952: one game tells a party's scene; arrivals; names once; the scene's own stored prompt; Recall | ⬜ Needs a party at a table (the live session's) |
+| 2.40.2, 2.40.5 | CCODE-945, 948: Last Gift | ⬜ Needs somebody newly dead and the craft; nobody here has it |
+| 2.40.1 | CCODE-944: the crafts on a phone, a list, and the wheel zoomed to your own people (P37) | ✅ S66, headless at 390 px on Maren's save: the list reads well; the wheel's names are about 9 px. ⬜ On a real phone |
+| 2.40.0 | CCODE-943: everybody has a sex; asked at the start of play | ◐ S66: the question, headless at 390 px ✅; all eight of Maren's people have one ✅. ⬜ The step in the three creation doors |
+| 2.39.63 | CCODE-941: minds, the keeper and the check for everybody | ◐ S66: the keeper and the check run; `?mind=0` still keeps the minds off ✅. ⬜ What a player without developer mode sees |
+| 2.39.62 | CCODE-940: the family feed's gentle line | ⬜ Needs a post; the runs don't post |
+| 2.39.61 | CCODE-939: the opening starts with two counted crafts (P57) | ⬜ Needs a new character through the opening door |
+| 2.39.59, 2.39.60 | CCODE-937, 938: a cut-off telling keeps its words; the character is "you" | ◐ S66: five tellings, "you" throughout ✅. ⬜ No cut-off telling came |
+| 2.39.56 | CCODE-934: a partial "partly succeeds"; no two crafts share a name | ◐ S66: The Long Watch on her sheet ✅. ⬜ No partial came |
+| 2.39.54 | CCODE-932: a road takes only who goes (P157) | ✅ **S66, live:** a tick each, "stays here, and is still of your company", and the days, horses and food follow. ⬜ A fresh no, unticked by itself; ⬜ whoever stays, met again |
+| 2.39.52 | CCODE-928, 929: the 5.5 models by name; answered questions come off a place's list (P160) | ◐ S66: the models ✅ (the world's tick is answered by Opus 5.5, see B). ⬜ The place's card not opened |
+| 2.39.57 | **The scene-order prompt (CCODE-935).** The telling's cached prompt is now a copy of the scene's first beat; what changed since is in a "SINCE THIS SCENE BEGAN" block that wins. Check on a real telling: after a payment, an item used or someone moving mid-scene, does the telling use the NEW purse, pack and situation, never the frozen ones? Look for any line that tells an old amount or a person where they no longer are. Also: on the models page, the playtest's later tellings should write well under 3,000 tokens each (cache alarm) | ✅ **S66, live (2.40.8), five beats:** the first telling wrote 85,911 to the cache, the next four **0**, over a payment, people moving, two places and a reopening; no old place, person or purse told. The purse figure was right; the same wage was still paid twice (**F387 → P162**), because the purse says how much and not what for. Simulator, 12-16 18:3x: five beats with a payment, an item and people moving, **no cached block rewritten on any beat**; the plain part ~15,000 characters a beat against ~45,000 before. A real model hasn't seen it yet |
+| 2.39.58 | **The third try reads the cache; pictures off asks for no picture (CCODE-936).** With pictures off, no portrait or kept picture should load (watch the page's network: no singularity-art requests). A telling that fails twice should still arrive | ⬜ Not checked: the runs play with kept pictures shown (`art=static`), not off; no telling failed in S66 |
 | 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Session 26: "✦ Long Reach · 4 energy" charged "Long Reach, standard 4". Session 25: "Do It — Land Knowledge, Standard, 4 Energy" charged 4. Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5". Session 22: "✦ Way-Sense · 3 energy" charged standard 3, "· conserve, 2 energy" charged conserve 2. Session 24: Way-Sense standard 3 and "✦ Road Ahead · 3 energy" charged 3, both right |
 | 2.29.0 | The GM keeps who did what | ⬜ Not checked on purpose |
 | 2.29.0 | Two crafts offered together at good moments | ✅ **S53:** "Quiet the room's last held breath first, then read what the arcade feels" (Quiet the Room + Feeling-Sense, conserve, 4), leaving the arcade at dawn. Offered, not taken |
@@ -302,6 +314,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### A. Waiting on Erik (decisions)
 
+- **Maren's purse (Session 66):** it shows 8 old coin; four were handed back to Aubade in the story and never left (F388). May I put it right (8 → 4), or leave it until P162 is built? She won't spend them meanwhile.
 - **U68 (Session 65): is a friend easier to ask along, too?** Asking Motet, an ally, to walk part of the way was 73, with nothing in it for who she is to Maren. You gave +30 for asking a friend to do something; I'd give an invitation the same.
 - ~~**P154's sizes**~~ ruled 12-16 and built in 2.39.50; ✅ live, S65.
 - **The prices of the 107 crafts 2.30.0 unlocked.**
@@ -346,8 +359,16 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 66 (2.40.8, Maren); details in the log, rows P161 to P163 and P131:**
+- **P162 / F387, F388 (P1; first; money):** one wage paid twice in two beats, and four coin counted back into a man's palm never left the purse. Done when both beats, replayed, leave 4 and not 8, and no told payment is dropped in silence.
+- **P161 / F386 (P2; money):** "four coin" from a Wellspring ferryman arrives as old coin, worth double and not taken there. The rule exists for debts (CCODE-791).
+- **P163 / F390 (P3; journeys):** a planned road keeps its days when the world's arcs move: 52.8, then 38.4 at the first tick.
+- **P131 / F391 (P2; whose dice):** offering my own work is somebody else's roll, or a 10 in 100.
+- **To look at:** the first rung of "think less" is picked for the model the game asked for, and the door has moved the task: `world-tick` (Opus 5.5 answers) and `suggest-next-crafts` (Haiku) are refused once each visit. No tokens, one round trip.
+- *Fixed on PR #55:* F389 and three small ones.
+
 **From Session 65 (2.39.50, Maren and the test character); details in the log, rows P156 to P160, P111, P131 and P155:**
-- **P157 / F381 (P1; first; journeys):** a planned road takes everybody in the line, and Motet had just said "No. Not this road, and not now." Done when the card says who is going and one can be left here.
+- ✅ *Built in 2.39.54, seen live S66.* **P157 / F381 (P1; first; journeys):** a planned road takes everybody in the line, and Motet had just said "No. Not this road, and not now." Done when the card says who is going and one can be left here.
 - **P156 / F380 (P2; places):** asked which roads leave town, the people who live there invent one; the real one is drawn on the map, and is 53 days, not "nineteen". Done when Sol names the Grief House and its days.
 - **P158 / F382 (P2; chases):** one you're running from is offered as "Commit to the chase", and a telling that turns it round goes unnoticed. *(The seed that caused it: fixed on PR #54.)*
 - **P131 / F384 (P2; whose dice):** "lay her rule across the seam and tell you…" is mine at 5 energy; "Set out… and ask Sol to keep the sill" is Sol's roll.

@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–66; last 2026-12-16 22:54 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–67; last 2026-12-17 00:50 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -72,7 +72,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | Release | What CCode asked us to check | Status |
 |---|---|---|
 | main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ⬜ Not yet seen live |
-| 2.40.9 | CCODE-960: what comes first (§30): the romance gate is called; a second kindness carried to the next day; a threat carried out is not a word kept | ⬜ Landed as S66 ended |
+| 2.40.13, 2.40.14 | CCODE-964, 965: pictures say what is there and how tall people are; a place is painted the way its people paint | ⬜ Pictures are off in these runs. The eight painters are Aevi's to write (C) |
+| 2.40.12 | CCODE-963: a legend's death has one picture, for everyone | ⬜ Needs a real death, with pictures on |
+| 2.40.10, 2.40.11 | CCODE-961, 962: a legend's death is a card, first in the news; The World lists the fallen; the map marks where | ◐ S67, headless on Maren's save with three deaths put on it, at 1264, 768 and 390 px: the card, the order, a killer nobody saw, "fell in" and "fell at", "the way back is sealed" ✅; F395 and F397 fixed. ⬜ A real death, and one in play. ❌ The region map has no mark (P165) |
+| 2.40.9 | CCODE-960: what comes first (§30): the romance gate is called; a second kindness carried to the next day; a threat carried out is not a word kept | ◐ S67, live: "you kept your word" warmed Corvane and Sol once each ✅. ⬜ The gate, a second kindness, a threat: none came up |
 | 2.40.8 | CCODE-946 to 952: one game tells a party's scene; arrivals; names once; the scene's own stored prompt; Recall | ⬜ Needs a party at a table (the live session's) |
 | 2.40.2, 2.40.5 | CCODE-945, 948: Last Gift | ⬜ Needs somebody newly dead and the craft; nobody here has it |
 | 2.40.1 | CCODE-944: the crafts on a phone, a list, and the wheel zoomed to your own people (P37) | ✅ S66, headless at 390 px on Maren's save: the list reads well; the wheel's names are about 9 px. ⬜ On a real phone |
@@ -120,7 +123,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.2 | U34: the side panel says whose turn it is when the banner does | ✅ Superseded by 2.32.0 (no turns). Session 16, live: the column and Company agree ("choosing…" / "has chosen"), and the column says "Choose what you do. The round is told once everybody has." U41 closed by it |
 | 2.31.6 | The card's days, food and clock agree, and the arc is named (F118) | ✅ Session 14, sandbox: card 192.1 days ("The Poles Pull makes every road about 2.2 times as long"), set out on foot, arrived Day 197 from Day 5 |
 | 2.31.6 | Hire or buy a horse on the card; prices | ◐ Session 14, sandbox: "Hire a horse for 14 crystal — 48 days" and "Buy… 20" (arithmetic right); with 0 crystal, refused only at Set out, in good words (U40). Quill isn't counted as a rider (F126 → P43) |
-| 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ⬜ Need a model and a town (and a flyer) |
+| 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ❌ **S67, live, the horse:** hired in the story, 13 scrip paid, the reins in her hand, and the road card still says "on foot" (F392 → P164). ⬜ The other two |
 | 2.31.6 | CCode's reading of which crafts fly or carry (`PACE_DEFAULTS.crafts`) | ⬜ Mine to read (section C) |
 | 2.31.7 | F121: a telling that speaks for the partner is asked again, or cut at "You wait for Vell's answer." How often it asks again; whether a cut one still reads | — Superseded by 2.32.0 (Erik's ruling: the GM tells the other characters again; the asking-again and the cut are out). Session 17 |
 | 2.31.7 | ~~F122 interim: each GM hears the others' companions and allies~~ | ⬜ Needs a shared scene ← duplicate of F122, see po/AUDIT_20261214.md:1166 (one list §5) |
@@ -359,6 +362,13 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 67 (2.40.14, Maren); details in the log, rows P164 to P167:**
+- **P164 / F392 (P1; first; journeys and money):** a horse hired and paid for in the story never reaches the road card, and the 13 scrip are gone. The storyteller doesn't send `passageOps`, and nothing notices. Done when the two beats, replayed, leave the card on the mare at 9.6 days, with nothing more to pay.
+- **P165 / F397 (P3; maps):** the region map, the one that opens first, has no mark where a legend fell.
+- **P166 / F393 (P3; items):** a supper shared out and eaten in the story is still in the pack.
+- **P167 / F394 (P3; time):** "until the light goes" ends at "afternoon".
+- **P106, P159, P111:** each seen again.
 
 **From Session 66 (2.40.8, Maren); details in the log, rows P161 to P163 and P131:**
 - **P162 / F387, F388 (P1; first; money):** one wage paid twice in two beats, and four coin counted back into a man's palm never left the purse. Done when both beats, replayed, leave 4 and not 8, and no told payment is dropped in silence.

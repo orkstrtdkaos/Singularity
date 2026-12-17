@@ -11025,8 +11025,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797488615096,
-  "rev": 983,
+  "updatedAt": 1797488616295,
+  "rev": 986,
   "corrections": [
     {
       "kind": "purse",
@@ -16837,11 +16837,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 183,
+    "asked": 184,
     "failed": 1,
-    "ms": 274306,
-    "read": 615970,
-    "wrote": 16254,
+    "ms": 275611,
+    "read": 621717,
+    "wrote": 16272,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -18514,7 +18514,7 @@
         "costed": 9,
         "plain": 90797,
         "kept": 171506,
-        "checked": 7,
+        "checked": 8,
         "read": 600429,
         "midCosted": 7,
         "money": 1
@@ -21392,7 +21392,7 @@
       "beats": 3,
       "at": "wellspring",
       "room": "The Brine Stair",
-      "on": true,
+      "on": false,
       "seen": 10,
       "is": "mystery",
       "answer": "Corvane Ledgerlow is not at his desk at first light; he has gone down to the salt-works chamber ahead of Maren, taking the loose pre-hall sheet with him to check the hook-and-pit mark against Ysenkar's margin line. He means to confirm whether the chamber's oldest mark matches what Ysenkar sealed, and he will not let a stranger handle the sheet before he has.",
@@ -21432,7 +21432,14 @@
         "Corvane Ledgerlow"
       ],
       "since": 10,
-      "filed": 57
+      "filed": 57,
+      "held": 10,
+      "over": {
+        "day": 10,
+        "by": "told",
+        "how": "Maren gets a hired horse and will leave for the Grief House at first light the next morning.",
+        "read": "It will be saddled at first light"
+      }
     }
   ],
   "_caseNo": 93,
@@ -21598,7 +21605,7 @@
     "same": 15,
     "clues": 30,
     "loose": 3,
-    "answered": 22,
+    "answered": 23,
     "letGo": 3,
     "left": 0,
     "cold": 3,
@@ -21607,14 +21614,6 @@
     "read": 322627,
     "wrote": 87222,
     "log": [
-      {
-        "day": 7,
-        "id": "m62",
-        "ask": "the pit and hook were cut before the halls, and nobody has said who set what was kept there",
-        "is": "mystery",
-        "to": null,
-        "why": "The pit is the first cut on the wall, and everything that came after—the rings, the groove, the spiral, the counts, the cairns, Ysenkar's choice—is an answer to what was set there. It leads nowhere because it is its…"
-      },
       {
         "day": 7,
         "id": "m63",
@@ -21833,6 +21832,14 @@
         "is": "over",
         "by": "somebody",
         "beats": 0
+      },
+      {
+        "day": 10,
+        "id": "m92",
+        "ask": "Maren leaves for the Grief House at first light tomorrow on the hired mare",
+        "is": "over",
+        "by": "told",
+        "beats": 3
       }
     ],
     "bent": 16,
@@ -21939,14 +21946,14 @@
       }
     ],
     "scenes": {
-      "asked": 1,
-      "questions": 5,
-      "answered": 2,
+      "asked": 2,
+      "questions": 6,
+      "answered": 3,
       "dropped": 0,
       "failed": 0,
-      "ms": 1760,
-      "read": 6396,
-      "wrote": 239
+      "ms": 2943,
+      "read": 12872,
+      "wrote": 315
     }
   },
   "_opUnknown": {
@@ -21995,12 +22002,12 @@
     },
     "n": 164,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 167,
-    "asked": 163,
+    "beats": 168,
+    "asked": 164,
     "failed": 0,
-    "ms": 266987,
-    "read": 228951,
-    "wrote": 20232,
+    "ms": 268158,
+    "read": 231226,
+    "wrote": 20336,
     "up": 33,
     "down": 34,
     "held": 32,

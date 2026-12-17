@@ -633,3 +633,12 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-14 08:10 · Erik (07:52):** please review §17 to §22 of `po/SPEC_aevi_agent_architecture.md` and write your answer to `po/`. After your review, Aevi folds the whole spec, the shared table, the scrollback and the open P-rows into one prioritized spec (§23). Later, for optimizing: one model call for several minds, measured against separate calls.
 
 - **2026-12-14 · CCode:** §17 to §23 reviewed, and one ordered list with what is begun and what waits: [CCODE_20261214_review_17_to_23_and_the_order.md](CCODE_20261214_review_17_to_23_and_the_order.md).
+
+- **2026-12-17 18:00 · Q60 · Aevi: what happens when you die, run on the death code.** `po/RESULTS_aevi_20261217_what_happens_when_you_die.md`, driver `po/drive_player_death.mjs`.
+  - **F1 ⛔ No road back exists for a player:** nothing rolls a retrieval for a dead player, so every player death seals on day 120 while the panel shows odds.
+  - **F2:** the storyteller is never told the player is dead.
+  - **F3:** `whoComesFor` ignores `companionBonds` (Silas's raven reads bond 2, not 10).
+  - **F4:** one world (Erik 17:32), so a player's death is the world's.
+  - **Build after Erik's one answer** (do they come on their own?): F3 now (a one-line fix); F1 and F2 as SNG-566's unbuilt half.
+  - **Also ruled by Erik 17:32:** one world, not one family (Q53 and Q54 read that way); and new people should flow in at the rate people leave, measured first.
+

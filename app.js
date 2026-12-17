@@ -1034,7 +1034,7 @@ document.addEventListener("click", (ev) => {
   const open = ev.target?.closest?.("[data-whats-new]");
   if (open) { ev.preventDefault(); showWhatsNew({ all: open.dataset.whatsNew === "all" }); return; }
   if (ev.target?.closest?.("[data-whats-new-dismiss]")) { ev.preventDefault(); markVersionSeen(); return; }
-  if (ev.target?.closest?.("[data-news-dismiss]")) { ev.preventDefault(); ev.target.closest(".news-flash")?.remove(); return; }   // CCODE-805 (Erik): every line of it is in the news log already, so closing it loses nothing
+  if (ev.target?.closest?.("[data-news-dismiss]")) { ev.preventDefault(); ev.target.closest(".news-flash")?.remove(); _newsShown = null; return; }   // CCODE-805 (Erik): every line of it is in the news log already, so closing it loses nothing
   if (ev.target?.closest?.("[data-change-money]")) { ev.preventDefault(); showChangeMoney(() => { try { renderCharacterScreen(); } catch { /* the purse is redrawn next time */ } }); }   // CCODE-440
 });
 // ⛑ CCODE-457: the field's own numbers — bands, arcs and the nanite table — EXTRACTED from the prototype before it
@@ -24125,7 +24125,8 @@ function renderCraftList(selectedId = null, status = "") {
       <button class="btn secondary" id="craft-list-wheel">See the wheel</button>
     </div>
   </div>`);
-  for (const b of app.querySelectorAll("[data-craftrow]")) b.onclick = () => renderCraftList(b.dataset.craftrow === selectedId ? null : b.dataset.craftrow);
+  for (const b of app.querySelectorAll("[data-craftrow]")) b.onclick = () => { const id = b.dataset.craftrow; renderCraftList(id === selectedId ? null : id);
+    [...app.querySelectorAll("[data-craftrow]")].find(x => x.dataset.craftrow === id)?.focus({ preventScroll: true }); };   // the list is drawn again: the keyboard stays on the row it opened
   wireSkillSelectionActions((id, msg) => renderCraftList(id, msg));
   document.getElementById("craft-list-wheel").onclick = () => { wheelOnPhone = true; graphViews.wheel = null; renderSkillWheel(selectedId); };
   document.getElementById("craft-list-back").onclick = () => leaveWheel();
@@ -32808,12 +32809,17 @@ let _storyShown = null, _storyFight = false;   // the first words of the telling
 /** CCODE-791 (Aevi's F170): the beat that ended a scene. `activeScene` is gone by then, and every "← Back" draws what is in it, so a look at the sheet blanked the page. */
 let _lastPage = null;
 let _beatShown = null;   // the act and the roll of the telling on the page
+let _newsShown = null;   // the news of a time away, on the page until it's dismissed or the next act
 function renderPlay(turn, opts = {}) {
   if (character.activeScene) _lastPage = null;
   else if (turn) _lastPage = { turn, who: character.id, at: character.currentLocationId };
   else if (!opts.thinking && !opts.error && _lastPage?.who === character.id && _lastPage.at === character.currentLocationId) turn = _lastPage.turn;
   // F173: the page is drawn again for many reasons (a new version is out, a horse is bought). What was done, and how it rolled, stays above its telling.
   if (turn?.narration && !opts.thinking && !opts.gmAside) { if (opts.playerBeat) _beatShown = { told: turn.narration, beat: opts.playerBeat }; else if (_beatShown?.told === turn.narration) opts = { ...opts, playerBeat: _beatShown.beat }; }
+  // F389: the same for the news of a time away. The first tick or button drew the page again without it, and nobody had read it. It stays until it's dismissed or the next act.
+  if (opts.newsFlash?.length) _newsShown = { who: character.id, told: turn?.narration || "", news: opts.newsFlash };
+  else if (opts.thinking || _newsShown?.who !== character.id || _newsShown.told !== (turn?.narration || "")) _newsShown = null;
+  else if (!opts.error && !opts.gmAside) opts = { ...opts, newsFlash: _newsShown.news };
   bannerFrom("events");   // CCODE-355: the story so far rides above the scene
   // SNG-252b §2b (Erik: "move the narration to a good place INSIDE the encounter… I'm lost with everything
   // it's showing"). The scene prose rendered as a separate block BELOW the whole ribbon, so the thing you are

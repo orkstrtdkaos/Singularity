@@ -201,7 +201,7 @@ import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { ownPart, sheetPart, turnOfRound, leadLine, storedHowTo } from "./engine/round.js";   // CCODE-776
-import { heldPath, placeKey, copyIn, seatPost, placeOf, takeCopy, sinceCopy, retakeWhy, withSeat, withCopy, sameSeat } from "./engine/scenecopy.js";   // CCODE-950: the scene's own stored prompt
+import { heldPath, placeKey, copyIn, seatPost, placeOf, takeCopy, sinceCopy, retakeWhy, withSeat, withCopy, seatDue } from "./engine/scenecopy.js";   // CCODE-950: the scene's own stored prompt
 import { historyOf, askRecall, briefAsk, recallAsk, noteRecall } from "./engine/recall.js";   // CCODE-951: Recall
 import { withRecall, postAmends } from "./engine/table.js";   // CCODE-951
 import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, preferredTeller, mayClaim, TELLER_GRACE_S, doorOpen, cameNow, ARRIVAL_QUIET_S, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.42.0";
+const APP_VERSION = "2.42.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -8299,7 +8299,7 @@ async function lockForTable(ctx, { resolution = null, label = null, words = null
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
   saveCharacter(character);
   busy = false;
-  if (sceneCopyOn() && !together) postSeat({ ctx });   // CCODE-950: my seat again, if it has changed; nothing waits on it
+  if (sceneCopyOn() && !together) postSeat({ ctx });   // CCODE-950: my seat again, when a copy would read it differently (CCODE-987); nothing waits on it
   if (recallOn() && !together) recallForLock(ctx, character.tableLock.at, words || said).catch(() => {});   // CCODE-951: and what my past says of this choice
   if (onPlayScreen()) { redrawPlay(); try { document.getElementById("table-status")?.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* it is on the page */ } }
   await sendToTable();
@@ -8458,12 +8458,13 @@ async function postSeat({ ctx = null } = {}) {
   const me = character, id = me.sharedSceneId, scene = sharedScene;
   try {
     const c = ctx || assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} }));
-    const seat = seatPost(sectionsOf(c), { name: me.name, names: namesHere(scene, c), at: new Date().toISOString(), build: APP_VERSION, where: placeKey(scene), short: sheetPart(tierParts(c)) });
+    const round987 = tableOf(scene).round, seat = seatPost(sectionsOf(c), { name: me.name, names: namesHere(scene, c), at: new Date().toISOString(), build: APP_VERSION, where: placeKey(scene), short: sheetPart(tierParts(c)), round: round987 });
     const key = `${id}|${placeKey(scene)}`, brief = briefs.get(key);   // ✅ CCODE-951: Recall's lines, once it has answered; the filter's until then
     if (brief) Object.assign(seat, { brings: brief, by: "recall" });
     else if (recallOn() && (briefTries.get(key) || 0) < 2) { briefTries.set(key, (briefTries.get(key) || 0) + 1); askBrief(c, scene, key).catch(() => {}); }
-    if (sameSeat(seatPosted.get(id), seat)) return seat;
-    await pushMergedFile(heldPath(id), remote => withSeat(remote, id, me.id, seat), `seat: ${me.name} at ${id}`);
+    const due = seatDue(seatPosted.get(id), seat, { round: round987 });   // ⛔ CCODE-987: not every choice; when a copy would read it differently
+    if (!due) return seat;
+    await pushMergedFile(heldPath(id), remote => withSeat(remote, id, me.id, seat), `seat: ${me.name} at ${id} (${due})`);
     seatPosted.set(id, seat);
     return seat;
   } catch (err) { console.warn("[table] my seat was not posted:", err?.message); return null; }
@@ -8474,8 +8475,8 @@ async function copyForRound(scene, ctx) {
   const id = scene?.sceneId, where = placeKey(scene), ids = (scene?.party || []).map(m => m.characterId);
   if (!id || !where) return null;
   try {
-    await postSeat({ ctx });
-    const file = await fetchRepoJSON(heldPath(id)), seats = file?.seats || {};
+    const mine987 = await postSeat({ ctx });
+    const file = await fetchRepoJSON(heldPath(id)), seats = { ...(file?.seats || {}), ...(mine987 ? { [character.id]: mine987 } : {}) };   // CCODE-987: the teller's own, always fresh
     const had = copyIn(file, where), since = sinceCopy(scene, had, seats), why = retakeWhy(had, { where, build: APP_VERSION, ids, since });
     if (!why) return { copy: had, since };
     const fresh = takeCopy(scene, { place: placeOf(sectionsOf(ctx)), seats, howTo: storedHowTo(scene), by: character.id, at: new Date().toISOString(), build: APP_VERSION, where });

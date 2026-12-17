@@ -318,7 +318,7 @@ def main():
             page.on("console", lambda m, tag=tag: m.type in ("error", "warning") and "reconcile" not in m.text and print(f"{tag}[console.{m.type}] {m.text[:300]}", flush=True))
             page.on("pageerror", lambda e, tag=tag: print(f"{tag}[pageerror] {str(e)[:400]}", flush=True))
             page.on("requestfailed", lambda r, tag=tag: print(f"{tag}[failed] {r.url[:150]} {r.failure}", flush=True))
-            q = f"?run=replay&dice={s['seed']}&mind=0&art=off" + s.get("query", "")
+            q = f"?run=replay&dice={s['seed']}&mind={s.get('mind', 0)}&art=off" + s.get("query", "")   # CCODE-987: a scenario may turn minds on ("mind": 1), for Recall
             page.goto(f"{host}/index.html{q}", wait_until="domcontentloaded")
             pages[seat] = page
         first = seats[0][0]
@@ -344,6 +344,10 @@ def main():
                 # The player's own words in the scene's box, sent as a player sends them.
                 page.locator("#freeform-input").fill(act["text"])
                 page.locator("#freeform-go").click()
+            elif kind == "close":
+                # CCODE-987: a seat goes away (its tab closed, as a player who walks off). The others carry on, and one of them tells the next round.
+                page.close(); del pages[seat]
+                continue
             elif kind == "press":
                 page.keyboard.press(act["key"])
             elif kind == "wait":

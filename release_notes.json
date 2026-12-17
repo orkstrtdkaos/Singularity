@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.42.1",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fewer saves in party play",
+          "summary": "In a party, each player's game saved who they are after every choice, though it's only read when the scene's copy is made again. Now it saves when it matters: when you move, when what you carry changes, or every few rounds."
+        }
+      ]
+    },
+    {
       "version": "2.42.0",
       "date": "2026-12-17",
       "entries": [

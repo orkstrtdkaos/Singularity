@@ -1176,7 +1176,8 @@ export function sectionsOf(ctx) {
   const parts = tierParts(ctx, "scene"), out = [];
   for (const from of ["system", "world", "scene", "state", "player"]) for (const text of parts[from] || []) {
     const head = String(text).trimStart().split("\n")[0].replace(/^#+\s*/, "").trim();
-    out.push({ text, from, tier: tierOf(text, ctx, GM_CONTEXT, from), key: head === "CHARACTER" ? "character" : rowFor(text, ctx, GM_CONTEXT)?.key ?? null });
+    const row = head === "CHARACTER" ? null : rowFor(text, ctx, GM_CONTEXT);   // CCODE-987: and how often it changes, so a seat knows its slow parts
+    out.push({ text, from, tier: tierOf(text, ctx, GM_CONTEXT, from), key: head === "CHARACTER" ? "character" : row?.key ?? null, changes: head === "CHARACTER" ? "turn" : row?.changes ?? null });
   }
   return out;
 }

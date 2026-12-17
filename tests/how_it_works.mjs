@@ -48831,6 +48831,35 @@ console.log("\n── §671 · everybody drawn twice has a reference (CCODE-986)
     && /drawn845 = faces986 \? momentFromRefs\(said845 \|\| moment\.prompt, character, \{ mine: ref845,/.test(A));
 }
 
+/* ═════ §672 — A SEAT IS POSTED WHEN A COPY WOULD READ IT DIFFERENTLY (CCODE-987; Q49, Aevi's 12 writes in three rounds) ═════
+ * Seven of a seat's parts change every turn, so "only when it changed" was every choice: 12 writes to the held file in three rounds of three. A seat is
+ * read only when a copy is taken, so it goes again when they move, when their build or Recall's lines change, when a slow part changes, and otherwise once
+ * every four rounds. The teller's own seat is always its fresh one. The simulator can turn minds on for a scenario and close a seat. */
+console.log("\n── §672 · a seat is posted when a copy would read it differently (CCODE-987) ──");
+{
+  const SC = await import("../engine/scenecopy.js"), A = rd("app.js"), G = rd("engine/gm.js"), R = rd("tests/sim/run.py");
+  const secs = (inv, mem) => [{ key: "character", changes: "turn", text: "## CHARACTER\nAsh, a medic. HP 9/12. Evening." }, { key: "inventoryDetail", changes: "scene", text: `## INVENTORY\n- ${inv}` }, { key: "placeMemoryDetail", changes: "turn", text: `## THIS PLACE\n- ${mem}` }];
+  const s0 = SC.seatPost(secs("rope", "the weir leaks"), { name: "Ash", names: ["the weir"], where: "millbrook", build: "2.42.0", round: 1 });
+  const s1 = SC.seatPost(secs("rope", "the weir leaks; Ash bailed it"), { name: "Ash", names: ["the weir"], where: "millbrook", build: "2.42.0", round: 2 });
+  const s2 = SC.seatPost(secs("rope, a lamp", "the weir leaks"), { name: "Ash", names: ["the weir"], where: "millbrook", build: "2.42.0", round: 2 });
+  check("§672: ⛔ a seat carries a fingerprint of its slow parts: what changes every turn leaves it alone, what they carry changes it",
+    s0.slow && s0.slow === s1.slow && s0.slow !== s2.slow && SC.slowOf([{ key: "factsDetail", text: "x" }]) === "", [s0.slow, s1.slow, s2.slow]);
+  const due = (p, s, r) => SC.seatDue(p, s, { round: r });
+  check("§672: ⛔ posted again when it is new, moved, from another build, given Recall's lines, or a slow part changed; a turn's changes wait",
+    due(null, s0, 1) === "new" && due(s0, { ...s1, where: "the weir" }, 2) === "moved" && due(s0, { ...s1, build: "2.42.1" }, 2) === "build"
+    && due(s0, { ...s1, by: "recall", brings: "Ash owes Corvin" }, 2) === "recall" && due(s0, s2, 2) === "changed" && due(s0, s1, 2) === null && due(s0, s1, 4) === null, [due(s0, s1, 2), due(s0, s1, 4)]);
+  check("§672: …and once every four rounds, so a copy retaken for drift has them at most that far behind; the same seat never",
+    SC.SEAT.every === 4 && due(s0, s1, 5) === "behind" && due(s0, s0, 9) === null && due({ ...s0, round: undefined }, s1, 2) === "behind");
+  check("§672: ⛔ in play: the post asks seatDue, says why in the commit, and the teller's copy is taken from its own fresh seat",
+    /const due = seatDue\(seatPosted\.get\(id\), seat, \{ round: round987 \}\);/.test(A) && /`seat: \$\{me\.name\} at \$\{id\} \(\$\{due\}\)`/.test(A)
+    && /seats = \{ \.\.\.\(file\?\.seats \|\| \{\}\), \.\.\.\(mine987 \? \{ \[character\.id\]: mine987 \} : \{\}\) \};/.test(A) && !/sameSeat\(seatPosted/.test(A)
+    && /changes: head === "CHARACTER" \? "turn" : row\?\.changes \?\? null/.test(G));
+  const tel = rj("tests/sim/scenarios/party_teller.json"), rec = rj("tests/sim/scenarios/party_recall.json");
+  check("§672: the simulator can turn minds on for a scenario and close a seat; the two scenarios §7 still lacked are there",
+    /mind=\{s\.get\('mind', 0\)\}/.test(R) && /elif kind == "close":/.test(R) && rec.mind === 1 && tel.acts.some(a => a.do === "close" && a.seat === "vell")
+    && tel.acts.slice(tel.acts.findIndex(a => a.do === "close") + 1).every(a => a.seat !== "vell"));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

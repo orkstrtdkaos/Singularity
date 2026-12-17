@@ -113,7 +113,7 @@ export const readLine = (n, you = "the character") => { const k = arr(n?.readIn)
 export function movedBecause(entry, delta, why, { day = null, scene = "", turn = null } = {}) {
   if (!entry) return 0;
   const was = Number(entry.relationship) || 0, now = Math.max(-10, Math.min(10, was + (Number(delta) || 0))); entry.relationship = now; if (now === was) return 0;
-  (entry.regard = entry.regard || {}).log = [...arr(entry.regard.log), { day, scene: String(scene || ""), ...(turn != null ? { turn } : {}), did: now > was ? "served" : "crossed", by: now - was, how: String(why || ""), want: "", from: "record" }].slice(-12);
+  (entry.regard = entry.regard || {}).log = [...arr(entry.regard.log), { day, scene: String(scene || ""), ...(turn != null ? { turn } : {}), did: now > was ? "served" : "crossed", by: now - was, how: String(why || ""), want: "", from: "record" }].slice(-24);   // CCODE-960: the regard log keeps 24 (`REGARD.log`)
   return now - was;
 }
 /** Take a line off somebody's sheet, or put it back. It stays on the record either way, so the same thing isn't written again behind your back. Changes `entry`; returns the line, or null. */

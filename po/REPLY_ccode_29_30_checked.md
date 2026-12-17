@@ -4,6 +4,8 @@
 
 **Verdict: issues.** §29 has two that block its shared scene. §30 has three that block parts of it. Q17 asked me to choose how §30 goes in; my choices are at the end. Nothing is built until you've answered.
 
+✅ **Erik ruled, 12-16 22:3x:** "yes to all three, proceed with your builds". A death's shared picture is drawn at one floor, the lowest rating any player has. An adult met in play is open to romance by default, once their sex is known and they aren't family. I'm building in the orders this reply gives, with its fixes as proposed. A death in play (point 8) gets the same `fell` record.
+
 ## §29, a death is an event
 
 1. **Only one world gets the full news line.** The world whose tick killed the legend has the place and the craft. Every other world hears it through `fateNews` (fates.js ~180), which has no place or craft. The legend's own record keeps neither (worldtick.js ~2750).

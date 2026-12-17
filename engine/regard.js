@@ -21,7 +21,8 @@ import { giverRegistryId } from "./quests.js";
 
 /** `scene` and `cost`: the most one scene brings somebody up, and the most when it cost the character something. `fall`: the most one beat brings them down. `people`: how many are weighed in one beat. `ally`, `devoted`: from what standing on, how many
  *  days they have to have known the character, on how many different days they were helped, and how many times a promise was kept, a debt paid or something risked. */
-export const REGARD = { scene: 1, cost: 2, fall: 2, people: 4, wants: 8, told: 3600, log: 12, moves: 40, refused: 20, wait: 30000, ally: { from: 4, days: 3, helped: 2, kept: 1 }, devoted: { from: 7, days: 10, helped: 4, kept: 3 } };
+// CCODE-960 (§30): `log` was 12. Fear, duty and attraction will write to the same log with their `kind`, so it keeps 24, and every trust reader reads only trust's rows (`trustRows`).
+export const REGARD = { scene: 1, cost: 2, fall: 2, people: 4, wants: 8, told: 3600, log: 24, moves: 40, refused: 20, wait: 30000, ally: { from: 4, days: 3, helped: 2, kept: 1 }, devoted: { from: 7, days: 10, helped: 4, kept: 3 } };
 
 const arr = x => (Array.isArray(x) ? x : []), say = (x, n = 160) => smartClamp(String(x ?? "").replace(/\s+/g, " ").trim(), n).replace(/[.\s]+$/, ""), num = x => Number(x) || 0, low = x => String(x || "").trim().toLowerCase();
 
@@ -93,6 +94,8 @@ export function sharedTime(character, entry, day = null) {
   const kept = arr(character?.toCome).filter(e => e.came === "kept" && !e.hidden && e.owes?.id === "you" && e.to?.id === entry?.id), r = entry?.regard || {}, met = entry?.firstMet?.day;
   return { days: met != null && day != null ? Math.max(0, day - met) : 0, helped: new Set([...arr(r.days), ...kept.map(e => e.on?.day).filter(d => d != null)]).size, kept: kept.length + num(r.big) };
 }
+/** ⛔ CCODE-960 (§30, Aevi's §33.6): the rows of the regard log that are trust's. A row with no `kind` is trust's: every row written before §30 is. Pure. */
+export const trustRows = (log) => arr(log).filter(l => !l.kind || l.kind === "trust");
 const NTH = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], many = (n, one, more) => `${NTH[n] || n} ${n === 1 ? one : more}`;
 /** What is still missing before they stand at `to`, in plain words, or null. Pure. */
 export function stillLacks(character, entry, to, day = null) {
@@ -106,26 +109,30 @@ export function stillLacks(character, entry, to, day = null) {
  *  Changes `entry`; returns what came of it, `{ id, name, was, by, now, want, how, held, from }`, or null when there was nothing to do. */
 export function stand(character, entry, v, { day = null, scene = "", turn = null } = {}) {
   if (!entry || !v || /^dead/i.test(entry.status || "")) return null;
-  const was = num(entry.relationship), r = entry.regard = entry.regard || {}, log = arr(r.log), up = v.did === "served", here = log.filter(l => l.scene === scene), same = l => l.did === v.did && alike(l.want || l.how, v.want || v.by);
+  const was = num(entry.relationship), r = entry.regard = entry.regard || {}, all = arr(r.log), log = trustRows(all), up = v.did === "served", here = log.filter(l => l.scene === scene), same = l => l.did === v.did && alike(l.want || l.how, v.want || v.by);
   if (!up && turn != null && log.some(l => l.turn === turn && l.by < 0)) return null;   // one beat cuts them once, whoever noticed it first
   if (!up && here.some(l => l.by < 0 && same(l))) return null;   // …and one want, crossed again in the same scene, is the same quarrel
-  let by = 0, held = "";
+  let by = 0, held = "", carried = false;
   // ⛔ AEVI P130 (F333): one evening cooled Sol twice, for two wants worded fresh each beat. A scene cools somebody once, as it warms them once, unless it is big
   if (!up && !v.big && here.some(l => l.by < 0)) held = "one scene cools them once";
   else if (!up) by = Math.max(-10 - was, -Math.min(REGARD.fall, v.big ? 2 : 1));
   else {
     const side = sideOf(character, entry), got = here.reduce((n, l) => n + Math.max(0, l.by), 0), most = v.cost ? REGARD.cost : REGARD.scene;
-    if (!v.face && !side) { if (day != null) r.days = [...new Set([...arr(r.days), day])].slice(-REGARD.log); if ((v.big || v.cost) && !v.promise && !here.some(l => l.big && same(l))) r.big = num(r.big) + 1; }
+    if (!v.face && !side && !v.carried) { if (day != null) r.days = [...new Set([...arr(r.days), day])].slice(-REGARD.log); if ((v.big || v.cost) && !v.promise && !here.some(l => l.big && same(l))) r.big = num(r.big) + 1; }
     if (side) held = `they are on the other side of “${side.title}”`;
-    else if (got >= most) held = "one scene moves them once";
+    else if (got >= most) {
+      held = "one scene moves them once";
+      // ⛔ CCODE-960 (§30a): GOOD THAT WAS HELD ISN'T LOST. A second real service in a scene is carried, and counts the next day they meet (`carriedOver`). One is carried at a time.
+      if (!v.face && !v.carried && !r.carry && day != null) { r.carry = { day, scene, want: say(v.want), by: say(v.by), ...(v.big ? { big: true } : {}) }; carried = true; }
+    }
     else if (was >= 10) held = "they can't think more of you than they do";
     else while (by < most - got && was + by < 10) { const no = stillLacks(character, entry, was + by + 1, day); if (no) { held = no; break; } by++; }
   }
   if (!by && here.some(same)) return null;   // it has been written down for this scene already
   entry.relationship = was + by; if (v.face) r.face = day ?? 0;
-  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}) };
-  r.log = [...log, row].slice(-REGARD.log);
-  return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(row.cost ? { cost: row.cost } : {}), ...(v.secret ? { secret: true } : {}) };
+  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}), ...(carried ? { carried: true } : {}) };
+  r.log = [...all, row].slice(-REGARD.log);
+  return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(carried ? { carried: true } : {}), ...(row.cost ? { cost: row.cost } : {}), ...(v.secret ? { secret: true } : {}) };
 }
 
 // ── WHAT THE GM SUGGESTS ──
@@ -135,7 +142,7 @@ export function suggested(u) {
   const w = u.relationshipWhy; return { delta, want: say(w?.want), by: say(typeof w === "string" ? w : w?.did || w?.by), cost: realCost(w?.cost), note: say(u.note, 200) };
 }
 /** Met today, and nothing has passed between them yet: the one time that good company is worth something. Pure. */
-export const newFace = (character, entry, day) => num(entry?.relationship) === 0 && day != null && entry?.firstMet?.day === day && entry.regard?.face == null && !arr(entry.regard?.log).some(l => l.by) && !sideOf(character, entry) && !behindWhat(character, entry).length;
+export const newFace = (character, entry, day) => num(entry?.relationship) === 0 && day != null && entry?.firstMet?.day === day && entry.regard?.face == null && !trustRows(entry.regard?.log).some(l => l.by) && !sideOf(character, entry) && !behindWhat(character, entry).length;
 const FACE = { did: "served", face: true, from: "face", by: "you met, and it went well", want: "" };
 /** ⛑ WITH NOBODY TO JUDGE IT: the rule on the record. Down is believed. Up has to name something they want, and something DONE for it; and somebody with a hand in what the character is looking into isn't won by less than a cost. → { verdict } or { no }. Pure. */
 export function byTheRule(character, entry, s, { day = null } = {}) {
@@ -156,6 +163,7 @@ export function fromTheRecord(character, { paid = [], here = null } = {}) {
   for (const e of arr(character.toCome)) {
     if (e.weighed || e.hidden || e.owes?.id !== "you" || !e.to?.id || (e.came !== "kept" && e.came !== "broken")) continue;
     e.weighed = true; const entry = of(e.to.id); if (first || !entry) continue;
+    if (e.threat) continue;   // ⛔ CCODE-960 (§30b): a threat carried out is not a word kept to them. It never warms anybody; fear will weigh it
     out.push({ entry, v: { did: e.came === "kept" ? "served" : "crossed", want: `what you promised them: ${promised(e.text, character?.name)}`, by: e.came === "kept" ? "you kept your word" : "you didn't keep your word", big: true, promise: true, from: "record" } });
   }
   for (const id of new Set(paid)) { const entry = of(id); if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
@@ -169,6 +177,19 @@ export function fromTheRecord(character, { paid = [], here = null } = {}) {
     for (const p of Object.values(reg)) if (marked(character, p, q) && heard(p)) out.push({ entry: p, v: { did: "crossed", want: p.regard.against.want || `“${q.title}” to fail`, by: said, secret: true, side: true, from: "record" } });
   }
   k.quests = now;
+  return out;
+}
+/** ⛔ CCODE-960 (§30a): THE KINDNESS HELD OVER, counted the next day they meet: everybody `here` with a carry from an earlier day is moved by it through `stand`,
+ *  so it never jumps the ally or devoted gates. `here`: the names in the scene. Changes them; returns the moves. */
+export function carriedOver(character, here = [], at = {}) {
+  if (at.day == null) return [];
+  const out = [];
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    const c = p?.regard?.carry; if (!c || c.day == null || c.day >= at.day || !arr(here).some(n => namesMatch(n, p.name))) continue;
+    delete p.regard.carry;
+    const m = stand(character, p, { did: "served", want: c.want, by: `${c.by} (held over from day ${c.day})`, ...(c.big ? { big: true } : {}), carried: true, from: "carried" }, at);
+    if (m) out.push(m);
+  }
   return out;
 }
 
@@ -284,10 +305,10 @@ export function whoIsWeighed(character, { here = [], words = "", suggest = new M
 }
 /** The changes on a person's page, the newest first: [{ by, day, how, want, cost, held }]. ⛔ A want they keep hidden isn't named to the player. `all`: developer play, with everything, and what was held back. Pure. */
 export function regardShown(entry, { all = false } = {}) {
-  return arr(entry?.regard?.log).filter(l => l.by || all).map(l => ({ by: l.by, day: l.day ?? null, how: l.how, want: l.want ? (l.secret && !all ? "something they keep to themselves" : l.want) : "", did: l.did, ...(l.cost && l.by > 0 ? { cost: l.cost } : {}), ...(all && l.held ? { held: l.held } : {}), ...(all ? { from: l.from } : {}) })).reverse();
+  return trustRows(entry?.regard?.log).filter(l => l.by || all).map(l => ({ by: l.by, day: l.day ?? null, how: l.how, want: l.want ? (l.secret && !all ? "something they keep to themselves" : l.want) : "", did: l.did, ...(l.cost && l.by > 0 ? { cost: l.cost } : {}), ...(all && l.held ? { held: l.held } : {}), ...(all ? { from: l.from } : {}) })).reverse();
 }
 /** For the GM's line about somebody who is in the scene: whose side they are on, and what last moved them. Pure. */
 export function regardForGM(character, entry) {
-  const side = sideOf(character, entry), l = arr(entry?.regard?.log).filter(x => x.by).at(-1);
+  const side = sideOf(character, entry), l = trustRows(entry?.regard?.log).filter(x => x.by).at(-1);
   return `${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
 }

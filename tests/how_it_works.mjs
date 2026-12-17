@@ -4663,7 +4663,7 @@ console.log("\n── §41 · R24 · sex is set at generation ──");
     JSON.stringify(R({ sex: "none", romanceEligible: true })));
   check("§41: a minor is excluded even with sex set and opted in",
     R({ sex: "male", romanceEligible: true, _gen: { romanceEligible: false } }).ok === false);
-  check("§41: opting in is REQUIRED — a sex alone does not make someone romanceable",
+  check("§41: a sex alone does not make someone romanceable: the record has to say they are an adult (CCODE-960: an adult met in play is open by default, §645)",
     R({ sex: "female" }).ok === false);
   check("§41: ✅ …and all three together do", R({ sex: "female", romanceEligible: true }).ok === true);
   check("§41: every refusal says WHY, so a person never silently vanishes from a list",
@@ -47736,6 +47736,75 @@ console.log("\n── §636 · the scene's own copy and Recall, on (CCODE-952) �
   check("§636: ⛔ the scene's own copy is on, and with it each game's Recall: one dial for both, and the minds' own switch", P.sceneCopy === true && /const recallOn = \(\) => sceneCopyOn\(\) && mindOn\(\);/.test(A));
   check("§636: the dial says what it does and how to go back", /On since CCODE-952; false tells each round from the teller's own game, as before\./.test(P._doc));
   check("§636: ⛔ going back is still there: with no copy, the round is told from the teller's own game", /const held = sceneCopyOn\(\) \? await copyForRound\(claimed, ctx\) : null;/.test(A) && /told as before:", err\?\.message\); return null; \}/.test(A));
+}
+
+/* ═════ §645 — WHAT HAS TO BE FIXED FIRST, FOR TRUST, FEAR, LOVE AND DUTY (CCODE-960; spec §30a, §30b, §30e; Erik, 12-16: "yes to all three, proceed with your builds") ═════
+ * The romance gate was built and nothing called it, and it was wrong in one case. Now it is called, and an adult met in play is open to romance once
+ * their sex is known and they aren't family. A kindness held by the scene's cap is carried to the next day. A threat carried out is no word kept.
+ * And the regard log keeps a kind on its rows, so fear, duty and attraction can write to it without moving trust. */
+console.log("\n── §645 · trust, fear, love and duty: what comes first (CCODE-960) ──");
+{
+  const N = await import("../engine/npcs.js"), RG = await import("../engine/regard.js"), TC = await import("../engine/tocome.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), NJ = rd("engine/npcs.js").replace(/\r\n/g, "\n"), GM = rd("engine/gm.js");
+  const R = (p, c = null, o = {}) => N.romanceable(p, c, o), her = { name: "Ash", sex: "male" };
+
+  check("§645: ⛔ an adult met in play is open to romance by default, once their sex is known: an age of 18 or more on record is enough",
+    R({ sex: "female", age: 30 }).ok === true && R({ sex: "female", age: 30 }, her).ok === true && R({ sex: "female", age: "24" }).ok === true, R({ sex: "female", age: 30 }, her));
+  check("§645: ⛔ …and nothing else stands in for that: no age, an age under 18, or the minor marker, and the door stays shut",
+    !R({ sex: "female" }).ok && /no age/.test(R({ sex: "female" }).why) && !R({ sex: "female", age: 17 }).ok && !R({ sex: "female", age: 30, _gen: { romanceEligible: false } }).ok && !R({ sex: "female", age: 30, isMinor: true }).ok);
+  check("§645: the content's own word counts: an authored yes is an adult on record, and an authored no closes it",
+    R({ sex: "female" }, null, { authored: { romanceEligible: true } }).ok === true && R({ sex: "female", age: 40 }, null, { authored: { romanceEligible: false } }).ok === false && R({ sex: "female", age: 40, romanceEligible: false }).ok === false);
+  check("§645: ⛔ never family, never the dead", /family/.test(R({ sex: "female", age: 40, kin: "family" }).why) && !R({ sex: "female", age: 40, bondType: "family" }).ok && /dead/.test(R({ sex: "female", age: 40, status: "dead" }).why));
+  check("§645: ⛔ R24: a construct with no sex and a known gender IS romanceable (Erik: \"I never said you couldn't romance an opposite gender construct\"); with neither, no; and a gender never stands in for a sex that was never set",
+    R({ sex: "none", gender: "woman", age: 300 }, her).ok === true && !R({ sex: "none", age: 300 }).ok && /no sex/.test(R({ sex: "none" }).why)
+    && !R({ gender: "woman", age: 30 }).ok && /never set/.test(R({ age: 30 }).why) && N.sexForRomance({ sex: "none", gender: "man" }).sex === "male" && N.sexForRomance({ sex: "none", pronouns: "she/her" }).sex === undefined);
+  check("§645: ⛔ with the character: opposite sexes only (R24), and the character's own sex has to be on record",
+    !R({ sex: "male", age: 30 }, her).ok && /man and a woman only$/.test(R({ sex: "male", age: 30 }, her).why) && /own sex/.test(R({ sex: "female", age: 30 }, { name: "Vell" }).why));
+
+  const met = () => ({ id: "p1", name: "Sela Morrow", sex: "female", age: 31, relationship: 5, history: [] });
+  const opened = N.advanceBond(met(), { bondType: "romantic", bondStage: "courting" }, null, 3, { character: her });
+  const shut = met(); delete shut.age; const no = N.advanceBond(shut, { bondType: "romantic", bondStage: "courting" }, null, 3, { character: her });
+  check("§645: ⛔ in play the gate is called: a romance begins through it, and one that can't pass is declined, with why, on their history",
+    opened.changed === true && no.changed === false && no.refused === "gate" && /declined — nothing on record says they are an adult/.test(shut.history.at(-1)) && shut.bondType == null, no);
+  const held = { ...met(), bondType: "romantic", bondStage: "together", relationship: 9 }; delete held.age;
+  const r2 = N.advanceBond(held, { bondStage: "committed" }, null, 4, { character: her });
+  check("§645: ⛔ …a stage already reached is never taken away: a romance that can't pass now stays where it is",
+    r2.refused === "gate" && held.bondStage === "together" && held.bondType === "romantic");
+  check("§645: without the character (the floors' own tests), advanceBond is as it was",
+    N.advanceBond({ id: "x", name: "X", relationship: 3 }, { bondType: "romantic", bondStage: "courting" }, null, 1).changed === true);
+  check("§645: ⛔ the game calls it: the bond change in play hands over the character and the content's record, and a flirt at somebody who can't pass tells the GM it is a kind no",
+    /advanceBond\(n, \{ bondType: u\.bondType, bondStage: u\.bondStage \}, ctx\.rules, ctx\.day, \{ character: ctx\.character \|\| character, authored: ctx\.authoredNpc\?\.\(n\.id\) \|\| null \}\);/.test(NJ)
+    && /authoredNpc: id => CONTENT\.npcs\?\.\[id\] \|\| null,/.test(A) && /\? `\$\{CONTENT\.romanceGuidance\.text\}\$\{romanceGateLine\(resolution\)\}` : null;/.test(A)
+    && /IS NOT OPEN TO ROMANCE WITH \$\{character\.name\}: \$\{g\.why\}\. Whatever was meant, it gets a kind no, in their own way, and it moves nothing between them\./.test(A));
+
+  // the regard log, and the kindness carried over
+  const ch = () => ({ name: "Ash", npcRegistry: { p1: { id: "p1", name: "Sela Morrow", relationship: 1, firstMet: { day: 1 } } }, toCome: [], quests: [] });
+  const c1 = ch(), p = c1.npcRegistry.p1, at = { day: 5, scene: "3:5", turn: 1 }, serve = (want, by) => ({ did: "served", want, by, from: "rule" });
+  const m1 = RG.stand(c1, p, serve("a roof mended", "you mended her roof"), at), m2 = RG.stand(c1, p, serve("her mill running", "you freed the wheel"), { ...at, turn: 2 });
+  check("§645: ⛔ §30a: a second service in a scene is held by the cap, and carried", m1.by === 1 && m2.by === 0 && m2.held === "one scene moves them once" && m2.carried === true && p.regard.carry?.day === 5 && /freed the wheel/.test(p.regard.carry.by), m2);
+  check("§645: …not on the same day, and not for somebody who isn't there", RG.carriedOver(c1, ["Sela Morrow"], { day: 5, scene: "4:5" }).length === 0 && RG.carriedOver(c1, ["Pell"], { day: 6, scene: "4:6" }).length === 0 && !!p.regard.carry);
+  const m3 = RG.carriedOver(c1, ["Sela"], { day: 6, scene: "4:6", turn: 3 });
+  check("§645: ⛔ …and it counts the next day they meet, once, as what was done, through the same door", m3.length === 1 && m3[0].by === 1 && p.relationship === 3 && !p.regard.carry && /held over from day 5/.test(m3[0].how) && m3[0].from === "carried" && RG.carriedOver(c1, ["Sela"], { day: 7, scene: "5:7" }).length === 0, m3);
+  const c2 = ch(), q = c2.npcRegistry.p1; q.relationship = 3; q.regard = { carry: { day: 2, scene: "1:2", want: "her mill running", by: "you freed the wheel" } };
+  const m4 = RG.carriedOver(c2, ["Sela"], { day: 3, scene: "2:3" });
+  check("§645: ⛔ …and it never jumps the ally or devoted gates", m4.length === 1 && m4[0].by === 0 && /an ally takes/.test(m4[0].held) && q.relationship === 3, m4);
+
+  const c3 = ch(), s = c3.npcRegistry.p1; s.regard = { log: [{ day: 5, scene: "3:5", kind: "fear", did: "crossed", by: -2, how: "you burned the barn", want: "" }] };
+  const m5 = RG.stand(c3, s, { did: "crossed", want: "her barn standing", by: "you insulted her" }, at);
+  check("§645: ⛔ a row of another kind is not trust's: it doesn't hold trust's scene cap, isn't shown as trust, and isn't what last moved them",
+    m5.by === -1 && RG.trustRows(s.regard.log).length === 1 && s.regard.log.length === 2 && RG.regardShown(s).length === 1 && RG.regardShown(s)[0].how === "you insulted her"
+    && /because you insulted her/.test(RG.regardForGM(c3, s)) && RG.REGARD.log === 24 && /\.slice\(-24\);   \/\/ CCODE-960/.test(rd("engine/npcgrown.js")), m5);
+
+  // a threat is not a promise
+  const c4 = { name: "Ash", npcRegistry: { p1: { id: "p1", name: "Sela Morrow", relationship: 0 } }, toCome: [], _regard: { quests: {} } };
+  const t1 = TC.addComing(c4, { text: "Ash will burn Sela's barn at dawn if the debt isn't paid", due: "at dawn", by: "Ash", to: "Sela Morrow", threat: true }, { day: 2 }).entry;
+  const t2 = TC.addComing(c4, { text: "Ash threatened to drown the miller's cart by nightfall", due: "by nightfall", by: "Ash", to: "Sela Morrow" }, { day: 2 }).entry;
+  const t3 = TC.addComing(c4, { text: "Ash will bring Sela the spare millstone by nightfall", due: "by nightfall tomorrow", by: "Ash", to: "Sela Morrow" }, { day: 2 }).entry;
+  check("§645: ⛔ §30b: a threat is marked as one when it is filed, by the GM's word or its own", t1?.threat === true && t2?.threat === true && !t3?.threat && /a threat with a day on it \(with "threat": true\)/.test(GM), [t1, t2, t3].map(e => e && { text: e.text, threat: e.threat }));
+  t1.came = "kept"; t3.came = "kept";
+  const moved = RG.fromTheRecord(c4, { here: ["Sela"] });
+  check("§645: ⛔ …and a threat carried out is never a word kept to them: it warms nobody", moved.length === 1 && /what you promised them/.test(moved[0].v.want) && /millstone/.test(moved[0].v.want) && t1.weighed === true, moved.map(x => x.v.want));
+  check("§645: the kindness held over is counted with the record, with who is there", /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)[^\n]*\.concat\(carriedOver\(mine, here \|\| \[\], regardAt\(mine\)\)\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

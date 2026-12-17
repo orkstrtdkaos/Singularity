@@ -20,6 +20,7 @@ import { caseOf, behindWhat } from "./casefile.js";
 import { giverRegistryId } from "./quests.js";
 import { readClock } from "./worldtime.js";   // ⛔ CCODE-981: fear fades by the story's days
 import { postedAt, workAt } from "./holdwork.js";   // ⛔ CCODE-982: a post at a hold is a duty
+import { activeCompany, partCompany } from "./company.js";   // ⛔ CCODE-983: who travels with the character, and a leaving
 
 /** `scene` and `cost`: the most one scene brings somebody up, and the most when it cost the character something. `fall`: the most one beat brings them down. `people`: how many are weighed in one beat. `ally`, `devoted`: from what standing on, how many
  *  days they have to have known the character, on how many different days they were helped, and how many times a promise was kept, a debt paid or something risked. */
@@ -139,6 +140,94 @@ export function dutyWords(character, entry, who = "you") {
   return `${dutyWhat(character, entry, who)}, ${how}${d.owed ? " · their wages are owed" : ""}${num(d.missed) ? ` · ${who === "you" ? "you haven't" : `${who} hasn't`} kept ${who === "you" ? "your" : "their"} half` : ""}`;
 }
 
+// ── WHAT IT COMES TO: DO THEY STAY? (§30c3, CCODE-983) ──
+/** My numbers that Aevi took: what holds them is trust above 0, duty, half their attraction, and fear. Strain gains 1 a day held by fear alone and 2 for a
+ *  wage missed (each pass of 3 days) or a value crossed. It comes down 1 for a kindness and 2 when owed wages are paid. They leave when strain passes what
+ *  holds them, and only after two signs, each told in a scene of its own. */
+export const STRAIN = { fearDay: 1, wage: 2, crossed: 2, eased: 1, paid: 2, pass: 3, signs: 2, most: 20 };
+/** How they go says which thread held them last (§30c3). */
+export const LEAVES = { fear: "gone in the night, perhaps with something of the character's, perhaps to somebody who can protect them", duty: "to the character's face, with notice, the keys on the table",
+  trust: "after a quarrel, with the reasons said", attraction: "and it hurts, and it's told that way" };
+/** THE ONE OVERALL READING, made from the four and never in place of them, and never stored: `{ trust, duty, attraction, fear, holds, strain, over, last, signs, left }`.
+ *  `last`: the thread that holds them most, which is how they'd go. Pure. */
+export function holdsOf(character, entry, day = null) {
+  const trust = Math.max(0, num(entry?.relationship)), duty = dutyNow(character, entry)?.n || 0, attraction = Math.floor(num(entry?.regard?.pull) / 2), fear = fearNow(entry, day);
+  const s = entry?.regard?.strain || {}, strain = num(s.n), holds = trust + duty + attraction + fear;
+  const top = [["fear", fear], ["duty", duty], ["trust", trust], ["attraction", attraction]].reduce((a, b) => (b[1] > a[1] ? b : a));
+  return { trust, duty, attraction, fear, holds, strain, over: strain > holds, last: top[1] > 0 ? top[0] : "trust", signs: num(s.signs), left: s.left || null };
+}
+/** Moves strain by `by`, keeping the last three reasons it rose. Changes `entry`; returns how much it moved. */
+export function strainBy(entry, by, why = "", day = null) {
+  if (!entry || !num(by)) return 0;
+  const r = entry.regard = entry.regard || {}, s = r.strain = r.strain || { n: 0, why: [], day }, was = num(s.n);
+  s.n = Math.max(0, Math.min(STRAIN.most, was + num(by))); if (by > 0 && why) s.why = [...arr(s.why), say(why, 100)].slice(-3);
+  return s.n - was;
+}
+/** Who strain is kept for: whoever travels with the character or holds a live duty to them. ⛔ Bonded companions (Marrow, Quill) have a bond of their own
+ *  and stay out of version one; another player's character is never on the registry this reads. Pure. */
+function boundTo(character, entry, company) {
+  if (!entry?.id || /^dead/i.test(entry.status || "") || arr(character?.companions).some(c => String(c?.id || c) === String(entry.id))) return false;
+  return company.has(String(entry.id)) || !!dutyNow(character, entry);
+}
+/** Takes somebody out of every post they hold at the character's holds, and out of a charge, when they leave. Changes the character. */
+function leavePosts(character, id) {
+  for (const h of arr(character?.holdings)) {
+    if (!h) continue;
+    if (String(h.steward || "") === id) h.steward = null;
+    for (const k of ["garrison", "crew"]) if (Array.isArray(h[k])) h[k] = h[k].filter(x => String(x) !== id);
+  }
+  for (const a of Object.values(character?.worldState?.assignments || {})) if (a && String(a.npcId || "") === id && a.status !== "done" && a.status !== "failed") { a.status = "failed"; a.why = "they left you"; }
+}
+/** ⛔ CCODE-983 (§30c3): STRAIN, THE SIGNS AND THE LEAVING, kept each beat for everybody bound to the character. `at`: `{ day, scene, turn }`; `here`: the names in
+ *  the beat. Fear alone adds 1 a day; wages owed add 2 each pass; paid, 2 comes off. When strain passes what holds them, their card says so from the next beat,
+ *  and a sign is counted when they were in a beat with it on their card, one a scene. After two, their card says they leave; the next beat they're in, they
+ *  have gone, out of the company and any post, and their duty ends. Below what holds them again, the signs start over. Changes them; returns what happened. */
+export function strainTick(character, { day = null, scene = "", turn = null, here = null } = {}) {
+  if (day == null) return [];
+  const out = [], company = new Set(activeCompany(character).map(m => String(m.npcId)));
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    if (!p || typeof p !== "object" || p.regard?.strain?.left) continue;
+    const bound = boundTo(character, p, company);
+    if (!bound && !p.regard?.strain) continue;
+    const r = p.regard = p.regard || {}, st = r.strain = r.strain || { n: 0, why: [], day }, d = dutyNow(character, p), h0 = holdsOf(character, p, day);
+    if (bound && day > num(st.day ?? day) && h0.fear > 0 && !h0.trust && !h0.duty && !h0.attraction) strainBy(p, STRAIN.fearDay * (day - num(st.day)), "held by fear alone", day);
+    if (d?.owed) {
+      if (st.owedSince == null) st.owedSince = day;
+      const passes = Math.floor((day - st.owedSince) / STRAIN.pass) + 1, done = num(st.owedPasses);
+      if (passes > done) { strainBy(p, STRAIN.wage * (passes - done), "their wages are owed", day); st.owedPasses = passes; }
+    } else if (st.owedSince != null) { delete st.owedSince; delete st.owedPasses; strainBy(p, -STRAIN.paid, "", day); }
+    st.day = day;
+    const h = holdsOf(character, p, day), isHere = !Array.isArray(here) || here.some(n => namesMatch(n, p.name));
+    if (!h.over || !bound) { if (st.signs || st.overTurn != null) { st.signs = 0; delete st.overTurn; delete st.signScene; delete st.leaveTurn; } continue; }
+    if (st.overTurn == null) { st.overTurn = turn ?? scene; continue; }   // their card says so from the next beat
+    if (!isHere || (turn ?? scene) === st.overTurn) continue;
+    if (num(st.signs) < STRAIN.signs) {
+      if (st.signScene === scene) continue;   // one sign a scene
+      st.signs = num(st.signs) + 1; st.signScene = scene; if (st.signs >= STRAIN.signs) st.leaveTurn = turn ?? scene;
+      out.push({ id: p.id, name: p.name, sign: st.signs });
+    } else if ((turn ?? scene) !== st.leaveTurn) {
+      const id = String(p.id), how = h.last;
+      if (company.has(id)) partCompany(character, id, { day, why: `they left: ${LEAVES[how]}` });
+      leavePosts(character, id);
+      st.left = { day, how };
+      if (r.duty && !r.duty.over) r.duty.over = { day, why: "they left" };
+      r.log = [...arr(r.log), { day, scene, ...(turn != null ? { turn } : {}), kind: "strain", did: "left", by: 0, how: LEAVES[how] }].slice(-REGARD.log);
+      out.push({ id: p.id, name: p.name, left: how });
+    }
+  }
+  return out;
+}
+/** The reading, short of leaving, for the GM's card: whether they'd stand between the character and a blade, do what's asked, or refuse an order and
+ *  hold back what they know; and the sign or the leaving when it's due. Only for somebody bound to the character. "" otherwise. Pure. */
+export function stayReading(character, entry, day = null) {
+  if (!boundTo(character, entry, new Set(activeCompany(character).map(m => String(m.npcId))))) return "";
+  const h = holdsOf(character, entry, day), you = character?.name || "the character", s = entry?.regard?.strain || {}, why = arr(s.why).join("; ");
+  if (h.over && h.signs >= STRAIN.signs) return ` ⛔ LEAVING: they have had enough, and this scene they leave ${you}, ${LEAVES[h.last].replace(/the character/g, you)}. Tell it as it happens, never as a line in a receipt.`;
+  if (h.over) return ` ⚑ WEARING THIN${why ? ` (${why})` : ""}: show a sign of it this scene, not yet a leaving: short answers, a pack half packed, a question about the pay. ${you} can mend it: pay, apologise, let them off what they won't do, or let them go well.`;
+  const m = h.holds - h.strain;
+  return m >= 6 && (h.trust >= 3 || h.duty >= 6) ? ` STAYS: they would stand between ${you} and a blade.` : m <= 2 ? ` STAYS, BARELY: they'd refuse an order that crosses them, and hold back what they know.` : "";
+}
+
 // ── WORDS AND DEEDS ──
 const PLEASANT = /^(?:(?:just|only|simply|openly|plainly|kindly|quietly|gently|warmly|politely|honestly|calmly|carefully|briefly|again|also|then|did|has|have|had|was|were|is|are|kept|by|for|while|in|with)\s+)*(?:talk\w*|chat\w*|convers\w*|sp[eo]a?k\w*|spoken|sa(?:y|id|ys|ying)(?! nothing)|t(?:ell|old|ells|elling)(?! (?:nobody|no one|nothing))|ask\w*|answer\w*|repl(?:y|ied|ies|ying)|listen\w*|hear(?:d|s|ing)?|thank\w*|prais\w*|compliment\w*|greet\w*|welcom\w*|nod\w*|smil\w*|laugh\w*|jok\w*|agree\w*|promis\w*|swore|swear\w*|vow\w*|explain\w*|introduc\w*|apologi\w*|assur\w*|reassur\w*|comfort\w*|encourag\w*|sympath\w*|acknowledg\w*|respect\w*|trust\w*|believ\w*|admir\w*|look\w*(?! (?:after|for|into|through))|sat|sit(?:s|ting)?|ate|eat(?:s|ing)?|dr[aiu]nk\w*|walk\w* (?:beside|with)|st(?:ood|and\w*) (?:beside|with|by)|honest\w*|friendl\w*|kind(?:ly|ness)?|polite\w*|courteous\w*|open\w* up to|patien\w*|shar(?:e|ed|es|ing) (?:a |an |the |some |her |his |their |your )?(?:meal|supper|breakfast|bread|tea|drink|cup|word|words|story|stories|joke|laugh|moment|silence|name|thought|thoughts|feeling|feelings)|offer\w*|g[ai]ve\w* (?:her|his|their|your|a|an) (?:name|word|compliment|honest answer|answer|promise|smile|nod)|treat\w* \w+ (?:with|as|kindly|fairly|well)|sh[eo]w\w* (?:\w+ )?(?:respect|interest|kindness|patience|trust|concern|sympathy))\b/i;
 const WHO = /^(?:(?:and|but|then|she|he|they|you|it|the character|the traveler|the player)\s+)+/i;
@@ -246,6 +335,9 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
   entry.relationship = was + by; if (v.face) r.face = day ?? 0;
   const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}), ...(carried ? { carried: true } : {}) };
   r.log = [...all, row].slice(-REGARD.log);
+  // ⛔ CCODE-983 (§30c3): STRAIN. A value of theirs crossed adds 2; a kindness, once a scene, takes 1 off
+  if (!up && /^not this, which they won't have/.test(String(v.want || ""))) strainBy(entry, STRAIN.crossed, `you crossed what they won't have: ${say(v.want).replace(/^not this, which they won't have: /, "")}`, day);
+  else if (up && num(r.strain?.n) > 0 && r.strain.easedScene !== scene) { strainBy(entry, -STRAIN.eased, "", day); r.strain.easedScene = scene; }
   return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(carried ? { carried: true } : {}), ...(row.cost ? { cost: row.cost } : {}), ...(v.secret ? { secret: true } : {}) };
 }
 
@@ -272,6 +364,7 @@ export function byTheRule(character, entry, s, { day = null } = {}) {
  *  Changes the character (what has been counted). `paid`: the ids of people a debt was paid to in this beat. */
 export function fromTheRecord(character, { paid = [], here = null, at = null, people = null } = {}) {
   if (at) refreshDuties(character, { ...at, people });   // ⛔ CCODE-982 (§30c2): duty begins and ends with what the record says
+  if (at) strainTick(character, { ...at, here });   // ⛔ CCODE-983 (§30c3): and strain, the signs and a leaving, with who is here
   // ⛔ CCODE-895 (Aevi's P92, S48): closing a stage by hand cooled Corvane, across town. Nobody cools for what they can't know of yet: with `here`, only who is there
   const lead = s => String(s || "").toLowerCase().trim().split(/\s+/)[0], heard = p => !Array.isArray(here) || here.some(n => lead(n) && lead(n) === lead(p?.name));
   const k = character._regard = character._regard || {}, first = !k.quests, reg = character.npcRegistry || {}, out = [], of = id => reg[id] || Object.values(reg).find(n => n?.id === id) || null;
@@ -433,5 +526,6 @@ export function regardForGM(character, entry) {
   const fw = fearWords(entry, dayOf(character), character?.name || "the character");
   // ⛔ CCODE-982 (§30c2): what duty does. They do the work, stand the watch and tell the truth when they don't like you; it ends cleanly when what it was for ends
   const you = character?.name || "the character", dn = dutyNow(character, entry), dw = dn ? dutyWords(character, entry, you) : "";
-  return `${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+  const stay = stayReading(character, entry, dayOf(character));   // ⛔ CCODE-983 (§30c3)
+  return `${stay}${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
 }

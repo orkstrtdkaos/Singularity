@@ -48687,6 +48687,48 @@ console.log("\n── §667 · duty (CCODE-982) ──");
     && /Math\.max\(num\(reg\?\.relationship, 0\), reg\?\.regard\?\.duty && !reg\.regard\.duty\.over \? num\(reg\.regard\.duty\.strength\) : 0\)/.test(J), gm.slice(0, 400));
 }
 
+/* ═════ §668 — DO THEY STAY? (CCODE-983; Q17, spec §30c3, my numbers in `po/REPLY_ccode_29_30_checked.md`) ═════
+ * One overall reading from trust, duty, attraction and fear, never stored and never in place of them. Strain is kept for whoever travels with the character
+ * or holds a duty to them: fear alone adds 1 a day, wages owed 2 a pass, a value crossed 2; a kindness takes 1 off and wages paid 2. When strain passes what
+ * holds them their card says so, a sign is counted once a scene they're in with it shown, and after two their card says they leave; the next beat they're in,
+ * they have gone, out of the company and their posts, and their duty ends. Below what holds them again, the signs start over. */
+console.log("\n── §668 · do they stay? (CCODE-983) ──");
+{
+  const R = await import("../engine/regard.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js");
+  const brann = { id: "brann", name: "Brann", relationship: 0 };
+  const ch = { name: "Vell", npcRegistry: { brann }, company: [], quests: [], toCome: [], holdings: [{ id: "h1", name: "Cairn Hold", steward: "brann", arrears: 0 }] };
+  R.refreshDuties(ch, { day: 1, scene: "s0" });
+  ch.holdings[0].arrears = 9;
+  const T = (day, scene, turn, here = ["Brann"]) => R.strainTick(ch, { day, scene, turn, here });
+  T(1, "s1", 1);
+  const h1 = R.holdsOf(ch, brann, 1);
+  check("§668: ⛔ wages owed wear duty down and add strain each pass: 2 against what holds them, 2 (a post 4, less 2 for the wages)",
+    h1.duty === 2 && h1.strain === 2 && !h1.over && h1.last === "duty" && R.trustRows(brann.regard.log).length === 0, JSON.stringify(h1));
+  T(4, "s2", 2); const a = T(4, "s2", 3), b = T(4, "s2", 4), c = T(5, "s3", 5);
+  check("§668: ⛔ past what holds them, the card says so from the next beat, and a sign is counted once a scene they're in (two scenes, two signs)",
+    R.holdsOf(ch, brann, 4).over && a[0]?.sign === 1 && b.length === 0 && c[0]?.sign === 2 && /WEARING THIN|LEAVING/.test(R.stayReading(ch, brann, 5)), JSON.stringify([a, b, c]));
+  const gm = R.regardForGM({ ...ch, clock: null }, brann);
+  check("§668: ⛔ after two signs the storyteller is told they leave this scene, and how: duty held them last, so to Vell's face, with notice, the keys on the table",
+    /⛔ LEAVING: they have had enough, and this scene they leave Vell, to Vell's face, with notice, the keys on the table\. Tell it as it happens/.test(gm), gm.slice(0, 300));
+  const d = T(5, "s3", 6);
+  check("§668: ⛔ the next beat they're in, they have gone: out of the post, their duty over, and it's on their record",
+    d[0]?.left === "duty" && ch.holdings[0].steward === null && brann.regard.duty.over?.why === "they left" && brann.regard.strain.left?.how === "duty" && R.stayReading(ch, brann, 5) === "", JSON.stringify(d));
+  const sel = { id: "sel", name: "Sel", relationship: 0, regard: { fear: { n: 5, of: "the fight at the ford", day: 10 } } };
+  const ch2 = { name: "Vell", npcRegistry: { sel }, company: [{ npcId: "sel", roles: ["ally"] }], quests: [], toCome: [], holdings: [] };
+  R.strainTick(ch2, { day: 10, scene: "x", turn: 1 }); R.strainTick(ch2, { day: 13, scene: "y", turn: 2 });
+  const s2 = R.holdsOf(ch2, sel, 13);
+  check("§668: ⛔ held by fear alone, strain rises a day at a time, and fear is how they'd go: in the night",
+    s2.strain === 3 && s2.fear === 4 && s2.last === "fear" && (sel.regard.strain.why || []).includes("held by fear alone"), JSON.stringify(s2));
+  R.stand(ch2, sel, { did: "crossed", want: "not this, which they won't have: harm to children", by: "you struck the boy" }, { day: 13, scene: "y" });
+  check("§668: ⛔ a value of theirs crossed adds 2, and the reading now passes what holds them",
+    R.holdsOf(ch2, sel, 13).strain === 5 && R.holdsOf(ch2, sel, 13).over && /you crossed what they won't have: harm to children/.test(sel.regard.strain.why.join()), JSON.stringify(sel.regard.strain));
+  sel.relationship = 4; R.strainTick(ch2, { day: 13, scene: "y", turn: 3 });
+  check("§668: ⛔ mended below what holds them, the signs start over; the reading reaches their mind and their page in words, numbers only for Machine",
+    !R.holdsOf(ch2, sel, 13).over && !sel.regard.strain.signs && sel.regard.strain.overTurn == null
+    && /You are wearing thin with \$\{you\}/.test(MIND) && /const thin983 = h983\?\.left \? "They have left you\." : h983\?\.over \? "Wearing thin\." : ""/.test(A) && /nums983 = dev && h983/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

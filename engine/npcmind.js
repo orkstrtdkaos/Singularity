@@ -24,7 +24,7 @@ import { seatOf, describedNow } from "./npcs.js";
 import { sameThing } from "./claims.js";
 import { comingFor } from "./tocome.js"; // CCODE-811
 import { caseOf } from "./casefile.js"; // CCODE-824
-import { fearNow, fearLevel, dutyNow, dutyWhat } from "./regard.js";   // ⛔ CCODE-981 (§30b), CCODE-982 (§30c2)
+import { fearNow, fearLevel, dutyNow, dutyWhat, holdsOf } from "./regard.js";   // ⛔ CCODE-981 (§30b), CCODE-982 (§30c2), CCODE-983 (§30c3)
 /** How a fight with them ended, as they would say it (CCODE-814). */
 export const ENDED = { opponent_fell: "they put you down", opponent_yielded: "you gave way to them", yielded: "they gave way to you", fled: "they broke away from you", player_overcome: "you beat them", incapacitated: "you put them down", stalemate: "neither of you could finish it" };
 
@@ -144,6 +144,8 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     fearNow(person, day) ? `You are ${fearLevel(fearNow(person, day))} ${you}${person.regard?.fear?.of ? `, because of ${person.regard.fear.of}` : ""}. That is fear, not trust: you comply or step aside, and you may wait for your chance.` : null,
     // ⛔ CCODE-982 (§30c2): duty, told to them as their own. It holds whatever they think of the character
     dutyNow(character, person) ? `You are ${dutyWhat(character, person, you)}, ${dutyNow(character, person).n >= 7 ? "and you mean it" : dutyNow(character, person).n >= 4 ? "and you hold to it" : "though it wears thin"}${dutyNow(character, person).owed ? ", and your wages are owed" : ""}. You do the work and tell ${you} the truth even when you don't like it.` : null,
+    // ⛔ CCODE-983 (§30c3): wearing thin, told to them as their own
+    holdsOf(character, person, day).over && !person.regard?.strain?.left ? `You are wearing thin with ${you}${(person.regard?.strain?.why || []).length ? `: ${person.regard.strain.why.join("; ")}` : ""}. ${holdsOf(character, person, day).signs >= 2 ? "You have had enough, and you mean to go." : "It shows, and you haven't decided yet."}` : null,
     // ⛔ CCODE-980 (§33.8 step 0, items 2 and 3): what a quest's ending made of them, told to them as their own
     person.questState ? `Where the end of a quest left you: ${smartClamp(String(person.questState), 60)}${person.questNote ? ` (${smartClamp(String(person.questNote), 200)})` : ""}.` : null,
     person.ally ? `You stood with ${you} to the end of something that mattered${person.allyNote ? `: ${smartClamp(String(person.allyNote), 200)}` : ""}.` : null,

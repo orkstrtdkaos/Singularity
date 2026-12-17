@@ -48,7 +48,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
 import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS, toldCandidates, askTold, closeTold, noteTold } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
-import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver, FEAR, frighten, fearWords, dutyWords } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
+import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver, FEAR, frighten, fearWords, dutyWords, holdsOf } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.41.1";
+const APP_VERSION = "2.41.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13594,9 +13594,12 @@ function regardHtml(rec) {
   const dev = isDevMode(), rows = regardShown(rec, { all: dev }), side = dev && rec ? sideOf(character, rec) : null, OPEN = 5;
   const fear981 = rec ? fearWords(rec, (() => { try { return readClock(character.clock).day; } catch { return null; } })()) : "";   // ⛔ CCODE-981 (§30b): it shows as words on their page
   const duty982 = rec ? dutyWords(character, rec) : "";   // ⛔ CCODE-982 (§30c2): and what they hold they owe you
-  if (!rows.length && !side && !fear981 && !duty982) return "";
+  // ⛔ CCODE-983 (§30c3): words, not four bars, and "Wearing thin." when it is; Machine shows the numbers
+  const h983 = rec ? holdsOf(character, rec, (() => { try { return readClock(character.clock).day; } catch { return null; } })()) : null;
+  const thin983 = h983?.left ? "They have left you." : h983?.over ? "Wearing thin." : "", nums983 = dev && h983 && (h983.holds || h983.strain) ? `holds ${h983.holds} (trust ${h983.trust} · duty ${h983.duty} · attraction ${h983.attraction} · fear ${h983.fear}) · strain ${h983.strain} · signs ${h983.signs}` : "";
+  if (!rows.length && !side && !fear981 && !duty982 && !thin983 && !nums983) return "";
   const row = x => `<div class="codex-fact">${x.by > 0 ? "Warmer" : x.by < 0 ? "Cooler" : "No change"}${x.day != null ? ` on day ${x.day}` : ""}: ${esc(playerText(x.how))}.${x.want ? ` <span class="hint">(${x.did === "served" ? "it helped with" : "it went against"} ${/^(?:something they|what you)/.test(x.want) ? esc(playerText(x.want)) : `what they want: “${esc(playerText(x.want).replace(/[“”]/g, "’"))}”`})</span>` : ""}${x.cost ? ` <span class="hint">(${x.by > 1 ? "it counted for more, for what it cost you" : "what it cost you"}: ${esc(playerText(x.cost))})</span>` : ""}${x.held ? ` <span class="hint">[${esc(x.held)}]</span>` : ""}</div>`;
-  return `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they make of you, and why</h3>${duty982 ? `<div class="codex-fact"><strong>${esc(duty982.charAt(0).toUpperCase() + duty982.slice(1))}</strong></div>` : ""}${fear981 ? `<div class="codex-fact"><strong>${esc(fear981.charAt(0).toUpperCase() + fear981.slice(1))}</strong></div>` : ""}${side ? `<div class="codex-fact"><strong>On the other side of “${esc(side.title)}”</strong> <span class="hint">(dev only${side.want ? `: they want ${esc(side.want)}` : ""})</span></div>` : ""}${rows.slice(0, OPEN).map(row).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(row).join("")}</details>` : ""}</div>`;
+  return `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they make of you, and why</h3>${thin983 ? `<div class="codex-fact"><em>${thin983}</em></div>` : ""}${nums983 ? `<div class="codex-fact hint">${esc(nums983)} (dev only)</div>` : ""}${duty982 ? `<div class="codex-fact"><strong>${esc(duty982.charAt(0).toUpperCase() + duty982.slice(1))}</strong></div>` : ""}${fear981 ? `<div class="codex-fact"><strong>${esc(fear981.charAt(0).toUpperCase() + fear981.slice(1))}</strong></div>` : ""}${side ? `<div class="codex-fact"><strong>On the other side of “${esc(side.title)}”</strong> <span class="hint">(dev only${side.want ? `: they want ${esc(side.want)}` : ""})</span></div>` : ""}${rows.slice(0, OPEN).map(row).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(row).join("")}</details>` : ""}</div>`;
 }
 /** Machine's page of it: every move with the want behind it, and what the GM suggested that wasn't taken. */
 function regardPanel() {

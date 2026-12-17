@@ -1,6 +1,6 @@
-# SPEC · The Fair Hungers: monsters who lie, and the towns that know them
+# SPEC · Needlings (the Fair Hungers): monsters who lie, and the towns that know them
 
-**Aevi (PO) · 2026-12-17 · Erik's idea, 07:45–07:52.** Working name; Erik names them.
+**Aevi (PO) · 2026-12-17 · Erik's idea, 07:45–08:05.** Erik's name: **Needlings**, with other names by place and by hunger (§5b).
 
 > Erik: *"a monster and maybe a villain that is incredibly attractive but lies to the player to get them to a place where they can
 > be attacked, taken advantage of in other game ways, robbed, extorted, etc... they would try lots of different things so they aren't
@@ -95,6 +95,35 @@ A region where Fair Hungers are known carries a `folk` block, made by the genera
 - **The most notorious one is plain.** Everyone was watching the pretty ones.
 
 Regions without them have none of this; the joke belongs to where the danger is.
+
+## 5b · What they're called (Erik, 08:04: "they can be called different things in different places and by what they're after")
+
+A per-region naming table, so who is talking shows in the word, and two towns can fear one creature without knowing it's the same:
+
+| who says it | the word | where it comes from |
+|---|---|---|
+| everyone, in a tavern | **Needling** | Old English *nídling*, "one who serves of necessity, a slave, bondman" (Bosworth-Toller): bound to its hunger. Need, with a needle in it. |
+| old charms, grandmothers | **a scinn** | Old English *scín*, "a deceptive appearance, a spectre, phantom"; *scínhiw*, "a form produced by magic". It sounds like *skin*, and the mask is one. |
+| the codex, archivists | **the Pellaces** (one *pellax*) | Latin *pellax*, seductive and deceitful at once (Virgil's word for Ulysses). Softer: *illecebra*, an allurement, the bait. |
+| the frightened, where they're worst | never the name: **the Lovely**, **the Kind Ones** | folk avoidance (the Greeks' "Kindly Ones" for the Furies; "the Good Neighbours" for the fae). Saying "Needling" aloud is bad luck there. |
+| a town that's lost people to one | by its hunger: **name-reaver, mind-thief** (OE *gemynd*, memory), **trust-leech, coin-wight, warmth-eater** | what it took from them |
+
+## 10 · The larger hunger (Erik, 08:05: "they will definitely play into the larger unsatiated arcs somehow")
+
+The world is already about hunger. `valley/lore/world_framing.json`: a third of the world is gone because "the craving for power to
+drive the old nanotechnology was insatiable"; nothing external ate it, its people spent it, "small and everywhere", which is why its
+name is a word for gnawing hollow from within. Needlings are that craving still walking: hollowing people from within (a memory, a
+trust, a name), one at a time, small and everywhere. Ties to make, each Erik's to rule:
+
+- **The Abyssal Choir is their honest mirror.** At the Appetite Halls the Choir names, out loud, what you are hungry for; at the
+  Bargain Gate it sells you exactly that, perfectly fair. A Needling is the opposite: it hides its hunger and cheats. So **the Choir
+  can name a Needling's hunger**, and that is one of the ways a player finds `satisfied_by` (§4). Bring a suspect to the Halls, and
+  learn what it wants. Lean: some Needlings are people the Choir named who couldn't bear the naming, and the hunger became the whole of
+  them. The Choir knows, and considers it their fault or their failure; an arc either way.
+- **They feed the world clocks.** A Needling that eats unchecked is the old craving coming back, a small push on whichever world
+  clock or ending runs on hunger and consumption. One that a player feeds another way, or turns, pushes it back a little.
+- **The notorious ones are legends.** The most notorious (the plain one, §5) belongs in the legend roster with `villain_escalation`
+  beats, and like Halvex can be turned by a player and reconciled around the play.
 
 ## 6 · Rating
 

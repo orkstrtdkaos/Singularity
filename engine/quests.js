@@ -1381,9 +1381,50 @@ export function pendingChoices(quest) {
   return out;
 }
 
+// ═══ ⛔ CCODE-993 — AN ENDING IS OFFERED ONLY IF YOUR PLAY EARNED IT (spec §33.5 rules 1 and 2, §33.6 issue 9; Q12 step 3) ═══
+// Erik 12-16 08:51: "in the quest finish options — of which you should really only get to choose between the ones your actions made viable for you". An ending
+// may carry `needs`, read from the record by the stage checker (learn, obtain, reach, speak, deliver, resolve) and four kinds more: `won` (a person's regard at
+// or above `at`, or `at: "ally"`), `clue` (a case-file clue found), `craft` (an ability held), `chose` (a stage option taken). An ending with no `needs` is the
+// plain one anybody can reach; every quest keeps one (a content test holds it). What wasn't earned shows, shut, with the reason in plain words.
+const NEEDS_SAID = { learn: (w) => `you never learned ${w}`, obtain: (w) => `you don't have ${w}`, reach: (w) => `you never reached ${w}`, speak: (w) => `you never met ${w}`,
+  deliver: (w, r) => `${r?.item || w} never reached ${r?.to || "them"}`, resolve: (w) => `you never won through ${w}` };
+/** What an ending needs and the character hasn't got, in plain words. `missing` empty is earned. No character to read is no reading: the ending stands. Pure. */
+export function endingNeedsMet(character, quest, outcome) {
+  const needs = Array.isArray(outcome?.needs) ? outcome.needs.filter(Boolean) : [];
+  if (!needs.length || !character) return { met: true, missing: [] };
+  const norm = (v) => String(v || "").toLowerCase().trim(), missing = [];
+  const person = (who) => { const reg = character.npcRegistry || {}; return reg[who] || Object.values(reg).find((n) => norm(n?.name) === norm(who) || norm(n?.id) === norm(who)) || null; };
+  for (const r of needs) {
+    const kind = norm(r.kind), what = r.what ?? r.id ?? r.name ?? r.npc;
+    let ok = true, said = null;
+    if (kind === "won") {
+      const p = person(r.npc || what), name = p?.name || r.name || r.npc || what, rel = Number(p?.relationship) || 0, ally = norm(r.at) === "ally" || r.at == null;
+      ok = !!p && (ally ? (p.ally === true || rel >= REGARD.ally.from) : rel >= Number(r.at));
+      said = ally ? `you never won ${name} over` : `you never won ${name}'s trust`;
+    } else if (kind === "clue") {
+      ok = (character.caseFiles || []).some((f) => (!r.case || f?.id === r.case) && (f?.clues || []).some((c) => c?.found && (!what || norm(c.what).includes(norm(what)))));
+      said = `you never found ${what || "what it needed"}`;
+    } else if (kind === "craft") {
+      ok = (character.abilities || []).some((a) => norm(a?.abilityId || a?.id) === norm(what));
+      said = `you never learned ${r.name || what}`;
+    } else if (kind === "chose") {
+      const took = quest?.decisions?.[r.stage]?.option || null;
+      ok = !!took && took === (r.option ?? what);
+      const st = (quest?.stages || []).find((s) => s?.id === r.stage), o = (st?.choices?.options || []).find((x) => x?.id === (r.option ?? what));
+      said = `you didn't choose ${o?.name || r.option || what}`;
+    } else if (NEEDS_SAID[kind]) {
+      ok = stageRequirementsMet(character, { requires: [r] }).met;
+      said = NEEDS_SAID[kind](what, r);
+    }
+    if (!ok) missing.push(r.hint || said || `${kind}: ${what}`);
+  }
+  return { met: !missing.length, missing };
+}
+
 /** ⛔ WHICH ENDINGS ARE STILL REACHABLE, AND WHY THE OTHERS ARE NOT — derived from the decisions actually
- *  taken, so the reason is always nameable rather than a door that is silently missing. PURE. */
-export function outcomeAvailability(quest) {
+ *  taken, so the reason is always nameable rather than a door that is silently missing. PURE.
+ *  ⛔ CCODE-993: and, given the character, from what their play earned (`needs`). A closed ending carries `why` and `shut` ("chose" or "needs"). */
+export function outcomeAvailability(quest, character = null) {
   const outcomes = quest?.outcomes || [];
   const decisions = quest?.decisions || {};
   const closed = new Map();      // outcomeId → why
@@ -1408,9 +1449,15 @@ export function outcomeAvailability(quest) {
       }
     }
   }
+  const how = new Map([...closed.keys()].map(id => [id, "chose"]));
+  for (const o of outcomes) {
+    if (closed.has(o.id)) continue;
+    const n = endingNeedsMet(character, quest, o);
+    if (!n.met) { closed.set(o.id, n.missing[0]); how.set(o.id, "needs"); }
+  }
   return {
     open: outcomes.filter(o => !closed.has(o.id)),
-    closed: outcomes.filter(o => closed.has(o.id)).map(o => ({ ...o, why: closed.get(o.id) })),
+    closed: outcomes.filter(o => closed.has(o.id)).map(o => ({ ...o, why: closed.get(o.id), shut: how.get(o.id) })),
   };
 }
 
@@ -1434,7 +1481,7 @@ export function chooseAtStage(character, questId, stageId, optionId, ctx = {}) {
   // the decision is visible beside the stage's own note — the player must be able to see what they chose
   const line = `↳ ${opt.name || opt.id}${opt.summary ? ` — ${opt.summary}` : ""}`;
   if (!(q.progress || []).includes(line)) q.progress = [...(q.progress || []), line].slice(-12);
-  return { ok: true, questId: q.id, stageId, option: opt.id, name: opt.name || opt.id, applied, xp, availability: outcomeAvailability(view ? { ...view, decisions: q.decisions } : q) };
+  return { ok: true, questId: q.id, stageId, option: opt.id, name: opt.name || opt.id, applied, xp, availability: outcomeAvailability(view ? { ...view, decisions: q.decisions } : q, character) };
 }
 
 /** ⛔ NO DEADLINE AT ALL. The sentinel a crisis stage already uses for "never again" (`days: 999`), kept so a
@@ -1522,7 +1569,7 @@ export function resolveStructuredQuest(character, questId, outcomeId, ctx = {}) 
   // ⚠️ AND A DECISION THAT SHUT THIS DOOR SHUTS IT HERE TOO. The screen offers only what is open, but the
   // screen is not the gate — the SNG-244 decision strip and author mode reach this same function.
   {
-    const avail = outcomeAvailability({ ...(view || q), decisions: q.decisions });
+    const avail = outcomeAvailability({ ...(view || q), decisions: q.decisions }, character);   // CCODE-993: and what their play earned
     const shut = avail.closed.find(o => o.id === outcome.id);
     if (shut) { q.status = "active"; q.failed = undefined; return { ok: false, why: "that ending is closed", because: shut.why }; }
   }

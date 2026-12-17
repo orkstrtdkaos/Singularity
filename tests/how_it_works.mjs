@@ -49075,6 +49075,47 @@ console.log("\n── §677 · movement and swirl (CCODE-992) ──");
     && /key: "plotPushDetail", slot: "rolled", changes: "turn"/.test(R) && /if \(plotPushDetail\) scene\.push\(`## THE STORY MOVES/.test(G) && /if \(!ask\) boardTick991\(turn\);/.test(A));
 }
 
+/* ═════ §678 — AN ENDING IS OFFERED ONLY IF YOUR PLAY EARNED IT (CCODE-993; spec §33.5 rules 1 and 2, §33.6 issue 9; Q12 step 3) ═════
+ * Erik 12-16 08:51: "of which you should really only get to choose between the ones your actions made viable for you". `needs` on an ending, read from the record;
+ * the plain ending is always there; what wasn't earned shows, shut, with the reason in plain words. Done-when 6. */
+console.log("\n── §678 · endings your play earned (CCODE-993) ──");
+{
+  const Q = await import("../engine/quests.js"), R = await import("../engine/regard.js"), A = rd("app.js");
+  const quest = { id: "door", title: "The Door", status: "active", decisions: { s1: { option: "burn" } },
+    stages: [{ id: "s1", choices: { options: [{ id: "burn", name: "Burn the map" }, { id: "keep", name: "Keep the map" }] } }],
+    outcomes: [
+      { id: "plain", name: "Walk away" },
+      { id: "dray", name: "Dray opens it", needs: [{ kind: "won", npc: "dray", at: "ally" }] },
+      { id: "trust", name: "Sol lends the key", needs: [{ kind: "won", npc: "Sol", at: 3 }] },
+      { id: "clue", name: "Read the seal", needs: [{ kind: "clue", what: "seal stone" }] },
+      { id: "craft", name: "Ward it shut", needs: [{ kind: "craft", what: "warding" }] },
+      { id: "kept", name: "Follow the map", needs: [{ kind: "chose", stage: "s1", option: "keep" }] },
+      { id: "stone", name: "Set the stone", needs: [{ kind: "obtain", what: "Seal Stone", hint: "the seal stone stayed in the hut" }] } ] };
+  const ch = { id: "c1", name: "Vell", npcRegistry: { dray: { id: "dray", name: "Dray", relationship: 1 }, sol: { id: "sol", name: "Sol", relationship: 2 } }, abilities: [], inventory: [],
+    caseFiles: [{ id: "k1", is: "mystery", clues: [{ what: "a seal stone in the hut wall", found: false }] }] };
+  const av = Q.outcomeAvailability(quest, ch), why = (id) => av.closed.find(o => o.id === id)?.why;
+  check("§678: ⛔ done-when 6: an ending that needs a person won over isn't offered until the record shows them won; the plain ending always is",
+    av.open.map(o => o.id).join() === "plain" && why("dray") === "you never won Dray over" && why("trust") === "you never won Sol's trust", av.open.map(o => o.id));
+  check("§678: ⛔ each shut ending says why in plain words: a clue never found, a craft never learned, an option not chosen, the author's own words where there are some",
+    why("clue") === "you never found seal stone" && why("craft") === "you never learned warding" && why("kept") === "you didn't choose Keep the map" && why("stone") === "the seal stone stayed in the hut"
+    && av.closed.find(o => o.id === "kept").shut === "needs", av.closed.map(o => `${o.id}: ${o.why}`));
+  ch.npcRegistry.dray.relationship = R.REGARD.ally.from; ch.npcRegistry.sol.relationship = 3; ch.caseFiles[0].clues[0].found = true; ch.abilities.push({ abilityId: "warding" }); ch.inventory.push({ name: "Seal Stone" });
+  const av2 = Q.outcomeAvailability(quest, ch);
+  check("§678: ⛔ …and once the record shows it, each is offered", av2.open.map(o => o.id).join() === "plain,dray,trust,clue,craft,stone" && av2.closed.map(o => o.id).join() === "kept", av2.open.map(o => o.id));
+  ch.npcRegistry.dray.relationship = 0; ch.npcRegistry.dray.ally = true;
+  check("§678: an ally by the quest's own effect counts as won over", Q.outcomeAvailability(quest, ch).open.some(o => o.id === "dray"));
+  check("§678: with no character to read, nothing is shut by needs (old callers see what they saw)", Q.outcomeAvailability(quest).open.length === 7);
+  const sv = { ...ch, npcRegistry: { dray: { id: "dray", name: "Dray", relationship: 1 } }, quests: [{ ...quest, stages: quest.stages, outcomes: quest.outcomes, structured: true, awaitingResolution: true }] };
+  const r = Q.resolveStructuredQuest(sv, "door", "dray", { worldDay: 3 });
+  check("§678: ⛔ the gate refuses an unearned ending too, with the reason; the screen is the courtesy", r.ok === false && /you never won Dray over/.test(String(r.because)), r);
+  const C = await (await import("./headless_content.mjs")).loadContentHeadless();
+  const noPlain = Object.values(C.quests || {}).filter(q => (q.outcomes || []).length && !(q.outcomes || []).some(o => !(o.needs || []).length)).map(q => q.id);
+  check("§678: ⛔ every quest keeps an ending with no needs, so a finish is never locked", noPlain.length === 0, noPlain);
+  check("§678: ⛔ in play: the quest and the decision strip offer what was earned, then show the rest shut with why",
+    /outcomeAvailability\(q, character\)\.open\.map\(o => \{ const oimg/.test(A) && /outcomeAvailability\(q, character\)\.closed\.map\(o => `<div class="opt quest-outcome-shut"/.test(A)
+    && /const av993 = outcomeAvailability\(q, character\);/.test(A) && /av993\.closed\.map\(o => `<span class="dec-road dec-road-shut"/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

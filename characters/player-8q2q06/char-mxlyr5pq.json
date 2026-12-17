@@ -1337,7 +1337,8 @@
       "craftsAsked": {
         "reads a stranger's injuries and pack at a glance": 168,
         "careful comparison of hands": 168,
-        "reads a hand by how it closes its letters": 168
+        "reads a hand by how it closes its letters": 168,
+        "sets exact standards for a fair copy": 170
       },
       "ownCrafts": {
         "own-ledger-eye": {
@@ -1396,6 +1397,26 @@
           "effectTags": [],
           "observedAs": "reads a hand by how it closes its letters",
           "gainedDay": 168
+        },
+        "own-fair-copying": {
+          "id": "own-fair-copying",
+          "name": "Fair Copying",
+          "description": "Lays down and holds to strict rules for faithful transcription, so that a copy matches its original line for line, figure for figure. Used to produce clean duplicates of accounts and records, and to catch where a copy has drifted from its source.",
+          "energyCost": 4,
+          "attribute": "practical",
+          "axes": {},
+          "notFor": "Judging who wrote a hand or whether it is forged; that is a matter of comparing hands, not of copying them. It also cannot correct errors in the original text.",
+          "narrationHints": "Lays down and holds to strict rules for faithful transcription, so that a copy matches its original line for line, figure for figure. Used to produce clean duplicates of accounts and records, and to…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "make",
+            "reveal"
+          ],
+          "effectTags": [],
+          "observedAs": "sets exact standards for a fair copy",
+          "gainedDay": 170
         }
       },
       "abilities": [
@@ -11190,8 +11211,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797488525558,
-  "rev": 976,
+  "updatedAt": 1797488529384,
+  "rev": 979,
   "corrections": [
     {
       "kind": "purse",
@@ -16906,24 +16927,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 181,
+    "asked": 182,
     "failed": 1,
-    "ms": 271567,
-    "read": 604497,
-    "wrote": 16139,
+    "ms": 273115,
+    "read": 610309,
+    "wrote": 16192,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 110,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T10:51:23.697Z",
-        "kind": "new",
-        "words": "she is holding it the way you'd hold something you mean to give back",
-        "thread": "m79",
-        "so": "what Motet will do with the leaf and strap now that the road has ended"
-      },
       {
         "day": 8,
         "at": "2026-12-16T10:52:08.022Z",
@@ -17157,6 +17170,14 @@
         "words": "The second bend follows the foot of a low bank of reed-roots, and there Aubade says, without being asked, that the bank was a full stride further out last spring.",
         "thread": "m89",
         "so": "whether the shingle track gets drawn and paid for before dusk"
+      },
+      {
+        "day": 10,
+        "at": "2026-12-17T06:22:06.871Z",
+        "kind": "new",
+        "words": "The arcade is half-lit and nearly empty at this hour",
+        "thread": "m92",
+        "so": "Maren will start fair-copying at Corvane Ledgerlow's desk at first light"
       }
     ],
     "refused": [
@@ -17221,7 +17242,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 55,
+    "new": 56,
     "error": "the answer had no list in it"
   },
   "braids": [
@@ -18584,7 +18605,7 @@
         "costed": 7,
         "plain": 64759,
         "kept": 171506,
-        "checked": 5,
+        "checked": 6,
         "read": 429239,
         "midCosted": 5,
         "money": 1
@@ -22064,12 +22085,12 @@
     },
     "n": 162,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 165,
-    "asked": 161,
+    "beats": 166,
+    "asked": 162,
     "failed": 0,
-    "ms": 264362,
-    "read": 224847,
-    "wrote": 20085,
+    "ms": 265955,
+    "read": 226945,
+    "wrote": 20158,
     "up": 33,
     "down": 34,
     "held": 32,
@@ -22567,13 +22588,6 @@
     "refused": [
       {
         "day": 9,
-        "name": "Aubade Rondel",
-        "by": "you sat in stillness with him, and spoke of going forward",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 9,
         "name": "Sol Tidewell",
         "by": "you told her where you and Motet were going",
         "why": "that was talk",
@@ -22703,6 +22717,13 @@
         "name": "Motet Tidewell",
         "by": "you sat the night out with her on the sill, notebook shut",
         "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 10,
+        "name": "Corvane Ledgerlow",
+        "by": "you gave me a day's copying and supper at my own desk",
+        "why": "it named nothing they want",
         "mind": true
       }
     ]

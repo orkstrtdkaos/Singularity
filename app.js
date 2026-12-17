@@ -128,7 +128,8 @@ import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featu
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
-import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
+import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
 import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
@@ -263,7 +264,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.45.0";
+const APP_VERSION = "2.45.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9322,6 +9323,42 @@ function armBuildWatch() {
   } catch { /* a browser without intervals plays exactly as before */ }
 }
 
+/* ═════ ⛔ CCODE-1113 (Aevi's Q54, session (a); Erik, 12-17 14:58: "One valley: aim, why, plan, stances, missions and feasts are shared across the family") — THE POWERS
+ *  AROUND THE PLAYER THINK. After the world tick, quietly: the powers reaching the place they stand in or anywhere in its region get a mind (seeded from their own
+ *  fields); the shared minds are read; up to two that are due (never thought, a new season, or jolted since) are claimed in the shared file, thought on Haiku, and
+ *  written back. Once a world day for each game, sooner when something jolted one. Never holds up a beat, and without a key only the seeds and the jolts move. ═════ */
+let _powerThinking = false;
+async function maybeThinkPowers() {
+  const who = character; if (!who?.worldState || _powerThinking) return;
+  const ws = who.worldState, day = absoluteWorldDay(), all = powersFrom(CONTENT), locs = CONTENT.locations || {}, here = locs[who.currentLocationId] || null, region = here?.regionId || here?.region || null;
+  const near = all.filter(p => isStanding(who, p) && (Array.isArray(p.reach) ? p.reach : []).some(id => id === who.currentLocationId || (region && (locs[id]?.regionId || locs[id]?.region) === region)));
+  if (!near.length) return;
+  seedMinds(ws, near, all);
+  const lastJolt = () => Math.max(0, ...Object.values(ws.powerMinds || {}).flatMap(m => (Array.isArray(m?.jolts) ? m.jolts : []).map(j => Date.parse(j?.at || "") || 0)));
+  if (ws.powerMindsDay === day && lastJolt() <= (Number(ws.powerMindsSeen) || 0)) return;
+  _powerThinking = true;
+  try {
+    const by = who.id || "local", season = mindSeason(day), shared = syncEnabled(), key = !!getApiKey(), arcs = (CONTENT.greaterArcs || []).filter(a => a?.id);
+    const fileOf = (minds) => ({ schemaVersion: 1, region: "valley", minds, lastTick: new Date().toISOString() });
+    if (shared) { const remote = await fetchRepoJSON(MINDS_FILE).catch(() => null); if (remote?.minds) ws.powerMinds = mergeMinds(ws.powerMinds, remote.minds); }
+    const due = near.filter(p => dueToThink(ws.powerMinds[p.id], { season })).slice(0, POWER_MIND.perVisit).map(p => p.id);
+    let mine = key ? due : [];
+    if (mine.length && shared) {   // ⛔ P2: claim before thinking, so two games never think one mind at once
+      mine = [];
+      await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); mine = claimThinks(minds, due, { by }); if (!mine.length) return null; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} is thinking ${due.length} mind(s)`);
+    }
+    for (const id of mine) {
+      const p = all.find(x => x.id === id), m = ws.powerMinds[id]; if (!p || !m) continue;
+      const { system, user } = thinkAsk(p, m, { all, npcs: CONTENT.npcs || {}, arcs, season, locations: locs });
+      try { keepThink(ws.powerMinds, p, readThink(await callClaudeJSON([{ role: "user", content: user }], { task: "power-mind", system, maxTokens: 900 }), p, { known: Object.keys(m.stances || {}), arcs }), { season, day, by, all }); }
+      catch (err) { console.warn(`[powers] ${p.name || id} did not think:`, err?.message || err); }   // prose-cap-ok: a console diagnostic
+    }
+    if (shared) await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); for (const id of mine) if (minds[id]?.claim?.by === by) delete minds[id].claim; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} ${mine.length ? "thought" : "carried word"}`);
+    ws.powerMindsDay = day; ws.powerMindsSeen = lastJolt();
+    if (character === who) saveCharacter(who);
+  } catch (err) { console.warn("[powers] the minds were not kept:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _powerThinking = false; }
+}
 async function maybeTick() {
   tellTheWorld();   // CCODE-745: anything that could not be sent last time goes now
   const currentDay = readClock(character.clock).day;
@@ -9394,6 +9431,7 @@ async function maybeTick() {
   // ⛑ CCODE-728: a hinge person the arc's birth minted is live this session, as a person the GM asked for is
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
+  if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });
   const offscreen = await advanceGeneratedOffscreen({ character, content: CONTENT, model: worldTickModel() }); // SNG-BATCH-9 Phase 2 + SNG-198B: your grown world AND the people/great figures you know moved on while away (SNG-242: in-play world-tick model switch)

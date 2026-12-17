@@ -49811,6 +49811,58 @@ console.log("\n── §747 · what they make of you (CCODE-1112) ──");
     && M.keepNames({ wants: "w", reads: { of: "a", reads: "you serve Corvin Aldertide" } }, { given: "", known: ["Corvin Aldertide"], offers: [] }).mind.reads.reads.length > 0);
 }
 
+/* ═════ §748 — A POWER'S MIND (CCODE-1113; Aevi's Q54, session (a); Erik, 12-17 14:58: "one valley") ═════
+ * The powers took one verb a day off a wheel. Each now also wants something: an aim, its reason, a plan of three to five steps, and stances toward the powers and people
+ * around it, seeded from its own fields. It thinks at a season's turn or a jolt, on Haiku, claimed first in the shared file. The daily verb leans to the plan's step, seeded
+ * by the day, so every game still takes the same one. The mind is shared; standing, holds and growth stay each player's. */
+console.log("\n── §748 · a power's mind (CCODE-1113) ──");
+{
+  const { loadContentHeadless: lch748 } = await import("./headless_content.mjs");
+  const C = await lch748(), PM = await import("../engine/powerminds.js"), PW = await import("../engine/powers.js");
+  const all = PW.powersFrom(C), toll = all.find(p => p.id === "power_switchback_tollmen"), crus = all.find(p => (p.verbs || []).includes("crusade") && (p.verbs || []).length >= 3);
+  const seed = PM.seedStances(toll, all);
+  check("§748: stances are seeded from its own fields: whom it answers to (owing), its rivals (enemy), and who opposes it, people as well as powers (wary)",
+    seed.power_gralloch_crown === "owing" && seed.the_kestrel === "wary" && Object.keys(seed).every(id => all.some(p => p.id === id) || (toll.opposedBy || []).includes(id)), JSON.stringify(seed));
+  const ws = { lastTickDay: 5 }; PM.seedMinds(ws, [toll, crus], all);
+  const season = PM.mindSeason(40);
+  check("§748: a mind that has never thought is due; one that thought this season with nothing since is not; a jolt or a new season makes it due again",
+    PM.dueToThink(ws.powerMinds[toll.id], { season }) && (() => { const m = { aim: "x", thought: { at: new Date(Date.now() - 1000).toISOString() }, season, jolts: [] }; const a = !PM.dueToThink(m, { season });
+      const b = PM.dueToThink({ ...m, jolts: [{ why: "j", at: new Date().toISOString() }] }, { season }), c = PM.dueToThink(m, { season: "late-winter" === season ? "early-spring" : "late-winter" }); return a && b && c; })());
+  const ask = PM.thinkAsk(toll, ws.powerMinds[toll.id], { all, npcs: C.npcs || {}, arcs: C.greaterArcs || [], season, locations: C.locations || {} });
+  const char = { id: "c748", name: "Vell", worldState: ws, powerState: { [toll.id]: { standing: -30, grownHeads: 9 } } };
+  check("§748: ⛔ the think is told its own fields, the shared arcs and the season, and nothing of any one player's world (no standing, no holds, no growth)",
+    /The Switchback Tollmen \[power_switchback_tollmen\]/.test(ask.user) && /Its verbs \(what its people can do\): toll, raid, tribute/.test(ask.user) && /The Gralloch|gralloch/i.test(ask.user) && /THE WORLD'S ARCS:/.test(ask.user)
+    && !/standing|grownHeads|-30/.test(ask.user) && /"plan": \[\{"do"/.test(ask.system));
+  const raw = { aim: "Take the whole high road's toll before the Gralloch's new captain comes", why: "Dessa wants out from under the Gralloch", arc: "arc_nope", step: 2,
+    plan: [{ do: "Tighten the chain at the upper turns", verb: "toll" }, { do: "Raid the waystation's stores", verb: "raid" }, { do: "Hold back the Gralloch's fifth", verb: "smuggle" }, { do: "x", verb: "toll" }, { do: "y" }, { do: "z" }],
+    stances: [{ id: "power_gralloch_crown", stance: "wary" }, { id: "power_made_up", stance: "ally" }, { id: "the_kestrel", stance: "friends" }] };
+  const read = PM.readThink(raw, toll, { known: Object.keys(ws.powerMinds[toll.id].stances), arcs: C.greaterArcs || [] });
+  check("§748: its answer is held to what it may say: stances only toward ids it was shown and only in the five words, steps only with its own verbs, an arc only if real, five steps at most",
+    read.stances.power_gralloch_crown === "wary" && !read.stances.power_made_up && !read.stances.the_kestrel && read.plan.length === 5 && read.plan[2].verb === null && read.arc === null && read.step === 1, JSON.stringify(read));
+  PM.keepThink(ws.powerMinds, toll, read, { season, day: 40, by: "c748", all });
+  const m = ws.powerMinds[toll.id];
+  check("§748: ⛔ after a think it has an aim, a plan and stances, and every stance traces to its own fields (done-when 1)", !!m.aim && m.plan.length >= 3 && m.season === season && m.thought.by === "c748"
+    && Object.keys(m.stances).every(id => id in seed) && m.stances.power_gralloch_crown === "wary" && m.stances.the_kestrel === "wary" && !m.claim);
+  // done-when 2: over 30 days, a crusading order's verbs mostly serve its plan step
+  const cm = { aim: "carry the war", plan: [{ do: "march", verb: "crusade" }, { do: "hold", verb: crus.verbs.find(v => v !== "crusade") }], step: 0, stances: {}, thought: { at: new Date().toISOString() } };
+  const days = Array.from({ length: 30 }, (_, i) => i + 41), withMind = days.filter(d => PW.verbForPass(crus, d, cm) === "crusade").length, wheel = days.filter(d => PW.verbForPass(crus, d) === "crusade").length;
+  check("§748: ⛔ over 30 days a crusading order's verbs mostly serve its plan's step, where the wheel spreads them evenly (done-when 2)", withMind >= 18 && withMind > wheel * 1.8 && wheel <= 30 / crus.verbs.length + 1, `${crus.id}: ${withMind} with a mind, ${wheel} by the wheel, of 30`);
+  check("§748: …and the lean is seeded by the power and the day, so every game takes the same verb", days.every(d => PW.verbForPass(crus, d, cm) === PW.verbForPass(crus, d, JSON.parse(JSON.stringify(cm)))) && PM.dayDraw("x", 3) === PM.dayDraw("x", 3) && PM.dayDraw("x", 3) !== PM.dayDraw("x", 4));
+  const moved = PW.movePowerStanding(char, toll, -5, { why: "you cut their chain", day: 41 });
+  check("§748: ⛔ a player's act jolts the shared mind, and the standing stays the player's own", moved?.to === -35 && char.powerState[toll.id].standing === -35 && /Vell went against it: you cut their chain/.test(ws.powerMinds[toll.id].jolts.at(-1).why) && PM.dueToThink(ws.powerMinds[toll.id], { season }) && !("standing" in ws.powerMinds[toll.id]));
+  const a = JSON.parse(JSON.stringify(ws.powerMinds)), b = JSON.parse(JSON.stringify(ws.powerMinds)), now = Date.now();
+  const first = PM.claimThinks(a, [toll.id], { by: "game-1", now }), merged = PM.mergeMinds(b, a, { now }), second = PM.claimThinks(merged, [toll.id], { by: "game-2", now: now + 1000 }), later = PM.claimThinks(merged, [toll.id], { by: "game-2", now: now + PM.POWER_MIND.claimMs + 5000 });
+  check("§748: ⛔ a mind is claimed in the shared file before it is thought, and a second game finds it taken until the claim runs out (P2)", first.join() === toll.id && !second.length && later.join() === toll.id);
+  const older = { ...m, aim: "an older aim", thought: { at: new Date(now - 60000).toISOString() }, jolts: [{ why: "from the other game", at: new Date(now - 30000).toISOString() }] };
+  const one = PM.mergeMinds({ [toll.id]: m }, { [toll.id]: older }, { now });
+  check("§748: ⛔ two games' minds made one: the later think wins and the jolts are the union, so two players in the valley take the same verb on the same day (done-when 7)",
+    one[toll.id].aim === m.aim && one[toll.id].jolts.some(j => j.why === "from the other game") && one[toll.id].jolts.some(j => /cut their chain/.test(j.why))
+    && JSON.stringify(PM.mergeMinds({ [toll.id]: older }, { [toll.id]: m }, { now })[toll.id].plan) === JSON.stringify(one[toll.id].plan));
+  const A = rd("app.js"), CL = rd("engine/claude.js"), AW = rd("engine/atwork.js");
+  check("§748: the game thinks after the world tick, quietly, and the think is its own task on Haiku", /if \(!_fireTestDry\) setTimeout\(\(\) => maybeThinkPowers\(\), 4500\);/.test(A) && /mine = claimThinks\(minds, due, \{ by \}\)/.test(A)
+    && /"power-mind": "claude-haiku-5-5"/.test(CL) && /"power-mind": 900/.test(CL) && /"power-mind": \{ icon:/.test(AW) && /task: "power-mind"/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

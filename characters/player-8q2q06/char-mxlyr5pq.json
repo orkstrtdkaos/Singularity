@@ -11610,8 +11610,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797510052062,
-  "rev": 1028,
+  "updatedAt": 1797510214350,
+  "rev": 1031,
   "corrections": [
     {
       "kind": "purse",
@@ -16823,54 +16823,7 @@
     },
     "points": 2
   },
-  "_pendingIntent": {
-    "kind": "departure",
-    "act": "Set out for The Ferry Landing? The way there isn't certain from here — leaving is a real journey, so it is yours to choose.",
-    "cost": "Travel takes hours on the road, and the scene here ends.",
-    "options": [
-      {
-        "id": "go",
-        "label": "Take the road to The Ferry Landing"
-      },
-      {
-        "id": "stay",
-        "label": "Stay here for now"
-      }
-    ],
-    "default": "stay",
-    "resume": {
-      "choice": {
-        "label": "Thank Ilsabet, lead the mare to Aubade's ferry landing and ask for a crossing…",
-        "attribute": "social",
-        "subAttribute": "rapport",
-        "axes": {
-          "mechanical_spiritual": -0.2
-        },
-        "difficulty": "easy",
-        "intentTags": [
-          "travel",
-          "negotiate",
-          "persuade"
-        ],
-        "abilityId": null,
-        "energyCost": null,
-        "spend": "standard",
-        "spendBy": "words",
-        "novel": false,
-        "comboAbilities": [],
-        "noveltyHint": "",
-        "stretch": null,
-        "trivial": false,
-        "ownWork": null,
-        "against": null,
-        "doneBy": null,
-        "doneByCraft": null,
-        "askInDoubt": true,
-        "travelTo": "the ferry landing",
-        "exactWords": "I thank Ilsabet, untie the mare and lead her down to the landing, where Aubade keeps his ferry. \"One more crossing before my road, if you'll have me and a horse. I've a word to carry to Wenna, Dellan Rook's sister, at the net-lofts. I'd like to give it today, not when I come back.\""
-      }
-    }
-  },
+  "_pendingIntent": null,
   "toCome": [
     {
       "id": "due-1",
@@ -22757,10 +22710,10 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 136,
+    "acts": 137,
     "sent": {
       "scene": 126,
-      "journey": 10
+      "journey": 11
     },
     "unasked": 2
   },

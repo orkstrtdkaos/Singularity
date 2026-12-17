@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 13,
-  "xp": 1204,
+  "xp": 1209,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -126,7 +126,7 @@
     "emotional_logical": 0.019790556145922074,
     "falsehood_truth": 0.28789726775959007,
     "concrete_abstract": 0.06651035915959475,
-    "death_life": 0.09598179045796953,
+    "death_life": 0.10118270093507106,
     "violence_peace": 0.08653331060692955,
     "body_mind": 0.0007452354605468735,
     "dark_light": 0.07696155601562499,
@@ -426,132 +426,110 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Ask whether Dellan has anyone left to tell, and offer to carry word to them when you pass back through",
+        "summary": "Maren asked Verity Rook whether Dellan had anyone left to tell. Verity named her sister Wenna in the far landing net-lofts and asked that Maren pass on only that Dellan asked after the boat and was answered; Maren agreed to carry it.",
+        "narration": "You keep your voice low and let the question sit on the paving between you. \"Has Dellan anyone left to tell? Kin on another quay, a brother, a child. I ride out on the strand road past the east stair, and I'll be back through Wellspring. I can carry a word either way.\"\n\nVerity's fists loosen on the shawl. She looks at the frost-furred stone a long moment, and when she answers it comes slowly, as though she is checking each name against something. \"A sister. Wenna, in the net-lofts at the far landing. She'll have heard he fell, because the whole quarter has. She won't have heard how long he lasted.\" Her mouth works. \"Tell her he asked after the boat, and that it was answered. Don't tell her what I answered. I'll say that part to her myself, when I can stand to.\"\n\nYou nod once and say you will carry exactly that. Across the arcade, Ilsabet has stopped bending over her slate. She watches you rise, hand on the wall for the stiffness of the cold, and gives the barest dip of her head toward the grey mare tied at the ring, loaded and waiting. The cleaner's broom starts again at the far end. Behind you Verity has stopped holding her breath, and takes the next one deep and ragged.",
+        "degree": "success",
+        "at": "2026-12-17T10:24:07.347Z",
+        "day": 11,
+        "names": [
+          {
+            "k": "p",
+            "id": "hall-keeper-wellspring-door",
+            "name": "Ilsabet Marren Quay",
+            "said": "Ilsabet",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "She takes her hands from her mouth, and the sound she makes next is a word. \"Dellan.\" It comes out cracked, and she says it again, steadier, like a stone set down on the paving between you. \"Dellan Rook. My husband.\" The cleaner's broom stops at the far end of the arcade and does not start again.\n\nThen it comes, in order, with nobody pulling it. Three nights ago the east stair was slick with tide-wash and Dellan went down it with a coil of net on his shoulder, because the boats were short-handed and he never could stand a job left half-done. She heard the net hit the steps before she heard him. She carried him up herself. He lived until the second tide, long enough to ask whether the boat had gone out. \"I told him yes.\" Her whole face tightens around it. \"It hadn't. It went out empty at dawn. I lied to a dying man about a boat, and I would do it again, and I cannot stop turning it over.\" She looks at you hard, braced like someone who has already been judged by everyone she knows. \"You said you'd tell me honestly.\"\n\nMarrow shifts on your shoulder and stays silent, its calm eye on her, then on you. You say it plainly. You were not on that stair, so you cannot weigh the wet steps against the net. But the lie is the one thing you can speak to. Anyone who had carried him up the stair would have told him the boat had gone, and she gave him what let him go easy. She does not answer. Her breath comes out long and ragged, and her shoulders drop a hand's width. She pulls the grey shawl back up and holds the edge of it in both fists. At the larder door Ilsabet turns back to her slate, and in the light now coming flat across the frost, the grey mare stamps once at the pillar ring.\n\n*You feel it settle into you — a new steadiness. (Level 13: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "sceneSummary": "Maren pressed the grieving woman for her husband's name and the cause of her grief. Verity Rook named Dellan, told of his fall on the east stair and her lie about the boat, and heard Maren's honest judgment of it.",
+      "narration": "You keep your voice low and let the question sit on the paving between you. \"Has Dellan anyone left to tell? Kin on another quay, a brother, a child. I ride out on the strand road past the east stair, and I'll be back through Wellspring. I can carry a word either way.\"\n\nVerity's fists loosen on the shawl. She looks at the frost-furred stone a long moment, and when she answers it comes slowly, as though she is checking each name against something. \"A sister. Wenna, in the net-lofts at the far landing. She'll have heard he fell, because the whole quarter has. She won't have heard how long he lasted.\" Her mouth works. \"Tell her he asked after the boat, and that it was answered. Don't tell her what I answered. I'll say that part to her myself, when I can stand to.\"\n\nYou nod once and say you will carry exactly that. Across the arcade, Ilsabet has stopped bending over her slate. She watches you rise, hand on the wall for the stiffness of the cold, and gives the barest dip of her head toward the grey mare tied at the ring, loaded and waiting. The cleaner's broom starts again at the far end. Behind you Verity has stopped holding her breath, and takes the next one deep and ragged.",
+      "sceneSummary": "Maren asked Verity Rook whether Dellan had anyone left to tell. Verity named her sister Wenna in the far landing net-lofts and asked that Maren pass on only that Dellan asked after the boat and was answered; Maren agreed to carry it.",
       "choices": [
         {
-          "label": "Ask whether Dellan has anyone left to tell, and offer to carry word to them when you pass back through",
+          "label": "Stay a breath longer and tell Verity she may say the rest to Wenna whenever she can stand to, and that you will not carry it for her",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "death_life": 0.2
-          },
           "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "comfort",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Ask Marrow, quietly, whether Dellan's ending was only the stair or something more made",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "against": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Marrow",
-          "askInDoubt": false,
-          "emergenceId": null,
-          "doneByCraft": "the_attended_end",
-          "_n": 1
-        },
-        {
-          "label": "Stay beside her without another word until her breathing steadies, then get up and take the mare",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "violence_peace": 0.2
-          },
-          "difficulty": "very easy",
-          "against": null,
           "intentTags": [
             "comfort",
             "calm"
           ],
-          "abilityId": null,
+          "abilityId": "steady_soul",
           "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
+          "trivial": false,
+          "_n": 1
         },
         {
-          "label": "Go to the larder door and ask Ilsabet whether anyone in the Halls sits with this woman after you are gone",
+          "label": "Cross the arcade to the grey mare, check the lashings on the provisions, and ride out toward the strand road",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "difficulty": "very easy",
+          "intentTags": [
+            "travel",
+            "careful"
+          ],
+          "trivial": true,
+          "ownWork": null,
+          "_n": 0
+        },
+        {
+          "label": "Draw Marrow's attention to the broken-footed pigeon at the arcade's edge and ask what it sees ending there before you leave the Halls",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "difficulty": "easy",
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "the_attended_end",
+          "spend": "conserve",
+          "trivial": false,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Ask me before you go down. Some endings on that road are made."
+        },
+        {
+          "label": "Walk to the larder door and ask Ilsabet whether the Halls have had word of the road to the Grief House, or anyone who has gone that way",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.2
-          },
-          "difficulty": "easy",
-          "against": null,
+          "difficulty": "normal",
+          "against": "ilsabet-marren-quay",
           "intentTags": [
-            "help",
-            "negotiate"
+            "persuade",
+            "scout"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": "Ilsabet Marren Quay",
-          "askInDoubt": true,
-          "emergenceId": null,
           "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "xp": 6
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
-      "questUpdates": [],
       "scene": {
-        "setting": "The Halls of Wellspring's cold arcade at first light on day 11, outdoors, frost on the paving. Maren sits on the stone at the foot of the far wall beside the grieving woman. The grey mare, loaded with the provisions, is tied at the pillar ring across the arcade.",
+        "setting": "The Halls of Wellspring's cold arcade at first light on day 11, outdoors, frost on the paving. You stand beside the grieving woman at the foot of the far wall. The grey mare, loaded with provisions, is tied at the pillar ring across the arcade.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Verity Anselle Rook",
-            "state": "sitting against the far wall, shawl pulled up in both fists, her breath slowing after telling it"
+            "state": "sitting against the far wall, shawl loosened, breathing slower, named her sister to you"
           },
           {
             "name": "Ilsabet Marren Quay",
-            "state": "back at the larder door, bent over her slate"
+            "state": "at the larder door, watching you rise, slate set down"
           },
           {
             "name": "Marrow",
-            "state": "perched on Maren's shoulder, still"
+            "state": "perched on your shoulder, still"
           },
           {
             "name": "the cleaner",
-            "state": "leaning on the broom at the far end of the arcade, listening"
+            "state": "sweeping again at the far end of the arcade"
           }
         ],
         "objects": [
@@ -561,7 +539,8 @@
         ],
         "threads": [
           "The strand road to the Grief House lies open; the mare must come back to Hesper's yard",
-          "Verity lied to her dying husband about the boat having gone out and cannot stop turning it over"
+          "Verity lied to her dying husband about the boat having gone out and cannot stop turning it over",
+          "Wenna in the far landing net-lofts has not been told how long Dellan lasted or what he asked"
         ]
       },
       "npcUpdates": [
@@ -569,51 +548,63 @@
           "op": "update",
           "npcId": "verity-anselle-rook",
           "here": true,
-          "note": "Told Maren her husband's name, how he fell on the east stair, and the lie she told him about the boat; she asked for Maren's honest judgment and heard it.",
+          "note": "Told Maren her husband's sister is Wenna in the far landing net-lofts, and asked that Maren pass on only that Dellan asked after the boat and was answered, not what she answered.",
           "learned": [
-            "Her husband is Dellan Rook, who fell on the east stair three nights ago carrying net and died by the second tide",
-            "She told Dellan the boat had gone out when it had not, and she cannot stop turning the lie over"
-          ],
-          "skillsObserved": [],
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "to be told honestly whether her lie to her dying husband was a fault",
-            "did": "you stayed beside her, asked plainly, and gave her an honest answer about the lie"
-          },
-          "status": "active",
-          "statusNote": "widowed three nights ago; at the Halls' far arcade wall, steadier after telling it"
+            "her husband Dellan has a sister, Wenna, in the net-lofts at the far landing",
+            "she means to tell Wenna the lie herself when she can stand to"
+          ]
         },
         {
           "op": "update",
-          "npcId": "hall-keeper-wellspring-door",
+          "npcId": "ilsabet-marren-quay",
           "here": true,
-          "note": "Went back to her slate while Maren sat with the grieving woman.",
-          "status": "active"
+          "note": "Watched Maren rise from the grieving woman and nodded her toward the loaded mare."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Verity Rook's husband is Dellan Rook, who fell on the east stair three nights ago carrying a coil of net and died by the second tide.",
+          "text": "Dellan Rook has a sister, Wenna, who works in the net-lofts at the far landing and has heard he fell but not how long he lasted.",
           "by": "Verity Anselle Rook",
           "to": "Maren Tollaway",
           "at": "The Halls of Wellspring"
         },
         {
           "op": "add",
-          "text": "Verity Rook told her dying husband the fishing boat had gone out when it had not; it went out empty at dawn, and she has not stopped turning the lie over.",
-          "by": "Verity Anselle Rook",
-          "to": "Maren Tollaway",
+          "text": "Maren promised Verity Rook to carry word to Dellan's sister Wenna that he asked after the boat and was answered, without saying what Verity answered; Verity will tell Wenna that part herself.",
+          "by": "Maren Tollaway",
+          "to": "Verity Anselle Rook",
           "at": "The Halls of Wellspring"
+        },
+        {
+          "op": "add",
+          "text": "Maren will carry Verity Rook's message to Wenna in the far landing net-lofts when she next passes back through Wellspring.",
+          "due": "on her return through Wellspring from the Grief House",
+          "by": "Maren Tollaway",
+          "to": "Verity Anselle Rook"
+        },
+        {
+          "op": "resolve",
+          "text": "The yard-keeper at Wellspring's horse yard hired Maren Tollaway a grey mare with a white blaze for thirteen scrip, to be saddled at first light tomorrow, on condition that a name is left at the Halls and the mare comes back.",
+          "how": "Maren left her name at the Halls and took the mare; the hire is now in force and only the mare's return is outstanding."
         }
       ],
-      "placeUpdates": [],
-      "codexUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "wellspring",
+          "label": "Wellspring",
+          "kind": "place",
+          "entityId": "wellspring",
+          "fact": "[d11] Dellan Rook's sister Wenna works in the net-lofts at the far landing of the chain ferry, and has heard of his fall but not how long he lasted.",
+          "links": [
+            "aubade-rondel-ferryman"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quarter hour beside her while she told it"
+        "why": "a short quiet exchange before rising"
       },
-      "imagePrompt": "",
       "sceneEnded": false,
       "names": [
         {
@@ -627,30 +618,33 @@
       "_order": "scene",
       "_tags": {
         "tagged": 1,
-        "said": 1,
-        "bare": [],
+        "said": 3,
+        "bare": [
+          "Wellspring",
+          "Verity"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "The Halls of Wellspring's cold arcade at first light on day 11, outdoors, frost on the paving. Maren sits on the stone at the foot of the far wall beside the grieving woman. The grey mare, loaded with the provisions, is tied at the pillar ring across the arcade.",
+      "setting": "The Halls of Wellspring's cold arcade at first light on day 11, outdoors, frost on the paving. You stand beside the grieving woman at the foot of the far wall. The grey mare, loaded with provisions, is tied at the pillar ring across the arcade.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Verity Anselle Rook",
-          "state": "sitting against the far wall, shawl pulled up in both fists, her breath slowing after telling it"
+          "state": "sitting against the far wall, shawl loosened, breathing slower, named her sister to you"
         },
         {
           "name": "Ilsabet Marren Quay",
-          "state": "back at the larder door, bent over her slate"
+          "state": "at the larder door, watching you rise, slate set down"
         },
         {
           "name": "Marrow",
-          "state": "perched on Maren's shoulder, still"
+          "state": "perched on your shoulder, still"
         },
         {
           "name": "the cleaner",
-          "state": "leaning on the broom at the far end of the arcade, listening"
+          "state": "sweeping again at the far end of the arcade"
         }
       ],
       "objects": [
@@ -660,18 +654,18 @@
       ],
       "threads": [
         "The strand road to the Grief House lies open; the mare must come back to Hesper's yard",
-        "Verity lied to her dying husband about the boat having gone out and cannot stop turning it over"
+        "Verity lied to her dying husband about the boat having gone out and cannot stop turning it over",
+        "Wenna in the far landing net-lofts has not been told how long Dellan lasted or what he asked"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 11,
-    "hour": 8,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 9,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -4977,7 +4971,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 2,
+    "turnsSinceOffer": 3,
     "offscreenCursor": 1,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10217,7 +10211,8 @@
           "[d9] Two unwalked ways out of the city were named on day 9: the soundless gap at the arcade's far end, which Motet says nobody goes through, and the seam past the ledger desks along the quiet wall's eastward tilt, toward which Sol says the old counts all end.",
           "[d9] Land roads out of Wellspring go three ways: the strand road to the salt-flats and coast towns, the notch and hill villages, and an inland road across the reed-flats to the Pale Reach, a hard grey plain a day's walk past the reeds, where those who do not return are said to be 'kept' (per Sol…",
           "[d9] Work for a mapmaker in Wellspring: Corvane Ledgerlow at the Ledger Desks pays scrip for fair-copying pre-hall sheets, and Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track.",
-          "[d9] Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track off the far landing, which has washed differently since the rains."
+          "[d9] Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track off the far landing, which has washed differently since the rains.",
+          "[d11] Dellan Rook's sister Wenna works in the net-lofts at the far landing of the chain ferry, and has heard of his fall but not how long he lasted."
         ],
         "links": [
           "power-halls-of-wellspring",
@@ -10231,7 +10226,7 @@
         "aliases": [],
         "createdDay": 1,
         "entityId": "wellspring",
-        "updatedDay": 9,
+        "updatedDay": 11,
         "summary": "Wellspring is a tidal city where feeling is public and amplified by its architecture, and arrivals at the waygate below the Tide Steps are felt city-wide; the Threnodists greet newcomers by asking what they actually feel. The fishers' quarter below the east stair is where tide-nets are mended, Motet Tidewell keeps the Brine Stair there and notices comings and goings, and bonesetter Carol Lyall works at the lit bench in the tar-and-salt netting sheds, where the tide breaks more ribs than knives do. The arcade's wall side is quieter and level; its lamp-niches are unevenly bunched, so the wall-side route is shorter than the nine-niche count Ilse gave, and the arcade tilts toward the water at…",
         "summarisedAt": 8,
         "summaryDay": 9,
@@ -11231,18 +11226,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.081930473108404,
-    "risky": 0.8047730962536421,
-    "social": 33.15717209974823,
-    "cautious": 12.46778274692974,
-    "strategic": 5.229462123706822,
-    "generous": 9.993143268195976,
-    "craft": 1.9679765841578958,
-    "carousing": 0.029604945570592088,
-    "patient": 1.1147949904544217,
-    "devotion": 0.0908431875633916,
-    "amorous": 0.5619604524461145,
-    "physical": 0.09256224419748574
+    "cerebral": 18.604882211280692,
+    "risky": 0.7846537688473011,
+    "social": 33.328242797254525,
+    "cautious": 12.156088178256496,
+    "strategic": 5.098725570614151,
+    "generous": 10.743314686491075,
+    "craft": 1.9187771695539484,
+    "carousing": 0.028864821931327285,
+    "patient": 1.086925115693061,
+    "devotion": 0.0885721078743068,
+    "amorous": 0.5479114411349616,
+    "physical": 0.09024818809254859
   },
   "aptitudes": [
     "silver_tongue",
@@ -11253,7 +11248,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 227,
+  "actionCount": 228,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11555,8 +11550,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797503011110,
-  "rev": 1017,
+  "updatedAt": 1797503047347,
+  "rev": 1018,
   "corrections": [
     {
       "kind": "purse",
@@ -14880,7 +14875,16 @@
       "saw": [
         "marrow",
         "wellspring-yard-keeper"
-      ]
+      ],
+      "ended": {
+        "day": 11,
+        "how": "Maren left her name at the Halls and took the mare; the hire is now in force and only the mare's return is outstanding.",
+        "saw": [
+          "grieving-woman-halls-arcade",
+          "hall-keeper-wellspring-door",
+          "marrow"
+        ]
+      }
     },
     {
       "id": "f208",
@@ -14965,6 +14969,34 @@
       "saw": [
         "hall-keeper-wellspring-door",
         "grieving-woman-halls-arcade",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f214",
+      "text": "Dellan Rook has a sister, Wenna, who works in the net-lofts at the far landing and has heard he fell but not how long he lasted.",
+      "day": 11,
+      "subjectId": null,
+      "by": "Verity Anselle Rook",
+      "to": "Maren Tollaway",
+      "at": "The Halls of Wellspring",
+      "saw": [
+        "grieving-woman-halls-arcade",
+        "hall-keeper-wellspring-door",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f215",
+      "text": "Maren promised Verity Rook to carry word to Dellan's sister Wenna that he asked after the boat and was answered, without saying what Verity answered; Verity will tell Wenna that part herself.",
+      "day": 11,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Verity Anselle Rook",
+      "at": "The Halls of Wellspring",
+      "saw": [
+        "grieving-woman-halls-arcade",
+        "hall-keeper-wellspring-door",
         "marrow"
       ]
     }
@@ -15668,13 +15700,13 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-17T04:22:26.839Z",
-      "lastAt": "2026-12-17T10:21:24.393Z",
+      "lastAt": "2026-12-17T10:24:07.139Z",
       "startDay": 170,
       "endDay": 170,
-      "beats": 14
+      "beats": 15
     }
   ],
-  "_sincePair": 34,
+  "_sincePair": 35,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -15683,36 +15715,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Cross on the chain with Aubade and pace out the shingle track, drawing as you walk",
-      "summary": "Maren crossed with Aubade and paced the washed shingle track off the far landing, drawing four channels, two bends and one firm stretch; Aubade paid four coin and promised bread on the near side before the tide turns.",
-      "narration": "Aubade hauls the flat over on the slack chain, and the far apron comes up under your boots a little after the afternoon light has gone from amber to brass. Marrow rides the bow rail and drops onto the shingle first, walking the wet edge with its head cocked at the water.\n\nThe middle track is easy to find from here and harder to trust. The tide has cut three new channels across it since the rains, each one a hand deep and filled with grey silt, and the old line of pressed pebbles runs straight into the first and out of nowhere on the other side. You pace it in even strides, counting aloud under your breath, and Aubade walks a length behind you with a stick, pushing it into the sand wherever the footing firms. Where the stick sinks, you mark a dashed line in the notebook. Where it holds, you mark a solid one. The track bends twice. The second bend follows the foot of a low bank of reed-roots, and there Aubade says, without being asked, that the bank was a full stride further out last spring.\n\nBy the time the shingle bend comes into view you have the whole run down: four channels, two bends, one firm stretch of nearly sixty paces where a cart could pass if the driver kept to the left. The rock where Ysenkar sat is empty, the stone dry on top and darker where she leaned. Aubade glances at it once and says nothing. You close the notebook on the last line, and he checks the page over your shoulder, nods at the dashed stretches, and fishes the four coin from his coat. The bowl and bread are waiting back at the winch-post, he says. The tide turns within the hour, and he would rather have the flat on its own side before it does.",
-      "degree": "success",
-      "at": "2026-12-17T04:25:02.777Z",
-      "day": 9,
-      "names": [
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "ysenkar-vael",
-          "name": "Ysenkar Vael",
-          "said": "Ysenkar",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I count the four he's just given me back into his palm. \"You paid me at the winch before we crossed, Aubade. Four was the price, and I've had it. Keep these.\" Then I cross back with him for the bowl and the bread.",
       "summary": "Maren handed Aubade's four coin back, saying she had already been paid at the winch, and crossed back with him on the chain flat; the tide turned as they landed, and a bowl of stew and bread waited at the near apron.",
@@ -15853,20 +15855,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 229,
-    "choices": 228,
+    "sceneSummary": 230,
+    "choices": 229,
     "characterDeltas": 199,
-    "scene": 228,
-    "npcUpdates": 199,
-    "codexUpdates": 108,
+    "scene": 229,
+    "npcUpdates": 200,
+    "codexUpdates": 109,
     "placeUpdates": 52,
-    "timeOps": 200,
-    "sceneEnded": 204,
+    "timeOps": 201,
+    "sceneEnded": 205,
     "questUpdates": 81,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 178,
+    "factUpdates": 179,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -15875,11 +15877,11 @@
     "moveTo": 32,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 182,
+    "_tags": 183,
     "ledgerEvents": 6,
     "_beats": 18,
-    "_order": 178,
-    "names": 139,
+    "_order": 179,
+    "names": 140,
     "debtOps": 1,
     "threadOps": 39,
     "_suggest": 30,
@@ -15889,7 +15891,7 @@
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 229,
+  "_opTurns": 230,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-17T06:21:22.969Z",
@@ -16004,7 +16006,7 @@
     "study": 73,
     "scout": 25,
     "travel": 53,
-    "help": 42,
+    "help": 43,
     "rapport": 29,
     "craft": 6,
     "plan": 20,
@@ -16022,7 +16024,7 @@
     "analyze": 10,
     "sustain": 4,
     "endure": 3,
-    "comfort": 30,
+    "comfort": 31,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -16376,7 +16378,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 232,
+    "read": 233,
     "found": 2,
     "last": [
       {
@@ -16700,25 +16702,25 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 9,
-  "_safeFor": 1,
+  "_ideaAgo": 0,
+  "_safeFor": 2,
   "_choiceFit": {
-    "turns": 209,
-    "choices": 791,
-    "fitting": 518,
-    "hardestFits": 167,
+    "turns": 210,
+    "choices": 794,
+    "fitting": 520,
+    "hardestFits": 168,
     "hard": 178,
-    "withCompany": 209,
-    "theirs": 49,
+    "withCompany": 210,
+    "theirs": 50,
     "reach": 6,
-    "against": 6,
+    "against": 7,
     "craftOff": 10,
-    "listsAgainst": 6
+    "listsAgainst": 7
   },
   "_choiceLed": [
-    "the_attended_end",
     "",
-    ""
+    "",
+    "steady_soul"
   ],
   "lean": {
     "lead": "new",
@@ -17400,6 +17402,25 @@
         ]
       },
       "weighed": true
+    },
+    {
+      "id": "due-21",
+      "text": "Maren will carry Verity Rook's message to Wenna in the far landing net-lofts when she next passes back through Wellspring.",
+      "due": "on her return through Wellspring from the Grief House",
+      "day": 11,
+      "owes": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "to": {
+        "id": "grieving-woman-halls-arcade",
+        "name": "Verity Anselle Rook"
+      },
+      "saw": [
+        "grieving-woman-halls-arcade",
+        "hall-keeper-wellspring-door",
+        "marrow"
+      ]
     }
   ],
   "_continuity": {
@@ -18770,11 +18791,6 @@
   "_nameTags": [
     {
       "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
-    {
-      "tagged": 2,
       "said": 3,
       "bad": 0,
       "bare": [
@@ -19048,6 +19064,15 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 3,
+      "bad": 0,
+      "bare": [
+        "Wellspring",
+        "Verity"
+      ]
     }
   ],
   "_orderTrial": {
@@ -19084,13 +19109,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 14,
-        "costed": 14,
-        "plain": 125757,
+        "turns": 15,
+        "costed": 15,
+        "plain": 134266,
         "kept": 389125,
         "checked": 13,
-        "read": 815418,
-        "midCosted": 10,
+        "read": 902803,
+        "midCosted": 11,
         "money": 1,
         "midKept": 44057
       }
@@ -21992,7 +22017,7 @@
         "The strand road to the Grief House lies open; the mare must come back to Hesper's yard"
       ],
       "day": 11,
-      "beats": 3,
+      "beats": 4,
       "at": "wellspring",
       "on": true,
       "seen": 11,
@@ -22031,7 +22056,7 @@
         "Verity lied to her dying husband about the boat having gone out and cannot stop turning it over"
       ],
       "day": 11,
-      "beats": 0,
+      "beats": 1,
       "at": "wellspring",
       "on": true,
       "seen": 11,
@@ -22065,11 +22090,23 @@
       ],
       "since": 11,
       "filed": 59
+    },
+    {
+      "id": "m97",
+      "ask": "Wenna in the far landing net-lofts has not been told how long Dellan lasted or what he asked",
+      "asks": [
+        "Wenna in the far landing net-lofts has not been told how long Dellan lasted or what he asked"
+      ],
+      "day": 11,
+      "beats": 0,
+      "at": "wellspring",
+      "on": true,
+      "seen": 11
     }
   ],
-  "_caseNo": 96,
+  "_caseNo": 97,
   "_wordsTold": {
-    "tellings": 178,
+    "tellings": 179,
     "said": 10,
     "bare": 10,
     "words": {
@@ -22149,10 +22186,11 @@
       },
       {
         "day": 11,
-        "open": 0,
-        "plans": 3,
+        "open": 1,
+        "waits": 1,
+        "plans": 4,
         "closed": 25,
-        "told": 3
+        "told": 4
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -22626,7 +22664,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797502936400,
+  "syncedAt": 1797503011110,
   "_opLedger": {
     "threadOps": {
       "applied": 44,
@@ -22658,7 +22696,7 @@
         "over": true
       }
     },
-    "n": 169,
+    "n": 170,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 173,
     "asked": 168,
@@ -23370,11 +23408,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -23391,6 +23424,11 @@
       "odd": [
         "the Halls"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -23620,7 +23658,7 @@
       }
     }
   },
-  "_lastToldAt": 1797502884224,
+  "_lastToldAt": 1797503046995,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -23636,11 +23674,5 @@
       "source": "raised"
     }
   ],
-  "_pendingLedger": [],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "_pendingLedger": []
 }

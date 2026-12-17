@@ -2103,6 +2103,7 @@ console.log("\n── §171 · the repair note measures the state ──");
       "passageOps",
       "threadOps",   // CCODE-824: what a telling did with an open question, written to `character.caseFiles`; never from a question
       "mindOps",   // CCODE-808: and a mind taken or freed, never from a question
+      "hungerOps",   // CCODE-1115 (Q53): a Fair Hunger's rung and the tells shown, written to `character.hungerSeen`; never from a question
       "emergencyOps",   // CCODE-996: an emergency opened or ended, written to `plotBoard`; never from a question
       "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
@@ -49885,6 +49886,35 @@ console.log("\n── §749 · as they took it (CCODE-1114) ──");
     lover.regard.log.at(-1).took === "you were looking after me" && cold.regard.log.at(-1).took === "you were trying to buy me" && lover.regard.log.at(-1).did === "served" && cold.regard.log.at(-1).did === "crossed" && moved.moves.length === 2, JSON.stringify([lover.regard.log.at(-1), cold.regard.log.at(-1)]));
   check("§749: …the storyteller's line about them carries it, and someone who makes nothing of the character yet is judged as before",
     / As they took it: you were trying to buy me\./.test(R.regardForGM(c, cold)) && !/What they make of/.test(R.regardAsk(c, [{ person: { id: "x", name: "Ned", met: 1 }, wants: [] }], { words: "w", told: "t" }).user));
+}
+
+/* ═════ §750 — THE FAIR HUNGERS, PART 1: THE HIDDEN BLOCK AND ITS RECORD (CCODE-1115; Aevi's Q53, session (a)) ═════
+ * Some people are not people. The authored ones load from `lore/fair_hungers.json`: what each notable is goes in a store of its own, by the id of the person it belongs to,
+ * that only the storyteller's block reads. The loader writes no person; the block attaches when a record with that id exists. The tells are fixed and shown by number; the ladder with this player is a record; a refuted claim of theirs drops them a rung. */
+console.log("\n── §750 · the Fair Hungers, part 1 (CCODE-1115) ──");
+{
+  const { loadContentHeadless: lch750 } = await import("./headless_content.mjs");
+  const C = await lch750(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js"), SL = rd("engine/slots.js"), G = rd("engine/gm.js");
+  const b = C.hungers?.oren_of_the_stacks;
+  check("§750: the four authored hidden blocks load by the id of the person each belongs to, tells and ladder as written; the loader invents no person",
+    Object.keys(C.hungers || {}).length === 4 && b?.mask?.startsWith("Oren") && b.tells.length === 4 && b.ladder.join() === "help,owe,lure,rescue,isolate" && b.startsAt === "help" && !C.npcs?.oren_of_the_stacks && /stack-ghost/.test(b.localName || ""));
+  const met = { id: "oren_of_the_stacks", name: "Oren", met: 1, role: "under-archivist" };
+  const leak = (rec) => { const s = JSON.stringify(rec || {}); return [b.nature, b.lure, b.feeds, b.localName, ...b.tells].some(t => t && s.includes(t)) || /"hunger/.test(s); };
+  const c = { id: "c750", name: "Vell", npcRegistry: { oren_of_the_stacks: met }, establishedFacts: [] };
+  const row = GR.GM_CONTEXT.find(r => r.key === "hungerDetail"), env = (names) => ({ character: c, CONTENT: C, sceneState: { npcsPresent: names.map(name => ({ name })) } });
+  const told = row.build(env(["Oren"]));
+  check("§750: ⛔ with one in the scene the storyteller is told what they are, their ladder with this player, and the tells by number; with none here, nothing",
+    /Oren \[oren_of_the_stacks\] IS NOT WHAT THEY SEEM/.test(told) && /\(1\) his ink never dries/.test(told) && /With Vell they are at: help/.test(told) && /None shown to Vell yet/.test(told) && /"hungerOps": \[\{"who"/.test(told)
+    && row.build(env(["Sol Tidewell"])) === null && !c.hungerSeen, told.slice(0, 300));
+  check("§750: …the block has its place in the prompt and its slot, and is the one reader of the hidden store", /"hungerDetail", "sheetsDetail"/.test(SL) && /if \(hungerDetail\) world\.push\(`## ⛔ NOT WHAT THEY SEEM/.test(G));
+  const r = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", rung: "owe", tell: 2 }, { who: "Oren", rung: "villainy", tell: 9 }, { who: "Sol", rung: "help" }], { day: 4 });
+  check("§750: ⛔ a tell is kept only by a number on their list and a rung only from their ladder; a seam is never made up", c.hungerSeen.oren_of_the_stacks.rung === "owe" && c.hungerSeen.oren_of_the_stacks.shown.join() === "2"
+    && r.refused.length === 3 && r.refused.some(x => /tell 9 isn't one of theirs/.test(x.why)) && r.refused.some(x => /"villainy" isn't on their ladder/.test(x.why)) && /Shown to Vell so far: \(2\)/.test(row.build(env(["Oren"]))), JSON.stringify(r));
+  c.establishedFacts.push({ id: "claim-7", basis: "said", saidBy: "oren_of_the_stacks", text: "The stacks are open to anyone after the bell.", truth: "false", status: "refuted" });
+  const d1 = H.seenThrough(c, C, [{ op: "refute", id: "claim-7" }], { day: 5 }), d2 = H.seenThrough(c, C, [{ op: "refute", id: "claim-7" }], { day: 5 });
+  check("§750: ⛔ a refuted claim of theirs drops them a rung, once for that claim", d1.length === 1 && c.hungerSeen.oren_of_the_stacks.rung === "help" && !d2.length);
+  check("§750: ⛔ after all of it, nothing of the hidden block is on the person's record or the character's, so no card, page, codex, seat or canon line can print it",
+    !leak(c.npcRegistry.oren_of_the_stacks) && !leak({ ...c, hungerSeen: undefined, establishedFacts: undefined }) && H.maskName("Corisande, who greets guests") === "Corisande" && H.maskName("Master Quell, who lends") === "Master Quell");
 }
 
 /* ══════════ REPORT ══════════ */

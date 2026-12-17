@@ -129,6 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { applyHungerOps, seenThrough } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
 import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
@@ -264,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.45.2";
+const APP_VERSION = "2.45.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15230,6 +15231,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (!ask) namesMet(turn);   // CCODE-822: once everybody the beat brought in has a record
   if (!ask) applyStep("factUpdates", () => { knowThem(character); oneOfEach(character, { day: endsAt.day }); });   // CCODE-821: a promise finds the person it was made to, and new terms on it are the same promise
   if (!ask && resolution && lookedInto) applyStep("factUpdates", () => lookLands(turn.factUpdates || []));   // CCODE-817: what a craft read in somebody goes on them
+  // ⛔ CCODE-1115 (Q53): a Fair Hunger's ladder and tells, as the telling moved them; a refuted claim of theirs drops them a rung
+  if (!ask) applyStep("hungerOps", () => { applyHungerOps(character, CONTENT, turn.hungerOps || [], { day: endsAt.day }); seenThrough(character, CONTENT, turn.factUpdates || [], { day: endsAt.day }); });
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   if (!ask) applyStep("craftOps", () => craftOpsLand(turn.craftOps || []));   // CCODE-924: a craft the telling raised or let go; never from a question
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;

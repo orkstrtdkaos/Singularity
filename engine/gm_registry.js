@@ -122,6 +122,7 @@ import { waygateBlockForGM, waygateTruthForGM } from "./waygate.js";
 import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
+import { hungersHere, hungerForGM } from "./hungers.js";   // CCODE-1115 (Q53): who here is not what they seem
 
 const ALL = ["turn", "ask", "quest", "gambit"];
 
@@ -218,6 +219,11 @@ export const GM_CONTEXT = [
   // ⛔ SPEC_npc_sheet_architecture §2 — the person-keyed sheet is primary where a person exists, and this
   // is its first caller in play. ⚠️ DELIBERATELY A READING ONE: if the sheet is wrong the narrator says
   // something odd and no number moves.
+  // ⛔ CCODE-1115 (Aevi's Q53, session (a)) — A FAIR HUNGER IN THE SCENE: what they are, their ladder with this player, their fixed tells by number and which have shown, and
+  //  the op that records it. Only when one is here, so nobody else's prompt changes; and it is the one place their hidden block is ever read.
+  { key: "hungerDetail", slot: "people", changes: "turn", builder: "hungers.hungerForGM", carries: ["who here is not what they seem", "their ladder and tells"],
+    reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
+    build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, (env.sceneState?.npcsPresent || []).map(n => n?.name)), env.character?.name || "the character") },
   { key: "sheetsDetail", slot: "people", changes: "turn", builder: "npcsheet.sheetsForGM", carries: ["what the people in this scene can actually do"],
     reachedBy: "a scene with named people in it", spec: "§13 / sheet-architecture §2", views: ALL,
     build: (env) => {

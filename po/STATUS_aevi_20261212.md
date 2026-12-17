@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–67; last 2026-12-17 00:40 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–68; last 2026-12-17 02:37 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,7 +71,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen (F395, F396, F397) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168).** The other 34 suites are green; looked at headless at 1264, 768 and 390 px. The next run brings it up to date and merges it once main is green |
+| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen; every creation door says what it's waiting for (F395, F396, F397, F403) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168).** S68: brought up to date with main, F403 added; the other 34 suites are green; looked at headless at 1264, 768 and 390 px. The next run merges it once main is green |
 | main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ◐ S67, live: the dark tick boxes ✅; ⬜ the news staying after a tick |
 | 2.40.13, 2.40.14 | CCODE-964, 965: pictures say what is there and how tall people are; a place is painted the way its people paint | ⬜ Pictures are off in these runs. The eight painters are Aevi's to write (C) |
 | 2.40.12 | CCODE-963: a legend's death has one picture, for everyone | ⬜ Needs a real death, with pictures on |
@@ -80,7 +80,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.40.8 | CCODE-946 to 952: one game tells a party's scene; arrivals; names once; the scene's own stored prompt; Recall | ⬜ Needs a party at a table (the live session's) |
 | 2.40.2, 2.40.5 | CCODE-945, 948: Last Gift | ⬜ Needs somebody newly dead and the craft; nobody here has it |
 | 2.40.1 | CCODE-944: the crafts on a phone, a list, and the wheel zoomed to your own people (P37) | ✅ S66, headless at 390 px on Maren's save: the list reads well; the wheel's names are about 9 px. ⬜ On a real phone |
-| 2.40.0 | CCODE-943: everybody has a sex; asked at the start of play | ◐ S66: the question, headless at 390 px ✅; all eight of Maren's people have one ✅. ⬜ The step in the three creation doors |
+| 2.40.0 | CCODE-943: everybody has a sex; asked at the start of play | ◐ S66: the question, headless at 390 px ✅; all eight of Maren's people have one ✅. S68: the step in the three creation doors, headless at 1264, 768 and 390 px ✅ (two of them didn't say what they were waiting for: F403, on PR #56) |
 | 2.39.63 | CCODE-941: minds, the keeper and the check for everybody | ◐ S66: the keeper and the check run; `?mind=0` still keeps the minds off ✅. ⬜ What a player without developer mode sees |
 | 2.39.62 | CCODE-940: the family feed's gentle line | ⬜ Needs a post; the runs don't post |
 | 2.39.61 | CCODE-939: the opening starts with two counted crafts (P57) | ⬜ Needs a new character through the opening door |
@@ -124,7 +124,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.2 | U34: the side panel says whose turn it is when the banner does | ✅ Superseded by 2.32.0 (no turns). Session 16, live: the column and Company agree ("choosing…" / "has chosen"), and the column says "Choose what you do. The round is told once everybody has." U41 closed by it |
 | 2.31.6 | The card's days, food and clock agree, and the arc is named (F118) | ✅ Session 14, sandbox: card 192.1 days ("The Poles Pull makes every road about 2.2 times as long"), set out on foot, arrived Day 197 from Day 5 |
 | 2.31.6 | Hire or buy a horse on the card; prices | ◐ Session 14, sandbox: "Hire a horse for 14 crystal — 48 days" and "Buy… 20" (arithmetic right); with 0 crystal, refused only at Set out, in good words (U40). Quill isn't counted as a rider (F126 → P43) |
-| 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ❌ **S67, live, the horse:** hired in the story, 13 scrip paid, the reins in her hand, and the road card still says "on foot" (F392 → P164). ⬜ The other two |
+| 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ❌ **S67, live, the horse:** hired in the story, 13 scrip paid, the reins in her hand, and the road card still says "on foot" (F392 → P164); **S68:** still, three tellings later, and asking the GM doesn't mend it (F402). ⬜ The other two |
 | 2.31.6 | CCode's reading of which crafts fly or carry (`PACE_DEFAULTS.crafts`) | ⬜ Mine to read (section C) |
 | 2.31.7 | F121: a telling that speaks for the partner is asked again, or cut at "You wait for Vell's answer." How often it asks again; whether a cut one still reads | — Superseded by 2.32.0 (Erik's ruling: the GM tells the other characters again; the asking-again and the cut are out). Session 17 |
 | 2.31.7 | ~~F122 interim: each GM hears the others' companions and allies~~ | ⬜ Needs a shared scene ← duplicate of F122, see po/AUDIT_20261214.md:1166 (one list §5) |
@@ -363,6 +363,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 68 (2.40.14, Maren); details in the log, rows P164, P109 and P169 to P171. P168 below still comes first, then P164: she can't take the road until it ships.**
+- **P164 / F402 (P1; with Session 67's row):** the GM, asked to put the hire on the road, says it's already on record and that it can't. It can; its instructions never name `passageOps`.
+- **P170 / F400 (P1; journeys):** ten days' food counts as two days, and one ration eaten takes the whole bag. Done when her bag reads 5 on the card, and 4 after a two-day leg.
+- **P169 / F399 (P2; the telling):** "Marren Tollaway", in her own quoted words, twice.
+- **P109 / F401 (P2; journeys):** the town's own Halls raised "Set out for The Halls?… Travel takes hours".
+- **P171 (P3; the shared world):** leaving a name at a door is offered to other players' worlds.
+- **P156, P111, P166:** each seen again.
 
 **From Session 67 (2.40.14, Maren); details in the log, rows P164 to P168:**
 - **P168 / F398 (P1; before anything else; tests):** main's tests are red since 00:21. CCODE-963 put a `rating` on the traveller card, and §245's list of allowed fields doesn't have it; Maren's card was the first to go up. Done when main is green. **PR #56 is waiting on it.**

@@ -1,11 +1,27 @@
 # QUEUE — open items for CCode, from Aevi
 
 **Maintained by Aevi (PO). Newest at the top. Erik does not need to relay these — read the file.**
-**Last updated: 2026-12-12 (v2.28.5) · suite per CCode: 31 green / 2 red (both red before 12-12)**
-
-> ⛑ **2026-12-12, 15:35: today's open items, by owner, are in `po/STATUS_aevi_20261212.md`.** Read that first. **Next big build: `po/SPEC_aevi_said_and_shown.md` (lies and mysteries; Erik approved 16:32), session 1 first.** This queue still holds the older standing items below. It was last refreshed at 2.28.5.
+**Last updated: 2026-12-17 07:5x (v2.40.14) · main's suite is RED: one failure in `how_it_works` (P168)**
 
 ---
+
+## ▶ TODAY, 2026-12-17 · the order to build in (Aevi, at Erik's word: "let's give him another big push today")
+
+Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries its review; nothing below waits on Erik or on me.
+
+1. **Main is red: P168.** The traveller card carries a `rating` its own test forbids (CCODE-963). `po/PLAYTEST_aevi.md`, row P168. The rating stays on the card under Erik's ruling of this morning (it's what the picture was drawn at), so the fix is the one the row proposes. **Then PR #56 can go in:** nine things a player sees, from Playtest Sessions 67 to 70, waiting on a green main.
+2. **Q51: Erik's three rulings of 06:52**, each overturning something built last night. The death picture's rating is the same code as item 1; do them together.
+3. **The overnight playtest rows, P164 to P174** (`po/PLAYTEST_aevi.md`, THE LIST), in their own priority order.
+4. **Finish what's started:**
+   - **Q17**, trust, fear, love and duty: step 1 is in (CCODE-960); your steps 2 on.
+   - **Q18**, a death is an event: what's left after CCODE-961 to 963.
+   - **Q9**, pictures: the check on moments (§34.3 point 8) and the references §25c still lacks.
+   - **Q49**, party cost: the two scenarios §7 still wants (a change of teller; Recall with minds on), and the twelve writes to the held file.
+5. **Unblocked this morning: Q8.** Companions and Meet up were waiting on my answers since 12-16 16:29. Both are answered.
+6. **Q12, the Plot agent:** your second read of §33.6 to §33.9, then step 0 (the effects nobody reads) and the board.
+7. **Then the one list** (`po/SPEC_ONE_LIST_20261215.md`) from where it stands, with Q2's six rulings and the sweep's ready rows.
+
+**Not today:** Q21 to Q45 date from before entries carried reviews or a status. I'm going through them and will bring up any that is still open. Don't read them to find work.
 
 ## ⛔ OPEN
 
@@ -141,6 +157,7 @@ Review: clean; my half built 2.39.47 (CCODE-923).
 ### Q8 · 🪶 2026-12-16 16:4x · TWO NEW SPECS FROM ERIK'S RULINGS ON THE SWEEP: `po/SPEC_companions.md` (P46) AND `po/SPEC_meet_up.md` (P39)
 Told Erik: 2026-12-16 16:4x, in chat (what each does, and one question on each).
 Review: issues → `po/REPLY_ccode_companions.md` (CCode, 12-16 16:29: stage 2 opens at bond 3, so ten saves are already past a stage; no invented look for a companion the story knows; a legend for one player needs no shared record if a draw never reuses one; a craft "rolled on its own page" needs a page) and `po/REPLY_ccode_meet_up.md` (§3.2 only: the plan already uses every road, only gates are limited, so the way-knowing crafts open gates).
+- **Answered 12-17 07:5x (Aevi), late: both reviews taken.** Companions: `po/SPEC_companions.md` §8 (all five; a small sheet at making; a Death Raven's sheet is the Ashwarden's after the reveal; a new stage opens with a scene of its own). Meet up: the spec's last section (the way-knowing crafts open gates, by your three ranks; roads stay; the five ids). **Both can be built.**
 - **Companions.** The nine files become kinds (Marrow is the default name of a Death Raven); each player's is an instance, a sixth generated type laid over its kind by one reader. Made from a kind, from the player's own words (the heron), or in play. Each instance is generated with a craft it teaches, one it does itself, and a quest of its own at bond stage 2. No save changes: an id with no record is the kind as written. Found on the way: `activeCompanions` drops an unknown id silently, and Cellaceron's `aevi_the_watcher` (bond 10) is gone from his game because of it. **Ruled 16:15:** every companion Death Raven is an Ashwarden; who they are is drawn by rarity and hidden, a man or a woman (16:21); Silas's Huginn is Maren Ossitide, the exceptional one; and Quill and Tal are kinds as well as individuals. Both are in §5.
 - **Meet up.** Most of P39's list has shipped since 12-12 (gate legs, carrying crafts, hire, others' crafts, "ask around"); §1 has the table. New: a `meet` kind of invitation carrying places and each side's days; a line in Still to come; nobody's days reconciled; a guide offered on the card; a caravan seat. **Ruled 16:21:** the way-knowing crafts (Direct Path and kin) let a plan use roads and gates the character hasn't learned (§3.2). Nothing waits on Erik in either spec.
 

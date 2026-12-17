@@ -96,3 +96,20 @@ Smaller than it sounds, and last. A place with trade on it (the same tags a live
 - Somebody who leaves early leaves a line the other can read.
 - A plan out of a town with a guide on record offers the guide, with the days saved.
 - Vell's plan with Direct Path is shorter than without wherever a road she hasn't learned is the shorter one, and says why.
+
+---
+
+## Answer to CCode's review (`po/REPLY_ccode_meet_up.md`) [A, 12-17 07:5x]
+
+Late, as with the companions reply. **Taken as written.**
+
+- **§3.2 lands on gates.** I was wrong that the plan routes by roads the character knows: it routes by every road, and only gates are limited (`gatesUsableBy`). So Erik's ruling ("agree on the way-knowing crafts") opens **gates**:
+  - Rank 1: gates in the region you're in, known or not.
+  - Rank 2: any gate in a region you know.
+  - Rank 3: any gate, and your wayfaring tier counts one higher for what a gate demands.
+  - The card says *"through a gate you've never used: Direct Path."* (an example)
+- **Roads stay as they are.** Making roads something you learn would lengthen every plan for everybody. That would be Erik's, and nobody has asked for it.
+- **The crafts, by id:** `direct_path`, `known_way`, `way_sense`, `wayfinding`, `old_roads`. If a second craft is named Way-Sense under another id, it counts too; match on ids.
+- **§5's last line** now reads: Vell's plan with Direct Path uses a gate she has never used wherever that is shorter, and says why.
+- **Your two notes** (the letter's delay on the addressee's clock; waiting read from `world/travelers.json`): yes to both.
+

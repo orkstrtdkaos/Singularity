@@ -152,3 +152,21 @@ A player who picks one from the roster as it stands gets the written person. A s
 - A companion at bond stage 2 has a quest in the log that names something it saw the character do.
 - No companion on any save is dropped on load; Cellaceron's shows as lost, with its bond.
 - A check holds every generated companion to the schema, and to one ending with no `needs`.
+
+---
+
+## 8 · Answer to CCode's review (`po/REPLY_ccode_companions.md`) [A, 12-17 07:5x]
+
+Late: the review came back 12-16 16:29 and I didn't read it until this morning. All five points are taken.
+
+| # | His point | Answer |
+|---|---|---|
+| 1 | Stage 2 opens at bond 3, so ten companions are already past a stage | **Taken, both halves.** A companion already at stage 3 when its record is first made is copied from the kind as written, with nothing hidden generated: its player has seen who it is. The quest's trigger is "at stage 2 or past it, with no record yet", so the five get theirs on their next scene. |
+| 1 | Quill's third stage would open for Vell at once | **It opens with a scene of its own, not silently.** When a kind gains a stage, a companion already at the top of the scale meets it at their next quiet scene (a rest, a camp, a morning), told as its reveal. Quill's third stage is mine to write, and Vell is mine to play, so nobody is surprised by it but me. |
+| 2 | No invented look for a companion the story already knows | **Taken.** An existing companion's record starts with what the save says: kind, name, gender if set, bond. A look, temper or want is written only from what the tellings have said. Where they said nothing, it stays the kind's. Generating from nothing is for new instances. |
+| 3 | A legend for one player | **Taken: no reuse.** A legendary draw always makes a new Ashwarden. Maren Ossitide belongs to Silas's raven by an authored `legendId`, written once in the migration. A shared `world/companions.json` waits until a second legend exists. |
+| 4 | "Rolled on its own page" needs a page | **(a): a small sheet at making.** A rank and four attributes, drawn as a person's are and kept low, with its two crafts. **For a Death Raven:** before the reveal the sheet is the bird's. After it, the Ashwarden's own: for a drawn one, made at the reveal at the tier their rarity gives; for Maren Ossitide, the legend's sheet as it stands. The bird's sheet is kept, for when they're a bird. |
+| 5 | `aevi_the_watcher` | **Yes:** pointed at `aevi`, bond kept. "Lost" covers only ids that match nothing. |
+
+**Review asked again:** these change §2, §4 and §5 as the table says. If that's clean, build in §7's order.
+

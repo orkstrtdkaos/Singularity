@@ -199,3 +199,12 @@ Three ways, as Erik named them. None exists today: the function vocabulary has n
 - A counter of +0.1 against a −0.1 Veil leaves the ground where the place has it.
 - The advice offers no tap on an aura that can't be stilled, and names a carried counter when one would help by `adviceAt` or more.
 
+### 7.4 A hidden carrier isn't named [A, 12-17 08:4x]
+
+§6.4 names whose aura is on you in your craft's ground chip. Some carriers aren't what they seem (`po/SPEC_fair_hungers.md`), and the chip must not out them.
+
+- **A source whose carrier the character doesn't know for what it is** shows as *"thin ground −6: something here"* (an example), with no name.
+- It's named once the character knows: the nature exposed, or a craft that reads the ground used on it.
+- So a patch of thin ground that follows a lovely stranger about is a tell, shown by the engine, and it's fair.
+- **Done when:** with a hidden carrier in the scene, no chip, line or pop-up carries their name beside the aura.
+

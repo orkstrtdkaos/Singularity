@@ -11,6 +11,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 1. **Main is red: P168.** The traveller card carries a `rating` its own test forbids (CCODE-963). `po/PLAYTEST_aevi.md`, row P168. The rating stays on the card under Erik's ruling of this morning (it's what the picture was drawn at), so the fix is the one the row proposes. **Then PR #56 can go in:** nine things a player sees, from Playtest Sessions 67 to 70, waiting on a green main.
 2. **Q51: Erik's three rulings of 06:52**, each overturning something built last night. The death picture's rating is the same code as item 1; do them together.
+   - **Then read three new specs and send back issues, before building on: Q52** (auras), **Q53** (Needlings), **Q54** (power minds). Reviewing is cheap, and the answers can come back while you build. Q53 and Q54 have a cross-check against last night's builds in `po/REVIEW_fable_needlings_power_minds.md`.
 3. **The overnight playtest rows, P164 to P174** (`po/PLAYTEST_aevi.md`, THE LIST), in their own priority order.
 4. **Finish what's started:**
    - **Q17**, trust, fear, love and duty: step 1 is in (CCODE-960); your steps 2 on.
@@ -19,8 +20,8 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
    - **Q49**, party cost: the two scenarios §7 still wants (a change of teller; Recall with minds on), and the twelve writes to the held file.
 5. **Unblocked this morning: Q8.** Companions and Meet up were waiting on my answers since 12-16 16:29. Both are answered.
 6. **Q12, the Plot agent:** your second read of §33.6 to §33.9, then step 0 (the effects nobody reads) and the board.
-   - **New this morning, review first: Q52**, telling the player when to still an aura (`po/SPEC_aura_advice.md`).
-7. **Then the one list** (`po/SPEC_ONE_LIST_20261215.md`) from where it stands, with Q2's six rulings and the sweep's ready rows.
+7. **The three new specs, once each review is clean:** power minds session (a) first, since it stands alone; Needlings session (a) next (it wants §30's next steps in); auras; then the later sessions of each.
+8. **Then the one list** (`po/SPEC_ONE_LIST_20261215.md`) from where it stands, with Q2's six rulings and the sweep's ready rows.
 
 **Not today:** Q21 to Q45 date from before entries carried reviews or a status. I'm going through them and will bring up any that is still open. Don't read them to find work.
 
@@ -29,6 +30,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 ### Q54 · 🏰 2026-12-17 08:2x · POWER MINDS: WHAT THE POWERS ARE WORKING ON, AND THE PLAYER SEEING IT (`po/SPEC_power_minds.md`)
 Told Erik: 2026-12-17 08:2x, in chat.
 Review: pending (yours first. Issues go to `po/REPLY_ccode_power_minds.md`; if there are none, build it in the spec's three sessions.)
+- **Cross-check from the Fable session (12-17 08:4x): `po/REVIEW_fable_needlings_power_minds.md` §2, ten rows.** Settle first: **P1**, the power pass is per save (a power can be broken in one world and whole in another), and the spec makes the mind shared. Then **P2**, claim before thinking so two games don't both pay; **P3**, a mission seen by a party is a plain event, never tell-now. The door's `power-mind` row is added.
 - Erik, 08:11: local and regional powers get a mind: aims, plans, allies and enemies, missions; seen in the story (knights riding after a Needling; a lord's feast with monsters at the table).
 - A layer on the 58 powers and the power pass: a GM-only mind per power (aim, why, plan, stances, missions, hosting), thinking on a season turn and on jolts (Haiku, task `power-mind`), the daily verb weighted toward the plan step and still seeded by the day; missions as parties on roads that the telling sees in PASSING THROUGH; feasts whose guest lists are the alliances made visible.
 - Done when: the seven checks in §8. Erik's calls in §9.
@@ -36,6 +38,7 @@ Review: pending (yours first. Issues go to `po/REPLY_ccode_power_minds.md`; if t
 ### Q53 · 🪞 2026-12-17 08:0x · NEEDLINGS (THE FAIR HUNGERS): MONSTERS WHO LIE, AND THE TOWNS THAT KNOW THEM (`po/SPEC_fair_hungers.md`)
 Told Erik: 2026-12-17 08:0x, in chat (what it does, before you review).
 Review: pending (yours first. Issues go to `po/REPLY_ccode_fair_hungers.md`; if there are none, build it in the spec's two sessions.)
+- **Cross-check from the Fable session (12-17 08:4x): `po/REVIEW_fable_needlings_power_minds.md` §1, eleven rows.** Two change what session (a) builds: **N1**, the regard record is what somebody thinks of *you*, so "trust is the food" has nothing to read and needs its own measure; **N2**, a lie-reading craft exposes every `speakerBelieves: false` claim at once. The rest are lines to add (the party's held copy, the Plot agent's board, §30's draw, Recall and a memory taken, a hidden carrier's aura).
 - Erik's idea, 07:45–07:52: lovely NPCs who lie to lure the player into being robbed, owed, cut off or hurt; a ladder of tactics; tells decided up front so catching them is fair; bargains, feeding and alliances discoverable (his Halvex/Revel play is the model, and the player's play stays canon); towns where they're known suspect anyone too pretty.
 - Built mostly on what exists: CLM claims (`truth`/`speakerBelieves`), NPC minds, regard, the rating register, Reconcile 67's record-follows-play rule. New: the GM-only `hunger` block (mask, nature, feeds, lure, tells, satisfied_by, ladder) and a regional `folk` block.
 - Done when: the seven checks in §8.

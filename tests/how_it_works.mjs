@@ -48024,6 +48024,63 @@ console.log("\n── §649 · a picture says what is there, and how many heads 
   ART.setHeadsTall(null);
 }
 
+/* ═════ §650 — A PLACE IS PAINTED THE WAY ITS PEOPLE PAINT (CCODE-965; spec §28.2, Aevi's §34.3 points 1–5) ═════
+ * Erik ruled 12-16 ("yes to all three"): places may be painted in their people's painter manner, and CCODE-179's fixed medium gives way, for
+ * places only. A people may carry `paintsLike: { name, manner, useName }`; a place paints like its region's home people, or its own. The
+ * manner takes the medium's place in a place's own picture, and "no text, no watermark" stays; a beat's banner, which may have somebody in it,
+ * keeps the house medium in its people's palette. A craft's showcase takes the manner in a clause of its own, which wins over the card's
+ * brushwork. Never a face, never a figure, never a legend's power. The name goes in only where a look on that painter said it may. */
+console.log("\n── §650 · a place is painted the way its people paint (CCODE-965) ──");
+{
+  const ART = await import("../engine/art.js"), SH = await import("../engine/sheets.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), S = rd("engine/art.js").replace(/\r\n/g, "\n");
+  const quiet = { palette: "white and pale grey", light: "cool light from one window", mood: "unbroken quiet",
+    paintsLike: { name: "Vilhelm Hammershøi", manner: "a quiet interior painting of about 1900: empty white-grey rooms, a closed door", useName: { places: false, showcases: true } } };
+  const style = ART.placeStyle(quiet), plain = { palette: "white and pale grey", light: "cool light from one window", mood: "unbroken quiet" };
+
+  check("§650: ⛔ Erik's ruling: a place's own picture takes its people's manner in the medium's place, with their palette, and 'no text, no watermark' stays",
+    style === "a quiet interior painting of about 1900: empty white-grey rooms, a closed door, white and pale grey, cool light from one window, unbroken quiet, no text, no watermark"
+    && !style.includes("digital painting"));
+  check("§650: a people who paints like nobody keeps the house style, and the name goes in only where a look said it may",
+    ART.placeStyle(plain) === null && ART.placeStyle(null) === null && ART.mannerOf(quiet, "places") === quiet.paintsLike.manner
+    && ART.mannerOf(quiet, "showcases") === `in the manner of Vilhelm Hammershøi: ${quiet.paintsLike.manner}` && ART.mannerOf({ paintsLike: { manner: "x".repeat(400) } }).length <= ART.MANNER_MAX + 1);
+
+  const said = (u) => decodeURIComponent(String(u || "")).replace(/\+/g, " ");
+  const placeUrl = said(ART.imageURLFor("location", "a stone hall", "hall", { aesthetic: quiet, place: true }));
+  check("§650: ⛔ …and only a place: the same people's portrait, moment or banner keeps the medium (CCODE-179 stands for everything else)",
+    placeUrl.includes("a quiet interior painting of about 1900") && !placeUrl.includes(ART.IMAGE_STYLE_MEDIUM)
+    && said(ART.imageURLFor("npc", "a woman", "w", { aesthetic: quiet, place: true })).includes(ART.IMAGE_STYLE_MEDIUM)
+    && said(ART.imageURLFor("location", "a stone hall", "hall", { aesthetic: quiet })).includes(ART.IMAGE_STYLE_MEDIUM)
+    && !said(ART.imageURLFor("npc", "a woman", "w", { aesthetic: quiet, place: true })).includes("interior painting"));
+  const tr = JSON.parse(rd("content/packs/core/rules/tradition_visual_aesthetics.json")).traditions;
+  check("§650: every people's own wrapper is still the house medium; a people with a painter is a place's style as well",
+    Object.values(tr).every(t => ART.houseStyleFor(t).startsWith(ART.IMAGE_STYLE_MEDIUM))
+    && Object.values(tr).every(t => t?.paintsLike?.manner ? /no text, no watermark$/.test(ART.placeStyle(t)) : ART.placeStyle(t) === null));
+
+  check("§650: ⛔ a place paints like its region's home people, or its own (an enclave), and its first picture and its redraw both say so",
+    /function placeAesthetic\(loc\) \{/.test(A) && /if \(typeof own === "string"\) return doc\[own\] \|\| null;/.test(A)
+    && /regionHomeTradition\(loc\?\.regionId \|\| loc\?\.region \|\| null, CONTENT\.traditionIndex, CONTENT\.regions, CONTENT\.substrateModel\?\.regionHomeTradition\)/.test(A)
+    && /"location", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ aesthetic: placeAesthetic\(loc\), place: true \} \}\);/.test(A)
+    && /promptOpts: rec => \(\{ aesthetic: rec \? placeAesthetic\(rec\) : null, place: true \}\),/.test(A)
+    && /medium: promptOpts\.medium \|\| null, place: kind === "location" && !!promptOpts\.place \}\);/.test(S)
+    && /aesthetic: promptOpts\.aesthetic \|\| null, place: kind === "location" && !!promptOpts\.place \}\), seedKey: nextKey/.test(S));
+  check("§650: ⛔ a beat's banner may have somebody in it: it keeps the house medium in its people's palette; only the place's own picture takes the manner",
+    /seed: sceneState\.setting, ratingLevel, aesthetic \}\);/.test(S) && /return locationImage\(location, \{ ratingLevel, aesthetic \}\);/.test(S)
+    && /seed: location\.id, ratingLevel, aesthetic, place: true \}\);/.test(S) && /who: character, existing: null, aesthetic: placeAesthetic\(location\) \}\)/.test(A));
+
+  const ab = { id: "stillwork", name: "Stillwork", powerLook: "a ring of still air that stops a falling cup mid-air" };
+  const shown = SH.sheetWords("powerShow", SH.craftPowerFig(ab, { backdrop: "a white room with a closed door", people: "the Stillhold", manner: ART.mannerOf(quiet, "showcases") }));
+  const bare = SH.sheetWords("powerShow", SH.craftPowerFig(ab, { backdrop: "a white room with a closed door", people: "the Stillhold" }));
+  check("§650: ⛔ a craft's showcase takes the manner in a clause of its own, after its people's place, and the manner wins over the card's brushwork",
+    /Around it, a white room with a closed door\. Painted in the manner of Vilhelm Hammershøi: a quiet interior painting of about 1900[^.]*\. A painted card from one set: the power the brightest thing in it, no words, no border/.test(shown)
+    && !/rich colour, painterly brushwork/.test(shown) && bare.includes(SH.POWER_CARD_STYLE) && !/Painted/.test(bare));
+  check("§650: ⛔ never a legend's power, never a craft's reference, never in the words somebody may change",
+    !/Painted/.test(SH.sheetWords("power", SH.craftPowerFig(ab, { manner: "a quiet interior painting" })) || "")
+    && SH.sheetLine("powerShow", SH.craftPowerFig(ab, { backdrop: "a white room", manner: "a quiet interior painting" })).where === "a white room"
+    && !/manner/.test(JSON.stringify(SH.sheetLine("powerShow", SH.craftPowerFig(ab, { manner: "a quiet interior painting" }))))
+    && /manner: t \? mannerOf\(CONTENT\.visualAesthetics\?\.traditions\?\.\[t\], "showcases"\) \|\| null : null \}\);/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

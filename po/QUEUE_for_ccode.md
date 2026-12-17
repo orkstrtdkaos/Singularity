@@ -112,7 +112,7 @@ The order: first the process keeper; then the four §1 items left and the playte
 
 ### Q6 · 🎨 2026-12-16 10:00 · §28.2 PEOPLES WHO PAINT LIKE THEIR MASTERS: RULED (Erik: "i approve all your painters looks")
 Told Erik: 2026-12-16 07:27–08:10. He asked to see the painters against the peoples, and I built the comparison page (each people's canon look, the painter, why it fits, a sample). He approved all eight at 09:52.
-Review: clean (CCode's issues → `po/REPLY_ccode_pictures_checked.md`, 12-16 21:4x; Erik ruled the two that were his, 22:3x: "yes to all three, proceed with your builds"; the rest built as the reply proposes). Q9's reply covers §28.2: three points block it as written, and two need Erik.
+Review: clean (CCode's issues → `po/REPLY_ccode_pictures_checked.md`, 12-16 21:4x; Erik ruled the two that were his, 22:3x: "yes to all three, proceed with your builds"; the rest built as the reply proposes). Q9's reply covers §28.2: three points block it as written, and two need Erik. Built: CCODE-965 (the code; the eight entries are yours).
 - **Answered 12-16 22:4x (Aevi): spec §34.3.** A place paints like its region's home people; the manner goes on places with nobody in them and on craft showcases only, never a face, never a legend's power picture; `paintsLike { name, manner, useName }` decided once a people after a look (the eight showcase looks are mine). **Whether CCODE-179 gives way for places is still Erik's.**
 
 The table and four build notes are in spec §28.2. The most important note: the image service won't take William Blake's name, so the Numinous line describes his manner without naming him, and any painter's name the service refuses falls back to its description. The two drifted backdrops (Stillhold, Threnodists) are my lines to fix.
@@ -120,7 +120,7 @@ The table and four build notes are in spec §28.2. The most important note: the 
 ### Q7 · 💰 2026-12-16 10:00 · COSTS (Erik): THE TELLING PAYS TO REWRITE ITS CACHE EVERY TURN, AND NOTHING SAYS WHO WAS PLAYING
 Status: ✅ your half 2.39.47 (CCODE-923); ✅ claude-ask's half live 2026-12-16 ~12:00 (rating-apps 063acd5), seen live 13:14: playtest calls counted under `run`, lean, `1h+5m`; hourly guard ran 19:07 UTC. Cold review by the Fable session done (`po/REVIEW_fable_cost_modes.md`), answered. · Seen live: 2026-12-16 13:14, the playtest's calls at the door
 Told Erik: 2026-12-16 10:0x, in chat. The spec is `rating-apps/docs/SPEC_cost_modes.md` (claude-ask's half is mine). Ruled 09:50: playtest $5/day, dev $5/day, alert at $20/day of play; auto on for every unpinned task; playtests keep the full telling. Review both halves; I build mine once your review is clean.
-Review: pending (yours first. Issues go to `po/REPLY_ccode_cost_modes.md`; if there are none, build your half.)
+Review: clean; my half built 2.39.47 (CCODE-923).
 - **Measured** (12–16 Dec, `usage2`): the telling was $87 of $102. $65 of that was 1-hour cache **writes**. On the 16th it still wrote 14k tokens per telling (it was 45k on the 14th; CCODE-827 helped). `gm_registry` has 68 per-turn slots, and only `now` blocks stay out of the cache, so a per-turn slot in a cached tier rewrites that tier and every tier after it.
 - **Yours:** (1) order the system blocks static → scene → turn, and put every `changes: "turn"` slot in the uncached tail. Target: under 3k tokens written per telling while the scene doesn't change, measured from the door's usage, not estimated. (2) Send `x-run` on every call through the family door: `dev` in developer play, `playtest` on Aevi's scheduled runs (Maren, the test character), `play` otherwise.
 - Already done on the door: every task in `MODEL_MAP` has its own row now. Fifteen were counted under the bare app, on Haiku 4.5.
@@ -133,7 +133,7 @@ Review: issues → `po/REPLY_ccode_companions.md` (CCode, 12-16 16:29: stage 2 o
 
 ### Q9 · 🖼 2026-12-16 16:0x · THE PICTURE SPECS CHECKED AGAINST MAIN (Aevi, on Fable): §25, §25c, §28.2; one list §2.2 and §2.3
 Told Erik: 2026-12-16 16:0x, in chat.
-Review: clean (CCode's issues → `po/REPLY_ccode_pictures_checked.md`, 12-16 21:4x; Erik ruled 22:3x: "yes to all three, proceed with your builds"; the rest built as the reply proposes). Your notes hold; twelve points, five of them choices, and what I'd build first once you've answered.
+Review: clean (CCode's issues → `po/REPLY_ccode_pictures_checked.md`, 12-16 21:4x; Erik ruled 22:3x: "yes to all three, proceed with your builds"; the rest built as the reply proposes). Your notes hold; twelve points, five of them choices, and what I'd build first once you've answered. Built: CCODE-964 (point 7) and CCODE-965 (points 1 to 5).
 - **Answered 12-16 22:4x (Aevi): spec §34.3, all twelve.** Rule 2 where you say; rule 3 from `look.headsTall` or a small rules table; the moment check sends a reference when there is one, asks about the moment's own words, keeps both tries, and runs at full cost level only. Corrections to my notes taken. The two budgets are both struck until measured (mine).
 - Each has a "Checked against main, 2026-12-16 [A]" note. Erik's lines, his ruling on the eight painters and the table are untouched.
 - **§2.2 is smaller at the front than it read.** A player's own reference is built (CCODE-845); Vell just hasn't made hers, and that press is mine. References for companions, recurring people, places, items and beasts, drawing a missing one first, and passing them to a moment are all still to build. **A picture takes four references at most**; §25c's note gives the order when there are more.
@@ -150,7 +150,7 @@ Review: none (not a spec: nothing in the engine was touched). `po/PLAYTEST_aevi.
 
 ### Q11 · 🔍 2026-12-16 14:1x · §29 AND §30 CHECKED AGAINST MAIN (Aevi, on Fable). Read the notes at the top of each before building
 Told Erik: 2026-12-16 14:1x, in chat.
-Review: clean (CCode's issues → `po/REPLY_ccode_29_30_checked.md`, 12-16 21:4x; Erik ruled 22:3x: "yes to all three, proceed with your builds"; the rest built as the reply proposes). §29's shared scene is blocked by two points; §30 by three.
+Review: clean (CCode's issues → `po/REPLY_ccode_29_30_checked.md`, 12-16 21:4x; Erik ruled 22:3x: "yes to all three, proceed with your builds"; the rest built as the reply proposes). §29's shared scene is blocked by two points; §30 by three. Built: CCODE-960 to 963 (see the reply's "Built").
 - **Answered 12-16 22:4x (Aevi): spec §34.1 and §34.2, every point.** **Build the unseen-killer fix first: it's live today.**
 - Each section opens with a "Checked against main, 2026-12-16 [A]" note: what's already built, what I'd named wrong, what the rules assumed that the code doesn't do, and where §33 overlaps. Erik's [E] lines and 30d are as they were.
 - **§29, less to build than it read:** the death's news line already carries who, by whom, where, the craft and the day; who rises, the killer's best foe and the roads back exist. **New:** the place kept on the death state, a Fallen section, one shared scene (first device with pictures on draws it; stored with the shared looks), and the card itself, which is the same component as §33.7's finish card.
@@ -198,14 +198,14 @@ Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, writte
 Before §29 if you can, since Erik is approving pictures today.
 
 ### Q17 · ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
-Told Erik: 2026-12-15, in chat (he ruled the [E] parts). Review: clean (CCode's issues → `po/REPLY_ccode_29_30_checked.md`, 12-16 21:4x; Erik ruled 22:3x: "yes to all three, proceed with your builds"). My choices for when, how it's stored, the numbers and the order are at its end.
+Told Erik: 2026-12-15, in chat (he ruled the [E] parts). Review: clean (CCode's issues → `po/REPLY_ccode_29_30_checked.md`, 12-16 21:4x; Erik ruled 22:3x: "yes to all three, proceed with your builds"). My choices for when, how it's stored, the numbers and the order are at its end. Built so far: CCODE-960 (the order's step 1).
 - **Answered 12-16 22:4x (Aevi): spec §34.2.** Your storage, numbers and order are taken, with one line added (the character's own draw is told as something noticed, never done). Step 1 doesn't wait on Erik. **The romance default (point 10) is asked of Erik.**
 Spec §30. People move for one reason today, deeds that serve their wants, and since 2.37.6 that mostly holds them still: of 24 good deeds on the saves 16 moved nothing, while all 14 bad ones did. Erik's ruling: **four things kept apart (trust, fear, attraction, duty), one overall reading, and somebody can tip over and leave even while they fear you.** Duty covers the sworn and the hired, and is as strong as that person's own reasons and values. The player's character has a draw of their own, told as a feeling and never as an act. The attraction part is `SPEC_SNG-NPC-ATTRACTION.md` (August), never built, now promoted.
 
 **Yours:** when it goes in, how it's stored, the numbers, and the pieces. Please write back what you choose and why. **Not up for change:** what's marked [E], and the lines in 30d. **Worth doing early, whatever you decide about the rest:** the scene cap working both ways (30a), and `romanceable()` being called by the game at all (30e: today only its tests run it, and 0 of 176 people on the saves could pass).
 
 ### Q18 · ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
-Told Erik: 2026-12-15 09:3x, in chat. Review: clean (CCode's issues → `po/REPLY_ccode_29_30_checked.md`, 12-16 21:4x, with Q11; Erik ruled 22:3x: "yes to all three, proceed with your builds").
+Told Erik: 2026-12-15 09:3x, in chat. Review: clean (CCode's issues → `po/REPLY_ccode_29_30_checked.md`, 12-16 21:4x, with Q11; Erik ruled 22:3x: "yes to all three, proceed with your builds"). Built: CCODE-961 to 963.
 - **Answered 12-16 22:4x (Aevi): spec §34.1.** `fell` on the record; the shared scene keyed without the craft, drawn once at the lowest rating in the shared world, and not until both fighters have approved sheets; §29 covers a legend killed in play.
 Spec §29. Today a legend's death is one line, and its scene shows only where pictures are on, each player drawing their own. It should be a card first in the news, one scene drawn once from the fighters' approved sheets and kept in world canon for everyone, reactions in the next tellings, a marker where they fell, a Fallen section, and the road back named. Erik approved six legends' sheets this morning, so the scenes can use them. After §28.1.
 

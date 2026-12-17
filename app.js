@@ -76,7 +76,7 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall, mannerOf} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.13";
+const APP_VERSION = "2.40.14";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1959,7 +1959,8 @@ const craftFig = (ab) => {
   const t = ab ? abilityTradition(ab) : null, place = ab?.powerWhere || (t ? CONTENT.rules?.energyMap?.traditions?.[t]?.backdrop || null : null);
   // ⛔ CCODE-867 (Erik: "the text should fill in based on the domain and descriptions already provided"): a craft with no look line yet starts from what it does
   const start = ab && !String(ab.powerLook || "").trim() ? startLine(ab) : "";
-  const fig = craftPowerFig(start ? { ...ab, powerLook: start } : ab, { backdrop: place, people: t ? traditionLabel(t) : null });
+  const fig = craftPowerFig(start ? { ...ab, powerLook: start } : ab, { backdrop: place, people: t ? traditionLabel(t) : null,
+    manner: t ? mannerOf(CONTENT.visualAesthetics?.traditions?.[t], "showcases") || null : null });   // ⛔ CCODE-965 (§28.2): a people's craft is shown in their painter's manner
   return fig && start ? { ...fig, fromDescription: true } : fig;
 };
 /** A craft's first look words, from its description: its first sentence or two, as the painter will read them. Empty with no description. */
@@ -2702,6 +2703,7 @@ const REGEN_KINDS = {
     needsId: true,
     label: id => CONTENT.locations?.[id]?.name || "this place",
     find: id => CONTENT.locations?.[id] || null,
+    promptOpts: rec => ({ aesthetic: rec ? placeAesthetic(rec) : null, place: true }),   // CCODE-965: a place is drawn again in its people's manner
     current: id => character?.locationImages?.[id] || null,
     keep: (id, url) => { character.locationImages = character.locationImages || {}; character.locationImages[id] = url; pinLook("place", id); return true; },
     words: rec => rec?.appearance || rec?.descriptionSeed || "",
@@ -6450,6 +6452,15 @@ function ensureAbilityImage(ab) {
 /** SNG-046 Layer 3: generate-ONCE-and-CACHE a place's image on discovery/visit. An authored or
  *  born-with-image location keeps its own; otherwise mint one and cache it on the character
  *  (persists in the save; never regenerated) + drop it in the gallery. No-op when art is off. */
+/** ⛔ CCODE-965 (spec §28.2; Erik ruled 12-16; Aevi's §34.3 point 1): WHO A PLACE PAINTS LIKE. Its region's home people, unless the place carries
+ *  its own `paintsLike` (an enclave): a people's id, or a painter of its own. → that people's aesthetic (palette, light, mood, and any painter), or null. */
+function placeAesthetic(loc) {
+  const doc = CONTENT.visualAesthetics?.traditions || {}, own = loc?.paintsLike;
+  if (typeof own === "string") return doc[own] || null;
+  const home = regionHomeTradition(loc?.regionId || loc?.region || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition);
+  const aes = home ? doc[home] || null : null;
+  return own && typeof own === "object" ? { ...(aes || {}), paintsLike: own } : aes;
+}
 function ensureLocationImage(locId) {
   if (!imagesEnabled()) return null;
   const loc = CONTENT.locations[locId];
@@ -6463,7 +6474,7 @@ function ensureLocationImage(locId) {
   // one". The whole fallback chain the art branch reads is carried instead.
   const url = ensureImage({ id: loc.id, name: loc.name, appearance: loc.appearance, descriptionSeed: loc.descriptionSeed,
     encounterFlavor: loc.encounterFlavor, poleIntensity: loc.poleIntensity },
-    "location", { ratingLevel: viewerRatingLevel(), field: "image" });
+    "location", { ratingLevel: viewerRatingLevel(), field: "image", promptOpts: { aesthetic: placeAesthetic(loc), place: true } });   // CCODE-965: in its people's manner
   if (url) {
     character.locationImages[locId] = url;
     addGalleryImage(character, { kind: "location", prompt: loc.name, url, caption: loc.name, worldDay: absoluteWorldDay() });
@@ -33214,7 +33225,7 @@ function renderPlay(turn, opts = {}) {
   const banner = placeShot ? sceneImage(location, sceneState, { ratingLevel: viewerRatingLevel(), who: character, existing: placeShot }) : (() => {
     const at = String(location?.id || location?.name || "");
     if (sceneBanner868?.at === at && sceneBanner868.url) return sceneBanner868.url;
-    const url = sceneImage(location, sceneState, { ratingLevel: viewerRatingLevel(), who: character, existing: null });
+    const url = sceneImage(location, sceneState, { ratingLevel: viewerRatingLevel(), who: character, existing: null, aesthetic: placeAesthetic(location) })   // CCODE-965: a place knows its people;
     if (url) sceneBanner868 = { at, url };
     return url;
   })();

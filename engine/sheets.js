@@ -19,7 +19,7 @@
 //
 // Pure. The drawing is the picture service's (`worker/src/index.js`), and it costs nothing until somebody presses Draw.
 
-import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt } from "./art.js";
+import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt, mannerOf } from "./art.js";
 import { shortLook } from "./battlescene.js";
 
 const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 }, powerShow: { width: 768, height: 768 } };
@@ -67,8 +67,14 @@ function showcaseWords(fig) {
   if (!line || isMinorSubject(fig)) return null;
   const subj = up(plainForArt(fig?.powerSubjects || "")), place = String(fig?.backdrop || "").trim().replace(/[.\s]+$/, "");
   const who = subj ? `${subj}. Anyone in it is nobody in particular${fig?.people ? `, one of the ${fig.people} in their own dress` : ""}, the face turned away, in shadow or small` : "";
-  return bareImagePrompt(sanitizeImagePrompt([line, who, place ? `Around it, ${place}` : "", POWER_CARD_STYLE].filter(Boolean).join(". "), { ratingLevel: 1 }));
+  // ⛔ CCODE-965 (spec §28.2, Aevi's §34.3 points 4 and 5): a craft of a people who paint like a master is shown in that manner, in a clause of its own between
+  // the place and the card's style, and the manner wins over "rich colour, painterly brushwork": that phrase goes, and the rest of the card style stays. Never in the
+  // editable "where", and never on a legend's power, which their fights are drawn from.
+  const manner = typeof fig?.manner === "string" ? fig.manner.trim().replace(/[.\s]+$/, "") : "";
+  return bareImagePrompt(sanitizeImagePrompt([line, who, place ? `Around it, ${place}` : "", manner ? (/^in the manner of /i.test(manner) ? `Painted ${manner}` : `Painted as ${manner}`) : "", manner ? POWER_CARD_IN_A_MANNER : POWER_CARD_STYLE].filter(Boolean).join(". "), { ratingLevel: 1 }));
 }
+/** CCODE-965: the card's one style line for a craft painted in its people's manner: the same, without the brushwork the manner replaces. */
+export const POWER_CARD_IN_A_MANNER = POWER_CARD_STYLE.replace("rich colour, painterly brushwork, ", "");
 /** What a figure is told to keep of the portrait it is made from, when nobody has changed it. Pure. */
 const figureSaid = (line) => `${/^two\b/i.test(line) ? "The same two figures as in image 1, alone together" : "The same figure as in image 1, alone"}, whole from head to feet, standing, facing the viewer, with exactly the same face, build and colours and everything worn and carried. Plain dark ground, low light from one side. The same painting style`;
 /** ⛔ §28.1 (Erik, 2026-12-15: "I would want a way to add or alter the prompt... a couple things needed a slight tweak") — THE WORDS SOMEBODY MAY CHANGE BEFORE IT IS DRAWN:
@@ -99,10 +105,10 @@ export function withOwnWords(kind, fig, own) {
 /** ⛔ CCODE-862 (the one list §2.1) — A CRAFT'S POWER LOOK AS A SHEET'S SUBJECT. Aevi writes one line per craft, Erik approves them in batches, and an
  *  approved line goes in as `powerLook`. Its picture is a "power" sheet like a legend's, the effect alone on dark ground, filed under `craft-<id>` so a craft
  *  and a legend never share one. Null with no line. Pure. */
-export const craftPowerFig = (ab, { backdrop = null, people = null } = {}) => {
+export const craftPowerFig = (ab, { backdrop = null, people = null, manner = null } = {}) => {
   const line = typeof ab?.powerLook === "string" ? ab.powerLook.trim() : "", subj = typeof ab?.powerSubjects === "string" ? ab.powerSubjects.trim() : "";
   // ⛔ §31: its people's place and who they are ride with it, for the showcase; the reference reads neither
-  return ab?.id && line ? { id: `craft-${ab.id}`, name: ab.name || ab.id, powerLook: line, look: line, ...(subj ? { powerSubjects: subj } : {}), ...(backdrop ? { backdrop: String(backdrop) } : {}), ...(people ? { people: String(people) } : {}) } : null;
+  return ab?.id && line ? { id: `craft-${ab.id}`, name: ab.name || ab.id, powerLook: line, look: line, ...(subj ? { powerSubjects: subj } : {}), ...(backdrop ? { backdrop: String(backdrop) } : {}), ...(people ? { people: String(people) } : {}), ...(manner ? { manner: String(manner) } : {}) } : null;   // CCODE-965: and the manner its people paint in
 };
 /** The crafts a fight is drawn with: they strike, shield, ward, hinder or resist at some rank. Their looks are written and drawn first. Pure. */
 const FIGHT_FNS = new Set(["strike", "shield", "ward", "hinder", "resist"]);

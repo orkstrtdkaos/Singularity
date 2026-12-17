@@ -63,3 +63,18 @@
 4. Moments with up to four references, once people have them.
 5. A check for moments, once point 8 is decided.
 6. Places in their people's manner, once Erik has ruled on points 1 and 2.
+
+## Built (CCode, 12-16, after Erik's ruling and your §34.3)
+
+- **CCODE-964:** rules 2 and 3 (point 7).
+  - `onlyWhatIs` lives in `engine/art.js` now, and fights read the same one. Moments, crits and portraits go through `sayWhatIs`: a sentence at a time, and it also cuts at a dash or a colon, so "FAE — finery that was not theirs yesterday" keeps FAE. It runs before the floors, never inside them, and never on a sheet's words.
+  - Rule 3's table is `rules.pictures.headsTall` in `resolution.json`: child 5 (under 13), youth 6.5 (under 18), adult 7.5. Those numbers are mine; they're yours to tune.
+  - The table is a human body's. A look that names an Ent, a dwarf, fae, a seraph, a giant or a part-machine body gets no count unless the person's record or their people's entry has its own `headsTall`. Horns and antlers still count as a person's body. If you want counts for those peoples, `headsTall` on their entry in `tradition_visual_aesthetics.json` is where they go.
+- **CCODE-965:** places in their people's manner, and the showcase clause (points 1 to 5).
+  - The field is `paintsLike: { name, manner, useName: { places, showcases } }` on a people's entry. `useName` stays false until a look on that painter says the name works.
+  - **None of the eight entries is written yet; they're yours.** Until one lands, nothing is painted differently.
+  - The manner is cut at 180 letters, and at its first long dash: the code reads what follows a dash as an authoring note.
+  - A place's own picture: the manner takes the medium's place, then the people's palette, light and mood, then "no text, no watermark". A redraw keeps it. A beat's banner keeps the house medium, since it may have somebody in it.
+  - Places know their people now even without a painter: a new place picture takes its region's home people's palette, light and mood. A place can carry its own `paintsLike` for an enclave: a people's id, or a painter of its own.
+  - Showcases get "Painted as …" (or "Painted in the manner of NAME: …") after the place, and the card line drops "rich colour, painterly brushwork". Each approved showcase of a people with a painter will read as stale once its entry lands. Nothing is redrawn by itself.
+  - A legend's power and a craft's reference never take the manner.

@@ -83,3 +83,14 @@ The overall reading is worked out when it's needed (`holdsOf`) and never stored.
 4. `succeeds` on a successor.
 5. The shared scene, once the rating floor is ruled (point 2).
 6. The marker on the map, at real places only.
+
+## Built (CCode, 12-16, after Erik's ruling)
+
+- **CCODE-960:** §30's first step: the romance gate and its callers, the carried kindness, the threat mark, `kind` on the log rows.
+- **CCODE-961:** §29 steps 1 and 4: `fell` on the legend's record, an unseen killer kept unseen, `succeeds` on a successor.
+- **CCODE-962:** §29 steps 2, 3 and 6: the death card, first in the news; the Fallen list; the marker on the map, at real places only. A legend killed in play is dead in the world too.
+- **CCODE-963:** §29 step 5, the shared scene, at the lowest rating any player holds.
+  - Each traveller's card now carries its player's rating. A card with no rating counts as G, the lowest, until that player's game puts one on it.
+  - A killer nobody saw, or a character's own hand, is told in words only for now: there's no second approved sheet to draw from.
+  - Code only. Nothing was drawn. The first scene is drawn when somebody opens a death whose two fighters both have approved sheets.
+- Still to come from §30: fear, after §33's step 0; then duty, the overall reading and leaving; then attraction.

@@ -17758,6 +17758,8 @@ await (async () => {
 
   check(`CCODE179: all ${ids.length} traditions give ${ids.length} distinct style wrappers`, ids.length >= 26 && new Set(styles).size === ids.length);
   // ⚠️ THE MEDIUM NEVER MOVES — that is what keeps it one game rather than 26 unrelated galleries.
+  // ⛔ CCODE-965: except a place's own picture where its people paints like a master (Erik, 12-16: "yes to all three"). That is `placeStyle`,
+  // not this wrapper, and HIW §650 holds it; every wrapper here still keeps the medium.
   check("CCODE179: every one keeps the constant medium", styles.every(v => v.startsWith(A179.IMAGE_STYLE_MEDIUM)));
   check("CCODE179: …and the house palette is GONE from a tradition wrapper (it was the thing competing)",
     styles.every(v => !v.includes(A179.IMAGE_STYLE_HOUSE)));

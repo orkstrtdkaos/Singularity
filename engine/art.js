@@ -65,6 +65,28 @@ export function houseStyleFor(aesthetic = null) {
 
 export const IMAGE_STYLE = houseStyleFor(null);   // the default, for anything with no tradition to speak for it
 
+/** ⛔ CCODE-965 (spec §28.2; Aevi's §34.3 points 2, 3 and 5) — A PEOPLE'S PAINTER, IN WORDS. A people may carry `paintsLike: { name, manner,
+ *  useName }` (tradition_visual_aesthetics.json): one painter long dead, the manner described without the name, and per painter whether the
+ *  name may go in (`useName.places`, `useName.showcases`), decided once, after a look on that painter. The name goes in only where a look said
+ *  it may: a refused or ignored name can't be told from an outage. Clamped to 180 letters. → "" where the people paints like nobody. PURE. */
+export const MANNER_MAX = 180;
+export function mannerOf(aesthetic = null, painter = "places") {
+  const p = aesthetic?.paintsLike, m = p && typeof p.manner === "string" ? smartClamp(styleClause(p.manner), MANNER_MAX) : "";
+  if (!m) return "";
+  return p.useName?.[painter] === true && typeof p.name === "string" && p.name.trim() ? `in the manner of ${p.name.trim()}: ${m}` : m;
+}
+/** ⛔ CCODE-965 (spec §28.2; ERIK RULED 12-16, "yes to all three": places may be painted in their people's painter manner, and CCODE-179's
+ *  fixed medium gives way FOR PLACES ONLY). A PLACE WITH NOBODY IN IT IS PAINTED THE WAY ITS PEOPLE PAINT: the manner takes the medium's
+ *  place, the people's palette, light and mood stay, and "no text, no watermark" stays in every one. Only a place's own picture: never a
+ *  face, never a figure, never a scene banner with somebody in it, never a legend's power. → null where its people paints like nobody, so
+ *  the house style stands. PURE. */
+export function placeStyle(aesthetic = null) {
+  const manner = mannerOf(aesthetic, "places");
+  if (!manner) return null;
+  const bits = [aesthetic?.palette, aesthetic?.light, aesthetic?.mood].filter(Boolean).map(v => smartClamp(styleClause(v), 70)).filter(Boolean);
+  return [manner, ...bits, "no text, no watermark"].join(", ");
+}
+
 /** ⛔ CCODE-357 — A PICTURE THE CHARACTER MADE IS IN ITS OWN MEDIUM.
  *
  *  Erik, of Courtney: "she would like to spend her time in the game collecting herbs and painting at a cabin overlooking the
@@ -148,8 +170,8 @@ export function servicedURL(url) {
  *
  *  ⚠️ `raw` IS THE PRE-FLOOR LINE and `safe` is what the URL is built from. Compose before the floors,
  *  never after — the oldest law in this pipeline. */
-function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null }) {
-  const url = imageURLFor(kind, safe, seed, { aesthetic, medium });
+function mintURL(kind, { raw, safe, seed, record = null, field = null, ratingLevel = 2, isMinor = false, aesthetic = null, medium = null, place = false }) {
+  const url = imageURLFor(kind, safe, seed, { aesthetic, medium, place });
   if (!url) return url;
   const already = _composedFor ? _composedFor(url) : null;
   if (already) return already;
@@ -328,20 +350,20 @@ export function forgetImageUrl(root, url, seen = new Set()) {
 /** Image URL for a location banner, or null if art is off / nothing available. */
 // CCODE-193 §2: module-private. `sceneImage` is its only caller; app.js imported it and never
 // called it, and smoke imported it and never used it. The capability stays, the needless surface goes.
-function locationImage(location, { ratingLevel = 2 } = {}) {
+function locationImage(location, { ratingLevel = 2, aesthetic = null } = {}) {
   const mode = getArtMode();
   if (mode === "off") return null;
   if (location.image) return location.image;
   if (mode !== "generate") return null;
   const raw = assembleImagePrompt("location", location);
-  return mintURL("location", { raw, safe: sanitizeImagePrompt(raw, { ratingLevel }), seed: location.id, ratingLevel });
+  return mintURL("location", { raw, safe: sanitizeImagePrompt(raw, { ratingLevel }), seed: location.id, ratingLevel, aesthetic, place: true });   // CCODE-965: in its people's manner
 }
 
 /** Scene-level banner: in generate mode, the image follows the SCENE — a cottage
  *  interior, a dock at dusk — built from the scene anchor's own setting text
  *  (seeded by it, so the same scene keeps the same image across re-renders).
  *  Falls back to the location banner otherwise. */
-export function sceneImage(location, sceneState, { ratingLevel = 2, existing = null, who = null } = {}) {
+export function sceneImage(location, sceneState, { ratingLevel = 2, existing = null, who = null, aesthetic = null } = {}) {
   const mode = getArtMode();
   // ⛔ CCODE-515 (ERIK, IN PLAY): "it gets a new one minted every single beat there... I want it to take the
   // default image or canon image." ⚠️ THE SEED BELOW IS THE BEAT'S OWN SETTING LINE, so every beat at the same
@@ -362,9 +384,10 @@ export function sceneImage(location, sceneState, { ratingLevel = 2, existing = n
     // CCODE-806 (Aevi's F191): the setting says "Maren stands against a pillar", and a painter given a name draws a stranger. Where it names the one whose scene it is, their look goes in, as it does in a moment.
     const set = smartClamp(sceneState.setting, 280), first = String(who?.name || "").split(/\s+/)[0];
     const raw = `${location.name} — ${first.length > 2 && set.includes(first) ? momentPicturePrompt(set, who) : set}`;
-    return mintURL("location", { raw, safe: sanitizeImagePrompt(raw, { ratingLevel }), seed: sceneState.setting, ratingLevel });
+    // ⛔ CCODE-965: a beat's banner may have somebody in it, so it keeps the house medium in its people's palette; only the place's own picture takes the manner
+    return mintURL("location", { raw, safe: sanitizeImagePrompt(raw, { ratingLevel }), seed: sceneState.setting, ratingLevel, aesthetic });
   }
-  return locationImage(location, { ratingLevel });
+  return locationImage(location, { ratingLevel, aesthetic });
 }
 
 /** Image URL for an item (examine view), or null. */
@@ -934,11 +957,13 @@ export function assembleImagePrompt(kind, subject = {}, ctx = {}) {
 }
 
 /** Build the endpoint URL for a floors-sanitized prompt at a kind's size, seeded stably. Pure. */
-export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, medium = null } = {}) {
+export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, medium = null, place = false } = {}) {
   const size = IMG_SIZES[kind] || IMG_SIZES.moment;
   // CCODE-179: the wrapper follows the PEOPLE when we know them; the medium never moves —
   // ⛔ CCODE-357: except for a picture a CHARACTER made, which is in the medium they made it in.
-  return pictureURL(safePrompt, { ...size, seed: seedFrom(String(seedKey) || safePrompt), style: artworkStyle(medium) || houseStyleFor(aesthetic) });
+  // ⛔ CCODE-965: and a place's own picture, where its people paints like a master (Erik, 12-16)
+  const style = artworkStyle(medium) || (place && kind === "location" ? placeStyle(aesthetic) : null) || houseStyleFor(aesthetic);
+  return pictureURL(safePrompt, { ...size, seed: seedFrom(String(seedKey) || safePrompt), style });
 }
 
 // ---------- SNG-035: persist-once (born-with-image) ----------
@@ -962,7 +987,7 @@ export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, see
   const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind, beast: !!record.beast }); // THE FLOORS run AFTER every addition
   const usedSeed = seedKey || likenessSeed(promptOpts.keeps || []) || record.id || record.name || raw;
   const url = mintURL(kind, { raw: looked, safe, seed: usedSeed, record, field: key, ratingLevel, isMinor: minor,
-                              aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null });
+                              aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null, place: kind === "location" && !!promptOpts.place });   // CCODE-965
   record[key] = url;
   // ⛔ CCODE-193 — THE COMPOSER REACHES EVERY PICTURE, ONE BEAT LATE. Erik: "do this for every image
   // because i think it will be hugely valuable" — and it reached two paths out of fourteen, because
@@ -1151,7 +1176,7 @@ export function regenerateImage(record, kind, { ratingLevel = 2, isMinor = null,
   // derives its prompt in here, so the call site could not compose it without discarding the likeness
   // vote — which left the one picture the player is looking hardest at as the only uncomposed one.
   return { url: mintURL(kind, { raw: looked, safe, seed: nextKey, ratingLevel, isMinor: minor,
-                                aesthetic: promptOpts.aesthetic || null }), seedKey: nextKey, prompt: safe };
+                                aesthetic: promptOpts.aesthetic || null, place: kind === "location" && !!promptOpts.place }), seedKey: nextKey, prompt: safe };   // CCODE-965: a redraw keeps the manner
 }
 
 /** SNG-401 §2: may this image be REBUILT (re-described), or only re-rolled? Aevi's rule — "an authored

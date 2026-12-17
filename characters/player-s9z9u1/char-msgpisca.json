@@ -1115,7 +1115,8 @@
         "the ability to read the path with her body": 168,
         "the discipline to refuse without coldness": 168,
         "the precision to say exactly what the form knows": 168,
-        "self-audit mid-intimacy without withdrawing": 168
+        "self-audit mid-intimacy without withdrawing": 168,
+        "reads unseen forces by their patterns.": 170
       },
       "ownCrafts": {
         "own-held-stillness": {
@@ -1256,6 +1257,26 @@
           "effectTags": [],
           "observedAs": "self-audit mid-intimacy without withdrawing",
           "gainedDay": 168
+        },
+        "own-force-pattern-sensing": {
+          "id": "own-force-pattern-sensing",
+          "name": "Force-Pattern Sensing",
+          "description": "Cevaine reads the lattice-shaped traces that hidden influences leave in their surroundings, such as the pull of a ward, the strain of a binding, or the drift of a compulsion, and can follow those traces to their source. The reading is only as sharp as the pattern is regular, and faint or chaotic forces blur into noise.",
+          "energyCost": 4,
+          "attribute": "mental",
+          "axes": {},
+          "notFor": "It cannot perceive forces with no pattern to read, cannot tell what a force intends, and cannot disrupt or redirect the force once found.",
+          "narrationHints": "Cevaine reads the lattice-shaped traces that hidden influences leave in their surroundings, such as the pull of a ward, the strain of a binding, or the drift of a compulsion, and can follow those…",
+          "levelReq": 1,
+          "powerSystem": "learned",
+          "taughtBy": null,
+          "functions": [
+            "reveal",
+            "track"
+          ],
+          "effectTags": [],
+          "observedAs": "reads unseen forces by their patterns.",
+          "gainedDay": 170
         }
       },
       "abilities": [
@@ -13306,8 +13327,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797532854656,
-  "rev": 476,
+  "updatedAt": 1797532859903,
+  "rev": 480,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16852,7 +16873,7 @@
         "costed": 4,
         "plain": 21804,
         "kept": 77879,
-        "checked": 3,
+        "checked": 4,
         "read": 233637,
         "midCosted": 3
       }
@@ -16870,12 +16891,12 @@
     },
     "n": 15,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 12,
-    "asked": 12,
+    "beats": 13,
+    "asked": 13,
     "failed": 0,
-    "ms": 19610,
-    "read": 13448,
-    "wrote": 1032,
+    "ms": 20816,
+    "read": 14970,
+    "wrote": 1109,
     "up": 0,
     "down": 2,
     "held": 6,
@@ -16990,6 +17011,13 @@
         "delta": 1,
         "by": "you stayed still and let her decide",
         "why": "to them it was the other way: you read her breath and form without asking first"
+      },
+      {
+        "day": 6,
+        "name": "Cevaine",
+        "by": "you asked what the old-tongue word meant, and she answered you plainly",
+        "why": "it named nothing they want",
+        "mind": true
       }
     ]
   },
@@ -17348,7 +17376,37 @@
       "beats": 0,
       "at": "the_crossing",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "is": "mystery",
+      "answer": "Boo went down the slope toward the switchback and was taken, or lured, by the upright keeper below. The keeper claimed it as a thing that reads thresholds and found Boo, a creature of the deep dark, an entity that crosses between worlds, worth holding back. It stopped Boo at the bend to read what it was, then kept it. The keeper guards thresholds and decides who crosses; Boo, Umbral-touched and drawn to the boundary, is exactly the kind of crossing it judges and holds in waiting.",
+      "clues": [
+        {
+          "what": "A thin, dark thread of Boo's shadow caught on a low branch at the bend, still faintly warm.",
+          "where": "the switchback path twenty paces below the overhang"
+        },
+        {
+          "what": "Footprints in the wet leaf-litter that stop short of the trunks, as if something upright stepped back from them.",
+          "where": "the trail where it bends into the trunks"
+        },
+        {
+          "what": "A faint hum, the same pitch as the sealed veil, coming from a hollow among the roots.",
+          "where": "the root-hollow beside the bend"
+        }
+      ],
+      "why": "The keeper is the same watcher marked in m2, so this answer is part of that thing's vigil and does not bring in anyone new.",
+      "herring": "The scraping sound below suggests something dragging Boo away violently, as a predator would.",
+      "really": "The scraping was the keeper settling Boo into its hold; no violence, only a patient binding while it decided what Boo was.",
+      "end": "Boo's shadow reappears at the threshold, released once the keeper has finished its reading, and it returns to the overhang unharmed.",
+      "left": {
+        "how": "overtaken",
+        "what": "The keeper's vigil ends when the veil stabilizes, and Boo drifts free and wanders off into the deep dark with no lasting harm.",
+        "days": 12
+      },
+      "by": [
+        "the threshold-keeper"
+      ],
+      "since": 6,
+      "filed": 4
     }
   ],
   "_caseNo": 4,
@@ -17558,11 +17616,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 14,
+    "asked": 15,
     "failed": 0,
-    "ms": 15887,
-    "read": 36575,
-    "wrote": 404,
+    "ms": 17272,
+    "read": 40531,
+    "wrote": 462,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -17578,6 +17636,14 @@
         "of": 6,
         "secret": true,
         "told": true
+      },
+      {
+        "day": 6,
+        "at": "2026-12-17T18:40:55.829Z",
+        "kind": "new",
+        "words": "It stopped where the path bends because it was reading us, the same way I read the veil.",
+        "thread": "m2",
+        "so": "Something moving at the forest's edge below"
       }
     ],
     "refused": [
@@ -17587,14 +17653,15 @@
         "words": "Something below the overhang moves upright through the trees along the switchback, pausing where the path bends",
         "why": "those words aren't in the telling"
       }
-    ]
+    ],
+    "new": 1
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 1,
+    "asked": 2,
     "failed": 0,
     "cut": 0,
-    "mystery": 1,
+    "mystery": 2,
     "back": 0,
     "owed": 0,
     "mood": 0,
@@ -17607,9 +17674,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 9936,
-    "read": 4235,
-    "wrote": 753,
+    "ms": 14382,
+    "read": 11073,
+    "wrote": 1500,
     "log": [
       {
         "day": 5,
@@ -17626,6 +17693,41 @@
         "is": "over",
         "by": "told",
         "beats": 6
+      },
+      {
+        "day": 6,
+        "id": "m4",
+        "ask": "Boo has not returned",
+        "is": "mystery",
+        "to": null,
+        "why": "The keeper is the same watcher marked in m2, so this answer is part of that thing's vigil and does not bring in anyone new."
+      }
+    ],
+    "shapes": [
+      {
+        "at": "2026-12-17T18:40:59.101Z",
+        "day": 6,
+        "wrote": 747,
+        "ms": 4446,
+        "asked": 1,
+        "chars": 2023,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1787,
+            "clues": 3
+          },
+          {
+            "n": 3,
+            "is": "same",
+            "chars": 150,
+            "clues": 0
+          }
+        ]
       }
     ]
   },

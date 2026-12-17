@@ -170,3 +170,39 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **Scenes so far:** Ashwardens, Seraphic Orders, Enginewrights, Rootkin, Umbrals, Marchers. Eighteen to go.
 
+---
+
+## 12. Erik on prototype 4, and prototype 5 [A, 12-17]
+
+**[E] 12-17:** "instead of having things only step aside, the skills in those areas should come forward a bit and highlight. perhaps even giving the action indicator on hover." The death craft "likely needs to be the Dread Mantle." "Let's do the craft pictures for death." "let's make the plates a bit more organized. the foothill needs to show up a bit better (make more room on the plate as needed and let the user pan and zoom and spin freely.) Give the seat its defining characteristics... the greenwood's first moot etc. Show the waygates. check the screen for visual busy areas and modify things if needed (Smaller icons?)."
+
+**Intent added [A], from that:**
+
+16. **What you point at comes to you.** Scenery steps back; the craft under the pointer steps forward, grows, lights, and shows what it does.
+17. **A plate is a table with stations.** Gate, foothill, the five tiers as steps, the seat. Each is marked on the ground and named once.
+18. **A seat is a place with people in it.** Its own districts, its great figures, its waygate. All read from the game's files.
+19. **The hand is free on a plate.** Spin all the way round, tip over the top or under, slide, zoom close.
+
+**What prototype 5 does:**
+
+- **Pointing.** The craft nearest the pointer grows by two thirds, lights, and comes in front of its neighbours. Above it a small stage plays what it does ("it strikes · tier 3"), with its name, and its picture beside the stage if it has one. On a phone, press and hold.
+- **Smaller icons at rest**, about a quarter smaller. Names are quieter until pointed at. The round thumbnail that sat beside every pictured craft is gone; a gold bead marks a craft that has a picture.
+- **The plate opens into a table.** It used to open as a wider wedge, narrow at the gate. Now it opens to nearly the same width all the way along, and half as long again. Its ground follows the walk: the Masons' table climbs, the Ashwardens' goes down into the dark.
+- **Crafts stand in rows.** Each tier is a block of columns three deep (four when a tier has more than fifteen), with a line across the table where each tier begins.
+- **Foothills.** A raised round terrace on the walk between the gate and tier one, with huts and a fire, its name, and who shares it. Crafts learned there stand on it (Thrown Edge, Drawn Bow and Levelled Crossbow at Hardline; six of the Masons' at the Harmonic Heights). A people with two foothills has two terraces. The card gives the town's own first line.
+- **The seat.** Its districts stand as small houses along the far edge (Grovehome, the Slow Orchard, Mercy House). Its great figures stand in gold along the near edge; point at one for the line the game gives them. The One Who Called the First Moot is there for the Rootkin. All of it is also on the card.
+- **Waygates.** Fifteen are written. On a plate the gate is an arch of light, named, standing at the seat or at the city it is really in (Cairngate is at Cairnhold, short of Greypool). In the whole-world view each gate is a small arch with a dotted thread through the air to the Hub Yard at the Crossing.
+- **Free hand.** Drag spins without a stop and tips from straight above to straight below. Shift-drag, right-drag or two fingers slide. Wheel or pinch zooms from very close to far. Arrow keys slide, plus and minus zoom, 0 or the Re-centre button goes back.
+- **Pictures.** 175 crafts have one now (see `po/ref/skill_glass/real/README.md`): 162 the saves already held, 9 drawn today for the Ashwardens, 4 approved. Six were left out because they show an unclothed figure.
+
+**Not right yet:**
+
+- **Tiers two and three of a big people are still crowded** when you first arrive (the Ashwardens most). Pointing and zooming sort it out; arriving doesn't.
+- **A plate seen from underneath** draws its ground over what stands on it.
+- **On a phone the plate arrives small.** It needs a pinch before it reads.
+- **The God-named and the Bargainers** are foothills with no town written, so their terraces have a name and nothing else.
+- **The Ashwardens' seat still has no record of its own**; "Greypool" is from their written brief.
+- Checked in a desktop browser at 1280 by 800 and at phone size with real taps, 54 to 61 frames a second in software. Not tried in the hand.
+
+**Scenes so far:** Ashwardens, Seraphic Orders, Enginewrights, Rootkin, Umbrals, Marchers. Eighteen to go.
+

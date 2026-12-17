@@ -21784,7 +21784,7 @@ console.log("\n── §272 · a journey is agreed, then readied, then walked �
   // ⛑ CCODE-390: the road is walked LEG BY LEG now — the rations go out of the pack in the engine as each leg is walked, and the road asks what
   // it held after every leg, the arrival after that (§274 proves the legs; this still holds the door to them)
   check("§272: ⛔ …and setting out walks the ROAD'S hours, eats the rations, completes the quest, and asks what the road held — never a step's three hours",
-    /advanceClock\(character\.clock, hours\);/.test(A272) && /const out = walkLegOn\(character, plan, /.test(A272) && /removeItem\(character, it\.name, k\);/.test(rd("engine/journeyplan.js"))
+    /advanceClock\(character\.clock, hours\);/.test(A272) && /const out = walkLegOn\(character, plan, /.test(A272) && /removeItem\(character, it\.name, k\);|removeItem\(character, it\.customName \|\| it\.name, qty - keep\);/.test(rd("engine/journeyplan.js"))   // CCODE-969: whole items taken, an opened one kept
     && /completeJourneyOn\(character, plan, `Set out from/.test(A272) && /if \(await maybeRandomEncounter\("onTravel", news, \{ onFire: [^\n]*\}\)\) \{/.test(A272)
     && /if \(await maybeRandomEncounter\("onEnterLocation", news\)\) return;[\s\S]{0,120}startScene\(prompt, news\);/.test(A272));
   check("§272: the card says it and holds the door; the GM is told the character is still here, readying it, and never to walk the road for them",
@@ -40718,7 +40718,7 @@ console.log("\n── §478 · a newborn owes nothing, Marrow keeps its secret, 
   // P43, U40
   const road = { companions: ["quill", "marrow"], npcRegistry: {}, company: [] }, people = Object.values(C.companions).filter(c => c.person).map(c => c.id);
   check("§478: a companion who is a person needs a horse; a bird, a hound and the motes keep up", people.sort().join() === "quill,tal" && P.ridersOf(road, { companionIds: Object.keys(C.companions), riders: people }).count === 2 && P.ridersOf({ ...road, companions: ["marrow", "aevi", "bristle"] }, { riders: people }).count === 1 && P.ridersOf({ ...road, companions: ["quill"], company: [{ npcId: "quill" }] }, { riders: people }).count === 2);
-  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 2 && /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
+  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 3 &&   /* CCODE-970: and the hire the telling made */ /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
 
   // P53
   const pic = (kind, ratingLevel, text = "Vell, a copyist, at her desk", o = {}) => ART.sanitizeImagePrompt(text, { kind, ratingLevel, ...o });

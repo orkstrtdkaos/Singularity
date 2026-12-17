@@ -1903,7 +1903,7 @@
         "day": 4,
         "worldDay": 168
       },
-      "relationship": 5,
+      "relationship": 6,
       "history": [
         "[d8] Let Maren, Motet and Marrow sleep at the dry end of the winch hut until first light, and pushed a kettle toward the lantern.",
         "[d9] Answered plainly that Ysenkar waited out weather in the hut twice and never slept.",
@@ -2009,6 +2009,16 @@
             "from": "mind",
             "cost": "you risked learning something that changes what comes next",
             "big": true
+          },
+          {
+            "day": 9,
+            "scene": "20:9",
+            "turn": 158,
+            "did": "served",
+            "by": 1,
+            "how": "you paced the whole shingle track and drew it true, dashed where it failed",
+            "want": "“The Washed Shingle Track” to come out well: Draw the shingle track off the far landing for Aubade Rondel: four coin now, a bowl and bread on completion",
+            "from": "mind"
           }
         ]
       },
@@ -11301,8 +11311,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797481502777,
-  "rev": 953,
+  "updatedAt": 1797481504200,
+  "rev": 957,
   "corrections": [
     {
       "kind": "purse",
@@ -16617,7 +16627,12 @@
         "aubade-rondel-ferryman",
         "marrow"
       ],
-      "looks": 1
+      "came": "kept",
+      "on": {
+        "day": 9,
+        "how": "On day 9 Aubade ferried Maren over on the chain flat for the shingle track, as promised.",
+        "read": "Aubade Rondel hauls the flat over on the slack chain"
+      }
     },
     {
       "id": "due-16",
@@ -16639,24 +16654,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 177,
+    "asked": 178,
     "failed": 0,
-    "ms": 266212,
-    "read": 582819,
-    "wrote": 15925,
+    "ms": 267682,
+    "read": 588413,
+    "wrote": 16007,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 110,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T08:50:53.689Z",
-        "kind": "new",
-        "words": "cut small into the dressed face where the gap's edge once stood, is the hook and the pit",
-        "thread": "m78",
-        "so": "what was made at the gap in the old wall"
-      },
       {
         "day": 8,
         "at": "2026-12-16T10:51:23.697Z",
@@ -16890,6 +16897,14 @@
         "words": "Sol gives the question the same unhurried weight she gives a tide hour.",
         "thread": "m47",
         "so": "Aubade will ferry you over but not carry you back"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-17T04:25:03.992Z",
+        "kind": "new",
+        "words": "The second bend follows the foot of a low bank of reed-roots, and there Aubade says, without being asked, that the bank was a full stride further out last spring.",
+        "thread": "m89",
+        "so": "whether the shingle track gets drawn and paid for before dusk"
       }
     ],
     "refused": [
@@ -16954,7 +16969,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 54
+    "new": 55
   },
   "braids": [
     {
@@ -18290,7 +18305,7 @@
         "costed": 3,
         "plain": 26623,
         "kept": 85911,
-        "checked": 2,
+        "checked": 3,
         "read": 171822,
         "midCosted": 2
       }
@@ -21111,7 +21126,8 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 9
+      "seen": 9,
+      "is": "owed"
     }
   ],
   "_caseNo": 90,
@@ -21189,17 +21205,17 @@
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
-    "things": 7,
-    "kept": 4,
+    "things": 8,
+    "kept": 5,
     "broken": 0,
     "now": 0,
     "quiet": 3,
     "dropped": 1,
-    "ms": 11558,
-    "read": 12198,
-    "wrote": 760,
+    "ms": 12866,
+    "read": 15448,
+    "wrote": 854,
     "log": [
       {
         "day": 4,
@@ -21248,17 +21264,24 @@
         "came": "kept",
         "how": "Motet read the sill at the Brine Stair with the door at her back on day 6, asking for the order of what was counted.",
         "words": "Motet Tidewell gave the tally-cord into Sol Tidewell's keeping; the two agreed to carry the count as it stands, Sol counting up to the fourth band and Motet reading the sill, leaving the silence…"
+      },
+      {
+        "day": 9,
+        "text": "Aubade Rondel will ferry Maren over on the next haul so she can walk the shingle track and draw it.",
+        "came": "kept",
+        "how": "On day 9 Aubade ferried Maren over on the chain flat for the shingle track, as promised.",
+        "words": "Aubade Rondel hauls the flat over on the slack chain"
       }
     ]
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 49,
+    "asked": 50,
     "failed": 0,
     "cut": 4,
     "mystery": 39,
     "back": 22,
-    "owed": 5,
+    "owed": 6,
     "mood": 8,
     "same": 14,
     "clues": 30,
@@ -21268,18 +21291,10 @@
     "left": 0,
     "cold": 1,
     "moved": 7,
-    "ms": 1029216,
-    "read": 298745,
-    "wrote": 85701,
+    "ms": 1030551,
+    "read": 307151,
+    "wrote": 85817,
     "log": [
-      {
-        "day": 7,
-        "id": "m24",
-        "ask": "Maren plans to climb the hillside at first light with the stone gap drawn right",
-        "is": "over",
-        "by": "obvious",
-        "beats": 0
-      },
       {
         "day": 7,
         "id": "m57",
@@ -21503,6 +21518,12 @@
         "to": "The Washed Shingle Track",
         "bigger": true,
         "why": "It is its own small matter, soon over, and it resolves without drawing anyone further into the larger story."
+      },
+      {
+        "day": 9,
+        "id": "m90",
+        "ask": "Aubade's bowl and bread waiting at the near winch-post",
+        "is": "owed"
       }
     ],
     "bent": 16,
@@ -21542,6 +21563,25 @@
             "is": "mystery",
             "chars": 1562,
             "clues": 3
+          }
+        ]
+      },
+      {
+        "at": "2026-12-17T04:25:04.200Z",
+        "day": 9,
+        "wrote": 116,
+        "ms": 1335,
+        "asked": 1,
+        "chars": 254,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "owed",
+            "chars": 206,
+            "clues": 0
           }
         ]
       }
@@ -21592,29 +21632,17 @@
     },
     "n": 158,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 159,
-    "asked": 157,
+    "beats": 160,
+    "asked": 158,
     "failed": 0,
-    "ms": 259260,
-    "read": 216913,
-    "wrote": 19678,
-    "up": 30,
+    "ms": 260499,
+    "read": 218843,
+    "wrote": 19757,
+    "up": 31,
     "down": 34,
     "held": 32,
     "talk": 12,
     "moves": [
-      {
-        "day": 6,
-        "id": "sol-tidewell-old-counts",
-        "name": "Sol Tidewell",
-        "was": -5,
-        "by": 0,
-        "now": -5,
-        "want": "the count kept alive through someone who grasps its true purpose",
-        "how": "you held silence and openness, showing readiness to learn the work",
-        "held": "one scene moves them once",
-        "from": "mind"
-      },
       {
         "day": 6,
         "id": "corvane-ledgerlow",
@@ -22088,6 +22116,18 @@
         "now": 4,
         "want": "She wants the closing to prove a mercy and not a fear, and will not ask it aloud",
         "how": "you wrote down the names and places, fixing them in words",
+        "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 9,
+        "id": "aubade-rondel-ferryman",
+        "name": "Aubade Rondel",
+        "was": 5,
+        "by": 1,
+        "now": 6,
+        "want": "“The Washed Shingle Track” to come out well: Draw the shingle track off the far landing for Aubade Rondel: four coin now, a bowl and bread on completion",
+        "how": "you paced the whole shingle track and drew it true, dashed where it failed",
         "held": "",
         "from": "mind"
       }

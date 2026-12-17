@@ -1959,7 +1959,9 @@
       "knownFacts": [],
       "skillsObserved": [],
       "status": "active",
-      "met": 1
+      "met": 1,
+      "sex": "female",
+      "_sexFrom": "read"
     },
     "brin-millbrook-child": {
       "id": "brin-millbrook-child",
@@ -2031,7 +2033,9 @@
       "knownFacts": [],
       "skillsObserved": [],
       "status": "active",
-      "met": 1
+      "met": 1,
+      "sex": "female",
+      "_sexFrom": "read"
     },
     "elder-senna": {
       "id": "elder-senna",
@@ -2215,7 +2219,9 @@
       "domainsSource": "role",
       "met": 1,
       "trueName": "Ravel",
-      "nameUnknown": true
+      "nameUnknown": true,
+      "sex": "female",
+      "_sexFrom": "read"
     },
     "tuning-warden-lower-terrace": {
       "id": "tuning-warden-lower-terrace",
@@ -2325,7 +2331,9 @@
       "domainsSource": "role",
       "met": 4,
       "trueName": "Sennet",
-      "nameUnknown": true
+      "nameUnknown": true,
+      "sex": "male",
+      "_sexFrom": "read"
     },
     "farren": {
       "id": "farren",
@@ -2489,7 +2497,9 @@
       },
       "roleSince": 84,
       "people": "precursor",
-      "peopleSource": "role"
+      "peopleSource": "role",
+      "sex": "none",
+      "_sexFrom": "read"
     },
     "the_awakened_precursor": {
       "id": "the_awakened_precursor",
@@ -2498,7 +2508,9 @@
       "questNote": "a precursor presence now walking the world, bonded to Silas as the one who woke it — a new power loose in the Valley, its intentions its own",
       "history": [],
       "knownFacts": [],
-      "skillsObserved": []
+      "skillsObserved": [],
+      "sex": "none",
+      "_sexFrom": "read"
     }
   },
   "placeMemory": {
@@ -2837,25 +2849,6 @@
       {
         "day": 9,
         "worldDay": 168,
-        "text": "Overseer Grael of the Edge District is spoken of: a daughter who thinks he is a clerk.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "radiant_plateau_edge"
-      },
-      {
-        "day": 9,
-        "worldDay": 168,
-        "text": "The Keeper of the Unsaid has dug in over The Bleeding Grammar.",
-        "tier": "murmur",
-        "section": "world",
-        "figureId": "keeper_the_unsaid",
-        "arcId": "arc_block_bleed",
-        "locationId": "the_stillhold",
-        "placedBy": "figureId"
-      },
-      {
-        "day": 9,
-        "worldDay": 168,
         "text": "Oswin Dray: Oswin struck a standing winter-buy arrangement with two Holdings families and has begun portioning the cellared seed stock into marked sacks for them.",
         "tier": "ambient",
         "section": "world",
@@ -3026,13 +3019,27 @@
         "tier": "event",
         "section": "world",
         "figureId": "the_awakened_precursor"
+      },
+      {
+        "day": 9,
+        "worldDay": 170,
+        "text": "The Radiant Council is stronger than it was — 32 more under it.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 9,
+        "worldDay": 170,
+        "text": "The Harmonic Council is stronger than it was — 28 more under it.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-17T00:12:08.160Z",
+    "lastSharedReadAt": "2026-12-17T03:15:56.962Z",
     "lastTickWorldDay": 170,
     "lastCanonWorldDay": 170,
-    "lastGenCount": 4080,
+    "lastGenCount": 4083,
     "turnsSinceOffer": 6,
     "wantProgress": {
       "elder-senna": {
@@ -9743,7 +9750,7 @@
     "retrievalTried": {
       "the_scouring_hand": 83
     },
-    "updatesToldTo": "2.39.58",
+    "updatesToldTo": "2.40.6",
     "newsLog": [
       {
         "day": 9,
@@ -10501,6 +10508,30 @@
         "worldDay": 170,
         "text": "The game was updated to v2.39.58 — 3 new, 93 fixed, 26 changed.",
         "loggedAt": "2026-12-17T00:12:20.278Z"
+      },
+      {
+        "day": 9,
+        "worldDay": 170,
+        "text": "The Radiant Council is stronger than it was — 32 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-17T03:16:03.394Z"
+      },
+      {
+        "day": 9,
+        "worldDay": 170,
+        "text": "The Harmonic Council is stronger than it was — 28 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-17T03:16:03.394Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.40.6",
+        "worldDay": 170,
+        "text": "The game was updated to v2.40.6 — 4 new, 4 fixed, 3 changed.",
+        "loggedAt": "2026-12-17T03:16:03.394Z"
       }
     ],
     "figureDormant": {
@@ -13134,8 +13165,8 @@
     "stalwart"
   ],
   "actionCount": 257,
-  "updatedAt": 1797466340294,
-  "rev": 310,
+  "updatedAt": 1797477371570,
+  "rev": 315,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14753,7 +14784,8 @@
       "answer": "the absence of things—but he is too slow; the blade reaches him before the sweep completes",
       "scale": "Both nearly the same height, but the stone buildings behind them are vast and plain and dwarf them both to",
       "cost": "His left shoulder and upper arm are burned black and red, wiped clean"
-    }
+    },
+    "cpkccpv9": "A full-body portrait of Cellaceron, a weathered valleyfolk craftsman with long-marked, careworn features, holding a radiant crystal waystaff wreathed in a firefly cloud of glowing nanites, its faceted crystal head humming with sonic…"
   },
   "_promptRows": {
     "character": {
@@ -15184,7 +15216,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -15194,8 +15226,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 32,
+      "grewDay": 9
     },
     "power_harmonic_heights": {
       "known": {
@@ -15204,8 +15238,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 9
     },
     "power_millbrook_council": {
       "known": {
@@ -15230,8 +15266,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 40,
+      "grewDay": 9
     },
     "power_scaffold_court": {
       "known": {
@@ -15280,8 +15318,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 9
     },
     "power_seraphic_orders": {
       "known": {
@@ -15306,8 +15346,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 24,
+      "grewDay": 9
     },
     "power_wayhouse_compact": {
       "known": {
@@ -15316,8 +15358,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 18,
+      "grewDay": 9
     },
     "power_bedrock_assize": {
       "known": {
@@ -15334,8 +15378,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 9
     },
     "power_court_of_the_turned_coat": {
       "known": {
@@ -15344,8 +15390,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 26,
+      "grewDay": 9
     },
     "power_stillhold_calm": {
       "known": {
@@ -15474,8 +15522,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 58,
+      "grewDay": 9
     },
     "power_drowned_crown": {
       "known": {
@@ -15512,8 +15562,10 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 9,
+      "grewDay": 9
     },
     "power_firstsight_barony": {
       "lastVerb": "tax",
@@ -15526,8 +15578,10 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 18,
+      "grewDay": 9
     },
     "power_vacated_custody": {
       "lastVerb": "protect",
@@ -15545,26 +15599,34 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 9
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 9
     },
     "power_the_scouring": {
       "lastVerb": "recruit",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 9
     },
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 14,
+      "grewDay": 9
     },
     "power_hand_of_the_open_figure": {
       "lastVerb": "patrol",
@@ -15573,14 +15635,18 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 9
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 9,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 10,
+      "grewDay": 9
     },
     "power_council_of_mavens": {
       "lastVerb": "patrol",
@@ -15789,5 +15855,6 @@
         "rolled": 9
       }
     }
-  }
+  },
+  "sex": "male"
 }

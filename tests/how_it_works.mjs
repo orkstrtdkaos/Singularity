@@ -47171,6 +47171,35 @@ console.log("\n── §623 · the opening starts at two counted crafts, as the 
     && /your first day taught you more than you can carry yet/.test(fin) && /fades, as a first day's luck does/.test(fin) && /const grandfathered = reconciled\.grandfathered\.filter\(id => abilities\.includes\(id\)\);/.test(fin));
 }
 
+/* ═════ §624 — THE FAMILY FEED HAS SOMETHING TO READ: A GENTLE LINE, NEVER A BARE PLACEHOLDER (CCODE-940, Aevi's P19, F4; Erik, 12-16 15:34) ═════
+ * A family-rated reader's feed was seven of seven "⌁ A charged moment from an intenser scene — softened for your rating.", since Session 3. Erik: "a softened
+ * one-line summary of each moment, never a bare placeholder". The line has to be written by somebody who has read the moment, and the reader's game mustn't be
+ * the one that reads it: the poster's game writes it once, when the player chooses to post, on the cheap model, and it is held to the family's words before it is
+ * kept. A post from before has none, and says whose moment it was and when. */
+console.log("\n── §624 · the family feed has a gentle line for each moment, never a bare placeholder (CCODE-940) ──");
+{
+  const F = await import("../engine/feed.js"), A = rd("app.js"), CL = rd("engine/claude.js"), W = await import("../engine/atwork.js");
+  const posts = [{ id: "a", characterName: "Silas", rating: "R", narration: "He strikes the wolverine down, blood on the snow.", worldDateLabel: "Day 25", location: "the pass", image: "x.png", gentle: "Silas and the wolverine fought in the snow, and Silas came through it." },
+    { id: "b", characterName: "Vell", rating: "PG-13", narration: "The raid went bloody at the gate.", worldDateLabel: "Day 3" }, { id: "c", characterName: "Usnea", rating: "G", narration: "Usnea plants a tree." }];
+  const seen = F.feedForViewer({ posts }, { rating: { preset: "G" } }), [usnea, vell, silas] = seen;
+  check("§624: ⛔ a family reader is shown the gentle line, marked as softened, with none of the poster's prose, place or picture",
+    silas.narration === "⌁ Silas and the wolverine fought in the snow, and Silas came through it." && silas.lensed && silas.image === null && silas.location === null && !seen.some(p => /blood|strikes/.test(p.narration)), JSON.stringify(seen));
+  check("§624: …a post from before there were gentle lines says whose moment it was and when, and the old placeholder is gone; a moment at their rating is shown whole",
+    vell.narration === "⌁ Vell shared a moment from Day 3. It runs harsher than your rating, so it isn't told here." && usnea.narration === "Usnea plants a tree." && !usnea.lensed
+    && !/narration: "⌁ A charged moment/.test(rd("engine/feed.js")));
+  check("§624: the line is asked for only when a reader below the post could see it softened, and the ask has the moment, whose it is, and the family's words",
+    !F.needsGentle({ rating: "G" }) && F.needsGentle({ rating: "PG" }) && F.needsGentle({ rating: "R" }) && !F.needsGentle({})
+    && /Vell's moment, Day 3:[\s\S]*The raid went bloody at the gate\./.test(F.gentleAsk(posts[1]).user) && /young children read[\s\S]*No blood, wounds, killing/.test(F.gentleAsk(posts[1]).system));
+  check("§624: ⛔ what comes back is kept only as one plain line: unquoted, its first line, and never with a harsh or a sexual word in it",
+    F.readGentle('"Vell held the gate with her friends, and it was a long night."\nThe end.') === "Vell held the gate with her friends, and it was a long night."
+    && F.readGentle("Silas killed the wolverine.") === null && F.readGentle("Blood on the snow.") === null && F.readGentle("They were naked in the river.") === null && F.readGentle("") === null && F.readGentle("  \n  ") === null);
+  check("§624: both kinds of post are given their line after the player says yes and before it goes to the family; a slow or a failed ask never holds it up",
+    (A.match(/await withGentleLine\(post\);\n\s*await pushMergedFile\(FEED_PATH,/g) || []).length === 2 && /if \(!needsGentle\(post\)\) return post;/.test(A)
+    && /setTimeout\(\(\) => no\(new Error\("no answer in 12 s"\)\), 12000\)/.test(A) && /catch \(err\) \{ console\.warn\("\[feed\] no gentle line:"/.test(A));
+  check("§624: it is a call of its own on the cheap model, with a small allowance and a name in the row",
+    /"feed-gentle": "claude-haiku-5-5"/.test(CL) && /"feed-gentle": 300/.test(CL) && W.WORKERS["feed-gentle"]?.name === "The gentle line");
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

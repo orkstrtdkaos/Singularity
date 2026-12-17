@@ -63,7 +63,7 @@ import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBett
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
 import { syncReasonWords, whyNot } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
-import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH } from "./engine/feed.js"; // SNG-168 §2: the world feed (post a turn to the family — never canon)
+import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH, needsGentle, gentleAsk, readGentle } from "./engine/feed.js"; // SNG-168 §2: the world feed (post a turn to the family — never canon)
 // ⚠️ `composeImagePrompt` ONLY. I imported `COMPOSED_MAX` beside it and never called it — the
 // importedNeverCalled ratchet caught it on the next run, which is the same "built, shipped, unreachable"
 // family this session has been chasing all day, committed by me while fixing it.
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.61";
+const APP_VERSION = "2.39.62";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -27087,6 +27087,18 @@ function renderGallery() {
 // RATING for the lens), then appends it to the ONE shared feed file via pushMergedFile (merge-safe, concurrent
 // writers never clobber). ⛔ NEVER canon — a feed post never hydrates into anyone's CONTENT (that's the
 // separate shared-canon path). Family-sync only (a shared feed needs the shared repo).
+/** ⛔ CCODE-940 (P19): a post that a family reader may see softened carries a gentle line, written here, once, by the poster's game. It never holds the post up:
+ *  no line in twelve seconds, or one that still reads harsh, and it goes without one. */
+async function withGentleLine(post) {
+  if (!needsGentle(post)) return post;
+  let timer = null;
+  try {
+    const { system, user } = gentleAsk(post);
+    const line = readGentle(await Promise.race([callClaude([{ role: "user", content: user }], { task: "feed-gentle", system }), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer in 12 s")), 12000); })]));
+    if (line) post.gentle = line;
+  } catch (err) { console.warn("[feed] no gentle line:", err?.message); } finally { clearTimeout(timer); }
+  return post;
+}
 async function postTurnToFeed(turn) {
   if (!turn || !syncEnabled() || !character) return;
   // the turn's own image, else the most recent moment/scene image in the gallery (a turn re-rendered via an
@@ -27102,6 +27114,7 @@ async function postTurnToFeed(turn) {
   if (!await askYes(`Post this moment to the family feed?\n\n"${preview}"\n\nThey'll see it lensed to their rating. It never changes anyone's game.`)) return;
   const btn = document.getElementById("post-to-feed"); if (btn) { btn.disabled = true; btn.textContent = "Posting…"; }
   try {
+    await withGentleLine(post);
     await pushMergedFile(FEED_PATH, (remote) => appendFeedPost(remote, post), `feed: ${character.name || character.id} shared a moment`);
     renderPlay(turn, { aside: "📮 Posted to the family feed." });
   } catch (e) {
@@ -29946,6 +29959,7 @@ async function postSessionSynopsis(sessionId, text, caption, span) {
   if (!post) { renderChronicle(); return; }
   const btn = document.getElementById("syn-post"); if (btn) { btn.disabled = true; btn.textContent = "Posting…"; }
   try {
+    await withGentleLine(post);
     await pushMergedFile(FEED_PATH, (remote) => appendFeedPost(remote, post), `feed: ${character.name || character.id} shared a session synopsis`);
     if (raw) { delete raw._synopsisDraft; delete raw._synopsisCaption; delete raw._chapterMode; }
     saveCharacter(character);

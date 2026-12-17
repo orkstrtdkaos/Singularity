@@ -566,14 +566,28 @@ export function lastGiftGate(entity, { currentDay = null, rules = {} } = {}) {
 }
 /** What gives the dead their life back: a draught that heals, put into their hand. Pure. */
 export const savesTheDying = item => !!(item && item.consumable && Number(item.effects?.health) > 0);
-/** Give a dead person at the threshold their hour. `item` is what was put into their hand, if anything; when it heals, they live
- *  (`averted`). Otherwise the hour is recorded on their death (`deathState.lastGift`) and the death stands. Mutates the entity, as
- *  `resolveRetrieval` does; the caller removes the item. */
-export function giveLastGift(entity, { currentDay = null, rules = {}, by = null, act = null, item = null } = {}) {
+/* ✅ CCODE-948 — THE HOUR IS ANY ACT, AND A SKILL CAN SAVE THEM TOO (ERIK, 2026-12-16, Aevi's Q50: "dont' put a limit on the last gift action... by itself it doesn't
+ * avoid death, but it allows an action to do so... you have to have the right equipment or a skill though... so it's not gauranteed"). Only a draught saved them;
+ * now a healing craft of their own can, rolled as that craft is always rolled, and a failed roll is their hour spent. */
+/** What the hour can be turned to, from the craft's `grantsAction.saves`: "item:heal", a thing that heals put into their hand (`savesTheDying`); "craft:<verb>", a craft
+ *  of their own that does that verb of the function vocabulary (`heal` for Last Gift: "mend a living thing's wounds"). Pure. */
+export function savesBy(grants) { const s = [].concat(grants?.saves ?? []).map(String); return { item: s.includes("item:heal"), verbs: s.filter(x => x.startsWith("craft:")).map(x => x.slice(6).toLowerCase()).filter(Boolean) }; }
+/** Is this battle skill (a sheet's craft, with its `function` verb) one that can turn their death back? Pure. */
+export const healsTheDying = (skill, verbs = ["heal"]) => verbs.includes(String(skill?.function || "").toLowerCase());
+/** ⛔ THE DEAD HAVE NO ENERGY (Erik's second ruling, 20:39: "when you die you lose all your energy, so it would be difficult to get enough to cast a skill on yourself.
+ *  perhaps other items could give you a boost enough to do it"). A craft of their own is paid for only by what was put into their hand: something taken that restores
+ *  at least the craft's cost. Taking it and casting are the one action, as drinking the draught is. Somebody else's healing, cast on them, saves nobody. Pure. */
+export const paysForCraft = (item, cost) => !!(item && item.consumable && Number(item.effects?.energy) >= Math.max(1, Number(cost) || 0));
+/** Give a dead person at the threshold their hour. `item` is what was put into their hand, if anything; when it heals, they live (`averted`). `craft` is a healing
+ *  craft of their own turned on their death, as `{ name, chance, roll }` (the caller rolls it): it saves them when the roll is within the chance. Otherwise the hour is
+ *  recorded on their death (`deathState.lastGift`) and the death stands. Mutates the entity, as `resolveRetrieval` does; the caller removes the item. */
+export function giveLastGift(entity, { currentDay = null, rules = {}, by = null, act = null, item = null, craft: turned = null } = {}) {
   const g = lastGiftGate(entity, { currentDay, rules });
   if (!g.ok) return g;
-  const gift = { day: currentDay, by: by || null, act: act ? smartClamp(String(act), 160) : null, item: item ? (item.customName || item.name || null) : null };
-  if (!savesTheDying(item)) { entity.deathState = { ...(entity.deathState || {}), lastGift: gift }; return { ok: true, averted: false, gift }; }
+  const healed = savesTheDying(item), clamp = (n, d) => Math.max(0, Math.min(100, Math.round(Number.isFinite(Number(n)) ? Number(n) : d)));
+  const c = !healed && turned?.name ? { name: String(turned.name), chance: clamp(turned.chance, 0), roll: Math.max(1, clamp(turned.roll, 100)) } : null;   // `turned`, not `craft`: §182 reads `craft.x` as a field of a craft's definition
+  const gift = { day: currentDay, by: by || null, act: act ? smartClamp(String(act), 160) : null, item: item ? (item.customName || item.name || null) : null, ...(c ? { craft: c.name, rolled: c.roll, chance: c.chance } : {}) };
+  if (!healed && !(c && c.roll <= c.chance)) { entity.deathState = { ...(entity.deathState || {}), lastGift: gift }; return { ok: true, averted: false, gift }; }
   entity.status = "active";
   entity.deathAverted = { ...gift, cause: entity.deathState?.cause || null };
   delete entity.deathState;

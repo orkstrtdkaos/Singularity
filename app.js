@@ -105,7 +105,7 @@ import { bakeEarthRGB, earthCityLights, EARTH_BAKE } from "./engine/earth.js";  
 import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels, placesUnder } from "./engine/worldmap.js";
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
 import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, withinTheStartingCap, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
-import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
+import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor, npcGear } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { applyLadderGrants, applyLadderBonuses, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
 import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, keepItsSeeming, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
@@ -145,7 +145,7 @@ import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml }
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
-import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
+import { planJob, craftOdds, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
 import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dropJob, detachedFrom, offerDays, goneLine } from "./engine/jobstate.js";   // CCODE-420 · CCODE-431
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
@@ -230,7 +230,7 @@ import { capabilityMenu, resolveTier } from "./engine/capabilities.js";
 // from smoke.mjs: work banked, nothing advanced it, and `PROJECT_TICKS` was the one INERT verdict in the
 // effect audit. A threshold nothing counts toward is a duration that never elapses.
 import { tickAllProjects, openProject, projectProgress, interruptProject, resumeProject, sabotageProject, inheritProject } from "./engine/projects.js";   // CCODE-295: the four verbs the content already depends on
-import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
+import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying, savesBy, healsTheDying, paysForCraft } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
 import { deathDepth, DEATH_DEPTH_NAMES } from "./engine/death.js";   // §48.7: a raising reads the depth it is reaching into, and names it in the note
 import { enterUndeath, raiseOdds } from "./engine/undeath.js";       // §48: the OTHER road — `retrieve` brings them back to life, `raise` does not
 import { alliesOf } from "./engine/combatants.js"; // CCODE-276: the roster the party block renders
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.4";
+const APP_VERSION = "2.40.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15306,22 +15306,41 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         // ✅ CCODE-945 (ERIK, 12-16: "last gift should let a recently dead person do something too... such as drink a healing potion and
         // avoid death"). The craft must be the character's, and one that grants the dying an action (`mechanic.grantsAction`). Rank 1 gives
         // one person their hour in a beat; from rank 2 (Gathered Hour) everyone dying in the scene, up to this loop's three.
+        // ✅ CCODE-948 (ERIK, 12-16, Aevi's Q50: "dont' put a limit on the last gift action... you have to have the right equipment or a skill though... so it's not
+        // gauranteed"). The hour is any act. It turns death back when that act can, by what the craft's `grantsAction.saves` names: a healing thing in their hand, the
+        // character's or one written as theirs, or a healing craft of their own, rolled as it is always rolled (`craftOdds`) against a death that opposes as somebody
+        // of their own level does (`jobOpposition`). A failed roll is their hour spent. ⛔ Erik's second ruling (20:39): the dead have no energy, so the craft is paid for
+        // by what was put into their hand, an item that restores at least its cost (`paysForCraft`), taken in the same action; and nobody else's healing saves them.
         const say = s => { character._deathNotes = [...(character._deathNotes || []).slice(-2), s]; };
         const gab = fullCatalog()[String(op.abilityId || "last_gift")];
         const gown = gab?.mechanic?.grantsAction ? (character.abilities || []).find(x => x.abilityId === gab.id) : null;
         if (!gown) { say(`${ent.name || who} is not given an hour: that takes a craft like Last Gift, and the character has none`); continue; }
         if (hoursGiven >= ((gown.level || 1) >= 2 ? 3 : 1)) { say(`${ent.name || who} waits: ${gab.name} gives one hour at a time until its second rank`); continue; }
-        // ⛔ THE DRAUGHT IS THE CHARACTER'S, PUT INTO THE DEAD HAND. `removeItem`, never `consumeItem`: that would heal the one who gave it.
-        const held = op.item ? findItem(character, String(op.item)) : null;
-        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: savesTheDying(held) ? held : null });
+        // ⛔ THE DRAUGHT IS THE CHARACTER'S, PUT INTO THE DEAD HAND, OR ONE WRITTEN AS THEIRS. `removeItem`, never `consumeItem`: that would heal the one who gave it.
+        const can = savesBy(gab.mechanic.grantsAction), name = ent.name || who;
+        const held = op.item ? findItem(character, String(op.item)) : null, own = !held && op.item ? kitOfTheDead(who, ent).find(i => namesMatch(i.name || "", String(op.item)) || i.id === op.item) || null : null;
+        const item = can.item && savesTheDying(held || own) ? held || own : null;
+        let craft = null, noCraft = "", paid = null;
+        if (!item && op.craft && can.verbs.length) {   // ⛔ A CRAFT OF THEIR OWN, from the sheet play builds them, and never one that does not heal
+          const sheet = opposerFor(who), heals = (sheet?.skills || []).filter(s => healsTheDying(s, can.verbs));
+          const odds = s => craftOdds(sheet.sheet, s, { rules: CONTENT.rules, opposed: jobOpposition(sheet.level, CONTENT.rules), source: "their own death" }).chance;
+          const sk = heals.find(s => namesMatch(s.name || "", String(op.craft)) || s.id === op.craft) || heals.sort((a, b) => odds(b) - odds(a))[0] || null;
+          const cost = sk ? (() => { try { return effectiveEnergyCost(fullCatalog()[sk.id] || {}, { level: sheet.level, abilities: sheet.abilities }, CONTENT.rules); } catch { return CONTENT.rules?.energy?.defaultActionCost ?? 5; } })() : 0;
+          const given = held || own, skName = sk ? sk.name || sk.id : "";
+          if (!sk) noCraft = ` (${name} holds no craft of their own that heals)`;
+          else if (!paysForCraft(given, cost)) noCraft = given ? ` (the ${given.customName || given.name} gives ${Number(given.effects?.energy) || 0} energy, and ${skName} takes ${cost}: the dead have none of their own)` : ` (${name} has no energy for ${skName}: the dead have none, and nothing that restores it was put into their hand)`;
+          else { paid = given; craft = { name: skName, chance: odds(sk), roll: Math.floor(Math.random() * 100) + 1 }; }
+        }
+        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: item || paid, craft });
         if (!res.ok) { say(res.why); continue; }
         hoursGiven++;
-        if (res.averted) {
-          removeItem(character, held.customName || held.name, 1);
-          say(`${ent.name || who} drinks the ${res.gift.item} with the hour ${gab.name} gave them, and does not die`);
-        } else {
-          const why = held ? ` (the ${held.customName || held.name} would not have saved them)` : op.item ? ` (the character has no ${smartClamp(String(op.item), 40)} to give)` : "";
-          say(`${ent.name || who} is given their hour${res.gift.act ? `: ${res.gift.act}` : ""}${why}. The death stands`);
+        const used = item || paid;   // taken: drunk to live, or to pay for the craft, which is spent whether the craft holds or not
+        if (used) { if (used === held) removeItem(character, held.customName || held.name, 1); else spendFromKit(ent, own); }
+        if (res.averted && item) say(`${name} drinks the ${res.gift.item} with the hour ${gab.name} gave them, and does not die`);
+        else if (res.averted) say(`${name} takes the ${res.gift.item} and turns ${res.gift.craft} on their own death with the hour ${gab.name} gave them (${res.gift.rolled} against ${res.gift.chance}%), and does not die`);
+        else {
+          const tried = held || own, why = craft ? ` (they take the ${res.gift.item}, and ${res.gift.craft}, ${res.gift.rolled} against ${res.gift.chance}%: it did not hold)` : noCraft || (tried ? ` (the ${tried.customName || tried.name} would not have saved them)` : op.item ? ` (there is no ${smartClamp(String(op.item), 40)} to give them)` : "");
+          say(`${name} is given their hour${res.gift.act ? `: ${res.gift.act}` : ""}${why}. The death stands`);
         }
       } else if (kind === "retrieve") {
         // ⛔ RANK GATES THE REACH, and REFUSED IS NOT FAILED. A failure sinks them and can seal them, so a
@@ -16437,6 +16456,19 @@ function againstOf(c) {
 function helperGear(helper) { try { return equipmentBonus(helper.body, helper.action?.tags || [], CONTENT.rules, helper.action?.attribute).bonus || 0; } catch { return 0; } }
 /** Their body for the dice: the one their work and a job roll (`jobPersonFor`). */
 function opposerFor(id) { try { return jobPersonFor(character, id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { return null; } }
+/** ✅ CCODE-948 — WHAT A DEAD PERSON CARRIES THAT IS WRITTEN AS THEIRS: their record's items and gear, as `npcGear` reads them, and never the ordinary kit it gives
+ *  everybody with nothing written (`npcStanding.defaultLoadout`, which holds a healing draught). That kit is rebuilt each time it is read, so its draught is never
+ *  drunk: it would turn back every death of the first day, and Erik's "it's not guaranteed" with it. */
+function kitOfTheDead(who, ent) {
+  const a = CONTENT.npcs?.[who] || {}, list = (x) => (Array.isArray(x) ? x : []);
+  try { return npcGear({ inventory: [...list(a.inventory), ...list(ent?.inventory)], gear: [...list(a.gear), ...list(ent?.gear)] }, { items: CONTENT.items || null, cfg: {} }); } catch { return []; }
+}
+/** …and one they drank is gone from them, where it is written on their record here. What is authored in content cannot be, and a death is given one hour. */
+function spendFromKit(ent, item) {
+  if (!item || !Array.isArray(ent?.inventory)) return;
+  const i = ent.inventory.findIndex(x => [typeof x === "string" ? x : x?.item || x?.id, x?.name].filter(Boolean).some(k => k === item.id || k === item.name));
+  if (i >= 0) ent.inventory.splice(i, 1);
+}
 /** ⛔ CCODE-924 — the hour on the world clock, as one number (`clockHours`): what a craft that is up is timed by. */
 function nowHours() { try { return clockHours(character.clock); } catch { return 0; } }
 /** The tables a ward is read with: the loaded damage families (CCODE-282) and the craft mechanics its hours come from. */

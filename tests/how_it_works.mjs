@@ -47352,16 +47352,16 @@ console.log("\n── §629 · Last Gift reaches the recently dead, and a healin
     /const gown = gab\?\.mechanic\?\.grantsAction \? \(character\.abilities \|\| \[\]\)\.find\(x => x\.abilityId === gab\.id\) : null;/.test(arm)
     && /if \(hoursGiven >= \(\(gown\.level \|\| 1\) >= 2 \? 3 : 1\)\)/.test(arm) && /let hoursGiven = 0;/.test(A));
   check("§629: ⛔ the draught is the character's, taken from their pack and not drunk by them: `removeItem`, never `consumeItem`, and only when it saved someone",
-    /const held = op\.item \? findItem\(character, String\(op\.item\)\) : null;/.test(arm) && /item: savesTheDying\(held\) \? held : null/.test(arm)
-    && /if \(res\.averted\) \{\n\s*removeItem\(character, held\.customName \|\| held\.name, 1\);/.test(arm) && !/consumeItem\(/.test(arm));
+    /const held = op\.item \? findItem\(character, String\(op\.item\)\) : null/.test(arm) && /const item = can\.item && savesTheDying\(held \|\| own\) \? held \|\| own : null;/.test(arm)
+    && /if \(used === held\) removeItem\(character, held\.customName \|\| held\.name, 1\); else spendFromKit\(ent, own\);/.test(arm) && !/consumeItem\(/.test(arm));
   check("§629: the storyteller is told the op and its two fields, and that the engine decides whether the draught saves them",
     /"op": "hold \| slow \| retrieve \| release \| raise \| last_gift"/.test(G) && /"act": "last_gift only: what they do with their hour"/.test(G)
-    && /LAST GIFT gives someone at the threshold \(dead a day or less\) one action: emit deathOps op "last_gift"/.test(G));
+    && /LAST GIFT gives someone at the threshold \(dead a day or less\) one action, whatever they choose: emit deathOps op "last_gift"/.test(G));
   // the craft
   const lg = JSON.parse(rd("content/packs/core/abilities/reach_death_life.json")), arr = Array.isArray(lg) ? lg : (lg.abilities || Object.values(lg)), gift = arr.find(x => x && x.id === "last_gift");
   const S = JSON.parse(rd("schemas/ability.schema.json")).properties.mechanic.properties.grantsAction;
   check("§629: ⛔ Last Gift declares it, the schema knows the field, the proposal is gone, and its words no longer say it cannot save anyone",
-    gift?.mechanic?.grantsAction?.reach === "threshold" && gift.mechanic.grantsAction.saves === "healing" && gift.mechanic._grantsAction_PROPOSED === undefined && !!S
+    gift?.mechanic?.grantsAction?.reach === "threshold" && [].concat(gift.mechanic.grantsAction.saves).includes("item:heal") && gift.mechanic._grantsAction_PROPOSED === undefined && !!S
     && ![gift.description, gift.notFor, gift.plainly, gift.tree[0].grants, gift.tree[0].cannot].some(t => /postpone death|end comes on time/.test(t)) && /healing draught/.test(gift.tree[0].grants) && /healing draught/.test(gift.plainly));
 }
 
@@ -47480,6 +47480,60 @@ console.log("\n── §631 · arrivals (CCODE-947) ──");
     && /postEvent\(a, \{ by: me\.id, text: e\.text, at: e\.at, now: e\.now, arrival: e\.arrival, came: e\.came \}\)/.test(A)
     && /&& !doorOpen\(sharedScene, new Date\(\)\.toISOString\(\), arrivalQuiet\(\)\)\) await tellTheRound\(\);/.test(A) && /grace: tellerGrace\(\), quiet: arrivalQuiet\(\) \}/.test(A)
     && PJ.arrivalQuietSeconds === 15 && /arrivalQuietSeconds/.test(PJ._doc));
+}
+
+/* ═════ §632 — LAST GIFT: THE HOUR IS ANY ACT, AND A HEALING CRAFT OF THEIR OWN CAN SAVE THEM (CCODE-948; Erik's ruling, Aevi's Q50) ═════
+ * Erik, 12-16: "dont' put a limit on the last gift action... by itself it doesn't avoid death, but it allows an action to do so... you have to have the right equipment
+ * or a skill though... so it's not gauranteed." Only a draught from the giver's pack saved them. Now a draught they carried can too, and so can a healing craft of their
+ * own, rolled as that craft is always rolled: a failed roll is their hour spent. His second ruling, 20:39: "when you die you lose all your energy... perhaps other items
+ * could give you a boost enough to do it." So the craft is paid for by an item that restores energy, put into their hand; nobody else's healing saves them. */
+console.log("\n── §632 · Last Gift: any act, and a healing craft of their own can save them (CCODE-948) ──");
+{
+  const D = await import("../engine/death.js"), J = await import("../engine/jobs.js"), NS = await import("../engine/npcsheet.js");
+  const lg = JSON.parse(rd("content/packs/core/abilities/reach_death_life.json")), all = Array.isArray(lg) ? lg : (lg.abilities || Object.values(lg)), gift = all.find(x => x && x.id === "last_gift");
+  const can = D.savesBy(gift.mechanic.grantsAction);
+  check("§632: the craft names what can save them: a thing that heals, and a craft of their own that does the vocabulary's `heal`; `restore` (a condition) and `mend` (a thing) are not wounds",
+    can.item && can.verbs.join() === "heal" && D.healsTheDying({ function: "heal" }) && !D.healsTheDying({ function: "restore" }) && !D.healsTheDying({ function: "mend" })
+    && D.savesBy({ saves: "item:heal" }).verbs.length === 0 && !D.savesBy({}).item, JSON.stringify(can));
+  const dead = () => ({ id: "x", name: "Mira", status: "dead", priorRaisings: 0, deathState: { diedDay: 10, bodyStatus: "intact", sealed: false, depthOverride: null, cause: "a blade" } });
+  const a = dead(), ra = D.giveLastGift(a, { currentDay: 10, act: "presses her hands to the wound", craft: { name: "Field Surgery", chance: 60, roll: 41 } });
+  const b = dead(), rb = D.giveLastGift(b, { currentDay: 10, act: "presses her hands to the wound", craft: { name: "Field Surgery", chance: 60, roll: 61 } });
+  check("§632: ⛔ a healing craft of their own, turned on their death: within its chance they live; past it the hour is spent, the death stands, and it is not rolled again",
+    ra.averted && a.status === "active" && a.deathAverted?.craft === "Field Surgery" && a.deathAverted?.rolled === 41 && a.deathAverted?.chance === 60 && !a.deathState
+    && rb.ok && !rb.averted && b.status === "dead" && b.deathState.lastGift?.craft === "Field Surgery" && b.deathState.lastGift?.rolled === 61
+    && !D.giveLastGift(b, { currentDay: 10, craft: { name: "Field Surgery", chance: 99, roll: 1 } }).ok, JSON.stringify([ra, rb]));
+  const c = dead(), rc = D.giveLastGift(c, { currentDay: 10, item: { name: "Healing Draught", consumable: true, effects: { health: 8 } }, craft: { name: "Field Surgery", chance: 10, roll: 99 } });
+  check("§632: a draught in hand is not gambled on a roll: with one, the craft is not rolled at all", rc.averted && !rc.gift.craft && rc.gift.item === "Healing Draught", JSON.stringify(rc));
+  check("§632: ⛔ the dead have no energy: their craft is paid for only by something taken that restores its cost; a healing draught, a charm or too little does not pay",
+    D.paysForCraft({ name: "Dried Rations", consumable: true, effects: { energy: 15 } }, 10) && D.paysForCraft({ name: "Waterskin", consumable: true, effects: { energy: 10 } }, 10)
+    && !D.paysForCraft({ name: "Waterskin", consumable: true, effects: { energy: 10 } }, 11) && !D.paysForCraft({ name: "Healing Draught", consumable: true, effects: { health: 8 } }, 1)
+    && !D.paysForCraft({ name: "Charm", effects: { energy: 20 } }, 1) && !D.paysForCraft(null, 1));
+  // ── a real healer, built as play builds them ──
+  const { loadContentHeadless } = await import("./headless_content.mjs");
+  const C = await loadContentHeadless();
+  const healer = Object.keys(C.npcs).map(id => { try { return J.jobPersonFor({ name: "x", npcRegistry: {} }, id, { content: C, worldDay: 40 }); } catch { return null; } }).find(p => p && p.skills.some(s => D.healsTheDying(s)));
+  const sk = healer?.skills.find(s => D.healsTheDying(s)), odds = sk ? J.craftOdds(healer.sheet, sk, { rules: C.rules, opposed: J.jobOpposition(healer.level, C.rules), source: "their own death" }) : null;
+  check("§632: ⛔ a person written in the packs has a healing craft to turn on their own death, and its chance is that craft's own dice: neither nothing nor certain",
+    !!sk && odds.chance > 0 && odds.chance < 100, healer ? `${healer.name}: ${sk?.name} ${odds?.chance}` : "no healer found");
+  // ── the kit ──
+  const hasDraught = (k) => k.some(i => D.savesTheDying(i));
+  check("§632: ⛔ the ordinary kit given to everybody unwritten holds a healing draught, so it is not what they carried: only what is written on them is",
+    hasDraught(NS.npcGear({}, { items: C.items, cfg: C.rules.npcStanding || {} })) && !hasDraught(NS.npcGear({}, { items: C.items, cfg: {} }))
+    && hasDraught(NS.npcGear({ inventory: ["healing_draught"] }, { items: C.items, cfg: {} })));
+  // ── the wiring ──
+  const A = rd("app.js"), G = rd("engine/gm.js"), arm = A.slice(A.indexOf('} else if (kind === "last_gift") {'), A.indexOf('} else if (kind === "retrieve") {'));
+  check("§632: ⛔ the op takes a craft beside the item: only one that heals, from the dead one's own sheet, rolled on `craftOdds` against a death of their own level",
+    /const sheet = opposerFor\(who\), heals = \(sheet\?\.skills \|\| \[\]\)\.filter\(s => healsTheDying\(s, can\.verbs\)\);/.test(arm)
+    && /craftOdds\(sheet\.sheet, s, \{ rules: CONTENT\.rules, opposed: jobOpposition\(sheet\.level, CONTENT\.rules\), source: "their own death" \}\)\.chance/.test(arm)
+    && /roll: Math\.floor\(Math\.random\(\) \* 100\) \+ 1/.test(arm) && /giveLastGift\(ent, \{ currentDay: day, rules: CONTENT\.rules, by: character\.name \|\| "you", act: op\.act \|\| null, item: item \|\| paid, craft \}\)/.test(arm));
+  check("§632: ⛔ …and only once what was put into their hand pays its cost (`effectiveEnergyCost`, their own level and rank); what was taken is spent whether the craft holds or not",
+    /effectiveEnergyCost\(fullCatalog\(\)\[sk\.id\] \|\| \{\}, \{ level: sheet\.level, abilities: sheet\.abilities \}, CONTENT\.rules\)/.test(arm) && /else if \(!paysForCraft\(given, cost\)\) noCraft = /.test(arm)
+    && /const used = item \|\| paid;/.test(arm) && /if \(used\) \{ if \(used === held\) removeItem\(character, held\.customName \|\| held\.name, 1\); else spendFromKit\(ent, own\); \}/.test(arm));
+  check("§632: ⛔ their own draught comes from what is written on them (`cfg: {}`, no ordinary kit), and is gone from their record once drunk",
+    /function kitOfTheDead\(who, ent\) \{[\s\S]{0,400}\{ items: CONTENT\.items \|\| null, cfg: \{\} \}\)/.test(A) && /function spendFromKit\(ent, item\)/.test(A) && /else spendFromKit\(ent, own\);/.test(arm));
+  check("§632: the storyteller may name a craft, is told the act is theirs to choose and that a craft is rolled and can fail; the schema takes the list",
+    /one action, whatever they choose/.test(G) && /The dead have no energy, so a craft also needs "item"/.test(G) && /Somebody else's healing saves nobody\./.test(G) && /"craft": "last_gift only: a healing craft of the dead one's own, turned on their death"/.test(G) && /a craft is rolled, and can fail/.test(G)
+    && JSON.parse(rd("schemas/ability.schema.json")).properties.mechanic.properties.grantsAction.properties.saves.type === "array" && /healing craft of their own/.test(gift.plainly));
 }
 
 /* ══════════ REPORT ══════════ */

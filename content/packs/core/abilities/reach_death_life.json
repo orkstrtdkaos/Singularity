@@ -922,13 +922,13 @@
     "restore"
    ],
    "narrationHints": "At the very edge, the dying are given one clear hour — lucid, painless, theirs.",
-   "description": "Grant the dying, or someone dead a day or less, one lucid, painless hour to say and do what remains. If what they reach for is a healing draught, they live — the co-firing craft, life and death held together in mercy.",
+   "description": "Grant the dying, or someone dead a day or less, one lucid, painless hour to say and do what remains. If what they do can heal them, they may live: a draught in their hand, or a healing craft of their own. The co-firing craft, life and death held together in mercy.",
    "notFor": "Holding off death by itself: only what they do with the hour turns it back. The dead past their first day. Forcing lucidity on the unwilling.",
    "tree": [
     {
      "rank": 1,
      "name": "Last Gift",
-     "grants": "The dying get one action they had run Out of — clear, painless, and theirs. A name, a testimony, a thing put into the right hand, a working completed by someone who will not see it work. Or a healing draught, drunk, and then they do not die. They know what is happening and they are not afraid of it.",
+     "grants": "The dying get one action they had run Out of — clear, painless, and theirs. A name, a testimony, a thing put into the right hand, a working completed by someone who will not see it work. Or a healing draught, drunk, and then they do not die. Or a healing craft of their own, turned on their death, if it holds. They know what is happening and they are not afraid of it.",
      "cannot": "Does not hold off death by itself: the hour is theirs, and only what they do with it can turn death back. Reaches the dead of a day or less, once for each death.",
      "harmRung": "none",
      "functions": [
@@ -980,8 +980,8 @@
     "targets": 1,
     "note": "T-IV, lethal rung, SOCIAL attribute — the only social craft in rootkin",
     "_worthIt_20260830": "⛔ ERIK 2026-08-30: 'WE NEED A GOOD PASS OF “IS THIS WORTH IT” FOR THE PRIMARY EFFECT OF A SKILL — as a side effect, giving someone a painless interval is nice, BUT NOT WHAT MAKES IT A MECHANIC.' ⚠️ HE IS RIGHT AND THE NUMBERS SHOWED IT: this was a `bolster` with `magnitude: 6` — it STRENGTHENED a person who is about to stop existing, which is a number that does nothing. ✅ THE PRIMARY EFFECT IS NOW MECHANICAL: THE DYING GET AN ACTION THEY WOULD NOT HAVE HAD. A last testimony, a name spoken, a thing handed over, a working completed, a door unbarred — and at r2 a whole field of them at once. ⛔ THAT IS WORTH L4 AND e9: it is the only craft in the game that buys a turn from someone who has run out. ⚠️ The painless interval remains and is now the FLAVOUR of the mechanic rather than the whole of it.",
-    "grantsAction": { "reach": "threshold", "once": "per death", "saves": "healing" },
-    "_grantsActionBuilt": "✅ CCODE-945 (ERIK, 2026-12-16: 'last gift should let a recently dead person do something too... such as drink a healing potion and avoid death... that's what would make the skill useful as well as a beautiful narrative skill.'). Aevi's `_grantsAction_PROPOSED` is now `grantsAction`, declared in the schema and read by `giveLastGift` (engine/death.js) through deathOps op \"last_gift\": the dead of a day or less get one action, once for each death, and a healing draught put into their hand saves them. ⚠️ The words below said \"does not postpone death\" and were changed to his ruling; Aevi may want them in her own voice."
+    "grantsAction": { "reach": "threshold", "once": "per death", "saves": ["item:heal", "craft:heal"] },
+    "_grantsActionBuilt": "✅ CCODE-945 (ERIK, 2026-12-16: 'last gift should let a recently dead person do something too... such as drink a healing potion and avoid death... that's what would make the skill useful as well as a beautiful narrative skill.'). Aevi's `_grantsAction_PROPOSED` is now `grantsAction`, declared in the schema and read by `giveLastGift` (engine/death.js) through deathOps op \"last_gift\": the dead of a day or less get one action, once for each death, and a healing draught put into their hand saves them. ⚠️ The words below said \"does not postpone death\" and were changed to his ruling; Aevi may want them in her own voice. ✅ CCODE-948 (ERIK, 12-16, Aevi's Q50: \"you have to have the right equipment or a skill though... so it's not gauranteed\"): `saves` is a list, and a healing craft of the dead one's own can turn their death back too, rolled as it always is; a draught can be one they carried. Aevi's words to follow."
    },
    "rankDeltas": [
     {
@@ -1006,7 +1006,7 @@
      "class": "hard"
     }
    ],
-   "plainly": "A social/investigate action. A dying being gets one clear action they would not have had — lucid, unhurried, and free of pain: a testimony, a name, a thing handed over, a working finished, a door unbarred. Rated 6 of 10, about an hour. Rank 2 gives it to everyone dying in a room or a field at once, so none of them ends alone or unheard. If what is put into their hand is a healing draught, they drink it and live. It reaches the dead of a day or less, once for each death.",
+   "plainly": "A social/investigate action. A dying being gets one clear action they would not have had — lucid, unhurried, and free of pain: a testimony, a name, a thing handed over, a working finished, a door unbarred. Rated 6 of 10, about an hour. Rank 2 gives it to everyone dying in a room or a field at once, so none of them ends alone or unheard. A healing draught in their hand, given or their own, saves them. So can a healing craft of their own, if its roll holds. It reaches the dead of a day or less, once for each death.",
    "upkeep": {
     "prepHours": 0,
     "note": "⚠️ COOLDOWN REMOVED (Erik), same reason. A rootkin T4 capstone that ends a life is limited by who can reach it and by what using it does to them — not by a calendar."

@@ -444,11 +444,11 @@
     },
     "grantsAction": {
      "type": "object",
-     "description": "✅ CCODE-945 — the craft gives someone who has run out one action of their own. `reach`: whom it reaches (\"threshold\": the dying and the dead of a day or less). `once`: how often (\"per death\"). `saves`: what in that action turns death back (\"healing\": a draught that heals, put into their hand). Read by `giveLastGift` (engine/death.js) through deathOps op \"last_gift\".",
+     "description": "✅ CCODE-945 — the craft gives someone who has run out one action of their own. `reach`: whom it reaches (\"threshold\": the dying and the dead of a day or less). `once`: how often (\"per death\"). `saves`: what in that action can turn death back (\"item:heal\": a thing that heals, put into their hand; \"craft:<verb>\": a craft of their own that does that verb, rolled; CCODE-948). Read by `giveLastGift` (engine/death.js) through deathOps op \"last_gift\".",
      "properties": {
       "reach": { "type": "string", "enum": ["threshold"] },
       "once": { "type": "string", "enum": ["per death"] },
-      "saves": { "type": "string", "enum": ["healing"] }
+      "saves": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^(item:heal|craft:[a-z_]+)$" } }
      },
      "additionalProperties": false
     },

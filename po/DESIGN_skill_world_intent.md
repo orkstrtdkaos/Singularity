@@ -291,3 +291,19 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 - **Spelling.** "Hero", not "Heroe" (my code cut the s off "Heroes"). "Re-center". "Storeys" is in a craft's own text in the catalog; see Q60.
 - **Portraits and sex.** The records have it; the words sent did not carry it for 77 of 178. That is the game's first-portrait wording, and it is Q60.
 
+---
+
+## 16. Erik on prototype 8, and prototype 9 [A, 12-17]
+
+**[E] 12-17 17:29:** "i'm ok with British spelling. have the arc threads sheen along the whole arc in the direction they're moving with the speed of the light sheen indicating how fast. put an arcs on off button in place. deconflict their positions. The bleeding grammar and the widening as example." On the held-back portraits: only Veyra is questionable; the rest are fine. "we should bring all poles up to the same treatment level as the best of the ones we've spent time on, like the Seraphic's."
+
+**What prototype 9 does:**
+
+- **Arc threads** carry a sheen down their whole length, from the arc toward each people it pulls on. Its speed is the arc's own pace, read from the game's word for it: The Glare ("bright and rising") runs fastest, The Disagreement ("the oldest clock") barely moves. The pace is on the arc's card.
+- **Arcs: on / off**, a button in the whole-world view.
+- **Arcs are kept apart.** Arcs in the same half of the glass push round until none is nearer than about half the island's radius to another. The Bleeding Grammar and The Widening no longer overlap.
+- **Every people has its own scene now.** Fifteen new ones: Somatics (pulsing pools, wrestlers, columns, a giant at rest), Churnfolk (ground that changes colour, serpents, things with too many eyes), Lattice-Cities (ruled blocks in tiers, surveyors, clockwork hounds, the crystal tower), Numinous (shrines, pilgrims in file, rising lights, aurora), Threnodists (rain, mourners, the singing pool), Syllogists (stones in the air on a chain of light with a spark stepping along it, owls, the white temple), Veilwrights (gauze, mirrors, masked folk, moths), Verists (white pillars, open-handed witnesses, hawks, the shaft of light), Abyssal Choir (contract stalls, staked chains, horned brokers, embers), Masons (the scales, cranes lifting blocks, terraces, stone oxen), Figurists (shapes turning over floating islands, paper birds, dreamers, the carved cloud), Horizon-Walkers (waystation towers, caravans on the road, walkers with packs, the bridge off the edge with lights travelling it), Hourkeepers (clock faces in the ground, hourglass golems, the great clock), Unmakers (walls shedding pieces, wreckers with long hammers, the mountain coming apart), Wrights (scaffolds, forges where pieces gather, the great anvil and the smith-giant).
+- **These fifteen are a first pass.** Each has four kinds of thing. The Seraphic plate has more, and a hidden side, and its own weather. Bringing all twenty-four to that level is the next work, a few peoples a round.
+- **Twelve portraits are back in** (Erik cleared them). Veyra's and Lissome's stay out.
+- The button reads "Reset view".
+

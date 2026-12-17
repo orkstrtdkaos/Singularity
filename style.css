@@ -2902,3 +2902,13 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .at-work .work-failed { border-color: var(--danger); }
 @keyframes work-lit { 0%, 100% { box-shadow: 0 0 0 0 transparent } 50% { box-shadow: 0 0 0 2px var(--accent) } }
 @media (prefers-reduced-motion: reduce) { .at-work .work-working { animation: none; border-width: 2px; padding: 2px 8px } }
+
+/* CCODE-944 (P37): the crafts as a list, for a phone. Names at 16 px and rows at least 44 px tall, so each is read and tapped without zooming. */
+.craft-list .craft-people { margin: 6px 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.25)); }
+.craft-list .craft-people > summary { cursor: pointer; padding: 10px 2px; min-height: 44px; font-size: 16px; }
+.craft-list .craft-rows { list-style: none; margin: 0 0 8px; padding: 0; }
+.craft-list .craft-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px; padding: 8px 10px; margin: 2px 0; text-align: left; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.craft-list .craft-row:focus-visible, .craft-list .craft-row.on { border-color: var(--accent); }
+.craft-list .craft-row.owned .craft-row-name { font-weight: 700; }
+.craft-list .craft-row.can .craft-row-name { font-style: italic; }
+.craft-list .craft-row-meta { font-size: 13px; opacity: .8; }

@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.0";
+const APP_VERSION = "2.40.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -23876,10 +23876,94 @@ function renderEnergyMapWorld(back = () => renderLibrary()) {
   document.getElementById("island-back").onclick = () => { dropIsland(); back(); };
 }
 
+/** ✅ CCODE-944: one craft's card, as the wheel shows it under the picture and a phone's list shows it under the craft's row. */
+function craftCardFor(m, selectedId, island = false) {
+  const sel = selectedId ? m.nodes.find(nd => nd.id === selectedId) : null;
+  const selAb = sel ? fullCatalog()[sel.id] : null;
+  // SNG-223: the craft's image — generate-once on this first meaningful contact (the player opened its detail),
+  // cached thereafter; a closed antipode never generates. Glyph fallback if art is off / gen fails.
+  const selImg = selAb && !sel.closed ? ensureAbilityImage(selAb) : null;
+  // ⛔ R21 (CCODE-864): the card said "up to Tier III" and "Tier II" in words of its own, which is how it stayed on the old ceilings; it reads the one table now, and a people's raised ceiling
+  const selCeil = sel ? (character.domainCeilings?.[selAb ? traditionOf(selAb, CONTENT.traditionIndex) : null] ?? STATION_CEILING[sel.band] ?? null) : null, selTier = ["", "I", "II", "III", "IV", "V"][selCeil] || selCeil;
+  const gateLine = sel ? (sel.closed ? "🚫 CLOSED — your antipode; only a cross-pole braid crosses it"
+    : sel.band === "primary" ? "✦ your primary domain — all tiers, no penalty"
+    : sel.band === "adjacent" ? (sel.allowed ? "free: a people beside your own (all but their highest crafts)" : "🔒 their highest crafts are for their own, and you only stand beside them")
+    : sel.band === "secondary" ? (sel.allowed ? `your secondary — up to Tier ${selTier}` : `🔒 your secondary tops out at Tier ${selTier}`)
+    : sel.band === "tertiary" ? (sel.allowed ? `your tertiary — up to Tier ${selTier}` : `🔒 your tertiary tops out at Tier ${selTier}`)
+    : sel.band === "acquired" ? (sel.allowed ? `a people you joined — up to Tier ${selTier}` : `🔒 a people you joined reaches you to Tier ${selTier} so far`)
+    : sel.band === "far" && !sel.allowed ? `🔒 a far people's crafts reach you to Tier ${selTier}. Join them to go deeper`
+    : sel.band === "folk" ? "open — a folk craft of the Valley"
+    : sel.band === "far" ? `costs more — +${CONTENT.skillCapacity?.bandCost?.far ?? 2} skill points, ${Math.max(2, sel.penalty)} steps out, up to Tier ${selTier}`
+    : "learnable") : "";
+  const sealedSel = sel && sel.isPrecursor && !sel.precursorUnlocked; // SNG-129: narrative-locked precursor
+  const details = sel ? `<div class="map-details" id="craft-card">
+    <div class="map-details-head"><h3>${esc(sel.name)}</h3>
+      <span class="rep-band" style="border-color:${traditionColor(sel.cls)};color:${traditionColor(sel.cls)}">${esc(traditionLabel(sel.cls))} · Tier ${sel.tier}</span>
+      ${sel.owned ? `<span class="rep-band trusted">owned</span>` : sealedSel ? `<span class="rep-band" style="border-color:var(--accent);color:var(--accent)">✦ sealed</span>` : ""}</div>
+    ${selImg ? `<img class="craft-detail-art" src="${esc(selImg)}" alt="${esc(sel.name)}" data-lightbox="${esc(selImg)}" data-regen-kind="ability" data-regen-subject="${esc(sel.id)}">` : ""}
+    <div class="hint">${sealedSel ? "✦ older than any people: a craft out of the power in the ground itself" : esc(gateLine)}${!sealedSel && sel.effCost != null ? ` · ⚡${sel.effCost} energy${selAb?.energyCost && sel.effCost !== selAb.energyCost ? ` (base ${selAb.energyCost})` : ""}` : ""}</div>
+    ${island && selAb ? `<div class="hint island-line">⛰ ${esc(islandLine(sel.id))}</div>` : ""}
+    ${selAb ? `<div class="hint craft-rolls">${esc(craftRollsLine(craftRollsOf(selAb)))}</div>` : ""}
+    ${groundRow(selAb)}
+    ${(selAb?.functions || []).length ? `<div style="margin:4px 0">${functionChips(selAb)}</div>` : ""}
+    <p class="map-details-desc">${esc(selAb?.description || "")}</p>
+    ${selAb?.notFor ? `<div class="hint"><em>cannot: ${esc(playerText(selAb.notFor))}</em></div>` : ""}
+    ${selAb?.minted?.kind === "braid" && sel.owned ? `<div class="hint" style="margin-top:4px"><button class="link-btn" id="braid-card-rename" data-braid="${esc(selAb.id)}">✎ Rename this braid</button></div>` : ""}
+    ${sealedSel
+      ? `<div class="precursor-seal-note">Precursor crafts aren't taught or bought. <strong>A door opens only when the fiction earns it</strong> — walking the Old Roads, a precursor-touched teacher, a discovery in play. There's no button; keep playing toward it, and one day it may open.</div>`
+      : sel.precursorUnlocked ? `<div class="hint" style="color:var(--accent)">✦ a door has opened. You have earned this craft, which is older than any people, and can learn it.</div>${skillSelectionActions(selAb)}`
+      : skillSelectionActions(selAb)}
+  </div>` : "";
+  return { sel, details };
+}
+/* ✅ CCODE-944 (Aevi's P37; ERIK, 2026-12-16: "yes on the phone list and zoom for phone"). On a 390 px phone the wheel drew its names about 4 px tall, and the List view
+ * it offered was a second picture about 4,000 units wide, with names under 1 px. So on a phone the crafts open as a list: a heading for each people (yours first and open,
+ * the rest folded), a row for each craft with its tier and whether you have it or can take it now, and under a tapped row the same card the wheel shows, with the same
+ * Learn button. "See the wheel" opens the wheel already zoomed to your own people. Wider screens are as they were. */
+const onPhone = () => { try { return window.matchMedia("(max-width: 600px)").matches; } catch { return false; } };
+const PHONE_ZOOM = 2.4;   // the zoom a phone's wheel opens at: names of the crafts you could learn are drawn from 2.2 (`wheelLodBucket`)
+let wheelOnPhone = false;   // the player asked for the wheel itself from the list
+/** Leaving the crafts, from the wheel or the list, back to where they came from. */
+function leaveWheel() { dropIsland(); graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; wheelOnPhone = false; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else if (rt === "play") renderPlay(character.activeScene?.lastTurn || null, {}); else renderCharacterScreen(); }
+const CRAFT_GROUPS = { _folk: "Folk crafts, open to all", _braid: "Braids", _precursor: "Precursor crafts", _other: "Other crafts" };
+function renderCraftList(selectedId = null, status = "") {
+  bannerFrom("crafts");
+  wheelOnPhone = false;
+  const m = buildWheelModel(), d = character.domains || {}, mine = [d.primary, d.secondary, d.tertiary].filter(Boolean);
+  const { details } = craftCardFor(m, selectedId, false);
+  const groupOf = nd => (nd.braid ? "_braid" : nd.isPrecursor ? "_precursor" : nd.isFolk ? "_folk" : nd.cls || nd.tradition || "_other");
+  const groups = new Map([...mine, ...(m.order || []).filter(t => !mine.includes(t)), "_folk", "_braid", "_precursor", "_other"].map(k => [k, []]));
+  for (const nd of m.nodes || []) { const k = groupOf(nd); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(nd); }
+  const tierNum = nd => ({ I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 })[String(nd.tier)] || Number(nd.tier) || 9;   // `tier` is the numeral the wheel shows
+  const state = nd => (nd.owned ? "yours" : nd.isPrecursor && !nd.precursorUnlocked ? "sealed" : nd.reachable ? "you can take it now" : nd.closed ? "opposite you" : "not yet");
+  const row = nd => `<li><button class="craft-row${nd.owned ? " owned" : ""}${nd.reachable && !nd.owned ? " can" : ""}${nd.id === selectedId ? " on" : ""}" data-craftrow="${esc(nd.id)}" aria-expanded="${nd.id === selectedId}">
+      <span class="craft-row-name">${esc(nd.name)}</span><span class="craft-row-meta">Tier ${nd.tier} · ${state(nd)}${nd.recommended && !nd.owned ? " · ✨ suggested" : ""}</span></button>${nd.id === selectedId ? details : ""}</li>`;
+  const sections = [...groups].filter(([, l]) => l.length).map(([k, l]) => {
+    l.sort((a, b) => tierNum(a) - tierNum(b) || String(a.name).localeCompare(String(b.name)));
+    const has = l.filter(n => n.owned).length, can = l.filter(n => n.reachable && !n.owned).length, open = mine.includes(k) || l.some(n => n.id === selectedId);
+    return `<details class="craft-people"${open ? " open" : ""}><summary><strong>${esc(CRAFT_GROUPS[k] || traditionLabel(k))}</strong>${k === d.primary ? " · your own" : mine.includes(k) ? " · yours" : ""}
+      <span class="hint">${l.length} craft${l.length === 1 ? "" : "s"}${has ? ` · ${has} yours` : ""}${can ? ` · ${can} you can take now` : ""}</span></summary><ul class="craft-rows">${l.map(row).join("")}</ul></details>`;
+  }).join("");
+  chrome(`<div class="screen screen-ground craft-list">
+    <h2>Your crafts ${infoDot("circle.what")}</h2>
+    <p class="hint">${(character.skillPoints || 0) > 0 ? `${character.skillPoints} point${character.skillPoints === 1 ? "" : "s"} to spend: tap a craft, then take it.` : "No points to spend: browse freely, and learning waits on your next level."}</p>
+    ${status ? `<div class="cs-block" role="status" style="border-left:3px solid var(--accent); margin-bottom:8px">${esc(status)}</div>` : ""}
+    ${sections}
+    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
+      <button class="btn secondary" id="craft-list-back">Back</button>
+      <button class="btn secondary" id="craft-list-wheel">See the wheel</button>
+    </div>
+  </div>`);
+  for (const b of app.querySelectorAll("[data-craftrow]")) b.onclick = () => renderCraftList(b.dataset.craftrow === selectedId ? null : b.dataset.craftrow);
+  wireSkillSelectionActions((id, msg) => renderCraftList(id, msg));
+  document.getElementById("craft-list-wheel").onclick = () => { wheelOnPhone = true; graphViews.wheel = null; renderSkillWheel(selectedId); };
+  document.getElementById("craft-list-back").onclick = () => leaveWheel();
+}
 function renderSkillWheel(selectedId = null, status = "") {
   bannerFrom("crafts");   // CCODE-355
   const idx = CONTENT.traditionIndex;
   if (!idx) { renderSkillGraph(selectedId); return; } // no ring loaded → fall back to the list graph
+  if (onPhone() && !wheelOnPhone) { renderCraftList(selectedId, status); return; }   // CCODE-944: a phone opens on the list
   const m = buildWheelModel();
   const domains = character.domains || {};
   const primary = domains.primary, secondary = domains.secondary;
@@ -23894,6 +23978,9 @@ function renderSkillWheel(selectedId = null, status = "") {
   const braids = wheelBraids(m);
   const centerPt = { x: S.cx, y: S.cy };
   const nodeFor = t => ringNodes.find(r => r.t === t);
+  // ✅ CCODE-944: on a phone the wheel opens zoomed to your own people, halfway out along their spoke, where their crafts are. The view is set before the picture is drawn, so its names are drawn at that zoom.
+  setGraphSurface("wheel");
+  if (onPhone() && !graphViews.wheel) { const own = ringNodes.find(r => r.isPrimary), p = own ? wheelPt(own.ang, (S.rInner + S.rNode) / 2) : { x: S.cx, y: S.cy }; graphViews.wheel = { k: PHONE_ZOOM, tx: S.cx - PHONE_ZOOM * p.x, ty: S.cy - PHONE_ZOOM * p.y }; }
   // SNG-202B §2: the wheel as a browse surface. Click a tradition → its crafts + any braid with a parent in
   // it light up, its ring-neighbours dim-highlight, everything else fades, and the foreclosure line to its
   // antipode becomes visible geometry ("only a braid crosses"). Click a braid node → its two parent spokes
@@ -24034,42 +24121,7 @@ function renderSkillWheel(selectedId = null, status = "") {
     })()}
   </g></svg>`;
 
-  const sel = selectedId ? m.nodes.find(nd => nd.id === selectedId) : null;
-  const selAb = sel ? fullCatalog()[sel.id] : null;
-  // SNG-223: the craft's image — generate-once on this first meaningful contact (the player opened its detail),
-  // cached thereafter; a closed antipode never generates. Glyph fallback if art is off / gen fails.
-  const selImg = selAb && !sel.closed ? ensureAbilityImage(selAb) : null;
-  // ⛔ R21 (CCODE-864): the card said "up to Tier III" and "Tier II" in words of its own, which is how it stayed on the old ceilings; it reads the one table now, and a people's raised ceiling
-  const selCeil = sel ? (character.domainCeilings?.[selAb ? traditionOf(selAb, CONTENT.traditionIndex) : null] ?? STATION_CEILING[sel.band] ?? null) : null, selTier = ["", "I", "II", "III", "IV", "V"][selCeil] || selCeil;
-  const gateLine = sel ? (sel.closed ? "🚫 CLOSED — your antipode; only a cross-pole braid crosses it"
-    : sel.band === "primary" ? "✦ your primary domain — all tiers, no penalty"
-    : sel.band === "adjacent" ? (sel.allowed ? "free: a people beside your own (all but their highest crafts)" : "🔒 their highest crafts are for their own, and you only stand beside them")
-    : sel.band === "secondary" ? (sel.allowed ? `your secondary — up to Tier ${selTier}` : `🔒 your secondary tops out at Tier ${selTier}`)
-    : sel.band === "tertiary" ? (sel.allowed ? `your tertiary — up to Tier ${selTier}` : `🔒 your tertiary tops out at Tier ${selTier}`)
-    : sel.band === "acquired" ? (sel.allowed ? `a people you joined — up to Tier ${selTier}` : `🔒 a people you joined reaches you to Tier ${selTier} so far`)
-    : sel.band === "far" && !sel.allowed ? `🔒 a far people's crafts reach you to Tier ${selTier}. Join them to go deeper`
-    : sel.band === "folk" ? "open — a folk craft of the Valley"
-    : sel.band === "far" ? `costs more — +${CONTENT.skillCapacity?.bandCost?.far ?? 2} skill points, ${Math.max(2, sel.penalty)} steps out, up to Tier ${selTier}`
-    : "learnable") : "";
-  const sealedSel = sel && sel.isPrecursor && !sel.precursorUnlocked; // SNG-129: narrative-locked precursor
-  const details = sel ? `<div class="map-details" id="craft-card">
-    <div class="map-details-head"><h3>${esc(sel.name)}</h3>
-      <span class="rep-band" style="border-color:${traditionColor(sel.cls)};color:${traditionColor(sel.cls)}">${esc(traditionLabel(sel.cls))} · Tier ${sel.tier}</span>
-      ${sel.owned ? `<span class="rep-band trusted">owned</span>` : sealedSel ? `<span class="rep-band" style="border-color:var(--accent);color:var(--accent)">✦ sealed</span>` : ""}</div>
-    ${selImg ? `<img class="craft-detail-art" src="${esc(selImg)}" alt="${esc(sel.name)}" data-lightbox="${esc(selImg)}" data-regen-kind="ability" data-regen-subject="${esc(sel.id)}">` : ""}
-    <div class="hint">${sealedSel ? "✦ older than any people: a craft out of the power in the ground itself" : esc(gateLine)}${!sealedSel && sel.effCost != null ? ` · ⚡${sel.effCost} energy${selAb?.energyCost && sel.effCost !== selAb.energyCost ? ` (base ${selAb.energyCost})` : ""}` : ""}</div>
-    ${island && selAb ? `<div class="hint island-line">⛰ ${esc(islandLine(sel.id))}</div>` : ""}
-    ${selAb ? `<div class="hint craft-rolls">${esc(craftRollsLine(craftRollsOf(selAb)))}</div>` : ""}
-    ${groundRow(selAb)}
-    ${(selAb?.functions || []).length ? `<div style="margin:4px 0">${functionChips(selAb)}</div>` : ""}
-    <p class="map-details-desc">${esc(selAb?.description || "")}</p>
-    ${selAb?.notFor ? `<div class="hint"><em>cannot: ${esc(playerText(selAb.notFor))}</em></div>` : ""}
-    ${selAb?.minted?.kind === "braid" && sel.owned ? `<div class="hint" style="margin-top:4px"><button class="link-btn" id="braid-card-rename" data-braid="${esc(selAb.id)}">✎ Rename this braid</button></div>` : ""}
-    ${sealedSel
-      ? `<div class="precursor-seal-note">Precursor crafts aren't taught or bought. <strong>A door opens only when the fiction earns it</strong> — walking the Old Roads, a precursor-touched teacher, a discovery in play. There's no button; keep playing toward it, and one day it may open.</div>`
-      : sel.precursorUnlocked ? `<div class="hint" style="color:var(--accent)">✦ a door has opened. You have earned this craft, which is older than any people, and can learn it.</div>${skillSelectionActions(selAb)}`
-      : skillSelectionActions(selAb)}
-  </div>` : "";
+  const { sel, details } = craftCardFor(m, selectedId, island);   // CCODE-944: the same card the phone's list shows
 
   chrome(`<div class="screen screen-ground">
     <h2>The Skill Wheel ${infoDot("circle.what")}</h2>
@@ -24185,7 +24237,7 @@ function renderSkillWheel(selectedId = null, status = "") {
     ${details}
     <div style="display:flex; gap:8px; margin-top:12px">
       <button class="btn secondary" id="wheel-back">Back</button>
-      <button class="btn secondary" id="wheel-list">List view</button>
+      <button class="btn secondary" id="wheel-list">${onPhone() ? "The list" : "List view"}</button>
     </div>
   </div>`);
   setGraphSurface("wheel");   // SNG-168: its own view, not the map's
@@ -24239,8 +24291,8 @@ function renderSkillWheel(selectedId = null, status = "") {
     if (wheelSelTrads.has(tid)) wheelSelTrads.delete(tid); else { wheelSelTrads.add(tid); _islandFlyTo = tid; }   // CCODE-850: on the island, go to its corner
     renderSkillWheel(selectedId, status);
   };
-  document.getElementById("wheel-back").onclick = () => { dropIsland(); graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else if (rt === "play") renderPlay(character.activeScene?.lastTurn || null, {}); else renderCharacterScreen(); }; // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
-  document.getElementById("wheel-list").onclick = () => { dropIsland(); graphViews[graphSurface] = null; renderSkillGraph(); };
+  document.getElementById("wheel-back").onclick = () => leaveWheel();   // SNG-218 §3: reset browse modes + cancel any pending LOD re-render (CCODE-944: one way out, shared with the phone's list) // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
+  document.getElementById("wheel-list").onclick = () => { dropIsland(); graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; if (onPhone()) renderCraftList(selectedId, status); else renderSkillGraph(); };   // CCODE-944: on a phone, the list that can be read there
 }
 
 function renderSkillGraph(selectedId = null, status = "") {

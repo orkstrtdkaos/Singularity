@@ -47286,6 +47286,37 @@ console.log("\n── §627 · every character and every person has a sex (CCODE
   check("§627: ⛔ every authored person has one", people.length > 200 && !none.length, none.map(p => `${p.f}:${p.id}`).join(", "));
 }
 
+/* ═════ §628 — ON A PHONE THE CRAFTS ARE A LIST, AND THE WHEEL OPENS ON YOUR OWN PEOPLE (CCODE-944; Aevi's P37; Erik, 12-16) ═════
+ * Erik: "yes on the phone list and zoom for phone." On a 390 px phone the wheel drew its names about 4 px tall, and the List view it offered was a second picture about
+ * 4,000 units wide, with names under 1 px. On a phone the crafts now open as a list: a heading for each people (yours first and open), a row for each craft with its tier
+ * and whether you have it or can take it, and under a tapped row the wheel's own card with its Learn button. "See the wheel" opens the wheel zoomed to your own people. */
+console.log("\n── §628 · on a phone the crafts are a list, and the wheel opens on your own people (CCODE-944) ──");
+{
+  const A = rd("app.js"), CSS = rd("style.css"), wheel = A.slice(A.indexOf("function renderSkillWheel("), A.indexOf("function renderSkillGraph(")), list = A.slice(A.indexOf("function renderCraftList("), A.indexOf("function renderSkillWheel("));
+  check("§628: ⛔ on a phone the wheel opens on the list, until the wheel itself is asked for; a wider screen is as it was",
+    /const onPhone = \(\) => \{ try \{ return window\.matchMedia\("\(max-width: 600px\)"\)\.matches; \} catch \{ return false; \} \};/.test(A)
+    && /if \(onPhone\(\) && !wheelOnPhone\) \{ renderCraftList\(selectedId, status\); return; \}/.test(wheel) && /wheelOnPhone = false;/.test(list)
+    && /getElementById\("craft-list-wheel"\)\.onclick = \(\) => \{ wheelOnPhone = true; graphViews\.wheel = null; renderSkillWheel\(selectedId\); \};/.test(list));
+  check("§628: …and the wheel's list button goes to that list on a phone, and to the old one elsewhere; both ways out are the one way out",
+    /if \(onPhone\(\)\) renderCraftList\(selectedId, status\); else renderSkillGraph\(\);/.test(wheel) && /getElementById\("wheel-back"\)\.onclick = \(\) => leaveWheel\(\);/.test(wheel)
+    && /getElementById\("craft-list-back"\)\.onclick = \(\) => leaveWheel\(\);/.test(list) && /function leaveWheel\(\) \{[^\n]*wheelOnPhone = false;[^\n]*renderCharacterScreen\(\); \}/.test(A));
+  // the zoom: the point halfway out along your own spoke lands in the middle of the picture
+  const W = { size: 920, cx: 460, cy: 460, rNode: 405, rInner: 120 }, K = Number(/const PHONE_ZOOM = ([\d.]+);/.exec(A)?.[1]), ang = 1.1, p = { x: W.cx + Math.cos(ang) * (W.rInner + W.rNode) / 2, y: W.cy + Math.sin(ang) * (W.rInner + W.rNode) / 2 };
+  const v = { k: K, tx: W.cx - K * p.x, ty: W.cy - K * p.y };
+  check("§628: the wheel on a phone opens zoomed to your own people, halfway out along their spoke, at a zoom whose names are drawn",
+    K >= 2.2 && K <= 3.6 && Math.abs(v.tx + v.k * p.x - W.cx) < 1e-9 && Math.abs(v.ty + v.k * p.y - W.cy) < 1e-9
+    && /if \(onPhone\(\) && !graphViews\.wheel\) \{ const own = ringNodes\.find\(r => r\.isPrimary\), p = own \? wheelPt\(own\.ang, \(S\.rInner \+ S\.rNode\) \/ 2\) : \{ x: S\.cx, y: S\.cy \}; graphViews\.wheel = \{ k: PHONE_ZOOM, tx: S\.cx - PHONE_ZOOM \* p\.x, ty: S\.cy - PHONE_ZOOM \* p\.y \}; \}/.test(wheel)
+    && wheel.indexOf('setGraphSurface("wheel");\n  if (onPhone()') < wheel.indexOf("const svg = `<svg id=\"skill-svg\""));
+  check("§628: ⛔ the list is words, in rows you can tap: yours first and open, each craft's tier and whether you have it or can take it, and the wheel's own card under the row",
+    /const groups = new Map\(\[\.\.\.mine, \.\.\.\(m\.order \|\| \[\]\)\.filter\(t => !mine\.includes\(t\)\), "_folk", "_braid", "_precursor", "_other"\]/.test(list)
+    && /<button class="craft-row[^`]*data-craftrow="\$\{esc\(nd\.id\)\}" aria-expanded=/.test(list) && /Tier \$\{nd\.tier\} · \$\{state\(nd\)\}/.test(list) && /nd\.reachable \? "you can take it now"/.test(list)
+    && /open = mine\.includes\(k\) \|\| l\.some\(n => n\.id === selectedId\)/.test(list) && /\$\{nd\.id === selectedId \? details : ""\}/.test(list) && !/<svg/.test(list));
+  check("§628: the card and its Learn button are the wheel's own, so the two can't disagree about what can be learned",
+    (A.match(/= craftCardFor\(m, selectedId, (?:island|false)\);/g) || []).length === 2 && /function craftCardFor\(m, selectedId, island = false\) \{/.test(A) && /wireSkillSelectionActions\(\(id, msg\) => renderCraftList\(id, msg\)\);/.test(list));
+  check("§628: ⛔ names are 16 px and every row and heading is at least 44 px tall, so a phone reads and taps them as they are",
+    /\.craft-list \.craft-row \{[^}]*min-height: 44px;[^}]*font-size: 16px;/.test(CSS) && /\.craft-list \.craft-people > summary \{[^}]*min-height: 44px; font-size: 16px;/.test(CSS));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

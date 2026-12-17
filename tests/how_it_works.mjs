@@ -47018,7 +47018,7 @@ console.log("\n── §619 · the scene order: the cached prompt is the scene's
     plain(b) < plain(cheapTwo), JSON.stringify([plain(b), plain(cheapTwo)]));
   const freshAgain = G.sceneBlocks(second, { fresh: true, hold }), elsewhere = G.sceneBlocks(ctxOf(who(), { beat: 3, place: "the-crossing" }), { hold });
   check("§619: a new scene takes a new copy, at its first beat, with nothing to tell since; so does another place, though nobody said the scene was new",
-    freshAgain.taken.join() === "2,3,4" && !freshAgain.now.includes("SINCE THIS SCENE") && freshAgain.scene.includes("You carry 14.5") && elsewhere.taken.join() === "2,3,4");
+    freshAgain.taken.join() === "3,4" && !freshAgain.now.includes("SINCE THIS SCENE") && freshAgain.scene.includes("You carry 14.5") && elsewhere.taken.join() === "3,4");   // CCODE-1103 (Q55 ask 1): the same character keeps their own tier; the place and the scene are copied again
   const h2 = new Map(); G.sceneBlocks(first, { fresh: true, hold: h2 });
   const many = Array.from({ length: 60 }, (_, i) => `- Stranger ${i} (a face in the crowd) — new (0). Watching the yard from the wall, with nothing yet said.`);
   const grown = G.sceneBlocks(ctxOf(who(), { beat: 5, people: many }), { hold: h2 });
@@ -47037,7 +47037,7 @@ console.log("\n── §619 · the scene order: the cached prompt is the scene's
   check("§619: every row the tiers name is a row of the registry, and none is named twice", named.every(k => keys.has(k)) && new Set(named).size === named.length, JSON.stringify(named.filter(k => !keys.has(k))));
   check("§619: the changes are told line by line: a line that changed once, as it now reads; one gone with nothing in its place as gone; a section new since then whole, one gone named",
     JSON.stringify(S.sectionChanges("## X\n- Ana — warm (2). Here.\n- Bo — cold. There.\n- Cy", "## X\n- Ana — warm (3). Here.\n- Cy")) === JSON.stringify(["- Ana — warm (3). Here.", "no longer: Bo — cold. There."])
-    && S.tierChanges(["## A (x)\none"], ["## A (x)\none", "## B (y)\ntwo"]) === "### B (new since the scene began)\ntwo" && S.tierChanges(["## A\none", "## B\ntwo"], ["## A\none"]) === "### B: gone since the scene began, and what it said no longer holds");
+    && S.tierChanges(["## A (x)\none"], ["## A (x)\none", "## B (y)\ntwo"]) === "### B (new since it was copied)\ntwo" && S.tierChanges(["## A\none", "## B\ntwo"], ["## A\none"]) === "### B: gone since it was copied, and what it said no longer holds");   // CCODE-1103: the character's part may be from before the scene
 }
 
 /* ═════ §620 — THE THIRD TRY READS THE SAME CACHE, AND PICTURES OFF ASKS FOR NO PICTURE (CCODE-936, Aevi's prompt diet §6) ═════
@@ -49543,6 +49543,28 @@ console.log("\n── §737 · a person is drawn by FLUX.2 from the first pictur
     /promptOpts: medium357 \? \{ medium: medium357 \} : \{ person: whoIsInIt\(said845 \|\| moment\.prompt, character\)\.length > 0 \} \}\);/.test(A)
     && /"moment", \{ ratingLevel, isMinor, field: "image", promptOpts: \{ person: whoIsInIt\(words, me\)\.length > 0 \} \}\);/.test(A)
     && /"moment", \{ ratingLevel: viewerRatingLevel\(\), field: "image", promptOpts: \{ person: whoIsInIt\(String\(promptStr\), character\)\.length > 0 \} \}\);/.test(A));
+}
+
+/* ═════ §738 — A MOVE OR A NEW SCENE KEEPS THE CHARACTER'S TIER (CCODE-1103; Q55 ask 1, `po/REPLY_ccode_scene_order.md`) ═════
+ * Aevi's scene-order cache asks: the scene order took the character's tier again whenever the character moved or a scene began, so the biggest cached part of
+ * the telling was written again on every walk. The same character now keeps it, and what changed in it is told since. */
+console.log("\n── §738 · a move or a new scene keeps the character's tier (CCODE-1103) ──");
+{
+  const S = await import("../engine/slots.js");
+  const parts = (place, extra = "") => ({ system: [`## CHARACTER\nVell, a ferry-hand of the Echo River${extra}`], world: [`## LORE\nWhat is known of ${place}.`], scene: [`## MONEY\n- 4 coin`], player: ["I look around."] });
+  const a = S.sceneTiers(parts("the crossing"), {}, [], null, { fresh: true, key: "vell", where: "crossing" });
+  const moved = S.sceneTiers(parts("the mill"), {}, [], a.held, { key: "vell", where: "mill" });
+  check("§738: ⛔ a move keeps the character's tier as it was copied and takes the place and the scene again", a.taken.join() === "2,3,4" && moved.taken.join() === "3,4" && moved.character === a.character
+    && moved.place.join().includes("the mill") && !moved.now.some(t => t.includes("SINCE THIS SCENE")), JSON.stringify(moved.taken));
+  const fresh = S.sceneTiers(parts("the crossing"), {}, [], a.held, { fresh: true, key: "vell", where: "crossing" });
+  check("§738: ⛔ so does a new scene for the same character; somebody else's takes all three", fresh.taken.join() === "3,4" && fresh.character === a.character
+    && S.sceneTiers(parts("the crossing"), {}, [], a.held, { fresh: true, key: "ro", where: "crossing" }).taken.join() === "2,3,4");
+  const hurt = S.sceneTiers(parts("the mill", "\n- wounded in the arm"), {}, [], a.held, { key: "vell", where: "mill" });
+  check("§738: ⛔ what changed in the kept tier is told in SINCE, as it now reads, and the head says the character's part may be from before the scene",
+    hurt.taken.join() === "3,4" && hurt.character === a.character && hurt.now[0].startsWith(S.SINCE_HEAD) && /- wounded in the arm/.test(hurt.now[0]) && /or before it for the character/.test(S.SINCE_HEAD), hurt.now[0]);
+  const big = S.sceneTiers(parts("the mill", "\n" + Array.from({ length: 150 }, (_, i) => `- a new thing ${i} that they now carry and know`).join("\n")), {}, [], a.held, { key: "vell", where: "mill" });
+  check("§738: changes that outgrow the kept tier take it again, by the rule any beat goes by", big.taken.join() === "2,3,4" && big.character !== a.character && !big.now.some(t => t.includes("SINCE THIS SCENE")));
+  check("§738: in one place in one scene nothing is taken again, as before", S.sceneTiers(parts("the crossing"), {}, [], a.held, { key: "vell", where: "crossing" }).taken.length === 0);
 }
 
 /* ══════════ REPORT ══════════ */

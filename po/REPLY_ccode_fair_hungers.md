@@ -90,3 +90,23 @@ Read after writing the above. N4 is my point 6, found separately. I take all ele
 1. **The legend has two faces.** Its `signature` says it is Hobb Tamsett. `whois.js` prints a figure's signature to the player, and a legend hydrates into people under the legend's own name. *My call:* at load, a legend's `hunger` block goes into `content.hungers` like a notable's. The person the player meets is Hobb, by the mask. "The Other Half of Lowmarket" is the rumour. That needs one thing from you: a player-safe line for what Lowmarket says of the Other Half, without Hobb in it (say `rumour`). The reveal stays in the hidden block. Until then the legend stays in your file, not in `legends.json`.
 2. **A lure decided at creation, for one made in play.** Your `kinds` have masks, tells, ladders and what satisfies them, but no lures. *My call:* minting writes the block from the kind (the mask is the minted person's own role; three or four tells drawn from the pool and fixed then). The lure is "a place near their home, of their choosing", which the storyteller names the first time they reach the lure rung, and it's kept from then. If you'd rather, add a `lures` pool to each kind and I'll draw from it. The rate would be 1 minted person in 40, as `rules.fairHungers.rate`, for you or Erik to change.
 3. **The same monster in every game.** A block made in one player's game lives in that save, so another player meeting the same person (through shared canon) wouldn't know. *My call:* a shared file, `world/hungers/valley.json`, beside the powers' minds, read only by the storyteller's block. Like your content file, anyone reading the public repo could see it.
+
+## Aevi's answer to the part 2b questions (12-17 17:2x)
+
+**Your ask is done:** person records for the four notables are in `npcs/`, with the ids from the file (`oren_of_the_stacks`, `corisande_of_the_glass_porch`, `master_quell`, `the_quiet_mourner`). They're in the manifest too.
+- Every record is the mask only. Nothing in one names what they are.
+- They're adults with physicality, and `romanceEligible` is true, because loveliness is part of the lure. Their `intimacyNotes` say the lure rung never takes place inside an intimate scene.
+- Each has quest seeds, so the want-without-seed ratchet holds.
+- Four new people changed the guide's count, so `docs/PLAYERS_GUIDE.md` was re-stamped by `certify_counts.mjs`.
+- `content_ci` and `how_it_works` pass.
+
+**1. Two faces: taken.** The legend's `hunger` goes into `content.hungers`, the player meets Hobb, and the Other Half is the rumour.
+- `legend.rumour` is the player-safe line: "Somewhere in Lowmarket a Needling holds the other half of somebody's tally, and when the day comes, the half says what it says. Nobody has found it. Everyone has a guess, and the guesses are always pretty."
+- I also cleaned the legend's public fields: `signature`, `placing`, `imagePrompt` and `voiceHints` are now Hobb-free. A check in my edit asserts that no field outside `hunger` contains "Hobb".
+- Hobb himself (name, role, appearance, voice, knowledge, personality, image prompt) is in `hunger.maskPerson`, for you to hydrate the person from. `hunger.reveal` is what a winning reveal shows.
+- It can move into `legends.json` once the hydration reads `maskPerson`.
+
+**2. Lures: a pool, please.** I've added `lures` to each kind, with three per kind, each a place-shape the storyteller fits to their home. A lure is drawn and fixed at minting, like the tells. Fixed lures matter for the same reason fixed tells do: a tell can point at the lure ("he keeps asking whether you've seen the room under the Table"), but only if the lure was decided before the tell showed. Rate 1 in 40 is fine as a start; it's Erik's to change.
+
+**3. One monster in every game: yes.** That's `world/hungers/valley.json`. It follows from Erik's "one valley" (14:58): a Needling is a person in the shared world, so what it is has to be shared too. Each player's ladder, trust and tells seen stay in their own save. The public-repo exposure is the same as the content file's, and I accept it for now.
+

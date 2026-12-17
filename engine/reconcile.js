@@ -44,7 +44,8 @@ import { affiliationOf, regionHomeTradition, buildPeopleVocab, affiliationAt, af
 import { defaultSchoolsForDomains } from "./substrate.js"; // SNG-193b §3.2: seed a school per practised domain on old saves
 import { mintableBraidsFor, buildBraidDef, mintBraid, braidTreeFor } from "./braids.js"; // SNG-196: mint the braids a character already earned · ✅ 2026-09-12: braidTreeFor for the template-rank repair
 import { findExistingNpc, prettifyNpcName, REGISTRY_CAP, collapseScenePresence, subjectFromCaption, subjectFromSeed, rekeyPerson } from "./npcs.js"; // SNG-199/205: registry + codex backfill
-import { bondOf, companionCodexUpdate, companionStageCount } from "./companions.js"; // SNG-200: stage + codex backfill
+import { bondOf, companionCodexUpdate, companionStageCount } from "./companions.js";
+import { wakeTheStuck } from "./aura.js";   // CCODE-998 (Q52 §7.1) // SNG-200: stage + codex backfill
 import { isCoercedObjectArtefact, isDescriptiveNotName } from "./state.js"; // SNG-329: the artefact detector, shared with the mint that now refuses it
 import { spectrumIdsOf, retireOffAtlasAxes, cleanAxes } from "./spectrum.js";   // CCODE-436: step 70
 import { earnAt, saidEarned, startingPurseFloor } from "./money.js";   // CCODE-443: step 71 — the owed purse, paid by place
@@ -3457,6 +3458,13 @@ export const CHARACTER_STEPS = [
       return { applied: paid.map(g => `${g.sub} ${g.at} → +${g.amount} ${g.field}`),
         notes: n ? [`Your Insight has earned you ${n === 1 ? "a skill point" : `${n} skill points`}: one comes at Insight 7, and one at 14.`] : [] };
     }
+  },
+  {
+    version: 106, id: "an-aura-that-cant-be-stilled-works", playerFacing: true,
+    // ⛔ CCODE-998 (Q52 §7.1, Erik 12-17 08:20: "not all auras can be suppressed by action or direction"): a save that stilled a strong companion's aura,
+    // or switched off a thing with no switch, has it working again, and is told once, by name.
+    apply: (c, ctx) => { const named = wakeTheStuck(c, ctx?.content || {});
+      return named.length ? { applied: named.map(n => `${n} works again`), notes: [`${named.join(", ")} can't be stilled, so ${named.length === 1 ? "it works" : "they work"} again.`] } : {}; }
   },
   {
     version: 105, id: "a-push-under-a-name-no-arc-has", playerFacing: false,

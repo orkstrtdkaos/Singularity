@@ -657,7 +657,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `gains` | 1186 | `tree`×1186 | ✅ READ | `encounters.js`, `gm.js`, `roundreceipt.js` |
 | `gainAxes` | 1127 | `tree`×1127 | ✅ READ | `capabilities.js` |
 | `axis` | 511 | `rankDeltas`×511 | ✅ READ | `borncontract.js`, `cityplan.js`, `coliseum.js` |
-| `delta` | 511 | `rankDeltas`×511 | ✅ READ | `arceffects.js`, `companions.js`, `economy.js` |
+| `delta` | 511 | `rankDeltas`×511 | ✅ READ | `arceffects.js`, `aura.js`, `companions.js` |
 | `from` | 511 | `rankDeltas`×511 | ✅ READ | `activecrafts.js`, `affiliation.js`, `armory.js` |
 | `kind` | 489 | `rankDeltas`×489 | ✅ READ | `arceffects.js`, `armory.js`, `art.js` |
 | `mechanic` | 437 | `root`×425 `tree`×12 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `braids.js` |

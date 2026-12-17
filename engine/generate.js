@@ -17,6 +17,7 @@
 //    all generative metadata lives in a `_gen` sidecar.
 
 import { isDescriptiveNotName, isCoercedObjectName } from "./state.js";
+import { locationDensity } from "./substrate.js";   // CCODE-998: a made place's ground
 import { slugify } from "./quests.js";
 import { namesMatch, smartClamp } from "./namematch.js";
 import { worldPosForGenerated } from "./worldmap.js";   // G0: the address walk the finisher needs
@@ -74,6 +75,13 @@ export function commitPlace(character, locations, id, rec, { content = null } = 
   if (!rec.worldPos) {
     const pos = worldPosForGenerated(id, (k) => (k === id ? rec : (locations?.[k] || character.generated?.location?.[k] || null)));
     if (pos) rec.worldPos = { colatitude: pos.colatitude, longitude: pos.longitude, depth: pos.depth };
+  }
+  // ⛔ CCODE-998 (Q52 review point 1): a place made where its region has no ground of its own (the 17 pocket realms) takes the ground of the place it was made
+  // from: its parent, a place it joins, or where the character stands. Without it no craft is grounded there and no aura does anything.
+  if (content?.substrateModel && typeof rec.substrateDensity !== "number" && locationDensity(rec, content.substrateModel) == null) {
+    const near = [rec.parentId, ...(Array.isArray(rec.connections) ? rec.connections : []), character.currentLocationId].map(k => (k ? locations?.[k] || character.generated?.location?.[k] : null))
+      .find(l => l && locationDensity(l, content.substrateModel) != null);
+    if (near) rec.substrateDensity = locationDensity(near, content.substrateModel);
   }
   character.generated.location[id] = rec;   // persists on the save (hydrateGeneratedIntoContent revives it)
   if (locations) locations[id] = rec;       // live this session

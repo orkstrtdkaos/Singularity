@@ -25577,7 +25577,7 @@ console.log("\n── §323 · the vault, and the switch — a kept well works a
     && H323.vaultOf(hold).length === 1 && /SWITCHED OFF at the character's word/.test(gmPack), JSON.stringify({ full, back }));
   const A323 = rd("app.js").replace(/\r\n/g, "\n").split("\n").filter(l => !/^\s*\/\//.test(l)).join("\n");
   check("§323: ⛑ THE SCREEN AND THE ROLL — both ground readers hand the catalogue to the hold's field; the receipt names a hold's wells, sinks and kept charges; the vault, the item switch and the aura switch are wired",
-    (A323.match(/holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\)/g) || []).length === 2
+    (A323.match(/holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\)/g) || []).length === 3   // CCODE-998: the aura advice is a third reader, asking what the roll asks
     && /verdict\.carriedBy = \[\.\.\.carriedSubstrateSources\(character, CONTENT\.items, comps\), \.\.\.holdingFieldSources\(/.test(A323)
     && /\[data-hold-vault\]"\)\) btn\.onclick = \(\) => showVaultDeposit\(/.test(A323) && /\[data-vault-take\]/.test(A323) && /\[data-vault-charge\]/.test(A323)
     && /\[data-item-charge\]"\)\) b\.onclick/.test(A323) && /\[data-aura-toggle\]"\)\) btn\.onclick/.test(A323));
@@ -49322,6 +49322,75 @@ console.log("\n── §682 · the slow half (CCODE-997) ──");
     /if \(!pendingPlotPush && !pendingPressure && !pushedThisBeat991 && !activeEnc\(\) && !character\.plotBoard\.emergency\) \{/.test(A) && /longStill\(after, \{ own: ownKey\(character\), nudged: character\.plotBoard\.nudged/.test(A)
     && /nextArc997\(\);/.test(A) && /before: beforeLines\(left\)/.test(A) && /sanitizePersonalArc\(raw, c, \{ locations: CONTENT\.locations, round \}\)/.test(A) && /!isFallbackArc\(arc\)/.test(A) && /if \(ask\.tries >= SLOW\.tries \|\| \(ask\.at && Date\.now\(\) - ask\.at < 180000\)\) return;/.test(A) && /if \(!c \|\| !pb \|\| _fireTestDry \|\| !getApiKey\(\)\) return;/.test(A)
     && /last push: \$\{character\.plotBoard\.push\.slow \? "slow half, " : ""\}/.test(A) && !!rj("schemas/character.schema.json").properties.personalArcsPast);
+}
+
+/* ═════ §683 — AN AURA SAYS WHAT IT'S DOING TO THIS CRAFT, AND ONE TAP STILLS OR WAKES IT (CCODE-998; Q52, `po/SPEC_aura_advice.md` §3.1, §5, §6.1, §6.2, §7.1, §7.3) ═════
+ * Erik 12-17 07:39: "I don't have a good idea of when I should turn the aura off or back on for the skill i'm trying to use, so we need something that let's
+ * the player know that." 08:00: "A tap required. And don't make it too many places." 08:20: "not all auras can be suppressed by action or direction." */
+console.log("\n── §683 · an aura says what it does, and a tap stills it (CCODE-998) ──");
+{
+  const AU = await import("../engine/aura.js"), SU = await import("../engine/substrate.js"), CO = await import("../engine/companions.js"), RC = await import("../engine/reconcile.js"), GE = await import("../engine/generate.js");
+  const { loadContentHeadless: lch683 } = await import("./headless_content.mjs");
+  const C = await lch683(), A = rd("app.js"), dials = AU.auraDials(C.rules);
+  const save = (f) => { const s = JSON.parse(rd(`tests/fixtures/saves/${f}`)); return s.character || s; };
+  const usnea = save("player-s9z9u1__char-mr6eq1a5.json"), silas = save("player-s9z9u1__char-mrhs8286.json");
+  const ground = (at) => ({ schools: C.schools, substrate: C.substrateModel, location: C.locations[at], locations: C.locations, powerSources: C.powerSources, foothills: C.foothills });
+  const srcOf = (c) => AU.auraSources(c, C.items, CO.activeCompanions(c, C.companions), dials);
+  const crafts = (c) => (c.abilities || []).map(a => C.abilities[a?.abilityId || a?.id]).filter(Boolean);
+  const advise = (c, abId, at) => AU.auraAdvice(C.abilities[abId], c, srcOf(c), { ground: ground(at), dials });
+  // §7.1: what can be stilled
+  const aevi = srcOf(usnea).find(s => s.kind === "companion"), marrow = srcOf(silas).find(s => s.kind === "companion");
+  check("§683: ⛔ §7.1: a strong companion's aura can't be stilled (Aevi +0.2); a weaker one can (Marrow −0.05); an item has a switch when it says so, else when it's valuable or precious",
+    aevi?.name === "Aevi" && !aevi.stills && marrow?.stills && !marrow.on
+    && AU.canStill({ kind: "item", def: { worth: "valuable" } }) && !AU.canStill({ kind: "item", def: { worth: "common" } }) && AU.canStill({ kind: "item", def: { worth: "common", switch: true } })
+    && !AU.canStill({ kind: "companion", delta: 0.2, def: { auraStills: false } }) && AU.canStill({ kind: "companion", delta: 0.2, def: { auraStills: true } }), [aevi, marrow].map(s => s && `${s.name} ${s.stills} ${s.on}`));
+  // done-when: the line's number is the difference between the two rolls' ground terms, every craft, many places
+  const places = Object.keys(C.locations).filter((_, i) => i % 9 === 0);
+  let checked = 0, wrong = [];
+  for (const c of [usnea, silas]) for (const at of places) for (const ab of crafts(c)) {
+    const s = srcOf(c), adv = AU.auraAdvice(ab, c, s, { ground: ground(at), dials }); if (!adv) continue;
+    for (const f of adv.flips) { const flipped = s.map(x => x.id === f.id ? { ...x, on: !x.on } : x);
+      const a = SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(s) }).chancePenalty, b = SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(flipped) }).chancePenalty;
+      checked++; if (a - b !== f.gain) wrong.push(`${c.name} ${ab.id} ${at} ${f.gain} vs ${a - b}`); }
+    for (const x of adv.stuck) { checked++; const off = s.map(y => y.id === x.id ? { ...y, on: false } : y);
+      if (SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(s) }).chancePenalty - SU.groundCardFor(ab, c, { ...ground(at), carried: AU.carriedOf(off) }).chancePenalty !== x.cost) wrong.push(`${ab.id} stuck`); }
+  }
+  check("§683: ⛔ done-when: the line's number is the difference between the two rolls' ground terms, for every craft of both saves, at every ninth written place",
+    checked > 20 && !wrong.length, `${checked} checked; ${wrong.slice(0, 3).join("; ")}`);
+  // Usnea: Aevi's can't be stilled, so the line says so, with no tap on it
+  let us = null; for (const at of ["echo_river_crossing", ...places]) { for (const ab of crafts(usnea)) { const adv = advise(usnea, ab.id, at); if (adv?.stuck?.length) { us = { at, ab: ab.name, adv, line: AU.auraLine(adv) }; break; } } if (us) break; }
+  check("§683: ⛔ §7.1, §7.3: where Aevi's aura costs one of Usnea's crafts, the line says how much and that it can't be stilled, and offers no tap on it",
+    !!us && /^Aevi's aura is costing this \d+ and can't be stilled\.$/.test(us.line.text) && !us.line.tap, us && `${us.ab} at ${us.at}: ${us.line.text}`);
+  // Silas: Marrow stilled, wake it for some crafts
+  const sil = crafts(silas).map(ab => ({ ab: ab.name, adv: advise(silas, ab.id, "millbrook") })).filter(x => x.adv), wake = sil.filter(x => x.adv.flips[0]?.to === "wake");
+  check("§683: §5: for Silas at Millbrook, with Marrow's aura stilled, a line offers to wake it only where it gains, and names it by the name Silas gave it (Huginn) and the number",
+    marrow?.name === "Huginn" && sil.length >= 1 && wake.length === sil.length && wake.every(x => /^Huginn's aura would give this \+\d+\. Wake it\?$/.test(AU.auraLine(x.adv).text)) && AU.auraLine(wake[0].adv).tap?.to === "wake",
+    sil.map(x => `${x.ab}: ${AU.auraLine(x.adv).text}`));
+  const none = { ...silas, inventory: [], companions: [] };
+  check("§683: with nothing carried there's nothing to say", AU.auraSources(none, C.items, [], dials).length === 0 && AU.auraAdvice(C.abilities[crafts(silas)[0].id], none, [], { ground: ground("millbrook") }) === null);
+  const item = (n, on = true) => ({ id: `item:${n}`, at: n, name: `Thing ${n}`, kind: "item", delta: 0.1, on, stills: true });
+  check("§683: the lines read in the player's words: a companion's aura or your thing, stilled or woken, and a stuck aura with what would help",
+    AU.auraLine({ flips: [{ id: "x", name: "Coil", kind: "companion", to: "still", gain: 8 }], stuck: [] }).text === "Coil's aura is costing this 8. Still it?"
+    && AU.auraLine({ flips: [{ id: "x", name: "Stillhold Veil", kind: "item", to: "wake", gain: 4 }], stuck: [{ id: "y", name: "Aevi", kind: "companion", cost: 8 }] }).text === "Aevi's aura is costing this 8 and can't be stilled. Your Stillhold Veil would take 4 off that. Wake it?");
+  const sv = { ...silas, aurasOff: { marrow: true }, inventory: [{ name: "Thing", substrateCharge: 0.1, worth: "valuable" }] }, ss = srcOf(sv);
+  AU.flipAura(sv, { id: "companion:marrow" }, ss); AU.flipAura(sv, { id: "item:0" }, ss);
+  check("§683: ⛔ §3.3: a tap writes the record the switches already write (`aurasOff`, an item's `active`), and nothing new", !sv.aurasOff.marrow && sv.inventory[0].active === false
+    && !AU.flipAura(sv, { id: "companion:aevi" }, [{ ...aevi }]));
+  const h = AU.auraHere(marrow, crafts(silas), silas, srcOf(silas), { ground: ground("millbrook"), dials });
+  check("§683: ⛔ §6.2: on the switch, what it does to their crafts here, in one line", /^Here: (helps \d+ of your crafts, hurts \d+|it moves none of your crafts)/.test(AU.hereSaid(h)), AU.hereSaid(h));
+  // §7.1's reconcile
+  const stilled = JSON.parse(JSON.stringify(usnea)); stilled.aurasOff = { aevi: true }; delete stilled.reconcileVersion; stilled.reconcileVersion = 105;
+  const r = RC.reconcile(stilled, "character", { content: C });
+  check("§683: ⛔ §7.3: a save with Aevi's aura stilled reads as working after one load, with one line saying so by name",
+    !stilled.aurasOff.aevi && r.notes.some(n => /^Aevi can't be stilled, so it works again\.$/.test(n)) && r.playerFacing, r.notes);
+  // a place made in a pocket realm
+  const ch = { id: "c", currentLocationId: "anvilhall", generated: {} }, locs = { ...C.locations }, rec = { name: "A Side Gallery", regionId: "pocket_anvilhall", connections: ["anvilhall"] };
+  GE.commitPlace(ch, locs, "gen-side-gallery", rec, { content: C });
+  check("§683: ⛔ review point 1: a place made in a pocket realm, whose region has no ground, takes the ground of the place it was made from", rec.substrateDensity === C.locations.anvilhall.substrateDensity && SU.locationDensity(rec, C.substrateModel) === 0.6);
+  check("§683: ⛔ in play: the line sits beside a choice that uses a craft and under a fight's craft row, with its tap; the company row has no switch on an aura that can't be stilled, the pack none on a thing with no switch, and each says what it does here",
+    /\$\{askedOf\}<\/button>\$\{!helper && \(c\.abilityId \|\| \(c\.comboAbilities \|\| \[\]\)\[0\]\) \? auraLineHtml998\(/.test(A) && /\n\s+\$\{auraLineHtml998\(s\.id\)\}\s+<\/div>`;/.test(A)
+    && /aura always<\/span>/.test(A) && /auraHereHtml998\(`companion:\$\{id\}`\)/.test(A) && /It has no switch: put it down to be rid of it\./.test(A) && /auraHereHtml998\(`item:\$\{\(character\.inventory \|\| \[\]\)\.indexOf\(it\)\}`\)/.test(A)
+    && /wireAuraTaps998\(app\);/.test(A) && /holdingFieldDelta\(character, location\?\.id, holdCfgNow\(\), \{ items: CONTENT\.items \}\),\s+ground: \{/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

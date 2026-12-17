@@ -169,6 +169,7 @@ import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, en
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
+import { auraDials, canStill, auraSources, auraAdvice, auraLine, auraHere, hereSaid, flipAura } from "./engine/aura.js";   // ⛔ CCODE-998 (Q52)
 import { SLOW, ownKey, longStill, slowLine, noteNudge, arcEnded, keepArcPast, arcRound, beforeLines } from "./engine/slowhalf.js";   // ⛔ CCODE-997 (§33.4)
 import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
 import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
@@ -262,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.43.4";
+const APP_VERSION = "2.44.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -18102,6 +18103,38 @@ function finishesNow995(turn, since) {
   for (const f of out.sort((a, b) => R[a.size] - R[b.size])) { const got = landFinish(character, f, { day }); if (got) { landed.push(got); if (got.card && pictured(got.size)) keepCard995(got.key, cardSaid995(got, got.card)); } }
   return landed;
 }
+/* ═════ ⛔ CCODE-998 (Q52, SPEC_aura_advice §3.1, §6.2, §7.1) · AN AURA SAYS WHAT IT'S DOING TO THIS CRAFT, AND ONE TAP STILLS OR WAKES IT ═════
+ * Erik 12-17 07:39: "I don't have a good idea of when I should turn the aura off or back on for the skill i'm trying to use." The advice asks the card the
+ * roll asks (engine/aura.js), with the same carried term `substrateForAction` builds: what is carried, then a hold's field, which isn't switched. */
+function auraCtx998(location = hereNow()) {
+  const comps = activeCompanions(character, CONTENT.companions), dials = auraDials(CONTENT.rules);
+  return { dials, sources: auraSources(character, CONTENT.items, comps, dials), extra: holdingFieldDelta(character, location?.id, holdCfgNow(), { items: CONTENT.items }),
+    ground: { schools: CONTENT.schools, substrate: CONTENT.substrateModel, location, locations: CONTENT.locations, powerSources: CONTENT.powerSources, foothills: CONTENT.foothills,
+      present: peoplePresentAt(location?.id, { registry: character?.npcRegistry || {}, npcs: CONTENT.npcs || {} }), meaningAura: holdingMeaningAura(character, location?.id, holdCfgNow()) } };
+}
+/** §6.2: the one line, beside a choice that uses a craft and under a craft's row in a fight. Empty when nothing carried moves it by `adviceAt`. */
+function auraLineHtml998(abId) {
+  try {
+    const ab = abId && CONTENT.substrateModel ? fullCatalog()[abId] : null; if (!ab) return "";
+    const x = auraCtx998(); if (!x.sources.length) return "";
+    const l = auraLine(auraAdvice(ab, character, x.sources, x)); if (!l) return "";
+    return `<div class="aura-advice hint" style="text-transform:none;margin:2px 0 4px">${esc(l.text)}${l.tap ? ` <button class="opt aura-tap" data-aura-tap="${esc(l.tap.id)}">${l.tap.to === "wake" ? "Wake it" : "Still it"}</button>` : ""}</div>`;
+  } catch (err) { console.warn("[aura]", err?.message); return ""; }
+}
+/** §6.2: on the switch itself, what this one does to their crafts here. */
+function auraHereHtml998(srcId) {
+  try {
+    if (!CONTENT.substrateModel) return "";
+    const x = auraCtx998(), src = x.sources.find(s => s.id === srcId); if (!src) return "";
+    const crafts = (character.abilities || []).map(a => fullCatalog()[a?.abilityId || a?.id]).filter(Boolean);
+    return `<div class="aura-here hint" style="text-transform:none">${esc(hereSaid(auraHere(src, crafts, character, x.sources, x)))}</div>`;
+  } catch (err) { console.warn("[aura]", err?.message); return ""; }
+}
+/** A tap writes the record the switches write, and the odds redraw. */
+function wireAuraTaps998(root = document) {
+  for (const btn of root.querySelectorAll("[data-aura-tap]")) btn.onclick = (e) => { e.stopPropagation(); const x = auraCtx998();
+    if (flipAura(character, { id: btn.dataset.auraTap }, x.sources)) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {}); } };
+}
 /* ═════ ⛔ CCODE-997 (§33.4) · THE NEXT STORY RISES FROM THE LAST ONE'S ENDING ═════
  * Their own story's quest is over (an ending closed its arc, or the quest is done): the next arc is asked for once, with what the last one left, and only
  * with the author's key. A fallback is never taken for an answer; the old one stays until a real one comes. At most SLOW.tries asks for one ending. */
@@ -31822,7 +31855,7 @@ function itemCard(it, { open = false, toggleAttr = "data-item-toggle", showPin =
       </div>` : ""}
       ${it.derived?.length ? `<div class="item-tags">split into: ${it.derived.map(esc).join(", ")}</div>` : ""}
       ${(() => { const c = chargeOf(it, CONTENT.items || {}); if (!c) return ""; const on = it.active !== false;   // ⛔ CCODE-444: a well or sink, and its switch
-        return `<div class="item-charge">${c > 0 ? "A well" : "A sink"}: it ${c > 0 ? "thickens" : "thins"} the ground wherever you carry it, by ${Math.abs(c)}. <strong>${on ? "On" : "Off"}.</strong> <button class="opt" data-item-charge="${esc(it.name)}">${on ? "Switch it off" : "Switch it on"}</button></div>`; })()}
+        return `<div class="item-charge">${c > 0 ? "A well" : "A sink"}: it ${c > 0 ? "thickens" : "thins"} the ground wherever you carry it, by ${Math.abs(c)}. ${canStill({ kind: "item", def: { ...((it.id && CONTENT.items?.[it.id]) || {}), ...it } }, auraDials(CONTENT.rules)) ? `<strong>${on ? "On" : "Off"}.</strong> <button class="opt" data-item-charge="${esc(it.name)}">${on ? "Switch it off" : "Switch it on"}</button>` : `<strong>Always on.</strong> It has no switch: put it down to be rid of it.`}${auraHereHtml998(`item:${(character.inventory || []).indexOf(it)}`)}</div>`; })()}
       <div class="item-actions">
         <button class="opt" data-item-use="${esc(it.name)}">${it.consumable ? "Consume" : "Use in scene"}</button>
         ${/* SNG-251 §2a: the PLAYER-INITIATED evolution. Erik should not have to beg the GM to notice that
@@ -32344,6 +32377,7 @@ function skillBattlePanel() {
           const vOdds = priceOf(v), vFin = finisherPotential(v, fullCatalog()[v.id], sb);
           return `<button class="btn secondary sb-skill${vOn ? " on" : ""}" data-sbskill="${vi}" title="${vOn ? "Deselect" : `Use ${esc(v.name)} as a ${esc(v.function)}`}">${vOn ? `<span class="sb-pick-n">${vPick + 1}</span> ` : ""}${esc(v.function)} <span class="cost">T${v.tier}${v.energyCost ? ` · ${v.energyCost}e` : ""}</span>${vOdds ? `<span class="sb-odds sb-odds-${vOdds.show}" title="${esc(vOdds.tip)}">${esc(vOdds.label)}</span>` : ""}${vFin?.can ? `<span class="sb-fin" title="FINISHING POTENTIAL">\u26a1</span>` : ""}</button>`;
         }).join("") : ""}
+        ${auraLineHtml998(s.id)}
       </div>`;
     }).join("");
     // CCODE-38 (Erik: "can we make the categories collapsible?"): each family is a <details> — open by default,
@@ -33622,7 +33656,7 @@ function renderPlay(turn, opts = {}) {
         // ⛔ SNG-353 — THE WHOLE NAME IS THE TAP TARGET, because `title=` was the ONLY delivery for role
         // and appearance and hover does not exist on touch. And the badge reads as PROGRESS, not a score:
         // every number in it (`bond 4/10 · s2 · next at 7`) was already computed and never said.
-        return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span></div>`; }).join("")}</div>` : "";
+        return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) && !canStill({ kind: "companion", delta: Number(c.substrateAura), def: c }, auraDials(CONTENT.rules)) ? `<span class="company-action aura-always" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. It's what they are: it can't be stilled.">aura always</span>` : Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span>${Number(c.substrateAura) ? auraHereHtml998(`companion:${id}`) : ""}</div>`; }).join("")}</div>` : "";   // CCODE-998: what it does here
       // CCODE-748 (F26): somebody who would come if asked is not yet an ally, so the two stopped sharing a heading
       const allyBody = (roster.length || recruitable.length) ? `<div class="company-group">${roster.length ? `<div class="sys-label">Allies</div>` : ""}${
         roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}${r.stayedAt ? ` <span class="hint">· stayed at ${esc(CONTENT.locations?.[r.stayedAt.locationId]?.name || r.stayedAt.placeName || "where you left them")}</span>` : ""}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer: while they are with you, you can learn this people's highest crafts (capstones)">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
@@ -34325,7 +34359,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${!set.crafts.length && helper ? `${esc(helper.short)}’s roll` : `${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy`}</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${farHtml(c)}${mindTagHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${farHtml(c)}${mindTagHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${!helper && (c.abilityId || (c.comboAbilities || [])[0]) ? auraLineHtml998(c.abilityId || c.comboAbilities[0]) : ""}${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -34508,8 +34542,10 @@ function renderPlay(turn, opts = {}) {
     el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCompanionPanel(el.dataset.companion); } };
   }
   // ⛔ CCODE-444 (Erik: "The same for companion sink and well effects"): a companion's aura is stilled, or let work, at the character's word
+  wireAuraTaps998(app);   // ⛔ CCODE-998: a tap from a choice or a fight's row
   for (const btn of app.querySelectorAll("[data-aura-toggle]")) btn.onclick = () => {
     const id = btn.dataset.auraToggle;
+    if (!canStill({ kind: "companion", delta: Number(CONTENT.companions?.[id]?.substrateAura) || 0, def: CONTENT.companions?.[id] }, auraDials(CONTENT.rules))) return;   // CCODE-998 (§7.1)
     character.aurasOff = { ...(character.aurasOff || {}) };
     if (character.aurasOff[id]) delete character.aurasOff[id]; else character.aurasOff[id] = true;
     saveCharacter(character);

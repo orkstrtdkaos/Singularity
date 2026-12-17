@@ -318,15 +318,37 @@ export function prettifyNpcName(name, dropTokens = []) {
  *    not a minor       — the existing `_gen.romanceEligible === false` marker (generate.js:450)
  *
  *  Returns { ok, why } so a refusal can be shown rather than a person silently vanishing from a list. */
-export function romanceable(person) {
+const SEXES = { male: "male", female: "female" }, GENDERED = { man: "male", male: "male", woman: "female", female: "female" };
+/** ⛔ CCODE-960 (§30e): the sex the gate reads. The one on record; for somebody whose sex is "none", the GENDER on record, because Erik ruled
+ *  (R24, `po/RULING_sex_set_at_generation.md`): "I never said you couldn't romance an opposite gender construct." Never pronouns, never a guess.
+ *  A missing sex still stands in for nothing. → { sex } or { why }. Pure. */
+export function sexForRomance(p) {
+  const sex = p?.sex == null ? null : String(p.sex).trim().toLowerCase();
+  if (SEXES[sex]) return { sex: SEXES[sex] };
+  if (sex === "none") { const g = GENDERED[String(p?.gender || "").trim().toLowerCase()]; return g ? { sex: g, by: "gender" } : { why: "they have no sex and no gender on record; this is an answer, not a blank" }; }
+  return { why: sex ? `their sex on record ("${smartClamp(sex, 20)}") isn't one the gate reads` : "their sex was never set — the game excludes rather than guesses" };
+}
+/** ⛔ CCODE-960 (§30d, §30e; Erik, 12-16: "yes to all three, proceed with your builds"): AN ADULT MET IN PLAY IS OPEN TO ROMANCE BY DEFAULT, once their sex
+ *  is known and they aren't family. The record has to say they are an adult: an age of 18 or more, or an authored `romanceEligible: true`. An authored
+ *  `false` closes it (86 people in the content say so), and so does the minor marker. With `character`, the two have to be of opposite sexes (R24),
+ *  and the character's own sex has to be on record. `authored`: the content's record of this person, when there is one. Pure. */
+export function romanceable(person, character = null, { authored = null } = {}) {
   if (!person) return { ok: false, why: "no one" };
-  const sex = person.sex == null ? null : String(person.sex).trim().toLowerCase();
-  if (!sex) return { ok: false, why: "their sex was never set — the game excludes rather than guesses" };
-  if (sex === "none") return { ok: false, why: "they have no sex; this is an answer, not a blank" };
+  if (/^dead/i.test(String(person.status || ""))) return { ok: false, why: "they are dead" };
+  const s = sexForRomance(person); if (!s.sex) return { ok: false, why: s.why };
   // ⚠️ THE MINOR MARKER IS ALREADY WRITTEN AT GENERATION and is a REFUSAL, never a permission —
   // `_gen.romanceEligible === false` means minor. Its absence says nothing either way.
-  if (person._gen && person._gen.romanceEligible === false) return { ok: false, why: "not an adult" };
-  if (person.romanceEligible !== true) return { ok: false, why: "not open to romance" };
+  if ((person._gen && person._gen.romanceEligible === false) || isMinorSubject(person)) return { ok: false, why: "not an adult" };
+  const said = person.romanceEligible ?? authored?.romanceEligible;
+  if (said === false) return { ok: false, why: "not open to romance" };
+  const years = person.age == null || person.age === "" ? NaN : Number(person.age);
+  if (said !== true && !(years >= ADULT_YEARS)) return { ok: false, why: "nothing on record says they are an adult (no age yet)" };
+  if (person.kin === "family" || person.bondType === "family") return { ok: false, why: "they are family" };
+  if (character) {
+    const mine = SEXES[String(character.sex ?? "").trim().toLowerCase()];
+    if (!mine) return { ok: false, why: `${character.name || "the character"}'s own sex isn't on record yet` };
+    if (mine === s.sex) return { ok: false, why: "romance is between a man and a woman only" };
+  }
   return { ok: true, why: null };
 }
 /** ⛔ SNG-556 — THE GATE HAD NOTHING TO READ. Erik: "you just need an age for any NPC to be the gate." ⚑ MEASURED
@@ -866,7 +888,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       else recordPledge(ctx.character || character, { npcId: n.id, day: ctx.day ?? null, mutual: !!u.pledge.mutual, words: u.pledge.words || null });
     }
     if (u.bondType || u.bondStage) {
-      advanceBond(n, { bondType: u.bondType, bondStage: u.bondStage }, ctx.rules, ctx.day);
+      advanceBond(n, { bondType: u.bondType, bondStage: u.bondStage }, ctx.rules, ctx.day, { character: ctx.character || character, authored: ctx.authoredNpc?.(n.id) || null });   // CCODE-960: the gate, in play
       // SNG-334 — ⛔ AND A TIE TO A PERSON BECOMES A PINNED FACT, HERE, at the one place a bond changes.
       // Erik: "ones that tie to people should be saved as facts — like my player's mother, or Pell's
       // father." Pinned means it outlives the fact budget AND the Dunbar circle: the two things that
@@ -1226,13 +1248,20 @@ export function npcPortraitTier(n) {
  *  romantic is REFUSED for a minor (same floor as art/romance); a stage may advance at most one step
  *  per beat and only if the relationship score meets that stage's floor (no leaping to "partner" at
  *  relationship 2). Additive + logged; never silently rewrites. Returns {changed, refused?}. */
-export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day = null) {
+export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day = null, { character = null, authored = null } = {}) {
   if (!n) return { changed: false };
   const floors = rules?.bond?.stageFloors || DEFAULT_STAGE_FLOORS;
   let changed = false;
   if (bondType === "romantic" && isMinorSubject(n)) { // absolute minor-protection
     n.history = [...(n.history || []), `[d${day ?? "?"}] (a romantic turn was declined — protected)`].slice(-CAPS.history);
     return { changed: false, refused: "minor" };
+  }
+  // ⛔ CCODE-960 (§30e): THE GATE IS CALLED. In play (`character` given), a romance begins or goes a stage further only through `romanceable`.
+  //  A stage already reached is never taken away: a romance that can't pass it now stays where it is until the record answers.
+  const nextStage = bondStage && (n.bondType || bondType) === "romantic" && ROMANTIC_STAGES.indexOf(bondStage) > (n.bondStage ? ROMANTIC_STAGES.indexOf(n.bondStage) : -1);
+  if (character && ((bondType === "romantic" && n.bondType !== "romantic") || nextStage)) {
+    const g = romanceable(n, character, { authored });
+    if (!g.ok) { n.history = [...(n.history || []), `[d${day ?? "?"}] (a romantic turn was declined — ${g.why})`].slice(-CAPS.history); return { changed: false, refused: "gate", why: g.why }; }
   }
   if (bondType && BOND_TYPES.includes(bondType) && bondType !== n.bondType) {
     n.bondType = bondType; changed = true;

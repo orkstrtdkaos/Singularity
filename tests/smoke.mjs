@@ -1036,10 +1036,17 @@ check('SNG-111: a genuinely different later name still becomes an alias', warden
   check("SNG-108: partnerAdjacentNpcs surfaces the partner-stage romantic bond, and only that", partners.length === 1 && partners[0].id === "pell" && partners[0].label === "partner · devoted");
 
   // wired end-to-end through applyNpcUpdates with rules in ctx (the live path).
-  const live = { npcRegistry: {} };
+  // CCODE-960: the live path runs the romance gate, so Wren is an adult woman on record and the character a man.
+  const live = { name: "Ash", sex: "male", npcRegistry: {} };
   applyNpcUpdates(live, [{ op: "meet", npcId: "wren", name: "Wren", role: "ferrywoman" }], { day: 1, rules });
+  Object.assign(live.npcRegistry.wren, { sex: "female", age: 28 });
   applyNpcUpdates(live, [{ op: "update", npcId: "wren", relationshipDelta: 2, bondType: "romantic", bondStage: "courting" }], { day: 2, rules });
   check("SNG-108: applyNpcUpdates wires bondType/bondStage through with the rules from ctx", live.npcRegistry.wren.bondType === "romantic" && live.npcRegistry.wren.bondStage === "courting");
+  const shut960 = { name: "Ash", sex: "male", npcRegistry: {} };
+  applyNpcUpdates(shut960, [{ op: "meet", npcId: "wren", name: "Wren", role: "ferrywoman" }], { day: 1, rules });
+  Object.assign(shut960.npcRegistry.wren, { sex: "female" });
+  applyNpcUpdates(shut960, [{ op: "update", npcId: "wren", relationshipDelta: 2, bondType: "romantic", bondStage: "courting" }], { day: 2, rules });
+  check("CCODE-960: …and with no age on record the live path declines it, and says why on their history", !shut960.npcRegistry.wren.bondType && /declined — nothing on record says they are an adult/.test(shut960.npcRegistry.wren.history.at(-1)));
 }
 
 // --- SNG-109: the Chronicle — assembles from real state; cache invalidates on major change, not per turn ---

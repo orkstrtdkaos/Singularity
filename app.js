@@ -48,7 +48,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
 import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS, toldCandidates, askTold, closeTold, noteTold } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
-import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
+import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -114,7 +114,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
 import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
-import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes } from "./engine/npcs.js";   // R45c: a person can hold a thing
+import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable } from "./engine/npcs.js";   // R45c: a person can hold a thing
 import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
 import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
@@ -256,7 +256,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.8";
+const APP_VERSION = "2.40.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13082,7 +13082,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   })();
   // Romance: on a flirtatious/romantic intent this turn, pull the craft-guidance doc so the GM narrates
   // the beat well at the player's rating. Rides the intent tags parseIntent already emits — no extra call.
-  const romanceGuidanceDetail = ((resolution?.action?.intentTags || []).some(t => /^(romantic|flirt)$/i.test(String(t))) && CONTENT.romanceGuidance?.text) ? CONTENT.romanceGuidance.text : null;
+  const romanceGuidanceDetail = ((resolution?.action?.intentTags || []).some(t => /^(romantic|flirt)$/i.test(String(t))) && CONTENT.romanceGuidance?.text) ? `${CONTENT.romanceGuidance.text}${romanceGateLine(resolution)}` : null;
   if (romanceGuidanceDetail) autoVerifyLeg("romance-flirt", "a flirtatious action was tagged romantic and the romance guidance loaded in play — the one live-model surface"); // ROMANCE leg auto-detect (dev-only)
   // (masteryDetail / anomalyDetail / toolkitDetail now build inside the §23 registry rows.)
   // SNG-122: if the player's action this turn is a travel intent, force the GM to emit moveTo to the named
@@ -13335,6 +13335,16 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     });
   } catch (err) { console.warn("[check] not asked:", err?.message || err); }   // a trial never costs a beat
 }
+/** ⛔ CCODE-960 (§30e; Erik, 12-16: "yes to all three"): THE GATE, AT A FLIRT. Whom the act is aimed at, through `romanceable`; when they can't pass it the GM is told
+ *  why, and that it is a kind no in their own way that moves nothing. "" when they pass, or when nobody known is named. */
+function romanceGateLine(resolution) {
+  try {
+    const a = resolution?.action || {}, reg = character?.npcRegistry || {}, p = reg[a.targetNpcId] || Object.values(reg).find(n => n?.name && a.targetName && namesMatch(a.targetName, n.name));
+    if (!p) return "";
+    const g = romanceable(p, character, { authored: CONTENT.npcs?.[p.id] || null });
+    return g.ok ? "" : `\n⛔ ${p.name} IS NOT OPEN TO ROMANCE WITH ${character.name}: ${g.why}. Whatever was meant, it gets a kind no, in their own way, and it moves nothing between them. Never say why in those words.`;
+  } catch { return ""; }
+}
 /** CCODE-951: Recall's count, beside the check's, so a Recall that invents shows up as a number. */
 function recallHTML() {
   const l = character?._recall; if (!l?.asked) return "";
@@ -13388,7 +13398,7 @@ function endsHTML() {
 const regardOn = () => { try { const now = new URLSearchParams(location.search).get("regard"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.regard") !== "0"; } catch { return true; } };
 const regardAt = mine => { const day = readClock(mine.clock).day; return { day, scene: `${(mine.chronicle || []).length}:${day}`, turn: mine._regard?.n || 0 }; };   // one scene of one day
 /** What nobody has to judge. Returns the moves. */
-const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean);
+const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean).concat(carriedOver(mine, here || [], regardAt(mine)));   // CCODE-960: and a kindness held over from an earlier day
 function regardKept(mine, kept) {
   mine._regard = noteRegard(mine._regard, { ...kept, day: readClock(mine.clock).day });
   for (const m of kept.moves || []) if (m.by || m.held) console.info(`[regard] ${m.name} ${m.was} → ${m.now}: ${m.how}${m.want ? ` (${m.want})` : ""}${m.held ? `; held: ${m.held}` : ""}`);
@@ -14836,7 +14846,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   // people & places remember (typed ops, clamped)
-  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
+  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, authoredNpc: id => CONTENT.npcs?.[id] || null,   // CCODE-960: the romance gate reads the content's word on a person homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
     placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     told: turn.narration || "",   // CCODE-797: what the player has read somebody called

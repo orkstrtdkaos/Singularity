@@ -4,6 +4,8 @@
 
 **Verdict: issues.** Three block §28.2 as written. Two need Erik. Nothing from these specs is built until you've answered.
 
+✅ **Erik ruled, 12-16 22:3x:** "yes to all three, proceed with your builds". Places paint in their people's manner, and CCODE-179's fixed medium gives way for places only. I'm building in the order at the end, with the fixes as this reply proposes them. The painter names wait for a look on the image service: until then each people's manner is described, never named (`useName: false`). Legends' own power pictures keep no manner until you say otherwise (point 4).
+
 ## §28.2, peoples who paint like their masters
 
 1. **Places don't know their people.** `ensureLocationImage` (app.js ~6421) passes no aesthetic, and neither do `locationImage` and `sceneImage` (art.js ~337, 344). Every place gets the house palette today.

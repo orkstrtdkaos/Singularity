@@ -200,6 +200,9 @@ export function moneyPromised(character) {
 }
 
 /** One more thing to come. The same one said again is the same one, and takes a new hour only from "change". Changes the character; returns a note. */
+/** ⛔ CCODE-960 (§30b): A THREAT IS NOT A PROMISE. The GM marks one ("threat": true); a word that says so marks it too. A threat carried out never counts as a word kept (`fromTheRecord`). Pure. */
+const THREAT = /\b(?:threat(?:en(?:s|ed|ing)?)?|or else|or (?:I|we)(?:'ll| will) (?:kill|hurt|burn|break|end|ruin|take|come for))\b/i;
+export const isThreat = (u, text = u?.text) => u?.threat === true || /^true$/i.test(String(u?.threat ?? "")) || THREAT.test(String(text || ""));
 export function addComing(character, u, ctx = {}) {
   const list = character.toCome || (character.toCome = []), text = say(u.text, 300), due = say(u.due, 120), reg = people(character), at = whenIs(due, ctx.now), had = comingNamed(character, { text });
   const who = n => { const t = typeof n === "string" ? say(n, 80) : ""; return !t ? null : isYou(character, t) ? { id: "you", name: character.name } : (p => (p ? { id: p.id, name: p.name } : { id: null, name: t }))(reg.find(p => p.id === t) || seatOf(t, reg)); };
@@ -207,7 +210,7 @@ export function addComing(character, u, ctx = {}) {
   const by = who(u.by), said = who(u.saidBy), to = who(u.to), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));
   const saw = hidden && u.seenBy === undefined ? [] : sawIt(character, u, ctx.present || []) || [];
   const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && !(by && (said.id ? said.id === by.id : plain(said.name) === plain(by.name))) ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
-    saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}) };
+    saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}), ...(isThreat(u, text) ? { threat: true } : {}) };
   const before = stillToCome(character).find(x => sameDeal(x, e)); if (before) { takeTerms(before, e, ctx.day); return { note: `new terms: ${before.text} (${before.due})`, entry: before }; }   // CCODE-821
   list.push(e);
   return { note: `to come, ${due}: ${text}`, entry: e };

@@ -9,6 +9,20 @@
 
 ## ⛔ OPEN
 
+### Q50 · 🕯 2026-12-16 20:3x · LAST GIFT: THE HOUR'S ACTION HAS NO LIST, AND A SKILL CAN SAVE THEM TOO (Erik's ruling on CCODE-945)
+Told Erik: 2026-12-16 20:3x, in chat (the hour gives any action; death is turned back only if that action can do it, by the right equipment or a skill; so it's never certain).
+Review: pending
+- **Erik, 20:32, having read what 2.40.2 does:** *"dont' put a limit on the last gift action... by itself it doesn't avoid death, but it allows an action to do so... you have to have the right equipment or a skill though... so it's not gauranteed."*
+- **What this overturns.** One of the two calls you flagged as ours to overturn (`po/CCODE_20261216_erik_rulings_for_aevi.md` item 4): "only a healing draught saves them, not a healing craft." `savesTheDying(item)` is the only way out today, and the item must come from the giver's pack.
+- **What stands.** The gift by itself saves nobody. The first day only, once for each death. An averted death costs no raising. (Erik's "limit" is about the action, not these.)
+- **The rule, as I read him:**
+  1. **The action is whatever they choose.** No list of allowed acts; `act` stays free text and is told as given.
+  2. **It turns death back only when it's an act that could:** a thing that heals (`savesTheDying`, as built), **or a craft that heals**. For a craft, the dead one must hold it themselves, and it's rolled as that craft is always rolled: a failure is their hour spent, and the death stands. That's where "not guaranteed" bites hardest. For an item, having one is the uncertainty.
+  3. **Whose equipment.** Anything put into their hand, from the giver's pack as now, or something the dead one carried themselves.
+- **Shape, yours to name:** `grantsAction.saves` becomes a list (`["item:healing", "craft:restore"]` or whatever fits the function vocabulary), and the `last_gift` op takes `craft` beside `item`. 87 crafts in the packs mention healing or restoring; which of them count is the vocabulary's call, not a new list.
+- **One thing I'm asking Erik, not ruled yet:** whether somebody *else's* healing craft, cast on them during the hour, saves them. My lean is no (see chat). Build 1 to 3 without it.
+- **Mine after it ships:** the craft's four lines of words, in my voice, to match.
+
 ### Q49 · 👥 2026-12-16 19:1x · PARTY ROUNDS' COST: `po/SPEC_party_cost.md` (Erik, 18:15: "what about party fights and party play? have we optimized those yet, should fable?"; handoff §0e)
 Told Erik: 2026-12-16 19:1x, in chat (one game tells a scene; the scene keeps its own stored prompt, the same whoever tells; arrivals don't buy a round; the full-price part shrinks).
 Review: issues, all small → `po/REPLY_ccode_party_cost.md` (CCode, 12-16 19:3x). §2 is ready once the preferred teller polls at 7 s and "ready since" counts a member played as away; §3 saves only for players on the family door; §4 rule 1 must apply to arrivals only, and a kept choice must not be refunded as missed (rule 4).

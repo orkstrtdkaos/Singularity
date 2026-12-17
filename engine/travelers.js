@@ -32,6 +32,7 @@ import { normName, givenName, smartClamp } from "./namematch.js";
 import { tierForArc, tierRank } from "./legends.js";
 import { relationOf } from "./presence.js";
 import { walkingDays } from "./worldmap.js";   // CCODE-367: a community is not a town
+import { RATING_ORDER } from "./playerprofile.js";   // CCODE-966: a card carries only a rating there is
 
 /** ⛔ WHAT A TRAVELER PUBLISHES ABOUT THEMSELVES — and it is deliberately small.
  *
@@ -53,8 +54,9 @@ export function travelerCard(character, { playerKey = null, now = Date.now(), wh
   // ⛔ PRONOUNS ONLY WHEN SOMEONE SAID THEM. A player's character carries no pronoun field today, and the
   // SNG-594 rule stands: a person's pronouns are not the engine's to derive.
   if (character.pronouns) card.pronouns = String(character.pronouns);
-  // ⛔ CCODE-963 (§29): and the rating this player's profile allows, so a picture everybody keeps can be drawn at the lowest of them
-  if (rating) card.rating = String(rating);
+  // ⛔ CCODE-963 (§29): and the rating this player's profile allows. ⚑ CCODE-966 (P168): only a rating there is (`RATING_ORDER`), since this
+  // card leaves the save for every other player; anything else is left off.
+  if (rating && RATING_ORDER.includes(String(rating))) card.rating = String(rating);
   // ⛔ CCODE-359 — AND WHERE THEY ARE, at the grain a meeting needs. Erik: "Silas is about to come back to Millbrook to check on
   // everything - it would be great to have Adelheid and he meet." ⚠️ This reverses SNG-595's "no position" on his word: two
   // people cannot meet if neither world knows the other is there. A community and a place — never coordinates, never a route.

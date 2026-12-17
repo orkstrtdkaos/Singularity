@@ -19637,7 +19637,14 @@ console.log("\n── §245 · a fellow traveler is a person the world has a rec
   // two travelers can find each other. It is only ever what `whereOf` derives — never coordinates, a route, a pack or a bond.
   // ⚠️ CCODE-909 (§593): for a place only their game made, `where.place` is that place's own record, where it lies included — the place's, never theirs.
   // ⚠️ CCODE-763 added `background`, their trade: who they are, so another player's GM can tell them from somebody it makes up.
-  const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "background", "pronouns", "updatedAt", "where"]);
+  // ⚠️ CCODE-963 added `rating`, the one their profile allows (spec §29); CCODE-966 (P168) told this list, and holds it to the ratings there are.
+  const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "background", "pronouns", "updatedAt", "where", "rating"]);
+  const { RATING_ORDER: RO245 } = await import("../engine/playerprofile.js");
+  const rated245 = T245.travelerCard(full245, { playerKey: "pk", now: 1, rating: "PG-13" });
+  check("§245: ⛔ P168: a card made with a rating carries it, and only a rating there is: the check sees every field a card can have",
+    rated245.rating === "PG-13" && Object.keys(rated245).every(k => allowed245.has(k))
+    && T245.travelerCard(full245, { playerKey: "pk", now: 1, rating: "X-treme" }).rating === undefined,
+    Object.keys(rated245).join(","));
   check("§245: ⛔ the card carries nothing from the save but who they are (and, with CCODE-359, which town) — no pack, no bonds",
     Object.keys(card245).every(k => allowed245.has(k)) && !("currentLocationId" in card245) && !("pronouns" in card245),
     Object.keys(card245).join(","));
@@ -19744,7 +19751,8 @@ console.log("\n── §245 · a fellow traveler is a person the world has a rec
   const seeded245 = rj("world/travelers.json");
   const cards245 = Object.entries(seeded245.travelers || {});
   check("§245: ⬜ the seeded index holds cards only — each keyed by its own id, nothing else from any save",
-    cards245.length >= 2 && cards245.every(([k, c]) => c.id === k && typeof c.name === "string" && Object.keys(c).every(f => allowed245.has(f))),
+    cards245.length >= 2 && cards245.every(([k, c]) => c.id === k && typeof c.name === "string" && Object.keys(c).every(f => allowed245.has(f))
+      && (c.rating === undefined || RO245.includes(c.rating))),
     `${cards245.length} cards`);
 }
 
@@ -47956,17 +47964,17 @@ console.log("\n── §648 · one death, one scene, for everyone (CCODE-963) �
     && ART.canonLookRecord({ id: "x", rating: "R" }, { url: "https://example.test/q.png" }).rating === undefined
     && /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place, rating \}\)/.test(W));
 
-  check("§648: ⛔ a death opens onto its one shared scene: kept, it is shown (or told in words to a profile below its rating); else drawn once from both approved sheets, at the floor, and kept",
+  // ⚑ CCODE-966: Erik overturned the floor on 12-17 (§34.4): the first to draw it draws at their own rating, and anybody can redraw at theirs (§651)
+  check("§648: ⛔ a death opens onto its one shared scene: kept, it is shown (or told in words to a profile below its rating); else drawn once from both approved sheets, and kept",
     /if \(item\.kind === "death"\) return sharedDeathScene\(item\);/.test(A)
-    && /if \(at != null && at > viewerRatingLevel\(\)\) return \{ why: "This death's picture was drawn for everyone at a rating this profile doesn't allow; the card tells it\." \};/.test(A)
-    && /const floorName = sharedRatingFloor\(sharedTravelers\?\.index\?\.travelers \|\| \{\}, ratingCeilingNow\(\)\);/.test(A)
-    && /await drawFight\(fight, s\.key, \{ sheets: true, ratingLevel: RATING_LEVEL\[floorName\] \}\);/.test(A)
-    && /pushCanonLook\(\{ entityId: s\.key, kind: "deathScene", authored: true, url: drawn\.url, by: character\.name \|\| null,\n\s*worldDay: absoluteWorldDay\(\), drawnFrom: drawn\.prompt \|\| null, rating: floorName \}\);/.test(A)
+    && /if \(s\.above\) return \{ why: "This death's picture was drawn for everyone at a rating above yours/.test(A)
+    && /const drawn = await drawFight\(fight, s\.key, \{ sheets: true \}\);/.test(A)
+    && /pushCanonLook\(\{ entityId: s\.key, kind: "deathScene", authored: true, url: drawn\.url, by: character\.name \|\| null,\n\s*worldDay: absoluteWorldDay\(\), drawnFrom: drawn\.prompt \|\| null, rating: mine \}\);/.test(A)
     && /ratingLevel: ratingLevel \?\? viewerRatingLevel\(\)/.test(A));
   check("§648: ⛔ §34.1 point 2: no picture from a guess: drawable only when both fighters have approved sheets (likeness on); an unseen killer or a character's own hand is words, for now",
     /const ready = !!legendKiller && imagesEnabled\(\) && hasFeature\(profile, "likeness"\) && !!filedSheet\("sheet", victimId\)\?\.image && !!filedSheet\("sheet", legendKiller\.id\)\?\.image;/.test(A)
     && /const legendKiller = !unseen && !fell\?\.byCharacter && killerId \?/.test(A) && /\(n\?\.kind === "death" && known\(n\.victimId\) && !!deathSceneOf\(n\)\?\.state\)/.test(A));
-  check("§648: ⛔ …and it is one picture: no redraw, no second try, never kept as somebody's look",
+  check("§648: ⛔ …and it is one picture: no second try, never kept as somebody's look (a player's own drawing at their setting is §651's)",
     /regen: img\.shared \? null : \{/.test(A) && /\.\.\.\(img\.shared \? \{ lookOnly: true \} : \{\}\)/.test(A) && /if \(killer && !img\.shared\) lookOverFight\(/.test(A)
     && /if \(!img\?\.url\) \{ b\.title = img\?\.why \|\|/.test(A));
 }
@@ -48079,6 +48087,53 @@ console.log("\n── §650 · a place is painted the way its people paint (CCOD
     && SH.sheetLine("powerShow", SH.craftPowerFig(ab, { backdrop: "a white room", manner: "a quiet interior painting" })).where === "a white room"
     && !/manner/.test(JSON.stringify(SH.sheetLine("powerShow", SH.craftPowerFig(ab, { manner: "a quiet interior painting" }))))
     && /manner: t \? mannerOf\(CONTENT\.visualAesthetics\?\.traditions\?\.\[t\], "showcases"\) \|\| null : null \}\);/.test(A));
+}
+
+/* ═════ §651 — A DEATH'S PICTURE AT EACH PLAYER'S OWN SETTING, AND A CARD THAT CARRIES ONLY A RATING THERE IS (CCODE-966; P168, Aevi's §34.4) ═════
+ * Erik, 12-17 06:52: "Don't have death pictures made at the lowest setting. Each player has a option to redraw at their settling." So the one
+ * scene everybody keeps is drawn at the rating of the player whose game draws it first, kept with that rating; every player can draw their own
+ * at their own setting, from the same two approved sheets, and theirs is what their card shows from then on. Nobody is shown a picture drawn
+ * above their own rating: their card shows the words, and the button says "draw it at my setting". And P168: the traveller card's `rating`
+ * (CCODE-963) was never told to §245's list of what a card may carry, so main went red the first time a player published one. */
+console.log("\n── §651 · a death's picture at each player's own setting (CCODE-966) ──");
+{
+  const TR = await import("../engine/travelers.js"), PP = await import("../engine/playerprofile.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const me = { id: "ch-1", name: "Ash", level: 3 };
+
+  check("§651: ⛔ P168: a card carries a rating only when it is one there is; the published world holds no other",
+    PP.RATING_ORDER.every(r => TR.travelerCard(me, { rating: r }).rating === r)
+    && TR.travelerCard(me, { rating: "NC-17" }).rating === undefined && TR.travelerCard(me, { rating: "" }).rating === undefined
+    && Object.values(rj("world/travelers.json").travelers || {}).every(c => c.rating === undefined || PP.RATING_ORDER.includes(c.rating)));
+
+  check("§651: ⛔ the first to draw it draws at their own rating, and the world keeps that rating with it; the floor is gone",
+    /const mine = ratingCeilingNow\(\);\n\s*const drawn = await drawFight\(fight, s\.key, \{ sheets: true \}\);/.test(A)
+    && /drawnFrom: drawn\.prompt \|\| null, rating: mine \}\);/.test(A)
+    && !/sharedRatingFloor\(/.test(A));
+
+  check("§651: ⛔ nobody is shown a picture drawn above their own rating: theirs is words, and the redraw (an unrated one counts as the lowest)",
+    /const mine = viewerRatingLevel\(\), at = \(r\) => RATING_LEVEL\[r\?\.rating\] \?\? 0;/.test(A)
+    && /const above = !!kept && at\(kept\) > mine;/.test(A)
+    && /if \(s\.above\) return \{ why: "This death's picture was drawn for everyone at a rating above yours: the card tells it, and you can draw it at your own setting\.", redraw: s\.ready \};/.test(A)
+    && /redraw966 = !!\(s966\?\.above && !s966\.own && s966\.ready\)/.test(A) && /const cue = redraw966 \? "↻ draw it at my setting"/.test(A)
+    && /if \(img\?\.redraw\) img = await ownDeathScene\(item\) \|\| img;/.test(A));
+
+  check("§651: ⛔ a player's own drawing is theirs: at their rating, from the same two approved sheets, kept in their save and never pushed to the world",
+    /async function ownDeathScene\(item\) \{\n\s*const s = deathSceneOf\(item\);\n\s*if \(!s\?\.ready \|\| !s\.key\) return null;/.test(A)
+    && /const drawn = await drawFight\(fight, s\.key, \{ sheets: true, attempt: tries \}\);/.test(A)
+    && /const rec = \{ url: drawn\.url, prompt: drawn\.prompt \|\| "", kind: "battle", own: true, rating: ratingCeilingNow\(\), tries \};/.test(A)
+    && !/async function ownDeathScene[\s\S]{0,1200}pushCanonLook/.test(A));
+
+  check("§651: ⛔ …and what their card shows from then on, while it is within their rating; the one everybody has is an arrow away",
+    /const drew = key \? character\?\.battleImages\?\.\[key\] : null, own = drew\?\.own && drew\.url && at\(drew\) <= mine \? drew : null;/.test(A)
+    && /if \(s\.own\) return \{ url: s\.own\.url, prompt: s\.own\.prompt \|\| "", kind: "battle", key: s\.key, shared: true, own: true, everyone, ready: s\.ready \};/.test(A)
+    && /const everyone = s\.kept && !s\.above \? \{ url: s\.kept\.image, prompt: s\.kept\.drawnFrom \|\| "" \} : null;/.test(A)
+    && /\.\.\.\(img\.everyone\?\.url \? \[page\(img\.everyone, "the one everybody has"\)\] : \[\]\)/.test(A));
+
+  check("§651: the picture itself offers \"Draw at my setting\" whenever both sheets are there, and what it draws goes in beside it, as a redraw does",
+    /\.\.\.\(img\.shared && img\.ready \? \{ extra: \{ label: "↻ Draw at my setting"/.test(A)
+    && /\$\{it\.extra\?\.run && imagesEnabled\(\) \? `<button class="lightbox-regen" data-lbextra/.test(A)
+    && /if \(drawn\?\.url\) \{ list\.splice\(i \+ 1, 0, drawn\); i = i \+ 1; render\(\); return; \}/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

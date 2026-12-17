@@ -156,7 +156,7 @@ import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays,
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
-import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey, sharedRatingFloor } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
+import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
 import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.14";
+const APP_VERSION = "2.40.15";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2097,11 +2097,15 @@ async function lookOverFight(item, key, onAnother = null) {
   } catch (err) { console.warn("[battle] not looked over:", err?.message); } finally { _lookingOver.delete(key); }
 }
 
-/** ⛔ CCODE-963 (spec §29, Aevi's §34.1 point 2; Erik ruled 12-16): A LEGEND'S DEATH HAS ONE SCENE, DRAWN ONCE, KEPT FOR EVERYONE.
+/** ⛔ CCODE-963 (spec §29, Aevi's §34.1 point 2): A LEGEND'S DEATH HAS ONE SCENE, DRAWN ONCE, KEPT FOR EVERYONE.
  *  Keyed on who died, who killed them and the day (`deathSceneKey`), and kept in the world's canon beside the approved sheets
- *  (`pushCanonLook`, kind "deathScene"). Drawn at the lowest rating any player in the shared world holds, from the two fighters'
- *  approved sheets and nothing else: "a picture everybody keeps is not drawn from a guess". It is never redrawn upward.
- *  → "kept" (there is one), "drawable" (both sheets approved, pictures on, likeness on), or null (words only, for now). */
+ *  (`pushCanonLook`, kind "deathScene"), from the two fighters' approved sheets and nothing else: "a picture everybody keeps is not
+ *  drawn from a guess".
+ *  ⛔ CCODE-966 (Erik, 12-17 06:52, Aevi's §34.4: "Don't have death pictures made at the lowest setting. Each player has a option to redraw
+ *  at their settling."): it is drawn at the rating of the player whose game draws it first, and every player can draw their own at their
+ *  own setting, which is what their card shows from then on. Nobody is shown a picture drawn above their own rating: theirs shows the words
+ *  and the redraw. → { key, kept, own, above, ready, killerId, state }: "kept" (there is one to show or redraw), "drawable" (both sheets
+ *  approved, pictures on, likeness on), or null (words only, for now). */
 function deathSceneOf(n) {
   const victimId = n?.victimId || n?.loserId || null;
   if (!victimId) return null;
@@ -2109,31 +2113,54 @@ function deathSceneOf(n) {
   const unseen = !!(fell?.unseen || n.unseen);
   const killerId = fell?.killerId || rec?.killedBy || n.killerId || n.winnerId || null;
   const key = deathSceneKey({ victimId, killerId, day: fell?.day ?? rec?.diedWorldDay ?? n.worldDay ?? null, unseen });
-  const kept = key ? canonLookOf("deathScene", key) : null;
-  if (kept?.image) return { key, kept, state: "kept" };
+  const kept = key && canonLookOf("deathScene", key)?.image ? canonLookOf("deathScene", key) : null;
   // ⛑ a killer nobody saw, or a character's own hand, has no second approved sheet to draw from: words only, for now
   const legendKiller = !unseen && !fell?.byCharacter && killerId ? (worldRoster(character.worldState || {}, CONTENT) || []).find(f => f.id === killerId) : null;
   const ready = !!legendKiller && imagesEnabled() && hasFeature(profile, "likeness") && !!filedSheet("sheet", victimId)?.image && !!filedSheet("sheet", legendKiller.id)?.image;
-  return { key, kept: null, state: ready ? "drawable" : null, killerId: legendKiller?.id || null };
+  const mine = viewerRatingLevel(), at = (r) => RATING_LEVEL[r?.rating] ?? 0;
+  const drew = key ? character?.battleImages?.[key] : null, own = drew?.own && drew.url && at(drew) <= mine ? drew : null;
+  const above = !!kept && at(kept) > mine;
+  return { key, kept, own, above, ready, state: kept || own ? "kept" : ready ? "drawable" : null, killerId: legendKiller?.id || null };
 }
 async function sharedDeathScene(item) {
   const s = deathSceneOf(item);
   if (!s?.state) return { why: "This death is told in words: its picture is drawn once, for everyone, when both have approved sheets." };
+  // ⛔ CCODE-966: this player's own drawing, when they made one, is what their card shows; the one everybody has is an arrow away
+  const everyone = s.kept && !s.above ? { url: s.kept.image, prompt: s.kept.drawnFrom || "" } : null;
+  if (s.own) return { url: s.own.url, prompt: s.own.prompt || "", kind: "battle", key: s.key, shared: true, own: true, everyone, ready: s.ready };
   if (s.state === "kept") {
-    const at = RATING_LEVEL[s.kept.rating];
-    if (at != null && at > viewerRatingLevel()) return { why: "This death's picture was drawn for everyone at a rating this profile doesn't allow; the card tells it." };
-    return { url: s.kept.image, prompt: s.kept.drawnFrom || "", kind: "battle", key: s.key, shared: true };
+    if (s.above) return { why: "This death's picture was drawn for everyone at a rating above yours: the card tells it, and you can draw it at your own setting.", redraw: s.ready };
+    return { url: s.kept.image, prompt: s.kept.drawnFrom || "", kind: "battle", key: s.key, shared: true, ready: s.ready };
   }
   const fight = fightOf({ ...item, killerId: s.killerId, winnerId: s.killerId, outcome: "killed" });
   if (!fight) return { why: "This death is told in words." };
-  const floorName = sharedRatingFloor(sharedTravelers?.index?.travelers || {}, ratingCeilingNow());
-  const drawn = await drawFight(fight, s.key, { sheets: true, ratingLevel: RATING_LEVEL[floorName] });
+  // ⛔ CCODE-966: at the rating of the player whose game draws it first (`drawFight` cleans to this viewer's own), and kept with it
+  const mine = ratingCeilingNow();
+  const drawn = await drawFight(fight, s.key, { sheets: true });
   if (!drawn?.url) return { why: "This death is told in words: its picture is drawn once, for everyone, when both have approved sheets." };
   const put = await pushCanonLook({ entityId: s.key, kind: "deathScene", authored: true, url: drawn.url, by: character.name || null,
-    worldDay: absoluteWorldDay(), drawnFrom: drawn.prompt || null, rating: floorName });
+    worldDay: absoluteWorldDay(), drawnFrom: drawn.prompt || null, rating: mine });
   if (put?.ok && put.look) sharedCanonLooks = { ...(sharedCanonLooks || {}), [lookKey("deathScene", s.key)]: put.look };
   notePromptFor(drawn.url, drawn.prompt);
-  return { url: drawn.url, prompt: drawn.prompt, kind: "battle", key: s.key, shared: true };
+  return { url: drawn.url, prompt: drawn.prompt, kind: "battle", key: s.key, shared: true, ready: s.ready };
+}
+/** ⛔ CCODE-966 (Erik, 12-17: "Each player has a option to redraw at their setting"): THIS PLAYER'S OWN DRAWING OF A DEATH'S SCENE, at their
+ *  own rating, from the same two approved sheets. Theirs alone: kept in their save (`battleImages`, marked `own`, with the rating it was
+ *  drawn at), never pushed to the world, and what their card shows from then on. The one everybody has stays for everybody else. */
+async function ownDeathScene(item) {
+  const s = deathSceneOf(item);
+  if (!s?.ready || !s.key) return null;
+  const fight = fightOf({ ...item, killerId: s.killerId, winnerId: s.killerId, outcome: "killed" });
+  if (!fight) return null;
+  character.battleImages = character.battleImages || {};
+  const tries = (character.battleImages[s.key]?.tries || 0) + 1;
+  const drawn = await drawFight(fight, s.key, { sheets: true, attempt: tries });
+  if (!drawn?.url) return null;
+  const rec = { url: drawn.url, prompt: drawn.prompt || "", kind: "battle", own: true, rating: ratingCeilingNow(), tries };
+  character.battleImages[s.key] = rec; notePromptFor(rec.url, rec.prompt);
+  addGalleryImage(character, { kind: "battle", prompt: rec.prompt, url: rec.url, worldDay: item.worldDay, caption: battleCaption(fight.victim, fight.killer, "killed", { said: item.text }), subjectKind: "battle", subjectId: s.key });
+  saveCharacter(character);
+  return { ...rec, key: s.key, shared: true, ready: true };
 }
 
 async function battleImageFor(item) {
@@ -3309,6 +3336,7 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       ${canonOk ? `<button class="lightbox-keep" data-lbcanon title="Make this how ${esc(it.regen.label || "this")} looks for EVERYONE by default — anyone can still draw their own; theirs wins at their table.${it.words ? " The words it was drawn from become the record's, with who changed them and when." : ""}">${it.words ? "☑ And keep these words for everyone" : "☑ Canon look"}</button>`
         : canCanon ? `<button class="lightbox-keep" disabled title="Not in the shared world yet — something the game grew joins it when the world promotes it, and its look can go with it then. Keep it for yourself meanwhile.">☑ Canon look — not in the shared world yet</button>` : ""}
       ${canKeep ? `<button class="lightbox-keep${isKept ? " kept" : ""}" data-lbkeep title="${isKept ? "Stop using this one as a guide to what they look like" : `Keep this look for ${esc(it.regen.label || "them")} — future pictures of them will be drawn toward it. Keep as many as you like; what they agree on counts most.`}">${isKept ? "★ kept — remove" : "☆ Keep this look"}</button>` : ""}
+      ${it.extra?.run && imagesEnabled() ? `<button class="lightbox-regen" data-lbextra title="${esc(it.extra.title || "")}">${esc(it.extra.label || "↻ Draw")}</button>` : ""}
       </div>
     </div>`;
     el.querySelector("[data-lbclose]").onclick = close;
@@ -3318,6 +3346,15 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       const cap = el.querySelector(".lightbox-cap");
       const refused = await artRefusalOf(it.url);   // ⛔ CCODE-447: "try Draw again" is a promise a refusing service cannot keep
       if (cap) cap.textContent = `${it.caption || ""} · ${refused ? refusedSaid(refused.why || refused) : "this one didn't come through — try Draw again"}`;
+    };
+    // ⛔ CCODE-966: an item's own action (a death's "draw at my setting"): what it draws goes in beside it, as a redraw does
+    const extraBtn = el.querySelector("[data-lbextra]");
+    if (extraBtn) extraBtn.onclick = async (ev) => {
+      ev.stopPropagation();
+      const label = extraBtn.textContent; extraBtn.disabled = true; extraBtn.textContent = "…drawing";
+      const drawn = await it.extra.run().catch(err => { console.warn("[art] draw failed", err); return null; });
+      if (drawn?.url) { list.splice(i + 1, 0, drawn); i = i + 1; render(); return; }
+      extraBtn.textContent = "✕ couldn't draw"; setTimeout(() => { extraBtn.disabled = false; extraBtn.textContent = label; }, 2500);
     };
     const regenBtn = el.querySelector("[data-lbregen]");
     if (regenBtn) regenBtn.onclick = async (ev) => {
@@ -8804,7 +8841,8 @@ function deathCardCtx({ roster = null } = {}) {
 }
 /** The fight behind a line, one tap away: the same button `newsBodyHtml` puts on a fight line, for a death card's foot. */
 function newsOpenButton(n) {
-  const cue = n.kind === "death" ? (n.killerId ? "⚔ see the battle" : "☠ see the end") : n.outcome === "stalemate" ? "⚔ see where they met" : "⚔ see the fight";
+  const s966 = n.kind === "death" ? deathSceneOf(n) : null, redraw966 = !!(s966?.above && !s966.own && s966.ready);   // CCODE-966: above this player's rating
+  const cue = redraw966 ? "↻ draw it at my setting" : n.kind === "death" ? (n.killerId ? "⚔ see the battle" : "☠ see the end") : n.outcome === "stalemate" ? "⚔ see where they met" : "⚔ see the fight";
   return `<button class="news-open" data-battlenews="${attrJson({ kind: n.kind, outcome: n.outcome || null, victimId: n.victimId || n.loserId || null, killerId: n.killerId || n.winnerId || null, winnerId: n.winnerId || n.killerId || null, loserId: n.loserId || n.victimId || null, abilityId: n.abilityId || null, locationId: n.locationId || null, regionId: n.regionId || null, arcId: n.arcId || null, worldDay: n.worldDay ?? null, text: n.text || "", strike: n.strike || null })}" title="${n.kind === "death" ? (n.killerId ? "See the fight that ended them" : "See how it ended") : "See this fight"}"><span class="news-open-cue">${cue}</span></button>`;
 }
 /** ⛔ CCODE-962 (§29, §34.1 point 8): somebody who died this turn. Nobody else there makes it unseen; a legend among them is dead in
@@ -8830,7 +8868,8 @@ function wireBattleNews(root) {
     // ⚠️ CCODE-190: the compose call sits in front of an image call that already costs more, but it is not
     // free — say so, or a click looks dead for a second. The label is restored either way.
     const was = b.title; b.title = "Drawing…";
-    const img = await battleImageFor(item);
+    let img = await battleImageFor(item);
+    if (img?.redraw) img = await ownDeathScene(item) || img;   // ⛔ CCODE-966: the card said "draw it at my setting", and this is that
     b.title = was;
     if (!img?.url) { b.title = img?.why || "There is no picture for this one — the figure is not on the roster."; return; }   // CCODE-963: and says why
     const roster = worldRoster(character.worldState || {}, CONTENT) || [];
@@ -8841,10 +8880,13 @@ function wireBattleNews(root) {
       caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome, { told: character.promptCompositions?.[`battle:${img.key}`]?.caption, said: item.text }),
       // ⛔ CCODE-963: a shared death scene is one picture for everyone: no redraw, no second try, never kept as somebody's look
       regen: img.shared ? null : { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt, ...(sheets ? { sheets } : {}) },
-      ...(img.shared ? { lookOnly: true } : {})
+      ...(img.shared ? { lookOnly: true } : {}),
+      // ⛔ CCODE-966: …but every player can draw their own at their own setting, beside it
+      ...(img.shared && img.ready ? { extra: { label: "↻ Draw at my setting", title: "Draw this death again at your own rating, from the same two approved sheets. It is yours: your card shows it from then on, and everybody else keeps the one they have.",
+        run: async () => { const o = await ownDeathScene(item); return o?.url ? page(o, "drawn at your setting") : null; } } } : {})
     });
-    // CCODE-829: the other try at it, when there was one, is an arrow away
-    const box = openLightbox([page(img), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
+    // CCODE-829: the other try at it, when there was one, is an arrow away; CCODE-966: and beside a player's own, the one everybody has
+    const box = openLightbox([page(img, img.own ? "drawn at your setting" : ""), ...(img.everyone?.url ? [page(img.everyone, "the one everybody has")] : []), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
     if (killer && !img.shared) lookOverFight(item, img.key, two => box?.add(page(two, "a second try"), "there is a second try, one arrow on"));
     // CCODE-834: the same fight from the sheets of the two in it, beside the one the game drew, until Erik has judged them
     const fight = killer && isDev() && !img.shared ? fightOf(item) : null, from = fight ? await drawFight(fight, img.key, { sheets: true }) : null;

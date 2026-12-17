@@ -20,7 +20,11 @@ Review: pending
   2. **It turns death back only when it's an act that could:** a thing that heals (`savesTheDying`, as built), **or a craft that heals**. For a craft, the dead one must hold it themselves, and it's rolled as that craft is always rolled: a failure is their hour spent, and the death stands. That's where "not guaranteed" bites hardest. For an item, having one is the uncertainty.
   3. **Whose equipment.** Anything put into their hand, from the giver's pack as now, or something the dead one carried themselves.
 - **Shape, yours to name:** `grantsAction.saves` becomes a list (`["item:healing", "craft:restore"]` or whatever fits the function vocabulary), and the `last_gift` op takes `craft` beside `item`. 87 crafts in the packs mention healing or restoring; which of them count is the vocabulary's call, not a new list.
-- **One thing I'm asking Erik, not ruled yet:** whether somebody *else's* healing craft, cast on them during the hour, saves them. My lean is no (see chat). Build 1 to 3 without it.
+- **Ruled, Erik 20:39:** *"yes, i agree with your reading of it. I agree with your limitations on the Last Gift... people will want to keep a healing potion around.... when you die you lose all your energy, so it would be difficult to get enough to cast a skill on yourself. perhaps other items could give you a boost enough to do it."*
+  4. **Somebody else's healing craft, cast on them during the hour, does not save them.** The save is the dead one's own act.
+  5. **The dead have no energy.** They come to the hour at 0, so a craft of their own can't be paid for unaided. That is the rule's own brake, and it makes the draught the dependable way.
+  6. **An item can give them enough.** Something that restores energy, put into their hand, pays for the craft: taking it and casting are the one action (as drinking the draught is). The craft's cost must be covered by what the item gave, and then it's rolled. Two things have to go right, so this road is rarer than the draught.
+  - For you to say: whether people who aren't player characters carry an energy number at all, or whether "has a craft that heals, and was handed something that restores energy" is the whole test for them.
 - **Mine after it ships:** the craft's four lines of words, in my voice, to match.
 
 ### Q49 · 👥 2026-12-16 19:1x · PARTY ROUNDS' COST: `po/SPEC_party_cost.md` (Erik, 18:15: "what about party fights and party play? have we optimized those yet, should fable?"; handoff §0e)

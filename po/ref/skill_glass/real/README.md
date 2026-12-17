@@ -69,3 +69,9 @@ Per people, pictures over crafts: Ashwardens 24/25, Marchers 21/26, Abyssal 18/2
 
 `person_<id>.jpg`, eight (12-17 [A]): the only written people with a portrait stored in any save's `figureImages` under `whois-<id>`. Fetched as stored; nothing drawn. Harrow, Neth, Siol, Valen Sunwrack, the Burning Certainty, the Hollow King, the One Called Athena, the One Called Zeus. Four more addresses answered 403.
 
+**179 more drawn 12-17, at Erik's word** ("2. yes", to portraits for everyone). Each address was built by the game's own `sheetURL("show", personFig(record))`, the words a person's first portrait is made from ("One figure, full body… plain dark ground… A fantasy oil painting"), and asked for once from a page on localhost. 195 were asked for, 193 came back at 768 by 1024, 2 failed (Azhar of the Unfinished Wish, Parakletos). Seven more people got no address from the game's code: it makes none for a child or for a record with no written look.
+
+**Fourteen were left out of the prototype:** eleven show an unclothed or nearly unclothed figure, three show a child. Sona of the Middle Way, Archivist Lom, Aro of the Horizon Reach, The Cogitant Ninefold, Lucifer, Master Taro, Marisol of the Reef, Sable, The Keeper of Small Debts, The Undecided, Veyra of the Levelled Lance, Thren, Walker of the Thin Edge, Lissome, Hollis.
+
+**None of these has been approved on the Author page.** They are in this prototype only; no save and no canon file was written.
+

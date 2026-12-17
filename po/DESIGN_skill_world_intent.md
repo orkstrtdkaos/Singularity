@@ -241,3 +241,38 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **Scenes so far:** Ashwardens, Seraphic Orders, Enginewrights, Rootkin, Umbrals, Marchers, Blazeborn, Stillhold, Cogitants. Fifteen to go.
 
+---
+
+## 14. Erik on prototype 6, and prototype 7 [A, 12-17]
+
+**[E] 12-17 15:43:** "I don't like how the plate shows a crust that seems disconnected with edges. what if we ran the surface from plate to plate so the zoom shows continuous but only shows the details for the people you selected. perhaps a fade out at the edges, but if you click a next or previous button you rotate one plate left or right." "we should rotate through the action animations if it has more than 1." "the arcs are quite nice... i would show them even more brightly and vividly, use the lower hemisphere as well to give them room." "Show the larger than legend individuals off the end of the plates... this includes the 3 precursors who stand even further out and larger... along with a representation of the Monarchs - but left unknown with identity if they aren't known." "the arc's symbols could be stylized for what they represent - dark vs light, green etc." "You're missing Maren Ossitide so you must not have all the authored NPCs yet." "you should come up with a little piece shape for each tier, kind of like pawns, knights, etc... but distinct for this game." "the plan to learn could stay highlighted teal for the character." "the crossing is good, but needs to show the crossing details like the 100 markets and the coliseum and the council of mavens and the ent circle." Portraits for everyone: "yes".
+
+**Intent added [A]:**
+
+24. **One ground.** The island's surface runs from plate to plate. Choosing a people brings its detail up; its neighbours' land is still there beside it, fading with distance.
+25. **Standing has a shape.** You can tell a notable from a legend across the plate by the piece, before reading a name.
+26. **What is not known is shown as not known.** A shape, a place, no name.
+
+**What prototype 7 does:**
+
+- **One ground.** The separate table and its crust are gone. The chosen plate's land runs on into three neighbours each side, each in its own colour and at its own height, sloping into one another and fading out. Past the seat it fades too. Only the chosen people's crafts, people and scenery are drawn.
+- **Previous and next.** Two buttons, and the neighbours' names on the land itself. The next plate slides to the middle and its detail comes up. Seen from the usual side-on view, neighbours lie in front of and behind the chosen plate, so the slide is toward you or away, not left or right.
+- **Acts in turn.** A craft with more than one act plays each for about two and a half seconds, and marks which one it is showing.
+- **Arcs.** All ten greater arcs, each a bright sign of what it is: two halves pulled apart, an eye opening under the ground, a bloom, a grid that drips, a leaf split, two rings out of step, coins falling into a cupped hand, a sun with no shade, a moon asleep, two points drawing apart. Five hang in the dome and five in the bowl below. Threads run in colour to the peoples each pulls on. The card has each stage by name, with what the world sees at the stages reached, who it turns on, and each people's stake.
+- **Everyone written: 210.** Maren Ossitide was in `lore/legends.json`, which the last build did not read. It now reads the great figures, every single person in the npc files, the legends pooled in one npc file, and the lore figures. Challenger pools and the nine companions are left out.
+- **Pieces.** A Lamp for a notable (a small figure carrying a light), a Banner for a hero, a Crest for an epic (a forked crown), a Halo for a legend (ringed, with a star), a Monolith for the mythic. A Precursor is a Frame: hollow, ringed, three times the height.
+- **Off the end.** The mythic stand past the seat, large. The three Precursors stand further out and larger still, each on the plate of the people their own record leans to. At four plates a tall dark shape stands furthest of all, marked "Unknown", with nothing on its card but that.
+- **Portraits.** 187 of the 210 have one: 8 from saves, and 179 drawn today at Erik's word with the game's own first-portrait words (see `po/ref/skill_glass/real/README.md`).
+- **Plans stay.** Planned crafts are kept for the character in the browser, and glow teal on the plate.
+- **The Crossing.** The Great Coliseum, the Hundred Markets, the Entgrove, the Council of Mavens' round hall, the Quiet House, the Axis Gate, the Hub Yard, and the Null Stone at the centre with its five arches, one open. Point at one for its line; all are on the card.
+
+**Not right yet:**
+
+- **Where peoples at very different heights are neighbours** (the Abyssal next to a surface people) the land between them is a steep slope.
+- **The little stage** still has eight animations, one per family; a craft's acts in the same family play the same one.
+- **Kept plans** rely on the browser's storage, which a preview inside the chat may not keep.
+- **Which plates have an "Unknown"** is read from the generator of `docs/GREAT_FIGURES.md`. Showing one at only four plates tells a player that those four have something. Erik to say whether that is too much.
+- Checked at desktop size with real clicks, 59 frames a second in software. Not at phone size this round.
+
+**Scenes so far:** nine. Fifteen to go.
+

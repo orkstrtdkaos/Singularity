@@ -45,30 +45,44 @@ out["hub"] = hub
 RANK = {"riffraff": 0, "notable": 0, "regional": 0, "leader": 0, "heroic": 1, "epic": 2, "legendary": 3, "mythic": 4}
 clean = lambda s2: re.sub(r"\s+", " ", str(s2 or "")).replace("**", "").strip()
 pname = {e["id"]: e["name"] for e in epics}
-npcs = []
+npcs = []   # single people, the legends pooled in one npc file, and the lore figures. Challenger pools and companions are left out.
 for p2 in sorted(glob.glob(os.path.join(root, "content/packs/valley/npcs/*.json"))):
     try: x = json.load(open(p2))
     except Exception: continue
-    if isinstance(x, dict): x.setdefault("id", os.path.basename(p2)[:-5]); npcs.append(x); pname[x["id"]] = x.get("name")
+    if not isinstance(x, dict): continue
+    if x.get("id") and not isinstance(x.get("challengers"), list) and x.get("kind") != "challenger_pool": npcs.append(x)
+    for l in (x.get("legends") or []):
+        if isinstance(l, dict) and l.get("id"): npcs.append(l)
+for l in (json.load(open(os.path.join(root, "content/packs/valley/lore/legends.json"))).get("figures") or []):
+    if isinstance(l, dict) and l.get("id"): npcs.append(l)
+seen = {e["id"] for e in epics}; uniq = []
+for x in npcs:
+    if x["id"] in seen: continue
+    seen.add(x["id"]); uniq.append(x); pname[x["id"]] = x.get("name")
+npcs = uniq
 tids = {t["id"] for t in d["traditions"]}; folk = {}
 def person(x, trad, great):
     tier = x.get("tier") or "notable"
     return {"id": x["id"], "n": x.get("name"), "tier": tier, "k": RANK.get(tier, 0), "al": x.get("alignment") or "", "role": clean(x.get("role"))[:140], "kind": clean(x.get("people")),
             "w": clean(x.get("signature") or x.get("placing") or ""), "wants": clean(x.get("wants"))[:260], "home": (locs.get(x.get("homeLocation")) or {}).get("name") or "",
-            "rv": [pname[r] for r in (x.get("rivals") or []) if r in pname], "g": 1 if great else 0, "arc": x.get("wantArcId") or (x.get("arcAffinity") or {}).get("arcId") or ""}
+            "rv": [pname[r] for r in (x.get("rivals") or []) if r in pname], "g": 1 if great else 0, "pc": 1 if x.get("people") == "precursor" and tier == "mythic" else 0, "arc": x.get("wantArcId") or (x.get("arcAffinity") or {}).get("arcId") or ""}
 for e in epics: folk.setdefault(e.get("tradition") if e.get("tradition") in tids else "crossing", []).append(person(e, e.get("tradition"), True))
 greatNames = {e["name"] for e in epics}
 for x in npcs:
     if not x.get("name") or x["name"] in greatNames: continue   # a great figure with an npc file of the same name is one person
-    tr2 = (x.get("domains") or {}).get("primary"); folk.setdefault(tr2 if tr2 in tids else "crossing", []).append(person(x, tr2, False))
+    tr2 = (x.get("domains") or {}).get("primary") or x.get("tradition"); folk.setdefault(tr2 if tr2 in tids else "crossing", []).append(person(x, tr2, False))
+json.dump([e for e in epics] + [x for x in npcs if x.get("name") and x["name"] not in greatNames], open(os.path.join(tempfile.gettempdir(), "skill_glass_people.json"), "w"))
 for t in out["traditions"]: t["folk"] = sorted(folk.get(t["id"], []), key=lambda q: (q["k"], q["n"] or ""))
 out["crossing"] = {"hub": hub, "folk": sorted(folk.get("crossing", []), key=lambda q: (q["k"], q["n"] or "")),
     "foothills": [{"name": f.get("name") or pretty.get(f["id"], f["id"]), "say": first((locs.get(f.get("place")) or {}).get("descriptionSeed")), "parents": [o for o in f["parents"] if o in tname]} for f in d["foothills"]],
     "say": first((locs.get("the_crossing") or {}).get("descriptionSeed"))}
 # the world's arcs, and which peoples the game ties each to (a people's stake, and its great figures' leanings)
-fm = json.load(open(os.path.join(root, "content/packs/core/world/field_model.json"))); mot = json.load(open(os.path.join(root, "content/packs/valley/tradition_motivations.json")))["traditions"]
+mot = json.load(open(os.path.join(root, "content/packs/valley/tradition_motivations.json")))["traditions"]
+garcs = json.load(open(os.path.join(root, "content/packs/valley/lore/greater_arcs.json")))["arcs"]
+byid = {e["id"]: e for e in epics}; byid.update({x["id"]: x for x in npcs})
+reg2t = {v: k for k, v in region.items() if v}
 out["arcs"] = []
-for a in fm["arcs"]:
+for a in garcs:
     wts = {}; who = []
     for e in epics:
         for af in (e.get("arcAffinities") or ([e["arcAffinity"]] if e.get("arcAffinity") else [])):
@@ -76,7 +90,32 @@ for a in fm["arcs"]:
         if e.get("wantArcId") == a["id"]: who.append(e["name"])
     stakes = {k: clean(v.get("stake")) for k, v in mot.items() if isinstance(v, dict) and v.get("stakeArc") == a["id"] and k in tids}
     for k in stakes: wts[k] = wts.get(k, 0) + 4
-    out["arcs"].append({"id": a["id"], "n": a["name"], "scale": a.get("scale"), "stage": a.get("stage"), "stages": a.get("stages"), "links": sorted(wts.items(), key=lambda q: -q[1])[:6], "stakes": stakes, "who": who[:8]})
+    for pl in (a.get("places") or []):
+        tr3 = reg2t.get((locs.get(pl) or {}).get("regionId"))
+        if tr3 in tids: wts[tr3] = wts.get(tr3, 0) + 2
+    hinge = []
+    for h in (a.get("hingeNpcs") or []):
+        x = byid.get(h)
+        if not x: continue
+        hinge.append(x.get("name")); tr3 = x.get("tradition") or (x.get("domains") or {}).get("primary")
+        if tr3 in tids: wts[tr3] = wts.get(tr3, 0) + 2
+    out["arcs"].append({"id": a["id"], "n": a["name"], "scale": a.get("scale"), "stage": a.get("currentStage") or 1, "stages": [[clean(st.get("name")), clean(st.get("publicFace"))] for st in a.get("stages", []) if isinstance(st, dict)],
+        "say": first(a.get("tendency")), "where": a.get("crossesRegions") or [], "links": sorted(wts.items(), key=lambda q: -q[1])[:6], "stakes": stakes, "who": who[:8], "hinge": hinge})
+# the acts a craft can have, and which of the eight families each belongs to (the little stage plays a family)
+fv = json.load(open(os.path.join(root, "content/packs/core/rules/function_vocabulary.json"))); out["fam"] = {}
+for fam, vs in (fv.get("families") or {}).items():
+    for vb in (vs if isinstance(vs, list) else vs.get("verbs", [])): out["fam"][vb if isinstance(vb, str) else vb.get("verb")] = fam
+# the Crossing's own places, and the council that sits there
+cp = [{"id": l["id"], "n": l["name"], "say": first(l.get("descriptionSeed"))} for l in locs.values() if l.get("parentId") == "the_crossing" and not l["id"].startswith("gen-hub") and not l["id"].startswith("gen-north")]
+pw = json.load(open(os.path.join(root, "content/packs/valley/powers.json"))); pw = pw.get("powers") if isinstance(pw, dict) else pw
+cm = next((x for x in pw if x.get("id") == "power_council_of_mavens"), None)
+if cm: cp.append({"id": "council", "n": cm["name"], "say": first(cm.get("plainly"))})
+out["crossing"]["places"] = cp
+# what stands past the end of a plate. The Precursors are named people in the files. The other four are not known to anyone in the Valley,
+# so the prototype is given only WHERE something stands, read from the generator of docs/GREAT_FIGURES.md, and never who.
+sov = re.findall(r"Sovereign — (\w+)", open(os.path.join(root, "po/tools/great_figures.cjs")).read())
+pole = {t["pole"]: t["id"] for t in d["traditions"]}; pole["span"] = pole.get("space")
+out["veils"] = sorted({pole[w.lower()] for w in sov if pole.get(w.lower())})
 for c in d["crafts"]:
     p = re.sub(r"\s+", " ", c.get("plainly") or "")
     out["crafts"].append({"id": c["id"], "n": c["name"], "t": c["tier"], "tr": c["tradition"], "f": c["fam"], "at": c.get("learnedAt"), "fn": c.get("fns") or [], "p": p[:220] + ("…" if len(p) > 220 else "")})

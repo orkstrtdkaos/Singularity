@@ -145,3 +145,28 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **A fault found and fixed while doing it:** after some flights the camera had turned a whole circle more than the plate, and anything that compared the two (the far picture, the ridges, and the limit on how far a plate can be dragged round) was a full turn out. The Umbral plate would have jumped when dragged.
 
+---
+
+## 11 · Erik on prototype 3 (12-17 13:09) [E], and prototype 4
+
+*"rootkin need more than trees... brambles and thorns, roots, blossoms, fungi, etc. And all the plates need more room... when the plate slice gets picked it can expand out quite a bit more. I love the background scenes. they should update based on the last setting picture chosen.... and maybe cycle slowly through. the skills need their pictures added. a similar treatment showing some of the feel of each people. The marchers drilling in lines and having battles, etc. The clouds parting works really well. let's use this kind of thing everywhere there might be visual clutter so we can see things. The trees go transparent, etc. go ahead and get a first image for the places you need."*
+
+**Added to the intent:**
+
+13. **A chosen plate opens out.** It takes the room the rest of the world gave up.
+14. **Nothing is ever in the way.** Whatever stands between you and what you're looking at steps aside for the pointer or the finger, and comes back. Ground, rock and water stay.
+15. **The place behind a plate is one of its own pictures**, the last one you chose, or a slow turn through all of them.
+
+**Prototype 4** (same file):
+
+- **The plate opens out**: about two and a half times as wide when chosen, and tipped a little further toward you, so its three lanes separate.
+- **Scenery parts for the pointer** on every plate: trees, banners, soldiers, lamps, shrines, picture frames. The Seraphic clouds still blow aside as before.
+- **Backdrops.** Every people with a picture now has one far behind its plate. With more than one, they turn slowly, about fifteen seconds each. Tap a framed picture on the walk and that one is kept; tap it again to let them turn.
+- **Twenty-two seats got their first picture today**, at Erik's word, each in its people's manner. How they were asked for is in `po/ref/skill_glass/real/README.md` and Q58. Only the Ashwardens' and the Somatics' seats have none: they have no written look to draw from.
+- **Crafts' pictures.** The game holds an approved picture for four crafts only (Answered Motion, Answered Prayer, Forced Bloom, Kindle). Those four show it: a small round one beside the craft on its plate, and the whole of it on the craft's card. The other 428 say that none has been drawn. Drawing them is the Author page's job, a people at a time, with Erik's approval of each; I haven't drawn any.
+- **The Rootkin** now have brambles with thorns, flowers and berries; fungi, some of them pale and glowing down among the roots; blossom on one tree in three with petals falling; ferns.
+- **The Marchers** are a place: banners down the road, a block of twenty-eight drilling in step behind an officer, drums, two duelling circles with pairs circling, a battle of two lines on the ridge with arrows going over, the Redline's palisade and keep.
+- **Every other people** stands in its own land now: its emblem, large and small, down both sides of the walk, with its seat's picture behind. That's a stand-in for a scene, and says so here.
+
+**Scenes so far:** Ashwardens, Seraphic Orders, Enginewrights, Rootkin, Umbrals, Marchers. Eighteen to go.
+

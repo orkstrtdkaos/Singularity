@@ -28,6 +28,15 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q58 · 🖼 2026-12-17 13:5x · THREE THINGS FOUND WHILE DRAWING THE SEATS' FIRST PICTURES (small; not a spec)
+Told Erik: 2026-12-17 13:5x, in chat (most place pictures come back square though the game asks for wide; three seats were drawn by the old painter and carry its mark; Deathless still calls its sister craft by its old name).
+Review: none (not a spec: three findings, each small)
+- **How they were found.** Erik, 13:09: *"go ahead and get a first image for the places you need."* I built each seat's address with the game's own `ensureImage` (a location, with its written look and its people's manner, rating level 2) and asked the art service once for each of the 22 seats that had no picture, from a page on localhost. All 22 are now in the service's store. `po/ref/skill_glass/real/README.md` lists them.
+- **1 · Nineteen of 22 came back 1024 by 1024.** The game asks for 1024 by 320 (`pictureURL`), and the page lays a place banner out as a wide strip. So a place banner is being shown from the middle of a square picture, or squeezed. Worth a look at what the worker passes to the painter for a place.
+- **2 · Three came back wide, from the first painter, with its mark in the corner:** the Blaze, the Axiom and the Scour. The service asks the old painter first for an address it hasn't seen (CCODE-455's rule, to keep known faces). For a place nobody has seen, that rule has nothing to keep, and it brings a marked picture in. Four older pictures in players' saves carry the mark too.
+- **3 · `deathless` still says "Where Dread Mantle shows the ending…"** about its sister craft `dread`, which is now named The Lid Off. The Abyssal Choir has a different craft named Dread Mantle, so the sentence now points at the wrong people's craft. Erik remembered it as a mantle today. Which name is right is his; I've changed nothing.
+- **Also:** the Ashwardens' and the Somatics' seats have no location record with a written look (`seatId` is empty for both), so nothing could be drawn for them.
+
 ### Q57 · 🪞 2026-12-17 12:5x · WHAT THEY MAKE OF YOU: EVERY MIND'S MODEL OF THE PLAYER, WHICH CAN BE WRONG
 Told Erik: 2026-12-17 12:5x, in chat.
 Review: issues, all with my call → `po/REPLY_ccode_readings.md` (CCode, 12-17). Seven: `true` starts null and is settled only when something in sight settles it; readings are made by full minds only, one a pass, with the fact's number; the holder's own mind says holds, bends or breaks, so a break reaches that turn's telling; the reaction is one of the five words by temper, with strain through `strainBy`; regard's rows carry two readings and answer "took"; rungs keep 1 to 4; nothing new on screen in (a). Builds on your yes, from CCODE-1112.

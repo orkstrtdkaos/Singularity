@@ -168,6 +168,7 @@ import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, sea
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
+import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
 import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
@@ -258,7 +259,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.43.0";
+const APP_VERSION = "2.43.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -17995,6 +17996,13 @@ function runPressureProducers() {
  *  quest change, a scene end), the streak resets. DRIVEN, never RELENTLESS: a tender/charged beat is never broken. */
 /** ⛔ CCODE-991 — THE BOARD (spec §33.1, Q12 step 1): built from the records each beat, kept with the beat each entry last moved. Read-only: nothing acts on
  *  it yet. Every player's game keeps its own character's board. */
+/** ⛔ CCODE-994 (§33.5 rule 3, §33.6 issue 6): under an ending, what it does, as this character can see it: one line, more with Insight and Reason. */
+function linesHtml994(q, o) {
+  let r; try { r = endingLines(o, character, { content: CONTENT, catalog: CONTENT.abilities || {}, quest: q }); } catch { return ""; }
+  if (!r.lines.length) return "";
+  return `<ul class="ending-lines" style="margin:4px 0 0;padding-left:16px;text-align:left">${r.lines.map(l => `<li class="hint" style="text-transform:none">${esc(l.text)}</li>`).join("")}`
+    + `${r.more ? `<li class="hint" style="text-transform:none;font-style:italic">${esc(ENDING_LINES.more)}</li>` : ""}</ul>`;
+}
 const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id) });
 function boardTick991(turn = null) {
   if (!character) return;
@@ -28374,7 +28382,7 @@ function renderStructuredQuestDetail(q) {
             ⛔ CCODE-993 (§33.5): AND WHAT YOU DIDN'T EARN SHOWS, SHUT, with the reason, after the ones you can take. This reverses 459's
             "nor is it listed": the spec's rule is that a player learns what they do along the way matters by seeing what it would have opened. */""}
       ${outcomeAvailability(q, character).open.map(o => { const oimg = imagesEnabled() ? ensureQuestArt(o.imagePrompt, `quest-${q.id}-out-${o.id}`) : null; return `<button class="opt quest-outcome-btn" data-outcome="${esc(o.id)}" style="display:block;width:100%;text-align:left;margin:4px 0">
-        ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(endingHint(q, o))}</div></button>`; }).join("")}${outcomeAvailability(q, character).closed.map(o => `<div class="opt quest-outcome-shut" aria-disabled="true" style="display:block;width:100%;opacity:.45;cursor:default;margin-top:6px"><strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(o.why || "")}</div></div>`).join("")}`
+        ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(endingHint(q, o))}</div>${linesHtml994(q, o)}</button>`; }).join("")}${outcomeAvailability(q, character).closed.map(o => `<div class="opt quest-outcome-shut" aria-disabled="true" style="display:block;width:100%;opacity:.45;cursor:default;margin-top:6px"><strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(o.why || "")}</div></div>`).join("")}`
     : !resolved ? `<div class="hint" style="margin-top:16px">This isn't finished yet. Play it — the stages close as you actually do them, and the endings appear when you reach the decision.</div>`
     : `<h3 class="codex-title" style="font-size:15px;margin-top:16px">What you did</h3>
       ${(() => {
@@ -33862,7 +33870,7 @@ function renderPlay(turn, opts = {}) {
       const q = decs[0]; // the primary decision; any others are noted below and remain on the Quests screen
       const av993 = outcomeAvailability(q, character);   // ⛔ CCODE-993: the ones your play earned, then the ones it didn't, shut, with why
       const roads = av993.open.map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(endingHint(q, o) || o.name || "")}">
-        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(endingHint(q, o))}</span>` : ""}</button>`).join("");
+        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(endingHint(q, o))}</span>` : ""}${linesHtml994(q, o)}</button>`).join("");
       const more = decs.length > 1 ? `<div class="dec-more">＋ ${decs.length - 1} other decision${decs.length - 1 > 1 ? "s are" : " is"} also ready — on the Quests screen</div>` : "";
       return `<div class="enc-frame enc-strip enc-frame-decision">
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>

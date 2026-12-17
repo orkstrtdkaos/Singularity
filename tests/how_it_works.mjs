@@ -49116,6 +49116,53 @@ console.log("\n── §678 · endings your play earned (CCODE-993) ──");
     && /const av993 = outcomeAvailability\(q, character\);/.test(A) && /av993\.closed\.map\(o => `<span class="dec-road dec-road-shut"/.test(A));
 }
 
+/* ═════ §679 — WHAT AN ENDING DOES, AS THE CHARACTER UNDERSTANDS IT (CCODE-994; spec §33.5 rule 3, §33.6 issue 6; Q12 step 4) ═════
+ * Erik 12-16 08:51: "you should have some understanding of the effects of the action you're taking on your allies, on the arcs etc." Up to three lines under each
+ * ending, written only from the effects it carries; one line, one more at Insight 6 (a people line), one more at Reason 6 (an arc or world line); a craft that
+ * sees what is to come shows them all. A secret makes no line and isn't counted. Done-when 7 and 8. */
+console.log("\n── §679 · what an ending does (CCODE-994) ──");
+{
+  const EL = await import("../engine/endinglines.js"), A = rd("app.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"); const C = await loadContentHeadless();
+  const arcId = (C.greaterArcs || [])[0]?.id, arcName = (C.greaterArcs || [])[0]?.name;
+  const ending = { id: "e", name: "Open it", effects: [
+    { type: "world_fact", text: "The door stands open." },
+    { type: "xp", amount: 30 },
+    { type: "disposition", people: "rootkin", delta: 2 },
+    { type: "arc_stage", arcId, push: -1 },
+    { type: "person", npc: "motet", delta: -2, says: "Motet loses the sill" },
+    { type: "world_fact", text: "What was behind it.", secret: true } ] };
+  const who = (insight, reason, more = {}) => ({ id: "x", name: "X", subAttributes: { insight, reason }, abilities: [], npcRegistry: {}, ...more });
+  const halvard = EL.endingLines(ending, who(4, 4), { content: C }), vell = EL.endingLines(ending, who(6, 6), { content: C }), maren = EL.endingLines(ending, who(8, 6), { content: C });
+  check("§679: ⛔ done-when 8: Halvard (Insight 4, Reason 4) sees one line; Vell (6, 6) and Maren (8, 6) see three; what isn't shown is said to be there",
+    halvard.lines.length === 1 && halvard.more === true && vell.lines.length === 3 && maren.lines.length === 3 && vell.more === true, [halvard, vell].map(r => r.lines.map(l => l.text)));
+  const onlyInsight = EL.endingLines(ending, who(6, 4), { content: C }), onlyReason = EL.endingLines(ending, who(4, 6), { content: C });
+  check("§679: ⛔ Insight's line is a people line, Reason's an arc or world line",
+    onlyInsight.lines.map(l => l.kind).join() === "world,people" && onlyInsight.lines[1].text === "the Rootkin think better of you"
+    && onlyReason.lines.map(l => l.kind).join() === "world,arc" && onlyReason.lines[1].text === `${arcName} recedes`, [onlyInsight, onlyReason].map(r => r.lines.map(l => l.text)));
+  const seer = EL.endingLines(ending, who(1, 1, { abilities: [{ abilityId: "seer", rank: 9 }] }), { content: C, catalog: { seer: { canon: { reads: { will: { 1: "what" } } } } } });
+  check("§679: ⛔ a craft that sees what is to come shows every line; the secret is never one of them, and the reward isn't a consequence",
+    seer.lines.length === 4 && seer.more === false && !seer.lines.some(l => /behind it/.test(l.text)) && seer.lines.some(l => l.text === "Motet loses the sill"), seer.lines.map(l => l.text));
+  const lone = EL.endingLines({ effects: [{ type: "world_fact", text: "A." }, { type: "world_fact", text: "B.", secret: true }] }, who(1, 1), { content: C });
+  check("§679: ⛔ …and a secret isn't counted in \"something else\", or the count would give it away", lone.lines.length === 1 && lone.more === false);
+  // done-when 7: every line answers to an effect the ending carries
+  let lines = 0, bad = [];
+  for (const q of Object.values(C.quests || {})) for (const o of q.outcomes || []) {
+    const r = EL.endingLines(o, who(9, 9, { abilities: [{ abilityId: "seer" }] }), { content: C, catalog: { seer: { canon: { reads: { will: { 1: "w" } } } } }, quest: q });
+    for (const l of r.lines) { lines++; const e = (o.effects || [])[l.from], again = EL.effectLine(e, { content: C, quest: q }); if (!e || e.secret || !again || again.text !== l.text) bad.push(`${q.id}/${o.id}: ${l.text}`); }
+  }
+  check("§679: ⛔ done-when 7: over every authored ending, every line comes from an effect that ending carries", lines > 50 && bad.length === 0, { lines, bad: bad.slice(0, 3) });
+  const L = (e) => EL.effectLine(e, { content: C })?.text;
+  check("§679: each kind in plain words: a people, a person, an ally, a person's state, an arc closing, a place changing, a new waygate",
+    L({ type: "standing", people: "stillhold", delta: -1 }) === "the Stillhold think less of you" && L({ type: "ally", npc: "keeper_ilma" }) === `${C.npcs?.keeper_ilma?.name || "Keeper Ilma"} stands with you after this`
+    && L({ type: "npc_state", npc: "grael", state: "fallen" }) === `${C.npcs?.grael?.name || "Grael"}: fallen` && L({ type: "arc", arcId, fate: "resolved" }) === `${arcName} closes (resolved)`
+    && /: water crisis worsens$/.test(L({ type: "location_state", location: "radiant_plateau_edge", change: "water_crisis_worsens" })) && L({ type: "create_waygate", name: "Madegate" }) === "a new waygate: Madegate"
+    && L({ type: "xp", amount: 5 }) === undefined && L({ type: "teach", ability: "x" }) === undefined);
+  check("§679: ⛔ in play: the quest screen and the decision strip carry the lines under each ending the character can take",
+    /\$\{esc\(endingHint\(q, o\)\)\}<\/div>\$\{linesHtml994\(q, o\)\}<\/button>/.test(A) && /<span class="dec-road-hint">\$\{esc\(endingHint\(q, o\)\)\}<\/span>` : ""\}\$\{linesHtml994\(q, o\)\}<\/button>/.test(A)
+    && /endingLines\(o, character, \{ content: CONTENT, catalog: CONTENT\.abilities \|\| \{\}, quest: q \}\)/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

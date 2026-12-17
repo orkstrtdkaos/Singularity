@@ -20,6 +20,9 @@ try:
     v = json.load(open(os.path.join(root, "characters/player-8q2q06/char-mxkh6igz.json"))); ch = v.get("character") or v
     out["mine"] = {"name": ch.get("name", "Vell"), "ids": [a["abilityId"] for a in ch.get("abilities", [])]}
 except Exception: out["mine"] = {"name": "Vell", "ids": []}
+# the game's own pictures of these peoples' places, as they were stored in players' saves (see real/README.md)
+import base64, glob
+out["real"] = {os.path.basename(p)[:-4]: "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode() for p in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "real", "*.jpg")))}
 tpl = open(os.path.join(os.path.dirname(__file__), "template.html")).read()
 html = tpl.replace("/*DATA*/", json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 open(os.path.join(root, "po/ref/skill_glass_prototype.html"), "w").write(html)

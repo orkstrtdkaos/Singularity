@@ -120,3 +120,28 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **Still true:** it's a sketch in code, tested in a headless browser at desktop and phone sizes and not on a real phone. The other twenty-one plates have their walk, their emblems and a sky, and no scenery. Which crafts count as a people's "hidden side" is read from function words by a rough rule; a real version would want it authored or at least checked, people by people.
 
+---
+
+## 10 · Erik on prototype 2 (12-17 12:14) [E], and prototype 3
+
+*"the somatics... they should have more than a beating heart that looks like a valentines day card. you could put various body parts in there perhaps. like greek statue pieces. It looks like we might not have all the skills listed here, correct? I thought there was a death mantle. i absolutely love the dark side of the seraphic order...wow. The figurists need a tesseract shape. maybe for 'my reality' - the clouds in seraphic need to blow away when the cursor is near them and come back where the cursor isn't. Can you make a couple more detailed with real game imagery?"*
+
+**Prototype 3** (same file):
+
+- **The Somatics' emblem is a set of statue pieces**: an armless torso, an open hand, an eye that blinks, a head on a plinth, a foot on its base, and the heart drawn as an anatomist draws it. All six carry the pulse.
+- **My Reality turns a tesseract.** The other Figurist crafts keep the six solids. An emblem can now be chosen by the craft, not only by chance.
+- **The Seraphic clouds part for the pointer** and close again behind it. On a phone they part under a finger and return when it lifts.
+- **All 432 crafts are in it.** There is no "Death Mantle" in the catalogue. The Ashwardens' one is now called **The Lid Off** (id `dread`); its notes say Erik named it Dread Mantle on 08-23, and its sister craft Deathless still calls it that in its own description. The Abyssal Choir has a separate craft named Dread Mantle. **A finding for the catalogue, left as it is.**
+- **Two more plates made into places, and the game's own pictures in four.** The pictures are ones the game already drew and kept in players' saves (`po/ref/skill_glass/real/`, with a note on where each came from). Nothing was generated for this. Each stands far behind its plate, and as a small framed picture on the walk at the place it shows; tap one to see it whole.
+  - **Rootkin:** herb gardens at the gate, trees that get bigger the further you walk, stags, an Ent walking the road, roots under the ground with the thorn crafts down among them, the Heartroot at the seat. Pictures: the Quickwood margin, the Slow Orchard, the Quickwood Eaves.
+  - **Umbrals:** lanterns that give less light the further down they stand, each one's light leaving it for the nearest well; hooded walkers, shade-hounds; the Underlight at the bottom, with light bending down into it. Picture: the Unlit Deep.
+  - **Verists:** pictures only, no scenery yet: Plainyard and the Unblinking Stone.
+  - **Ashwardens:** Cairnhold, behind the wake.
+
+**Findings from using real pictures**
+- **Only eleven of the twenty-four peoples have any place picture in anybody's save**, and mostly one each. A version of this in the game would need a picture drawn for each seat, gate and foothill, in each people's manner.
+- **Four of the seven used here were drawn by the game's first painter and still carry its mark** in the corner. Those would want redrawing whatever happens here.
+- **They are wide strips (1024 by 320), which is exactly what a side-on plate wants behind it.**
+
+**A fault found and fixed while doing it:** after some flights the camera had turned a whole circle more than the plate, and anything that compared the two (the far picture, the ridges, and the limit on how far a plate can be dragged round) was a full turn out. The Umbral plate would have jumped when dragged.
+

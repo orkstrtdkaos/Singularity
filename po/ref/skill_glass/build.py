@@ -100,7 +100,7 @@ for a in garcs:
         hinge.append(x.get("name")); tr3 = x.get("tradition") or (x.get("domains") or {}).get("primary")
         if tr3 in tids: wts[tr3] = wts.get(tr3, 0) + 2
     out["arcs"].append({"id": a["id"], "n": a["name"], "scale": a.get("scale"), "stage": a.get("currentStage") or 1, "stages": [[clean(st.get("name")), clean(st.get("publicFace"))] for st in a.get("stages", []) if isinstance(st, dict)],
-        "say": first(a.get("tendency")), "where": a.get("crossesRegions") or [], "links": sorted(wts.items(), key=lambda q: -q[1])[:6], "stakes": stakes, "who": who[:8], "hinge": hinge})
+        "say": first(a.get("tendency")), "pace": clean(a.get("pressure")), "where": a.get("crossesRegions") or [], "links": sorted(wts.items(), key=lambda q: -q[1])[:6], "stakes": stakes, "who": who[:8], "hinge": hinge})
 # the acts a craft can have, and which of the eight families each belongs to (the little stage plays a family)
 fv = json.load(open(os.path.join(root, "content/packs/core/rules/function_vocabulary.json"))); out["fam"] = {}
 for fam, vs in (fv.get("families") or {}).items():

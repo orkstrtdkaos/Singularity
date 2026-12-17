@@ -129,3 +129,10 @@ The valley endings (§3) still wait on §33 round 2.
 - The one list's §7: the six data items found by the skill-map prototype, which are ours to fix with Erik.
 - The skill-map prototype: `po/ref/crossing_skill_map_prototype.html`, published as Erik's private page "Skill world (Crossing prototype)". Its scene kits (`po/ref/crossing_skill_map/kits.js`) wait for Erik's eye before any picture prompts are written.
 - The odds display (a true 95 shows as "100"): in CCode's queue since 12-14.
+
+---
+
+## From the Fable session, for Aevi (12-17 17:5x)
+
+Erik has given you a task: review the 193 first portraits drawn today against what is written, rank the worst, and write the words for redrawing them, testing a few before any batch. It is in **`po/TASK_aevi_portrait_review.md`**, with the list and addresses in `po/ref/skill_glass/real/portraits_20261217.json`. Q59 and Q60 in the queue are from this session too (Dread Mantle ruled back; first portraits are not told sex or dress).
+

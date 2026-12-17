@@ -10,7 +10,7 @@ import { DEFAULT_TAG_FAMILIES, HARM_BY_DEFAULT_TAGS } from "./combatants.js";
 import { sameThing, basisOf, speakerName } from "./claims.js";
 import { RATING_ORDER, RATING_LEVEL } from "./playerprofile.js";
 
-export const TABLE_CAPS = { chat: 60, line: 240, cast: 24, facts: 40, rounds: 8, waiting: 24, own: 6000, sheet: 2600 };
+export const TABLE_CAPS = { chat: 60, line: 240, cast: 24, facts: 40, rounds: 8, waiting: 24, own: 6000, sheet: 2600, brings: 6000, seat: 9000, recall: 600, amends: 8 };   // CCODE-950: `brings` and `seat` are the scene copy's (scenecopy.js) · CCODE-951: `recall` and `amends` are Recall's (recall.js)
 const arr = (x) => (Array.isArray(x) ? x : []), num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 const said = (s, n) => smartClamp(String(s ?? "").replace(/\s+/g, " ").trim(), n);
 const members = (scene) => arr(scene?.party);
@@ -20,7 +20,7 @@ const nameOf = (scene, id) => members(scene).find(m => m.characterId === id)?.na
 /** The table of a scene, whole, whatever an older scene file is missing, and with whatever a newer game put there. Pure. */
 export function tableOf(scene) {
   const t = scene?.table || {};
-  return { ...t, v: 1, cast: t.cast || {}, facts: arr(t.facts), chat: arr(t.chat), round: Math.max(1, num(t.round)), locks: t.locks || {}, held: t.held || {}, telling: t.telling || null, failed: t.failed || null, events: arr(t.events), rounds: arr(t.rounds), took: t.took || {}, sheets: t.sheets || {}, awayPlayed: t.awayPlayed || {}, here: t.here || {} };
+  return { ...t, v: 1, cast: t.cast || {}, facts: arr(t.facts), chat: arr(t.chat), round: Math.max(1, num(t.round)), locks: t.locks || {}, held: t.held || {}, telling: t.telling || null, failed: t.failed || null, events: arr(t.events), rounds: arr(t.rounds), took: t.took || {}, sheets: t.sheets || {}, awayPlayed: t.awayPlayed || {}, here: t.here || {}, amends: arr(t.amends) };
 }
 const withTable = (scene, patch, at = null) => ({ ...scene, table: { ...tableOf(scene), ...patch }, ...(at && String(at) > String(scene.updatedAt || "") ? { updatedAt: at } : {}) });
 
@@ -125,6 +125,20 @@ export function seatFacts(scene, characterId, facts = [], at = null) {
   }
   return withTable(scene, { facts: list.slice(-TABLE_CAPS.facts) });
 }
+/** ⛔ CCODE-951: WHAT RECALL FOUND IN MY STORY for the choice I locked, under that lock, while it is still that lock and the round has not been told. Pure. */
+export function withRecall(scene, characterId, at, text) {
+  const t = tableOf(scene), l = t.locks[characterId];
+  if (!l || l.at !== at || !String(text || "").trim()) return scene;
+  return withTable(scene, { locks: { ...t.locks, [characterId]: { ...l, recall: smartClamp(String(text).trim(), TABLE_CAPS.recall) } } });
+}
+/** ⛔ CCODE-951: WHAT THE LAST TELLING GOT WRONG by one of their own records (Recall's third job, continuity.js's check), for the round after it: `n` is the
+ *  round it was in. Each one's list for a round replaces what they said of it before. Pure. */
+export function postAmends(scene, characterId, n, list, at) {
+  const t = tableOf(scene), add = arr(list).map(x => ({ by: characterId, n, at, words: said(x.words, 200), so: said(x.so, 240) })).filter(x => x.words && x.so);
+  if (!add.length) return scene;
+  return withTable(scene, { amends: [...t.amends.filter(a => !(a.by === characterId && a.n === n)), ...add].slice(-TABLE_CAPS.amends) }, at);
+}
+
 /** Somebody leaves: their people go with them, and nobody's standing with them is kept. Pure. */
 export function unseat(scene, characterId) {
   if (!scene?.table) return scene;
@@ -190,7 +204,7 @@ export function lockAction(scene, characterId, lock, { round, at }) {
   const t = tableOf(scene), had = t.locks[characterId];
   if (!isMember(scene, characterId) || round !== t.round || (had && !(had.called === "fight" && !lock?.called)) || !late(t, at)) return scene;
   const row = { by: characterId, name: nameOf(scene, characterId), label: said(lock?.label, 160), degree: lock?.degree || null, family: lock?.family || null, at, ...(lock?.called ? { called: lock.called } : {}),
-    ...(lock?.words ? { words: said(lock.words, 600) } : {}), ...(lock?.own ? { own: smartClamp(String(lock.own), TABLE_CAPS.own) } : {}), ...(lock?.roll ? { roll: lock.roll } : {}), ...(lock?.joined ? { joined: lock.joined } : {}), ...(lock?.uses?.id ? { uses: lock.uses } : {}),
+    ...(lock?.words ? { words: said(lock.words, 600) } : {}), ...(lock?.own ? { own: smartClamp(String(lock.own), TABLE_CAPS.own) } : {}), ...(lock?.recall ? { recall: smartClamp(String(lock.recall), TABLE_CAPS.recall) } : {}), ...(lock?.roll ? { roll: lock.roll } : {}), ...(lock?.joined ? { joined: lock.joined } : {}), ...(lock?.uses?.id ? { uses: lock.uses } : {}),
     ...(HOWS.includes(lock?.how) && (lock.how === "hold" || (lock.with !== characterId && isMember(scene, lock.with))) ? { how: lock.how, ...(lock.how === "hold" ? {} : { with: lock.with }), ...(lock.how === "join" && lock.craft?.id ? { craft: lock.craft, die: num(lock.die), known: num(lock.known) } : {}) } : {}) };
   const { [characterId]: _, ...away } = t.awayPlayed;   // choosing for yourself is being back
   return withTable(scene, { locks: { ...t.locks, [characterId]: row }, failed: null, ...(lock?.called ? {} : { awayPlayed: away }), ...(lock?.sheet ? { sheets: { ...t.sheets, [characterId]: smartClamp(String(lock.sheet), TABLE_CAPS.sheet) } } : {}) }, at);

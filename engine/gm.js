@@ -14,7 +14,7 @@ import { recoveryEnergy } from "./progression.js";
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { shownFacts } from "./claims.js";   // CCODE-764
 import { GM_CONTEXT } from "./gm_registry.js";   // ⛔ CCODE-827: the rows say the last part themselves. The two files need each other, so neither may use the other while it is being loaded
-import { lastPart, byChange, sceneTiers } from "./slots.js";
+import { lastPart, byChange, sceneTiers, tierOf, rowFor } from "./slots.js";
 import { TOLD } from "./truth.js";   // CCODE-798
 
 const GM_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG set in the Valley of Echoes — a post-de-technologizing world of nanite-mediated power systems, fifteen years after humanity chose to step back from its own technology.
@@ -1169,11 +1169,24 @@ export async function finishTelling(turn, { raw = "", userContent = "", opts = {
 /** ⛔ CCODE-776 · ONE GM CALL FOR A WHOLE ROUND. `ctx` is the teller's own game (place, people, rules), and `roundMessage` says whose that is and what everybody does.
  *  It is asked a second time only for a reply that cannot be read, or one told to "you" where everybody reads it. Throws when there is no telling to be had: the
  *  choices stand, and the table says so. Returns `{ result, calls }`. */
+/** CCODE-950: one game's prompt, section by section, with the tier each goes in and the row it was built from, for the scene's copy and a seat. Pure. */
+export function sectionsOf(ctx) {
+  const parts = tierParts(ctx, "scene"), out = [];
+  for (const from of ["system", "world", "scene", "state", "player"]) for (const text of parts[from] || []) {
+    const head = String(text).trimStart().split("\n")[0].replace(/^#+\s*/, "").trim();
+    out.push({ text, from, tier: tierOf(text, ctx, GM_CONTEXT, from), key: head === "CHARACTER" ? "character" : rowFor(text, ctx, GM_CONTEXT)?.key ?? null });
+  }
+  return out;
+}
+
 export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {}) {
   // the party block is for a telling that has one reader; CCODE-869: in the cached order · CCODE-935: the shared scene's own copy, taken at its first round
   //  The three of the teller's own last part that the scene order caches (how they think, the open questions, the names taken) were never sent with a round: still not.
-  const t = sceneBlocks({ ...ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null }, { key: `party|${scene?.sceneId ?? "?"}` }), ask = roundMessage(scene, opts);
-  const systemBlocks = blocksOf(t);
+  // ⛔ CCODE-950 (Aevi's SPEC_party_cost §3): with the scene's own copy, the stored blocks are the same whoever tells: the rules, the place, and who each of them is.
+  //  Nothing of the teller's own game is in them, and what has changed since is in the round, at full price.
+  const copy = opts.copy?.place && opts.copy?.table ? opts.copy : null;
+  const t = copy ? null : sceneBlocks({ ...ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null }, { key: `party|${scene?.sceneId ?? "?"}` }), ask = roundMessage(scene, { ...opts, copy });
+  const systemBlocks = copy ? [{ text: GM_SYSTEM }, { text: copy.place }, { text: copy.table }] : blocksOf(t);
   let calls = 0, meta = null;
   const send = async (messages, task = "party-round", more = {}) => { calls++; return call(messages, { task, systemBlocks, cacheKey: "singularity-runtime", ...more, onMeta: m => { meta = m; } }); };
   const read = (raw) => readRound(untagTurn(parseLooseJSON(raw)), scene);
@@ -1193,7 +1206,7 @@ export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {})
     console.warn("[gmRound] asked again: the shared telling was told to one of them");
     try { result = read(await send([{ role: "user", content: ask }, { role: "assistant", content: String(raw) }, { role: "user", content: again }])); } catch { /* the first telling stands */ }
   }
-  return { result, calls, shown: `${shownTo(t)}\n${ask}` };
+  return { result, calls, shown: `${copy ? `${copy.place}\n${copy.table}` : shownTo(t)}\n${ask}` };
 }
 
 /** SNG-242 §5c: the STATE-SAFE "tell it again, richer" retell. Re-renders the PROSE of a COMMITTED beat at the

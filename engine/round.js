@@ -90,46 +90,20 @@ function readSoFar(scene) {
   return `## WHAT ALL OF THEM HAVE READ (oldest first)${newer.length ? `\n${newer.join(" and ")} came later: none of this was told to ${newer.length > 1 ? "them" : newer[0]}.` : ""}\n${rounds.map((r, i) => `Round ${r.n}: ${i === rounds.length - 1 ? smartClamp(r.shared, 3200) : r.summary || smartClamp(r.shared, 300)}`).join("\n---\n")}${since}`;
 }
 
-/** ⛔ THE ROUND, AS THE GM IS TOLD IT. `teller` is whose game the prompt above came from. The players' own talk across the table is not in here. Pure. */
-export function roundMessage(scene, { teller, time = "", spread = null } = {}) {
-  const t = tableOf(scene), lead = leaderOf(scene), who = members(scene), name = (id) => who.find(m => m.characterId === id)?.name || "somebody", mine = name(teller), locks = tellingOrder(scene);
-  const wants = intentsOf(scene).filter(i => i.by !== lead), allWants = intentsOf(scene);
-  const says = (m) => [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";
-  const under = (s) => String(s).replace(/^#{2,5} /gm, "\u00bb ");   // a heading of their own game's must not read as the next person
-  const named = namesOnce(who.map(m => t.locks[m.characterId]?.own || "")), ownOf = (m) => named.owns[who.indexOf(m)] || "";   // ✅ CCODE-949: the names once, for all of them
-  const part = (m) => {
-    const l = t.locks[m.characterId], sheet = m.characterId !== teller && t.sheets[m.characterId] ? `${m.name.toUpperCase()}'S OWN SHEET (what ops for ${m.name} may name)\n${under(t.sheets[m.characterId])}\n\n` : "";
-    if (!l && t.awayPlayed[m.characterId]) return awayPart(scene, m, sheet, allWants);
-    if (!l) return `### ${m.name} — HAS NOT CHOSEN YET\nShow them there, taking in what happens, and start nothing for them.`;
-    if (l.called) return `### ${m.name} — ${l.label}\n${CALLED[l.called]?.(m.name) || ""}`;
-    if (l.how === "hold") return `### ${m.name} — holds, and watches\n${sheet}${m.name} starts nothing this round. Show them there, and give them what somebody sees who is only watching.`;
-    if (l.how) return `### ${m.name} — goes with ${name(l.with)}\n${sheet}${WITH[l.how === "join" && jointOn(scene, l.with)?.by !== m.characterId ? "back" : l.how](m.name, name(l.with), l.craft?.name)}`;
-    return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(ownOf(m)) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}${togetherLine(scene, m.characterId)}`;
-  };
-  const inOrder = [...locks.map(l => who.find(m => m.characterId === l.by)).filter(Boolean), ...who.filter(m => !t.locks[m.characterId])];
-  const N = who.map(m => `"${m.name}"`), each = (v) => `{${N.map(n => `${n}: ${v}`).join(", ")}}`;
-  return `## ⛔ ${who.length} PEOPLE ARE PLAYING THIS SCENE, AND YOU TELL IT ONCE, TO ALL OF THEM
-${who.map(m => `- ${m.name} (${says(m)})${m.characterId === lead ? ", who leads" : ""}${arr(m.with).length ? `. With them: ${m.with.join(", ")}` : ""}`).join("\n")}
-Each of them is played by a different person${Object.keys(t.awayPlayed).length ? ` (${who.filter(m => t.awayPlayed[m.characterId]).map(m => m.name).join(" and ")}: away for now, and yours to play)` : ""}, who reads the same \`shared\` telling as the others and then a private part of their own.
-The prompt above was gathered by ${mine}'s game. The place and its people belong to all of them. The CHARACTER, the quests, the crafts, the claims and the history in it are ${mine}'S ALONE: the others do not know them, and nothing of them may be shown outside ${mine}'s private part until ${mine} says or does it.
-
-${[spread, tableForGM(scene), readSoFar(scene), t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : "", named.block].filter(Boolean).join("\n\n")}
-
-## WHAT EACH OF THEM DOES, ALL AT ONCE${time ? ` — ${time}` : partyPhase(scene) ? ` — it is ${partyPhase(scene)}` : ""}
-The dice are already rolled; tell each outcome as it is given. Where it matters who is first, this is the order: whoever protects, then whoever finds out, then whoever harms, then whoever mends, then the rest as listed. What stands under a name is about that one alone: an op or a choice it asks for goes under THEIR name in your reply.
-
-${inOrder.map(part).join("\n\n")}
-
-## HOW TO TELL IT
-- \`shared\` IS the story of this round, and longer than any one private part: 3 to 6 short paragraphs, THIRD PERSON and present tense, every one of them by name (${who.map(m => m.name.split(" ")[0]).join(", ")}). "You" is not in it anywhere. Name a player's character in every paragraph they appear in; never only "he", "she" or what they are. No day by its number: each of them counts their own. One stretch of time, one place, and what each of them does changes what the others meet.
+/** ⛔ HOW TO TELL IT, AND THE REPLY'S SHAPE, for these names. `lead`: who leads, as the telling should call them; `thinks`: whose HOW THEY THINK it is; `spread` as
+ *  `roundMessage`'s. CCODE-950: the scene's stored copy says it without the leader's name or the spread, which can change while the copy holds. Pure. */
+export function howToTell(names, { lead = "the one who leads (named in the round)", thinks = "HOW THEY THINK, under each of their names, is that one's alone.", spread = null } = {}) {
+  const N = names.map(n => `"${n}"`), each = (v) => `{${N.map(n => `${n}: ${v}`).join(", ")}}`;
+  return `## HOW TO TELL IT
+- \`shared\` IS the story of this round, and longer than any one private part: 3 to 6 short paragraphs, THIRD PERSON and present tense, every one of them by name (${names.map(n => n.split(" ")[0]).join(", ")}). "You" is not in it anywhere. Name a player's character in every paragraph they appear in; never only "he", "she" or what they are. No day by its number: each of them counts their own. One stretch of time, one place, and what each of them does changes what the others meet.
 - \`shared\` SHOWS EVERY ONE OF THEM ACTING, as the others would see it: what they did, who stood with them in it, and how the people and the place answered. Nobody's act is left to a private part, whoever is away and whoever only helps included.
 - A craft shows in how somebody speaks, moves or sees and in what comes of it. Its name is for you, and is never written as a thing that acts.
 - A CRAFT THAT READS OR KNOWS has two sides. What it told its holder goes in their private part. What anybody there could see of it goes in \`shared\`, and there is always something: that they stopped to read, the stillness or the look, the question it led them to, how the one being read took it, and that it went well or badly for them.
 - Tell what every one of them chose, AND how they all take what the others do. ${THEIRS.replace("their own turn", "the choice they make next")}
 - \`private\`: for each, second person ("you"), 0 to 3 short paragraphs of what only they perceive or learn: what their craft read, what was said to them alone, what they carry and what it does, what this means to a quest of theirs, how it sits with them. What a craft told one of them is theirs to share or keep: the reading is here, and the reading of it, as others saw it, in \`shared\`. Never repeat the shared telling. An empty string when there is nothing.
-- \`choices\`: 3 or 4 for each: what THAT character would think of, so no two of them get the same list. Lead with what their own sheet is strongest in and their own crafts, and let one of those be ambitious: "hard", going for far more than the safe way gets. (HOW THEY THINK above is ${mine}'s alone.) Somebody whose mind isn't their own has the list that what stands under their name asks for, and no other. At least one that does not wait on another player's character.
+- \`choices\`: 3 or 4 for each: what THAT character would think of, so no two of them get the same list. Lead with what their own sheet is strongest in and their own crafts, and let one of those be ambitious: "hard", going for far more than the safe way gets. (${thinks}) Somebody whose mind isn't their own has the list that what stands under their name asks for, and no other. At least one that does not wait on another player's character.
 - \`ops\`: for each, what changes for that character alone: characterDeltas, itemUpdates, questUpdates, stageOps, codexUpdates, deeds, ledgerEvents, partyOps, exchangeOps and every other op of the reply format above, in the same shapes. Not the ones that are \`world\`, \`people\` or \`facts\` here.
-- \`world\`: what is the same for all of them: scene, timeOps, moveTo, placeUpdates, newEncounter, intentsHeard, sceneEnded. One hour and one place: the party goes nowhere unless ${name(lead)} chose to go. When this round has taken them to another spot WITHIN the place (down the steps, into the hall, out of earshot), say so once in placeUpdates, {"subPlace": {"name": "what they would call the spot", "parent": "the place it is in", "visited": true}}, using the name it has already if it has one: the header above their story reads it.
+- \`world\`: what is the same for all of them: scene, timeOps, moveTo, placeUpdates, newEncounter, intentsHeard, sceneEnded. One hour and one place: the party goes nowhere unless ${lead} chose to go. When this round has taken them to another spot WITHIN the place (down the steps, into the hall, out of earshot), say so once in placeUpdates, {"subPlace": {"name": "what they would call the spot", "parent": "the place it is in", "visited": true}}, using the name it has already if it has one: the header above their story reads it.
 - \`apart\`: almost always empty. Only for somebody whose OWN choice this round was to leave the others and go off alone to another spot close by: {"place": "what they would call the spot"}${spread ? `, or {"to": "name"} when they go to somebody of the party who is elsewhere` : ""}. Never your idea, never for somebody away, and never when they all go together. They are gone from the others as the round ends: tell them leaving in \`shared\`, what they find there in their \`private\`, and write their choices for that place.
 - \`people\`: everybody else who mattered in this round, ONE entry each, by the name in the record above, in the shape of npcUpdates, with \`toward\` in place of relationshipDelta, relationshipWhy and note: what one of the party DID may serve a want of theirs, and what another did may cut against one. Talk moves nobody.
 - \`facts\`: in the shape of factUpdates, with \`knownTo\`: who heard or saw it. Leave knownTo out when all of them did.
@@ -137,6 +111,57 @@ ${inOrder.map(part).join("\n\n")}
 ## ⛔ YOUR REPLY: THIS REPLACES THE REPLY FORMAT ABOVE. One JSON object and nothing else:
 {"shared": "…", "summary": "one line for all of their chronicles, by name", "private": ${each('"…"')}, "choices": ${each("[…]")}, "ops": ${each("{}")},
  "world": {"scene": {…}, "timeOps": {…}}, "apart": {}, "people": [{"op": "meet|update", "name": "…", "title": "…", "role": "…", "here": true, "state": "what they are doing now", "toward": ${each('{"delta": 0, "want": "the want of theirs it served or cut against", "did": "what was DONE", "note": "what passed between them"}')}}], "facts": [{"op": "add", "text": "…"}]}`;
+}
+/** CCODE-950: how to tell it, as the scene's stored copy says it, for whoever was there when it was taken. Pure. */
+export const storedHowTo = (scene) => howToTell(members(scene).map(m => m.name));
+
+/** ⛔ THE ROUND, AS THE GM IS TOLD IT. `teller` is whose game the prompt above came from. The players' own talk across the table is not in here. Pure. */
+export function roundMessage(scene, { teller, time = "", spread = null, copy = null, since = "" } = {}) {
+  const t = tableOf(scene), lead = leaderOf(scene), who = members(scene), name = (id) => who.find(m => m.characterId === id)?.name || "somebody", mine = name(teller), locks = tellingOrder(scene);
+  const wants = intentsOf(scene).filter(i => i.by !== lead), allWants = intentsOf(scene);
+  const says = (m) => [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";
+  const under = (s) => String(s).replace(/^#{2,5} /gm, "\u00bb ");   // a heading of their own game's must not read as the next person
+  const named = namesOnce(who.map(m => t.locks[m.characterId]?.own || "")), ownOf = (m) => named.owns[who.indexOf(m)] || "";
+  // ⛔ CCODE-951: what each one's own Recall found in their story for this act, and what the last telling got wrong by their record. Neither is there unless Recall is on.
+  const recalled = (m, l) => (l.recall ? `\nFROM ${m.name.toUpperCase()}'S OWN STORY, FOR THIS ACT (theirs alone):\n${l.recall}` : "");
+  const amends = t.amends.filter(a => a.n === t.round - 1 && who.some(m => m.characterId === a.by)), amended = amends.length ? `## WHAT THE LAST TELLING GOT WRONG, BY THEIR OWN STORIES (each line is that one's alone: set it right in what comes next, and never say it was wrong)\n${amends.map(a => `- By ${name(a.by)}'s story, "${a.words}" cannot be so: ${a.so.replace(/[.\s]+$/, "")}.`).join("\n")}` : "";   // ✅ CCODE-949: the names once, for all of them
+  const part = (m) => {
+    const l = t.locks[m.characterId], sheet = !copy && m.characterId !== teller && t.sheets[m.characterId] ? `${m.name.toUpperCase()}'S OWN SHEET (what ops for ${m.name} may name)\n${under(t.sheets[m.characterId])}\n\n` : "";
+    if (!l && t.awayPlayed[m.characterId]) return awayPart(scene, m, sheet, allWants);
+    if (!l) return `### ${m.name} — HAS NOT CHOSEN YET\nShow them there, taking in what happens, and start nothing for them.`;
+    if (l.called) return `### ${m.name} — ${l.label}\n${CALLED[l.called]?.(m.name) || ""}`;
+    if (l.how === "hold") return `### ${m.name} — holds, and watches\n${sheet}${m.name} starts nothing this round. Show them there, and give them what somebody sees who is only watching.`;
+    if (l.how) return `### ${m.name} — goes with ${name(l.with)}\n${sheet}${WITH[l.how === "join" && jointOn(scene, l.with)?.by !== m.characterId ? "back" : l.how](m.name, name(l.with), l.craft?.name)}${recalled(m, l)}`;
+    return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(ownOf(m)) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}${togetherLine(scene, m.characterId)}${recalled(m, l)}`;
+  };
+  const inOrder = [...locks.map(l => who.find(m => m.characterId === l.by)).filter(Boolean), ...who.filter(m => !t.locks[m.characterId])];
+  const players = `## ⛔ ${who.length} PEOPLE ARE PLAYING THIS SCENE, AND YOU TELL IT ONCE, TO ALL OF THEM
+${who.map(m => `- ${m.name} (${says(m)})${m.characterId === lead ? ", who leads" : ""}${arr(m.with).length ? `. With them: ${m.with.join(", ")}` : ""}`).join("\n")}
+Each of them is played by a different person${Object.keys(t.awayPlayed).length ? ` (${who.filter(m => t.awayPlayed[m.characterId]).map(m => m.name).join(" and ")}: away for now, and yours to play)` : ""}, who reads the same \`shared\` telling as the others and then a private part of their own.`;
+  const doing = `## WHAT EACH OF THEM DOES, ALL AT ONCE${time ? ` — ${time}` : partyPhase(scene) ? ` — it is ${partyPhase(scene)}` : ""}
+The dice are already rolled; tell each outcome as it is given. Where it matters who is first, this is the order: whoever protects, then whoever finds out, then whoever harms, then whoever mends, then the rest as listed. What stands under a name is about that one alone: an op or a choice it asks for goes under THEIR name in your reply.
+
+${inOrder.map(part).join("\n\n")}`;
+  // ⛔ CCODE-950: THE SCENE'S OWN COPY. Who each of them is, the party's people and facts and how to tell it are in the stored blocks above; this is what is new.
+  if (copy) {
+    const later = who.filter(m => !arr(copy.for).includes(m.characterId)).map(m => m.name);
+    return `${players}
+What stands under each of their names, above and below, is THAT ONE'S ALONE: nothing of it may be shown outside their private part until they say or do it.${later.length ? ` ${later.join(" and ")} came after this scene began: the reply's "private", "choices" and "ops" have one entry for each of them as they are now (${who.map(m => `"${m.name}"`).join(", ")}).` : ""}
+
+${[spread, since, readSoFar(scene), amended, t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : "", named.block].filter(Boolean).join("\n\n")}
+
+${doing}${spread ? `\n\n(\`apart\` may also be {"to": "name"} for somebody who goes to one of the party who is elsewhere.)` : ""}
+
+## ⛔ YOUR REPLY: one JSON object and nothing else, in the shape given above under YOUR REPLY. ${name(lead)} leads this round.`;
+  }
+  return `${players}
+The prompt above was gathered by ${mine}'s game. The place and its people belong to all of them. The CHARACTER, the quests, the crafts, the claims and the history in it are ${mine}'S ALONE: the others do not know them, and nothing of them may be shown outside ${mine}'s private part until ${mine} says or does it.
+
+${[spread, tableForGM(scene), readSoFar(scene), amended, t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : "", named.block].filter(Boolean).join("\n\n")}
+
+${doing}
+
+${howToTell(who.map(m => m.name), { lead: name(lead), thinks: `HOW THEY THINK above is ${mine}'s alone.`, spread })}`;
 }
 
 // ═══ READING IT ═══

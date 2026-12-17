@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.40.7",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "internal",
+          "title": "A party scene keeps its own stored prompt (off for now)",
+          "summary": "A party scene can now keep its own copy of what the storyteller reads, so each round costs less. It stays off until the next step switches it on."
+        },
+        {
+          "kind": "internal",
+          "title": "Recall: each player's own story, kept by their own game",
+          "summary": "In party play, your own game now keeps your story and tells the storyteller what of it matters here. It stays off until the scene's own copy is switched on."
+        }
+      ]
+    },
+    {
       "version": "2.40.6",
       "date": "2026-12-17",
       "entries": [

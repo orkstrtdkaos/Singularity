@@ -554,7 +554,7 @@ export async function listScenesAt(locationId, { communityId = null, settlementI
       // Legacy fallback: pre-index worlds still list the directory (bounded) until
       // the first indexed write creates _open_index.json.
       const names = await ghList("world/scenes");
-      candidates = names.filter(n => n.startsWith(locationId + "--") && n.endsWith(".json")).slice(-8);
+      candidates = names.filter(n => n.startsWith(locationId + "--") && n.endsWith(".json") && !n.endsWith(".held.json")).slice(-8);   // CCODE-950: a scene's stored copy is not a scene
     }
     const scenes = [];
     for (const n of candidates) {

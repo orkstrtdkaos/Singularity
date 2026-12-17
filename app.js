@@ -18,7 +18,7 @@ import { stageNow, placeMeant, questPlaces, questPlaceIn, assumesThere, questPoi
 import { resolveNames, namesTold, countNames, tagsSaid, whichOne, whoIsWho, spelled, spelledRows } from "./engine/tags.js";   // CCODE-822: names that know who they are
 import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from "./engine/slots.js";   // CCODE-827: the prompt in fixed places, behind a switch
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
-import { gmTurn, gmRound, tierParts, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, gmRound, tierParts, sectionsOf, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
@@ -199,7 +199,10 @@ import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: dom
 import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
-import { ownPart, sheetPart, turnOfRound, leadLine } from "./engine/round.js";   // CCODE-776
+import { ownPart, sheetPart, turnOfRound, leadLine, storedHowTo } from "./engine/round.js";   // CCODE-776
+import { heldPath, placeKey, copyIn, seatPost, placeOf, takeCopy, sinceCopy, retakeWhy, withSeat, withCopy, sameSeat } from "./engine/scenecopy.js";   // CCODE-950: the scene's own stored prompt
+import { historyOf, askRecall, briefAsk, recallAsk, noteRecall } from "./engine/recall.js";   // CCODE-951: Recall
+import { withRecall, postAmends } from "./engine/table.js";   // CCODE-951
 import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, preferredTeller, mayClaim, TELLER_GRACE_S, doorOpen, cameNow, ARRIVAL_QUIET_S, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, sameClock, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { STRANDS, isSplit, viewOf, inStrand, stepApart, walkTo, waitingToJoin, comeInNow, tellAndPart, hoursAhead, leavesTheOthers, nearBy, walkHours, meanwhileSince, setTrouble, elsewhere, strandsForGM } from "./engine/strands.js";   // CCODE-792: split up, stay a party
@@ -253,7 +256,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.6";
+const APP_VERSION = "2.40.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -8137,6 +8140,8 @@ async function lockForTable(ctx, { resolution = null, label = null, words = null
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
   saveCharacter(character);
   busy = false;
+  if (sceneCopyOn() && !together) postSeat({ ctx });   // CCODE-950: my seat again, if it has changed; nothing waits on it
+  if (recallOn() && !together) recallForLock(ctx, character.tableLock.at, words || said).catch(() => {});   // CCODE-951: and what my past says of this choice
   if (onPlayScreen()) { redrawPlay(); try { document.getElementById("table-status")?.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* it is on the page */ } }
   await sendToTable();
 }
@@ -8234,6 +8239,93 @@ async function tableTurn() {
 }
 const tellerGrace = () => { const g = Number(CONTENT.rules?.party?.tellerGraceSeconds); return Number.isFinite(g) && g >= 0 ? g : TELLER_GRACE_S; };
 const arrivalQuiet = () => { const q = Number(CONTENT.rules?.party?.arrivalQuietSeconds); return Number.isFinite(q) && q >= 0 ? q : ARRIVAL_QUIET_S; };
+
+// ═══ ⛔ CCODE-950: THE SCENE'S OWN STORED PROMPT (Aevi's SPEC_party_cost §3). Off until Recall writes what each of them brings: `rules.party.sceneCopy`. ═══
+const sceneCopyOn = () => CONTENT.rules?.party?.sceneCopy === true;
+/** The names what I bring is looked for by: this place and its room, the party's people, and the others of the party. */
+const namesHere = (scene, ctx) => [scene?.place?.name, scene?.place?.room, ctx?.location?.name, ...Object.values(tableOf(scene).cast).flatMap(c => [c.name, ...(c.aka || [])]),
+  ...(scene?.party || []).filter(m => m.characterId !== character.id).map(m => m.name)].filter(Boolean);
+const seatPosted = new Map();   // sceneId → the seat this page last wrote there
+/* ⛔ CCODE-951: RECALL, each player's own story held by their own game (recall.js; Aevi's SPEC_party_cost §3.3b). With the scene's copy, and only while the minds are on:
+ * without it the filter's lines stand, a choice goes without a recall, and a round is not checked. Nothing ever waits on it. */
+const recallOn = () => sceneCopyOn() && mindOn();
+const recallHeld = new Map(), briefs = new Map(), briefTries = new Map();   // "sceneId|place" → my record as Recall holds it there (the same bytes each time, so it is stored once), what it found I bring, how often it was asked
+/** My record, numbered, as Recall holds it for this scene and place: taken once, and the same after. */
+function recallOf(key, ctx) {
+  if (!recallHeld.has(key)) { for (const k of [...recallHeld.keys()]) if (k.split("|")[0] !== key.split("|")[0]) recallHeld.delete(k); recallHeld.set(key, historyOf(sectionsOf(ctx))); }
+  return recallHeld.get(key);
+}
+/** Job 1: what from my story bears on this place, these people and this party. Then my seat again, with it. */
+async function askBrief(ctx, scene, key) {
+  const me = character, place = [scene?.place?.room, scene?.place?.name || ctx?.location?.name].filter(Boolean).join(", ");
+  const r = await askRecall("brief", { name: me.name, history: recallOf(key, ctx), ask: briefAsk(me.name, { place, party: (scene?.party || []).map(m => m.name), people: Object.values(tableOf(scene).cast).map(c => c.name), told: lastRound(scene)?.shared || "" }) });
+  if (character !== me) return;
+  me._recall = noteRecall(me._recall, r);
+  if (r.error) console.warn(`[recall] what I bring here was not found: ${r.error}`);
+  if (r.text) { briefs.set(key, r.text); await postSeat({ ctx }); }
+}
+/** Job 2: what the storyteller must know from my past for the choice I have just locked. On my lock, whether or not it has reached the table yet. */
+async function recallForLock(ctx, at, choice) {
+  const me = character, scene = sharedScene, key = `${me.sharedSceneId}|${placeKey(scene)}`;
+  const r = await askRecall("recall", { name: me.name, history: recallOf(key, ctx), ask: recallAsk(me.name, { choice, told: lastRound(scene)?.shared || "" }) });
+  if (character !== me) return;
+  me._recall = noteRecall(me._recall, r);
+  if (r.error) console.warn(`[recall] nothing recalled for this choice: ${r.error}`);
+  if (!r.text || me.tableLock?.at !== at) return saveCharacter(me);
+  me.tableLock.lock.recall = r.text; saveCharacter(me);
+  if (me.sharedSceneId) await writeTable(sc => withRecall(sc, me.id, at, r.text));
+}
+/** ⛔ Job 3: the round my game lands, held against my own record (continuity.js's check, which a party round never had). What goes against it goes to the table,
+ *  marked as mine alone, for the next round to set right. Asked before the round is lived, while the record is as it stood. */
+function checkRound(row, turn) {
+  try {
+    if (!recallOn() || !checkOn() || !getApiKey()) return;
+    const mine = character, told = [row.shared, row.private?.[mine.id]].filter(Boolean).join("\n\n"), day = readClock(mine.clock).day;
+    const list = recordFor(mine, told, { here: Object.values(tableOf(sharedScene).cast).map(c => c.name), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
+    if (list.length < CHECK.few) return;
+    askCheck(mine, told, list, { did: row.did?.[mine.id]?.label || "", degree: row.did?.[mine.id]?.degree || null, moved: movedBy(turn), names: turn.names ? whoIsWho(turn.names) : "" }).then(async r => {
+      if (character !== mine) return;
+      mine._continuity = noteCheck(mine._continuity, r, { day });
+      const against = r.found.filter(f => f.kind === "against" && !f.secret);
+      if (against.length && mine.sharedSceneId) await writeTable(sc => postAmends(sc, mine.id, row.n, against, new Date().toISOString()));
+      if (!_landing) saveCharacter(mine);
+    }).catch(err => console.warn("[recall] the round was not checked:", err?.message || err));
+  } catch (err) { console.warn("[recall] the round was not checked:", err?.message || err); }
+}
+/** ⛔ MY SEAT: who I am and what I bring here, as my own game knows it, in the scene's held file. Posted when I sit down and again with a choice when it has
+ *  changed, so a copy taken later has me as I am. Never holds anything up: a seat that could not be written leaves me known by my last choice's sheet. */
+async function postSeat({ ctx = null } = {}) {
+  if (!sceneCopyOn() || !sharedScene || !character?.sharedSceneId) return null;
+  const me = character, id = me.sharedSceneId, scene = sharedScene;
+  try {
+    const c = ctx || assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} }));
+    const seat = seatPost(sectionsOf(c), { name: me.name, names: namesHere(scene, c), at: new Date().toISOString(), build: APP_VERSION, where: placeKey(scene), short: sheetPart(tierParts(c)) });
+    const key = `${id}|${placeKey(scene)}`, brief = briefs.get(key);   // ✅ CCODE-951: Recall's lines, once it has answered; the filter's until then
+    if (brief) Object.assign(seat, { brings: brief, by: "recall" });
+    else if (recallOn() && (briefTries.get(key) || 0) < 2) { briefTries.set(key, (briefTries.get(key) || 0) + 1); askBrief(c, scene, key).catch(() => {}); }
+    if (sameSeat(seatPosted.get(id), seat)) return seat;
+    await pushMergedFile(heldPath(id), remote => withSeat(remote, id, me.id, seat), `seat: ${me.name} at ${id}`);
+    seatPosted.set(id, seat);
+    return seat;
+  } catch (err) { console.warn("[table] my seat was not posted:", err?.message); return null; }
+}
+/** ⛔ THE COPY THIS ROUND IS TOLD FROM: the one the scene holds for this place, or a new one taken from my game and the seats, written once (a game that loses
+ *  the write uses the winner's). A game older than the copy tells from its own and writes nothing. → { copy, since }, or null to tell it as before. */
+async function copyForRound(scene, ctx) {
+  const id = scene?.sceneId, where = placeKey(scene), ids = (scene?.party || []).map(m => m.characterId);
+  if (!id || !where) return null;
+  try {
+    await postSeat({ ctx });
+    const file = await fetchRepoJSON(heldPath(id)), seats = file?.seats || {};
+    const had = copyIn(file, where), since = sinceCopy(scene, had, seats), why = retakeWhy(had, { where, build: APP_VERSION, ids, since });
+    if (!why) return { copy: had, since };
+    const fresh = takeCopy(scene, { place: placeOf(sectionsOf(ctx)), seats, howTo: storedHowTo(scene), by: character.id, at: new Date().toISOString(), build: APP_VERSION, where });
+    if (why === "older") { console.info(`[table] the scene's copy here was made by ${had.build}, newer than this game (${APP_VERSION}): told from this game's own, and not written`); return { copy: fresh, since: "" }; }
+    let won = null;
+    await pushMergedFile(heldPath(id), remote => { const r = withCopy(remote, id, fresh, had); won = r.won; return r.file; }, `copy: ${id} (${why})`);
+    return won ? { copy: won, since: sinceCopy(scene, won, seats) } : { copy: fresh, since: "" };
+  } catch (err) { console.warn("[table] the scene's copy could not be read or written, so this round is told as before:", err?.message); return null; }
+}
 /** ⛔ ONE CLIENT ASKS FOR THE ROUND. The claim, the telling and its landing are each a compare-and-swap on the scene file, so two who try make one call between them. */
 async function tellTheRound() {
   const me = character, round = tableOf(sharedScene).round, at = new Date().toISOString();
@@ -8246,8 +8338,9 @@ async function tellTheRound() {
     const t = tableOf(claimed), told = { locks: Object.fromEntries(Object.entries(t.locks).map(([id, l]) => [id, l.at])), events: t.events.map(e => e.at) };
     let result = null, why = "", shown = "";
     try {
-      const env = gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} });
-      ({ result, shown } = await gmRound({ ...assembleGMContext("turn", env), recentTurns: [] }, claimed, { teller: me.id, time: `it is ${partyPhase(claimed) || env.time.phase} at ${placeWords(claimed.place) || env.location?.name || "this place"}`, spread: strandsForGM(wholeParty(), me.id) }));
+      const env = gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} }), ctx = { ...assembleGMContext("turn", env), recentTurns: [] };
+      const held = sceneCopyOn() ? await copyForRound(claimed, ctx) : null;   // CCODE-950
+      ({ result, shown } = await gmRound(ctx, claimed, { ...(held || {}), teller: me.id, time: `it is ${partyPhase(claimed) || env.time.phase} at ${placeWords(claimed.place) || env.location?.name || "this place"}`, spread: strandsForGM(wholeParty(), me.id) }));
     } catch (err) { why = err?.message || "no answer"; console.warn("[table] the round was not told:", why); }
     if (character !== me) return;
     if (result && shown) noteNamesTold([result.shared, ...Object.values(result.private || {})], shown, result);   // the teller's game reads it, once for the table
@@ -8305,6 +8398,7 @@ async function landRound(row) {
   claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null; foreseeing = mine?.foreseeing || null; lookedInto = mine?.lookedInto || null;
   turn._rolledBy = Object.entries(row.did || {}).filter(([id, d]) => id !== me && d?.used?.id).map(([id, d]) => { const m = (sharedScene?.party || []).find(x => x.characterId === id); return { id, name: partyNameOf(id), level: m?.level || 1, craft: d.used.id, rank: d.used.level || 1, won: d.degree === "success" || d.degree === "crit_success" }; });   // CCODE-808: a craft of the mind one of us turns on another is theirs only if they rolled it here and won
   character.tableSeat = { ...seat, took: row.n, said: [...(seat.said || []), row.summary].slice(-40) };   // before anything else can fail: a round is never lived twice
+  checkRound(row, turn);   // CCODE-951: held against my own record, while it is as it stood
   await landTurn({ ok: true, turn }, { resolution: mine?.resolution || null, exactWords: mine?.words || null, playerInput: mine ? mine.lock.label : null, jobs: mine?.jobs || [], invitation: mine?.invitation || null });
   const [told, notes = ""] = String(turn.narration).split(SEAM);
   turn.narration = [told.trim(), leadLine(row, (id) => shortName(partyNameOf(id)) || partyNameOf(id))].filter(Boolean).join("\n\n");
@@ -8351,6 +8445,7 @@ function underTheRound(turn, round) {
 /** ⛔ A SCENE OPENS FOR THE PARTY, not for one of them: an arrival, a morning, the end of a road. It is put to the table, and told to everybody at once. */
 async function openAtTable(prompt, news, aside) {
   if (!prompt && await landRounds()) return;
+  if (sceneCopyOn()) postSeat();   // CCODE-950: who I am, for the scene's copy; nothing waits on it
   const last = !prompt ? lastRound(sharedScene) : null;
   if (last) {   // nothing new has happened: the party's scene is the one already told
     const { narration, onlyYou, choices } = turnOfRound(last, character.id, { nameOfMe: character.name });
@@ -13240,6 +13335,12 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     });
   } catch (err) { console.warn("[check] not asked:", err?.message || err); }   // a trial never costs a beat
 }
+/** CCODE-951: Recall's count, beside the check's, so a Recall that invents shows up as a number. */
+function recallHTML() {
+  const l = character?._recall; if (!l?.asked) return "";
+  const why = Object.entries(l.why || {}).map(([k, n]) => `${n} because ${k}`).join("; ");
+  return `<span class="hint">Recall, in party play: asked ${l.asked} times; ${l.kept} lines kept and ${l.dropped} dropped${why ? ` (${esc(why)})` : ""}${l.failed ? `; ${l.failed} gave nothing it could use` : ""}.</span>`;
+}
 /** Machine's page of it. What a line marked as the GM's alone says isn't shown here, unless the telling said it already. */
 function checkHTML() {
   if (!character) return "";
@@ -13247,7 +13348,7 @@ function checkHTML() {
   return `<div class="mach-lever"><span class="mach-label">A telling held against the record (trial, logged only)</span>
       <button class="btn secondary" id="mach-check-toggle">${checkOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">After a turn is told, it is read once more beside what is already so. Does it go against any of that? Does it say something only the GM should know? It is <strong>one small call on the cheap model</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> what it finds is written down here. On in developer play until you switch it off here; <code>?check=0</code> in the address leaves it off for one visit.${n ? ` ${n} telling${n === 1 ? "" : "s"} read${l.failed ? `, ${l.failed} with no answer` : ""}. ${l.against} went against the record, ${l.untold} of them against something the GM hadn't been told. ${l.out} said a secret. ${l.dropped} thing${l.dropped === 1 ? "" : "s"} it found didn't hold up. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
-    </div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : f.kind === "new" ? "is a clue its file doesn't have, for" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind === "against" ? ` <span class="hint">(${[f.why, f.kind !== "against" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
+    ${recallHTML()}</div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : f.kind === "new" ? "is a clue its file doesn't have, for" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind === "against" ? ` <span class="hint">(${[f.why, f.kind !== "against" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-823 · WHAT WAS TO COME COMES OUT AS THE RECORD SHOWS IT (§19; `ends.js`) ── Erik, 12-14: "When that clock runs out, it needs to be assessed: either she was there or she wasn't. Once it's assessed, it becomes a fact."
  * After a turn, when the hour of a promise has gone by, or the telling spoke of what one waits on, one small call reads the record. For everybody: it is asked once or twice a day of the story, and nobody waits. `?ends=0` leaves it off for one visit, and then the GM alone is asked, as before. */

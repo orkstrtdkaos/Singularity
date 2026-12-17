@@ -384,6 +384,13 @@
             "null"
           ],
           "description": "CCODE-786: the lead went from somebody away to somebody who was there. Said once under the next telling, and then it goes."
+        },
+        "amends": {
+          "type": "array",
+          "description": "CCODE-951, engine/recall.js: what a telling got wrong by one member's own record (continuity.js's check, run for the round), `{ by, n, at, words, so }`, `n` the round it was in. The round after it sets it right without saying so; each line is that one's alone. The last eight are kept.",
+          "items": {
+            "type": "object"
+          }
         }
       }
     },

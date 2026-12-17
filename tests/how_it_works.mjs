@@ -42694,7 +42694,7 @@ console.log("\n── §512 · the GM's prompt in fixed slots, behind a switch (
     const r = S.ordersSaid(l).rows, by = k => r.find(x => x.order === k);
     check("§512: each order has its own count: what a telling cost to read, how much of it was kept, and what went wrong", r.length === 3 && by("today").cost === 42000 && by("today").fromCache === 32 && by("slots").cost === null && by("slots").against === 1 && by("cheap").again === 1 && S.ordersSaid(null) === null, r); }
   // CCODE-869 (Erik: "if you need to restructure the prompt to make cachine effective please do so"): the cached order is everybody's, the party's round too, and a developer's address tells the others
-  check("§512: ⛔ every game is told in the cached order; the others take a developer's page and the address, and never a party's table", /const orderNow = \(\) => \{ try \{ const n = new URLSearchParams\(location\.search\)\.get\("slots"\); return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene" : "scene"; \} catch \{ return "scene"; \} \};/.test(A) && /async function gmTurn\(ctx, \{ tier = "standard", order = "scene", fresh = false, keep = true \} = \{\}\)/.test(GS) && /const t = sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null \}, \{ key: `party\|\$\{scene\?\.sceneId \?\? "\?"\}` \}\), ask = roundMessage/.test(GS) && /const systemBlocks = blocksOf\(t\);\n  let calls = 0/.test(GS));   // CCODE-935: the scene order
+  check("§512: ⛔ every game is told in the cached order; the others take a developer's page and the address, and never a party's table", /const orderNow = \(\) => \{ try \{ const n = new URLSearchParams\(location\.search\)\.get\("slots"\); return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene" : "scene"; \} catch \{ return "scene"; \} \};/.test(A) && /async function gmTurn\(ctx, \{ tier = "standard", order = "scene", fresh = false, keep = true \} = \{\}\)/.test(GS) && /const t = copy \? null : sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null \}, \{ key: `party\|\$\{scene\?\.sceneId \?\? "\?"\}` \}\), ask = roundMessage/.test(GS) && /const systemBlocks = copy \? \[\{ text: GM_SYSTEM \}, \{ text: copy\.place \}, \{ text: copy\.table \}\] : blocksOf\(t\);\n  let calls = 0/.test(GS));   // CCODE-935: the scene order
   check("§512: the same turn can be told as it is today, from where it stood, and the vote is kept", /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null : \{ \.\.\.turnCtx354, \.\.\.structuredClone\(asWas\) \};/.test(A) && /await gmTurn\(before827, \{ tier: m\.tier, order: "today" \}\)/.test(A) && /noteBetter\(character\._orderTrial, m\.pair, b\.dataset\.mindBetter\)/.test(A) && /main \+= orderHTML\(turn\?\.narration, turn\);/.test(A) && /wireMind\(\); wireOrder\(\);/.test(A));
   check("§512: …and a turn told without its minds is told in the order it was played in, so only one thing is different", /await gmTurn\(before793, \{ tier: m\.tier, order: m\.turn\?\._order \|\| "scene", keep: false \}\)/.test(A));
   check("§512: what went wrong is counted for the order it was told in, and the report has it", (A.match(/countOrder\((?:m\.)?turn\??\._order, \{/g) || []).length === 4 && /orders: ordersSaid\(character\?\._orderTrial\),/.test(A) && /orders: orders \|\| null/.test(rd("engine/devreport.js")), A.match(/countOrder\([^)]{0,60}/g));
@@ -44598,7 +44598,7 @@ console.log("\n── §555 · the cached order is everybody's (CCODE-869) ─�
   check("§555: …and nothing the GM is told is lost", [one.rules, one.world, one.scene, one.state, one.now, one.player].join("\n\n").length === [was1.rules, was1.world, was1.scene, was1.state, was1.player].join("\n\n").length);
   check("§555: ⛔ EVERY GAME IS TOLD THIS WAY, a party's round too, which now sends what changes every turn after its cached part",
     /return isDevMode\(\) && !tableOn\(\) \? \{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene" : "scene";/.test(A) && /order = "scene", fresh = false, keep = true \} = \{\}\) \{   \/\/ `order`: CCODE-827/.test(GS)
-    && /const t = sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, /.test(GS) && /const systemBlocks = blocksOf\(t\);\n  let calls = 0/.test(GS));   // CCODE-935: the scene order is the cached one now
+    && /const t = copy \? null : sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, /.test(GS) && /const systemBlocks = copy \? \[\{ text: GM_SYSTEM \}, \{ text: copy\.place \}, \{ text: copy\.table \}\] : blocksOf\(t\);\n  let calls = 0/.test(GS));   // CCODE-935: the scene order is the cached one now
   check("§555: …a turn is copied for the side by side only when a developer's address asked for an order, never every turn",
     /const before827 = order827 === "today" \|\| !orderAsked\(\) \? null :/.test(A) && /const orderAsked = \(\) => \{ try \{ return isDevMode\(\) && !tableOn\(\) && new URLSearchParams\(location\.search\)\.has\("slots"\);/.test(A));
 }
@@ -46407,7 +46407,7 @@ console.log("\n── §607 · the fixed rules are kept for everyone, and every 
   check("§607: ⛔ the fixed rules are a cached block of their own, first, byte for byte, so every character and every session on the same key reads the same entry",
     one[0].text === FIXED && !!one[0].cache_control && one.filter(b => b.cache_control).length <= 4 && one.at(-1).text === "NOW" && !one.at(-1).cache_control
     && /\[\{ text: GM_SYSTEM \}, \{ text: t\.character \}, \{ text: t\.place \}, \{ text: t\.scene \}, \{ text: t\.now, now: true \}\]/.test(G607) && /: \[\{ text: GM_SYSTEM \}, \{ text: t\.rules \}, /.test(G607)
-    && (G607.match(/const systemBlocks = blocksOf\(t\);/g) || []).length === 2 && !/GM_SYSTEM \+ /.test(G607),   // CCODE-935: either shape, the rules alone and first
+    && (G607.match(/const systemBlocks = (?:copy \? \[\{ text: GM_SYSTEM \}, \{ text: copy\.place \}, \{ text: copy\.table \}\] : )?blocksOf\(t\);/g) || []).length === 2 && !/GM_SYSTEM \+ /.test(G607),   // CCODE-935: either shape, the rules alone and first
     JSON.stringify(one.map(b => [b.text.length, !!b.cache_control])));
   const five = [FIXED, x(10000), x(48000), x(10000), x(10000)], two = C607.buildSystemArray([...five.map(text => ({ text })), { text: "NOW", now: true }], "claude-sonnet-4-6");
   check("§607: ⛔ four marks at most, and nothing past the fourth is dropped: five blocks big enough to cache come out as four, every character kept",
@@ -47014,7 +47014,7 @@ console.log("\n── §619 · the scene order: the cached prompt is the scene's
   const kept = new Map(); G.sceneBlocks(first, { fresh: true, hold: kept, keep: false });
   check("§619: a shared scene keeps its own copy, by its id, and a new one lets the last go; a side-by-side telling reads the copy and leaves it as it was",
     ph.has("party|two") && !ph.has("party|one") && ph.has("char-619") && kept.size === 0
-    && /const t = sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null \}, \{ key: `party\|\$\{scene\?\.sceneId \?\? "\?"\}` \}\)/.test(GS));
+    && /const t = copy \? null : sceneBlocks\(\{ \.\.\.ctx, partyDetail: null, choiceWaysDetail: null, caseDetail: null, namesTakenDetail: null \}, \{ key: `party\|\$\{scene\?\.sceneId \?\? "\?"\}` \}\)/.test(GS));
   check("§619: in play the telling is told the scene's first beat by the scene's own turns, the developer's log reads the same copy without moving it, and `?slots=2` is the order before",
     /const fresh935 = !sceneTurns\.length;/.test(A) && /await gmTurn\(turnCtx354, \{ tier, order: order827, fresh: fresh935 \}\)/.test(A)
     && /sceneBlocks\(turnCtx354, \{ fresh: fresh935, keep: false \}\)\.parts/.test(A) && /\{ 0: "today", 1: "slots", 2: "cheap" \}\[n\] \|\| "scene"/.test(A) && S.ORDERS.scene && /order = "scene"/.test(GS));
@@ -47560,6 +47560,172 @@ console.log("\n── §633 · names once (CCODE-949) ──");
   check("§633: ⛔ the round message has the list once, with all of their names, and none under anybody's part",
     (msg.match(/NAMES ALREADY TAKEN/g) || []).length === 1 && /Mira Thorne, Tam, Odo, Kesh, Fen/.test(msg) && (msg.match(/» HOW THEY THINK/g) || []).length === 3
     && msg.indexOf("NAMES ALREADY TAKEN") < msg.indexOf("## WHAT EACH OF THEM DOES"), msg.slice(0, 600));
+}
+
+/* ═════ §634 — THE SCENE'S OWN STORED PROMPT (CCODE-950; Aevi's SPEC_party_cost §3; Erik, 12-16: "yes, build both and proceed with the rest") ═════
+ * A party round was told from one game's whole prompt, so each change of teller wrote the stored prompt again, and the telling knew one of them deeply and the
+ * others by a sheet. The scene keeps one copy, beside the scene file: the place, and who each of them is under their own name. What has changed since is said
+ * at full price, the same from every game. ⛔ Off until Recall writes what each of them brings. */
+console.log("\n── §634 · the scene's own stored prompt (CCODE-950) ──");
+{
+  const SC = await import("../engine/scenecopy.js"), G = await import("../engine/gm.js"), R = await import("../engine/round.js"), T = await import("../engine/table.js"), { GM_CONTEXT } = await import("../engine/gm_registry.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), PJ = rd("engine/party.js");
+  const own = { character: { name: "Ash", origin: "valley", background: "medic", level: 3, attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, health: 10, maxHealth: 10, energy: 10, maxEnergy: 10, abilities: [], alignment: {}, chronicle: ["Ash came to the mill."] },
+    location: { name: "Millbrook", descriptionSeed: "a mill", spectrum: {}, questSeeds: ["the weir"] }, rules: { recovery: rj("content/packs/core/rules/resolution.json").recovery }, recentTurns: [], region: { activeEvents: [] }, sceneState: { npcsPresent: [] },
+    threatToPlayer: { marked: true, known: [], unseen: 1, scenes: [] }, guardiansDetail: { marked: true, note: "nobody came", guardians: [] }, reachableDeadDetail: [], undeadDetail: { undead: [], couldContinue: [] }, arcMoodDetail: ["low"], benchDetail: { onTheCard: [] }, housesHereDetail: { houses: [] },
+    npcRegistryDetail: "- Corvin Ashe, the smith at Millbrook: warm toward you\n  You owe him for the hinge.\n- Pell, a miller in Dunmore: cold\n- Dara of the weir: a stranger to you", factsDetail: "- The weir at Millbrook leaks every spring\n- The duke's tax went up in Dunmore",
+    placeMemoryDetail: "- You were here at the flood, and helped Corvin bail the forge", codexDetail: "- Corvin keeps a ledger of debts\n- The Ashen Road runs south",
+    ratingDetail: "PG-13, plain", abilityLawDetail: "- Mend (rank 2): costs 3 energy", inventoryDetail: "- rope\n- a lantern",
+    bookkeepingRestate: { instruction: "LAST BEAT'S BOOKKEEPING DID NOT LAND" }, resolution: { degree: "success", roll: 12, chance: 60, crafts: [], action: { label: "Press Corvin", idea: { name: "Quill", says: "Try the back door" } } }, ideaDetail: { name: "Quill", says: "Try the back door" } };
+  const ctx = { ...own }; for (const r of GM_CONTEXT) if (!(r.key in ctx)) ctx[r.key] = `what ${r.key} says`;
+  const secs = G.sectionsOf(ctx), head = (s) => s.text.trimStart().split("\n")[0].replace(/^#+\s*/, "");
+  const keyed = (k) => secs.find(s => s.key === k);
+  check("§634: each section of a game's prompt is known by its row and its tier: the sheet, the people known, the place, the ceiling",
+    secs.some(s => s.key === "character" && head(s) === "CHARACTER") && keyed("npcRegistryDetail") && keyed("ratingDetail") && keyed("abilityLawDetail") && secs.some(s => s.tier === 3) && secs.every(s => [1, 2, 3, 4, 5].includes(s.tier)), secs.map(s => `${s.tier}:${s.key}`).slice(0, 30));
+  const place = SC.placeOf(secs);
+  check("§634: ⛔ block 1 is the place and the rules nobody owns: the place's tier, the ceiling, the recovery guide. Nobody's sheet, people, crafts or things",
+    /what ratingDetail says|PG-13, plain/.test(place) && /RECOVERY GUIDE/.test(place) && secs.filter(s => s.tier === 3).every(s => place.includes(s.text))
+    && !/^## CHARACTER$/m.test(place) && !place.includes("Corvin Ashe, the smith") && !place.includes("Mend (rank 2)") && !place.includes("a lantern"), place.slice(0, 400));
+  const names = ["Millbrook", "Corvin Ashe", "Usnea"];
+  const seat = SC.seatPost(secs, { name: "Ash", names, at: "2026-12-16T22:00:00.000Z", build: "2.40.7", where: "millbrook", short: "Ash, a medic\nINVENTORY\n- rope" });
+  check("§634: ⛔ a seat is who they are, as their own game has it: the sheet, the law for their crafts, what they carry, under their name's headings",
+    /^» CHARACTER/m.test(seat.sheet) && seat.sheet.includes("Mend (rank 2)") && seat.sheet.includes("a lantern") && !/KNOWN PEOPLE/.test(seat.sheet) && !/^## /m.test(seat.sheet) && seat.sheet.length <= T.TABLE_CAPS.seat, seat.sheet.slice(0, 300));
+  check("§634: ⛔ …and what they bring here: each entry that names this place or somebody in it, with the lines under it, and what happened here before, whole",
+    seat.brings.includes("Corvin Ashe, the smith at Millbrook") && seat.brings.includes("You owe him for the hinge.") && !seat.brings.includes("Pell, a miller") && !seat.brings.includes("Dara of the weir")
+    && seat.brings.includes("The weir at Millbrook leaks") && !seat.brings.includes("duke's tax") && seat.brings.includes("helped Corvin bail the forge") && seat.brings.includes("Corvin keeps a ledger") && !seat.brings.includes("Ashen Road"), seat.brings);
+  check("§634: …nothing is added or reworded, and it is capped at the spec's 6,000",
+    T.TABLE_CAPS.brings === 6000 && SC.bringsFrom([{ key: "factsDetail", text: `## FACTS\n${Array.from({ length: 400 }, (_, i) => `- Millbrook fact ${i}`).join("\n")}` }], ["Millbrook"]).length <= 6000
+    && SC.bringsFrom([{ key: "factsDetail", text: "## FACTS\n- nothing here" }], ["Millbrook"]) === "");
+
+  const party = [{ characterId: "a", name: "Ash" }, { characterId: "u", name: "Usnea" }, { characterId: "s", name: "Silas" }];
+  const scene = { sceneId: "millbrook--1", locationId: "millbrook", place: { locationId: "millbrook", name: "Millbrook" }, party, leader: "a",
+    table: { round: 2, cast: { c: { id: "c", name: "Corvin Ashe", role: "smith", toward: { a: { r: 3 } } } }, facts: [{ text: "The forge is cold" }], sheets: { a: "Ash, a medic\nINVENTORY\n- rope", u: "Usnea\nINVENTORY\n- a knife", s: "Silas" }, locks: {}, events: [], rounds: [] } };
+  const seats = { a: seat, u: { ...seat, name: "Usnea", sheet: "» CHARACTER\nUsnea, a ranger", brings: "» KNOWN PEOPLE\n- Corvin Ashe: owes her a blade", short: "Usnea\nINVENTORY\n- a knife" } };
+  const copy = SC.takeCopy(scene, { place, seats, howTo: R.storedHowTo(scene), by: "a", at: "2026-12-16T22:01:00.000Z", build: "2.40.7", where: SC.placeKey(scene) });
+  check("§634: ⛔ block 2 is each of them under their own name, theirs alone, with what they bring; then the party's people and facts; then how to tell it",
+    /## WHO EACH OF THEM IS, AS THIS SCENE OPENED \(Ash, Usnea, Silas\)/.test(copy.table) && /### Ash — WHO THEY ARE \(theirs alone\)/.test(copy.table) && /WHAT USNEA BRINGS TO THIS PLACE/.test(copy.table) && copy.table.includes("owes her a blade")
+    && /### Silas — WHO THEY ARE \(theirs alone\)\nSilas/.test(copy.table) && copy.table.includes("THE PARTY SHARES ONE STORY") && /## HOW TO TELL IT/.test(copy.table) && /## ⛔ YOUR REPLY/.test(copy.table)
+    && copy.table.indexOf("### Silas") < copy.table.indexOf("THE PARTY SHARES") && copy.table.indexOf("THE PARTY SHARES") < copy.table.indexOf("## HOW TO TELL IT"), copy.table.slice(0, 500));
+  check("§634: ⛔ …and it is the same, byte for byte, whichever of them takes it: nothing in it is the taker's",
+    SC.takeCopy(scene, { place, seats, howTo: R.storedHowTo(scene), by: "u", at: "2026-12-16T23:00:00.000Z", build: "2.40.7", where: "millbrook" }).table === copy.table
+    && !/the one who leads \(named in the round\) chose to go/.test(R.roundMessage(scene, { teller: "a" })) && /the one who leads \(named in the round\) chose to go/.test(copy.table) && !/"Ash"'s alone|above is Ash's alone/.test(copy.table));
+  check("§634: nothing has changed, nothing is said", SC.sinceCopy(scene, copy, seats) === "");
+  const later = JSON.parse(JSON.stringify(scene));
+  later.table.cast.d = { id: "d", name: "Dara", role: "weir-keeper" }; later.table.sheets.u = "Usnea\nINVENTORY\n- a knife\n- a lantern"; later.party.push({ characterId: "k", name: "Kesh" }); later.party = later.party.filter(m => m.characterId !== "s");
+  const since = SC.sinceCopy(later, copy, { ...seats, k: { ...seat, name: "Kesh", sheet: "» CHARACTER\nKesh, a tinker", brings: "" } });
+  check("§634: ⛔ what has changed since is told from the scene file: a new person, what one of them now carries, who came, and that somebody has gone",
+    since.startsWith(SC.SINCE_COPY_HEAD) && /### The party's people and facts\n- Dara/.test(since) && /### Usnea \(theirs alone\)\n[^#]*a lantern/.test(since) && /### Kesh — CAME AFTER THE SCENE BEGAN[^\n]*\n» CHARACTER\nKesh, a tinker/.test(since)
+    && /has left the party/.test(since) && !/### Ash/.test(since), since);
+  const W = { where: "millbrook", build: "2.40.7", ids: ["a", "u", "s"], since: "" };
+  check("§634: ⛔ it is taken again only for a reason: none yet, a newer build, another place, somebody gone, or changes past a quarter (never under 4,000). An older game writes nothing",
+    SC.retakeWhy(null, W) === "none" && SC.retakeWhy(copy, W) === null && SC.retakeWhy(copy, { ...W, build: "2.40.8" }) === "build" && SC.retakeWhy(copy, { ...W, build: "2.40.6" }) === "older"
+    && SC.retakeWhy(copy, { ...W, where: "dunmore" }) === "moved" && SC.retakeWhy(copy, { ...W, ids: ["a", "u"] }) === "left" && SC.retakeWhy(copy, { ...W, ids: ["a", "u", "s", "k"] }) === null
+    && SC.retakeWhy(copy, { ...W, since: "x".repeat(3999) }) === null && SC.retakeWhy({ ...copy, table: "y".repeat(40000) }, { ...W, since: "x".repeat(10001) }) === "drift" && SC.byBuild("2.40.10", "2.40.9") === 1);
+  const f1 = SC.withSeat(null, "millbrook--1", "a", seat), f2 = SC.withCopy(f1, "millbrook--1", copy, null);
+  const other = { ...copy, at: "2026-12-16T22:02:00.000Z", by: "u" }, f3 = SC.withCopy(f2.file, "millbrook--1", other, null), f4 = SC.withCopy(f2.file, "millbrook--1", other, copy);
+  check("§634: ⛔ the copy is written once: a game whose write comes second uses the one already there, and a retake writes only over the copy it read",
+    f1.seats.a === seat && SC.withSeat(f1, "millbrook--1", "a", { ...seat, at: "later" }) === null && f2.won === null && SC.copyIn(f2.file, "millbrook") === copy
+    && f3.file === null && f3.won === copy && f4.won === null && SC.copyIn(f4.file, "millbrook").by === "u" && f2.file.seats.a === seat);
+  let many = f2.file; for (let i = 0; i < 6; i++) many = SC.withCopy(many, "x", { ...copy, where: `p${i}`, at: `2026-12-16T22:1${i}:00.000Z` }).file;
+  check("§634: ⛔ one copy for each place and room the party stands in, so strands apart don't take each other's: the last four kept",
+    Object.keys(many.copies).length === SC.COPIES_KEPT && many.copies.p5 && !many.copies.p0 && SC.placeKey(scene) === "millbrook" && SC.placeKey({ place: { locationId: "millbrook", room: "the forge" } }) === "millbrook|the forge" && SC.heldPath("x--1") === "world/scenes/x--1.held.json");
+
+  const own2 = (n) => `## HOW THEY THINK\n${n} thinks.\n\n## ABILITY LAW\nLaw of ${n}.`;
+  const played = { ...later, leader: "a", table: { ...later.table, round: 3, locks: { a: { by: "a", label: "mends the bellows", at: "2026-12-16T22:05:00.000Z", own: own2("Ash") }, u: { by: "u", label: "asks Dara", at: "2026-12-16T22:05:01.000Z", own: own2("Usnea") } } } };
+  const before = R.roundMessage(played, { teller: "a" }), withCopyMsg = R.roundMessage(played, { teller: "a", copy, since, spread: "## WHERE EACH OF THEM IS\nnobody apart" });
+  check("§634: ⛔ with the copy, the round has no sheet under anybody's part and no how-to-tell: those are stored. It has what changed, what each does, and who came later",
+    !/OWN SHEET/.test(withCopyMsg) && !/## HOW TO TELL IT/.test(withCopyMsg) && withCopyMsg.includes(SC.SINCE_COPY_HEAD) && /THAT ONE'S ALONE/.test(withCopyMsg) && /Kesh came after this scene began/.test(withCopyMsg)
+    && /### Ash — mends the bellows\n» HOW THEY THINK/.test(withCopyMsg) && /\{"to": "name"\}/.test(withCopyMsg) && /Ash leads this round\.$/.test(withCopyMsg) && !/The prompt above was gathered/.test(withCopyMsg), withCopyMsg.slice(0, 900));
+  check("§634: ⛔ …and without it the round is told exactly as before: the teller's game, and everybody else's sheet under their part",
+    /The prompt above was gathered by Ash's game/.test(before) && /USNEA'S OWN SHEET/.test(before) && /## HOW TO TELL IT/.test(before) && /\(HOW THEY THINK above is Ash's alone\.\)/.test(before));
+  const SYS = G.blocksOf({ place: "p", character: "c", scene: "s", now: "" })[0].text; let sent = null; const call = async (messages, o) => { sent = sent || o.systemBlocks; return JSON.stringify({ shared: "Ash mends the bellows at the cold forge. Usnea asks Dara about the weir, and Kesh watches them both from the door.", summary: "s", private: {}, choices: { Ash: [{ label: "Work the forge" }], Usnea: [{ label: "Follow Dara" }], Kesh: [{ label: "Look around" }] }, ops: {}, world: {}, people: [], facts: [] }); };
+  const told = await G.gmRound(ctx, played, { teller: "a", copy, since }, { call });
+  check("§634: ⛔ told from the copy, the stored blocks are the rules, the place and the people, the same whoever tells, and the round message comes after them",
+    sent?.length === 3 && sent[0].text === SYS && sent[1].text === copy.place && sent[2].text === copy.table && !sent.some(b => b.now) && told.shown.includes(copy.table) && told.shown.includes(SC.SINCE_COPY_HEAD), sent?.map(b => b.text.slice(0, 40)));
+  sent = null; await G.gmRound(ctx, played, { teller: "a" }, { call });
+  check("§634: …and without a copy, the round is sent as before, from the teller's own game", sent?.length >= 4 && sent[0].text === SYS && sent.some(b => b.now) && !sent.some(b => b.text === copy.table));
+
+  check("§634: ⛔ it is off until Recall is in: the dial is false, and every piece of it waits on it",
+    rj("content/packs/core/rules/party.json").sceneCopy === false && /const sceneCopyOn = \(\) => CONTENT\.rules\?\.party\?\.sceneCopy === true;/.test(A)
+    && /const held = sceneCopyOn\(\) \? await copyForRound\(claimed, ctx\) : null;/.test(A) && /await gmRound\(ctx, claimed, \{ \.\.\.\(held \|\| \{\}\), teller: me\.id,/.test(A)
+    && /if \(sceneCopyOn\(\)\) postSeat\(\);/.test(A) && /if \(sceneCopyOn\(\) && !together\) postSeat\(\{ ctx \}\);/.test(A) && /if \(!sceneCopyOn\(\) \|\| !sharedScene/.test(A));
+  check("§634: ⛔ the seat and the copy go through the compare-and-swap write, and a copy that can't be read or written leaves the round told as before",
+    /await pushMergedFile\(heldPath\(id\), remote => withSeat\(remote, id, me\.id, seat\)/.test(A) && /await pushMergedFile\(heldPath\(id\), remote => \{ const r = withCopy\(remote, id, fresh, had\); won = r\.won; return r\.file; \}/.test(A)
+    && /told as before:", err\?\.message\); return null; \}/.test(A) && /if \(why === "older"\)[^\n]*return \{ copy: fresh, since: "" \}; \}/.test(A));
+  check("§634: a scene's held file is never taken for a scene by the old scan of the folder", /n\.endsWith\("\.json"\) && !n\.endsWith\("\.held\.json"\)/.test(PJ));
+  // Measured on a deep save (12-16): the law for their crafts ran to 35,000 characters, and taken first it left the seat no room for the sheet.
+  const deep = [{ tier: 1, key: "abilityLawDetail", text: "## ABILITY LAW (rule 2)\n" + Array.from({ length: 300 }, (_, i) => `- law ${i}: what the craft can and cannot do, at length`).join("\n") },
+    { tier: 2, key: "character", text: "## CHARACTER\nAsh, a medic of the valley" }, { tier: 4, key: "inventoryDetail", text: "## INVENTORY\n- a bone needle\n- a lantern" },
+    { tier: 4, key: "npcRegistryDetail", text: "## KNOWN PEOPLE\n" + Array.from({ length: 200 }, (_, i) => `- Person${i} of Millbrook: warm`).join("\n") }, { tier: 4, key: "placeMemoryDetail", text: "## PLACE HISTORY\n- the weir broke here" }];
+  const dseat = SC.seatPost(deep, { name: "Ash", names: ["Millbrook"], where: "millbrook" });
+  check("§634: ⛔ a seat is filled most needed first, whole entries each up to its share: the sheet and what they carry before the law for their crafts, which takes what room is left; what happened here comes first of what they bring",
+    /^» CHARACTER\nAsh, a medic of the valley\n\n» INVENTORY\n- a bone needle\n- a lantern\n\n» ABILITY LAW \(rule 2\)\n- law 0:/.test(dseat.sheet) && dseat.sheet.length <= T.TABLE_CAPS.seat && dseat.sheet.length > T.TABLE_CAPS.seat - 300 && !/law 299/.test(dseat.sheet)
+    && /^» PLACE HISTORY\n- the weir broke here\n\n» KNOWN PEOPLE\n- Person0 of Millbrook: warm/.test(dseat.brings) && dseat.brings.length <= 1500 + 2700 && /- Person\d+ of Millbrook: warm$/.test(dseat.brings), dseat.sheet.slice(0, 300));
+}
+
+/* ═════ §635 — RECALL: EACH PLAYER'S OWN STORY, HELD BY THEIR OWN GAME (CCODE-951; Aevi's SPEC_party_cost §3.3b; Erik, 12-16: "yes, build both") ═════
+ * With the scene's copy the storyteller never reads anybody's whole history. Each player's own game holds theirs on Haiku and answers for it: what they bring at the
+ * seat, what their past says of a choice, and whether the last telling went against their record. ⛔ It points at numbered entries, and a line that doesn't is dropped
+ * and counted. ⛔ Nothing waits on it. */
+console.log("\n── §635 · Recall (CCODE-951) ──");
+{
+  const RC = await import("../engine/recall.js"), T = await import("../engine/table.js"), R = await import("../engine/round.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), CL = rd("engine/claude.js");
+  const secs = [{ tier: 2, key: "character", text: "## CHARACTER\nAsh, a medic" },
+    { tier: 4, key: "npcRegistryDetail", text: "## KNOWN PEOPLE\n- Corvin Ashe, the smith at Millbrook: warm\n  He lent Ash a hammer in the spring.\n- Pell, a miller in Dunmore: cold" },
+    { tier: 4, key: "factsDetail", text: "## ESTABLISHED FACTS\n- The weir at Millbrook leaks every spring" }, { tier: 3, key: "lore", text: "## LORE\nThe valley is old." }];
+  const h = RC.historyOf(secs);
+  check("§635: ⛔ their record is numbered entry by entry, the lines under an entry kept with it, and only their own tier: not the sheet, not the place",
+    h.entries.length === 3 && /^## KNOWN PEOPLE\n\[1\] - Corvin Ashe[^\n]*\n  He lent Ash a hammer/.test(h.text) && /\[3\] - The weir at Millbrook/.test(h.text) && !/LORE|Ash, a medic/.test(h.text) && h.entries[1].text.startsWith("- Pell"), h.text);
+  const small = RC.historyOf(secs, { most: 120 });
+  check("§635: …and an entry that would not fit is left out whole, so it can't be pointed at", small.entries.length === 1 && small.text.length <= 120 && !/Pell/.test(small.text), small.text);
+  const ans = JSON.stringify({ lines: [{ from: 1, text: "Corvin Ashe lent Ash a hammer in the spring, and is warm toward Ash." }, { from: 9, text: "Corvin owes Ash a debt." }, { from: 2, text: "The duke taxes the road." },
+    { from: 3, text: "" }, { from: 1, text: "Corvin Ashe lent Ash a hammer in the spring, and is warm toward Ash." }, { from: 3, text: "The weir at Millbrook leaks." }] });
+  const r = RC.readRecall(ans, h.entries, { most: 5 });
+  check("§635: ⛔ a line is kept only when the entry it names is there and it shares a name or a word with it: the rest is dropped, and why is counted",
+    r.lines.length === 2 && r.lines[0].n === 1 && r.lines[1].n === 3 && r.dropped.length === 3 && r.dropped.some(d => d.why === "it named no entry of the record") && r.dropped.some(d => d.why === "it shares nothing with the entry it names") && r.dropped.some(d => d.why === "it said nothing")
+    && RC.readRecall("no list here", h.entries) === null && RC.readRecall(JSON.stringify({ lines: [] }), h.entries).lines.length === 0, r);
+  check("§635: …and no more lines than were asked for", RC.readRecall(JSON.stringify({ lines: [{ from: 1, text: "Corvin is warm" }, { from: 3, text: "The weir leaks" }] }), h.entries, { most: 1 }).lines.length === 1);
+  let seen = null; const call = async (messages, o) => { seen = { messages, o }; return ans; };
+  const asked = await RC.askRecall("brief", { name: "Ash", history: h, ask: RC.briefAsk("Ash", { place: "Millbrook", party: ["Ash", "Usnea"], people: ["Corvin Ashe"], told: "They came in from the rain." }) }, { call });
+  check("§635: ⛔ it is asked on Haiku, as its own task, with their record in a stored block of its own behind its rules, so it is read from the store after the first",
+    seen.o.task === "party-recall" && seen.o.systemBlocks.length === 2 && seen.o.systemBlocks[0].text === RC.recallRules("Ash") && seen.o.systemBlocks[1].text === h.text && /"party-recall": "claude-haiku-5-5"/.test(CL) && /"party-recall": 1800/.test(CL)
+    && asked.text === "- Corvin Ashe lent Ash a hammer in the spring, and is warm toward Ash.\n- The weir at Millbrook leaks." && /THE PARTY IS NOW AT Millbrook, together: Ash, Usnea\. THE PEOPLE OF THIS SCENE: Corvin Ashe\./.test(seen.messages[0].content), asked);
+  const never = await RC.askRecall("recall", { name: "Ash", history: h, ask: "x" }, { call: () => new Promise(() => {}), wait: 30 }), broke = await RC.askRecall("recall", { name: "Ash", history: h, ask: "x" }, { call: async () => { throw new Error("door shut"); } });
+  check("§635: ⛔ it never holds anything up: it gives up after its wait, an error is an answer with nothing in it, and an empty record isn't asked",
+    /no answer in/.test(never.error) && never.text === "" && broke.error === "door shut" && (await RC.askRecall("brief", { name: "Ash", history: { text: "", entries: [] }, ask: "x" }, { call })).error === "their record has nothing in it");
+  check("§635: what each job asks: job 1 reaches as far as the record does, job 2 says most choices need nothing",
+    /a promise made elsewhere to somebody standing here counts/.test(RC.briefAsk("Ash")) && /Most choices need nothing, and then the list is empty/.test(RC.recallAsk("Ash", { choice: "Ask Corvin for the hammer" })) && /Ash CHOOSES NOW: Ask Corvin for the hammer\./.test(RC.recallAsk("Ash", { choice: "Ask Corvin for the hammer" }))
+    && /You only point\. Every line you give names the entry it comes from/.test(RC.recallRules("Ash")));
+  const log = RC.noteRecall(RC.noteRecall(null, r), { lines: [], dropped: [], error: "x" });
+  check("§635: ⛔ the count on the save: asked, kept, dropped and why, and how often it gave nothing", log.asked === 2 && log.kept === 2 && log.dropped === 3 && log.failed === 1 && log.why["it named no entry of the record"] === 1);
+
+  const party = [{ characterId: "a", name: "Ash" }, { characterId: "u", name: "Usnea" }];
+  const lock = { by: "a", label: "asks Corvin", at: "2026-12-16T22:05:00.000Z", own: "## HOW THEY THINK\nAsh thinks." };
+  const sc = { sceneId: "s", party, leader: "a", table: { round: 3, locks: { a: lock }, sheets: {}, cast: {}, facts: [], events: [], rounds: [] } };
+  const withR = T.withRecall(sc, "a", lock.at, "- Corvin lent Ash a hammer.");
+  check("§635: ⛔ job 2's lines go under the choice they were asked for, and only while it is still that choice; a choice sent later carries them",
+    T.tableOf(withR).locks.a.recall === "- Corvin lent Ash a hammer." && T.withRecall(sc, "a", "another time", "x") === sc && T.withRecall(sc, "u", lock.at, "x") === sc && T.withRecall(sc, "a", lock.at, "x".repeat(900)) && T.tableOf(T.withRecall(sc, "a", lock.at, "x".repeat(900))).locks.a.recall.length <= 600
+    && T.tableOf(T.lockAction({ ...sc, table: { ...sc.table, locks: {} } }, "a", { label: "asks Corvin", recall: "- Corvin lent Ash a hammer." }, { round: 3, at: "2026-12-16T22:06:00.000Z" })).locks.a.recall === "- Corvin lent Ash a hammer.");
+  const msg = R.roundMessage(withR, { teller: "u" });
+  check("§635: ⛔ …and the storyteller reads them under that one's name, as theirs alone", /### Ash — asks Corvin\n» HOW THEY THINK\nAsh thinks\.\nFROM ASH'S OWN STORY, FOR THIS ACT \(theirs alone\):\n- Corvin lent Ash a hammer\./.test(msg), msg.slice(msg.indexOf("### Ash"), msg.indexOf("### Ash") + 300));
+  const am = T.postAmends(sc, "a", 2, [{ words: "Corvin, the miller", so: "Corvin Ashe is the smith at Millbrook." }, { words: "", so: "x" }], "2026-12-16T22:07:00.000Z");
+  const am2 = T.postAmends(am, "a", 2, [{ words: "the cold forge", so: "The forge was lit on day 3." }], "2026-12-16T22:08:00.000Z");
+  check("§635: ⛔ job 3: what the last telling got wrong by one of their records goes to the table, one list for each of them for each round",
+    T.tableOf(am).amends.length === 1 && T.tableOf(am2).amends.length === 1 && T.tableOf(am2).amends[0].words === "the cold forge" && T.postAmends(sc, "a", 2, [], "x") === sc
+    && T.tableOf(Array.from({ length: 12 }, (_, i) => i).reduce((s, i) => T.postAmends(s, "a", i, [{ words: `w${i}`, so: `s${i}` }], "x"), sc)).amends.length === T.TABLE_CAPS.amends);
+  const next = R.roundMessage(am, { teller: "u" }), later = R.roundMessage({ ...am, table: { ...T.tableOf(am), round: 4 } }, { teller: "u" });
+  check("§635: ⛔ …and the next round sets it right without saying it was wrong, marked as theirs alone. Only the round after it hears of it",
+    /## WHAT THE LAST TELLING GOT WRONG, BY THEIR OWN STORIES \(each line is that one's alone: set it right in what comes next, and never say it was wrong\)\n- By Ash's story, "Corvin, the miller" cannot be so: Corvin Ashe is the smith at Millbrook\./.test(next)
+    && !/GOT WRONG/.test(later) && !/GOT WRONG|FROM ASH'S OWN STORY/.test(R.roundMessage(sc, { teller: "u" })), next.slice(0, 1200));
+
+  check("§635: ⛔ it runs only with the scene's copy and the minds on, and every job of it is started without anything waiting on it",
+    /const recallOn = \(\) => sceneCopyOn\(\) && mindOn\(\);/.test(A) && /else if \(recallOn\(\) && \(briefTries\.get\(key\) \|\| 0\) < 2\) \{ briefTries\.set\(key, \(briefTries\.get\(key\) \|\| 0\) \+ 1\); askBrief\(c, scene, key\)\.catch\(\(\) => \{\}\); \}/.test(A)
+    && /if \(recallOn\(\) && !together\) recallForLock\(ctx, character\.tableLock\.at, words \|\| said\)\.catch\(\(\) => \{\}\);/.test(A) && /if \(brief\) Object\.assign\(seat, \{ brings: brief, by: "recall" \}\);/.test(A));
+  check("§635: ⛔ job 3 is asked as the round lands and before it is lived, and only what goes against the record, and no secret, goes to the table",
+    A.indexOf("checkRound(row, turn);   // CCODE-951") > 0 && A.indexOf("checkRound(row, turn);   // CCODE-951") < A.indexOf("await landTurn({ ok: true, turn }, { resolution: mine?.resolution")
+    && /const against = r\.found\.filter\(f => f\.kind === "against" && !f\.secret\);/.test(A) && /if \(!recallOn\(\) \|\| !checkOn\(\) \|\| !getApiKey\(\)\) return;/.test(A) && /\$\{recallHTML\(\)\}<\/div>/.test(A));
+  check("§635: its record is taken once a scene and place, so it is the same bytes each time it is asked", /if \(!recallHeld\.has\(key\)\) \{[^\n]*recallHeld\.set\(key, historyOf\(sectionsOf\(ctx\)\)\); \}/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

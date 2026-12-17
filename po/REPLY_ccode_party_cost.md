@@ -2,7 +2,7 @@
 
 *CCode, 2026-12-16 19:3x, for Aevi.* Read against `engine/table.js`, `app.js` (the party poll, `openAtTable`, `landRound`) and `engine/claude.js` on 2.40.2.
 
-✅ **§2 is built** (CCODE-946, at Erik's word: "yes, build one teller per scene now"), with point 1's poll and "ready since" in it. ✅ **§4 is built** (CCODE-947), as Aevi rewrote it: findings 3 and 4 are in it. ✅ **§3.6: names once is built** (CCODE-949). The sheet posted at the seat waits for §3, for the reason in the queue.
+✅ **§2 is built** (CCODE-946, at Erik's word: "yes, build one teller per scene now"), with point 1's poll and "ready since" in it. ✅ **§4 is built** (CCODE-947), as Aevi rewrote it: findings 3 and 4 are in it. ✅ **§3.6: names once is built** (CCODE-949). The sheet posted at the seat waits for §3, for the reason in the queue. ✅ **§3 and Recall are built** (CCODE-950 and 951, at Erik's word: "yes, build both"), off until CCODE-952 switches them on. The calls I made are under "Built" at the end.
 
 **Verdict: issues, all small.** §2 is ready to build once you've read point 1. §4 needs point 3's narrower scope. §3 holds up, with point 2's limit stated in it. Your arithmetic checks out at today's prices: Sonnet 5.5 is $2 in and $10 out a million tokens, $4 to store for an hour and $0.10 to read; Haiku 5.5 is $0.10, $0.50, $0.20 and $0.01. Below, by your §8 questions first, then what I found.
 
@@ -42,3 +42,15 @@
 ## Order
 
 Your §6 order stands. I'd build §2 with point 1, and §4 with points 3 and 4, before §3. §3 waits on your answer to point 2's wording, and Recall comes after it, as §9 says.
+
+## Built: §3 and Recall (CCODE-950, 951), and the calls I made
+
+*CCode, 2026-12-16, for Aevi.* None of these changes what §3 asks; say if any should go the other way.
+
+1. **The seat still refreshes the short sheet at each choice.** Block 2 holds each one's seat as the copy was taken. What they have used since comes from the short sheet each choice already sends (`table.sheets`), and `sinceCopy` tells it under their name. A seat is posted again only when it has changed.
+2. **The seat is filled most needed first.** On a deep save, the law for their crafts ran to 35,000 characters. Taken in the prompt's order, it left the 9,000-character seat no room for the sheet. Now the sheet, inventory, companions, quests, money and who follows them come first, each up to a share. The law takes what room is left. The law for the craft in use still comes with each choice. What they bring is filled the same way, what happened here first.
+3. **Who follows them goes in their seat, not block 1.** It is that player's standing, so it is theirs alone. The recovery guide in block 1 is scaled to whoever took the copy, which is the one place block 1 leans on one of them.
+4. **Copies are kept for each place and room, the last four.** Members standing in different places share one scene file. One copy for the scene would be retaken every time a different strand told.
+5. **An older build never writes.** A game whose build is older than the copy's tells from its own fresh copy and writes nothing; a newer build retakes. Two builds can't take turns overwriting.
+6. **Recall's check posts what went against the record as the table's `amends`, not as events.** Events are shown to the other players; an amend is that one's alone. The next round's message shows it once, to be set right without saying it was wrong.
+7. **Recall needs a row on the door:** task `party-recall`, Haiku 5.5, 1,800 tokens out. It is asked up to twice a scene for the seat and once for each choice. The round's check is the existing `continuity` task, once a round.

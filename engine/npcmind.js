@@ -17,14 +17,14 @@
 import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp, namesTold, tooLike } from "./namematch.js";
 import { temperOf } from "./npcs.js";
-import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted, hasRead } from "./npcgrown.js";
+import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted, hasRead, readingsHeld, keepReading, REACTIONS } from "./npcgrown.js";   // CCODE-1112: readings
 import { heldForMind } from "./mindheld.js"; // CCODE-808
 import { theirView } from "./witness.js"; // CCODE-810
 import { seatOf, describedNow } from "./npcs.js";
 import { sameThing } from "./claims.js";
 import { comingFor } from "./tocome.js"; // CCODE-811
 import { caseOf } from "./casefile.js"; // CCODE-824
-import { fearNow, fearLevel, dutyNow, dutyWhat, holdsOf, pullNow, PULL } from "./regard.js";   // ⛔ CCODE-981 (§30b), CCODE-982 (§30c2), CCODE-983 (§30c3)
+import { fearNow, fearLevel, dutyNow, dutyWhat, holdsOf, pullNow, PULL, strainBy } from "./regard.js";   // ⛔ CCODE-981 (§30b), CCODE-982 (§30c2), CCODE-983 (§30c3)
 /** How a fight with them ended, as they would say it (CCODE-814). */
 export const ENDED = { opponent_fell: "they put you down", opponent_yielded: "you gave way to them", yielded: "they gave way to you", fled: "they broke away from you", player_overcome: "you beat them", incapacitated: "you put them down", stalemate: "neither of you could finish it" };
 
@@ -113,7 +113,7 @@ const keyOf = s => plain(s).slice(0, 80);
 /** EVERYTHING THEY KNOW: `text`, as lines, and `things`, the happenings in it by number, each with how many days `ago` it was (null when nobody wrote the day down). `turns`: the beats of this scene, as
  *  the game keeps them. `today` is the player's own day, which the record's days are in. ⛔ A beat they were not in is left out, and so is what was told to the player alone. CCODE-810: and of the record, what
  *  they saw, heard said or have been told, as they have it: a thing that ended behind their back is still so to them. Pure. */
-export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, now = null, rung = rungOf(person), beats: many = MIND.beats } = {}) {
+export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, now = null, rung = rungOf(person), beats: many = MIND.beats, readings: readOn = false } = {}) {
   const things = [], since = d => (d != null && today != null && Number.isFinite(Number(d)) ? Math.max(0, today - Number(d)) : null);
   const thing = (shown, { text = shown, ago = null } = {}) => { const t = { n: things.length + 1, text: smartClamp(String(text).replace(/\s+/g, " ").trim(), 200), key: keyOf(text), ago }; things.push(t); return `(${t.n}) ${shown}`; };
   const you = character?.name || "the traveler", said = (character?.establishedFacts || []).filter(Boolean), d = drivesOf(drives, person, { day, rung }) || {}, was = person.mind || {}, much = RUNGS[rung];
@@ -154,6 +154,8 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     list("What you know and have lived through:", person.knownFacts, much.facts), list(`What has passed between you and ${you}:`, (person.history || []).filter(h => h && !NOT_THEIRS.test(h)).slice(-5).map(h => { const [, d, what] = /^\[d(\d+)\]\s*([^]*)$/.exec(h) || [null, null, h]; return thing(h, { text: what, ago: since(d) }); }), 5, 250),
     list("What you have seen, heard or been told, and take to be so:", theirs.map(v => { const ago = since(v.day); return thing(`${v.text}${v.as === "told" ? " (You weren't there: you were told.)" : ""}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: v.text, ago }); }), much.facts, 380),
     now != null ? list("What is still to come, as far as you know, and what was promised you:", comingFor(character, person, now).map(t => thing(t)), 6, 380) : null,   // CCODE-811
+    // ⛔ CCODE-1112 (Q57): what they make of the character, as theirs. Never whether it is true
+    readOn ? list(`WHAT YOU MAKE OF ${you.toUpperCase()} (your own reading of them, from where you stand; it may be wrong):`, readingsHeld(person, rung).map((r, i) => `R${i + 1}. ${r.of}: you take it that ${String(r.reads).replace(/^(?:that\s+)/i, "")}${/[.!?]$/.test(r.reads) ? "" : "."}${Number(r.foundational) >= 2 ? " Much of you leans on this." : ""}${r.state === "denied" ? " (Something went against it, and you wouldn't see it.)" : ""}`), 4, 400) : null,
     `How you stand with ${you}: ${rel >= 6 ? "you trust them" : rel >= 2 ? "you are warm to them" : rel <= -6 ? "you are their enemy" : rel <= -2 ? "you are cool to them" : "you have no strong feeling either way"}.${person.bondType && person.bondType !== "platonic" ? ` There is something ${person.bondType} between you.` : ""}`,
     list(`What you have told ${you}:`, own.map(f => thing(theirWord(f), { text: f.text, ago: since(f.day) })), 6, 370), list(`What ${you} has told you, and you take it to be so:`, toldThem.map(f => thing(f.text, { ago: since(f.day) })), 4, 310),
     list(`You have fought ${you}:`, (character?.fought?.[person.id] || []).map(f => { const ago = since(f.day), said = `${f.place ? `At ${f.place}, ` : ""}${ENDED[f.how] || "it ended"}.${f.wanted ? ` You had wanted: ${f.wanted}${/[.!?]$/.test(f.wanted) ? "" : "."}` : ""}${f.hurtBy ? ` What told against you most: ${f.hurtBy}.` : ""}${f.worked ? ` What worked best for you: ${f.worked}.` : ""}`; return thing(`${said.replace(/^./, c => c.toUpperCase())}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: said, ago }); }), 3, 420),   // CCODE-814
@@ -161,7 +163,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; what ${you} thinks or notices there, you can't see):\n${beats.map((t, i) => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, i === beats.length - 1 ? MIND.newest : 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
   ];
   const held = heldLines.filter(Boolean).join("\n"), rest = restLines.filter(Boolean).join("\n"), text = [held, rest].filter(Boolean).join("\n");
-  return { text, held, rest, things, thing };
+  return { text, held, rest, things, thing, readings: readOn ? readingsHeld(person, rung) : [] };
 }
 
 /** How it went, in words a person in the scene could see. */
@@ -169,7 +171,8 @@ const WENT = { crit_success: "it works, better than anybody could expect", succe
 
 /** The question. `words` is what the player does or says now; `degree` is the engine's roll, already made. Pure. */
 export function mindAsk(character, person, { words = "", degree = null, ratingLine = "", reached = null, ...know } = {}) {
-  const you = character?.name || "the traveler", first = !hasInside(person, know.drives), { held, rest, things, thing } = whatTheyKnow(character, person, know);
+  const you = character?.name || "the traveler", first = !hasInside(person, know.drives), { held, rest, things, thing, readings: shown } = whatTheyKnow(character, person, { ...know, readings: true });
+  const cap = RUNGS[know.rung || rungOf(person)]?.readings || 0;
   const system = `You are ${person.name}, one person in a story. You are not its narrator and you are nobody else.
 Decide what YOU want in this moment, and what you would do about it.
 - You know only what is written below. What isn't there, you don't know: say so to yourself, and never make up a place or an event. Somebody whose name isn't written below, you call by what they are to you ("my lead man"), never by a name.
@@ -183,10 +186,19 @@ Reply with one JSON object and nothing else:
 {"wants": "what you want right now", "feels": "what you feel", "fears": "what you are afraid of here, or empty", "refuses": "what you won't do or allow here, or empty", "does": "what you do", "says": "what you might say, in your own words, or empty", "hides": "what you keep back from ${you}, or empty", ${first
     ? `"underneath": {"wants": "...", "fears": "...", "refuses": "...", "hides": "..."}`
     : `"changed": null, or {"what": "wants, fears, refuses or hides", "now": "how it is from now on", "was": "the line above that it takes the place of, or empty", "because": the number}`}}`;
-  const user = `${rest ? `${rest}\n\n` : ""}NOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}${reached ? `\n${reached}` : ""}\n\nWhat do you want, and what do you do?`;
-  return { system: `${system}\n\n${held}`, user, things };   // CCODE-942: who they are, cached with the rules
+  const user = `${rest ? `${rest}\n\n` : ""}NOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}${reached ? `\n${reached}` : ""}\n\nWhat do you want, and what do you do?${readingsAsk(you, shown, cap)}`;
+  return { system: `${system}\n\n${held}`, user, things, shown };   // CCODE-942: who they are, cached with the rules
 }
 
+/** ⛔ CCODE-1112 (Q57): the two things their answer may carry about the character, asked after the moment and outside the cached rules, so nobody else's prompt changes.
+ *  "reading": what something numbered did to one of the readings they hold. "reads": a new one, where their rung has room. Empty when their rung keeps none. Pure. */
+function readingsAsk(you, shown = [], cap = 0) {
+  if (!cap) return "";
+  const lines = [];
+  if (shown.length) lines.push(`- "reading": if something numbered above bears on one of your readings of ${you} (R1${shown.length > 1 ? `–R${shown.length}` : ""}), say what it did to it: it "holds", it "bends" (you were partly wrong: give in "to" how you see it now), or it "breaks" (it can't be so any more). One that much of you leans on doesn't quietly change: if it breaks, give in "how" how it takes you: grief, denial, anger, clinging or leaving. Give the number of the thing that did it. Nearly always it is null.`);
+  if (shown.length < cap) lines.push(`- "reads": ${shown.length ? "if" : "you hold no reading of them yet. If"} something ${you} did, numbered above, made you take them to be a certain way, give ONE: what they did, what you take it to mean (your own guess, from where you stand, and it may be wrong), how much of you leans on it (0: hardly; 3: your love, your faith in them, your reason to stay), and its number. Otherwise null.`);
+  return `\n\nAlso put these in your JSON:\n${lines.join("\n")}\n${[shown.length ? `"reading": null or {"n": 1, "now": "holds, bends or breaks", "to": "how you see it now, if it bends", "how": "if it breaks", "because": the number}` : null, shown.length < cap ? `"reads": null or {"of": "what ${you} did", "reads": "what you take it to mean", "foundational": 0, "because": the number}` : null].filter(Boolean).join(", ")}`;
+}
 /** What the last telling showed them doing, in its own sentences. `here`: the names of the others in the scene, so a namesake who is elsewhere takes nothing from them. Pure. */
 export function shownDoing(character, person, last, here = null) {
   const rest = Object.entries(character?.npcRegistry || {}).filter(([id, p]) => p?.name && (p.id || id) !== person.id && (!here || called(p).some(n => here.some(h => plain(h) === n)))).map(([, p]) => p);
@@ -222,13 +234,18 @@ export function standing(line) {
 const KIND = { want: "wants", fear: "fears", refuse: "refuses", hide: "hides" };
 /** Their answer, bounded. Null when there is no mind in it. `first` is who they are underneath, said once; `change` is one lasting thing that altered, with the happening they gave for it out of `things`
  *  (null when the number is nobody's). Pure. */
-export function readMind(raw, { things = [] } = {}) {
+export function readMind(raw, { things = [], shown = [] } = {}) {
   const o = typeof raw === "string" ? parseLooseJSON(raw) : raw, t = (k, x = o) => (typeof x?.[k] === "string" ? smartClamp(x[k].replace(/\s+/g, " ").trim(), MIND.words) : "");
   const some = (k, x = o) => (/^(?:nothing|none|no|empty|null|n\/a)\.?$/i.test(t(k, x)) ? "" : t(k, x));
   const m = { wants: t("wants"), feels: t("feels"), fears: some("fears"), refuses: some("refuses"), does: t("does"), says: some("says"), hides: some("hides") };
   const first = Object.fromEntries(Object.keys(KINDS).map(k => [k, standing(some(k, o?.underneath || {}))]).filter(([, v]) => v)), c = o?.changed, kind = KIND[c?.what] || c?.what;
   if (Object.keys(first).length) m.first = first;
   else if (KINDS[kind] && some("now", c)) m.change = { kind, text: some("now", c), was: some("was", c), because: things.find(x => x.n === Number(c.because)) || null };
+  // ⛔ CCODE-1112 (Q57): what they make of the character. `shown` is the readings their packet numbered R1…; `because` one of `things`
+  const rd = o?.reads, rn = o?.reading, low = (s) => String(s || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (rd && typeof rd === "object" && some("of", rd) && some("reads", rd)) m.reads = { of: some("of", rd), reads: some("reads", rd), foundational: Math.max(0, Math.min(3, Math.round(Number(rd.foundational) || 0))), because: things.find(x => x.n === Number(rd.because)) || null };
+  const was = rn && typeof rn === "object" ? shown[Number(String(rn.n).replace(/^R/i, "")) - 1] : null;
+  if (was && ["holds", "bends", "breaks"].includes(low(rn.now))) m.reading = { id: was.id, was: { of: was.of, reads: was.reads, foundational: Number(was.foundational) || 0 }, now: low(rn.now), to: some("to", rn), how: REACTIONS.includes(low(rn.how)) ? low(rn.how) : "", because: things.find(x => x.n === Number(rn.because)) || null };
   return m.wants || m.does ? m : null;
 }
 
@@ -236,12 +253,12 @@ export function readMind(raw, { things = [] } = {}) {
  *  mix up with somebody's is changed before the GM sees it, for the next of `offers` (`names.offerNames`). `given` is all it was told, `known` every name there is. Pure: the mind, and what was changed. */
 export function keepNames(mind, { given = "", known = [], offers = [] } = {}) {
   if (!mind) return { mind, changed: [] };
-  const own = Object.entries(mind).flatMap(([k, v]) => (typeof v === "string" ? [v] : k === "first" ? Object.values(v) : [v.text]));   // what they were told by others is nobody's invention
+  const own = Object.entries(mind).flatMap(([k, v]) => (typeof v === "string" ? [v] : k === "first" ? Object.values(v) : k === "reads" ? [v.of, v.reads] : k === "reading" ? [v.to] : [v.text]));   // CCODE-1112: a reading's own words   // what they were told by others is nobody's invention
   const had = ` ${plain(given)} `, text = own.filter(Boolean).join(" . "), left = [...offers];
   const changed = namesTold(text, given).map(n => n.name).filter(n => !had.includes(` ${plain(n)} `)).map(name => ({ name, like: tooLike(name, known) })).filter(n => n.like).map(n => ({ ...n, now: left.shift()?.given || "somebody" }));
   if (!changed.length) return { mind, changed };
   const swap = (v) => changed.reduce((t, n) => t.replace(new RegExp(`(?<!\\p{L})${n.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "gu"), n.now), v);
-  return { mind: Object.fromEntries(Object.entries(mind).map(([k, v]) => [k, typeof v === "string" ? swap(v) : k === "first" ? Object.fromEntries(Object.entries(v).map(([x, y]) => [x, swap(y)])) : { ...v, text: swap(v.text) }])), changed };
+  return { mind: Object.fromEntries(Object.entries(mind).map(([k, v]) => [k, typeof v === "string" ? swap(v) : k === "first" ? Object.fromEntries(Object.entries(v).map(([x, y]) => [x, swap(y)])) : k === "reads" ? { ...v, of: swap(v.of), reads: swap(v.reads) } : k === "reading" ? { ...v, to: v.to ? swap(v.to) : v.to } : { ...v, text: swap(v.text) }])), changed };
 }
 
 /** What the GM is handed. ⛔ What they keep back is marked as that: without it the telling simply says the secret. Pure. */
@@ -249,6 +266,10 @@ export function mindForGM(person, mind) {
   if (!person || !mind) return null; const known = mind.hides ? hasRead(person, mind.hides) : null;   // CCODE-817
   return [`${person.name}, worked out apart, from only what they know:`,
     mind.wants && `- wants: ${mind.wants}`, mind.feels && `- feels: ${mind.feels}`, mind.fears && `- is afraid of: ${mind.fears}`, mind.refuses && `- won't have: ${mind.refuses}`, mind.does && `- would: ${mind.does}`, mind.says && `- might say: "${mind.says.replace(/^["“]|["”]$/g, "")}"`,
+    // ⛔ CCODE-1112 (Q57): a reading much of them leaned on, broken in front of them, is a jolt in THIS beat, never a quiet edit
+    mind.reading?.now === "breaks" && mind.reading.was.foundational >= 2 && (mind.reading.how === "denial"
+      ? `- ⛔ what they believed of the character has just been gone against. In their own words: "${mind.reading.was.reads}"${mind.reading.because ? ` (and then: ${mind.reading.because.text})` : ""}. Much of who they are leans on it, and they refuse to see it. Show the refusal in this beat.`
+      : `- ⛔ what they believed of the character has just broken. In their own words: "${mind.reading.was.reads}"${mind.reading.because ? ` (and then: ${mind.reading.because.text})` : ""}. Much of who they are leaned on it. It takes them as ${mind.reading.how || "grief"}: show it in this beat, plainly. It doesn't pass quietly.`),
     mind.hides && `- keeps back: ${mind.hides} ${known ? `(The character has read this in them already${known.day != null ? `, on day ${known.day}` : ""}${known.felt ? ", and they know it" : ", and they don't know that"}. It is out between those two and nobody else.)` : "⛔ NEVER state this. A sign of it may show, and only a roll that won it brings it out."}`,
     `Tell them from this, in your own words and voice. It is what they bring to the beat and not the whole of it: tell the beat as fully as you would without it. Where the roll, a rule or an established fact says otherwise, that stands. It is ${person.name}'s alone: it decides nothing for the character, and nobody else here knows it.`].filter(Boolean).join("\n");
 }
@@ -266,9 +287,9 @@ export async function askMind(character, person, ask = {}, { call = callClaude, 
   const at = now(); let meta = null, timer = null;
   const done = (more) => ({ id: person.id, who: person.name, ms: now() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, model: meta?.model || null, ...(short ? { short: true } : {}), ...more });
   try {
-    const { system, user, things } = (short ? shortAsk : mindAsk)(character, person, ask);
+    const { system, user, things, shown = [] } = (short ? shortAsk : mindAsk)(character, person, ask);
     const raw = await Promise.race([call([{ role: "user", content: user }], { task: short ? "mind-short" : "npc-mind", who: person.name, system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const mind = short ? readShort(raw) : readMind(raw, { things });
+    const mind = short ? readShort(raw) : readMind(raw, { things, shown });
     return mind ? done(keepNames(mind, { given: user, known: ask.known || [], offers: ask.offers || [] })) : done({ mind: null, error: "the answer had no mind in it" });
   } catch (err) { return done({ mind: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
 }
@@ -283,12 +304,14 @@ export async function askThem(character, { full = [], short = [] } = {}, askOf =
 // ── WHAT STAYS WITH THEM ──
 /** Once the turn is lived: they remember what they wanted and how things stood with them then, and their sheet grows by its own rules (`npcgrown.growFrom`). Changes `entry`; returns what was written
  *  on the sheet, and why a change they spoke of wasn't. */
-export function rememberMind(entry, mind, { day = null, drives = null, short = false } = {}) {
+export function rememberMind(entry, mind, { day = null, drives = null, short = false, rung = null } = {}) {
   if (!entry || !mind) return { wrote: [], refused: "" };
   if (short) { entry.mind = { ...(entry.mind || {}), lately: [mind.why, mind.wants].filter(Boolean).join(" ") || "", day, rel: Number(entry.relationship) || 0, note: entry.statusNote || "" }; return { wrote: [], refused: "" }; }   // CCODE-818: never on their sheet, and what they said in full stays
   const out = growFrom(entry, mind, { day, drives });
   entry.mind = { wants: mind.wants || "", hides: mind.hides || "", day, rel: Number(entry.relationship) || 0, note: entry.statusNote || "" };
-  return out;
+  // ⛔ CCODE-1112 (Q57): what they make of the character, kept; a break much of them leaned on strains them, through the one path that decides whether they stay (CCODE-983)
+  const read = keepReading(entry, mind, { day, rung }); if (read.jolt?.strain) strainBy(entry, read.jolt.strain, `what they believed of you broke: ${read.jolt.reading.reads}`, day);
+  return { ...out, read };
 }
 
 /** The trial's own record, on the save, for the dev report: how often, how long, what it cost, the last few minds, and the last few turns told both ways with which one read better. Changes `log` and returns it. */

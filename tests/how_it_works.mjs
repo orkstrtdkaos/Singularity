@@ -49761,6 +49761,56 @@ console.log("\n── §746 · the roads out of a town are known there (CCODE-11
   check("§746: a place with no roads gets the compass as it was, without the line about roads", !/Asked which roads/.test(row.build({ ...env(() => 1), location: L.mill }) || "x"));
 }
 
+/* ═════ §747 — WHAT THEY MAKE OF YOU (CCODE-1112; Aevi's Q57, session (a); Erik, 12-17 12:44) ═════
+ * "Every mind builds it's mental model of the world... What you actually did gets filtered through their mental model of you." A person from rung `known` up keeps readings
+ * of the character, made in their own mind's pass from their own view. One can be wrong while the record is right, and the packet never says which. A light one bends quietly
+ * with the thing that changed it; one much of them leans on breaks, and that is a jolt told in this very beat, with strain. */
+console.log("\n── §747 · what they make of you (CCODE-1112) ──");
+{
+  const M = await import("../engine/npcmind.js"), G = await import("../engine/npcgrown.js"), R = await import("../engine/regard.js");
+  const c = { id: "c747", name: "Vell", npcRegistry: {}, establishedFacts: [] };
+  const sol = { id: "sol-tidewell", name: "Sol Tidewell", met: 2, relationship: 3, role: "a ferry hand" };
+  const turns = [{ narration: "You pay the ferryman double, and Sol Tidewell sees the second coin go over.", player: "I pay him twice what he asks." }];
+  const ask = M.mindAsk(c, sol, { words: "I nod to Sol.", turns, rung: "known" });
+  const pass = M.mindAsk(c, { ...sol, met: 1 }, { words: "I nod to Sol.", turns, rung: "passing" });
+  check("§747: a person from rung known up is asked for a reading of the character, outside the cached rules; somebody passing is not asked, and nobody's rules change",
+    /"reads": null or \{"of": "what Vell did"/.test(ask.user) && /you hold no reading of them yet/.test(ask.user) && !/"reads"/.test(pass.user) && !/WHAT YOU MAKE OF|"reads"/.test(ask.system) && ask.system === M.mindAsk(c, sol, { words: "x", turns, rung: "known" }).system);
+  const coin = ask.things.find(t => /second coin|twice what he asks/.test(t.text));
+  const raw = { wants: "to see what Vell is", does: "watches", reads: { of: "you paid the ferryman double", reads: "you were showing off for me", foundational: 1, because: coin?.n } };
+  const mind = M.readMind(raw, { things: ask.things, shown: ask.shown });
+  const s1 = { ...sol, regard: {} }; M.rememberMind(s1, mind, { day: 5, rung: "known" });
+  const r1 = (s1.readings || [])[0];
+  check("§747: ⛔ after a scene, a known person holds a reading of the character, with what they saw that made it, and `true` unknown (done-when 1)", !!r1 && r1.reads === "you were showing off for me" && r1.true === null && /second coin|twice what he asks/.test(r1.from) && r1.since === 5 && r1.foundational === 1, JSON.stringify(s1.readings));
+  const none = { ...sol, met: 1 }; M.rememberMind(none, mind, { day: 5, rung: "passing" });
+  check("§747: …somebody passing keeps none, and a reading with no number of what made it is not kept", !(none.readings || []).length && (() => { const x = { ...sol }; M.rememberMind(x, M.readMind({ ...raw, reads: { ...raw.reads, because: 99 } }, { things: ask.things }), { day: 5, rung: "known" }); return !(x.readings || []).length; })());
+  r1.true = false;   // the record says otherwise: it was paid for the ferryman's sick child
+  const pk = M.whatTheyKnow(c, s1, { turns, rung: "known", readings: true }).text;
+  check("§747: ⛔ the reading can be false while the record is true, and their packet carries the reading and never whether it is so (done-when 2)", /R1\. you paid the ferryman double: you take it that you were showing off for me\./.test(pk) && !/\btrue\b|\bfalse\b|wrong about/i.test(pk.split("WHAT YOU MAKE OF")[1]?.split("\n").slice(0, 2).join(" ") || "x"), pk.slice(pk.indexOf("WHAT YOU MAKE"), pk.indexOf("WHAT YOU MAKE") + 200));
+  const ask2 = M.mindAsk(c, s1, { words: "I give Sol the rest of my coin.", turns: [{ narration: "You hand Sol Tidewell a purse, quietly, with no one to see.", player: "I give Sol the coin." }], rung: "known" });
+  check("§747: …and the next time they are asked what it did to it, and not for another while their rung is full", /"reading": null or \{"n": 1/.test(ask2.user) && !/"reads": null/.test(ask2.user) && ask2.shown.length === 1);
+  const purse = ask2.things.find(t => /purse|give Sol the coin/.test(t.text));
+  const bend = M.readMind({ wants: "w", does: "d", reading: { n: "R1", now: "bends", to: "you are kind when nobody is looking", because: purse?.n } }, { things: ask2.things, shown: ask2.shown });
+  const strain0 = s1.regard?.strain?.n || 0, b = M.rememberMind(s1, bend, { day: 6, rung: "known" });
+  check("§747: ⛔ a light reading the world goes against changes quietly, with the number of what changed it, and no jolt (done-when 5)", s1.readings[0].reads === "you are kind when nobody is looking" && /purse|give Sol the coin/.test(s1.readings[0].changes?.[0]?.because) && s1.readings[0].changes[0].was === "you were showing off for me" && !b.read.jolt && (s1.regard?.strain?.n || 0) === strain0 && !M.mindForGM(s1, bend).includes("broken"), JSON.stringify(s1.readings));
+  const nope = M.readMind({ wants: "w", does: "d", reading: { n: 1, now: "bends", to: "something else entirely", because: 999 } }, { things: ask2.things, shown: ask2.shown }); M.rememberMind(s1, nope, { day: 6, rung: "known" });
+  check("§747: …a change that gives no number of what did it changes nothing", s1.readings[0].reads === "you are kind when nobody is looking");
+  const mara = { id: "mara", name: "Mara", met: 9, relationship: 7, bondType: "romantic", regard: {}, readings: [{ id: "rd1", of: "you came back for me at the weir", reads: "you would never leave me behind", true: null, foundational: 3, since: 2, from: "You came back at the weir." }], readingsMade: 1 };
+  const ask3 = M.mindAsk(c, mara, { words: "I leave Mara at the gate and ride on.", turns: [{ narration: "You ride on without her, and Mara watches the gate close.", player: "I leave her." }], rung: "significant" });
+  const left = ask3.things.find(t => /gate close|I leave her/.test(t.text));
+  const brk = M.readMind({ wants: "w", does: "d", reading: { n: 1, now: "breaks", how: "anger", because: left?.n } }, { things: ask3.things, shown: ask3.shown });
+  const told = M.mindForGM(mara, brk), kept = M.rememberMind(mara, brk, { day: 9, rung: "significant" });
+  check("§747: ⛔ a reading much of them leaned on, broken in their sight, is a jolt in this beat, never a silent edit, and it strains them (done-when 4)", /has just broken\. In their own words: "you would never leave me behind"/.test(told) && /It takes them as anger/.test(told)
+    && mara.readings[0].state === "broken" && mara.readings[0].true === false && mara.readings[0].how === "anger" && kept.read.jolt?.strain === 2 && mara.regard.strain.n === 2 && /what they believed of you broke/.test(mara.regard.strain.why.join(" ")) && !G.readingsHeld(mara, "significant").length, told);
+  const kay = { id: "kayla", name: "Kayla Moss", met: 9, relationship: 5, regard: {}, readings: [{ id: "rd1", of: "you kept your word", reads: "you always keep your word", true: null, foundational: 2, since: 2, from: "x" }] };
+  const ask4 = M.mindAsk(c, kay, { words: "I break my word.", turns: [{ narration: "You break your word to Kayla.", player: "I break it." }], rung: "significant" }), w4 = ask4.things.find(t => /break your word|I break it/.test(t.text));
+  const den = M.readMind({ wants: "w", does: "d", reading: { n: 1, now: "breaks", how: "denial", because: w4?.n } }, { things: ask4.things, shown: ask4.shown });
+  const toldDen = M.mindForGM(kay, den); M.rememberMind(kay, den, { day: 9, rung: "significant" });
+  check("§747: …denial keeps it for now, marked, and they are shown they wouldn't see it; it can break again later", kay.readings[0].state === "denied" && G.readingsHeld(kay, "significant").length === 1 && /they refuse to see it/.test(toldDen) && kay.regard.strain.n === 1
+    && /Something went against it, and you wouldn't see it/.test(M.whatTheyKnow(c, kay, { rung: "significant", readings: true }).text));
+  check("§747: the rungs keep known 1, significant 2, close 3, legend 4, passing none; a name a reading makes up is checked like any other", ["passing", "known", "significant", "close", "legend"].map(r => G.RUNGS[r].readings).join() === "0,1,2,3,4"
+    && M.keepNames({ wants: "w", reads: { of: "a", reads: "you serve Corvin Aldertide" } }, { given: "", known: ["Corvin Aldertide"], offers: [] }).mind.reads.reads.length > 0);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

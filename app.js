@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.13";
+const APP_VERSION = "2.45.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13917,8 +13917,8 @@ function mindsRemember(minds) {
     for (const m of minds) {
       const day = absoluteWorldDay(), entry = character.npcRegistry?.[m.person.id] || Object.values(character.npcRegistry || {}).find(n => n?.id === m.person.id) || (m.person.fresh ? seatOf(m.person.name, Object.values(character.npcRegistry || {}).filter(n => n?.name)) : null);
       if (!entry) continue;
-      const { wrote, refused } = rememberMind(entry, m.mind, { day, short: !!m.short, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null });
-      m.grew = wrote; m.refused = refused; logSheet(character, entry, m.grew, { day });
+      const { wrote, refused, read } = rememberMind(entry, m.mind, { day, short: !!m.short, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null, rung: mindRung(entry) });   // CCODE-1112: and what they make of you
+      m.grew = wrote; m.refused = refused; m.read = read || null; logSheet(character, entry, m.grew, { day });
     }
     saveCharacter(character); paintMind();
   } catch (err) { console.warn("[mind] not kept:", err?.message || err); }
@@ -13942,7 +13942,7 @@ function mindHTML(narration, turn = null) {
   const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
   if (!m.minds.length && !m.ctx) return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}</div>`;
   return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}${m.minds.filter(x => !x.short).map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
-    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Would stop for", x.mind.stops)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
+    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Would stop for", x.mind.stops)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${x.mind.reads ? row("Takes you to be", `${x.mind.reads.of}: ${x.mind.reads.reads} (leans on it ${x.mind.reads.foundational} of 3)${x.read?.made ? "" : " (not kept)"}`) : ""}${x.mind.reading && x.mind.reading.now !== "holds" ? row("What they made of you", `${x.mind.reading.was.reads}: it ${x.mind.reading.now}${x.mind.reading.to ? `, to: ${x.mind.reading.to}` : ""}${x.mind.reading.how ? `, as ${x.mind.reading.how}` : ""}`) : ""}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
     <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${whyGrew(g)}${g.was ? `; in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">${x.refused ? `They spoke of a change (${esc(x.mind.change?.text || "who they are")}) and it wasn't written: ${esc(x.refused)}.` : "Nothing changed for good, so nothing went on their sheet."}</div>` : ""}`).join("")}${edgesHTML(m.minds.filter(x => x.short))}
     ${m.pair ? `<div class="dev-title">The same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, m.minds.length ? undefined : "With the list")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
       : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "their minds" : "that mind"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;

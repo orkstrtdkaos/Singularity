@@ -320,7 +320,7 @@ new MutationObserver(() => {
   else if (!pop && _popOpener) { const o = _popOpener; _popOpener = null; if (o.isConnected && (document.activeElement === document.body || !document.activeElement)) o.focus({ preventScroll: true }); }
 }).observe(document.body, { childList: true });
 window.addEventListener("keydown", e => {
-  const pop = e.key === "Escape" && document.getElementById("help-pop");
+  const pop = e.key === "Escape" && (document.getElementById("help-pop") || document.getElementById("item-modal"));   // F406: an item's card too, under any card opened from it
   if (!pop || document.querySelector("dialog[open]")) return;   // a game box asked over the card answers its own Escape
   e.preventDefault(); e.stopImmediatePropagation();
   pop.click();   // the same click a tap outside the card makes: target is the overlay itself
@@ -27744,13 +27744,16 @@ function renderInventoryScreen(openName = null) {
     ${grid}${extra}
     <button class="btn secondary" id="inv-back" style="margin-top:10px">Back</button>
   </div>
-  ${openIt ? `<div class="item-detail-modal" id="item-modal"><div class="item-detail-sheet">
-    <button class="item-modal-close" id="item-modal-close" title="Close">✕</button>
+  ${openIt ? `<div class="item-detail-modal" id="item-modal"><div class="item-detail-sheet" role="dialog" aria-modal="true" aria-label="${esc(displayName(openIt))}" tabindex="-1">
+    <button class="item-modal-close" id="item-modal-close" title="Close" aria-label="Close">✕</button>
     ${itemCard(openIt, { open: true, showPin: true })}${growth}
   </div></div>` : ""}`);
   for (const b of app.querySelectorAll("[data-inv]")) b.onclick = () => renderInventoryScreen(openName === b.dataset.inv ? null : b.dataset.inv);
-  const closeM = document.getElementById("item-modal-close"); if (closeM) closeM.onclick = () => renderInventoryScreen(null);
-  const modal = document.getElementById("item-modal"); if (modal) modal.onclick = e => { if (e.target === modal) renderInventoryScreen(null); }; // backdrop closes
+  // F406: the card takes the keyboard when it opens, and gives it back to the item's tile when it goes (Escape is the backdrop's tap, above).
+  const backTo = () => [...app.querySelectorAll("[data-inv]")].find(b => b.dataset.inv === openName)?.focus({ preventScroll: true });
+  const closeM = document.getElementById("item-modal-close"); if (closeM) closeM.onclick = () => { renderInventoryScreen(null); backTo(); };
+  const modal = document.getElementById("item-modal"); if (modal) modal.onclick = e => { if (e.target === modal) renderInventoryScreen(null); if (!modal.isConnected) backTo(); }; // backdrop closes
+  if (modal) modal.firstElementChild.focus({ preventScroll: true });
   bindItemCardHandlers(name => renderInventoryScreen(name ?? openName)); // SNG-114: the ONE shared use/name/drop binding
   document.getElementById("inv-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
 }
@@ -32919,6 +32922,7 @@ let _lastPage = null;
 let _beatShown = null;   // the act and the roll of the telling on the page
 let _newsShown = null;   // the news of a time away, on the page until it's dismissed or the next act
 function renderPlay(turn, opts = {}) {
+  if (character.journey && !character.journey.underway) refreshJourneyQuest();   // F404: rations got on the way to setting out count in the quest's line too, as they do on the card
   if (character.activeScene) _lastPage = null;
   else if (turn) _lastPage = { turn, who: character.id, at: character.currentLocationId };
   else if (!opts.thinking && !opts.error && _lastPage?.who === character.id && _lastPage.at === character.currentLocationId) turn = _lastPage.turn;

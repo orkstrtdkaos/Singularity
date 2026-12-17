@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 12,
-  "xp": 1104,
+  "xp": 1109,
   "attributes": {
     "physical": 3,
     "mental": 7,
@@ -397,22 +397,41 @@
             "said": "Marrow"
           }
         ]
+      },
+      {
+        "player": "Walk out to the chain-ferry landing and offer to draw Aubade the washed shingle track for coin and food",
+        "summary": "Maren walked to the chain-ferry landing and agreed with Aubade Rondel to draw the washed shingle track off the far landing for four coin now and a bowl and bread when it is done.",
+        "narration": "You leave the sill with the notebook under your arm. Marrow drops from the stone and keeps a length behind you down the east stair, past the netting sheds and along the road to the landing. The afternoon light has gone amber on the wet planking, and the chain hangs slack in its guides, the ferry tied off at the near apron.\n\nAubade is on an upturned crate by the winch-post with a splice half-pulled in his hands. He looks at your face and then at the notebook, and he goes on working the strands. You say Sol told you he has wanted the shingle track off the far landing drawn since the rains, and that you would draw it today for coin and food. He pulls the splice tight with his teeth, spits a thread of tarred hemp, and says it has washed differently since the rains and he would sooner see it on paper than keep arguing it with the tide.\n\nThe price takes him two breaths. Four coin now and a bowl and bread when the drawing is done, because he will not pay for a map he has not walked beside. You say yes. He ties off the splice, sets it on the crate and gets up with a grunt, and he is already reaching for the lamp on its hook when he tells you the chain will take you over on the next haul.",
+        "degree": "success",
+        "at": "2026-12-17T04:24:12.830Z",
+        "day": 9,
+        "names": [
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You close the notebook on the road you drew, and Sol gives the question the same unhurried weight she gives a tide hour. \"Nobody in the halls pays for a map,\" she says. \"They pay for what they can't read themselves.\" She lifts her chin toward the arcade. \"Corvane has pre-hall sheets stacked behind his desk that nobody has fair-copied in a generation, and the keepers of the old counts pay in scrip for a clean hand. A day's copying brings four or five. The ferry landing is the other place: Aubade runs the chain with no book at all, and the shingle track that comes off the far landing has washed differently since the rains. He has wanted it drawn for years, and he pays in coin and food.\"\n\nShe unwinds the cord from her wrist and winds it back again. \"Eight scrip and a day's work gets you bread and a horse's hire by tomorrow night, if you start now.\" On the stair below, Motet says only, \"Corvane will want to hear where you're headed before he hands you his sheets.\" At your feet Marrow turns its head from you to the arcade and holds still, in no hurry, as though the work were already waiting.\n\nThe light along the stair wall has gone from gold toward amber. If you mean to earn anything today, the afternoon has a few hours left in it.\n\n*You feel it settle into you — a new steadiness. (Level 12: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
-      "sceneSummary": "Maren, with eight scrip and no bread, asked Sol where a mapmaker could earn a day's pay; Sol pointed her to Corvane's old sheets for fair-copying and to Aubade's washed-out shingle track at the ferry landing.",
+      "narration": "You leave the sill with the notebook under your arm. Marrow drops from the stone and keeps a length behind you down the east stair, past the netting sheds and along the road to the landing. The afternoon light has gone amber on the wet planking, and the chain hangs slack in its guides, the ferry tied off at the near apron.\n\nAubade is on an upturned crate by the winch-post with a splice half-pulled in his hands. He looks at your face and then at the notebook, and he goes on working the strands. You say Sol told you he has wanted the shingle track off the far landing drawn since the rains, and that you would draw it today for coin and food. He pulls the splice tight with his teeth, spits a thread of tarred hemp, and says it has washed differently since the rains and he would sooner see it on paper than keep arguing it with the tide.\n\nThe price takes him two breaths. Four coin now and a bowl and bread when the drawing is done, because he will not pay for a map he has not walked beside. You say yes. He ties off the splice, sets it on the crate and gets up with a grunt, and he is already reaching for the lamp on its hook when he tells you the chain will take you over on the next haul.",
+      "sceneSummary": "Maren walked to the chain-ferry landing and agreed with Aubade Rondel to draw the washed shingle track off the far landing for four coin now and a bowl and bread when it is done.",
       "choices": [
         {
-          "label": "Go to the Ledger Desks and offer Corvane a day's fair-copying of the pre-hall sheets",
+          "label": "Cross on the chain with Aubade and pace out the shingle track, drawing as you walk",
           "attribute": "practical",
           "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "concrete_abstract": -0.3
+          },
+          "difficulty": "very easy",
           "against": null,
           "intentTags": [
             "craft",
-            "negotiate"
+            "scout"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -426,37 +445,15 @@
           "_n": 0
         },
         {
-          "label": "Walk out to the chain-ferry landing and offer to draw Aubade the washed shingle track for coin and food",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "craft",
-            "travel"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Ask Sol what she thinks the Grief House road will cost in bread and nights, before you spend a day earning toward it",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Aubade, while he trims the lamp, which parts of the track the rains moved most",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "against": null,
           "intentTags": [
             "study",
-            "careful"
+            "persuade"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -464,32 +461,54 @@
           "trivial": true,
           "ownWork": null,
           "encounterId": null,
-          "doneBy": "Sol Tidewell",
+          "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Offer Corvane the whole day's copying in exchange for his reading of the sheet's last line, and scrip besides, asking for more than he has ever paid",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "hard",
-          "against": "corvane-ledgerlow",
+          "label": "Ask Marrow whether anything on the far shingle is ending",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": 0.2
+          },
+          "difficulty": "easy",
+          "against": null,
           "intentTags": [
-            "negotiate",
+            "study",
+            "scout"
+          ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": "Marrow",
+          "askInDoubt": false,
+          "emergenceId": null,
+          "doneByCraft": "the_attended_end",
+          "_n": 3
+        },
+        {
+          "label": "Offer to draw the middle track down to the water end as well, the whole of the far shingle on one sheet, for the same price",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "concrete_abstract": -0.2
+          },
+          "difficulty": "hard",
+          "against": null,
+          "intentTags": [
+            "plan",
             "gamble"
           ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 3
+          "craftOff": "solved_route",
+          "_n": 2
         }
       ],
       "deeds": [],
@@ -499,66 +518,96 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [],
+      "questUpdates": [
+        {
+          "op": "start",
+          "questId": "aubade-shingle-track",
+          "title": "The Washed Shingle Track",
+          "summary": "Draw the shingle track off the far landing for Aubade Rondel: four coin now, a bowl and bread on completion.",
+          "giver": "aubade-rondel-ferryman",
+          "place": "The Chain-Ferry Landing",
+          "note": "",
+          "xpReward": 15
+        }
+      ],
       "scene": {
-        "setting": "Late afternoon on the worn sill of the Brine Stair, a dim, cold doorway at the foot of the east stair wall; the light along the stone has turned from gold toward amber.",
-        "room": "The Brine Stair",
+        "setting": "Late afternoon at the chain-ferry landing, on the near apron by the winch-post; amber light on wet planking, the ferry tied off and the chain slack in its guides.",
+        "room": null,
         "npcsPresent": [
           {
-            "name": "Sol Tidewell",
-            "state": "seated on the sill at your shoulder, winding the cord round her wrist, having just named where a mapmaker could earn a day's pay"
-          },
-          {
-            "name": "Motet Tidewell",
-            "state": "on the stair below, the leaf and strap under her arm, watching you close the notebook"
+            "name": "Aubade Rondel",
+            "state": "rising from his crate beside the winch-post, reaching for the lamp on its hook"
           },
           {
             "name": "Marrow",
-            "state": "on the stone at your feet, head turned toward the arcade"
+            "state": "perched on the winch-post, watching the far bank"
           }
         ],
         "objects": [
-          "Maren's closed notebook with the coastal road to the Grief House drawn in it",
-          "the tally-cord on Sol's wrist",
-          "the leaf and strap under Motet's arm",
-          "the stair door standing open on its dim cold hollow"
+          "Maren's notebook",
+          "the half-finished splice on the crate",
+          "the lamp on its hook",
+          "the slack ferry chain",
+          "the tied-off ferry"
         ],
         "threads": [
-          "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House",
-          "whether Corvane will hand over sheets for copying and what he will ask in return"
+          "whether the shingle track gets drawn and paid for before dusk",
+          "how Maren earns bread and horse-hire before setting out for the Grief House"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "sol-tidewell-old-counts",
+          "npcId": "aubade-rondel-ferryman",
           "here": true,
-          "note": "Told Maren where a mapmaker could earn a day's pay: Corvane's pre-hall sheets and Aubade's washed shingle track.",
+          "name": "Aubade Rondel",
+          "note": "Agreed to pay four coin now and a bowl and bread on completion for a drawn map of the washed shingle track; will cross with Maren to see it.",
           "learned": [
-            "knows Corvane keeps stacks of pre-hall sheets nobody has fair-copied in a generation",
-            "knows Aubade has wanted the shingle track off the far landing drawn since the rains"
-          ]
+            "Maren draws roads and will work for coin and food"
+          ],
+          "relationshipDelta": 0
         },
         {
           "op": "update",
-          "npcId": "motet-tidewell-brine-stair",
-          "here": true,
-          "note": "Said Corvane will want to hear where Maren is headed before handing over his sheets."
+          "npcId": "sol-tidewell-old-counts",
+          "here": false,
+          "name": "Sol Tidewell",
+          "note": "Sent Maren to Aubade for the shingle-track work."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Sol Tidewell told Maren that Corvane Ledgerlow would pay four or five scrip for a day's fair-copying of the old pre-hall sheets, and that Aubade Rondel has wanted the shingle track off the far landing drawn since the rains and pays in coin and food.",
-          "by": "Sol Tidewell",
+          "text": "Aubade Rondel agreed to pay Maren four coin now and a bowl and bread on completion for a drawn map of the washed shingle track off the far landing.",
+          "by": "aubade-rondel-ferryman",
           "to": "Maren Tollaway",
-          "at": "The Brine Stair",
+          "at": "The Chain-Ferry Landing",
           "seenBy": [
             "Maren Tollaway",
-            "Sol Tidewell",
-            "Motet Tidewell",
+            "Aubade Rondel",
             "Marrow"
           ]
+        },
+        {
+          "op": "add",
+          "text": "Aubade Rondel will ferry Maren over on the next haul so she can walk the shingle track and draw it.",
+          "due": "on the next haul of the chain",
+          "by": "aubade-rondel-ferryman",
+          "to": "Maren Tollaway",
+          "seenBy": [
+            "Maren Tollaway",
+            "Aubade Rondel",
+            "Marrow"
+          ]
+        }
+      ],
+      "exchangeOps": [
+        {
+          "op": "receive",
+          "amount": 4,
+          "currency": "coin",
+          "with": "aubade-rondel-ferryman",
+          "origin": "paid"
         }
       ],
       "codexUpdates": [
@@ -567,102 +616,68 @@
           "label": "Wellspring",
           "kind": "place",
           "entityId": "wellspring",
-          "fact": "Work for a mapmaker in Wellspring: Corvane Ledgerlow at the Ledger Desks pays scrip for fair-copying pre-hall sheets, and Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track.",
+          "fact": "Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track off the far landing, which has washed differently since the rains.",
           "links": [
-            "corvane-ledgerlow",
             "aubade-rondel-ferryman"
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a brief exchange on the sill"
+        "hoursPassed": 0.5,
+        "why": "a walk down to the landing and the bargain struck"
       },
       "sceneEnded": false,
       "names": [
-        {
-          "k": "p",
-          "id": "sol-tidewell-old-counts",
-          "name": "Sol Tidewell",
-          "said": "Sol",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "corvane-ledgerlow",
-          "name": "Corvane Ledgerlow",
-          "said": "Corvane",
-          "card": "npc"
-        },
         {
           "k": "p",
           "id": "aubade-rondel-ferryman",
           "name": "Aubade Rondel",
           "said": "Aubade",
           "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
         }
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 5,
-        "said": 5,
+        "tagged": 1,
+        "said": 1,
         "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Late afternoon on the worn sill of the Brine Stair, a dim, cold doorway at the foot of the east stair wall; the light along the stone has turned from gold toward amber.",
-      "room": "The Brine Stair",
+      "setting": "Late afternoon at the chain-ferry landing, on the near apron by the winch-post; amber light on wet planking, the ferry tied off and the chain slack in its guides.",
+      "room": null,
       "npcsPresent": [
         {
-          "name": "Sol Tidewell",
-          "state": "seated on the sill at your shoulder, winding the cord round her wrist, having just named where a mapmaker could earn a d"
-        },
-        {
-          "name": "Motet Tidewell",
-          "state": "on the stair below, the leaf and strap under her arm, watching you close the notebook"
+          "name": "Aubade Rondel",
+          "state": "rising from his crate beside the winch-post, reaching for the lamp on its hook"
         },
         {
           "name": "Marrow",
-          "state": "on the stone at your feet, head turned toward the arcade"
+          "state": "perched on the winch-post, watching the far bank"
         }
       ],
       "objects": [
-        "Maren's closed notebook with the coastal road to the Grief House drawn in it",
-        "the tally-cord on Sol's wrist",
-        "the leaf and strap under Motet's arm",
-        "the stair door standing open on its dim cold hollow"
+        "Maren's notebook",
+        "the half-finished splice on the crate",
+        "the lamp on its hook",
+        "the slack ferry chain",
+        "the tied-off ferry"
       ],
       "threads": [
-        "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House",
-        "whether Corvane will hand over sheets for copying and what he will ask in return"
+        "whether the shingle track gets drawn and paid for before dusk",
+        "how Maren earns bread and horse-hire before setting out for the Grief House"
       ]
     },
-    "beats": 7,
-    "subPlace": {
-      "slug": "the-brine-stair",
-      "name": "The Brine Stair",
-      "day": 9
-    }
+    "beats": 8,
+    "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 9,
     "hour": 17,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -864,6 +879,20 @@
       "startedAt": "2026-12-17T04:21:44.834Z",
       "startedAtDay": 9,
       "journeyDestId": "the_grief_house"
+    },
+    {
+      "id": "aubade-shingle-track",
+      "title": "The Washed Shingle Track",
+      "summary": "Draw the shingle track off the far landing for Aubade Rondel: four coin now, a bowl and bread on completion.",
+      "giver": "aubade-rondel-ferryman",
+      "giverEntityId": "aubade-rondel-ferryman",
+      "locationId": null,
+      "locationEntityId": null,
+      "status": "active",
+      "progress": [],
+      "aliases": [],
+      "startedBeat": 215,
+      "startedAt": "2026-12-17T04:24:12.809Z"
     }
   ],
   "npcRegistry": {
@@ -1525,7 +1554,6 @@
       },
       "relationship": -2,
       "history": [
-        "[d8] Stayed at the Brine Stair sill to keep the incomplete count while Maren and Motet go up to the chamber.",
         "[d9] Maren came back to the sill and told her she and Motet are crossing to look for Ysenkar; Sol said she will keep the sill and the count stays one short until one of them says otherwise.",
         "[d9] Waiting on the sill with the cord when Maren and Motet returned.",
         "[d9] Heard from Maren that the count was heard and the keeping is allowed to stop; she will keep counting to the fourth band by choice.",
@@ -1534,7 +1562,8 @@
         "[d9] Told Maren the Grief House lies about nineteen days outward and spinward, that no one she knows has walked it, and that she has never heard an old count end toward it.",
         "[d9] Named the soundless gap as the nearest of the unwalked roads, reachable before the lamps are lit.",
         "[d9] Watched the road drawn and said nothing.",
-        "[d9] Told Maren where a mapmaker could earn a day's pay: Corvane's pre-hall sheets and Aubade's washed shingle track."
+        "[d9] Told Maren where a mapmaker could earn a day's pay: Corvane's pre-hall sheets and Aubade's washed shingle track.",
+        "[d9] Sent Maren to Aubade for the shingle-track work."
       ],
       "knownFacts": [
         "Ysenkar never told her that the first keeper's name was withheld on purpose",
@@ -1838,7 +1867,6 @@
       },
       "relationship": 5,
       "history": [
-        "[d6] Hauled the chain across with you at first light and told you Ysenkar looked up the middle track, toward the water end. He would not say what he did not see, and pushed off again as soon as you stood on the far apron.",
         "[d6] Maren told him Ysenkar is not coming back over; he took it quietly and offered to keep the chain tight for Maren, not for her.",
         "[d8] Let Maren, Motet and Marrow sleep at the dry end of the winch hut until first light, and pushed a kettle toward the lantern.",
         "[d9] Answered plainly that Ysenkar waited out weather in the hut twice and never slept.",
@@ -1847,17 +1875,18 @@
         "[d9] Readied the chain-hook and the flat to cross the three of them at full light.",
         "[d9] Hauling the chain toward the far apron; listened and said nothing.",
         "[d9] Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend.",
-        "[d9] Stayed with the flat at the far apron as you went up the middle track."
+        "[d9] Stayed with the flat at the far apron as you went up the middle track.",
+        "[d9] Agreed to pay four coin now and a bowl and bread on completion for a drawn map of the washed shingle track; will cross with Maren to see it."
       ],
       "knownFacts": [
-        "has carried the fear of being asked this and is relieved to have been",
         "he let Ysenkar call the road wrong and then right and corrected neither, and thinks she was learning whether he corrects",
         "Watched Ysenkar stand on the far apron a long while and did not see her face",
         "Will not invent what he did not see",
         "knows Ysenkar will not return",
         "Ysenkar sat at the dry end of the winch hut twice, against the planking, and left before he woke, shutting the door behind her",
         "Ysenkar asked what hour the tide turns at the shingle bend where the strand road comes closest to the water",
-        "Believes she will be sitting there in daylight, as she always sat in his hut"
+        "Believes she will be sitting there in daylight, as she always sat in his hut",
+        "Maren draws roads and will work for coin and food"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1873,7 +1902,7 @@
         "locationId": "wellspring",
         "day": 9
       },
-      "met": 16,
+      "met": 17,
       "regard": {
         "days": [
           4,
@@ -4705,7 +4734,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 87,
+    "turnsSinceOffer": 88,
     "offscreenCursor": 1,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -9944,7 +9973,8 @@
           "[d3] The rings' wind is not the Threnodist wind, and Sol Tidewell keeps the old counts at the last desk on the arcade's quiet wall.",
           "[d9] Two unwalked ways out of the city were named on day 9: the soundless gap at the arcade's far end, which Motet says nobody goes through, and the seam past the ledger desks along the quiet wall's eastward tilt, toward which Sol says the old counts all end.",
           "[d9] Land roads out of Wellspring go three ways: the strand road to the salt-flats and coast towns, the notch and hill villages, and an inland road across the reed-flats to the Pale Reach, a hard grey plain a day's walk past the reeds, where those who do not return are said to be 'kept' (per Sol…",
-          "[d9] Work for a mapmaker in Wellspring: Corvane Ledgerlow at the Ledger Desks pays scrip for fair-copying pre-hall sheets, and Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track."
+          "[d9] Work for a mapmaker in Wellspring: Corvane Ledgerlow at the Ledger Desks pays scrip for fair-copying pre-hall sheets, and Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track.",
+          "[d9] Aubade Rondel at the chain-ferry landing pays coin and food for a drawn map of the shingle track off the far landing, which has washed differently since the rains."
         ],
         "links": [
           "power-halls-of-wellspring",
@@ -10909,18 +10939,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.580638719430915,
-    "risky": 1.1184419430172683,
-    "social": 26.13839838845573,
-    "cautious": 14.998383478452036,
-    "strategic": 6.21576091761406,
-    "generous": 10.265142015886008,
-    "craft": 0.6574357839221058,
-    "carousing": 0.04114378698919339,
-    "patient": 0.41434765486753733,
-    "devotion": 0.12625028306893032,
-    "amorous": 0.7809904968972811,
-    "physical": 0.12863936025223
+    "cerebral": 22.016122751445142,
+    "risky": 1.0904808944418365,
+    "social": 25.484938428744336,
+    "cautious": 14.623423891490734,
+    "strategic": 6.060366894673709,
+    "generous": 10.008513465488857,
+    "craft": 1.6409998893240532,
+    "carousing": 0.04011519231446355,
+    "patient": 0.4039889634958489,
+    "devotion": 0.12309402599220706,
+    "amorous": 0.761465734474849,
+    "physical": 0.12542337624592423
   },
   "aptitudes": [
     "silver_tongue",
@@ -10931,7 +10961,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 214,
+  "actionCount": 215,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10990,7 +11020,7 @@
   "reconcileVersion": 104,
   "purse": {
     "crystal": 0,
-    "coin": 0,
+    "coin": 4,
     "paper": 0,
     "marks": 0,
     "scrip": {
@@ -11233,8 +11263,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797481415048,
-  "rev": 947,
+  "updatedAt": 1797481452831,
+  "rev": 948,
   "corrections": [
     {
       "kind": "purse",
@@ -14400,6 +14430,19 @@
         "motet-tidewell-brine-stair",
         "marrow"
       ]
+    },
+    {
+      "id": "f197",
+      "text": "Aubade Rondel agreed to pay Maren four coin now and a bowl and bread on completion for a drawn map of the washed shingle track off the far landing.",
+      "day": 9,
+      "subjectId": null,
+      "by": "aubade-rondel-ferryman",
+      "to": "Maren Tollaway",
+      "at": "The Chain-Ferry Landing",
+      "saw": [
+        "aubade-rondel-ferryman",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -15101,13 +15144,13 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-17T04:22:26.839Z",
-      "lastAt": "2026-12-17T04:22:26.839Z",
+      "lastAt": "2026-12-17T04:24:12.615Z",
       "startDay": 170,
       "endDay": 170,
-      "beats": 1
+      "beats": 2
     }
   ],
-  "_sincePair": 21,
+  "_sincePair": 22,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -15116,28 +15159,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I keep my place and say nothing until Motet has said what she came to say, and whoever is on the rock has answered her.",
-      "summary": "Maren held her place and her silence while Motet spoke to the seated figure at the water and Ysenkar answered, asking to hear the fourth place said again.",
-      "narration": "You keep your place. The shingle is cold through your boot soles, and the tide-wash slides up and draws back twice before anything else moves. The notebook stays shut under your arm and your hands stay empty. Marrow stands on foot beside you with its wings folded tight and says nothing.\n\nMotet speaks. Her voice is low and level, pitched for six paces and no farther, and the wind takes the edges of it. \"You asked the tide's hour at the shingle bend. It has turned. I have your leaf, and I have the strap from the second shelf.\" She stops there, and her lips make the count once, six, four, and a gap. Then she goes on: \"I opened it at the water, and I read both lines aloud, and I said the name. Nobody in my line had said it. I am not asking you to come back. I am not asking you to call the closing right. I came to tell you it was opened where the hook was cut, and I do not know what to do with my hands now that it is done.\"\n\nThe figure on the rock does not turn. The hand on the knee lifts, turns palm-up as if testing for rain, and comes down again. A cracked, even voice answers to the water, in the pre-hall script's flat, careful vowels. \"The strap was set down for whoever came next. I did not think it would be you. I thought it would be someone who could not read it.\" A pause, and the tide-wash comes up and goes back. \"Say the fourth place again. I want to hear whether you leave it empty.\"\n\nMotet's shoulders drop a finger's width. She breathes in, and her lips begin the count again.",
-      "at": "2026-12-16T14:55:00.389Z",
-      "day": 9,
-      "names": [
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        },
-        {
-          "k": "p",
-          "id": "motet-tidewell-brine-stair",
-          "name": "Motet Tidewell",
-          "said": "Motet",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "Stay where you are and keep listening as Motet says the count",
       "summary": "Maren holds her place while Motet says the count and Ysenkar asks whether the fourth place is left empty.",
@@ -15238,20 +15259,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 216,
-    "choices": 215,
-    "characterDeltas": 186,
-    "scene": 215,
-    "npcUpdates": 186,
-    "codexUpdates": 106,
+    "sceneSummary": 217,
+    "choices": 216,
+    "characterDeltas": 187,
+    "scene": 216,
+    "npcUpdates": 187,
+    "codexUpdates": 107,
     "placeUpdates": 50,
-    "timeOps": 187,
-    "sceneEnded": 193,
-    "questUpdates": 75,
+    "timeOps": 188,
+    "sceneEnded": 194,
+    "questUpdates": 76,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 166,
+    "factUpdates": 167,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -15259,12 +15280,12 @@
     "_engineClosedScene": 9,
     "moveTo": 29,
     "discovery": 1,
-    "exchangeOps": 3,
-    "_tags": 169,
+    "exchangeOps": 4,
+    "_tags": 170,
     "ledgerEvents": 5,
     "_beats": 16,
-    "_order": 165,
-    "names": 127,
+    "_order": 166,
+    "names": 128,
     "debtOps": 1,
     "threadOps": 39,
     "_suggest": 27,
@@ -15274,7 +15295,7 @@
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 216,
+  "_opTurns": 217,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-17T04:22:27.583Z",
@@ -15388,10 +15409,10 @@
     "careful": 103,
     "study": 72,
     "scout": 24,
-    "travel": 47,
+    "travel": 48,
     "help": 40,
     "rapport": 23,
-    "craft": 4,
+    "craft": 5,
     "plan": 20,
     "obey": 1,
     "calm": 2,
@@ -15744,7 +15765,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 219,
+    "read": 220,
     "found": 2,
     "last": [
       {
@@ -15763,7 +15784,18 @@
       }
     ]
   },
-  "_exchangeReceipts": [],
+  "_exchangeReceipts": [
+    {
+      "op": "receive",
+      "ok": true,
+      "currency": "coin",
+      "amount": 4,
+      "regionId": "the_feeling_coast",
+      "origin": "paid",
+      "settled": true,
+      "said": "Received 4 old coin"
+    }
+  ],
   "customEncounters": {
     "re-re_raider_duel": {
       "schemaVersion": 1,
@@ -15993,19 +16025,19 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 196,
-    "choices": 741,
-    "fitting": 484,
+    "turns": 197,
+    "choices": 745,
+    "fitting": 486,
     "hardestFits": 158,
-    "hard": 170,
-    "withCompany": 196,
+    "hard": 171,
+    "withCompany": 197,
     "theirs": 48,
     "reach": 6,
     "against": 4,
-    "craftOff": 4,
+    "craftOff": 5,
     "listsAgainst": 4
   },
   "_choiceLed": [
@@ -16495,6 +16527,24 @@
       "saw": [
         "sol-tidewell-old-counts",
         "motet-tidewell-brine-stair",
+        "marrow"
+      ]
+    },
+    {
+      "id": "due-15",
+      "text": "Aubade Rondel will ferry Maren over on the next haul so she can walk the shingle track and draw it.",
+      "due": "on the next haul of the chain",
+      "day": 9,
+      "owes": {
+        "id": "aubade-rondel-ferryman",
+        "name": "Aubade Rondel"
+      },
+      "to": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "saw": [
+        "aubade-rondel-ferryman",
         "marrow"
       ]
     }
@@ -17852,11 +17902,6 @@
       "bad": 0
     },
     {
-      "tagged": 1,
-      "said": 1,
-      "bad": 0
-    },
-    {
       "tagged": 0,
       "said": 0,
       "bad": 0
@@ -18112,6 +18157,11 @@
       "tagged": 5,
       "said": 5,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -18148,11 +18198,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 1,
-        "costed": 1,
-        "plain": 6648,
+        "turns": 2,
+        "costed": 2,
+        "plain": 16324,
         "kept": 85911,
-        "checked": 1
+        "checked": 1,
+        "read": 85911,
+        "midCosted": 1
       }
     },
     "pairs": [
@@ -20889,9 +20941,10 @@
     },
     {
       "id": "m87",
-      "ask": "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House",
+      "ask": "how Maren earns bread and horse-hire before setting out for the Grief House",
       "asks": [
-        "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House"
+        "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House",
+        "how Maren earns bread and horse-hire before setting out for the Grief House"
       ],
       "day": 9,
       "beats": 0,
@@ -20912,13 +20965,25 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "is": "mood",
+      "on": false,
+      "seen": 9
+    },
+    {
+      "id": "m89",
+      "ask": "whether the shingle track gets drawn and paid for before dusk",
+      "asks": [
+        "whether the shingle track gets drawn and paid for before dusk"
+      ],
+      "day": 9,
+      "beats": 0,
+      "at": "wellspring",
       "on": true,
       "seen": 9
     }
   ],
-  "_caseNo": 88,
+  "_caseNo": 89,
   "_wordsTold": {
-    "tellings": 165,
+    "tellings": 166,
     "said": 9,
     "bare": 9,
     "words": {
@@ -20982,11 +21047,12 @@
       },
       {
         "day": 9,
-        "open": 1,
+        "open": 2,
         "soon": 1,
-        "plans": 3,
+        "waits": 1,
+        "plans": 4,
         "closed": 17,
-        "told": 3
+        "told": 4
       }
     ],
     "since": "2026-12-15T10:53:26.950Z",
@@ -21340,7 +21406,7 @@
     },
     "unasked": 2
   },
-  "syncedAt": 1797481348398,
+  "syncedAt": 1797481415048,
   "_opLedger": {
     "threadOps": {
       "applied": 44,
@@ -21366,9 +21432,12 @@
       },
       "journey-the_grief_house-170": {
         "n": 0
+      },
+      "aubade-shingle-track": {
+        "n": 0
       }
     },
-    "n": 156,
+    "n": 157,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 158,
     "asked": 156,
@@ -22072,15 +22141,15 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 1,
       "odd": [
         "Brine Stair"
       ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     },
     {
       "ok": 0,
@@ -22325,14 +22394,8 @@
       }
     }
   },
-  "_lastToldAt": 1797481346696,
+  "_lastToldAt": 1797481452502,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-169\" — not applied)"
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

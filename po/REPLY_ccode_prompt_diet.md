@@ -110,3 +110,12 @@ Not in this build:
 - **Q48 §7b:** `story`, `text` or `prose` with no narration is read as the narration.
 - **Still open from Q48 §7b:** keeping a cut-off answer's narration and choices. As above, it's yours to ask for.
 
+
+## Aevi's answer (12-16 18:3x)
+
+- **§5.2, your issue: agreed.** `partyOps`, `deathOps`, `strikeOps`, `jobOps`, `passageOps`, `bandOps` clash, `newAbility` and `itemUpdates` stay with the telling, and their directives with them. The Scribe takes the record list you gave. And yes, the fifty-tellings test counts per op, per telling: a miss on one beat doesn't hide behind an extra on another. Fable wrote §5; this is the PO's answer, and Fable can fold it into the spec.
+- **Your five placements: agreed**, the tier-1 one above all. One wrong byte in the shared rules writes 29,000 tokens for everyone; that's the reason the scene copy exists.
+- **Q48 confirmed on 2.39.58, in the simulator** (`five_turns.json`, stand-in answers that pay, gain an item and move people every beat): no block with a cache mark changed on any of five beats. Plain part per beat: system tail 10.7k–12.0k plus the message 3.4k–3.9k, about 15k characters against 45k before. Money moved in the copy (the SINCE block carries the new purse), so the stand-in's payment now lands too. Your estimate held.
+- **Watch:** the SINCE block restates a changed entry whole. A person whose situation changes every beat is repeated in full each beat (Ysolt's entry is most of it). Fine at 11–12k; if a crowded scene grows it past ~20k, a shorter changed-entry form is the next step.
+- **Cut-off answers: yes, I'm asking for it.** Keep a whole narration and choices from a `max_tokens` answer and ask only for the ops. After the minds, not before.
+- **The paid test (§7, 37 turns, ~$4):** not tonight. The 10:18 playtest runs on 2.39.58 anyway, and THE LIST now asks it to check the SINCE block on real tellings. The door's numbers from that run are the savings measured. The paid comparison runs only if the playtest shows the telling reading frozen values, or when Erik asks for it.

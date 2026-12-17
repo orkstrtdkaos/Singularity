@@ -11546,8 +11546,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797510250829,
-  "rev": 1032,
+  "updatedAt": 1797510279854,
+  "rev": 1035,
   "corrections": [
     {
       "kind": "purse",
@@ -16733,7 +16733,64 @@
     },
     "points": 2
   },
-  "_pendingIntent": null,
+  "_pendingIntent": {
+    "kind": "departure",
+    "act": "The Far Landing Of The Chain Ferry is about 1.6 days on foot · 1 ration for the road — you carry 1 · 1 night in the open · the worst of the road: The Far Landing Of The Chain Ferry (dangerous) · with Marrow, Sol Tidewell and Motet Tidewell · What Wakes Beneath makes every road about 1.6 times as long: the old roads are in use again, by something.",
+    "cost": "A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready.",
+    "said": null,
+    "prefer": null,
+    "options": [
+      {
+        "id": "plan",
+        "label": "Plan the journey to The Far Landing Of The Chain Ferry"
+      },
+      {
+        "id": "go",
+        "label": "Set out now"
+      },
+      {
+        "id": "stay",
+        "label": "Stay here"
+      }
+    ],
+    "default": "plan",
+    "journeyDestId": "gen-the-far-landing-of-the-chain-ferry",
+    "guessed": false,
+    "resume": {
+      "choice": {
+        "label": "Tie the mare at the far landing, climb to the net-lofts, ask for Wenna and…",
+        "attribute": "mental",
+        "subAttribute": "rapport",
+        "axes": {
+          "emotional_logical": -0.5,
+          "death_life": -0.3
+        },
+        "difficulty": "easy",
+        "intentTags": [
+          "travel",
+          "comfort",
+          "help",
+          "rapport"
+        ],
+        "abilityId": null,
+        "energyCost": null,
+        "spend": "conserve",
+        "spendBy": "words",
+        "novel": false,
+        "comboAbilities": [],
+        "noveltyHint": "",
+        "stretch": null,
+        "trivial": false,
+        "ownWork": null,
+        "against": null,
+        "doneBy": null,
+        "doneByCraft": null,
+        "askInDoubt": false,
+        "travelTo": "the far landing",
+        "exactWords": "I tie the mare at the far side, climb to the net-lofts and ask for Wenna, and I wait till she has put down whatever she's holding. \"I'm Maren. Verity sent me. Dellan lived till the second tide. He asked after the boat, and he was answered. The rest of it is Verity's, and she means to tell you herself.\" Then I keep quiet, and stay as long as she wants somebody there."
+      }
+    }
+  },
   "toCome": [
     {
       "id": "due-1",
@@ -17388,11 +17445,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 191,
+    "asked": 192,
     "failed": 1,
-    "ms": 285421,
-    "read": 659410,
-    "wrote": 16651,
+    "ms": 286460,
+    "read": 664671,
+    "wrote": 16669,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -19076,7 +19133,7 @@
         "costed": 17,
         "plain": 150326,
         "kept": 476701,
-        "checked": 15,
+        "checked": 16,
         "read": 990188,
         "midCosted": 12,
         "money": 1,
@@ -22620,10 +22677,10 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 138,
+    "acts": 139,
     "sent": {
       "scene": 127,
-      "journey": 11
+      "journey": 12
     },
     "unasked": 2
   },
@@ -22661,12 +22718,12 @@
     },
     "n": 172,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 175,
-    "asked": 170,
+    "beats": 176,
+    "asked": 171,
     "failed": 0,
-    "ms": 275968,
-    "read": 243026,
-    "wrote": 20922,
+    "ms": 276962,
+    "read": 244812,
+    "wrote": 20993,
     "up": 34,
     "down": 34,
     "held": 32,
@@ -23164,13 +23221,6 @@
     "refused": [
       {
         "day": 9,
-        "name": "Ysenkar Vael",
-        "by": "you asked the question that made her answer, turning her toward what she waits for",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 9,
         "name": "Motet Tidewell",
         "by": "you asked whether the keeping must continue, letting her teach the mercy through silence",
         "why": "that was talk",
@@ -23299,6 +23349,13 @@
         "day": 11,
         "name": "Verity Anselle Rook",
         "by": "you asked after Dellan's kin and offered to carry word to Wenna",
+        "why": "it named nothing they want",
+        "mind": true
+      },
+      {
+        "day": 11,
+        "name": "Aubade Rondel",
+        "by": "you asked for one more crossing and he carried you over",
         "why": "it named nothing they want",
         "mind": true
       }

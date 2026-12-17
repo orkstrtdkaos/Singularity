@@ -9,6 +9,15 @@
 
 ## ⛔ OPEN
 
+### Q49 · 👥 2026-12-16 19:1x · PARTY ROUNDS' COST: `po/SPEC_party_cost.md` (Erik, 18:15: "what about party fights and party play? have we optimized those yet, should fable?"; handoff §0e)
+Told Erik: 2026-12-16 19:1x, in chat (one game tells a scene; the scene keeps its own stored prompt, the same whoever tells; arrivals don't buy a round; the full-price part shrinks).
+Review: pending
+- **Measured again on 2.39.61** (`party_three.json --churn --dump`): round two, told by a different game from round one, stored 117,804 characters again. Block 3 (41–64k) shares 126 characters between the two tellers; block 1 shares a third; block 2 shares two thirds, and the rest is each game's own wording of the same world.
+- **At 2.5 characters a token** (today's solo tellings at the door): about 28¢ a round when the teller changes, 10¢ when it doesn't, 7¢ after the spec. The reply (a guessed 5¢) becomes the largest part; no real party round has gone through the door yet.
+- **Build in this order (§6):** one teller a scene (§2, small, `table.js`) → arrivals (§4) → names once and sheets at the seat (§3.6) → the scene's own copy in `world/scenes/<id>.held.json` (§3). The first three stand without the fourth.
+- **Done when (§7):** no party round after a scene's first rewrites a marked block, whoever tells; one opening for three joins; Vell's first choice is told, not dropped.
+- **§8 has five things I'm least sure of. §9 is one question for Erik** (the teller's deep history comes out of party rounds; every member gets a short section of their own).
+
 ### Q48 · 🪙 2026-12-16 18:2x · MEASURED: A COIN REWRITES THE PLACE. MONEY, STANDING AND NEWS SIT IN THE LOCATION'S CACHED BLOCK (cost lockdown §7b; confirms Q47's guess, folds into the prompt diet §3)
 Told Erik: 2026-12-16 18:2x, in chat.
 Review: clean (CCode, 12-16 17:5x: built in CCODE-935 with Q47. Money, standing, reputation, debts, news, what things fetch here, companions, toolkit, inventory and the chronicle are the scene's tier, copied at its first beat; §619 is the engine's two-beat check, and the `--churn` run is yours to read. §7b: notes in `po/REPLY_ccode_prompt_diet.md`)

@@ -17347,7 +17347,7 @@ await (async () => {
     /const known = \(id\) => !!id && roster188\.some\(f => f\.id === id\);/.test(appSrc400)
     && /const roster188 = worldRoster\(character\.worldState \|\| \{\}, CONTENT\) \|\| \[\];/.test(appSrc400)
     && /const canSee = \(n\) => imagesEnabled\(\) && \(/.test(appSrc400)
-    && /\(n\?\.kind === "death" && known\(n\.victimId\)\)/.test(appSrc400));
+    && /\(n\?\.kind === "death" && known\(n\.victimId\)(?: && !!deathSceneOf\(n\)\?\.state)?\)/.test(appSrc400));   // CCODE-963: and only onto its one shared scene
   // ⛔ SNG-431 §3: and the other three outcomes are the ones Erik actually sees.
   check("431/3: a wounded, checked or stalemated fight is clickable too — not only a death",
     /\(n\?\.kind === "clash" && known\(n\.winnerId\) && known\(n\.loserId\)\)\);/.test(appSrc400)

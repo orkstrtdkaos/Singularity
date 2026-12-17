@@ -42869,7 +42869,7 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
   check("§514: the player's own words change the moment, and who the two are stays", /beat: describe \|\| ""/.test(redraw) && /beat: inLooks\(beat, made\.facts\)/.test(fn("drawFight")));
   check("§514: ⛔ the first picture is never taken away (CCODE-198): the second goes in beside it, and one the player kept is nobody's to judge", /keepsFor\(\{ kind: "battle", subjectId: key \}\)\.length\) return;/.test(over) && /rec\.other = better \? \{ url: rec\.url, prompt: rec\.prompt \}/.test(over) && !/forgetImageUrl|swapImageUrl|discard/.test(over));
   check("§514: one more go and no more", (over.match(/drawFight\(/g) || []).length === 1 && /rec\.looked\b/.test(over) && /_lookingOver\.has\(key\)/.test(over));
-  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn
+  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: (?:ratingLevel \?\? )?viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn
   check("§514: the GM's own pictures of a fight are one instant too", /A fight is one instant of it: who does what to whom, where it lands, and what the power looks like\./.test(gm));
 }
 
@@ -43158,7 +43158,7 @@ console.log("\n── §519 · reference pictures: a look kept, approved, and dr
   check("§519: ⛔ an approved sheet is kept beside how somebody looks and never in its place, even for somebody the world has taken in", put.where === "look" && put.store.looks[`sheet:${king.id}`].image === url && put.store.entities[king.id].image === "face.png" && K.applyCanonLook(store, { entityId: king.id, kind: "person", authored: true }, made).where === "entity");
   const rec = put.store.looks[`sheet:${king.id}`];
   check("§519: it says who approved it, keeps standing while another try waits, and says so when the record has changed", (s => s.approved === url && s.by === "erik" && !s.stale && s.waits === S.sheetURL("sheet", king, 2, hall))(S.sheetStands("sheet", king, { filed: rec, go: 2, from: hall })) && S.sheetStands("sheet", king, { filed: rec, go: 1, from: hall }).waits === null && S.sheetStands("show", { ...king, look: "a short man in a red hat" }, { filed: { image: hall } }).stale && !S.sheetStands("show", king, { filed: { image: hall } }).stale && S.refOf(url) === "a".repeat(40) && S.refOf("https://x/prompt/y?w=1") === "https://x/prompt/y?w=1");
-  check("§519: ⛔ only a developer sees any of it, nothing is drawn until Draw is pressed, and no other picture stands in for a sheet", /function sheetsHtml\(fig\) \{\n  if \(!isDev\(\) \|\| !fig\?\.id \|\| !fig\.look(?: \|\| !hasFeature\(profile, "likeness"\))?\) return "";/.test(A) && /const fight = killer && isDev\(\) \? fightOf\(item\) : null, from = fight \? await drawFight\(fight, img\.key, \{ sheets: true \}\) : null;/.test(A) && /if \(!devEnabled\(\) \|\| !character\) \{ renderRoster\(\); return; \}/.test(A) && /the picture service has not been updated for this yet/.test(A));
+  check("§519: ⛔ only a developer sees any of it, nothing is drawn until Draw is pressed, and no other picture stands in for a sheet", /function sheetsHtml\(fig\) \{\n  if \(!isDev\(\) \|\| !fig\?\.id \|\| !fig\.look(?: \|\| !hasFeature\(profile, "likeness"\))?\) return "";/.test(A) && /const fight = killer && isDev\(\)(?: && !img\.shared)? \? fightOf\(item\) : null, from = fight \? await drawFight\(fight, img\.key, \{ sheets: true \}\) : null;/.test(A) && /if \(!devEnabled\(\) \|\| !character\) \{ renderRoster\(\); return; \}/.test(A) && /the picture service has not been updated for this yet/.test(A));
 }
 
 /* ═════ §520 — EVERY LEGEND SAYS WHAT THEY ARE (CCODE-835) ═════ */
@@ -44303,7 +44303,7 @@ console.log("\n── §547 · edit the words before drawing (CCODE-863) ──"
   check("§547: ⛑ the record's words, once changed, are the record from then on: read with the world's looks, and at once on this page",
     /sharedCanonRead = true;\n\s+applyRecordWords\(\);/.test(A) && /sharedCanonLooks\[lookKey\(kind, r\.entityId\)\] = r\.look; applyRecordWords\(\);/.test(A)
     && /if \(line\) fig\.look = line;/.test(A) && /ab\.powerLook = line/.test(A));
-  check("§547: ⛑ the worker of the world's looks carries the new fields through", /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place \}\)/.test(rd("engine/worldtick.js")));
+  check("§547: ⛑ the worker of the world's looks carries the new fields through", /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place(?:, rating)? \}\)/.test(rd("engine/worldtick.js")));
 }
 
 /* ═════ §548 — A NEW USE COSTS ENERGY AND RISK, NEVER THE CHANCE (CCODE-864; R7, D15) ═════ */
@@ -47924,6 +47924,51 @@ console.log("\n── §647 · a death told as one: the card, the fallen, a lege
     && /fallen: fallenHtml\(fallenOf\(character\.worldState \|\| \{\}, worldRoster\(character\.worldState \|\| \{\}, CONTENT\) \|\| \[\], deathCardCtx\(\)\), \{ esc \}\)/.test(A) && /\$\{fallen \/\*/.test(TAB)
     && /if \(fallenAt962\.has\(p\.id\)\)/.test(A) && /applyStep\("npcUpdates", \(\) => fellThisTurn\(deadBefore962\)\);/.test(A)
     && /if \(!present\.some\(nm => nm !== n\.name\) && !company\.length\) n\.fell\.unseen = true;/.test(A) && /\.death-card \{/.test(CSS));
+}
+
+/* ═════ §648 — ONE DEATH, ONE SCENE, FOR EVERYONE, AT THE LOWEST RATING ANY PLAYER HOLDS (CCODE-963; spec §29, §34.1 point 2) ═════
+ * Erik ruled 12-16 ("yes to all three"): a death's shared picture is drawn once, at the lowest rating any player has. Before this every
+ * player drew their own, keyed on a craft each world named differently, cleaned to their own rating. Now the key is who died, who killed
+ * them and the day; the picture is drawn from the two fighters' approved sheets and nothing else, at the floor every travelling card
+ * reports, kept in the world's canon with that rating, and never redrawn, upward or otherwise. Code only: nothing here draws. */
+console.log("\n── §648 · one death, one scene, for everyone (CCODE-963) ──");
+{
+  const FL = await import("../engine/fallen.js"), TR = await import("../engine/travelers.js"), ART = await import("../engine/art.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), W = rd("engine/worldtick.js").replace(/\r\n/g, "\n");
+
+  check("§648: ⛔ §34.1 point 1: the scene's key is who died, who killed them and the day, never the craft, and never an unseen killer's name",
+    FL.deathSceneKey({ victimId: "sera_ash", killerId: "vex_coil", day: 40 }) === "death:sera_ash:vex_coil:40"
+    && FL.deathSceneKey({ victimId: "sera_ash", killerId: "vex_coil", day: 40, unseen: true }) === "death:sera_ash:unseen:40" && FL.deathSceneKey({}) === null);
+
+  const cards = { a: { name: "Ash", rating: "R" }, b: { name: "Bryn", rating: "PG-13" }, c: { name: "Cole", rating: "PG" } };
+  check("§648: ⛔ Erik's ruling: the floor is the lowest rating any player in the shared world holds, their own included",
+    FL.sharedRatingFloor(cards, "R+") === "PG" && FL.sharedRatingFloor({ a: cards.a }, "PG-13") === "PG-13" && FL.sharedRatingFloor({}, "R") === "R");
+  check("§648: ⛔ …on the safe side: a card that says no rating counts as the lowest there is, until that player's game says",
+    FL.sharedRatingFloor({ ...cards, d: { name: "Dell" } }, "R") === "G" && FL.sharedRatingFloor({}, null) === "G");
+
+  const me = { id: "ch-1", name: "Ash", level: 3 };
+  const c1 = TR.travelerCard(me, { rating: "PG-13" }), c0 = TR.travelerCard(me, {});
+  check("§648: every traveller's card carries its profile's rating, and a rating that changes goes up at once",
+    c1.rating === "PG-13" && c0.rating === undefined && TR.cardChanged(c0, c1) === true && TR.cardChanged(c1, { ...c1 }) === false
+    && /travelerCard\(character, \{ playerKey: profile\?\.playerKey \|\| null, now: \+new Date\(now\), where, rating: profile \? ratingCeiling\(profile\) : null \}\)/.test(W));
+  const look = ART.canonLookRecord({ id: "death:sera_ash:vex_coil:40", kind: "deathScene" }, { url: "https://example.test/p.png", rating: "PG", by: "Ash", worldDay: 41 });
+  check("§648: the kept scene carries the rating it was drawn at", look.image === "https://example.test/p.png" && look.rating === "PG"
+    && ART.canonLookRecord({ id: "x", rating: "R" }, { url: "https://example.test/q.png" }).rating === undefined
+    && /canonLookRecord\(base, \{ url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place, rating \}\)/.test(W));
+
+  check("§648: ⛔ a death opens onto its one shared scene: kept, it is shown (or told in words to a profile below its rating); else drawn once from both approved sheets, at the floor, and kept",
+    /if \(item\.kind === "death"\) return sharedDeathScene\(item\);/.test(A)
+    && /if \(at != null && at > viewerRatingLevel\(\)\) return \{ why: "This death's picture was drawn for everyone at a rating this profile doesn't allow; the card tells it\." \};/.test(A)
+    && /const floorName = sharedRatingFloor\(sharedTravelers\?\.index\?\.travelers \|\| \{\}, ratingCeilingNow\(\)\);/.test(A)
+    && /await drawFight\(fight, s\.key, \{ sheets: true, ratingLevel: RATING_LEVEL\[floorName\] \}\);/.test(A)
+    && /pushCanonLook\(\{ entityId: s\.key, kind: "deathScene", authored: true, url: drawn\.url, by: character\.name \|\| null,\n\s*worldDay: absoluteWorldDay\(\), drawnFrom: drawn\.prompt \|\| null, rating: floorName \}\);/.test(A)
+    && /ratingLevel: ratingLevel \?\? viewerRatingLevel\(\)/.test(A));
+  check("§648: ⛔ §34.1 point 2: no picture from a guess: drawable only when both fighters have approved sheets (likeness on); an unseen killer or a character's own hand is words, for now",
+    /const ready = !!legendKiller && imagesEnabled\(\) && hasFeature\(profile, "likeness"\) && !!filedSheet\("sheet", victimId\)\?\.image && !!filedSheet\("sheet", legendKiller\.id\)\?\.image;/.test(A)
+    && /const legendKiller = !unseen && !fell\?\.byCharacter && killerId \?/.test(A) && /\(n\?\.kind === "death" && known\(n\.victimId\) && !!deathSceneOf\(n\)\?\.state\)/.test(A));
+  check("§648: ⛔ …and it is one picture: no redraw, no second try, never kept as somebody's look",
+    /regen: img\.shared \? null : \{/.test(A) && /\.\.\.\(img\.shared \? \{ lookOnly: true \} : \{\}\)/.test(A) && /if \(killer && !img\.shared\) lookOverFight\(/.test(A)
+    && /if \(!img\?\.url\) \{ b\.title = img\?\.why \|\|/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

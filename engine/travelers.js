@@ -39,7 +39,7 @@ import { walkingDays } from "./worldmap.js";   // CCODE-367: a community is not 
  *  far along they are. ⚠️ NEVER where they are standing, what they carry, who they are bonded to, or anything
  *  else from the save. The save is theirs; the ledger is what the world saw; this card is only the key that
  *  joins a spoken name to the second. */
-export function travelerCard(character, { playerKey = null, now = Date.now(), where = null } = {}) {
+export function travelerCard(character, { playerKey = null, now = Date.now(), where = null, rating = null } = {}) {
   if (!character?.id || !String(character?.name || "").trim()) return null;
   const card = {
     id: String(character.id),
@@ -53,6 +53,8 @@ export function travelerCard(character, { playerKey = null, now = Date.now(), wh
   // ⛔ PRONOUNS ONLY WHEN SOMEONE SAID THEM. A player's character carries no pronoun field today, and the
   // SNG-594 rule stands: a person's pronouns are not the engine's to derive.
   if (character.pronouns) card.pronouns = String(character.pronouns);
+  // ⛔ CCODE-963 (§29): and the rating this player's profile allows, so a picture everybody keeps can be drawn at the lowest of them
+  if (rating) card.rating = String(rating);
   // ⛔ CCODE-359 — AND WHERE THEY ARE, at the grain a meeting needs. Erik: "Silas is about to come back to Millbrook to check on
   // everything - it would be great to have Adelheid and he meet." ⚠️ This reverses SNG-595's "no position" on his word: two
   // people cannot meet if neither world knows the other is there. A community and a place — never coordinates, never a route.
@@ -227,7 +229,7 @@ export function travelersHereForGM(index, { character = null, where = null, now 
 export function cardChanged(prev, next, { now = Date.now(), refreshMs = PRESENCE_REFRESH_MS } = {}) {
   if (!next) return false;
   if (!prev) return true;
-  if (["name", "playerKey", "level", "origin", "background", "pronouns"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;
+  if (["name", "playerKey", "level", "origin", "background", "pronouns", "rating"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;   // CCODE-963: a rating too
   // ⛔ CCODE-359: a move is a change; so is a presence that has gone stale while its player is still here, playing.
   if ((prev.where?.locationId ?? null) !== (next.where?.locationId ?? null) || meetKey(prev.where) !== meetKey(next.where)) return true;
   if (!!prev.where?.place !== !!next.where?.place) return true;   // CCODE-909: a card that now carries its place goes up at once, not in six hours

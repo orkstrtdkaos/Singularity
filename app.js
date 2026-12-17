@@ -156,7 +156,7 @@ import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays,
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
-import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
+import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey, sharedRatingFloor } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
 import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.11";
+const APP_VERSION = "2.40.12";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1811,9 +1811,10 @@ function fightOf(item) {
   return { victim: filed(victim), killer: filed(killer), ability: craft ? fullCatalog()[craft] || null : null, place: at?.name || "", placeLook: at ? at.appearance || at.descriptionSeed || "" : "", outcome: it.kind === "death" ? "killed" : it.outcome || "wounded", said: told.text || "", strike: told.strike || null };
 }
 /** …drawn, from their reference pictures when `sheets`. The words are written once for a fight and kept with the save; the floors come after them, as for every picture. `attempt`: another go at it. `again`: the first go missed, so the moment is said twice. `beat`: the player's own words for the moment. */
-async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sheets = false } = {}) {
+async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sheets = false, ratingLevel = null } = {}) {
   const made = await composeBattle(fight, { key, cache: (character.promptCompositions = character.promptCompositions || {}) });
-  const floor = w => sanitizeImagePrompt(w, { ratingLevel: viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) }), scene = beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene;
+  // CCODE-963: a shared scene is cleaned to the shared floor (`ratingLevel`), not this viewer's
+  const floor = w => sanitizeImagePrompt(w, { ratingLevel: ratingLevel ?? viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) }), scene = beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene;
   if (sheets && hasFeature(profile, "likeness")) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
   const prompt = floor(again || beat ? battleWords(scene, made.facts, { again }) : made.prompt);
   return { url: imageURLFor("battle", prompt, attempt ? `${key}#r${attempt}` : key), prompt, made };
@@ -2094,12 +2095,52 @@ async function lookOverFight(item, key, onAnother = null) {
   } catch (err) { console.warn("[battle] not looked over:", err?.message); } finally { _lookingOver.delete(key); }
 }
 
+/** ⛔ CCODE-963 (spec §29, Aevi's §34.1 point 2; Erik ruled 12-16): A LEGEND'S DEATH HAS ONE SCENE, DRAWN ONCE, KEPT FOR EVERYONE.
+ *  Keyed on who died, who killed them and the day (`deathSceneKey`), and kept in the world's canon beside the approved sheets
+ *  (`pushCanonLook`, kind "deathScene"). Drawn at the lowest rating any player in the shared world holds, from the two fighters'
+ *  approved sheets and nothing else: "a picture everybody keeps is not drawn from a guess". It is never redrawn upward.
+ *  → "kept" (there is one), "drawable" (both sheets approved, pictures on, likeness on), or null (words only, for now). */
+function deathSceneOf(n) {
+  const victimId = n?.victimId || n?.loserId || null;
+  if (!victimId) return null;
+  const rec = character?.worldState?.epicStatus?.[victimId] || null, fell = rec?.fell || null;
+  const unseen = !!(fell?.unseen || n.unseen);
+  const killerId = fell?.killerId || rec?.killedBy || n.killerId || n.winnerId || null;
+  const key = deathSceneKey({ victimId, killerId, day: fell?.day ?? rec?.diedWorldDay ?? n.worldDay ?? null, unseen });
+  const kept = key ? canonLookOf("deathScene", key) : null;
+  if (kept?.image) return { key, kept, state: "kept" };
+  // ⛑ a killer nobody saw, or a character's own hand, has no second approved sheet to draw from: words only, for now
+  const legendKiller = !unseen && !fell?.byCharacter && killerId ? (worldRoster(character.worldState || {}, CONTENT) || []).find(f => f.id === killerId) : null;
+  const ready = !!legendKiller && imagesEnabled() && hasFeature(profile, "likeness") && !!filedSheet("sheet", victimId)?.image && !!filedSheet("sheet", legendKiller.id)?.image;
+  return { key, kept: null, state: ready ? "drawable" : null, killerId: legendKiller?.id || null };
+}
+async function sharedDeathScene(item) {
+  const s = deathSceneOf(item);
+  if (!s?.state) return { why: "This death is told in words: its picture is drawn once, for everyone, when both have approved sheets." };
+  if (s.state === "kept") {
+    const at = RATING_LEVEL[s.kept.rating];
+    if (at != null && at > viewerRatingLevel()) return { why: "This death's picture was drawn for everyone at a rating this profile doesn't allow; the card tells it." };
+    return { url: s.kept.image, prompt: s.kept.drawnFrom || "", kind: "battle", key: s.key, shared: true };
+  }
+  const fight = fightOf({ ...item, killerId: s.killerId, winnerId: s.killerId, outcome: "killed" });
+  if (!fight) return { why: "This death is told in words." };
+  const floorName = sharedRatingFloor(sharedTravelers?.index?.travelers || {}, ratingCeilingNow());
+  const drawn = await drawFight(fight, s.key, { sheets: true, ratingLevel: RATING_LEVEL[floorName] });
+  if (!drawn?.url) return { why: "This death is told in words: its picture is drawn once, for everyone, when both have approved sheets." };
+  const put = await pushCanonLook({ entityId: s.key, kind: "deathScene", authored: true, url: drawn.url, by: character.name || null,
+    worldDay: absoluteWorldDay(), drawnFrom: drawn.prompt || null, rating: floorName });
+  if (put?.ok && put.look) sharedCanonLooks = { ...(sharedCanonLooks || {}), [lookKey("deathScene", s.key)]: put.look };
+  notePromptFor(drawn.url, drawn.prompt);
+  return { url: drawn.url, prompt: drawn.prompt, kind: "battle", key: s.key, shared: true };
+}
+
 async function battleImageFor(item) {
   // ⛔ SNG-431 §3: A CLASH IS A FIGHT TOO. This refused anything that was not a death, which was correct
   // when a death was the only news item carrying ids — and is the reason Aevi could write "every fight on
   // Erik's screen" is one of the three that could not be opened. The loser stands where the victim did and
   // the winner where the killer did; the OUTCOME is what changes the picture, and it is in the prompt now.
   if (!item || !imagesEnabled()) return null;
+  if (item.kind === "death") return sharedDeathScene(item);   // ⛔ CCODE-963: a death's scene is the world's, not this player's
   const isDeath = item.kind === "death";
   const outcome = isDeath ? "killed" : (item.outcome || null);
   if (!isDeath && !(item.kind === "clash" && outcome)) return null;
@@ -8711,7 +8752,7 @@ function newsBodyHtml(list, { sectioned = true, keepOrder = false } = {}) {
       return null;
     };
     const canSee = (n) => imagesEnabled() && (
-      (n?.kind === "death" && known(n.victimId)) ||
+      (n?.kind === "death" && known(n.victimId) && !!deathSceneOf(n)?.state) ||   // CCODE-963: a death opens only onto its one shared scene
       (n?.kind === "clash" && known(n.winnerId) && known(n.loserId)));
     const cue = (n) => n.kind === "death" ? (n.killerId ? "⚔ see the battle" : "☠ see the end")
       : n.outcome === "stalemate" ? "⚔ see where they met" : "⚔ see the fight";
@@ -8779,20 +8820,22 @@ function wireBattleNews(root) {
     const was = b.title; b.title = "Drawing…";
     const img = await battleImageFor(item);
     b.title = was;
-    if (!img) { b.title = "There is no picture for this one — the figure is not on the roster."; return; }
+    if (!img?.url) { b.title = img?.why || "There is no picture for this one — the figure is not on the roster."; return; }   // CCODE-963: and says why
     const roster = worldRoster(character.worldState || {}, CONTENT) || [];
     const victim = roster.find(f => f.id === (item.victimId || item.loserId));
     const killer = (item.killerId || item.winnerId) ? roster.find(f => f.id === (item.killerId || item.winnerId)) : null;
     const page = (p, note = "", sheets = false) => ({
       url: p.url, prompt: p.prompt, note,
       caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome, { told: character.promptCompositions?.[`battle:${img.key}`]?.caption, said: item.text }),
-      regen: { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt, ...(sheets ? { sheets } : {}) }
+      // ⛔ CCODE-963: a shared death scene is one picture for everyone: no redraw, no second try, never kept as somebody's look
+      regen: img.shared ? null : { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt, ...(sheets ? { sheets } : {}) },
+      ...(img.shared ? { lookOnly: true } : {})
     });
     // CCODE-829: the other try at it, when there was one, is an arrow away
     const box = openLightbox([page(img), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
-    if (killer) lookOverFight(item, img.key, two => box?.add(page(two, "a second try"), "there is a second try, one arrow on"));
+    if (killer && !img.shared) lookOverFight(item, img.key, two => box?.add(page(two, "a second try"), "there is a second try, one arrow on"));
     // CCODE-834: the same fight from the sheets of the two in it, beside the one the game drew, until Erik has judged them
-    const fight = killer && isDev() ? fightOf(item) : null, from = fight ? await drawFight(fight, img.key, { sheets: true }) : null;
+    const fight = killer && isDev() && !img.shared ? fightOf(item) : null, from = fight ? await drawFight(fight, img.key, { sheets: true }) : null;
     if (from) box?.add(page(from, "drawn from their reference pictures", true), "the same fight from their reference pictures is one arrow on");
   };
 }

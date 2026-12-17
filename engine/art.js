@@ -1186,7 +1186,7 @@ export function lookFor(subjectId, { mine = null, canon = null, authored = null,
  *  ⛑ AND IT STAMPS THE DAY. SNG-402 asked for this and it was never built: a person who is maimed, ages, or
  *  is raised as an Afterling should not keep a look locked before it happened — so a stale look is FINDABLE
  *  rather than permanent. */
-export function canonLookRecord(entity, { url = null, appearance = null, by = null, worldDay = null, style = null, drawnFrom = null, ownWords = null, where = null } = {}) {
+export function canonLookRecord(entity, { url = null, appearance = null, by = null, worldDay = null, style = null, drawnFrom = null, ownWords = null, where = null, rating = null } = {}) {
   if (!entity || typeof entity !== "object") return null;
   const u = typeof url === "string" && url.trim() ? url.trim() : null;
   const words = typeof appearance === "string" && appearance.trim() ? appearance.trim() : null;
@@ -1204,6 +1204,7 @@ export function canonLookRecord(entity, { url = null, appearance = null, by = nu
   // approved, so a record that changes later still says so; `ownWords` are words changed for this picture only. A picture approved without them carries none of an older one's.
   if (u) {
     out.image = u;
+    if (typeof rating === "string" && rating) out.rating = rating; else delete out.rating;   // ⛔ CCODE-963 (§29): a shared death scene carries the rating it was drawn at
     if (typeof drawnFrom === "string" && drawnFrom) out.drawnFrom = drawnFrom; else delete out.drawnFrom;
     if (ownWords && typeof ownWords === "object" && typeof ownWords.line === "string" && ownWords.line.trim()) out.ownWords = { line: ownWords.line.trim(), ...(typeof ownWords.style === "string" && ownWords.style.trim() ? { style: ownWords.style.trim() } : {}), ...(typeof ownWords.where === "string" && ownWords.where.trim() ? { where: ownWords.where.trim() } : {}) }; else delete out.ownWords;
   }

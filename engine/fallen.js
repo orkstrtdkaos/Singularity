@@ -13,11 +13,12 @@
  * §33.7's two halves (what it cost, and what it means for you) plug in below the card later.
  *
  * PURE. Reads the records and the names it is handed; writes nothing; draws nothing. The shared picture is CCODE-963's.
- * API: fellWhere · deathCardOf · deathCardHtml · fallenOf · fallenHtml · deathsFirst · fallenMarks · legendOfPerson
+ * API: fellWhere · deathCardOf · deathCardHtml · fallenOf · fallenHtml · deathsFirst · fallenMarks · legendOfPerson · deathSceneKey · sharedRatingFloor
  * NEVER: names an unseen killer; prints a raw id where a name belongs; puts a marker on anything but a real location. */
 import { deathStandingFor } from "./death.js";
 import { bareName } from "./npcs.js";
 import { normName } from "./namematch.js";
+import { RATING_ORDER, RATING_LEVEL } from "./playerprofile.js";
 
 const say = (v) => (v == null ? "" : String(v));
 const isId = (s) => /^[a-z0-9]+(?:[_-][a-z0-9]+)+$/.test(String(s || ""));
@@ -116,4 +117,22 @@ export function legendOfPerson(n, roster = []) {
   const want = normName(bareName(n.trueName || n.name || ""));
   if (!want || want.length < 3) return null;
   return (roster || []).find(f => f?.name && normName(bareName(f.name)) === want) || null;
+}
+
+/** ⛔ CCODE-963 (§29, Aevi's §34.1 points 1 and 2) — ONE DEATH, ONE SCENE, FOR EVERYONE. The key is who died, who killed them and the day,
+ *  and never the craft (each world named a different craft for one death, so each looked for a different "shared" picture). A killer
+ *  nobody saw keys as "unseen", so the key never carries the name either. */
+export function deathSceneKey({ victimId = null, killerId = null, day = null, unseen = false } = {}) {
+  if (!victimId) return null;
+  return `death:${victimId}:${unseen ? "unseen" : (killerId || "none")}:${day ?? "?"}`;
+}
+
+/** ⛔ CCODE-963 (Erik ruled 12-16: "yes to all three"; §34.1 point 2) — THE RATING A SHARED PICTURE IS DRAWN AT: the lowest any player in
+ *  the shared world holds, read from the travellers' cards (each carries its profile's rating) and this player's own. ⛑ ON THE SAFE
+ *  SIDE: a card that says no rating (a game from before this) counts as the lowest rating there is, until that player's game says. */
+export function sharedRatingFloor(travelers = {}, own = null) {
+  const lowest = RATING_ORDER[0];
+  const levels = [own, ...Object.values(travelers || {}).map(c => (c && typeof c === "object" ? (c.rating || lowest) : null))]
+    .filter(r => r && RATING_LEVEL[r] != null).map(r => RATING_LEVEL[r]);
+  return levels.length ? RATING_ORDER[Math.min(...levels)] : lowest;
 }

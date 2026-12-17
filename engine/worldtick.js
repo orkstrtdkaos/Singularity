@@ -15,6 +15,7 @@ import { canonLookRecord } from "./art.js";   // SNG-576: the shared look, shape
 import { advanceSeeking } from "./seeking.js"; // CCODE-222: a reason for the engine to bring someone to you
 import { battleRound, synthesizeOpponentSheet } from "./skill_battle.js";   // CCODE-113: an arc is CONTESTED with the same dice the player rolls
 import { applyNpcUpdates } from "./npcs.js";
+import { ratingCeiling } from "./playerprofile.js";   // CCODE-963 (§29): the rating a traveller's card carries
 import { movedBecause } from "./npcgrown.js";   // CCODE-838
 import { presentOf } from "./witness.js";   // CCODE-812: who is here
 import { awayOnJob, takenByOthers } from "./jobstate.js";
@@ -1528,7 +1529,7 @@ export async function syncTravelers({ character, profile = null, now = new Date(
     let where = locations ? whereOf(character, locations, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() }) : null;
     const prevCard = remote?.travelers?.[character.id] || null;
     if (where && prevCard?.where && meetKey(prevCard.where) === meetKey(where) && prevCard.where.sinceWorldDay != null) where = { ...where, sinceWorldDay: prevCard.where.sinceWorldDay };
-    const card = travelerCard(character, { playerKey: profile?.playerKey || null, now: +new Date(now), where });
+    const card = travelerCard(character, { playerKey: profile?.playerKey || null, now: +new Date(now), where, rating: profile ? ratingCeiling(profile) : null });   // CCODE-963
     if (card && cardChanged(prevCard, card, { now: +new Date(now) })) {
       let merged = null;
       await pushMergedFile(TRAVELERS_PATH, (r) => (merged = mergeTravelerCard(r, card)), `travelers: ${card.name}`);
@@ -1717,7 +1718,7 @@ const CANON_PATH = (region = "valley") => `world/canon/${region}.json`;
  *  in. A subject the store has never heard of returns `{ ok: false }` and says why.
  *
  *  ⛑ Best-effort and never throws: a picture is never worth breaking a turn for. */
-export async function pushCanonLook({ entityId, url = null, appearance = null, by = null, worldDay = null, region = "valley", kind = null, authored = false, style = null, drawnFrom = null, ownWords = null, place = null } = {}) {
+export async function pushCanonLook({ entityId, url = null, appearance = null, by = null, worldDay = null, region = "valley", kind = null, authored = false, style = null, drawnFrom = null, ownWords = null, place = null, rating = null } = {}) {
   if (!syncEnabled()) return { ok: false, why: "sync is off — a canon look needs the shared world" };
   const id = String(entityId || "").trim();
   if (!id) return { ok: false, why: "nothing named" };
@@ -1726,7 +1727,7 @@ export async function pushCanonLook({ entityId, url = null, appearance = null, b
     await pushMergedFile(CANON_PATH(region), (remote) => {
       // ⛔ CCODE-422: the decision is `applyCanonLook`'s — an entity the world promoted, or an AUTHORED subject's look in `store.looks`
       const r = applyCanonLook(ensureCanonStore(remote || {}, region), { entityId: id, kind, authored },
-        (base) => canonLookRecord(base, { url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place }));   // CCODE-867: a craft's own place
+        (base) => canonLookRecord(base, { url, appearance, by, worldDay, style, drawnFrom, ownWords, where: place, rating }));   // CCODE-867: a craft's own place · CCODE-963: the rating a shared picture was drawn at
       if (r.missing) { missing = true; return null; }          // ⚠️ returning null aborts the write cleanly
       landed = r.landed; where = r.where;
       return r.store;

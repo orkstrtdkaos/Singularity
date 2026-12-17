@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–67; last 2026-12-17 00:50 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–67; last 2026-12-17 00:40 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,10 +71,11 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ⬜ Not yet seen live |
+| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen (F395, F396, F397) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168).** The other 34 suites are green; looked at headless at 1264, 768 and 390 px. The next run brings it up to date and merges it once main is green |
+| main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ◐ S67, live: the dark tick boxes ✅; ⬜ the news staying after a tick |
 | 2.40.13, 2.40.14 | CCODE-964, 965: pictures say what is there and how tall people are; a place is painted the way its people paint | ⬜ Pictures are off in these runs. The eight painters are Aevi's to write (C) |
 | 2.40.12 | CCODE-963: a legend's death has one picture, for everyone | ⬜ Needs a real death, with pictures on |
-| 2.40.10, 2.40.11 | CCODE-961, 962: a legend's death is a card, first in the news; The World lists the fallen; the map marks where | ◐ S67, headless on Maren's save with three deaths put on it, at 1264, 768 and 390 px: the card, the order, a killer nobody saw, "fell in" and "fell at", "the way back is sealed" ✅; F395 and F397 fixed. ⬜ A real death, and one in play. ❌ The region map has no mark (P165) |
+| 2.40.10, 2.40.11 | CCODE-961, 962: a legend's death is a card, first in the news; The World lists the fallen; the map marks where | ◐ S67, headless on Maren's save with three deaths put on it, at 1264, 768 and 390 px: the card, the order, a killer nobody saw, "fell in" and "fell at", "the way back is sealed" ✅; F395 and F397 fixed on PR #56. ⬜ A real death, and one in play. ❌ The region map has no mark (P165) |
 | 2.40.9 | CCODE-960: what comes first (§30): the romance gate is called; a second kindness carried to the next day; a threat carried out is not a word kept | ◐ S67, live: "you kept your word" warmed Corvane and Sol once each ✅. ⬜ The gate, a second kindness, a threat: none came up |
 | 2.40.8 | CCODE-946 to 952: one game tells a party's scene; arrivals; names once; the scene's own stored prompt; Recall | ⬜ Needs a party at a table (the live session's) |
 | 2.40.2, 2.40.5 | CCODE-945, 948: Last Gift | ⬜ Needs somebody newly dead and the craft; nobody here has it |
@@ -363,8 +364,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
-**From Session 67 (2.40.14, Maren); details in the log, rows P164 to P167:**
-- **P164 / F392 (P1; first; journeys and money):** a horse hired and paid for in the story never reaches the road card, and the 13 scrip are gone. The storyteller doesn't send `passageOps`, and nothing notices. Done when the two beats, replayed, leave the card on the mare at 9.6 days, with nothing more to pay.
+**From Session 67 (2.40.14, Maren); details in the log, rows P164 to P168:**
+- **P168 / F398 (P1; before anything else; tests):** main's tests are red since 00:21. CCODE-963 put a `rating` on the traveller card, and §245's list of allowed fields doesn't have it; Maren's card was the first to go up. Done when main is green. **PR #56 is waiting on it.**
+- **P164 / F392 (P1; journeys and money):** a horse hired and paid for in the story never reaches the road card, and the 13 scrip are gone. The storyteller doesn't send `passageOps`, and nothing notices. Done when the two beats, replayed, leave the card on the mare at 9.6 days, with nothing more to pay.
 - **P165 / F397 (P3; maps):** the region map, the one that opens first, has no mark where a legend fell.
 - **P166 / F393 (P3; items):** a supper shared out and eaten in the story is still in the pack.
 - **P167 / F394 (P3; time):** "until the light goes" ends at "afternoon".

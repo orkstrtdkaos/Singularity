@@ -111,11 +111,7 @@ pw = json.load(open(os.path.join(root, "content/packs/valley/powers.json"))); pw
 cm = next((x for x in pw if x.get("id") == "power_council_of_mavens"), None)
 if cm: cp.append({"id": "council", "n": cm["name"], "say": first(cm.get("plainly"))})
 out["crossing"]["places"] = cp
-# what stands past the end of a plate. The Precursors are named people in the files. The other four are not known to anyone in the Valley,
-# so the prototype is given only WHERE something stands, read from the generator of docs/GREAT_FIGURES.md, and never who.
-sov = re.findall(r"Sovereign — (\w+)", open(os.path.join(root, "po/tools/great_figures.cjs")).read())
-pole = {t["pole"]: t["id"] for t in d["traditions"]}; pole["span"] = pole.get("space")
-out["veils"] = sorted({pole[w.lower()] for w in sov if pole.get(w.lower())})
+# what stands past the end of every plate is a mystery; the prototype is given nothing about any of them (it used to read which poles, and no longer does)
 for c in d["crafts"]:
     p = re.sub(r"\s+", " ", c.get("plainly") or "")
     out["crafts"].append({"id": c["id"], "n": c["name"], "t": c["tier"], "tr": c["tradition"], "f": c["fam"], "at": c.get("learnedAt"), "fn": c.get("fns") or [], "p": p[:220] + ("…" if len(p) > 220 else "")})

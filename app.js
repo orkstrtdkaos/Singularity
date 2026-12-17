@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.2";
+const APP_VERSION = "2.44.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1823,7 +1823,9 @@ async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sh
   const made = await composeBattle(fight, { key, cache: (character.promptCompositions = character.promptCompositions || {}) });
   // CCODE-963: a shared scene is cleaned to the shared floor (`ratingLevel`), not this viewer's
   const floor = w => sanitizeImagePrompt(w, { ratingLevel: ratingLevel ?? viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) }), scene = beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene;
-  if (sheets && hasFeature(profile, "likeness")) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
+  // ⛔ CCODE-1101 (Q56): with no place on the record, the painter is given the loser's home for ground (in words only: no caption names a place it guessed)
+  const hl = made.facts?.place ? null : [fight.victim, fight.killer].map(x => CONTENT.locations?.[x?.homeLocation]).find(Boolean), home = hl ? hl.appearance || hl.descriptionSeed || "" : "";
+  if (sheets && hasFeature(profile, "likeness")) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor, home });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
   const prompt = floor(again || beat ? battleWords(scene, made.facts, { again }) : made.prompt);
   return { url: imageURLFor("battle", prompt, attempt ? `${key}#r${attempt}` : key), prompt, made };
 }

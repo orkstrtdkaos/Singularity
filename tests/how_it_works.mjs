@@ -42881,7 +42881,7 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
   check("§514: the player's own words change the moment, and who the two are stays", /beat: describe \|\| ""/.test(redraw) && /beat: inLooks\(beat, made\.facts\)/.test(fn("drawFight")));
   check("§514: ⛔ the first picture is never taken away (CCODE-198): the second goes in beside it, and one the player kept is nobody's to judge", /keepsFor\(\{ kind: "battle", subjectId: key \}\)\.length\) return;/.test(over) && /rec\.other = better \? \{ url: rec\.url, prompt: rec\.prompt \}/.test(over) && !/forgetImageUrl|swapImageUrl|discard/.test(over));
   check("§514: one more go and no more", (over.match(/drawFight\(/g) || []).length === 1 && /rec\.looked\b/.test(over) && /_lookingOver\.has\(key\)/.test(over));
-  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: (?:ratingLevel \?\? )?viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn
+  check("§514: the floors are on every fight, and a child in it on either side sets them", (d => /const floor = w => sanitizeImagePrompt\(w, \{ ratingLevel: (?:ratingLevel \?\? )?viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(d) && /if \(sheets(?: && hasFeature\(profile, "likeness"\))?\) return fightFromSheets\([^;]*, floor(?:, home)? \}\);/.test(d) && /const prompt = floor\(/.test(d))(fn("drawFight")));   // CCODE-834: …both ways a fight is drawn · CCODE-1101: with a home for ground
   check("§514: the GM's own pictures of a fight are one instant too", /A fight is one instant of it: who does what to whom, where it lands, and what the power looks like\./.test(gm));
 }
 
@@ -49490,6 +49490,29 @@ console.log("\n── §735 · the line says who else it touches (CCODE-1100) �
     PA.freshenMember(scene, usnea, [], null, [], sh).party[0].sheet?.crafts?.length === sh.crafts.length && (A.match(/whatIDo\(\), myAuras999\(\), mySheet1100\(\)\)\)/g) || []).length === 3
     && /const said = about && party\.length > 1 \? othersSaid\(othersMoved\(about, x\.sources, party, character\.id, fullCatalog\(\)/.test(A) && /\$\{said \? ` \$\{esc\(said\)\}` : ""\}/.test(A)
     && /esc\(hereSaidWith\(auraHere\(src, crafts, character, x\.sources, x\), moved\)\)/.test(A));
+}
+
+/* ═════ §736 — A FIGHT DRAWN FROM SHEETS KEEPS ITS PLACE AND BOTH POWERS (CCODE-1101; Q56, Erik 12-17 10:32 and 10:52) ═════
+ * Erik, on two pictures of one fight: "the second one shows the fight better. still... this is getting better!" The sheet-drawn one came out on a black void
+ * (the power's picture is drawn on plain dark ground, and the painter carried it in) and the loser's power was gone. */
+console.log("\n── §736 · a sheet-drawn fight keeps its place and both powers (CCODE-1101) ──");
+{
+  const S = await import("../engine/sheets.js"), B = await import("../engine/battlescene.js"), A = rd("app.js");
+  const king = { id: "hk", name: "The Hollow King", look: "a tall narrow man in a cracked crown" }, sae = { id: "sae", name: "Saehara", look: "a strong woman with a round shield" };
+  const scene = { beat: "the tall narrow man drives his blade at her chest", stand: "close", power: "shadow rushing in", answer: "white smoke pouring from her hair", cost: "the ground cracked" };
+  const at = B.battleFacts({ victim: sae, killer: king, outcome: "wounded", place: "The Great Coliseum", placeLook: "a vast sand floor ringed by stone tiers under a hot white sky" });
+  const nowhere = B.battleFacts({ victim: sae, killer: king, outcome: "wounded" });
+  const w1 = S.sheetFightWords(scene, at, { power: true }), w2 = S.sheetFightWords(scene, nowhere, { power: true, home: "a mossy terrace of hanging gardens above the clouds" }), w3 = S.sheetFightWords(scene, nowhere, { power: true });
+  check("§736: ⛔ the place is always said: the record's, with how it looks; else the ground the app hands over; else open ground under a real sky",
+    /Behind them, The Great Coliseum \(a vast sand floor ringed by stone tiers under a hot white sky\)/.test(w1) && /Behind them, a mossy terrace of hanging gardens above the clouds/.test(w2) && /Behind them, open ground under a real sky/.test(w3), [w1, w2, w3]);
+  check("§736: ⛔ with the power's picture in, the ground and light are said to be the place's, not image 3's dark ground; without it, nothing is said of image 3",
+    [w1, w2, w3].every(w => /The ground under them and the light on them are that place's, not the plain dark ground of image 3/.test(w)) && !/image 3/.test(S.sheetFightWords(scene, at, { power: false })));
+  check("§736: ⛔ the loser's power goes in as a short line of words, and the references stay at three (two figures, the winner's power)",
+    /The power of the strong woman answers it: white smoke pouring from her hair/i.test(w1) && !/answers it/.test(S.sheetFightWords({ ...scene, answer: "" }, at, { power: true }))
+    && (u => (u.match(/[?&]ref=/g) || []).length <= 3)(S.fightFromSheets({ scene, facts: at }, (k, id) => ({ image: `https://x/${k}/${id}#k=${"a".repeat(40)}` }), { key: "t" })?.url || ""), w1);
+  check("§736: ⛔ in play: with no place on the record the painter gets the loser's home, the winner's after it, in words only (the caption is never told a place it guessed)",
+    /const hl = made\.facts\?\.place \? null : \[fight\.victim, fight\.killer\]\.map\(x => CONTENT\.locations\?\.\[x\?\.homeLocation\]\)\.find\(Boolean\), home = hl \? hl\.appearance \|\| hl\.descriptionSeed \|\| "" : "";/.test(A)
+    && /return fightFromSheets\(\{ \.\.\.made, scene \}, filedSheet, \{ key: attempt \? `\$\{key\}#r\$\{attempt\}` : key, floor, home \}\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

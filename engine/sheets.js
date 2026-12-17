@@ -144,18 +144,25 @@ export const refOf = refKeyOf;   // CCODE-986: one reader of a picture's key, in
 export const personFig = (p) => (p?.id ? { ...p, id: `npc-${p.id}`, look: p.look || p.appearance || p.form || "a person" } : null);
 export const withKey = (url, key) => (/^[0-9a-f]{40}$/.test(String(key || "")) ? `${String(url).split("#")[0]}#k=${key}` : String(url).split("#")[0]);
 
-/** THE WORDS OF A FIGHT DRAWN FROM SHEETS: who is in which picture, and the moment. No clothes, no heights, no colours. Pure. */
-export function sheetFightWords(scene, f, { power = false } = {}) {
+const clip = (s, n) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return (t.length <= n ? t : t.slice(0, Math.max(t.lastIndexOf(" ", n), 1))).replace(/[\s.;,…]+$/, ""); };
+/** THE WORDS OF A FIGHT DRAWN FROM SHEETS: who is in which picture, and the moment. No clothes, no heights, no colours. Pure.
+ *  ⛔ CCODE-1101 (Q56, Erik 12-17 10:32 and 10:52, on two pictures of one fight: "the second one shows the fight better"): it came out on a black void, because the
+ *  power's picture is drawn on plain dark ground and the painter carried that ground into the fight; and the loser's power was gone. So a place is always said
+ *  (the record's, else `home`, else open ground), the ground and light are said to be its and not image 3's, and the other's power goes in as words. */
+export function sheetFightWords(scene, f, { power = false, home = "" } = {}) {
   const who = (x, n) => (shortLook(f.a.look) === shortLook(f.b.look) ? `the ${x.bodies > 1 ? "people" : "person"} of image ${n}` : shortLook(x.look)), a = who(f.a, 1), b = who(f.b, 2);
   const is = (x, n, w) => (w.startsWith("the p") ? "" : `${up(w)} ${x.bodies > 1 ? "are the people" : "is the person"} in image ${n}`);
   return [is(f.a, 1, a), is(f.b, 2, b), "One painting of them fighting, at the instant it is decided, close together, each with exactly the body from their own picture, and the faces, clothes and weapons from it",   // §32: never "seen whole", never "furious"
-    up(scene.beat), power ? `The power in image 3 pours from ${a} and reaches ${b}` : up(scene.power), up(scene.body), up(scene.faces), up(scene.stand), f.place ? `Behind them, ${f.place}` : "", up(scene.cost)].filter(Boolean).join(". ");
+    up(scene.beat), power ? `The power in image 3 pours from ${a} and reaches ${b}` : up(scene.power), scene.answer ? `The power of ${b} answers it: ${clip(scene.answer, 110)}` : "",
+    f.place ? `Behind them, ${f.place}${f.placeLook ? ` (${clip(f.placeLook, 90)})` : ""}` : home ? `Behind them, ${clip(home, 110)}` : power ? "Behind them, open ground under a real sky" : "",
+    power ? "The ground under them and the light on them are that place's, not the plain dark ground of image 3" : "",
+    up(scene.body), up(scene.faces), up(scene.stand), up(scene.cost)].filter(Boolean).join(". ");
 }
 /** The same fight, drawn from the approved sheets of the two in it. `made`: what `composeBattle` made. `filed(kind, id)`: the world's look. `floor`: the viewer's own rating, over the words.
  *  Null until both people have one. Pure. */
-export function fightFromSheets(made, filed, { key = "", floor = (w) => w } = {}) {
+export function fightFromSheets(made, filed, { key = "", floor = (w) => w, home = "" } = {}) {
   const f = made?.facts, at = (kind, x) => (x?.id ? filed(kind, x.id)?.image || null : null), a = at("sheet", f?.a), b = at("sheet", f?.b);
   if (!a || !b) return null;
-  const p = at("power", f.a), prompt = floor(sheetFightWords(made.scene, f, { power: !!p }));
+  const p = at("power", f.a), prompt = floor(sheetFightWords(made.scene, f, { power: !!p, home }));
   return { prompt, url: drawnFromURL(prompt, { width: 1024, height: 512, seedKey: `${key}#sheets`, refs: [a, b, p].filter(Boolean).map(refOf) }) };
 }

@@ -27,6 +27,19 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q56 · 🖼 2026-12-17 10:1x · PEOPLE ARE NEVER DRAWN FROM WORDS ALONE: NO PLAIN FIRST PICTURE FOR A FACE
+Told Erik: 2026-12-17 10:1x, in chat.
+Review: pending (yours first; issues to `po/REPLY_ccode_people_pictures.md`; if none, build it).
+- **Erik, 09:58:** *"we might want to look at what pollinations is doing... i notice its often the first image that pops up and it's never as good as the other methods. that's ok for some things - like generic settings and things that the player passes by - maybe some backpack items etc. but it's a waste for anything npc or player image related that needs details preserved."*
+- **What's happening (read from the code, 12-17):** `ensureImage` mints every kind through `imageURLFor` → `pictureURL`, the prompt-only address. On the art service that address goes **preserve-first**: it asks Pollinations' old cache for the exact address and keeps what comes back; on a miss it draws with `flux-1-schnell` from the words. Since CCODE-193's queue "only verifies", that plain picture is the one that stays, unless the player asks for more. The detail-keeping paths (FLUX.2 klein from references: `drawnFromURL`, `momentFromRefs`, the reference sheets in `sheets.js`) only run for moments with the likeness feature and for sheets. So a new NPC's or a player's first portrait is the weakest picture the game can make: either an old Pollinations image that happens to match the address, or schnell from words.
+- **The rule Erik asked for:** kinds that show **a person** (`character`, `npc`, a companion, and `moment`, `battle` or `death` with a person in it) are **never drawn from words alone**:
+  - the subject has a reference (a kept look, a canon look, a sheet): draw from it with FLUX.2 (`drawnFromURL`, up to four refs);
+  - it has none yet: draw its reference sheet first (FLUX.2 klein from words, `sheets.js`), then the portrait from the sheet; until then the tile shows the drawing placeholder, not a stand-in face;
+  - don't ask Pollinations' old cache for a **new** person address: it can't have one, and the answer is only ever an older, worse face.
+- **Unchanged:** `location`, `item`, `beast`, scene banners, and anything the player passes by keep the plain path (preserve first, schnell after). Erik: that's fine for them.
+- **Faces already kept don't change.** This is for new mints. A person already showing an old plain picture keeps it until the player regenerates it (SNG-401's re-roll), the way CCODE-455 promised a known face never changes.
+- **Done when:** (1) a new NPC's first portrait address carries `with=flux-2-klein-4b` and at least one `ref`, or is its sheet; (2) no person kind mints a plain `pictureURL`; (3) a location, an item and a beast still mint plain; (4) a person with a kept look keeps it; (5) the door's/art service's count of `preserved` answers for person keys made after the ship is zero.
+
 ### Q55 · 🧾 2026-12-17 09:5x · THE NIGHT'S RECORDED TELLINGS: MID-SCENE IS CLEAN; SCENE CHANGES ARE THE COST (2.39.57 checked in real play)
 Told Erik: 2026-12-17 09:5x, in chat.
 Review: pending (three small asks; yours first, issues to `po/REPLY_ccode_scene_order.md`).

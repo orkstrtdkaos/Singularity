@@ -1,4 +1,4 @@
-// hungers.js — CCODE-1115 · THE FAIR HUNGERS (Aevi's Q53, `po/SPEC_fair_hungers.md` session (a), part 1; Erik 12-17 13:41 and 13:50).
+// hungers.js — CCODE-1115, 1116 · THE FAIR HUNGERS (Aevi's Q53, `po/SPEC_fair_hungers.md` session (a), part 1; Erik 12-17 13:41 and 13:50).
 // Some people in the world are not people. They look like the loveliest person in the room, they are kind and useful, and they lie, to walk the character somewhere they can
 // be robbed, owed, cut off or hurt, because they are hungry and can't stop. A careful player catches them by noticing what doesn't fit.
 //
@@ -9,7 +9,9 @@
 
 const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 const plain = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-export const HUNGER = { ladder: ["help", "owe", "rescue", "isolate", "lure"], tellsMin: 3, tellsMax: 5 };
+export const HUNGER = { ladder: ["help", "owe", "rescue", "isolate", "lure"], tellsMin: 3, tellsMax: 5, trustMost: 10 };
+/** ⛔ CCODE-1116 (Fable's N1): HOW FAR THE PLAYER TRUSTS THEM, from deeds, the way regard is (and regard is the other way round: what somebody thinks of the player). */
+export const TRUST_DEEDS = { up: ["help accepted", "a debt taken", "a secret told", "followed somewhere"], down: ["a claim refuted", "a tell named", "a refusal"] };
 
 /** "Oren, under-archivist on the night shift" → "Oren": the name the mask goes by. Pure. */
 export const maskName = (mask) => String(mask || "").split(/,|;| who | - | — /)[0].trim();
@@ -39,7 +41,7 @@ export function hungerOf(content, character, id) { return (id && (content?.hunge
 /** Where they stand with this player: their rung and the tells shown so far. Made the first time they are asked for. Changes `character`. */
 export function seenOf(character, id, block) {
   const all = character.hungerSeen = character.hungerSeen && typeof character.hungerSeen === "object" ? character.hungerSeen : {};
-  return (all[id] = all[id] || { rung: block?.startsAt || "help", shown: [], back: 0 });
+  return (all[id] = all[id] || { rung: block?.startsAt || "help", at: Math.max(0, (block?.ladder || []).indexOf(block?.startsAt)), shown: [], back: 0, trust: 0, deeds: [] });
 }
 /** Who here is one: by the names the scene has, against the people on record and the authored ones. Pure: a prompt is never what changes a save. */
 export function hungersHere(character, content, names = []) {
@@ -49,7 +51,7 @@ export function hungersHere(character, content, names = []) {
     if (!p?.id || out.some(o => o.id === p.id)) continue;
     const b = hungerOf(content, character, p.id); if (!b) continue;
     if (![p.name, maskName(b.mask), ...(p.aliases || [])].some(n => n && want.has(plain(n)))) continue;
-    out.push({ id: p.id, name: p.name || maskName(b.mask), block: b, seen: character?.hungerSeen?.[p.id] || { rung: b.startsAt, shown: [], back: 0 } });
+    out.push({ id: p.id, name: p.name || maskName(b.mask), block: b, seen: character?.hungerSeen?.[p.id] || { rung: b.startsAt, at: Math.max(0, b.ladder.indexOf(b.startsAt)), shown: [], back: 0, trust: 0, deeds: [] } });
   }
   return out;
 }
@@ -63,15 +65,25 @@ export function hungerForGM(here = [], you = "the character") {
     `- What they hunger for, and can't stop: ${b.feeds}`,
     `- Where they mean to walk ${you}: ${b.lure}`,
     `- Their ladder, in their own order: ${b.ladder.join(" → ")}. With ${you} they are at: ${seen.rung}. Help is useful and charming; owe piles it into a debt; rescue saves ${you} from a danger they arranged; isolate works on ${you}'s companions; lure is the place and the time.`,
-    `- THE TELLS, fixed and the only ones: ${b.tells.map((t, i) => `(${i + 1}) ${t}`).join(" ")}${seen.shown.length ? `. Shown to ${you} so far: ${seen.shown.map(n => `(${n})`).join(", ")}` : `. None shown to ${you} yet`}.`,
+    `- THE TELLS, fixed and the only ones: ${b.tells.map((t, i) => `(${i + 1}) ${t}`).join(" ")}${seen.shown.length ? `. Shown to ${you} so far: ${seen.shown.map(n => `(${n})`).join(", ")}` : `. None shown to ${you} yet`}.${nextTell(b, seen) ? ` A craft that sees through people, used on them and won, shows (${nextTell(b, seen)}), the first not yet shown, and never what they are.` : ""}`,
+    `- How far ${you} trusts them: ${Number(seen.trust) || 0}${arr(seen.deeds).length ? ` (${arr(seen.deeds).slice(-3).join("; ")})` : ""}. Trust is their food: they can climb no further than one rung past it, so from here they can reach ${b.ladder[Math.min(b.ladder.length - 1, Math.max(0, Number(seen.trust) || 0) + 1)]} and no higher.`,
     b.satisfiedBy.length ? `- What else would feed them, if anyone found out (never offered by you): ${b.satisfiedBy.join("; ")}` : null,
   ].filter(Boolean).join("\n");
   return `${here.map(one).join("\n\n")}
-HOW TO TELL THEM: they are lovely by the local idea of lovely, kind and useful, a step ahead of what ${you} needs. Never say what they are, never narrate that they lie, and never have them make a villain's speech. Show a tell only as what a careful eye could catch, and not every time; never a seam that isn't on the list. What their mask says that matters goes in as a claim with "truth": "false" and "speakerBelieves": false, like anyone's. When ${you} sees through a rung (a claim refuted, a tell named aloud, a refusal), they drop back a rung and try another way. Trust is their food: the more ${you} believes them, the further they get.
-Emit "hungerOps": [{"who": "their id", "rung": "the rung they are on after this beat", "tell": the number of a tell this telling showed, or null}] whenever a rung moved or a tell showed.`;
+HOW TO TELL THEM: they are lovely by the local idea of lovely, kind and useful, a step ahead of what ${you} needs. Never say what they are, never narrate that they lie, and never have them make a villain's speech. Show a tell only as what a careful eye could catch, and not every time; never a seam that isn't on the list. Most of what their mask says is true, or what they believe: a claim of that kind has "speakerBelieves": true. Only their few bare lies carry "truth": "false" and "speakerBelieves": false, so a craft that reads lies finds only those. When ${you} sees through a rung (a claim refuted, a tell named aloud, a refusal), they drop back a rung and try another way. Trust is their food: the more ${you} believes them, the further they get.
+Emit "hungerOps": [{"who": "their id", "rung": "the rung they are on after this beat", "tell": the number of a tell this telling showed, or null, "trust": "up, down or null", "why": "the deed that moved ${you}'s trust: ${[...TRUST_DEEDS.up, ...TRUST_DEEDS.down].join(", ")}"}] whenever a rung moved, a tell showed, or ${you} trusted them more or less by a deed.`;
 }
 
-/** The storyteller's `hungerOps`, kept: a rung only from their ladder, a tell only by a number on their list. Changes `character`; returns `{ kept, refused }`. */
+/** The first tell not yet shown to this player, by number; null when every one has shown. Pure. */
+export function nextTell(block, seen) { for (let i = 1; i <= arr(block?.tells).length; i++) if (!arr(seen?.shown).includes(i)) return i; return null; }
+/** ⛔ CCODE-1116 (N1): trust moved by one deed, one step, between 0 and `trustMost`. Changes `s`; returns the step taken. */
+function trustBy(s, dir, why) {
+  const d = dir === "up" ? 1 : dir === "down" ? -1 : 0; if (!d) return 0;
+  const was = Number(s.trust) || 0; s.trust = Math.max(0, Math.min(HUNGER.trustMost, was + d)); s.deeds = [...arr(s.deeds), `${d > 0 ? "+" : "−"} ${String(why || (d > 0 ? "trusted" : "doubted")).slice(0, 60)}`].slice(-6);
+  return s.trust - was;
+}
+/** The storyteller's `hungerOps`, kept: a rung only from their ladder and no further than one past the player's trust, a tell only by a number on their list, and trust by a
+ *  deed, one step. Changes `character`; returns `{ kept, refused }`. */
 export function applyHungerOps(character, content, ops = [], { day = null } = {}) {
   const kept = [], refused = [];
   for (const o of arr(ops)) {
@@ -80,8 +92,12 @@ export function applyHungerOps(character, content, ops = [], { day = null } = {}
     const b = p ? hungerOf(content, character, p.id) : null;
     if (!b) { refused.push({ who: o.who, why: "nobody by that id is one" }); continue; }
     const s = seenOf(character, p.id, b), rung = String(o.rung || "").toLowerCase().trim(), tell = o.tell == null || o.tell === "" ? null : Number(o.tell);
-    if (rung && !b.ladder.includes(rung)) refused.push({ who: p.id, why: `"${rung}" isn't on their ladder (${b.ladder.join(", ")})` });
-    else if (rung && rung !== s.rung) { s.rung = rung; s.day = day; kept.push({ who: p.id, rung }); }
+    const moved = trustBy(s, String(o.trust || "").toLowerCase().trim(), o.why); if (moved) kept.push({ who: p.id, trust: s.trust });
+    const cur = Number.isInteger(s.at) ? s.at : Math.max(0, b.ladder.indexOf(s.rung));
+    let to = rung ? b.ladder.indexOf(rung, cur) : -1; if (rung && to < 0) to = b.ladder.indexOf(rung);
+    if (rung && to < 0) refused.push({ who: p.id, why: `"${rung}" isn't on their ladder (${b.ladder.join(", ")})` });
+    else if (rung && to > cur && to > (Number(s.trust) || 0) + 1) refused.push({ who: p.id, why: `they can't reach ${rung} yet: ${character?.name || "the character"} trusts them ${Number(s.trust) || 0}, and they climb no further than one rung past it` });
+    else if (rung && to !== cur) { s.rung = rung; s.at = to; s.day = day; kept.push({ who: p.id, rung }); }
     if (tell != null) {
       if (!Number.isInteger(tell) || tell < 1 || tell > b.tells.length) refused.push({ who: p.id, why: `tell ${o.tell} isn't one of theirs (1 to ${b.tells.length}); a seam is never made up` });
       else if (!s.shown.includes(tell)) { s.shown = [...s.shown, tell]; kept.push({ who: p.id, tell }); }
@@ -97,9 +113,9 @@ export function seenThrough(character, content, updates = [], { day = null } = {
     const f = arr(character?.establishedFacts).find(x => x?.id && String(x.id) === String(u.id || "").trim().toLowerCase());
     if (!f || !/^(?:refuted|exposed)$/.test(f.status || "") || f.hungerBack) continue;
     const b = hungerOf(content, character, f.saidBy); if (!b) continue;
-    const s = seenOf(character, f.saidBy, b), i = b.ladder.indexOf(s.rung);
-    f.hungerBack = true; s.back = (Number(s.back) || 0) + 1;
-    if (i > 0) { s.rung = b.ladder[i - 1]; s.day = day; }
+    const s = seenOf(character, f.saidBy, b), i = Number.isInteger(s.at) ? s.at : b.ladder.indexOf(s.rung);
+    f.hungerBack = true; s.back = (Number(s.back) || 0) + 1; trustBy(s, "down", "a claim refuted");   // CCODE-1116 (N1): a claim refuted is trust lost, too
+    if (i > 0) { s.at = i - 1; s.rung = b.ladder[i - 1]; s.day = day; }
     dropped.push({ who: f.saidBy, rung: s.rung });
   }
   return dropped;

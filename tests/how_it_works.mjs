@@ -49917,6 +49917,33 @@ console.log("\n── §750 · the Fair Hungers, part 1 (CCODE-1115) ──");
     !leak(c.npcRegistry.oren_of_the_stacks) && !leak({ ...c, hungerSeen: undefined, establishedFacts: undefined }) && H.maskName("Corisande, who greets guests") === "Corisande" && H.maskName("Master Quell, who lends") === "Master Quell");
 }
 
+/* ═════ §751 — THE FAIR HUNGERS, PART 2a: TRUST IS THE FOOD (CCODE-1116; Aevi's Q53, session (a); Fable's N1, N2, N3) ═════
+ * N1: regard is what somebody thinks of the character; nothing measured how far the PLAYER trusts a person. Now it is kept for a Fair Hunger, from deeds (help accepted, a debt
+ * taken, a secret told, followed somewhere; a claim refuted, a tell named, a refusal), and they climb no further than one rung past it. N2: most of the mask is what it believes,
+ * so a lie-reading craft finds only its few bare lies. N3: a reveal that wins shows the first tell not yet shown, never what they are. */
+console.log("\n── §751 · the Fair Hungers, part 2a: trust is the food (CCODE-1116) ──");
+{
+  const { loadContentHeadless: lch751 } = await import("./headless_content.mjs");
+  const C = await lch751(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js");
+  const c = { id: "c751", name: "Vell", npcRegistry: { oren_of_the_stacks: { id: "oren_of_the_stacks", name: "Oren", met: 2 } }, establishedFacts: [] };
+  const row = GR.GM_CONTEXT.find(r => r.key === "hungerDetail"), told = () => row.build({ character: c, CONTENT: C, sceneState: { npcsPresent: [{ name: "Oren" }] } });
+  const t0 = told();
+  check("§751: the storyteller is told how far the character trusts them and how high that lets them climb, that most of the mask is what it believes, and which tell a winning reveal shows",
+    /How far Vell trusts them: 0\. Trust is their food: they can climb no further than one rung past it, so from here they can reach owe and no higher\./.test(t0) && /a claim of that kind has "speakerBelieves": true/.test(t0)
+    && /shows \(1\), the first not yet shown, and never what they are/.test(t0) && /"trust": "up, down or null"/.test(t0), t0.slice(0, 200));
+  const far = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", rung: "lure" }]);
+  check("§751: ⛔ with no trust they can't reach their lure (Oren's is the third rung)", c.hungerSeen.oren_of_the_stacks.rung === "help" && /can't reach lure yet: Vell trusts them 0/.test(far.refused[0]?.why || ""), JSON.stringify(far));
+  H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", trust: "up", why: "help accepted" }, { who: "oren_of_the_stacks", rung: "owe", trust: "up", why: "a debt taken" }]);
+  const near = H.applyHungerOps(c, C, [{ who: "oren_of_the_stacks", rung: "lure", tell: 1 }]), s = c.hungerSeen.oren_of_the_stacks;
+  check("§751: ⛔ trust bought by deeds lets them climb: two deeds, and the lure is in reach", s.trust === 2 && s.rung === "lure" && s.at === 2 && s.deeds.length === 2 && /help accepted/.test(s.deeds[0]) && !near.refused.length && /shows \(2\), the first not yet shown/.test(told()), JSON.stringify(s));
+  c.establishedFacts.push({ id: "claim-9", basis: "said", saidBy: "oren_of_the_stacks", text: "The bell rings at nine.", truth: "false", status: "refuted" });
+  H.seenThrough(c, C, [{ op: "refute", id: "claim-9" }]);
+  check("§751: ⛔ a claim of theirs refuted costs them a rung and the character's trust with it", s.at === 1 && s.rung === "owe" && s.trust === 1 && /claim refuted/.test(s.deeds.at(-1)));
+  const qu = { id: "c751b", name: "Ro", npcRegistry: { master_quell: { id: "master_quell", name: "Master Quell", met: 2 } }, establishedFacts: [] };
+  H.applyHungerOps(qu, C, [{ who: "master_quell", rung: "help" }]); H.applyHungerOps(qu, C, [{ who: "master_quell", trust: "up", why: "a debt taken" }, { who: "master_quell", rung: "owe" }]);
+  check("§751: a ladder that comes back to a rung (Master Quell's owe, help, owe…) moves on to the next one, not back to the first", qu.hungerSeen.master_quell.at === 2 && qu.hungerSeen.master_quell.rung === "owe", JSON.stringify(qu.hungerSeen.master_quell));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

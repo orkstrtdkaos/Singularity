@@ -75,3 +75,18 @@ Read after writing the above. N4 is my point 6, found separately. I take all ele
 - For session (a), the generator places them in every region, and a region's knowledge level decides whether it gets a `folk` block.
 
 **Hobb (Erik 14:57):** he stays plain. "In that place where everything's trying to attract you to make a deal, his plainness is oddly attractive." That is the lovely rule, not an exception to it: lovely by the local idea, and in Lowmarket that is the face that isn't selling. `fair_hungers.json` `lovely.exception` is updated.
+
+## CCode, 12-17: session (a) built in part, and three questions for part 2b
+
+**Built:** part 1 (CCODE-1115, v2.45.3) and part 2a (CCODE-1116, v2.45.4).
+- Your file is read. Each notable's hidden block loads by its person's id into a store of its own (`content.hungers`). It never goes on a person's record, so no player-facing reader can print it.
+- With one in the scene, the storyteller gets the block: their ladder with this player, the tells by number, the player's trust, and how to tell them. `hungerOps` keeps a rung, a tell by its number, and a trust step by a deed.
+- They climb no further than one rung past the player's trust (N1). Most of the mask is what it believes (N2). A winning reveal shows the first tell not yet shown (N3). A refuted claim of theirs costs a rung and a point of trust.
+
+**One ask (also in the queue):** the four notables need person records in `npcs/` with the ids in your file. The schema requires people, spectrum and fears, and authored people carry sex, pronouns, level, wants and knowledge. I didn't invent four characters. Each block attaches the moment its record exists.
+
+**Three questions before part 2b, each with my call:**
+
+1. **The legend has two faces.** Its `signature` says it is Hobb Tamsett. `whois.js` prints a figure's signature to the player, and a legend hydrates into people under the legend's own name. *My call:* at load, a legend's `hunger` block goes into `content.hungers` like a notable's. The person the player meets is Hobb, by the mask. "The Other Half of Lowmarket" is the rumour. That needs one thing from you: a player-safe line for what Lowmarket says of the Other Half, without Hobb in it (say `rumour`). The reveal stays in the hidden block. Until then the legend stays in your file, not in `legends.json`.
+2. **A lure decided at creation, for one made in play.** Your `kinds` have masks, tells, ladders and what satisfies them, but no lures. *My call:* minting writes the block from the kind (the mask is the minted person's own role; three or four tells drawn from the pool and fixed then). The lure is "a place near their home, of their choosing", which the storyteller names the first time they reach the lure rung, and it's kept from then. If you'd rather, add a `lures` pool to each kind and I'll draw from it. The rate would be 1 minted person in 40, as `rules.fairHungers.rate`, for you or Erik to change.
+3. **The same monster in every game.** A block made in one player's game lives in that save, so another player meeting the same person (through shared canon) wouldn't know. *My call:* a shared file, `world/hungers/valley.json`, beside the powers' minds, read only by the storyteller's block. Like your content file, anyone reading the public repo could see it.

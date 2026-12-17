@@ -39117,10 +39117,10 @@ console.log("\n── §448 · the stages already lived, and a name the story ne
   Q.noteLivedStages(v, own.id, { stages: [yes("s1"), { id: "s2", met: false, because: "" }, yes("s3"), yes("s9"), { id: "s2", met: "true", because: "She read the tallies there." }] });
   check("§448: only a plain yes, with its reason, for a stage that is there; and nothing is marked by it", JSON.stringify(Object.keys(own.lived)) === '["s1","s3"]' && own.stageIndex === 0 && !own.completedStages?.length && Q.livedStagesOwed(v) === null, JSON.stringify(own.lived));
   check("§448: ⛔ THE CARD OFFERS ONLY WHAT IS NEXT — a yes beyond a no waits its turn (Halvard: first and third played, second not)", Q.livedAhead(v).stages.map(s => s.id).join() === "s1" && Q.livedAhead(v).rest === 2);
-  check("§448: …and meanwhile the GM is told not to stage them again", /ALREADY LIVED, by the record: s1 \(Vell did exactly this in the registry\.\) \/ s3/.test(Q.structuredQuestsForGM(v, {})));
+  check("§448: …and meanwhile the GM is told not to stage them again", /ALREADY LIVED, by the record: s1 \(Vell did exactly this in the registry\.\)(?: \/ s3)?\. /.test(Q.structuredQuestsForGM(v, {})));   // CCODE-1108 (P95): only the run the card offers
   const a1 = Q.answerLivedStages(v, true);
   check("§448: yes closes it through the one applier, with the reason in the log", a1.done === 1 && own.completedStages.join() === "s1" && own.stageIndex === 1 && own.progress.some(p => /↳ Vell did exactly/.test(p)) && !a1.awaitingResolution && /tallies/.test(a1.next), JSON.stringify(a1));
-  check("§448: …the third is offered when the second closes, and the last yes opens the endings without choosing one", Q.livedAhead(v) === null && Q.completeQuestStage(v, own.id, "s2").ok && Q.livedAhead(v).stages[0].id === "s3" && Q.answerLivedStages(v, true).awaitingResolution === true && own.status === "active");
+  check("§448: …the third is offered when the second closes, and the last yes opens the endings without choosing one", (Q.livedAhead(v) === null || Q.livedAhead(v)?.past?.id === "s2") && Q.completeQuestStage(v, own.id, "s2").ok && Q.livedAhead(v).stages[0].id === "s3" && Q.answerLivedStages(v, true).awaitingResolution === true && own.status === "active");
   const h = who({ name: "Halvard" }); Q.takeUpPersonalArc(h, {}); const hq = Q.ownStoryQuest(h); Q.noteLivedStages(h, hq.id, { stages: [yes("s1"), yes("s2")] });
   const no = Q.answerLivedStages(h, false); h.actionCount += 50;
   check("§448: ⛔ 'NOT YET' IS AN ANSWER — nothing is marked, and that stage is never asked about again", no.done === 0 && hq.stageIndex === 0 && Q.livedAhead(h) === null && Q.livedStagesOwed(h) === null);
@@ -49682,6 +49682,32 @@ console.log("\n── §742 · a friend's answer isn't against you, and the one 
   const exitOf = (def) => (FR.frameModel(def, {}, null)?.exits || []).find(x => x.role === "flee");
   const fl = exitOf({ id: "c", type: "duel", flavor: "chase", direction: "fleeing", opponent: { name: "the riders" } }), pu = exitOf({ id: "c", type: "duel", flavor: "chase", direction: "pursuing", opponent: { name: "the thief" } });
   check("§742: …and the panel's way out for the one running is to stop running, not to give up a pursuit", fl?.label === "Stop running" && /Stop running/.test(fl.means) && pu?.label === "Give up the pursuit", JSON.stringify([fl, pu]));
+}
+
+/* ═════ §743 — YOU'VE GONE PAST THIS PART (CCODE-1108; Aevi's P95, F274) ═════
+ * A later part of the player's own story, lived while the open one wasn't, was told to the storyteller ("ALREADY LIVED… do not stage it a second time") and never to
+ * the player: the card offered only a run from the open stage. Now the card says they have gone past the open part, and the storyteller hears of the later one only
+ * once it is the run the card offers. */
+console.log("\n── §743 · you've gone past this part (CCODE-1108) ──");
+{
+  const Q = await import("../engine/quests.js"), st = (id, objective) => ({ id, objective });
+  const m = { name: "Maren", actionCount: 30, quests: [], npcRegistry: {}, chronicle: [], deeds: [],
+    personalArc: { id: "the-shut-way", arcId: "a9", name: "The Shut Way", premise: "A way was shut behind her.", stakes: "Home.", stages: [st("s1", "Reach the hill"), st("s2", "Find the lost stone"), st("s3", "Test the shut way")],
+      outcomes: [{ id: "open", name: "Open", summary: "Open it." }, { id: "leave", name: "Leave", summary: "Leave it." }] } };
+  Q.takeUpPersonalArc(m, {}); const q = Q.ownStoryQuest(m);
+  Q.completeQuestStage(m, q.id, "s1");
+  Q.noteLivedStages(m, q.id, { stages: [{ id: "s2", met: false, because: "" }, { id: "s3", met: true, because: "You tested the shut way with the stone gap drawn right." }] });
+  const a = Q.livedAhead(m), gm = Q.structuredQuestsForGM(m, {});
+  check("§743: ⛔ a later part lived first makes a card: they have gone past the open part, with what they did after it", a?.past?.id === "s2" && a.stages.map(s => s.id).join() === "s3" && /tested the shut way/.test(a.stages[0].because), JSON.stringify(a));
+  check("§743: ⛔ …and the storyteller hears nothing of it till it is answered", !/ALREADY LIVED/.test(gm) && !/s3 \(/.test(gm), gm.slice(0, 400));
+  const r = Q.answerLivedStages(m, true);
+  check("§743: \"That part's behind me\" closes the open part only, and the next card offers what came after", r.done === 1 && r.past === true && q.stageIndex === 2 && q.completedStages.includes("s2") && !q.completedStages.includes("s3")
+    && Q.livedAhead(m)?.stages?.[0]?.id === "s3" && !Q.livedAhead(m).past && /ALREADY LIVED, by the record: s3/.test(Q.structuredQuestsForGM(m, {})), JSON.stringify([r, q.completedStages]));
+  const h = JSON.parse(JSON.stringify(m)); const hq = Q.ownStoryQuest(h); hq.stageIndex = 1; hq.completedStages = ["s1"]; hq.lived = { s3: "You tested it." };
+  const no = Q.answerLivedStages(h, false);
+  check("§743: \"Not yet\" leaves both open and isn't asked again", no.done === 0 && hq.stageIndex === 1 && Q.livedAhead(h) === null && (hq.livedNo || []).includes("s3"));
+  check("§743: the judge is told a decision is met only when it was made, and the card has its words", /met only when the decision was made in the record/.test(Q.buildLivedStagesPrompt(m, q))
+    && /You've gone past this part of it:/.test(rd("app.js")) && /That part's behind me/.test(rd("app.js")));
 }
 
 /* ══════════ REPORT ══════════ */

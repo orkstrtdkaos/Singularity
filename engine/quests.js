@@ -259,7 +259,8 @@ function ownStoryPace(character, q, stage) {
   const next = (q.stages || [])[si + 1];
   let out = `\n  ⟡ THIS IS ${who.toUpperCase()}'S OWN STORY, and it is the plot of the free play. Anything you invent about the same matter belongs to THIS quest; never open a second one for it. Stage ${si + 1} of ${n}, ${on} beat(s) in; a stage runs about ${STAGE_BEATS}.`;
   // CCODE-760: the engine asks about stages already lived (below) and the player answers. This only keeps them from being staged twice.
-  const lived = (q.stages || []).slice(si).filter(s => q.lived?.[s.id]);
+  // ⛔ CCODE-1108 (Aevi's P95, F274): only what the card offers, the lived run from the open stage. A later part lived first is the player's to answer before the storyteller hears of it.
+  const lived = []; for (const s of (q.stages || []).slice(si)) { if (!q.lived?.[s.id]) break; lived.push(s); }
   if (lived.length) out += `\n  ALREADY LIVED, by the record: ${lived.map(s => `${s.id} (${q.lived[s.id]})`).join(" / ")}. Do not stage it a second time; tell what follows from it.`;
   else if (q.takenUpAt != null && beat - q.takenUpAt <= 2) {
     const told = (q.folded || []).flatMap(f => f.progress || []).slice(-6);
@@ -317,6 +318,7 @@ HOW TO JUDGE
 - Judge by what the stage is FOR, not its wording. The telling may have got there with other people, in another place, by another road.
 - It must have HAPPENED in the record. Begun, asked for, planned or promised is "no".
 - Take each stage by itself. A later one can be a yes while an earlier one is a no.
+- A stage that asks for a DECISION (to choose, decide, agree, refuse, take a side) is met only when the decision was made in the record, not when the matter came up.
 - If the record does not say, the answer is no.
 
 Return ONLY JSON, one entry for every stage above:
@@ -351,7 +353,13 @@ export function livedAhead(character) {
   if (!q || q.status !== "active" || q.awaitingResolution) return null;
   const run = [];
   for (const s of (q.stages || []).slice(q.stageIndex || 0)) { if (!q.lived?.[s.id]) break; run.push({ id: s.id, objective: s.objective || "", because: q.lived[s.id] }); }
-  return run.length ? { questId: q.id, title: q.title, stages: run, of: (q.stages || []).length, rest: (q.stages || []).length - (q.stageIndex || 0) - run.length } : null;
+  if (run.length) return { questId: q.id, title: q.title, stages: run, of: (q.stages || []).length, rest: (q.stages || []).length - (q.stageIndex || 0) - run.length };
+  // ⛔ CCODE-1108 (Aevi's P95, F274): a later part lived while the open one wasn't was told to the storyteller and never to the player. The card says they have gone past
+  //  the open part (`past`), with what they did later; "That part's behind me" closes it, and the next card offers what came after.
+  const all = (q.stages || []).slice(q.stageIndex || 0), j = all.findIndex(s => q.lived?.[s.id]);
+  if (j <= 0) return null;
+  const later = []; for (const s of all.slice(j)) { if (!q.lived?.[s.id]) break; later.push({ id: s.id, objective: s.objective || "", because: q.lived[s.id] }); }
+  return { questId: q.id, title: q.title, past: { id: all[0].id, objective: all[0].objective || "" }, stages: later, of: (q.stages || []).length, rest: all.length - 1 };
 }
 
 /** The player's answer. Yes closes them in order through the one applier; not yet drops them and never asks about the open one again. */
@@ -359,6 +367,11 @@ export function answerLivedStages(character, yes, ctx = {}) {
   const ahead = livedAhead(character), q = ownStoryQuest(character);
   if (!ahead) return { done: 0 };
   if (!yes) { q.livedNo = [...new Set([...(q.livedNo || []), ahead.stages[0].id])]; for (const s of ahead.stages) delete q.lived[s.id]; return { done: 0, title: q.title }; }
+  if (ahead.past) {   // CCODE-1108: "That part's behind me" closes the open part only; what was lived after it is offered next, on its own card
+    if (!completeQuestStage(character, q.id, ahead.past.id, ctx).ok) return { done: 0, title: q.title };
+    q.progress = [...(q.progress || []), `↳ Behind you: ${ahead.past.objective}`].slice(-12);
+    return { done: 1, title: q.title, past: true, awaitingResolution: !!q.awaitingResolution, next: (q.stages || [])[q.stageIndex || 0]?.objective || null };
+  }
   let done = 0;
   for (const s of ahead.stages) {
     if (!completeQuestStage(character, q.id, s.id, ctx).ok) break;

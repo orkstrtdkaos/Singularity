@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.9";
+const APP_VERSION = "2.44.10";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12900,6 +12900,15 @@ async function maybeAskLivedStages() {
 function livedStripHtml() {
   const a = activeEnc() ? null : livedAhead(character);
   if (!a) return "";
+  // ⛔ CCODE-1108 (Aevi's P95): they have gone past the open part: say so, with what they did after it
+  if (a.past) return `<div class="enc-frame enc-strip enc-frame-decision" id="lived-strip">
+    <div class="enc-frame-top"><span class="enc-frame-title">✦ ${esc(a.title)}</span><span class="enc-frame-kind">your own story</span></div>
+    <div class="enc-frame-win">You've gone past this part of it:</div>
+    <div class="lived-stage">${esc(a.past.objective)}</div>
+    <div class="enc-frame-win">You have already done what comes after:</div>
+    ${a.stages.map(s => `<div class="lived-stage">${esc(s.because)}<span class="dec-road-hint">${esc(s.objective)}</span></div>`).join("")}
+    <div class="dec-roads"><button class="dec-road" data-lived="yes"><span class="dec-road-name">That part's behind me</span><span class="dec-road-hint">It closes, and what you did after it is offered next.</span></button>
+      <button class="dec-road" data-lived="no"><span class="dec-road-name">Not yet</span><span class="dec-road-hint">Both stay open. You can mark either yourself in the quest log whenever it's true.</span></button></div></div>`;
   const many = a.stages.length > 1;
   return `<div class="enc-frame enc-strip enc-frame-decision" id="lived-strip">
     <div class="enc-frame-top"><span class="enc-frame-title">✦ ${esc(a.title)}</span><span class="enc-frame-kind">your own story</span></div>

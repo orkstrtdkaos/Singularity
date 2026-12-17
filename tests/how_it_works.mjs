@@ -47525,7 +47525,8 @@ console.log("\n── §632 · Last Gift: any act, and a healing craft of their 
     !!sk && odds.chance > 0 && odds.chance < 100, healer ? `${healer.name}: ${sk?.name} ${odds?.chance}` : "no healer found");
   // ── the kit ──
   const hasDraught = (k) => k.some(i => D.savesTheDying(i));
-  check("§632: ⛔ the ordinary kit given to everybody unwritten holds a healing draught, so it is not what they carried: only what is written on them is",
+  // ⚑ CCODE-967: Erik overturned the second half on 12-17 ("Starting healing draught can work too... if it can heal enough"): the kit counts, and the wound decides (§652)
+  check("§632: ⛔ the ordinary kit given to everybody unwritten holds a healing draught, and what is written on them holds theirs",
     hasDraught(NS.npcGear({}, { items: C.items, cfg: C.rules.npcStanding || {} })) && !hasDraught(NS.npcGear({}, { items: C.items, cfg: {} }))
     && hasDraught(NS.npcGear({ inventory: ["healing_draught"] }, { items: C.items, cfg: {} })));
   // ── the wiring ──
@@ -47533,12 +47534,12 @@ console.log("\n── §632 · Last Gift: any act, and a healing craft of their 
   check("§632: ⛔ the op takes a craft beside the item: only one that heals, from the dead one's own sheet, rolled on `craftOdds` against a death of their own level",
     /const sheet = opposerFor\(who\), heals = \(sheet\?\.skills \|\| \[\]\)\.filter\(s => healsTheDying\(s, can\.verbs\)\);/.test(arm)
     && /craftOdds\(sheet\.sheet, s, \{ rules: CONTENT\.rules, opposed: jobOpposition\(sheet\.level, CONTENT\.rules\), source: "their own death" \}\)\.chance/.test(arm)
-    && /roll: Math\.floor\(Math\.random\(\) \* 100\) \+ 1/.test(arm) && /giveLastGift\(ent, \{ currentDay: day, rules: CONTENT\.rules, by: character\.name \|\| "you", act: op\.act \|\| null, item: item \|\| paid, craft \}\)/.test(arm));
+    && /roll: Math\.floor\(Math\.random\(\) \* 100\) \+ 1/.test(arm) && /giveLastGift\(ent, \{ currentDay: day, rules: CONTENT\.rules, by: character\.name \|\| "you", act: op\.act \|\| null, item: item \|\| paid, craft(?:, wound: item \? hurt\.wound : null)? \}\)/.test(arm));
   check("§632: ⛔ …and only once what was put into their hand pays its cost (`effectiveEnergyCost`, their own level and rank); what was taken is spent whether the craft holds or not",
     /effectiveEnergyCost\(fullCatalog\(\)\[sk\.id\] \|\| \{\}, \{ level: sheet\.level, abilities: sheet\.abilities \}, CONTENT\.rules\)/.test(arm) && /else if \(!paysForCraft\(given, cost\)\) noCraft = /.test(arm)
     && /const used = item \|\| paid;/.test(arm) && /if \(used\) \{ if \(used === held\) removeItem\(character, held\.customName \|\| held\.name, 1\); else spendFromKit\(ent, own\); \}/.test(arm));
-  check("§632: ⛔ their own draught comes from what is written on them (`cfg: {}`, no ordinary kit), and is gone from their record once drunk",
-    /function kitOfTheDead\(who, ent\) \{[\s\S]{0,400}\{ items: CONTENT\.items \|\| null, cfg: \{\} \}\)/.test(A) && /function spendFromKit\(ent, item\)/.test(A) && /else spendFromKit\(ent, own\);/.test(arm));
+  check("§632: ⛔ their own draught comes from what they carry, the ordinary kit included since CCODE-967, and is gone from their record once drunk where it is written there",
+    /function kitOfTheDead\(who, ent\) \{[\s\S]{0,400}\{ items: CONTENT\.items \|\| null, cfg: CONTENT\.rules\?\.npcStanding \|\| \{\} \}\)/.test(A) && /function spendFromKit\(ent, item\)/.test(A) && /else spendFromKit\(ent, own\);/.test(arm));
   check("§632: the storyteller may name a craft, is told the act is theirs to choose and that a craft is rolled and can fail; the schema takes the list",
     /one action, whatever they choose/.test(G) && /The dead have no energy, so a craft also needs "item"/.test(G) && /Somebody else's healing saves nobody\./.test(G) && /"craft": "last_gift only: a healing craft of the dead one's own, turned on their death"/.test(G) && /a craft is rolled, and can fail/.test(G)
     && JSON.parse(rd("schemas/ability.schema.json")).properties.mechanic.properties.grantsAction.properties.saves.type === "array" && /healing craft of their own/.test(gift.plainly));
@@ -48134,6 +48135,103 @@ console.log("\n── §651 · a death's picture at each player's own setting (C
     /\.\.\.\(img\.shared && img\.ready \? \{ extra: \{ label: "↻ Draw at my setting"/.test(A)
     && /\$\{it\.extra\?\.run && imagesEnabled\(\) \? `<button class="lightbox-regen" data-lbextra/.test(A)
     && /if \(drawn\?\.url\) \{ list\.splice\(i \+ 1, 0, drawn\); i = i \+ 1; render\(\); return; \}/.test(A));
+}
+
+/* ═════ §652 — LAST GIFT'S DRAUGHT SAVES THEM IF IT HEALS ENOUGH, WHEREVER IT CAME FROM (CCODE-967; Q51 point 1, Aevi's §34.4) ═════
+ * Erik, 12-17 06:52: "Starting healing draught can work too... if it can heal enough vs how much you are damaged." CCODE-948 counted only a draught
+ * written on the dead one's record, because the ordinary kit gives everybody one and would turn back every death of the first day. Now the kit counts,
+ * and what decides is the size of the wound: the blow that killed them when the record keeps one, otherwise a share of their full health
+ * (`rules.death.lastGiftWound`, 0.1). A draught that falls short is drunk, their hour is spent, and the death stands. */
+console.log("\n── §652 · Last Gift's draught, if it heals enough (CCODE-967) ──");
+{
+  const D = await import("../engine/death.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js");
+  const R = rj("content/packs/core/rules/resolution.json");
+  const draught = { name: "Healing Draught", consumable: true, effects: { health: 8 } };
+
+  check("§652: the rule is in the content, a share of full health, and full health is the sheet's own sum (healthBase + healthPerLevel × level)",
+    R.death.lastGiftWound === 0.1 && D.woundOfTheDead({}, { level: 10, rules: R }).wound === Math.round((R.npcStanding.healthBase + 10 * R.npcStanding.healthPerLevel) * 0.1)
+    && D.woundOfTheDead({}, { level: 10, rules: R }).by === "a share of their full health");
+  check("§652: ⛔ the blow that killed them wins when the record keeps one; no level to read is no wound to measure",
+    D.woundOfTheDead({ deathState: { wound: 21 } }, { level: 2, rules: R }).wound === 21 && D.woundOfTheDead({ deathState: { wound: 21 } }, { rules: R }).by === "the blow that killed them"
+    && D.woundOfTheDead({}, { rules: R }).wound === null);
+  const w = (lv) => D.woundOfTheDead({}, { level: lv, rules: R }).wound;
+  check("§652: ⛔ the ordinary draught (8) turns back a death of somebody low, and falls short on somebody high: not everybody walks back",
+    D.healsEnough(draught, w(1)).ok && D.healsEnough(draught, w(10)).ok && !D.healsEnough(draught, w(11)).ok && !D.healsEnough(draught, w(30)).ok
+    && D.healsEnough(draught, null).ok && !D.healsEnough({ name: "Bread", consumable: true, effects: { energy: 5 } }, 1).ok,
+    [1, 10, 11, 30].map(w).join(","));
+
+  const dead = () => ({ name: "Sera", status: "dead", deathState: { diedDay: 5, cause: "a blade" } });
+  const short = dead(), saved = dead();
+  const rs = D.giveLastGift(short, { currentDay: 5, rules: R, item: draught, wound: 13 }), ok = D.giveLastGift(saved, { currentDay: 5, rules: R, item: draught, wound: 8 });
+  check("§652: ⛔ a draught that falls short is drunk and the hour is spent: the death stands, and the record says by how much",
+    rs.ok && !rs.averted && short.status === "dead" && rs.gift.short?.heals === 8 && rs.gift.short?.wound === 13 && short.deathState.lastGift?.item === "Healing Draught"
+    && !D.giveLastGift(short, { currentDay: 5, rules: R, item: draught, wound: 1 }).ok);
+  check("§652: …and one that heals enough turns it back, as before",
+    ok.averted && saved.status === "active" && !ok.gift.short && !saved.deathState);
+  check("§652: ⛔ a draught that falls short is not a craft's payment: nothing is rolled on top of the drink",
+    !D.giveLastGift(dead(), { currentDay: 5, rules: R, item: draught, wound: 20, craft: { name: "Mend", chance: 100, roll: 1 } }).averted);
+
+  const arm = A.slice(A.indexOf('} else if (kind === "last_gift") {'), A.indexOf('} else if (kind === "retrieve") {'));
+  check("§652: ⛔ the wiring: the dead one's kit now includes the ordinary one, the wound is theirs, and the line says what it healed against what it wanted",
+    /cfg: CONTENT\.rules\?\.npcStanding \|\| \{\} \}\)/.test(A)
+    && /const hurt = woundOfTheDead\(ent, \{ level: opposerFor\(who\)\?\.level \?\? null, rules: CONTENT\.rules \}\);/.test(arm)
+    && /wound: item \? hurt\.wound : null \}\);/.test(arm)
+    && /why = short \? ` \(they drink the \$\{res\.gift\.item\}: it heals \$\{short\.heals\}, and the wound wants \$\{short\.wound\}\)`/.test(arm)
+    && /a draught saves them only if it heals enough for how badly they were hurt\./.test(G));
+}
+
+/* ═════ §653 — OPEN TO ROMANCE, AND HARD WITH SOMEBODY ALREADY WITH SOMEONE (CCODE-968; Q51 point 3, Aevi's §34.4) ═════
+ * Erik, 12-17 06:52: "People in play ate open to be romanced. It would be difficult for many that are already married or with someone though."
+ * The first half is CCODE-960's default and stands. The second is new: who somebody is already with is read from the record (what play said, the
+ * content's `with`, or an authored tie naming a spouse or partner), never guessed. For them each romantic stage's floor is half again as high, to
+ * the top of the scale, so it is hard and never barred; a stage reached anyway is recorded as strain on their duty to the one they are with. The
+ * storyteller can say who somebody is with (`npcUpdates.with`), and at a flirt it is told what it costs them. The draw (2 lower) waits for §30c. */
+console.log("\n── §653 · open to romance, and hard with somebody already with someone (CCODE-968) ──");
+{
+  const N = await import("../engine/npcs.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js");
+  const R = rj("content/packs/core/rules/resolution.json");
+
+  check("§653: ⛔ who they are with is what the record says: play first (\"\" says nobody), then the content's `with`, then an authored tie naming a spouse or partner",
+    N.withSomeone({ with: "Ilse" })?.with === "Ilse" && N.withSomeone({ with: "Ilse" }).by === "the story"
+    && N.withSomeone({ with: "" }, { authored: { with: "Tom" } }) === null
+    && N.withSomeone({}, { authored: { with: "Tom" } })?.with === "Tom"
+    && N.withSomeone({}, { authored: { kin: [{ line: "her husband, who keeps the ferry" }] } })?.by === "the record"
+    && N.withSomeone({}, { authored: { relationships: { brann: "betrothed since the thaw" } } }) !== null);
+  check("§653: ⛔ …never a tie that is over, a partner in work, or a word that only sounds like one",
+    N.withSomeone({}, { authored: { kin: [{ line: "her late husband" }, { line: "widowed in the flood, his wife never found" }] } }) === null
+    && N.withSomeone({}, { authored: { relationships: { a: "his trading partner in the salt run" } } }) === null
+    && N.withSomeone({}, { authored: { relationships: { a: "party-member; shared the Silent Door" } } }) === null
+    && N.withSomeone({ name: "Sol" }) === null && N.withSomeone(null) === null);
+
+  check("§653: ⛔ the floors are half again as high, to the top of the scale: hard, never barred; free, they are as they were",
+    R.bond.withSomeone.floorScale === 1.5
+    && ["courting", "together", "committed", "partner"].map(s => N.stageFloor(s, { rules: R, taken: true })).join(",") === "3,6,9,10"
+    && ["courting", "together", "committed", "partner"].map(s => N.stageFloor(s, { rules: R })).join(",") === "2,4,6,8");
+
+  const ch = { name: "Vell", sex: "female" };
+  const tam = () => ({ id: "tam", name: "Tam", sex: "male", age: 30, relationship: 4, bondType: "romantic", bondStage: "courting", with: "Ilse", history: [] });
+  const t1 = tam(), r1 = N.advanceBond(t1, { bondStage: "together" }, R, 7, { character: ch });
+  const t2 = { ...tam(), relationship: 6 }, r2 = N.advanceBond(t2, { bondStage: "together" }, R, 8, { character: ch });
+  const free = { ...tam(), with: "" }, r3 = N.advanceBond(free, { bondStage: "together" }, R, 9, { character: ch });
+  check("§653: ⛔ in play the stage waits for the higher floor and says why; it goes ahead once the bond is there, and that is strain on their duty to the one they're with",
+    !r1.changed && t1.bondStage === "courting" && /they are with Ilse, and it is harder/.test(t1.history.at(-1))
+    && r2.changed && t2.bondStage === "together" && t2.dutyStrain?.[0]?.to === "Ilse" && t2.dutyStrain[0].stage === "together" && t2.dutyStrain[0].day === 8
+    && r3.changed && free.bondStage === "together" && !free.dutyStrain);
+  check("§653: …and it is open: somebody with someone still passes the gate",
+    N.romanceable(tam(), ch).ok);
+
+  const reg = { tam: { id: "tam", name: "Tam", history: [], knownFacts: [], skillsObserved: [], relationship: 0 } };
+  const said = (u) => { try { N.applyNpcUpdates({ npcRegistry: reg }, [{ op: "update", npcId: "tam", ...u }], { day: 4 }); } catch { /* the reader below says */ } return reg.tam; };
+  const w1 = said({ with: "Ilse" }).with, h1 = reg.tam.history.at(-1), w2 = said({ with: "" }).with, h2 = reg.tam.history.at(-1);
+  check("§653: the storyteller may say who somebody is with, and that they no longer are; the schema asks for it by name",
+    w1 === "Ilse" && h1 === "[d4] With Ilse." && w2 === "" && h2 === "[d4] No longer with Ilse." && N.withSomeone(reg.tam) === null
+    && /"with": "who THEY are married to or with \(somebody other than the character\), by name, once the story has said so; \\"\\" when they no longer are\. It makes a romance with the character hard, never impossible"/.test(G)
+    && /if \(typeof u\.with === "string"\) \{/.test(rd("engine/npcs.js")));
+  check("§653: ⛔ at a flirt the storyteller is told they are with someone, and that it is hard, not barred",
+    /const taken = g\.ok \? withSomeone\(p, \{ authored: CONTENT\.npcs\?\.\[p\.id\] \|\| null \}\) : null;/.test(A)
+    && /A romance with \$\{character\.name\} is not barred, and it is hard: they hesitate, it costs them, and each step takes more than it would with somebody free\./.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

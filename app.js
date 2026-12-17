@@ -114,7 +114,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
 import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
-import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable } from "./engine/npcs.js";   // R45c: a person can hold a thing
+import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable, withSomeone } from "./engine/npcs.js";   // R45c: a person can hold a thing
 import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
 import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
@@ -234,7 +234,7 @@ import { capabilityMenu, resolveTier } from "./engine/capabilities.js";
 // from smoke.mjs: work banked, nothing advanced it, and `PROJECT_TICKS` was the one INERT verdict in the
 // effect audit. A threshold nothing counts toward is a duration that never elapses.
 import { tickAllProjects, openProject, projectProgress, interruptProject, resumeProject, sabotageProject, inheritProject } from "./engine/projects.js";   // CCODE-295: the four verbs the content already depends on
-import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying, savesBy, healsTheDying, paysForCraft } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
+import { holdOpen, releaseHold, slowSink, canReach, resolveRetrieval, giveLastGift, savesTheDying, savesBy, healsTheDying, paysForCraft, woundOfTheDead } from "./engine/death.js"; // CCODE-270: the player's road back — the seven retrieval crafts had no door
 import { deathDepth, DEATH_DEPTH_NAMES } from "./engine/death.js";   // §48.7: a raising reads the depth it is reaching into, and names it in the note
 import { enterUndeath, raiseOdds } from "./engine/undeath.js";       // §48: the OTHER road — `retrieve` brings them back to life, `raise` does not
 import { alliesOf } from "./engine/combatants.js"; // CCODE-276: the roster the party block renders
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.15";
+const APP_VERSION = "2.40.16";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13472,6 +13472,9 @@ function romanceGateLine(resolution) {
     const a = resolution?.action || {}, reg = character?.npcRegistry || {}, p = reg[a.targetNpcId] || Object.values(reg).find(n => n?.name && a.targetName && namesMatch(a.targetName, n.name));
     if (!p) return "";
     const g = romanceable(p, character, { authored: CONTENT.npcs?.[p.id] || null });
+    // ⛔ CCODE-968 (Erik, 12-17: "It would be difficult for many that are already married or with someone though"): open, and hard
+    const taken = g.ok ? withSomeone(p, { authored: CONTENT.npcs?.[p.id] || null }) : null;
+    if (taken) return `\n${p.name} is with ${taken.with}. A romance with ${character.name} is not barred, and it is hard: they hesitate, it costs them, and each step takes more than it would with somebody free. Tell what it costs them, in their own way.`;
     return g.ok ? "" : `\n⛔ ${p.name} IS NOT OPEN TO ROMANCE WITH ${character.name}: ${g.why}. Whatever was meant, it gets a kind no, in their own way, and it moves nothing between them. Never say why in those words.`;
   } catch { return ""; }
 }
@@ -15574,7 +15577,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
           else if (!paysForCraft(given, cost)) noCraft = given ? ` (the ${given.customName || given.name} gives ${Number(given.effects?.energy) || 0} energy, and ${skName} takes ${cost}: the dead have none of their own)` : ` (${name} has no energy for ${skName}: the dead have none, and nothing that restores it was put into their hand)`;
           else { paid = given; craft = { name: skName, chance: odds(sk), roll: Math.floor(Math.random() * 100) + 1 }; }
         }
-        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: item || paid, craft });
+        // ⛔ CCODE-967: a draught saves them only if it heals enough against how badly they were hurt
+        const hurt = woundOfTheDead(ent, { level: opposerFor(who)?.level ?? null, rules: CONTENT.rules });
+        const res = giveLastGift(ent, { currentDay: day, rules: CONTENT.rules, by: character.name || "you", act: op.act || null, item: item || paid, craft, wound: item ? hurt.wound : null });
         if (!res.ok) { say(res.why); continue; }
         hoursGiven++;
         const used = item || paid;   // taken: drunk to live, or to pay for the craft, which is spent whether the craft holds or not
@@ -15582,7 +15587,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
         if (res.averted && item) say(`${name} drinks the ${res.gift.item} with the hour ${gab.name} gave them, and does not die`);
         else if (res.averted) say(`${name} takes the ${res.gift.item} and turns ${res.gift.craft} on their own death with the hour ${gab.name} gave them (${res.gift.rolled} against ${res.gift.chance}%), and does not die`);
         else {
-          const tried = held || own, why = craft ? ` (they take the ${res.gift.item}, and ${res.gift.craft}, ${res.gift.rolled} against ${res.gift.chance}%: it did not hold)` : noCraft || (tried ? ` (the ${tried.customName || tried.name} would not have saved them)` : op.item ? ` (there is no ${smartClamp(String(op.item), 40)} to give them)` : "");
+          const tried = held || own, short = res.gift.short, why = short ? ` (they drink the ${res.gift.item}: it heals ${short.heals}, and the wound wants ${short.wound})` : craft ? ` (they take the ${res.gift.item}, and ${res.gift.craft}, ${res.gift.rolled} against ${res.gift.chance}%: it did not hold)` : noCraft || (tried ? ` (the ${tried.customName || tried.name} would not have saved them)` : op.item ? ` (there is no ${smartClamp(String(op.item), 40)} to give them)` : "");
           say(`${name} is given their hour${res.gift.act ? `: ${res.gift.act}` : ""}${why}. The death stands`);
         }
       } else if (kind === "retrieve") {
@@ -16699,12 +16704,13 @@ function againstOf(c) {
 function helperGear(helper) { try { return equipmentBonus(helper.body, helper.action?.tags || [], CONTENT.rules, helper.action?.attribute).bonus || 0; } catch { return 0; } }
 /** Their body for the dice: the one their work and a job roll (`jobPersonFor`). */
 function opposerFor(id) { try { return jobPersonFor(character, id, { content: CONTENT, abilityCatalog: fullCatalog(), worldDay: absoluteWorldDay() }); } catch { return null; } }
-/** ✅ CCODE-948 — WHAT A DEAD PERSON CARRIES THAT IS WRITTEN AS THEIRS: their record's items and gear, as `npcGear` reads them, and never the ordinary kit it gives
- *  everybody with nothing written (`npcStanding.defaultLoadout`, which holds a healing draught). That kit is rebuilt each time it is read, so its draught is never
- *  drunk: it would turn back every death of the first day, and Erik's "it's not guaranteed" with it. */
+/** ✅ CCODE-948 — WHAT A DEAD PERSON CARRIES: their record's items and gear, as `npcGear` reads them.
+ *  ⛔ CCODE-967 (Erik, 12-17: "Starting healing draught can work too... if it can heal enough vs how much you are damaged"): AND THE ORDINARY KIT it gives everybody
+ *  with nothing written (`npcStanding.defaultLoadout`, which holds a healing draught). Whether it saves them is the size of the wound (`woundOfTheDead`), not where
+ *  the draught came from. ⚑ That kit is rebuilt each time it is read, so a draught drunk from it is not taken off them; a death is given one hour all the same. */
 function kitOfTheDead(who, ent) {
   const a = CONTENT.npcs?.[who] || {}, list = (x) => (Array.isArray(x) ? x : []);
-  try { return npcGear({ inventory: [...list(a.inventory), ...list(ent?.inventory)], gear: [...list(a.gear), ...list(ent?.gear)] }, { items: CONTENT.items || null, cfg: {} }); } catch { return []; }
+  try { return npcGear({ inventory: [...list(a.inventory), ...list(ent?.inventory)], gear: [...list(a.gear), ...list(ent?.gear)] }, { items: CONTENT.items || null, cfg: CONTENT.rules?.npcStanding || {} }); } catch { return []; }
 }
 /** …and one they drank is gone from them, where it is written on their record here. What is authored in content cannot be, and a death is given one hour. */
 function spendFromKit(ent, item) {

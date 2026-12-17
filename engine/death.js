@@ -566,6 +566,27 @@ export function lastGiftGate(entity, { currentDay = null, rules = {} } = {}) {
 }
 /** What gives the dead their life back: a draught that heals, put into their hand. Pure. */
 export const savesTheDying = item => !!(item && item.consumable && Number(item.effects?.health) > 0);
+/* ✅ CCODE-967 — …IF IT HEALS ENOUGH (ERIK, 2026-12-17 06:52, Aevi's Q51 point 1: "Starting healing draught can work too... if it can heal enough vs how much you
+ * are damaged"). Where a draught came from no longer decides; what it heals against the wound does. The ordinary kit's draught counts, and falls short on
+ * somebody whose wound is bigger than it can knit, so not everybody walks back, and the size of the wound is why. */
+const WOUND_SHARE = 0.1;
+/** HOW BADLY THEY WERE HURT: the blow that killed them, when their death record keeps one (`deathState.wound`); otherwise a share of their full health
+ *  (`rules.death.lastGiftWound`, first number 0.1), their full health being what a person of their level has (`npcStanding.healthBase` and
+ *  `healthPerLevel`, the sheet's own sum). ⚑ No death records its blow yet, so today it is always the share. → { wound, by } (wound null when there is no
+ *  level to read, and then a healing draught heals enough, as before). Pure. */
+export function woundOfTheDead(entity, { level = null, rules = {} } = {}) {
+  const kept = Number(entity?.deathState?.wound);
+  if (Number.isFinite(kept) && kept > 0) return { wound: Math.round(kept), by: "the blow that killed them" };
+  const lv = Number(level ?? entity?.level), std = rules?.npcStanding || {}, n = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
+  if (!(lv > 0)) return { wound: null, by: null };
+  const full = n(std.healthBase, 0) + lv * n(std.healthPerLevel, 3), share = n(rules?.death?.lastGiftWound, WOUND_SHARE);
+  return { wound: Math.max(1, Math.round(full * (share > 0 ? share : WOUND_SHARE))), by: "a share of their full health" };
+}
+/** Does this draught heal enough against that wound? → { ok, heals, wound }. Pure. */
+export function healsEnough(item, wound = null) {
+  const heals = Math.max(0, Number(item?.effects?.health) || 0);
+  return { ok: savesTheDying(item) && (wound == null || heals >= Number(wound)), heals, wound: wound == null ? null : Number(wound) };
+}
 /* ✅ CCODE-948 — THE HOUR IS ANY ACT, AND A SKILL CAN SAVE THEM TOO (ERIK, 2026-12-16, Aevi's Q50: "dont' put a limit on the last gift action... by itself it doesn't
  * avoid death, but it allows an action to do so... you have to have the right equipment or a skill though... so it's not gauranteed"). Only a draught saved them;
  * now a healing craft of their own can, rolled as that craft is always rolled, and a failed roll is their hour spent. */
@@ -581,12 +602,14 @@ export const paysForCraft = (item, cost) => !!(item && item.consumable && Number
 /** Give a dead person at the threshold their hour. `item` is what was put into their hand, if anything; when it heals, they live (`averted`). `craft` is a healing
  *  craft of their own turned on their death, as `{ name, chance, roll }` (the caller rolls it): it saves them when the roll is within the chance. Otherwise the hour is
  *  recorded on their death (`deathState.lastGift`) and the death stands. Mutates the entity, as `resolveRetrieval` does; the caller removes the item. */
-export function giveLastGift(entity, { currentDay = null, rules = {}, by = null, act = null, item = null, craft: turned = null } = {}) {
+export function giveLastGift(entity, { currentDay = null, rules = {}, by = null, act = null, item = null, craft: turned = null, wound = null } = {}) {
   const g = lastGiftGate(entity, { currentDay, rules });
   if (!g.ok) return g;
-  const healed = savesTheDying(item), clamp = (n, d) => Math.max(0, Math.min(100, Math.round(Number.isFinite(Number(n)) ? Number(n) : d)));
-  const c = !healed && turned?.name ? { name: String(turned.name), chance: clamp(turned.chance, 0), roll: Math.max(1, clamp(turned.roll, 100)) } : null;   // `turned`, not `craft`: §182 reads `craft.x` as a field of a craft's definition
-  const gift = { day: currentDay, by: by || null, act: act ? smartClamp(String(act), 160) : null, item: item ? (item.customName || item.name || null) : null, ...(c ? { craft: c.name, rolled: c.roll, chance: c.chance } : {}) };
+  // ⛔ CCODE-967: a draught saves them when it heals enough against the wound (`healsEnough`); one that falls short is drunk, and their hour is spent
+  const enough = healsEnough(item, wound), healed = enough.ok, clamp = (n, d) => Math.max(0, Math.min(100, Math.round(Number.isFinite(Number(n)) ? Number(n) : d)));
+  const c = !healed && !savesTheDying(item) && turned?.name ? { name: String(turned.name), chance: clamp(turned.chance, 0), roll: Math.max(1, clamp(turned.roll, 100)) } : null;   // `turned`, not `craft`: §182 reads `craft.x` as a field of a craft's definition
+  const gift = { day: currentDay, by: by || null, act: act ? smartClamp(String(act), 160) : null, item: item ? (item.customName || item.name || null) : null, ...(c ? { craft: c.name, rolled: c.roll, chance: c.chance } : {}),
+    ...(savesTheDying(item) && !healed ? { short: { heals: enough.heals, wound: enough.wound } } : {}) };
   if (!healed && !(c && c.roll <= c.chance)) { entity.deathState = { ...(entity.deathState || {}), lastGift: gift }; return { ok: true, averted: false, gift }; }
   entity.status = "active";
   entity.deathAverted = { ...gift, cause: entity.deathState?.cause || null };

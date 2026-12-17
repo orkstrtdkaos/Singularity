@@ -12,6 +12,7 @@
 import { arcReachesRegion } from "./arceffects.js";
 import { openCases, leftOf } from "./casefile.js";
 import { practicedTraditions, traditionArcBeat } from "./quests.js";
+import { missionsAt } from "./powerminds.js";   // ⛔ CCODE-1118 (Q54 (b)): a power's mission passing here is a point on the board
 
 export const BOARD = { group: 3, most: 14 };
 const arr = (x) => (Array.isArray(x) ? x : []);
@@ -26,7 +27,7 @@ export const openQuests = (character) => arr(character?.quests).filter((q) => q 
 /** ⛔ The board's entries. `stageOf(arcId)` reads a greater arc's stage (worldtick's `arcStageNow`); `regionId` is where the character stands. Each entry:
  *  `{ key, kind: "arc" | "quest" | "thread" | "group", name, stands, feeds, sig, size? }`. `feeds` is the key of what it feeds, or null for *local*. `sig` changes
  *  exactly when the entry moves, so the beats since it moved can be counted. Pure. */
-export function boardEntries(character, { content = {}, regionId = null, stageOf = () => null, traditions = null } = {}) {
+export function boardEntries(character, { content = {}, regionId = null, stageOf = () => null, traditions = null, worldDay = null } = {}) {
   const out = [], quests = openQuests(character), cases = openCases(character), ws = character?.worldState || {};
   const personal = character?.personalArc || null, personalQuest = personal ? quests.find((q) => q.id === personal.id || (personal.arcId && q.arcId === personal.arcId)) : null;
   // what ties an arc to this character, from the records alone
@@ -56,6 +57,12 @@ export function boardEntries(character, { content = {}, regionId = null, stageOf
     out.push({ key: keyOf("tradition", t), kind: "arc", name: plain(a.name || `The ${content?.traditions?.[t]?.name || t} tradition`), stands: `${b.beat}${b.def?.name ? `, ${plain(b.def.name)}` : ""}`, feeds: null, sig: b.beat });
   }
   const onBoard = new Set(out.map((e) => e.key));
+  // ⛔ CCODE-1118 (Q54 §4; CCode's point 2): A POWER MOVING HERE. A mission out on the road and at the character's place today is a plot point; it feeds the arc its power's
+  //  aim serves when that arc is on the board. PASSING THROUGH is how the telling shows it.
+  if (worldDay != null) for (const x of missionsAt(ws.powerMinds, { locationId: character?.currentLocationId, worldDay })) {
+    const p = (Array.isArray(content?.powers) ? content.powers : Object.values(content?.powers || {})).find((q) => q?.id === x.powerId), arc = ws.powerMinds?.[x.powerId]?.arc;
+    out.push({ key: keyOf("mission", x.id), kind: "mission", name: plain(`${x.n} of ${p?.name || "a power"}'s ${x.what}`), stands: `passing here today, toward ${plain(content?.locations?.[x.to]?.name || x.to)}`, feeds: arc && onBoard.has(keyOf("arc", arc)) ? keyOf("arc", arc) : null, sig: `m${x.id}` });
+  }
   for (const q of quests) {
     if (personalQuest && q.id === personalQuest.id) continue;
     const n = arr(q.stages).length, at = Number(q.stageIndex) || 0, stage = arr(q.stages)[at];

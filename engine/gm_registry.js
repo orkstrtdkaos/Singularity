@@ -122,7 +122,8 @@ import { waygateBlockForGM, waygateTruthForGM } from "./waygate.js";
 import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
-import { hungersHere, hungerForGM } from "./hungers.js";   // CCODE-1115 (Q53): who here is not what they seem
+import { hungersHere, hungerForGM } from "./hungers.js";
+import { missionsAt, passingForGM } from "./powerminds.js";   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
 
 const ALL = ["turn", "ask", "quest", "gambit"];
 
@@ -221,6 +222,11 @@ export const GM_CONTEXT = [
   // something odd and no number moves.
   // ⛔ CCODE-1115 (Aevi's Q53, session (a)) — A FAIR HUNGER IN THE SCENE: what they are, their ladder with this player, their fixed tells by number and which have shown, and
   //  the op that records it. Only when one is here, so nobody else's prompt changes; and it is the one place their hidden block is ever read.
+  // ⛔ CCODE-1118 (Aevi's Q54 §4) — PASSING THROUGH: a power's mission on the road at the character's place today, seen and not told, and the op for what they do about it.
+  { key: "passingDetail", slot: "people", changes: "turn", builder: "powerminds.passingForGM", carries: ["a power's people passing here today"],
+    reachedBy: "a power's mission on the road where the character is, today", spec: "Q54 / SPEC_power_minds §4", views: ALL,
+    build: (env) => { const all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {});
+      return passingForGM(missionsAt(env.character?.worldState?.powerMinds, { locationId: env.character?.currentLocationId, worldDay: env.worldDay }), { all, locations: env.CONTENT?.locations || {}, you: env.character?.name || "the character" }); } },
   { key: "hungerDetail", slot: "people", changes: "turn", builder: "hungers.hungerForGM", carries: ["who here is not what they seem", "their ladder and tells"],
     reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
     build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, (env.sceneState?.npcsPresent || []).map(n => n?.name)), env.character?.name || "the character") },

@@ -130,7 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { applyHungerOps, seenThrough } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
-import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
+import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
 import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.46.0";
+const APP_VERSION = "2.46.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15236,6 +15236,13 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (!ask && resolution && lookedInto) applyStep("factUpdates", () => lookLands(turn.factUpdates || []));   // CCODE-817: what a craft read in somebody goes on them
   // ⛔ CCODE-1115 (Q53): a Fair Hunger's ladder and tells, as the telling moved them; a refuted claim of theirs drops them a rung
   if (!ask) applyStep("hungerOps", () => { applyHungerOps(character, CONTENT, turn.hungerOps || [], { day: endsAt.day }); seenThrough(character, CONTENT, turn.factUpdates || [], { day: endsAt.day }); });
+  // ⛔ CCODE-1118 (Q54 §4): what the character did about a power's people passing here. Written on the mission (it shifts how it settles) and on their standing,
+  //  which jolts the power's shared mind; the news of it, when it settles, says who
+  if (!ask) applyStep("missionOps", () => { for (const o of (Array.isArray(turn.missionOps) ? turn.missionOps : [])) {
+    const t = character.worldState ? touchMission(character.worldState.powerMinds, o?.id, { by: character.name || "a traveler", did: o?.did, how: o?.how, day: absoluteWorldDay() }) : null; if (!t) continue;
+    const p = powersFrom(CONTENT).find(x => x.id === t.powerId), by = { join: 3, help: 2, trade: 1, hinder: -4, misdirect: -5 }[String(o.did || "").toLowerCase().trim()] || 0;
+    if (p && by) movePowerStanding(character, p, by, { why: o.how || `you ${o.did} their people on the road`, day: absoluteWorldDay() });
+  } });
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   if (!ask) applyStep("craftOps", () => craftOpsLand(turn.craftOps || []));   // CCODE-924: a craft the telling raised or let go; never from a question
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
@@ -18090,7 +18097,7 @@ function linesHtml994(q, o) {
   return `<ul class="ending-lines" style="margin:4px 0 0;padding-left:16px;text-align:left">${r.lines.map(l => `<li class="hint" style="text-transform:none">${esc(l.text)}</li>`).join("")}`
     + `${r.more ? `<li class="hint" style="text-transform:none;font-style:italic">${esc(ENDING_LINES.more)}</li>` : ""}</ul>`;
 }
-const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id) });
+const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id), worldDay: absoluteWorldDay() });   // worldDay: CCODE-1118, a power's mission passing here
 function boardTick991(turn = null) {
   if (!character) return;
   try {

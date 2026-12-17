@@ -2104,6 +2104,7 @@ console.log("\n── §171 · the repair note measures the state ──");
       "threadOps",   // CCODE-824: what a telling did with an open question, written to `character.caseFiles`; never from a question
       "mindOps",   // CCODE-808: and a mind taken or freed, never from a question
       "hungerOps",   // CCODE-1115 (Q53): a Fair Hunger's rung and the tells shown, written to `character.hungerSeen`; never from a question
+      "missionOps",   // CCODE-1118 (Q54): what the character did about a power's people passing, written on the shared mission and their standing; never from a question
       "emergencyOps",   // CCODE-996: an emergency opened or ended, written to `plotBoard`; never from a question
       "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
@@ -49976,6 +49977,36 @@ console.log("\n── §752 · missions on the roads (CCODE-1117) ──");
   const W = rd("engine/worldtick.js"), A = rd("app.js");
   check("§752: the world tick settles them and carries their news; the game plans them after its powers think", /done = settleMissions\(ws\.powerMinds, \{ all, worldDay: absoluteWorldDay\(\) \}\)/.test(W) && /\.\.\.missionNews1117/.test(W)
     && /for \(const p of near\) planMission\(ws\.powerMinds, p, \{ all, worldDay: day, route: road \}\);/.test(A));
+}
+
+/* ═════ §753 — PASSING THROUGH, AND THE PLAYER IN IT (CCODE-1118; Aevi's Q54, session (b) part 2; spec §4) ═════
+ * A mission is somewhere on its road each day it is out. Where it is today is where the character is, it is a point on their plot board ("a power moving here") and the
+ * telling shows it in PASSING THROUGH, seen and not told. What the character does about it is written on the shared mission, shifts how it settles, moves their standing
+ * (which jolts the power's mind), and the news of it says who. */
+console.log("\n── §753 · passing through (CCODE-1118) ──");
+{
+  const { loadContentHeadless: lch753 } = await import("./headless_content.mjs");
+  const C = await lch753(), PM = await import("../engine/powerminds.js"), PB = await import("../engine/plotboard.js"), GR = await import("../engine/gm_registry.js");
+  const all = Array.isArray(C.powers) ? C.powers : Object.values(C.powers || {}), p = all.find(q => q.id === "power_switchback_tollmen");
+  const x = { id: "m-test-41", powerId: p.id, step: 0, verb: "toll", does: "Tighten the chain at the upper turns", n: 5, what: "toll-men with crossbows and cudgels", from: "old_switchback", to: "kestrels_roost", path: ["old_switchback", "millbrook", "kestrels_roost"], leave: 41, arrive: 45 };
+  check("§753: a mission is somewhere on its road each day it is out, and nowhere before it leaves, after it arrives, or once settled",
+    PM.missionPlace(x, 41) === "old_switchback" && PM.missionPlace(x, 43) === "millbrook" && PM.missionPlace(x, 45) === "kestrels_roost" && PM.missionPlace(x, 40) === null && PM.missionPlace(x, 46) === null && PM.missionPlace({ ...x, outcome: "done" }, 43) === null);
+  const c = { id: "c753", name: "Vell", currentLocationId: "millbrook", quests: [], npcRegistry: {}, worldState: { powerMinds: { [p.id]: { aim: "a", plan: [{ do: "t", verb: "toll" }], step: 0, stances: {}, missions: [x] } } } };
+  const b = PB.boardEntries(c, { content: C, regionId: "valley", worldDay: 43 }), m = b.find(e => e.kind === "mission");
+  check("§753: ⛔ where it is today is where the character is: it is a point on their plot board", m?.key === "mission:m-test-41" && /^5 of The Switchback Tollmen's toll-men/.test(m.name) && /passing here today, toward/.test(m.stands) && !PB.boardEntries(c, { content: C, regionId: "valley", worldDay: 41 }).some(e => e.kind === "mission"), JSON.stringify(m));
+  const row = GR.GM_CONTEXT.find(r => r.key === "passingDetail"), told = row.build({ character: c, CONTENT: C, worldDay: 43 });
+  check("§753: ⛔ …and the telling's PASSING THROUGH shows them as seen, never what they are working toward, with the op for what the character does",
+    /^- 5 of The Switchback Tollmen's toll-men with crossbows and cudgels, on the road toward .+\[m-test-41\]/.test(told) && /never what they are working toward/.test(told) && /"missionOps": \[\{"id"/.test(told)
+    && row.build({ character: c, CONTENT: C, worldDay: 47 }) === null && /"hungerDetail", "sheetsDetail", "passingDetail"/.test(rd("engine/slots.js")) && /if \(passingDetail\) world\.push\(`## PASSING THROUGH/.test(rd("engine/gm.js")), told);
+  const t = PM.touchMission(c.worldState.powerMinds, "m-test-41", { by: "Vell", did: "misdirect", how: "pointed them down the wrong fork", day: 43 });
+  check("§753: ⛔ what the character does is written on the shared mission, and shifts how it settles", t?.powerId === p.id && x.touched[0].did === "misdirect" && PM.touchedOdds(x, 0.9) < 0.6 && PM.touchedOdds({ touched: [{ did: "join" }] }, 0.5) === 0.75
+    && PM.touchMission(c.worldState.powerMinds, "m-test-41", { by: "Vell", did: "dance" }) === null);
+  x.outcome = "failed";
+  check("§753: …and the news of it says who", /after Vell sent them the wrong way, and failed at what they went for/.test(PM.missionNews(x, { all, locations: C.locations }).text), PM.missionNews(x, { all, locations: C.locations }).text);
+  const a = { [p.id]: { missions: [{ ...x, outcome: undefined, touched: [{ by: "Ro", did: "help" }] }] } }, z = { [p.id]: { missions: [{ ...x }] } };
+  check("§753: two games' touches on one mission are both kept", PM.mergeMinds(a, z)[p.id].missions[0].touched.map(u => u.by).sort().join() === "Ro,Vell" && PM.mergeMinds(a, z)[p.id].missions[0].outcome === "failed");
+  const A = rd("app.js");
+  check("§753: the game writes the character's touch and moves their standing, which jolts the power's mind", /applyStep\("missionOps", \(\) => \{/.test(A) && /touchMission\(character\.worldState\.powerMinds, o\?\.id/.test(A) && /movePowerStanding\(character, p, by, \{ why: o\.how/.test(A) && /worldDay: absoluteWorldDay\(\) \}\);   \/\/ worldDay: CCODE-1118/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

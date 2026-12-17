@@ -88,7 +88,7 @@ export function mergeMinds(a = {}, b = {}, { now = Date.now() } = {}) {
     const seen = new Map(); for (const j of [...arr(x.jolts), ...arr(y.jolts)]) seen.set(`${j.at}|${j.why}`, j);
     const jolts = [...seen.values()].sort((p, q) => (Date.parse(p.at || "") || 0) - (Date.parse(q.at || "") || 0)).slice(-POWER_MIND.joltsKept);
     const claims = [x.claim, y.claim].filter(c => c && now - (Date.parse(c.at || "") || 0) < POWER_MIND.claimMs).sort((p, q) => Date.parse(q.at) - Date.parse(p.at));
-    const ms = new Map(); for (const mi of [...arr(x.missions), ...arr(y.missions)]) { const had = ms.get(mi.id); if (!had || (!had.outcome && mi.outcome)) ms.set(mi.id, mi); }   // CCODE-1117: a mission is one, and once settled it stays settled
+    const ms = new Map(); for (const mi of [...arr(x.missions), ...arr(y.missions)]) { const had = ms.get(mi.id); const touched = [...new Map([...arr(had?.touched), ...arr(mi.touched)].map(t => [t.by, t])).values()]; const keep = !had || (!had.outcome && mi.outcome) ? mi : had; ms.set(mi.id, touched.length ? { ...keep, touched } : keep); }   // CCODE-1117: a mission is one, and once settled it stays settled
     out[id] = { ...win, jolts, ...(ms.size ? { missions: [...ms.values()].sort((p, q) => (Number(p.leave) || 0) - (Number(q.leave) || 0)).slice(-MISSION.kept) } : {}), ...(claims[0] ? { claim: claims[0] } : { claim: undefined }) };
     if (!out[id].claim) delete out[id].claim;
   }
@@ -192,15 +192,58 @@ export function settleMissions(minds, { all = [], worldDay = 0 } = {}) {
   const out = [];
   for (const m of Object.values(minds || {})) for (const x of arr(m?.missions)) {
     if (x.outcome || Number(worldDay) < Number(x.arrive)) continue;
-    const foe = x.against ? all.find(q => q.id === x.against) : null, hold = foe ? Math.max(1, headsIn(foe)) : 0, odds = hold ? x.n / (x.n + hold * MISSION.hold) : 0.9;
+    const foe = x.against ? all.find(q => q.id === x.against) : null, hold = foe ? Math.max(1, headsIn(foe)) : 0, odds = touchedOdds(x, hold ? x.n / (x.n + hold * MISSION.hold) : 0.9);   // CCODE-1118: and what a player did about it
     const d = dayDraw(x.id, x.arrive); x.outcome = d < odds ? "done" : d < odds + (1 - odds) / 2 ? "short" : "failed"; x.settled = Number(worldDay);
     out.push(x);
   }
   return out;
 }
-/** The news of one, as a person near it would hear it. Pure. */
+/** The news of one, as a person near it would hear it, and who had a hand in it (CCODE-1118). Pure. */
 export function missionNews(x, { all = [], locations = {} } = {}) {
   const p = all.find(q => q.id === x.powerId), who = p?.name || "A power", to = locations?.[x.to]?.name || String(x.to).replace(/_/g, " ");
   const did = x.outcome === "done" ? `did what they went for: ${x.does}` : x.outcome === "short" ? `came back short of what they went for (${x.does})` : `failed at what they went for (${x.does})`;
-  return { text: `${x.n} of ${who}'s ${x.what} went to ${to}, and ${did}.`, section: "world", powerId: x.powerId, locationId: locations?.[x.to] ? x.to : null };
+  const HAND = { misdirect: "sent them the wrong way", hinder: "stood in their way", join: "rode with them", help: "helped them on", trade: "traded with them" };
+  const by = arr(x.touched).filter(t => HAND[t.did]).map(t => `${t.by} ${HAND[t.did]}`);
+  return { text: `${x.n} of ${who}'s ${x.what} went to ${to}${by.length ? `, after ${by.join(" and ")},` : ""} and ${did}.`, section: "world", powerId: x.powerId, locationId: locations?.[x.to] ? x.to : null };
 }
+
+/* ═════ ⛔ CCODE-1118 (Aevi's Q54, session (b) part 2; spec §4, CCode's point 2, Fable's P3) — SEEN ON THE ROAD, AND THE PLAYER IN IT. A mission is somewhere on its road
+ *  each day it is out. Where it is today is where the character is, it is on their plot board as a point ("a power moving here") and the telling gets it in PASSING
+ *  THROUGH: seen, not told. Whatever the character does about it (joins, helps, hinders, misdirects, trades, lets it pass) is written on the mission, shifts how it
+ *  settles, and jolts the power's mind; the news of it says who. ═════ */
+export const TOUCH = { join: 0.25, help: 0.2, trade: 0.05, pass: 0, hinder: -0.3, misdirect: -0.35 };
+/** Where a mission is on a world day: the place along its road for the share of the way it has come; null when it isn't out that day. Pure. */
+export function missionPlace(x, worldDay) {
+  const d = Number(worldDay), a = Number(x?.leave), b = Number(x?.arrive), path = arr(x?.path);
+  if (!path.length || x?.outcome || !(d >= a && d <= b)) return null;
+  return path[Math.min(path.length - 1, Math.max(0, Math.round(((d - a) / Math.max(1, b - a)) * (path.length - 1))))];
+}
+/** The missions out today at a place. Pure. */
+export function missionsAt(minds, { locationId = null, worldDay = 0 } = {}) {
+  if (!locationId) return [];
+  return Object.values(minds || {}).flatMap(m => arr(m?.missions)).filter(x => missionPlace(x, worldDay) === locationId);
+}
+/** One mission as somebody here would see it. Pure. */
+export function missionSeen(x, { all = [], locations = {} } = {}) {
+  const who = all.find(q => q.id === x.powerId)?.name || "a power", to = locations?.[x.to]?.name || String(x.to).replace(/_/g, " ");
+  return `${x.n} of ${who}'s ${x.what}, on the road toward ${to}, about their business (${x.does}).`;
+}
+/** ⛔ PASSING THROUGH, for the telling (spec §4): what a person here would see or hear of each, and the op that records what the character does about it. Null when
+ *  nothing is passing. Pure. */
+export function passingForGM(here = [], { all = [], locations = {}, you = "the character" } = {}) {
+  if (!here.length) return null;
+  return `${here.map(x => `- ${missionSeen(x, { all, locations })} [${x.id}]`).join("\n")}
+Show them as a person here would see or hear them, never what they are working toward. ${you} may join them, help (a direction, a name, a lie), hinder them, misdirect them, trade with them, or let them pass. When ${you} does any of it, emit "missionOps": [{"id": "the mission's id", "did": "join, help, hinder, misdirect, trade or pass", "how": "what ${you} did, in a few words"}].`;
+}
+/** What the character did about a mission, written on it (one touch for each of them, the last word kept). Changes `minds`; returns `{ mission, power }` or null. */
+export function touchMission(minds, id, { by = "", did = "", how = "", day = null } = {}) {
+  const verb = String(did || "").toLowerCase().trim(); if (!(verb in TOUCH)) return null;
+  for (const m of Object.values(minds || {})) {
+    const x = arr(m?.missions).find(y => y.id === id); if (!x || x.outcome) continue;
+    x.touched = [...arr(x.touched).filter(t => t.by !== by), { by, did: verb, how: say(how, 120), day }];
+    return { mission: x, powerId: x.powerId };
+  }
+  return null;
+}
+/** How far the touches move its odds, between a twentieth and nineteen in twenty. Pure. */
+export const touchedOdds = (x, odds) => Math.max(0.05, Math.min(0.95, odds + arr(x?.touched).reduce((s, t) => s + (TOUCH[t.did] || 0), 0)));

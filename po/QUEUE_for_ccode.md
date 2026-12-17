@@ -16,7 +16,7 @@ Review: pending
 - **At 2.5 characters a token** (today's solo tellings at the door): about 28¢ a round when the teller changes, 10¢ when it doesn't, 7¢ after the spec. The reply (a guessed 5¢) becomes the largest part; no real party round has gone through the door yet.
 - **Build in this order (§6):** one teller a scene (§2, small, `table.js`) → arrivals (§4) → names once and sheets at the seat (§3.6) → the scene's own copy in `world/scenes/<id>.held.json` (§3). The first three stand without the fourth.
 - **Done when (§7):** no party round after a scene's first rewrites a marked block, whoever tells; one opening for three joins; Vell's first choice is told, not dropped.
-- **§8 has five things I'm least sure of. §9 is one question for Erik** (the teller's deep history comes out of party rounds; every member gets a short section of their own).
+- **§8 has five things I'm least sure of.** Erik answered §9 at 18:58 ("i suppose so, but… make this equally deep using the agent approach"): **§3.3b adds Recall**, a Haiku agent on each member's own game that holds their whole history, writes their brief at the seat, a recall with each choice and a check after each round. Every line names its record and the engine drops what it can't match. About 4¢ for three members through a ten-round scene. Step 5, after §6's four; please review it with the rest.
 
 ### Q48 · 🪙 2026-12-16 18:2x · MEASURED: A COIN REWRITES THE PLACE. MONEY, STANDING AND NEWS SIT IN THE LOCATION'S CACHED BLOCK (cost lockdown §7b; confirms Q47's guess, folds into the prompt diet §3)
 Told Erik: 2026-12-16 18:2x, in chat.

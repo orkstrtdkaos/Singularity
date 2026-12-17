@@ -141,6 +141,37 @@ Three members at the cap is 18,000 characters, against 42–64k for one teller t
 
 **The cost of this, named:** the telling knows less of the teller's whole history than it does now. Their chronicle and every fact from other places are out. What it gains is that every member is known the same way, and nothing about the story changes with who tells it. A character's far history that matters to this round can still arrive in their own part (§3.5), which their game writes with the choice.
 
+### 3.3b Equally deep, by an agent: Recall [A, after Erik 12-16 18:58]
+
+Erik, on §9: *"i suppose so, but it seems like we could think through how to make this equally deep using the agent approach."* So the short section above becomes the fallback, and this is the design.
+
+**Each member's own game runs a small agent, Recall, that holds that character's whole history and answers for it.** Three members, three Recalls, one storyteller. The storyteller never reads anybody's whole history; it reads what each Recall hands it.
+
+| | |
+|---|---|
+| **Model** | Haiku 5.5, on that member's own game. |
+| **What it holds** | The member's private tier, whole: known people, facts, claims, codex, chronicle, quests, inventory, companion. 42–64k characters for these three. It is that game's own scene copy, so it's stored once a scene and read after. |
+| **Job 1, at the seat: the brief** | Asked once: "the party is at this place with these people; what from this character's history bears on it?" It writes *what they bring* (§3.3), up to 6,000 characters. Unlike a filter it can reach far: a promise made elsewhere to the sister of somebody standing here. |
+| **Job 2, with each choice: the recall** | Asked with the choice and the last telling: "what must the storyteller know from this character's past to tell this act right?" Up to 600 characters, or nothing. It goes under their name in the round, as theirs alone. |
+| **Job 3, after each round: the check** | Reads the shared telling against its character's history and names anything that contradicts it. A contradiction is posted to the table and shows in the next round's *Since this scene began*. Solo play already has this check; here each member's game runs it for its own character. |
+| **Its output** | A list of lines, each naming the record it comes from (a fact's id, a person's name, a chronicle day). |
+| **What the engine does with it** | Keeps only lines whose record exists in the save. A line it can't match is dropped and counted. Recall can't add a fact to anybody's history. |
+| **When it fails or minds are off** | The filter in §3.3 writes the brief, and jobs 2 and 3 are skipped. The round is never held for it. |
+
+**What it costs** (Haiku 5.5: $0.10 in, $0.50 out, $0.20 to store for an hour, $0.01 to read; 2.5 characters a token):
+
+| | A member |
+|---|---|
+| Storing their history, once a scene (64k characters at the most) | 0.5¢ |
+| The brief (1,500 tokens out) | 0.1¢ |
+| Each round: recall and check (two reads, about 400 tokens out) | 0.07¢ |
+
+Three members through a ten-round scene: about 4¢ for the scene, on top of §1's 7¢ a round. Against that, one teller's history on Sonnet costs about 10¢ to store each time the teller changes, and only ever covers one of them.
+
+**Where it sits among the agents** (§33 of the agent architecture, and the prompt diet's Scribe): Recall reads one character's save and writes nothing to it. Its neighbours are the intent read, which runs at the same moment on the same game and could carry job 2 in the same call, and the Canon keeper, whose check job 3 borrows. In solo play the storyteller holds the character's history itself, so Recall is a party agent first. If it tells true, it is also a way to take the history out of the solo prompt later; that's the prompt diet's question, not this spec's.
+
+**How to know it's as deep:** a scenario where one member's save holds a fact from another place about somebody in the scene, and that member is **not** the teller. Today that fact never reaches the telling. Passes when it's in the round's prompt under their name, whoever tells. And for honesty: a count of dropped lines in the dev report, so a Recall that invents shows up as a number.
+
 The sheet moves here too. It is posted at the seat, not with every lock. `sheets[id]` already exists in the table; it changes who fills it and when.
 
 ### 3.4 Since this scene began
@@ -231,6 +262,6 @@ Things I'm least sure of:
 4. **What a member brings** is built by their own game from `tierParts`. Is there a clean cut of "about this place and these people" already (the codex and place history are filtered that way), or is that new work?
 5. **Moving a lock to the next round** (§4 rule 4) against the roll and the energy already taken for it.
 
-## 9 · One question for Erik
+## 9 · Erik's answer (12-16 18:58)
 
-**The teller's deep history comes out of party rounds, and every member gets a short section of their own instead (§3.3).** My lean is yes: today the story quietly knows one character far better than the others, and which one depends on whose browser was fastest. The price is that the telling forgets things the teller's character knows from elsewhere unless they bring them up.
+Asked whether the teller's deep history should come out of party rounds in favour of a short section for every member, Erik said: *"i suppose so, but it seems like we could think through how to make this equally deep using the agent approach."* §3.3b is that thinking. Every member is known the same way, and the depth comes from an agent on each member's own game. Build order: Recall is step 5, after §6's four; step 4 ships with the filter and Recall replaces it.

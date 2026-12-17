@@ -142,6 +142,21 @@ function editDistance1(a, b) {                      // ⛑ true iff exactly one 
   return (m - i - j) <= 1 && (n - i - j) <= 1;
 }
 
+/** ⛔ CCODE-975 (Aevi's P169, F399, S70): THE CHARACTER'S OWN NAME, IN THEIR OWN MOUTH. Typed "Maren Tollaway, a mapmaker", told "Marren Tollaway, a mapmaker", and
+ *  "I'm Marren" the turn after, three times. The registry repair above can't see it: the same reply named somebody Ilsabet Marren Quay, so "Marren" was a name
+ *  being minted. So, only where it is theirs: a word one letter off their first name, opening with the same letter, that comes before their own surname, or after
+ *  "I'm", "I am", "my name is", "call me". Never a word that is the first name of somebody they know or somebody this turn brings in. → `{ text, fixed }`. Pure. */
+export function correctOwnName(text, character, { others = [] } = {}) {
+  const src = String(text ?? ""), parts = String(character?.name || "").trim().split(/\s+/).filter(Boolean), first = parts[0] || "", rest = parts.slice(1).join(" ");
+  if (!src || first.length < 4) return { text: src, fixed: [] };
+  const theirs = new Set([...Object.values(character?.npcRegistry || {}).map(p => p?.name), ...others].map(n => String(n || "").trim().split(/\s+/)[0]).filter(Boolean));
+  const near = (w) => w !== first && w[0] === first[0] && !theirs.has(w) && editDistance1(w.toLowerCase(), first.toLowerCase());
+  const fixed = [], put = (w) => { fixed.push({ was: w, now: first }); return first; };
+  let out = src.replace(/\b(I['’]m|I am|[Mm]y name is|[Mm]y name['’]s|[Nn]ame['’]s|[Cc]all me)(\s+)([A-Z][a-z]{2,})\b/g, (m, a, sp, w) => (near(w) ? `${a}${sp}${put(w)}` : m));
+  if (rest) out = out.replace(new RegExp(`\\b([A-Z][a-z]{2,})(\\s+${rest.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "g"), (m, w, tail) => (near(w) ? `${put(w)}${tail}` : m));
+  return { text: out, fixed };
+}
+
 /** ⛑ EVERY NAME-WORD THIS CHARACTER KNOWS, mapped to whoever holds it — the registry first, then the shared pool for
  *  people they have met. A word is a name-word only if it opens capitalised and is long enough to be a name rather than
  *  a sentence's first word. PURE. */

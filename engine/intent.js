@@ -440,6 +440,16 @@ export function intentNoteFor(gate, optionId) {
  *  (SNG-145 trigger 3). Ordinary events pass straight through. */
 export function splitLedgerEvents(events) {
   const pass = [], hold = [];
-  for (const e of events || []) (e.impactsLocal ? hold : pass).push(e);
+  for (const e of events || []) (reachesBeyond(e) ? hold : pass).push(e);
   return { pass, hold };
+}
+/** ⛔ CCODE-974 (Aevi's P171): "🌍 This would reach beyond you" came for a name left at a door as surety for a horse. The card is for what somebody else would
+ *  notice. True when the storyteller marked it (`true`, or "true" said as words), unless what it says is an ordinary deal (a promise, hire, purchase, loan,
+ *  debt, surety) with nothing broken, loosed or killed in it: a broken bridge still reaches. Pure. */
+const A_DEAL = /\b(?:promis\w*|hire[sd]?|hiring|rent(?:s|ed)?|bought|buys?|purchas\w*|sold|sells?|paid|pays?|loan\w*|lent|lend\w*|borrow\w*|surety|pledge[sd]?|deposit\w*|bargain\w*|deal|debt\w*|owe[sd]?|wages?|fee|fare|left (?:her|his|their|a|my) name)\b/i;
+const A_CHANGE = /\b(?:broke|broken|break[s]?|destroy\w*|burn\w*|kill\w*|slain|slew|dead|death|died|collaps\w*|flood\w*|plague\w*|war|warband|army|crown\w*|overthr\w*|toppl\w*|ruin\w*|razed|freed|loosed|unleash\w*|curse[sd]?|blight\w*|fell|fallen|drained|poison\w*|closed|sealed|unsealed|opened the|bridge|siege)\b/i;
+export function reachesBeyond(e) {
+  if (!e || !(e.impactsLocal === true || e.impactsLocal === "true")) return false;
+  const what = String(e.what || "");
+  return !(A_DEAL.test(what) && !A_CHANGE.test(what));
 }

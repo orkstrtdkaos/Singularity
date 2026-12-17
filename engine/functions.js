@@ -66,6 +66,17 @@ export function handFor(character, rolls) {
   return { name, value, side: value <= mean - 1 ? "weak" : value >= mean + 1 ? "strong" : null };
 }
 
+/** ⛔ CCODE-976 (Aevi's P172, F408): A CRAFT IS IN THEIR HANDS VERB BY VERB. Steady the Soul empowers and resists on Presence and heals on Rapport; `handFor` gives the
+ *  better (Rapport 7, "strong for them") and the suggestion was sold on a gap its Presence verbs fill, at Presence 4. Each sub it rolls, with the verbs that roll it,
+ *  in the craft's own order (the first is what a choice rolls when nothing names another, `rollForChoice`). [] with nothing to say. Pure. */
+export function handsFor(character, rolls) {
+  const subs = character?.subAttributes || {}, every = Object.values(subs).map(Number).filter(Number.isFinite);
+  if (!rolls || every.length < 2) return [];
+  const mean = every.reduce((a, b) => a + b, 0) / every.length;
+  return (rolls.subs || []).map(s => ({ sub: s.sub, verbs: s.verbs || [], value: Number(subs[s.sub]) })).filter(h => Number.isFinite(h.value))
+    .map(h => ({ ...h, side: h.value <= mean - 1 ? "weak" : h.value >= mean + 1 ? "strong" : null }));
+}
+
 /** SNG-124: recommend 2–max learnable skills, scored on GAP (fills a missing family — highest value),
  *  CLASS (a primary-domain native by-right basic), STYLE (its family suits the player's top tendency),
  *  and ASPIRATION (ripe → ready + free). Pure over the supplied learnable RECORDS + signals.

@@ -571,6 +571,31 @@ function clampEffects(fx) {
 }
 
 /** Consume a consumable: apply its effects, decrement stack. Returns applied deltas or null. */
+/** ⛔ CCODE-973 (Aevi's P166, F393): FOOD EATEN IN THE STORY LEAVES THE PACK. Maren shared out her Salt Fish and Bread and ate; it was told as eaten, and the
+ *  item, and its +15 energy, stayed in the pack. The consumables the act says THEY eat, drink or share out ("I eat…", "we share out…", "Eat the…"), by name,
+ *  when the telling has somebody eating or drinking and the storyteller took none of it away (`removed`). Not "she drinks" (a draught given is the giver's
+ *  own business: Last Gift), not a question, not "later" or "if". At most two. → the items. Pure. */
+const EATS = "(?:eat|eats|ate|drink|drinks|drank|share|shares|shared|split|splits|hand round|hands round|pass round|passes round|finish|finishes|finished|devour|devours|devoured|swallow|swallows|swallowed|gulp|gulps|gulped|quaff|quaffs|quaffed|sip|sips|sipped|chew|chews|chewed|tuck into|tucks into|dig into|break out|breaks out|open|opens)";
+const I_EAT = new RegExp(`(?:^|\\b(?:i|we|and|then|us|let s|lets)\\s+)(?:\\w+ly\\s+)?${EATS}\\b`);
+const TOLD_EATEN = /\b(?:eat|eats|ate|eaten|eating|drink|drinks|drank|drunk|drinking|share|shares|shared|sharing|split|chew|chews|chewed|swallow|swallows|swallowed|bite|bites|mouthful|mouthfuls|meal|crumbs|gone|finished|tastes?)\b/;
+const NOT_EATING = /\b(?:don t|do not|didn t|did not|won t|will not|refuse|refuses|later|tomorrow|for the road|if|would|could|should|might|save|saves|keep|keeps|offer|offers|ask|asks)\b/;
+const flat = (s) => String(s || "").toLowerCase().replace(/[’']/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+const FOOD_STOP = new Set(["the", "and", "of", "a", "an", "with", "for", "some", "small", "large", "day", "days", "s", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "twelve", "fourteen", "twenty", "week", "weeks", "fortnight", "month"]);
+export function eatenInStory({ act = "", narration = "", inventory = [], removed = [] } = {}) {
+  if (/\?\s*["'”’]?\s*$/.test(String(act || "").trim())) return [];
+  const told = String(narration || "").split(/(?<=[.!?…])\s+/).map(flat).some(s => TOLD_EATEN.test(` ${s} `) && !/\b(?:don t|do not|didn t|did not|won t|will not|refuse|refuses)\b/.test(s));
+  if (!told) return [];
+  const gone = new Set((removed || []).map(r => flat(typeof r === "string" ? r : r?.name)).filter(Boolean));
+  const said = String(act || "").split(/(?<=[.!?;…])\s+|\n+/).map(flat).filter(s => I_EAT.test(s) && !NOT_EATING.test(s));
+  if (!said.length) return [];
+  const named = (it, s) => {
+    const name = flat(it.customName || it.name), words = name.split(" ").filter(w => w.length > 2 && !FOOD_STOP.has(w) && !/^\d+$/.test(w));
+    if (!name || ` ${s} `.includes(` ${name} `)) return !!name;
+    const head = words.at(-1), have = words.filter(w => ` ${s} `.includes(` ${w} `) || ` ${s} `.includes(` ${w}s `));
+    return !!head && have.includes(head) && have.length >= Math.min(2, words.length);
+  };
+  return (inventory || []).filter(it => it?.consumable && !gone.has(flat(it.name)) && !gone.has(flat(it.customName)) && said.some(s => named(it, s))).slice(0, 2);
+}
 export function consumeItem(character, name) {
   const item = findItem(character, name);
   if (!item || !item.consumable) return null;

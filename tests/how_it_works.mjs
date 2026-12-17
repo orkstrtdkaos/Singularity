@@ -48363,6 +48363,149 @@ console.log("\n── §656 · a room of this town is this town's (CCODE-971) �
     && I.isNearStep("Millbrook", "take the road to Millbrook") === false && I.isNearStep("the ferry landing", "I take the road to the ferry landing") === false);
 }
 
+/* ═════ §657 — "UNTIL THE LIGHT GOES" IS EVENING (CCODE-972; Aevi's P167, F394) ═════
+ * Dawn, "I copy until the light goes", told to lamplight: the header said hour 16, afternoon, and the next beat, with the evening bells in it, was afternoon
+ * too. Copying isn't waiting, so the hour the act named was never read, and "the light goes" wasn't an hour at all. Now any act of their own runs to a part
+ * of the day it names, unless it is said to or of somebody else, asked or remembered; "the light goes", "last light" and bare "dark" are the evening's first
+ * hour. A named bell or a thing to come still needs a wait. */
+console.log("\n── §657 · until the light goes is evening (CCODE-972) ──");
+{
+  const T = await import("../engine/tocome.js");
+  const dawn = 4 * 24 + 6, at = (s, n = dawn) => { const h = T.waitsUntil(s, n); return h == null ? null : h - Math.floor(n / 24) * 24; };
+  check("§657: ⛔ Maren's act, replayed at dawn, ends at the evening's first hour; so do \"till dark\", \"until dusk\" and \"until last light\"",
+    at("I copy until the light goes") === 18 && at("I copy till dark") === 18 && at("Work on the map until dusk") === 18 && at("I mend the nets until last light") === 18
+    && T.whenIs("until the light goes", dawn)?.part === "evening");
+  check("§657: …and any act of theirs to a named part of the day, never one asked of somebody else, a question, a promise or a memory",
+    at("I copy the map until noon") === 12 && at("I ask her to stay until dusk") === null && at("Can I copy until the light goes?") === null
+    && at("I promise to guard it until dawn", 10) === null && at("I remember copying until dusk") === null);
+  check("§657: …while the waits already read are read as before",
+    T.waitsUntil("Sleep until first light", 22.75) === 30 && T.waitsUntil("Wait until dusk", 10) === 18 && T.waitsUntil("Let her sleep until dawn", 82) === null
+    && T.waitsUntil("I hold her hand until she sleeps", 82) === null && T.waitsUntil("Ask Aubade if we may stay until dawn", 22.75) === null);
+}
+
+/* ═════ §658 — FOOD EATEN IN THE STORY LEAVES THE PACK (CCODE-973; Aevi's P166, F393) ═════
+ * Maren shared out her Salt Fish and Bread and ate; it was told as eaten, and the item and its +15 energy stayed in the pack. Now a consumable the act says
+ * THEY eat, drink or share out, by name, when the telling has somebody eating, and the storyteller took none away, is taken (a bag of several days gives one
+ * day) and does what eating it does; the beat says "Salt Fish and Bread: eaten". Not a draught given to somebody else, a question, "later", or a telling
+ * where nobody eats. And Ask GM hires no horse. */
+console.log("\n── §658 · food eaten in the story leaves the pack (CCODE-973) ──");
+{
+  const I = await import("../engine/inventory.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const inv = [{ name: "Salt Fish and Bread", consumable: true, effects: { energy: 15 } }, { name: "Healing Draught", consumable: true }, { name: "Ten Days' Provisions", consumable: true }, { name: "Rope" }];
+  const told = "You break the bread and pass the fish round, and everyone eats.";
+  const eaten = (act, narration = told, removed = []) => I.eatenInStory({ act, narration, inventory: inv, removed }).map(i => i.name).join("|");
+  check("§658: ⛔ Maren's act, replayed: the Salt Fish and Bread is eaten, by its name or most of it",
+    eaten("I share out the salt fish and bread and eat with them.") === "Salt Fish and Bread" && eaten("I share the fish and bread with Wenna") === "Salt Fish and Bread"
+    && eaten("We eat from the provisions", "You eat by the fire.") === "Ten Days' Provisions" && eaten("I drink the healing draught", "You drink it down.") === "Healing Draught");
+  check("§658: …and never a draught put to somebody else's lips, a question, food kept for later, a telling where nobody eats, or what the storyteller already took",
+    eaten("I press the healing draught to her lips and she drinks.") === "" && eaten("Should I eat the salt fish and bread?") === "" && eaten("I save the salt fish and bread for later") === ""
+    && eaten("I eat the salt fish and bread", "You reach for it, but Wenna stops you.") === "" && eaten("I eat the salt fish and bread", told, ["Salt Fish and Bread"]) === "" && eaten("I eat some bread") === "");
+  check("§658: ⛔ the turn takes it, a day of a bag or the whole thing, does what eating it does, and says so; never in Ask GM",
+    /if \(!ask\) for \(const it of eatenInStory\(\{ act: playerWords \|\| "", narration: turn\.narration \|\| "", inventory: character\.inventory \|\| \[\], removed: d\.inventoryRemove \|\| \[\] \}\)\) \{/.test(A)
+    && /day = eatADayFrom\(character, it, CONTENT\.rules, CONTENT\.items \|\| \{\}\), fx = day \? day\.fx : consumeItem\(character, it\.name\);/.test(A)
+    && /_invNotes\.push\(`\$\{nm\}: eaten/.test(A) && A.indexOf("eatenInStory({ act: playerWords") < A.indexOf("if (_invNotes.length) turn.narration ="));
+  check("§658: …and a question out of character hires no horse (CCODE-970's net)", /applyStep\("passageOps", \(\) => \{\n\s*if \(ask\) return;/.test(A));
+}
+
+/* ═════ §659 — AN ORDINARY DEAL DOESN'T REACH BEYOND YOU (CCODE-974; Aevi's P171) ═════
+ * Leaving a name at a door as surety for a horse came with "🌍 This would reach beyond you". The card is for what somebody else would notice. Now the
+ * storyteller is told to say which place, power or person another player could meet is changed, and never to mark an ordinary promise, hire, purchase,
+ * loan, debt or surety; and the engine holds back only what still reads as a change: a broken bridge still reaches. */
+console.log("\n── §659 · an ordinary deal doesn't reach beyond you (CCODE-974) ──");
+{
+  const I = await import("../engine/intent.js");
+  const A = rd("app.js"), G = rd("engine/gm.js");
+  check("§659: ⛔ the surety for the mare, replayed, raises no card; a broken bridge, a warband on the march and an unmarked row as before",
+    I.reachesBeyond({ what: "Maren Tollaway left her name at the Grief House door as surety for a hired grey mare", impactsLocal: true }) === false
+    && I.reachesBeyond({ what: "Maren broke the rope bridge over the Chain Ferry gorge", impactsLocal: true }) === true
+    && I.reachesBeyond({ what: "a warband was paid to march on Wellspring", impactsLocal: true }) === true
+    && I.reachesBeyond({ what: "x", impactsLocal: "false" }) === false && I.reachesBeyond({ what: "x" }) === false
+    && I.splitLedgerEvents([{ what: "a", impactsLocal: true }, { what: "b" }, { what: "paid the ferryman his fare", impactsLocal: true }]).hold.length === 1);
+  check("§659: …where the row is written and where it is held, by the same reader, and the storyteller is told",
+    /impactsLocal: reachesBeyond\(e\),/.test(A) && /\(reachesBeyond\(e\) \? hold : pass\)\.push\(e\)/.test(rd("engine/intent.js"))
+    && /Never for an ordinary promise, hire, purchase, loan, debt or a name left as surety/.test(G) && /materially reach ANOTHER character's immediate area/.test(G));
+}
+
+/* ═════ §660 — THE CHARACTER'S OWN NAME, IN THEIR OWN MOUTH (CCODE-975; Aevi's P169, F399, S70) ═════
+ * Typed "Maren Tollaway, a mapmaker", told "Marren Tollaway, a mapmaker", and "I'm Marren" the turn after, three times. The registry's repair couldn't: the same
+ * reply named Ilsabet Marren Quay, so "Marren" was a name being minted. Now a word one letter off their first name, with the same first letter, is set right
+ * where it is theirs (before their surname, after "I'm", "my name is", "call me"), and never when it is the first name of somebody they know or are meeting. */
+console.log("\n── §660 · the character's own name in their own mouth (CCODE-975) ──");
+{
+  const N = await import("../engine/npcs.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const ch = { name: "Maren Tollaway", npcRegistry: { w: { name: "Wenna Holt" }, m: { name: "Maron Pell" } } };
+  const told = "\"Marren Tollaway, a mapmaker,\" you say. Ilsabet Marren Quay nods. \"I'm Marren,\" you tell Wenna. Maron Pell laughs. \"I'm Maron.\" Karen Tollaway waves.";
+  const r = N.correctOwnName(told, ch, { others: ["Ilsabet Marren Quay"] });
+  check("§660: ⛔ the two tellings, replayed, say Maren; Ilsabet Marren Quay, Maron and Karen keep their names",
+    r.text === "\"Maren Tollaway, a mapmaker,\" you say. Ilsabet Marren Quay nods. \"I'm Maren,\" you tell Wenna. Maron Pell laughs. \"I'm Maron.\" Karen Tollaway waves." && r.fixed.length === 2);
+  check("§660: …a one-word name is set right only after \"I'm\", and a short one never",
+    N.correctOwnName("My name is Vel, and I'm Velll", { name: "Vell" }).text === "My name is Vell, and I'm Vell" && N.correctOwnName("I'm Ana", { name: "Ann" }).fixed.length === 0);
+  check("§660: ⛔ the telling and its summary, before they are stored or shown, beside the registry's repair",
+    /for \(const k of \["narration", "summary"\]\) \{\n\s*const own = typeof turn\[k\] === "string" \? correctOwnName\(turn\[k\], character, \{ others: others975 \}\) : null;/.test(A)
+    && A.indexOf("const nameFix = correctKnownNames(") < A.indexOf("correctOwnName(turn[k]"));
+}
+
+/* ═════ §661 — A CRAFT IS IN THEIR HANDS VERB BY VERB (CCODE-976; Aevi's P172, F408) ═════
+ * Steady the Soul empowers and resists on Presence and heals on Rapport. Level Up's pool gave the model the better hand ("rolls Rapport 7, strong for them"),
+ * and the suggestion was sold on a gap its Presence verbs fill, at Presence 4. Now a craft whose verbs roll on different hands says each, first verb first
+ * (what a choice rolls when nothing names another), and the chance its first verb lands here. */
+console.log("\n── §661 · a craft's hand, verb by verb (CCODE-976) ──");
+{
+  const F = await import("../engine/functions.js"), P = await import("../engine/progression.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), R = rj("content/packs/core/rules/resolution.json");
+  const sheet = rj("content/packs/core/abilities/reach_mechanical_spiritual.json"), ab = (Array.isArray(sheet) ? sheet : sheet.abilities || Object.values(sheet)).find(a => a?.id === "steady_soul");
+  const maren = { subAttributes: { presence: 4, rapport: 7, strength: 5, agility: 5, reason: 5, insight: 5, craft: 5, wits: 5 } };
+  const hands = F.handsFor(maren, P.craftRolls(ab, R.craftSubAttributes));
+  check("§661: ⛔ Steady the Soul, for Presence 4 and Rapport 7: empower and resist on Presence, WEAK, named first; heal on Rapport",
+    !!ab && hands.length === 2 && hands[0].sub === "presence" && hands[0].verbs.join(",") === "empower,resist" && hands[0].side === "weak" && hands[1].sub === "rapport" && hands[1].verbs.join(",") === "heal",
+    JSON.stringify(hands));
+  check("§661: …nothing to say without the hands to say it of",
+    F.handsFor({}, P.craftRolls(ab, R.craftSubAttributes)).length === 0 && F.handsFor(maren, null).length === 0);
+  check("§661: ⛔ the pool line says it verb by verb when the hands differ, the one hand otherwise, and the chance here",
+    /const rolls = \(hands\.length > 1 \? `rolls \$\{hands\.map\(h => `\$\{h\.verbs\.length \? `\$\{h\.verbs\.map\(plainId\)\.join\(", "\)\}: ` : ""\}\$\{said\(h\)\}`\)\.join\("; "\)\}` : hand \? `rolls \$\{said\(hand\)\}` : "rolls —"\) \+ \(Number\.isFinite\(here\) \? ` · \$\{here\}% here` : ""\);/.test(A)
+    && /here = \(\(\) => \{ try \{ return craftChanceHere\(ab, null\)\?\.chance; \} catch \{ return null; \} \}\)\(\)/.test(A));
+}
+
+/* ═════ §662 — A CHOICE THAT BREAKS THEIR WORD SAYS SO (CCODE-977; Aevi's P174, F411) ═════
+ * Two lines after "The rest of it is Verity's", the first choice offered was to tell Wenna what Verity had answered, at 95 in a hundred, unmarked, while the
+ * record held Maren's promise to carry the word "without saying what Verity answered". Offered as that, it's fair. Now the storyteller may mark a choice
+ * "breaks", and a choice that tells what one of the character's own open promises keeps back carries the line either way. Somebody else's secret carries nothing. */
+console.log("\n── §662 · a choice that breaks their word says so (CCODE-977) ──");
+{
+  const T = await import("../engine/tocome.js"), G = await import("../engine/gm.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), GS = rd("engine/gm.js");
+  const maren = { name: "Maren Tollaway", establishedFacts: [{ id: "f215", text: "Maren promised Verity Rook to carry word to Dellan's sister Wenna that he asked after the boat and was answered, without saying what Verity answered; Verity will tell Wenna that part herself." }] };
+  check("§662: ⛔ that turn, replayed: telling Wenna what Verity answered breaks her word to Verity",
+    T.breaksWord({ label: "Tell Wenna what Verity answered" }, maren)?.line === "this breaks your word to Verity" && !!T.breaksWord({ label: "Tell Wenna what Verity had answered Dellan" }, maren));
+  check("§662: …and carrying the word she promised, a question, another's answer, a promise kept or ended, and a secret nobody asked her to keep carry nothing",
+    T.breaksWord({ label: "Tell Wenna that Dellan asked after the boat" }, maren) === null && T.breaksWord({ label: "Ask Wenna what Verity answered?" }, maren) === null
+    && T.breaksWord({ label: "Tell Wenna what Brannoc answered" }, maren) === null
+    && T.breaksWord({ label: "Tell Wenna what Verity answered" }, { name: "Maren", establishedFacts: [{ ...maren.establishedFacts[0], ended: { day: 12 } }] }) === null
+    && T.breaksWord({ label: "Tell Wenna what Verity answered" }, { name: "Maren", establishedFacts: [{ text: "Verity answered that the boat had gone out." }] }) === null);
+  check("§662: ⛔ the storyteller may mark it, and the button says it, by that mark or by the record",
+    /"breaks": "when this goes against the character's own word/.test(GS) && /Breaking their word is a fair thing to offer, if it is offered as that/.test(GS)
+    && /breaks: raw\?\.breaks && !\/\^\(\?:null\|none\|nothing\|no\|false\)\$\/i\.test/.test(GS)
+    && /const bw = c\.breaks \? \{ line: `this breaks \$\{c\.breaks\}` \} : breaksWord\(c, character\); if \(bw\) abilityHtml \+= `<span class="spend-tag breaks-tag"/.test(A));
+}
+
+/* ═════ §663 — WHERE A LEGEND FELL IS MARKED ON THE REGION MAP TOO (CCODE-978; Aevi's P165, F397's other half) ═════
+ * A legend dead at Wellspring was marked ☠ on the globe (CCODE-962) and on nothing else: the Map button opens the region, which had no mark, and the place's
+ * card didn't say who fell there. Now one reader (`fallenAtPlaces`) feeds the globe's mark, the region map's, and a line on the place card. */
+console.log("\n── §663 · where a legend fell, on the region map (CCODE-978) ──");
+{
+  const A = rd("app.js").replace(/\r\n/g, "\n"), Fa = await import("../engine/fallen.js");
+  const marks = Fa.fallenMarks([{ name: "Sister Alder", where: { real: true, id: "wellspring" } }, { name: "Orrin", where: { real: true, id: "wellspring" } }, { name: "Nobody", where: { real: false, id: "x" } }]);
+  check("§663: the marks are by place, and only where the place is real", marks.get("wellspring")?.join(",") === "Sister Alder,Orrin" && !marks.has("x"));
+  check("§663: ⛔ the region map marks it, beside the other marks a place carries",
+    /const fallen978 = fallenAtPlaces\(\);/.test(A) && /if \(m\.heard && fallen978\.has\(m\.id\)\) \{ ctx\.save\(\);[^\n]*ctx\.fillText\("☠"/.test(A)
+    && A.indexOf("const fallen978 = fallenAtPlaces()") > A.indexOf("function paintRegionMap(") && A.indexOf("const fallen978 = fallenAtPlaces()") < A.indexOf("function wireRegionGroundMap("));
+  check("§663: ⛔ and the place's card says who fell there, for a place they know of",
+    /const fell = known \? fallenAtPlaces\(\)\.get\(l\.id\) \|\| \[\] : \[\]; return fell\.length \? `<span class="rep-band" title="A legend died here">☠/.test(A)
+    && /function fallenAtPlaces\(\) \{\n\s*try \{ return fallenMarks\(fallenOf\(/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

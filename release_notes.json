@@ -16,6 +16,47 @@
   "next": [],
   "releases": [
     {
+      "version": "2.40.18",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Working until dark ends in the evening",
+          "summary": "An act like \"I copy until the light goes\" now moves the clock to evening, not mid-afternoon."
+        },
+        {
+          "kind": "fix",
+          "title": "Food you eat in the story is used up",
+          "summary": "When you eat or share out food you carry in the story, it now leaves your pack and gives its energy."
+        },
+        {
+          "kind": "fix",
+          "title": "Ordinary deals stay yours",
+          "summary": "Hiring, buying or promising something no longer asks whether it should reach other players' worlds."
+        },
+        {
+          "kind": "fix",
+          "title": "Your name spelled right",
+          "summary": "The story no longer misspells your character's own name when they introduce themselves."
+        },
+        {
+          "kind": "fix",
+          "title": "Craft suggestions name the right attribute",
+          "summary": "Level Up now tells the advisor which attribute each of a craft's actions uses, so it doesn't recommend a craft for a strength you don't have."
+        },
+        {
+          "kind": "change",
+          "title": "Choices that break a promise say so",
+          "summary": "A choice that would break your character's word now carries a short line naming whose word it breaks."
+        },
+        {
+          "kind": "fix",
+          "title": "Fallen legends on the region map",
+          "summary": "The region map now marks where a legend died, and the place's card says who fell there."
+        }
+      ]
+    },
+    {
       "version": "2.40.17",
       "date": "2026-12-17",
       "entries": [

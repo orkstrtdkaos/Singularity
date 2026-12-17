@@ -57,7 +57,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, doneAt, keptByDoing, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -68,7 +68,7 @@ import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH, needsGentle, g
 // importedNeverCalled ratchet caught it on the next run, which is the same "built, shipped, unreachable"
 // family this session has been chasing all day, committed by me while fixing it.
 import { composeImagePrompt } from "./engine/imageprompt.js";   // CCODE-190: code selects the parts, a model composes the line
-import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
+import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, eatenInStory, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
 import { grantCeiling, evolutionBudget, recordEvolution, foldGrants, canDerive, madeAtLevelOf } from "./engine/earnedpower.js"; // SNG-251 §2c · SNG-659 §2b: the level an item was made at/§4: the earned-power economy (ceiling = f(level, craft rank); ~1 evolution/day)
 import { newClock, readClock, advanceClock, nightHours, toldHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
 import { smartClamp, playerText, normName, resolveByName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
@@ -114,7 +114,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
 import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
-import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable, withSomeone } from "./engine/npcs.js";   // R45c: a person can hold a thing
+import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, correctOwnName, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes, romanceable, withSomeone } from "./engine/npcs.js";   // R45c: a person can hold a thing
 import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
 import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
@@ -136,13 +136,13 @@ import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, 
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
 import { familyMapOf, typesOfFamily } from "./engine/damagetypes.js";   // CCODE-409: the ward types a contingent may carry   // SNG-541: the roster, the pool, and EVERY band rather than one
-import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
+import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, handsFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
 import { toolkitForGM } from "./engine/toolkit.js";
 import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
-import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
+import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, reachesBeyond, placeSlip, takesTheRoad, leftTheRoom, roomNow, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, craftOdds, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, companionWorkerFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.17";
+const APP_VERSION = "2.40.18";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -14877,6 +14877,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   for (const item of d.inventoryRemove || []) { const nm = typeof item === "string" ? item : item?.name; removeItem(character, nm); if (nm) _invNotes.push(`− ${nm} — taken from you.`); }
+  // ⛔ CCODE-973 (Aevi's P166, F393): FOOD EATEN IN THE STORY LEAVES THE PACK, and does what eating it does. A bag of several days gives up one (CCODE-969).
+  if (!ask) for (const it of eatenInStory({ act: playerWords || "", narration: turn.narration || "", inventory: character.inventory || [], removed: d.inventoryRemove || [] })) {
+    const nm = it.customName || it.name, day = eatADayFrom(character, it, CONTENT.rules, CONTENT.items || {}), fx = day ? day.fx : consumeItem(character, it.name);
+    const got = [fx?.health ? `${fx.health > 0 ? "+" : ""}${fx.health} health` : null, fx?.energy ? `${fx.energy > 0 ? "+" : ""}${fx.energy} energy` : null].filter(Boolean);
+    _invNotes.push(`${nm}: eaten${got.length ? ` (${got.join(", ")})` : ""}${day ? `; ${day.daysLeft ? `${day.daysLeft} ${day.daysLeft === 1 ? "day" : "days"} left in it` : "that was the last of it"}` : ""}.`);
+  }
   if (_invNotes.length) turn.narration = (turn.narration || "") + "\n\n" + _invNotes.map(n => `*${n}*`).join("\n");
   // SNG-137: items EVOLVE — the GM grows an owned item's story (description/name/provenance/use).
   // SNG-251 §2c: and now, when the FICTION earned it, the evolution can carry explicit MECHANICAL GRANTS —
@@ -15357,6 +15363,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // hires or lends them something to ride, with no passageOps: settled here when money went with it this turn (the one paid, or the one named, lends it);
   // otherwise the storyteller is asked on the next turn (`rideToldForGM`).
   applyStep("passageOps", () => {
+    if (ask) return;   // CCODE-973: a question out of character hires nothing
     const people = [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})];
     const r = rideTold({ act: playerWords || "", narration: turn.narration || "", passageOps: turn.passageOps || [], planned: !!(character.journey && !character.journey.underway),
       carried: !!passageHere(character), rules: CONTENT.rules, people });
@@ -16328,6 +16335,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       turn.narration = nameFix.text;
       console.warn(`[names] the narrator respelled ${nameFix.fixed.map(f => `"${f.was}" → "${f.now}" (${f.person})`).join(", ")}`);   // prose-cap-ok: a console diagnostic
     }
+    // ⛔ CCODE-975 (Aevi's P169): and the character's own name, where it is theirs: before their surname, or after "I'm"
+    const others975 = (turn.npcUpdates || []).map(u => u?.name).filter(Boolean);
+    for (const k of ["narration", "summary"]) {
+      const own = typeof turn[k] === "string" ? correctOwnName(turn[k], character, { others: others975 }) : null;
+      if (own?.fixed.length) { turn[k] = own.text; console.warn(`[names] the narrator respelled the character's own name: ${own.fixed.map(f => `"${f.was}" → "${f.now}"`).join(", ")}`); }   // prose-cap-ok: a console diagnostic
+    }
   }
   // ⛔ CCODE-911 (ERIK 12-15: "fix not giving Marrow away"; Aevi's P56). A companion who still seems "it" is told as it until the bond's reveal, and the storyteller
   // still slipped ("shakes the water off her feathers"). Read back here, once, before the telling is stored or shown, like the name repair above.
@@ -16393,7 +16406,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       // be c" — and this text is now read back to other players' GMs as the whole of what the world saw.
       where: location.id, what: smartClamp(String(e.what || "").trim(), 200), tags: e.tags || [],
       spectrumDeltas: e.spectrumDeltas || {}, visibility: e.visibility || "witnessed",
-      impactsLocal: !!e.impactsLocal, // SNG-041: crosses the far-world/local boundary to whoever it affects
+      impactsLocal: reachesBeyond(e), // SNG-041: crosses the far-world/local boundary to whoever it affects; CCODE-974: never an ordinary deal
       // ⛔ CCODE-461: WHO IT IS ABOUT, AS A KEY. The reader on the other side is keyed by PERSON and every row
       // ever written named nobody it could key on. ⚠️ Derived HERE from this character's own registry rather than
       // asked of the model — the writer already knows who was in the scene, and a key the model invents is a key
@@ -21191,6 +21204,7 @@ function paintRegionMap(regionId) {
     const pr692 = base.toScreen(Number(l692.movedFrom.longitude), Number(l692.movedFrom.colatitude) - 90, W, H);
     if (pr692 && Number.isFinite(pr692.x)) drawStateMark(ctx, "trace", pr692.x, pr692.y, 6);
   }
+  const fallen978 = fallenAtPlaces();   // ⛔ CCODE-978 (Aevi's P165): where a legend fell, as the globe marks it (CCODE-962)
   for (const m of marks416) {
     // ✅ M2 (CCODE-711): the one place-reader, so a place made in play has a row and a kind (a minted place's label floated over nothing)
     const meta = mapPlace(_terrain, locs692, m.id, { kinds: CONTENT.locationKinds?.kinds }) || {};
@@ -21206,6 +21220,7 @@ function paintRegionMap(regionId) {
     }
     if (m.heard && m.view?.mark) drawStateMark(ctx, m.view.mark, m.p.x, m.p.y, m.id === here ? 9 : 7);
     if (m.heard && m.view?.mending) drawStateMark(ctx, "mending", m.p.x, m.p.y, m.id === here ? 9 : 7);   // ✅ Part R · R2: under repair
+    if (m.heard && fallen978.has(m.id)) { ctx.save(); ctx.fillStyle = "#d9c6c6"; ctx.font = "10px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText("☠", m.p.x - 7, m.p.y - 5); ctx.restore(); }   // CCODE-978
     /* ✅ AEVI (ruling 2): THE FOUR SPREADING PLACES — *"the Blaze, the Churn Edge, the Scouring, the Ceaseless get a dashed,
      * outward-hatched edge."* The mark itself is where it is; the edge is the spreading. */
     if (isSpreading(m.id, CONTENT)) {
@@ -23381,6 +23396,11 @@ function wireMapTierBar() {
  * these surfaces would silently start placing cards at the wrong zoom.
  * @param extra  optional {label, onClick} for one more button — W7's "Show on region map"
  */
+/** ⛔ CCODE-978 (Aevi's P165, F397's other half): where the legends fell, by place id → their names. The globe drew it (CCODE-962); the region map, which the Map
+ *  button opens, and the place card didn't. One reader for all three. */
+function fallenAtPlaces() {
+  try { return fallenMarks(fallenOf(character.worldState || {}, worldRoster(character.worldState || {}, CONTENT) || [], deathCardCtx())); } catch { return new Map(); }
+}
 function closePlaceCard() {
   const el = document.getElementById("place-card");
   if (el) { el.hidden = true; el.innerHTML = ""; el.classList.remove("sheet"); }
@@ -23556,6 +23576,7 @@ function placeCardHTML(selectedId) {
         ${(l.dangerLevel | 0) >= 1 ? `<span class="rep-band danger-chip dl${Math.min(5, l.dangerLevel | 0)}">${esc(dangerLabel(Math.min(5, l.dangerLevel | 0)))}</span>${infoDot("world.danger")}` : `<span class="rep-band trusted">safe</span>`}
         ${visited ? (() => { const d = locationDensity(l, CONTENT.substrateModel); if (d == null) return ""; const lab = d < 0.34 ? "thin lattice" : d > 0.66 ? "dense lattice" : "even lattice"; return `<span class="rep-band" title="How much power is in the ground here: ${Math.round(d * 100)}% (the lattice). Continuous crafts work best where there is a lot of it, Returned crafts where there is little.">${lab}</span>`; })() : ""}
         ${l.id === here ? `<span class="rep-band trusted">you are here</span>` : ""}
+        ${(() => { const fell = known ? fallenAtPlaces().get(l.id) || [] : []; return fell.length ? `<span class="rep-band" title="A legend died here">☠ ${esc(fell.length > 2 ? `${fell.slice(0, 2).join(", ")} and ${fell.length - 2} more` : fell.join(" and "))} fell here</span>` : ""; })()}
         ${/* ═════ SNG-679 S5 · WHAT STATE THIS PLACE IS IN, IF ANYTHING HAS HAPPENED TO IT ═════
              ✅ ERIK: *"Every single thing that exists needs to be able to be added, damaged, ruined, moved, etc
              by the game."* ⛑ THE WORD IS THE WORLD'S, from `mapStates.words`, never composed here: a place
@@ -25049,7 +25070,10 @@ function renderLevelUp(status = "") {
         poolCosts.push({ name: ab.name, cost: Number(cost) });
         const of = domainVerdict(ab).band, mine = !!ownPeople && String(abilityTradition(ab) || "").toLowerCase() === ownPeople;
         const whose = mine ? `THEIR OWN PEOPLE'S${of === "primary" ? "" : ", though not their strongest domain"}` : of === "primary" ? "their strongest domain, NOT their own people's" : of === "secondary" || of === "tertiary" ? "a people they chose" : of === "folk" || of === "accord" || of === "open" ? "open to all" : of === "adjacent" ? "their people's neighbours" : "outside their peoples";
-        const hand = handFor(character, craftRollsOf(ab)), rolls = hand ? `rolls ${plainId(hand.name)} ${hand.value}${hand.side === "weak" ? ", WEAK for them" : hand.side ? ", strong for them" : ""}` : "rolls —";   // CCODE-830
+        const hand = handFor(character, craftRollsOf(ab)), said = (h) => `${plainId(h.name || h.sub)} ${h.value}${h.side === "weak" ? ", WEAK for them" : h.side ? ", strong for them" : ""}`;   // CCODE-830
+        // ⛔ CCODE-976 (Aevi's P172): verb by verb when its verbs roll on different hands, first verb first, and the chance its first verb lands here
+        const hands = handsFor(character, craftRollsOf(ab)), here = (() => { try { return craftChanceHere(ab, null)?.chance; } catch { return null; } })();
+        const rolls = (hands.length > 1 ? `rolls ${hands.map(h => `${h.verbs.length ? `${h.verbs.map(plainId).join(", ")}: ` : ""}${said(h)}`).join("; ")}` : hand ? `rolls ${said(hand)}` : "rolls —") + (Number.isFinite(here) ? ` · ${here}% here` : "");
         return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
       const res = await suggestNextCrafts({
@@ -33864,6 +33888,8 @@ function renderPlay(turn, opts = {}) {
         const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile(helper ? { rules, action: helper.action, character: helper.body, aptitudeMods: {} } : { rules, action, character, aptitudeMods: mods }), partialBand: action._contest ? action._contest.partialPct : rules.d100?.partialBand, rules });
         if (sensed) senseHtml += oddsBarHtml(sensed, { wide: true });
       }
+      // ⛔ CCODE-977 (Aevi's P174): a choice that breaks their word says so, by the storyteller's mark or by a promise of theirs on the record
+      { const bw = c.breaks ? { line: `this breaks ${c.breaks}` } : breaksWord(c, character); if (bw) abilityHtml += `<span class="spend-tag breaks-tag" title="A promise of yours is on the record">${esc(` · ${bw.line}`)}</span>`; }
       // SNG-015 Part B: fast tap = auto intensity + default ability; ⚙ expand-to-tune
       const canTune = !(c.trivial && !c.abilityId) && !c.encounterId && !c.emergenceId;
       const gear = canTune ? `<button class="tune-toggle" data-tune="${i}" aria-expanded="${tuneOpen === i}" aria-label="Choose the craft and how hard, for: ${esc(c.label)}" title="Tune which ability + how hard (Conserve / Standard / Surge)">⚙</button>` : "";

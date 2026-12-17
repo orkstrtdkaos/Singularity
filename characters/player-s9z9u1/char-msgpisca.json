@@ -1780,8 +1780,8 @@
       }
     ],
     "unseenNews": [],
-    "lastGenCount": 4096,
-    "lastSharedReadAt": "2026-12-17T16:19:09.191Z",
+    "lastGenCount": 4098,
+    "lastSharedReadAt": "2026-12-17T18:25:40.498Z",
     "lastTickWorldDay": 170,
     "lastCanonWorldDay": 170,
     "pressureQueue": [
@@ -1844,6 +1844,21 @@
         },
         "addedDay": 5,
         "locationId": "the_thinning"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_rust_choir_gnats",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A rust-choir gnats has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_rust_choir_gnats",
+          "name": "rust-choir gnats"
+        },
+        "addedDay": 6,
+        "locationId": "the_crossing"
       }
     ],
     "turnsSinceOffer": 32,
@@ -9425,7 +9440,7 @@
       }
     },
     "fatesReadWorldDay": 170,
-    "updatesToldTo": "2.43.1",
+    "updatesToldTo": "2.44.9",
     "newsLog": [
       {
         "day": 4,
@@ -11212,6 +11227,14 @@
         "worldDay": 170,
         "text": "The game was updated to v2.43.1 — 18 new, 47 fixed, 23 changed.",
         "loggedAt": "2026-12-17T16:19:20.860Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.44.9",
+        "worldDay": 170,
+        "text": "The game was updated to v2.44.9 — 8 new, 5 fixed.",
+        "loggedAt": "2026-12-17T18:25:46.046Z"
       }
     ],
     "seatsTaken": {
@@ -12726,7 +12749,7 @@
     }
   ],
   "nativeGrantsVersion": 2,
-  "reconcileVersion": 105,
+  "reconcileVersion": 106,
   "gallery": [
     {
       "kind": "battle",
@@ -13224,8 +13247,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797525073402,
-  "rev": 453,
+  "updatedAt": 1797531946053,
+  "rev": 456,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -14043,7 +14066,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797525073402,
+  "syncedAt": 1797524999117,
   "corrections": [
     {
       "kind": "gender",
@@ -14457,7 +14480,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 6
@@ -14512,7 +14535,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 5
@@ -14611,9 +14634,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 5,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -14622,7 +14645,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "lossFrom": null,
       "lossHow": null,
@@ -14652,8 +14675,8 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 6
     },
@@ -14710,7 +14733,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 6
@@ -14718,7 +14741,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 6
@@ -14766,7 +14789,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 6
@@ -14828,7 +14851,7 @@
     "power_tidewrought": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 5

@@ -2703,7 +2703,7 @@ export function resolveEpicClash(a, b, rng = Math.random, { abilitiesByTradition
  *  player can seek the killer — §3d). ⛔ Death is a LANDMARK: gated behind a long cooldown (a `killed`
  *  candidate too soon after the last epic death is DOWNGRADED to `stopped`), so a legend never quietly
  *  vanishes. Mutates ws.epicStatus. Returns { finalKind, news:[], event|null, codex|null }. */
-export function applyEpicClashOutcome(ws, winner, loser, kind, worldDay, { deathCooldownDays = 20, locationId = null, abilityId = null, abilitiesByTradition = null, content = null, nemesisId = null } = {}) {
+export function applyEpicClashOutcome(ws, winner, loser, kind, worldDay, { deathCooldownDays = 20, locationId = null, abilityId = null, abilitiesByTradition = null, content = null, nemesisId = null, unseen = false } = {}) {
   ws.epicStatus = ws.epicStatus || {};
   const st = ws.epicStatus[loser.id] || { status: "active" };
   if (st.status === "dead") return { finalKind: "already_dead", news: [], event: null, codex: null };
@@ -2747,7 +2747,15 @@ export function applyEpicClashOutcome(ws, winner, loser, kind, worldDay, { death
     if (tooSoon) finalKind = "stopped"; // GATE: a second death too soon is downgraded — deaths stay landmarks
   }
   if (finalKind === "killed") {
-    st.status = "dead"; st.diedWorldDay = worldDay; st.killedBy = winner.id;
+    // ⛔ CCODE-961 (spec §29, §34.1 points 1, 3 and 5) — WHERE AND HOW THEY FELL IS ON THE RECORD, which travels to every world
+    // (`fateOf` publishes it whole), and it survives a return from death, which deletes `deathState`. The place is what
+    // `clashPlaceOf` gave: usually the loser's home, so a reader says "fell at" only when it is a real location.
+    // ⛑ AN UNSEEN KILLER IS NAMED NOWHERE A READER LOOKS. The news line already dropped them (CCODE-366); `killedBy`, the
+    // cause line, the propagated event and the codex fact did not, and other worlds read `killedBy` into their own news.
+    // The truth stays in `fell.killerId` beside `unseen`, for the engine (the seat a kill opens) and the shared scene's key.
+    st.status = "dead"; st.diedWorldDay = worldDay;
+    if (unseen) delete st.killedBy; else st.killedBy = winner.id;
+    st.fell = { day: worldDay, placeId: locationId || null, killerId: winner.id || null, abilityId: power || null, ...(unseen ? { unseen: true } : {}) };
     career(ws, loser.id).deaths++;   // SNG-288: THE SURVIVOR asks for zero of these across a whole life
     // SNG-294 {FOE} (Aevi: "cheapest — resolveEpicClash already holds winner, loser and both weights").
     // The BEST foe, by their rung, so "the Ashen Wyrm's End" names the hardest thing they ever put down
@@ -2759,11 +2767,14 @@ export function applyEpicClashOutcome(ws, winner, loser, kind, worldDay, { death
     }
     // SNG-209: a killed legend ENTERS the death state (depth 0, fresh) — reachable, for a time — not deleted.
     // The clock (deepenDeaths) will sink them toward sealed if no one goes after them.
-    enterDeathState(st, { diedDay: worldDay, cause: `killed by ${winner.name}` });
+    enterDeathState(st, { diedDay: worldDay, cause: unseen ? "killed by a hand nobody saw" : `killed by ${winner.name}` });
     ws.lastEpicDeathDay = worldDay;
-    event = { kind: "epic_death", figureId: loser.id, killerId: winner.id, worldDay, propagates: true,
-      text: `A legend has fallen: ${winner.name} has killed ${loser.name}. The world is one great figure lighter, and ${winner.name} the more feared for it.` };
-    codex = { entityId: loser.id, label: loser.name, kind: "person", fact: `[fell offscreen] Killed by ${winner.name}. Their unfinished work is loose in the world — and they are freshly in the death state, still within reach of the roads back, for now.` };
+    event = unseen
+      ? { kind: "epic_death", figureId: loser.id, worldDay, propagates: true, unseen: true,
+          text: `A legend has fallen: ${loser.name} is dead, and nobody saw who did it. The world is one great figure lighter.` }
+      : { kind: "epic_death", figureId: loser.id, killerId: winner.id, worldDay, propagates: true,
+          text: `A legend has fallen: ${winner.name} has killed ${loser.name}. The world is one great figure lighter, and ${winner.name} the more feared for it.` };
+    codex = { entityId: loser.id, label: loser.name, kind: "person", fact: `[fell offscreen] Killed by ${unseen ? "a hand nobody saw" : winner.name}. Their unfinished work is loose in the world — and they are freshly in the death state, still within reach of the roads back, for now.` };
     // SNG-400 §1: the ids ride the news line, not just the propagated event — this is the item the
     // player will click, and a sentence cannot be clicked back into a battle.
     // ⚠️ …AND THE DEATH LINE CARRIES THE TWO NEW FIELDS TOO. It was already the correct SHAPE, which is why
@@ -2771,7 +2782,7 @@ export function applyEpicClashOutcome(ws, winner, loser, kind, worldDay, { death
     // ⚠️ SNG-433: THE NEWS LINE IS THE AUTHORED ONE; `event.text` STAYS THE BROADCAST. They are two
     // different registers and always were — the event is what other worlds hear ("A legend has fallen"),
     // the news is what this player reads, and only the second one is a template Aevi wrote.
-    news.push({ text: said("killed") || event.text, kind: "death", victimId: loser.id, killerId: winner.id,
+    news.push({ text: said("killed") || event.text, kind: "death", victimId: loser.id, ...(unseen ? { unseen: true } : { killerId: winner.id }),
                 locationId: locationId || null, abilityId: power, worldDay });
   } else if (finalKind === "wounded") {
     st.status = "wounded"; st.woundedUntilDay = worldDay + WOUND_DAYS; st.woundedBy = winner.id;
@@ -2838,7 +2849,7 @@ export function worldRoster(ws, content = {}) {
 export function mintFigure(ws, { tier = "notable", name = null, epithet = null, origin = "", originKind = "_default",
                                  region = null, arcAffinity = null, secondArc = null, worldDay = 0, weight = null,
                                  cap = 140, pools = null, namePools = null, tradition = null, taken = null,
-                                 rng = Math.random, key = null } = {}) {
+                                 rng = Math.random, key = null, succeeds = null } = {}) {
   ws.mintedFigures = ws.mintedFigures || [];
   // ⛔ CCODE-384 — ONE EVENT, ONE PERSON, IN EVERY WORLD. With a `key` (the event that makes them — `mintKey`), the id is derived from
   // it, so the survivor of a death is the same person whichever world's pass saw the death. Already in this world — minted by an
@@ -2885,6 +2896,7 @@ export function mintFigure(ws, { tier = "notable", name = null, epithet = null, 
     // `undefined !== "casualty_survivor"` is true. A field that does not exist satisfies every test that
     // asks what it is not. It is also the thing a narrator needs to say "this is the one the abyssal sent".
     originKind,
+    ...(succeeds ? { succeeds } : {}),   // CCODE-961 (§29): whom they took the place of
     region: region || null,
     // ⚠️ THE SHAPE MATTERS: `living` filters on `f.arcAffinity?.arcId`, so a bare string here silently
     // excludes a minted figure from the ENTIRE world — no contests, no standing, no promotion. They existed
@@ -4047,11 +4059,11 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
           continue;
         }
         const clash = resolveEpicClash(sender.f, mark.f, rng, { abilitiesByTradition });
+        const trace = strikeTraceOf(sender.f, kind);   // CCODE-366: known, or gone without a trace · CCODE-961: and known before the blow lands, so the record keeps it
         // SNG-310 — the player is never resolved here: a strike on them was planted above as a scene (SNG-598).
         const outcome = applyEpicClashOutcome(ws, sender.f, mark.f, clash.kind, currentWorldDay,
-          { locationId: clash.locationId, abilitiesByTradition, content, nemesisId: _nemesisId });
+          { locationId: clash.locationId, abilitiesByTradition, content, nemesisId: _nemesisId, unseen: trace === "none" });
         if (outcome?.finalKind && outcome.finalKind !== "already_dead") {
-          const trace = strikeTraceOf(sender.f, kind);   // CCODE-366: known, or gone without a trace
           strikes.push({ arcId, kind, target: mark.f.id, sender: sender.f.id, outcome: outcome.finalKind,
             targetTier: mark.f.tier ?? mark.f.legend?.tier ?? null, trace });
           creditDeed(ws, sender.f.id, "strikeLanded", { worldDay: currentWorldDay });
@@ -4588,7 +4600,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
           key: mintKey({ originKind: "faction_leaderless", deadId: d.id }),   // CCODE-384: …and one successor
           namePools, tradition: from.people || null, taken: takenNames,
           region: from.home || null,
-          epithet: `the one who took ${d.who}'s place`,
+          epithet: `the one who took ${d.who}'s place`, succeeds: d.id,   // CCODE-961 (§29): "who rises" reads this
           origin: whereSaid
             ? `sent by ${whereSaid} to take up what ${d.who} left unfinished`
             : `took up what ${d.who} left unfinished`,

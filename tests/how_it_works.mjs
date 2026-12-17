@@ -47807,6 +47807,60 @@ console.log("\n── §645 · trust, fear, love and duty: what comes first (CCO
   check("§645: the kindness held over is counted with the record, with who is there", /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here \}\)[^\n]*\.concat\(carriedOver\(mine, here \|\| \[\], regardAt\(mine\)\)\);/.test(A));
 }
 
+/* ═════ §646 — A DEATH IS AN EVENT: HOW THEY FELL IS ON THE RECORD, AND A KILLER NOBODY SAW IS NAMED NOWHERE (CCODE-961; spec §29, §34.1) ═════
+ * The world's tick kept a death's place and craft on one news line in one world. The legend's own record kept neither, and other worlds
+ * told the death without them. An unseen strike dropped the killer from that line but kept them on `killedBy`, the cause line, the event
+ * and the codex, and other worlds read `killedBy` into their news. Now `fell` is on the record, every world tells it alike, and "unseen"
+ * means unseen. A death in play gets its day and place, and the killer when the GM names one. A successor says whom they succeed. */
+console.log("\n── §646 · a death is an event: the record, and the unseen killer (CCODE-961) ──");
+{
+  const WT = await import("../engine/worldtick.js"), FT = await import("../engine/fates.js"), NP = await import("../engine/npcs.js");
+  const W = rd("engine/worldtick.js").replace(/\r\n/g, "\n"), SV = rd("engine/sovereign.js"), GMJ = rd("engine/gm.js");
+  const win = { id: "vex_coil", name: "Vex Coil" }, lose = { id: "sera_ash", name: "Sera Ash" };
+
+  const ws1 = {}, seen = WT.applyEpicClashOutcome(ws1, win, lose, "killed", 40, { locationId: "glasswater", abilityId: "cold_hand" });
+  const st1 = ws1.epicStatus.sera_ash;
+  check("§646: ⛔ §34.1 point 1: where and how they fell is on the legend's record: the day, the place, who did it and the craft",
+    st1.status === "dead" && st1.killedBy === "vex_coil" && JSON.stringify(st1.fell) === JSON.stringify({ day: 40, placeId: "glasswater", killerId: "vex_coil", abilityId: "cold_hand" })
+    && seen.news[0].killerId === "vex_coil" && seen.news[0].locationId === "glasswater" && /killed by Vex Coil/.test(st1.deathState.cause), st1);
+
+  const ws2 = {}, hid = WT.applyEpicClashOutcome(ws2, win, lose, "killed", 41, { locationId: "glasswater", abilityId: "cold_hand", unseen: true });
+  const st2 = ws2.epicStatus.sera_ash, said2 = JSON.stringify({ st2: { ...st2, fell: null }, news: hid.news, event: hid.event, codex: hid.codex });
+  check("§646: ⛔ §34.1 point 5 (live, built first): an unseen killer is not on `killedBy`, the cause line, the news line, the event or the codex",
+    st2.status === "dead" && st2.killedBy === undefined && /a hand nobody saw/.test(st2.deathState.cause) && !/Vex|vex_coil/.test(said2)
+    && hid.news[0].unseen === true && hid.event.unseen === true && /nobody saw who did it/.test(hid.event.text), said2);
+  check("§646: …the truth stays on `fell` beside `unseen`, for the engine and the shared scene's key, and the seat a kill opens still reads it",
+    st2.fell.killerId === "vex_coil" && st2.fell.unseen === true && /rec\?\.killedBy \|\| rec\?\.fell\?\.killerId \|\| rec\?\.turnedBy \|\| null/.test(SV));
+  check("§646: …and the strike knows how it was seen before the blow lands, and says so to the record",
+    /const trace = strikeTraceOf\(sender\.f, kind\);[^\n]*\n[^\n]*\n\s*const outcome = applyEpicClashOutcome\(ws, sender\.f, mark\.f, clash\.kind, currentWorldDay,\n\s*\{ locationId: clash\.locationId, abilitiesByTradition, content, nemesisId: _nemesisId, unseen: trace === "none" \}\);/.test(W));
+
+  // another world hears it
+  const roster = [win, lose], heard = (st) => FT.fateNews([{ id: "sera_ash", before: { status: "active" }, after: st, atWorldDay: st.fell?.day ?? 40 }], { roster, worldDay: 42 });
+  const n1 = heard(st1)[0], n2 = heard(st2)[0];
+  check("§646: ⛔ every world tells the same death: another world's line carries the place and the craft now",
+    n1.kind === "death" && n1.killerId === "vex_coil" && n1.locationId === "glasswater" && n1.abilityId === "cold_hand", n1);
+  check("§646: ⛔ …and a killer nobody saw is named in no world's news", n2.kind === "death" && !n2.killerId && n2.unseen === true && !/Vex/.test(n2.text) && /nobody saw who did it/.test(n2.text) && n2.locationId === "glasswater", n2);
+  const old = heard({ status: "dead", killedBy: "vex_coil", diedWorldDay: 39 })[0];
+  check("§646: a death recorded before this build is told as it was", old.killerId === "vex_coil" && !old.locationId, old);
+
+  // a death in play
+  const me = { id: "ch-ash", name: "Ash", npcRegistry: {} };
+  NP.applyNpcUpdates(me, [{ op: "meet", npcId: "dren", name: "Dren Maul", role: "raider" }, { op: "meet", npcId: "tolla", name: "Tolla", role: "smith" }], { day: 3, worldDay: 70, locationId: "saltreach" });
+  NP.applyNpcUpdates(me, [{ op: "update", npcId: "dren", status: "dead", killedBy: "you" }, { op: "update", npcId: "tolla", status: "dead" }], { day: 4, worldDay: 71, locationId: "saltreach" });
+  const d = me.npcRegistry.dren, t = me.npcRegistry.tolla;
+  check("§646: ⛔ §34.1 point 8: a death in play has a record: the day and the place always, and the character when they did it",
+    JSON.stringify(d.fell) === JSON.stringify({ day: 71, placeId: "saltreach", killerId: "ch-ash", byCharacter: "Ash" }) && JSON.stringify(t.fell) === JSON.stringify({ day: 71, placeId: "saltreach" }), [d.fell, t.fell]);
+  check("§646: …somebody named by the GM is the killer when the registry knows them, and the GM is told to name one",
+    NP.fellInPlay({ id: "x" }, { killedBy: "Dren Maul" }, { worldDay: 5 }, me, me.npcRegistry).killerId === "dren" && /"killedBy": "with dead, when somebody killed them: \\"you\\" for the character, or their npcId"/.test(GMJ));
+  const life = FT.lifeOf(d, { by: { characterId: "ch-ash", name: "Ash" } });
+  check("§646: ⛔ …and a shared person's fall travels with their life, and lands on the record of a world that knew them",
+    JSON.stringify(life.fell) === JSON.stringify(d.fell) && (() => { const other = { npcRegistry: { dren: { id: "dren", name: "Dren Maul", status: "active" } } };
+      FT.adoptLives(other, { dren: life }, { ids: new Set(["dren"]) }); return other.npcRegistry.dren.status === "dead" && other.npcRegistry.dren.fell?.killerId === "ch-ash"; })(), life);
+
+  check("§646: §34.1 point 7: the one who takes a dead legend's place says whom they succeed", /epithet: `the one who took \$\{d\.who\}'s place`, succeeds: d\.id,/.test(W)
+    && (() => { const ws = {}; const f = WT.mintFigure(ws, { tier: "notable", epithet: "the one who took Sera's place", succeeds: "sera_ash", worldDay: 9 }); return f?.succeeds === "sera_ash"; })());
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

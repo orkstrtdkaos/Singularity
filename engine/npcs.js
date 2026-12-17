@@ -322,6 +322,16 @@ const SEXES = { male: "male", female: "female" }, GENDERED = { man: "male", male
 /** ⛔ CCODE-960 (§30e): the sex the gate reads. The one on record; for somebody whose sex is "none", the GENDER on record, because Erik ruled
  *  (R24, `po/RULING_sex_set_at_generation.md`): "I never said you couldn't romance an opposite gender construct." Never pronouns, never a guess.
  *  A missing sex still stands in for nothing. → { sex } or { why }. Pure. */
+/** CCODE-961 (§29, §34.1 point 8). How somebody fell in play: the day and the place always; the killer when the GM names one,
+ *  "you" being the character (their id and name, for the worlds that never met them). Pure. */
+export function fellInPlay(n, u = {}, ctx = {}, character = null, reg = {}) {
+  const by = String(u.killedBy ?? "").trim();
+  const you = by && (/^(you|the character|me)$/i.test(by) || (character?.name && by.toLowerCase() === String(character.name).toLowerCase()));
+  const other = by && !you ? (reg[slugify(by)] || Object.values(reg || {}).find(x => x?.name && String(x.name).toLowerCase() === by.toLowerCase()) || null) : null;
+  return { day: ctx.worldDay ?? ctx.day ?? null, placeId: ctx.locationId ?? null,
+    ...(you ? { killerId: character?.id ?? null, byCharacter: character?.name ?? null } : other && other.id !== n?.id ? { killerId: other.id } : {}) };
+}
+
 export function sexForRomance(p) {
   const sex = p?.sex == null ? null : String(p.sex).trim().toLowerCase();
   if (SEXES[sex]) return { sex: SEXES[sex] };
@@ -898,6 +908,9 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
     }
     if (u.status && ["active", "injured", "missing", "dead", "departed"].includes(u.status)) {
       if (u.status !== n.status && ctx.worldDay != null) { n.statusSince = ctx.worldDay; delete n.statusBy; }   // ⛔ CCODE-385: …and so does a status
+      // ⛔ CCODE-961 (spec §29, §34.1 point 8): A DEATH IN PLAY HAS A RECORD — the day, the place, and who did it when the GM says.
+      // Before this, somebody killed by your own hand was only "dead", with no day or place, while every world death had both.
+      if (u.status === "dead" && n.status !== "dead") n.fell = fellInPlay(n, u, ctx, ctx.character || character, reg);
       n.status = u.status;
     }
     if (u.statusNote) n.statusNote = smartClamp(String(u.statusNote), 240); // SNG-152

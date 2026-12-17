@@ -168,24 +168,30 @@ export function fateNews(adopted = [], { roster = [], content = null, worldDay =
     if (after === before && fateDay(a.before) === a.atWorldDay) continue;   // the same wound or check, recorded by another world
     const loser = byId.get(a.id);
     if (!loser?.name) continue;
-    const winnerId = after === "dead" ? a.after.killedBy : after === "wounded" ? a.after.woundedBy : after === "stopped" ? a.after.stoppedBy : null;
+    // ⛔ CCODE-961 (§29, §34.1 points 1 and 5): the record says where they fell and by what craft, so every world tells the same death;
+    // and a killer nobody saw is named in none of them, whatever the record holds for the engine.
+    const fell = after === "dead" ? (a.after.fell || null) : null;
+    const winnerId = after === "dead" ? (fell?.unseen ? null : (a.after.killedBy ?? fell?.killerId ?? null)) : after === "wounded" ? a.after.woundedBy : after === "stopped" ? a.after.stoppedBy : null;
     const winner = winnerId ? (byId.get(winnerId) || null) : null;
+    const where = fell ? { ...(fell.placeId ? { locationId: fell.placeId } : {}), ...(fell.abilityId ? { abilityId: fell.abilityId } : {}), ...(fell.unseen ? { unseen: true } : {}) } : {};
     if (after === "active") {
       out.push({ text: `${loser.name} has come back from death. The valley has one of its own again.`, worldDay: a.atWorldDay, tier: "event" });
       continue;
     }
     if (!winner?.name) {
       // a killer this world cannot name (a figure minted in another world) still leaves a death; a wound with nobody to name is state
-      if (after === "dead") out.push({ text: `A legend has fallen: ${loser.name} is dead.`, kind: "death", victimId: loser.id, worldDay: a.atWorldDay, tier: "event" });
+      if (after === "dead") out.push({ text: fell?.unseen ? `A legend has fallen: ${loser.name} is dead, and nobody saw who did it.` : `A legend has fallen: ${loser.name} is dead.`,
+        kind: "death", victimId: loser.id, ...where, worldDay: a.atWorldDay, tier: "event" });
       continue;
     }
     const outcome = after === "dead" ? "killed" : after;
-    const said = clashLine({ templates: voice.templates, outcome, winner, loser });
+    const said = clashLine({ templates: voice.templates, outcome, winner, loser,
+      ...(fell ? { place: voice.place(fell.placeId || null), power: voice.power(fell.abilityId || null) } : {}) });
     const fallback = outcome === "killed" ? `A legend has fallen: ${winner.name} has killed ${loser.name}.`
       : outcome === "wounded" ? `${winner.name} bested ${loser.name} — ${loser.name} withdraws to lick their wounds.`
       : `${winner.name} checked ${loser.name} — for now, ${loser.name}'s designs are held.`;
     out.push(outcome === "killed"
-      ? { text: said || fallback, kind: "death", victimId: loser.id, killerId: winner.id, worldDay: a.atWorldDay, tier: "event" }
+      ? { text: said || fallback, kind: "death", victimId: loser.id, killerId: winner.id, ...where, worldDay: a.atWorldDay, tier: "event" }
       : { text: said || fallback, kind: "clash", outcome, winnerId: winner.id, loserId: loser.id, worldDay: a.atWorldDay, tier: "event" });
   }
   return out;
@@ -448,11 +454,12 @@ export function lifeOf(n, { by = null } = {}) {
   return { id: n.id, name: n.trueName || n.name || null,
     ...(rs != null ? { role: n.role || null, roleSince: rs, roleBy: who(n.roleBy || by) } : {}),
     ...(ss != null ? { status: n.status || "active", statusNote: n.statusNote || null, statusSince: ss, statusBy: who(n.statusBy || by),
-      ...(n.returnedFromDeath ? { returnedFromDeath: { day: num(n.returnedFromDeath.day) } } : {}) } : {}) };
+      ...(n.returnedFromDeath ? { returnedFromDeath: { day: num(n.returnedFromDeath.day) } } : {}),
+      ...(n.status === "dead" && n.fell ? { fell: n.fell } : {}) } : {}) };   // CCODE-961 (§29): and where and by whom they fell
 }
 
 const ROLE_FIELDS = ["role", "roleSince", "roleBy"];
-const STATUS_FIELDS = ["status", "statusNote", "statusSince", "statusBy", "returnedFromDeath"];
+const STATUS_FIELDS = ["status", "statusNote", "statusSince", "statusBy", "returnedFromDeath", "fell"];   // CCODE-961: `fell`
 const pickFields = (x, fields) => { const o = {}; for (const f of fields) if (x?.[f] !== undefined) o[f] = x[f]; return o; };
 
 /** Which account of one aspect of a life stands: the later day; on a day, a death; then the world that recorded it. A death stands against
@@ -500,7 +507,7 @@ export function sameLife(a, b) {
   // life without, decides they say the same thing, and never writes — which is a promotion that silently
   // does nothing, the exact shape of the bug this whole pass exists to end.
   const key = (x) => JSON.stringify([normName(String(x.name || "")), x.role ?? null, num(x.roleSince), personKey(x.roleBy), x.status ?? null,
-    x.statusNote ?? null, num(x.statusSince), personKey(x.statusBy), num(x.returnedFromDeath?.day),
+    x.statusNote ?? null, num(x.statusSince), personKey(x.statusBy), num(x.returnedFromDeath?.day), x.fell ? JSON.stringify(x.fell) : null,
     x.intro?.role ?? null, x.intro?.description ?? null, num(x.intro?.firstSeenDay), x.intro?.where ?? null, personKey(x.intro?.metBy)]);
   return key(a) === key(b);
 }
@@ -554,6 +561,7 @@ export function adoptLives(character, lives = {}, { ids = new Set(), by = null }
     if (statusWon) {
       if (merged.status === "dead" && n.status !== "dead") {
         n.status = "dead"; n.statusNote = merged.statusNote || n.statusNote || null; n.statusSince = merged.statusSince; n.statusBy = merged.statusBy || null;
+        if (merged.fell) n.fell = merged.fell;   // CCODE-961
         if (n.worldLife) { delete n.worldLife.status; delete n.worldLife.statusNote; delete n.worldLife.statusSince; }
         out.push({ id, kind: "died", name: n.name, note: merged.statusNote || null, worldDay: merged.statusSince });
       } else if (n.status === "dead" && merged.status !== "dead" && merged.returnedFromDeath) {

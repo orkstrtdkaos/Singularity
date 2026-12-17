@@ -633,7 +633,9 @@ export function seatState(character, { seats = null, npcs = {} } = {}) {
     const stands = !gone;
     // ⛑ AND ONLY THE CHALLENGER WHO DID IT. Aevi: "the seat opens to whichever challenger did it" — so the ledger's
     // own record of who removed the holder decides, and a seat that opened by other means opens to nobody.
-    const by = ws.epicStatus?.[String(seat.holder)]?.killedBy || ws.epicStatus?.[String(seat.holder)]?.turnedBy || null;
+    // CCODE-961: a killer nobody saw is not on `killedBy`; the record still knows (`fell.killerId`), and the seat is opened by the truth.
+    const rec = ws.epicStatus?.[String(seat.holder)];
+    const by = rec?.killedBy || rec?.fell?.killerId || rec?.turnedBy || null;
     const challengers = (Array.isArray(seat.challengers) ? seat.challengers : []).map(String);
     const openTo = stands ? [] : challengers.filter(c => !by || c === String(by));
     out.push({ axis: seat.axis || null, kind: "held", holder: seat.holder || null,

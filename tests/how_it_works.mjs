@@ -20662,7 +20662,7 @@ console.log("\n── §255 · near news stands out, and a community is not a to
     // (CCODE-771: both doors go through `lookForParty` now, and it asks with the same whereOf)
     && /settlementId: whereOf\(character, CONTENT\.locations \|\| \{\}\)\?\.settlementId \|\| null, record: made \};/.test(A255)
     && /const here = partyPlaceNow\(\);\n  const scenes = await listScenesAt\(character\.currentLocationId, \{ communityId: here\.communityId, settlementId: here\.settlementId \}\);/.test(A255)
-    && (A255.match(/\blistScenesAt\(character/g) || []).length === 1 && (A255.match(/\blookForParty\(/g) || []).length === 3
+    && (A255.match(/\blistScenesAt\(character/g) || []).length === 1 && (A255.match(/\blookForParty\(/g) || []).length === 4   // CCODE-990: and "Meet them" at a meeting place opens the same join
     && /\(settlementId && e\.settlementId && e\.settlementId === settlementId\)\s*\|\| \(communityId && !e\.settlementId && e\.communityId === communityId\)/.test(P255));
 
   /* ---- 4 · ⛔ THE SCREEN ---- */
@@ -48946,6 +48946,40 @@ console.log("\n── §674 · meet up: ask, carry, answer (CCODE-989) ──");
     /data-meetup="\$\{esc\(c\.id\)\}"/.test(A) && /askToMeetUp\(b\.dataset\.meetup\)/.test(A) && /data-meet-answer="\$\{esc\(inv\.id\)\}"/.test(A) && /await answerMeet\(id, c, character\)/.test(A)
     && /text: `Meet \$\{m\.with\?\.name \|\| "them"\} at \$\{m\.place\?\.name/.test(A) && /if \(iv\.synced\) \{ sharedInvites = iv\.store; meetTick989\(\); \}/.test(A) && /export async function answerMeet\(id, choice, character\)/.test(W));
   check("§674: the save declares the meeting and the letters", !!rj("schemas/character.schema.json").properties.meetups && !!rj("schemas/character.schema.json").properties.meetLetters && JSON.stringify(rj("docs/ontology.json")).includes('"meetLetters"'));
+}
+
+/* ═════ §675 — MEET UP: ARRIVING, WAITING, LEAVING, MEETING (CCODE-990; meet-up §2 steps 5 and 6, §2.2) ═════
+ * Nothing is reconciled. The first one there plays on; who is where is read from each one's card; leaving before the other comes goes on the shared record, so the
+ * other's game can say how long they waited and which way they went; both there, each is offered the shared scene that exists; met, the line is kept. */
+console.log("\n── §675 · meet up: arriving, waiting, leaving, meeting (CCODE-990) ──");
+{
+  const I = await import("../engine/invitations.js"), A = rd("app.js"), W = rd("engine/worldtick.js");
+  const agreed = () => ({ id: "meet-v1-s1", with: { characterId: "s1", name: "Splarf" }, place: { id: "ford", name: "Ford" }, myDays: 4, theirDays: 3, state: "agreed" });
+  let at = "mill", them = false, met = false, gone = null;
+  const ctx = (day) => ({ day, atPlace: id => at === id, theyAt: () => them, metWith: () => met, left: () => gone, toward: "Millbrook" });
+  const v = { id: "v1", name: "Vell", meetups: [agreed()] };
+  check("§675: nothing changes on the road; arriving first is noted, and the first one there isn't held", I.meetWatch(v, ctx(3)).length === 0 && (at = "ford", I.meetWatch(v, ctx(4))[0].now === "here") && v.meetups[0].arrived === 4);
+  check("§675: ⛔ the storyteller hears the one there is waiting, and that nothing is held", /Vell is at Ford, waiting for Splarf .* nothing is held/.test(I.invitationsForGM(v, {})));
+  at = "mill";
+  const l = I.meetWatch(v, ctx(7));
+  check("§675: ⛔ leaving before the other came: how long they waited and which way they went", l[0].now === "left" && v.meetups[0].left.waited === 3 && v.meetups[0].left.toward === "Millbrook" && v.meetups[0].state === "left");
+  const store = { invitations: { "meet-v1-s1": { id: "meet-v1-s1", kind: "meet", fromCharacterId: "v1", toCharacterId: "s1" } } };
+  const after = I.leftMeetInto(store, "meet-v1-s1", "v1", { waited: 3, toward: "Millbrook" }), nobody = I.leftMeetInto(store, "meet-v1-s1", "x9", { waited: 3 });
+  check("§675: ⛔ the leaving goes on the shared record, by one of the two only", after.invitations["meet-v1-s1"].left.v1.waited === 3 && !nobody.invitations["meet-v1-s1"].left);
+  const s = { id: "s1", name: "Splarf", meetups: [{ ...agreed(), id: "meet-v1-s1", with: { characterId: "v1", name: "Vell" } }] };
+  const said = I.meetWatch(s, { day: 9, atPlace: () => false, theyAt: () => false, left: m => I.theirLeaving(after, m) });
+  check("§675: ⛔ the other's game reads it and says so: waited 3 days and went on toward Millbrook; the meeting isn't broken",
+    said[0].now === "they-left" && s.meetups[0].theyLeft.waited === 3 && /Vell .* waited 3 days at Ford for Splarf and went on toward Millbrook\. The meeting isn't broken/.test(I.invitationsForGM(s, {}))
+    && I.meetWatch(s, { day: 10, atPlace: () => false, theyAt: () => false, left: m => I.theirLeaving(after, m) }).length === 0);
+  at = "ford"; them = true;
+  const back = I.meetWatch(v, ctx(12));
+  check("§675: coming back counts again, and both there each is told so (the players choose the scene)", back[0].now === "back" && v.meetups[0].theyHere === true && /Splarf .* is here at Ford, as Vell and Splarf agreed\. Their players choose/.test(I.invitationsForGM(v, {})));
+  met = true;
+  check("§675: ⛔ in a shared scene together, the meeting is met", I.meetWatch(v, ctx(12))[0].now === "met" && v.meetups[0].state === "met" && I.meetWatch(v, ctx(13)).length === 0 && I.invitationsForGM(v, {}) === null);
+  check("§675: ⛔ in play: each tick after the cards are read; leaving goes up; met keeps the line in Still to come; both there offers the join that exists; let go stops it",
+    /meetWatch990\(\);   \/\/ ⛔ CCODE-990/.test(A) && /noteMeetLeft\(m\.id, me,/.test(A) && /settleComing\(me, \{ op: "came", id: m\.coming, kept: "kept" \}/.test(A)
+    && /data-meet-them=/.test(A) && /lookForParty\(`No shared scene is open here yet/.test(A) && /m\.state = "off"; if \(m\.coming\) settleComing\(character, \{ op: "resolve"/.test(A)
+    && /export async function noteMeetLeft\(id, character/.test(W));
 }
 
 /* ══════════ REPORT ══════════ */

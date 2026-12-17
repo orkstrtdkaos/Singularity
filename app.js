@@ -57,7 +57,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing, settleComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -157,7 +157,7 @@ import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, np
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
@@ -168,7 +168,7 @@ import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, sea
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
-import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier } from "./engine/invitations.js";
+import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.42.3";
+const APP_VERSION = "2.42.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9416,6 +9416,7 @@ async function maybeTick() {
     // ⛔ CCODE-360: invitations — what has arrived for this character, and any answer come back to one they sent.
     try { const iv = await syncInvitations({ character }); if (iv.synced) { sharedInvites = iv.store; meetTick989(); } } catch (err) { console.warn("[invitations] tick skipped:", err?.message); }
     if (tv.synced) sharedTravelers = { index: tv.index || sharedTravelers.index, ledger: Array.isArray(tv.ledger) ? tv.ledger : sharedTravelers.ledger };
+    meetWatch990();   // ⛔ CCODE-990: where each meeting agreed stands, now both are read
   } catch (err) { console.warn("[travelers] tick skipped:", err?.message); }
   // SNG-201: publish first-finder braids + adopt any the world found first; refresh the recipe cache.
   await syncBraidRecipes({ character, profile });
@@ -21969,6 +21970,24 @@ function meetTick989() {
   meetLinesOn(character);
   if (n || had) saveCharacter(character);
 }
+/** ⛔ CCODE-990: is this character, or another by their card, at a meeting place? The town's grain, as "here" is everywhere (`whereOf`). */
+function atMeetPlace990(placeId, where = null) {
+  const L = CONTENT.locations || {}, w = where || whereOf(character, L), p = whereOf({ currentLocationId: placeId }, L);
+  return !!w && !!placeId && (w.locationId === placeId || (!!p && !!w.settlementId && w.settlementId === p.settlementId));
+}
+/** ⛔ CCODE-990 (§2 steps 5 and 6, §2.2): arriving, waiting, leaving and meeting, each tick. Leaving before the other came goes on the shared record. */
+function meetWatch990() {
+  if (!character?.meetups?.length) return;
+  const me = character, cards = sharedTravelers.index?.travelers || {};
+  const changed = meetWatch(me, { atPlace: id => atMeetPlace990(id), theyAt: (cid, id) => !!cards[cid]?.where && atMeetPlace990(id, cards[cid].where),
+    metWith: cid => { const w = wholeParty(); return !!w?.party?.some(p => p.characterId === cid) && !!w?.party?.some(p => p.characterId === me.id); },
+    left: m => theirLeaving(sharedInvites, m), toward: me.journey?.underway ? me.journey.destName : (CONTENT.locations?.[me.currentLocationId]?.name || null) });
+  for (const { m, now } of changed) {
+    if (now === "left") noteMeetLeft(m.id, me, { waited: m.left?.waited || 0, toward: m.left?.toward || null }).then(s => { if (s) sharedInvites = s; }).catch(err => console.warn("[meet] leaving not noted:", err?.message));
+    if (now === "met" && m.coming) settleComing(me, { op: "came", id: m.coming, kept: "kept" }, { day: absoluteWorldDay() });
+  }
+  if (changed.length) saveCharacter(me);
+}
 const meetDays989 = (d) => (d == null ? "?" : d < 0.5 ? "a short walk" : `${Math.round(d) || 1} day${Math.round(d) === 1 || d < 1.5 ? "" : "s"}`);
 /** ⛔ ASKING (§2 step 1): where we could meet, by this character's own days; nothing of the route goes. Carried by somebody this character knows, or as a letter. */
 async function askToMeetUp(cardId) {
@@ -33973,6 +33992,13 @@ function renderPlay(turn, opts = {}) {
   // ⚠️ PROPOSING IS THE RIGHT DESIGN — who walks beside you is the player's call, the same rule travel has — so this
   // renders the offer rather than forcing the seat. Same one-tap shape as the arrival above.
   // ⛔ CCODE-360 — AN INVITATION HAS ARRIVED, carried by someone this character knows. Her choice, one tap, either way.
+  for (const m of (character?.meetups || []).filter(x => x?.state === "here" || (x?.theyLeft && x.state !== "met" && x.state !== "off")).slice(0, 2)) {   // ⛔ CCODE-990
+    const w = esc(m.with?.name || "them"), at = esc(m.place?.name || "the place agreed");
+    if (m.state === "here" && m.theyHere) main += `<div class="arrive-banner invite-banner"><strong>${w}</strong> is here at ${at}, as you agreed. <button class="btn arrive-btn" data-meet-them="${esc(m.id)}">Meet them</button></div>`;
+    else if (m.theyLeft && !m.theyHere) main += `<div class="arrive-banner">${w} waited ${esc(String(m.theyLeft.waited))} day${m.theyLeft.waited === 1 ? "" : "s"} at ${at} and went on${m.theyLeft.toward ? ` toward ${esc(m.theyLeft.toward)}` : ""}. `
+      + `<button class="btn arrive-btn" data-meetup="${esc(m.with?.characterId || "")}">Ask again</button> <button class="btn secondary" data-meet-off="${esc(m.id)}">Let it go</button></div>`;
+    else if (m.state === "here") main += `<div class="hint meet-wait">Waiting for ${w} at ${at}, as you agreed. Go on as you like; you'll see when they come.</div>`;
+  }
   for (const inv of incomingInvitations(sharedInvites, character, { day: readClock(character.clock).day }).slice(0, 2)) {
     if (inv.kind === "meet") {   // ⛔ CCODE-989: somebody wants to meet up; where is the player's to choose
       const by = inv.carrierName && knowsCarrier(character, inv) ? `<strong>${esc(inv.carrierName)}</strong> carries word from` : "A letter has come from";
@@ -34535,6 +34561,12 @@ function renderPlay(turn, opts = {}) {
   });
   document.querySelectorAll("[data-meetup]").forEach(b => b.onclick = () => { if (!busy) askToMeetUp(b.dataset.meetup); });   // ⛔ CCODE-989
   document.querySelectorAll("[data-meet-answer]").forEach(b => b.onclick = () => { if (!busy) answerWhereToMeet(b.dataset.meetAnswer); });
+  document.querySelectorAll("[data-meet-them]").forEach(b => b.onclick = () => { if (busy) return; const m = (character.meetups || []).find(x => x.id === b.dataset.meetThem); lookForParty(`No shared scene is open here yet. Start one ${m?.with?.name || "they"} can join?`); });   // ⛔ CCODE-990: the join that exists
+  document.querySelectorAll("[data-meet-off]").forEach(b => b.onclick = () => {
+    const m = (character.meetups || []).find(x => x.id === b.dataset.meetOff); if (!m) return;
+    m.state = "off"; if (m.coming) settleComing(character, { op: "resolve", id: m.coming, how: "let go after they went on" }, { day: absoluteWorldDay() });
+    saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {});
+  });
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
   if (meetBtn) meetBtn.onclick = () => lookForParty("No shared scene is open here yet. Start one they can join?");
   const leaveBtn = document.getElementById("party-leave");

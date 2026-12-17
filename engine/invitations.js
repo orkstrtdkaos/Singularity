@@ -131,9 +131,9 @@ export function applyAnswers(character, store, { worldDay = null } = {}) {
 
 /** ⛔ THE GM: an invitation to deliver, in the carrier's voice. Null when none has arrived. */
 export function invitationsForGM(character, store, { day = null } = {}) {
-  const inc = incomingInvitations(store, character, { day });
-  if (!inc.length) return null;
-  return inc.slice(0, 2).map(i => i.kind === "meet" ? meetForGM(i, character) : `- ${i.carrierName} carries word from ${i.fromName} (another traveler — a player's character): ${i.fromName} would welcome ${character.name} into ${bandPhrase(i.bandName)}.${i.line ? ` In ${i.fromName}'s words: "${i.line}"` : ""}`).join("\n");
+  const inc = incomingInvitations(store, character, { day }), meets = (character?.meetups || []).map(m => meetupLine(m, character?.name)).filter(Boolean);   // CCODE-990
+  if (!inc.length) return meets.length ? meets.join("\n") : null;
+  return [...inc.slice(0, 2).map(i => i.kind === "meet" ? meetForGM(i, character) : `- ${i.carrierName} carries word from ${i.fromName} (another traveler — a player's character): ${i.fromName} would welcome ${character.name} into ${bandPhrase(i.bandName)}.${i.line ? ` In ${i.fromName}'s words: "${i.line}"` : ""}`), ...meets].join("\n");
 }
 
 // ═══ ⛔ CCODE-989 — MEET UP (P39, `po/SPEC_meet_up.md` §2 steps 1 to 3 and §2.1; Erik 12-12: "If they want to meet up player to player that should be a feature
@@ -237,6 +237,47 @@ function meetAnswered(character, inv, { worldDay = null } = {}) {
   agreeMeet(character, { id: inv.id, withId: inv.toCharacterId, withName: inv.toName, place: inv.meetAt, myDays: mine, theirDays: inv.meetAt.days, day: worldDay });
   return `${how}: ${inv.toName} will meet you at ${inv.meetAt.name}. That's ${dayWords(mine)} for you and ${dayWords(inv.meetAt.days)} for them.`;
 }
+// ═══ ⛔ CCODE-990 — ARRIVING, WAITING, LEAVING, MEETING (meet-up §2 steps 5 and 6, §2.2) ═══
+// Nothing is reconciled: the first one there isn't made to wait, and plays on. Who is where is read from each one's card (Aevi 12-17: "waiting read from
+// world/travelers.json"). Leaving before the other comes is written to the meet's record on the shared file, so the other's game can say so; both there, each is
+// offered the shared scene that exists; met, the line in Still to come is kept.
+/** Where each meeting stands, from this character's place and the other's card. `atPlace(placeId)`: is this character there · `theyAt(characterId, placeId)`: is
+ *  the other there, by their card · `metWith(characterId)`: are they in a shared scene together · `left(m)`: the other's leaving, from the shared record.
+ *  Mutates `meetups`; → what changed: `[{ m, now }]`, `now` one of here, left, back, met, they-left. Pure but for the save it's given. */
+export function meetWatch(character, { day = null, atPlace = () => false, theyAt = () => false, metWith = () => false, left = () => null, toward = null } = {}) {
+  const out = [], d = day ?? ownDay(character);
+  for (const m of character?.meetups || []) {
+    if (!m?.place?.id || m.state === "met" || m.state === "off") continue;
+    const here = !!atPlace(m.place.id), them = !!theyAt(m.with?.characterId, m.place.id);
+    if (here && them && metWith(m.with?.characterId)) { m.state = "met"; m.met = d; out.push({ m, now: "met" }); continue; }
+    if (here && (m.state === "agreed" || m.state === "left")) { const was = m.state; m.state = "here"; m.arrived = d; delete m.left; out.push({ m, now: was === "left" ? "back" : "here" }); }
+    else if (!here && m.state === "here") { m.state = "left"; m.left = { day: d, waited: Math.max(0, Math.round(d - (Number(m.arrived) || d))), toward: toward ? String(toward) : null }; out.push({ m, now: "left" }); }
+    m.theyHere = them;
+    const gone = them ? null : left(m);
+    if (gone && gone.at !== m.theyLeft?.at) { m.theyLeft = { ...gone }; out.push({ m, now: "they-left" }); }
+    if (them && m.theyLeft) delete m.theyLeft;
+  }
+  return out;
+}
+/** The merge body for leaving a meeting place before the other came: how long they waited and which way they went. Only one of the two. */
+export function leftMeetInto(remote, id, byCharacterId, { waited = 0, toward = null, now = Date.now() } = {}) {
+  const invitations = { ...(remote?.invitations || {}) }, cur = invitations[id];
+  if (cur?.kind === "meet" && byCharacterId && (cur.fromCharacterId === byCharacterId || cur.toCharacterId === byCharacterId)) {
+    invitations[id] = { ...cur, left: { ...(cur.left || {}), [byCharacterId]: { waited: Math.max(0, Number(waited) || 0), toward: toward ? String(toward) : null, at: new Date(Number(now) || Date.now()).toISOString() } } };
+  }
+  return { schemaVersion: 1, invitations };
+}
+/** The other's leaving, as the shared record has it. Pure. */
+export const theirLeaving = (store, m) => store?.invitations?.[m?.id]?.left?.[m?.with?.characterId] || null;
+/** A meeting, as the GM hears it: waiting, both there, or the other gone on. Null for one only agreed (Still to come says that). Pure. */
+export function meetupLine(m, name = "the character") {
+  const w = m?.with?.name || "the other", at = m?.place?.name || "the place agreed";
+  if (m?.state === "here" && m.theyHere) return `- ${w} (another traveler — a player's character) is here at ${at}, as ${name} and ${w} agreed. Their players choose whether to meet in a shared scene; don't decide it for them.`;
+  if (m?.theyLeft) return `- ${w} (another traveler — a player's character) waited ${m.theyLeft.waited} day${m.theyLeft.waited === 1 ? "" : "s"} at ${at} for ${name} and went on${m.theyLeft.toward ? ` toward ${m.theyLeft.toward}` : ""}. The meeting isn't broken; ${name} can ask again.`;
+  if (m?.state === "here") return `- ${name} is at ${at}, waiting for ${w} (another traveler — a player's character), as they agreed. ${w} hasn't come yet. ${name} goes on as they like; nothing is held.`;
+  return null;
+}
+
 /** The GM: word to deliver, in the carrier's voice or as a letter. */
 function meetForGM(i, character) {
   const said = i.line ? ` In ${i.fromName}'s words: "${i.line}"` : "", name = character?.name || "them";

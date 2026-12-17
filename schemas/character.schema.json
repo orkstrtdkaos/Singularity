@@ -160,7 +160,7 @@
     "meetups": {
       "type": "array",
       "description": "CCODE-989 (meet-up §2): meetings agreed with another player's character: who, where, both sides' days, and the line in Still to come (`coming`).",
-      "items": { "type": "object", "properties": { "id": { "type": "string" }, "with": { "type": "object", "properties": { "characterId": { "type": "string" }, "name": { "type": "string" } } }, "place": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }, "myDays": { "type": ["number", "null"] }, "theirDays": { "type": ["number", "null"] }, "day": { "type": ["number", "null"] }, "state": { "type": "string" }, "coming": { "type": "string" } } }
+      "items": { "type": "object", "properties": { "id": { "type": "string" }, "with": { "type": "object", "properties": { "characterId": { "type": "string" }, "name": { "type": "string" } } }, "place": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" } } }, "myDays": { "type": ["number", "null"] }, "theirDays": { "type": ["number", "null"] }, "day": { "type": ["number", "null"] }, "state": { "type": "string", "description": "agreed, here (this character is there), left (went on before the other came), met, or off (let go)" }, "coming": { "type": "string" }, "arrived": { "type": ["number", "null"] }, "left": { "type": "object" }, "theyHere": { "type": "boolean" }, "theyLeft": { "type": "object", "description": "CCODE-990: the other went on before this one came: how long they waited and which way" }, "met": { "type": ["number", "null"] } } }
     },
     "meetLetters": {
       "type": "object",

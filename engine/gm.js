@@ -778,6 +778,30 @@ function characterSheetSummary(c, { bars = true } = {}) {
 /** Run one GM turn. Returns the parsed turn object, or a safe fallback shape. */
 /** Pull the narration string out of broken/truncated JSON so the player sees
  *  prose, never a raw JSON dump. */
+/** ⛔ CCODE-937 (Aevi's answer on the prompt diet, §7b): A TELLING CUT OFF IN ITS OPS IS STILL A TELLING. The reply format puts the narration and the choices first, so a
+ *  reply that ran out of room among its ops has both whole. They are kept, and only the ops are asked for: before, the whole beat was written a second time, with twice
+ *  the room. `said`: the reply up to the end of the last of the three, which the ask for the rest quotes back. Null unless the narration's string and the choices' list
+ *  both closed. Pure. */
+export function keptTelling(raw) {
+  const text = String(raw || "");
+  const closed = (key, open) => {
+    const m = new RegExp(`"${key}"\\s*:\\s*\\${open}`).exec(text); if (!m) return null;
+    const from = m.index + m[0].length - 1, shut = open === "[" ? "]" : null;
+    let depth = 0, inStr = !shut, esc = false, j = shut ? from : from + 1;
+    for (; j < text.length; j++) {
+      const ch = text[j];
+      if (inStr) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === '"') { if (!shut) break; inStr = false; } continue; }
+      if (ch === '"') inStr = true; else if (ch === "[") depth++; else if (ch === "]" && --depth === 0) break;
+    }
+    if (j >= text.length) return null;
+    try { return { value: JSON.parse(text.slice(from, j + 1)), end: j + 1 }; } catch { return null; }
+  };
+  const narration = closed("narration", '"'), choices = closed("choices", "[");
+  if (!narration || !String(narration.value).trim() || !Array.isArray(choices?.value)) return null;
+  const summary = closed("sceneSummary", '"');
+  return { narration: narration.value, choices: choices.value, sceneSummary: summary ? summary.value : null, said: text.slice(0, Math.max(narration.end, choices.end, summary?.end || 0)) };
+}
+
 export function salvageNarration(raw, key = "narration") {   // `key`: the ask channel's words are under "text"
   const m = String(raw || "").match(new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`));
   if (!m || !m[1]) return null;
@@ -1003,6 +1027,8 @@ export function emptyClaim(turn) {
 }
 
 /** ⛔ CCODE-936 (Aevi's prompt diet §6): THE THIRD TRY'S LAST WORDS. Everything before them is the telling's own, read from the same cache; only this asks for something else. */
+/** The ask after a telling cut off among its ops (`keptTelling`): the telling and the choices stand, and everything else is asked for once. */
+const OPS_ASK = `(Your reply was cut off after the choices, so the rest of it is missing. The narration and the choices above stand as you wrote them: don't write them again. Reply with one JSON object holding everything else this beat needs from the reply format, every op complete, with no "narration" and no "choices". Begin with { and end with }.)`;
 const PROSE_ASK = `(The last two replies to this beat could not be read. This time do not write JSON. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state above. Reply with PROSE ONLY — no JSON, no lists, no headers.)`;
 
 /** ⛔ AEVI F331 (P129, P1; CCODE-913): "The answer was told, and thrown away." The storyteller put the whole telling under `narration_full` and four
@@ -1048,6 +1074,24 @@ export async function gmTurn(ctx, { tier = "standard", order = "scene", fresh = 
     return { ok: true, turn, shown: shownTo(t), used };
   } catch (err) {
     console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);
+    // ⛔ CCODE-937: cut off among its ops, the telling and the choices are kept and only the ops are asked for, on the same cache. Whatever that brings, nothing is asked
+    //  a third time: what came is used, and if nothing did, the ops the first reply finished before it was cut off.
+    const kept = meta?.stop_reason === "max_tokens" ? keptTelling(raw) : null;
+    if (kept) {
+      const room = roomToAskAgain(meta);
+      let rest = null, restRaw = "";
+      try {
+        restRaw = await callClaude([{ role: "user", content: userContent }, { role: "assistant", content: kept.said }, { role: "user", content: OPS_ASK }], room ? { ...gmOpts, maxTokens: room, exact: true } : gmOpts);
+        try { const r = parseLooseJSON(restRaw); rest = r && typeof r === "object" && !Array.isArray(r) ? r : null; } catch { rest = null; }
+      } catch (errK) { console.warn("[gmTurn] the rest of a cut-off telling didn't come:", errK.message); }
+      const found = rest || salvageOps(restRaw), ops = { ...(Object.keys(found).length ? found : salvageOps(raw)) }, summary = kept.sceneSummary ?? ops.sceneSummary;
+      delete ops.narration; delete ops.choices; delete ops.sceneSummary;
+      const turn = untagTurn(wholeTelling({ ...ops, narration: kept.narration, choices: kept.choices, ...(summary != null ? { sceneSummary: summary } : {}) }));
+      if (rest) return { ok: true, turn, retried: true, kept: true, shown: shownTo(t) };
+      const had = Object.keys(ops);
+      turn._opNote = had.length ? `Recovered ${had.join(", ")} after the telling was cut off; anything else was lost.` : "This beat's state updates were lost — the GM will restate them next turn.";
+      return { ok: true, degraded: true, opsLost: !had.length, kept: true, turn };
+    }
     // SNG-009 Fix 1 — never silently drop ops:
     // (a) ONE automatic retry with a terse valid-JSON nudge
     let retryRaw = "";

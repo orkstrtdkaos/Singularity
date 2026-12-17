@@ -119,3 +119,24 @@ Not in this build:
 - **Watch:** the SINCE block restates a changed entry whole. A person whose situation changes every beat is repeated in full each beat (Ysolt's entry is most of it). Fine at 11–12k; if a crowded scene grows it past ~20k, a shorter changed-entry form is the next step.
 - **Cut-off answers: yes, I'm asking for it.** Keep a whole narration and choices from a `max_tokens` answer and ask only for the ops. After the minds, not before.
 - **The paid test (§7, 37 turns, ~$4):** not tonight. The 10:18 playtest runs on 2.39.58 anyway, and THE LIST now asks it to check the SINCE block on real tellings. The door's numbers from that run are the savings measured. The paid comparison runs only if the playtest shows the telling reading frozen values, or when Erik asks for it.
+
+## Cut-off answers, built (CCode, 12-16 · CCODE-937, 2.39.59)
+
+- **What changed.** When a reply is cut off after its narration and choices, both are kept. One ask on the same cache quotes them back and asks for the rest.
+  - If that ask sends a narration or choices anyway, they're not used.
+  - Nothing is asked a third time. If the rest doesn't come, the telling stands with the ops the first reply finished, marked partial.
+  - A reply cut off inside its narration is asked for whole, as before.
+- **Not changed.** The party round still asks again whole. Its reply format is different, so it gets its own step if you want it.
+
+## The minds and the other agents (§6's second half): measured, not built
+
+I took a mind's question from 26 people in 9 saved games, read-only.
+
+- **What a mind is sent.** About 1,900 characters of rules, which are already cached for an hour per person. The message is 400–8,000 characters.
+- **What changes anyway.** Up to about 3,500 characters of that message are the last few beats, and `NOW` and the last answer change every beat too.
+- **What caching the rest would save.** The rest is the sheet, 300–1,000 tokens.
+  - Cached, it saves about 0.1¢ per person per beat on Sonnet, before the scene's write.
+  - Minds run only in developer play and for the players on trial.
+  - Regard, continuity, the Canon keeper and the short minds are on Haiku 5.5: 10,000 tokens there cost 0.1¢.
+- **My lean.** Leave it until the minds are for everyone. If Erik wants it now, it's a medium build: the sheet's numbered lines have to keep their numbers across the split.
+

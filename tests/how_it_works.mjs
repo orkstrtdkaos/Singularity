@@ -40407,7 +40407,7 @@ console.log("\n── §472 · a name the GM used and was not shown is written d
   check("§472: it carries the words around it, so the log can be judged without the save", run("The boy says Corvin Vale sent him.")[0].words.includes("says Corvin Vale sent") && N("", {}).length === 0 && N(null).length === 0);
   const fn = VA.slice(VA.indexOf("function noteNamesTold("), VA.indexOf("async function landTurn("));
   check("§472: ⛔ a log, and only a log: nothing is asked again, nothing in the telling moves, it can fail without costing the beat, and somebody this telling records is an arrival", /catch \(err\) \{ console\.warn\("\[names\] not read:/.test(fn) && !/gmTurn|gmRound|turn\.narration =/.test(fn) && /n\.why === "no record" && put\.includes\(n\.name\)/.test(fn) && /read: log\.read \+ 1/.test(fn) && /\.slice\(-30\)/.test(fn));
-  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.character, t\.place, t\.world, t\.scene, t\.state, t\.now, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 3 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
+  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.character, t\.place, t\.world, t\.scene, t\.state, t\.now, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 4 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
   const { buildDevReport } = await import("../engine/devreport.js");
   check("§472: the dev report carries it, with how many tellings were read", buildDevReport({ _namesTold: { read: 9, found: 1, last: [{ name: "Corvin Vale" }] } }).names.read === 9 && buildDevReport({}).names === null);
 }
@@ -47056,6 +47056,48 @@ console.log("\n── §620 · the third try reads the same cache, and pictures 
     && (A.match(/const art = artOff\(\) \? null : ensureHoldingImage\(h\) \|\| h\.image \|\| null;/g) || []).length === 3 && /const gallery = artOff\(\) \? \[\] : character\.gallery \|\| \[\];/.test(A)
     && /\$\{p\.image && !artOff\(\) \? `<img class="feed-img"/.test(A) && /if \(turn\.momentArt && !artOff\(\)\)/.test(A) && /\$\{image && !artOff\(\) \? `<img class="braid-moment-art"/.test(A)
     && /const artOff = \(\) => getArtMode\(\) === "off";/.test(A));
+}
+
+/* ═════ §621 — A TELLING CUT OFF AMONG ITS OPS IS KEPT, AND ONLY THE OPS ARE ASKED FOR (CCODE-937, Aevi's answer on the prompt diet §7b) ═════
+ * The reply format puts the narration and the choices first. A reply that ran out of room among its ops had both whole, and the game asked for the whole beat again
+ * with twice the room: the telling written twice, paid twice, and the second one could differ from the first. Now the telling and the choices are kept, and one ask on
+ * the same cache quotes them back and asks for the rest. Nothing is asked a third time: what came is used, and if nothing did, the ops the first reply finished. */
+console.log("\n── §621 · a telling cut off among its ops is kept, and only the ops are asked for (CCODE-937) ──");
+{
+  const G = await import("../engine/gm.js"), K = await import("../engine/claude.js"), GS = rd("engine/gm.js");
+  const told = `{"narration": "[[p:Pell Ran Marsh|Pell]] sets the crate down by the door. \\"Not here,\\" he says, and the word \\"choices\\": [ is only words.", "sceneSummary": "A crate by the door.", "choices": [{"label": "Ask [[p:Pell Ran Marsh|Pell]] why [not]"}, {"label": "Go"}], "deeds": ["carried the crate"], "npcUpdates": [{"name": "Pell", "statusN`;
+  const k = G.keptTelling(told);
+  check("§621: ⛔ a reply cut off among its ops still has its telling, its choices and its summary, whole, and what is quoted back ends where they do",
+    k && /"Not here," he says, and the word "choices": \[ is only words\.$/.test(k.narration) && k.choices.length === 2 && k.choices[0].label.endsWith("why [not]") && k.sceneSummary === "A crate by the door."
+    && k.said.endsWith(`{"label": "Go"}]`) && !k.said.includes("deeds"), JSON.stringify(k));
+  check("§621: …and one cut off in its telling, or in its choices, has nothing to keep",
+    G.keptTelling(`{"narration": "Pell sets the cr`) === null && G.keptTelling(`{"narration": "Pell sets it down.", "choices": [{"label": "A"}, {"lab`) === null && G.keptTelling(`{"narration": "  ", "choices": []}`) === null && G.keptTelling("") === null);
+  const run = async (replies) => {
+    const was = globalThis.fetch, log = console.log, warn = console.warn, asked = [];
+    K.setFamilyAccess(true);
+    globalThis.fetch = async (u, o) => { const body = JSON.parse(o.body), [text, stop] = replies[asked.length] ?? ["", "end_turn"]; asked.push(body);
+      return { ok: true, headers: new Headers(), json: async () => ({ model: "m", stop_reason: stop, usage: {}, content: [{ type: "text", text }] }) }; };
+    let r = null, err = null; console.log = console.warn = () => {};
+    try { r = await G.gmTurn({ character: { name: "Maren", attributes: {}, abilities: [] }, location: { id: "x", name: "X" }, CONTENT: {}, playerInput: "I help him carry it.", rules: {} }); }
+    catch (e) { err = e; } finally { globalThis.fetch = was; console.log = log; console.warn = warn; K.setFamilyAccess(false); }
+    return { r, err, asked };
+  };
+  const whole = await run([[told, "max_tokens"], [`{"deeds": ["carried the crate"], "npcUpdates": [{"name": "Pell", "statusNote": "waiting by the door"}], "narration": "another telling", "choices": [{"label": "X"}]}`, "end_turn"]]);
+  const [first, second] = whole.asked, msgs = second?.messages || [];
+  check("§621: ⛔ the telling and the choices are the first reply's, with their names read; the ops are the second's; a telling or choices it sent anyway are not used",
+    whole.r?.ok && whole.r.kept && !whole.r.degraded && /^Pell sets the crate down/.test(whole.r.turn.narration) && whole.r.turn.choices.map(c => c.label).join("|") === "Ask Pell why [not]|Go"
+    && whole.r.turn.npcUpdates?.[0]?.statusNote === "waiting by the door" && whole.r.turn.deeds?.length === 1 && whole.r.turn.sceneSummary === "A crate by the door.", String(whole.err?.message || JSON.stringify(whole.r)).slice(0, 700));
+  check("§621: ⛔ two asks and no more; the second reads the same cache (the same system, byte for byte), quotes the telling back, and asks only for the rest",
+    whole.asked.length === 2 && JSON.stringify(first.system) === JSON.stringify(second.system) && msgs.length === 3 && msgs[1].role === "assistant"
+    && JSON.stringify(msgs[1].content).includes("is only words") && !JSON.stringify(msgs[1].content).includes("npcUpdates") && /cut off after the choices[\s\S]*no \\"narration\\" and no \\"choices\\"/.test(JSON.stringify(msgs[2].content)));
+  const lost = await run([[told, "max_tokens"], ["", "end_turn"]]);
+  check("§621: …and when the rest doesn't come, the telling stands with the ops the first reply finished, said to be partial, and nothing is asked a third time",
+    lost.r?.ok && lost.r.degraded && lost.r.kept && !lost.r.opsLost && lost.asked.length === 2 && lost.r.turn.deeds?.[0] === "carried the crate" && !lost.r.turn.npcUpdates && /^Recovered deeds after the telling was cut off/.test(lost.r.turn._opNote || ""), String(lost.err?.message || JSON.stringify(lost.r)).slice(0, 500));
+  const early = await run([[`{"narration": "Pell sets the crate d`, "max_tokens"], [`{"narration": "Pell sets the crate down.", "choices": [{"label": "Go"}]}`, "end_turn"]]);
+  check("§621: a reply cut off in its telling is asked for again whole, as before",
+    early.r?.ok && !early.r.kept && early.r.turn.narration === "Pell sets the crate down." && early.asked.length === 2 && early.asked[1].messages.length === 1);
+  check("§621: the second ask has the room a cut-off reply is given, and the party round is untouched",
+    /room \? \{ \.\.\.gmOpts, maxTokens: room, exact: true \} : gmOpts\);/.test(GS) && !/keptTelling/.test(GS.slice(GS.indexOf("export async function gmRound("))));
 }
 
 /* ══════════ REPORT ══════════ */

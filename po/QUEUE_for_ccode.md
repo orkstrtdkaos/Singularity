@@ -26,6 +26,13 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q54 · 🏰 2026-12-17 08:2x · POWER MINDS: WHAT THE POWERS ARE WORKING ON, AND THE PLAYER SEEING IT (`po/SPEC_power_minds.md`)
+Told Erik: 2026-12-17 08:2x, in chat.
+Review: pending (yours first. Issues go to `po/REPLY_ccode_power_minds.md`; if there are none, build it in the spec's three sessions.)
+- Erik, 08:11: local and regional powers get a mind: aims, plans, allies and enemies, missions; seen in the story (knights riding after a Needling; a lord's feast with monsters at the table).
+- A layer on the 58 powers and the power pass: a GM-only mind per power (aim, why, plan, stances, missions, hosting), thinking on a season turn and on jolts (Haiku, task `power-mind`), the daily verb weighted toward the plan step and still seeded by the day; missions as parties on roads that the telling sees in PASSING THROUGH; feasts whose guest lists are the alliances made visible.
+- Done when: the seven checks in §8. Erik's calls in §9.
+
 ### Q53 · 🪞 2026-12-17 08:0x · NEEDLINGS (THE FAIR HUNGERS): MONSTERS WHO LIE, AND THE TOWNS THAT KNOW THEM (`po/SPEC_fair_hungers.md`)
 Told Erik: 2026-12-17 08:0x, in chat (what it does, before you review).
 Review: pending (yours first. Issues go to `po/REPLY_ccode_fair_hungers.md`; if there are none, build it in the spec's two sessions.)

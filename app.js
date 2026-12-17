@@ -353,6 +353,8 @@ app.addEventListener("click", e => {
 // SNG-215 §C: tap a TRAIT (background / origin / tradition / form / aspiration) → its LORE + MECHANICS readout,
 // on the one shared popover surface. Authored (trait_readouts) wins; else derived from existing data.
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-trait]"); if (!el || !character) return; e.preventDefault(); e.stopPropagation(); const s = el.dataset.trait; const i = s.indexOf(":"); const txt = traitReadout(s.slice(0, i), s.slice(i + 1)); if (txt) showPopoverText(txt); });
+// Aevi's F414: …and by keyboard. These are words in a sentence, so they stay spans; Enter or Space is the tap.
+app.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("[data-trait]")) { e.preventDefault(); e.target.click(); } });
 
 // SNG-134: resolve "kind:id" → the shared detail text, gathering the live values the pure formatters need.
 function entityHover(spec) {
@@ -26973,7 +26975,7 @@ function renderCharacterScreen() {
       ${character.portrait && !artOff() ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
       <div class="cs-header-text">
         <h2 style="margin:0">${esc(character.name)}</h2>
-        <div class="hint"><span class="trait-tap" data-trait="origin:${esc(character.origin)}" title="tap: lore + mechanics">${esc(character.origin)}</span> · <span class="trait-tap" data-trait="background:${esc(character.background)}" title="tap: lore + mechanics">${esc(character.background)}</span> · level ${character.level} — ${character.xp}/${xpNeed} xp ${infoDot("growth.level")}${character.pendingSubPoints ? ` · <span class="grow-badge">+${character.pendingSubPoints} attribute</span>` : ""}${character.skillPoints ? ` · <span class="grow-badge">${character.skillPoints} skill</span>` : ""}</div>
+        <div class="hint"><span class="trait-tap" role="button" tabindex="0" data-trait="origin:${esc(character.origin)}" title="tap: lore + mechanics">${esc(character.origin)}</span> · <span class="trait-tap" role="button" tabindex="0" data-trait="background:${esc(character.background)}" title="tap: lore + mechanics">${esc(character.background)}</span> · level ${character.level} — ${character.xp}/${xpNeed} xp ${infoDot("growth.level")}${character.pendingSubPoints ? ` · <span class="grow-badge">+${character.pendingSubPoints} attribute</span>` : ""}${character.skillPoints ? ` · <span class="grow-badge">${character.skillPoints} skill</span>` : ""}</div>
         ${(() => {   // ⛔ CCODE-369: where they live, and the way back — by the same road test the map uses
           const h = homeOf(character, CONTENT.locations);
           if (!h) return "";
@@ -26981,7 +26983,7 @@ function renderCharacterScreen() {
           const reach = !atHome && h.exists && canTravelBetween(character.currentLocationId, h.locationId, CONTENT.locations, character.placeEdges);
           return `<div class="hint" style="margin-top:4px">⌂ Home: <strong>${esc(h.name)}</strong>${atHome ? " — you are home" : reach ? ` <button class="opt" id="cs-go-home" data-home="${esc(h.locationId)}">Go home (+${ADVANCE.travel}h)</button>` : " — find the road there on the map"}</div>`;
         })()}
-        ${character.form ? `<div class="hint" style="margin-top:4px"><em>Form:</em> <span class="trait-tap" data-trait="form:self" title="tap: lore + mechanics">${esc(character.form)}</span></div>` : ""}
+        ${character.form ? `<div class="hint" style="margin-top:4px"><em>Form:</em> <span class="trait-tap" role="button" tabindex="0" data-trait="form:self" title="tap: lore + mechanics">${esc(character.form)}</span></div>` : ""}
         <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap">
           <button class="opt" id="cs-form" title="Describe this character's physical form / species so the portrait renders it (e.g. an Ent, a construct)">✎ Appearance</button>
           ${imagesEnabled() && !character.portrait ? `<button class="opt" id="cs-gen-portrait">✦ Generate portrait</button>` : ""}
@@ -27009,14 +27011,15 @@ function renderCharacterScreen() {
       const curDefs = (CONTENT.rules?.economy?.currencies || []).filter(c => c && c.id);
       const held = Object.fromEntries(w.lines.filter(l => l.currency !== "scrip").map(l => [l.currency, l]));
       const scripRows = w.lines.filter(l => l.currency === "scrip");
+      const tidy = v => Math.round(v * 100) / 100;   // Aevi's F413: the line above was tidied (`purseLine`) and the table wasn't: "0.08000000000000007", over its own neighbour
       const curRow = (c) => {
         const l = held[c.id];
         const n = c.id === "scrip" ? scripRows.reduce((a, r) => a + r.count, 0) : (l?.count || 0);
         const tip = `${c.name} — ${c.unit}, worth ${c.baseValue} against crystal's ${curDefs.find(x => x.id === "crystal")?.baseValue ?? 10}.${c.note ? " " + String(c.note).replace(/^[⛔⚠️✅⛑\s]+/, "") : ""}`;
         return `<div class="purse-row${n ? "" : " purse-none"}" title="${esc(tip)}">
           <span class="purse-cur">${esc(c.name)}</span>
-          <span class="purse-n">${n}</span>
-          <span class="hint">${n ? (c.id === "scrip" ? scripRows.map(r => esc(`${r.count} ${regionDisplayName(r.regionId) || String(r.regionId || "").replace(/_/g, " ")}${r.usableHere === false ? " (not good here)" : ""}`)).join(" · ") : `${(l.worthInCrystal || 0).toFixed(1)} in crystal`) : "none"}</span></div>`;
+          <span class="purse-n">${tidy(n)}</span>
+          <span class="hint">${n ? (c.id === "scrip" ? scripRows.map(r => esc(`${tidy(r.count)} ${regionDisplayName(r.regionId) || String(r.regionId || "").replace(/_/g, " ")}${r.usableHere === false ? " (not good here)" : ""}`)).join(" · ") : `${(l.worthInCrystal || 0).toFixed(1)} in crystal`) : "none"}</span></div>`;
       };
       // ⛑ `estate`, `estSum` AND `cars` WENT WITH THE BLOCK. Nothing else read them, and a computation left standing
       // with no reader is the ⇧ defect in its data form — an assert on `estSum` caught all three.
@@ -27128,10 +27131,10 @@ function renderCharacterScreen() {
         // and it sits in a DOMAIN — the thirteen the craft list above now groups by — and the sheet named only the tradition, so
         // the two halves of the same word were never shown together.
         const dom = CONTENT.traditionIndex?.domainOfTrad?.[t] || null;
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — ${k}${promoted ? " · <em>promoted</em>" : ""}, to Tier ${ROM[c]}</div>`;
+        return `<div class="codex-fact"><strong class="trait-tap" role="button" tabindex="0" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — ${k}${promoted ? " · <em>promoted</em>" : ""}, to Tier ${ROM[c]}</div>`;
       }).join("");
       const acq = (character.domainsAcquired || []).map(t => { const dom = CONTENT.traditionIndex?.domainOfTrad?.[t] || null;
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — acquired, to Tier ${ROM[ceilOf(t, STATION_CEILING.acquired)]}</div>`; }).join("");
+        return `<div class="codex-fact"><strong class="trait-tap" role="button" tabindex="0" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — acquired, to Tier ${ROM[ceilOf(t, STATION_CEILING.acquired)]}</div>`; }).join("");
       // ⛔ THE ACCESS RULING AS IT STANDS — AND I HAVE NOW PRINTED TWO RETIRED ONES HERE IN A DAY. This sheet told Silas his two
       // foreclosed poles were "reachable only as a braid" (R9/R16 had removed foreclosure); I replaced that with CCODE-339's
       // "learnable, never castable" — and within the hour ERIK RULED: "It's both learnable and castable. Update those out of date
@@ -27146,7 +27149,7 @@ function renderCharacterScreen() {
         const v = ab ? domainVerdict(ab) : null;
         // ⚠️ NO LABEL OF MY OWN BESIDE IT: the engine's reason already opens "the people opposite your own", and saying it twice
         // in one row is how a sentence starts drifting from the thing it reports.
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${v?.reason ? ` — ${esc(v.reason)}` : ` <span class="hint">across your axis</span>`}${v && v.penalty > 1 ? ` <span class="hint">(at ${v.penalty}× the price)</span>` : ""}</div>`;
+        return `<div class="codex-fact"><strong class="trait-tap" role="button" tabindex="0" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${v?.reason ? ` — ${esc(v.reason)}` : ` <span class="hint">across your axis</span>`}${v && v.penalty > 1 ? ` <span class="hint">(at ${v.penalty}× the price)</span>` : ""}</div>`;
       };
       const fore = `${anti.length ? `<div style="margin-top:4px" title="The people most unlike yours. You can learn their crafts and use them. It costs more while nearly all your crafts are from your own side, and less as you carry some of theirs.">${anti.map(antiRow).join("")}</div>` : ""}`
         + `${(character.foreclosed || []).length ? `<div class="hint" style="margin-top:2px">Your save still lists ${character.foreclosed.map(traditionLabel).join(" and ")} as closed to you. That rule is gone. No people is closed to anybody now, and the line above says what holds instead.</div>` : ""}`;
@@ -27192,7 +27195,7 @@ function renderCharacterScreen() {
       ${(character.discoveries || []).map(d => `<div class="discovery" title="${esc(d.description)}">✦ ${esc(d.name)} (${d.together ? `found together with ${esc(d.together)}` : "discovered technique"})</div>`).join("")}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Aspirations <span class="hint" style="text-transform:none">(declare what you're working toward — practice makes it free)</span></h3>
       ${(character.practice?.aspirations || []).map(a => { const ab = fullCatalog()[a.abilityId]; const ripe = aspirationRipe(character, a.abilityId, rules); const need = rules.practice?.aspirationRipe ?? 10;
-        return `<div class="cs-attr"><span class="cs-attr-name trait-tap" style="width:140px" data-trait="aspiration:${esc(a.abilityId)}" title="tap: lore + mechanics">${esc(ab?.name || a.abilityId)}</span>
+        return `<div class="cs-attr"><span class="cs-attr-name trait-tap" style="width:140px" role="button" tabindex="0" data-trait="aspiration:${esc(a.abilityId)}" title="tap: lore + mechanics">${esc(ab?.name || a.abilityId)}</span>
           <div class="cs-bar"><div class="cs-fill" style="width:${Math.min(100, (a.progress || 0) / need * 100)}%"></div></div>
           <span class="cs-val">${Math.min(a.progress || 0, need)}/${need}</span>
           ${/* ⛔ ERIK 2026-09-12: "at this point I can't claim it, because i already have it." The ✓ appeared on a craft he already

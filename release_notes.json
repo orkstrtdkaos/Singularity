@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.44.11",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Clearer test runs",
+          "summary": "Behind the scenes: when a test suite runs out of memory, the test runner now says so plainly instead of reporting a failure."
+        }
+      ]
+    },
+    {
       "version": "2.44.10",
       "date": "2026-12-17",
       "entries": [

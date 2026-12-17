@@ -49710,6 +49710,17 @@ console.log("\n── §743 · you've gone past this part (CCODE-1108) ──");
     && /You've gone past this part of it:/.test(rd("app.js")) && /That part's behind me/.test(rd("app.js")));
 }
 
+/* ═════ §744 — A SUITE THAT RAN OUT OF MEMORY SAYS SO (CCODE-1109; Aevi's P9) ═════
+ * CCODE-919 gave every suite a 12 GB ceiling. On a smaller machine how_it_works still dies at Node's heap limit, or the system kills it without a word, and the run
+ * read "FAIL" like a suite with a broken check. The runner names it now, with what it needs. */
+console.log("\n── §744 · a suite that ran out of memory says so (CCODE-1109) ──");
+{
+  const R = rd("scripts/run_tests.mjs"), src = /const OUT_OF_MEMORY = \/(.+)\/;/.exec(R)?.[1], re = src ? new RegExp(src) : null;
+  check("§744: ⛔ the runner knows Node's own out-of-memory words, and a suite the system killed", !!re && re.test("FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory") && !re.test("FAIL  §1: a real check")
+    && /signal === "SIGKILL"/.test(R) && /p\.on\("close", \(status, signal\) => \{ killedBy = signal \|\| null;/.test(R));
+  check("§744: …and says so in both ways of running, plainly, with what it needs", (R.match(/process\.stdout\.write\(memoryLine\(name\)\)/g) || []).length === 2 && /RAN OUT OF MEMORY \(its ceiling here is \$\{HEAP_MB\} MB\)\. Nothing in it failed; it couldn't finish\./.test(R));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

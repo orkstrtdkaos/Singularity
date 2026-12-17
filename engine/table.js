@@ -288,15 +288,33 @@ export function helpOn(scene, characterId) {
   return { by: by.map(b => ({ name: b.name, how: b.how })), hands: hands.map(b => b.name), plus, solo, chance, degree, was: l.degree, ...(pair ? { pair } : {}), ...(found ? { found } : {}) };
 }
 /** Something that happens to the party and is nobody's choice. `now` is a thing the whole table needs told at once (somebody arrives, the road ends, the night is
- *  over); without it, it waits for the next round. Pure. */
-export function postEvent(scene, { by, text, at, now = false }) {
+ *  over); without it, it waits for the next round. ✅ CCODE-947: `arrival` marks the opening a newcomer's game asks for before any round is told (with `now`), and
+ *  `came` the line one posts who sits down after (without it). Pure. */
+export function postEvent(scene, { by, text, at, now = false, arrival = false, came = false }) {
   const t = tableOf(scene), line = smartClamp(String(text || "").trim(), 1600);
-  return !line || !isMember(scene, by) || t.events.some(e => e.by === by && e.at === at) ? scene : withTable(scene, { events: [...t.events, { by, text: line, at, ...(now ? { now: true } : {}) }].slice(-6), ...(now ? { failed: null } : {}) }, at);
+  return !line || !isMember(scene, by) || t.events.some(e => e.by === by && e.at === at) ? scene : withTable(scene, { events: [...t.events, { by, text: line, at, ...(now ? { now: true } : {}), ...(now && arrival ? { arrival: true } : {}), ...(!now && came ? { came: true } : {}) }].slice(-6), ...(now ? { failed: null } : {}) }, at);
 }
-/** Is there a round to tell? Everybody has chosen, and at least one of them did it themselves; or something has happened that cannot wait. Pure. */
+/** Is there a round to tell? Everybody has chosen, and at least one of them did it themselves; or something has happened that cannot wait.
+ *  ✅ CCODE-947: an arrival is something that cannot wait only while nobody has a choice in; once somebody has, it is told with the round they are all choosing for. Pure. */
 export function needsTelling(scene) {
-  const t = tableOf(scene), locks = Object.values(t.locks);
-  return members(scene).length > 1 && !t.failed && ((!waitingOn(scene).length && locks.some(l => !l.called)) || t.events.some(e => e.now));
+  const t = tableOf(scene), locks = Object.values(t.locks), chosen = locks.some(l => !l.called);
+  return members(scene).length > 1 && !t.failed && ((!waitingOn(scene).length && chosen) || t.events.some(e => e.now && !(e.arrival && chosen)));
+}
+/* ✅ CCODE-947 — ARRIVALS (Aevi's `po/SPEC_party_cost.md` §4, rewritten after CCode's review; ERIK, 2026-12-16: "proceed with your builds").
+ * Each game that opened a party's scene before any round was told asked for it to be told at once. So Usnea's arrival fired a round while Vell was typing, and a
+ * third player joining a minute later fired another. Now that opening is marked `arrival`; it is claimed only once nobody has joined for the quiet
+ * (`rules.party.arrivalQuietSeconds`), and only while nobody has chosen (`needsTelling`). Somebody who sits down after the first round posts a line that waits for the
+ * next one (`cameNow`), so the story says they came. The ends of roads and the mornings keep their tell-now as they were. */
+export const ARRIVAL_QUIET_S = 15;
+/** Is the door still open: has somebody arrived, before any round was told, less than the quiet ago? Pure. */
+export function doorOpen(scene, at, quiet = ARRIVAL_QUIET_S) {
+  const last = tableOf(scene).events.filter(e => e.arrival).map(e => Date.parse(e.at)).filter(Number.isFinite).sort((a, b) => a - b).pop();
+  return last != null && Date.parse(at) - last < Math.max(0, Number(quiet) || 0) * 1000;
+}
+/** Has this member just sat down at a table whose story is under way: rounds told, none of them for them, and no line yet that they came? Pure. */
+export function cameNow(scene, characterId) {
+  const t = tableOf(scene);
+  return isMember(scene, characterId) && t.rounds.length > 0 && !t.rounds.some(r => arr(r.for).includes(characterId)) && !t.events.some(e => e.by === characterId && e.came);
 }
 /* ✅ CCODE-946 — ONE GAME TELLS A SCENE (Aevi's `po/SPEC_party_cost.md` §2; ERIK, 2026-12-16: "yes, build one teller per scene now").
  * Whichever game claimed first told the round, and it builds the prompt from its own character's history, so a change of teller stored the whole prompt again:
@@ -323,9 +341,9 @@ export function mayClaim(scene, by, at, grace = TELLER_GRACE_S) {
 /** ⛔ ONE GM CALL FOR A ROUND. Every client may ask to tell it, under the same compare-and-swap as a lock, and only the one whose name is on it calls. A teller who
  *  vanished is out of time after three minutes, and after three of those it stops and says so: a round that cannot be told must not be paid for all night.
  *  ✅ CCODE-946: and it is the preferred teller's first (`mayClaim`). Pure. */
-export function claimTelling(scene, { by, at, round, grace = TELLER_GRACE_S }) {
+export function claimTelling(scene, { by, at, round, grace = TELLER_GRACE_S, quiet = ARRIVAL_QUIET_S }) {
   const t = tableOf(scene), tries = (t.telling?.round === round ? num(t.telling.tries) : 0) + 1;
-  if (round !== t.round || !isMember(scene, by) || !needsTelling(scene) || !late(t, at) || !mayClaim(scene, by, at, grace)) return scene;
+  if (round !== t.round || !isMember(scene, by) || !needsTelling(scene) || !late(t, at) || !mayClaim(scene, by, at, grace) || doorOpen(scene, at, quiet)) return scene;   // ✅ CCODE-947: and not while the door is open
   if (tries > TRIES) return withTable(scene, { telling: null, failed: { by, at, why: `asked ${TRIES} times and nothing came back` } }, at);
   return withTable(scene, { telling: { by, at, round, tries } }, at);
 }

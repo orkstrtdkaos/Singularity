@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.40.4",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Joining a party opens the scene once",
+          "summary": "When several players join a party scene close together, the story now opens once for all of them, after a short wait, instead of once per player. Someone who joins later is told arriving in the next round. A choice made just as a round was told now counts for the next round instead of being given back."
+        }
+      ]
+    },
+    {
       "version": "2.40.3",
       "date": "2026-12-17",
       "entries": [

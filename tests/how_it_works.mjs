@@ -47411,9 +47411,75 @@ console.log("\n── §630 · one game tells a scene (CCODE-946) ──");
   // ── the wiring ──
   const A = rd("app.js"), PJ = JSON.parse(rd("content/packs/core/rules/party.json"));
   check("§630: the game asks `mayClaim` before it tries, passes the grace from the rules to the claim, and the preferred teller looks every 7 seconds",
-    /needsTelling\(sharedScene\) && !beingTold\(sharedScene\) && mayClaim\(sharedScene, character\.id, new Date\(\)\.toISOString\(\), tellerGrace\(\)\)\) await tellTheRound\(\);/.test(A)
-    && /claimTelling\(sc, \{ by: me\.id, at, round, grace: tellerGrace\(\) \}\)/.test(A) && /beingTold\(sharedScene\) \|\| preferredTeller\(sharedScene\) === character\.id\)\)\) return;/.test(A)
+    /needsTelling\(sharedScene\) && !beingTold\(sharedScene\) && mayClaim\(sharedScene, character\.id, new Date\(\)\.toISOString\(\), tellerGrace\(\)\)[^\n]*\) await tellTheRound\(\);/.test(A)
+    && /claimTelling\(sc, \{ by: me\.id, at, round, grace: tellerGrace\(\)(?:, [a-z]+: [a-zA-Z]+\(\))* \}\)/.test(A) && /beingTold\(sharedScene\) \|\| preferredTeller\(sharedScene\) === character\.id\)\)\) return;/.test(A)
     && PJ.tellerGraceSeconds === 20 && /tellerGraceSeconds/.test(PJ._doc));
+}
+
+/* ═════ §631 — ARRIVALS (CCODE-947; Aevi's SPEC_party_cost §4, rewritten after CCode's review; Erik, 12-16: "proceed with your builds") ═════
+ * Each game that opened a party's scene before any round was told asked for it to be told at once: Usnea's arrival fired a round while Vell was typing, and a third
+ * player joining a minute later fired another. The opening is now marked an arrival. It waits until nobody has joined for the quiet, and makes a round only while
+ * nobody has chosen. Somebody who sits down later posts a line for the next round, and a choice the table kept is not given back as missed. */
+console.log("\n── §631 · arrivals (CCODE-947) ──");
+{
+  const TB = await import("../engine/table.js");
+  const T0 = Date.parse("2026-12-16T21:00:00.000Z"), iso = (s) => new Date(T0 + s * 1000).toISOString();
+  const party = [{ characterId: "v", name: "Vell" }, { characterId: "u", name: "Usnea" }, { characterId: "s", name: "Silas" }];
+  const fresh = { sceneId: "sc", party, leader: "v", table: { round: 1 } };
+  const arrive = (sc, by, s) => TB.postEvent(sc, { by, text: `(Told by ${by}'s game) Set the scene where they are now.`, at: iso(s), now: true, arrival: true });
+  const one = arrive(fresh, "u", 0);
+  check("§631: a newcomer's opening is marked an arrival; a plain tell-now is not, and an arrival mark without tell-now is dropped",
+    TB.tableOf(one).events[0].arrival === true && TB.tableOf(one).events[0].now === true
+    && !TB.tableOf(TB.postEvent(fresh, { by: "v", text: "The road ends.", at: iso(1), now: true })).events[0].arrival
+    && !TB.tableOf(TB.postEvent(fresh, { by: "v", text: "x", at: iso(1), arrival: true })).events[0].arrival);
+  const lock = (sc, by, s) => TB.lockAction(sc, by, { label: `${by} acts` }, { round: TB.tableOf(sc).round, at: iso(s) });
+  check("§631: ⛔ an arrival makes a round only while nobody has chosen; once somebody has, the round waits for them all, and then it is told",
+    TB.needsTelling(one) && !TB.needsTelling(lock(one, "v", 2)) && !TB.needsTelling(lock(lock(one, "v", 2), "u", 3)) && TB.needsTelling(lock(lock(lock(one, "v", 2), "u", 3), "s", 4))
+    && TB.needsTelling(lock(TB.postEvent(one, { by: "v", text: "The road ends.", at: iso(1), now: true }), "v", 2)));
+  check("§631: …and a place-holder (in a fight of their own) is not a choice",
+    TB.needsTelling(TB.lockAction(one, "s", { label: "is in a fight of their own", called: "fight" }, { round: 1, at: iso(2) })));
+  check("§631: ⛔ the door: an arrival is not claimed until nobody has arrived for the quiet (15 seconds), whoever asks",
+    TB.ARRIVAL_QUIET_S === 15 && TB.doorOpen(one, iso(14)) && !TB.doorOpen(one, iso(15)) && !TB.doorOpen(fresh, iso(0))
+    && !TB.tableOf(TB.claimTelling(one, { by: "v", at: iso(14), round: 1 })).telling && TB.tableOf(TB.claimTelling(one, { by: "v", at: iso(15), round: 1 })).telling?.by === "v"
+    && TB.tableOf(TB.claimTelling(one, { by: "v", at: iso(6), round: 1, quiet: 5 })).telling?.by === "v");
+  // ── three games polling every 7 seconds from their own offsets; Usnea arrives at 0 and Silas at 12: one opening, after Silas ──
+  const play = (sc, arrivals, polls) => {
+    const ticks = [...arrivals.map(([by, s]) => [s, "arrive", by]), ...Object.entries(polls).flatMap(([by, off]) => Array.from({ length: 20 }, (_, i) => [off + i * 7, "poll", by]))].sort((a, b) => a[0] - b[0]);
+    const told = [];
+    for (const [s, what, by] of ticks) {
+      if (what === "arrive") { sc = arrive(sc, by, s); continue; }
+      if (!TB.needsTelling(sc) || TB.beingTold(sc, iso(s)) || !TB.mayClaim(sc, by, iso(s)) || TB.doorOpen(sc, iso(s))) continue;
+      const c = TB.claimTelling(sc, { by, at: iso(s), round: TB.tableOf(sc).round });
+      if (!TB.tableOf(c).telling) continue;
+      told.push({ by, s, arrivals: TB.tableOf(c).events.filter(e => e.arrival).length });
+      sc = TB.resolveRound(c, { round: TB.tableOf(c).round, by, at: iso(s + 1), result: { shared: "They are here.", summary: "x", private: {}, choices: {}, world: {}, people: [] } });
+    }
+    return told;
+  };
+  const runs = [{ v: 1, u: 3, s: 5 }, { v: 6.5, u: 2, s: 4 }, { v: 4, u: 4.5, s: 0.5 }].map(p => play(fresh, [["u", 0], ["s", 12]], p));
+  check("§631: ⛔ two arriving 12 seconds apart get one opening, told by the leader's game, with both arrivals in it, once the door has closed",
+    runs.every(r => r.length === 1 && r[0].by === "v" && r[0].arrivals === 2 && r[0].s >= 27), JSON.stringify(runs));
+  const apart = play(fresh, [["u", 0], ["s", 60]], { v: 1, u: 3, s: 5 });
+  check("§631: …and somebody a minute behind them gets an opening of their own, as before: a told round is no longer an arrival's",
+    apart.length === 2 && apart.every(r => r.arrivals === 1), JSON.stringify(apart));
+  // ── after the first round ──
+  const told = TB.resolveRound(TB.claimTelling(one, { by: "v", at: iso(20), round: 1 }), { round: 1, by: "v", at: iso(21), result: { shared: "They are here.", summary: "x", private: {}, choices: {}, world: {}, people: [] } });
+  const withB = { ...told, party: [...party, { characterId: "b", name: "Brynn" }] };
+  const line = TB.postEvent(withB, { by: "b", text: "Brynn has just arrived here, and joins the party.", at: iso(40), came: true });
+  check("§631: ⛔ somebody who sits down after the first round has a line to post, once, and it waits for the next round instead of firing one",
+    TB.cameNow(withB, "b") && !TB.cameNow(withB, "u") && !TB.cameNow(fresh, "u") && !TB.cameNow(line, "b")
+    && TB.tableOf(line).events.slice(-1)[0].came === true && !TB.tableOf(line).events.slice(-1)[0].now && !TB.needsTelling(line));
+  // ── a choice the table kept ──
+  const A = rd("app.js");
+  check("§631: ⛔ a choice is missed only when the table no longer holds it; one the table kept moves to the next round with its roll and energy, and the player is told",
+    /held = !!w && !mine && w\.round <= row\.n && tableOf\(sharedScene\)\.locks\[me\]\?\.at === w\.at;/.test(A) && /missed = w && !mine && !held && w\.round <= row\.n \? roundMissed\(\) : null/.test(A)
+    && /if \(held\) Object\.assign\(w, \{ round: tableOf\(sharedScene\)\.round, in: true \}\);/.test(A) && /: kept \? \{ aside: kept \} : \{\}/.test(A));
+  const PJ = JSON.parse(rd("content/packs/core/rules/party.json"));
+  check("§631: the game marks its arrival and its late line, waits for the door before it tries, and takes the quiet from the rules",
+    /\{ now: true, arrival: !prompt \}\);/.test(A) && /if \(cameNow\(sharedScene, character\.id\) && !mySays\(\)\.some\(e => e\.came\)\) await sayAtTable\(`\$\{character\.name\} has just arrived here, and joins the party\.`, \{ came: true \}\);/.test(A)
+    && /postEvent\(a, \{ by: me\.id, text: e\.text, at: e\.at, now: e\.now, arrival: e\.arrival, came: e\.came \}\)/.test(A)
+    && /&& !doorOpen\(sharedScene, new Date\(\)\.toISOString\(\), arrivalQuiet\(\)\)\) await tellTheRound\(\);/.test(A) && /grace: tellerGrace\(\), quiet: arrivalQuiet\(\) \}/.test(A)
+    && PJ.arrivalQuietSeconds === 15 && /arrivalQuietSeconds/.test(PJ._doc));
 }
 
 /* ══════════ REPORT ══════════ */

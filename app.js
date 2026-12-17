@@ -200,7 +200,7 @@ import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { ownPart, sheetPart, turnOfRound, leadLine } from "./engine/round.js";   // CCODE-776
-import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, preferredTeller, mayClaim, TELLER_GRACE_S, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
+import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, preferredTeller, mayClaim, TELLER_GRACE_S, doorOpen, cameNow, ARRIVAL_QUIET_S, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, sameClock, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { STRANDS, isSplit, viewOf, inStrand, stepApart, walkTo, waitingToJoin, comeInNow, tellAndPart, hoursAhead, leavesTheOthers, nearBy, walkHours, meanwhileSince, setTrouble, elsewhere, strandsForGM } from "./engine/strands.js";   // CCODE-792: split up, stay a party
 import { STORY, keepMeanwhile, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore, scenesSoFar } from "./engine/story.js";   // CCODE-778: the story scrolls back
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.3";
+const APP_VERSION = "2.40.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -8186,8 +8186,8 @@ function hereIfTouched() {
   if (waited !== null && waited >= awayAfter() / 2 && _touched > Date.now() - (waited - 1) * 60000) sayStillHere(new Date(_touched).toISOString());
 }
 /** Something that happened to me that is nobody's choice, for the next round to know of; `now` is for what the whole party has to be told at once. */
-function sayAtTable(text, { now = false } = {}) {
-  character.tableSay = { sceneId: character.sharedSceneId, list: [...mySays(), { text: smartClamp(String(text), 1600), at: new Date().toISOString(), ...(now ? { now: true } : {}) }].slice(-6) };
+function sayAtTable(text, { now = false, arrival = false, came = false } = {}) {
+  character.tableSay = { sceneId: character.sharedSceneId, list: [...mySays(), { text: smartClamp(String(text), 1600), at: new Date().toISOString(), ...(now ? { now: true } : {}), ...(arrival ? { arrival: true } : {}), ...(came ? { came: true } : {}) }].slice(-6) };
   return sendToTable();
 }
 /** What I have for the table goes up, as often as it takes: my choice, and what I had to say. */
@@ -8196,7 +8196,7 @@ async function sendToTable() {
   if (_fireTestDry || _sendingTable || (!says.length && (!w || w.in))) return;
   _sendingTable = true;
   try {
-    const next = await writeTable(withMyPart(sc => { const s = says.reduce((a, e) => postEvent(a, { by: me.id, text: e.text, at: e.at, now: e.now }), sc); return w ? lockAction(s, me.id, w.lock, { round: w.round, at: w.at }) : s; }));
+    const next = await writeTable(withMyPart(sc => { const s = says.reduce((a, e) => postEvent(a, { by: me.id, text: e.text, at: e.at, now: e.now, arrival: e.arrival, came: e.came }), sc); return w ? lockAction(s, me.id, w.lock, { round: w.round, at: w.at }) : s; }));
     if (character !== me) return;
     if (!next) { const why = /GH_STALE_BUILD/.test(lastSceneError() || "") ? "stale" : "failed"; if (w) w.why = why; else if (me.tableSay) me.tableSay.why = why; saveCharacter(me); return; }
     const left = mySays().filter(e => !says.some(x => x.at === e.at));
@@ -8230,16 +8230,17 @@ async function tableTurn() {
     const at = new Date().toISOString(), minutes = awayAfter();
     if (overdue(sharedScene, { at, minutes }).length) { await writeTable(sc => overdue(sc, { at, minutes }).reduce((s, id) => playAway(s, id, { by: "timeout", at }), sc)); renderPartyPanel(); }
   }
-  if (tableOn() && !activeEnc() && keepsPartyTime(character, sharedScene) && needsTelling(sharedScene) && !beingTold(sharedScene) && mayClaim(sharedScene, character.id, new Date().toISOString(), tellerGrace())) await tellTheRound();   // CCODE-946: the preferred teller's first
+  if (tableOn() && !activeEnc() && keepsPartyTime(character, sharedScene) && needsTelling(sharedScene) && !beingTold(sharedScene) && mayClaim(sharedScene, character.id, new Date().toISOString(), tellerGrace()) && !doorOpen(sharedScene, new Date().toISOString(), arrivalQuiet())) await tellTheRound();   // CCODE-946: the preferred teller's first; CCODE-947: once nobody has arrived for the quiet
 }
 const tellerGrace = () => { const g = Number(CONTENT.rules?.party?.tellerGraceSeconds); return Number.isFinite(g) && g >= 0 ? g : TELLER_GRACE_S; };
+const arrivalQuiet = () => { const q = Number(CONTENT.rules?.party?.arrivalQuietSeconds); return Number.isFinite(q) && q >= 0 ? q : ARRIVAL_QUIET_S; };
 /** ⛔ ONE CLIENT ASKS FOR THE ROUND. The claim, the telling and its landing are each a compare-and-swap on the scene file, so two who try make one call between them. */
 async function tellTheRound() {
   const me = character, round = tableOf(sharedScene).round, at = new Date().toISOString();
   _telling = true; busy = true;
   let next = null;
   try {
-    const claimed = await writeTable(withMyPart(sc => claimTelling(sc, { by: me.id, at, round, grace: tellerGrace() })));
+    const claimed = await writeTable(withMyPart(sc => claimTelling(sc, { by: me.id, at, round, grace: tellerGrace(), quiet: arrivalQuiet() })));
     if (character !== me || !claimed || !isTeller(claimed, { by: me.id, at, round })) return;
     if (onPlayScreen()) redrawPlay(); else renderPartyPanel();
     const t = tableOf(claimed), told = { locks: Object.fromEntries(Object.entries(t.locks).map(([id, l]) => [id, l.at])), events: t.events.map(e => e.at) };
@@ -8294,7 +8295,9 @@ async function landRounds() {
 }
 const SEAM = "\u2063";   // where the telling everybody reads ends and the notes on my own sheet begin
 async function landRound(row) {
-  const me = character.id, w = myLock(), mine = w && row.did?.[me]?.at === w.at ? w : null, missed = w && !mine && w.round <= row.n ? roundMissed() : null;
+  const me = character.id, w = myLock(), mine = w && row.did?.[me]?.at === w.at ? w : null, held = !!w && !mine && w.round <= row.n && tableOf(sharedScene).locks[me]?.at === w.at;   // ✅ CCODE-947: the table kept it for the next round
+  const missed = w && !mine && !held && w.round <= row.n ? roundMissed() : null, kept = held ? `Your choice ("${w.lock.label}") came in as this round was told, so it stands for the next one.` : null;
+  if (held) Object.assign(w, { round: tableOf(sharedScene).round, in: true });   // it goes with the lock: the roll, and the energy, which is not given back
   if (mine) delete character.tableLock;
   const turn = turnOfRound(row, me, { leads: row.lead === me, nameOfMe: character.name, known: whoInMyStory }), seat = mineAt(character.tableSeat) || { sceneId: character.sharedSceneId, said: [] };
   turn.narration += SEAM;
@@ -8311,7 +8314,7 @@ async function landRound(row) {
   if (last?.summary === turn.sceneSummary) Object.assign(last, { narration: smartClamp(turn.narration, STORY.words) }, turn.onlyYou ? { only: smartClamp(turn.onlyYou, STORY.only) } : {}, turn._away ? { away: true } : {});
   if (turn.sceneEnded) character.tableSeat.said = [];   // it is in the chronicle already
   saveCharacter(character);
-  return { turn, shown: { ...(mine ? { playerBeat: { label: mine.lock.label, playerWords: mine.words, ...(mine.resolution?.degree && mine.resolution.degree !== "auto" ? { resolution: mine.resolution } : {}) } } : {}), ...(missed ? { aside: `${missed} Choose from where things stand now.` } : {}) } };
+  return { turn, shown: { ...(mine ? { playerBeat: { label: mine.lock.label, playerWords: mine.words, ...(mine.resolution?.degree && mine.resolution.degree !== "auto" ? { resolution: mine.resolution } : {}) } } : {}), ...(missed ? { aside: `${missed} Choose from where things stand now.` } : kept ? { aside: kept } : {}) } };
 }
 /** ⛔ CCODE-777 — WHAT GOING WITH SOMEBODY COMES TO, on my own sheet, as the round lands: how their help read my roll, what their act taught me, a craft of mine that went
  *  into it or comes back unspent, the blow I took for them, and what we found together. Returns the lines that say so. */
@@ -8351,10 +8354,12 @@ async function openAtTable(prompt, news, aside) {
   const last = !prompt ? lastRound(sharedScene) : null;
   if (last) {   // nothing new has happened: the party's scene is the one already told
     const { narration, onlyYou, choices } = turnOfRound(last, character.id, { nameOfMe: character.name });
-    redrawPlay({ narration, onlyYou, choices, sceneSummary: last.summary, _round: last.n }, { newsFlash: news, aside }); return;
+    redrawPlay({ narration, onlyYou, choices, sceneSummary: last.summary, _round: last.n }, { newsFlash: news, aside });
+    if (cameNow(sharedScene, character.id) && !mySays().some(e => e.came)) await sayAtTable(`${character.name} has just arrived here, and joins the party.`, { came: true });   // CCODE-947: so the next round tells them coming
+    return;
   }
   redrawPlay(character.activeScene?.lastTurn || null, { newsFlash: news, aside });
-  await sayAtTable(`(Told by ${character.name}'s game: "the character" is ${character.name}${leaderOf(sharedScene) === character.id ? ", and the party is with them" : ""}.) ${prompt || "Set the scene where they are now, and what is happening there."}`, { now: true });
+  await sayAtTable(`(Told by ${character.name}'s game: "the character" is ${character.name}${leaderOf(sharedScene) === character.id ? ", and the party is with them" : ""}.) ${prompt || "Set the scene where they are now, and what is happening there."}`, { now: true, arrival: !prompt });   // CCODE-947: an arrival waits for the door, and for nobody to have chosen
 }
 
 /** ⛔ S5 · WHAT GOES HOME when I leave. Each round has put its own changes in my save already; this is what no one round says: the people I only met at this table, the

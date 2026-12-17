@@ -2106,6 +2106,7 @@ console.log("\n── §171 · the repair note measures the state ──");
       "hungerOps",   // CCODE-1115 (Q53): a Fair Hunger's rung and the tells shown, written to `character.hungerSeen`; never from a question
       "missionOps",   // CCODE-1118 (Q54): what the character did about a power's people passing, written on the shared mission and their standing; never from a question
       "feastOps",   // CCODE-1119 (Q54): what the character did at a power's gathering, written on the shared gathering and their standing; never from a question
+      "serviceOps",   // CCODE-1121 (Q54 §5b): the character's service to a power, on their own sheet, their standing and what is still to come; never from a question
       "emergencyOps",   // CCODE-996: an emergency opened or ended, written to `plotBoard`; never from a question
       "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
@@ -50084,6 +50085,45 @@ console.log("\n── §755 · the Fair Hungers, part 2b (CCODE-1120) ──");
   check("§755: two games' shared blocks are one, and the first made stays", H.mergeHungers({ a: { block: { mask: "new" } } }, { a: { block: { mask: "first" } }, b: { block: { mask: "b" } } }).a.block.mask === "first" && !!H.mergeHungers({ c: { block: {} } }, {}).c);
   const A = rd("app.js");
   check("§755: the game sends its own up and takes everybody's down, GM-side, once a day or when it has made one", /setTimeout\(\(\) => syncHungers\(\), 5500\)/.test(A) && /pushMergedFile\(HUNGERS_FILE/.test(A) && /mintWorld/.test(rd("engine/generate.js")) && /fairHungers: content\?\.fairHungers \|\| null/.test(rd("engine/generate.js")));
+}
+
+/* ═════ §756 — SERVICE: THE PLAYER IN A POWER'S WORK (CCODE-1121; Aevi's Q54, §5b; Erik 08:25: "YES please!") ═════
+ * Paid, sworn or pressed, grown from a power's own `offersYou` and `wantsFromYou`, offered as a choice in the telling and never automatically. The player's own sheet
+ * records the bond, and an oath stands among what is still to come as a pledge. A sworn player's orders follow the plan's step; refusing costs standing; a broken oath
+ * costs more and jolts the power's mind, so its next think answers it; its enemies may come courting. */
+console.log("\n── §756 · service (CCODE-1121) ──");
+{
+  const { loadContentHeadless: lch756 } = await import("./headless_content.mjs");
+  const C = await lch756(), PM = await import("../engine/powerminds.js"), PW = await import("../engine/powers.js"), GR = await import("../engine/gm_registry.js");
+  const all = PW.powersFrom(C), lord = all.find(p => p.id === "power_echo_bridge"), hard = all.find(p => PM.SERVICE.press.includes(p.temper) && (p.verbs || []).some(v => PM.SERVICE.pressVerbs.includes(v)));
+  const minds = { [lord.id]: { aim: "a", plan: [{ do: "march on the ford", verb: "patrol" }], step: 0, stances: {}, thought: { at: new Date(Date.now() - 60000).toISOString() } } };
+  const c = { id: "c756", name: "Vell", npcRegistry: {}, toCome: [], worldState: { powerMinds: minds }, powerState: { [lord.id]: { standing: 6, noticed: { trigger: "x" } }, [hard.id]: { standing: -10, noticed: { trigger: "y" } } } };
+  const offer = PM.serviceForGM(c, [lord, hard], { minds, all, you: "Vell" });
+  check("§756: ⛔ a power that has noticed the player and stands well with them could take them into its work, paid or sworn; a hard one that levies can press them; as a choice, never automatic",
+    new RegExp(`${lord.name} could take Vell into its work \\(paid, sworn\\)`).test(offer) && new RegExp(`${hard.name} could take Vell into its work \\(pressed\\)`).test(offer) && /Only if the telling comes to it, as a choice/.test(offer)
+    && PM.serviceForGM({ ...c, powerState: {} }, [lord], { minds, all }) === null && /"serviceOps": \[\{"power"/.test(offer), offer);
+  const r = PM.applyServiceOps(c, [{ power: lord.id, op: "take", kind: "sworn", terms: "your sword for its name on the road" }], { all, day: 50 });
+  check("§756: ⛔ an oath taken is on the player's own sheet (who, what kind, since when, what was promised) and goes into what is still to come as a pledge",
+    c.service[lord.id].kind === "sworn" && c.service[lord.id].since === 50 && /sword for its name/.test(c.service[lord.id].terms) && r.pledges[0]?.text.startsWith(`Your oath to ${lord.name}`) && r.pledges[0].by === "you"
+    && PM.applyServiceOps(c, [{ power: lord.id, op: "take", kind: "paid" }], { all }).refused.length === 1);
+  const orders = PM.serviceForGM(c, [lord], { minds, all, you: "Vell" });
+  check("§756: ⛔ a sworn player's orders follow the power's plan step (done-when 8)", new RegExp(`Vell is SWORN to ${lord.name}`).test(orders) && /Its orders follow its plan, now: march on the ford/.test(orders) && /Refusing an order costs standing/.test(orders), orders);
+  const ref = PM.applyServiceOps(c, [{ power: lord.id, op: "refuse", terms: "would not ride to the ford" }], { all, day: 51 });
+  check("§756: ⛔ refusing an order moves standing (done-when 8)", ref.standing[0]?.by === PM.SERVICE.refuse && c.service[lord.id].refused === 1);
+  const br = PM.applyServiceOps(c, [{ power: lord.id, op: "break", terms: "rode for its rival instead" }], { all, day: 52 });
+  for (const s of br.standing) PW.movePowerStanding(c, all.find(p => p.id === s.powerId), s.by, { why: s.why, day: 52 });
+  check("§756: ⛔ a broken oath costs more, and jolts the power's mind so its next think answers it (done-when 8)",
+    br.standing[0]?.by === PM.SERVICE.broken && c.service[lord.id].broken && c.service[lord.id].ended && PM.dueToThink(minds[lord.id], { season: "x" })
+    && /Vell went against it: you broke your oath/.test(PM.thinkAsk(lord, minds[lord.id], { all }).user));
+  const foe = all.find(p => p.id !== lord.id && p.id !== hard.id); minds[foe.id] = { stances: { [lord.id]: "enemy" } };
+  check("§756: …and its enemies may come courting", new RegExp(`${foe.name} has heard Vell broke with ${lord.name}, and may come courting`).test(PM.serviceForGM(c, [foe], { minds, all, you: "Vell" }) || ""));
+  const pr = { id: "c2", name: "Ro", service: {}, powerState: {} }; PM.applyServiceOps(pr, [{ power: hard.id, op: "take", kind: "pressed", terms: "a season on the walls" }], { all, day: 1 });
+  const ran = PM.applyServiceOps(pr, [{ power: hard.id, op: "run" }], { all, day: 3 });
+  check("§756: pressed service is served out, bought out or run from, and running costs standing", ran.standing[0]?.by === PM.SERVICE.ran && pr.service[hard.id].ended.how === "ran" && /PRESSED|could take/.test(PM.serviceForGM({ ...pr, service: { [hard.id]: { kind: "pressed", since: 1 } } }, [hard], { minds, all }) || ""));
+  const A = rd("app.js");
+  check("§756: the game writes it: standing through the one door, the oath as a pledge, a broken oath as a broken pledge; and the storyteller is told it",
+    /applyStep\("serviceOps"/.test(A) && /addComing\(character, \{ text: g\.text, due: g\.due, by: g\.by, to: g\.to \}/.test(A) && /kept: "broken", how: s\.broken\.how/.test(A)
+    && /"feastDetail", "serviceDetail"/.test(rd("engine/slots.js")) && /if \(serviceDetail\) world\.push\(`## SERVICE/.test(rd("engine/gm.js")) && !!GR.GM_CONTEXT.find(r => r.key === "serviceDetail"));
 }
 
 /* ══════════ REPORT ══════════ */

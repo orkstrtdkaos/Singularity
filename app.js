@@ -130,7 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
-import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
+import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING, applyServiceOps } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
 import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.46.3";
+const APP_VERSION = "2.46.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15273,6 +15273,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const p = powersFrom(CONTENT).find(x => x.id === t.powerId), did = String(o.did || "").toLowerCase().trim(), by = did === "crash" ? (o.found === true ? FEAST_STANDING.crash[p?.temper] ?? FEAST_STANDING.crash.fair : 0) : FEAST_STANDING[did] || 0;
     if (p && by) movePowerStanding(character, p, by, { why: o.how || (did === "crash" ? "you were caught at their gathering uninvited" : `you ${did === "toast" ? "raised a toast" : did === "insult" ? "insulted them" : "struck a bargain"} at their gathering`), day: absoluteWorldDay() });
   } });
+  // ⛔ CCODE-1121 (Q54 §5b): service, on the player's own sheet. Standing moves through the one door (which jolts the power's mind, so its next think answers a broken
+  //  oath); an oath stands among what is still to come as a pledge, and breaking it breaks the pledge
+  if (!ask) applyStep("serviceOps", () => {
+    const r = applyServiceOps(character, turn.serviceOps || [], { all: powersFrom(CONTENT), day: absoluteWorldDay() }), pw = (id) => powersFrom(CONTENT).find(x => x.id === id);
+    for (const s of r.standing) { const p = pw(s.powerId); if (p) movePowerStanding(character, p, s.by, { why: s.why, day: absoluteWorldDay() }); }
+    for (const g of r.pledges) addComing(character, { text: g.text, due: g.due, by: g.by, to: g.to }, { ...endsAt });
+    for (const id of r.ended) { const p = pw(id), s = character.service?.[id]; if (!p || !s?.broken) continue;
+      const e = stillToCome(character).find(x => String(x.text || "").startsWith(`Your oath to ${p.name}`)); if (e) settleComing(character, { id: e.id, op: "came", kept: "broken", how: s.broken.how || "the oath was broken" }, { ...endsAt }); }
+  });
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   if (!ask) applyStep("craftOps", () => craftOpsLand(turn.craftOps || []));   // CCODE-924: a craft the telling raised or let go; never from a question
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;

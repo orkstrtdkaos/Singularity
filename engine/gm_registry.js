@@ -123,7 +123,7 @@ import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
 import { hungersHere, hungerForGM } from "./hungers.js";
-import { missionsAt, passingForGM, gatheringAt, feastForGM, invitedTo } from "./powerminds.js";   // CCODE-1119: a gathering here   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
+import { missionsAt, passingForGM, gatheringAt, feastForGM, invitedTo, serviceForGM } from "./powerminds.js";   // CCODE-1121: and service   // CCODE-1119: a gathering here   // CCODE-1118 (Q54 (b)): a power's people on the road here   // CCODE-1115 (Q53): who here is not what they seem
 
 const ALL = ["turn", "ask", "quest", "gambit"];
 
@@ -234,6 +234,13 @@ export const GM_CONTEXT = [
     build: (env) => { const c = env.character, g = gatheringAt(c?.worldState?.powerMinds, { locationId: c?.currentLocationId, worldDay: env.worldDay }); if (!g) return null;
       const all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {}), p = all.find(q => q.id === g.powerId), st = c?.powerState?.[g.powerId] || {};
       return feastForGM(g, p, { invite: invitedTo(g, { standing: st.standing, noticed: !!st.noticed, bonds: c?.npcRegistry || {} }), you: c?.name || "the character", beat: c?.plotBoard?.beat || 0 }); } },
+  // ⛔ CCODE-1121 (Aevi's Q54 §5b) — SERVICE: the character's bonds with the powers here and the ones they serve, a sworn one's orders by its plan, what a power that has
+  //  noticed them could offer, and who may court one who broke an oath.
+  { key: "serviceDetail", slot: "people", changes: "turn", builder: "powerminds.serviceForGM", carries: ["the character's service to powers", "orders by the plan's step", "offers of service"],
+    reachedBy: "a power here that has noticed the character, or one they serve", spec: "Q54 / SPEC_power_minds §5b", views: ALL,
+    build: (env) => { const c = env.character, all = Array.isArray(env.CONTENT?.powers) ? env.CONTENT.powers : Object.values(env.CONTENT?.powers || {});
+      const here = powersReaching(c?.currentLocationId, { content: env.CONTENT, character: c }), served = all.filter(p => c?.service?.[p.id] && !c.service[p.id].ended && !here.includes(p));
+      return serviceForGM(c, [...here, ...served], { minds: c?.worldState?.powerMinds || {}, all, you: c?.name || "the character" }); } },
   { key: "hungerDetail", slot: "people", changes: "turn", builder: "hungers.hungerForGM", carries: ["who here is not what they seem", "their ladder and tells"],
     reachedBy: "a Fair Hunger among the people in the scene", spec: "Q53 / SPEC_fair_hungers §1–§2", views: ALL,
     build: (env) => hungerForGM(hungersHere(env.character, env.CONTENT, [...(env.sceneState?.npcsPresent || []).map(n => n?.name),

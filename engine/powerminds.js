@@ -338,3 +338,60 @@ export function gatheringNews(g, { all = [], locations = {} } = {}) {
   const done = arr(g.touched).filter(t => !(t.did === "crash" && !t.found)).map(t => `${t.by} ${DID[t.did](t)}`);
   return { text: `${host} held ${g.what} at ${at}${arr(g.guests).length ? `; among the guests, ${g.guests.slice(0, 3).map(x => x.leader || x.name).join(", ")}` : ""}${done.length ? `. ${done.join("; ")}` : ""}.`, section: "world", powerId: g.powerId, locationId: locations?.[g.at] ? g.at : null };
 }
+
+/* ═════ ⛔ CCODE-1121 (Aevi's Q54, §5b; Erik 08:25: "YES please!") — SERVICE: THE PLAYER IN A POWER'S WORK. Three ways, grown from its own `offersYou` and `wantsFromYou`:
+ *  PAID, a job one mission long; SWORN, an oath, after which the power plans with them in it and offers its plan's step as orders; PRESSED, taken by force by a hard power
+ *  that levies or recruits, served out, bought out or run from. The offer is a choice in the telling, never automatic. The player's own sheet records the bond (`service`:
+ *  who, what kind, since when, what was promised either way), and an oath also stands among what is still to come, as a pledge (Fable's P5). Refusing an order costs
+ *  standing; breaking an oath costs more and jolts the power's mind, so its next think answers it, and its enemies may come courting. Standing stays the player's own. ═════ */
+export const SERVICE = { kinds: ["paid", "sworn", "pressed"], offerAt: 5, refuse: -3, broken: -10, ran: -8, press: ["hard", "cruel"], pressVerbs: ["levy", "recruit", "extort", "tax"] };
+/** The bond this player holds with a power, live or not. Pure. */
+export const serviceOf = (character, powerId) => character?.service?.[powerId] || null;
+const liveService = (s) => !!s && !s.ended;
+/** ⛔ WHAT THE TELLING IS TOLD (§5b): for each power here, the bond the player holds with it, its orders if they are sworn, what it could offer if it has noticed them and
+ *  they stand well enough with it, and who may come courting one who broke an oath. Null when there is nothing to say. Pure. */
+export function serviceForGM(character, here = [], { minds = {}, all = [], you = "the character" } = {}) {
+  const lines = [];
+  for (const p of here) {
+    const s = serviceOf(character, p.id), st = character?.powerState?.[p.id] || {}, m = minds?.[p.id];
+    if (liveService(s)) {
+      const step = m?.plan?.[stepNow(m)];
+      if (s.kind === "sworn") lines.push(`- ${you} is SWORN to ${p.name} (since day ${s.since ?? "?"}${s.terms ? `: ${s.terms}` : ""}). What it gives them: ${say(p.offersYou, 200) || "its protection"}. Its orders follow its plan${step ? `, now: ${step.do}` : ""}: offer ${you} a part in that as a choice, never take it for them. Refusing an order costs standing; breaking the oath costs more, and the power answers it.`);
+      else if (s.kind === "paid") lines.push(`- ${you} is doing paid work for ${p.name}: ${s.terms || "one job"}${s.fee ? `, for ${s.fee}` : ""}. Done is done, and the coin moves through the purse like any payment.`);
+      else lines.push(`- ${you} has been PRESSED into ${p.name}'s service (since day ${s.since ?? "?"}${s.terms ? `: ${s.terms}` : ""}). They can serve it out, buy their way out, or run; each is a story with its costs.`);
+      continue;
+    }
+    const kinds = [...(st.noticed && Number(st.standing) >= SERVICE.offerAt ? ["paid", "sworn"] : []), ...(SERVICE.press.includes(p.temper) && arr(p.verbs).some(v => SERVICE.pressVerbs.includes(v)) && st.noticed ? ["pressed"] : [])];
+    if (kinds.length) lines.push(`- ${p.name} could take ${you} into its work (${kinds.join(", ")}), grown from what it offers (${say(p.offersYou, 160)}) and what it wants (${say(m?.wantsFromYouNow || p.wantsFromYou, 160)}). Only if the telling comes to it, as a choice${kinds.includes("pressed") ? `; pressing is by force, and ${you} may resist it with a roll` : ""}.`);
+  }
+  const broke = Object.entries(character?.service || {}).filter(([, s]) => s?.broken).map(([id]) => id);
+  for (const p of here) if (broke.some(b => (minds?.[p.id]?.stances?.[b] === "enemy" || arr(p.rivals).includes(b)) && !liveService(serviceOf(character, p.id)))) lines.push(`- ${p.name} has heard ${you} broke with ${all.find(q => q.id === broke.find(b => minds?.[p.id]?.stances?.[b] === "enemy" || arr(p.rivals).includes(b)))?.name || "its enemy"}, and may come courting.`);
+  if (!lines.length) return null;
+  return `${lines.join("\n")}\nWhen ${you} takes service, refuses an order, finishes the work, breaks an oath, buys out or runs, emit "serviceOps": [{"power": "its id", "op": "take, refuse, done, break, buyout or run", "kind": "paid, sworn or pressed (with take)", "terms": "what was promised either way, in a few words", "fee": "with paid"}].`;
+}
+/** ⛔ The storyteller's `serviceOps`, kept on the player's own sheet. Returns `{ kept, refused, standing: [{ powerId, by, why }], jolts: [{ powerId, why }], pledge }` for
+ *  the caller to move standing and write the pledge through their own doors. Changes `character`. */
+export function applyServiceOps(character, ops = [], { all = [], day = null } = {}) {
+  const out = { kept: [], refused: [], standing: [], jolts: [], pledges: [], ended: [] }, you = character?.name || "A traveler";
+  for (const o of arr(ops)) {
+    const p = all.find(q => q.id === o?.power) || all.find(q => q.name && q.name === o?.power), op = String(o?.op || "").toLowerCase().trim(), s = p ? serviceOf(character, p.id) : null;
+    if (!p) { out.refused.push({ power: o?.power, why: "no such power" }); continue; }
+    const svc = character.service = character.service && typeof character.service === "object" ? character.service : {};
+    if (op === "take") {
+      const kind = SERVICE.kinds.includes(String(o.kind || "").toLowerCase()) ? String(o.kind).toLowerCase() : null;
+      if (!kind) { out.refused.push({ power: p.id, why: `"${o.kind}" isn't paid, sworn or pressed` }); continue; }
+      if (liveService(s)) { out.refused.push({ power: p.id, why: `${you} already serves it (${s.kind})` }); continue; }
+      svc[p.id] = { kind, since: day, terms: say(o.terms, 160), ...(kind === "paid" && o.fee ? { fee: say(o.fee, 40) } : {}), refused: 0 };
+      out.kept.push({ power: p.id, took: kind });
+      if (kind === "sworn") out.pledges.push({ text: `Your oath to ${p.name}${o.terms ? `: ${say(o.terms, 160)}` : ""}`, due: "for as long as the oath holds", by: "you", to: p.name, powerId: p.id });
+      continue;
+    }
+    if (!liveService(s)) { out.refused.push({ power: p.id, why: `${you} doesn't serve it` }); continue; }
+    if (op === "refuse") { s.refused = (Number(s.refused) || 0) + 1; out.standing.push({ powerId: p.id, by: SERVICE.refuse, why: say(o.terms, 100) || "you refused its order" }); out.kept.push({ power: p.id, refused: s.refused }); }
+    else if (op === "break" && s.kind !== "paid") { Object.assign(s, { broken: { day, how: say(o.terms, 160) }, ended: { day, how: "broken" } }); out.standing.push({ powerId: p.id, by: SERVICE.broken, why: `you broke your oath${o.terms ? `: ${say(o.terms, 80)}` : ""}` }); out.ended.push(p.id); out.kept.push({ power: p.id, broke: true }); }
+    else if (op === "run" && s.kind === "pressed") { Object.assign(s, { ended: { day, how: "ran" } }); out.standing.push({ powerId: p.id, by: SERVICE.ran, why: "you ran from its service" }); out.ended.push(p.id); out.kept.push({ power: p.id, ran: true }); }
+    else if (op === "done" || op === "buyout") { Object.assign(s, { ended: { day, how: op === "done" ? "the work was done" : "bought out" } }); out.ended.push(p.id); out.kept.push({ power: p.id, ended: op }); }
+    else out.refused.push({ power: p.id, why: `"${op}" isn't something one does with ${s.kind} service` });
+  }
+  return out;
+}

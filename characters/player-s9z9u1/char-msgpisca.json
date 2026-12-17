@@ -13255,8 +13255,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797532111809,
-  "rev": 458,
+  "updatedAt": 1797532238558,
+  "rev": 460,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13754,7 +13754,18 @@
       "greenlore": 13
     },
     "coActivations": {},
-    "aspirations": [],
+    "aspirations": [
+      {
+        "abilityId": "resonant_shield",
+        "since": "2026-12-17T18:30:09.470Z",
+        "progress": 0
+      },
+      {
+        "abilityId": "body_read",
+        "since": "2026-12-17T18:30:38.558Z",
+        "progress": 0
+      }
+    ],
     "lastUsed": {
       "beastfriend": 37,
       "numen_sense": 168,
@@ -14065,7 +14076,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797531946053,
+  "syncedAt": 1797532111809,
   "corrections": [
     {
       "kind": "gender",

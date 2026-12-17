@@ -8417,7 +8417,7 @@ await (async () => {
         const src = (f) => readFileSync(join(root, f), "utf8");
         const wired = [
           ["engine/journey.js", /roadLeg\(character, u, v, w, \{ content, carts \}\)/],
-          ["engine/journey.js", /gatesUsableBy\(traveller, locations\)\.filter\(\(id\) => gateState\(id\)\.open\)/],
+          ["engine/journey.js", /gatesUsableBy\(traveller, locations(?:, \{ knows, at: fromId \})?\)\.filter\(\(id\) => gateState\(id\)\.open\)/],   // CCODE-988: and what a way-knower finds
           ["engine/caravan.js", /placeAllows\(character, id, \{ content \}\)\.services/],
           ["app.js", /territoryByGround\(holders, CONTENT\.locations, \{\s*\n\s*allows:/],
           ["app.js", /routeBetween\(character\.currentLocationId[^;]*content: CONTENT/],

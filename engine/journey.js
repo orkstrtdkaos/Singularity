@@ -137,14 +137,19 @@ export function roadRoute(fromId, toId, locations = {}, { banned = null, charact
  *  ⚑ THE HUB IS ALWAYS FINDABLE — everyone can find the centre, which is `networkGatesFrom`'s own rule and the
  *  reason the Crossing is the Crossing. ⚠️ A null traveller means NO RESTRICTION, for planning tools and for
  *  asking what the world could offer someone; it is not the traveller's own answer. */
-export function gatesUsableBy(traveller, locations = {}) {
+/** ⛔ CCODE-988 (meet-up §3.2, Erik 12-16 16:21): A WAY-KNOWER FINDS GATES THEY'VE NEVER USED. `knows`, the best way-knowing rank on the road: 1, any gate in the
+ *  region they stand in (`at`); 2, any gate in a region they know; 3, any gate, and their wayfaring counts one higher for what a gate demands. */
+export function gatesUsableBy(traveller, locations = {}, { knows = 0, at = null } = {}) {
   const all = Object.values(locations).filter(isNetworkGate);
   if (!traveller) return all.map(g => g.id);
   const hub = hubWaygate(locations);
-  const tier = wayfaringTier(traveller);
+  const tier = wayfaringTier(traveller) + (knows >= 3 ? 1 : 0);
+  const regionOf = id => locations[id]?.regionId || locations[id]?.region || null, here = knows >= 1 ? regionOf(at ?? traveller.currentLocationId) : null;
+  const regions = knows >= 2 ? new Set([...Object.keys(traveller.regionsKnown || {}), ...(traveller.knownPlaces || []).map(regionOf)].filter(Boolean)) : null;
+  const found = g => knowsGate(traveller, g, locations) || knows >= 3 || (!!here && regionOf(g.id) === here) || (!!regions && regions.has(regionOf(g.id)));
   // ⛔ SNG-663 §2b — THE SAME DISCOVERY RULE THE ROUTER USES (`knowsGate`), not a copy of it: a route offered
   // through a gate the router would refuse is a trap, and a route refused through one it allows is a lost gate.
-  return all.filter(g => (hub && g.id === hub.id) || (knowsGate(traveller, g, locations) && tier >= waygateTierOf(g))).map(g => g.id);
+  return all.filter(g => (hub && g.id === hub.id) || (found(g) && tier >= waygateTierOf(g))).map(g => g.id);
 }
 
 /** ⚠️ NAME THE ROUTE BY WHAT YOU GO THROUGH. "Four days through the Wend" only works if something names the
@@ -193,7 +198,7 @@ const gateName = (name) => {
  *  road here. ⛑ `soleOption` says so out loud, so a caller never has to infer it from the array's length.
  *
  *  PURE over locations + the traveller's own knowledge. */
-export function routeBetween(fromId, toId, locations = {}, { traveller = null, altFactor = 1.6, gateEnergy = true, rules = {}, character = null, content = null, carts = false } = {}) {
+export function routeBetween(fromId, toId, locations = {}, { traveller = null, altFactor = 1.6, gateEnergy = true, rules = {}, character = null, content = null, carts = false, knows = 0 } = {}) {
   // ⛑ the traveller IS the character on every in-play call; `character` stays separate because a planning
   // tool may ask what the WORLD offers someone who is not standing anywhere, and that caller passes neither.
   const who = character || traveller;
@@ -218,7 +223,7 @@ export function routeBetween(fromId, toId, locations = {}, { traveller = null, a
    * list is BUILT, so every one of the four places this function reaches for a gate sees the same list — the
    * gate-to-gate search, the aimed-open fold, and both ends of the walk. */
   const gateState = (id) => (who && content ? gateLeg(who, id, { content }) : { open: true, extraDays: 0 });
-  const gates = gatesUsableBy(traveller, locations).filter((id) => gateState(id).open);
+  const gates = gatesUsableBy(traveller, locations, { knows, at: fromId }).filter((id) => gateState(id).open);   // CCODE-988: and what a way-knower finds
   const fromAll = roadDistances(fromId, locations, { character: who, content, carts });
   const toAll = roadDistances(toId, locations, { character: who, content, carts });
   let bestGate = null;
@@ -272,6 +277,8 @@ export function routeBetween(fromId, toId, locations = {}, { traveller = null, a
       path: bestGate.open ? [...bestGate.in1.path, toId] : [...bestGate.in1.path, ...bestGate.out.path],
       gate: { from: bestGate.g1, to: bestGate.g2, hours: bestGate.hop.hours, energy: bestGate.hop.energy, ...(bestGate.open ? { open: true } : {}) },
       walkIn: round1(bestGate.in1.days), walkOut: round1(bestGate.out.days),
+      // ⛔ CCODE-988: a gate the traveller has never used, found by a way-knower, and the card says so
+      ...(traveller && knows && [bestGate.g1, ...(bestGate.open ? [] : [bestGate.g2])].some(id => !(hubWaygate(locations)?.id === id || knowsGate(traveller, locations[id], locations))) ? { unknownGate: true } : {}),
     });
   }
 

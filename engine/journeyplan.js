@@ -28,7 +28,7 @@ import { routeBetween, roadDays, roadIsStraight } from "./journey.js";
 import { walkingDays, isPlaceKnown, bearingBetween } from "./worldmap.js";
 import { removeItem } from "./inventory.js";
 import { mountsAt } from "./holdings.js";   // ⛔ CCODE-432: set out from where you keep mounts, and you ride
-import { paceRules, carriersFor, carrierWords, liveryAt, hireCost } from "./pace.js";   // ⛔ CCODE-772: what carries you, and how fast
+import { paceRules, carriersFor, carrierWords, liveryAt, hireCost, wayKnowerOf, lesserShare } from "./pace.js";   // ⛔ CCODE-772: what carries you, and how fast
 import { overlandOption } from "./overland.js";   // ⛔ CCODE-833: the way off the roads
 
 export const JOURNEY_DEFAULTS = Object.freeze({
@@ -179,7 +179,7 @@ export function isJourneyRoute(route, rules = {}) {
 
 /** ⛔ A WAY'S LEGS — each stretch of its path between two places: the days it takes (a marcher's shorter, a gate's hop never), the danger of
  *  the place it reaches, and whether people live there. The days are kept unrounded, so the legs of a way add up to the way. Pure. */
-export function legsOfWay(o, locations = {}, { march = 0, content = null, slow = 1 } = {}) {
+export function legsOfWay(o, locations = {}, { march = 0, content = null, slow = 1, lesser = 0 } = {}) {
   const path = Array.isArray(o?.path) ? o.path : [];
   const legs = [];
   // ⛔ CCODE-833: a way across open country comes measured, in the stretches it is walked in; where a stretch ends at no place, it ends on the ground itself (`wild`)
@@ -197,7 +197,7 @@ export function legsOfWay(o, locations = {}, { march = 0, content = null, slow =
     // ✅ J1 (Erik 2026-10-09): a road leg is the road's own length; water stays the crow's line at the water speed
     const days = gate ? (Number(o.gate.hours) || 0) / 24
       : o.kind === "water" || o.kind === "air" ? (Number(walkingDays(la, lb)) || 0) / (Number(o.speed) || 3)   // ✅ CCODE-772: flight is the crow's line
-      : (Number(roadDays(locations, a, b, { content })) || 0) * (1 - (Number(march) || 0)) * (Number(slow) || 1);   // ✅ …and what slows the roads is IN the leg
+      : (Number(roadDays(locations, a, b, { content })) || 0) * (1 - (Number(march) || 0)) * (Number(slow) || 1) * (1 - (Number(lesser) || 0));   // ✅ …and what slows the roads is IN the leg · CCODE-988: a lesser way shortens it
     const straight = !gate && o.kind !== "water" && o.kind !== "air" && roadIsStraight(content, a, b);   // ✅ "says so": a road with no route keeps the line
     legs.push({ i: k - 1, fromId: a, toId: b, fromName: la?.name || a, toName: lb?.name || b, days, danger: Number(lb?.dangerLevel) || 0,
       roof: !!lb?.communityId, gate: gate ? { hours: Number(o.gate.hours) || 0, energy: Number(o.energy) || 0 } : null, ...(!gate && o.toll ? { toll: Number(o.toll) } : {}), ...(straight ? { straight: true } : {}) });
@@ -207,7 +207,7 @@ export function legsOfWay(o, locations = {}, { march = 0, content = null, slow =
 
 /** A way there, as the plan shows it: the days, the worst danger on the path, and the nights — under a roof where a stop on the way is
  *  a place people live, in the open otherwise. Pure. */
-function wayOf(o, i, locations, march = 0, content = null, slow = 1) {
+function wayOf(o, i, locations, march = 0, content = null, slow = 1, lesser = 0) {
   const path = Array.isArray(o.path) ? o.path : [];
   let worst = null;
   for (const id of path.slice(1)) {
@@ -221,7 +221,8 @@ function wayOf(o, i, locations, march = 0, content = null, slow = 1) {
   return { key: `${o.kind}-${i}`, kind: o.kind, label: o.label, days: round1(o.days), energy: Number(o.energy) || 0, path, gate: o.gate || null, ...(o.speed ? { speed: Number(o.speed) } : {}),
     ...(o.carrier ? { carrier: o.carrier } : {}), ...(o.toll ? { toll: o.toll } : {}), ...(march ? { march } : {}), ...(slow !== 1 && (o.kind === "road" || o.kind === "gate") ? { slowed: true } : {}),
     ...(o.kind === "country" ? { guides: o.guides || [], ...(o.round ? { round: o.round } : {}), ...(o.joined ? { joined: true } : {}) } : {}),
-    worst, nights, roofs, camps: nights - roofs, legs: legsOfWay(o, locations, { march, content, slow }) };
+    ...(lesser && (o.kind === "road" || o.kind === "gate") ? { lesser: Math.round(lesser * 100) / 100 } : {}), ...(o.unknownGate ? { unknownGate: true } : {}),   // CCODE-988
+    worst, nights, roofs, camps: nights - roofs, legs: legsOfWay(o, locations, { march, content, slow, lesser: o.kind === "road" || o.kind === "gate" ? lesser : 0 }) };
 }
 
 /** ⛔ AGREEING TO A JOURNEY: the plan it logs. Null when the way cannot be measured, or the trip is a step rather than a journey. Pure. */
@@ -259,7 +260,9 @@ export function planJourney({ character, destId, content = null, locations = {},
   slow = null, npcs = {}, party = [], companionIds = null, riders = null, priced = null, prefer = null, stay = null, picked = null } = {}) {
   const fromId = character?.currentLocationId;
   if (!fromId || !destId || fromId === destId || !locations[fromId] || !locations[destId]) return null;
-  const r = route || routeBetween(fromId, destId, locations, { traveller: character, rules, character, content }) || { options: [], soleOption: true };
+  // ⛔ CCODE-988 (meet-up §3.2): the best way-knower on the road finds gates never used and lesser ways along the roads
+  const knower = wayKnowerOf(character, { rules, abilities, npcs, party, companionIds, riders, stay }), lesser = lesserShare(knower, rules);
+  const r = route || routeBetween(fromId, destId, locations, { traveller: character, rules, character, content, knows: knower ? Math.max(1, Number(knower.rank) || 1) : 0 }) || { options: [], soleOption: true };
   if ((r.options || []).length && !isJourneyRoute(r, rules)) return null;
   // ⛔ CCODE-518 — THE LAND IS THE ARBITER, AND A GRAPH CAN BE WRONG ABOUT IT.
   // Erik, in play: "why is the journey to Whistling woman Post popping up as 36.1 days when everyone literally
@@ -288,10 +291,10 @@ export function planJourney({ character, destId, content = null, locations = {},
   const arc = slow && Number(slow.mult) > 0 && Number(slow.mult) !== 1 ? { mult: Number(slow.mult), arcName: slow.reasons?.[0]?.arcName || null, why: slow.reasons?.[0]?.why || null } : null;
   const s = arc?.mult || 1;
   const pace = (o, m) => ({ ...o, days: o.kind === "gate"
-    ? (Number(o.walkIn || 0) + Number(o.walkOut || 0)) * (1 - m) * s + (Number(o.gate?.hours) || 0) / 24
-    : Number(o.days) * (1 - m) * s });
+    ? (Number(o.walkIn || 0) + Number(o.walkOut || 0)) * (1 - m) * s * (1 - lesser) + (Number(o.gate?.hours) || 0) / 24
+    : Number(o.days) * (1 - m) * s * (o.kind === "road" ? 1 - lesser : 1) });
   const onFoot = (label, c) => !c ? label : String(label || "").replace(/^on foot/, c.how === "ride" ? "in the saddle" : c.how === "machine" ? "by machine" : `by ${c.name}`);
-  const options = (r.options || []).map((o, i) => wayOf(o.kind === "country" ? { ...o, label: onFoot(o.label, carried), ...(carried ? { carrier: carried, toll: carried.toll || 0 } : {}) } : march || s !== 1 ? { ...pace(o, march), label: onFoot(o.label, carried), ...(carried ? { carrier: carried, toll: carried.toll || 0 } : {}) } : o, i, locations, march, content, s));
+  const options = (r.options || []).map((o, i) => wayOf(o.kind === "country" ? { ...o, label: onFoot(o.label, carried), ...(carried ? { carrier: carried, toll: carried.toll || 0 } : {}) } : march || s !== 1 || lesser ? { ...pace(o, march), label: onFoot(o.label, carried), ...(carried ? { carrier: carried, toll: carried.toll || 0 } : {}) } : o, i, locations, march, content, s, lesser));
   /* ✅ ERIK (2026-10-08, via Aevi): *"A plan between two ends joined by a sea lane offers two ways: the road, as now; by water,
    * a passage taken at the coastal end. It moves at the 'by water' speed already in Erik's lever-C table (3×,
    * `trade.waterSpeed`), so there is one number for water and not two."* The lanes are `content.seaLanes` — the derived list
@@ -311,7 +314,7 @@ export function planJourney({ character, destId, content = null, locations = {},
   if (ground && liveryAt(locations[fromId], rules) && by.mountsShort && 1 - 1 / P.ride > march) {
     const m = 1 - 1 / P.ride, o = pace(ground, m), fee = hireCost(by.mountsShort, o.days, rules);
     const hired = { how: "ride", way: "road", speed: P.ride, name: by.mountsShort > 1 ? "hired horses" : "a hired horse", hired: true };
-    options.push({ ...wayOf({ ...o, label: onFoot(o.label, hired), carrier: hired }, options.length, locations, m, content, s), fee,
+    options.push({ ...wayOf({ ...o, label: onFoot(o.label, hired), carrier: hired }, options.length, locations, m, content, s, lesser), fee,
       choice: `${by.mountsShort > 1 ? `Hire ${by.mountsShort} horses` : "Hire a horse"} for ${priced ? priced(fee) : `${fee} crystal`}` });
   }
   if (by.air) {
@@ -328,7 +331,7 @@ export function planJourney({ character, destId, content = null, locations = {},
   /* ⛔ CCODE-833 · ERIK 2026-12-14: "in the cases where the road send them the long way around the journey should offer overland travel. a players skills can help with that, and
    * some would even prefer it." Beside the road, last of the ways; the only way where no road goes; and the one the plan is set to when they said they would leave the road. */
   if (!route) {
-    const off = overlandOption({ character, fromId, destId, locations, content, rules, abilities, npcs, party, companionIds, riders, stay, roadDays: ground?.days ?? null, roadPace: (1 - march) * s,
+    const off = overlandOption({ character, fromId, destId, locations, content, rules, abilities, npcs, party, companionIds, riders, stay, roadDays: ground?.days ?? null, roadPace: (1 - march) * s * (1 - lesser),
       carrier: carried, march: crafts.march?.share || 0, knows: (id) => isPlaceKnown(character, id, locations) });
     if (off && (options.length || off.days >= (Number(R518.minDays) || 1))) {
       const first = options.find(o => o.kind === "road" && !o.fee);
@@ -348,7 +351,8 @@ export function planJourney({ character, destId, content = null, locations = {},
     ...(picked && Object.keys(picked).length ? { picked: { ...picked } } : {}),
     // who carries the road, by name — the card and the arrival both say it
     crafts: Object.fromEntries(Object.entries(crafts).filter(([, v]) => v.by.length && !(carried && v === crafts.march)).map(([k, v]) => [k, v.by.map(b => b.name)])),
-    slow: arc, riders: by.riders, only: by.only.slice(0, 2),   // `slow` is on every plan from CCODE-772: an older one has no such key, and the road still slows it
+    slow: arc, riders: by.riders, only: by.only.slice(0, 2),
+    ...(knower ? { knows: { name: knower.name, by: knower.by, rank: knower.rank, lesser: Math.round(lesser * 100) / 100 } } : {}),   // ⛔ CCODE-988: who knows the way, and what it takes off   // `slow` is on every plan from CCODE-772: an older one has no such key, and the road still slows it
     ...(ground && liveryAt(locations[fromId], rules) && by.mountsShort ? { buy: { count: by.mountsShort, value: P.hire.buy * by.mountsShort } } : {}),
   };
 }
@@ -418,6 +422,9 @@ export function journeyLine(plan, { carried = null, rules = {} } = {}) {
     c.shelter?.length ? `${listed(c.shelter)} makes camp` : null, c.endureHealth?.length || c.endureEnergy?.length ? `${listed([...(c.endureHealth || []), ...(c.endureEnergy || [])])} bears the hunger` : null].filter(Boolean);
   if (w.kind === "country" && w.guides?.length) carriedBy.unshift(`${listed(w.guides)} make${w.guides.length === 1 ? "s" : ""} the country easier`);   // ⛔ CCODE-833
   if (w.carrier) carriedBy.unshift(`${carrierWords(w.carrier)}${w.toll ? ` (${w.toll} energy a leg)` : ""}`);   // ⛔ CCODE-432, CCODE-772
+  const k988 = plan.knows, knower988 = k988 ? `${k988.by ? `${k988.by}'s ` : ""}${k988.name}` : "";   // ⛔ CCODE-988: says why, for each
+  if (k988 && w.unknownGate) carriedBy.push(`through a gate you've never used: ${knower988}`);
+  if (k988 && w.lesser) carriedBy.push(`by cart paths and game trails, not the main road: ${knower988}`);
   if (carriedBy.length) bits.push(carriedBy.join("; "));
   const slow = slowLine(plan);
   if (slow) bits.push(slow);

@@ -767,7 +767,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `status` | 1 | `root`×1 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
 | `theNames` | 1 | `root`×1 | ⛔ DARK | — |
 | `timeReach` | 1 | `mechanic`×1 | ⛔ DARK | — |
-| `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `recovery_snapshots.js` |
+| `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `journeyplan.js`, `recovery_snapshots.js` |
 | `type` | 1 | `mechanic`×1 | ✅ READ | `activecrafts.js`, `battle_turn.js`, `battlescene.js` |
 | `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `choosing.js`, `corrections.js` |
 | `wornBenefits` | 1 | `mechanic`×1 | ✅ READ | `undeath.js` |

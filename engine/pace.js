@@ -50,6 +50,10 @@ export const PACE_DEFAULTS = Object.freeze({
     stepped_span: [{ from: 2, way: "air", speed: 1, others: 0, toll: 1 }],
     waygate: [{ from: 1, way: "open", others: 3, toll: 1, hours: 1 }],
   },
+  // ⛔ CCODE-988 (meet-up §3.2; Erik 12-16 16:21 "agree on the way-knowing crafts", 12-17 07:39 "those travel skills can find 'roads' that aren't the main road"):
+  // THE CRAFTS OF KNOWING A WAY, by id. They open gates you've never used (by rank, `gatesUsableBy`), and on a road leg the knower finds a lesser way (a cart path,
+  // a game trail): `each` of its days a rank, to `most`. Open country keeps `overland.crafts`; a leg is road or it's open country, so the two never meet.
+  knows: { ids: ["direct_path", "known_way", "way_sense", "wayfinding", "old_roads"], lesser: { each: 0.1, most: 0.3 } },
   guardian: { id: "grown_guardian", from: 3 },   // "Big enough and Sound enough to carry you — a mount"
   // ⛔ CCODE-833 — OFF THE ROADS (`overland.js`). `over`: a road this many times the straight line is the long way round · `worth`: a way slower than this many times the road is
   // not offered · `saves`: cutting across between the roads is offered only where it takes under this share of the road's days · `ground`: a road's day on each kind of it · `ceiling`: the most the crafts together take off what the ground adds. ⚠️ The numbers are mine, for Erik to change.
@@ -78,6 +82,7 @@ export function paceRules(rules = {}) {
   const A = rules?.journey?.pace || {};
   const O = PACE_DEFAULTS.overland, B = A.overland || {};
   return { ...PACE_DEFAULTS, ...A, hire: { ...PACE_DEFAULTS.hire, ...(A.hire || {}) }, crafts: { ...PACE_DEFAULTS.crafts, ...(A.crafts || {}) },
+    knows: { ...PACE_DEFAULTS.knows, ...(A.knows || {}), lesser: { ...PACE_DEFAULTS.knows.lesser, ...(A.knows?.lesser || {}) } },
     overland: { ...O, ...B, ground: { ...O.ground, ...(B.ground || {}) }, most: { ...O.most, ...(B.most || {}) }, crafts: { ...O.crafts, ...(B.crafts || {}) } } };
 }
 
@@ -181,6 +186,23 @@ export function guidesFor(character, { rules = {}, abilities = {}, npcs = {}, pa
     if (c.eases === "water") g.reach = Math.max(g.reach, Math.min(3, b.rank));
   }
   return out;
+}
+
+/** ⛔ CCODE-988: THE BEST WAY-KNOWER ON THIS ROAD: a party goes by the way its best way-knower finds, and somebody without the craft takes the main road unless
+ *  they travel with one. The character's own first at an equal rank. → { id, rank, name, by } (`by`: whose, null for the character's own), or null. Pure. */
+export function wayKnowerOf(character, { rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null, stay = null } = {}) {
+  const K = paceRules(rules).knows, who = ridersOf(character, { party, companionIds, riders, stay }), reg = character?.npcRegistry || {};
+  let best = null;
+  const take = (list, by) => { for (const a of heldBy(list)) if (K.ids.includes(a.id) && (!best || a.rank > best.rank)) best = { id: a.id, rank: a.rank, name: abilities?.[a.id]?.name || a.id.replace(/_/g, " ").replace(/\b\w/g, ch => ch.toUpperCase()), by }; };
+  take(character?.abilities, null);
+  for (const m of who.people) { const p = reg[m.npcId] || {}, c = npcs?.[m.npcId] || {}; take(p.abilities?.length ? p.abilities : p.sheet?.abilities?.length ? p.sheet.abilities : c.abilities, p.name || c.name || m.name || "someone with you"); }
+  for (const m of who.players) take(m.carry?.crafts || m.presence?.abilities, String(m.name || "another player").split(",")[0]);
+  return best;
+}
+/** How much of a road leg's days a way-knower's lesser way takes off. Pure. */
+export function lesserShare(knower, rules = {}) {
+  const L = paceRules(rules).knows.lesser;
+  return knower ? Math.min(Number(L.most) || 0, (Number(L.each) || 0) * (Number(knower.rank) || 1)) : 0;
 }
 
 /** Does this place hire out and sell horses? Where people live or pass through, and not in perilous country. Pure. */

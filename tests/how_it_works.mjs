@@ -39898,7 +39898,7 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   const vell = scene.party.find(m => m.characterId === "v");
   check("§460: ⛔ …and so does another player's: Vell's wings carry the party, and all her game tells the scene is which crafts carry and how many mounts",
     JSON.stringify(vell.carry) === JSON.stringify({ crafts: [{ id: "lucky_fall", rank: 3 }, { id: "direct_path", rank: 1 }], mounts: 1 }) && /^Fly by Vell Saumblau's Fae Wings$/.test(way(plan(who(), { party: scene.party }), "air")?.choice) && plan(who(), { party: scene.party }).riders === 2
-    && near(plan(who({ inventory: [horse] }), { party: scene.party }).options[0].days, w0.days / 4));
+    && near(plan(who({ inventory: [horse] }), { party: scene.party }).options[0].days, w0.days / 4 * 0.9));   // CCODE-988: and Vell's Direct Path finds the party a lesser way, 10% at rank 1
 
   // ── an offer made in play ──
   const opts = (c, o = {}) => ({ placeId: c.currentLocationId, day: 1, rules: C.rules, npcs: C.npcs, abilities: C.abilities, riders: 1, ...o });
@@ -43068,7 +43068,10 @@ console.log("\n── §518 · a road to Waystone, and the way off the roads (CC
   const far = plan(who("choirheight"), "the_unplanned_room"), wayOff = JP.countryWay(far), road = far.options.find(o => o.kind === "road");
   check("§518: ⛔ where the road goes the long way round, the plan offers the way across open country beside it, and leaves the choosing to the player", !!wayOff && wayOff.days < road.days / 5 && JP.chosenWay(far).kind === "road" && /cross open country/.test(JP.openCountryLine(far)) && /long way round/.test(road.choice), `${road.days} / ${wayOff?.days}`);
   check("§518: …somebody who said they would leave the road has the plan set that way, and so does a plan laid again", JP.chosenWay(plan(who("choirheight"), "the_unplanned_room", { prefer: "country" })).kind === "country" && A.includes('chosenWay(character.journey)?.kind === "country" ? "country" : null'));
-  check("§518: …and where the road is no long way round, it is offered to somebody with a craft for it and to nobody else", !JP.countryWay(plan(who("millbrook"), "waystone")) && !!JP.countryWay(plan(who("millbrook", [["wayfinding", 3]]), "waystone")));
+  // ⛑ CCODE-988: the crafts that ease open country are the crafts of knowing a way, and on a road they now find a lesser way too (Erik 12-17 07:39). Wayfinding 3
+  // takes the road from 2.3 days to 1.6, and open country (2.3) no longer saves anything, so it isn't offered. The claim here is about open country, so lesser ways are set to nothing.
+  const noLesser988 = { ...C.rules, journey: { ...(C.rules.journey || {}), pace: { ...(C.rules.journey?.pace || {}), knows: { lesser: { each: 0 } } } } };
+  check("§518: …and where the road is no long way round, it is offered to somebody with a craft for it and to nobody else", !JP.countryWay(plan(who("millbrook"), "waystone")) && !!JP.countryWay(plan(who("millbrook", [["wayfinding", 3]]), "waystone", { rules: noLesser988 })));
   { // a craft never makes the way longer, and never better than a road over the same ground
     const pairs = [["choirheight", "the_unplanned_room"], ["greywater_stilts", "harmonic_heights_terrace"], ["highmere", "the_saltmarch"], ["waystone", "the_axis_gate"], ["cairn_and_scour", "longshore"], ["echo_river_crossing", "the_saltmarch"]], crafts = Object.keys(P.PACE_DEFAULTS.overland.crafts), bad = [], under = [];
     const go = (x, y, ab) => O.acrossCountry(L[x], L[y], { ground: C.openGround, rules: C.rules, guides: P.guidesFor(who(x, ab), { rules: C.rules, abilities: C.abilities }) });
@@ -48858,6 +48861,45 @@ console.log("\n── §672 · a seat is posted when a copy would read it differ
   check("§672: the simulator can turn minds on for a scenario and close a seat; the two scenarios §7 still lacked are there",
     /mind=\{s\.get\('mind', 0\)\}/.test(R) && /elif kind == "close":/.test(R) && rec.mind === 1 && tel.acts.some(a => a.do === "close" && a.seat === "vell")
     && tel.acts.slice(tel.acts.findIndex(a => a.do === "close") + 1).every(a => a.seat !== "vell"));
+}
+
+/* ═════ §673 — KNOWING THE WAY (CCODE-988; meet-up §3.2, Erik 12-16 16:21 and 12-17 07:39) ═════
+ * Direct Path, Known Way, Way-Sense, Wayfinding and Old Roads are the crafts of knowing a way. They open gates you've never used (rank 1 your region's, rank 2
+ * any in a region you know, rank 3 any, a gate's demand one easier), and on a road leg the knower finds a lesser way: 10% of its days a rank, to 30%. A party
+ * goes by its best way-knower's way. The card says why, for each. */
+console.log("\n── §673 · knowing the way (CCODE-988) ──");
+{
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless();
+  const J = await import("../engine/journey.js"), JP = await import("../engine/journeyplan.js"), P = await import("../engine/pace.js");
+  const locs = C.locations, rules = C.rules || {}, abilities = C.abilities || {};
+  const base = { id: "t988", name: "Tess", currentLocationId: "millbrook", knownPlaces: ["millbrook"], abilities: [], subAttributes: { wits: 6 }, attributes: { practical: 6 } };
+  const withCraft = (rank, id = "direct_path") => ({ ...base, abilities: [{ abilityId: id, level: rank }] });
+  const plan = (ch, dest, o = {}) => JP.planJourney({ character: ch, destId: dest, content: C, locations: locs, rules, abilities, ...o });
+  // a destination reached by road only from millbrook, for the lesser way
+  const near = Object.keys(locs).find(id => { const p = plan(base, id); return p && p.options.length && p.options[0].kind === "road" && p.options[0].days >= 4 && p.options[0].days <= 30; });
+  const p0 = plan(base, near), p2 = plan(withCraft(2), near), p5 = plan(withCraft(5), near);
+  const r0 = p0?.options.find(o => o.kind === "road"), r2 = p2?.options.find(o => o.kind === "road"), r5 = p5?.options.find(o => o.kind === "road");
+  check("§673: ⛔ a road leg is shorter by the knower's lesser way: 10% a rank, never past 30%",
+    !!near && Math.abs(r2.days - Math.round(r0.days * 0.8 * 10) / 10) <= 0.11 && Math.abs(r5.days - Math.round(r0.days * 0.7 * 10) / 10) <= 0.11 && r2.lesser === 0.2 && r5.lesser === 0.3 && !r0.lesser, [near, r0?.days, r2?.days, r5?.days]);
+  const sum = o => o.legs.reduce((n, l) => n + l.days, 0);
+  check("§673: …and its legs add up to the shorter road, so the card, the food and the clock agree", Math.abs(sum(r2) - r2.days) <= 0.1, [sum(r2), r2?.days]);
+  check("§673: ⛔ the card says why: by cart paths and game trails, not the main road, and whose craft",
+    /by cart paths and game trails, not the main road: Direct Path/.test(JP.journeyLine({ ...p2, chosenKey: r2.key })) && !/cart paths/.test(JP.journeyLine({ ...p0, chosenKey: r0.key })), JP.journeyLine({ ...p2, chosenKey: r2.key }));
+  // gates: a greenhorn finds only the hub; rank 1 their region's; rank 3 any
+  const regionOf = id => locs[id]?.regionId || locs[id]?.region;
+  const g0 = J.gatesUsableBy(base, locs), g1 = J.gatesUsableBy(base, locs, { knows: 1 }), g3 = J.gatesUsableBy(base, locs, { knows: 3 }), all = J.gatesUsableBy(null, locs);
+  const hub = Object.values(locs).find(l => l.waygateHub && l.waygate)?.id || "the_crossing";
+  check("§673: ⛔ gates you've never used: rank 1 opens your own region's, rank 3 any you can aim at, and a greenhorn still only the hub",
+    g0.every(id => id === hub) && g1.length >= g0.length && g1.filter(id => id !== hub).every(id => regionOf(id) === regionOf("millbrook")) && g3.length > g1.length && g3.length <= all.length, [g0.length, g1.length, g3.length, all.length]);
+  const known2 = { ...base, knownPlaces: ["millbrook", g3.find(id => id !== hub && regionOf(id) !== regionOf("millbrook"))].filter(Boolean) };
+  const g2 = J.gatesUsableBy(known2, locs, { knows: 2 });
+  check("§673: …rank 2 any gate in a region you know", g2.filter(id => id !== hub && !(known2.knownPlaces.includes(id))).every(id => [regionOf("millbrook"), ...known2.knownPlaces.map(regionOf)].includes(regionOf(id))) && g2.length >= g1.length, g2.length);
+  const far = JP.planJourney({ character: withCraft(3), destId: "the_gearlands_verge", content: C, locations: locs, rules, abilities }), farG = far?.options.find(o => o.kind === "gate");
+  check("§673: ⛔ a plan uses a gate never used where that's shorter, and says so", !!farG?.unknownGate && /through a gate you've never used: Direct Path/.test(JP.journeyLine({ ...far, chosenKey: farG.key })), far?.options.map(o => `${o.kind}:${o.days}`));
+  const who = { ...base, npcRegistry: { dray: { id: "dray", name: "Dray Coller", abilities: [{ abilityId: "old_roads", level: 3 }] } }, companions: [], company: [{ npcId: "dray", name: "Dray Coller" }] };
+  const k = P.wayKnowerOf(who, { rules, abilities }), mine = P.wayKnowerOf(withCraft(1), { rules, abilities });
+  check("§673: ⛔ the party goes by its best way-knower, and the card names whose it is; nobody without one gets nothing",
+    k?.rank === 3 && k.by === "Dray Coller" && k.name === "Old Roads" && mine.rank === 1 && mine.by === null && mine.name === "Direct Path" && P.wayKnowerOf(base, { rules }) === null && P.lesserShare(null) === 0, [k, mine]);
 }
 
 /* ══════════ REPORT ══════════ */

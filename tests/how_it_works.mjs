@@ -49163,6 +49163,73 @@ console.log("\n── §679 · what an ending does (CCODE-994) ──");
     && /endingLines\(o, character, \{ content: CONTENT, catalog: CONTENT\.abilities \|\| \{\}, quest: q \}\)/.test(A));
 }
 
+/* ═════ §680 — A FINISH LANDS, SIZED FROM THE RECORD (CCODE-995; spec §33.3, §33.7, §33.6's rulings; Q12 step 5) ═════
+ * Erik 12-16 12:45: "if you finish something, maybe we set a medium impact threshold, it should show you a picture and indicate things the journey took and
+ * the payoff. I agree completely on not needing one for every question answered." Small: one good sentence and one changed thing. Medium and up: the full
+ * telling, a Chronicle line, a picture, the finish card. Done-when 3, and 1's "each beat's weight". */
+console.log("\n── §680 · a finish lands, sized from the record (CCODE-995) ──");
+{
+  const F = await import("../engine/finish.js"), B = await import("../engine/battle_turn.js"), Q = await import("../engine/quests.js"), A = rd("app.js"), G = rd("engine/gm.js");
+  const door = { id: "door", title: "The Thin Door", structured: true, status: "completed", startedAt: new Date(2000).toISOString(), startedWorldDay: 3, decisions: { s1: { option: "burn" } },
+    stages: [{ id: "s1", objective: "Find the seal stone in the hut", choices: { options: [{ id: "burn", name: "Burn the map", forecloses: ["follow"] }, { id: "keep", name: "Keep the map" }] } },
+      { id: "s2", objective: "Open the thin door at the ford" }],
+    outcomes: [{ id: "open", name: "Open it", effects: [{ type: "disposition", people: "rootkin", delta: 2 }, { type: "arc_stage", arcId: "arc_x", push: 1 }, { type: "world_fact", text: "What waits.", secret: true }, { type: "xp", amount: 30 }] },
+      { id: "follow", name: "Follow the map" }] };
+  const mill = { id: "mill", title: "The Mill Fire", stakes: "the mill burns with the grain in it", stages: [{ id: "a", objective: "Talk to the miller" }], outcomes: [{ id: "x", name: "Saved" }] };
+  check("§680: ⛔ done-when 3: sized from what closed: an ending that turned an arc, or a structured decision, is large; a real quest medium; an errand small; a question answered is no finish",
+    F.finishSize({ quest: door, applied: [{ type: "arc_stage" }] }) === "large" && F.finishSize({ quest: door }) === "large" && F.finishSize({ quest: mill }) === "medium"
+    && F.finishSize({ quest: { id: "w", title: "Fetch water" } }) === "small" && F.finishSize({ kind: "thread" }) === null && F.finishSize({ kind: "promise" }) === "small" && F.finishSize({ kind: "debt" }) === "small");
+  check("§680: somebody on record beaten is medium, a great figure large, a nameless fight no finish",
+    F.finishSize({ kind: "foe", named: true }) === "medium" && F.finishSize({ kind: "foe", great: true, named: true }) === "large" && F.finishSize({ kind: "foe" }) === null);
+  const ch = { id: "c", name: "Vell", health: 30, npcRegistry: { dray: { name: "Dray", regard: { log: [{ did: "crossed", by: -1, day: 5 }] } }, sol: { name: "Sol", regard: { log: [{ did: "crossed", by: -1, day: 1 }] } } },
+    plotBoard: { beat: 10, seen: { "quest:door": { sig: "s2", at: 8, from: 4 } }, ledger: [{ at: 3, t: 1000, coin: { shards: 5 } }] } };
+  F.noteCost(ch, { exchangeOps: [{ op: "pay", amount: 40 }, { op: "buy", price: 12, item: "rope" }], characterDeltas: { inventoryRemove: ["the brass key"] } }, { beat: 9, now: 3000 });
+  const first = ch.plotBoard.ledger.at(-1); ch.health = 24; F.noteCost(ch, {}, { beat: 10, now: 4000 });
+  check("§680: ⛔ each beat's cost goes on the board's ledger from its own records: coin paid, goods gone, and health that fell since the beat before",
+    first.coin.shards === 52 && first.goods[0] === "the brass key" && ch.plotBoard.ledger.at(-1).hurt === 6 && ch.plotBoard.hp === 24, ch.plotBoard.ledger);
+  const card = F.finishCard(ch, door, { outcome: door.outcomes[0], applied: [{ type: "disposition", people: "rootkin", delta: 2 }, { type: "arc_stage", arcId: "arc_x", push: 1 }, { type: "world_fact", text: "What waits." }], day: 7, content: {} });
+  check("§680: ⛔ the card's \"what it took\" is read from records: days and beats since it was taken up, coin and goods paid since, health lost, who was crossed on the way, what a choice gave up",
+    card.took.days === 4 && card.took.beats === 6 && card.took.coin.shards === 52 && card.took.goods.join() === "the brass key" && card.took.hurt === 6
+    && card.took.crossed.join() === "Dray" && /Follow the map \(you chose Burn the map\)/.test(card.took.gaveUp.join()), card.took);
+  check("§680: ⛔ …and \"what it paid\" is the ending's effects as applied, in the decision's words, every one but a secret, and no reward",
+    card.paid.join(" | ") === "the Rootkin think better of you | Arc X advances", card.paid);
+  const said = F.tookSaid(card.took).join("; ");
+  check("§680: the card reads plainly", /4 days, 6 beats/.test(said) && /52 shards paid/.test(said) && /gone: the brass key/.test(said) && /6 health lost/.test(said) && /crossed: Dray/.test(said), said);
+  const brief = F.finishBrief(card, { who: "Vell", title: "The Thin Door", ending: "Open it" });
+  check("§680: ⛔ the picture's brief is the same two halves: the cost in the body, the payoff in the scene", /^Vell, hurt and tired, without the brass key, at the end of The Thin Door, as Open it\. Around them: the Rootkin think better of you; Arc X advances\.$/.test(brief), brief);
+  const big = { key: "quest:door", kind: "quest", size: "large", what: "Vell ended \"The Thin Door\": Open it", quest: "The Thin Door", card, brief, def: { title: door.title, stages: door.stages } };
+  const small = { key: "promise:p1", kind: "promise", size: "small", what: "Vell kept their word: back by dark" };
+  const slotBig = F.finishSlot(big), slotSmall = F.finishSlot(small);
+  check("§680: ⛔ done-when 3: a large finish is told whole, with what it took and paid, and the world answers; a small one gets one sentence and one changed thing",
+    /tell it whole/.test(slotBig) && /52 shards paid/.test(slotBig) && /the Rootkin think better of you/.test(slotBig) && /The world answers within a beat/.test(slotBig) && /None of them is more of "The Thin Door"/.test(slotBig)
+    && /one good sentence and one changed thing/.test(slotSmall) && !/tell it whole|world answers/.test(slotSmall), [slotBig, slotSmall]);
+  const c2 = { name: "Vell", chronicle: [], plotBoard: {} };
+  const s1 = F.landFinish(c2, small), s2 = F.landFinish(c2, { ...small }), m = F.landFinish(c2, { key: "quest:mill", kind: "quest", size: "medium", what: "Vell saw \"The Mill Fire\" through", card: { took: {}, paid: ["the miller stands with you"] } });
+  check("§680: ⛔ a finish lands once; a medium one is written in the Chronicle, a small one isn't", !!s1 && s2 === null && !!m && c2.chronicle.length === 1 && /The Mill Fire" through\. the miller stands with you\./.test(c2.chronicle[0]), c2.chronicle);
+  F.landFinish(c2, { key: "promise:p2", kind: "promise", size: "small", what: "Vell kept their word again" });
+  check("§680: …and a bigger finish still waiting to be shown and told isn't pushed aside by a smaller one", c2.plotBoard.finish.key === "quest:mill" && c2.plotBoard.landed.includes("promise:p2"));
+  const choices = [{ label: "Search the hut for the seal stone again" }, { label: "Open the thin door a second time" }, { label: "Ask Dray what the Rootkin will do now" }, { label: "Walk back to the market" }];
+  const after = F.notMoreOfIt(choices, big.def), few = F.notMoreOfIt(choices.slice(0, 3), big.def);
+  check("§680: ⛔ done-when 3: the choices after a finish open what's next, never more of the quest's own steps; two are always left",
+    after.map(c => c.label).join(" | ") === "Ask Dray what the Rootkin will do now | Walk back to the market" && few.length === 2 && few.some(c => /Dray/.test(c.label)), [after, few]);
+  const c3 = { name: "Vell", xp: 0, health: 20, energy: 20 };
+  B.endBattle(c3, { outcome: "opponent_fell", def: { id: "duel_ford", name: "The Duel at the Ford", type: "duel" }, rules: {}, content: { companions: {} }, worldDay: 9 });
+  const needs = { id: "q", structured: true, stages: [], outcomes: [{ id: "a", name: "plain" }, { id: "b", name: "won it", needs: [{ kind: "resolve", what: "duel_ford" }] }] };
+  check("§680: ⛔ a fight's end goes on record (`encounterLog`), so a quest's `resolve` stage and an ending's `resolve` need can pass at last",
+    c3.encounterLog?.[0]?.won === true && c3.encounterLog[0].day === 9 && Q.outcomeAvailability(needs, c3).open.some(o => o.id === "b"), c3.encounterLog);
+  check("§680: a quest's resolution kept as a record reaches the storyteller's Chronicle as words, not \"[object Object]\"",
+    F.chronicleText({ kind: "quest_resolved", title: "The Edge District Ledger", outcome: "Grael Exposed", summary: "The pattern is made public." }) === "The Edge District Ledger: Grael Exposed. The pattern is made public."
+    && /character\.chronicle\.slice\(-TOLD\.story\)\.map\(chronicleText\)/.test(G));
+  const c4 = { plotBoard: {} }; for (let i = 0; i < 14; i++) F.noteWeight(c4, i === 13 ? "finish (large)" : "ordinary", { beat: i });
+  check("§680: each beat's weight is kept for the Machine tab, the last twelve (done-when 1)", c4.plotBoard.weights.length === 12 && c4.plotBoard.weights.at(-1).w === "finish (large)");
+  check("§680: ⛔ in play: an ending taken, a quest seen through, a promise kept, a debt paid off and somebody on record beaten all land a finish; the telling carries its slot, its picture and its card; the Machine shows the weights",
+    /try \{ landQuestFinish995\(q, o, r\); \}/.test(A) && /noteCost\(character, turn, \{ beat: character\.plotBoard\.beat \}\);\s+const fin = finishesNow995\(turn, since\)/.test(A)
+    && /if \(top\?\.def && turn\) turn\.choices = notMoreOfIt\(turn\.choices, top\.def\);/.test(A) && /finishDetail = f995 && !f995\.told \? finishSlot\(f995\) : null/.test(A) && /ephemera: \{ plotPushDetail, finishDetail, /.test(A)
+    && /if \(pictured\(f995\.size\)\) \{ if \(f995\.brief\) \{ result\.turn\.imagePrompt = f995\.brief;/.test(A) && /\(sceneArtCount < 1 \|\| result\.turn\.finish995\)/.test(A)
+    && /if \(turn\.finish995\) main \+= finishCardHtml995\(turn\.finish995\);/.test(A) && /if \(who && FOE_WON995\.has\(outcome\)\) \{ try \{ foeFinish995\(who\); \}/.test(A)
+    && /Weight of the last tellings: /.test(A) && /if \(finishDetail\) scene\.push\(`## A FINISH/.test(G) && /character\.plotBoard\?\.cards\?\.\[`quest:\$\{q\.id\}`\]/.test(A) && /keepCard995\(f\.key, cardSaid995\(f, card\)\)/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

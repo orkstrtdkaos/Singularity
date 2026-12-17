@@ -168,7 +168,8 @@ import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, sea
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
-import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
+import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
+import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
 import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
@@ -259,7 +260,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.43.1";
+const APP_VERSION = "2.43.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5246,7 +5247,8 @@ function renderMachine() {
 
     ${(() => { let b = []; try { b = boardNow(character, boardEntries(character, boardCtx991())); } catch { b = []; }   // ⛔ CCODE-991 (§33.1, done-when 1)
       return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))} · swirl ${esc(String(character?.plotBoard?.swirl?.n ?? 0))} of 4${character?.plotBoard?.push ? ` · last push: ${esc(character.plotBoard.push.kind)}, ${esc(character.plotBoard.push.name)}, beat ${esc(String(character.plotBoard.push.beat))}` : ""}${character?.plotBoard?.moved?.length ? ` · moved: ${esc(character.plotBoard.moved.join("; "))}` : ""})</span></h3>`
-        + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`) + `</div>`; })()}
+        + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`)
+        + `<div class="hint" style="text-transform:none;margin-top:4px">Weight of the last tellings: ${esc((character?.plotBoard?.weights || []).map(w => w.w).join(" · ") || "none yet")}${character?.plotBoard?.finish ? ` · last finish: ${esc(character.plotBoard.finish.what)} (${esc(character.plotBoard.finish.size)}${character.plotBoard.finish.told ? ", told" : ", waiting"})` : ""}</div>` + `</div>`; })()}   ${/* CCODE-995: each beat's weight (done-when 1) */""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">⚡ Fire tests <span class="hint" style="text-transform:none">— the ops that have never fired, given an occasion</span></h3>
       <p class="hint" style="margin:0 0 8px">Each one builds a real turn and hands it to the same <code>applyTurn</code> a beat uses — no stub, no seam. It runs on a COPY of ${esc(character.name || "this character")}, so nothing here touches your save unless you say so. <strong>no-op</strong> means the op applied cleanly and wrote nothing, which is how a dead op looks. <strong>threw</strong> is a live defect. <strong>n/a</strong> means this character can't host the test, which is not a failure.</p>
       <div id="fire-rows">${(() => {
@@ -13231,6 +13233,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
     return `The player has just done real WORK upon "${it.customName || it.name}" — an item they are carrying — in their own words. This is an evolution beat, and it is the thing that has been silently failing: you MUST emit \`itemUpdates\` for it THIS TURN, not next time. Update its description to what it has become${it.customName ? "" : ", and give it a truer name if it has earned one"}, say what it now LOOKS like (\`imagePrompt\`) if its appearance changed, and — if the fiction genuinely earned power (a rune actually bound, a craft actually completed) — state that power EXPLICITLY as \`grants\`, each naming what it does and what it explicitly cannot do. ${budget.canEvolve ? `This item can take on new power today; the engine will clamp it to what is reasonable at ${ceiling.band} and refuse anything past ${ceiling.maxGrants} grants.` : `This item has already taken on all the power it can hold today — evolve its PROSE and its name, but grant no new mechanics this beat.`}${splitLine}${bandLine}`;
   })();
   const pushed = pendingPressure; pendingPressure = null; // SNG-080: a quiet-turn push
+  const f995 = character?.plotBoard?.finish, finishDetail = f995 && !f995.told ? finishSlot(f995) : null; if (finishDetail) f995.slotted = true;   // ⛔ CCODE-995 (§33.3): a finish waiting is landed in this telling
   const plotPushDetail = pendingPlotPush; pendingPlotPush = null; pushedThisBeat991 = !!(pushed || plotPushDetail);   // ⛔ CCODE-992 (§33.2): the swirl's push, one beat
   // ⛔ CCODE-410 (Erik, of Courtney's Adelheid: "ship it") — AN INVITATION MEANT FOR THIS CHARACTER RIDES THE NEXT BEAT THAT HAS ROOM,
   // and is counted SAID only when that beat comes back (below, after `result.ok`). ⚑ Sister Vreni's had waited since day 2 on the
@@ -13318,7 +13321,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { plotPushDetail, mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { plotPushDetail, finishDetail, mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -13837,6 +13840,7 @@ function stepsHTML() {
 function foeRemembers(outcome, def, state) {
   const who = def ? whoFights(character, def, { npcs: CONTENT.npcs || {} }) : null;
   if (who) rememberFight(character, who, { outcome, state: state || {}, day: readClock(character.clock).day, place: hereNow()?.name || null });
+  if (who && FOE_WON995.has(outcome)) { try { foeFinish995(who); } catch (err) { console.warn("[finish]", err?.message || err); } }   // ⛔ CCODE-995 (§33.7): somebody on record beaten is a finish
 }
 /** The same mind, as the panel under a telling shows any other. */
 const mindInFight = (st) => ({ person: { id: st.foeMind.id, name: st.foeMind.name }, who: st.foeMind.name, fight: true, ms: 0, read: 0, wrote: 0, ...st.foeMind.cost, mind: { ...st.foeMind, does: [st.foeMind.tries && `try ${st.foeMind.tries.name}`, st.foeMind.plan].filter(Boolean).join("; "), refuses: "", fears: "" } });
@@ -14216,12 +14220,18 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   // SNG-035: MOMENT ART — the GM flagged this beat worth a picture. Build it through the floors,
   // attach to the turn for render, drop it in the gallery. Clamped ~1/scene; art-off = no-op.
   // CCODE-755 (F34): a critical success always earns its picture; the GM's own words for it are used when it wrote some
+  // ⛔ CCODE-995 (§33.3, §33.7): a finish waiting is shown at this telling. A medium or large one gets its picture from the brief (the cost in the body, the
+  // payoff in the scene), drawn from references like any moment, and its card under it. The telling that carried its slot has told it; its choices aren't more of the quest
+  const f995 = character.plotBoard?.finish || null;
+  if (f995 && !f995.shown) { f995.shown = true;
+    if (pictured(f995.size)) { if (f995.brief) { result.turn.imagePrompt = f995.brief; result.turn.imageMedium = undefined; } result.turn.finish995 = cardSaid995(f995, f995.card); } }
+  if (f995?.slotted && !f995.told) { f995.told = true; if (f995.def) result.turn.choices = notMoreOfIt(result.turn.choices, f995.def); }
   const said845 = result.turn.imagePrompt || null;   // CCODE-845: the GM's own words, before anybody's look is written into them
   if (result.turn.imagePrompt) result.turn.imagePrompt = artworkStyle(result.turn.imageMedium) ? result.turn.imagePrompt : momentPicturePrompt(result.turn.imagePrompt, character);   // CCODE-799: with their own look in it. A thing they made is of what they drew
   else if (resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
     result.turn.imagePrompt = critPicturePrompt(character, { place: hereNow(), summary: result.turn.sceneSummary, did: resolution.action?.label }) || undefined;
   }
-  if (result.turn.imagePrompt && imagesEnabled() && sceneArtCount < 1) {
+  if (result.turn.imagePrompt && imagesEnabled() && (sceneArtCount < 1 || result.turn.finish995)) {   // CCODE-995: a finish always gets its picture
     try {
       const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt) };
       // ⛔ CCODE-357: a picture the character MADE is drawn in its own medium, and kept as their artwork.
@@ -14234,6 +14244,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
       if (url) {
         result.turn.momentArt = url;
+        if (result.turn.finish995) { result.turn.finish995.picture = url; const kept995 = character.plotBoard?.cards?.[f995?.key]; if (kept995) kept995.picture = url; }
         sceneArtCount++;
         // SNG-401 §1: a moment has no record to re-read, so its prompt IS its provenance — held in the
         // url-keyed lookup rather than a DOM attribute, because it is the GM's own words about a beat.
@@ -18015,12 +18026,76 @@ function boardTick991(turn = null) {
     const moved = movedOn(turn, { before, after, sheet });
     const sw = swirlStep(character, { moved: moved.length > 0, place: character.currentLocationId || null, people: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean),
       held: !!activeEnc(), pushedLast: pushedThisBeat991 });
+    // ⛔ CCODE-995 (§33.3, §33.7): what this beat cost goes on the ledger; what closed by the character's own hand is landed, sized from the record; the beat has its weight
+    noteCost(character, turn, { beat: character.plotBoard.beat });
+    const fin = finishesNow995(turn, since), top = fin.includes(character.plotBoard.finish) ? character.plotBoard.finish : fin.at(-1) || null, wait = character.plotBoard.finish;
+    if (top?.def && turn) turn.choices = notMoreOfIt(turn.choices, top.def);
+    noteWeight(character, top ? `finish (${top.size})` : wait?.slotted && !wait.told ? `landing (${wait.size})` : "ordinary", { beat: character.plotBoard.beat });
     character.plotBoard.moved = moved.slice(0, 6); character.plotBoard.at = new Date().toISOString();
     if (sw.due) {
       const p = pickPush(after, { last: character.plotBoard.push || null });
       if (p) { pendingPlotPush = pushLine(p, sw.n); pendingPressure = null; quietTurns = 0; pressureStreak = 0; character.plotBoard.push = { ...p, beat: character.plotBoard.beat }; character.plotBoard.swirl.n = 0; }
     }
   } catch (err) { console.warn("[board] skipped:", err?.message); }
+}
+/* ═════ ⛔ CCODE-995 (§33.3, §33.7; Q12 step 5) · A FINISH LANDS, SIZED FROM THE RECORD ═════
+ * Erik 12-16 12:45: "if you finish something, maybe we set a medium impact threshold, it should show you a picture and indicate things the journey took and
+ * the payoff." A finish is landed on the board (engine/finish.js) and waits there until a telling has SHOWN it (a medium or large one's picture and card, on the
+ * telling of the beat it closed, or the next) and TOLD it (its slot in the uncached tail). The choices after it are never more of the quest itself. */
+const FOE_WON995 = new Set(["opponent_fell", "opponent_yielded", "completed"]);
+const defOf995 = q => ({ title: q?.title || q?.name || "", stages: (q?.stages || []).map(s => ({ objective: s?.objective || s?.name || "" })) });
+const cardSaid995 = (f, card) => ({ size: f.size, what: f.what, took: tookSaid(card?.took), paid: card?.paid || [] });
+/** A pictured finish's card, kept on the board by its key (a quest read through `myQuests()` is a copy, so it can't hold it), the last 30. */
+const keepCard995 = (key, said) => { const pb = character.plotBoard = character.plotBoard || {}; pb.cards = Object.fromEntries(Object.entries({ ...(pb.cards || {}), [key]: said }).slice(-30)); return said; };
+function finishCardHtml995(f) {
+  const took = f?.took || [], paid = f?.paid || [];
+  return `<div class="finish-card" style="margin:8px 0;padding:8px 10px;border:1px solid var(--line, #555);border-radius:8px;text-align:left">`
+    + `<div class="hint" style="text-transform:none"><strong>${esc(f?.what || "It's done")}</strong></div>`
+    + (took.length ? `<div class="hint" style="text-transform:none;margin-top:4px"><strong>What it took:</strong> ${esc(took.join("; "))}</div>` : "")
+    + (paid.length ? `<div class="hint" style="text-transform:none;margin-top:4px"><strong>What it paid:</strong> ${esc(paid.join("; "))}</div>` : "") + `</div>`;
+}
+/** An ending the player took: sized from the quest and what its effects did (an arc closed or turned is large), its card read from the record. */
+function landQuestFinish995(q, o, r) {
+  const day = readClock(character.clock).day, size = finishSize({ quest: q, applied: r.applied });
+  if (!size) return null;
+  const card = finishCard(character, q, { outcome: o, applied: r.applied, day, content: CONTENT });
+  const f = landFinish(character, { key: `quest:${q.id}`, kind: "quest", size, what: `${character.name} ended "${q.title}": ${o.name}`, quest: q.title, def: defOf995(q),
+    card, brief: pictured(size) ? finishBrief(card, { who: character.name, title: q.title, ending: o.name }) : null }, { day, chronicled: true });
+  if (f && pictured(size)) keepCard995(f.key, cardSaid995(f, card));
+  return f;
+}
+/** What closed in this beat by the character's own hand: a quest seen through, a promise of theirs kept, a debt paid off. The first time it runs, what had
+ *  closed before is marked as landed and not landed again. → the finishes landed, smallest first. */
+function finishesNow995(turn, since) {
+  const pb = character.plotBoard, day = readClock(character.clock).day, out = [];
+  const done = myQuests().filter(q => q?.status === "completed" && !q.structured);
+  const kept = (character.toCome || []).filter(e => e?.came === "kept" && e.owes?.id === "you");
+  if (!Array.isArray(pb.landed)) { pb.landed = [...done.map(q => `quest:${q.id}`), ...kept.map(e => `promise:${e.id}`)].slice(-FINISH.landed); return []; }
+  for (const q of done) if (!pb.landed.includes(`quest:${q.id}`) && (!since || String(q.resolvedAt || "") > since)) {
+    const size = finishSize({ quest: q }); if (!size) continue;
+    const card = pictured(size) ? finishCard(character, q, { day, content: CONTENT, note: (q.progress || []).at(-1) || q.summary }) : null;
+    out.push({ key: `quest:${q.id}`, kind: "quest", size, what: `${character.name} saw "${q.title}" through`, quest: q.title, def: defOf995(q), card,
+      brief: card ? finishBrief(card, { who: character.name, title: q.title }) : null });
+  }
+  for (const e of kept) if (!pb.landed.includes(`promise:${e.id}`)) out.push({ key: `promise:${e.id}`, kind: "promise", size: "small", what: `${character.name} kept their word: ${smartClamp(String(e.text || ""), 120)}` });
+  for (const o of turn?.debtOps || []) if (o?.op === "settle" && o.holderId) {
+    const who = character.npcRegistry?.[o.holderId]?.name || String(o.holderId).replace(/_/g, " ");
+    out.push({ key: `debt:${o.holderId}:${pb.beat}`, kind: "debt", size: "small", what: `${character.name} paid off what was owed to ${who}` });
+  }
+  const R = { small: 1, medium: 2, large: 3 }, landed = [];
+  for (const f of out.sort((a, b) => R[a.size] - R[b.size])) { const got = landFinish(character, f, { day }); if (got) { landed.push(got); if (got.card && pictured(got.size)) keepCard995(got.key, cardSaid995(got, got.card)); } }
+  return landed;
+}
+/** Somebody on record beaten is a finish: medium, and a great figure large. */
+function foeFinish995(who) {
+  const ws = character.worldState, great = !!(ws && legendOfPerson(who, worldRoster(ws, CONTENT) || [])), size = finishSize({ kind: "foe", great, named: true });
+  if (!size) return null;
+  const pb = character.plotBoard || {}, hp = Number(character.health), hurt = Number.isFinite(pb.hp) && Number.isFinite(hp) && pb.hp > hp ? pb.hp - hp : 0, day = readClock(character.clock).day;
+  const card = { took: { hurt, coin: {}, goods: [], crossed: [], gaveUp: [], days: null, beats: null }, paid: [] };
+  const f = landFinish(character, { key: `foe:${who.id}:${day}`, kind: "foe", size, what: `${character.name} beat ${who.name}`, card,
+    brief: pictured(size) ? finishBrief(card, { who: character.name, title: `the fight with ${who.name}` }) : null }, { day });
+  if (f && pictured(size)) keepCard995(f.key, cardSaid995(f, card));
+  return f;
 }
 function maybeWorldPressure(turn, resolution) {
   const woveEncounter = !!pendingWeave; // SNG-075 just set one → the world already acted this beat
@@ -28304,6 +28379,7 @@ async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
   const day = readClock(character.clock).day;
   const r = resolveStructuredQuest(character, q.id, outcomeId, questResolveCtx());
   if (r.ok) {
+    try { landQuestFinish995(q, o, r); } catch (err) { console.warn("[finish]", err?.message || err); }   // ⛔ CCODE-995: an ending taken is a finish
     saveCharacter(character);
     const say = a => a.type === "world_event" ? "a ripple spreads through the world"
       : a.type === "disposition" ? `${traditionLabel(a.people).replace(/^The /, "the ")} feel ${a.delta >= 0 ? "warmer" : "colder"} toward you`
@@ -28366,6 +28442,7 @@ function renderStructuredQuestDetail(q) {
       const left = dl.day - absoluteWorldDay();
       return `<div class="quest-deadline hint" style="margin-top:6px;text-transform:none">${left > 0 ? `<strong>${left} day${left === 1 ? "" : "s"}</strong> left.` : "<strong>The time for this has run out.</strong>"}</div>`; })()}
     ${resolved ? `<div class="quest-outcome-banner"><strong>Outcome:</strong> ${esc(q.outcomeName || "resolved")}</div>` : ""}
+    ${(() => { const c = resolved ? character.plotBoard?.cards?.[`quest:${q.id}`] : null; return c ? `${c.picture && !artOff() ? `<div class="moment-art"><img src="${esc(c.picture)}" alt="" data-lightbox="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ""}${finishCardHtml995(c)}` : ""; })()}   ${/* CCODE-995: the finish's picture and card */""}
     <h3 class="codex-title" style="font-size:15px;margin-top:16px">Stages</h3>
     ${q.stages.map(stageRow).join("")}
     ${/* CCODE-762 (Aevi's Session 8): at the decision the ways through are behind you, and the endings below say the same things again as buttons */""}
@@ -34070,6 +34147,7 @@ function renderPlay(turn, opts = {}) {
     if (turn.sceneEnded && turn._beats) main += `<div class="scene-over">The scene ends here. ${turn._beats === 1 ? "Its one beat is" : `Its ${turn._beats} beats are`} in your chronicle now, and what you do next opens a new one.</div>`;
     main += mindRollHtml(turn._reach) + mindRollHtml(turn._act);
     if (turn.momentArt && !artOff()) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
+    if (turn.finish995) main += finishCardHtml995(turn.finish995);   // ⛔ CCODE-995 (§33.7): the finish card, under its picture
     // SNG-168 §2: post THIS turn to the family feed — the value is the CHOOSING (a moment you loved), never
     // automatic. Only when family-sync is on (a shared feed needs the shared repo). Not canon — a scrapbook post.
     if (syncEnabled() && turn.narration) main += `<div class="turn-post"><button class="opt" id="post-to-feed" title="Put this moment on the family feed, told to suit each reader's rating. It never changes anyone's game.">📮 Post to feed</button></div>`;

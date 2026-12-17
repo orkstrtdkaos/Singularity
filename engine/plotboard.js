@@ -94,7 +94,7 @@ export function trackBoard(character, entries, { beat = null } = {}) {
   const out = entries.map((e) => {
     const was = pb.seen?.[e.key];
     const at = was && was.sig === e.sig ? was.at : b;
-    seen[e.key] = { sig: e.sig, at };
+    seen[e.key] = { sig: e.sig, at, from: was ? (was.from ?? null) : b };   // CCODE-995: the beat it came on the board (null when that was before the board kept it)
     return { ...e, since: Math.max(0, b - at) };
   });
   pb.seen = seen; pb.beat = b;

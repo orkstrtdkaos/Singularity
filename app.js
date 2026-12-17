@@ -20,7 +20,7 @@ import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
 import { gmTurn, gmRound, tierParts, sectionsOf, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
-import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
+import { composeBattle, battleWords, inLooks, lookAtBattle, lookAtMoment } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.41.3";
+const APP_VERSION = "2.41.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2069,6 +2069,34 @@ function wireLikeness(root) {
 function sheetRoster() {
   const inNews = new Set(newsLogOf(character).flatMap(n => [n?.victimId, n?.killerId, n?.winnerId, n?.loserId]).filter(Boolean)), all = (worldRoster(character.worldState || {}, CONTENT) || []).filter(f => f?.look);
   return { near: all.filter(f => inNews.has(f.id)), rest: all.filter(f => !inNews.has(f.id)) };
+}
+
+const _lookingAtMoments = new Set();
+/** ⛔ CCODE-985 (§25's rule 5 for moments, Aevi's §34.3 point 8): SOMEBODY LOOKS AT A MOMENT ONCE. Does it show what the moment's own words say, and, when it was
+ *  drawn from the character's reference, is it them (the reference is sent beside it)? When not, it is drawn ONE more time and that one is looked at too. Both
+ *  are kept, as a fight keeps both (CCODE-198), and the one the look preferred is what the telling shows. Not waited for. */
+async function lookOverMoment(turn, { url, words, likeness = null, moment, ratingLevel = 2, isMinor = false }) {
+  const me = character; if (!url || !moment || !imagesEnabled() || _lookingAtMoments.has(url)) return;
+  _lookingAtMoments.add(url);
+  try {
+    const refUrl = likeness ? String(me.refPicture?.figure || "").split("#")[0] : "", first = await smallPicture(url), ref = refUrl ? await smallPicture(refUrl) : null;
+    if (!first || character !== me) return;
+    const saw = await lookAtMoment(first, words, { ref }); if (!saw || character !== me) return;
+    const g = (me.gallery || []).find(x => x.url === url); if (g) g.looked = saw.ok ? "yes" : saw.why;
+    if (!saw.ok) {
+      const again = likeness ? momentWithLikeness(words, me, { ref: likeness, seedKey: `${moment.id}:2`, ratingLevel, isMinor }) : null;
+      const two = again?.url || ensureImage({ id: `${moment.id}-2`, prompt: moment.prompt }, "moment", { ratingLevel, isMinor, field: "image" });
+      const small = two ? await smallPicture(two) : null, then = small ? await lookAtMoment(small, words, { ref }) : null;
+      if (small && character === me) {
+        const better = !then || then.missed < saw.missed;
+        notePromptFor(two, again?.prompt || moment.prompt);
+        addGalleryImage(me, { kind: "moment", prompt: moment.prompt, url: two, caption: g?.caption || "", worldDay: g?.worldDay ?? absoluteWorldDay() });
+        const g2 = (me.gallery || []).find(x => x.url === two); if (g2) { g2.looked = !then ? "not looked at" : then.ok ? "yes" : then.why; g2.other = url; } if (g) g.other = two;
+        if (better) { turn.momentArt = two; for (const img of document.querySelectorAll(".moment-art img")) if (img.getAttribute("src") === url) img.setAttribute("src", two); }
+      }
+    }
+    if (character === me) saveCharacter(me);
+  } catch (err) { console.warn("[moment] not looked over:", err?.message); } finally { _lookingAtMoments.delete(url); }
 }
 
 const _lookingOver = new Set();
@@ -14182,6 +14210,8 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
         addGalleryImage(character, { kind: medium357 ? "artwork" : "moment", ...(medium357 ? { medium: medium357 } : {}), prompt: moment.prompt, url,
           caption: medium357 ? `${character.name}'s ${medium357}` : (result.turn.sceneSummary || "").slice(0, 90), worldDay: absoluteWorldDay() });
         saveCharacter(character);
+        // ⛔ CCODE-985: somebody looks at it, not waited for. A thing the character made is of what they made, and isn't judged
+        if (!medium357) lookOverMoment(result.turn, { url, words: said845 || moment.prompt, likeness: drawn845?.url ? ref845 : null, moment, ratingLevel: viewerRatingLevel(), isMinor: young845 });
       }
     } catch (err) { console.warn("[art] moment art skipped:", err?.message); }
   }

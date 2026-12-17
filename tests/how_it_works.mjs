@@ -48767,6 +48767,31 @@ console.log("\n── §669 · attraction (CCODE-984) ──");
     && /pullOf: \(p, stage, taken\) => pullFor\(p, stage, \{ day: readClock\(character\.clock\)\.day, taken \}\)/.test(A) && /pullOf: ctx\.pullOf \|\| null \}\)/.test(rd("engine/npcs.js")), gm.slice(0, 500));
 }
 
+/* ═════ §670 — A MOMENT IS LOOKED AT (CCODE-985; Q9, §25's rule 5 for moments, Aevi's §34.3 point 8) ═════
+ * (a) The reference is sent when the moment was drawn from one, and the question is "is this the same person"; with none, it isn't asked. (b) The look asks
+ * whether the picture shows the moment's own first clause. (c) On a miss, one more try; both are kept, and the one the look preferred is shown. (d) Its own
+ * task, `moment-check`, so the door can leave it out at lean and minimal: the game can't know the cost level, the door can. */
+console.log("\n── §670 · a moment is looked at (CCODE-985) ──");
+{
+  const B = await import("../engine/battlescene.js");
+  const A = rd("app.js"), C = rd("engine/claude.js"), W = rd("engine/atwork.js");
+  check("§670: the look asks about the moment's own first clause, and only asks whether it's the same person when a reference goes with it",
+    B.momentClause("Vell kneels at the ford, hands in the water. Behind her the mill burns.") === "Vell kneels at the ford, hands in the water"
+    && /What was asked for: Vell kneels at the ford/.test(B.momentAsk("Vell kneels at the ford. x")) && !/"same"/.test(B.momentAsk("x")) && /"same": true when the person in the reference/.test(B.momentAsk("x", { withRef: true })));
+  const r1 = B.readMomentLook('{"shows":"nearly","wrong":"the river is a lake"}'), r2 = B.readMomentLook('{"shows":"yes","same":false,"wrong":"older face"}', { withRef: true }), r3 = B.readMomentLook('{"shows":"yes","same":false}'), r4 = B.readMomentLook('{"shows":"no","wrong":"a market"}'), r5 = B.readMomentLook("I can't see it");
+  check("§670: ⛔ nearly is good enough; another face is a miss only when a reference was sent; something else is a miss; no answer is no judgement",
+    r1.ok && !r2.ok && /it isn't the same person\. older face/.test(r2.why) && r3.ok && !r4.ok && r4.missed === 1 && r5 === null, JSON.stringify([r1, r2, r3, r4]));
+  let seen = null; const saw = await B.lookAtMoment({ data: "AAA" }, "Vell kneels.", { ref: { data: "BBB" }, call: async (m, o) => { seen = { m, o }; return '{"shows":"yes","same":true}'; } });
+  check("§670: ⛔ the moment and then its reference go with the question, under its own task, and with no picture there is no look",
+    saw.ok && seen.o.task === "moment-check" && seen.m[0].content.length === 3 && seen.m[0].content[1].source.data === "BBB" && (await B.lookAtMoment(null, "x")) === null);
+  check("§670: ⛔ it has its own place in the list of calls and on the at-work line",
+    /"moment-check": "claude-haiku-5-5"/.test(C) && /"moment-check": 220/.test(C) && /"moment-check": \{ icon: "🔎", name: "Looking at a moment's picture" \}/.test(W));
+  check("§670: ⛔ in play: looked at once, not waited for, never a thing the character made; one more try on a miss, both kept, the preferred one shown",
+    /if \(!medium357\) lookOverMoment\(result\.turn, \{ url, words: said845 \|\| moment\.prompt, likeness: drawn845\?\.url \? ref845 : null, moment,/.test(A)
+    && /const better = !then \|\| then\.missed < saw\.missed;/.test(A) && /addGalleryImage\(me, \{ kind: "moment", prompt: moment\.prompt, url: two,/.test(A)
+    && /if \(better\) \{ turn\.momentArt = two;/.test(A) && /seedKey: `\$\{moment\.id\}:2`/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

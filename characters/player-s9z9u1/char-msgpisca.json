@@ -54,6 +54,14 @@
       "abilityId": "unbroken_practice",
       "level": 1,
       "native": true
+    },
+    {
+      "abilityId": "wayfinding",
+      "level": 1
+    },
+    {
+      "abilityId": "greenlore",
+      "level": 1
     }
   ],
   "alignment": {
@@ -13247,8 +13255,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797531946053,
-  "rev": 456,
+  "updatedAt": 1797532111809,
+  "rev": 458,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -13741,21 +13749,12 @@
       "storykeeper": 5,
       "the_unbroken_practice": 4,
       "steady_soul": 8,
-      "unbroken_practice": 2
+      "unbroken_practice": 2,
+      "wayfinding": 13,
+      "greenlore": 13
     },
     "coActivations": {},
-    "aspirations": [
-      {
-        "abilityId": "greenlore",
-        "since": "2026-08-05T23:25:06.049Z",
-        "progress": 13
-      },
-      {
-        "abilityId": "wayfinding",
-        "since": "2026-08-05T23:25:30.590Z",
-        "progress": 13
-      }
-    ],
+    "aspirations": [],
     "lastUsed": {
       "beastfriend": 37,
       "numen_sense": 168,
@@ -14066,7 +14065,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797524999117,
+  "syncedAt": 1797531946053,
   "corrections": [
     {
       "kind": "gender",

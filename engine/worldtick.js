@@ -2808,6 +2808,35 @@ export function applyEpicClashOutcome(ws, winner, loser, kind, worldDay, { death
   return { finalKind, news, event, codex, abilityId: power, locationId: locationId || null };
 }
 
+/** ⛔ CCODE-962 (spec §29, Aevi's §34.1 point 8) — A LEGEND KILLED IN PLAY IS DEAD IN THE WORLD.
+ *  Before this, a legend killed by your own hand was "dead" on your registry and alive in the world's record: the tick went on moving
+ *  them and no other world ever heard. Now the record says so, with `fell` (the character as killer, by id and name; the place; `unseen`
+ *  when nobody else was there; `inPlay`), and every world tells it from the record (`fateNews`). Aevi: "the biggest death there is".
+ *  ⚠️ `killedBy` stays a legend's id, as every reader of it expects; a character is on `fell`, and the seat a kill opens reads that.
+ *  Mutates `ws`; writes the line to the news and the flash. Returns the line, or null when there is nothing new. */
+export function legendFellInPlay(ws, figure, { worldDay = null, day = null, fell = {} } = {}) {
+  if (!ws || !figure?.id || !figure?.name) return null;
+  ws.epicStatus = ws.epicStatus || {};
+  const st = ws.epicStatus[figure.id] || { status: "active" };
+  if (st.status === "dead") return null;
+  delete st.fateBy; delete st.killedBy;
+  st.sinceWorldDay = worldDay; st.status = "dead"; st.diedWorldDay = worldDay;
+  const unseen = !!fell.unseen, named = !unseen && !!fell.byCharacter;
+  st.fell = { day: worldDay, placeId: fell.placeId ?? null, ...(fell.killerId ? { killerId: fell.killerId } : {}), ...(fell.byCharacter ? { byCharacter: fell.byCharacter } : {}),
+              ...(fell.abilityId ? { abilityId: fell.abilityId } : {}), ...(unseen ? { unseen: true } : {}), inPlay: true };
+  career(ws, figure.id).deaths++;
+  enterDeathState(st, { diedDay: worldDay, cause: named ? `killed by ${fell.byCharacter}` : unseen ? "killed by a hand nobody saw" : "killed" });
+  ws.lastEpicDeathDay = worldDay;
+  ws.epicStatus[figure.id] = st;
+  const text = named ? `A legend has fallen: ${fell.byCharacter} has killed ${figure.name}.`
+    : unseen ? `A legend has fallen: ${figure.name} is dead, and nobody saw who did it.` : `A legend has fallen: ${figure.name} is dead.`;
+  const line = stampNews({ text, kind: "death", victimId: figure.id, ...(st.fell.placeId ? { locationId: st.fell.placeId } : {}),
+    ...(unseen ? { unseen: true } : named ? { byCharacter: fell.byCharacter } : {}), worldDay }, { day, worldDay });
+  ws.news = [...(ws.news || []), line].slice(-NEWS_CAP);
+  ws.unseenNews = [...(ws.unseenNews || []), line].slice(-UNSEEN_CAP);
+  return line;
+}
+
 /** A short read of how far a figure's want has travelled, for the NEXT tick's prompt — so tick N+1 can see
  *  tick N (the whole point). */
 function wantProgressLine(ws, id) {

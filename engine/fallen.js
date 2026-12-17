@@ -1,0 +1,119 @@
+/* engine/fallen.js — ⛔ CCODE-962 (spec §29, Aevi's answers §34.1): A DEATH IS AN EVENT, SO IT IS TOLD AS ONE.
+ *
+ * Erik, 12-15: "dying should be a bigger deal". A legend's death was one line in the news, the same size as a wound. It is a card now,
+ * first in the news, built from the legend's own record (`fell`, CCODE-961) so every world tells the same death; and the fallen are
+ * a list of their own, from the same records, because there is no Legends codex to hold them (§34.1 point 6).
+ *
+ * ⛑ WHAT THE CARD SAYS, AND WHAT IT NEVER SAYS:
+ *   · who fell, and who did it: a killer nobody saw is "a hand nobody saw", whatever the record holds (§34.1 point 5);
+ *   · where: "fell at" only at a real location, "fell in" for a region, and nothing for an id nobody can name (§34.1 point 4);
+ *   · the craft, by its name; the day;
+ *   · who rises: the successor who says whom they succeed, or "nobody yet" (§34.1 point 7);
+ *   · the road back: how deep the dark is, and whether it is sealed.
+ * §33.7's two halves (what it cost, and what it means for you) plug in below the card later.
+ *
+ * PURE. Reads the records and the names it is handed; writes nothing; draws nothing. The shared picture is CCODE-963's.
+ * API: fellWhere · deathCardOf · deathCardHtml · fallenOf · fallenHtml · deathsFirst · fallenMarks · legendOfPerson
+ * NEVER: names an unseen killer; prints a raw id where a name belongs; puts a marker on anything but a real location. */
+import { deathStandingFor } from "./death.js";
+import { bareName } from "./npcs.js";
+import { normName } from "./namematch.js";
+
+const say = (v) => (v == null ? "" : String(v));
+const isId = (s) => /^[a-z0-9]+(?:[_-][a-z0-9]+)+$/.test(String(s || ""));
+
+/** Where they fell, in words, and whether a marker may stand there. `placeName`/`regionName` answer a display name or null. */
+export function fellWhere(placeId, { placeName = () => null, regionName = () => null } = {}) {
+  if (!placeId) return null;
+  const at = placeName(placeId);
+  if (at && !isId(at)) return { id: placeId, name: at, real: true, words: `fell at ${at}` };
+  const inn = regionName(placeId);
+  if (inn && !isId(inn)) return { id: placeId, name: inn, real: false, words: `fell in ${inn}` };
+  return null;
+}
+
+/** The card for one death, from the record. `item` is a death news line ({ victimId, killerId?, unseen?, locationId?, abilityId?, worldDay });
+ *  the legend's record wins where it says more, so a line from before CCODE-961 still gets what the record kept. */
+export function deathCardOf(item, { roster = [], epicStatus = {}, minted = [], worldDay = null, rules = {}, characterId = null,
+                                     placeName = () => null, regionName = () => null, powerName = () => null } = {}) {
+  const id = item?.victimId || item?.loserId || null;
+  if (!id) return null;
+  const byId = new Map((roster || []).map(f => [f?.id, f]));
+  const victim = byId.get(id);
+  if (!victim?.name) return null;
+  const rec = epicStatus?.[id] || null, fell = rec?.fell || null;
+  const unseen = !!(item.unseen || fell?.unseen);
+  // a character's kill names the character, and to themselves it is "you" even when nobody saw; a legend's names the legend;
+  // nobody saw it, nobody is named
+  const truth = fell?.killerId || rec?.killedBy || item.killerId || item.winnerId || null;
+  const mine = !!(characterId && truth && truth === characterId);
+  const killer = mine ? "you" : (unseen || !truth) ? null : fell?.byCharacter ? fell.byCharacter : (byId.get(truth)?.name || null);
+  const where = fellWhere(fell?.placeId || item.locationId || null, { placeName, regionName });
+  const craft = powerName(fell?.abilityId || item.abilityId || null);
+  const day = fell?.day ?? rec?.diedWorldDay ?? item.worldDay ?? null;
+  const heir = (minted || []).find(f => f?.succeeds === id) || null;
+  const standing = rec?.status === "dead" ? deathStandingFor(rec, { currentDay: worldDay, rules }) : null;
+  // a record not dead now: back from death only if it says so (a death the world's cooldown turned into a lesser blow never died)
+  const road = rec && rec.status !== "dead" ? (rec.returnedFromDeath ? "came back from death" : null)
+    : !standing ? null : standing.sealed ? "the way back is sealed" : `at ${standing.depthName}: the roads back still reach them`;
+  return { id, name: victim.name, killer, unseen, where, craft, day,
+           rises: heir?.name || null, risesId: heir?.id || null, road };
+}
+
+/** The card as HTML. `esc` is the caller's escaper; `cue` is the caller's button (the fight, one tap away), or "". */
+export function deathCardHtml(card, { esc = say, cue = "" } = {}) {
+  if (!card) return "";
+  const by = card.killer === "you" ? (card.unseen ? "by your hand, and nobody saw" : "by your hand")
+    : card.unseen ? "by a hand nobody saw" : card.killer ? `by ${esc(card.killer)}` : "";
+  const lines = [
+    [by, card.where ? esc(card.where.words) : "", card.craft ? `with ${esc(card.craft)}` : ""].filter(Boolean).join(" · "),
+    card.day != null ? `world-day ${esc(card.day)}` : "",
+    `who rises: ${card.rises ? esc(card.rises) : "nobody yet"}`,
+    card.road ? esc(card.road) : "",
+  ].filter(Boolean);
+  return `<div class="death-card"><div class="death-card-head">☠ <strong>${esc(card.name)}</strong> has fallen</div>`
+    + lines.map(l => `<div class="death-card-line">${l}</div>`).join("") + (cue ? `<div class="death-card-cue">${cue}</div>` : "") + `</div>`;
+}
+
+/** The fallen, from the legends' records: every legend dead now, newest first, each as its card. */
+export function fallenOf(ws, roster = [], opts = {}) {
+  const st = ws?.epicStatus || {};
+  const out = [];
+  for (const [id, rec] of Object.entries(st)) {
+    if (rec?.status !== "dead") continue;
+    const card = deathCardOf({ victimId: id, worldDay: rec.diedWorldDay ?? rec.fell?.day ?? null }, { ...opts, roster, epicStatus: st, minted: ws?.mintedFigures || [] });
+    if (card) out.push(card);
+  }
+  return out.sort((a, b) => (Number(b.day) || 0) - (Number(a.day) || 0) || a.name.localeCompare(b.name));
+}
+
+export function fallenHtml(list = [], { esc = say } = {}) {
+  if (!list.length) return "";
+  return `<div class="cs-block fallen-list"><h3 class="codex-title" style="font-size:15px">The fallen <span class="hint">— legends who have died, from the world's own record</span></h3>`
+    + list.map(c => deathCardHtml(c, { esc })).join("") + `</div>`;
+}
+
+/** Deaths first, the rest in the order they came. */
+export function deathsFirst(list = []) {
+  const dead = (n) => n?.kind === "death";
+  return [...list.filter(dead), ...list.filter(n => !dead(n))];
+}
+
+/** The places a marker may stand: real locations where somebody fell, with who. */
+export function fallenMarks(list = []) {
+  const at = new Map();
+  for (const c of list) if (c?.where?.real) { if (!at.has(c.where.id)) at.set(c.where.id, []); at.get(c.where.id).push(c.name); }
+  return at;
+}
+
+/** Which legend somebody met in play is: the same id (a person's id is kebab-case, a legend's snake_case), or the same bare name
+ *  ("Sister Alder" is "Sister Alder, the Ward That Does Not Break"). Null when they are nobody on the roster. */
+export function legendOfPerson(n, roster = []) {
+  if (!n?.id && !n?.name) return null;
+  const id = String(n.id || ""), under = id.replace(/-/g, "_");
+  const hit = (roster || []).find(f => f?.id && (f.id === id || f.id === under));
+  if (hit) return hit;
+  const want = normName(bareName(n.trueName || n.name || ""));
+  if (!want || want.length < 3) return null;
+  return (roster || []).find(f => f?.name && normName(bareName(f.name)) === want) || null;
+}

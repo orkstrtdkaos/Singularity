@@ -180,8 +180,11 @@ export function fateNews(adopted = [], { roster = [], content = null, worldDay =
     }
     if (!winner?.name) {
       // a killer this world cannot name (a figure minted in another world) still leaves a death; a wound with nobody to name is state
-      if (after === "dead") out.push({ text: fell?.unseen ? `A legend has fallen: ${loser.name} is dead, and nobody saw who did it.` : `A legend has fallen: ${loser.name} is dead.`,
-        kind: "death", victimId: loser.id, ...where, worldDay: a.atWorldDay, tier: "event" });
+      // CCODE-962: a legend killed in play names the character who did it, by the name the record carries, in every world
+      const byChar = after === "dead" && !fell?.unseen ? (fell?.byCharacter || null) : null;
+      if (after === "dead") out.push({ text: fell?.unseen ? `A legend has fallen: ${loser.name} is dead, and nobody saw who did it.`
+          : byChar ? `A legend has fallen: ${byChar} has killed ${loser.name}.` : `A legend has fallen: ${loser.name} is dead.`,
+        kind: "death", victimId: loser.id, ...where, ...(byChar ? { byCharacter: byChar } : {}), worldDay: a.atWorldDay, tier: "event" });
       continue;
     }
     const outcome = after === "dead" ? "killed" : after;

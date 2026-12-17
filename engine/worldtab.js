@@ -13,7 +13,7 @@
 //
 // `esc` is INJECTED rather than imported — the app owns its own escaping, and a second copy of it here is a
 // second thing to get wrong.
-export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", tabBar = () => "", esc = (s) => String(s ?? "") } = {}) {
+export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", tabBar = () => "", esc = (s) => String(s ?? ""), fallen = "" } = {}) {
   const dirMark = a => a.contested ? `<span class="wt-contested">⚔ contested</span>`
     : a.direction === "advanced" ? `<span class="wt-adv">⤴ advancing</span>`
     : a.direction === "receded" ? `<span class="wt-rec">⤵ pushed back</span>`
@@ -77,6 +77,7 @@ export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", ta
     ${arcs.length ? arcCards : `<div class="insight">The world has not moved yet — come back after some time has passed.</div>`}
     ${cameBack}
     ${wantedBack}
+    ${fallen /* CCODE-962 (§29): the fallen, from the legends' own records (engine/fallen.js) */}
     ${home}
   </div>`;
 }

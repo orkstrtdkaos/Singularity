@@ -20658,7 +20658,7 @@ console.log("\n── §255 · near news stands out, and a community is not a to
   const src255 = rd("engine/worldtick.js").replace(/\r\n/g, "\n");
   check("§255: ⛔ the play screen puts near news first in each section with a chip saying how near, and the murmurs that knew their place keep it",
     // CCODE-439: the renderer is shared with the log, which keeps its own order — the flash still puts the near first
-    /const items = \(list\) => \(keepOrder \? list : nearFirst\(list, nearOpts367\)\)/.test(A255) && /const body = told\.length \? newsBodyHtml\(told\) : "";/.test(A255) && /news-near-chip/.test(A255)
+    /const items = \(list\) => (?:deathsFirst\()?\(keepOrder \? list : nearFirst\(list, nearOpts367\)\)/.test(A255) && /const body = told\.length \? newsBodyHtml\(told\) : "";/.test(A255) && /news-near-chip/.test(A255)
     && /tier: "murmur", locationId: b\.locationId \|\| null \}\)/.test(src255) && /tier: "murmur", locationId: n\.locationId \|\| null \}\)/.test(src255));
 }
 
@@ -47859,6 +47859,71 @@ console.log("\n── §646 · a death is an event: the record, and the unseen k
 
   check("§646: §34.1 point 7: the one who takes a dead legend's place says whom they succeed", /epithet: `the one who took \$\{d\.who\}'s place`, succeeds: d\.id,/.test(W)
     && (() => { const ws = {}; const f = WT.mintFigure(ws, { tier: "notable", epithet: "the one who took Sera's place", succeeds: "sera_ash", worldDay: 9 }); return f?.succeeds === "sera_ash"; })());
+}
+
+/* ═════ §647 — A DEATH IS AN EVENT, TOLD AS ONE: THE CARD, THE FALLEN, AND A LEGEND KILLED IN PLAY (CCODE-962; spec §29, §34.1) ═════
+ * Erik, 12-15: "dying should be a bigger deal". A legend's death was one line, the size of a wound. Now it is a card first in the news,
+ * from the legend's own record; the fallen are a list in The World; a real place where somebody fell has a mark on the map; and a legend
+ * killed in play is dead in the world's record too, so every world tells it. */
+console.log("\n── §647 · a death told as one: the card, the fallen, a legend killed in play (CCODE-962) ──");
+{
+  const FL = await import("../engine/fallen.js"), WT = await import("../engine/worldtick.js"), FT = await import("../engine/fates.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), TAB = rd("engine/worldtab.js"), CSS = rd("style.css");
+  const roster = [{ id: "vex_coil", name: "Vex Coil" }, { id: "sera_ash", name: "Sera Ash, the Last Lantern" }, { id: "dun_morrow", name: "Dun Morrow" }];
+  const names = { placeName: id => ({ glasswater: "Glasswater" })[id] || null, regionName: id => ({ north_reach: "the North Reach" })[id] || null, powerName: id => ({ cold_hand: "the Cold Hand" })[id] || null };
+
+  const ws = {};
+  WT.applyEpicClashOutcome(ws, roster[0], roster[1], "killed", 40, { locationId: "glasswater", abilityId: "cold_hand" });
+  ws.mintedFigures = [{ id: "person-x", name: "Tamsin Reed", succeeds: "sera_ash" }];
+  const card = FL.deathCardOf({ kind: "death", victimId: "sera_ash", killerId: "vex_coil", worldDay: 40 }, { roster, epicStatus: ws.epicStatus, minted: ws.mintedFigures, worldDay: 41, ...names });
+  check("§647: ⛔ the card says who fell, by whom, where, with what, the day, who rises, and the road back",
+    card.name === "Sera Ash, the Last Lantern" && card.killer === "Vex Coil" && card.where.words === "fell at Glasswater" && card.where.real === true && card.craft === "the Cold Hand"
+    && card.day === 40 && card.rises === "Tamsin Reed" && /the roads back still reach them/.test(card.road), card);
+  const html = FL.deathCardHtml(card, { esc: s => String(s) });
+  check("§647: …as one card, with the fight one tap away", /class="death-card"/.test(html) && /Sera Ash, the Last Lantern<\/strong> has fallen/.test(html) && /by Vex Coil · fell at Glasswater · with the Cold Hand/.test(html) && /who rises: Tamsin Reed/.test(html)
+    && /class="death-card-cue">X</.test(FL.deathCardHtml(card, { cue: "X" })));
+  const notDead = (st) => FL.deathCardOf({ kind: "death", victimId: "sera_ash" }, { roster, epicStatus: { sera_ash: st } }).road;
+  check("§647: the road back is told only of the dead: a return says so, and a death the world's cooldown turned into a lesser blow says nothing",
+    notDead({ status: "active", returnedFromDeath: { day: 50 } }) === "came back from death" && notDead({ status: "stopped" }) === null && /the way back is sealed/.test(notDead({ status: "dead", deathState: { diedDay: 1, sealed: true } })));
+  check("§647: ⛔ §34.1 point 7: nobody rose, and the card says so", /who rises: nobody yet/.test(FL.deathCardHtml({ ...card, rises: null })));
+  check("§647: ⛔ §34.1 point 4: \"fell at\" only at a real place, \"fell in\" a region, and nothing for an id nobody can name",
+    FL.fellWhere("north_reach", names).words === "fell in the North Reach" && FL.fellWhere("north_reach", names).real === false && FL.fellWhere("the_ceaseless", names) === null && FL.fellWhere("Glasswater", { placeName: () => "the_ceaseless" }) === null);
+
+  const ws2 = {};
+  WT.applyEpicClashOutcome(ws2, roster[0], roster[2], "killed", 30, { locationId: "glasswater", unseen: true });
+  const hid = FL.deathCardOf({ kind: "death", victimId: "dun_morrow", killerId: "vex_coil", worldDay: 30 }, { roster, epicStatus: ws2.epicStatus, ...names });
+  check("§647: ⛔ a killer nobody saw is named on no card, even when the line handed to it names them", hid.killer === null && hid.unseen === true && /by a hand nobody saw/.test(FL.deathCardHtml(hid)) && !/Vex/.test(FL.deathCardHtml(hid)), hid);
+
+  const list = FL.fallenOf({ ...ws, epicStatus: { ...ws.epicStatus, ...ws2.epicStatus } }, roster, names);
+  check("§647: ⛔ §34.1 point 6: the fallen are a list from the legends' records, newest first, and only the dead", list.map(c => c.id).join() === "sera_ash,dun_morrow"
+    && /The fallen/.test(FL.fallenHtml(list)) && FL.fallenHtml([]) === "" && FL.fallenOf({ epicStatus: { vex_coil: { status: "wounded" } } }, roster).length === 0);
+  check("§647: …and a mark stands only where the place is real", [...FL.fallenMarks([card, { ...hid, where: FL.fellWhere("north_reach", names) }]).entries()].map(([k, v]) => `${k}:${v.join("/")}`).join() === "glasswater:Sera Ash, the Last Lantern");
+  check("§647: deaths come first in a list of news, and the rest keep their order", FL.deathsFirst([{ kind: "clash", t: 1 }, { kind: "death", t: 2 }, { t: 3 }, { kind: "death", t: 4 }]).map(x => x.t).join() === "2,4,1,3");
+
+  // a legend killed in play
+  check("§647: who somebody met in play is among the legends: the same id in either spelling, or the same bare name",
+    FL.legendOfPerson({ id: "sera-ash", name: "Sera" }, roster)?.id === "sera_ash" && FL.legendOfPerson({ id: "p-77", name: "Sera Ash" }, roster)?.id === "sera_ash" && FL.legendOfPerson({ id: "p-78", name: "Sera Morrow" }, roster) === null);
+  const ws3 = {}, me = { id: "ch-ash", name: "Ash" };
+  const line = WT.legendFellInPlay(ws3, roster[2], { worldDay: 55, day: 12, fell: { day: 55, placeId: "glasswater", killerId: "ch-ash", byCharacter: "Ash" } });
+  const st3 = ws3.epicStatus.dun_morrow;
+  check("§647: ⛔ §34.1 point 8: a legend killed in play is dead in the world's record, with how they fell, and the news says so",
+    st3.status === "dead" && st3.diedWorldDay === 55 && st3.killedBy === undefined && st3.fell.byCharacter === "Ash" && st3.fell.inPlay === true && /killed by Ash/.test(st3.deathState.cause)
+    && line.kind === "death" && /Ash has killed Dun Morrow/.test(line.text) && ws3.news.at(-1) === line && ws3.unseenNews.at(-1) === line && WT.legendFellInPlay(ws3, roster[2], { worldDay: 56 }) === null, st3);
+  const mine = FL.deathCardOf(line, { roster, epicStatus: ws3.epicStatus, characterId: "ch-ash", ...names });
+  check("§647: …to the one who did it the card reads \"by your hand\"", mine.killer === "you" && /by your hand · fell at Glasswater/.test(FL.deathCardHtml(mine)));
+  const told = FT.fateNews([{ id: "dun_morrow", before: { status: "active" }, after: st3, atWorldDay: 55 }], { roster, worldDay: 56 })[0];
+  check("§647: ⛔ …and every other world tells it, naming the character", told?.kind === "death" && /Ash has killed Dun Morrow/.test(told.text) && told.byCharacter === "Ash" && told.locationId === "glasswater", told);
+  const ws4 = {}; WT.legendFellInPlay(ws4, roster[2], { worldDay: 60, fell: { placeId: "glasswater", killerId: "ch-ash", byCharacter: "Ash", unseen: true } });
+  const other4 = FT.fateNews([{ id: "dun_morrow", before: { status: "active" }, after: ws4.epicStatus.dun_morrow, atWorldDay: 60 }], { roster, worldDay: 61 })[0];
+  const own4 = FL.deathCardOf({ kind: "death", victimId: "dun_morrow" }, { roster, epicStatus: ws4.epicStatus, characterId: "ch-ash" });
+  check("§647: ⛔ nobody else there: no world names them, and to themselves it is \"by your hand, and nobody saw\"",
+    !/Ash/.test(other4.text) && /nobody saw who did it/.test(other4.text) && own4.killer === "you" && /by your hand, and nobody saw/.test(FL.deathCardHtml(own4)), [other4, own4]);
+
+  check("§647: the game wires it: deaths first and as cards in the flash and the log, the fallen in The World, the mark on the map, and the turn",
+    /const items = \(list\) => deathsFirst\(/.test(A) && /deathCardHtml\(card962, \{ esc, cue: canSee\(n\) \? newsOpenButton\(n\) : "" \}\)/.test(A)
+    && /fallen: fallenHtml\(fallenOf\(character\.worldState \|\| \{\}, worldRoster\(character\.worldState \|\| \{\}, CONTENT\) \|\| \[\], deathCardCtx\(\)\), \{ esc \}\)/.test(A) && /\$\{fallen \/\*/.test(TAB)
+    && /if \(fallenAt962\.has\(p\.id\)\)/.test(A) && /applyStep\("npcUpdates", \(\) => fellThisTurn\(deadBefore962\)\);/.test(A)
+    && /if \(!present\.some\(nm => nm !== n\.name\) && !company\.length\) n\.fell\.unseen = true;/.test(A) && /\.death-card \{/.test(CSS));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -156,7 +156,8 @@ import { takeFromShelf } from "./engine/wares.js";   // CCODE-828: a shop stays,
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook} from "./engine/worldtick.js";
+import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
@@ -256,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.10";
+const APP_VERSION = "2.40.11";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -8722,7 +8723,12 @@ function newsBodyHtml(list, { sectioned = true, keepOrder = false } = {}) {
     // different class on purpose: "your community" must not read like "1.6 days", or the pass would have bought reach with a lie.
     const chip367 = (nm) => nm?.near ? `<span class="news-near-chip">${nm.here ? "here" : `near · ${nm.days} ${nm.days === 1 ? "day" : "days"}`}</span>`
       : nm?.tier ? `<span class="news-near-chip news-place-chip">${nm.tier === "community" ? "your community" : "your region"}</span>` : "";
-    const items = (list) => (keepOrder ? list : nearFirst(list, nearOpts367)).map(raw => { const n = raw?.kind ? raw : (recovered(raw) || raw); const nm = newsNearness(n, nearOpts367); const nearCls = nm?.near ? " news-near" : nm?.tier ? " news-placed" : ""; return canSee(n)
+    // ⛔ CCODE-962 (§29): A DEATH IS FIRST, AND IT IS A CARD — who, by whom (never a killer nobody saw), where, the craft, the day, who rises, the road back.
+    const cardCtx962 = deathCardCtx({ roster: roster188 });
+    const items = (list) => deathsFirst((keepOrder ? list : nearFirst(list, nearOpts367)).map(raw => (raw?.kind ? raw : (recovered(raw) || raw)))).map(n => { const nm = newsNearness(n, nearOpts367); const nearCls = nm?.near ? " news-near" : nm?.tier ? " news-placed" : "";
+      const card962 = n.kind === "death" ? deathCardOf(n, cardCtx962) : null;
+      if (card962) return `<div class="news-item news-death news-death-card${nearCls}">${chip367(nm)}${deathCardHtml(card962, { esc, cue: canSee(n) ? newsOpenButton(n) : "" })}</div>`;
+      return canSee(n)
       // ⛔ CCODE-395 (Erik's §3, measured on his own screenshot) — THE PROSE IS NOT INSIDE THE BUTTON ANY MORE. Every fight line
       // rendered its whole sentence inside `<button class="news-open">`, and `linkifyKnown` refuses text inside a BUTTON — correctly,
       // because a link inside a button is invalid HTML and a trap for a thumb. So no name in a fight line could EVER be clicked: *The
@@ -8734,6 +8740,33 @@ function newsBodyHtml(list, { sectioned = true, keepOrder = false } = {}) {
     return sectioned && populated.length > 1
       ? populated.map(s => `<div class="news-section"><div class="news-section-title">${esc(s.title)}</div>${items(bySection.get(s.id))}</div>`).join("")
       : items(list);
+}
+
+/** CCODE-962: what a death card reads beside the line: the roster, the legends' records, who rises, and names for places and crafts. */
+function deathCardCtx({ roster = null } = {}) {
+  const ws = character?.worldState || {};
+  return { roster: roster || worldRoster(ws, CONTENT) || [], epicStatus: ws.epicStatus || {}, minted: ws.mintedFigures || [],
+    worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), rules: CONTENT.rules || {}, characterId: character?.id ?? null,
+    placeName: (id) => CONTENT.locations?.[id]?.name || null, regionName: (id) => regionNameOf(id), powerName: (id) => CONTENT.abilities?.[id]?.name || null };
+}
+/** The fight behind a line, one tap away: the same button `newsBodyHtml` puts on a fight line, for a death card's foot. */
+function newsOpenButton(n) {
+  const cue = n.kind === "death" ? (n.killerId ? "⚔ see the battle" : "☠ see the end") : n.outcome === "stalemate" ? "⚔ see where they met" : "⚔ see the fight";
+  return `<button class="news-open" data-battlenews="${attrJson({ kind: n.kind, outcome: n.outcome || null, victimId: n.victimId || n.loserId || null, killerId: n.killerId || n.winnerId || null, winnerId: n.winnerId || n.killerId || null, loserId: n.loserId || n.victimId || null, abilityId: n.abilityId || null, locationId: n.locationId || null, regionId: n.regionId || null, arcId: n.arcId || null, worldDay: n.worldDay ?? null, text: n.text || "", strike: n.strike || null })}" title="${n.kind === "death" ? (n.killerId ? "See the fight that ended them" : "See how it ended") : "See this fight"}"><span class="news-open-cue">${cue}</span></button>`;
+}
+/** ⛔ CCODE-962 (§29, §34.1 point 8): somebody who died this turn. Nobody else there makes it unseen; a legend among them is dead in
+ *  the world's record too, and the line goes to the news. `deadBefore` is the set of ids already dead before the turn's updates. */
+function fellThisTurn(deadBefore) {
+  const ws = character?.worldState;
+  const roster = ws ? (worldRoster(ws, CONTENT) || []) : [];
+  const present = (sceneState?.npcsPresent || []).map(p => p?.name).filter(Boolean);
+  const company = walkingHere();
+  for (const [id, n] of Object.entries(character.npcRegistry || {})) {
+    if (n?.status !== "dead" || deadBefore.has(id) || !n.fell) continue;
+    if (!present.some(nm => nm !== n.name) && !company.length) n.fell.unseen = true;   // Aevi: "unseen: false unless nobody else was in the scene"
+    const legend = ws ? legendOfPerson(n, roster) : null;
+    if (legend) legendFellInPlay(ws, legend, { worldDay: absoluteWorldDay(), day: readClock(character.clock).day, fell: n.fell });
+  }
 }
 
 /** ⛔ CCODE-439 — A FIGHT IN THE NEWS OPENS, wherever the line is shown: the flash in play and the log in the News tab. */
@@ -14856,7 +14889,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     questIds: new Set((character.quests || []).map(q => q && q.id).filter(Boolean)),
     arcIds: new Set([...(CONTENT.greaterArcs || []).map(a => a && a.id), ...Object.keys(character.generated?.arc || {})].filter(Boolean)) };
   const namesBefore = Object.fromEntries(Object.entries(character.npcRegistry || {}).map(([id, n]) => [id, { name: n?.name, nameRevealed: !!n?.nameRevealed }]));
+  const deadBefore962 = new Set(Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.status === "dead").map(([id]) => id));
   applyStep("npcUpdates", () => applyNpcUpdates(character, turn.npcUpdates || [], memCtx));
+  applyStep("npcUpdates", () => fellThisTurn(deadBefore962));   // CCODE-962 (§29): a legend killed in play is dead in the world (part of what npcUpdates wrote)
   for (const l of namesLearnedUnsaid(namesBefore, character.npcRegistry, turn.narration)) turn.narration = (turn.narration || "") + `\n\n*✦ You have a name for ${l.was.replace(/^The /, "the ")}: ${l.now}.*`;   // CCODE-760 (F75)
   // legacy relationshipDeltas: tolerated but may only UPDATE existing people — this path once minted
   // duplicate id-named registry entries. SNG-195 G4: intentionally NOT in the contract or SALVAGEABLE_OPS
@@ -22305,6 +22340,7 @@ function wireWorldGlobe() {
     // ⚠️ one marker per PLACE, drawn by what the place IS — the shapes come from MARKER_STYLE so the
     // look lives in one table rather than smeared through a render loop.
     const occupied = new Map();                                  // locationId → travellers standing there
+    const fallenAt962 = fallenMarks(fallenOf(character.worldState || {}, worldRoster(character.worldState || {}, CONTENT) || [], deathCardCtx()));   // CCODE-962
     for (const tr of _travellers) {
       if (!occupied.has(tr.locationId)) occupied.set(tr.locationId, []);
       occupied.get(tr.locationId).push(tr);
@@ -22355,6 +22391,8 @@ function wireWorldGlobe() {
         if (pv.alpha < 1) ctx.restore();
         if (pv.mark) drawStateMark(ctx, pv.mark, p.x, p.y - 1, isHere ? 7.5 : 6);
       }
+      // CCODE-962 (§29, §34.1 point 4): where a legend fell, at a real place only, a small mark beside it
+      if (fallenAt962.has(p.id)) { ctx.fillStyle = "#d9c6c6"; ctx.font = "9px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText("☠", p.x - 6, p.y - 4); }
       const crowd = occupied.get(p.id);
       if (crowd && crowd.length) {
         // travellers stand BESIDE the place, not on it, so a marker never hides the ground it names
@@ -29992,6 +30030,7 @@ function renderWorldTab() {
     arcs: arcPeopleView(character, CONTENT, { profile }),   // CCODE-854: through this viewer's rating lens
     foot: worldPeopleFooter(character, CONTENT),
     effects: effectsInPlainWords(arcEffectsNow()),   // SNG-273: what the world is doing, in plain words
+    fallen: fallenHtml(fallenOf(character.worldState || {}, worldRoster(character.worldState || {}, CONTENT) || [], deathCardCtx()), { esc }),   // CCODE-962 (§29)
     name: character.name,
     tabBar: characterTabBar,
     esc,

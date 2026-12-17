@@ -17363,7 +17363,7 @@ await (async () => {
   // time this session a gate of mine has checked that something EXISTS rather than that it RUNS.
   check("CCODE-188: a fight recorded before the ids existed is still openable",
     /for \(const \[re, outcome\] of CLASH_SHAPES\) \{/.test(appSrc400)
-    && /const n = raw\?\.kind \? raw : \(recovered\(raw\) \|\| raw\);/.test(appSrc400)
+    && /(?:const n = raw\?\.kind \? raw : \(recovered\(raw\) \|\| raw\);|\.map\(raw => \(raw\?\.kind \? raw : \(recovered\(raw\) \|\| raw\)\)\))/.test(appSrc400)   // CCODE-962: recovered before deaths go first
     && /const byName = \(nm\) => roster188\.find\(f => f\?\.name === nm\) \|\| null;/.test(appSrc400)
     && /if \(!w \|\| !l\) return null;/.test(appSrc400));
   // ⚠️ AND THE PATTERNS ARE THE ENGINE'S. A recovery regex that drifts from the template it parses is a

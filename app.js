@@ -18,7 +18,7 @@ import { stageNow, placeMeant, questPlaces, questPlaceIn, assumesThere, questPoi
 import { resolveNames, namesTold, countNames, tagsSaid, whichOne, whoIsWho, spelled, spelledRows } from "./engine/tags.js";   // CCODE-822: names that know who they are
 import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from "./engine/slots.js";   // CCODE-827: the prompt in fixed places, behind a switch
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
-import { gmTurn, gmRound, tierParts, sceneBlocks, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, gmRound, tierParts, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.59";
+const APP_VERSION = "2.39.60";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13000,6 +13000,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   busy = false;
   if (!result.ok && character.askingAlong) asksSent(character, null, null);   // CCODE-797: nobody has heard it yet
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
+  { const v = toldToYou(result.turn.narration, { name: character.name, aliases: character.aliases || [], pronouns: character.pronouns }); if (v.changed) { result.turn.narration = v.text; result.turn._toldToYou = v.changed; } }   // CCODE-938 (F267): the character is "you", and a round is told by name on purpose
   if (minded || foeMinded || _mindMissed.length || kept) _mindTold = { minds: [...(foeMinded || []), ...(minded || [])], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
   checkTelling(result.turn, { resolution, words: exactWords || label, gave: kept?.truths });   // CCODE-819: while the record is as it stood
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived

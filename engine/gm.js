@@ -1242,6 +1242,39 @@ const PRONOUN_FAMILY = { "she/her": "fem", "he/him": "masc" };
  *  her desk, Pell at the door" cannot be repaired without knowing which "her" is which. Anything it
  *  declines to touch is still carried correctly by the pronoun annotation on the rendered block.
  *  Returns { scene, repaired:[{name, field}] } — repaired is the report, and it is worth surfacing. */
+/** ⛔ CCODE-938 (Aevi's F267): THE CHARACTER IS "YOU". A telling in the second person slipped into the character's own name, "Maren's craft has the form named before
+ *  you finish saying it" and "Maren asks it quietly, the way you ask someone…", because the sheet it reads speaks of them by name. Outside what anybody says aloud,
+ *  the name as an owner ("Maren's") becomes "your", and the name doing something ("Maren asks") becomes "you ask". ⛔ It only ever declines: a telling that isn't
+ *  told to "you", a sentence that has one of their pronouns as well (a "she" left behind would be worse), and a word after the name that isn't plainly a verb.
+ *  Returns `{ text, changed }`. Pure. */
+const NOT_A_VERB = new Set(["always", "perhaps", "sometimes", "besides", "towards", "afterwards", "forwards", "backwards", "unless", "thus", "this", "its", "as", "us", "plus", "across", "whereas", "yes", "his", "hers", "ours", "yours", "theirs", "less", "nevertheless", "regardless", "doubtless", "alas"]);
+const BE = { is: "are", was: "were", has: "have", does: "do", goes: "go" };
+const youVerb = (w) => BE[w] || (/^.ies$/.test(w) ? w.slice(0, -1) : /ies$/.test(w) ? `${w.slice(0, -3)}y` : /(?:ch|sh|ss|x|zz)es$/.test(w) ? w.slice(0, -2) : /[^s]s$/.test(w) ? w.slice(0, -1) : null);
+const THEIR_WORDS = { fem: /\b(?:she|her|hers|herself)\b/i, masc: /\b(?:he|him|his|himself)\b/i, they: /\b(?:they|them|their|theirs|themself|themselves)\b/i };
+export function toldToYou(text, { name = "", aliases = [], pronouns = "" } = {}) {
+  const s = String(text || ""), full = String(name || "").trim();
+  if (!s || full.length < 3) return { text, changed: 0 };
+  const said = [], outside = s.replace(/"[^"\n]*"|“[^”]*”/g, (q) => { said.push(q); return `\u0000${said.length - 1}\u0000`; });
+  if ((outside.match(/\byou(?:r|rs|rself)?\b/gi) || []).length < 2) return { text, changed: 0 };
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const names = [...new Set([full, full.split(/\s+/)[0], ...(aliases || []).map(a => String(a || "").trim())])].filter(t => t.length > 2).sort((a, b) => b.length - a.length).map(esc).join("|");
+  const fam = PRONOUN_FAMILY[String(pronouns || "").toLowerCase().trim()] || (/^they/i.test(String(pronouns || "")) ? "they" : null), theirs = fam ? THEIR_WORDS[fam] : null;
+  let changed = 0;
+  const one = (sentence) => {
+    if (theirs && theirs.test(sentence)) return sentence;
+    return sentence.replace(new RegExp(`(^|[^\\p{L}])(?:${names})(?:(['’]s)(?![\\p{L}])|\\s+(\\p{Ll}+)(?![\\p{L}'’]))`, "gu"), (all, before, own, word, at) => {
+      const first = !sentence.slice(0, at + before.length).replace(/[\s"“‘(\-—–]+$/u, "").trim();
+      const cap = (w) => (first ? w[0].toUpperCase() + w.slice(1) : w);
+      if (own) { changed++; return `${before}${cap("your")}`; }
+      const v = NOT_A_VERB.has(word) ? null : youVerb(word);
+      if (!v) return all;
+      changed++; return `${before}${cap("you")} ${v}`;
+    });
+  };
+  const out = outside.split(/(?<=[.!?…]["”’)]?)(\s+)/).map((part, i) => (i % 2 ? part : one(part))).join("").replace(/\u0000(\d+)\u0000/g, (_, i) => said[Number(i)]);
+  return changed ? { text: out, changed } : { text, changed: 0 };
+}
+
 export function reconcileSceneIdentity(scene, npcRegistry = {}) {
   if (!scene || typeof scene !== "object") return { scene, repaired: [] };
   const people = Object.values(npcRegistry || {}).filter(n => n && n.name && String(n.name).length > 2);

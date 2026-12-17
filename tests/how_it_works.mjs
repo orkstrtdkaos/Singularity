@@ -24211,7 +24211,7 @@ console.log("\n── §300 · jobs — sent, timed, and decided by the dice the
     /if \(turn\.jobOps\?\.length\)[\s\S]{0,900}postJob\(character,/.test(A300)
     && /advanceClock\(character\.clock, hours\);\n  settleJobsNow\(\);/.test(A300)
     && /async function maybeTick\(\) \{\n  tellTheWorld\(\);[^\n]*\n  const currentDay = readClock\(character\.clock\)\.day;\n  settleJobsNow\(\);/.test(A300)
-    && /if \(!result\.ok\) \{ renderPlay\(null, \{ error: result\.error \}\); return null; \}\n[\s\S]{0,500}await landTurn\(result, \{[^\n]*jobs: jobsTold420/.test(A300) && /async function landTurn\([\s\S]{0,3800}markJobsTold\(character, jobs\);/.test(A300));
+    && /if \(!result\.ok\) \{ renderPlay\(null, \{ error: result\.error \}\); return null; \}\n[\s\S]{0,900}await landTurn\(result, \{[^\n]*jobs: jobsTold420/.test(A300)   /* CCODE-938: the line that sets the character back to "you" sits between them */ && /async function landTurn\([\s\S]{0,3800}markJobsTold\(character, jobs\);/.test(A300));
   check("§300: …and the Jobs tab is a tab, whose send refuses before it charges and runs the clock when you go yourself",
     /id="tab-jobs"/.test(A300) && /go\("tab-jobs", \(\) => renderJobsTab\(\)\)/.test(A300)
     && A300.indexOf("const r = sendOnJob(character, job.id") < A300.indexOf("if (due442s > 0) payAt(character, due442s, jobReg2")
@@ -47098,6 +47098,34 @@ console.log("\n── §621 · a telling cut off among its ops is kept, and only
     early.r?.ok && !early.r.kept && early.r.turn.narration === "Pell sets the crate down." && early.asked.length === 2 && early.asked[1].messages.length === 1);
   check("§621: the second ask has the room a cut-off reply is given, and the party round is untouched",
     /room \? \{ \.\.\.gmOpts, maxTokens: room, exact: true \} : gmOpts\);/.test(GS) && !/keptTelling/.test(GS.slice(GS.indexOf("export async function gmRound("))));
+}
+
+/* ═════ §622 — THE CHARACTER IS "YOU" (CCODE-938, Aevi's F267) ═════
+ * A telling in the second person slipped into the character's own name: "Maren's craft has the form named before you finish saying it", and later "Maren asks it
+ * quietly, the way you ask someone…". The sheet it reads speaks of them by name. Outside what anybody says aloud, the name as an owner becomes "your" and the name
+ * doing something becomes "you" with the verb to match. It only ever declines: a telling not told to "you" (a round is told by name on purpose), a sentence with one of
+ * their pronouns in it as well, and a word after the name that isn't plainly a verb. */
+console.log("\n── §622 · the character is \"you\" (CCODE-938) ──");
+{
+  const G = await import("../engine/gm.js"), A = rd("app.js"), she = { name: "Maren Tollaway", pronouns: "she/her" }, v = (t, o = she) => G.toldToYou(t, o);
+  check("§622: ⛔ Aevi's two lines are told to \"you\"",
+    v("Maren's craft has the form named before you finish saying it. You wait.").text === "Your craft has the form named before you finish saying it. You wait."
+    && v("Maren asks it quietly, the way you ask someone you trust. You hold still.").text === "You ask it quietly, the way you ask someone you trust. You hold still.");
+  const mixed = v('You step in. Maren carries the crate and Maren watches the door. "Maren goes first," Pell says. You nod.');
+  check("§622: …mid-sentence as well, and the verb is the one \"you\" takes; what anybody says aloud keeps the name",
+    mixed.text === 'You step in. You carry the crate and you watch the door. "Maren goes first," Pell says. You nod.' && mixed.changed === 2);
+  check("§622: is, has, goes, dies, tries, watches and fixes each become what \"you\" says; the whole name and a curly apostrophe are the name too",
+    v("You go, your hand shut. Maren is here. Maren has it. Maren goes. Maren dies. Maren tries. Maren watches. Maren fixes it. Then Maren Tollaway’s shadow falls.").text
+      === "You go, your hand shut. You are here. You have it. You go. You die. You try. You watch. You fix it. Then your shadow falls.");
+  check("§622: ⛔ it declines: a sentence with her pronoun as well, a word after the name that isn't a verb, the name only spoken, and a telling not told to \"you\"",
+    v("You step in. Maren looks at her hands. You wait.").changed === 0 && v("Pell calls you Maren always. You wait.").changed === 0
+    && v('You wait. "Maren is late," he says. You nod.').changed === 0 && v("Maren asks. Maren waits. Pell nods.").changed === 0 && v("").changed === 0 && v("You go. Maren asks.", { name: "" }).changed === 0);
+  check("§622: someone called they is declined on their own words too, and a name that only begins like theirs is somebody else",
+    v("You go. Maren picks up their pack. You wait.", { name: "Maren", pronouns: "they/them" }).changed === 0 && v("You go. Marenka asks. You wait.").changed === 0
+    && v("You go. Maren asks. You wait.", { name: "Maren", pronouns: "they/them" }).text === "You go. You ask. You wait.");
+  check("§622: ⛔ the single telling is set right as soon as it comes, before it is checked or lands; a round, told by name on purpose, is not",
+    /if \(!result\.ok\) \{ renderPlay\(null, \{ error: result\.error \}\); return null; \}\n\s*\{ const v = toldToYou\(result\.turn\.narration, \{ name: character\.name, aliases: character\.aliases \|\| \[\], pronouns: character\.pronouns \}\);/.test(A)
+    && (A.match(/toldToYou\(/g) || []).length === 1 && !/toldToYou/.test(A.slice(A.indexOf("async function landRound("), A.indexOf("async function landRound(") + 3000)));
 }
 
 /* ══════════ REPORT ══════════ */

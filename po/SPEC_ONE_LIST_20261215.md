@@ -77,7 +77,7 @@ Neither changes what a player feels yet. Picked up when 1 to 4 are through.
 
 **1.10 The island's names overprint on a phone** (F272, P93). ✅ **2.39.5** (CCODE-856) · Seen live: S51 (1519 and 390 px: no two rim names touch, none is cut). At 390 px the rim names pile up on the left. Apply the prototype's "only where there's room" rule to the rim names too.
 
-**1.11 Small truths in the text.** The GM's voice leaks a rank name (F267). Plurals in the news: "The Seraphic Orders's" and "has lost" (F268, ✅ **2.39.2**). "Go back to The Thin Door" is offered inside The Thin Door (F260, ✅ **2.39.2**). Seen live: S47 for F260 (four of five beats wrote a line of The Thin Door, and no "Go back"); F268's plurals ⬜ not yet seen live.
+**1.11 Small truths in the text.** The GM's voice leaks a rank name (F267, ✅ **2.39.60**, CCODE-938: the slip into the character's own name is set back to "you"; the rank name is the GM's own wording of what the sheet shows, so it stays) · ⬜ not yet seen live. Plurals in the news: "The Seraphic Orders's" and "has lost" (F268, ✅ **2.39.2**). "Go back to The Thin Door" is offered inside The Thin Door (F260, ✅ **2.39.2**). Seen live: S47 for F260 (four of five beats wrote a line of The Thin Door, and no "Go back"); F268's plurals ⬜ not yet seen live.
 
 ## 2 · Finish what's half built
 

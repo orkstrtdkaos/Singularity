@@ -47971,6 +47971,59 @@ console.log("\n── §648 · one death, one scene, for everyone (CCODE-963) �
     && /if \(!img\?\.url\) \{ b\.title = img\?\.why \|\|/.test(A));
 }
 
+/* ═════ §649 — A PICTURE SAYS WHAT IS THERE, AND HOW MANY HEADS TALL (CCODE-964; spec §25 rules 2 and 3, Aevi's §34.3 point 7) ═════
+ * Rule 2: "Describe what is, never what isn't. 'Not bulky' draws bulk." Fights already left out a piece of a sentence that says what isn't
+ * there (`onlyWhatIs`); moments, crits and portraits didn't. Rule 3: "Proportions are named, or they drift long." Nothing said a head count.
+ * Now the rule lives in art.js and runs on the words of every moment, crit and portrait, before the floors (whose safety tail is a list of
+ * "no …"); and a person whose record is in hand is said to be so many heads tall: their own count, else their people's figure, else the
+ * table by age band in the rules. */
+console.log("\n── §649 · a picture says what is there, and how many heads tall (CCODE-964) ──");
+{
+  const ART = await import("../engine/art.js"), BS = await import("../engine/battlescene.js");
+  const R = JSON.parse(rd("content/packs/core/rules/resolution.json"));
+  const A = rd("app.js").replace(/\r\n/g, "\n"), S = rd("engine/art.js").replace(/\r\n/g, "\n");
+
+  check("§649: the rule lives in art.js now, and fights read the same one",
+    typeof ART.onlyWhatIs === "function" && BS.onlyWhatIs === ART.onlyWhatIs && !/export const onlyWhatIs = /.test(rd("engine/battlescene.js"))
+    && ART.onlyWhatIs("broad in the shoulder, not bulky, grey at the temples") === "broad in the shoulder, grey at the temples"
+    && ART.onlyWhatIs("tall and not thin") === "tall");
+  check("§649: a sentence at a time: one negative clause takes out only itself, never the sentence after it",
+    ART.sayWhatIs("Wren sits alone, nobody near. The lamp gutters") === "Wren sits alone. The lamp gutters"
+    && ART.sayWhatIs("Nothing moves. Snow falls on the square, unbroken") === "Snow falls on the square");
+
+  const wren = { name: "Wren Hale", look: "a lean woman, not tall, a green scarf", age: 30 };
+  const ch = { name: "Vell Arden", appearance: "a tall woman in a blue coat, not armoured", npcRegistry: { w: wren } };
+  const moment = ART.momentPicturePrompt("[YOU] waits by the well with Wren, nobody else about", ch);
+  check("§649: ⛔ a moment says only what is there: the beat, the player's look and the others'",
+    !/\bnobody\b|\bnot\b/i.test(moment) && /blue coat/.test(moment) && /Wren Hale: a lean woman, a green scarf, aged 30/.test(moment));
+  const crit = ART.critPicturePrompt(ch, { summary: "Vell vaults the wall, never slowing, and lands in the yard" });
+  check("§649: …so does a crit's picture", !/\bnever\b|\bnot\b/i.test(crit) && /lands in the yard/.test(crit));
+  const seed = ART.npcPromptSeed({ name: "Oren", look: "a stooped man, not old, ink on his fingers", role: "a scribe who never sleeps" }, ch, {});
+  check("§649: …and a portrait", /^a stooped man, ink on his fingers, character portrait, named Oren/.test(seed) && !/\bnot\b|\bnever\b/i.test(seed));
+
+  check("§649: ⛔ rule 3's table is content, by age band, and set at load", R.pictures?.headsTall?.adult === 7.5 && R.pictures.headsTall.child === 5 && R.pictures.headsTall.youth === 6.5
+    && /setHeadsTall\(CONTENT\.rules\?\.pictures\?\.headsTall\);/.test(A));
+  ART.setHeadsTall(R.pictures.headsTall);
+  check("§649: a grown person is seven and a half heads tall by the table; a child five; a youth six and a half",
+    ART.headsTallOf({ age: 30 }) === "about seven and a half heads tall" && ART.headsTallOf({ age: 9 }) === "about five heads tall"
+    && ART.headsTallOf({ age: 15 }) === "about six and a half heads tall" && ART.headsTallOf({}) === "about seven and a half heads tall");
+  check("§649: ⛔ their own count first, then their people's figure (a grown person only), and nothing where the look already says it",
+    ART.headsTallOf({ age: 40, headsTall: 4 }) === "about four heads tall" && ART.headsTallOf({ age: 40 }, { aesthetic: { headsTall: 6 } }) === "about six heads tall"
+    && ART.headsTallOf({ age: 10 }, { aesthetic: { headsTall: 6 } }) === "about five heads tall" && ART.headsTallOf({ look: "a broad dwarf, four heads tall" }) === "");
+  check("§649: ⛑ the table is a human body's: an Ent or a dwarf with no count of their own gets none rather than a wrong one; horns and antlers are still a person's body",
+    ART.headsTallOf({ appearance: "A figure of the rootkin: AN ENT, a living tree that walks" }) === "" && ART.headsTallOf({ look: "a broad dwarf, braided beard" }) === ""
+    && ART.headsTallOf({ look: "a dwarf", headsTall: 4 }) === "about four heads tall" && ART.headsTallOf({ appearance: "HORNED, dressed better than anyone expects" }) === "about seven and a half heads tall");
+  check("§649: ⛔ a dash or a colon is a piece of its own: the kind before it stays when what follows says what isn't",
+    ART.sayWhatIs("A figure of the churnfolk, reveler among them: FAE — finery that was not theirs yesterday, bells, wet boots") === "A figure of the churnfolk, reveler among them: FAE, bells, wet boots");
+  check("§649: the count goes in where a person's record is in hand: the others in a moment, the player, the one in image 1, a portrait",
+    /Wren Hale: [^.]*, aged 30, about seven and a half heads tall/.test(moment) && /The tall woman in a blue coat: about seven and a half heads tall/.test(moment)
+    && /about seven and a half heads tall/.test(seed)
+    && /The person in image 1 keeps exactly the same face, build and colouring\$\{tall \? `, \$\{tall\}` : ""\}/.test(S));
+  const safe = ART.sanitizeImagePrompt(moment, { ratingLevel: 2 });
+  check("§649: ⛑ never inside the floors: their own tail of 'no …' stays whole", /, no gore$/.test(safe) && (at => !/onlyWhatIs|sayWhatIs/.test(S.slice(at, S.indexOf("\nexport ", at + 10))))(S.indexOf("export function sanitizeImagePrompt")));
+  ART.setHeadsTall(null);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

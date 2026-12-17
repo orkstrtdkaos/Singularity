@@ -1678,6 +1678,10 @@
   },
   "note": "✅ ERIK 2026-09-25: \"Yes on the rolls for return from death and for watch success. Set something smart and let Aevi know how to tweak it.\" CCode set these; Aevi and Erik turn them. Every number is a percentage point added to a d100 stack, clamped between `floor` and `ceiling`."
  },
+ "pictures": {
+  "_note": "CCODE-964 (spec §25 rule 3, Aevi's §34.3 point 7): image models stretch bodies long unless the head count is said. Where a person's record has no headsTall of its own, and their people's figure (tradition_visual_aesthetics `headsTall`) says none, a picture of them says this many heads tall, by age band: child under 13, youth under 18. Aevi's to tune.",
+  "headsTall": { "child": 5, "youth": 6.5, "adult": 7.5 }
+ },
  "opposed": {
   "_note": "CCODE-924 (Erik, 2026-12-16): \"just because someone HAS a skill doesn't mean they have it active ... worn items would be a constant effect and some skills are meant to be active long duration, so we'll need a status tracker (similar to the fights tracking active skills). well trained people might have a good chance at throwing up a ward reflexively on sensing a skill being used on them.\" Read by engine/activecrafts.js (upCfg). max: crafts up at once on one holder, the oldest let go (a fight's maxActivePerSide). minHours: the least a raised craft holds. guardFunctions: the crafts that can be thrown up by reflex, and the ones a roll or a fight leaves up. reflex: they feel a working at senseBase + their sharpest attribute x attributeWeight, less the working's tier x concealTierWeight when it is made to hide (concealFunctions); the ward goes up at rank x perRank; both kept within floor and ceiling. plainKinds (CCODE-925, Erik: \"Yes, add it\"): what a plain act with no craft on it deals, by how they resist it (firm: being talked round or pushed; see: a lie or a hidden step), so a craft they have up stands against it when it answers that kind; an act met on its own ground deals none. Aevi and Erik tune these.",
   "max": 3,

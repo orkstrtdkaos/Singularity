@@ -709,7 +709,8 @@ function wholeBeat(words, max) {
 }
 /** The player's character, put where a picture's words have [YOU], their name or a nameless lone figure: `said` with them in it, `rest` for what more there is to show of them. `me` is false where the words have none of these. */
 function meInIt(words, character) {
-  const said = String(words || ""), first = String(character.name || "").split(/\s+/)[0], body = bodyWord(character), look = looksShort(character.appearance || character.form || character.lineage || "a person", 220);
+  const said = String(words || ""), first = String(character.name || "").split(/\s+/)[0], body = bodyWord(character), seen = onlyWhatIs(looksShort(character.appearance || character.form || character.lineage || "a person", 220));
+  const look = [seen, headsTallOf(character, { look: seen })].filter(Boolean).join(", ");   // CCODE-964: what is there, and how many heads tall
   const name = first.length > 2 ? first.replace(/[^\p{L}'-]/gu, "") : null;
   const me = [/\[YOU\]/i, name ? new RegExp(`\\b${name}\\b(?!['’]s)`, "u") : null, /\b(?:a|the) (?:lone|single|solitary|small) (?:figure|person|traveller|traveler|silhouette)\b/i].find(re => re?.test(said));
   const parts = look.split(/, /), called = SOMEBODY_SAID.test(parts[0]) && parts[0].length <= 70 ? `${parts[0][0].toLowerCase()}${parts[0].slice(1)}` : null;
@@ -723,18 +724,56 @@ const named = (words, who) => { const n = String(who?.name || "").split(/\s+/)[0
 export const whoIsInIt = (words, character = {}) => Object.values(character.npcRegistry || {}).filter(p => p?.name && !p.nameUnknown && named(words, p));
 /** Is anybody in this moment a child? The player's character, or somebody these words name. Pure. */
 export const someoneYoung = (words, character = {}) => isMinorSubject(character) || whoIsInIt(words, character).some(p => isMinorSubject(p));
-/** How somebody else in a moment looks, in a few words: what was written of them where it is a look, else what they do, and how old they are. */
+/** ⛔ CCODE-964 (spec §25 rule 2, "Describe what is, never what isn't. 'Not bulky' draws bulk."; Aevi's §34.3 point 7) — SAY WHAT IS THERE.
+ *  An image model draws the word it is told to leave out, so a piece of a sentence that says what isn't there is left out itself. Moved here
+ *  from battlescene.js, where only fights had it, so moments, crits and portraits say only what is there too.
+ *  ⛑ It runs on the words a picture is made from, BEFORE the floors: the safety tail the floors add is a list of "no …", and this would take
+ *  it off (CCODE-174). So never inside `sanitizeImagePrompt`, and never on a sheet's own words ("with nobody", "no words, no border"). Pure. */
+export const onlyWhatIs = s => String(s || "").split(/(?<=[,;])\s+|\s+(?=(?:but|and) (?:not|no|never)\b)/).filter(p => !/\b(?:no|not|never|nothing|nobody|neither|without|isn't|doesn't|lacks?|absent|un(?:marked|hurt|harmed|touched|broken|damaged|scathed))\b/i.test(p)).join(" ").replace(/[\s,;]+$/, "").trim();
+/** The same, a sentence at a time and a piece at a time: one negative clause takes out only itself, never the sentence after it, nor what
+ *  stands before its dash or colon ("FAE — finery that was not theirs yesterday" keeps FAE). The pieces left keep their own joiners. Pure. */
+const SAYS_NOT = /\b(?:no|not|never|nothing|nobody|neither|without|isn't|doesn't|lacks?|absent|un(?:marked|hurt|harmed|touched|broken|damaged|scathed))\b/i;
+export const sayWhatIs = s => String(s || "").split(/(?<=[.!?])\s+/).map(sentence => {
+  const parts = sentence.replace(/[.!?]+$/, "").split(/(\s*[,;:]\s+|\s+[—–]\s+|\s+(?=(?:but|and) (?:not|no|never)\b))/);
+  let out = ""; for (let i = 0; i < parts.length; i += 2) { const p = parts[i].trim(); if (p && !SAYS_NOT.test(p)) out += (out ? parts[i - 1] : "") + p; }
+  return out.trim();
+}).filter(Boolean).join(". ");
+
+/** ⛔ CCODE-964 (spec §25 rule 3, "Proportions are named, or they drift long"; Aevi's §34.3 point 7) — HOW MANY HEADS TALL.
+ *  The record's own `headsTall` first; then, for a grown person, their people's own figure (`aesthetic.headsTall`); then the table by age band,
+ *  which is content (`rules.pictures.headsTall`, set at load by `setHeadsTall`). A look that already says how many heads tall gets nothing more.
+ *  Only where a person's record is in hand, never on a bare string. */
+const HEADS_DEFAULT = { child: 5, youth: 6.5, adult: 7.5 };
+let HEADS = { ...HEADS_DEFAULT };
+export function setHeadsTall(table) { HEADS = { ...HEADS_DEFAULT }; for (const k of Object.keys(HEADS_DEFAULT)) if (Number(table?.[k]) > 0) HEADS[k] = Number(table[k]); return { ...HEADS }; }
+const OTHER_BODY = /\b(?:an? ent|ents|dwarf|dwarves|dwarven|fae|faerie|part-machine|seraphs?|giants?|golems?|constructs?|unbodied|half-present|living tree)\b/i;
+const COUNT_WORD = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+export function headsTallOf(p = {}, { aesthetic = null, look = "" } = {}) {
+  const said = [look, typeof p.look === "string" ? p.look : "", p.appearance, p.form, p.description].filter(x => typeof x === "string").join(" ");
+  if (/\bheads? tall\b/i.test(said)) return "";
+  const own0 = Number(p.headsTall ?? p.look?.headsTall), people0 = Number(aesthetic?.headsTall);
+  // ⛑ the table is a human body's: an Ent, a dwarf or a seraph without a count of their own gets none rather than a wrong one
+  if (!(own0 > 0) && !(people0 > 0) && (p.beast || OTHER_BODY.test(said))) return "";
+  const age = statedAge(p.age), band = age != null ? (age < 13 ? "child" : age < ADULT_AGE ? "youth" : "adult") : (isMinorSubject(p) ? "youth" : "adult");
+  const own = Number(p.headsTall ?? p.look?.headsTall), people = band === "adult" ? Number(aesthetic?.headsTall) : NaN;
+  const n = Math.round((own > 0 ? own : people > 0 ? people : HEADS[band]) * 2) / 2; if (!(n > 0)) return "";
+  const whole = Math.floor(n);
+  return `about ${COUNT_WORD[whole] || whole}${n > whole ? " and a half" : ""} heads tall`;
+}
+
+/** How somebody else in a moment looks, in a few words: what was written of them where it is a look, else what they do, how old they are, and how many heads tall. */
 function otherInIt(p) {
-  const told = String(p.look || p.appearance || (/^an?\s/i.test(p.description || "") ? p.description : "") || p.role || "").split(/[.;]\s/)[0].trim(); if (!told) return "";
+  const told = onlyWhatIs(String(p.look || p.appearance || (/^an?\s/i.test(p.description || "") ? p.description : "") || p.role || "").split(/[.;]\s/)[0].trim()); if (!told) return "";   // CCODE-964: what is there
   let s = ""; for (const c of told.split(/,\s+/)) { if (s && s.length + c.length + 2 > 84) break; s = s ? `${s}, ${c}` : c; }
-  const age = statedAge(p.age); return `${p.name}: ${smartClamp(s, 100)}${age != null ? `, aged ${age}` : ""}`;
+  const age = statedAge(p.age), tall = headsTallOf(p, { look: told });   // CCODE-964: and how tall, in heads
+  return `${p.name}: ${smartClamp(s, 100)}${age != null ? `, aged ${age}` : ""}${tall ? `, ${tall}` : ""}`;
 }
 
 /** PURE. CCODE-755 (F34) — THE PICTURE A CRITICAL SUCCESS EARNS, when the GM did not describe one. Erik expects a crit to make a scene picture,
  *  and a picture was drawn only if the telling happened to carry an `imagePrompt`; Vell's first crit carried none. ⛑ Built from what the turn
  *  already holds: what the beat's one line says happened, where, and how whoever is in it looks. Empty when there is nothing to draw. */
 export function critPicturePrompt(character = {}, { place = null, summary = "", did = "" } = {}) {
-  const what = wholeBeat(summary || did, 240); if (!what) return "";
+  const what = sayWhatIs(wholeBeat(summary || did, 240)); if (!what) return "";   // CCODE-964: what is there
   const mine = meInIt(what, character), where = place?.name && !what.includes(place.name) ? `, at ${place.name}` : "";
   const others = whoIsInIt(what, character).slice(0, 2), who = [mine.me || !mine.rest ? mine.rest : `${others.length ? "There with them" : "The one doing it"}: ${mine.rest}`, ...others.map(otherInIt)].filter(Boolean);
   return [`${mine.said}${where}`, ...who, "Seen from a few steps back, everyone in it dressed for the place and the weather and busy with what is happening, the things named here in plain sight"].join(". ");
@@ -743,7 +782,7 @@ export function critPicturePrompt(character = {}, { place = null, summary = "", 
 /** ⛔ CCODE-799 (Aevi's F181 / P59): a moment the GM asks to have drawn, with the player's character looking like themself. Its prompt said "a lone figure", so the picture was of nobody. The GM writes [YOU] where
  *  they stand, and their look goes in there; where it forgot, their own name or a nameless lone figure is them. A picture with neither is of somewhere or somebody else, and is left as it was. Pure. */
 export function momentPicturePrompt(prompt, character = {}) {
-  const said = wholeBeat(prompt, 340), mine = meInIt(said, character);
+  const said = sayWhatIs(wholeBeat(prompt, 340)), mine = meInIt(said, character);   // CCODE-964: what is there
   return [mine.me ? mine.said : said, mine.me ? mine.rest : "", ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
 }
 
@@ -751,10 +790,11 @@ export function momentPicturePrompt(prompt, character = {}) {
  *  guess at a face every time, so here the player is "the person in image 1" and their face is never put in words again; everybody else in it is said as before.
  *  `prompt`: the GM's own words, before anybody's look was written into them. `ref`: the key of their figure. Null without one, or when the player isn't in it. Pure. */
 export function momentWithLikeness(prompt, character = {}, { ref = "", seedKey = "", ratingLevel = 2, isMinor = false, aesthetic = null } = {}) {
-  const said = wholeBeat(prompt, 340), mine = ref ? meInIt(said, character) : null;
+  const said = sayWhatIs(wholeBeat(prompt, 340)), mine = ref ? meInIt(said, character) : null;   // CCODE-964: what is there
   if (!mine?.me || !mine.re) return null;
   const put = said.replace(mine.re, "the person in image 1").replace(/\[YOU\]/gi, "them");
-  const words = [put.charAt(0).toUpperCase() + put.slice(1), "The person in image 1 keeps exactly the same face, build and colouring", ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
+  const tall = headsTallOf(character);   // CCODE-964: a reference holds a face; the head count holds the body
+  const words = [put.charAt(0).toUpperCase() + put.slice(1), `The person in image 1 keeps exactly the same face, build and colouring${tall ? `, ${tall}` : ""}`, ...whoIsInIt(said, character).slice(0, 2).map(otherInIt)].filter(Boolean).join(". ");
   const safe = sanitizeImagePrompt(words, { ratingLevel, isMinor, kind: "moment" });
   return { prompt: safe, url: drawnFromURL(`${safe}, ${houseStyleFor(aesthetic)}`, { ...IMG_SIZES.moment, seedKey, refs: [ref] }) };
 }
@@ -826,17 +866,19 @@ export function npcPromptSeed(npc = {}, character = {}, ctx = {}) {
   const authored = npc.look || npc.appearance || npc.form || npc.lineage || null;   // what someone wrote about THIS body
   const people = !authored && ctx.aesthetic?.people ? String(ctx.aesthetic.people) : null;
   const doing = npc.description || npc.role || null;
-  const lead = String(authored || people || doing || npc.name || "a person").slice(0, 200);
+  // ⛔ CCODE-964 (§25 rules 2 and 3): only what is there, and how many heads tall
+  const lead = sayWhatIs(String(authored || people || doing || npc.name || "a person").slice(0, 200)) || npc.name || "a person";
   const bits = [`${lead}, character portrait`];
   if (npc.name) bits.push(`named ${npc.name}`);
   if (npc.gender || npc.pronouns) bits.push(String(npc.gender || npc.pronouns).slice(0, 40)); // SNG-143: state gender explicitly so the generator can't default (the Pell-rendered-male fix)
-  if (npc.role) bits.push(String(npc.role).slice(0, 100));
+  const tall = headsTallOf(npc, { aesthetic: ctx.aesthetic, look: lead }); if (tall) bits.push(tall);
+  if (npc.role) { const role = onlyWhatIs(String(npc.role).slice(0, 100)); if (role) bits.push(role); }
   const label = [npc.bondStage, npc.bondType].filter(Boolean).join(" ").trim();
   if (label) bits.push(`${label} to ${character.name || "the traveler"}`);
   // ⚠️ When a form IS authored, the people layer does not vanish — it stops being the SUBJECT and
   // becomes the register. An Ent of the ashwardens is still an Ent, rendered grey and unhurried.
-  if (authored && ctx.aesthetic?.people) bits.push(`of a people who read as: ${String(ctx.aesthetic.people).slice(0, 160)}`);
-  if (npc.voiceHints) bits.push(String(npc.voiceHints).slice(0, 100));
+  if (authored && ctx.aesthetic?.people) { const read = sayWhatIs(String(ctx.aesthetic.people).slice(0, 160)); if (read) bits.push(`of a people who read as: ${read}`); }
+  if (npc.voiceHints) { const voice = onlyWhatIs(String(npc.voiceHints).slice(0, 100)); if (voice) bits.push(voice); }
   return bits.join(", ");
 }
 

@@ -19,14 +19,13 @@
 
 import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp } from "./namematch.js";
-import { offTheThrone, plainForArt } from "./art.js";
+import { offTheThrone, plainForArt, onlyWhatIs } from "./art.js";   // CCODE-964: the rule moved to art.js, for every picture
+export { onlyWhatIs };
 import { figureLook, powerPhrase } from "./battleprompt.js";
 
 /** As many whole pieces of a line as there is room for, the first ones first: who wrote it put what matters most there. Pure. */
 export const wholePieces = (s, n) => { let out = ""; for (const p of String(s || "").split(/,\s+/)) { if (out && out.length + p.length + 2 > n) break; out += `${out ? ", " : ""}${p}`; } return out; };
 const one = (s, n) => smartClamp(String(s ?? "").replace(/[\n*_`]+/g, " ").replace(/\s+/g, " ").trim(), n).replace(/[\s.;,…]+$/, "");
-/** Say what is there. An image model draws the word it is told to leave out, so a piece of a sentence that says what isn't there is left out itself. Pure. */
-export const onlyWhatIs = s => String(s || "").split(/(?<=[,;])\s+|\s+(?=(?:but|and) (?:not|no|never)\b)/).filter(p => !/\b(?:no|not|never|nothing|nobody|neither|without|isn't|doesn't|lacks?|absent|un(?:marked|hurt|harmed|touched|broken|damaged|scathed))\b/i.test(p)).join(" ").replace(/[\s,;]+$/, "").trim();
 
 const HOW = {
   killed: { tell: "B dies of this. Show the blow arriving, with B still falling.", beat: (a, b) => `${a} drives the last blow home and ${b} folds around it`, stand: "a stride apart, A over B, B going down on one knee" },

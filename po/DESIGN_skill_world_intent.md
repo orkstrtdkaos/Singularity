@@ -276,3 +276,18 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **Scenes so far:** nine. Fifteen to go.
 
+---
+
+## 15. Erik on prototype 7, and prototype 8 [A, 12-17]
+
+**[E] 12-17 17:07:** many portraits got the subject's sex wrong; "Every plate should get a mysteries dark shape - perhaps some indication of the type of mystery with a popup that shows what you've discovered of each so far." "storeys and heroe are some shocking spelling errors." "the camera centers on close of a detail window, it shouldn't. and Re-centre is not American english spelling. clicking things in the crossing zooms you back out instead of pulling up details." "make the Arcs more curved arch lines and not dotted but light flowing along them."
+
+**What prototype 8 does:**
+
+- **Closing a card leaves the camera where it is.** Only Re-center, previous, next and choosing another people move it.
+- **At the Crossing a click opens what you clicked:** each place in the city, each foothill (with the crafts learned there), each road town, each of its people. The hearth no longer sends you back out; the × and "The world" do.
+- **Arc threads** are solid arches now, bowing up from an arc in the dome and down from one in the bowl, with three runs of light traveling along each toward the people it pulls on.
+- **A mystery past every plate.** All twenty-four have the dark shape, with the people's own emblem faint inside it and "A mystery of death · 0 of 4 found". Its card lists four things to find (what it is, where it came from, who serves it, what it wants), each "Not yet found." The prototype is no longer given which plates have anything behind them. The four headings are mine (an example); the kinds of mystery are Erik's to name.
+- **Spelling.** "Hero", not "Heroe" (my code cut the s off "Heroes"). "Re-center". "Storeys" is in a craft's own text in the catalog; see Q60.
+- **Portraits and sex.** The records have it; the words sent did not carry it for 77 of 178. That is the game's first-portrait wording, and it is Q60.
+

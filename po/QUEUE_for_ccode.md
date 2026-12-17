@@ -28,6 +28,14 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q60 · 🖼 2026-12-17 · A PERSON'S FIRST PORTRAIT IS NOT TOLD THEIR SEX; AND THE CONTENT'S SPELLING IS BRITISH (two findings; not a spec)
+
+Told Erik: 2026-12-17, in chat. He saw many of today's portraits with the wrong sex and asked whether the words left it out or the records don't have it; and he called "storeys" a shocking spelling error and wants American spelling.
+Review: none (not a spec: two findings with counts, for CCode to weigh and Erik to rule)
+- **Portraits.** 195 first portraits were asked for today with the game's own `sheetURL("show", personFig(record))`. 191 of those records state a sex or pronouns; 178 say female or male. **For 77 of the 178 the words sent name no sex at all.** `sheetWords` in `engine/sheets.js` sends the record's `look` and nothing else about the body, so the sex is there only when the look happens to say "woman" or "man". The ordinary NPC picture already states it (`engine/art.js` line 930, "the Pell-rendered-male fix"; `bodyWord` at line 872). Ask: the "show" and "sheet" words say it too, from `bodyWord`. Erik has not ruled on wording.
+- **Spelling.** Erik wants American English. Across `content/packs`: centre 284, armour 187, judgement 141, defence 120, neighbour 73, harbour 73, colour 64, travelled/traveller 59, labour 22, honour 22, favour 21, practise 16, rumour 9, storey 8. "Grey" appears 424 times and is in names (Greyhearth, Grey Hand, Greypool, Greyspire, Greywater). **Do not sweep this without Erik's word on names**: Q59 is about a name changed in a batch. A spelling-only pass over prose, leaving every `name` field alone, is the smallest safe version.
+- Mine: the skill-glass prototype and my notes used British spelling too ("Re-centre"). Fixed in the prototype's own words; my notes from here on are American.
+
 ### Q59 · ✏️ 2026-12-17 · DREAD MANTLE BACK, THE ABYSSAL ONE IS THE PAID PRICE (Erik, 15:43); THE RECORD OF THE 12-16 RENAMES; A LOCK ON NAMES
 
 Told Erik: 2026-12-17, in chat. He does not believe he chose "The Lid Off" and wants to know how the name changed and how far that action reached. I gave him the record below.

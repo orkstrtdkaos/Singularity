@@ -15,7 +15,7 @@
  */
 import { callClaude, parseLooseJSON, seededRandom } from "./claude.js";   // CCODE-984: the draw is seeded on the two of them
 import { smartClamp, namesMatch } from "./namematch.js";
-import { drivesOf, alike } from "./npcgrown.js";
+import { drivesOf, alike, readingsHeld } from "./npcgrown.js";   // CCODE-1114: what they make of the character
 import { caseOf, behindWhat } from "./casefile.js";
 import { giverRegistryId } from "./quests.js";
 import { readClock } from "./worldtime.js";   // ⛔ CCODE-981: fear fades by the story's days
@@ -387,7 +387,7 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
   }
   if (!by && here.some(same)) return null;   // it has been written down for this scene already
   entry.relationship = was + by; if (v.face) r.face = day ?? 0;
-  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}), ...(carried ? { carried: true } : {}) };
+  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(v.took ? { took: say(v.took, 120) } : {}), ...(held ? { held } : {}), ...(carried ? { carried: true } : {}) };
   r.log = [...all, row].slice(-REGARD.log);
   // ⛔ CCODE-983 (§30c3): STRAIN. A value of theirs crossed adds 2; a kindness, once a scene, takes 1 off
   if (!up && /^not this, which they won't have/.test(String(v.want || ""))) strainBy(entry, STRAIN.crossed, `you crossed what they won't have: ${say(v.want).replace(/^not this, which they won't have: /, "")}`, day);
@@ -475,10 +475,12 @@ export function regardAsk(character, rows, { words = "", degree = null, told = "
 - Judge each by their OWN wants, not by whether ${you} was good. Somebody who wants one of ${you}'s quests to fail is against ${you}, even while they smile, trade or help with something else: say which quest. Only when their wants, or what lies behind them, show it. Nearly nobody is.
 - "cost": only if ${you} gave up or risked something real for them in this moment: blood, safety, money that mattered, something ${you} wanted too. Telling or showing what ${you} knows is no cost, nor is the time it took. Otherwise leave it empty.
 - Nearly always the answer is "neither".
+- ⛔ What ${you} did reaches each of them through what they make of ${you}, where that is written under them: the same coin is a kindness from someone who loves ${you} and a bribe from someone who doesn't. Judge served or crossed by their wants, as they took it, and say in "took" how they took it, in at most 12 words, written to ${you} ("you were buying my silence"). Where nothing they make of ${you} is written, leave "took" empty.
 "want" is the number of one of their wants in the list, or, if none fits, what they plainly need in this moment, in at most 12 words. "did" is what ${you} did, in at most 12 plain words, written to ${you}: "you carried her load down the steps", never "she" or "her own" for ${you}.
-Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": "", "fails": "", "helped": false}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. With a letter, "fails" is what they want instead, in at most 12 words, and it has to be that quest failing ("the ring left unread", "Maren gone home"): wanting a say in how, when or what is told is not against it. For somebody written down below as against one already, "against" is "turned" when they have truly given that up, and empty otherwise.`;
+Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": "", "fails": "", "helped": false, "took": ""}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. With a letter, "fails" is what they want instead, in at most 12 words, and it has to be that quest failing ("the ring left unread", "Maren gone home"): wanting a say in how, when or what is told is not against it. For somebody written down below as against one already, "against" is "turned" when they have truly given that up, and empty otherwise.`;
   const one = ({ person: p, wants }, i) => [`${i + 1}. ${p.name}${p.role ? `, ${say(p.role, 100)}` : ""}${p.statusNote ? `. ${say(p.statusNote, 180)}` : ""}.`,
     wants.length ? `   What they want or need:\n${wants.map((w, j) => `   ${j + 1}) ${w.text}`).join("\n")}` : "   Nobody has written down what they want. Go by who they are and what they plainly need here.",
+    ...[readingsHeld(p).slice(-2)].filter(r => r.length).map(r => `   What they make of ${you} (theirs, and it may be wrong):\n${r.map(x => `   - ${x.of}: ${x.reads}`).join("\n")}`),   // ⛔ CCODE-1114 (Q57 (b)): the act is filtered through it
     ...[sideOf(character, p)].filter(Boolean).map(s => `   Against ${quests.findIndex(q => q.id === s.quest) >= 0 ? L(quests.findIndex(q => q.id === s.quest)) : `“${s.title}”`} already${s.want ? `: they want ${s.want}` : ""}.`), ...caseOf(character, p).slice(-1).map(a => `   What lies behind it all, which ${you} hasn't found out: ${say(a, 420)}.`)].join("\n");
   const user = [`THE PEOPLE:\n${rows.map(one).join("\n")}`, quests.length ? `WHAT ${you.toUpperCase()} IS ON:\n${quests.map((q, i) => `${L(i)}. ${q.title}${q.objective ? `: ${say(q.objective, 200)}` : ""}`).join("\n")}` : null,
     `WHAT ${you.toUpperCase()} DID: ${say(words, 700) || "waited"}.${WENT[degree] ? ` How that went: ${WENT[degree]}.` : ""}`, `HOW IT WAS TOLD (to ${you}, who is "you" in it):\n${smartClamp(String(told), REGARD.told)}`,
@@ -519,7 +521,8 @@ export function readRegard(raw, rows, { quests = [], you = "", character = null,
     if (did === "crossed" && !w && !sides[i] && !saidIn(want, told)) { no("the want it named isn't on their record, or in the telling"); continue; }
     if (!by) { no("it didn't say what was done"); continue; }
     if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }
-    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(w?.secret || sides[i] || did === "crossed" && (character ? sideOf(character, row.person) : row.person.regard?.against) ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
+    const took = say(x.took, 120);   // ⛔ CCODE-1114 (Q57 (b)): how they took it, beside what was done
+    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(took && !/^(?:none|nothing|n\/a|empty)$/i.test(took) ? { took: asYou(took, you) } : {}), ...(w?.secret || sides[i] || did === "crossed" && (character ? sideOf(character, row.person) : row.person.regard?.against) ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
   }
   return { found, sides, fails, helped, dropped };
 }
@@ -583,5 +586,5 @@ export function regardForGM(character, entry) {
   const you = character?.name || "the character", dn = dutyNow(character, entry), dw = dn ? dutyWords(character, entry, you) : "";
   const stay = stayReading(character, entry, dayOf(character));   // ⛔ CCODE-983 (§30c3)
   const pull = pullForGM(character, entry, dayOf(character));   // ⛔ CCODE-984 (§30c)
-  return `${stay}${pull}${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+  return `${stay}${pull}${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.${l.took ? ` As they took it: ${l.took}.` : ""}` : ""}`;   // CCODE-1114
 }

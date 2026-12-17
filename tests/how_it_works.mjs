@@ -43889,7 +43889,7 @@ console.log("\n── §533 · hours said, a not yet, a walk, a side, a craft na
   const fresh = { id: "sol", name: "Sol", regard: {} }, w2 = { name: "Maren", quests: [q], npcRegistry: { sol: fresh } };
   check("§533: …a promise of theirs for the quest, kept since, takes it off; and nothing marks anybody without a want that it fail", R.sideOf(kept, kept.npcRegistry.motet) === null && R.setSide(w2, fresh, "door", { want: "to set the pace of what Maren learns", day: 3 }) === null && !fresh.regard.against && !!R.setSide(w2, fresh, "door", { want: "Maren gone home", day: 3 }));
   const rr = R.readRegard(JSON.stringify({ people: [{ n: 1, it: "neither", against: "A", fails: "the ring never read" }] }), [{ person: fresh, wants: [] }], { quests: [q] }), ask = R.regardAsk(w2, [{ person: fresh, wants: [] }], { quests: [q] }).system;
-  check("§533: …the judge is asked what they want instead, and it has to be the quest failing", rr.fails[0] === "the ring never read" && /"fails" is what they want instead[^\n]*has to be that quest failing/.test(ask) && /"fails": "", "helped": false\}\]\}/.test(ask));   // CCODE-895 adds "helped"
+  check("§533: …the judge is asked what they want instead, and it has to be the quest failing", rr.fails[0] === "the ring never read" && /"fails" is what they want instead[^\n]*has to be that quest failing/.test(ask) && /"fails": "", "helped": false(?:, "took": "")?\}\]\}/.test(ask));   // CCODE-895 adds "helped"; CCODE-1114 (Q57 (b)) adds "took"
   // F255
   const maren = { name: "Maren", abilities: ["pattern_sense", "named_exclusion"].map(abilityId => ({ abilityId, level: 1 })) };
   const pick = (words, id = "named_exclusion") => G.craftsSaid({ abilityId: id, comboAbilities: [], novelUse: true, noveltyHint: "x" }, words, maren, CT.abilities);
@@ -45418,7 +45418,7 @@ console.log("\n── §580 · Who helped you do it isn't crossed by it (CCODE-8
     far.join() === "Sol Tidewell" && all.join() === "Corvane Esk");
   const sys = R.regardAsk(s, rows.map(r => ({ ...r, wants: r.wants })), { words: "went in", told: "Sol counted at the sill." }).system;
   check("§580: …the judge is told that what they said and did here outranks what they were thought to want, and asked who helped",
-    /Somebody who told \$\{you\} to do it, or helped \$\{you\} do it, is never crossed by it/.test(rd("engine/regard.js")) && /is never crossed by it: set "helped": true for them/.test(sys) && /"helped": false\}\]\}/.test(sys)
+    /Somebody who told \$\{you\} to do it, or helped \$\{you\} do it, is never crossed by it/.test(rd("engine/regard.js")) && /is never crossed by it: set "helped": true for them/.test(sys) && /"helped": false(?:, "took": "")?\}\]\}/.test(sys)   // CCODE-1114 adds "took"
     && /counted = countRecord\(mine, paid, hereNow\)/.test(A) && /const moves = countRecord\(mine, \[\], \[\.\.\.\(sceneState\?\.npcsPresent \|\| \[\]\)\.map\(n => n\?\.name\), \.\.\.walkingHere\(\)\]\.filter\(Boolean\)\)/.test(A) && !/countRecord\(mine\)/.test(A) && /const countRecord = \(mine, paid = \[\], here = null\) => fromTheRecord\(mine, \{ paid, here(?:, [^}]*)? \}\)/.test(A));   // CCODE-981/982: and the day, for fear and duty
 }
 
@@ -49861,6 +49861,30 @@ console.log("\n── §748 · a power's mind (CCODE-1113) ──");
   const A = rd("app.js"), CL = rd("engine/claude.js"), AW = rd("engine/atwork.js");
   check("§748: the game thinks after the world tick, quietly, and the think is its own task on Haiku", /if \(!_fireTestDry\) setTimeout\(\(\) => maybeThinkPowers\(\), 4500\);/.test(A) && /mine = claimThinks\(minds, due, \{ by \}\)/.test(A)
     && /"power-mind": "claude-haiku-5-5"/.test(CL) && /"power-mind": 900/.test(CL) && /"power-mind": \{ icon:/.test(AW) && /task: "power-mind"/.test(A));
+}
+
+/* ═════ §749 — AS THEY TOOK IT (CCODE-1114; Aevi's Q57, session (b)) ═════
+ * Erik, 12-17 12:44: "What you actually did gets filtered through their mental model of you." The judge of each beat is shown what each person makes of the character
+ * (their live readings, two at most), judges served or crossed by their wants as they took it, and says how they took it; the regard log keeps it beside what was done. */
+console.log("\n── §749 · as they took it (CCODE-1114) ──");
+{
+  const R = await import("../engine/regard.js");
+  const c = { id: "c749", name: "Vell", npcRegistry: {} };
+  const lover = { id: "mara", name: "Mara", met: 9, relationship: 6, readings: [{ id: "rd1", of: "you came back for me at the weir", reads: "you love me", foundational: 3, true: null }] };
+  const cold = { id: "orrin", name: "Orrin", met: 5, relationship: -2, readings: [{ id: "rd1", of: "you paid the reeve", reads: "you buy whoever you need", foundational: 1, true: false }] };
+  const rows = [{ person: lover, wants: [{ text: "to be cared for" }] }, { person: cold, wants: [{ text: "not to be bought" }] }];
+  const ask = R.regardAsk(c, rows, { words: "I press a silver coin into each of their hands.", told: "You give them each a coin." });
+  check("§749: the judge is shown what each of them makes of the character, never whether it is so, and asked how they took it",
+    /What they make of Vell \(theirs, and it may be wrong\):\n   - you came back for me at the weir: you love me/.test(ask.user) && /you buy whoever you need/.test(ask.user) && !/\btrue\b|\bfalse\b/.test(ask.user.split("THE PEOPLE:")[1].split("WHAT VELL DID")[0])
+    && /the same coin is a kindness from someone who loves Vell and a bribe from someone who doesn't/.test(ask.system) && /"took": ""/.test(ask.system));
+  const raw = { people: [{ n: 1, it: "served", want: 1, did: "you gave me a silver coin", cost: "", against: "", fails: "", helped: false, took: "you were looking after me" },
+    { n: 2, it: "crossed", want: 1, did: "you pressed a silver coin on me", cost: "", against: "", fails: "", helped: false, took: "you were trying to buy me" }] };
+  const r = R.readRegard(raw, rows, { you: "Vell", character: c, told: "You give them each a coin." });
+  const moved = R.weigh(c, rows, r, { day: 7, scene: "s1", turn: 3 });
+  check("§749: ⛔ one act, two people with opposite readings: regard records two different \"as they took it\" (done-when 3)",
+    lover.regard.log.at(-1).took === "you were looking after me" && cold.regard.log.at(-1).took === "you were trying to buy me" && lover.regard.log.at(-1).did === "served" && cold.regard.log.at(-1).did === "crossed" && moved.moves.length === 2, JSON.stringify([lover.regard.log.at(-1), cold.regard.log.at(-1)]));
+  check("§749: …the storyteller's line about them carries it, and someone who makes nothing of the character yet is judged as before",
+    / As they took it: you were trying to buy me\./.test(R.regardForGM(c, cold)) && !/What they make of/.test(R.regardAsk(c, [{ person: { id: "x", name: "Ned", met: 1 }, wants: [] }], { words: "w", told: "t" }).user));
 }
 
 /* ══════════ REPORT ══════════ */

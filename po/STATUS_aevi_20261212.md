@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–66; last 2026-12-16 22:45 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–66; last 2026-12-16 22:54 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,7 +71,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | @@PRROW@@ |
+| main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ⬜ Not yet seen live |
+| 2.40.9 | CCODE-960: what comes first (§30): the romance gate is called; a second kindness carried to the next day; a threat carried out is not a word kept | ⬜ Landed as S66 ended |
 | 2.40.8 | CCODE-946 to 952: one game tells a party's scene; arrivals; names once; the scene's own stored prompt; Recall | ⬜ Needs a party at a table (the live session's) |
 | 2.40.2, 2.40.5 | CCODE-945, 948: Last Gift | ⬜ Needs somebody newly dead and the craft; nobody here has it |
 | 2.40.1 | CCODE-944: the crafts on a phone, a list, and the wheel zoomed to your own people (P37) | ✅ S66, headless at 390 px on Maren's save: the list reads well; the wheel's names are about 9 px. ⬜ On a real phone |

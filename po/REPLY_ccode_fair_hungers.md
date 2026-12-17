@@ -68,3 +68,9 @@ Read after writing the above. N4 is my point 6, found separately. I take all ele
   - make the notables NPC records.
 - **Still Erik's:** the §5c ties (Choir, world clocks). Nothing in the file depends on them.
 
+## Erik on §5c and on where they are (12-17 13:50), done by Aevi
+
+- **§5c is ruled yes.** Each kind pushes one hunger arc, through `arcAffinities` on the records (the `arcs` block says why for each). The Choir can name a hunger but not the Sovereign behind it.
+- **They're everywhere and lovely.** That supersedes "regions without them have none": a region is known, half-known or unknown (`everywhere`). Lovely is the default, by the local idea of lovely; Hobb is the one plain exception, pending Erik.
+- For session (a), the generator places them in every region, and a region's knowledge level decides whether it gets a `folk` block.
+

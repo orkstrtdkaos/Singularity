@@ -94,7 +94,11 @@ A region where Fair Hungers are known carries a `folk` block, made by the genera
 - **The real one plays along.** It jokes about the town's paranoia, or points at someone else first.
 - **The most notorious one is plain.** Everyone was watching the pretty ones.
 
-Regions without them have none of this; the joke belongs to where the danger is.
+~~Regions without them have none of this; the joke belongs to where the danger is.~~ **Superseded (Erik 13:50: "you'll find these
+things all over the world and they are generally very attractive").** They are everywhere. What a region carries is what it *knows*:
+**known** (a `folk` block like this), **half-known** (a word and a cousin's story, no working tests), or **unknown** (no word, no
+defence, no joke; the most dangerous places to meet one). And lovely is the default, by the local idea of lovely
+(`fair_hungers.json` `everywhere` and `lovely`).
 
 ## 5b · What they're called (Erik, 08:04: "they can be called different things in different places and by what they're after")
 
@@ -122,6 +126,15 @@ trust, a name), one at a time, small and everywhere. Ties to make, each Erik's t
   them. The Choir knows, and considers it their fault or their failure; an arc either way.
 - **They feed the world clocks.** A Needling that eats unchecked is the old craving coming back, a small push on whichever world
   clock or ending runs on hunger and consumption. One that a player feeds another way, or turns, pushes it back a little.
+- **Ruled yes (Erik 13:50), with "it should make sense what the needling is pushing on in terms of the arcs".** Done in
+  `fair_hungers.json` `arcs`. Each kind pushes the hunger arc its hunger belongs to:
+  - trust and names push the Widening (the Unmet);
+  - coin pushes the Long Petition (the Hollow King);
+  - warmth pushes the Long Sleep (the Unbodied);
+  - memory pushes the Glare (the weakest fit, Erik to rule).
+
+  The push goes through `arcAffinities`: +1 while it feeds unchecked, and −1 if it's turned. A Needling is a mortal partway down a
+  Sovereign's road, not an agent: hungry and lying, never correct. The GM never says so.
 - **The notorious ones are legends.** The most notorious (the plain one, §5) belongs in the legend roster with `villain_escalation`
   beats, and like Halvex can be turned by a player and reconciled around the play.
 

@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "id": "fair_hungers",
  "kind": "content",
- "_note": "Content for po/SPEC_fair_hungers.md (Q53), authored by Aevi 2026-12-17 on Erik's word (13:41): 'write a needling legend, epic, or notable, w/e you choose to place in the world. use that one's template for when the world meets others, but we'll need to know the variables they can go by too, so you might need to make one of each kind'. NOT IN THE MANIFEST: nothing reads this until CCode's session (a) builds the hidden `hunger` block. Then the legend moves into lore/legends.json `figures`, the four notables become NPC records, and `kinds` + `naming` + `folk` feed the generator. Every `hunger` block is GM-only and never shown to the player. Choir and world-clock ties (spec §5c) are left out, pending Erik.",
+ "_note": "Content for po/SPEC_fair_hungers.md (Q53), authored by Aevi 2026-12-17 on Erik's word (13:41): 'write a needling legend, epic, or notable, w/e you choose to place in the world. use that one's template for when the world meets others, but we'll need to know the variables they can go by too, so you might need to make one of each kind'. NOT IN THE MANIFEST: nothing reads this until CCode's session (a) builds the hidden `hunger` block. Then the legend moves into lore/legends.json `figures`, the four notables become NPC records, and `kinds` + `naming` + `folk` feed the generator. Every `hunger` block is GM-only and never shown to the player. Choir and arc ties (spec §5c) ruled yes by Erik 13:50: 'it should make sense what the needling is pushing on in terms of the arcs'. Also 13:50: 'you'll find these things all over the world and they are generally very attractive'.",
  "principle": "A Fair Hunger is a person who wants something they can't stop wanting, and lies to get it. Trust is the food, doubt is the defence, the tells are fixed when it's made, and losing costs something without ending anything. Its mind reads the player through its hunger: what the player does is filtered through what it needs them to be (Erik 12:44).",
  "naming": {
   "_note": "The variables a Fair Hunger goes by. Who is speaking decides the word, so two towns can fear the same creature without knowing it. The generator picks by the speaker's place and kind.",
@@ -49,7 +49,9 @@
     "being trusted by someone who knows exactly what it is",
     "keeping a true tally, faithfully, for someone who asks it to"
    ],
-   "loss_costs": "a companion's or friend's trust in the player, broken by false proof (recoverable when the proof is shown false)"
+   "loss_costs": "a companion's or friend's trust in the player, broken by false proof (recoverable when the proof is shown false)",
+   "arc": "arc_the_widening",
+   "looks": "lovely, by the local idea of lovely"
   },
   "names": {
    "feeds": "names: the name itself, and with it what others call you by. A person who loses theirs is greeted as a stranger, even at home.",
@@ -77,7 +79,9 @@
     "a name freely given: a new one, made for it, that nobody else wears",
     "names of the forgotten, read aloud to it"
    ],
-   "loss_costs": "the character's name, as others know it (written into the record as gone; people must be re-met; the way back is someone who remembers)"
+   "loss_costs": "the character's name, as others know it (written into the record as gone; people must be re-met; the way back is someone who remembers)",
+   "arc": "arc_the_widening",
+   "looks": "lovely, by the local idea of lovely"
   },
   "memory": {
    "feeds": "memories, taken whole: usually one person the victim loves, gone from the mind as if never met.",
@@ -105,7 +109,9 @@
     "a memory freely told to it, not taken",
     "lost records nobody else remembers"
    ],
-   "loss_costs": "one memory, of one person (written into the record as gone, with a way back to find: someone else's account, a letter, the place it happened)"
+   "loss_costs": "one memory, of one person (written into the record as gone, with a way back to find: someone else's account, a letter, the place it happened)",
+   "arc": "arc_the_glare",
+   "looks": "lovely, by the local idea of lovely"
   },
   "coin": {
    "feeds": "owing. Coin is how it holds you; every debt to it is a thread it eats along. It needs you never to finish paying.",
@@ -133,7 +139,9 @@
     "a debt of honour that is never meant to be paid",
     "keeping the town's common chest, honestly"
    ],
-   "loss_costs": "a debt with teeth (the purse, a hold on property, a favour owed at a bad time)"
+   "loss_costs": "a debt with teeth (the purse, a hold on property, a favour owed at a bad time)",
+   "arc": "arc_the_long_petition",
+   "looks": "lovely, by the local idea of lovely"
   },
   "warmth": {
    "feeds": "warmth: comfort given and received, affection, the feeling of being held. Its victims stay polite and go cold.",
@@ -161,7 +169,9 @@
     "warmth given knowingly, a little at a time, by someone who can spare it",
     "tending the fires of a place everyone has left"
    ],
-   "loss_costs": "warmth between the player and a companion (bond drops; the way back is time and a shared hardship)"
+   "loss_costs": "warmth between the player and a companion (bond drops; the way back is time and a shared hardship)",
+   "arc": "arc_the_long_sleep",
+   "looks": "lovely, by the local idea of lovely"
   }
  },
  "legend": {
@@ -253,7 +263,15 @@
    ],
    "loss_costs": "a companion's trust (they were accused on false proof and the player believed it), plus the Settling's judgment against them; recoverable when the half is shown false",
    "turned_by_play": "If a player finds him and offers the trust instead of the fight, he is fed and stops luring them. Still a trust-leech: he may slip, may ask for more, the Table may hunt him, and Lowmarket may not forgive the player for walking with him."
-  }
+  },
+  "arcAffinities": [
+   {
+    "arcId": "arc_the_widening",
+    "dir": 1,
+    "weight": 2
+   }
+  ],
+  "wantArcId": "arc_the_widening"
  },
  "notables": [
   {
@@ -287,7 +305,15 @@
      ],
      "at": "help"
     }
-   }
+   },
+   "appearance": "Young-looking, dark-eyed, a soft voice made for reading aloud in the dark; ink on long fingers; the kind of handsome you'd trust with your letters.",
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_glare",
+     "dir": 1,
+     "weight": 1
+    }
+   ]
   },
   {
    "id": "corisande_of_the_glass_porch",
@@ -319,7 +345,15 @@
      ],
      "at": "help"
     }
-   }
+   },
+   "appearance": "Beautiful in the Veiled Reach's made way: a face as finished as a mask and warmer than one, silver-grey gown, a voice that says your name as if it were a gift.",
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_widening",
+     "dir": 1,
+     "weight": 1
+    }
+   ]
   },
   {
    "id": "master_quell",
@@ -351,7 +385,15 @@
      ],
      "at": "owe"
     }
-   }
+   },
+   "appearance": "Broad-shouldered and easy, a generous laugh, good teeth and a better coat; the best-looking man on his lane, and he dresses down so you'll like him for it.",
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_long_petition",
+     "dir": 1,
+     "weight": 1
+    }
+   ]
   },
   {
    "id": "the_quiet_mourner",
@@ -383,7 +425,15 @@
      ],
      "at": "help"
     }
-   }
+   },
+   "appearance": "Lovely in Wellspring's open way, a face that looks made to hold feeling, though nothing ever crosses it; dark hair loose, grey mourning shawl, still hands.",
+   "arcAffinities": [
+    {
+     "arcId": "arc_the_long_sleep",
+     "dir": 1,
+     "weight": 1
+    }
+   ]
   }
  ],
  "folk": {
@@ -431,6 +481,47 @@
    "false_alarms": "Most of it. A lovely new broker, Merrit, gets side-eyed by half the gallery and carries it with a little bitterness; a player who believes Merrit earns a friend in the market for it. Accusations without proof are rumour, open, under CLM.",
    "plays_along": "Hobb tuts about the paranoia, splits nothing with nobody, and is first to say the new broker's prices are too good.",
    "notorious": "the_other_half"
+  }
+ },
+ "everywhere": {
+  "_note": "Erik 13:50. Fair Hungers are found all over the world, in every region, at a low steady density (the generator places them like any NPC, as a person with a hidden block). What differs between regions is not whether they're there but what people know.",
+  "known": "a `folk` block: the names, the tests, the sayings, the joke, the false alarms (Lowmarket is the template)",
+  "half_known": "one word for them and a story about a cousin's town; no tests that work, and the wrong suspicions",
+  "unknown": "no word at all. No defence, no joke, no false alarms. These are the most dangerous places to meet one, and the places they go when a known town gets too careful."
+ },
+ "lovely": {
+  "_note": "Erik 07:45 and 13:50: incredibly, generally very attractive. Lovely is the default for every Fair Hunger, made or authored.",
+  "how": "Lovely by the local idea of lovely: in the Veiled Reach a beautiful made face, in Wellspring a face everyone's feeling plays across, in the Gearlands hands that are perfect at the work. The loveliness is part of the lure, and it's a little better than the place has a right to.",
+  "exception": "Hobb Tamsett, the Other Half, is plain on purpose: the most notorious one in a town that watches the pretty ones (spec §5). Erik to confirm."
+ },
+ "arcs": {
+  "_note": "Erik 13:50: what each kind pushes on has to make sense. Four of the greater arcs say 'something is very well fed by it': the hunger arcs, each feeding a Satiated Sovereign. A Fair Hunger is a mortal partway down one of those roads (the Sovereigns doc: 'the sins are the shape of the road, not the thing at the end of it'). It isn't an agent: an agent is CORRECT and believes it; a Needling is HUNGRY and knows it lies. So its feeding is a small, real push on that arc, through `arcAffinities` as legends have, and the GM never says so (never confirm a Sovereign).",
+  "rule": "Feeding unchecked: dir +1 on its kind's arc (notable weight 1, epic 2). Fed another way or turned (§4): dir -1, a small push back. Killed: nothing, since the hunger it served goes on.",
+  "by_kind": {
+   "trust": {
+    "arcId": "arc_the_widening",
+    "why": "It breaks faith between people who were close, and they never come back together: the partners who won't share a street. 'People who part do not meet again.' The Widening feeds the Unmet, who refused nearness, and that one is thin and recent, so Needlings are part of how it grows."
+   },
+   "names": {
+    "arcId": "arc_the_widening",
+    "why": "Someone without a name is greeted as a stranger at home, and letters to them go astray. 'Nobody is near anyone.'"
+   },
+   "coin": {
+    "arcId": "arc_the_long_petition",
+    "why": "It turns earners into borrowers and borrowers into supplicants who come back asking. 'People are asking for what they used to earn.' The Hollow King's court runs on asking."
+   },
+   "warmth": {
+    "arcId": "arc_the_long_sleep",
+    "why": "It eats exactly what the Unbodied starves for, what a body feels. Its victims go polite and cold, a little less in their bodies, and easier to talk out of them."
+   },
+   "memory": {
+    "arcId": "arc_the_glare",
+    "why": "It eats what people keep inside. A town that has lost its memories has nothing kept and lives entirely in public. 'Nobody remembers what it was to have an inside.' The weakest fit of the five: Erik to rule."
+   }
+  },
+  "choir": {
+   "names_the_hunger": "The Abyssal Choir names a Fair Hunger's hunger out loud at the Appetite Halls, so a suspect brought there gives up its `satisfied_by` (a way to find the door in §4). The Choir can name the hunger, not the Sovereign behind its road.",
+   "origin": "Some Fair Hungers are people the Choir named who couldn't bear the naming, and the hunger became the whole of them. The Choir knows, and holds it as their failure. Not all of them, and never stated for one in particular."
   }
  }
 }

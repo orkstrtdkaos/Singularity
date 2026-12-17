@@ -909,7 +909,11 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // ⛔ SNG-634 C4 — THE POWERS TAKE A VERB. One each, rotated by the day so the pass is reproducible, and
   // every consequence lands on `character.powerState` rather than on the shared record: the Gralloch grows
   // in YOUR world because YOUR Tollmen went on paying it. ⚠️ A broken power takes no verb at all.
-  const powersPass = powerPass(character, { content, rules: content?.rules || null, day: currentDay });
+  // ⛔ CCODE-1110 (Aevi's P55): ONE PASS A DAY. The tick runs on every screen the play draws, an open with no turn among them, and the pass ran each time: the same
+  //  day's verbs credited again and again, so a power's wins moved on an unchanged day (Vell: 2 → 1, `lastVerbDay` 5 throughout, four opens and no turn). It was the
+  //  day re-run, not the world moving on. The day's pass is taken once; the world's own clock (`runGenerationTurn`) still moves by real time.
+  const powersPass = ws.powersPassDay === currentDay ? [] : powerPass(character, { content, rules: content?.rules || null, day: currentDay });
+  ws.powersPassDay = currentDay;
   // ✅ AEVI'S 09-29 TAIL ITEM 4 — A POWER TAKES AN ARCH, AND LETS IT GO BY ITS TEMPER.
   // ⛔ THE VERB IS THE TRIGGER: when `seize_arch` comes up in a power's own rotation and it stands on an unheld arch of
   // the Lattice's laying, it takes it. ⚠️ No power carries the verb yet — Aevi's note says the generator may give it to

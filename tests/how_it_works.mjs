@@ -49721,6 +49721,22 @@ console.log("\n── §744 · a suite that ran out of memory says so (CCODE-110
   check("§744: …and says so in both ways of running, plainly, with what it needs", (R.match(/process\.stdout\.write\(memoryLine\(name\)\)/g) || []).length === 2 && /RAN OUT OF MEMORY \(its ceiling here is \$\{HEAP_MB\} MB\)\. Nothing in it failed; it couldn't finish\./.test(R));
 }
 
+/* ═════ §745 — THE POWERS TAKE ONE PASS A DAY (CCODE-1110; Aevi's P55) ═════
+ * The world tick runs on every screen the play draws, an open with no turn among them, and the powers' pass ran each time: the same day's verbs credited again,
+ * so a power's wins moved on an unchanged day. It was the day re-run, not the world moving on. */
+console.log("\n── §745 · the powers take one pass a day (CCODE-1110) ──");
+{
+  const { loadContentHeadless: lch745 } = await import("./headless_content.mjs");
+  const C745 = await lch745(), WT745 = await import("../engine/worldtick.js");
+  const c = { id: "c745", name: "Ro", actionCount: 1, currentLocationId: C745.startingLocation || "millbrook", npcRegistry: {}, quests: [], abilities: [], inventory: [] };
+  const tick = (day) => WT745.runWorldTick({ character: c, content: C745, currentDay: day, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.5 });
+  await tick(5); const once = JSON.stringify(c.powerState || {});
+  await tick(5); await tick(5); const thrice = JSON.stringify(c.powerState || {});
+  check("§745: ⛔ the same day's tick, drawn again and again, leaves the powers as the first one did", once !== "{}" && once === thrice && c.worldState.powersPassDay === 5, `${once.length} vs ${thrice.length}`);
+  await tick(6);
+  check("§745: …and the next day takes its own pass", c.worldState.powersPassDay === 6 && Object.values(c.powerState).some(s => s?.lastVerbDay === 6));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

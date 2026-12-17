@@ -928,10 +928,22 @@
             "cost": "your own need to know what troubles her",
             "big": true,
             "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)"
+          },
+          {
+            "day": 6,
+            "scene": "8:6",
+            "turn": 12,
+            "did": "served",
+            "by": 0,
+            "how": "you held still and listened until the dark gave up its shape, and her arm settled",
+            "want": "Whatever she plainly needs here: to feel steady and keep her pace while something below stays undecided",
+            "from": "mind",
+            "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)"
           }
         ],
         "days": [
-          5
+          5,
+          6
         ],
         "big": 5,
         "strain": {
@@ -13133,72 +13145,47 @@
   ],
   "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Thinning%20%E2%80%94%20Stone%20overhang%20on%20the%20switchback%20descent%2C%20evening%20of%20day%20five%2C%20cold%20and%20dry%2C%20melt-water%20audible%20below.%20Cevaine%20sits%20shoulder%20to%20shoulder%20with%20a%20strong%20young%20man%20with%20a%20bit%20of%20Fae%20look%20on%20the%20stone%20bench%2C%20palm%20turned%20up%20under%20their%20wrist.%20The%20strong%20young%20man%20with%20a%20bit%20of%20Fae%20look%3A%20curly%20medium%20length%20dark%20auburn%20hair%20-%20wild%2C%20yet%20kind%20eys%2C%20ful%20of%20michief.%20Black%20shadow%20cat%20creature.%20Cevaine%3A%20Sentinel%20of%20the%20released%20veil%2C%20lattice-trained%20order-reader%2C%20aged%2028%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=36380&nologo=true",
   "personalArc": {
-    "id": "the-document-and-the-ditch",
-    "name": "The Document and the Ditch",
-    "arcId": "splarf_personal_arc",
+    "id": "the-countersign",
+    "name": "The Countersign",
+    "arcId": "splarf_2_personal_arc",
     "boundToCharacter": "Splarf",
     "boundToPlayer": "player-s9z9u1",
     "region": "valley",
     "tier": "personal",
-    "premise": "A pass-raised mender who survived on his hands discovers that the erasure of his family was a single page — and that page has a name, a seal, and a clerk who signed it — and must decide whether understanding that fact is enough, or whether understanding demands an answer.",
-    "stakes": "To know exactly how a family becomes a line in a ledger — and whether that knowledge becomes repair, or ruin, or something the law has no category for.",
+    "premise": "The page that erased Crestfall Notch carries a name, a seal, and the hand of a clerk who signed it knowing what it cost. Splarf has the words now. What he doesn't have is the clerk, who has been quietly reassigned along the Plateau road and has begun answering letters from the valley in a handwriting that trembles.",
+    "stakes": "To learn whether a signed page can be unsigned, whether the clerk will admit the signing was a choice, and whether Hoss will ever read anything Splarf sends her. Each answer costs something that cannot be mended with a wrench.",
     "legendNpc": {
-      "name": "Hoss",
-      "role": "the mending woman who took him in, who packed without a word, who is somewhere downhill and has not asked him to fix thi"
+      "name": "Oriel Vance-Halloway",
+      "role": "the Plateau clerk who sealed the Notch claim, now remorseful and hiding behind procedure"
     },
-    "legend": "hoss",
+    "legend": "oriel-vance-halloway",
     "stages": [
       {
         "id": "s1",
-        "objective": "the claim on paper — somewhere in the Thinning's traffic of displaced knowledge and guild-adjacent record-runners, the acoustic-rights filing that named Crestfall Notch has been copied, cited, or carr",
+        "objective": "The Messenger carries a sealed reply from the Plateau road, and the seal is the same one from the Notch page. Someone is answering a letter Splarf never sent.",
         "anchors": [
           {
             "kind": "location",
-            "id": "the_thinning",
-            "name": "The Thinning"
-          },
-          {
-            "kind": "people",
-            "id": "hourkeeper",
-            "name": "hourkeeper"
-          },
-          {
-            "kind": "people",
-            "id": "churnfolk",
-            "name": "churnfolk"
+            "id": "the_crossing",
+            "name": "The Crossing"
           }
         ]
       },
       {
         "id": "s2",
-        "objective": "the clerk with the seal — the enginewright and hourkeeper networks know who processes Plateau light-law filings; someone certified that the tone-guild's ancestral acoustic claim met the statutory thre",
+        "objective": "Splarf follows the clerk's trail down the long valley to Longshore, where the Waystation Caretaker keeps the ledgers of every claim filed in the pass. The clerk's reassignment is written there, in the margin, in the same hand.",
         "anchors": [
           {
-            "kind": "people",
-            "id": "enginewright",
-            "name": "enginewright"
-          },
-          {
-            "kind": "people",
-            "id": "hourkeeper",
-            "name": "hourkeeper"
+            "kind": "location",
+            "id": "longshore",
+            "name": "Longshore"
           }
         ]
       },
       {
         "id": "s3",
-        "objective": "what gets written back — armed with the document, the clerk, and two years of circuit-knowledge about how common-right traditions actually function for the numinous and churnfolk of the lower pass, Sp",
+        "objective": "At The Thinning, where the clerk has taken a post, Splarf must decide what to do with a man who can finally be asked why. Cevaine, who knows the valley's oldest claims, waits to see which answer he chooses.",
         "anchors": [
-          {
-            "kind": "people",
-            "id": "numinous",
-            "name": "numinous"
-          },
-          {
-            "kind": "people",
-            "id": "churnfolk",
-            "name": "churnfolk"
-          },
           {
             "kind": "location",
             "id": "the_thinning",
@@ -13208,80 +13195,33 @@
       }
     ],
     "routes": {
-      "repair": "Use the document as a tool, not a weapon — the common-right traditions Splarf has assembled across two years of circuit questions are enough to file a counter-claim; it will be slow, inglorious, and m",
-      "answer": "The clerk signed because the filing was technically correct and no one from the pass appeared to contest it — because pass families do not know the process exists until it is already done. Splarf make",
-      "name": "The document is valid. The clerk acted legally. The tone-guild's claim is real, correctly filed, and the law as written does not reach Hoss's case. Splarf has learned exactly how a family gets erased "
+      "write": "Write back: take the clerk's remorse and draft a countersign, a formal reply that names the Notch families as they were and asks the Heights guild to hear it. It is slow, legal, and may never be read, but it puts ink where the erasure was.",
+      "face": "Face the clerk: walk into The Thinning and make him say aloud that the sealing was his choice and not the guild's order. Splarf gets the admission he came for and nothing else that can be written down.",
+      "let-stand": "Let the page stand: accept that some decisions cannot be undone and turn back up the circuit with the sealed reply in your pack. The Notch stays lost on paper, but you carry the knowledge of exactly who lost it and can stop asking."
     },
     "outcomes": [
       {
-        "id": "repair",
-        "name": "Repair",
-        "effects": [
-          {
-            "type": "disposition",
-            "people": "churnfolk",
-            "delta": 2
-          },
-          {
-            "type": "disposition",
-            "people": "hourkeeper",
-            "delta": 1
-          },
-          {
-            "type": "codex_fact",
-            "text": "A counter-claim under lower-pass common-right tradition was filed against the Heights tone-guild's acoustic-rights assertion over Crestfall Notch — the first such filing in the Plateau light-law…",
-            "secret": false
-          }
-        ]
+        "id": "write",
+        "name": "Write",
+        "effects": []
       },
       {
-        "id": "answer",
-        "name": "Answer",
-        "effects": [
-          {
-            "type": "disposition",
-            "people": "numinous",
-            "delta": 2
-          },
-          {
-            "type": "disposition",
-            "people": "churnfolk",
-            "delta": 2
-          },
-          {
-            "type": "disposition",
-            "people": "enginewright",
-            "delta": -1
-          }
-        ]
+        "id": "face",
+        "name": "Face",
+        "effects": []
       },
       {
-        "id": "name",
-        "name": "Name",
-        "effects": [
-          {
-            "type": "disposition",
-            "people": "hourkeeper",
-            "delta": 1
-          },
-          {
-            "type": "xp",
-            "amount": 80
-          },
-          {
-            "type": "codex_fact",
-            "text": "Splarf found the document, found the clerk, and found that the erasure of Hoss's family was legal, clean, and complete. He returned to Hoss and told her the full shape of it. What she said back is…",
-            "secret": false
-          }
-        ]
+        "id": "let-stand",
+        "name": "Let Stand",
+        "effects": []
       }
     ],
     "structured": true,
     "source": "personal",
-    "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
+    "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797532324608,
-  "rev": 462,
+  "updatedAt": 1797532334918,
+  "rev": 465,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16705,7 +16645,8 @@
         "turns": 1,
         "costed": 1,
         "plain": 3628,
-        "kept": 77879
+        "kept": 77879,
+        "checked": 1
       }
     }
   },
@@ -16718,15 +16659,15 @@
     },
     "n": 12,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 9,
-    "asked": 9,
+    "beats": 10,
+    "asked": 10,
     "failed": 0,
-    "ms": 16177,
-    "read": 9114,
-    "wrote": 810,
+    "ms": 17620,
+    "read": 10632,
+    "wrote": 920,
     "up": 0,
     "down": 2,
-    "held": 5,
+    "held": 6,
     "talk": 1,
     "moves": [
       {
@@ -16817,6 +16758,18 @@
         "held": "devotion takes ten days of knowing each other (4 so far), and help on four different days (1 so far)",
         "from": "mind",
         "cost": "your own need to know what troubles her"
+      },
+      {
+        "day": 6,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "Whatever she plainly needs here: to feel steady and keep her pace while something below stays undecided",
+        "how": "you held still and listened until the dark gave up its shape, and her arm settled",
+        "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -17361,15 +17314,15 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 11,
+    "asked": 12,
     "failed": 0,
-    "ms": 11965,
-    "read": 24385,
-    "wrote": 305,
+    "ms": 13297,
+    "read": 28360,
+    "wrote": 368,
     "against": 0,
     "out": 1,
     "untold": 0,
-    "dropped": 0,
+    "dropped": 1,
     "log": [
       {
         "day": 6,
@@ -17383,7 +17336,14 @@
         "told": true
       }
     ],
-    "refused": []
+    "refused": [
+      {
+        "day": 6,
+        "kind": "new",
+        "words": "Something below the overhang moves upright through the trees along the switchback, pausing where the path bends",
+        "why": "those words aren't in the telling"
+      }
+    ]
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
@@ -17587,11 +17547,15 @@
       "opened: Something moving at the forest's edge below",
       "opened: Cevaine's unspoken answer to what Splarf said"
     ],
-    "at": "2026-12-17T18:32:04.593Z",
-    "nextArc": {
-      "for": "splarf_personal_arc",
-      "tries": 1,
-      "at": 1797532324593
+    "at": "2026-12-17T18:32:04.593Z"
+  },
+  "personalArcsPast": [
+    {
+      "id": "splarf_personal_arc",
+      "name": "The Document and the Ditch",
+      "ending": "Repair",
+      "said": "A pass-raised mender who survived on his hands discovers that the erasure of his family was a single page — and that page has a name, a seal, and a clerk who signed it — and must decide whether understanding that fact is enough, or whether understanding demands an answer.",
+      "day": 6
     }
-  }
+  ]
 }

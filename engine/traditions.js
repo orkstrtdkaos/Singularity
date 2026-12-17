@@ -424,6 +424,22 @@ export function reconcileStartingAbilities(earnedIds = [], domains = {}, catalog
   return { abilities: [...earned, ...(grantedFromPrimary ? [grantedFromPrimary] : [])], grantedFromPrimary, grandfathered };
 }
 
+/** ⛔ CCODE-939 (Aevi's P57; Erik, 12-16: "both doors start at two counted crafts"). THE OPENING STARTS WHERE THE OTHER DOOR DOES. Its four problems each teach a
+ *  craft, and depending on the way through, from none to four of them took room: "3 of 2 learned crafts… at capacity" on a level-1 sheet, half the time.
+ *  A craft that is the character's by right (`free`) takes no room and is never touched. Of the rest, `cap` are kept, in this order: their own people's craft
+ *  first (a wright knows something wright, SNG-068A), then what they did outside their people's craft (it can't be learned any other way), then the others, each
+ *  in the order the day taught them. `left`: crafts of their own peoples not kept, which they can learn when there is room; `faded`: ones outside them not kept.
+ *  Pure. Returns `{ abilities, left, faded }`, `abilities` in the order they came. */
+export function withinTheStartingCap({ abilities = [], grantedFromPrimary = null, grandfathered = [] } = {}, { free = new Set(), cap = 2, primary = null, catalog = {}, index } = {}) {
+  const counted = abilities.filter(id => !free.has(id));
+  if (counted.length <= cap) return { abilities: [...abilities], left: [], faded: [] };
+  const outside = new Set(grandfathered), own = (id) => id === grantedFromPrimary || (primary && index && traditionOf(catalog[id], index) === primary);
+  const first = counted.find(own) || null;
+  const order = [first, ...counted.filter(id => id !== first && outside.has(id)), ...counted.filter(id => id !== first && !outside.has(id))].filter(Boolean);
+  const keep = new Set(order.slice(0, cap)), gone = order.slice(cap);
+  return { abilities: abilities.filter(id => free.has(id) || keep.has(id)), left: gone.filter(id => !outside.has(id)), faded: gone.filter(id => outside.has(id)) };
+}
+
 /** SNG-059 migration: infer a legacy character's domains from the traditions of the abilities they
  *  already hold. Most-represented tradition → primary; next distinct → secondary; a ring-neighbour
  *  of the secondary (if held) → tertiary. Folk-only characters get no domain (stay open). Nobody

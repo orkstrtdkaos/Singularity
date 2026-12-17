@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.61",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The opening starts you at two crafts",
+          "summary": "A character made by playing the opening could start with more crafts than a new character has room for, and could learn nothing new until a later level. Both ways of making a character now start with two, and the opening tells you which craft you can learn later."
+        }
+      ]
+    },
+    {
       "version": "2.39.60",
       "date": "2026-12-17",
       "entries": [

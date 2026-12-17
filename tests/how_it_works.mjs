@@ -47128,6 +47128,49 @@ console.log("\n── §622 · the character is \"you\" (CCODE-938) ──");
     && (A.match(/toldToYou\(/g) || []).length === 1 && !/toldToYou/.test(A.slice(A.indexOf("async function landRound("), A.indexOf("async function landRound(") + 3000)));
 }
 
+/* ═════ §623 — THE OPENING STARTS WHERE THE OTHER DOOR DOES: TWO COUNTED CRAFTS (CCODE-939, Aevi's P57; Erik, 12-16) ═════
+ * "No skill points yet · 3 of 2 learned crafts, and 4 more that take no room — at capacity", on a level-1 character made through the Thin Place. The describe
+ * door starts at 2 of 2. The opening's four problems each teach a craft, and across every way through all three openings (768) from none to four of them took room,
+ * three on about half. Erik: both doors start at two. What is the character's by right takes no room and is never touched; of the rest two are kept, their own
+ * people's craft first, then what they did outside it (it can't be learned any other way), then the others in the order the day taught them. The player is told. */
+console.log("\n── §623 · the opening starts at two counted crafts, as the other door does (CCODE-939) ──");
+{
+  const T = await import("../engine/traditions.js"), PG = await import("../engine/progression.js"), A = rd("app.js");
+  const { loadContentHeadless: lch623 } = await import("./headless_content.mjs"), K = await lch623(), idx = K.traditionIndex;
+  const cap = (r, o) => T.withinTheStartingCap(r, { cap: 2, catalog: K.abilities, index: idx, ...o });
+  const four = cap({ abilities: ["a", "b", "c", "d"], grantedFromPrimary: "d", grandfathered: ["c"] }, { free: new Set(["a"]) });
+  check("§623: ⛔ of four, one by right and three that take room: the free one stays, then their people's craft, then the one from outside it; the other is left within reach",
+    JSON.stringify(four) === JSON.stringify({ abilities: ["a", "c", "d"], left: ["b"], faded: [] }), JSON.stringify(four));
+  const two = { abilities: ["x", "y", "z"], grantedFromPrimary: null, grandfathered: ["x", "y", "z"] };
+  check("§623: …two or fewer that take room are left as they are, and one from outside their peoples that isn't kept fades, and says so",
+    JSON.stringify(cap({ abilities: ["a", "b"], grandfathered: [] })) === JSON.stringify({ abilities: ["a", "b"], left: [], faded: [] }) && JSON.stringify(cap(two)) === JSON.stringify({ abilities: ["x", "y"], left: [], faded: ["z"] }));
+  let worst = 0, routes = 0, lost = 0, own = 0;
+  for (const o of K.prologue.openings) {
+    const walk = (i, tags, granted) => {
+      if (i === o.problems.length) {
+        const domains = T.crystallizeDomains(tags, idx); if (!domains) return;
+        const r = T.reconcileStartingAbilities(granted, domains, K.abilities, idx);
+        for (const lean of ["mental", "physical", "practical", "social"]) {
+          const free = new Set(PG.nativeGrantIdsFor({ domains, attributes: { mental: 1, physical: 1, practical: 1, social: 1, [lean]: 2 } }, K.rules, idx));
+          const got = cap(r, { free, primary: domains.primary }), counted = got.abilities.filter(id => !free.has(id));
+          routes++; worst = Math.max(worst, counted.length);
+          if (r.abilities.some(id => free.has(id) && !got.abilities.includes(id))) lost++;
+          if (r.abilities.filter(id => !free.has(id)).length > 2 && r.abilities.some(id => !free.has(id) && T.traditionOf(K.abilities[id], idx) === domains.primary) && !counted.some(id => T.traditionOf(K.abilities[id], idx) === domains.primary)) own++;
+        }
+        return;
+      }
+      for (const p of o.problems[i].paths) walk(i + 1, p.tradition ? { ...tags, [p.tradition]: (tags[p.tradition] || 0) + 1 } : tags, p.grantsAbility && !granted.includes(p.grantsAbility) ? [...granted, p.grantsAbility] : granted);
+    };
+    walk(0, {}, []);
+  }
+  check("§623: ⛔ every way through every opening, at every lean, starts at two counted crafts or fewer; nothing theirs by right is taken; their own people's craft is never the one left",
+    routes >= 3000 && worst === 2 && lost === 0 && own === 0, JSON.stringify({ routes, worst, lost, own }));
+  const fin = A.slice(A.indexOf("  function finishPrologue() {"), A.indexOf("  /* ═════ O1 · THE FILM PLAYS"));
+  check("§623: the opening's end caps them with what the other door uses (`maxAbilities`), counts free what the character is given by right, and tells the player what was left",
+    /withinTheStartingCap\(reconciled, \{ free: free939, cap: maxAbilities\(\), primary: state\.domains\?\.primary \|\| null,/.test(fin) && /const free939 = new Set\(nativeGrantIdsFor\(\{ domains: state\.domains, attributes: state\.attrs,/.test(fin)
+    && /your first day taught you more than you can carry yet/.test(fin) && /fades, as a first day's luck does/.test(fin) && /const grandfathered = reconciled\.grandfathered\.filter\(id => abilities\.includes\(id\)\);/.test(fin));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

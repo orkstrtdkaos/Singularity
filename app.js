@@ -104,7 +104,7 @@ import { localLayoutFor, localFrame, localModel, paintLocalMap, enlargementFor, 
 import { bakeEarthRGB, earthCityLights, EARTH_BAKE } from "./engine/earth.js";   // ⛔ SNG-680: the first world the film shows IS Earth   // SNG-409 §4: a pole must never read as a town   // SNG-390: the globe, read-only
 import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels, placesUnder } from "./engine/worldmap.js";
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
-import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
+import { STATION_CEILING, traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, withinTheStartingCap, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { applyLadderGrants, applyLadderBonuses, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll, novelShare } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.60";
+const APP_VERSION = "2.39.61";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12465,8 +12465,11 @@ function renderCreate() {
    *  GRANDFATHERED explicitly and the player is told; and the character is granted at least one
    *  ability from their CONFIRMED PRIMARY (a wright must know something wright). */
   function finishPrologue() {
-    const { abilities, grantedFromPrimary, grandfathered } = reconcileStartingAbilities(
-      state.prologue.granted || [], state.domains, CONTENT.abilities, CONTENT.traditionIndex);
+    const reconciled = reconcileStartingAbilities(state.prologue.granted || [], state.domains, CONTENT.abilities, CONTENT.traditionIndex), { grantedFromPrimary } = reconciled;
+    // ⛔ CCODE-939 (P57): the opening starts where the other door does, at two counted crafts; what is the character's by right takes no room
+    const free939 = new Set(nativeGrantIdsFor({ domains: state.domains, attributes: state.attrs, nativeTradition: state.nativeTradition, origin: state.origin }, CONTENT.rules, CONTENT.traditionIndex));
+    const { abilities, left: left939, faded: faded939 } = withinTheStartingCap(reconciled, { free: free939, cap: maxAbilities(), primary: state.domains?.primary || null, catalog: CONTENT.abilities, index: CONTENT.traditionIndex });
+    const grandfathered = reconciled.grandfathered.filter(id => abilities.includes(id));
     state.abilities = abilities;
     // a light bio seeded from the opening so the GM has grounding
     const o = opening();
@@ -12477,6 +12480,9 @@ function renderCreate() {
     const notes = [];
     if (grantedFromPrimary) notes.push(`your people's craft is yours: you begin knowing ${CONTENT.abilities[grantedFromPrimary].name}`);
     if (grandfathered.length) notes.push(`what you did in the fire stays with you, though it is not your people's craft: ${grandfathered.map(id => CONTENT.abilities[id].name).join(", ")}`);
+    const said939 = (ids) => ids.map(id => CONTENT.abilities[id].name).join(", ").replace(/, ([^,]*)$/, " and $1");
+    if (left939.length) notes.push(`your first day taught you more than you can carry yet: ${said939(left939)} ${left939.length === 1 ? "stays" : "stay"} within reach, your people's to teach, and you can learn ${left939.length === 1 ? "it" : "them"} when you have room`);
+    if (faded939.length) notes.push(`what you did in the fire with ${said939(faded939)} fades, as a first day's luck does`);
     state._prologueReconcileNote = notes.length ? notes.join("; ") + "." : null;
     finish(bio);
   }

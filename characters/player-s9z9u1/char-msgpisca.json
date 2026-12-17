@@ -833,7 +833,11 @@
       "startedAt": "2026-12-17T18:36:01.219Z",
       "startedWorldDay": 170,
       "stageStartedAt": 93,
-      "takenUpAt": 93
+      "takenUpAt": 93,
+      "livedAskedAt": 93,
+      "lived": {
+        "s1": "You took the voided ledger assignment from the messenger at dawn on day three and learned that the sender across the veil was fading, the crossing having drained them."
+      }
     }
   ],
   "npcRegistry": {
@@ -13297,8 +13301,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797532561237,
-  "rev": 467,
+  "updatedAt": 1797532568853,
+  "rev": 470,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -16770,7 +16774,7 @@
         "costed": 2,
         "plain": 8550,
         "kept": 77879,
-        "checked": 1,
+        "checked": 2,
         "read": 77879,
         "midCosted": 1
       }
@@ -16788,12 +16792,12 @@
     },
     "n": 13,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 10,
-    "asked": 10,
+    "beats": 11,
+    "asked": 11,
     "failed": 0,
-    "ms": 17620,
-    "read": 10632,
-    "wrote": 920,
+    "ms": 18785,
+    "read": 12089,
+    "wrote": 976,
     "up": 0,
     "down": 2,
     "held": 6,
@@ -17449,11 +17453,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 12,
+    "asked": 13,
     "failed": 0,
-    "ms": 13297,
-    "read": 28360,
-    "wrote": 368,
+    "ms": 14466,
+    "read": 32566,
+    "wrote": 386,
     "against": 0,
     "out": 1,
     "untold": 0,

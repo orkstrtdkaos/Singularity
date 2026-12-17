@@ -44,6 +44,14 @@
   },
   {
    "do": "click",
+   "text": "Later",
+   "role": "button",
+   "exact": true,
+   "optional": true,
+   "seat": "vell"
+  },
+  {
+   "do": "click",
    "text": "Dismiss",
    "seat": "usnea"
   },
@@ -66,6 +74,14 @@
   },
   {
    "do": "click",
+   "text": "Later",
+   "role": "button",
+   "exact": true,
+   "optional": true,
+   "seat": "usnea"
+  },
+  {
+   "do": "click",
    "text": "Dismiss",
    "seat": "silas"
   },
@@ -84,6 +100,14 @@
   {
    "do": "wait",
    "ms": 3000,
+   "seat": "silas"
+  },
+  {
+   "do": "click",
+   "text": "Later",
+   "role": "button",
+   "exact": true,
+   "optional": true,
    "seat": "silas"
   },
   {

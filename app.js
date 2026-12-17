@@ -20,8 +20,8 @@ import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
 import { gmTurn, gmRound, tierParts, sectionsOf, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
-import { composeBattle, battleWords, inLooks, lookAtBattle, lookAtMoment } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
+import { composeBattle, battleWords, inLooks, lookAtBattle, lookAtMoment, lookAtFigure } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, personFig, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -76,7 +76,7 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall, mannerOf} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, momentWithLikeness, momentFromRefs, whoIsInIt, someoneYoung, artworkStyle, getArtMode, storedArtMode, servicedURL, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid, setHeadsTall, mannerOf} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.41.4";
+const APP_VERSION = "2.42.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2075,7 +2075,7 @@ const _lookingAtMoments = new Set();
 /** ⛔ CCODE-985 (§25's rule 5 for moments, Aevi's §34.3 point 8): SOMEBODY LOOKS AT A MOMENT ONCE. Does it show what the moment's own words say, and, when it was
  *  drawn from the character's reference, is it them (the reference is sent beside it)? When not, it is drawn ONE more time and that one is looked at too. Both
  *  are kept, as a fight keeps both (CCODE-198), and the one the look preferred is what the telling shows. Not waited for. */
-async function lookOverMoment(turn, { url, words, likeness = null, moment, ratingLevel = 2, isMinor = false }) {
+async function lookOverMoment(turn, { url, words, likeness = null, faces = false, moment, ratingLevel = 2, isMinor = false }) {
   const me = character; if (!url || !moment || !imagesEnabled() || _lookingAtMoments.has(url)) return;
   _lookingAtMoments.add(url);
   try {
@@ -2084,7 +2084,7 @@ async function lookOverMoment(turn, { url, words, likeness = null, moment, ratin
     const saw = await lookAtMoment(first, words, { ref }); if (!saw || character !== me) return;
     const g = (me.gallery || []).find(x => x.url === url); if (g) g.looked = saw.ok ? "yes" : saw.why;
     if (!saw.ok) {
-      const again = likeness ? momentWithLikeness(words, me, { ref: likeness, seedKey: `${moment.id}:2`, ratingLevel, isMinor }) : null;
+      const again = faces ? momentFromRefs(words, me, { mine: likeness, seedKey: `${moment.id}:2`, ratingLevel, isMinor }) : null;   // CCODE-986: from the same references
       const two = again?.url || ensureImage({ id: `${moment.id}-2`, prompt: moment.prompt }, "moment", { ratingLevel, isMinor, field: "image" });
       const small = two ? await smallPicture(two) : null, then = small ? await lookAtMoment(small, words, { ref }) : null;
       if (small && character === me) {
@@ -2097,6 +2097,26 @@ async function lookOverMoment(turn, { url, words, likeness = null, moment, ratin
     }
     if (character === me) saveCharacter(me);
   } catch (err) { console.warn("[moment] not looked over:", err?.message); } finally { _lookingAtMoments.delete(url); }
+}
+
+const _keepingFigure = new Set();
+/** ⛔ CCODE-986 (§25c): A REFERENCE KEEPS ITSELF for everybody who isn't the player: the first good figure of them, made from their portrait the way the
+ *  player's is, and looked at beside it (one person, the whole body, the same face). Two tries at most; nobody looking keeps the first. None good, and this
+ *  portrait isn't tried again; a new portrait is. Made on first need, when a moment names them, and kept for every moment after. Never a child. */
+async function keepFigureOf(person) {
+  const me = character; if (!person?.id || !person.image || !imagesEnabled() || _keepingFigure.has(person.id)) return;
+  const l = person.refPicture || {}; if ((l.figure && l.from === person.image) || l.triedFrom === person.image) return;
+  const fig = personFig(person); if (!fig || !sheetURL("sheet", fig, 1, person.image)) return;   // a child, or nothing to draw it from
+  _keepingFigure.add(person.id);
+  try {
+    const face = await smallPicture(String(person.image).split("#")[0]);
+    for (const go of [1, 2]) {
+      const url = sheetURL("sheet", fig, go, person.image), got = url ? await askSheet(url) : { why: "nothing to draw it from" }; if (got.why || character !== me) break;
+      const small = await smallPicture(url), saw = small && face ? await lookAtFigure(small, face) : null;
+      if (!saw || saw.ok) { person.refPicture = { figure: withKey(url, got.key), from: person.image, at: absoluteWorldDay(), looked: saw ? "yes" : "not looked at" }; saveCharacter(me); return; }
+    }
+    if (character === me) { person.refPicture = { ...l, triedFrom: person.image }; saveCharacter(me); }
+  } catch (err) { console.warn("[figure] not kept:", err?.message); } finally { _keepingFigure.delete(person.id); }
 }
 
 const _lookingOver = new Set();
@@ -14199,7 +14219,8 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       const young845 = !medium357 && someoneYoung(`${moment.prompt} ${result.turn.sceneSummary || ""}`, character);
       // ⛔ CCODE-845 (§25c): a moment the player is in is drawn from their own reference picture, when they have one, so it is their face and not a new guess at it
       const ref845 = !medium357 && hasFeature(profile, "likeness") ? likenessRef(character) : null;
-      const drawn845 = ref845 ? momentWithLikeness(said845 || moment.prompt, character, { ref: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
+      // ⛔ CCODE-986 (§25c): drawn from everybody's kept reference, four at most: the character's, then the people the words name, in the order they name them
+      const faces986 = !medium357 && hasFeature(profile, "likeness"), drawn845 = faces986 ? momentFromRefs(said845 || moment.prompt, character, { mine: ref845, seedKey: moment.id, ratingLevel: viewerRatingLevel(), isMinor: young845 }) : null;
       const url = drawn845?.url || ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: young845, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
       if (url) {
         result.turn.momentArt = url;
@@ -14211,7 +14232,8 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
           caption: medium357 ? `${character.name}'s ${medium357}` : (result.turn.sceneSummary || "").slice(0, 90), worldDay: absoluteWorldDay() });
         saveCharacter(character);
         // ⛔ CCODE-985: somebody looks at it, not waited for. A thing the character made is of what they made, and isn't judged
-        if (!medium357) lookOverMoment(result.turn, { url, words: said845 || moment.prompt, likeness: drawn845?.url ? ref845 : null, moment, ratingLevel: viewerRatingLevel(), isMinor: young845 });
+        if (!medium357) lookOverMoment(result.turn, { url, words: said845 || moment.prompt, likeness: drawn845?.refs?.some(r => r.who === "you") ? ref845 : null, faces: !!drawn845?.url, moment, ratingLevel: viewerRatingLevel(), isMinor: young845 });
+        if (faces986) for (const p of whoIsInIt(said845 || moment.prompt, character)) keepFigureOf(p);   // ⛔ CCODE-986: whoever has none yet gets one, for every moment after
       }
     } catch (err) { console.warn("[art] moment art skipped:", err?.message); }
   }

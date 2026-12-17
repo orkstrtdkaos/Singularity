@@ -48787,9 +48787,48 @@ console.log("\n── §670 · a moment is looked at (CCODE-985) ──");
   check("§670: ⛔ it has its own place in the list of calls and on the at-work line",
     /"moment-check": "claude-haiku-5-5"/.test(C) && /"moment-check": 220/.test(C) && /"moment-check": \{ icon: "🔎", name: "Looking at a moment's picture" \}/.test(W));
   check("§670: ⛔ in play: looked at once, not waited for, never a thing the character made; one more try on a miss, both kept, the preferred one shown",
-    /if \(!medium357\) lookOverMoment\(result\.turn, \{ url, words: said845 \|\| moment\.prompt, likeness: drawn845\?\.url \? ref845 : null, moment,/.test(A)
+    /if \(!medium357\) lookOverMoment\(result\.turn, \{ url, words: said845 \|\| moment\.prompt, likeness: drawn845\?\.refs\?\.some\(r => r\.who === "you"\) \? ref845 : null, faces: !!drawn845\?\.url, moment,/.test(A)   // CCODE-986: from everybody's references
     && /const better = !then \|\| then\.missed < saw\.missed;/.test(A) && /addGalleryImage\(me, \{ kind: "moment", prompt: moment\.prompt, url: two,/.test(A)
     && /if \(better\) \{ turn\.momentArt = two;/.test(A) && /seedKey: `\$\{moment\.id\}:2`/.test(A));
+}
+
+/* ═════ §671 — EVERYBODY DRAWN TWICE HAS A REFERENCE (CCODE-986; Q9, spec §25c, Erik 12-14 17:28) ═════
+ * Companions, allies and recurring people get a figure the way the player does, from their portrait and never from words alone, kept by itself: the first
+ * good one, looked at beside the portrait. A moment is drawn from at most four references: the character's, then the people the words name in the order they
+ * name them. Anybody without a slot or a figure is said from their record. Nobody who may be a child. */
+console.log("\n── §671 · everybody drawn twice has a reference (CCODE-986) ──");
+{
+  const ART = await import("../engine/art.js"), SH = await import("../engine/sheets.js"), B = await import("../engine/battlescene.js");
+  const A = rd("app.js"), K = i => `${String(i).repeat(40)}`.slice(0, 40), fig = k => `https://singularity-art.orkstrtdkaos.workers.dev/prompt/x?width=384&height=496#k=${k}`;
+  const reg = {
+    ilse: { id: "ilse", name: "Ilse Marrow", age: 40, appearance: "a small woman in a sea-green shawl", refPicture: { figure: fig(K(1)) } },
+    bran: { id: "bran", name: "Bran Holt", age: 50, appearance: "a broad man with a burn scar", refPicture: { figure: fig(K(2)) } },
+    tam: { id: "tam", name: "Tam Reed", age: 12, appearance: "a thin boy", refPicture: { figure: fig(K(3)) } },
+    oda: { id: "oda", name: "Oda Fenn", age: 33, appearance: "a tall woman with a hooked nose", refPicture: { figure: fig(K(4)) } },
+    sef: { id: "sef", name: "Sef Lark", age: 29, appearance: "a wiry man in a blue cap", refPicture: { figure: fig(K(5)) } },
+    rue: { id: "rue", name: "Rue Pell", age: 60, appearance: "an old woman with a cane" },
+  };
+  const vell = { id: "vell1", name: "Vell Ashgrove", age: 34, appearance: "a tall woman with cropped grey hair", npcRegistry: reg };
+  const o = ART.refsForMoment("Bran hands the lamp to Vell while Ilse, Tam, Oda, Sef and Rue watch", vell, { mine: K(9) });
+  check("§671: ⛔ four at most, in Aevi's order: the character, then the people named in the order the words name them; a child and anybody without a figure are said in words",
+    o.refs.map(r => r.who).join() === "you,bran,ilse,oda" && o.others.map(p => p.id).join() === "tam,sef,rue", JSON.stringify(o.refs.map(r => r.who)));
+  const m = ART.momentFromRefs("Bran hands the lamp to Vell while Ilse watches from the door. Rue sleeps.", vell, { mine: K(9), seedKey: "moment-1" });
+  check("§671: ⛔ a moment is drawn from them: the character is the person in image 1, the others say which image is theirs, and their faces aren't put in words",
+    /hands the lamp to the person in image 1/.test(m.prompt) && /Bran is the person in image 2 and keeps exactly the same face/.test(m.prompt) && /Ilse is the person in image 3/.test(m.prompt)
+    && !/burn scar|sea-green/.test(m.prompt) && /Rue Pell: an old woman with a cane/.test(m.prompt) && m.url.includes(`&ref=${K(9)}&ref=${K(2)}&ref=${K(1)}`), m.prompt);
+  const n = ART.momentFromRefs("Ilse lights the lamp alone", vell, { seedKey: "m2" }), none = ART.momentFromRefs("Rue sleeps by the fire", vell, { seedKey: "m3" });
+  check("§671: ⛔ a moment without the character is drawn from the others' references too; nobody in it with one is drawn from words as before",
+    /Ilse is the person in image 1/.test(n.prompt) && n.url.includes(`&ref=${K(1)}`) && none === null, n?.prompt);
+  const pf = SH.personFig({ id: "rue", name: "Rue Pell", age: 60, appearance: "an old woman with a cane" }), url = SH.sheetURL("sheet", pf, 1, "https://singularity-art.orkstrtdkaos.workers.dev/prompt/rue?width=512&height=640");
+  check("§671: ⛔ somebody else's figure is made the way the character's is, from their portrait; never for a child; one reader of a picture's key",
+    !!url && /^The same figure as in image 1/.test(decodeURIComponent(url.split("/prompt/")[1])) && SH.sheetURL("sheet", SH.personFig({ id: "t", name: "Tam", age: 12, appearance: "a thin boy" }), 1, "https://x/p") === null
+    && SH.refOf === ART.refKeyOf && ART.refKeyOf(fig(K(7))) === K(7), url);
+  const f1 = B.readFigureLook('{"people":1,"whole":true,"same":true}'), f2 = B.readFigureLook('{"people":2,"whole":true,"same":false}'), f3 = B.readFigureLook("no");
+  check("§671: the figure is looked at beside the portrait: one person, the whole body, the same face", f1.ok && !f2.ok && f2.why === "2 people, not the same person" && f3 === null);
+  check("§671: ⛔ in play: a reference keeps itself on first need, two tries, nobody looking keeps the first, a portrait that gave none isn't tried again; moments use them",
+    /if \(faces986\) for \(const p of whoIsInIt\(said845 \|\| moment\.prompt, character\)\) keepFigureOf\(p\);/.test(A) && /for \(const go of \[1, 2\]\)/.test(A)
+    && /if \(!saw \|\| saw\.ok\) \{ person\.refPicture = \{ figure: withKey\(url, got\.key\), from: person\.image,/.test(A) && /l\.triedFrom === person\.image\) return;/.test(A)
+    && /drawn845 = faces986 \? momentFromRefs\(said845 \|\| moment\.prompt, character, \{ mine: ref845,/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

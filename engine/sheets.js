@@ -19,7 +19,7 @@
 //
 // Pure. The drawing is the picture service's (`worker/src/index.js`), and it costs nothing until somebody presses Draw.
 
-import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt, mannerOf } from "./art.js";
+import { bareImagePrompt, drawnFromURL, isMinorSubject, plainForArt, sanitizeImagePrompt, mannerOf, refKeyOf } from "./art.js";
 import { shortLook } from "./battlescene.js";
 
 const SIZE = { show: { width: 768, height: 1024 }, sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 }, powerShow: { width: 768, height: 768 } };
@@ -139,7 +139,9 @@ export function likenessStands(character) {
 /** The key a moment is drawn from: the figure in use, and never for anybody who may be a child. Pure. */
 export const likenessRef = (character) => (character?.refPicture?.figure && !isMinorSubject(likenessFig(character)) ? refOf(character.refPicture.figure) : null);
 /** An approved sheet's address keeps its key behind a `#`, which no request ever carries. → the key to draw from, or the address where there is none. Pure. */
-export const refOf = (url) => String(url || "").match(/#k=([0-9a-f]{40})$/)?.[1] || String(url || "").split("#")[0];
+export const refOf = refKeyOf;   // CCODE-986: one reader of a picture's key, in art.js, which moments read too
+/** ⛔ CCODE-986 (§25c): SOMEBODY ELSE'S FIGURE, made the way the character's is: from their portrait, never from words alone. Pure. */
+export const personFig = (p) => (p?.id ? { ...p, id: `npc-${p.id}`, look: p.look || p.appearance || p.form || "a person" } : null);
 export const withKey = (url, key) => (/^[0-9a-f]{40}$/.test(String(key || "")) ? `${String(url).split("#")[0]}#k=${key}` : String(url).split("#")[0]);
 
 /** THE WORDS OF A FIGHT DRAWN FROM SHEETS: who is in which picture, and the moment. No clothes, no heights, no colours. Pure. */

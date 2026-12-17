@@ -2871,6 +2871,7 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .op-ctl .op-icon { min-width: 36px; letter-spacing: 1px; }
 .op-ctl .op-begin { background: var(--accent); border-color: var(--accent); color: #0b0d14; font-weight: 600; }
 .door-again-row { margin-top: 14px; text-align: center; }
+.door-again-row .link-btn { min-height: 24px; padding: 4px; }   /* F403: it was 15px tall */
 @media (max-width: 640px) {
   .op-stage { border-radius: 0; border-left: 0; border-right: 0; }
   .op-caption { left: 16px; right: 16px; bottom: 60px; }

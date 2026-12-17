@@ -11818,7 +11818,8 @@ function renderCreate() {
   /** SNG-063 quick-start step 1: NAME → FORM → ORIGIN → BACKGROUND → attributes.
    *  NO abilities here — abilities come AFTER domains (the order fix), filtered by them. */
   // CCODE-749 (F62): a grey button that says what it is waiting for
-  const nextWhy = left => { const need = [!state.name.trim() && "a name", !state.sex && "a sex", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`].filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };
+  const stillNeeded = (...parts) => { const need = parts.filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };   // Aevi's F403: every door says it, not only Quick start
+  const nextWhy = left => stillNeeded(!state.name.trim() && "a name", !state.sex && "a sex", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`);
   function draw() {
     const spent = Object.values(state.attrs).reduce((a, b) => a + b, 0);
     const left = POOL - spent;
@@ -12474,6 +12475,7 @@ function renderCreate() {
     const folk = Array.isArray(sug.folk) ? sug.folk.filter(f => f?.name) : [];
     const notDom = Array.isArray(sug.notDomains) ? sug.notDomains.filter(n => n?.label) : [];
     const comp = state.companionId ? roster.find(c => c.id === state.companionId) : null;
+    const landWhy = () => stillNeeded(!d.primary && "a people of your own (Adjust on the circle)", !state.sex && "a sex");
     chrome(`<div class="screen">
       <h2>Where you land on the Great Circle</h2>
       <p class="hint" style="margin-bottom:8px">This is a suggestion: read the reasons and the costs, then keep it or change anything.</p>
@@ -12496,9 +12498,10 @@ function renderCreate() {
         <button class="btn secondary" id="dr-adjust">Adjust on the circle</button>
         <button class="btn" id="dr-confirm" ${d.primary && state.sex ? "" : "disabled"}>Yes — this is who I am</button>
       </div>
+      <p class="hint" id="dr-why" role="status">${landWhy()}</p>
     </div>`);
     document.getElementById("dr-rewrite").onclick = () => renderDescribeDoor();
-    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; document.getElementById("dr-confirm").disabled = !(d.primary && state.sex); };
+    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; document.getElementById("dr-confirm").disabled = !(d.primary && state.sex); document.getElementById("dr-why").textContent = landWhy(); };
     document.getElementById("dr-adjust").onclick = () => { state.domainReturn = null; renderDomainStep(); };
     document.getElementById("dr-confirm").onclick = () => renderAbilityStep();
   }
@@ -12527,9 +12530,10 @@ function renderCreate() {
         <button class="btn secondary" id="p-back">Back</button>
         <button class="btn" id="p-go" ${state.name.trim() && state.sex ? "" : "disabled"}>Choose an opening</button>
       </div>
+      <p class="hint" id="p-why" role="status">${nextWhy(0)}</p>
     </div>`);
     const nm = document.getElementById("p-name");
-    const pReady = () => { document.getElementById("p-go").disabled = !(state.name.trim() && state.sex); };
+    const pReady = () => { document.getElementById("p-go").disabled = !(state.name.trim() && state.sex); document.getElementById("p-why").textContent = nextWhy(0); };
     nm.oninput = () => { state.name = nm.value; pReady(); };
     document.getElementById("p-form").oninput = e => { state.form = e.target.value; };
     document.getElementById("p-sex").onchange = e => { state.sex = e.target.value; pReady(); };

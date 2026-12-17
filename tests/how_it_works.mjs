@@ -49899,7 +49899,7 @@ console.log("\n── §750 · the Fair Hungers, part 1 (CCODE-1115) ──");
   const C = await lch750(), H = await import("../engine/hungers.js"), GR = await import("../engine/gm_registry.js"), SL = rd("engine/slots.js"), G = rd("engine/gm.js");
   const b = C.hungers?.oren_of_the_stacks;
   check("§750: the four authored hidden blocks load by the id of the person each belongs to, tells and ladder as written; the loader invents no person",
-    Object.keys(C.hungers || {}).length === 4 && b?.mask?.startsWith("Oren") && b.tells.length === 4 && b.ladder.join() === "help,owe,lure,rescue,isolate" && b.startsAt === "help" && (!C.npcs?.oren_of_the_stacks || (C.npcs.oren_of_the_stacks.schemaVersion !== undefined && !("hunger" in C.npcs.oren_of_the_stacks))) && /stack-ghost/.test(b.localName || ""));   // CCODE-1119: Aevi's authored record of the mask is in npcs/ now; the loader still writes none
+    ["oren_of_the_stacks", "corisande_of_the_glass_porch", "master_quell", "the_quiet_mourner"].every(id => C.hungers?.[id]) && b?.mask?.startsWith("Oren") && b.tells.length === 4 && b.ladder.join() === "help,owe,lure,rescue,isolate" && b.startsAt === "help" && (!C.npcs?.oren_of_the_stacks || (C.npcs.oren_of_the_stacks.schemaVersion !== undefined && !("hunger" in C.npcs.oren_of_the_stacks))) && /stack-ghost/.test(b.localName || ""));   // CCODE-1119: Aevi's authored record of the mask is in npcs/ now; the loader still writes none
   const met = { id: "oren_of_the_stacks", name: "Oren", met: 1, role: "under-archivist" };
   const leak = (rec) => { const s = JSON.stringify(rec || {}); return [b.nature, b.lure, b.feeds, b.localName, ...b.tells].some(t => t && s.includes(t)) || /"hunger/.test(s); };
   const c = { id: "c750", name: "Vell", npcRegistry: { oren_of_the_stacks: met }, establishedFacts: [] };
@@ -50054,6 +50054,36 @@ console.log("\n── §754 · hosting and feasts (CCODE-1119) ──");
   const A = rd("app.js"), W = rd("engine/worldtick.js");
   check("§754: the game plans them after its powers think, writes what the character did and moves their standing by the host's temper; the tick closes them and sends the invitation",
     /for \(const p of near\) planGathering\(ws\.powerMinds, p,/.test(A) && /applyStep\("feastOps"/.test(A) && /FEAST_STANDING\.crash\[p\?\.temper\]/.test(A) && /An invitation reaches you/.test(W) && /\.\.\.feastNews1119/.test(W));
+}
+
+/* ═════ §755 — THE FAIR HUNGERS, PART 2b: THE LEGEND'S MASK, AND ONE MADE IN PLAY (CCODE-1120; Aevi's Q53, her answers of 17:2x) ═════
+ * The Other Half of Lowmarket is met as Hobb Tamsett, made from `hunger.maskPerson`; nothing of what it is goes on him, and a full reveal shows `reveal`. One minted person
+ * in forty is a Fair Hunger, drawn by their id at the one place a person is minted, its kind, tells and lure fixed there, and shared so it is one monster in every game. */
+console.log("\n── §755 · the Fair Hungers, part 2b (CCODE-1120) ──");
+{
+  const { loadContentHeadless: lch755 } = await import("./headless_content.mjs");
+  const C = await lch755(), H = await import("../engine/hungers.js"), G = await import("../engine/generate.js");
+  const hobb = C.npcs?.hobb_tamsett, hb = C.hungers?.hobb_tamsett, flat = JSON.stringify(hobb || {});
+  check("§755: ⛔ the legend is met as its mask: Hobb Tamsett, a witness at Lowmarket, and nothing on him says what he is",
+    hobb?.name === "Hobb Tamsett" && /Witness at the Table of Kept Terms/.test(hobb.role) && hobb.homeLocation === "the_low_market" && hobb.people === "human" && hobb.schemaVersion === 1
+    && !/needling|other half of lowmarket|hunger|trust-leech|scinn|pellax/i.test(flat) && hb?.legendId === "the_other_half" && /Hobb Tamsett/.test(hb.reveal || "") && hb.tells.length >= 3, flat.slice(0, 300));
+  const c = { id: "c755", name: "Vell", npcRegistry: {}, establishedFacts: [], hungerSeen: { hobb_tamsett: { rung: "help", at: 0, shown: [1, 2, 3, 4].slice(0, hb.tells.length), trust: 0, deeds: [] } } };
+  const told = H.hungerForGM(H.hungersHere(c, C, ["Hobb Tamsett"]), "Vell");
+  check("§755: …and once every tell has shown, a winning reveal shows it whole", /Every tell has shown: a craft that sees through people, used on them and won, shows it whole: The Other Half is Hobb Tamsett/.test(told || ""), (told || "").slice(0, 200));
+  const doc = C.fairHungers, ent = { name: "Pell Varrow", role: "a broker at the north stalls" };
+  const b1 = H.mintHunger(ent, "pell_varrow", doc, { rate: 1 }), b2 = H.mintHunger(ent, "pell_varrow", doc, { rate: 1 }), k = doc.kinds[b1?.kind];
+  check("§755: ⛔ a Fair Hunger made in play has its kind, three or four tells and a lure drawn from the kind's pools and fixed then, the same for the same person in every game",
+    !!b1 && JSON.stringify(b1) === JSON.stringify(b2) && b1.tells.length >= 3 && b1.tells.length <= 4 && b1.tells.every(t => k.tell_pool.includes(t)) && k.lures.includes(b1.lure) && /^Pell Varrow, a broker at the north stalls/.test(b1.mask)
+    && H.mintHunger(ent, "pell_varrow", doc, { rate: 0 }) === null, JSON.stringify(b1).slice(0, 300));
+  const many = Array.from({ length: 4000 }, (_, i) => H.mintHunger({ name: `P${i}` }, `p${i}`, doc)).filter(Boolean).length;
+  check("§755: …about one minted person in forty", many > 60 && many < 140, `${many} of 4000`);
+  const ch = { id: "c755b", name: "Ro", generated: {}, npcRegistry: {}, quests: [] }, loc = C.locations.millbrook || Object.values(C.locations)[0];
+  const fake = async () => ({ name: "Test Lovely Broker", role: "a broker grown for the test", spectrum: loc.spectrum || {}, fears: "being forgotten", wants: "to matter", homeLocation: loc.id });
+  const rec = await G.generate("npc", { character: ch, location: loc, day: 3, known: { authored: C.npcs, generated: {} }, genBudget: 5, ...G.mintWorld(C), hungerRate: 1 }, { callJSON: fake, schema: C.genSchemas?.npc || {} });
+  check("§755: ⛔ minted at the one place a person is minted: the block in the character's store, never on the record", !!rec?.id && !!ch.hungers?.[rec.id]?.block && ch.hungers[rec.id].made === true && !/hunger|tell|lure/i.test(JSON.stringify(rec)), JSON.stringify(rec || {}).slice(0, 200));
+  check("§755: two games' shared blocks are one, and the first made stays", H.mergeHungers({ a: { block: { mask: "new" } } }, { a: { block: { mask: "first" } }, b: { block: { mask: "b" } } }).a.block.mask === "first" && !!H.mergeHungers({ c: { block: {} } }, {}).c);
+  const A = rd("app.js");
+  check("§755: the game sends its own up and takes everybody's down, GM-side, once a day or when it has made one", /setTimeout\(\(\) => syncHungers\(\), 5500\)/.test(A) && /pushMergedFile\(HUNGERS_FILE/.test(A) && /mintWorld/.test(rd("engine/generate.js")) && /fairHungers: content\?\.fairHungers \|\| null/.test(rd("engine/generate.js")));
 }
 
 /* ══════════ REPORT ══════════ */

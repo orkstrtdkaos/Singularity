@@ -129,7 +129,7 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
-import { applyHungerOps, seenThrough } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
+import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
 import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.46.2";
+const APP_VERSION = "2.46.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9365,6 +9365,26 @@ async function maybeThinkPowers() {
   } catch (err) { console.warn("[powers] the minds were not kept:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _powerThinking = false; }
 }
+/* ═════ ⛔ CCODE-1120 (Aevi's answer 3, 17:2x: "a Needling is a person in the shared world, so what it is has to be shared too") — the Fair Hungers made in play, in
+ *  `world/hungers/valley.json`: this game's go up, everybody's come down into this character's store, GM-side only. The first one made stays. Each player's ladder, trust
+ *  and tells seen stay in their own save. Once a world day, or when this game has made one; never holds up a beat. ═════ */
+let _hungersSyncing = false;
+async function syncHungers() {
+  const who = character; if (!who || _hungersSyncing || !syncEnabled()) return;
+  const day = absoluteWorldDay(), mine = Object.fromEntries(Object.entries(who.hungers || {}).filter(([, h]) => h?.made && !h.sent).map(([id, h]) => [id, { block: h.block, day: h.day ?? null }]));
+  if (who.hungersReadDay === day && !Object.keys(mine).length) return;
+  _hungersSyncing = true;
+  try {
+    let all = (await fetchRepoJSON(HUNGERS_FILE).catch(() => null))?.hungers || {};
+    if (Object.keys(mine).length) await pushMergedFile(HUNGERS_FILE, (fresh) => { all = mergeHungers(mine, fresh?.hungers || {}); return { schemaVersion: 1, region: "valley", hungers: all, lastTick: new Date().toISOString() }; }, `hungers: ${Object.keys(mine).length} made in play`);
+    who.hungers = who.hungers && typeof who.hungers === "object" ? who.hungers : {};
+    for (const [id, h] of Object.entries(all)) if (h?.block && !who.hungers[id]) who.hungers[id] = { block: h.block, day: h.day ?? null };
+    for (const id of Object.keys(mine)) if (who.hungers[id]) who.hungers[id].sent = true;
+    who.hungersReadDay = day;
+    if (character === who) saveCharacter(who);
+  } catch (err) { console.warn("[hungers] the shared ones were not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _hungersSyncing = false; }
+}
 async function maybeTick() {
   tellTheWorld();   // CCODE-745: anything that could not be sent last time goes now
   const currentDay = readClock(character.clock).day;
@@ -9437,7 +9457,8 @@ async function maybeTick() {
   // ⛑ CCODE-728: a hinge person the arc's birth minted is live this session, as a person the GM asked for is
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
-  if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
+  if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
+  if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });
   const offscreen = await advanceGeneratedOffscreen({ character, content: CONTENT, model: worldTickModel() }); // SNG-BATCH-9 Phase 2 + SNG-198B: your grown world AND the people/great figures you know moved on while away (SNG-242: in-play world-tick model switch)

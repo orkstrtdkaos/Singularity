@@ -9,7 +9,7 @@
 
 const arr = (x) => (Array.isArray(x) ? x.filter(Boolean) : []);
 const plain = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-export const HUNGER = { ladder: ["help", "owe", "rescue", "isolate", "lure"], tellsMin: 3, tellsMax: 5, trustMost: 10 };
+export const HUNGER = { ladder: ["help", "owe", "rescue", "isolate", "lure"], tellsMin: 3, tellsMax: 5, trustMost: 10, rate: 1 / 40 };   // rate: CCODE-1120, one minted person in forty (Aevi 17:2x; Erik's to change, `rules.fairHungers.rate`)
 /** ⛔ CCODE-1116 (Fable's N1): HOW FAR THE PLAYER TRUSTS THEM, from deeds, the way regard is (and regard is the other way round: what somebody thinks of the player). */
 export const TRUST_DEEDS = { up: ["help accepted", "a debt taken", "a secret told", "followed somewhere"], down: ["a claim refuted", "a tell named", "a refusal"] };
 
@@ -22,12 +22,31 @@ export function blockOf(h) {
   return { kind: h.kind || null, mask: String(h.mask), nature: h.nature || "", feeds: h.feeds || "", lure: h.lure || "", tells, satisfiedBy: arr(h.satisfied_by || h.satisfiedBy),
     ladder: order.length ? order : HUNGER.ladder, startsAt: HUNGER.ladder.includes(h.ladder?.at) ? h.ladder.at : (order[0] || "help") };
 }
+/** A person's id from their name. Pure. */
+export const idOfName = (name) => String(name || "").toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "");
+/** ⛔ CCODE-1120 (Aevi's answer 1, 17:2x): THE LEGEND'S TWO FACES. The person the player meets is the mask (`hunger.maskPerson`): its name, role, look, voice, knowledge and
+ *  temper, at the legend's home, as plain a person as any. Nothing of what it is goes on the record. Pure. */
+export function maskPersonRecord(legend, mp, { domains = null } = {}) {
+  if (!mp?.name) return null;
+  return { schemaVersion: 1, id: idOfName(mp.name), name: mp.name, role: mp.role || "", homeLocation: legend.homeLocation || null, tier: "notable", people: "human", spectrum: {}, fears: [], domains: mp.domains || domains || { primary: "valleyfolk" },
+    ...(mp.appearance ? { appearance: mp.appearance, description: mp.appearance } : {}), ...(mp.voiceHints ? { voiceHints: mp.voiceHints } : {}), ...(Array.isArray(mp.knowledge) ? { knowledge: mp.knowledge } : {}),
+    ...(mp.personality ? { personality: mp.personality } : {}), ...(mp.imagePrompt ? { imagePrompt: mp.imagePrompt } : {}), ...(mp.placing ? { placing: mp.placing } : {}), ...(Array.isArray(mp.personalVerbs) ? { personalVerbs: mp.personalVerbs } : {}) };
+}
 /** Loads the authored ones (`lore/fair_hungers.json`): the doc, and each notable's hidden block in its own store, by the id of the person it belongs to. ⛔ The loader writes
- *  no person: a notable is met when a person record of that id exists (authored in `npcs/`), and only then does the block attach. Changes `content`; returns how many. */
+ *  no notable: one is met when its record (authored in `npcs/`) exists. The legend's mask is the one person it makes, from `maskPerson` (CCODE-1120). Changes `content`; returns how many. */
 export function installHungers(content, doc) {
   if (!content || !doc || typeof doc !== "object") return 0;
-  content.fairHungers = doc; content.hungers = content.hungers || {};
+  content.fairHungers = doc; content.hungers = content.hungers || {}; content.npcs = content.npcs || {};
   let n = 0;
+  // their crafts are those of the people already written at their home (the most common there), so nothing about them is invented here
+  const L = doc.legend, homeFolk = Object.values(content.npcs).filter(n => n?.homeLocation && n.homeLocation === L?.homeLocation && n.domains?.primary).map(n => n.domains.primary);
+  const most = homeFolk.sort((a, b) => homeFolk.filter(x => x === b).length - homeFolk.filter(x => x === a).length)[0] || null;
+  const lb = blockOf(L?.hunger), mp = maskPersonRecord(L || {}, L?.hunger?.maskPerson, { domains: most ? { primary: most } : null });
+  if (lb && mp) {   // CCODE-1120: the legend wears a person; the block is theirs, and says whose legend it is and what a full reveal shows
+    content.hungers[mp.id] = { ...lb, authored: true, legendId: L.id, ...(L.hunger.reveal ? { reveal: String(L.hunger.reveal) } : {}) };
+    if (!content.npcs[mp.id]) content.npcs[mp.id] = mp;
+    n++;
+  }
   for (const x of arr(doc.notables)) {
     const b = blockOf(x.hunger); if (!x?.id || !b) continue;
     content.hungers[x.id] = { ...b, authored: true, ...(x.localName ? { localName: String(x.localName) } : {}) };
@@ -65,7 +84,7 @@ export function hungerForGM(here = [], you = "the character") {
     `- What they hunger for, and can't stop: ${b.feeds}`,
     `- Where they mean to walk ${you}: ${b.lure}`,
     `- Their ladder, in their own order: ${b.ladder.join(" → ")}. With ${you} they are at: ${seen.rung}. Help is useful and charming; owe piles it into a debt; rescue saves ${you} from a danger they arranged; isolate works on ${you}'s companions; lure is the place and the time.`,
-    `- THE TELLS, fixed and the only ones: ${b.tells.map((t, i) => `(${i + 1}) ${t}`).join(" ")}${seen.shown.length ? `. Shown to ${you} so far: ${seen.shown.map(n => `(${n})`).join(", ")}` : `. None shown to ${you} yet`}.${nextTell(b, seen) ? ` A craft that sees through people, used on them and won, shows (${nextTell(b, seen)}), the first not yet shown, and never what they are.` : ""}`,
+    `- THE TELLS, fixed and the only ones: ${b.tells.map((t, i) => `(${i + 1}) ${t}`).join(" ")}${seen.shown.length ? `. Shown to ${you} so far: ${seen.shown.map(n => `(${n})`).join(", ")}` : `. None shown to ${you} yet`}.${nextTell(b, seen) ? ` A craft that sees through people, used on them and won, shows (${nextTell(b, seen)}), the first not yet shown, and never what they are.` : b.reveal ? ` Every tell has shown: a craft that sees through people, used on them and won, shows it whole: ${b.reveal}` : ""}`,   // reveal: CCODE-1120
     `- How far ${you} trusts them: ${Number(seen.trust) || 0}${arr(seen.deeds).length ? ` (${arr(seen.deeds).slice(-3).join("; ")})` : ""}. Trust is their food: they can climb no further than one rung past it, so from here they can reach ${b.ladder[Math.min(b.ladder.length - 1, Math.max(0, Number(seen.trust) || 0) + 1)]} and no higher.`,
     b.satisfiedBy.length ? `- What else would feed them, if anyone found out (never offered by you): ${b.satisfiedBy.join("; ")}` : null,
   ].filter(Boolean).join("\n");
@@ -120,3 +139,22 @@ export function seenThrough(character, content, updates = [], { day = null } = {
   }
   return dropped;
 }
+
+/* ═════ ⛔ CCODE-1120 (Aevi's answers 2 and 3, 17:2x) — ONE MADE IN PLAY, AND ONE MONSTER IN EVERY GAME. At the one place a person is minted (`generate`), one in forty
+ *  (`rules.fairHungers.rate`) is a Fair Hunger: its kind, three or four tells and a lure drawn from the kind's pools and FIXED there, as an authored one's are, so a tell can
+ *  point at the lure only because the lure was decided first. The draw is seeded by the person's id, so the same person is the same in every game. The block goes in the
+ *  character's store, never on the record, and to the shared `world/hungers/valley.json`. ═════ */
+export const HUNGERS_FILE = "world/hungers/valley.json";
+const seeded = (key) => { let h = 2166136261; for (const ch of String(key)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h / 4294967296; };
+const draw = (list, key, n) => { const pool = arr(list).map(String), out = []; let i = 0; while (out.length < Math.min(n, pool.length) && i < 50) { const x = pool[Math.floor(seeded(`${key}|${i++}`) * pool.length)]; if (!out.includes(x)) out.push(x); } return out; };
+/** The hidden block for a person just minted, or null (most are not). Pure: the same id draws the same in every game. */
+export function mintHunger(entity, id, doc, { rate = HUNGER.rate } = {}) {
+  const r = Number.isFinite(Number(rate)) ? Number(rate) : HUNGER.rate, kinds = Object.keys(doc?.kinds || {}).filter(k => !k.startsWith("_") && doc.kinds[k]?.tell_pool);
+  if (!id || !entity?.name || !kinds.length || seeded(`hunger|${id}`) >= r) return null;
+  const kind = kinds[Math.floor(seeded(`kind|${id}`) * kinds.length)], k = doc.kinds[kind], tells = draw(k.tell_pool, `tells|${id}`, 3 + (seeded(`n|${id}`) < 0.5 ? 1 : 0));
+  const what = doc.naming?.by_hunger?.[kind] || "hunger";
+  return blockOf({ kind, mask: `${entity.name}${entity.role ? `, ${String(entity.role).replace(/\.$/, "")}` : ""}`, nature: `a ${String(what).split(/[;(]/)[0].trim()} that wears ${entity.name}`, feeds: k.feeds,
+    lure: draw(k.lures, `lure|${id}`, 1)[0] || "a place of their choosing near their home", tells, satisfied_by: k.satisfied_by, ladder: { order: k.ladder, at: arr(k.ladder)[0] } });
+}
+/** Two copies of the shared blocks made one: the first made stays (a monster is what it was made). Pure. */
+export function mergeHungers(a = {}, b = {}) { const out = { ...(b || {}) }; for (const [id, h] of Object.entries(a || {})) if (!out[id]) out[id] = h; return out; }

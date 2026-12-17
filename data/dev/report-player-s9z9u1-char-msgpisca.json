@@ -1,28 +1,15 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-16T02:09:13.966Z",
-  "build": "2.39.34",
-  "field": {
-    "where": "the_crossing",
-    "lat": -90,
-    "lon": 0,
-    "density": 0.86,
-    "ordered": 0.7,
-    "wild": 0,
-    "anchor": "Axis Gate — a crystal well, 0.2° off",
-    "inside": [
-      "precursor",
-      "nanite",
-      "metaphysical"
-    ]
-  },
+  "at": "2026-12-17T16:31:27.778Z",
+  "build": "2.43.1",
+  "field": null,
   "character": {
     "id": "char-msgpisca",
     "name": "Splarf",
     "playerKey": "player-s9z9u1",
     "level": 3,
-    "rev": 444,
+    "rev": 453,
     "day": 6,
     "turns": 91,
     "countingSince": "2026-09-30T02:56:49.559Z",
@@ -647,6 +634,7 @@
     "never": [
       "adoptSchool",
       "bandOps",
+      "craftOps",
       "deathOps",
       "debtOps",
       "delegateOps",
@@ -676,8 +664,8 @@
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 30,
-    "knownCount": 56,
+    "neverCount": 31,
+    "knownCount": 57,
     "unknown": {
       "sceneSummary": 19
     },
@@ -689,7 +677,7 @@
       "n": 3,
       "fields": {
         "age": 1,
-        "sex": 1,
+        "sex": 3,
         "gender": 3,
         "pronouns": 3,
         "role": 3,
@@ -2075,6 +2063,8 @@
         "turns": 8,
         "fromCache": 50,
         "cost": 75579,
+        "wrote": 34695,
+        "wroteMid": null,
         "checked": 8,
         "against": 0,
         "out": 0,
@@ -2091,6 +2081,8 @@
         "turns": 3,
         "fromCache": 42,
         "cost": 77209,
+        "wrote": 31994,
+        "wroteMid": null,
         "checked": 3,
         "against": 0,
         "out": 1,

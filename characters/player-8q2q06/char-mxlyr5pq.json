@@ -11229,8 +11229,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797481347082,
-  "rev": 941,
+  "updatedAt": 1797481348398,
+  "rev": 944,
   "corrections": [
     {
       "kind": "purse",
@@ -16490,24 +16490,16 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 175,
+    "asked": 176,
     "failed": 0,
-    "ms": 263206,
-    "read": 572210,
-    "wrote": 15850,
+    "ms": 264769,
+    "read": 577670,
+    "wrote": 15907,
     "against": 3,
     "out": 9,
     "untold": 0,
     "dropped": 110,
     "log": [
-      {
-        "day": 8,
-        "at": "2026-12-16T06:54:20.868Z",
-        "kind": "new",
-        "words": "The chamber-cold air is not running through the gap. It runs out from beside it, low along the foot of the old wall",
-        "thread": "m77",
-        "so": "where the first keeper went after walking out by the cold side of the hill"
-      },
       {
         "day": 8,
         "at": "2026-12-16T08:50:53.689Z",
@@ -16741,6 +16733,14 @@
         "words": "My teacher said it once in all the years I sat with her, and she said it as if she were setting something down that she had been carrying too long. It was where the closings were first read before…",
         "thread": "m78",
         "so": "which unwalked road out of Wellspring Maren takes: the soundless gap, the quiet wall past the ledger desks, the inland road, or the long way to the Grief House"
+      },
+      {
+        "day": 9,
+        "at": "2026-12-17T04:22:28.347Z",
+        "kind": "new",
+        "words": "Sol gives the question the same unhurried weight she gives a tide hour.",
+        "thread": "m47",
+        "so": "Aubade will ferry you over but not carry you back"
       }
     ],
     "refused": [
@@ -16805,7 +16805,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 53
+    "new": 54
   },
   "braids": [
     {
@@ -18131,7 +18131,8 @@
         "turns": 1,
         "costed": 1,
         "plain": 6648,
-        "kept": 85911
+        "kept": 85911,
+        "checked": 1
       }
     },
     "pairs": [
@@ -20877,7 +20878,8 @@
       "at": "wellspring",
       "room": "The Brine Stair",
       "on": true,
-      "seen": 9
+      "seen": 9,
+      "is": "owed"
     },
     {
       "id": "m88",
@@ -21032,12 +21034,12 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 47,
+    "asked": 48,
     "failed": 0,
     "cut": 4,
     "mystery": 38,
     "back": 21,
-    "owed": 4,
+    "owed": 5,
     "mood": 8,
     "same": 14,
     "clues": 30,
@@ -21047,18 +21049,10 @@
     "left": 0,
     "cold": 1,
     "moved": 7,
-    "ms": 1023932,
-    "read": 282385,
-    "wrote": 85053,
+    "ms": 1025147,
+    "read": 290430,
+    "wrote": 85130,
     "log": [
-      {
-        "day": 6,
-        "id": "m56",
-        "ask": "Who has performed the count each year since Ysenkar left has not been asked",
-        "is": "mystery",
-        "to": null,
-        "why": "The answer to what the count is for explains why Ysenkar took the shut count to the basin instead of leaving it unfinished at the sill—she was answering its purpose, not abandoning it. The yearly visit continues in the…"
-      },
       {
         "day": 7,
         "id": "m15",
@@ -21283,9 +21277,36 @@
         "id": "m88",
         "ask": "whether Corvane will hand over sheets for copying and what he will ask in return",
         "is": "mood"
+      },
+      {
+        "day": 9,
+        "id": "m87",
+        "ask": "how Maren earns bread and horse-hire (thirteen scrip for the horse, eight in the purse) before setting out for the Grief House",
+        "is": "owed"
       }
     ],
-    "bent": 16
+    "bent": 16,
+    "shapes": [
+      {
+        "at": "2026-12-17T04:22:28.398Z",
+        "day": 9,
+        "wrote": 77,
+        "ms": 1215,
+        "asked": 1,
+        "chars": 170,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "owed",
+            "chars": 134,
+            "clues": 0
+          }
+        ]
+      }
+    ]
   },
   "_opUnknown": {
     "names": 6,
@@ -21329,12 +21350,12 @@
     },
     "n": 156,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 157,
-    "asked": 155,
+    "beats": 158,
+    "asked": 156,
     "failed": 0,
-    "ms": 256851,
-    "read": 212978,
-    "wrote": 19498,
+    "ms": 257988,
+    "read": 215135,
+    "wrote": 19602,
     "up": 30,
     "down": 34,
     "held": 32,

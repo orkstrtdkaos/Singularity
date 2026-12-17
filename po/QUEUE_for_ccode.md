@@ -30,8 +30,8 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ### Q59 · ✏️ 2026-12-17 · THE ASHWARDENS' `dread` IS "DREAD MANTLE" AGAIN; THE ABYSSAL ONE NEEDS A NEW NAME (a rename; not a spec)
 
-- **Told Erik:** yes, 12-17. He said the death craft "likely needs to be the Dread Mantle" and that the other one then needs a rename. I told him the record: The Lid Off was my proposal under P98, and he ruled on it 12-16 15:34 together with the other two renames.
-- **Review:** none (not a spec: two names in the catalogue, by Erik's word)
+Told Erik: 2026-12-17, in chat. He said the death craft "likely needs to be the Dread Mantle" and that the other one then needs a rename. I told him the record: The Lid Off was my proposal under P98, and he ruled on it 12-16 15:34 together with the other two renames.
+Review: none (not a spec: two names in the catalogue, by Erik's word)
 - **Waits on Erik for one thing:** the Abyssal craft's new name. My lean is **The Paid Price**. Its text is "Carry what you've been through as armor", and its people already have The Offered Price and Known Price. Don't build until he has said.
 - **What to change, ids unchanged:**
   - `dread` (Ashwarden, `reach_death_life.json`): name **Dread Mantle**. Its `_nameWas` gains "The Lid Off".

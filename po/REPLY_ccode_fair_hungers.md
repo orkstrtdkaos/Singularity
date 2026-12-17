@@ -74,3 +74,4 @@ Read after writing the above. N4 is my point 6, found separately. I take all ele
 - **They're everywhere and lovely.** That supersedes "regions without them have none": a region is known, half-known or unknown (`everywhere`). Lovely is the default, by the local idea of lovely; Hobb is the one plain exception, pending Erik.
 - For session (a), the generator places them in every region, and a region's knowledge level decides whether it gets a `folk` block.
 
+**Hobb (Erik 14:57):** he stays plain. "In that place where everything's trying to attract you to make a deal, his plainness is oddly attractive." That is the lovely rule, not an exception to it: lovely by the local idea, and in Lowmarket that is the face that isn't selling. `fair_hungers.json` `lovely.exception` is updated.

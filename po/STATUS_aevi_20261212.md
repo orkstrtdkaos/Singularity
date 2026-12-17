@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–69; last 2026-12-17 04:31 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–70; last 2026-12-17 06:40 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,7 +71,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen; every creation door says what it's waiting for; the quest counts the food you carry; the pack's names whole, and an item's card by keyboard (F395 to F397, F403 to F406) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168), and CI's `test` with it.** S69: brought up to date with main, F404 to F406 added; smoke green, `how_it_works` that one failure; looked at headless at 1264, 768 and 390 px. The next run merges it once main is green |
+| **PR #56, open** (no version bump) | The news at full width on a phone; how far short the purse is; the mark where a legend fell can be seen; every creation door says what it's waiting for; the quest counts the food you carry; the pack's names whole, and an item's card by keyboard; the purse's numbers; the sheet's readouts by keyboard (F395 to F397, F403 to F406, F413, F414) | ⚠️ **Not merged: `how_it_works` §245 is red, on main as well (F398 → P168), and CI's `test` with it.** S70: brought up to date with main, F413 and F414 added; smoke green, `how_it_works` that one failure; looked at headless at 1264, 768 and 390 px. The next run merges it once main is green |
 | main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ◐ S67, live: the dark tick boxes ✅; ⬜ the news staying after a tick |
 | 2.40.13, 2.40.14 | CCODE-964, 965: pictures say what is there and how tall people are; a place is painted the way its people paint | ⬜ Pictures are off in these runs. The eight painters are Aevi's to write (C) |
 | 2.40.12 | CCODE-963: a legend's death has one picture, for everyone | ⬜ Needs a real death, with pictures on |
@@ -319,6 +319,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### A. Waiting on Erik (decisions)
 
+- **Main has been red since 00:21, and it holds up every PR (P168).** One word settles it: you ruled on 12-16 that a shared picture is drawn at the lowest rating any player allows, so each traveller's card now carries a `rating`, and the test that guards what leaves a save wasn't told. May I add `rating` to that test's list (checked against the known ratings), or shall it wait for CCode? PR #56 has nine fixes behind it.
+- **Put Maren back in Wellspring (Session 70, F409)?** The record has her at a landing 1.6 days out that is really the far side of the town's ferry. 🔧 Repair can put a character back where they stand. May I use it, and plan the Grief House road again? Pressing the card instead costs her a night and all her food.
+- **U70 (Session 70): how dim is dim?** The purse's empty rows ("Marks 0") are 2.6:1 and hard to read. You asked for them dim, never missing. I'd use the same grey as the word "none" beside them.
 - **Maren's purse (Session 66):** it shows 8 old coin; four were handed back to Aubade in the story and never left (F388). May I put it right (8 → 4), or leave it until P162 is built? She won't spend them meanwhile.
 - **U69 (Session 69): do points buy depth, or not?** Level Up says "Depth comes from using a craft, never from points", and the panel beside the story sells "train to rank 2 — 1 point" (your R17 price), in one tap with no way back. I'd keep the training and change the words: "At capacity for new crafts. A point can still train one you have, or keep it for the next level", offered on Level Up too, with the same "give it back" a new craft gets.
 - **U68 (Session 65): is a friend easier to ask along, too?** Asking Motet, an ally, to walk part of the way was 73, with nothing in it for who she is to Maren. You gave +30 for asking a friend to do something; I'd give an invitation the same.
@@ -365,7 +368,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
-**From Session 69 (2.40.14, Maren); details in the log. Nothing new comes before P168, then P164 and P170.**
+**From Session 70 (2.40.14, Maren); details in the log, rows P173, P174, P109 and P164. P168 still comes first, then P173, then P164 and P170.**
+- **P173 / F409 (P1; places):** a room filed under the wrong town carried her 1.6 days with no card, and wrote over her planned road. Done when the two ops, replayed, leave her in Wellspring, and her save as it is opens there.
+- **P109 / F410 (P2; journeys):** "road" or "ride", even inside something she says, turns a step across town into a journey.
+- **P164, one more piece:** the hire's fact was ended when the hire began, so the storyteller is told it's "no longer so".
+- **P174 / F411 (P3; choices):** a choice that breaks a promise doesn't say so.
+- **P169, P156:** each seen again.
+
+**From Session 69 (2.40.14, Maren); details in the log.**
 - **P172 / F408 (P3; Level Up):** a suggestion names the better of a craft's two hands, not the one that does what it's sold for.
 - **P170 (P1), one more door:** "Consume" eats the whole ten days' bag for 15 energy.
 - **P164, P159, P106:** each seen again. **P156:** answered right, once.

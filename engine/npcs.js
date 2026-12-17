@@ -942,7 +942,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       if (w !== (was ?? "")) { n.with = w; n.history = [...n.history, `[d${ctx.day ?? "?"}] ${w ? `With ${w}.` : `No longer with ${was || "anyone"}.`}`].slice(-CAPS.history); }
     }
     if (u.bondType || u.bondStage) {
-      advanceBond(n, { bondType: u.bondType, bondStage: u.bondStage }, ctx.rules, ctx.day, { character: ctx.character || character, authored: ctx.authoredNpc?.(n.id) || null });   // CCODE-960: the gate, in play
+      advanceBond(n, { bondType: u.bondType, bondStage: u.bondStage }, ctx.rules, ctx.day, { character: ctx.character || character, authored: ctx.authoredNpc?.(n.id) || null, pullOf: ctx.pullOf || null });   // CCODE-960: the gate, in play
       // SNG-334 — ⛔ AND A TIE TO A PERSON BECOMES A PINNED FACT, HERE, at the one place a bond changes.
       // Erik: "ones that tie to people should be saved as facts — like my player's mother, or Pell's
       // father." Pinned means it outlives the fact budget AND the Dunbar circle: the two things that
@@ -1305,7 +1305,7 @@ export function npcPortraitTier(n) {
  *  romantic is REFUSED for a minor (same floor as art/romance); a stage may advance at most one step
  *  per beat and only if the relationship score meets that stage's floor (no leaping to "partner" at
  *  relationship 2). Additive + logged; never silently rewrites. Returns {changed, refused?}. */
-export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day = null, { character = null, authored = null } = {}) {
+export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day = null, { character = null, authored = null, pullOf = null } = {}) {
   if (!n) return { changed: false };
   const floors = rules?.bond?.stageFloors || DEFAULT_STAGE_FLOORS;
   let changed = false;
@@ -1341,7 +1341,10 @@ export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day =
       // ⛔ CCODE-968: somebody already with someone is harder: the floor is half again as high (`stageFloor`)
       const taken = character ? withSomeone(n, { authored }) : null;
       const floor = taken ? stageFloor(target, { rules, taken: true }) : (floors[target] ?? 0);
-      if ((n.relationship ?? 0) >= floor) { // score must support the stage
+      // ⛔ CCODE-984 (§30c): love is attraction and trust together, so a stage reads both. In play (`pullOf`), attraction on their side has to be there too
+      const pull = typeof pullOf === "function" ? pullOf(n, target, !!taken) : null;
+      if (pull && !pull.ok && (n.relationship ?? 0) >= floor) n.history = [...(n.history || []), `[d${day ?? "?"}] (not yet ${target}: the pull isn't there on their side)`].slice(-CAPS.history);
+      else if ((n.relationship ?? 0) >= floor) { // score must support the stage
         n.bondStage = target; changed = true;
         n.history = [...(n.history || []), `[d${day ?? "?"}] Your bond deepens — ${target}.`].slice(-CAPS.history);
         // ⛔ …and if it goes ahead anyway, it is strain on their duty to the one they are with (§30g). Version one records it; what that person does is later.

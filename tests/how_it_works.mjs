@@ -47785,7 +47785,7 @@ console.log("\n── §645 · trust, fear, love and duty: what comes first (CCO
   check("§645: without the character (the floors' own tests), advanceBond is as it was",
     N.advanceBond({ id: "x", name: "X", relationship: 3 }, { bondType: "romantic", bondStage: "courting" }, null, 1).changed === true);
   check("§645: ⛔ the game calls it: the bond change in play hands over the character and the content's record, and a flirt at somebody who can't pass tells the GM it is a kind no",
-    /advanceBond\(n, \{ bondType: u\.bondType, bondStage: u\.bondStage \}, ctx\.rules, ctx\.day, \{ character: ctx\.character \|\| character, authored: ctx\.authoredNpc\?\.\(n\.id\) \|\| null \}\);/.test(NJ)
+    /advanceBond\(n, \{ bondType: u\.bondType, bondStage: u\.bondStage \}, ctx\.rules, ctx\.day, \{ character: ctx\.character \|\| character, authored: ctx\.authoredNpc\?\.\(n\.id\) \|\| null(?:, pullOf: ctx\.pullOf \|\| null)? \}\);/.test(NJ)   // CCODE-984: and attraction
     && /authoredNpc: id => CONTENT\.npcs\?\.\[id\] \|\| null,/.test(A) && /\? `\$\{CONTENT\.romanceGuidance\.text\}\$\{romanceGateLine\(resolution\)\}` : null;/.test(A)
     && /IS NOT OPEN TO ROMANCE WITH \$\{character\.name\}: \$\{g\.why\}\. Whatever was meant, it gets a kind no, in their own way, and it moves nothing between them\./.test(A));
 
@@ -48683,7 +48683,7 @@ console.log("\n── §667 · duty (CCODE-982) ──");
   check("§667: ⛔ it reaches the storyteller, their own mind and their page, and a hireling's loyalty counts it",
     /DUTY: sworn to Vell since day 12, and holds to it · Vell hasn't kept their half\. They do the work, stand the watch and tell Vell the truth even when they don't like it\. It ends cleanly/.test(gm)
     && /You are \$\{dutyWhat\(character, person, you\)\}/.test(MIND) && /const duty982 = rec \? dutyWords\(character, rec\) : "";/.test(A)
-    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\), people: CONTENT\.npcs \|\| null \}\)/.test(A)
+    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\), people: CONTENT\.npcs \|\| null[^}]*\}\)/.test(A)
     && /Math\.max\(num\(reg\?\.relationship, 0\), reg\?\.regard\?\.duty && !reg\.regard\.duty\.over \? num\(reg\.regard\.duty\.strength\) : 0\)/.test(J), gm.slice(0, 400));
 }
 
@@ -48727,6 +48727,44 @@ console.log("\n── §668 · do they stay? (CCODE-983) ──");
   check("§668: ⛔ mended below what holds them, the signs start over; the reading reaches their mind and their page in words, numbers only for Machine",
     !R.holdsOf(ch2, sel, 13).over && !sel.regard.strain.signs && sel.regard.strain.overTurn == null
     && /You are wearing thin with \$\{you\}/.test(MIND) && /const thin983 = h983\?\.left \? "They have left you\." : h983\?\.over \? "Wearing thin\." : ""/.test(A) && /nums983 = dev && h983/.test(A));
+}
+
+/* ═════ §669 — ATTRACTION (CCODE-984; Q17 step 4, spec §30c, my numbers in `po/REPLY_ccode_29_30_checked.md`, Erik's 12-17 06:52 ruling) ═════
+ * The draw is made once, hidden, from dice seeded on the two of them: the lower of two d10s, so about 1 in 6 is drawn to the character, 2 lower for somebody
+ * already with someone. Attraction rises 1 a scene together at 7 or more, every second scene at 4 to 6, never past the draw, and falls 1 every 10 days apart.
+ * The stages read attraction beside trust. Their pull and the character's own are told to the storyteller as what they are; it never raises trust. */
+console.log("\n── §669 · attraction (CCODE-984) ──");
+{
+  const R = await import("../engine/regard.js"), N = await import("../engine/npcs.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js");
+  const ch = { id: "char-1", name: "Vell" };
+  let drawn = 0; for (let i = 0; i < 1200; i++) if (R.drawFor(ch, { id: `p${i}`, name: `P ${i}` }).them >= 7) drawn++;
+  const once = R.drawFor(ch, { id: "x", name: "X" }).them, again = R.drawFor(ch, { id: "x", name: "X" }).them, takenDraw = R.drawFor(ch, { id: "x", name: "X" }, { taken: true }).them;
+  check("§669: ⛔ the draw is seeded on the two of them (a reload never changes it), about 1 in 6 is drawn, and 2 lower for somebody already with someone",
+    once === again && drawn / 1200 > 0.11 && drawn / 1200 < 0.21 && takenDraw === Math.max(1, once - 2), `${drawn}/1200, ${once}/${takenDraw}`);
+  const strong = { id: "s", name: "Sela", regard: { draw: { them: 8, you: 3, day: 1, seen: 1, scenes: 0 } } }, some = { id: "m", name: "Mott", regard: { draw: { them: 5, you: 9, day: 1, seen: 1, scenes: 0 } } }, none = { id: "n", name: "Nim", regard: { draw: { them: 2, you: 1, day: 1, seen: 1, scenes: 0 } } };
+  const c2 = { ...ch, npcRegistry: { s: strong, m: some, n: none } }, open = () => true, T = (day, scene) => R.pullTick(c2, { day, scene, here: ["Sela", "Mott", "Nim"], canRomance: open });
+  T(1, "a"); T(1, "a"); T(2, "b"); T(3, "c"); T(4, "d");
+  check("§669: ⛔ a scene together moves it where there's a draw: 1 a scene at 7 or more, every second scene at 4 to 6, nothing below, once a scene",
+    R.pullNow(strong, 4) === 4 && R.pullNow(some, 4) === 2 && R.pullNow(none, 4) === 0, JSON.stringify([strong.regard, some.regard]));
+  for (const [d, s] of [[5, "e"], [6, "f"], [7, "g"], [8, "h"], [9, "i"]]) T(d, s);
+  check("§669: ⛔ it never passes the draw, falls 1 every 10 days apart, and never raises trust",
+    R.pullNow(strong, 9) === 8 && R.pullNow(strong, 29) === 6 && strong.relationship == null && R.holdsOf(c2, strong, 9).attraction === 4, String(R.pullNow(strong, 9)));
+  const shut = { id: "q", name: "Quill" }; R.pullTick({ ...ch, npcRegistry: { q: shut } }, { day: 1, scene: "a", here: ["Quill"], canRomance: () => false });
+  const court = { id: "c", name: "Cora", bondType: "romantic", bondStage: "together", relationship: 5 }; R.drawFor(ch, court);
+  check("§669: ⛔ nobody the gate refuses is drawn; a romance the record already has keeps what it has",
+    !shut.regard?.draw && court.regard.draw.them >= 5 && R.pullNow(court, 0) === 5, JSON.stringify(court.regard));
+  check("§669: ⛔ the stages read attraction beside trust: 3, 5, 6, 7, half again as high to 10 for somebody already with someone",
+    R.pullFor(strong, "courting", { day: 9 }).ok && !R.pullFor(some, "together", { day: 9 }).ok && R.pullFor(some, "partner", { taken: true }).need === 10 && R.pullFor(some, "courting", { taken: true }).need === 5);
+  const p = { id: "z", name: "Zan", age: 30, sex: "female", relationship: 5, bondType: "romantic", regard: { pull: 1, draw: { them: 6, you: 2, day: 1, seen: 1, scenes: 2 } } };
+  const r = N.advanceBond(p, { bondStage: "courting" }, null, 3, { character: { name: "Vell", sex: "male" }, pullOf: (x, st, tk) => R.pullFor(x, st, { day: 3, taken: tk }) });
+  check("§669: ⛔ in play, a stage isn't entered when the pull isn't there on their side, and the record says so",
+    !r.changed && !p.bondStage && /not yet courting: the pull isn't there on their side/.test((p.history || []).join(" ")), JSON.stringify(p.history));
+  const gm = R.regardForGM({ ...c2, clock: null }, strong) + R.regardForGM({ ...c2, clock: null }, some);
+  check("§669: ⛔ their pull and the character's own reach the storyteller as what they are, and the mind and the gates are wired",
+    /⚘ DRAWN TO Vell: they may show it first, in their own people's way\. It buys nothing/.test(gm) && /⚘ Vell IS DRAWN TO THEM, the character's own feeling and not the player's choice/.test(gm)
+    && /You are drawn to \$\{you\}\. It changes how you look at them/.test(MIND) && /people: CONTENT\.npcs \|\| null, \.\.\.romanceOf\(mine\) \}\)/.test(A)
+    && /pullOf: \(p, stage, taken\) => pullFor\(p, stage, \{ day: readClock\(character\.clock\)\.day, taken \}\)/.test(A) && /pullOf: ctx\.pullOf \|\| null \}\)/.test(rd("engine/npcs.js")), gm.slice(0, 500));
 }
 
 /* ══════════ REPORT ══════════ */

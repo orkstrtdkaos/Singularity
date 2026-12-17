@@ -48,7 +48,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
 import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS, toldCandidates, askTold, closeTold, noteTold } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
-import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver, FEAR, frighten, fearWords, dutyWords, holdsOf } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
+import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf, carriedOver, FEAR, frighten, fearWords, dutyWords, holdsOf, pullFor } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.41.2";
+const APP_VERSION = "2.41.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13551,7 +13551,9 @@ function endsHTML() {
 const regardOn = () => { try { const now = new URLSearchParams(location.search).get("regard"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.regard") !== "0"; } catch { return true; } };
 const regardAt = mine => { const day = readClock(mine.clock).day; return { day, scene: `${(mine.chronicle || []).length}:${day}`, turn: mine._regard?.n || 0 }; };   // one scene of one day
 /** What nobody has to judge. Returns the moves. */
-const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here, at: regardAt(mine), people: CONTENT.npcs || null }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean).concat(carriedOver(mine, here || [], regardAt(mine)));   // CCODE-960: and a kindness held over from an earlier day
+/** ⛔ CCODE-984 (§30c): who can be romanced, through the one gate, and who they are already with: for attraction, kept each beat. */
+const romanceOf = mine => ({ canRomance: p => romanceable(p, mine, { authored: CONTENT.npcs?.[p.id] || null }).ok, takenOf: p => withSomeone(p, { authored: CONTENT.npcs?.[p.id] || null }) });
+const countRecord = (mine, paid = [], here = null) => fromTheRecord(mine, { paid, here, at: regardAt(mine), people: CONTENT.npcs || null, ...romanceOf(mine) }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean).concat(carriedOver(mine, here || [], regardAt(mine)));   // CCODE-960: and a kindness held over from an earlier day
 function regardKept(mine, kept) {
   mine._regard = noteRegard(mine._regard, { ...kept, day: readClock(mine.clock).day });
   for (const m of kept.moves || []) if (m.by || m.held) console.info(`[regard] ${m.name} ${m.was} → ${m.now}: ${m.how}${m.want ? ` (${m.want})` : ""}${m.held ? `; held: ${m.held}` : ""}`);
@@ -15011,7 +15013,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   // people & places remember (typed ops, clamped)
-  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, authoredNpc: id => CONTENT.npcs?.[id] || null,   // CCODE-960: the romance gate reads the content's word on a person homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
+  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, authoredNpc: id => CONTENT.npcs?.[id] || null, pullOf: (p, stage, taken) => pullFor(p, stage, { day: readClock(character.clock).day, taken }),   // CCODE-984   // CCODE-960: the romance gate reads the content's word on a person homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
     placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     told: turn.narration || "",   // CCODE-797: what the player has read somebody called

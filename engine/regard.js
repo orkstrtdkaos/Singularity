@@ -13,7 +13,7 @@
  * ⛔ SLOW AT THE TOP. An ally and a devoted friend take days and deeds behind them. One scene moves somebody up by one, or by two when it cost you something.
  * ⛔ NOBODY IS PUT BACK. Where people stand today is where they stand (Erik: "root cause, not save edits"). What was kept before this rule counts as history, and moves nothing again.
  */
-import { callClaude, parseLooseJSON } from "./claude.js";
+import { callClaude, parseLooseJSON, seededRandom } from "./claude.js";   // CCODE-984: the draw is seeded on the two of them
 import { smartClamp, namesMatch } from "./namematch.js";
 import { drivesOf, alike } from "./npcgrown.js";
 import { caseOf, behindWhat } from "./casefile.js";
@@ -151,7 +151,7 @@ export const LEAVES = { fear: "gone in the night, perhaps with something of the 
 /** THE ONE OVERALL READING, made from the four and never in place of them, and never stored: `{ trust, duty, attraction, fear, holds, strain, over, last, signs, left }`.
  *  `last`: the thread that holds them most, which is how they'd go. Pure. */
 export function holdsOf(character, entry, day = null) {
-  const trust = Math.max(0, num(entry?.relationship)), duty = dutyNow(character, entry)?.n || 0, attraction = Math.floor(num(entry?.regard?.pull) / 2), fear = fearNow(entry, day);
+  const trust = Math.max(0, num(entry?.relationship)), duty = dutyNow(character, entry)?.n || 0, attraction = Math.floor(pullNow(entry, day) / 2), fear = fearNow(entry, day);
   const s = entry?.regard?.strain || {}, strain = num(s.n), holds = trust + duty + attraction + fear;
   const top = [["fear", fear], ["duty", duty], ["trust", trust], ["attraction", attraction]].reduce((a, b) => (b[1] > a[1] ? b : a));
   return { trust, duty, attraction, fear, holds, strain, over: strain > holds, last: top[1] > 0 ? top[0] : "trust", signs: num(s.signs), left: s.left || null };
@@ -226,6 +226,60 @@ export function stayReading(character, entry, day = null) {
   if (h.over) return ` ⚑ WEARING THIN${why ? ` (${why})` : ""}: show a sign of it this scene, not yet a leaving: short answers, a pack half packed, a question about the pay. ${you} can mend it: pay, apologise, let them off what they won't do, or let them go well.`;
   const m = h.holds - h.strain;
   return m >= 6 && (h.trust >= 3 || h.duty >= 6) ? ` STAYS: they would stand between ${you} and a blade.` : m <= 2 ? ` STAYS, BARELY: they'd refuse an order that crosses them, and hold back what they know.` : "";
+}
+
+// ── ATTRACTION (§30c, CCODE-984) ──
+/** My numbers that Aevi took: the draw is the lower of two seeded d10s, so about 1 in 6 is drawn to the character (7 or more), and 2 lower for somebody
+ *  already with someone (Erik 12-17 06:52). Attraction rises 1 a scene together at a draw of 7 or more, 1 every second scene at 4 to 6, and not at all
+ *  below; it can't pass the draw, and falls 1 every 10 days apart. The character's own draw is one seeded d10, told only at 8 or more, as something
+ *  noticed. The stages need attraction 3, 5, 6 and 7 beside trust's 2, 4, 6 and 8, half again as high (to 10) for somebody already with someone. */
+export const PULL = { strong: 7, some: 4, apart: 10, noticed: 8, taken: 2, show: 3, scale: 1.5, floors: { courting: 3, together: 5, committed: 6, partner: 7 } };
+const d10 = rng => 1 + Math.floor(rng() * 10);
+/** Attraction now: what was built, less 1 for every 10 days since they were last together. Pure. */
+export function pullNow(entry, day = null) {
+  const n = num(entry?.regard?.pull), seen = entry?.regard?.draw?.seen;
+  if (!(n > 0)) return 0;
+  return Math.max(0, n - (day != null && seen != null ? Math.floor(Math.max(0, num(day) - num(seen)) / PULL.apart) : 0));
+}
+/** THE DRAW, made once and hidden, the first time the record sees them together: `{ them, you, day, seen, scenes }`, from dice seeded on the two of them,
+ *  so a reload never changes it. `taken`: they are already with somebody, and it is 2 lower. A romance the record already has keeps what it has.
+ *  Changes `entry`; returns the draw. */
+export function drawFor(character, entry, { day = null, taken = false } = {}) {
+  const r = entry.regard = entry.regard || {}; if (r.draw) return r.draw;
+  const rng = seededRandom(`draw:${character?.id || character?.name || "you"}:${entry.id || entry.name}`);
+  let them = Math.max(1, Math.min(d10(rng), d10(rng)) - (taken ? PULL.taken : 0)); const you = d10(rng);
+  const had = entry.bondType === "romantic" && entry.bondStage ? PULL.floors[entry.bondStage] || 0 : 0;   // ⛑ a romance under way keeps going
+  if (had) { them = Math.max(them, had); r.pull = Math.max(num(r.pull), had); }
+  return (r.draw = { them, you, day, seen: day, scenes: 0 });
+}
+/** ⛔ CCODE-984 (§30c): ATTRACTION, KEPT EACH BEAT for everybody `here` who can be romanced (`canRomance(person)`: the gate). `takenOf(person)`: who they are
+ *  already with, or null. Here talk counts: a scene together moves it where there's a draw and does nothing where there isn't. It never raises trust.
+ *  Changes them; returns the moves. */
+export function pullTick(character, { day = null, scene = "", here = null, canRomance = null, takenOf = null } = {}) {
+  if (day == null || !Array.isArray(here) || typeof canRomance !== "function") return [];
+  const out = [];
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    if (!p?.id || /^dead/i.test(p.status || "") || !here.some(n => namesMatch(n, p.name))) continue;
+    const open = !!canRomance(p); if (!open && !p.regard?.draw) continue;
+    const d = drawFor(character, p, { day, taken: !!takenOf?.(p) }); if (d.lastScene === scene) continue;
+    const was = pullNow(p, day); d.lastScene = scene; d.scenes = num(d.scenes) + 1; d.seen = day;
+    const step = !open ? 0 : d.them >= PULL.strong ? 1 : d.them >= PULL.some && d.scenes % 2 === 0 ? 1 : 0, now = Math.min(d.them, was + step);
+    p.regard.pull = now; if (now !== was) out.push({ id: p.id, name: p.name, was, now });
+  }
+  return out;
+}
+/** Can a romantic stage be entered on attraction? `{ ok, n, need }`; `taken`: half again as high, to 10, so it's hard and never barred. Pure. */
+export function pullFor(entry, stage, { day = null, taken = false } = {}) {
+  const base = PULL.floors[stage], n = pullNow(entry, day); if (base == null) return { ok: true, n, need: 0 };
+  const need = taken ? Math.min(10, Math.ceil(base * PULL.scale)) : base;
+  return { ok: n >= need, n, need };
+}
+/** For the GM's card, of somebody in the scene: their pull toward the character, and the character's own toward them, each told as what it is. Pure. */
+export function pullForGM(character, entry, day = null) {
+  const you = character?.name || "the character", d = entry?.regard?.draw; if (!d) return "";
+  const theirs = pullNow(entry, day) >= PULL.show ? ` ⚘ DRAWN TO ${you}: they may show it first, in their own people's way. It buys nothing: they keep their secrets, their side and their price. It changes how they look at ${you}, what they'd risk, and what it costs them to be against ${you}.` : "";
+  const mine = num(d.you) >= PULL.noticed ? ` ⚘ ${you} IS DRAWN TO THEM, the character's own feeling and not the player's choice: tell it as something ${you} notices, and it may colour one of the four choices. Never say, do or promise anything for ${you} because of it; the player can go another way, and nothing is taken from them for it.` : "";
+  return theirs + mine;
 }
 
 // ── WORDS AND DEEDS ──
@@ -362,9 +416,10 @@ export function byTheRule(character, entry, s, { day = null } = {}) {
 // ── WHAT THE RECORD SAYS BY ITSELF ──
 /** Every promise of the character's to somebody that has come out, and every quest brought further, since this was last looked at: `[{ entry, v }]` for `stand`. ⛔ The first look at a save counts nothing: what had happened before this rule has had its say.
  *  Changes the character (what has been counted). `paid`: the ids of people a debt was paid to in this beat. */
-export function fromTheRecord(character, { paid = [], here = null, at = null, people = null } = {}) {
+export function fromTheRecord(character, { paid = [], here = null, at = null, people = null, canRomance = null, takenOf = null } = {}) {
   if (at) refreshDuties(character, { ...at, people });   // ⛔ CCODE-982 (§30c2): duty begins and ends with what the record says
   if (at) strainTick(character, { ...at, here });   // ⛔ CCODE-983 (§30c3): and strain, the signs and a leaving, with who is here
+  if (at) pullTick(character, { ...at, here, canRomance, takenOf });   // ⛔ CCODE-984 (§30c): and attraction, with who is here
   // ⛔ CCODE-895 (Aevi's P92, S48): closing a stage by hand cooled Corvane, across town. Nobody cools for what they can't know of yet: with `here`, only who is there
   const lead = s => String(s || "").toLowerCase().trim().split(/\s+/)[0], heard = p => !Array.isArray(here) || here.some(n => lead(n) && lead(n) === lead(p?.name));
   const k = character._regard = character._regard || {}, first = !k.quests, reg = character.npcRegistry || {}, out = [], of = id => reg[id] || Object.values(reg).find(n => n?.id === id) || null;
@@ -527,5 +582,6 @@ export function regardForGM(character, entry) {
   // ⛔ CCODE-982 (§30c2): what duty does. They do the work, stand the watch and tell the truth when they don't like you; it ends cleanly when what it was for ends
   const you = character?.name || "the character", dn = dutyNow(character, entry), dw = dn ? dutyWords(character, entry, you) : "";
   const stay = stayReading(character, entry, dayOf(character));   // ⛔ CCODE-983 (§30c3)
-  return `${stay}${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+  const pull = pullForGM(character, entry, dayOf(character));   // ⛔ CCODE-984 (§30c)
+  return `${stay}${pull}${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
 }

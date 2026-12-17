@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.44.8",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fewer false sync warnings",
+          "summary": "Closing a tab right after a turn, or a late answer from the shared world, no longer makes the game think another device has your character."
+        }
+      ]
+    },
+    {
       "version": "2.44.7",
       "date": "2026-12-17",
       "entries": [

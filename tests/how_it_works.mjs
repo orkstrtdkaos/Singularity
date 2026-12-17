@@ -14465,7 +14465,7 @@ console.log("\n── §190 · the push rides on the save, a failure says so, an
     !/reason === "sync-off"/.test(A190) && /if \(!_syncTarget \|\| !syncEnabled\(\)\) return;/.test(A190)
     && /on this device only — sync is not set up here/.test(A190));
   check("§190: …and the ROSTER says what this device is doing with each character, which is where a stale phone shows itself before a session is played on it",
-    /nothing sent up from this device yet/.test(A190) && /last sent up \$\{esc\(agoWords\(info\.at\)\)\}/.test(A190));
+    /nothing sent up from this device yet/.test(A190) && /last sent up \$\{esc\(agoWords\((?:info\.ok \? )?info\.at(?: : info\.lastOkAt)?\)\)\}/.test(A190));   // CCODE-1106: an overtaken refusal shows the last that went up
 
   /* ---- 3 · THE GUARD IS UNTOUCHED (§117 must not regress under a busier push) ---- */
   const stale = { id: "x", playerKey: "p", rev: 1794, updatedAt: 9_000, syncedAt: 1_000 };
@@ -46635,7 +46635,7 @@ console.log("\n── §610 · a companion's running is a stage; only somebody w
     S610.resolveSaveConflict(local, mine, { ownPush: [150, 200] }).conflict === false && S610.resolveSaveConflict(local, mine, { ownPush: 200 }).conflict === false
     && S610.resolveSaveConflict(local, theirs, { ownPush: [150, 200] }).conflict === true
     && /_syncInFlight = true; noteTrying\(id, sent\);/.test(A610) && /noteTrying\(id, sent\);   \/\/ AEVI P111: written down before it goes/.test(A610)
-    && /const ownPushOf = id => \{ const p = lastPushInfo\(id\), s = \[p\?\.lastOkSent, p\?\.trying\]/.test(A610));
+    && /const ownPushOf = id => \{ const p = lastPushInfo\(id\), s = \[p\?\.lastOkSent, (?:p\?\.trying|\.\.\.\[\]\.concat\(p\?\.trying \?\? \[\]\))\]/.test(A610));   // CCODE-1106: the last four stamps, not one
 }
 
 /* ═════ §611 — THE CASE FILE IS TOLD WHICH TWO TO WRITE, AND HAS ROOM FOR THEM (CCODE-927, Aevi's P79 again) ═════
@@ -49637,6 +49637,27 @@ console.log("\n── §740 · a watch to first light is a wait, and a plan is k
   check("§740: ⛔ what only may happen is the ferryman's word, owed by nobody; what he will do, he owes (P106)",
     !ch.toCome[0].owes && ch.toCome[0].said?.name === "the ferryman" && ch.toCome[1].owes?.name === "the ferryman", JSON.stringify(ch.toCome.map(e => [e.owes, e.said])));
   check("§740: the list and the line over the scene both show the words as of today", (rd("app.js").match(/saidToYou\(onTheDay\((\w)\.text, \1\.d, storyDay\(\)\), character\)/g) || []).length === 2);
+}
+
+/* ═════ §741 — NO FALSE "ANOTHER DEVICE" (CCODE-1106; Aevi's P111, F299, F373) ═════
+ * The stamp of a save on its way up was one slot; a second save wrote over it before the first one's answer came, and the copy that landed was taken for another
+ * device's. A late refusal for an older copy showed over the newest, and after an update the old tab's waiting turns were called another device's copy. */
+console.log("\n── §741 · no false \"another device\" (CCODE-1106) ──");
+{
+  const SY = await import("../engine/sync.js");
+  let p = {}; for (const s of [101, 102, 103, 104, 105]) p = { ...p, trying: SY.tryingWith(p, s) };
+  check("§741: ⛔ the stamps on their way up are a list of the last four, and a stamp said again is said once", JSON.stringify(p.trying) === "[102,103,104,105]" && JSON.stringify(SY.tryingWith(p, 105)) === "[102,103,104,105]" && JSON.stringify(SY.tryingWith({ trying: 99 }, 100)) === "[99,100]", JSON.stringify(p.trying));
+  check("§741: …a good note clears its own stamp and every one before it; a failure clears none",
+    JSON.stringify(SY.tryingAfter(p, { ok: true, sent: 103 })) === "[104,105]" && JSON.stringify(SY.tryingAfter(p, { ok: false, sent: 105 })) === "[102,103,104,105]");
+  const local = { id: "c", updatedAt: 200, syncedAt: 100, rev: 9 }, remote = { id: "c", updatedAt: 150, rev: 8 };
+  check("§741: ⛔ a copy that landed while a later one was on its way is still this device's own", SY.resolveSaveConflict(local, remote, { ownPush: [100, ...SY.tryingWith({ trying: [150] }, 175)] }).conflict !== true
+    && SY.resolveSaveConflict(local, remote, { ownPush: [100, 175] }).conflict === true);
+  check("§741: ⛔ a refusal for a copy no newer than one that went up says nothing; a refusal for a newer one does",
+    SY.refusalOvertaken({ ok: false, rev: 572 }, { lastOkRev: 573 }) && SY.refusalOvertaken({ ok: false, rev: 573, lastOkRev: 573 }) && !SY.refusalOvertaken({ ok: false, rev: 574 }, { lastOkRev: 573 }) && !SY.refusalOvertaken({ ok: true, rev: 1 }, { lastOkRev: 5 }));
+  const A = rd("app.js");
+  check("§741: the app keeps the list, reads all of it, drops an overtaken refusal, and says the waiting turns go up",
+    /trying: tryingWith\(prev, sent\)/.test(A) && /trying: tryingAfter\(prev, info\)/.test(A) && /\[p\?\.lastOkSent, \.\.\.\[\]\.concat\(p\?\.trying \?\? \[\]\)\]/.test(A)
+    && /if \(refusalOvertaken\(info, \{ lastOkRev:/.test(A) && /return info\.ok \|\| refusalOvertaken\(info\)/.test(A) && /GH_STALE_BUILD\/\.test\(String\(was\.reason \|\| ""\)\) \? "Your last turns were waiting on this device for the new version\. They go up as you play\."/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

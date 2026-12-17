@@ -42,7 +42,7 @@ import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, merg
 import { mountEnergyMap } from "./engine/energymap_draw.js"; // CCODE-850: the skill wheel's island mode (§27)
 import { inUseOf } from "./engine/energymap.js";
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
-import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
+import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync, tryingWith, tryingAfter, refusalOvertaken } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf, movedBecause } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.7";
+const APP_VERSION = "2.44.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1244,7 +1244,9 @@ async function syncPullCharacter(local) {
       ? "Loaded the newer version from another device — this device's local changes were kept as a recovery copy."
       : "Loaded your latest from another device." };
   }
-  if (res.conflict) { preserveRecovery(remote, "remote"); return { character: local, note: "Kept this device's newer version — the other device's copy was saved as a recovery copy." }; }
+  // ⛔ CCODE-1106 (Aevi's P111, F299): after an update lands mid-play the old tab couldn't send, and reopening said another device's copy was put aside. It was this
+  //  device's own turns, waiting for the new version: say so. The copy up there is still kept as a recovery copy.
+  if (res.conflict) { preserveRecovery(remote, "remote"); const was = lastPushInfo(local.id); return { character: local, note: was && !was.ok && /GH_STALE_BUILD/.test(String(was.reason || "")) ? "Your last turns were waiting on this device for the new version. They go up as you play." : "Kept this device's newer version — the other device's copy was saved as a recovery copy." }; }
   return { character: local, note: null };
 }
 
@@ -1288,19 +1290,20 @@ function lastPushInfo(id) { try { return JSON.parse(localStorage.getItem(LAST_PU
  *  line can be. The last good stamp is carried forward, so "not going up" can always say since when. */
 function noteLastPush(id, info) {
   const prev = lastPushInfo(id) || {};
+  if (refusalOvertaken(info, { lastOkRev: prev.lastOkRev ?? (prev.ok ? prev.rev : null) })) return;   // CCODE-1106 (F299): a late refusal for a copy already overtaken
   const okAt = info.ok ? info.at : (prev.lastOkAt ?? (prev.ok ? prev.at : null));
   const okRev = info.ok ? info.rev : (prev.lastOkRev ?? (prev.ok ? prev.rev : null));
   const okSent = info.ok ? (info.sent ?? null) : (prev.lastOkSent ?? (prev.ok ? prev.sent ?? null : null));
-  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev, lastOkSent: okSent })); } catch { /* best-effort */ }
+  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...info, lastOkAt: okAt, lastOkRev: okRev, lastOkSent: okSent, trying: tryingAfter(prev, info) })); } catch { /* best-effort */ }
 }
 /** ⛔ AEVI P111 (F373, a third way): a tab that closes sends its save as it goes, and the save lands, but nobody is left to note that it did, so the next opening took
  *  this device's own copy for another device's. The stamp is written down before sending (`trying`), and the next successful note clears it. */
 function noteTrying(id, sent) {
   if (!(Number(sent) > 0)) return;
-  try { localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...(lastPushInfo(id) || {}), trying: Number(sent) })); } catch { /* best-effort */ }
+  try { const prev = lastPushInfo(id) || {}; localStorage.setItem(LAST_PUSH_KEY(id), JSON.stringify({ ...prev, trying: tryingWith(prev, sent) })); } catch { /* best-effort */ }   // CCODE-1106: the last four
 }
 /** ⛔ CCODE-849 (Aevi's P89): the `updatedAt` of the copies this device sent, the last it saw land and the one it was sending (P111), or null. A remote that is exactly one of these is our own. */
-const ownPushOf = id => { const p = lastPushInfo(id), s = [p?.lastOkSent, p?.trying].map(Number).filter(n => Number.isFinite(n) && n > 0); return s.length ? s : null; };
+const ownPushOf = id => { const p = lastPushInfo(id), s = [p?.lastOkSent, ...[].concat(p?.trying ?? [])].map(Number).filter(n => Number.isFinite(n) && n > 0); return s.length ? s : null; };
 /** …and the save itself learns it: the copy up there and the one here were the same at `sent`. It goes down with the next save. */
 const landed = (c, sent) => { if (c && sent > (Number(c.syncedAt) || 0)) c.syncedAt = sent; };
 
@@ -5697,8 +5700,8 @@ function renderRoster() {
           if (!syncEnabled()) return `<div class="hint">on this device only — sync is not set up here</div>`;
           const info = lastPushInfo(c.id);
           if (!info) return `<div class="hint">nothing sent up from this device yet — it goes up as you play</div>`;
-          return info.ok
-            ? `<div class="hint">last sent up ${esc(agoWords(info.at))}</div>`
+          return info.ok || refusalOvertaken(info)   // CCODE-1106 (F299): a refusal older than what went up says nothing
+            ? `<div class="hint">last sent up ${esc(agoWords(info.ok ? info.at : info.lastOkAt))}</div>`
             : (() => {
               const w = syncReasonWords(info.reason, runningBuild()), last = info.lastOkAt ? `Last sent up ${esc(agoWords(info.lastOkAt))}.` : "No copy has gone up from here yet.";
               // F51: the list kept showing a refusal from before the reload that cured it

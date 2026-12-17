@@ -132,6 +132,11 @@
         "refused": { "type": "array", "items": { "type": "object" } }, "asked": { "type": "number" }, "failed": { "type": "number" }, "ms": { "type": "number" }, "read": { "type": "number" }, "wrote": { "type": "number" }
       }
     },
+    "plotBoard": {
+      "type": "object",
+      "description": "CCODE-991 (engine/plotboard.js, spec §33.1): the Plot agent's board as it last saw it: the beat (one telling, one beat) and, per entry, its signature and the beat it last moved.",
+      "properties": { "beat": { "type": "number" }, "seen": { "type": "object", "additionalProperties": { "type": "object", "properties": { "sig": { "type": "string" }, "at": { "type": "number" } } } } }
+    },
     "caseFiles": {
       "type": "array",
       "description": "CCODE-824 (engine/casefile.js): the questions the story has left open, and what lies behind each, decided once. ⛔ GM-private: the player is trying to find it out.",

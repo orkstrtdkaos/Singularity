@@ -168,6 +168,7 @@ import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, sea
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
+import { boardEntries, trackBoard, boardNow, nextBeat, boardLines } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
@@ -257,7 +258,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.42.4";
+const APP_VERSION = "2.42.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5241,6 +5242,9 @@ function renderMachine() {
       </div>`;
     })()}
 
+    ${(() => { let b = []; try { b = boardNow(character, boardEntries(character, boardCtx991())); } catch { b = []; }   // ⛔ CCODE-991 (§33.1, done-when 1)
+      return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))})</span></h3>`
+        + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`) + `</div>`; })()}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">⚡ Fire tests <span class="hint" style="text-transform:none">— the ops that have never fired, given an occasion</span></h3>
       <p class="hint" style="margin:0 0 8px">Each one builds a real turn and hands it to the same <code>applyTurn</code> a beat uses — no stub, no seam. It runs on a COPY of ${esc(character.name || "this character")}, so nothing here touches your save unless you say so. <strong>no-op</strong> means the op applied cleanly and wrote nothing, which is how a dead op looks. <strong>threw</strong> is a live defect. <strong>n/a</strong> means this character can't host the test, which is not a failure.</p>
       <div id="fire-rows">${(() => {
@@ -16395,6 +16399,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   if (road776) maybeNarrativeEncounter(turn, resolution);
   // SNG-080: the world must PUSH — if nothing has happened for a while, make it happen (woven next turn)
   if (road776) maybeWorldPressure(turn, resolution);
+  if (!ask) boardTick991();   // ⛔ CCODE-991 (§33.1): one telling, one beat; the board sees what moved
   if (gambitHintCooldown > 0) gambitHintCooldown--; // SNG-077: tick down the gambit-hint quiet period
   // SNG-190 §5 / SNG-189 §1: sceneSummary becomes the ONLY durable record of a scene, but the model
   // sometimes returns an OBJECT that still parses — pushed raw into the chronicle (below) it rendered
@@ -17986,6 +17991,13 @@ function runPressureProducers() {
  *  world acts with a REAL DRIVEN thing (a bonded NPC's want, a threat that comes to you) — and only falls back to
  *  the generic escalating push when the queue is empty. If the world already acted this beat (an encounter, a
  *  quest change, a scene end), the streak resets. DRIVEN, never RELENTLESS: a tender/charged beat is never broken. */
+/** ⛔ CCODE-991 — THE BOARD (spec §33.1, Q12 step 1): built from the records each beat, kept with the beat each entry last moved. Read-only: nothing acts on
+ *  it yet. Every player's game keeps its own character's board. */
+const boardCtx991 = () => ({ content: CONTENT, regionId: CONTENT.locations?.[character?.currentLocationId]?.regionId || null, stageOf: (id) => arcStageNow(CONTENT, character, id) });
+function boardTick991() {
+  if (!character) return;
+  try { nextBeat(character); trackBoard(character, boardEntries(character, boardCtx991())); } catch (err) { console.warn("[board] skipped:", err?.message); }
+}
 function maybeWorldPressure(turn, resolution) {
   const woveEncounter = !!pendingWeave; // SNG-075 just set one → the world already acted this beat
   const questChanged = !!(turn?.questUpdates?.length || turn?.stateOps?.length);

@@ -48982,6 +48982,51 @@ console.log("\n── §675 · meet up: arriving, waiting, leaving, meeting (CCO
     && /export async function noteMeetLeft\(id, character/.test(W));
 }
 
+/* ═════ §676 — THE PLOT AGENT'S BOARD (CCODE-991; spec §33.1 and §33.6 issue 3, Q12 step 1) ═════
+ * Erik 12-16 08:33: "something that keeps tabs on the story, the arcs, the big powers, the area". For each character, what's in play, built in code from records:
+ * the arcs in reach and the plot points, each with where it stands and beats since it moved. A small point names the larger one it feeds, or says local. Links
+ * come from records only. Read-only in this step. */
+console.log("\n── §676 · the Plot agent's board (CCODE-991) ──");
+{
+  const PB = await import("../engine/plotboard.js"), A = rd("app.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"); const C = await loadContentHeadless();
+  const WT = await import("../engine/worldtick.js");
+  const arcId = (C.greaterArcs || [])[0]?.id, arcName = (C.greaterArcs || [])[0]?.name;
+  const clue = (found) => ({ what: "x", found });
+  const ch = { id: "b1", name: "Tester", currentLocationId: "millbrook", npcRegistry: {}, worldState: {},
+    quests: [{ id: "q1", title: "The Door", status: "active", arcId, stages: [{ name: "Find it" }, { name: "Open it" }], stageIndex: 0, completedStages: [] },
+             { id: "q2", title: "The Errand", status: "active" }, { id: "q3", title: "Done", status: "resolved", arcId: "arc_the_glare" }],
+    caseFiles: [
+      { id: "c1", is: "mystery", ask: "Who cut the rope?", by: ["Ysenkar"], clues: [clue(false), clue(true)], beats: 2 },
+      { id: "c2", is: "mystery", ask: "Why the wall?", by: ["Ysenkar"], clues: [clue(false)], beats: 1 },
+      { id: "c3", is: "mystery", ask: "Where the key went", by: ["Ysenkar", "Motet"], clues: [clue(false)], beats: 0 },
+      { id: "c4", is: "mystery", ask: "What the door holds", by: ["Motet"], back: { kind: "quest", id: "q1", name: "The Door" }, clues: [clue(true), clue(false)], beats: 3 },
+      { id: "c5", is: "mystery", ask: "Over", by: ["Ysenkar"], over: { by: "found" }, clues: [] } ] };
+  const ctx = { content: C, regionId: "valley", stageOf: (id) => WT.arcStageNow(C, ch, id) };
+  const e = PB.boardEntries(ch, ctx), key = (k) => e.find(x => x.key === k);
+  check("§676: ⛔ an arc is in reach when a record ties it to the character (a quest feeds it); the other unscoped arcs are not on every board",
+    !!key(`arc:${arcId}`) && key(`arc:${arcId}`).name === arcName && /^stage \d+ of \d+/.test(key(`arc:${arcId}`).stands) && !key("arc:arc_the_glare") && e.filter(x => x.kind === "arc").length === 1, e.map(x => x.key));
+  check("§676: ⛔ open quests stand by their stage and name the arc they feed, or say local; an ended quest isn't on the board",
+    key("quest:q1").stands === "stage 1 of 2, Find it" && key("quest:q1").feeds === `arc:${arcId}` && key("quest:q2").feeds === null && !key("quest:q3"));
+  check("§676: ⛔ three or more local threads that share a person show as one entry (\"Ysenkar: 3 open questions, local\"); one fed by a quest names it; an ended one is gone",
+    key("group:ysenkar")?.stands === "3 open questions, local" && key("group:ysenkar").ids.join() === "c1,c2,c3" && !key("thread:c1")
+    && key("thread:c4").feeds === "quest:q1" && /^1 of 2 clues, \d+ beats left$/.test(key("thread:c4").stands) && !key("thread:c5"), e.map(x => `${x.key}=${x.stands}`));
+  const ours = { ...ch, plotBoard: undefined };
+  PB.nextBeat(ours); const t1 = PB.trackBoard(ours, PB.boardEntries(ours, ctx));
+  PB.nextBeat(ours); PB.nextBeat(ours); const t3 = PB.trackBoard(ours, PB.boardEntries(ours, ctx));
+  check("§676: ⛔ beats since each moved: unchanged, it counts up", t1.every(x => x.since === 0) && t3.every(x => x.since === 2) && ours.plotBoard.beat === 3);
+  ours.caseFiles[3].clues[1].found = true; ours.quests[0].stageIndex = 1; PB.nextBeat(ours);
+  const t4 = PB.trackBoard(ours, PB.boardEntries(ours, ctx)), s4 = (k) => t4.find(x => x.key === k).since;
+  check("§676: ⛔ a clue found or a stage taken is movement: that entry reads 0, the rest go on counting", s4("thread:c4") === 0 && s4("quest:q1") === 0 && s4("group:ysenkar") === 3 && s4("quest:q2") === 3);
+  check("§676: …and a reader that only looks changes nothing", JSON.stringify(PB.boardNow(ours, PB.boardEntries(ours, ctx)).map(x => x.since)) === JSON.stringify(t4.map(x => x.since)) && ours.plotBoard.beat === 4);
+  const lines = PB.boardLines(t4);
+  check("§676: the board in plain lines: what it is, where it stands, what it feeds, beats since it moved",
+    lines.some(l => /^· The Errand: active; local; 3 beats since it moved$/.test(l)) && lines.some(l => /^· The Door: stage 2 of 2, Open it; feeds .+; moved this beat$/.test(l)) && lines.some(l => /^◇ Ysenkar: 3 open questions, local; 3 beats since it moved$/.test(l)), lines);
+  check("§676: ⛔ in play: each telling is a beat and the board is kept; the Machine tab shows it (done-when 1)",
+    /if \(!ask\) boardTick991\(\);/.test(A) && /nextBeat\(character\); trackBoard\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A) && /🧭 The board/.test(A) && /boardNow\(character, boardEntries\(character, boardCtx991\(\)\)\)/.test(A)
+    && !!rj("schemas/character.schema.json").properties.plotBoard);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

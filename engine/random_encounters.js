@@ -698,7 +698,7 @@ export function buildOffer(entry, character, catalog = {}, rules = {}, opts = {}
     : isPuzzle ? "🧩 Work it — read what it is"
     : entry.routing === "duel"
     ? (opts.aggressor ? `⚔ Press the attack on ${foeName}` : `⚔ Meet ${foeName} — take the fight`)
-    : (entry.flavor === "chase" ? "Commit to the chase" : "Take the crossing on");
+    : (entry.flavor === "chase" ? (entry.direction === "fleeing" ? "Run for it" : "Commit to the chase") : "Take the crossing on");   // ⛔ CCODE-1107 (Aevi's P158): the hunted run
   const choices = [
     { label: engageLabel, encounterId: def.id,
       attribute: isStandoff ? "social" : isPuzzle ? "mental" : "physical",
@@ -706,7 +706,7 @@ export function buildOffer(entry, character, catalog = {}, rules = {}, opts = {}
       axes: {}, difficulty: 0, intentTags: ["risky", "commit"] },
     { label: isStandoff ? "Give them what they want — pay the price and move on"
       : isPuzzle ? "Leave it sealed — it has kept this long"
-      : entry.routing === "duel" ? "Back away — refuse the fight" : "Turn back — find another way",
+      : entry.routing === "duel" ? "Back away — refuse the fight" : entry.flavor === "chase" && entry.direction === "fleeing" ? "Stand, and see who it is" : "Turn back — find another way",
       attribute: "practical", subAttribute: "wits", axes: {}, difficulty: 0, intentTags: ["careful", "retreat"], trivial: true }
   ];
   // peaceful out: an owned ability can END the encounter instead of engaging it

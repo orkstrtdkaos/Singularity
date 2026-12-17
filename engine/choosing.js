@@ -225,6 +225,13 @@ export function theirOwnWords(label, says, name) {
 }
 /** ⛔ CCODE-888 (Aevi's P112/F302) — A CHOICE THAT ASKS THEM DOESN'T CARRY THEIR ANSWER. "Ask Marrow… whether the one who tended it is still there" came with "Not gone. She is here, Maren, and she is tired." under it: the
  *  reply was on the button before the question was put. What they say to it is the telling's. True when the label puts a question to them by name; "Ask Marrow to look where it falls" is not one. Pure. */
+/** ⛔ CCODE-1107 (Aevi's P159, F383): A FRIEND ASKED A PLAIN QUESTION IS NOT AGAINST YOU. "Ask Motet what she would need to know about a road… · Motet against you":
+ *  she was answering a question she had invited. True when the act asks them a question, they are friendly or better, and nothing read in them is kept back or
+ *  refused; then they are left off the dice. Somebody with a reason to stop it, hide it or refuse it is still named (Egan, for his club). Pure. */
+export function answersAsFriend(label, rec) {
+  if (!rec || !asksThem(label, rec.name) || (Number(rec.relationship) || 0) < 1) return false;
+  return !arr(rec.readIn).some(x => x?.of === "hides" || x?.of === "refuses");
+}
 export function asksThem(label, name) {
   const first = plain(String(name || "").split(/\s+/)[0]); if (!first) return false;
   return new RegExp(`(?:^| )(?:ask|question|put (?:it|this|that) to|check with) ${first}(?: (?!to\\b)[a-z]+){0,2} (?:whether|what|who|whom|whose|where|why|how|if|about|which|when|is|are|was|were|does|did|do|can|could|would|will|has|have)\\b`).test(plain(label));

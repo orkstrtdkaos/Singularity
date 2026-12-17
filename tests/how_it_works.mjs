@@ -49660,6 +49660,30 @@ console.log("\n── §741 · no false \"another device\" (CCODE-1106) ──")
     && /if \(refusalOvertaken\(info, \{ lastOkRev:/.test(A) && /return info\.ok \|\| refusalOvertaken\(info\)/.test(A) && /GH_STALE_BUILD\/\.test\(String\(was\.reason \|\| ""\)\) \? "Your last turns were waiting on this device for the new version\. They go up as you play\."/.test(A));
 }
 
+/* ═════ §742 — A FRIEND'S ANSWER ISN'T AGAINST YOU, AND THE ONE RUNNING IS OFFERED A RUN (CCODE-1107; Aevi's P159 and P158) ═════
+ * P159 (F383): "Ask Motet what she would need to know about a road… · Motet against you": a friend answering a question she invited was rolled against. P158 (F382):
+ * a chase where you are the one running still said "Commit to the chase" and "Give up the pursuit", The telling is already told who runs (F338). */
+console.log("\n── §742 · a friend's answer isn't against you, and the one running is offered a run (CCODE-1107) ──");
+{
+  const CH = await import("../engine/choosing.js");
+  const motet = { id: "npc-motet", name: "Motet", relationship: 3 }, egan = { id: "npc-egan", name: "Egan", relationship: 2 };
+  check("§742: ⛔ a friend asked a plain question is left off the dice; one with a reason to stop it still isn't (P159)",
+    CH.answersAsFriend("Ask Motet what she would need to know about a road before she'd walk it", motet) && !CH.answersAsFriend("Take the club out of Egan's hands", egan)
+    && !CH.answersAsFriend("Ask Motet what she would need to know about a road", { ...motet, relationship: 0 }) && !CH.answersAsFriend("Ask Motet what she is keeping from you", { ...motet, readIn: [{ of: "hides", text: "the key" }] }));
+  const A = rd("app.js"), G = rd("engine/gm.js");
+  check("§742: …the app asks it before anybody rolls against an act, and the storyteller is told what \"against\" is for",
+    /if \(answersAsFriend\(c\?\.label, character\?\.npcRegistry\?\.\[who\.id\]\)\) return \{\};/.test(A) && /a friend answering what the character asks them among them: it is for somebody with a reason to stop it, hide it or refuse it/.test(G)
+    && /never a friend answering a question/.test(G));
+  const RE = await import("../engine/random_encounters.js"), FR = await import("../engine/encounterFrame.js");
+  const flee = { id: "re_x", flavor: "chase", direction: "fleeing", seed: "Someone is on your trail.", routing: "challenge" }, hunt = { ...flee, direction: "pursuing" };
+  const labels = (e) => { try { return (RE.buildOffer(e, { abilities: [] }, {}, {}, {})?.choices || []).map(c => c.label); } catch (err) { return [String(err.message)]; } };
+  check("§742: ⛔ the offer to the one running says run, or stand and see who it is; the one chasing still commits to the chase (P158)",
+    labels(flee).includes("Run for it") && labels(flee).includes("Stand, and see who it is") && labels(hunt).includes("Commit to the chase") && labels(hunt).includes("Turn back — find another way"), JSON.stringify([labels(flee), labels(hunt)]));
+  const exitOf = (def) => (FR.frameModel(def, {}, null)?.exits || []).find(x => x.role === "flee");
+  const fl = exitOf({ id: "c", type: "duel", flavor: "chase", direction: "fleeing", opponent: { name: "the riders" } }), pu = exitOf({ id: "c", type: "duel", flavor: "chase", direction: "pursuing", opponent: { name: "the thief" } });
+  check("§742: …and the panel's way out for the one running is to stop running, not to give up a pursuit", fl?.label === "Stop running" && /Stop running/.test(fl.means) && pu?.label === "Give up the pursuit", JSON.stringify([fl, pu]));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

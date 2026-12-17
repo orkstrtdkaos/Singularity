@@ -52,7 +52,7 @@ import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
-import { askedToDo, helperAction, theirHands, invites, notTheirWork, fitOffered, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { askedToDo, helperAction, theirHands, invites, notTheirWork, fitOffered, waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids, markStretched, answersAsFriend } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.8";
+const APP_VERSION = "2.44.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -16861,6 +16861,7 @@ function againstOf(c) {
   if (!raw || /^(?:null|none|nobody|no one)$/i.test(raw) || activeEnc()) return {};
   const here = peopleHere(), who = here.find(p => String(p.id) === raw) || resolveByName(raw, here);
   if (!who?.id || String(who.id) === "player" || activeCompanions(character, CONTENT.companions).some(x => String(x.id) === String(who.id))) return {};
+  if (answersAsFriend(c?.label, character?.npcRegistry?.[who.id])) return {};   // ⛔ CCODE-1107 (Aevi's P159): a friend answering a question isn't in the way
   const p = opposerFor(who.id); if (!p || p.isYou) return {};
   return { opposer: { id: p.id, name: p.name, short: p.short, level: p.level } };
 }

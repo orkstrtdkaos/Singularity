@@ -355,6 +355,7 @@ export function frameExits(kind, def, state, exitLabels = null) {
   if (kind === "chase") defeat.means = dir === "pursuing" ? "Run them down: close the gap." : dir === "fleeing" ? "Shake them off: you get away clean." : "Catch them, or shake them off.";
   if (chained) flee.means = "Stop running, and the fight starts again.";
   else if (dir === "fleeing") flee.means = "Stop running, and it ends here.";
+  if (kind === "chase" && dir === "fleeing") flee.label = "Stop running";   // ⛔ CCODE-1107 (Aevi's P158): the one running doesn't "give up the pursuit"
   if (def?.type === "challenge" && fail.label == null) fail.means = "A lost beat takes its toll, and you go again.";
   const exits = [
     { role: "defeat", ...defeat },

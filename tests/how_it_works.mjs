@@ -43925,7 +43925,8 @@ console.log("\n── §534 · a save that is its own, a room kept, an hour an a
   check("§534: ⛔ F268 a plural power is a they and owns with a bare apostrophe; a singular one is unchanged", P.pluralName("The Wardens of Cairnhold") && P.pluralName("The Switchback Tollmen") && !P.pluralName("The Radiant Council") && !P.pluralName("The Glass Assembly") && P.whoseName("The Seraphic Orders") === "The Seraphic Orders'" && P.whoseName("The Radiant Council") === "The Radiant Council's"
     && /\$\{g\.has\} lost people \$\{g\.it\} will not get back/.test(rd("engine/powers.js")) && /to \$\{whoseName\(by\)\} crusade/.test(rd("engine/powers.js")));
   // F261
-  check("§534: ⛔ F261 Settings doesn't tick what only developer play has: the three on trial say so", ["minds", "keeper", "check"].every(id => Pl.PREMIUM.find(f => f.id === id)?.trial === true) && !Pl.PREMIUM.find(f => f.id === "telling").trial && /const trying = f\.trial && !(?:isDevMode\(\)|inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\))/.test(A));
+  // ⚠️ CCODE-941 (Erik, 12-16): the three are everybody's now, so none is on trial; what is still asked is that a part on trial would say so
+  check("§534: ⛔ F261 Settings doesn't tick what only developer play has: a part on trial says so", ["minds", "keeper", "check", "telling"].every(id => !Pl.PREMIUM.find(f => f.id === id)?.trial) && /const trying = f\.trial && !(?:isDevMode\(\)|inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\))/.test(A));
   // CCODE-847's two loose ends
   check("§534: a person met is no longer \"not yet met\": on their record once met, and to the craft writer", N.metNow("A bonesetter. Named by Ilse; not yet met.") === "A bonesetter. Named by Ilse." && N.metNow("Keeps the old counts. Not yet met.") === "Keeps the old counts." && N.metNow("Has met everyone.") === "Has met everyone."
     && !/not yet met/.test(NS.craftsAskFor({ name: "Carol", met: 14, description: "A bonesetter. Named by Ilse; not yet met." }, ["sets bones"], { verbs: ["mend"] }).user));
@@ -45662,8 +45663,9 @@ console.log("\n── §587 · the trials, for a player given them, without deve
 {
   const Pl = await import("../engine/plans.js"), A587 = rd("app.js");
   const given = { playerKey: [...Pl.TRIAL_PLAYERS][0] }, other = { playerKey: "player-zzzzzz" }, basic = { playerKey: given.playerKey, plan: { basic: true } };
-  check(`§587: ⛔ a player given the trials has all three without developer mode; anybody else has them in developer play only, and "telling" is everybody's as before`,
-    Pl.TRIAL_PLAYERS.size >= 1 && ["minds", "keeper", "check"].every(id => Pl.inPlay(given, id) && !Pl.inPlay(other, id) && Pl.inPlay(other, id, { dev: true }))
+  // ⚠️ CCODE-941 (Erik, 12-16: "all trial content needs to be in the game"): the three are everybody's now, given the trials or not
+  check(`§587: ⛔ the three are in play for a player given the trials and for anybody else, without developer mode, and "telling" is everybody's as before`,
+    Pl.TRIAL_PLAYERS.size >= 1 && ["minds", "keeper", "check"].every(id => Pl.inPlay(given, id) && Pl.inPlay(other, id) && Pl.inPlay(other, id, { dev: true }))
     && Pl.inPlay(other, "telling") && Pl.inPlay(other, "likeness") && [...Pl.TRIAL_PLAYERS].every(k => /^player-[a-z0-9]{6}$/.test(k)));
   check("§587: …and the basic app still has none of it, given or not, in developer play or not", ["minds", "keeper", "check", "telling"].every(id => !Pl.inPlay(basic, id) && !Pl.inPlay(basic, id, { dev: true })));
   check("§587: all three switches, and Settings' tick, ask the one question (inPlay), so none of them can drift from the others",
@@ -47198,6 +47200,24 @@ console.log("\n── §624 · the family feed has a gentle line for each moment
     && /setTimeout\(\(\) => no\(new Error\("no answer in 12 s"\)\), 12000\)/.test(A) && /catch \(err\) \{ console\.warn\("\[feed\] no gentle line:"/.test(A));
   check("§624: it is a call of its own on the cheap model, with a small allowance and a name in the row",
     /"feed-gentle": "claude-haiku-5-5"/.test(CL) && /"feed-gentle": 300/.test(CL) && W.WORKERS["feed-gentle"]?.name === "The gentle line");
+}
+
+/* ═════ §625 — THE TRIALS ARE EVERYBODY'S: MINDS, THE KEEPER AND THE CHECK (CCODE-941; Erik, 12-16) ═════
+ * Erik: "all trial content needs to be in the game as well, we don't really have a seperate trial version yet. perhaps later if people start playing this we will."
+ * The three ran only in developer play or for a player given the trials. Now they run for anybody with the full app, as the rest of it does; the basic app still has
+ * none of them. What the minds said, and what the keeper handed over, stays developer play's to read: a player gets the telling, not the workings. The way to put a part
+ * on trial again is kept. */
+console.log("\n── §625 · the trials are everybody's: minds, the keeper and the check (CCODE-941) ──");
+{
+  const Pl = await import("../engine/plans.js"), A = rd("app.js");
+  const anybody = { playerKey: "player-zzzzzz" }, nobody = {}, basic = { playerKey: "player-zzzzzz", plan: { basic: true } };
+  check("§625: ⛔ the minds, the keeper and the check are in play for anybody, without developer mode or being given the trials",
+    ["minds", "keeper", "check"].every(id => Pl.inPlay(anybody, id) && Pl.inPlay(nobody, id) && !Pl.PREMIUM.find(f => f.id === id).trial));
+  check("§625: …the basic app still has none of them, and a part put on trial again would still be developer play's and the given players' only",
+    ["minds", "keeper", "check"].every(id => !Pl.inPlay(basic, id)) && /return !PREMIUM\.find\(f => f\.id === id\)\?\.trial \|\| !!dev \|\| TRIAL_PLAYERS\.has/.test(rd("engine/plans.js")) && Pl.TRIAL_PLAYERS instanceof Set);
+  check("§625: ⛔ what the minds said and what the keeper handed over is shown under the telling in developer play only",
+    /if \(isDevMode\(\)\) main \+= mindHTML\(turn\?\.narration, turn\);/.test(A) && !/\n\s*main \+= mindHTML\(/.test(A));
+  check("§625: each of the three still has its switch, and Settings ticks all three", ["mind", "keeper", "check"].every(k => new RegExp(`get\\("${k}"\\)`).test(A)) && /const trying = f\.trial && !inPlay\(profile, f\.id, \{ dev: isDevMode\(\) \}\);/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

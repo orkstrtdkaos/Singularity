@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.62";
+const APP_VERSION = "2.39.63";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13150,13 +13150,13 @@ async function mindTry(does) {
 }
 
 /* ── CCODE-793, 795 · A MIND FOR THE PEOPLE SPOKEN TO (Aevi's agent architecture, layer 3) ──
- * Developer play only, and a developer can switch it off in this browser (Machine, Model & cost) or leave it off for one visit (`?mind=0`). One small call for each of them, asked together before
+ * Everybody's since CCODE-941 (Erik: "all trial content needs to be in the game"), and it can be switched off in this browser (Machine, Model & cost) or left off for one visit (`?mind=0`). One small call for each of them, asked together before
  * the turn is told; `npcmind.js` says what they are told, and the GM tells the turn as ever. The page shows the minds under the telling, with a button that tells the SAME turn without them, so the
  * two can be read side by side. Their sheets grow by rule (`npcgrown.js`; Erik: "I can't give a sayso, the system we built must"), every line is logged, and any of them can be taken off again. */
 let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
 let _mindMissed = [];   // who was asked for this turn and gave no answer, so the page can say so
 const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return inPlay(profile, "minds", { dev: isDevMode() }) && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
-/* ── CCODE-798 · THE CANON KEEPER ── Developer play too, with its own switch (Machine, Model & cost, or `?keeper=0`). `truth.js` reads the whole record and makes the short list; one small, cheap call points at
+/* ── CCODE-798 · THE CANON KEEPER ── Everybody's too (CCODE-941), with its own switch (Machine, Model & cost, or `?keeper=0`). `truth.js` reads the whole record and makes the short list; one small, cheap call points at
  * the ones that bear on this moment; the GM is handed them in the record's own words and tells the turn from them and from the minds. With it off a turn is sent exactly as it was. */
 const keeperOn = () => { try { const now = new URLSearchParams(location.search).get("keeper"); return inPlay(profile, "keeper", { dev: isDevMode() }) && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.canonKeeper") !== "0"); } catch { return false; } };
 async function truthsForThis({ resolution = null, words = "" }) {
@@ -33512,7 +33512,7 @@ function renderPlay(turn, opts = {}) {
       <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`}`;
   }
   if (slots) main += `<div id="table-chat-slot"></div>`;
-  main += mindHTML(turn?.narration, turn);   // CCODE-793: nothing at all unless the trial is on
+  if (isDevMode()) main += mindHTML(turn?.narration, turn);   // CCODE-793: nothing at all unless the minds are on. ⛔ CCODE-941: they are on for everybody now, and what they said is developer play's to read
   main += orderHTML(turn?.narration, turn);   // CCODE-827: nothing at all without ?slots=
   if (turn?.narration && !opts.thinking) main += workHTML(true);   // CCODE-820
   if (isDev()) {

@@ -11328,8 +11328,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797510353062,
-  "rev": 1037,
+  "updatedAt": 1797510356964,
+  "rev": 1040,
   "corrections": [
     {
       "kind": "purse",
@@ -17381,11 +17381,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 192,
+    "asked": 193,
     "failed": 1,
-    "ms": 286460,
-    "read": 664671,
-    "wrote": 16669,
+    "ms": 288153,
+    "read": 670064,
+    "wrote": 16687,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -19074,7 +19074,7 @@
         "costed": 18,
         "plain": 160426,
         "kept": 476701,
-        "checked": 16,
+        "checked": 17,
         "read": 1077764,
         "midCosted": 13,
         "money": 1,
@@ -22081,7 +22081,37 @@
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
       "on": true,
-      "seen": 11
+      "seen": 11,
+      "is": "mystery",
+      "answer": "Verity Rook has not told Wenna what she answered Dellan, because the answer is the lie itself: she said the boat had gone out, and Wenna is to hear that part from her own mouth when she crosses. Verity wants to confess the lie to her sister-in-law in person rather than have it carried secondhand, and she cannot bring herself to say it through Maren.",
+      "clues": [
+        {
+          "what": "Verity's note on the crossing slip, written in her own hand, with the line about the boat left unfinished",
+          "where": "the Wellspring ferry shed, pinned under the fare board"
+        },
+        {
+          "what": "Wenna's lamp lit in the far landing net-lofts window at dusk, untended",
+          "where": "the net-lofts at the far landing"
+        },
+        {
+          "what": "A second bundle of Dellan's oilskins left folded on the Wellspring dock, ready for the crossing",
+          "where": "the Wellspring dock by the chain winch"
+        }
+      ],
+      "why": "It is its own small matter, already held in the record: the lie and the confession both sit with Verity and Wenna.",
+      "herring": "Wenna says Verity must come across soon, which reads as a summons over something urgent.",
+      "really": "Wenna wants Verity present so that the confession can be made face to face, not because of any new danger.",
+      "end": "Verity crosses to the far landing and tells Wenna the truth about the boat herself, and the two of them sit together in the net-lofts.",
+      "left": {
+        "how": "cold",
+        "what": "Verity keeps the lie to herself and never crosses, and Wenna waits in the lofts until the lamp burns out.",
+        "days": 12
+      },
+      "by": [
+        "Verity Rook"
+      ],
+      "since": 11,
+      "filed": 60
     }
   ],
   "_caseNo": 98,
@@ -22251,10 +22281,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 56,
+    "asked": 57,
     "failed": 0,
     "cut": 4,
-    "mystery": 43,
+    "mystery": 44,
     "back": 22,
     "owed": 7,
     "mood": 9,
@@ -22266,18 +22296,10 @@
     "left": 0,
     "cold": 3,
     "moved": 10,
-    "ms": 1049064,
-    "read": 352749,
-    "wrote": 88619,
+    "ms": 1052869,
+    "read": 358610,
+    "wrote": 89212,
     "log": [
-      {
-        "day": 8,
-        "id": "m74",
-        "ask": "where the walker's track round the hill leads",
-        "is": "over",
-        "by": "told",
-        "beats": 6
-      },
       {
         "day": 8,
         "id": "m75",
@@ -22495,29 +22517,18 @@
         "is": "over",
         "by": "told",
         "beats": 6
+      },
+      {
+        "day": 11,
+        "id": "m98",
+        "ask": "Verity Rook has not yet told Wenna what she answered Dellan; Wenna says she must come across soon",
+        "is": "mystery",
+        "to": null,
+        "why": "It is its own small matter, already held in the record: the lie and the confession both sit with Verity and Wenna."
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-17T04:26:59.345Z",
-        "day": 9,
-        "wrote": 641,
-        "ms": 4248,
-        "asked": 1,
-        "chars": 1745,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1686,
-            "clues": 3
-          }
-        ]
-      },
       {
         "at": "2026-12-17T06:21:26.149Z",
         "day": 10,
@@ -22617,6 +22628,25 @@
             "clues": 0
           }
         ]
+      },
+      {
+        "at": "2026-12-17T12:25:56.964Z",
+        "day": 11,
+        "wrote": 593,
+        "ms": 3805,
+        "asked": 1,
+        "chars": 1637,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1578,
+            "clues": 3
+          }
+        ]
       }
     ],
     "scenes": {
@@ -22676,12 +22706,12 @@
     },
     "n": 173,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 177,
-    "asked": 171,
+    "beats": 178,
+    "asked": 172,
     "failed": 0,
-    "ms": 276962,
-    "read": 244812,
-    "wrote": 20993,
+    "ms": 278083,
+    "read": 247093,
+    "wrote": 21097,
     "up": 35,
     "down": 34,
     "held": 32,

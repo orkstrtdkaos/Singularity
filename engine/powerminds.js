@@ -88,7 +88,8 @@ export function mergeMinds(a = {}, b = {}, { now = Date.now() } = {}) {
     const seen = new Map(); for (const j of [...arr(x.jolts), ...arr(y.jolts)]) seen.set(`${j.at}|${j.why}`, j);
     const jolts = [...seen.values()].sort((p, q) => (Date.parse(p.at || "") || 0) - (Date.parse(q.at || "") || 0)).slice(-POWER_MIND.joltsKept);
     const claims = [x.claim, y.claim].filter(c => c && now - (Date.parse(c.at || "") || 0) < POWER_MIND.claimMs).sort((p, q) => Date.parse(q.at) - Date.parse(p.at));
-    out[id] = { ...win, jolts, ...(claims[0] ? { claim: claims[0] } : { claim: undefined }) };
+    const ms = new Map(); for (const mi of [...arr(x.missions), ...arr(y.missions)]) { const had = ms.get(mi.id); if (!had || (!had.outcome && mi.outcome)) ms.set(mi.id, mi); }   // CCODE-1117: a mission is one, and once settled it stays settled
+    out[id] = { ...win, jolts, ...(ms.size ? { missions: [...ms.values()].sort((p, q) => (Number(p.leave) || 0) - (Number(q.leave) || 0)).slice(-MISSION.kept) } : {}), ...(claims[0] ? { claim: claims[0] } : { claim: undefined }) };
     if (!out[id].claim) delete out[id].claim;
   }
   return out;
@@ -154,6 +155,52 @@ export function keepThink(minds, power, read, { season = null, at = Date.now(), 
 }
 
 /** The verb its plan's step calls for, if the step names one of its verbs. Pure. */
-export function stepVerb(mind, power) { const v = mind?.plan?.[Number(mind?.step) || 0]?.verb; return v && arr(power?.verbs).includes(v) ? v : null; }
+export function stepVerb(mind, power) { const v = mind?.plan?.[stepNow(mind)]?.verb; return v && arr(power?.verbs).includes(v) ? v : null; }   // CCODE-1117: the step its missions have reached
 /** A number from 0 to 1 that every game draws the same for one power on one day. Pure. */
 export function dayDraw(id, day) { let h = 2166136261; for (const ch of `${id}|${Math.round(Number(day) || 0)}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h / 4294967296; }
+
+/* ═════ ⛔ CCODE-1117 (Aevi's Q54, session (b) part 1; `po/SPEC_power_minds.md` §4) — MISSIONS: THEIR BUSINESS ON THE ROADS. A plan's step whose verb sends people out
+ *  makes a mission: a party (a share of the power's authored strength, so every game agrees), from its seat to a place, by the road (`routeBetween`, P9), leaving and
+ *  arriving on world days. The world tick settles one that has arrived, the same way in every game (a draw seeded by the mission), and news of it travels with nearness.
+ *  A mission done moves its power to the next step of its plan. Seeing one pass, and joining or hindering it, is part 2. ═════ */
+export const MISSION = { share: 0.25, fewest: 3, most: 40, kept: 6, hold: 0.55 };
+/** The verbs that send people out, and where they go: a foe's seat, or a place in its own reach. */
+export const SENDS = { crusade: "foe", feud: "foe", raid: "foe", expand: "reach", patrol: "reach", tax: "reach", levy: "reach", toll: "reach", extort: "reach", protect: "reach", recruit: "reach", smuggle: "reach", quest: "reach" };
+const headsIn = (power) => arr(power?.strength?.contingents).reduce((n, c) => n + (Number(c?.n) || 0), 0);
+/** The step it is on, from its missions: one more than the last whose mission is done. Pure. */
+export function stepNow(mind) { const done = arr(mind?.missions).filter(m => m.outcome === "done" && (!m.plan || m.plan === mind?.thought?.at)).map(m => Number(m.step)); return Math.min(Math.max(0, arr(mind?.plan).length - 1), Math.max(Number(mind?.step) || 0, done.length ? Math.max(...done) + 1 : 0)); }   // only this plan's missions count
+/** A mission for its current step, if the step sends people and none is out for it. `route(from, to)` is the caller's road finder (`journey.routeBetween`), so this module
+ *  imports nothing. Changes `minds`; returns the mission or null. */
+export function planMission(minds, power, { all = [], worldDay = 0, route = null } = {}) {
+  const m = minds?.[power?.id]; if (!m?.aim || typeof route !== "function") return null;
+  const step = stepNow(m), verb = m.plan?.[step]?.verb, where = SENDS[verb]; if (!where || !power.seat) return null;
+  if (arr(m.missions).some(x => x.step === step && (!x.plan || x.plan === m.thought?.at) && (!x.outcome || x.outcome === "done"))) return null;
+  const foes = all.filter(q => q?.seat && q.id !== power.id && (m.stances?.[q.id] === "enemy" || arr(power.rivals).includes(q.id)));
+  const pool = where === "foe" && foes.length ? foes.map(q => q.seat) : arr(power.reach).filter(id => id !== power.seat);
+  if (!pool.length) return null;
+  const to = pool[Math.floor(dayDraw(`${power.id}|${step}`, worldDay) * pool.length)], r = route(power.seat, to), way = r?.options?.[0];
+  if (!way || !Number.isFinite(Number(way.days))) return null;
+  const n = Math.max(MISSION.fewest, Math.min(MISSION.most, Math.round(headsIn(power) * MISSION.share) || MISSION.fewest)), what = arr(power.strength?.contingents)[0]?.what || "its people";
+  const leave = Math.round(Number(worldDay) || 0) + 1, mission = { id: `m-${power.id}-${leave}`, powerId: power.id, plan: m.thought?.at || null, step, verb, does: m.plan[step].do, n, what: say(what, 80), from: power.seat, to,
+    against: where === "foe" ? (foes.find(q => q.seat === to)?.id || null) : null, path: arr(way.path).length ? way.path : [power.seat, to], leave, arrive: leave + Math.max(1, Math.ceil(Number(way.days))) };
+  m.missions = [...arr(m.missions), mission].slice(-MISSION.kept);
+  return mission;
+}
+/** ⛔ A MISSION SETTLED, THE SAME IN EVERY GAME: once it has arrived, by its own strength against what holds the place (a foe's authored strength there, or nothing for
+ *  its own ground), with a draw seeded by the mission. Done, failed, or back short. Changes `minds`; returns the missions settled. */
+export function settleMissions(minds, { all = [], worldDay = 0 } = {}) {
+  const out = [];
+  for (const m of Object.values(minds || {})) for (const x of arr(m?.missions)) {
+    if (x.outcome || Number(worldDay) < Number(x.arrive)) continue;
+    const foe = x.against ? all.find(q => q.id === x.against) : null, hold = foe ? Math.max(1, headsIn(foe)) : 0, odds = hold ? x.n / (x.n + hold * MISSION.hold) : 0.9;
+    const d = dayDraw(x.id, x.arrive); x.outcome = d < odds ? "done" : d < odds + (1 - odds) / 2 ? "short" : "failed"; x.settled = Number(worldDay);
+    out.push(x);
+  }
+  return out;
+}
+/** The news of one, as a person near it would hear it. Pure. */
+export function missionNews(x, { all = [], locations = {} } = {}) {
+  const p = all.find(q => q.id === x.powerId), who = p?.name || "A power", to = locations?.[x.to]?.name || String(x.to).replace(/_/g, " ");
+  const did = x.outcome === "done" ? `did what they went for: ${x.does}` : x.outcome === "short" ? `came back short of what they went for (${x.does})` : `failed at what they went for (${x.does})`;
+  return { text: `${x.n} of ${who}'s ${x.what} went to ${to}, and ${did}.`, section: "world", powerId: x.powerId, locationId: locations?.[x.to] ? x.to : null };
+}

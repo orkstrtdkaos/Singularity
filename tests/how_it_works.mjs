@@ -49944,6 +49944,40 @@ console.log("\n── §751 · the Fair Hungers, part 2a: trust is the food (CCO
   check("§751: a ladder that comes back to a rung (Master Quell's owe, help, owe…) moves on to the next one, not back to the first", qu.hungerSeen.master_quell.at === 2 && qu.hungerSeen.master_quell.rung === "owe", JSON.stringify(qu.hungerSeen.master_quell));
 }
 
+/* ═════ §752 — MISSIONS: THEIR BUSINESS ON THE ROADS (CCODE-1117; Aevi's Q54, session (b) part 1; spec §4) ═════
+ * A plan's step that sends people out makes a mission: a share of the power's authored strength, from its seat to a foe's seat or a place in its reach, by the road, leaving
+ * and arriving on world days. The world tick settles one that has arrived the same way in every game, and news of it travels to whoever knows the power. A done mission
+ * moves the plan to its next step. */
+console.log("\n── §752 · missions on the roads (CCODE-1117) ──");
+{
+  const { loadContentHeadless: lch752 } = await import("./headless_content.mjs");
+  const C = await lch752(), PM = await import("../engine/powerminds.js"), J = await import("../engine/journey.js");
+  const all = Object.values(C.powers || {}).length ? Object.values(C.powers) : (await import("../engine/powers.js")).powersFrom(C);
+  const crus = all.find(p => (p.verbs || []).includes("crusade") && p.seat && all.some(q => q.seat && q.id !== p.id && ((p.rivals || []).includes(q.id) || (q.rivals || []).includes(p.id))));
+  const route = (a, b) => J.routeBetween(a, b, C.locations, { rules: C.rules, content: C });
+  const at = new Date(Date.now() - 5000).toISOString();
+  const minds = { [crus.id]: { aim: "carry the war to its rivals", plan: [{ do: "march on the rival's seat", verb: "crusade" }, { do: "hold what was taken", verb: crus.verbs.find(v => v !== "crusade") || "protect" }], step: 0, stances: PM.seedStances(crus, all), thought: { at }, jolts: [] } };
+  const m = PM.planMission(minds, crus, { all, worldDay: 40, route });
+  const foeSeats = all.filter(q => q.seat && q.id !== crus.id && ((crus.rivals || []).includes(q.id) || (q.rivals || []).includes(crus.id))).map(q => q.seat);
+  check("§752: ⛔ a step that sends people out makes a mission: a share of its strength, to a foe's seat, by the road, leaving and arriving on world days", !!m && foeSeats.includes(m.to) && m.from === crus.seat && m.n >= PM.MISSION.fewest && m.n <= PM.MISSION.most
+    && m.leave === 41 && m.arrive > m.leave && m.path[0] === crus.seat && m.path.at(-1) === m.to && m.plan === at && m.verb === "crusade", JSON.stringify(m));
+  check("§752: …once for a step: asked again, it sends nobody new", PM.planMission(minds, crus, { all, worldDay: 41, route }) === null && minds[crus.id].missions.length === 1);
+  const other = JSON.parse(JSON.stringify(minds));
+  const early = PM.settleMissions(minds, { all, worldDay: m.arrive - 1 }), done = PM.settleMissions(minds, { all, worldDay: m.arrive }), theirs = PM.settleMissions(other, { all, worldDay: m.arrive + 3 });
+  check("§752: ⛔ it is settled once it has arrived, and every game settles it alike, whenever it looks", !early.length && done.length === 1 && ["done", "short", "failed"].includes(done[0].outcome) && theirs[0].outcome === done[0].outcome, done[0]?.outcome);
+  const x = minds[crus.id].missions[0]; x.outcome = "done";
+  check("§752: ⛔ a done mission moves its plan to the next step, and the daily verb leans to that step's now", PM.stepNow(minds[crus.id]) === 1 && PM.stepVerb(minds[crus.id], crus) === minds[crus.id].plan[1].verb);
+  const later = { ...minds[crus.id], thought: { at: new Date().toISOString() }, plan: [{ do: "a new plan", verb: "crusade" }, { do: "b", verb: "crusade" }] };
+  check("§752: …but a mission from an older plan never moves a new one", PM.stepNow(later) === 0);
+  const a = { [crus.id]: { ...minds[crus.id], missions: [{ ...x, outcome: undefined }] } }, b = { [crus.id]: { ...minds[crus.id], missions: [{ ...x }] } };
+  check("§752: two games' copies are one mission, and once settled it stays settled", PM.mergeMinds(a, b)[crus.id].missions.length === 1 && PM.mergeMinds(a, b)[crus.id].missions[0].outcome === "done" && PM.mergeMinds(b, a)[crus.id].missions[0].outcome === "done");
+  const n = PM.missionNews(x, { all, locations: C.locations });
+  check("§752: its news says who went, where, and how it came out, with the place for nearness", new RegExp(`^${x.n} of `).test(n.text) && /did what they went for: march on the rival's seat/.test(n.text) && n.locationId === x.to && n.powerId === crus.id, n.text);
+  const W = rd("engine/worldtick.js"), A = rd("app.js");
+  check("§752: the world tick settles them and carries their news; the game plans them after its powers think", /done = settleMissions\(ws\.powerMinds, \{ all, worldDay: absoluteWorldDay\(\) \}\)/.test(W) && /\.\.\.missionNews1117/.test(W)
+    && /for \(const p of near\) planMission\(ws\.powerMinds, p, \{ all, worldDay: day, route: road \}\);/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

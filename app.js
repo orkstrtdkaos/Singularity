@@ -130,7 +130,7 @@ import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSour
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { applyHungerOps, seenThrough } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
-import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
+import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
 import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, withYou, roadStays, leaveBehind, takeAlongFrom, formerCompany, askAlong, askLeft, asksNow, asksSent, asksTidied, askedInWords, withAsk, answerAlong, turnedYouDown, askReadOf, answersReadFrom, answerRead, cameAnyway } from "./engine/company.js";
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.45.4";
+const APP_VERSION = "2.46.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9354,6 +9354,9 @@ async function maybeThinkPowers() {
       try { keepThink(ws.powerMinds, p, readThink(await callClaudeJSON([{ role: "user", content: user }], { task: "power-mind", system, maxTokens: 900 }), p, { known: Object.keys(m.stances || {}), arcs }), { season, day, by, all }); }
       catch (err) { console.warn(`[powers] ${p.name || id} did not think:`, err?.message || err); }   // prose-cap-ok: a console diagnostic
     }
+    // ⛔ CCODE-1117 (Q54 §4): a plan's step that sends people out makes a mission, by the road (P9). Only where a mind has an aim, and once for a step
+    const road = (a, b) => { try { return routeBetween(a, b, locs, { rules: CONTENT.rules, content: CONTENT }); } catch { return null; } };
+    for (const p of near) planMission(ws.powerMinds, p, { all, worldDay: day, route: road });
     if (shared) await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); for (const id of mine) if (minds[id]?.claim?.by === by) delete minds[id].claim; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} ${mine.length ? "thought" : "carried word"}`);
     ws.powerMindsDay = day; ws.powerMindsSeen = lastJolt();
     if (character === who) saveCharacter(who);

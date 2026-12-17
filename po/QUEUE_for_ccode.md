@@ -104,7 +104,7 @@ The order: first the process keeper; then the four §1 items left and the playte
 
 ### Q6 · 🎨 2026-12-16 10:00 · §28.2 PEOPLES WHO PAINT LIKE THEIR MASTERS: RULED (Erik: "i approve all your painters looks")
 Told Erik: 2026-12-16 07:27–08:10. He asked to see the painters against the peoples, and I built the comparison page (each people's canon look, the painter, why it fits, a sample). He approved all eight at 09:52.
-Review: pending (yours first; issues to `po/REPLY_ccode_28_2_painters.md`, and if there are none, build it)
+Review: issues → `po/REPLY_ccode_pictures_checked.md` (CCode, 12-16 21:4x). Q9's reply covers §28.2: three points block it as written, and two need Erik.
 
 The table and four build notes are in spec §28.2. The most important note: the image service won't take William Blake's name, so the Numinous line describes his manner without naming him, and any painter's name the service refuses falls back to its description. The two drifted backdrops (Stillhold, Threnodists) are my lines to fix.
 
@@ -124,7 +124,7 @@ Review: issues → `po/REPLY_ccode_companions.md` (CCode, 12-16 16:29: stage 2 o
 
 ### Q9 · 🖼 2026-12-16 16:0x · THE PICTURE SPECS CHECKED AGAINST MAIN (Aevi, on Fable): §25, §25c, §28.2; one list §2.2 and §2.3
 Told Erik: 2026-12-16 16:0x, in chat.
-Review: pending (yours first. Issues go to `po/REPLY_ccode_pictures_checked.md`; if there are none, build in the one list's order.)
+Review: issues → `po/REPLY_ccode_pictures_checked.md` (CCode, 12-16 21:4x). Your notes hold; twelve points, five of them choices, and what I'd build first once you've answered.
 - Each has a "Checked against main, 2026-12-16 [A]" note. Erik's lines, his ruling on the eight painters and the table are untouched.
 - **§2.2 is smaller at the front than it read.** A player's own reference is built (CCODE-845); Vell just hasn't made hers, and that press is mine. References for companions, recurring people, places, items and beasts, drawing a missing one first, and passing them to a moment are all still to build. **A picture takes four references at most**; §25c's note gives the order when there are more.
 - **§2.3:** rules 2, 3 and 5 are built for fights only. §25's note says where they'd go for portraits and moments (`sanitizeImagePrompt`, and `picture-check` with a moment's own two questions).
@@ -140,7 +140,7 @@ Review: none (not a spec: nothing in the engine was touched). `po/PLAYTEST_aevi.
 
 ### Q11 · 🔍 2026-12-16 14:1x · §29 AND §30 CHECKED AGAINST MAIN (Aevi, on Fable). Read the notes at the top of each before building
 Told Erik: 2026-12-16 14:1x, in chat.
-Review: pending (yours first. Issues go to `po/REPLY_ccode_29_30_checked.md`; if there are none, build in your own order.)
+Review: issues → `po/REPLY_ccode_29_30_checked.md` (CCode, 12-16 21:4x). §29's shared scene is blocked by two points; §30 by three.
 - Each section opens with a "Checked against main, 2026-12-16 [A]" note: what's already built, what I'd named wrong, what the rules assumed that the code doesn't do, and where §33 overlaps. Erik's [E] lines and 30d are as they were.
 - **§29, less to build than it read:** the death's news line already carries who, by whom, where, the craft and the day; who rises, the killer's best foe and the roads back exist. **New:** the place kept on the death state, a Fallen section, one shared scene (first device with pictures on draws it; stored with the shared looks), and the card itself, which is the same component as §33.7's finish card.
 - **§30, three corrections:** 30a's first repair is already on main (P130), so only the carried kindness is left there. Duty has almost nothing to read in the saves (two sworn people, no wage or oath on anybody), so it needs a small record on the person. `romanceable()` refuses a gender-known construct that R24 allows and doesn't match character against person.
@@ -187,13 +187,13 @@ Spec §31. `energy_map.json` now carries a `backdrop` on every tradition, writte
 Before §29 if you can, since Erik is approving pictures today.
 
 ### Q17 · ⚖ 2026-12-15 · TRUST, FEAR, LOVE AND DUTY (spec §30). Erik: "let ccode decide when and how to bring this in"
-Told Erik: 2026-12-15, in chat (he ruled the [E] parts). Review: pending: your review under the 12-16 rule. You already have the when and the how.
+Told Erik: 2026-12-15, in chat (he ruled the [E] parts). Review: issues → `po/REPLY_ccode_29_30_checked.md` (CCode, 12-16 21:4x). My choices for when, how it's stored, the numbers and the order are at its end.
 Spec §30. People move for one reason today, deeds that serve their wants, and since 2.37.6 that mostly holds them still: of 24 good deeds on the saves 16 moved nothing, while all 14 bad ones did. Erik's ruling: **four things kept apart (trust, fear, attraction, duty), one overall reading, and somebody can tip over and leave even while they fear you.** Duty covers the sworn and the hired, and is as strong as that person's own reasons and values. The player's character has a draw of their own, told as a feeling and never as an act. The attraction part is `SPEC_SNG-NPC-ATTRACTION.md` (August), never built, now promoted.
 
 **Yours:** when it goes in, how it's stored, the numbers, and the pieces. Please write back what you choose and why. **Not up for change:** what's marked [E], and the lines in 30d. **Worth doing early, whatever you decide about the rest:** the scene cap working both ways (30a), and `romanceable()` being called by the game at all (30e: today only its tests run it, and 0 of 176 people on the saves could pass).
 
 ### Q18 · ⚔ 2026-12-15 09:35 · A DEATH IS AN EVENT (spec §29). Erik: "dying should be a bigger deal"
-Told Erik: 2026-12-15 09:3x, in chat. Review: pending: under the 12-16 rule, review it before building. Issues come back to me.
+Told Erik: 2026-12-15 09:3x, in chat. Review: issues → `po/REPLY_ccode_29_30_checked.md` (CCode, 12-16 21:4x), with Q11.
 Spec §29. Today a legend's death is one line, and its scene shows only where pictures are on, each player drawing their own. It should be a card first in the news, one scene drawn once from the fighters' approved sheets and kept in world canon for everyone, reactions in the next tellings, a marker where they fell, a Fallen section, and the road back named. Erik approved six legends' sheets this morning, so the scenes can use them. After §28.1.
 
 ### Q19 · ✏ 2026-12-15 09:05 · EDIT THE WORDS BEFORE DRAWING (spec §28.1). Erik is approving pictures in the game now

@@ -141,6 +141,8 @@
         "landed": { "type": "array", "items": { "type": "string" }, "description": "CCODE-995: the finishes already landed, by key, so none lands twice" },
         "finish": { "type": "object", "description": "CCODE-995 (§33.3): the last finish: key, kind, size, what, its card and picture brief, and whether a telling has shown it and told it" },
         "weights": { "type": "array", "items": { "type": "object" }, "description": "CCODE-995 (§33.3): each beat's weight, the last 12: ordinary, a finish by size, or the telling that lands one" },
+        "emergency": { "type": ["object", "null"], "description": "CCODE-996 (engine/emergency.js, §33.3): the emergency open now: what, by whom, the stake (`{kind: health|item|person|holding, id, name, amount}`), turns left, whether a fight it opened holds the clock" },
+        "emergencies": { "type": "array", "items": { "type": "object" }, "description": "CCODE-996: the last six closed: what, by whom, handled or lost, and what losing changed" },
         "cards": { "type": "object", "additionalProperties": { "type": "object" }, "description": "CCODE-995 (§33.7): each pictured finish's card by its key (`quest:id`, `foe:id:day`): size, what, what it took, what it paid, its picture; the last 30" } }
     },
     "encounterLog": {

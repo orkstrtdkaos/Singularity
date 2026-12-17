@@ -2103,6 +2103,7 @@ console.log("\n── §171 · the repair note measures the state ──");
       "passageOps",
       "threadOps",   // CCODE-824: what a telling did with an open question, written to `character.caseFiles`; never from a question
       "mindOps",   // CCODE-808: and a mind taken or freed, never from a question
+      "emergencyOps",   // CCODE-996: an emergency opened or ended, written to `plotBoard`; never from a question
       "craftOps"].includes(f)), fams171.join(","));   // CCODE-924: a craft raised or let go, written to `upCrafts`; never from a question
 }
 
@@ -39829,7 +39830,7 @@ console.log("\n── §459 · the party's one hour and one place, what joining 
     && /team\.some\(p => p\.isYou\) && await leaderDecides/.test(A) && /=== h\.locationId && await leaderDecides/.test(A));
   check("§459: ⛔ a telling of someone who follows neither walks them out of the party nor passes a night",
     /if \(hours > FOLLOWER_HOURS && iFollow\(\)\) hours = FOLLOWER_HOURS;/.test(A) && /if \(moveRef && iFollow\(\)\) \{/.test(A));
-  check("§459: every save of mine, whatever moved the clock, is where the party hears of it; and a beat carries it up", /if \(c === character\) keepPartyStep\(\);/.test(fn("function saveCharacter(")) && /withMyHours\(s => setEncounterState\(mergeBeat\(s, beat\)/.test(fn("function publishPartyBeat(")) && /countHours\(character\);[\s\S]*applyPartyReport\(write\(s\), rep\)/.test(fn("function withMyHours(")));
+  check("§459: every save of mine, whatever moved the clock, is where the party hears of it; and a beat carries it up", /if \(c === character\) keepPartyStep\(\);/.test(fn("function saveCharacter(")) && /withMyHours\(s => (?:alarmOn996\()?setEncounterState\(mergeBeat\(s, beat\)/.test(fn("function publishPartyBeat("))   /* CCODE-996: the alarm rides the same write */ && /countHours\(character\);[\s\S]*applyPartyReport\(write\(s\), rep\)/.test(fn("function withMyHours(")));
   check("§459: leaving the party leaves its clock behind, and the save field is declared", /delete character\.partyTime/.test(fn("async function leavePartyScene(")) && !!JSON.parse(rd("schemas/character.schema.json")).properties?.partyTime);
 }
 
@@ -49223,11 +49224,60 @@ console.log("\n── §680 · a finish lands, sized from the record (CCODE-995)
   const c4 = { plotBoard: {} }; for (let i = 0; i < 14; i++) F.noteWeight(c4, i === 13 ? "finish (large)" : "ordinary", { beat: i });
   check("§680: each beat's weight is kept for the Machine tab, the last twelve (done-when 1)", c4.plotBoard.weights.length === 12 && c4.plotBoard.weights.at(-1).w === "finish (large)");
   check("§680: ⛔ in play: an ending taken, a quest seen through, a promise kept, a debt paid off and somebody on record beaten all land a finish; the telling carries its slot, its picture and its card; the Machine shows the weights",
-    /try \{ landQuestFinish995\(q, o, r\); \}/.test(A) && /noteCost\(character, turn, \{ beat: character\.plotBoard\.beat \}\);\s+const fin = finishesNow995\(turn, since\)/.test(A)
+    /try \{ landQuestFinish995\(q, o, r\); \}/.test(A) && /noteCost\(character, turn, \{ beat: character\.plotBoard\.beat \}\);[\s\S]{0,700}?const fin = finishesNow995\(turn, since\)/.test(A)   /* CCODE-996: the emergency's clock runs between them */
     && /if \(top\?\.def && turn\) turn\.choices = notMoreOfIt\(turn\.choices, top\.def\);/.test(A) && /finishDetail = f995 && !f995\.told \? finishSlot\(f995\) : null/.test(A) && /ephemera: \{ plotPushDetail, finishDetail, /.test(A)
     && /if \(pictured\(f995\.size\)\) \{ if \(f995\.brief\) \{ result\.turn\.imagePrompt = f995\.brief;/.test(A) && /\(sceneArtCount < 1 \|\| result\.turn\.finish995\)/.test(A)
     && /if \(turn\.finish995\) main \+= finishCardHtml995\(turn\.finish995\);/.test(A) && /if \(who && FOE_WON995\.has\(outcome\)\) \{ try \{ foeFinish995\(who\); \}/.test(A)
     && /Weight of the last tellings: /.test(A) && /if \(finishDetail\) scene\.push\(`## A FINISH/.test(G) && /character\.plotBoard\?\.cards\?\.\[`quest:\$\{q\.id\}`\]/.test(A) && /keepCard995\(f\.key, cardSaid995\(f, card\)\)/.test(A));
+}
+
+/* ═════ §681 — AN EMERGENCY IS A RECORD, AND IT STAYS OPEN (CCODE-996; spec §33.3, §33.6 issue 5; Q12 step 5's second half) ═════
+ * §33.3: "The telling goes short and fast and breaks into whatever they were doing. The choices are all responses, with a clock the player can see. The free-
+ * text box stays. The emergency stays open until it's handled or lost... At a party table, every member's screen gets the alarm." Issue 5: "The record names
+ * what's at stake when it opens. 'Lost' then applies that stake through its own op." Done-when 4. */
+console.log("\n── §681 · an emergency stays open (CCODE-996) ──");
+{
+  const E = await import("../engine/emergency.js"), F = await import("../engine/finish.js"), A = rd("app.js"), G = rd("engine/gm.js"), GM = await import("../engine/gm.js");
+  const who = () => ({ id: "c", name: "Vell", health: 40, maxHealth: 40, inventory: [{ name: "Brass Key" }, { name: "Rope" }], npcRegistry: { sol: { id: "sol", name: "Sol" }, ash: { id: "ash", name: "Ash", status: "dead" } },
+    holdings: [{ id: "h1", name: "The Mill", condition: "holding", history: [] }], plotBoard: { beat: 5 } });
+  const c = who();
+  const bad = [E.openEmergency(c, { what: "a thief", stake: { kind: "item", name: "Silver Bell" } }), E.openEmergency(c, { what: "taken", stake: { kind: "person", name: "Ash" } }),
+    E.openEmergency(c, { what: "fire", stake: { kind: "holding", name: "The Tower" } }), E.openEmergency(c, { what: "a curse", stake: { kind: "luck" } })];
+  check("§681: ⛔ what opens one names a stake the record has: a thing they carry, a person they know and who lives, a holding they hold, or their health; anything else is refused",
+    bad.every(r => r.refused) && !c.plotBoard.emergency, bad.map(r => r.refused));
+  const e = E.openEmergency(c, { what: "A cutpurse has the brass key and is running for the gate", by: "a cutpurse", stake: { kind: "item", name: "brass key" }, turns: 2 });
+  check("§681: …and one opens, with its clock, one at a time", e.stake.name === "Brass Key" && e.left === 2 && E.openEmergency(c, { what: "another", stake: { kind: "health" } }).refused?.startsWith("one is already open"));
+  E.emergencyTick(c, {});
+  check("§681: ⛔ done-when 4: still open on the next turn when it wasn't handled; the telling that opened it doesn't count, a live fight holds the clock",
+    c.plotBoard.emergency?.left === 2 && E.emergencyTick(c, { fightLive: true }) === null && c.plotBoard.emergency.left === 2 && E.emergencyTick(c, {}) === null && c.plotBoard.emergency.left === 1);
+  const lost = E.emergencyTick(c, { day: 9 });
+  check("§681: ⛔ when the clock runs out it is lost, and losing changes the record: the brass key is gone",
+    lost?.how === "lost" && /Brass Key is gone, taken by a cutpurse/.test(lost.lost) && !c.inventory.some(i => i.name === "Brass Key") && !c.plotBoard.emergency && c.plotBoard.emergencies.at(-1).how === "lost", lost);
+  const p = who(); E.openEmergency(p, { what: "Sol is dragged into a cart", by: "the Hollow Men", stake: { kind: "person", name: "Sol" } }); const lp = E.closeEmergency(p, "lost");
+  const h = who(); E.openEmergency(h, { what: "raiders fire the mill", stake: { kind: "holding", name: "the mill" } }); const lh = E.closeEmergency(h, "lost", { day: 4 });
+  const hp = who(); E.openEmergency(hp, { what: "a blade in the dark", stake: { kind: "health" } }); const lhp = E.closeEmergency(hp, "lost");
+  check("§681: …a person is taken, a holding drops a rung with the strike in its history, health falls but never to nothing",
+    p.npcRegistry.sol.questState === "taken" && /Hollow Men/.test(p.npcRegistry.sol.questNote) && lp.lost === "Sol was taken"
+    && h.holdings[0].condition === "strained" && /struck: raiders fire the mill/.test(h.holdings[0].history.at(-1).what) && hp.health === 30 && lhp.lost === "10 health lost");
+  const ok = who(); E.openEmergency(ok, { what: "a knife at the door", stake: { kind: "health" } }); const hd = E.closeEmergency(ok, "handled");
+  const fl = who(); E.openEmergency(fl, { what: "an ambush", stake: { kind: "health" }, fight: true }); E.closeEmergency(fl, "lost", { paid: true });
+  check("§681: handled changes nothing it staked; a fight that was lost has already cost what it cost, so nothing more is taken; handled is a medium finish",
+    hd.how === "handled" && !hd.lost && ok.health === 40 && fl.health === 40 && F.finishSize({ kind: "emergency" }) === "medium");
+  const s = who(), r = E.applyEmergencyOps(s, [{ op: "open", what: "The Hollow Men take Sol", by: "the Hollow Men", stake: { kind: "person", name: "Sol" }, turns: 9 }, { op: "shout" }]);
+  const r2 = E.applyEmergencyOps(s, [{ op: "over", how: "handled" }]), r3 = E.applyEmergencyOps(s, [{ op: "over", how: "handled" }]);
+  check("§681: the storyteller opens one and says it's over; turns are kept to six; what isn't an op, or an over with nothing open, is refused",
+    r.opened?.left === 6 && r.refused.length === 1 && r2.closed?.how === "handled" && r3.refused[0] === "no emergency is open");
+  const slot = E.emergencySlot({ what: "The Hollow Men take Sol", by: "the Hollow Men", stake: { kind: "person", name: "Sol" }, left: 2 }), alarm = E.alarmSaid({ what: "The Hollow Men take Sol", stake: { kind: "person", name: "Sol" }, left: 1 }, "Maren");
+  check("§681: ⛔ done-when 4: the storyteller is told it breaks in, short and fast, and every choice answers it; the alarm shows the clock",
+    /At stake: Sol\. 2 more turns to act before it is lost/.test(slot) && /short and fast/.test(slot) && /Every choice is a response to it/.test(slot) && /^⚠ Maren: The Hollow Men take Sol\. At stake: Sol\. 1 more turn to act\.$/.test(alarm), [slot, alarm]);
+  check("§681: a question never opens or ends one", GM.ASK_FORBIDDEN.includes("emergencyOps"));
+  check("§681: ⛔ in play: a strike told as a fight opens one; the storyteller's op opens and ends it; each telling runs its clock, the fight it opened closes it; every telling while it's open carries its slot; the alarm sits above the telling; at a table it rides the beat's own write, and every member's screen reads it",
+    /if \(nd\?\.strike && !ask\) applyStep\("emergencyOps", \(\) => openEmergency\(character, /.test(A) && /if \(!ask && turn\.emergencyOps\) applyStep\("emergencyOps"/.test(A)
+    && /emergencyTick\(character, \{ fightLive: !!activeEnc\(\)/.test(A) && /try \{ emergencyFightEnded996\(outcome\); \}/.test(A) && /emergencyDetail = character\?\.plotBoard\?\.emergency \? emergencySlot\(/.test(A)
+    && /ephemera: \{ plotPushDetail, finishDetail, emergencyDetail, /.test(A) && /main = alarmHtml996\(\) \+ main;/.test(A) && /withMyHours\(s => alarmOn996\(setEncounterState\(mergeBeat\(s, beat\)/.test(A)
+    && /wholeParty\(\)\?\.alarm \|\| sharedScene\?\.alarm/.test(A) && /held: !!activeEnc\(\) \|\| !!character\.plotBoard\?\.emergency/.test(A)
+    && /if \(emergencyDetail\) scene\.push\(`## AN EMERGENCY/.test(G) && /^ALARM\. WHEN SOMEBODY ACTS AGAINST THEM/m.test(G) && /"emergencyOps": \[\{"op": "open\|over"/.test(G)
+    && !!rj("schemas/shared_scene.schema.json").properties.alarm);
 }
 
 /* ══════════ REPORT ══════════ */

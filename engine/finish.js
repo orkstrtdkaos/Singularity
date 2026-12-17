@@ -25,6 +25,7 @@ const plain = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 export function finishSize({ kind = "quest", quest = null, applied = [], great = false, named = false } = {}) {
   if (kind === "thread") return null;
   if (kind === "promise" || kind === "debt") return "small";
+  if (kind === "emergency") return "medium";   // CCODE-996: an emergency handled
   if (kind === "foe") return great ? "large" : named ? "medium" : null;
   if (!quest) return null;
   if (arr(applied).some((a) => ARCS.has(a?.type))) return "large";

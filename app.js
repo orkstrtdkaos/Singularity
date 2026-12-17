@@ -169,6 +169,7 @@ import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, en
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { endingLines, LINES as ENDING_LINES } from "./engine/endinglines.js";
+import { EMERGENCY, openEmergency, closeEmergency, emergencyTick, applyEmergencyOps, emergencySlot, alarmSaid } from "./engine/emergency.js";   // ⛔ CCODE-996 (§33.3)
 import { FINISH, finishSize, pictured, noteCost, finishCard, tookSaid, finishBrief, finishSlot, notMoreOfIt, landFinish, noteWeight } from "./engine/finish.js";   // ⛔ CCODE-995 (§33.3, §33.7)   // ⛔ CCODE-994 (§33.5 rule 3): what an ending does, as the character sees it
 import { boardEntries, trackBoard, boardNow, nextBeat, boardLines, movedOn, swirlStep, pickPush, pushLine } from "./engine/plotboard.js";   // ⛔ CCODE-991 (§33.1): the Plot agent's board
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase, makeMeet, meetPlaces, meetChoices, noteLetters, agreeMeet, knowsCarrier, meetWatch, theirLeaving } from "./engine/invitations.js";
@@ -260,7 +261,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.43.2";
+const APP_VERSION = "2.43.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5050,7 +5051,7 @@ function renderMachine() {
   // wrote outcome data the panel never showed. A smoke test now pins this set to the logOpOutcome callers.
   // CCODE-158 adds moveTo: the applier now REFUSES an unearned relocation, and a refusal nobody can see
   // is the same invisible-outcome bug this set exists to prevent.
-  const OUTCOME_INSTRUMENTED = new Set(["markTeacher", "delegateOps", "jobOps", "arcOps", "adoptSchool", "offer", "moveTo", "threadOps"]);
+  const OUTCOME_INSTRUMENTED = new Set(["markTeacher", "delegateOps", "jobOps", "arcOps", "adoptSchool", "offer", "moveTo", "threadOps", "emergencyOps"]);   // CCODE-996
   const vocab = [...new Set([...SALVAGEABLE_OPS, "sceneEnded", "gambitApt", ...Object.keys(ledger), ...Object.keys(emitted)])];
   const firedOps = vocab.filter(isEmitted).sort((a, b) => (emitted[b] || 0) - (emitted[a] || 0));
   const neverOps = vocab.filter(op => !isEmitted(op)).sort();
@@ -5248,7 +5249,7 @@ function renderMachine() {
     ${(() => { let b = []; try { b = boardNow(character, boardEntries(character, boardCtx991())); } catch { b = []; }   // ⛔ CCODE-991 (§33.1, done-when 1)
       return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">🧭 The board <span class="hint" style="text-transform:none">— what's in play, where each stands, beats since it moved (beat ${esc(String(character?.plotBoard?.beat ?? 0))} · swirl ${esc(String(character?.plotBoard?.swirl?.n ?? 0))} of 4${character?.plotBoard?.push ? ` · last push: ${esc(character.plotBoard.push.kind)}, ${esc(character.plotBoard.push.name)}, beat ${esc(String(character.plotBoard.push.beat))}` : ""}${character?.plotBoard?.moved?.length ? ` · moved: ${esc(character.plotBoard.moved.join("; "))}` : ""})</span></h3>`
         + (b.length ? `<ul class="mach-board" style="margin:4px 0 0 0;padding-left:18px">${boardLines(b, { most: 40 }).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : `<div class="hint">Nothing on the board yet.</div>`)
-        + `<div class="hint" style="text-transform:none;margin-top:4px">Weight of the last tellings: ${esc((character?.plotBoard?.weights || []).map(w => w.w).join(" · ") || "none yet")}${character?.plotBoard?.finish ? ` · last finish: ${esc(character.plotBoard.finish.what)} (${esc(character.plotBoard.finish.size)}${character.plotBoard.finish.told ? ", told" : ", waiting"})` : ""}</div>` + `</div>`; })()}   ${/* CCODE-995: each beat's weight (done-when 1) */""}
+        + `<div class="hint" style="text-transform:none;margin-top:4px">Weight of the last tellings: ${esc((character?.plotBoard?.weights || []).map(w => w.w).join(" · ") || "none yet")}${character?.plotBoard?.finish ? ` · last finish: ${esc(character.plotBoard.finish.what)} (${esc(character.plotBoard.finish.size)}${character.plotBoard.finish.told ? ", told" : ", waiting"})` : ""}${character?.plotBoard?.emergency ? ` · emergency open: ${esc(character.plotBoard.emergency.what)}, ${esc(String(character.plotBoard.emergency.left))} left` : ""}</div>` + `</div>`; })()}   ${/* CCODE-995: each beat's weight (done-when 1) */""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">⚡ Fire tests <span class="hint" style="text-transform:none">— the ops that have never fired, given an occasion</span></h3>
       <p class="hint" style="margin:0 0 8px">Each one builds a real turn and hands it to the same <code>applyTurn</code> a beat uses — no stub, no seam. It runs on a COPY of ${esc(character.name || "this character")}, so nothing here touches your save unless you say so. <strong>no-op</strong> means the op applied cleanly and wrote nothing, which is how a dead op looks. <strong>threw</strong> is a live defect. <strong>n/a</strong> means this character can't host the test, which is not a failure.</p>
       <div id="fire-rows">${(() => {
@@ -7238,6 +7239,7 @@ function endEncounter(outcome) {
   const enc = activeEnc();
   if (!enc) return;
   try { fearAfterFight(enc, outcome); } catch (err) { console.warn("[fear]", err?.message || err); }   // ⛔ CCODE-981
+  try { emergencyFightEnded996(outcome); } catch (err) { console.warn("[emergency]", err?.message || err); }   // ⛔ CCODE-996: the fight an emergency opened closes it
   // ✅ 2026-09-05: `endBattle` is the one end — XP, the companions' bond, the encounter cleared, and the incapacitation
   // table when the player went down. The skill-battle path never reached this until `sbEnd` called it too.
   endBattle(character, { outcome, def: enc.def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
@@ -8215,7 +8217,7 @@ function publishPartyBeat(label, degree, summary, told) {
   if (!sharedScene || !character.sharedSceneId) return;
   const beat = { by: character.id, name: character.name, label: arrivalOr(label), degree, summary, ...(told ? { told } : {}), at: new Date().toISOString() };
   const encReceipt = activeEnc() ? encounterReceiptForGM(activeEnc().state, activeEnc().def, null, null) : null;
-  return pushScene(character.sharedSceneId, withMyHours(s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt)))
+  return pushScene(character.sharedSceneId, withMyHours(s => alarmOn996(setEncounterState(mergeBeat(s, beat), character.id, encReceipt))))   // CCODE-996: the alarm rides the beat
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
     // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
     // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
@@ -13233,7 +13235,8 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
     return `The player has just done real WORK upon "${it.customName || it.name}" — an item they are carrying — in their own words. This is an evolution beat, and it is the thing that has been silently failing: you MUST emit \`itemUpdates\` for it THIS TURN, not next time. Update its description to what it has become${it.customName ? "" : ", and give it a truer name if it has earned one"}, say what it now LOOKS like (\`imagePrompt\`) if its appearance changed, and — if the fiction genuinely earned power (a rune actually bound, a craft actually completed) — state that power EXPLICITLY as \`grants\`, each naming what it does and what it explicitly cannot do. ${budget.canEvolve ? `This item can take on new power today; the engine will clamp it to what is reasonable at ${ceiling.band} and refuse anything past ${ceiling.maxGrants} grants.` : `This item has already taken on all the power it can hold today — evolve its PROSE and its name, but grant no new mechanics this beat.`}${splitLine}${bandLine}`;
   })();
   const pushed = pendingPressure; pendingPressure = null; // SNG-080: a quiet-turn push
-  const f995 = character?.plotBoard?.finish, finishDetail = f995 && !f995.told ? finishSlot(f995) : null; if (finishDetail) f995.slotted = true;   // ⛔ CCODE-995 (§33.3): a finish waiting is landed in this telling
+  const f995 = character?.plotBoard?.finish, finishDetail = f995 && !f995.told ? finishSlot(f995) : null; if (finishDetail) f995.slotted = true;
+  const emergencyDetail = character?.plotBoard?.emergency ? emergencySlot(character.plotBoard.emergency) : null;   // ⛔ CCODE-996: every telling while it is open   // ⛔ CCODE-995 (§33.3): a finish waiting is landed in this telling
   const plotPushDetail = pendingPlotPush; pendingPlotPush = null; pushedThisBeat991 = !!(pushed || plotPushDetail);   // ⛔ CCODE-992 (§33.2): the swirl's push, one beat
   // ⛔ CCODE-410 (Erik, of Courtney's Adelheid: "ship it") — AN INVITATION MEANT FOR THIS CHARACTER RIDES THE NEXT BEAT THAT HAS ROOM,
   // and is counted SAID only when that beat comes back (below, after `result.ok`). ⚑ Sister Vreni's had waited since day 2 on the
@@ -13321,7 +13324,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { plotPushDetail, finishDetail, mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { plotPushDetail, finishDetail, emergencyDetail, mindHeldDetail, upDetail: upForGM(), foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -15809,6 +15812,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // applyTurn here, so the invented encounter was never registered and the choice referencing it did nothing.
     let nd = null;
     applyStep("newEncounter", () => { nd = sanitizeNewEncounter(turn.newEncounter); if (nd) { character.customEncounters = character.customEncounters || {}; character.customEncounters[nd.id] = nd; } });
+    if (nd?.strike && !ask) applyStep("emergencyOps", () => openEmergency(character, { what: `${nd.opponent?.name || nd.name || "Somebody"} came for ${character.name}`, by: nd.opponent?.name || null, stake: { kind: "health" }, fight: true, from: "strike" }, { day: readClock(character.clock).day }));   // ⛔ CCODE-996: a strike is an emergency
     // CCODE-19: registering the def is necessary but NOT sufficient — a fight only STARTS when a choice carries
     // its encounterId (onChoice path A, ~4368). The GM invents the def yet rarely wires a matching choice, so the
     // duel it just narrated never begins ("I can't get a fight/duel to start"). Guarantee the engage path: when
@@ -16407,7 +16411,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
   }
   if (!ask) countThePlaces(turn);   // CCODE-837
-  if (!ask) applyStep("threadOps", () => openQuestions(turn, { fresh: !!sceneClean }));   // CCODE-824: with the scene of this beat in place
+  if (!ask) applyStep("threadOps", () => openQuestions(turn, { fresh: !!sceneClean }));
+  if (!ask && turn.emergencyOps) applyStep("emergencyOps", () => { const r = applyEmergencyOps(character, turn.emergencyOps, { day: readClock(character.clock).day });   // ⛔ CCODE-996
+    for (const why of r.refused) { logOpOutcome("emergencyOps", "rejected-refused"); console.info("[emergency] refused:", why); } if (r.opened || r.closed) logOpOutcome("emergencyOps", "applied"); if (r.closed) emergencyClosed996(r.closed, turn); });   // CCODE-824: with the scene of this beat in place
   // SNG-075: the valley is alive in narrative play too — maybe turn something up (woven next turn)
   const road776 = !tableOn() || (turn._round && turn._leads);   // CCODE-776: what the road turns up, it turns up for the party, and the leader brings it
   if (road776) maybeNarrativeEncounter(turn, resolution);
@@ -18025,12 +18031,14 @@ function boardTick991(turn = null) {
     const sheet = (character.sheetChanges || []).filter(s => !since || String(s?.at || "") > since);
     const moved = movedOn(turn, { before, after, sheet });
     const sw = swirlStep(character, { moved: moved.length > 0, place: character.currentLocationId || null, people: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean),
-      held: !!activeEnc(), pushedLast: pushedThisBeat991 });
+      held: !!activeEnc() || !!character.plotBoard?.emergency, pushedLast: pushedThisBeat991 });   // CCODE-996: an open emergency has its own clock
     // ⛔ CCODE-995 (§33.3, §33.7): what this beat cost goes on the ledger; what closed by the character's own hand is landed, sized from the record; the beat has its weight
     noteCost(character, turn, { beat: character.plotBoard.beat });
+    // ⛔ CCODE-996 (§33.3): an emergency's clock, one turn a telling; a live fight holds it; at nought it is lost
+    { const c = emergencyTick(character, { fightLive: !!activeEnc(), day: readClock(character.clock).day }); if (c) emergencyClosed996(c, turn); }
     const fin = finishesNow995(turn, since), top = fin.includes(character.plotBoard.finish) ? character.plotBoard.finish : fin.at(-1) || null, wait = character.plotBoard.finish;
     if (top?.def && turn) turn.choices = notMoreOfIt(turn.choices, top.def);
-    noteWeight(character, top ? `finish (${top.size})` : wait?.slotted && !wait.told ? `landing (${wait.size})` : "ordinary", { beat: character.plotBoard.beat });
+    noteWeight(character, top ? `finish (${top.size})` : character.plotBoard.emergency ? "emergency" : wait?.slotted && !wait.told ? `landing (${wait.size})` : "ordinary", { beat: character.plotBoard.beat });
     character.plotBoard.moved = moved.slice(0, 6); character.plotBoard.at = new Date().toISOString();
     if (sw.due) {
       const p = pickPush(after, { last: character.plotBoard.push || null });
@@ -18086,6 +18094,29 @@ function finishesNow995(turn, since) {
   for (const f of out.sort((a, b) => R[a.size] - R[b.size])) { const got = landFinish(character, f, { day }); if (got) { landed.push(got); if (got.card && pictured(got.size)) keepCard995(got.key, cardSaid995(got, got.card)); } }
   return landed;
 }
+/* ═════ ⛔ CCODE-996 (§33.3, §33.6 issue 5) · AN EMERGENCY IS A RECORD, AND IT STAYS OPEN ═════
+ * engine/emergency.js keeps it on the board. Handled is a finish (medium); lost has changed something through the record already, and says what. */
+function emergencyClosed996(c, turn = null) {
+  if (!c) return null;
+  const day = readClock(character.clock).day;
+  if (c.how === "handled") return landFinish(character, { key: `emergency:${character.plotBoard?.beat ?? 0}:${c.what}`, kind: "emergency", size: finishSize({ kind: "emergency" }), what: `${character.name} dealt with it: ${c.what}`,
+    card: { took: { coin: {}, goods: [], crossed: [], gaveUp: [], days: null, beats: null, hurt: 0 }, paid: [] } }, { day });
+  if (turn && c.lost) turn.narration = `${String(turn.narration || "").trimEnd()}\n\n*⚠ ${c.what}: it was lost. ${c.lost[0].toUpperCase()}${c.lost.slice(1)}.*`;   // what losing changed, said where the telling is
+  return null;
+}
+/** The fight an emergency opened has ended: won is handled; anything else lost, and the fight has already cost what it cost. */
+function emergencyFightEnded996(outcome) {
+  const e = character?.plotBoard?.emergency; if (!e?.fight) return null;
+  return emergencyClosed996(closeEmergency(character, FOE_WON995.has(outcome) ? "handled" : "lost", { day: readClock(character.clock).day, paid: true }));
+}
+/** The alarm: mine, or a member's at my table. At a table it rides the beat's own write. */
+function alarmHtml996() {
+  const mine = character?.plotBoard?.emergency, theirs = !mine ? wholeParty()?.alarm || sharedScene?.alarm || null : null;
+  const said = mine ? alarmSaid(mine) : theirs && theirs.by !== character?.id ? alarmSaid(theirs, theirs.name) : "";
+  return said ? `<div class="emergency-alarm" role="alert" style="margin:6px 0;padding:8px 10px;border:1px solid #b33;border-radius:8px;font-weight:600">${esc(said)}</div>` : "";
+}
+const alarmOn996 = s => { const e = character?.plotBoard?.emergency; if (e) return { ...s, alarm: { by: character.id, name: character.name, what: e.what, ...(e.by ? { by2: e.by } : {}), stake: e.stake, left: e.left, at: new Date().toISOString() } };
+  if (s?.alarm?.by === character?.id) { const { alarm, ...rest } = s; return rest; } return s; };
 /** Somebody on record beaten is a finish: medium, and a great figure large. */
 function foeFinish995(who) {
   const ws = character.worldState, great = !!(ws && legendOfPerson(who, worldRoster(ws, CONTENT) || [])), size = finishSize({ kind: "foe", great, named: true });
@@ -34146,6 +34177,7 @@ function renderPlay(turn, opts = {}) {
     // ⛔ CCODE-821 (Aevi's F217): A SCENE ENDED AND NOTHING SAID SO. Only the player's own "close the scene" had a word for it
     if (turn.sceneEnded && turn._beats) main += `<div class="scene-over">The scene ends here. ${turn._beats === 1 ? "Its one beat is" : `Its ${turn._beats} beats are`} in your chronicle now, and what you do next opens a new one.</div>`;
     main += mindRollHtml(turn._reach) + mindRollHtml(turn._act);
+    main = alarmHtml996() + main;   // ⛔ CCODE-996 (§33.3): the alarm and its clock, above the telling, for me and for my table
     if (turn.momentArt && !artOff()) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
     if (turn.finish995) main += finishCardHtml995(turn.finish995);   // ⛔ CCODE-995 (§33.7): the finish card, under its picture
     // SNG-168 §2: post THIS turn to the family feed — the value is the CHOOSING (a moment you loved), never

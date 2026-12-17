@@ -11290,8 +11290,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797481615014,
-  "rev": 961,
+  "updatedAt": 1797481619345,
+  "rev": 964,
   "corrections": [
     {
       "kind": "purse",
@@ -16611,11 +16611,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 178,
+    "asked": 179,
     "failed": 0,
-    "ms": 267682,
-    "read": 588413,
-    "wrote": 16007,
+    "ms": 268811,
+    "read": 593811,
+    "wrote": 16025,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -18265,7 +18265,7 @@
         "costed": 4,
         "plain": 38034,
         "kept": 85911,
-        "checked": 3,
+        "checked": 4,
         "read": 257733,
         "midCosted": 3,
         "money": 1
@@ -21100,7 +21100,36 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 9
+      "seen": 9,
+      "is": "mystery",
+      "answer": "Corvane's pre-hall sheets are waiting for a fair copy because Corvane has kept the loose leaf back, unwilling to let it be copied out until Maren returns with what she has found, so the fair copy is held until she reports. Corvane wants to hear what Maren found at the salt-works chamber before he will release the sheets, since he has kept them back for her return and will not have them copied blind.",
+      "clues": [
+        {
+          "what": "A tally-cord clipped to the margin of the loose sheet, its knots counting the pre-hall bands",
+          "where": "Corvane Ledgerlow's ledger, between the back pages"
+        },
+        {
+          "what": "A fair-copy draft begun in another hand, stopping mid-line at the broken word",
+          "where": "The Ledger Desks, under the lamp"
+        },
+        {
+          "what": "Corvane's note asking Maren to bring back the oldest mark's copy before any copying begins",
+          "where": "The lid of the ledger desk"
+        }
+      ],
+      "herring": "Corvane seems to be guarding the sheets out of jealousy or caution about who copies them.",
+      "really": "He is holding them back only until Maren reports what she found, because he means to compare her reading against the loose leaf before anyone else copies it.",
+      "end": "Corvane releases the sheets for copying once Maren returns from the chamber with her report of the oldest mark.",
+      "left": {
+        "how": "cold",
+        "what": "The sheets stay boxed at the Ledger Desks and nobody fair-copies them, and the broken word never gets a settled reading.",
+        "days": 12
+      },
+      "by": [
+        "Corvane Ledgerlow"
+      ],
+      "since": 9,
+      "filed": 56
     }
   ],
   "_caseNo": 91,
@@ -21248,10 +21277,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 50,
+    "asked": 51,
     "failed": 0,
     "cut": 4,
-    "mystery": 39,
+    "mystery": 40,
     "back": 22,
     "owed": 6,
     "mood": 8,
@@ -21263,19 +21292,10 @@
     "left": 0,
     "cold": 1,
     "moved": 7,
-    "ms": 1030551,
-    "read": 307151,
-    "wrote": 85817,
+    "ms": 1034799,
+    "read": 315889,
+    "wrote": 86458,
     "log": [
-      {
-        "day": 7,
-        "id": "m57",
-        "ask": "The road forks ahead: one track to the pans, one keeping the shingle toward a cut in the headland",
-        "is": "mystery",
-        "to": "The Thin Door",
-        "bigger": true,
-        "why": "What Ysenkar chose to do at the basin is complete and answers itself; it does not lead elsewhere, only deeper into what the keeper's work has always been—a gift that asks for a witness, and sometimes for a companion."
-      },
       {
         "day": 7,
         "id": "m57",
@@ -21496,6 +21516,14 @@
         "id": "m90",
         "ask": "Aubade's bowl and bread waiting at the near winch-post",
         "is": "owed"
+      },
+      {
+        "day": 9,
+        "id": "m91",
+        "ask": "Corvane's pre-hall sheets waiting for a fair copy",
+        "is": "mystery",
+        "to": null,
+        "why": null
       }
     ],
     "bent": 16,
@@ -21556,6 +21584,25 @@
             "clues": 0
           }
         ]
+      },
+      {
+        "at": "2026-12-17T04:26:59.345Z",
+        "day": 9,
+        "wrote": 641,
+        "ms": 4248,
+        "asked": 1,
+        "chars": 1745,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1686,
+            "clues": 3
+          }
+        ]
       }
     ]
   },
@@ -21605,16 +21652,16 @@
     },
     "n": 159,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 160,
-    "asked": 158,
+    "beats": 161,
+    "asked": 159,
     "failed": 0,
-    "ms": 260499,
-    "read": 218843,
-    "wrote": 19757,
+    "ms": 261662,
+    "read": 220617,
+    "wrote": 19835,
     "up": 31,
     "down": 34,
     "held": 32,
-    "talk": 12,
+    "talk": 13,
     "moves": [
       {
         "day": 6,
@@ -22107,20 +22154,6 @@
     ],
     "refused": [
       {
-        "day": 8,
-        "name": "Motet Tidewell",
-        "by": "you asked her to come down to the water where Ysenkar would have waited",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 8,
-        "name": "Motet Tidewell",
-        "by": "you said the keeper's name aloud with her, notebook shut",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
         "day": 9,
         "name": "Aubade Rondel",
         "by": "you asked plainly for dry shelter until first light",
@@ -22244,6 +22277,20 @@
         "name": "Aubade Rondel",
         "by": "you agreed to draw the washed shingle track for his coin and food",
         "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 9,
+        "name": "Aubade Rondel",
+        "delta": 1,
+        "by": "you refused to be paid twice for the shingle track and handed his coin back",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 9,
+        "name": "Aubade Rondel",
+        "by": "you paid back four coin, and he took the crossing's price back into his palm",
+        "why": "it named nothing they want",
         "mind": true
       }
     ]

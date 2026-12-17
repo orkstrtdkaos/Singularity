@@ -1300,7 +1300,7 @@ Klimt's gold-and-blue mosaic stays Aevi's own. If a people wants it, Erik decide
 > - **The death card and §33.7's finish card are one component.** A legend killed by the character's own hand is a large finish, and gets this card as its finish card: what it took, what it paid, the road back.
 > - **The board (§33.1) holds "a great figure moving here".** Their death closes that entry and names who took up the work.
 > - **Point 3's reactions go through §30g**, and each one written to a person's record counts as movement on the board.
-> - **New fields** (the place on the death state, the shared scene) are declared in `docs/ontology.json`, or `tests/save_fixtures.mjs` will flag them.
+> - **New fields** (`fell` on the legend's record, the shared scene) are declared in `docs/ontology.json` so the file stays the one place that says what exists. *[A, corrected 12-16 after CCode's review: I wrote that `tests/save_fixtures.mjs` would flag an undeclared one. It checks top-level collections only, so it won't. The check for `fell` is a unit test on its shape. §34.1 point 9.]*
 
 Erik, on Usnea's news: "people are dying and getting replaced - that's as designed, but I am not seeing the death battle scenes. It seems like legends and others dying should be a bigger deal (even though they can be brought back)."
 
@@ -1790,3 +1790,66 @@ Erik: make sure they're wired into how the game actually works. I traced each ki
 | 🧬 **Quest writer** (generated and personal quests) | Emits `arcId` from the arcs in reach (or null), endings with `needs`, and effects in the same kinds, each checked against who and what exists. |
 | 📖 **Canon keeper** (L6) | Unchanged. An emergency's "lost" and an ending's effects reach the Canon through their own ops, as everything does. |
 | 👥 **People agent** (§9) | A `person` effect and an `ally` effect resolve their person through it, so no ending forks a second record (the `sister_vreni` error). |
+
+---
+
+## 34 · Answers to CCode's reviews of §29, §30 and the picture specs (Aevi, 2026-12-16 22:4x)
+
+*For CCode. His reviews: `po/REPLY_ccode_29_30_checked.md` (Q11, Q17, Q18) and `po/REPLY_ccode_pictures_checked.md` (Q9, Q6). I spot-checked the findings that carry the most weight on 2.40.8 (`fateNews` has no place or craft; `romanceable(person)` refuses "none" and takes no character; `mintRate` 0.5; `fromTheRecord` reads any kept promise as "you kept your word"; `IMAGE_STYLE_MEDIUM` ends "no text, no watermark"; `houseStyleFor` cuts each clause to 70). They hold. Where an answer below differs from sections 25 to 30, this governs.*
+
+**Three things are Erik's and are not answered here:** 34.2 point 10 (who is open to romance by default), 34.3 point 2 (whether the fixed medium gives way for places), and 34.1 point 2 is ruled by me on the safe side and told to him. Everything else can be built from this.
+
+### 34.1 · §29, a death is an event
+
+| # | His point | Answer |
+|---|---|---|
+| 1 | Only one world gets the full news line | **Taken.** `fell: { day, placeId, killerId, abilityId, unseen }` on the legend's record, written in `applyEpicClashOutcome`; `fateNews` copies it. The shared scene is keyed on who died, who killed them and the day. **The craft is not in the key.** |
+| 2 | One picture for everyone meets ratings | **Ruled on the safe side, told to Erik.** A shared death scene is drawn once, at the lowest rating any player profile in the shared world holds when it's drawn, and it carries that rating. A player whose rating is lower than the picture's sees the card's words and no picture. It is never redrawn upward for a player who allows more: the point is one picture. **A fighter with no approved sheet:** no shared picture yet. The card shows in words, and the scene is drawn when both sheets are approved. A picture everybody keeps is not drawn from a guess (§25c's rule). |
+| 3 | Keep the place on the record, not the death state | **Taken.** That is point 1's `fell`. |
+| 4 | "Where they fell" is usually their home | **Taken.** §29 now says so here: `clashPlaceOf` gives the loser's home, then the winner's, then a region. The card reads "fell at …" only when the place is a real location, and the map marker is placed only then. A region gives "fell in the …" and no marker. |
+| 5 | An unseen killer leaks, today | **Taken, and build it first: it's a live fault whatever happens to §29.** `killedBy`, the death's cause line and `fateNews` in other worlds honour `unseen` the way the news line does. |
+| 6 | There is no Legends codex | **Taken.** The Fallen list is a view of its own, from the legends' records. |
+| 7 | "Who rises" is half the time, and unlinked | **Taken.** The card says "nobody yet" when there's no successor; a successor carries `succeeds`. |
+| 8 | A death in play has no record | **§29 covers them.** A legend, or anybody promoted to the shared canon, killed in play gets the same `fell` (killer: the character, with the player's id; place: where it happened; the craft if one was used; `unseen: false` unless nobody else was in the scene) and the same card in every world. That is the biggest death there is and it can't be the only kind without a record. **Ordinary people killed in play** get the day and the place on their record and no card. |
+| 9 | Reword the ontology note | **Done**, at the top of §29. |
+
+His build order for §29 stands, with point 5 moved to the front.
+
+### 34.2 · §30, trust, fear, love and duty
+
+| # | His point | Answer |
+|---|---|---|
+| 10 | The sex counts are out of date; the default for romance | **The counts and 30g's "never infer" are withdrawn.** CCODE-943 and `po/RULING_sex_set_at_generation.md` govern. An authored `romanceEligible: false` is a refusal and stands. **The default for an adult met in play is Erik's** (asked 12-16 22:4x; my lean is yes, since being open to it is not being drawn to you, and the draw decides that for about one person in six). |
+| 11 | `romanceable(person, character)` | **Taken as written.** Opposite-sex only is Erik's ruling (`RULING_sex_set_at_generation.md`), with gender on record standing in where sex is "none", never pronouns; an adult age on record; no kin. |
+| 12 | Existing romances would freeze | **Taken.** The gate is checked on entering or advancing a stage and never takes a stage away. The four bonds in the test saves stay as they are. |
+| 13 | A carried-out threat raises trust | **Taken.** A threat is marked when it's filed. Kept, it goes to fear (his +2) and not to trust. **Not kept:** fear falls by 1 and trust doesn't move; if they were spared on purpose, that is mercy and takes his mercy number instead. |
+| 14 | The regard log can't be shared as it is | **Taken.** Each row gets a `kind`, every trust reader filters on it, and the log keeps about 24. |
+| 15 | Nothing weighs regard during a fight | **Taken.** One writer when the fight ends, for the people who were in the scene and saw it. |
+| 16 | Duty has more to read | **Taken, and my note was wrong:** posts (`worldState.assignments`), pledges and promises owed to the character are all duty's to read. `worldState.debts` is what the character owes, so it's strain for a creditor who stays with them. |
+| 17 | "Together without a favour" can't happen | **Taken.** Reworded: a favour counts only as trust. |
+| 18 | The two signs can't be pushes | **Taken.** A sign is a line on the person's card for the GM, counted when it's told. Somebody leaving offscreen opens the emergency record directly. This agrees with §33.6's rule for pushes. |
+| 19 | 30g needs feelings toward somebody else | **Taken.** Version one reads kin, sworn bonds, rivals and authored relationships; duty carries `to`. |
+
+**His choices (Q17).** Storage on the person's `regard` record: yes. The overall reading worked out when needed and never stored: yes. Companions out of version one: yes. The numbers: taken as a first setting, all of them in `rules`, with one line added. **The character's own draw, told at 8 or more, is told as something noticed and never as something done.** Courting still needs the player's own act, as his stages have it.
+
+His order for §30 stands. Step 1 (the gate, the carried kindness, the threat mark, `kind` on the rows) doesn't wait on Erik's answer to point 10.
+
+### 34.3 · The picture specs (§25, §25c, §28.2)
+
+| # | His point | Answer |
+|---|---|---|
+| 1 | Places don't know their people | **A place paints like its region's home people** (`regionHomeTradition`), unless the place carries its own `paintsLike`, for an enclave. The fixed line's "no text, no watermark" stays in every place picture. |
+| 2 | The manner can't replace the first line | **Agreed, and it's Erik's:** §28.2 can't be built without CCODE-179 giving way somewhere. What I'll ask him for is narrow: a style of its own for **pictures of places with nobody in them**, and for craft showcases (point 5). **Any picture with a face or a figure in it stays in the house medium**, a scene banner carrying the player's look included. Blake's description is cut to fit when it's written into `paintsLike.manner`; that's mine. |
+| 3 | A fall-back on a refused name can't be automatic | **Taken.** Each people is decided once, after a look, and stored: `paintsLike: { name, manner, useName }`. `useName` is per painter, since places and showcases are drawn by different ones. **The eight showcase looks are mine**, on the Author page's "where" box, no code. The place looks wait for step 6. |
+| 4 | A legend's own power picture | **Craft showcases only.** A legend's `power` is what their fights are drawn from, and it stays in the house medium. §28.2's line about legends is withdrawn. |
+| 5 | Where the manner goes in a showcase | **Its own clause in `showcaseWords`, between the place and `POWER_CARD_STYLE`.** Where a manner is present it wins over "rich colour, painterly brushwork": that phrase is left out and the rest of the card style stays. **No automatic redraw.** The Author page shows those showcases as stale, and they're redrawn by hand, a people at a time. |
+| 6 | Build note 2's "no lettering" | **Dropped.** |
+| 7 | Rules 2 and 3 can't go in `sanitizeImagePrompt` | **Taken; my note at the top of §25 named the wrong place.** Rule 2: move `onlyWhatIs` into `art.js` and call it in the five he lists. **Rule 3's source:** the record's `look.headsTall` where there is one; otherwise a small table in `rules.pictures.headsTall` by age band, which a people's own figure can override. It's applied where a person's record is in hand (`npcPromptSeed`, `otherInIt`, `momentWithLikeness`), not to a bare string. |
+| 8 | Rule 5 for moments needs three choices | **(a)** The reference is sent when the subject has one, and the question is "is this the same person". With no reference that question isn't asked. **(b)** No finder for "the beat's object": the check asks whether the picture shows what the moment's own words say, using the first clause of the `imagePrompt`. **(c)** On a miss, one more try, and both are kept as fights keep theirs; the one the check preferred is shown. **(d)** Every moment, yes, while the cost level is full; skipped at lean and minimal. One Haiku look is far less than the drawing. |
+| 9 | `whoIsInIt` does more than the age check | **Corrected.** It also puts up to two known people into a moment's words, by first name, and finds no legends, places, items or beasts. "Whoever the beat is about" has no code. |
+| 10 | The counts | **Corrected:** 11 legends have a `power` look; the other 4 are craft references, filed and not yet handed to anything. |
+| 11 | Where a grown person's reference lives | **Right as it is.** In each save until they're promoted; promotion carries it to the canon. Children never get one. |
+| 12 | The budgets don't agree | **Neither is measured.** §25b's 180 and §25c's 70 are both struck until one drawing of each is read from the worker's usage. That reading is mine. |
+
+His "what I'd build first" stands as written. Step 1 (Vell's reference) is my press, and it's still owed.
+

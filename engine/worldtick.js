@@ -3700,7 +3700,9 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     ws.arcRetrievals = retrievals;
     for (const n of companionWishNews(ws, wantedNow, boundFigures(character, { content, roster: worldRoster(ws, content) }), currentWorldDay)) news.push(n);
     for (const r of retrievals) {
-      if (r.outcome === "return") news.push({ text: `${r.byName || "Someone"} went into the dark and came back with them. The valley has one of its own again — changed, but back.`, worldDay: currentWorldDay, tier: "event" });
+      // ⛔ CCODE-979 (§29 point 5): "when one comes back, that's news of the same weight". It never said who: now it names them, and is a return, read first like a death
+      const back979 = worldRoster(ws, content).find(f => f?.id === r.deadId)?.name || null;
+      if (r.outcome === "return") news.push({ text: `${r.byName || "Someone"} went into the dark and came back with ${back979 || "them"}. The valley has one of its own again — changed, but back.`, worldDay: currentWorldDay, tier: "event", kind: "return", returnedId: r.deadId, byId: r.byId || null });
       else if (r.sealed) news.push({ text: `${r.byName || "Someone"} reached too deep and lost them for good. That road is closed now.`, worldDay: currentWorldDay, tier: "event" });
     }
 

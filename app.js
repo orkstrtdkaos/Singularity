@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.18";
+const APP_VERSION = "2.40.19";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -8835,7 +8835,7 @@ function newsBodyHtml(list, { sectioned = true, keepOrder = false } = {}) {
 /** CCODE-962: what a death card reads beside the line: the roster, the legends' records, who rises, and names for places and crafts. */
 function deathCardCtx({ roster = null } = {}) {
   const ws = character?.worldState || {};
-  return { roster: roster || worldRoster(ws, CONTENT) || [], epicStatus: ws.epicStatus || {}, minted: ws.mintedFigures || [],
+  return { roster: roster || worldRoster(ws, CONTENT) || [], epicStatus: ws.epicStatus || {}, minted: ws.mintedFigures || [], wanted: ws.retrievalWanted || [], careers: ws.figureCareer || {},   // CCODE-979
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), rules: CONTENT.rules || {}, characterId: character?.id ?? null,
     placeName: (id) => CONTENT.locations?.[id]?.name || null, regionName: (id) => regionNameOf(id), powerName: (id) => CONTENT.abilities?.[id]?.name || null };
 }

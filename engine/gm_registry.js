@@ -112,7 +112,8 @@ import { powersHoldingForGM, housesForGM } from "./powers.js";
 import { benchForGM } from "./coliseum.js";
 import { holderOfGate, isLatticeGate, latticeGates } from "./gatehold.js";   // ✅ SNG-663 §2c: whose arch this is, and whether it is one of the Lattice's   // SNG-634 C5: who holds the ground you are standing on
 import { journeyForGM } from "./journeyplan.js";   // CCODE-387: a journey agreed and not yet walked
-import { passageForGM, rideToldForGM } from "./pace.js";   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
+import { passageForGM, rideToldForGM } from "./pace.js";
+import { fallenOf, deathWordForGM } from "./fallen.js";   // CCODE-979 (§29.3): word of a death, where it fell   // CCODE-772: who has agreed to carry them; CCODE-970: and a ride told and not sent
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
 import { markForHere, markLinesFor, seatsForGM, seatClaims } from "./sovereign.js";   // ⛔ SNG-641 §2: one mark, its ordinary reading, and what the collecting supports
@@ -924,6 +925,18 @@ export const GM_CONTEXT = [
     reachedBy: "always (empty unless a journey is on the road)", spec: "CCODE-390", views: ["turn", "ask"],
     build: (env) => journeyUnderwayForGM(env.character, { rules: env.CONTENT?.rules || {} }) },
   // ⛔ CCODE-772 (Erik: "getting a skill applied on you by someone") — who has agreed to carry them on the next road, so nobody forgets they said yes.
+  // ⛔ CCODE-979 (Q18, §29 point 3): THE WORLD REACTS. A legend dead in the last three world-days, in the region the character is in or at their home: those here who
+  // knew of them react, once, in a telling that touches them.
+  { key: "deathWordDetail", slot: "world", changes: "scene", builder: "fallen.deathWordForGM (CCODE-979)", carries: ["a legend who fell nearby in the last three world-days", "what they leave unfinished", "that people here react, once"],
+    reachedBy: "a legend's death in this region or at their home, recently (empty otherwise)", spec: "§29", views: ["turn"],
+    build: (env) => {
+      const ws = env.character?.worldState || {}, L = env.CONTENT?.locations || {}, here = env.character?.currentLocationId || null;
+      if (!Object.values(ws.epicStatus || {}).some(r => r?.status === "dead")) return null;
+      const roster = worldRoster(ws, env.CONTENT || {}) || [], day = (() => { try { return env.worldDay ?? absoluteWorldDay(); } catch { return null; } })();
+      const cards = fallenOf(ws, roster, { worldDay: day, rules: env.CONTENT?.rules || {}, characterId: env.character?.id ?? null, placeName: (id) => L[id]?.name || null });
+      return deathWordForGM(cards, { here: { placeId: here, regionId: L[here]?.regionId || null }, worldDay: day, regionOf: (id) => L[id]?.regionId || null,
+        homeOf: (id) => roster.find(f => f?.id === id)?.homeLocation || null });
+    } },
   { key: "passageDetail", slot: "so", changes: "scene", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how"],
     reachedBy: "a passageOps lend (empty otherwise)", spec: "CCODE-772", views: ["turn", "ask"],
     build: (env) => [passageForGM(env.character), rideToldForGM(env.character?._rideTold)].filter(Boolean).join("\n") || null },

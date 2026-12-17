@@ -48506,6 +48506,38 @@ console.log("\n── §663 · where a legend fell, on the region map (CCODE-978
     && /function fallenAtPlaces\(\) \{\n\s*try \{ return fallenMarks\(fallenOf\(/.test(A));
 }
 
+/* ═════ §664 — WHAT'S LEFT OF A DEATH AS AN EVENT (CCODE-979; Q18, spec §29 points 1, 3 and 5) ═════
+ * CCODE-961 to 963 gave a death its card, the Fallen list, the marker and the one shared scene. Still missing: what they leave unfinished, the name the killer
+ * earns, the road back with who would walk it, the world reacting in the next tellings, and a return told with the weight of a death (it never even said
+ * who came back). Each from the record: the legend's own `wants`, the killer's hardest kill (`career.bestFoe`), `retrievalWanted` and the odds table. */
+console.log("\n── §664 · what's left of a death as an event (CCODE-979) ──");
+{
+  const F = await import("../engine/fallen.js");
+  const A = rd("app.js"), W = rd("engine/worldtick.js"), REG = rd("engine/gm_registry.js");
+  const roster = [{ id: "neth", name: "Neth, Who Has Buried More Than She Has Known", wants: "That no one dies unattended in her reach.", homeLocation: "ashfall" }, { id: "morv", name: "Morvane the Harvest" }];
+  const ws = { epicStatus: { neth: { status: "dead", diedWorldDay: 200, fell: { killerId: "morv", placeId: "wellspring", day: 200 }, deathState: { diedDay: 200 } } },
+    figureCareer: { morv: { bestFoe: { name: "Neth, Who Has Buried More Than She Has Known", band: 5 } } }, retrievalWanted: [{ deadId: "neth", byName: "Sister Alder", depth: 1 }] };
+  const R = { death: { retrieval: { byDepth: [70, 45, 20] } } };
+  const [card] = F.fallenOf(ws, roster, { worldDay: 202, rules: R, placeName: id => ({ wellspring: "Wellspring" })[id] || null });
+  check("§664: ⛔ the card says what they leave unfinished, the name the killer earns, and who wants them back at what odds",
+    card.unfinished === "That no one dies unattended in her reach." && card.epithet === "Morvane the Harvest is called Neth's End"
+    && card.wantedBack === "Sister Alder wants them back: 45 in 100 at the near dark, before craft or bond"
+    && /left unfinished: That no one dies unattended/.test(F.deathCardHtml(card)) && /is called Neth&#39;s End|is called Neth's End/.test(F.deathCardHtml(card)), JSON.stringify(card));
+  const ws2 = { ...ws, figureCareer: { morv: { bestFoe: { name: "Somebody Harder", band: 6 } } }, retrievalWanted: [] };
+  const [card2] = F.fallenOf(ws2, roster, { worldDay: 202, rules: R, placeName: () => "Wellspring" });
+  check("§664: …and nothing it can't read: no epithet when this wasn't their hardest kill, nobody wanting them back when nobody does",
+    card2.epithet === null && card2.wantedBack === null && card2.unfinished !== null);
+  const word = (here, day = 202) => F.deathWordForGM([card], { here, worldDay: day, regionOf: id => (id === "wellspring" ? "r1" : null), homeOf: () => "ashfall" });
+  check("§664: ⛔ the world reacts: the storyteller is told, once a telling touches them, in the region where they fell or at their home, for three days",
+    /^WORD OF A DEATH: Neth, Who Has Buried More Than She Has Known fell to Morvane the Harvest at Wellspring, 2 day\(s\) ago\. They leave unfinished:/.test(word({ regionId: "r1" }) || "")
+    && !!word({ placeId: "ashfall", regionId: "r9" }) && word({ placeId: "x", regionId: "r2" }) === null && word({ regionId: "r1" }, 206) === null
+    && /key: "deathWordDetail"[\s\S]{0,1400}deathWordForGM\(cards, \{ here: \{ placeId: here, regionId: L\[here\]\?\.regionId \|\| null \}/.test(REG));
+  check("§664: ⛔ a return says who came back, and is read first, like a death",
+    /came back with \$\{back979 \|\| "them"\}\. The valley has one of its own again — changed, but back\.`, worldDay: currentWorldDay, tier: "event", kind: "return", returnedId: r\.deadId/.test(W)
+    && F.deathsFirst([{ kind: "x" }, { kind: "return" }, { kind: "death" }]).map(n => n.kind).join(",") === "return,death,x"
+    && /wanted: ws\.retrievalWanted \|\| \[\], careers: ws\.figureCareer \|\| \{\},   \/\/ CCODE-979/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

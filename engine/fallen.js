@@ -36,7 +36,7 @@ export function fellWhere(placeId, { placeName = () => null, regionName = () => 
 /** The card for one death, from the record. `item` is a death news line ({ victimId, killerId?, unseen?, locationId?, abilityId?, worldDay });
  *  the legend's record wins where it says more, so a line from before CCODE-961 still gets what the record kept. */
 export function deathCardOf(item, { roster = [], epicStatus = {}, minted = [], worldDay = null, rules = {}, characterId = null,
-                                     placeName = () => null, regionName = () => null, powerName = () => null } = {}) {
+                                     placeName = () => null, regionName = () => null, powerName = () => null, wanted = [], careers = {} } = {}) {
   const id = item?.victimId || item?.loserId || null;
   if (!id) return null;
   const byId = new Map((roster || []).map(f => [f?.id, f]));
@@ -57,8 +57,18 @@ export function deathCardOf(item, { roster = [], epicStatus = {}, minted = [], w
   // a record not dead now: back from death only if it says so (a death the world's cooldown turned into a lesser blow never died)
   const road = rec && rec.status !== "dead" ? (rec.returnedFromDeath ? "came back from death" : null)
     : !standing ? null : standing.sealed ? "the way back is sealed" : `at ${standing.depthName}: the roads back still reach them`;
+  // ⛔ CCODE-979 (Q18, §29 points 1 and 5): what they leave unfinished (their own want), the name the killer earns by it (only when this is the hardest
+  // kill on their record, `career.bestFoe`, the "{FOE}'s End" a title is made from), and the road: who wants them back (`retrievalWanted`) and the odds
+  // at the depth they lie (`rules.death.retrieval.byDepth`). Each only from the record; nothing is invented.
+  const back = !!(rec && rec.status !== "dead");
+  const unfinished = !back && typeof victim.wants === "string" && victim.wants.trim() ? victim.wants.trim() : null;
+  const killerRec = !mine && !unseen && truth ? byId.get(truth) : null, best = killerRec ? careers?.[truth]?.bestFoe : null;
+  const epithet = killerRec && best?.name && normName(best.name) === normName(victim.name) ? `${String(killerRec.name).split(",")[0]} is called ${String(victim.name).split(",")[0]}'s End` : null;
+  const w = !back && standing && !standing.sealed ? (wanted || []).find(x => x?.deadId === id) || null : null;
+  const odds = !back && standing && !standing.sealed ? Number((rules?.death?.retrieval?.byDepth || [])[standing.depth]) : NaN;
+  const wantedBack = w?.byName ? `${w.byName} wants them back${Number.isFinite(odds) ? `: ${odds} in 100 at ${standing.depthName}, before craft or bond` : ""}` : null;
   return { id, name: victim.name, killer, unseen, where, craft, day,
-           rises: heir?.name || null, risesId: heir?.id || null, road };
+           rises: heir?.name || null, risesId: heir?.id || null, road, unfinished, epithet, wantedBack };
 }
 
 /** The card as HTML. `esc` is the caller's escaper; `cue` is the caller's button (the fight, one tap away), or "". */
@@ -69,8 +79,11 @@ export function deathCardHtml(card, { esc = say, cue = "" } = {}) {
   const lines = [
     [by, card.where ? esc(card.where.words) : "", card.craft ? `with ${esc(card.craft)}` : ""].filter(Boolean).join(" · "),
     card.day != null ? `world-day ${esc(card.day)}` : "",
+    card.unfinished ? `left unfinished: ${esc(card.unfinished)}` : "",
     `who rises: ${card.rises ? esc(card.rises) : "nobody yet"}`,
+    card.epithet ? esc(card.epithet) : "",
     card.road ? esc(card.road) : "",
+    card.wantedBack ? esc(card.wantedBack) : "",
   ].filter(Boolean);
   return `<div class="death-card"><div class="death-card-head">☠ <strong>${esc(card.name)}</strong> has fallen</div>`
     + lines.map(l => `<div class="death-card-line">${l}</div>`).join("") + (cue ? `<div class="death-card-cue">${cue}</div>` : "") + `</div>`;
@@ -82,7 +95,7 @@ export function fallenOf(ws, roster = [], opts = {}) {
   const out = [];
   for (const [id, rec] of Object.entries(st)) {
     if (rec?.status !== "dead") continue;
-    const card = deathCardOf({ victimId: id, worldDay: rec.diedWorldDay ?? rec.fell?.day ?? null }, { ...opts, roster, epicStatus: st, minted: ws?.mintedFigures || [] });
+    const card = deathCardOf({ victimId: id, worldDay: rec.diedWorldDay ?? rec.fell?.day ?? null }, { wanted: ws?.retrievalWanted || [], careers: ws?.figureCareer || {}, ...opts, roster, epicStatus: st, minted: ws?.mintedFigures || [] });
     if (card) out.push(card);
   }
   return out.sort((a, b) => (Number(b.day) || 0) - (Number(a.day) || 0) || a.name.localeCompare(b.name));
@@ -96,8 +109,21 @@ export function fallenHtml(list = [], { esc = say } = {}) {
 
 /** Deaths first, the rest in the order they came. */
 export function deathsFirst(list = []) {
-  const dead = (n) => n?.kind === "death";
+  const dead = (n) => n?.kind === "death" || n?.kind === "return";   // CCODE-979 (§29.5): "when one comes back, that's news of the same weight"
   return [...list.filter(dead), ...list.filter(n => !dead(n))];
+}
+
+/** ⛔ CCODE-979 (Q18, §29 point 3): THE WORLD REACTS. A legend dead in the last few world-days, where the character is now (the region they fell in, or
+ *  the place they called home), is handed to the storyteller once a telling touches them: people who knew of them react as fits who they were to them.
+ *  `cards`: `fallenOf`; `here`: { placeId, regionId }; `homeOf(id)` → their home place. At most two, newest first. Null with none. Pure. */
+export function deathWordForGM(cards = [], { here = {}, worldDay = null, homeOf = () => null, regionOf = () => null, days = 3 } = {}) {
+  if (!Number.isFinite(Number(worldDay))) return null;
+  const at = (c) => c.where?.id || null, inRegion = (c) => !!here.regionId && (at(c) === here.regionId || regionOf(at(c)) === here.regionId);
+  const near = (cards || []).filter(c => c && Number.isFinite(Number(c.day)) && Number(worldDay) - Number(c.day) >= 0 && Number(worldDay) - Number(c.day) <= days
+    && (inRegion(c) || (here.placeId && (at(c) === here.placeId || homeOf(c.id) === here.placeId)))).slice(0, 2);
+  if (!near.length) return null;
+  return near.map(c => `WORD OF A DEATH: ${c.name} fell${c.killer && c.killer !== "you" ? ` to ${c.killer}` : c.killer === "you" ? " by the character's own hand" : ""}${c.where?.name ? ` ${c.where.real ? "at" : "in"} ${c.where.name}` : ""}, ${Number(worldDay) - Number(c.day) === 0 ? "today" : `${Number(worldDay) - Number(c.day)} day(s) ago`}.`
+    + `${c.unfinished ? ` They leave unfinished: ${c.unfinished}` : ""} People here who knew of them react in this telling if it touches them (mourning, relief, a feast, a feud, as fits who they were to them); once, and not as a scene of its own.`).join("\n");
 }
 
 /** The places a marker may stand: real locations where somebody fell, with who. */

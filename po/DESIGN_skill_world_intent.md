@@ -206,3 +206,38 @@ Built from this draft, with the real catalogue (432 crafts, 24 peoples) and no p
 
 **Scenes so far:** Ashwardens, Seraphic Orders, Enginewrights, Rootkin, Umbrals, Marchers. Eighteen to go.
 
+---
+
+## 13. Erik on prototype 5, and prototype 6 [A, 12-17]
+
+**[E] 12-17 14:51:** "it centers every time i click a skill and i don't want it to." He loves the legends being here, "and by that I mean all of the written NPCs... the notables can be at the end closer to the crossing and then the heroes, epics, legends, and the mythical at the very end." "we should add their pictures and short writeups when clicked. Put the opposing npcs on opposite sides of the plate. same with the waygates and foothill and seat." "We might want to utilize the empty space in the glass globe for world arc representation and its stages... if the world arcs obviously tie to people or traditions or places we can show those links." "Inside the skill card summaries, we should allow the user to click for full detailed description as well. and eventually, we'd want to allow purchasing of skills here, even choosing skills they plan to get so they don't have to hunt for them next time they level up - and show the ai recommended skills with a short hover of the rationale." "the Blazeborn are about light as much as fire... The Stillhold needs pools and meditation. The Cogitants need the chalkboards and equations. etc etc." "we need the crossing plate as well. And where are the Afterlings!?" "many skills have more than one action type, so we need to show that."
+
+**Intent added [A], from that:**
+
+20. **The glass holds the world, not only its crafts.** Its people stand on their plates by standing; its arcs hang in the dome; the Crossing is a place you can step down to.
+21. **Opposites face each other.** On a plate: heroes along one edge, villains along the other, a rival across from a rival; the foothill on one side and the waygate on the other.
+22. **A card starts short and opens to everything.** The plain summary first; the craft's whole text, rank by rank, one tap further.
+23. **This is where you choose.** Planning what to learn next lives here; buying will; the game's recommendation and its reason will.
+
+**What prototype 6 does:**
+
+- **Clicking a craft no longer moves the camera.** It opens the craft where you stand. Re-centre is a button.
+- **Every written person is on their people's plate: 205.** The 66 great figures and the valley's named people, placed by their own domain. Notables stand nearest the Crossing, then heroes, epics, legends, and the mythic past the seat. Heroes in gold on the near edge, villains in red on the far edge, a rival across from their rival where the files name one. Tap one for a card: standing, kind, home, their line, what they want, who they stand against, which arc has them. Eight have a portrait in a save; those show.
+- **Afterlings.** They are a kind of person, not a people with crafts, so the craft map had no place for them. Five are written (Tobin Ashgrove, Tamsin Lowe, Ysolde Marrick, Corran Vey, Grimma Stonesworn). Each now stands on the plate of the people whose craft they keep, in cold blue, marked Afterling.
+- **Foothill on the near side, waygate on the far side, seat at the end** with its districts either side of it.
+- **World arcs in the dome.** Six ringed lights over the island, each hung above the peoples the files tie it to, with dotted threads down to the three most tied. Beads over each show its stages, gold up to the stage it is at. Tap one: its scale, its stage, each people's stake in the game's own words, and whose want it is. The Disagreement has no people tied to it in the files and hangs at the top alone.
+- **The Crossing has a view of its own.** Tap the hearth: the camera steps down, the twelve road towns are named, the six foothills stand between the walks they belong to, the Hub Yard's gate stands in the middle, and the Crossing's own people ring it. Its card lists all of that and the three braids.
+- **Craft cards.** Every kind of act the craft has is a chip (reveal, foresee, travel, ward), and the little stage names all of them. Level and energy are on the card. The summary is the catalogue's whole `plainly` line, no longer cut at 220 characters. "All of it" opens the full description, each rank with its own acts, what it grants and what it cannot do, and what the craft is not for.
+- **Plan to learn.** A button on any craft she doesn't hold. Planned crafts wear a teal ring on the plate and head the plate's card. It lasts as long as the page is open.
+- **Three more scenes.** Blazeborn: lens towers throwing beams, prisms fanning colour, mirror fields, a sun disc, and braziers. Stillhold: pools with slow rings, people sitting by them, standing stones, a wall round it. Cogitants: boards full of working with someone at each, book stacks, symbols rising.
+
+**Not done, and why:**
+
+- **Buying, and the game's recommendation with its reason.** Both need the game's own rules and the advisor's output; this file stands alone. "Within reach" is still my stand-in.
+- **Portraits for the other 197 people.** None is stored. Drawing them is Erik's call.
+- **Arc stages have no names in the files**, only a count and the stage each is at.
+- **What a craft "does" on the little stage** still plays one family's animation though it names every act.
+- **Fifteen peoples still have a stand-in scene.**
+
+**Scenes so far:** Ashwardens, Seraphic Orders, Enginewrights, Rootkin, Umbrals, Marchers, Blazeborn, Stillhold, Cogitants. Fifteen to go.
+

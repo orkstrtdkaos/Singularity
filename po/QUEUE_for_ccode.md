@@ -28,18 +28,17 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
-### Q59 · ✏️ 2026-12-17 · THE ASHWARDENS' `dread` IS "DREAD MANTLE" AGAIN; THE ABYSSAL ONE NEEDS A NEW NAME (a rename; not a spec)
+### Q59 · ✏️ 2026-12-17 · THREE CRAFT NAMES CHANGED ON 12-16; ERIK WANTS TO JUDGE THAT, AND A LOCK ON NAMES (not a spec; do not build yet)
 
-Told Erik: 2026-12-17, in chat. He said the death craft "likely needs to be the Dread Mantle" and that the other one then needs a rename. I told him the record: The Lid Off was my proposal under P98, and he ruled on it 12-16 15:34 together with the other two renames.
-Review: none (not a spec: two names in the catalogue, by Erik's word)
-- **Waits on Erik for one thing:** the Abyssal craft's new name. My lean is **The Paid Price**. Its text is "Carry what you've been through as armor", and its people already have The Offered Price and Known Price. Don't build until he has said.
-- **What to change, ids unchanged:**
-  - `dread` (Ashwarden, `reach_death_life.json`): name **Dread Mantle**. Its `_nameWas` gains "The Lid Off".
-  - `dread_mantle` (Abyssal, `reach_demonic_angelic.json`): the new name. Its `_nameWas` gains "Dread Mantle". The id stays, though it will then read oddly; say so in a note on the craft.
-  - `deathless` says "Where Dread Mantle shows the ending…" about `dread`. That line becomes right again. Q58 item 3 falls away.
-  - `tests/how_it_works.mjs` §618 checks for "The Lid Off". `docs/ARCHETYPES.md` line 52 lists it.
-  - Hush's Dark and The Long Watch stay as ruled.
-- **After it lands:** `dread` has no picture in any save. It is the one Ashwarden craft without one.
+Told Erik: 2026-12-17, in chat. He does not believe he chose "The Lid Off" and wants to know how the name changed and how far that action reached. I gave him the record below.
+Review: none (not a spec: a record and three names awaiting Erik's word)
+- **What changed, measured.** Every craft's name on main today was compared with its name on 09-02 (after Erik's audit), 10-01 and 12-01. **Three names differ, and nothing else:** `dread` Dread Mantle → The Lid Off; `long_watch` Kept Vigil → The Long Watch; `the_kept_dark` Kept Dark → Hush's Dark. All three in one commit, CCODE-934, 12-16 17:28.
+- **How.** The 12-15 playtest (Session 48, P98) found three pairs of crafts sharing a name and proposed these three, in the playtest file. On 12-16 at 15:2x the needs-Erik rows were put to him in chat, each with a lean, and the queue recorded "he answered ok or agreed to each" and "Erik ruled 12-16 15:34: Fable's renames". The names were Aevi's, from the playtest; they were not Erik's and not the Fable session's. Earlier today I told Erik the proposal was mine. That was wrong.
+- **Why the pairs existed.** The 08-17 de-articling made the Abyssal "The Dread Mantle" into "Dread Mantle". In the August audit Erik shaped `dread` as the Dread Mantle ("fear made material… a mantle that is distinct per warden") and accepted "Kept Vigil" for `long_watch` "for now". Nothing checked a new name against the other crafts.
+- **Waits on Erik:** which craft of each pair keeps the name, and what the other is called. My lean: `dread` is Dread Mantle again and the Abyssal `dread_mantle` becomes **The Paid Price**; the other two pairs are his to call.
+- **Asked for, once he has ruled:** a names file (`id` → name) checked by the suite, so a craft's name cannot change unless that file changes in the same commit with Erik's words beside the line.
+- Also touched by a rename back: `deathless` says "Where Dread Mantle shows the ending…"; `tests/how_it_works.mjs` §618; `docs/ARCHETYPES.md` line 52; `hush.json`.
+- **Craft text, for the same judgement:** since 12-01 one change reworded craft text widely: CCODE-917 (12-15 21:30, at Erik's word "reword it to mean something better"), 543 lines across 28 craft files. Against 12-01, 59 descriptions, 62 `plainly` summaries and the rank text of 220 crafts differ today.
 
 ### Q58 · 🖼 2026-12-17 13:5x · THREE THINGS FOUND WHILE DRAWING THE SEATS' FIRST PICTURES (small; not a spec)
 Told Erik: 2026-12-17 13:5x, in chat (most place pictures come back square though the game asks for wide; three seats were drawn by the old painter and carry its mark; Deathless still calls its sister craft by its old name).

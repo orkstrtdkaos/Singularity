@@ -64,3 +64,8 @@ The Ashwardens' and the Somatics' seats have no record with a written look, so n
 **For Erik's eye, from the saves:** True Account's picture is a modern desk object, Palework's is a bare grey figure in a doorway, and Kept Breath's is a bride in white. None of the three reads as Ashwarden. They are in the prototype as the saves have them.
 
 Per people, pictures over crafts: Ashwardens 24/25, Marchers 21/26, Abyssal 18/23, Lattice 12/26, Masons 9/21, Seraphic 9/24, Rootkin 8/24, Enginewrights 8/12, Veilwrights 6/16, Unmakers 6/13, Verists 5/13, Blazeborn 5/24, Threnodists 5/20, Numinous 5/13, and four or fewer for the rest.
+
+## People's portraits
+
+`person_<id>.jpg`, eight (12-17 [A]): the only written people with a portrait stored in any save's `figureImages` under `whois-<id>`. Fetched as stored; nothing drawn. Harrow, Neth, Siol, Valen Sunwrack, the Burning Certainty, the Hollow King, the One Called Athena, the One Called Zeus. Four more addresses answered 403.
+

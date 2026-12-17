@@ -59,6 +59,28 @@ Their \`private\` part is written to them as "you", like everybody's: their play
 ⛔ NEVER FOR THEM: a big decision, a promise, a yes or no that changes their story; a name or a thing about them told otherwise than their player has told it; their money spent, their things given or lost, a craft learned or let go; a step in love; leaving the party. Their choices are written for their player to come back to.`;
 }
 
+/* ✅ CCODE-949 — NAMES ONCE (Aevi's `po/SPEC_party_cost.md` §3.6; ERIK, 2026-12-16: "proceed with your builds"). Each player's own part carried their game's list of
+ * the names already taken in their story, so a round of three said it three times over (570 to 700 characters each). It is taken out of each part and said once:
+ * every name any of them has, and the free names none of them could mix up. The sheet posted at the seat waits for §3: alone it would leave the sheet in the round
+ * message all the same, and let it fall behind what they have used since. */
+const NAMES_HEAD = "## NAMES ALREADY TAKEN IN THIS STORY";
+const NAMES_RE = /(?:^|\n\n)## NAMES ALREADY TAKEN IN THIS STORY\n([\s\S]*?)(?=\n\n## |$)/;
+/** Each own part without its names, and the one block that says all of them. Pure. */
+export function namesOnce(owns = []) {
+  const taken = [], free = []; let rule = "";
+  const parts = owns.map(o => {
+    const m = String(o || "").match(NAMES_RE); if (!m) return o;
+    const [list = "", ...more] = m[1].split("\n");
+    for (const n of list.split(",").map(s => s.trim()).filter(Boolean)) if (!taken.some(x => normName(x) === normName(n))) taken.push(n);
+    const f = more.find(l => /^FREE\b/.test(l)); if (f) for (const n of f.slice(f.indexOf(":") + 1).replace(/[.\s]+$/, "").split(",").map(s => s.trim()).filter(Boolean)) if (!free.includes(n)) free.push(n);
+    rule = rule || more.filter(l => !/^FREE\b/.test(l)).join("\n");
+    return String(o).replace(NAMES_RE, "").trim();
+  });
+  const stem = (s) => normName(s).slice(0, 3), stems = new Set(taken.flatMap(n => normName(n).split(" ").filter(Boolean).map(stem)));
+  const open = free.filter(n => !stems.has(stem(n))).slice(0, 3);
+  return { owns: parts, block: taken.length ? `${NAMES_HEAD}, ANY OF THEIRS\n${taken.join(", ")}${open.length ? `\nFREE, and the way the people of this country are named: ${open.join(", ")}.` : ""}${rule ? `\n${rule}` : ""}` : "" };
+}
+
 /** What the party has read, newest last: the last telling whole, the two before it short. Pure. */
 function readSoFar(scene) {
   const t = tableOf(scene), rounds = t.rounds.slice(-3), lead = leaderOf(scene), last = [...arr(scene.beats)].reverse().find(b => b.by === lead && b.told), before = last ? { name: last.name, text: last.told } : t.before;
@@ -74,6 +96,7 @@ export function roundMessage(scene, { teller, time = "", spread = null } = {}) {
   const wants = intentsOf(scene).filter(i => i.by !== lead), allWants = intentsOf(scene);
   const says = (m) => [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";
   const under = (s) => String(s).replace(/^#{2,5} /gm, "\u00bb ");   // a heading of their own game's must not read as the next person
+  const named = namesOnce(who.map(m => t.locks[m.characterId]?.own || "")), ownOf = (m) => named.owns[who.indexOf(m)] || "";   // ✅ CCODE-949: the names once, for all of them
   const part = (m) => {
     const l = t.locks[m.characterId], sheet = m.characterId !== teller && t.sheets[m.characterId] ? `${m.name.toUpperCase()}'S OWN SHEET (what ops for ${m.name} may name)\n${under(t.sheets[m.characterId])}\n\n` : "";
     if (!l && t.awayPlayed[m.characterId]) return awayPart(scene, m, sheet, allWants);
@@ -81,7 +104,7 @@ export function roundMessage(scene, { teller, time = "", spread = null } = {}) {
     if (l.called) return `### ${m.name} — ${l.label}\n${CALLED[l.called]?.(m.name) || ""}`;
     if (l.how === "hold") return `### ${m.name} — holds, and watches\n${sheet}${m.name} starts nothing this round. Show them there, and give them what somebody sees who is only watching.`;
     if (l.how) return `### ${m.name} — goes with ${name(l.with)}\n${sheet}${WITH[l.how === "join" && jointOn(scene, l.with)?.by !== m.characterId ? "back" : l.how](m.name, name(l.with), l.craft?.name)}`;
-    return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(l.own) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}${togetherLine(scene, m.characterId)}`;
+    return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(ownOf(m)) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}${togetherLine(scene, m.characterId)}`;
   };
   const inOrder = [...locks.map(l => who.find(m => m.characterId === l.by)).filter(Boolean), ...who.filter(m => !t.locks[m.characterId])];
   const N = who.map(m => `"${m.name}"`), each = (v) => `{${N.map(n => `${n}: ${v}`).join(", ")}}`;
@@ -90,7 +113,7 @@ ${who.map(m => `- ${m.name} (${says(m)})${m.characterId === lead ? ", who leads"
 Each of them is played by a different person${Object.keys(t.awayPlayed).length ? ` (${who.filter(m => t.awayPlayed[m.characterId]).map(m => m.name).join(" and ")}: away for now, and yours to play)` : ""}, who reads the same \`shared\` telling as the others and then a private part of their own.
 The prompt above was gathered by ${mine}'s game. The place and its people belong to all of them. The CHARACTER, the quests, the crafts, the claims and the history in it are ${mine}'S ALONE: the others do not know them, and nothing of them may be shown outside ${mine}'s private part until ${mine} says or does it.
 
-${[spread, tableForGM(scene), readSoFar(scene), t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : ""].filter(Boolean).join("\n\n")}
+${[spread, tableForGM(scene), readSoFar(scene), t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : "", named.block].filter(Boolean).join("\n\n")}
 
 ## WHAT EACH OF THEM DOES, ALL AT ONCE${time ? ` — ${time}` : partyPhase(scene) ? ` — it is ${partyPhase(scene)}` : ""}
 The dice are already rolled; tell each outcome as it is given. Where it matters who is first, this is the order: whoever protects, then whoever finds out, then whoever harms, then whoever mends, then the rest as listed. What stands under a name is about that one alone: an op or a choice it asks for goes under THEIR name in your reply.

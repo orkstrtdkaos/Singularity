@@ -47536,6 +47536,32 @@ console.log("\n── §632 · Last Gift: any act, and a healing craft of their 
     && JSON.parse(rd("schemas/ability.schema.json")).properties.mechanic.properties.grantsAction.properties.saves.type === "array" && /healing craft of their own/.test(gift.plainly));
 }
 
+/* ═════ §633 — NAMES ONCE (CCODE-949; Aevi's SPEC_party_cost §3.6; Erik, 12-16: "proceed with your builds") ═════
+ * Each player's own part carried their game's list of the names already taken in their story, so a round of three said it three times over. It is said once now:
+ * every name any of them has, and only the free names none of them could mix up. */
+console.log("\n── §633 · names once (CCODE-949) ──");
+{
+  const R = await import("../engine/round.js");
+  const rule = "Only when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken.";
+  const own = (names, free, more = "") => `## HOW THEY THINK\nSlowly.\n\n## NAMES ALREADY TAKEN IN THIS STORY\n${names}${free ? `\nFREE, and the way the people of this country are named: ${free}.` : ""}\n${rule}\n\n## ABILITY LAW\nThe law.${more}`;
+  const owns = [own("Mira Thorne, Tam, Odo", "Asel, Miro, Brin"), own("Tam, Kesh", "Asel, Kesi, Dara"), "## HOW THEY THINK\nQuickly.", ""];
+  const n = R.namesOnce(owns);
+  check("§633: ⛔ the names come out of every part, and what else the part said stays, in its order",
+    n.owns.every(o => !/NAMES ALREADY TAKEN/.test(o)) && /^## HOW THEY THINK\nSlowly\.\n\n## ABILITY LAW\nThe law\.$/.test(n.owns[0]) && n.owns[2] === "## HOW THEY THINK\nQuickly." && n.owns[3] === "", JSON.stringify(n.owns));
+  check("§633: ⛔ …and are said once: every name any of them has, each once, with the rule once",
+    (n.block.match(/NAMES ALREADY TAKEN/g) || []).length === 1 && /\nMira Thorne, Tam, Odo, Kesh\n/.test(n.block) && (n.block.match(/Only when the story/g) || []).length === 1, n.block);
+  check("§633: …and a free name is offered only when none of them has a name it could be mixed up with (Miro by Mira, Kesi by Kesh are gone)",
+    /FREE, and the way the people of this country are named: Asel, Brin, Dara\./.test(n.block) && !/Miro|Kesi/.test(n.block), n.block);
+  check("§633: with no list anywhere there is no block, and the parts are as they were", R.namesOnce(["## HOW THEY THINK\nx", null]).block === "" && R.namesOnce(["## HOW THEY THINK\nx"]).owns[0] === "## HOW THEY THINK\nx");
+  const party = [{ characterId: "v", name: "Vell" }, { characterId: "u", name: "Usnea" }, { characterId: "s", name: "Silas" }];
+  const lock = (by, i) => ({ by, name: by, label: "acts", at: `2026-12-16T21:00:0${i}.000Z`, own: own(["Mira Thorne, Tam, Odo", "Tam, Kesh", "Odo, Fen"][i], "Asel, Brin") });
+  const scene = { sceneId: "sc", party, leader: "v", table: { round: 2, locks: { v: lock("v", 0), u: lock("u", 1), s: lock("s", 2) } } };
+  const msg = R.roundMessage(scene, { teller: "v" }), before = 3 * (own("Mira Thorne, Tam, Odo", "Asel, Brin").length - own("", "").length);
+  check("§633: ⛔ the round message has the list once, with all of their names, and none under anybody's part",
+    (msg.match(/NAMES ALREADY TAKEN/g) || []).length === 1 && /Mira Thorne, Tam, Odo, Kesh, Fen/.test(msg) && (msg.match(/» HOW THEY THINK/g) || []).length === 3
+    && msg.indexOf("NAMES ALREADY TAKEN") < msg.indexOf("## WHAT EACH OF THEM DOES"), msg.slice(0, 600));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

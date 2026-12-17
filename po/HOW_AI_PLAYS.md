@@ -24,6 +24,8 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Attribute points and skill points get spent before the next turn.** "1 point to spend" and "4 skill pt" are badges in the side panel; a player never leaves them.
 - **Attributes:** raise what your crafts roll on. Spend them by real taps (the computer tool, or a `find` ref clicked twice): two scripted `.click()` calls in one script don't spend (U27). Each craft shows its roll (🎲 Insight, Reason/Insight…). Count which attribute your most-used crafts share and raise that. The + button asks for a second tap to confirm. It turns into a gold "7 → 8?" **above** the words that explain it: tap that, not the words, which open a help box instead (Session 49). After learning a craft from the plain list, scroll to the top to see "Learned…" and the way to give it back.
 - **Skill points learn new crafts (breadth); ranks come from use (depth).** Open *Level Up* from the Abilities panel. Read the "Suggested for you" list, pick what fits how the character actually plays, and keep the leftover if nothing fits. Note when you're at capacity (8 of 8).
+- **At capacity with a point left, train.** The panel beside the story has "train to rank 2" under each rank 1 craft; Level Up doesn't offer it and says it can't be done (Session 69, U69). Pick one the road ahead wants and practice won't reach soon. It's one tap, and it can't be undone.
+- **Read a suggested craft's own card before you buy it.** The reason given may name the better of its two attributes (Session 69, F408).
 - **Practice matters.** A craft one or two uses from its next rank ("practiced 13/16") is worth reaching for when the fiction allows.
 
 ## 3 · Play the story, not the menu

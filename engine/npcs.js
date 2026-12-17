@@ -1530,6 +1530,53 @@ export function sexUnsaid(n) {
   return !normalizeSex(n?.sex);
 }
 
+/* ✅ CCODE-943 (ERIK, 2026-12-16): *"we need to allocate sex to all npcs - i thought we already had, but this is to get romancing off to a good start."* Until now a
+ * person with no sex recorded was left without one (asked for, never inferred: SNG-143, SNG-558), and 58 of 185 people met in the saves had none. Now everybody gets
+ * one: first what their own record already says (their gender, else how they are spoken of), and the rest from one small read of who they are, which follows the
+ * record where it says and chooses as the story's author would where it doesn't. "none" stays the answer for a being that has none. */
+/** What a person's own record already says their sex is, or null. Pure. */
+export const sexOnRecord = (n) => normalizeSex(n?.sex) || (NO_BODY.test(`${n?.people || ""} ${n?.kind || ""}`) ? null : sexFromGender(n?.gender) || sexFromGender(n?.pronouns));
+// ⚠️ A being that may have none is never settled by a word for how it is spoken of: Aevi is spoken of as "she" and was ruled to have none (CCODE-468). The read decides.
+const NO_BODY = /\b(construct|spirit|mote|automaton|golem|elemental|intelligence)s?\b/i;
+/** Give everybody whose record already says one their sex. Changes `character`; returns how many were given one. */
+export function fillSexFromRecord(character) {
+  let filled = 0;
+  for (const n of Object.values(character?.npcRegistry || {})) {
+    if (!n || !sexUnsaid(n)) continue;
+    const sx = sexOnRecord(n); if (!sx) continue;
+    n.sex = sx; n._sexFrom = sexFromGender(n.gender) ? "gender" : "pronouns"; filled++;
+  }
+  return filled;
+}
+/** The people still without one, those in the story most first, at most `limit`. Pure. */
+export function sexesToAllocate(character, { limit = 40 } = {}) {
+  return Object.entries(character?.npcRegistry || {}).filter(([, n]) => n?.name && sexUnsaid(n) && !sexOnRecord(n))
+    .sort(([, a], [, b]) => (a.status === "dead" || a.status === "departed") - (b.status === "dead" || b.status === "departed") || (Number(b.relationship) || 0) - (Number(a.relationship) || 0))
+    .slice(0, limit).map(([id, n]) => ({ id, name: n.name, about: smartClamp([n.title, n.role, n.people || n.kind, n.description || n.appearance, n.gender && `gender: ${n.gender}`, n.pronouns && `spoken of as ${n.pronouns}`].filter(Boolean).join(". "), 320) }));
+}
+const SEX_ASK = `You settle one fact about people in a story: their sex. For each person below, answer "female", "male" or "none".
+- Read what is written about them: their name, what they are, how they look, how they are spoken of. Where it says, follow it.
+- Where it doesn't say, choose what fits them, as the author of the story would. A name, a title or a role often leans one way; when nothing does, either is right.
+- "none" is only for a being that has no sex: a construct, a spirit, an intelligence of motes, a hidden hand that is no single person. Never for a person who simply hasn't been described.
+Reply with one JSON object mapping each id to its answer, and nothing else.`;
+/** The ask for the people `sexesToAllocate` gave. Pure. */
+export function allocateAsk(people = []) {
+  return { system: SEX_ASK, user: `${people.map(p => `- ${p.id}: ${p.name}${p.about ? ` — ${p.about}` : ""}`).join("\n")}\n\nThe JSON object:` };
+}
+/** The answer, as id → sex, for the ids that were asked only. Pure. */
+export function readAllocation(raw, ids = []) {
+  let o = null; try { const s = String(raw || ""), a = s.indexOf("{"), b = s.lastIndexOf("}"); o = a >= 0 && b > a ? JSON.parse(s.slice(a, b + 1)) : null; } catch { o = null; }
+  const out = {}; if (!o || typeof o !== "object") return out;
+  for (const id of ids) { const sx = normalizeSex(o[id]); if (sx) out[id] = sx; }
+  return out;
+}
+/** Give them what was read. Never over a sex already recorded. Changes `character`; returns how many were given one. */
+export function giveSexes(character, got = {}) {
+  let n = 0;
+  for (const [id, sx] of Object.entries(got || {})) { const p = character?.npcRegistry?.[id]; if (p && sexUnsaid(p) && normalizeSex(sx)) { p.sex = normalizeSex(sx); p._sexFrom = "read"; n++; } }
+  return n;
+}
+
 export function genderUnsaid(n) {
   return UNSAID_WORDS.has(String(n?.gender || "").trim().toLowerCase());
 }

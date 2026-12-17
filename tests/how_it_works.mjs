@@ -47245,6 +47245,47 @@ console.log("\n── §626 · a mind's sheet is cached with its rules (CCODE-94
     /else if \(opts\.system\) body\.system = \[\{ type: "text", text: opts\.system, cache_control: \{ type: "ephemeral", ttl: "1h" \} \}\];/.test(rd("engine/claude.js")) && /\{ task: short \? "mind-short" : "npc-mind", who: person\.name, system,/.test(rd("engine/npcmind.js")));
 }
 
+/* ═════ §627 — EVERY CHARACTER AND EVERY PERSON HAS A SEX (CCODE-943; Erik, 12-16) ═════
+ * Erik: "characters need to select a sex at creation and we need to allocate sex to all npcs - i thought we already had, but this is to get romancing off to a good start."
+ * Creation offered "unset", and 16 characters in the saves have none; 58 of 185 people met had none, because a sex the record didn't give was asked for and never chosen.
+ * Now no door goes on without one, and a character made before is asked once play starts. A person met is given one: what their own record says (gender, then how they are
+ * spoken of, never for a being that may have none), and the rest from one small read of who they are. The authored people who had none were given theirs. */
+console.log("\n── §627 · every character and every person has a sex (CCODE-943) ──");
+{
+  const N = await import("../engine/npcs.js"), A = rd("app.js"), W = await import("../engine/atwork.js");
+  const c = { npcRegistry: {
+    ann: { id: "ann", name: "Ann Reed", gender: "woman" }, bo: { id: "bo", name: "Bo Tarn", pronouns: "he/him" }, nyx: { id: "nyx", name: "Nyx", pronouns: "they/them", role: "a ferrywright", relationship: 3 },
+    dot: { id: "dot", name: "Dot", people: "construct", pronouns: "she/her", role: "a lamp that walks" }, kel: { id: "kel", name: "Kel", sex: "male", gender: "woman" },
+    old: { id: "old", name: "Old Ash", status: "dead", gender: "nonbinary" }, sam: { id: "sam", name: "Sam Pike", role: "a boatman", relationship: 1 } } };
+  const filled = N.fillSexFromRecord(c), r = c.npcRegistry;
+  check("§627: what a person's own record says settles it: their gender, else how they are spoken of; a sex already recorded is never changed",
+    filled === 2 && r.ann.sex === "female" && r.ann._sexFrom === "gender" && r.bo.sex === "male" && r.bo._sexFrom === "pronouns" && r.kel.sex === "male" && N.sexOnRecord({ pronouns: "she/her" }) === "female");
+  check("§627: ⛔ a being that may have none isn't settled by a word for how it is spoken of, and a gender that settles no sex settles none",
+    r.dot.sex == null && N.sexOnRecord(r.dot) === null && r.nyx.sex == null && r.old.sex == null && N.sexOnRecord({ gender: "nonbinary" }) === null);
+  const left = N.sexesToAllocate(c), ask = N.allocateAsk(left);
+  check("§627: the rest are read, the living first and those closest first, each with what is written about them",
+    left.map(p => p.id).join() === "nyx,sam,dot,old" && /^- nyx: Nyx — a ferrywright\. spoken of as they\/them/m.test(ask.user) && /- dot: Dot — a lamp that walks\. construct/.test(ask.user)
+    && /Where it says, follow it/.test(ask.system) && /choose what fits them, as the author of the story would/.test(ask.system) && /"none" is only for a being that has no sex/.test(ask.system) && /Never for a person who simply hasn't been described/.test(ask.system));
+  const got = N.readAllocation('Here: {"nyx": "female", "sam": "Male", "dot": "none", "old": "unknown", "zed": "male"}', left.map(p => p.id));
+  check("§627: ⛔ only the ones asked about, and only female, male or none, are taken from the answer, and none is written over a sex already given",
+    JSON.stringify(got) === '{"nyx":"female","sam":"male","dot":"none"}' && N.readAllocation("no json", ["nyx"]) && !Object.keys(N.readAllocation("no json", ["nyx"])).length
+    && N.giveSexes(c, { ...got, ann: "male" }) === 3 && r.nyx.sex === "female" && r.nyx._sexFrom === "read" && r.dot.sex === "none" && r.ann.sex === "female" && N.sexesToAllocate(c).map(p => p.id).join() === "old");
+  check("§627: ⛔ no door of creation goes on without one, and the choice says why",
+    /\["", "— choose one —"\]/.test(A) && !/unset \(cannot be romanced\)/.test(A) && /const valid = state\.name\.trim\(\)\.length > 0 && !!state\.sex && left === 0;/.test(A) && /!state\.sex && "a sex"/.test(A)
+    && /id="dr-confirm" \$\{d\.primary && state\.sex \? "" : "disabled"\}/.test(A) && /id="p-go" \$\{state\.name\.trim\(\) && state\.sex \? "" : "disabled"\}/.test(A)
+    && ["c-sex", "dr-sex", "p-sex"].every(id => new RegExp(`getElementById\\("${id}"\\)\\.onchange = e => \\{ state\\.sex = e\\.target\\.value; (?:cReady\\(\\)|pReady\\(\\)|document\\.getElementById\\("dr-confirm"\\)\\.disabled)`).test(A)));
+  check("§627: a character made before is asked once play starts, until they answer; and whoever is met is given one after the beat",
+    /setTimeout\(\(\) => \{ maybeAskSex\(\); maybeAllocateSexes\(\); \}, 3000\);/.test(A) && /if \(!who \|\| normalizeSex\(who\.sex\) \|\| _sexAsking\) return;/.test(A) && /value="later">Later<\/button>/.test(A)
+    && /setTimeout\(\(\) => maybeAllocateSexes\(\), 2500\);/.test(A) && /\(_sexTries\.get\(`\$\{who\.id\}\|\$\{p\.id\}`\) \|\| 0\) < 2/.test(A));
+  check("§627: the read is one small call on the cheap model, with a name in the row", /"npc-sex": "claude-haiku-5-5"/.test(rd("engine/claude.js")) && /"npc-sex": 700/.test(rd("engine/claude.js")) && W.WORKERS["npc-sex"]?.name === "Who is who");
+  const people = [];
+  for (const f of readdirSync(join(root, "content/packs")).flatMap(p => { try { return readdirSync(join(root, "content/packs", p, "npcs")).filter(x => x.endsWith(".json")).map(x => `content/packs/${p}/npcs/${x}`); } catch { return []; } })) {
+    const j = JSON.parse(rd(f)); for (const x of [j, ...(j.challengers || []), ...(j.legends || [])]) if (x && x.id && x.name) people.push({ f, id: x.id, sex: x.sex });
+  }
+  const none = people.filter(p => !N.normalizeSex(p.sex));
+  check("§627: ⛔ every authored person has one", people.length > 200 && !none.length, none.map(p => `${p.f}:${p.id}`).join(", "));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

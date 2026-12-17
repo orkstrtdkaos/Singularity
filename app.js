@@ -114,7 +114,7 @@ import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf,
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
 import { phaseDenier } from "./engine/skill_battle.js";   // which effect shut the step, so the screen can say so
 import { battleSkillsForCharacter, declFromSelection, resolveDeclRank, guardBlockFor, openGuards, applyRoundToCharacter, collapseIfFinished, personOpponentFor, duelFromTarget, freshTurn, playTurn, endBattle, forecastFight, forecastLine } from "./engine/battle_turn.js";
-import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames } from "./engine/npcs.js";   // R45c: a person can hold a thing
+import { bearersOf, giveItemTo, takeItemFrom, perhapsTheSame, correctKnownNames, normalizeSex, fillSexFromRecord, sexesToAllocate, allocateAsk, readAllocation, giveSexes } from "./engine/npcs.js";   // R45c: a person can hold a thing
 import { incapacitationOutcome, playerDeathState, deathStopsPlay, deathLine, wireDeathModel } from "./engine/incapacitation.js";
 import * as DeathModel from "./engine/death.js";
 import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.64";
+const APP_VERSION = "2.40.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -11619,9 +11619,9 @@ function renderCreate() {
     prologue: { openingId: null, step: 0, tags: {}, granted: [], reasons: [] } };
   const POOL = 12;
 
-  /** R24: sex is set at generation, so every door asks (CCODE-758: two of the three never did). */
-  const sexField = id => `<div class="field"><label for="${id}">Sex <span class="hint" style="text-transform:none">(set it now: romance needs it, and "none" is a real answer)</span></label>
-        <select id="${id}">${[["", "— unset (cannot be romanced) —"], ["female", "female"], ["male", "male"], ["none", "none — this character has no sex"]].map(([v, l]) => `<option value="${v}" ${state.sex === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>`;
+  /** R24: sex is set at generation, so every door asks (CCODE-758: two of the three never did). ✅ CCODE-943 (Erik, 12-16): "characters need to select a sex at creation", so no door goes on without one. */
+  const sexField = id => `<div class="field"><label for="${id}">Sex <span class="hint" style="text-transform:none">(choose one: romance and your pictures read it, and "none" is a real answer for a being that has none)</span></label>
+        <select id="${id}">${[["", "— choose one —"], ["female", "female"], ["male", "male"], ["none", "none — this character has no sex"]].map(([v, l]) => `<option value="${v}" ${state.sex === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>`;
   const ORIGINS = () => CONTENT.origins?.length ? CONTENT.origins : originsFallback();
   const BGS = () => CONTENT.backgrounds?.length ? CONTENT.backgrounds : backgroundsFallback();
   function maxAbilities() { return 2; } // SNG-063: fixed count, now filtered by domains
@@ -11629,7 +11629,7 @@ function renderCreate() {
   /** SNG-063 quick-start step 1: NAME → FORM → ORIGIN → BACKGROUND → attributes.
    *  NO abilities here — abilities come AFTER domains (the order fix), filtered by them. */
   // CCODE-749 (F62): a grey button that says what it is waiting for
-  const nextWhy = left => { const need = [!state.name.trim() && "a name", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`].filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };
+  const nextWhy = left => { const need = [!state.name.trim() && "a name", !state.sex && "a sex", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`].filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };
   function draw() {
     const spent = Object.values(state.attrs).reduce((a, b) => a + b, 0);
     const left = POOL - spent;
@@ -11638,7 +11638,7 @@ function renderCreate() {
     if (!bgs.some(b => b.id === state.background)) state.background = bgs[0]?.id || "craftsman";
     const org = origins.find(o => o.id === state.origin);
     const bg = bgs.find(b => b.id === state.background);
-    const valid = state.name.trim().length > 0 && left === 0;
+    const valid = state.name.trim().length > 0 && !!state.sex && left === 0;
 
     chrome(`<div class="screen">
       <h2>New Character</h2>
@@ -11666,9 +11666,10 @@ function renderCreate() {
       <p class="hint" id="c-why" role="status">${nextWhy(left)}</p>
     </div>`);
 
-    document.getElementById("c-name").oninput = e => { state.name = e.target.value; document.getElementById("c-done").disabled = !(state.name.trim() && left === 0); document.getElementById("c-why").textContent = nextWhy(left); };
+    const cReady = () => { document.getElementById("c-done").disabled = !(state.name.trim() && state.sex && left === 0); document.getElementById("c-why").textContent = nextWhy(left); };
+    document.getElementById("c-name").oninput = e => { state.name = e.target.value; cReady(); };
     document.getElementById("c-form").oninput = e => { state.form = e.target.value; };
-    document.getElementById("c-sex").onchange = e => { state.sex = e.target.value; };
+    document.getElementById("c-sex").onchange = e => { state.sex = e.target.value; cReady(); };
     document.getElementById("c-origin").onchange = e => { state.origin = e.target.value; state.domains = { primary: null, secondary: null, tertiary: null }; state.domainSeedOff = false; state.startingLocation = defaultStart(state.origin); draw(); };
     const slSel = document.getElementById("c-startloc"); if (slSel) slSel.onchange = e => { state.startingLocation = e.target.value; draw(); };
     document.getElementById("c-bg").onchange = e => { state.background = e.target.value; draw(); };
@@ -12304,11 +12305,11 @@ function renderCreate() {
       <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
         <button class="btn secondary" id="dr-rewrite">← Rewrite</button>
         <button class="btn secondary" id="dr-adjust">Adjust on the circle</button>
-        <button class="btn" id="dr-confirm" ${d.primary ? "" : "disabled"}>Yes — this is who I am</button>
+        <button class="btn" id="dr-confirm" ${d.primary && state.sex ? "" : "disabled"}>Yes — this is who I am</button>
       </div>
     </div>`);
     document.getElementById("dr-rewrite").onclick = () => renderDescribeDoor();
-    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; };
+    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; document.getElementById("dr-confirm").disabled = !(d.primary && state.sex); };
     document.getElementById("dr-adjust").onclick = () => { state.domainReturn = null; renderDomainStep(); };
     document.getElementById("dr-confirm").onclick = () => renderAbilityStep();
   }
@@ -12335,13 +12336,14 @@ function renderCreate() {
         <div class="hint">${esc((sc.find(c => c.id === state.startingLocation) || sc[0]).why)}</div></div>`; })()}
       <div style="display:flex; gap:8px; margin-top:8px">
         <button class="btn secondary" id="p-back">Back</button>
-        <button class="btn" id="p-go" ${state.name.trim() ? "" : "disabled"}>Choose an opening</button>
+        <button class="btn" id="p-go" ${state.name.trim() && state.sex ? "" : "disabled"}>Choose an opening</button>
       </div>
     </div>`);
     const nm = document.getElementById("p-name");
-    nm.oninput = () => { state.name = nm.value; document.getElementById("p-go").disabled = !state.name.trim(); };
+    const pReady = () => { document.getElementById("p-go").disabled = !(state.name.trim() && state.sex); };
+    nm.oninput = () => { state.name = nm.value; pReady(); };
     document.getElementById("p-form").oninput = e => { state.form = e.target.value; };
-    document.getElementById("p-sex").onchange = e => { state.sex = e.target.value; };
+    document.getElementById("p-sex").onchange = e => { state.sex = e.target.value; pReady(); };
     document.getElementById("p-origin").onchange = e => { state.origin = e.target.value; state.startingLocation = defaultStart(state.origin); renderPrologueIntro(); };
     const pSl = document.getElementById("p-startloc"); if (pSl) pSl.onchange = e => { state.startingLocation = e.target.value; renderPrologueIntro(); };
     document.getElementById("p-back").onclick = () => renderCreateDoor();
@@ -12525,6 +12527,34 @@ function takeUpOwnStory() {
  *  lived. The answer waits on the quest as a card; nothing is marked until the player says so. Two failures and it rests for the session. */
 const _livedTries = new Map();
 let _livedAsking = false;
+/* ✅ CCODE-943 (Erik, 12-16: "characters need to select a sex at creation and we need to allocate sex to all npcs"). A character made before creation asked is asked
+ * once play starts, and again each time until they answer. The people they have met are given theirs: what the record says, and the rest from one small read. */
+let _sexAsking = false, _sexing = false; const _sexTries = new Map();
+async function maybeAskSex() {
+  const who = character; if (!who || normalizeSex(who.sex) || _sexAsking) return;
+  _sexAsking = true;
+  try {
+    const said = await new Promise(done => gameBox(`<h3 id="gb-title">${esc(who.name || "Your character")}: female, male, or none?</h3><p class="hint" id="gb-hint">Every character has a sex now: romance and your pictures read it. "None" is a real answer for a being that has none. Say later and you'll be asked next time.</p>
+      <div class="gb-actions">${[["female", "Female"], ["male", "Male"], ["none", "None"]].map(([v, l]) => `<button class="btn" value="${v}">${l}</button>`).join("")}<button class="btn secondary" value="later">Later</button></div>`, { onClose: v => done(v) }));
+    if (character !== who || !normalizeSex(said)) return;
+    who.sex = normalizeSex(said); saveCharacter(who);
+  } finally { _sexAsking = false; }
+}
+async function maybeAllocateSexes() {
+  const who = character; if (!who || _sexing) return;
+  const filled = fillSexFromRecord(who), left = sexesToAllocate(who).filter(p => (_sexTries.get(`${who.id}|${p.id}`) || 0) < 2);
+  if (!left.length || !getApiKey()) { if (filled) saveCharacter(who); return; }
+  _sexing = true;
+  try {
+    const { system, user } = allocateAsk(left), got = readAllocation(await callClaude([{ role: "user", content: user }], { task: "npc-sex", system }), left.map(p => p.id));
+    for (const p of left) if (!got[p.id]) _sexTries.set(`${who.id}|${p.id}`, (_sexTries.get(`${who.id}|${p.id}`) || 0) + 1);
+    if (character === who && (giveSexes(who, got) || filled)) saveCharacter(who);
+  } catch (err) {
+    for (const p of left) _sexTries.set(`${who.id}|${p.id}`, (_sexTries.get(`${who.id}|${p.id}`) || 0) + 1);
+    if (filled && character === who) saveCharacter(who);
+    console.warn("[people] no sex read for those met:", err?.message || err);
+  } finally { _sexing = false; }
+}
 async function maybeAskLivedStages() {
   const who = character, q = livedStagesOwed(who);
   if (!q || _livedAsking || !getApiKey() || (_livedTries.get(who.id) || 0) >= 2) return;
@@ -12579,6 +12609,7 @@ async function enterPlay() {
   // model call and the play loop must not wait on it. Reconcile staked the shortlist; this judges it once.
   setTimeout(() => maybeChooseNemesis(), 2500);
   setTimeout(() => maybeAskLivedStages(), 3500);   // CCODE-760: asks only when it is owed
+  setTimeout(() => { maybeAskSex(); maybeAllocateSexes(); }, 3000);   // CCODE-943: a character made before it was asked is asked, and everybody met is given one
   pruneEmptyGalleryTiles(character); // SNG-136: drop any failed-gen blank tiles
   try { metBefore(character, myQuests(), { here: character.currentLocationId, locations: CONTENT.locations || {} }); } catch (err) { console.warn("[places]", err?.message || err); }   // CCODE-839
   noteArtifactMarks(character);       // ⛔ SNG-642 §5 (C16): an artifact in your hands IS its mark, caught up on load
@@ -13011,6 +13042,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   checkTelling(result.turn, { resolution, words: exactWords || label, gave: kept?.truths });   // CCODE-819: while the record is as it stood
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded); } finally { _landing = was776; }
+  setTimeout(() => maybeAllocateSexes(), 2500);   // CCODE-943: somebody met this beat with no sex said is given one
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;
 }

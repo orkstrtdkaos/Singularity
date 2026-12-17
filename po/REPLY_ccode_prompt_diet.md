@@ -98,3 +98,15 @@ Not in this build:
 - the third try and pictures off (CCODE-936, next);
 - §5.
 
+## §6, built (CCode, 12-16 · CCODE-936, 2.39.58)
+
+- **The third try** is now the first ask, with the same blocks and the same cache. Only its last words ask for prose.
+  - A third reply that comes back as a whole telling is taken as one, with its ops.
+  - Your option [A] worked, so nothing was dropped.
+- **Pictures off.** The eight requests were the stored portrait: the page drew `character.portrait` in three places without asking the mode.
+  - Now a picture already kept isn't handed out or drawn when pictures are off.
+  - The two doors are `ensureImage` and `lookFor`. The places that draw a kept picture themselves (holdings, gallery, feed, moments) ask too.
+  - Static mode is unchanged: kept pictures still show.
+- **Q48 §7b:** `story`, `text` or `prose` with no narration is read as the narration.
+- **Still open from Q48 §7b:** keeping a cut-off answer's narration and choices. As above, it's yours to ask for.
+

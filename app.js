@@ -253,7 +253,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.39.57";
+const APP_VERSION = "2.39.58";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2488,6 +2488,8 @@ function canonSubjectOf(artSeed) {
 /** ⛑ AND THE ONE PLACE A LOOK IS DECIDED. Every surface asks this, so the precedence order lives in
  *  `engine/art.js` ONCE rather than being re-argued at each call site — which is how the whois card, the codex
  *  card and the companion panel came to disagree about the same person. */
+/** ⛔ CCODE-936 (Aevi's prompt diet §6): pictures off is text only. A picture already kept is a request too when it is shown, so with pictures off none is drawn. */
+const artOff = () => getArtMode() === "off";
 function lookOf(id, { mine = null, authored = null } = {}) {
   // ⛔ CCODE-422: an authored person's look is filed under their AUTHORED id — found through the registry record when the card has that
   const known = authoredSubjectId("person", id) || id;
@@ -14112,7 +14114,7 @@ function momentCard({ kicker, ariaLabel, image = null, imageAlt = "", regenKind 
   closeLabel = "Hold it close" } = {}) {
   return `<div class="help-card braid-moment" role="dialog" aria-label="${esc(ariaLabel || kicker)}">
     <div class="braid-moment-kicker">✦ ${kicker} ✦</div>
-    ${image ? `<img class="braid-moment-art" src="${esc(image)}" alt="${esc(imageAlt)}" onerror="this.style.display='none'" data-lightbox="${esc(image)}"${regenKind ? ` data-regen-kind="${esc(regenKind)}"` : ""}${regenSubject ? ` data-regen-subject="${esc(regenSubject)}"` : ""}>` : ""}
+    ${image && !artOff() ? `<img class="braid-moment-art" src="${esc(image)}" alt="${esc(imageAlt)}" onerror="this.style.display='none'" data-lightbox="${esc(image)}"${regenKind ? ` data-regen-kind="${esc(regenKind)}"` : ""}${regenSubject ? ` data-regen-subject="${esc(regenSubject)}"` : ""}>` : ""}
     <div class="braid-moment-parents">${provenance}</div>
     <div class="braid-moment-arrow">${arrow}</div>
     <h2 class="braid-moment-name" id="braid-name">${esc(name)}</h2>
@@ -25706,7 +25708,7 @@ function renderHoldingsTab(manageId = null, tab = null) {
     // to say nothing. Seen on the screen, which is the only place it was ever visible.
     const locName = h.locationId ? (CONTENT.locations?.[h.locationId]?.name || h.locationId) : null;
     const loc = locName && String(locName).trim().toLowerCase() !== String(h.name || h.id).trim().toLowerCase() ? locName : null;
-    const art = ensureHoldingImage(h) || h.image || null;
+    const art = artOff() ? null : ensureHoldingImage(h) || h.image || null;   // CCODE-936: text only is text only
     // ⛑ THE THREE NUMBERS, each from the reader that owns it — so a card and the place page cannot disagree.
     // ⛔ AND EACH FROM THE READER'S OWN BAG, COPIED, NOT RECONSTRUCTED. My first cut passed `{ nameOf }` to
     // `residentsOf` (which takes the hold config) and read `.length` off its `{homes, people}` — undefined, with
@@ -25888,7 +25890,7 @@ function renderHoldingsTab(manageId = null, tab = null) {
       const folk = askable().slice(0, 80);
       const folkOpts = folk.map(id => { const k = keeps(id); const tags = (character.npcRegistry?.[id]?.assistTags || []).slice(0, 2).join(", "); return `<option value="${esc(id)}">${esc(nameOf(id))}${tags ? ` — ${esc(tags)}` : ""}${k ? ` (keeps ${esc(k)})` : ""}</option>`; }).join("");
       const head = (t) => `<div class="hint" style="font-size:10px;text-transform:uppercase;letter-spacing:.6px;margin-top:12px">${t}</div>`;
-      const art = ensureHoldingImage(h) || h.image || null;   // §1: the manage screen mints too — Erik: "and for the new manage screen that pops up"
+      const art = artOff() ? null : ensureHoldingImage(h) || h.image || null;   // §1: the manage screen mints too — Erik: "and for the new manage screen that pops up"
       // ═════ SNG-651 §2.3 · THE PLACE PAGE — tabs by job ═════
       // ⛔ Aevi recommended tabs over one long page (§4.1): "Tabs are cleaner on a phone." Each tab holds
       // the ACTIONS THAT BELONG TO THAT JOB, which is the whole organising idea — you came here to do
@@ -26598,7 +26600,7 @@ function renderCharacterScreen() {
   const galleryCount = (character.gallery || []).length;
   chrome(`<div class="screen screen-ground">
     <div class="cs-header">
-      ${character.portrait ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
+      ${character.portrait && !artOff() ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
       <div class="cs-header-text">
         <h2 style="margin:0">${esc(character.name)}</h2>
         <div class="hint"><span class="trait-tap" data-trait="origin:${esc(character.origin)}" title="tap: lore + mechanics">${esc(character.origin)}</span> · <span class="trait-tap" data-trait="background:${esc(character.background)}" title="tap: lore + mechanics">${esc(character.background)}</span> · level ${character.level} — ${character.xp}/${xpNeed} xp ${infoDot("growth.level")}${character.pendingSubPoints ? ` · <span class="grow-badge">+${character.pendingSubPoints} attribute</span>` : ""}${character.skillPoints ? ` · <span class="grow-badge">${character.skillPoints} skill</span>` : ""}</div>
@@ -26699,7 +26701,7 @@ function renderCharacterScreen() {
       // ⛔ ERIK 2026-09-12: "If we have a holdings section, you could at least put the picture and name of the holding there." One
       // sentence saying "5 places stand in your name" is a count, not the places. ⚠️ The tab is still where a place is MANAGED —
       // this is the shelf you recognise them off, and each tile opens straight to its own manage screen.
-      const tile = (h) => { const art = ensureHoldingImage(h) || h.image || null;
+      const tile = (h) => { const art = artOff() ? null : ensureHoldingImage(h) || h.image || null;
         const where = h.locationId ? (CONTENT.locations?.[h.locationId]?.name || character.generated?.location?.[h.locationId]?.name || null) : null;
         return `<button class="hold-tile" data-hold-open="${esc(h.id)}" title="${esc([h.name || h.id, h.kind || "post", h.condition || "", where ? `at ${where}` : ""].filter(Boolean).join(" · "))}">
           ${/* ⛔ CCODE-169 SAYS EVERY PICTURE MUST OPEN, and this one does — one tap away. The tile is a CONTROL: clicking it opens
@@ -27004,7 +27006,7 @@ function galleryStacks(entries) {
 
 function renderGallery() {
   bannerFrom("story");   // CCODE-355
-  const gallery = character.gallery || [];
+  const gallery = artOff() ? [] : character.gallery || [];   // CCODE-936: with pictures off, the pictures kept are not asked for
   // CCODE-31: bucket every image by category so the chips can show counts + the grid can filter (Erik: skill
   // images were flooding the portrait gallery uncategorized).
   const counts = {}; for (const g of gallery) { const c = galleryCategory(g); counts[c] = (counts[c] || 0) + 1; }
@@ -27117,7 +27119,7 @@ async function renderFeed() {
     body.innerHTML = posts.map(p => `<div class="feed-post${p.lensed ? " lensed" : ""}${p.kind === "synopsis" ? " feed-synopsis" : ""}">
       <div class="feed-head">${p.kind === "synopsis" ? `<span class="feed-kind">📖 Session</span> ` : ""}<strong>${esc(p.characterName || "someone")}</strong>${p.location ? ` · <span class="hint">${esc(CONTENT.locations[p.location]?.name || p.location)}</span>` : ""}${p.worldDateLabel ? ` · <span class="hint">${esc(p.worldDateLabel)}</span>` : ""}</div>
       <div class="feed-row">
-        ${p.image ? `<img class="feed-img" src="${esc(p.image)}" alt="a shared moment" data-lightbox="feed" loading="lazy" onerror="this.style.display='none'">` : ""}
+        ${p.image && !artOff() ? `<img class="feed-img" src="${esc(p.image)}" alt="a shared moment" data-lightbox="feed" loading="lazy" onerror="this.style.display='none'">` : ""}
         <div class="feed-text">${p.narration.split(/\n\n+/).map(renderProseHtml).join("")}${p.caption ? `<div class="feed-caption">${esc(p.caption)}</div>` : ""}</div>
       </div></div>`).join("");
   } catch (e) {
@@ -29749,7 +29751,7 @@ function renderChronicle() {
   chrome(`<div class="screen screen-ground">
     <h2>${esc(character.name)}</h2>
     ${characterTabBar("chronicle")}
-    ${character.portrait ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
+    ${character.portrait && !artOff() ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
     <h3 style="margin-top:6px">${esc(character.name)}${character.level ? ` · level ${character.level}` : ""}</h3>
     ${character._chronicleError ? `<div class="hint">${esc(character._chronicleError)}</div>` : ""}
     <section><h3>The story so far</h3>
@@ -32584,7 +32586,7 @@ function renderPlay(turn, opts = {}) {
           character screen and in the gallery, so the face you play as was two clicks away from every scene. Same `data-lightbox`
           and `data-regen-kind` hooks the big one carries, so tapping it opens and re-minting works from here too. */""}
     <div class="sb-ident">
-      ${character.portrait ? `<img class="sb-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
+      ${character.portrait && !artOff() ? `<img class="sb-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
       <div class="sb-ident-who">
         <h2>${esc(character.name)}</h2>
         <div class="meta">${esc(character.origin)} · ${esc(character.background)} · level ${character.level} (${character.xp} xp)</div>
@@ -33321,7 +33323,7 @@ function renderPlay(turn, opts = {}) {
     // ⛔ CCODE-821 (Aevi's F217): A SCENE ENDED AND NOTHING SAID SO. Only the player's own "close the scene" had a word for it
     if (turn.sceneEnded && turn._beats) main += `<div class="scene-over">The scene ends here. ${turn._beats === 1 ? "Its one beat is" : `Its ${turn._beats} beats are`} in your chronicle now, and what you do next opens a new one.</div>`;
     main += mindRollHtml(turn._reach) + mindRollHtml(turn._act);
-    if (turn.momentArt) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
+    if (turn.momentArt && !artOff()) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
     // SNG-168 §2: post THIS turn to the family feed — the value is the CHOOSING (a moment you loved), never
     // automatic. Only when family-sync is on (a shared feed needs the shared repo). Not canon — a scrapbook post.
     if (syncEnabled() && turn.narration) main += `<div class="turn-post"><button class="opt" id="post-to-feed" title="Put this moment on the family feed, told to suit each reader's rating. It never changes anyone's game.">📮 Post to feed</button></div>`;

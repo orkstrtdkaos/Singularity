@@ -1002,7 +1002,8 @@ export function emptyClaim(turn) {
   return backed ? null : { phrase: m[0], narration: String(turn.narration || "").slice(0, 200) };
 }
 
-const PROSE_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG in the Valley of Echoes. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state provided. Reply with PROSE ONLY — no JSON, no lists, no headers.`;
+/** ⛔ CCODE-936 (Aevi's prompt diet §6): THE THIRD TRY'S LAST WORDS. Everything before them is the telling's own, read from the same cache; only this asks for something else. */
+const PROSE_ASK = `(The last two replies to this beat could not be read. This time do not write JSON. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state above. Reply with PROSE ONLY — no JSON, no lists, no headers.)`;
 
 /** ⛔ AEVI F331 (P129, P1; CCODE-913): "The answer was told, and thrown away." The storyteller put the whole telling under `narration_full` and four
  *  opening sentences under `narration`; the game printed the four and dropped the rest, Motet's answer with it. A field that starts with "narration"
@@ -1013,7 +1014,8 @@ export function wholeTelling(turn) {
   const short = typeof turn.narration === "string" ? turn.narration.trim() : "";
   const key = Object.keys(turn).filter(k => k !== "narration" && /^narration/i.test(k) && typeof turn[k] === "string" && turn[k].trim().length > short.length)
     .sort((a, b) => turn[b].length - turn[a].length)[0];
-  if (!key) return turn;
+  // ⛔ CCODE-936 (Aevi's Q48 §7b, the misbehave scripts): a telling under another name altogether is the telling too, when there is no narration at all
+  if (!key) { const alt = short ? null : ["story", "text", "prose"].find(k => typeof turn[k] === "string" && turn[k].trim()); if (alt) { turn.narration = turn[alt].trim(); turn._tellingFrom = alt; } return turn; }
   const long = turn[key].trim(), head = s => s.replace(/\s+/g, " ").slice(0, 60).toLowerCase();
   turn.narration = !short || head(long).startsWith(head(short).slice(0, Math.min(40, head(short).length))) ? long : `${short}\n\n${long}`;
   turn._tellingFrom = key;
@@ -1021,7 +1023,6 @@ export function wholeTelling(turn) {
 }
 
 export async function gmTurn(ctx, { tier = "standard", order = "scene", fresh = false, keep = true } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`); CCODE-869: the cached one unless asked; CCODE-935: the scene's · `fresh`: the scene's first beat
-  const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
   // turn (resolution + words + time) is the UNCACHED user message after the last breakpoint.
@@ -1089,10 +1090,16 @@ export async function gmTurn(ctx, { tier = "standard", order = "scene", fresh = 
       return { ok: true, degraded: true, opsLost: !gotOps, turn };
     }
     try {
-      const prose = await callClaude([{ role: "user", content }], { task: "gm-narrate", system: PROSE_SYSTEM });
+      // ⛔ CCODE-936 (Aevi's prompt diet §6): THE THIRD TRY READS THE SAME CACHE. It sent the whole context again, flat, under a system of its own: about
+      //  91,000 characters with nothing read from the cache, about 5¢ for one request. Now it is the first ask, the same blocks, and only its last words differ.
+      const prose = await callClaude([{ role: "user", content: `${userContent}\n\n${PROSE_ASK}` }], gmOpts);
+      // a third reply that is a whole telling after all is one, ops and all
+      let told = null; try { told = untagTurn(wholeTelling(parseLooseJSON(prose))); } catch { told = null; }
+      if (String(told?.narration || "").trim() && Array.isArray(told.choices)) return { ok: true, turn: told, retried: true, shown: shownTo(t) };
       // ⛔ NOTHING IS NOT A TELLING. An empty last resort went to the player as a good beat with no words in it (CCODE-742).
-      if (!String(prose || "").trim()) return { ok: false, error: "the reply came back empty." };
-      const turn = untagTurn(fallbackTurn(prose));
+      const words = String(salvageNarration(prose) || prose || "").trim();
+      if (!words) return { ok: false, error: "the reply came back empty." };
+      const turn = untagTurn(fallbackTurn(words));
       turn._opNote = "This beat's state updates were lost — the GM will restate them next turn.";
       return { ok: true, degraded: true, opsLost: true, turn };
     } catch (err3) {

@@ -9888,8 +9888,8 @@ console.log("\n── §91 · the law, its honest exceptions, and a signal — b
     && /"holdingOps": WHAT YOU HOLD IS STATE/.test(gm91)
     && /applyStep\("holdingOps"/.test(app91)
     && /kind === "claim"\) \{ const made = addHolding\(/.test(app91));   // the call now CAPTURES the return, because a null was being ignored
-  check("§91: ⚠️ …and the contract the GM reads is UNCONDITIONAL — `PROSE_SYSTEM` is only the broken-reply fallback",
-    /system: PROSE_SYSTEM/.test(gm91) && /opsLost: true/.test(gm91)
+  check("§91: ⚠️ …and the contract the GM reads is UNCONDITIONAL — the prose ask (`PROSE_ASK`, CCODE-936) is only the broken-reply fallback",
+    /content: `\$\{userContent\}\\n\\n\$\{PROSE_ASK\}` \}\], gmOpts\)/.test(gm91) && /opsLost: true/.test(gm91)
     && /\{ text: GM_SYSTEM \}, \{ text: t\.rules \},/.test(gm91));   // CCODE-923: the fixed rules are a cached block of their own, ahead of the character's
 
   // ── THE LAW, AND ITS EXCEPTIONS IN THE SAME BREATH
@@ -40407,7 +40407,7 @@ console.log("\n── §472 · a name the GM used and was not shown is written d
   check("§472: it carries the words around it, so the log can be judged without the save", run("The boy says Corvin Vale sent him.")[0].words.includes("says Corvin Vale sent") && N("", {}).length === 0 && N(null).length === 0);
   const fn = VA.slice(VA.indexOf("function noteNamesTold("), VA.indexOf("async function landTurn("));
   check("§472: ⛔ a log, and only a log: nothing is asked again, nothing in the telling moves, it can fail without costing the beat, and somebody this telling records is an arrival", /catch \(err\) \{ console\.warn\("\[names\] not read:/.test(fn) && !/gmTurn|gmRound|turn\.narration =/.test(fn) && /n\.why === "no record" && put\.includes\(n\.name\)/.test(fn) && /read: log\.read \+ 1/.test(fn) && /\.slice\(-30\)/.test(fn));
-  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.character, t\.place, t\.world, t\.scene, t\.state, t\.now, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 2 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
+  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.character, t\.place, t\.world, t\.scene, t\.state, t\.now, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 3 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
   const { buildDevReport } = await import("../engine/devreport.js");
   check("§472: the dev report carries it, with how many tellings were read", buildDevReport({ _namesTold: { read: 9, found: 1, last: [{ name: "Corvin Vale" }] } }).names.read === 9 && buildDevReport({}).names === null);
 }
@@ -43564,7 +43564,7 @@ console.log("\n── §527 · the portrait and its figure, and what is said out
   check("§527: a figure made from an earlier portrait says so, and one made before there were portraits does too, and both stay in use", !S.sheetStands("sheet", king, { filed: rec, from: hall }).stale && S.sheetStands("sheet", king, { filed: rec, from: other }).stale && S.sheetStands("sheet", king, { filed: rec, from: other }).approved === rec.image && S.sheetStands("sheet", king, { filed: { image: "https://x/prompt/old?seed=1" }, from: hall }).stale);
   const put = N.applyCanonLook({ entities: { k: { id: "k", image: "face.png" } } }, { entityId: "k", kind: "show", authored: true }, b => ART.canonLookRecord(b, { url: hall, by: "e" }));
   check("§527: an approved portrait has its own place in the shared world, and overwrites nobody's face", put.store.looks["show:k"].image === hall && put.store.entities.k.image === "face.png");
-  check("§527: ⛔ a legend's page shows the approved portrait before the world's older look, and never before the player's own; and shows it whole", /canon: portraitFiled\(known\) \|\| canonLookOf\("person", known\)/.test(A) && ART.lookFor("k", { mine: "mine.png", canon: { image: hall } }).url === "mine.png" && /wholePortrait\(artSeed, url\) \? "max-height:min\(64vh,620px\); object-fit:contain"/.test(A) && /\.codex-top-art\.art-whole \{[^}]*object-fit: contain/.test(rd("style.css")));
+  check("§527: ⛔ a legend's page shows the approved portrait before the world's older look, and never before the player's own; and shows it whole", /canon: portraitFiled\(known\) \|\| canonLookOf\("person", known\)/.test(A) && (() => { const m = localStorage.getItem("singularity.artMode"); ART.setArtMode("generate"); try { return ART.lookFor("k", { mine: "mine.png", canon: { image: hall } }).url === "mine.png"; } finally { if (m == null) localStorage.removeItem("singularity.artMode"); else localStorage.setItem("singularity.artMode", m); } })() &&   /* CCODE-936: with pictures off there is no look at all, and §491 leaves them off */ /wholePortrait\(artSeed, url\) \? "max-height:min\(64vh,620px\); object-fit:contain"/.test(A) && /\.codex-top-art\.art-whole \{[^}]*object-fit: contain/.test(rd("style.css")));
   check("§527: ⛔ approving a portrait makes its figure, and the portrait is kept whatever becomes of that", /if \(kind !== "show"\) return null;\n\s+said\.textContent = "Kept\. Making the figure for fights…"; return makeFigure\(\);/.test(A) && /The portrait is kept, but its figure/.test(A) && /the picture service can't make a portrait smaller yet/.test(A));
   check("§527: the service's settings say what it needs to make one smaller", /^\[images\]\nbinding = "IMAGES"$/m.test(rd("worker/wrangler.toml")) && /env\.IMAGES\.input\(/.test(rd("worker/src/index.js")));
 
@@ -45911,7 +45911,7 @@ console.log("\n── §596 · a telling under another name is kept; a fight pic
   check("§596: ⛔ a telling sent under \"narration_full\" is the telling (Motet's answer is shown), still counted as a name the game has no use for; a short opening it starts with is replaced, one it doesn't is kept before it",
     /Then Motet answers/.test(told.narration) && told.narration.split("The line stays stopped").length === 2 && told._tellingFrom === "narration_full" && told.narration_full
     && after.narration.startsWith("Rain on the sill.\n\nMotet answers") && JSON.stringify(plain) === '{"narration":"Only this.","choices":[]}' && shorter.narration === "The real telling, longer than the other one." && !shorter._tellingFrom
-    && (GS596.match(/untagTurn\(wholeTelling\(parseLooseJSON\(/g) || []).length === 2 && /k === result\.turn\._tellingFrom \?/.test(A596));
+    && (GS596.match(/untagTurn\(wholeTelling\(parseLooseJSON\(/g) || []).length === 3 && /k === result\.turn\._tellingFrom \?/.test(A596));
   const victim = { id: "halcyon_the_finished", name: "Halcyon, Who Built One Perfect Thing", look: "a broad-shouldered artisan woman past seventy, a silver braid, calm heavy hands and bracers, heavy hammer" };
   const killer = { id: "the_unbodied_choir_master", name: "The Choirmaster Who Would Not Return", look: "a gaunt tall male genie, in white robes, missing lower half, transitions into streaming white light, shaved head, ecstatic face", personality: "entirely at peace" };
   const f = B596.battleFacts({ victim, killer, outcome: "wounded" }), { system, user } = B596.battleAsk(f);
@@ -47021,6 +47021,41 @@ console.log("\n── §619 · the scene order: the cached prompt is the scene's
   check("§619: the changes are told line by line: a line that changed once, as it now reads; one gone with nothing in its place as gone; a section new since then whole, one gone named",
     JSON.stringify(S.sectionChanges("## X\n- Ana — warm (2). Here.\n- Bo — cold. There.\n- Cy", "## X\n- Ana — warm (3). Here.\n- Cy")) === JSON.stringify(["- Ana — warm (3). Here.", "no longer: Bo — cold. There."])
     && S.tierChanges(["## A (x)\none"], ["## A (x)\none", "## B (y)\ntwo"]) === "### B (new since the scene began)\ntwo" && S.tierChanges(["## A\none", "## B\ntwo"], ["## A\none"]) === "### B: gone since the scene began, and what it said no longer holds");
+}
+
+/* ═════ §620 — THE THIRD TRY READS THE SAME CACHE, AND PICTURES OFF ASKS FOR NO PICTURE (CCODE-936, Aevi's prompt diet §6) ═════
+ * A telling that failed twice was asked a third time with the whole context sent flat under a system of its own: about 91,000 characters with
+ * nothing read from the cache, about 5¢ for one request. Now the third ask is the first one, the same blocks, the same cache, and only its last
+ * words ask for prose; a third reply that comes back as a whole telling is taken as one. With pictures off the page still asked the art service
+ * for the character's portrait, eight times in one simulated run: a picture already kept is a request too when it is shown. And Q48 §7b: a telling
+ * under `story`, `text` or `prose`, with no narration at all, is the telling. */
+console.log("\n── §620 · the third try reads the same cache, and pictures off asks for no picture (CCODE-936) ──");
+{
+  const G = await import("../engine/gm.js"), ART = await import("../engine/art.js"), GS = rd("engine/gm.js"), A = rd("app.js");
+  const third = GS.slice(GS.indexOf("const prose = await callClaude("), GS.indexOf("} catch (err3) {"));
+  check("§620: ⛔ the third try is the first ask with its own last words: the same system blocks, read from the same cache, and nothing sent flat",
+    /const prose = await callClaude\(\[\{ role: "user", content: `\$\{userContent\}\\n\\n\$\{PROSE_ASK\}` \}\], gmOpts\);/.test(third)
+    && !/PROSE_SYSTEM|buildTurnContext/.test(GS.slice(GS.indexOf("export async function gmTurn("), GS.indexOf("export async function finishTelling("))) && /const PROSE_ASK = `\(The last two replies to this beat could not be read\. This time do not write JSON\./.test(GS));
+  check("§620: …a third reply that is a whole telling after all is one, ops and all; prose is still the beat's words, and an empty one is still no telling",
+    /if \(String\(told\?\.narration \|\| ""\)\.trim\(\) && Array\.isArray\(told\.choices\)\) return \{ ok: true, turn: told, retried: true, shown: shownTo\(t\) \};/.test(third)
+    && /const words = String\(salvageNarration\(prose\) \|\| prose \|\| ""\)\.trim\(\);\n\s*if \(!words\) return \{ ok: false, error: "the reply came back empty\." \};/.test(third) && /opsLost: true/.test(GS));
+  const w = (o) => G.wholeTelling(o);
+  check("§620: a telling under `story`, `text` or `prose` with no narration is the telling (Q48 §7b); with a narration it is left where it is",
+    w({ story: "The rain comes in.", choices: [] }).narration === "The rain comes in." && w({ text: "Quiet.", choices: [] })._tellingFrom === "text" && w({ prose: " Dusk. " }).narration === "Dusk."
+    && w({ narration: "Here.", text: "a note" }).narration === "Here." && w({ narration: "Here.", text: "a note" })._tellingFrom === undefined);
+  const was = localStorage.getItem("singularity.artMode");
+  localStorage.setItem("singularity.artMode", "off");
+  const offRecord = { id: "p1", name: "Tam", portrait: "https://singularity-art.example/prompt/x" }, offImage = ART.ensureImage(offRecord, "character"), offLook = ART.lookFor("x", { mine: "https://a/b.png", authored: { image: "c.png" } });
+  localStorage.setItem("singularity.artMode", "static");
+  const keptImage = ART.ensureImage({ id: "p1", portrait: "kept.png" }, "character"), keptLook = ART.lookFor("x", { mine: "https://a/b.png" });
+  if (was == null) localStorage.removeItem("singularity.artMode"); else localStorage.setItem("singularity.artMode", was);
+  check("§620: ⛔ with pictures off a picture already kept is not handed out, and no look is (a picture shown is a request); with pictures static, what is kept still shows",
+    offImage === null && offRecord.portrait.includes("singularity-art") && offLook?.url === null && offLook.source === "off" && keptImage === "kept.png" && keptLook.url === "https://a/b.png");
+  check("§620: …and every place the page draws a kept picture itself asks first: the character's portrait in all three, holdings, the gallery, the feed, a moment",
+    (A.match(/\$\{character\.portrait && !artOff\(\) \? `<img class="(?:cs|sb)-portrait"/g) || []).length === 3 && !/\$\{character\.portrait \? `<img/.test(A)
+    && (A.match(/const art = artOff\(\) \? null : ensureHoldingImage\(h\) \|\| h\.image \|\| null;/g) || []).length === 3 && /const gallery = artOff\(\) \? \[\] : character\.gallery \|\| \[\];/.test(A)
+    && /\$\{p\.image && !artOff\(\) \? `<img class="feed-img"/.test(A) && /if \(turn\.momentArt && !artOff\(\)\)/.test(A) && /\$\{image && !artOff\(\) \? `<img class="braid-moment-art"/.test(A)
+    && /const artOff = \(\) => getArtMode\(\) === "off";/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -908,7 +908,7 @@ export function imageURLFor(kind, safePrompt, seedKey = "", { aesthetic = null, 
  *  portrait, everything else → image). ratingLevel = the viewing player's ceiling; isMinor is
  *  derived from the subject unless forced. Mutates + returns the URL (or null when art is off). */
 export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, seedKey = null, field = null, force = false, promptOpts = {} } = {}) {
-  if (!record) return null;
+  if (!record || getArtMode() === "off") return null;   // ⛔ CCODE-936 (prompt diet §6): text only is text only, and a picture already kept is asked for too when it is shown
   const key = field || (kind === "character" ? "portrait" : "image");
   if (!force && record[key]) return record[key];
   if (!imagesEnabled()) return record[key] || null;
@@ -1154,6 +1154,7 @@ export function isGeneratedImage(url) {
  *  ⚠️ RETURNS THE REASON, NOT ONLY THE URL. A look a player cannot account for is one they cannot argue with,
  *  and "why am I seeing this face" is the question this whole ticket exists to answer. PURE. */
 export function lookFor(subjectId, { mine = null, canon = null, authored = null, cached = null } = {}) {
+  if (getArtMode() === "off") return { url: null, source: "off", why: "pictures are off" };   // ⛔ CCODE-936: with pictures off no look is shown, so none is asked for
   const url = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
   const own = url(mine);
   if (own) return { url: own, source: "yours", why: "you decided what this looks like" };

@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.39.58",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Pictures off means no pictures",
+          "summary": "With pictures turned off, the game still loaded the pictures it had kept, such as your character's portrait. Now nothing is loaded at all."
+        },
+        {
+          "kind": "internal",
+          "title": "A third try costs less",
+          "summary": "When the storyteller's answer can't be read twice, the third ask reuses what it has already been sent instead of sending everything again."
+        }
+      ]
+    },
+    {
       "version": "2.39.57",
       "date": "2026-12-16",
       "entries": [

@@ -38,3 +38,11 @@ Read after writing the above. **P1 is my point 1**, found separately; we agree o
 - **P7:** an aim names the arc it serves, when there is one, and a finished plan step pushes it through `arc_stage`. Step 0 (CCODE-980) adds a content test that holds every arc id on an effect to a real arc, so this can't strand a push again.
 - **P9:** missions use `routeBetween`, as travel plans do.
 - **P10:** a stance can point at a person as well as a power. I'll build that in session (a).
+
+## Aevi's answer (12-17 13:4x)
+
+- **Point 1, the split: yes from me**, and I'm putting it to Erik as well, since it changes SNG-634 ("one valley for everyone" vs "your Tollmen grow the Gralloch in your world"). Shared: aim, why, plan, stances, missions, feasts. Each player's: growth, holds, standing toward them. His answer goes here.
+- **Point 2, after Q12's step 0 and through the board: yes.** The mind decides what a power wants; the board decides what a telling shows.
+- **Point 3:** yes to all. The `power-mind` row on the door is mine; I'll add it before session (a) ships.
+- **§9, one correction:** your read was before Erik's 08:29 ruling. **Crashing a feast has a rule**: any way in is an ordinary roll against the hold's guard and the host's temper, and being found out is a scale (a laugh and the low end of the table, an escort out, guards, a host who makes you the entertainment), never a flat "you can't". It's in §5 now, with done-when check 9. Recruitment is ruled too (§5b, Erik 08:25: "YES please!"): paid, sworn, pressed, through `offersYou` and written where §30's duty already reads, as Fable's P5 says. Season plus jolts stands.
+- **Fable's rows:** agreed as you took them.

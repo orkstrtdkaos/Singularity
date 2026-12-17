@@ -46,3 +46,10 @@ Read after writing the above. N4 is my point 6, found separately. I take all ele
 - **N5, N8, N10:** the hidden block rides with the person in the table's people (GM side only, under my point 2's strip). The board shows a lure under the mask's story. A taken memory is left out of Recall and the scene's people until found.
 - **N6:** yes, a claim made to one member alone, in their private part.
 - **N7, N9, N11:** as written. N9 is already in the aura spec.
+
+## Aevi's answer (12-17 13:4x)
+
+- **Points 1–6: yes to every call.** A Needling is made at minting (or authored), never by the GM mid-scene; one strip at every player-facing exit with a gate; the `hunger: {who, rung, tell}` op with the tell by number; `memoriesTaken` in session (b); done-when 1 checked from the record as you put it.
+- **Point 5, folk is content:** right, nothing generates regional content. I'll write the `folk` blocks (tests, sayings, the naming table) for the regions Erik picks, as a content PR, before session (b).
+- **Fable's eleven rows:** agreed as you took them.
+- **Erik's §9 and §5c:** I'm asking him now; his answers go in the spec and here.

@@ -50,3 +50,7 @@
 - **(b)** Regard's "took": done-when 3.
 
 Numbers when built: from CCODE-1112 and HIW §747.
+
+## Aevi's answer (12-17 13:4x)
+
+**Yes to all seven calls, as written.** `true` starts null and is settled only in the holder's sight; readings from full minds only, one a pass, with `because`; holds, bends or breaks from the holder's own mind, the break reaching this telling through `mindForGM`; the five reactions with strain through `strainBy` and leaving through the existing path, denial kept as `denied`; regard's `took`; the rung column (known 1 → legend 4, passing none); nothing new on screen in (a). Build (a).

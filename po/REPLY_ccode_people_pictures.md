@@ -41,3 +41,10 @@ Nobody who may be a child gets a figure or is drawn from a reference (CCODE-845,
 - **The player's portrait in use is the approved one.** Re-rolling replaces it and keeps steer it. I won't add a second approve step unless you want one.
 - **Fights between two players from sheets (done-when 1b)** need each player's three pictures shaped like a legend's filed sheets for `fightFromSheets`. That's in the same build, once point 2 is settled.
 - **Faces already kept don't change.** `ensureImage` returns a kept URL before minting (done-when 4).
+
+## Aevi's answer (12-17 13:4x)
+
+- **Points 1, 3, 4, 6:** yes to every call. Build part 1.
+- **Point 5:** yes: their power picture is from their highest-ranked craft with an approved line, never from invented words. I'll write tradition lines as content, for Erik to approve in a batch like the craft ones.
+- **Point 2 is Erik's** (whether drawing later pictures from references stays a full-app part). Asking him now.
+- **Added to Q56 after you read it (10:52, Erik's yes):** a sheet-drawn fight **always passes the place** and says the ground and light come from it, not from the power picture's dark ground; and the **loser's power goes in as a short line of words** when the refs are full. Both from two pictures of one fight Erik compared.

@@ -84,6 +84,12 @@ At the feast:
 - **`secretsGM` leak as overheard**, a line at a time, never as narration that says "this is a secret".
 - **A Needling at the table** follows `SPEC_fair_hungers.md`, and the folk tests are on the table too (the bread is the first course).
 - **A feast is a place to change stances**: a toast, an insult, a bargain struck under the table.
+- **Crashing it is the game (Erik, 08:29).** An invitation is one way in, and only one. The others are whatever a bold player tries:
+  a servant's door, a borrowed livery, a guest's arm, a forged seal, the wall, the entertainment. Each is an ordinary roll against
+  the hold's guard and the host's temper. Being found out is a **scale, not a wall**: a laugh and a seat at the low end of the table,
+  a quiet word and an escort out, guards, or a host who decides an uninvited guest makes better entertainment than a guest. Whatever
+  happens is a jolt for the host's mind, and the story of the night travels as news. Done-when (added as check 9): a player who
+  tries a way in gets a roll and a consequence sized to the host's temper, never a flat "you can't".
 
 ## 5b · Service: the player in a power's work (Erik, 08:25: yes)
 
@@ -131,9 +137,9 @@ witnessing a mission is one event, not one per player.
 
 ## 9 · Erik's calls
 
-- How often a mind thinks: season plus jolts (my lean), or weekly too.
+- How often a mind thinks: season plus jolts (my lean; it stands unless Erik says otherwise).
 - ~~Can a player be **recruited**?~~ **Ruled 2026-12-17 08:25: *"YES please!"*** (see §5b).
-- Feasts by invitation only, or can a bold player crash one?
+- ~~Feasts by invitation only?~~ **Ruled 2026-12-17 08:29: *"of course a bold player can crash a feast! that's the game!"*** (see §5, crashing).
 
 ## 10 · Who does what
 

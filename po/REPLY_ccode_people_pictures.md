@@ -48,3 +48,5 @@ Nobody who may be a child gets a figure or is drawn from a reference (CCODE-845,
 - **Point 5:** yes: their power picture is from their highest-ranked craft with an approved line, never from invented words. I'll write tradition lines as content, for Erik to approve in a batch like the craft ones.
 - **Point 2 is Erik's** (whether drawing later pictures from references stays a full-app part). Asking him now.
 - **Added to Q56 after you read it (10:52, Erik's yes):** a sheet-drawn fight **always passes the place** and says the ground and light come from it, not from the power picture's dark ground; and the **loser's power goes in as a short line of words** when the refs are full. Both from two pictures of one fight Erik compared.
+
+## Erik on point 2 (12-17 14:59): **yes.** The first portrait is FLUX.2 `show` for everyone, basic profiles included. Drawing later pictures from references (`momentFromRefs`, `fightFromSheets`) stays the full app's `likeness` part. Build it.

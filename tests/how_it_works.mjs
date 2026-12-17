@@ -42899,7 +42899,7 @@ console.log("\n── §515 · the small ones (CCODE-830) ──");
   check("§515: ⛔ one that can't be turned whole stays as the record has it: a “she” that might be somebody else, a namesake, a line they aren't in", left.every(t => say(t) === t));
   check("§515: …and with no pronouns on their sheet, any “he” or “she” left over keeps it as it was", say("Vell owes Berrin her coat.", { name: "Vell" }) === "Vell owes Berrin her coat." && say("Vell swore to Berrin that she would be back by dusk.", { name: "Vell" }) === "You swore to Berrin that you would be back by dusk.");
   check("§515: …or their own words for themselves say it", say("Maren owes Pell Anselm two scrip for his lesson.", { name: "Maren Tollaway", form: "A lean woman in her thirties" }) === "You owe Pell Anselm two scrip for his lesson." && say("Maren owes Carol two scrip for her lamp.", { name: "Maren Tollaway", form: "A lean woman in her thirties" }) === "Maren owes Carol two scrip for her lamp.");
-  check("§515: the list and the line over the scene are both said to them; the record itself isn't changed", (A.match(/playerText\(saidToYou\(\w\.text, character\)\)/g) || []).length === 2 && !/saidToYou/.test(gm));
+  check("§515: the list and the line over the scene are both said to them; the record itself isn't changed", (A.match(/playerText\(saidToYou\((?:onTheDay\()?\w\.text(?:, \w\.d, storyDay\(\)\))?, character\)\)/g) || []).length === 2 && !/saidToYou/.test(gm));   // CCODE-1105: as of today ("tomorrow" goes on the day)
 
   // 2 · a craft in their hands
   const vell = { attributes: { physical: 3, mental: 6, social: 5, practical: 5 }, subAttributes: { strength: 2, agility: 3, reason: 6, insight: 6, presence: 4, rapport: 6, craft: 3, wits: 6 }, abilities: [], tendencies: { cerebral: 9, physical: 8 } };
@@ -49600,6 +49600,43 @@ console.log("\n── §739 · the sense is chosen at creation (CCODE-1104) ─�
     && /senseChoice: state\.senseChoice \|\| undefined,/.test(A) && (A.match(/origin: state\.origin, senseChoice: state\.senseChoice \}/g) || []).length === 2
     && /if \(!s\.pool\.includes\(state\.senseChoice\)\) state\.senseChoice = s\.own \|\| s\.pool\[0\] \|\| null;/.test(A)
     && /"senseChoice": \{ "type": \["string", "null"\]/.test(rd739("schemas/character.schema.json")));
+}
+
+/* ═════ §740 — A WATCH TO FIRST LIGHT IS A WAIT, AND A PLAN IS KEPT BY ITS MAIN CLAUSE (CCODE-1105; Aevi's P104 and P94) ═════
+ * P104 (F290): "Keep the watch to first light" moved no clock; only "until" and "till" were read. P94 (F256): a plan was kept only when every word of its why was in
+ * the act, so "◷ Now" stood over the tellings inside the hill; and the character's own plan for a part of the day was asked about for three turns after its hour. */
+console.log("\n── §740 · a watch to first light is a wait, and a plan is kept by its main clause (CCODE-1105) ──");
+{
+  const TC = await import("../engine/tocome.js");
+  const said = "Keep the watch to first light, then walk back up the east stair to the sill", withUntil = said.replace(" to first light", " until first light");
+  check("§740: ⛔ a watch \"to first light\" waits until first light, as \"until\" does", TC.waitsUntil(said, 20, []) != null && TC.waitsUntil(said, 20, []) === TC.waitsUntil(withUntil, 20, []), String(TC.waitsUntil(said, 20, [])));
+  check("§740: …and only a part of the day: a watch to the far bank, or a walk to the morning market, moves no clock",
+    TC.waitsUntil("Keep watch to the far bank", 20, []) === null && TC.waitsUntil("Walk to the morning market", 20, []) === null && TC.waitsUntil("Ride through to dawn", 20, []) != null
+    && TC.waitsUntil("Ask Sol to wait to dawn", 20, []) === null);
+  const plan = (text, extra = {}) => ({ id: "c1", name: "Maren", toCome: [{ id: "due-7", text, due: "at first light", owes: { id: "you" }, from: 101, till: 104, part: "first light", d: 4, ...extra }] });
+  const climb = "Go up the hillside at first light with Sol and Marrow, drawing the stone gap right as you climb";
+  const a = plan("Maren announced she will go up the hillside where she came in, at first light, with the stone gap drawn right, to test whether the shut way answers it");
+  const kept = TC.keptByDoing(a, climb, 102, { day: 4 });
+  check("§740: ⛔ a plan is kept by doing its main clause: her climb keeps \"go up the hillside\", whatever it was meant to test", kept.length === 1 && a.toCome[0].came === "kept", JSON.stringify(kept.map(e => e.id)));
+  const b = plan("Maren will meet Sol on the hillside");
+  check("§740: …and a plan to meet somebody there is not kept by climbing it alone", TC.keptByDoing(b, "Climb the hillside alone", 102, { day: 4 }).length === 0 && !b.toCome[0].came);
+  const c = plan("Maren will walk the east stair"), d = plan("Maren will walk the east stair for Sol", { to: { id: "npc-sol" } });
+  TC.comingTick(c, 110, { day: 4 }); TC.comingTick(d, 110, { day: 4 });
+  check("§740: ⛔ their own plan for a part of the day goes quietly once its hour is past; one promised to somebody is still asked about",
+    c.toCome[0].came === "gone by" && !c.toCome[0].nag && !d.toCome[0].came && d.toCome[0].nag === 1, JSON.stringify([c.toCome[0], d.toCome[0]]));
+}
+{
+  const TC = await import("../engine/tocome.js");
+  check("§740: ⛔ once its day has come, \"tomorrow\" goes from a line of Still to come; before it, it stays (P106)",
+    TC.onTheDay("Sol will be at the counter alone at first light tomorrow", 5, 5) === "Sol will be at the counter alone at first light" && TC.onTheDay("Tomorrow at first light, Sol opens the gate", 5, 5) === "At first light, Sol opens the gate"
+    && TC.onTheDay("Sol will be at the counter alone at first light tomorrow", 5, 4) === "Sol will be at the counter alone at first light tomorrow" && TC.onTheDay("no word of it", 5, 6) === "no word of it",
+    JSON.stringify([TC.onTheDay("Sol will be at the counter alone at first light tomorrow", 5, 5), TC.onTheDay("Tomorrow at first light, Sol opens the gate", 5, 5)]));
+  const ch = { id: "c2", name: "Maren", toCome: [], npcRegistry: {} };
+  TC.addComing(ch, { text: "The ferryman sees one more crossing after dusk, if any", due: "after dusk", by: "the ferryman" }, { day: 9, now: 9 * 24 + 15 });
+  TC.addComing(ch, { text: "The ferryman takes the last crossing at dusk", due: "at dusk", by: "the ferryman" }, { day: 9, now: 9 * 24 + 15 });
+  check("§740: ⛔ what only may happen is the ferryman's word, owed by nobody; what he will do, he owes (P106)",
+    !ch.toCome[0].owes && ch.toCome[0].said?.name === "the ferryman" && ch.toCome[1].owes?.name === "the ferryman", JSON.stringify(ch.toCome.map(e => [e.owes, e.said])));
+  check("§740: the list and the line over the scene both show the words as of today", (rd("app.js").match(/saidToYou\(onTheDay\((\w)\.text, \1\.d, storyDay\(\)\), character\)/g) || []).length === 2);
 }
 
 /* ══════════ REPORT ══════════ */

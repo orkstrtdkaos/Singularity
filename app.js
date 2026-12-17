@@ -57,7 +57,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing, settleComing } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised, waitsUntil, breaksWord, doneAt, keptByDoing, stillToCome, addComing, settleComing, onTheDay } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -263,7 +263,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.44.6";
+const APP_VERSION = "2.44.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -31159,7 +31159,7 @@ function sawHtml(rec) {
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {
   const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at, e.by && `${e.by} showed you`, e.holds === false ? "it won't hold" : e.holds && "it holds", e.fixed && "it can't be otherwise"].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by", never: "Never came" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
-  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(saidToYou(e.text, character)))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
+  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(saidToYou(onTheDay(e.text, e.d, storyDay()), character)))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
 }
 const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());
 /** The nearest few, for the side of the play screen; the rest are on the quest log's page. */
@@ -31171,7 +31171,7 @@ function comingHtml({ most = 4, done = 0 } = {}) {
 /** One quiet line over the scene when something the character knows of is within half a day, so nobody sleeps through their own promise. */
 function nextUpHtml() {
   const now = storyHour(), n = comingShown(character, now).open.find(e => e.state === "due" || (e.state === "soon" && (() => { const x = character.toCome.find(t => t.id === e.id); return (x.by ? x.till : x.from) - now <= 12; })()));
-  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(saidToYou(n.text, character)))}</span></div>` : "";
+  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(saidToYou(onTheDay(n.text, n.d, storyDay()), character)))}</span></div>` : "";
 }
 
 /** ⛔ SNG-570/571 — ONE RENDERER, EVERY SURFACE A PERSON APPEARS ON.

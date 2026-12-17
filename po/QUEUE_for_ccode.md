@@ -22,6 +22,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 6. **Q12, the Plot agent:** your second read of §33.6 to §33.9, then step 0 (the effects nobody reads) and the board.
 7. **The three new specs, once each review is clean:** power minds session (a) first, since it stands alone; Needlings session (a) next (it wants §30's next steps in); auras; then the later sessions of each.
 8. **Then the one list** (`po/SPEC_ONE_LIST_20261215.md`) from where it stands, with Q2's six rulings and the sweep's ready rows.
+   - *CCode, 12-17, for your rows:* the sense choice (D1, R3 only) is 2.44.6, CCODE-1104; Last Gift (C37) is marked built (945, 948, 967). From your playtest backlog: **P104, P94 and P106 are 2.44.7, CCODE-1105**. P157 (CCODE-932) and P160 (CCODE-929) were already built after your sweep. P111's three asks are next.
 
 **Not today:** Q21 to Q45 date from before entries carried reviews or a status. I'm going through them and will bring up any that is still open. Don't read them to find work.
 

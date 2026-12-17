@@ -108,7 +108,7 @@ A per-region naming table, so who is talking shows in the word, and two towns ca
 | the frightened, where they're worst | never the name: **the Lovely**, **the Kind Ones** | folk avoidance (the Greeks' "Kindly Ones" for the Furies; "the Good Neighbours" for the fae). Saying "Needling" aloud is bad luck there. |
 | a town that's lost people to one | by its hunger: **name-reaver, mind-thief** (OE *gemynd*, memory), **trust-leech, coin-wight, warmth-eater** | what it took from them |
 
-## 10 · The larger hunger (Erik, 08:05: "they will definitely play into the larger unsatiated arcs somehow")
+## 5c · The larger hunger (Erik, 08:05: "they will definitely play into the larger unsatiated arcs somehow")
 
 The world is already about hunger. `valley/lore/world_framing.json`: a third of the world is gone because "the craving for power to
 drive the old nanotechnology was insatiable"; nothing external ate it, its people spent it, "small and everywhere", which is why its

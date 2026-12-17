@@ -48642,11 +48642,49 @@ console.log("\n── §666 · fear (CCODE-981) ──");
   const gm = R.regardForGM({ name: "Vell", clock: null }, s);
   check("§666: ⛔ it reaches the storyteller, the person's own mind and their page",
     /FEAR: wary of Vell · because of a death at the mill\. They comply, pay, talk or step aside/.test(gm)
-    && /You are \$\{fearLevel\(fearNow\(person, day\)\)\} \$\{you\}/.test(MIND) && /const fear981 = rec \? fearWords\(rec,/.test(A) && /if \(!rows\.length && !side && !fear981\) return "";/.test(A), gm.slice(0, 300));
+    && /You are \$\{fearLevel\(fearNow\(person, day\)\)\} \$\{you\}/.test(MIND) && /const fear981 = rec \? fearWords\(rec,/.test(A) && /if \(!rows\.length && !side && !fear981[^)]*\) return "";/.test(A), gm.slice(0, 300));
   check("§666: ⛔ violence seen is weighed once, when a fight the character won ends, for those on record who were there (companions aside)",
     /const WON981 = new Set\(\["opponent_fell", "opponent_yielded"\]\);/.test(A) && /enc\?\.def\?\.type !== "duel"/.test(A)
     && /try \{ fearAfterFight\(enc, outcome\); \} catch/.test(A) && /if \(mine\.some\(m => namesMatch\(m, nm\)\)\) continue;/.test(A)
-    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\) \}\)/.test(A));
+    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\)[^}]*\}\)/.test(A));
+}
+
+/* ═════ §667 — DUTY (CCODE-982; Q17, spec §30c2, my numbers in `po/REPLY_ccode_29_30_checked.md`) ═════
+ * Duty is what somebody holds they owe the character: an oath (6), a promise they made the character (5), a post at a hold (4), work there for its wages (3),
+ * ±2 from one read of their own values. It begins and ends with the record, is fed by the character keeping their half and broken by not keeping it and by
+ * wages owed. It shows on their page, to the storyteller and in their own mind, and a hireling's loyalty counts it. */
+console.log("\n── §667 · duty (CCODE-982) ──");
+{
+  const R = await import("../engine/regard.js");
+  const A = rd("app.js"), MIND = rd("engine/npcmind.js"), J = rd("engine/jobs.js");
+  const oath = { id: "maren", name: "Maren", bondType: "sworn", kin: "sworn", relationship: -2, history: ["[d12] Your bond becomes sworn."] };
+  const keeper = { id: "brann", name: "Brann", relationship: 0, mind: { wants: "to serve the hold faithfully" } };
+  const hand = { id: "tov", name: "Tov", relationship: 0, mind: { wants: "enough coin to buy a boat" } };
+  const giver = { id: "sel", name: "Sel", relationship: 1 };
+  const ch = { name: "Vell", npcRegistry: { maren: oath, brann: keeper, tov: hand, sel: giver }, _regard: { quests: {} }, quests: [],
+    holdings: [{ id: "h1", name: "Cairn Hold", steward: "brann", crew: ["tov"], arrears: 0 }],
+    toCome: [{ id: "due-1", owes: { id: "sel", name: "Sel" }, to: { id: "you" }, text: "Sel will bring the salt by the new moon", day: 14 }] };
+  const began = R.refreshDuties(ch, { day: 20, scene: "a" });
+  check("§667: ⛔ duty begins with what the record says: an oath 6, a pledge 5, a hold kept 4 (+2 for somebody who lives to serve), work for wages 3 (−2 for somebody in it for the coin)",
+    began.length === 4 && oath.regard.duty.kind === "sworn" && oath.regard.duty.since === 12 && oath.regard.duty.strength === 6
+    && giver.regard.duty.kind === "pledged" && giver.regard.duty.strength === 5 && keeper.regard.duty.kind === "posted" && keeper.regard.duty.strength === 6
+    && hand.regard.duty.kind === "hired" && hand.regard.duty.strength === 1 && R.trustRows(oath.regard.log).length === 0, JSON.stringify(began));
+  check("§667: ⛔ it holds whatever they think of the character: sworn and disliking them, Maren still holds to it",
+    R.dutyWords(ch, oath) === "sworn to you since day 12, and holds to it" && oath.relationship === -2, R.dutyWords(ch, oath));
+  ch.holdings[0].arrears = 6;
+  check("§667: ⛔ wages owed at the hold they keep wear on it, and are said", R.dutyNow(ch, keeper).n === 4 && /their wages are owed/.test(R.dutyWords(ch, keeper)), R.dutyWords(ch, keeper));
+  ch.toCome.push({ id: "due-2", owes: { id: "you" }, to: { id: "maren", name: "Maren" }, text: "Vell will pay Maren her share", came: "broken" });
+  ch.toCome[0].came = "kept";
+  R.fromTheRecord(ch, { at: { day: 22, scene: "b" } });
+  check("§667: ⛔ a promise to them broken breaks 2 of it; a duty ends cleanly when what it was for ends (Sel's pledge kept)",
+    oath.regard.duty.missed === 1 && R.dutyNow(ch, oath).n === 4 && /you haven't kept your half/.test(R.dutyWords(ch, oath))
+    && giver.regard.duty.over?.why === "what they pledged came due" && R.dutyNow(ch, giver) === null && giver.regard.log.at(-1).did === "released", JSON.stringify(giver.regard));
+  const gm = R.regardForGM({ ...ch, clock: null }, oath);
+  check("§667: ⛔ it reaches the storyteller, their own mind and their page, and a hireling's loyalty counts it",
+    /DUTY: sworn to Vell since day 12, and holds to it · Vell hasn't kept their half\. They do the work, stand the watch and tell Vell the truth even when they don't like it\. It ends cleanly/.test(gm)
+    && /You are \$\{dutyWhat\(character, person, you\)\}/.test(MIND) && /const duty982 = rec \? dutyWords\(character, rec\) : "";/.test(A)
+    && /fromTheRecord\(mine, \{ paid, here, at: regardAt\(mine\), people: CONTENT\.npcs \|\| null \}\)/.test(A)
+    && /Math\.max\(num\(reg\?\.relationship, 0\), reg\?\.regard\?\.duty && !reg\.regard\.duty\.over \? num\(reg\.regard\.duty\.strength\) : 0\)/.test(J), gm.slice(0, 400));
 }
 
 /* ══════════ REPORT ══════════ */

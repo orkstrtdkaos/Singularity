@@ -19,6 +19,7 @@ import { drivesOf, alike } from "./npcgrown.js";
 import { caseOf, behindWhat } from "./casefile.js";
 import { giverRegistryId } from "./quests.js";
 import { readClock } from "./worldtime.js";   // ⛔ CCODE-981: fear fades by the story's days
+import { postedAt, workAt } from "./holdwork.js";   // ⛔ CCODE-982: a post at a hold is a duty
 
 /** `scene` and `cost`: the most one scene brings somebody up, and the most when it cost the character something. `fall`: the most one beat brings them down. `people`: how many are weighed in one beat. `ally`, `devoted`: from what standing on, how many
  *  days they have to have known the character, on how many different days they were helped, and how many times a promise was kept, a debt paid or something risked. */
@@ -62,6 +63,80 @@ export const fearLevel = (n) => (n >= 7 ? "afraid of" : n >= 4 ? "wary of" : n >
 export function fearWords(entry, day = null, who = "you") {
   const n = fearNow(entry, day), of = entry?.regard?.fear?.of;
   return n ? `${fearLevel(n)} ${who}${of ? ` · because of ${of}` : ""}` : "";
+}
+
+// ── DUTY (§30c2, CCODE-982) ──
+/** What somebody holds they owe the character. The numbers I proposed and Aevi took: sworn 6, pledged 5, posted 4, hired 3, and ±2 from one read of their own values.
+ *  It is fed by the character keeping their half (+1 each, at most +2) and broken by not keeping it (−2 each) and by wages owed (−2 while they are). */
+export const DUTY = { sworn: 6, pledged: 5, posted: 4, hired: 3, lean: 2, kept: 2, broken: 2, owed: 2 };
+const LOYAL = /\b(?:loyal\w*|oaths?|sworn|duty|duties|honou?r\w*|serv(?:e|es|ice|ing)|faith\w*|fealty|obligations?|(?:their|his|her|my) word)\b/i;
+const COIN = /\b(?:coin|gold|silver|money|profit\w*|wealth\w*|rich\w*|fortunes?|wages?|pay|paid|crystals?|scrip)\b/i;
+/** How their own values lean on a duty: +2 for somebody whose wants speak of an oath, loyalty or service, −2 for somebody in it for the coin
+ *  (the same wage that holds an old soldier barely touches them), 0 for both or neither. Read once, when the duty begins. `authored`: their sheet. Pure. */
+export function dutyLean(character, entry, authored = null) {
+  const t = wantsOf(character, entry, { authored }).filter(w => !/^not this/.test(w.text)).map(w => w.text).join(" · ");
+  const loyal = LOYAL.test(t), coin = COIN.test(t);
+  return loyal && !coin ? DUTY.lean : coin && !loyal ? -DUTY.lean : 0;
+}
+/** What the record says somebody owes the character today, the strongest first: an oath (`sworn`), a promise they made the character and haven't kept yet
+ *  (`pledged`), a hold they keep or a watch they stand (`posted`), or work at a hold for its wages (`hired`). `null` when nothing. Pure. */
+export function dutySource(character, entry) {
+  if (!entry || /^dead/i.test(entry.status || "")) return null;
+  const id = String(entry.id || "");
+  if ([entry.bondType, entry.kin, entry.bondStage].includes("sworn")) {
+    const h = arr(entry.history).map(x => String(x).match(/^\[d(\d+)\] Your bond becomes sworn/)).find(Boolean);
+    return { kind: "sworn", ref: "oath", terms: "", since: h ? Number(h[1]) : null };
+  }
+  const pledge = id && arr(character?.toCome).find(e => e && !e.came && !e.kept && !e.broken && !e.hidden && !e.untrue && String(e.owes?.id || "") === id && e.to?.id === "you");
+  if (pledge) return { kind: "pledged", ref: `pledge:${pledge.id}`, terms: say(pledge.text, 120), since: pledge.day ?? null };
+  const h = id ? postedAt(character, id) : null;
+  if (h) {
+    const name = h.name || "a hold", steward = String(h.steward || "") === id, watch = arr(h.garrison).map(String).includes(id);
+    return steward ? { kind: "posted", ref: `keep:${h.id}`, holdId: h.id, terms: `keeping ${name}` }
+      : watch ? { kind: "posted", ref: `watch:${h.id}`, holdId: h.id, terms: `on watch at ${name}` }
+      : { kind: "hired", ref: `crew:${h.id}`, holdId: h.id, terms: `working at ${name}` };
+  }
+  const w = id ? workAt(character, id) : null;
+  if (w) return { kind: "hired", ref: `work:${w.holdId}`, holdId: w.holdId, terms: `working at ${w.holdName}` };
+  const c = id && Object.values(character?.worldState?.assignments || {}).find(a => a && String(a.npcId || "") === id && a.status !== "done" && a.status !== "failed");
+  if (c) return { kind: "posted", ref: `charge:${say(c.charge, 60)}`, holdId: c.holdId || null, terms: `charged with ${say(c.charge, 80)}` };
+  return null;
+}
+const DUTY_ENDS = { sworn: "the oath was released", pledged: "what they pledged came due", posted: "the post ended", hired: "the work ended" };
+/** ⛔ CCODE-982 (§30c2): DUTY KEPT IN STEP WITH THE RECORD. A duty begins when its source does, its strength read once from its kind and their values,
+ *  and ends cleanly when what it was for ends. `people`: the authored sheets by id. Changes them; returns what began and what ended. */
+export function refreshDuties(character, { day = null, scene = "", people = null } = {}) {
+  const out = [];
+  for (const p of Object.values(character?.npcRegistry || {})) {
+    if (!p || typeof p !== "object") continue;
+    const src = dutySource(character, p), d = p.regard?.duty, live = d && !d.over, same = live && src && src.ref === d.ref;
+    if (same) { if (src.terms && src.terms !== d.terms) d.terms = src.terms; continue; }
+    const r = p.regard = p.regard || {}, row = (did, how) => { r.log = [...arr(r.log), { day, scene, kind: "duty", did, by: 0, how }].slice(-REGARD.log); };
+    if (live) { d.over = { day, why: src ? "it became another duty" : DUTY_ENDS[d.kind] || "what it was for ended" }; row("released", d.over.why); out.push({ id: p.id, name: p.name, ended: d.kind, why: d.over.why }); }
+    if (!src) continue;
+    const lean = dutyLean(character, p, people?.[p.id] || null);
+    r.duty = { kind: src.kind, to: "you", ref: src.ref, terms: src.terms, since: src.since ?? day, ...(src.holdId ? { holdId: src.holdId } : {}), strength: Math.max(0, Math.min(10, DUTY[src.kind] + lean)), lean, kept: 0, missed: 0 };
+    row("bound", `${src.kind}${src.terms ? `: ${src.terms}` : ""}`); out.push({ id: p.id, name: p.name, began: src.kind });
+  }
+  return out;
+}
+/** How strongly a live duty holds them now, 0 to 10, with `owed` when the wages of the hold it is at are owed. `null` when there is none. Pure. */
+export function dutyNow(character, entry) {
+  const d = entry?.regard?.duty; if (!d || d.over) return null;
+  const owed = d.holdId != null && num(arr(character?.holdings).find(h => h && String(h.id) === String(d.holdId))?.arrears) > 0;
+  return { ...d, owed, n: Math.max(0, Math.min(10, num(d.strength) + Math.min(DUTY.kept, num(d.kept)) - DUTY.broken * num(d.missed) - (owed ? DUTY.owed : 0))) };
+}
+/** What it is, said of them: "sworn to you since day 12", "keeping Cairn Hold for you", "pledged to you: to bring the salt". `who`: whom they owe, as the reader is told it. Pure. */
+export function dutyWhat(character, entry, who = "you") {
+  const d = dutyNow(character, entry); if (!d) return "";
+  const since = d.since != null ? ` since day ${d.since}` : "";
+  return d.kind === "sworn" ? `sworn to ${who}${since}` : d.kind === "pledged" ? `pledged to ${who}${d.terms ? `: ${d.terms}` : ""}` : d.kind === "hired" ? `${d.terms}, paid by ${who}` : `${d.terms} for ${who}${since}`;
+}
+/** Duty as words for their page and the GM's card: "sworn to you since day 12, and means it · their wages are owed". "" when there is none. Pure. */
+export function dutyWords(character, entry, who = "you") {
+  const d = dutyNow(character, entry); if (!d) return "";
+  const how = d.n >= 7 ? "and means it" : d.n >= 4 ? "and holds to it" : d.n >= 1 ? "though it wears thin" : "though it hardly holds them now";
+  return `${dutyWhat(character, entry, who)}, ${how}${d.owed ? " · their wages are owed" : ""}${num(d.missed) ? ` · ${who === "you" ? "you haven't" : `${who} hasn't`} kept ${who === "you" ? "your" : "their"} half` : ""}`;
 }
 
 // ── WORDS AND DEEDS ──
@@ -195,7 +270,8 @@ export function byTheRule(character, entry, s, { day = null } = {}) {
 // ── WHAT THE RECORD SAYS BY ITSELF ──
 /** Every promise of the character's to somebody that has come out, and every quest brought further, since this was last looked at: `[{ entry, v }]` for `stand`. ⛔ The first look at a save counts nothing: what had happened before this rule has had its say.
  *  Changes the character (what has been counted). `paid`: the ids of people a debt was paid to in this beat. */
-export function fromTheRecord(character, { paid = [], here = null, at = null } = {}) {
+export function fromTheRecord(character, { paid = [], here = null, at = null, people = null } = {}) {
+  if (at) refreshDuties(character, { ...at, people });   // ⛔ CCODE-982 (§30c2): duty begins and ends with what the record says
   // ⛔ CCODE-895 (Aevi's P92, S48): closing a stage by hand cooled Corvane, across town. Nobody cools for what they can't know of yet: with `here`, only who is there
   const lead = s => String(s || "").toLowerCase().trim().split(/\s+/)[0], heard = p => !Array.isArray(here) || here.some(n => lead(n) && lead(n) === lead(p?.name));
   const k = character._regard = character._regard || {}, first = !k.quests, reg = character.npcRegistry || {}, out = [], of = id => reg[id] || Object.values(reg).find(n => n?.id === id) || null;
@@ -206,9 +282,10 @@ export function fromTheRecord(character, { paid = [], here = null, at = null } =
     // ⛔ CCODE-981 (§30b, Aevi's §34.2 point 13): fear weighs it. Carried out, +2; not carried out, fear falls 1 and trust doesn't move. A promise kept eases fear by 1.
     if (e.threat) { if (at) frighten(entry, e.came === "kept" ? FEAR.threat : -FEAR.kept, { of: e.came === "kept" ? "a threat carried out" : "a threat not carried out", ...at }); continue; }
     if (at && e.came === "kept") frighten(entry, -FEAR.kept, { of: "a promise kept", ...at });
+    { const d = entry.regard?.duty; if (at && d && !d.over) d[e.came === "kept" ? "kept" : "missed"] = num(d[e.came === "kept" ? "kept" : "missed"]) + 1; }   // ⛔ CCODE-982: your half of what binds them
     out.push({ entry, v: { did: e.came === "kept" ? "served" : "crossed", want: `what you promised them: ${promised(e.text, character?.name)}`, by: e.came === "kept" ? "you kept your word" : "you didn't keep your word", big: true, promise: true, from: "record" } });
   }
-  for (const id of new Set(paid)) { const entry = of(id); if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
+  for (const id of new Set(paid)) { const entry = of(id), d = entry?.regard?.duty; if (d && !d.over) d.kept = num(d.kept) + 1; if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
   const seen = k.quests || {}, now = {};
   for (const q of arr(character.quests)) {
     if (!q?.id) continue; const n = arr(q.completedStages).length, over = q.status !== "active", was = seen[q.id]; now[q.id] = { n, ...(over ? { over: true } : {}) };
@@ -354,5 +431,7 @@ export function regardForGM(character, entry) {
   const side = sideOf(character, entry), l = trustRows(entry?.regard?.log).filter(x => x.by).at(-1);
   // ⛔ CCODE-981 (§30b): what fear does. They comply, pay, talk, step aside; then they may leave, lie, warn others or wait for their chance. It is never trust.
   const fw = fearWords(entry, dayOf(character), character?.name || "the character");
-  return `${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+  // ⛔ CCODE-982 (§30c2): what duty does. They do the work, stand the watch and tell the truth when they don't like you; it ends cleanly when what it was for ends
+  const you = character?.name || "the character", dn = dutyNow(character, entry), dw = dn ? dutyWords(character, entry, you) : "";
+  return `${dw ? ` DUTY: ${dw}. They do the work, stand the watch and tell ${you} the truth even when they don't like it${dn.n < 4 ? "; thin as it is, they do what is asked and no more" : ""}. It ends cleanly when what it was for ends.` : ""}${fw ? ` FEAR: ${fw}. They comply, pay, talk or step aside; they may also lie, warn others or wait for their chance. Fear is not trust and never warms them.` : ""}${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
 }

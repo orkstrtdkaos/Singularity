@@ -21776,7 +21776,7 @@ console.log("\n── §272 · a journey is agreed, then readied, then walked �
   const A272 = rd("app.js").replace(/\r\n/g, "\n");
   const GM272 = rd("engine/gm.js").replace(/\r\n/g, "\n");
   check("§272: ⛔ EVERY DOOR THAT MOVED A TRAVELER NOW PLANS A JOURNEY — the GM's move, the departure question, the one-tap arrival, the map",
-    /const plan387 = journeyPlanFor\(destId, null, asksOffRoad\([^\n]*\) \? "country" : null\);[\s\S]{0,200}logOpOutcome\("moveTo", "journey-planned"\)/.test(A272)
+    /const plan387 = journeyPlanFor\(destId, null, asksOffRoad\([^\n]*\) \? "country" : null\);[\s\S]{0,900}logOpOutcome\("moveTo", "journey-planned"\)/.test(A272)   // CCODE-971: the kept road sits between
     && /depGate\.options = \[\{ id: "plan", label: `Plan the journey to \$\{plan387\.destName\}` \}, \{ id: "go", label: across833 \? "Set out now by road" : "Set out now" \},\n\s+\.\.\.\(across833 \? \[\{ id: "go-country", label: "Set out now across open country" \}\] : \[\]\), \{ id: "stay", label: "Stay here" \}\];/.test(A272)
     && /if \(g\.kind === "departure" && g\.journeyDestId && optionId === "plan"\)/.test(A272)
     && /if \(planJourneyTo\(destId\)\) return;/.test(A272)
@@ -48232,6 +48232,135 @@ console.log("\n── §653 · open to romance, and hard with somebody already w
   check("§653: ⛔ at a flirt the storyteller is told they are with someone, and that it is hard, not barred",
     /const taken = g\.ok \? withSomeone\(p, \{ authored: CONTENT\.npcs\?\.\[p\.id\] \|\| null \}\) : null;/.test(A)
     && /A romance with \$\{character\.name\} is not barred, and it is hard: they hesitate, it costs them, and each step takes more than it would with somebody free\./.test(A));
+}
+
+/* ═════ §654 — TEN DAYS' FOOD IS TEN DAYS, AND A MEAL EATS A MEAL (CCODE-969; Aevi's P170, F400) ═════
+ * Maren carried "Ten Days' Provisions" and the card said one ration, nineteen short: only figures were read, so the words were worth the two days of
+ * any ration. And one ration eaten took one whole item, so the first meal ate the bag; the pack's own Consume did the same in one tap. Now number
+ * words count, from the name and from what the description says it feeds; eating takes days off what a stack holds, and an opened bag keeps the
+ * rest; Consume on a bag of several days eats one of them; and the card says what a ration is. */
+console.log("\n── §654 · ten days' food is ten days, and a meal eats a meal (CCODE-969) ──");
+{
+  const J = await import("../engine/journeyplan.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const R = rj("content/packs/core/rules/resolution.json");
+  const per = J.journeyRules(R).daysPerProvision || 2;
+  const d = (name, description) => J.provisionDays({ name, description }, R);
+
+  check("§654: ⛔ number words count as figures do: ten days', a week's, a fortnight's, two weeks'",
+    d("Ten Days' Provisions") === 10 && d("A Week's Rations") === 7 && d("a fortnight's biscuit") === 14 && d("Two Weeks' Hardtack") === 14
+    && d("Road Rations (10 days)") === 10 && d("Trail Provisions") === per,
+    [d("Ten Days' Provisions"), d("A Week's Rations"), d("a fortnight's biscuit"), d("Two Weeks' Hardtack")].join(","));
+  check("§654: ⛔ the description counts only for what it says it feeds, never for how long it keeps",
+    d("Biscuit Sack", "enough for twelve days on the road") === 12 && d("Dried Fish", "keeps for a month in the salt") === per
+    && d("Oat Bag", "feeds a rider and a horse for five days") === 5);
+
+  const bag = () => ({ inventory: [{ name: "Ten Days' Provisions", qty: 1 }] });
+  const b1 = bag(), before = J.provisionsCarried(b1, R), ate = J.eatProvisionsOn(b1, 1, R);
+  check("§654: ⛔ Maren's bag reads 5 rations, and after one is eaten (a two-day leg) it reads 4, with the rest still in it",
+    before === 10 / per && ate === 1 && J.provisionsCarried(b1, R) === 10 / per - 1 && b1.inventory.length === 1 && b1.inventory[0].daysLeft === 10 - per,
+    JSON.stringify(b1.inventory));
+  const st = { inventory: [{ name: "Road Rations (10 days)", qty: 2 }, { name: "Trail Provisions", qty: 1 }] };
+  J.eatProvisionsOn(st, 3, R);
+  check("§654: ⛔ a stack keeps its whole ones and one opened one; it goes when it is empty, and then the next stack is eaten",
+    st.inventory[0].qty === 2 && st.inventory[0].daysLeft === 20 - 3 * per - 10 && J.eatProvisionsOn(st, 100, R) === Math.round((20 - 3 * per + per) / per) && st.inventory.length === 0,
+    JSON.stringify(st.inventory));
+
+  const me = { health: 5, maxHealth: 10, energy: 0, maxEnergy: 50, inventory: [{ name: "Ten Days' Provisions", qty: 1, consumable: true, effects: { energy: 15 } }, { name: "Salt Fish and Bread", qty: 1, consumable: true, effects: { energy: 15 } }] };
+  const ate1 = J.eatADayFrom(me, me.inventory[0], R);
+  check("§654: ⛔ the pack's Consume on a bag of several days eats one day, has the meal once, and says what is left; a single meal is used whole, as before",
+    ate1?.daysLeft === 9 && me.energy === 15 && me.inventory[0].daysLeft === 9 && J.eatADayFrom(me, me.inventory[1], R) === null
+    && /const day = eatADayFrom\(character, item, CONTENT\.rules, CONTENT\.items \|\| \{\}\);\n\s*const fx = day \? day\.fx : consumeItem\(character, name\);/.test(A)
+    && /You eat a day's worth of the \$\{name\}/.test(A));
+  check("§654: the card says what a ration is",
+    J.rationWords(R) === `a ration is ${per === 1 ? "a day's" : `${per} days'`} food`
+    && / — you carry \$\{have\}\$\{have < need \? ` \(\$\{need - have\} short\)` : ""\}; \$\{rationWords\(rules\)\}/.test(rd("engine/journeyplan.js")));
+}
+
+/* ═════ §655 — A HORSE HIRED IN THE STORY IS ON THE ROAD (CCODE-970; Aevi's P164, F392, F402) ═════
+ * Maren paid 13 scrip at the yard and the telling put a grey mare's reins in her hand; no passageOps came, in three tellings, and the card said "38.4
+ * days on foot". Asked out of character, the GM said the hire was "already on your record", which it wasn't, and that it couldn't change the card from
+ * there, which it could. And on Day 11 the fact of the hire was ended with the words "the hire is now in force". Now, with a road planned and nobody on
+ * record to carry them: a ride hired or lent in the act or the telling, with money paid this turn, is put on the road by the engine and said so;
+ * without money the storyteller is asked on the next turn. The ask is told it can, and that a hire is on record only when the context says so. And
+ * an agreement that comes into force isn't ended. */
+console.log("\n── §655 · a horse hired in the story is on the road (CCODE-970) ──");
+{
+  const P = await import("../engine/pace.js"), F = await import("../engine/facts.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), G = rd("engine/gm.js"), REG = rd("engine/gm_registry.js");
+  const yard = "She sweeps the row of coin into her palm, marks a slate, and points to a lean grey mare. \"Bring her back to Hesper Dunn at the Grief House yard.\"";
+
+  check("§655: ⛔ Maren's yard, read back: the mare is hired, and the one named in it lends her",
+    P.rideTold({ planned: true, narration: yard, people: [{ name: "Hesper Dunn" }] })?.by === "Hesper Dunn"
+    && P.rideTold({ planned: true, narration: "Hesper puts the reins of the grey mare in your hand.", people: ["Hesper Dunn"] })?.words === "Hesper puts the reins of the grey mare in your hand."
+    && !!P.rideTold({ planned: true, act: "I pay the yard-keeper for the hire of the grey mare" }));
+  check("§655: ⛔ …and never a horse bought to keep, an offer not taken, no road planned, somebody already on record, or a turn that sent passageOps",
+    P.rideTold({ planned: true, narration: "You buy a grey riding horse to keep." }) === null
+    && P.rideTold({ planned: true, narration: "\"If you want a horse, I could hire you one,\" she says." }) === null
+    && P.rideTold({ planned: false, narration: yard }) === null && P.rideTold({ planned: true, carried: true, narration: yard }) === null
+    && P.rideTold({ planned: true, narration: yard, passageOps: [{ op: "lend", by: "Hesper Dunn", how: "ride" }] }) === null
+    && P.rideTold({ planned: true, narration: "The road runs on toward the hills." }) === null);
+  check("§655: ⛔ with money paid this turn the engine puts it on the road and says so; without, the storyteller is asked next turn",
+    /const paidNow = \(character\._exchangeReceipts \|\| \[\]\)\.some\(x => x\?\.settled && \/\^\(\?:pay\|buy\)\$\/\.test\(x\.op \|\| ""\)\);/.test(A)
+    && /if \(!paidNow\) \{ character\._rideTold = \{ words: r\.words, by: r\.by \|\| payee \}; return; \}/.test(A)
+    && /applyPassageOps\(character, \[\{ op: "lend", by: r\.by \|\| payee \|\| "the one you hired it from", how: "ride" \}\]/.test(A)
+    && A.indexOf("character._exchangeReceipts = rec.filter(") < A.indexOf("const paidNow = (character._exchangeReceipts")
+    && /rideToldForGM\(env\.character\?\._rideTold\)/.test(REG)
+    && /send "passageOps": \[\{"op":"lend","by":"Hesper Dunn","how":"ride"\}\] in this reply/.test(P.rideToldForGM({ words: yard, by: "Hesper Dunn" })) && P.rideToldForGM(null) === null);
+  check("§655: ⛔ the ask can put it on the road, and is never to say a hire is on record when the context doesn't",
+    /And WHO CARRIES THEM \(passageOps\): somebody has agreed to carry\nthem, or hired or lent them something to ride/.test(G.replace(/\r\n/g, "\n"))
+    && /A hire is on their\nrecord ONLY when the context says somebody "has agreed to carry them"; if it doesn't say so, nothing is, and never tell them it is\./.test(G.replace(/\r\n/g, "\n")));
+
+  const c = { establishedFacts: [{ id: "f207", text: "Hesper Dunn hired Maren Tollaway a grey mare", day: 10 }] };
+  const n1 = F.applyFactUpdates(c, [{ op: "resolve", text: "Hesper Dunn hired Maren Tollaway a grey mare", how: "the hire is now in force" }], { day: 11 });
+  const kept = !c.establishedFacts[0].ended;
+  F.applyFactUpdates(c, [{ op: "resolve", text: "Hesper Dunn hired Maren Tollaway a grey mare", how: "the mare was brought back to the yard" }], { day: 12 });
+  check("§655: ⛔ an agreement that comes into force isn't over: that end is refused and said why; the day it stops, it ends",
+    kept && JSON.stringify(n1).includes("hasn't ended") && c.establishedFacts[0].ended?.day === 12
+    && /An agreement that comes into force, is kept or is being acted on has NOT ended: a hire in force is still a hire\./.test(G));
+}
+
+/* ═════ §656 — A ROOM OF THIS TOWN IS THIS TOWN'S, AND A ROOM ELSEWHERE IS A MOVE (CCODE-971; Aevi's P173, F409, and P109's F410) ═════
+ * Wellspring, Day 11: the telling put "The Net-Lofts" in "the far landing". That name found the ghost town `gen-the-far-landing-of-the-chain-ferry`, a day
+ * and a half off, before the room of Wellspring called The Far Landing, so the lofts were filed in the ghost; then a move to the lofts, a known sub-place,
+ * skipped both questions (did they ask, is it a road) and carried Maren there with no card, and the road home wrote over her plan for the Grief House.
+ * Now: a named parent is looked for among the rooms of the place they are in first; a room is found here first; "a sub-place is never a move" holds for a
+ * sub-place of here only; and a road nobody asked for doesn't write over the one they planned. And P109: far words in what is said aloud, or in another
+ * part of the sentence, don't make a step a journey. */
+console.log("\n── §656 · a room of this town is this town's (CCODE-971) ──");
+{
+  const PL = await import("../engine/places.js"), I = await import("../engine/intent.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n");
+  const ghost = "gen-the-far-landing-of-the-chain-ferry";
+  const save = () => ({ placeMemory: { wellspring: { visits: 3, notes: [], flags: {}, subPlaces: { "the-far-landing": { name: "The Far Landing", parentId: "wellspring" } } }, [ghost]: { visits: 1, notes: [], flags: {} } } });
+  const resolve = (n) => (/far landing/i.test(n) ? ghost : null);
+  const c = save();
+  PL.applyPlaceUpdates(c, "wellspring", [{ subPlace: { name: "The Net-Lofts", parent: "The Far Landing" } }], { day: 11, resolveLocationId: resolve, locations: {} });
+  check("§656: ⛔ Maren's two ops, replayed: the lofts are Wellspring's, inside its Far Landing, and nothing is filed in the ghost",
+    c.placeMemory.wellspring.subPlaces["the-net-lofts"]?.parentId === "wellspring" && c.placeMemory.wellspring.subPlaces["the-net-lofts"].within === "The Far Landing"
+    && !c.placeMemory[ghost].subPlaces && !c.placeMemory.wellspring._containmentNotes
+    && PL.findSubPlaceParent(c, "The Net-Lofts", { here: "wellspring" })?.parentId === "wellspring");
+  const d = save();
+  PL.applyPlaceUpdates(d, "wellspring", [{ subPlace: { name: "The Back Room", parent: "The Far Landing Of The Chain Ferry Inn" } }], { day: 11, resolveLocationId: () => "elsewhere", locations: {} });
+  check("§656: …a parent that is no room here still goes where the fiction named it, and says so",
+    d.placeMemory.elsewhere?.subPlaces?.["the-back-room"]?.parentId === "elsewhere" && /was placed in elsewhere/.test(d.placeMemory.wellspring._containmentNotes?.[0] || ""));
+  const both = { placeMemory: { [ghost]: { subPlaces: { "the-net-lofts": { name: "The Net-Lofts", parentId: ghost } } }, wellspring: { subPlaces: { "the-net-lofts": { name: "The Net-Lofts", parentId: "wellspring" } } } } };
+  check("§656: ⛔ a room is found in the place they stand in first, whichever other place holds one of that name",
+    PL.findSubPlaceParent(both, "The Net-Lofts").parentId === ghost && PL.findSubPlaceParent(both, "The Net-Lofts", { here: "wellspring" }).parentId === "wellspring"
+    && /const subParent = findSubPlaceParent\(character, moveRef, \{ here: character\.currentLocationId \}\);/.test(A));
+
+  check("§656: ⛔ a sub-place is never a move only when it is a sub-place of here: one under another place is asked about, and may be a road",
+    /const subHere = !!subParentId && subParentId === character\.currentLocationId;/.test(A)
+    && /!askedToTravel\n\s*&& !subHere && !wgRoute && isConsequentialMove\(/.test(A)
+    && /if \(destId && destId !== character\.currentLocationId && !subHere && !wgRoute\) \{/.test(A));
+  check("§656: ⛔ a road nobody asked for doesn't write over the one they planned: it is said, and the plan stays",
+    /const keeps971 = plan387 && !askedToTravel && character\.journey && !character\.journey\.underway && character\.journey\.destId && character\.journey\.destId !== destId;/.test(A)
+    && /Your road to \$\{character\.journey\.destName \|\| "where you planned"\} is still the one planned\./.test(A));
+
+  check("§656: ⛔ P109: what is said aloud is not where they go, and only the part naming the place says how far it is",
+    I.isNearStep("the ferry landing", "I lead the mare down to the ferry landing. \"One more crossing before my road.\"") === true
+    && I.isNearStep("the ferry landing", "I lead the mare down to the ferry landing, then on to the road south") === true
+    && I.isNearStep("Millbrook", "take the road to Millbrook") === false && I.isNearStep("the ferry landing", "I take the road to the ferry landing") === false);
 }
 
 /* ══════════ REPORT ══════════ */

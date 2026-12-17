@@ -242,6 +242,30 @@ export function applyPassageOps(character, ops = [], { placeId = null, day = nul
   return said;
 }
 
+/** ⛔ CCODE-970 (Aevi's P164, F392, F402): A HORSE HIRED IN THE STORY. The telling took Maren's 13 scrip and put a grey mare's reins in her hand, and no
+ *  passageOps came, in three tellings; the card said "38.4 days on foot". With a road planned, nobody on record to carry them and no passageOps this turn,
+ *  a sentence of the act or the telling that hires or lends them something to ride is found here: `{ words, by }`, `by` a person named in it. Null
+ *  otherwise. A beast bought to keep is an item, not this ("buy", "bought", "yours to keep"). Pure. */
+const HIRE_WORDS = /\b(?:hire[sd]?|hiring|rent(?:s|ed)?|lend(?:s)?|lent|loan(?:s|ed)?|borrow(?:s|ed)?|reins|saddled for you|for the road|for the journey|bring (?:it|her|him) back)\b/i;
+const KEEP_WORDS = /\b(?:buy|buys|bought|yours to keep|to keep|sell(?:s)? you|sold you)\b/i;
+const NOT_DONE_RIDE = /\b(?:if you|would you|could you|you could|you might|no (?:horse|mount)s? (?:to|for)|none to (?:hire|spare)|won't|will not|refuses?|can't|cannot)\b/i;
+export function rideTold({ act = "", narration = "", passageOps = [], planned = false, carried = false, rules = {}, people = [] } = {}) {
+  if (!planned || carried || (Array.isArray(passageOps) && passageOps.length)) return null;
+  const R = paceRules(rules), mount = (s) => R.mountWords.some(w => norm(s).includes(norm(w)));   // in a sentence a mount word is enough: the tack beside it is the hire's
+  const sentences = (t) => String(t || "").replace(/\s+/g, " ").split(/(?<=[.!?…])\s+(?=[“"'A-Z])/).map(s => s.trim()).filter(Boolean);
+  // a sentence, or two side by side ("…points to a lean grey mare. 'Bring her back to the yard.'")
+  const pairs = (list) => list.flatMap((s, i) => [s, ...(list[i + 1] ? [`${s} ${list[i + 1]}`] : [])]);
+  const hit = [...pairs(sentences(act)), ...pairs(sentences(narration))].find(s => HIRE_WORDS.test(s) && mount(s) && !KEEP_WORDS.test(s) && !NOT_DONE_RIDE.test(s));
+  if (!hit) return null;
+  const said = new Set(norm(hit).trim().split(" "));
+  const by = (people || []).map(p => (typeof p === "string" ? p : p?.name)).filter(Boolean).find(n => said.has(norm(String(n).split(/[ ,]/)[0]).trim())) || null;
+  return { words: hit.slice(0, 200), by };
+}
+/** What the GM is told on the turn after a ride told and not sent: send it now, or say it wasn't agreed. Null with nothing waiting. Pure. */
+export function rideToldForGM(waiting) {
+  if (!waiting?.words) return null;
+  return `THE LAST TELLING HIRED OR LENT THEM SOMETHING TO RIDE, AND NOBODY IS ON RECORD TO CARRY THEM: “${waiting.words}” If that was agreed, send "passageOps": [{"op":"lend","by":"${waiting.by || "who lent or hired it"}","how":"ride"}] in this reply, and the journey card turns to it. If it wasn't agreed, tell what happened instead.`;
+}
 /** What the GM is told: an offer standing, so the story does not forget who agreed. Null with none. Pure. */
 export function passageForGM(character) {
   const p = passageHere(character);

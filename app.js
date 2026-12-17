@@ -162,9 +162,9 @@ import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
-import { applyPassageOps, ridersOf } from "./engine/pace.js";   // CCODE-772: what carries you
+import { applyPassageOps, ridersOf, rideTold, passageHere } from "./engine/pace.js";   // CCODE-772: what carries you
 import { asksOffRoad, standIn, walkedPast } from "./engine/overland.js";   // CCODE-833: off the roads
-import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
+import { planJourney, countryWay, roadAndCountry, openCountryLine, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, eatADayFrom, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard, placeCardOf } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.16";
+const APP_VERSION = "2.40.17";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -15353,6 +15353,24 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // rendered in the Purse block, because a console warning is not "reaching the player".
     character._exchangeReceipts = rec.filter(r => r && (r.ok === false || r.settled));
   });
+  // ⛔ CCODE-970 (Aevi's P164, F392): A HORSE HIRED IN THE STORY IS ON THE ROAD. With a road planned and nobody on record to carry them, a telling or an act that
+  // hires or lends them something to ride, with no passageOps: settled here when money went with it this turn (the one paid, or the one named, lends it);
+  // otherwise the storyteller is asked on the next turn (`rideToldForGM`).
+  applyStep("passageOps", () => {
+    const people = [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})];
+    const r = rideTold({ act: playerWords || "", narration: turn.narration || "", passageOps: turn.passageOps || [], planned: !!(character.journey && !character.journey.underway),
+      carried: !!passageHere(character), rules: CONTENT.rules, people });
+    if (!r) { delete character._rideTold; return; }
+    const paidNow = (character._exchangeReceipts || []).some(x => x?.settled && /^(?:pay|buy)$/.test(x.op || ""));
+    const payee = (turn.exchangeOps || []).find(o => /^(?:pay|buy)$/.test(o?.op || "") && o.to)?.to || null;
+    if (!paidNow) { character._rideTold = { words: r.words, by: r.by || payee }; return; }
+    delete character._rideTold;
+    const said = applyPassageOps(character, [{ op: "lend", by: r.by || payee || "the one you hired it from", how: "ride" }], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
+      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(), stay: character.journey.stay || [] }).count });
+    if (!said.length) return;
+    character._stepAsides = [...(character._stepAsides || []), ...said.map(s => `${s} (the telling hired it, and you paid)`)].slice(-4);
+    replanHere();
+  });
   if (turn.encounterOps) applyStep("encounterOps", () => { const encA = activeEnc(); if (!encA) return; const ops = sanitizeEncounterOps(turn.encounterOps, encA.def, encA.state), over = ops.find(o => o.op === "over");
     applyEncounterOps(encA.state, ops.filter(o => o.op !== "over"));
     if (over) turn._encounterOver = over.won ? "completed" : "abandoned"; });   // ⛔ AEVI P140 (F350): the telling ended it, and nothing is left to roll. Ended once the turn has landed (endEncounter pays out and saves: not a thing to do inside applyTurn)
@@ -16109,7 +16127,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // the teleport: "Silas's Mother's House — Kitchen" is a sub-place of Cairnhold, so it now lands in
     // Cairnhold (where he already stood) instead of falling through resolve→routeGmMoveTo's hub branch.
     // (parentId is always a real location — places.js sets it to the location or a resolveLocationId id.)
-    const subParent = findSubPlaceParent(character, moveRef);
+    const subParent = findSubPlaceParent(character, moveRef, { here: character.currentLocationId });   // CCODE-971: a room of this town first
     // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
     const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
       && isNearStep(moveRef, ownWords(resolution?.action), `${turn.narration || ""}\n${sceneShown()}`, whoIsNearNamed());
@@ -16118,6 +16136,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
     }
     const subParentId = doorstep ? character.currentLocationId : subParent && CONTENT.locations[subParent.parentId] ? subParent.parentId : null;
+    // ⛔ CCODE-971 (Aevi's P173, F409): "A SUB-PLACE IS NEVER A MOVE" HOLDS ONLY FOR A SUB-PLACE OF HERE. A room filed under another place (the ghost town a
+    // day and a half off) carried Maren there with no card. One under another place goes through the same two questions as any move: did they ask, and is it a road.
+    const subHere = !!subParentId && subParentId === character.currentLocationId;
     // CCODE-10: a transit FROM A WAYGATE is routed by the gate network, not by name-matching. Without
     // this, "you step through the waygate" minted a place called "Waygate" and "you arrive at the
     // Center" minted one called "Center" — the GM-offer half of SNG-148's REACHABLE link was never
@@ -16149,7 +16170,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // an ordinary adjacent step in the same region, or any beat where the player DID intend to travel.
     const askedToTravel = !!travelIntentOf(resolution?.action);
     const unearnedMove = destId && destId !== character.currentLocationId && !askedToTravel
-      && !subParentId && !wgRoute && isConsequentialMove(character.currentLocationId, destId, CONTENT.locations);
+      && !subHere && !wgRoute && isConsequentialMove(character.currentLocationId, destId, CONTENT.locations);
     if (unearnedMove) {
       const dest = CONTENT.locations[destId];
       refusedMove = true;
@@ -16162,9 +16183,16 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
     // ⛔ CCODE-387 — A FAR TRIP IS A JOURNEY, AND THE BEAT THAT AGREES TO IT DOES NOT ALSO ARRIVE. Not a known sub-place, not a gate the
     // player stepped through: a road of a day's walk or more is logged, readied, and walked from the journey card.
-    if (destId && destId !== character.currentLocationId && !subParentId && !wgRoute) {
+    if (destId && destId !== character.currentLocationId && !subHere && !wgRoute) {
       const plan387 = journeyPlanFor(destId, null, asksOffRoad([resolution?.action?.label, resolution?.action?.exactWords].filter(Boolean).join(" ")) ? "country" : null);
-      if (plan387) {
+      // ⛔ CCODE-971 (P173 (c)): a road nobody asked for doesn't write over the one they planned; it is said, and the planned road stays
+      const keeps971 = plan387 && !askedToTravel && character.journey && !character.journey.underway && character.journey.destId && character.journey.destId !== destId;
+      if (keeps971) {
+        refusedMove = true; logOpOutcome("moveTo", "journey-kept");
+        character._correctionAside = [character._correctionAside, `Your road to ${character.journey.destName || "where you planned"} is still the one planned. The beat spoke of ${plan387.destName}, ${waysBrief833(plan387)}: say so if you mean to go there instead.`]
+          .filter(Boolean).join(" ");
+        destId = null;
+      } else if (plan387) {
         refusedMove = true;
         logOpOutcome("moveTo", "journey-planned"); if (!askedToTravel) setOutUnseen(resolution?.action, plan387.destName);
         if (character.journey?.destId !== destId) logJourney(plan387);
@@ -31317,12 +31345,15 @@ function useItem(name) {
   const item = character.inventory.find(i => i.name === name || i.customName === name);
   if (!item) return;
   if (item.consumable) {
-    const fx = consumeItem(character, name);
+    // ⛔ CCODE-969 (Aevi's P170): a bag that holds several days is eaten a day at a time, and says what is left; anything else is used whole, as before
+    const day = eatADayFrom(character, item, CONTENT.rules, CONTENT.items || {});
+    const fx = day ? day.fx : consumeItem(character, name);
     saveCharacter(character);
     const parts = [];
     if (fx?.health) parts.push(`${fx.health > 0 ? "+" : ""}${fx.health} health`);
     if (fx?.energy) parts.push(`${fx.energy > 0 ? "+" : ""}${fx.energy} energy`);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `You use the ${name}${parts.length ? ` (${parts.join(", ")})` : ""}.` });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: day ? `You eat a day's worth of the ${name}${parts.length ? ` (${parts.join(", ")})` : ""}; ${day.daysLeft ? `${day.daysLeft} ${day.daysLeft === 1 ? "day" : "days"} left in it` : "that was the last of it"}.`
+      : `You use the ${name}${parts.length ? ` (${parts.join(", ")})` : ""}.` });
   } else {
     openUseIntent(item); // SNG-114: a non-consumable's use is a scene action WITH intent, not a canned sentence
   }

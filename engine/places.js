@@ -30,10 +30,13 @@ export function subPlaceSlug(fullName) { // registry:internal
  *  promotion parent-preserving: when the GM turns "the Low Lamp Inn" from a room inside the Edge
  *  District into a location of its own, the new location must remember it is still IN the Edge
  *  District. Returns { parentId, slug } or null. Pure. */
-export function findSubPlaceParent(character, nameOrSlug) {
+/** ⛔ CCODE-971 (Aevi's P173): `here`, the place they stand in, is looked in first: a room of this town is this town's, whichever other place holds a
+ *  room of that name. */
+export function findSubPlaceParent(character, nameOrSlug, { here = null } = {}) {
   const want = subPlaceSlug(String(nameOrSlug || ""));
   if (!want) return null;
-  for (const [locId, p] of Object.entries(character?.placeMemory || {})) {
+  const all = Object.entries(character?.placeMemory || {}), first = here && character?.placeMemory?.[here] ? [[here, character.placeMemory[here]], ...all.filter(([id]) => id !== here)] : all;
+  for (const [locId, p] of first) {
     const subs = p?.subPlaces || {};
     if (subs[want]) return { parentId: subs[want].parentId || locId, slug: want };
     for (const [slug, sp] of Object.entries(subs)) {
@@ -85,7 +88,12 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
       // isn't where we think we are means a moveTo was missed, so we honour the fiction and record
       // it under the named place, flagging it rather than silently trusting the stale location.
       const named = u.subPlace.parent ? String(u.subPlace.parent) : null;
-      const namedId = named ? (ctx.resolveLocationId ? ctx.resolveLocationId(named, ctx.locations || {}) : null) : null;
+      // ⛔ CCODE-971 (Aevi's P173, F409): A NAMED PARENT IS LOOKED FOR AMONG THE ROOMS OF THE PLACE THEY ARE IN FIRST. "The Net-Lofts" in "the far landing" went
+      // into the ghost town `gen-the-far-landing-of-the-chain-ferry`, because that name found it before the room of Wellspring called The Far Landing. A room
+      // inside a room of this town belongs to the town, and says which room it is in (`within`).
+      const sameRoom = (a, b) => { const k = s => String(s || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim(); return !!k(a) && k(a) === k(b); };
+      const roomHere = named ? Object.values(p.subPlaces || {}).find(s => sameRoom(s?.name, named)) || null : null;
+      const namedId = named && !roomHere ? (ctx.resolveLocationId ? ctx.resolveLocationId(named, ctx.locations || {}) : null) : null;
       const mismatched = !!(named && namedId && namedId !== locationId);
       const host = mismatched
         ? (character.placeMemory[namedId] || (character.placeMemory[namedId] = { visits: 1, notes: [], flags: {} }))
@@ -104,7 +112,8 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
           lastSeen: ctx.day ?? prev.lastSeen ?? prev.day ?? null,
           visited: prev.visited || u.subPlace.visited !== false,
           note: u.subPlace.note ? smartClamp(String(u.subPlace.note), 200) : prev.note || "", // SNG-152
-          ...(named && !namedId ? { parentUnresolved: smartClamp(named, 60) } : {}) // named a place we don't know — keep the claim
+          ...(roomHere ? { within: roomHere.name } : prev.within ? { within: prev.within } : {}),   // CCODE-971: a room inside a room of this town
+          ...(named && !namedId && !roomHere ? { parentUnresolved: smartClamp(named, 60) } : {}) // named a place we don't know — keep the claim
         };
         if (mismatched) notes.push(`"${name}" was placed in ${namedId} (the fiction named it), not ${locationId}`);
         // ⛔ SNG-555 — RECORDING THAT A ROOM EXISTS IS NOT RECORDING THAT YOU ARE IN IT.

@@ -109,13 +109,32 @@ export function isProvision(it, rules = {}, catalog = {}) {
 
 /** ⛔ HOW MANY DAYS ONE OF THESE FEEDS YOU. An item that NAMES its own days is worth them: "Road Rations
  *  (4 days)" is four, and two of them is eight days of food rather than two rations. Anything that does not say
- *  falls to the rule's own `daysPerProvision`. Pure. */
+ *  falls to the rule's own `daysPerProvision`.
+ *  ⛔ CCODE-969 (Aevi's P170, F400): AND IN WORDS. "Ten Days' Provisions" was worth the two days of any ration, because only figures were read.
+ *  Number words count ("ten days'", "a week's", "a fortnight's", "two weeks'"), from the name and then from the description, where only what it
+ *  says it feeds counts ("enough for ten days"), never how long it keeps. Pure. */
+const NUM_WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+  thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, half: 0.5 };
+const SPAN_DAYS = { day: 1, days: 1, week: 7, weeks: 7, fortnight: 14, fortnights: 14, month: 30, months: 30 };
+const SPAN_RE = String.raw`(\d+(?:\.\d+)?|${Object.keys(NUM_WORDS).join("|")})[\s-]+(days?|weeks?|fortnights?|months?)\b`;
+function daysSaid(text, { fed = false } = {}) {
+  const re = new RegExp(fed ? String.raw`\b(?:enough|food|rations?|provisions?|feeds?(?:\s+\w+){0,6}|supplies)\s+for\s+(?:about\s+)?` + SPAN_RE : String.raw`\b` + SPAN_RE, "i");
+  const m = re.exec(String(text || ""));
+  if (!m) return NaN;
+  const n = /^\d/.test(m[1]) ? Number(m[1]) : NUM_WORDS[m[1].toLowerCase()];
+  return n * (SPAN_DAYS[m[2].toLowerCase()] || NaN);
+}
 export function provisionDays(it, rules = {}) {
   const R = journeyRules(rules);
   const per = Math.max(0.1, Number(R.daysPerProvision) || 2);
-  const m = /(\d+(?:\.\d+)?)\s*(?:day|days)\b/i.exec(String(it?.name || ""));
-  const said = m ? Number(m[1]) : NaN;
-  return Number.isFinite(said) && said > 0 ? said : per;
+  const said = [daysSaid(it?.name), daysSaid(it?.description, { fed: true })].find(n => Number.isFinite(n) && n > 0);
+  return said || per;
+}
+/** ⛔ CCODE-969: THE DAYS OF FOOD A STACK HOLDS NOW. An opened one keeps what is left in it (`daysLeft`); the rest of the stack is whole. Pure. */
+export function provisionDaysHeld(it, rules = {}) {
+  const full = provisionDays(it, rules), qty = Math.max(0, Number(it?.qty) || 1);
+  const open = Number(it?.daysLeft);
+  return qty <= 0 ? 0 : (qty - 1) * full + (Number.isFinite(open) && open > 0 && open < full ? open : full);
 }
 
 /** The rations a character carries — in RATIONS, which is the unit `rationsFor` answers in. Pure. */
@@ -124,7 +143,7 @@ export function provisionsCarried(character, rules = {}, catalog = {}) {
   let days = 0;
   for (const it of character?.inventory || []) {
     if (!isProvision(it, rules, catalog)) continue;
-    days += Math.max(0, Number(it.qty) || 1) * provisionDays(it, rules);
+    days += provisionDaysHeld(it, rules);   // CCODE-969: an opened bag counts what is left in it
   }
   // ⚠️ DAYS IN, RATIONS OUT. The card compares this against `rationsFor(days)`, so the two must be in one
   // unit — a count of items would have said "2" for eight days of food.
@@ -382,12 +401,12 @@ export function slowLine(plan) {
 }
 
 /** The plan in one line — the card, the quest log and the GM all read this. Pure. */
-export function journeyLine(plan, { carried = null } = {}) {
+export function journeyLine(plan, { carried = null, rules = {} } = {}) {
   const w = chosenWay(plan);
   if (!w) return "";
   const have = carried ?? plan.rations?.carried ?? 0, need = plan.rations?.needed ?? 0;
   const bits = [`${w.kind === "open" ? "about an hour" : `about ${w.days} day${w.days === 1 ? "" : "s"}`} ${w.label}${w.energy ? ` (${w.energy} energy${w.kind === "open" ? "" : " at the gate"})` : ""}`];
-  bits.push(need ? `${need} ration${need === 1 ? "" : "s"} for the road — you carry ${have}${have < need ? ` (${need - have} short)` : ""}` : "no rations needed");
+  bits.push(need ? `${need} ration${need === 1 ? "" : "s"} for the road — you carry ${have}${have < need ? ` (${need - have} short)` : ""}; ${rationWords(rules)}` : "no rations needed");   // CCODE-969: say what a ration is
   if (w.nights) bits.push(w.roofs ? `${w.camps} night${w.camps === 1 ? "" : "s"} in the open, ${w.roofs} under a roof` : `${w.nights} night${w.nights === 1 ? "" : "s"} in the open`);
   const hard = (w.legs || []).filter(l => l.obstacle).map(l => l.toName);   // ⛔ CCODE-833
   if (hard.length) bits.push(`hard ground on the way: ${listed(hard)}`);
@@ -541,17 +560,43 @@ export function hungerCost(hungryDays, character, rules = {}, crafts = null) {
   };
 }
 
-/** Take `n` rations out of the pack, stack by stack. Mutates. Returns how many were taken. */
+/** Take `n` rations out of the pack, stack by stack. Mutates. Returns how many were taken.
+ *  ⛔ CCODE-969 (Aevi's P170, F400): IN DAYS, NOT IN ITEMS. One ration took one whole item, so the first meal ate a ten-day bag. Now `n` rations are
+ *  `n × daysPerProvision` days, taken off what each stack holds; a bag holding more keeps the rest (`daysLeft`), and goes when it is empty. */
 export function eatProvisionsOn(character, n, rules = {}, catalog = {}) {
-  let left = Math.max(0, Math.floor(Number(n) || 0));
+  const per = Math.max(0.1, Number(journeyRules(rules).daysPerProvision) || 2), want = Math.max(0, Math.floor(Number(n) || 0));
+  let left = want * per;
   for (const it of [...(character?.inventory || [])]) {
-    if (left <= 0) break;
+    if (left <= 1e-9) break;
     if (!isProvision(it, rules, catalog)) continue;
-    const k = Math.min(left, Math.max(1, Number(it.qty) || 1));
-    removeItem(character, it.name, k);
-    left -= k;
+    left -= takeDaysFrom(character, it, left, rules);
   }
-  return Math.max(0, Math.floor(Number(n) || 0)) - left;
+  return Math.min(want, Math.round((want * per - Math.max(0, left)) / per));
+}
+/** Take up to `days` of food out of one stack: whole items first from the top, then the opened one keeps what is left. Mutates. → days taken. */
+function takeDaysFrom(character, it, days, rules = {}) {
+  const full = provisionDays(it, rules), held = provisionDaysHeld(it, rules), take = Math.min(held, Math.max(0, days));
+  const rest = Math.round((held - take) * 1000) / 1000, qty = Math.max(0, Number(it.qty) || 1);
+  const keep = rest <= 1e-9 ? 0 : Math.ceil(rest / full - 1e-9);
+  if (qty - keep > 0) removeItem(character, it.customName || it.name, qty - keep);
+  if (keep > 0) { const open = Math.round((rest - (keep - 1) * full) * 1000) / 1000; if (open < full) it.daysLeft = open; else delete it.daysLeft; }
+  return take;
+}
+/** ⛔ CCODE-969 (P170's third door): EATING FROM A BAG THAT HOLDS SEVERAL DAYS EATS ONE OF THEM. The pack's Consume took the whole bag for one meal. One
+ *  day comes off it, the meal's own effects are had once, and the bag says what is left. Null for a thing that holds a day or less (eaten whole, as
+ *  before). Mutates. → { fx, daysLeft } */
+export function eatADayFrom(character, it, rules = {}, catalog = {}) {
+  if (!it || !it.consumable || !isProvision(it, rules, catalog) || provisionDaysHeld(it, rules) <= 1) return null;
+  const fx = it.effects || {};
+  if (fx.health) character.health = Math.max(0, Math.min(character.maxHealth, character.health + fx.health));
+  if (fx.energy) character.energy = Math.max(0, Math.min(character.maxEnergy, character.energy + fx.energy));
+  takeDaysFrom(character, it, 1, rules);
+  return { fx, daysLeft: character.inventory.includes(it) ? provisionDaysHeld(it, rules) : 0 };
+}
+/** What a ration is, in words, for the card: "a ration is 2 days' food". Pure. */
+export function rationWords(rules = {}) {
+  const per = Math.max(0.1, Number(journeyRules(rules).daysPerProvision) || 2);
+  return `a ration is ${per === 1 ? "a day's" : `${per} days'`} food`;
 }
 
 /** ⛔ SETTING OUT: what the whole road costs, walked without a stop — the same days, rations and hunger the legs cost one by one. `rng` for

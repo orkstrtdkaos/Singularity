@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.40.17",
+      "date": "2026-12-17",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Ten days' food lasts ten days",
+          "summary": "Food named in words (\"Ten Days' Provisions\") now counts as that many days, and eating a meal takes one day from the bag instead of the whole bag."
+        },
+        {
+          "kind": "fix",
+          "title": "A hired horse goes on the journey card",
+          "summary": "When the story hires or lends you a horse and you pay for it, the journey card now rides instead of walking. If the story forgets, the storyteller is reminded next turn."
+        },
+        {
+          "kind": "fix",
+          "title": "Rooms stay in the town you're in",
+          "summary": "A room the story names inside a room of your town is filed there, not in a far place with a similar name, and stepping into a room somewhere else is no longer a free teleport."
+        }
+      ]
+    },
+    {
       "version": "2.40.16",
       "date": "2026-12-17",
       "entries": [

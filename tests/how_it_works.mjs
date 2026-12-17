@@ -48536,6 +48536,8 @@ console.log("\n── §664 · what's left of a death as an event (CCODE-979) �
     /came back with \$\{back979 \|\| "them"\}\. The valley has one of its own again — changed, but back\.`, worldDay: currentWorldDay, tier: "event", kind: "return", returnedId: r\.deadId/.test(W)
     && F.deathsFirst([{ kind: "x" }, { kind: "return" }, { kind: "death" }]).map(n => n.kind).join(",") === "return,death,x"
     && /wanted: ws\.retrievalWanted \|\| \[\], careers: ws\.figureCareer \|\| \{\},   \/\/ CCODE-979/.test(A));
+  check("§664: …and the storyteller reads it: the row has its reader in gm.js, in the world block",
+    /passageDetail, deathWordDetail,/.test(rd("engine/gm.js")) && /if \(deathWordDetail\) world\.push\(`## WORD OF A DEATH NEARBY\\n\$\{deathWordDetail\}`\);/.test(rd("engine/gm.js")));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -11405,8 +11405,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797495773764,
-  "rev": 998,
+  "updatedAt": 1797495777889,
+  "rev": 1000,
   "corrections": [
     {
       "kind": "purse",
@@ -17219,11 +17219,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 185,
+    "asked": 186,
     "failed": 1,
-    "ms": 277066,
-    "read": 626304,
-    "wrote": 16368,
+    "ms": 278425,
+    "read": 631851,
+    "wrote": 16386,
     "against": 3,
     "out": 9,
     "untold": 0,
@@ -18900,7 +18900,7 @@
         "costed": 11,
         "plain": 100099,
         "kept": 301740,
-        "checked": 9,
+        "checked": 10,
         "read": 643064,
         "midCosted": 8,
         "money": 1,
@@ -21807,7 +21807,34 @@
       "beats": 0,
       "at": "wellspring",
       "on": true,
-      "seen": 11
+      "seen": 11,
+      "is": "mystery",
+      "answer": "The strand road to the Grief House lies open at first light on day 11; the grey mare must come back to Hesper's yard, and Hesper will hold Maren to it. No one has cut or blocked the road; the only thing that keeps the mare bound to the yard is the promised return. Hesper hired the mare on Maren's word and Corvane's clean scrip, and she needs the animal back to keep her yard's credit with the Halls.",
+      "clues": [
+        {
+          "what": "A fresh set of hoofprints heading out along the strand road, already half-filled with tide-wash.",
+          "where": "The strand road past the east stair"
+        },
+        {
+          "what": "A waymarker stone at the first bend, chalked with the yard's sign and a return mark.",
+          "where": "The first bend of the strand road"
+        },
+        {
+          "what": "The yard-keeper's slate, with Hesper's hand noting the mare's return date.",
+          "where": "The horse yard past the east stair"
+        }
+      ],
+      "why": "The road itself is open and ordinary; the question is only about the mare's return, which is a matter of promise, not of anyone hiding something.",
+      "herring": "The frost-skinned road looks slick and impassable, as if the strand has been left unused for days.",
+      "really": "The road is only cold and wet; it is passable, and the frost is the only thing slowing the mare.",
+      "end": "Maren rides the strand road out and back, and the mare returns to Hesper's yard as promised, with the Halls confirming the surety.",
+      "left": {
+        "how": "cold",
+        "what": "Nobody works on the road question, and the mare simply stays on the strand road until someone sends for her or she is recovered by the yard.",
+        "days": 6
+      },
+      "since": 11,
+      "filed": 58
     }
   ],
   "_caseNo": 95,
@@ -21977,10 +22004,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 53,
+    "asked": 54,
     "failed": 0,
     "cut": 4,
-    "mystery": 41,
+    "mystery": 42,
     "back": 22,
     "owed": 6,
     "mood": 9,
@@ -21992,17 +22019,10 @@
     "left": 0,
     "cold": 3,
     "moved": 10,
-    "ms": 1040248,
-    "read": 329552,
-    "wrote": 87338,
+    "ms": 1044274,
+    "read": 336676,
+    "wrote": 87934,
     "log": [
-      {
-        "day": 7,
-        "id": null,
-        "ask": "who sat at Corvane's desk nineteen years ago and asked what the count was for",
-        "is": "same",
-        "to": "m56"
-      },
       {
         "day": 7,
         "id": "m56",
@@ -22221,29 +22241,18 @@
         "is": "over",
         "by": "obvious",
         "beats": 1
+      },
+      {
+        "day": 11,
+        "id": "m95",
+        "ask": "The strand road to the Grief House lies open; the mare must come back to Hesper's yard",
+        "is": "mystery",
+        "to": null,
+        "why": "The road itself is open and ordinary; the question is only about the mare's return, which is a matter of promise, not of anyone hiding something."
       }
     ],
     "bent": 16,
     "shapes": [
-      {
-        "at": "2026-12-17T04:22:28.398Z",
-        "day": 9,
-        "wrote": 77,
-        "ms": 1215,
-        "asked": 1,
-        "chars": 170,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "owed",
-            "chars": 134,
-            "clues": 0
-          }
-        ]
-      },
       {
         "at": "2026-12-17T04:24:16.988Z",
         "day": 9,
@@ -22341,6 +22350,25 @@
             "is": "mood",
             "chars": 204,
             "clues": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-12-17T08:22:57.889Z",
+        "day": 11,
+        "wrote": 596,
+        "ms": 4026,
+        "asked": 1,
+        "chars": 1697,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1638,
+            "clues": 3
           }
         ]
       }

@@ -25,7 +25,7 @@ import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessS
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
+import { arcFateOf, giverRegistryId, applyQuestUpdates, questsMoved, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline, wholeSentences, askQuestDone, clearDoneAsks } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS, setRunOf, RUNS, pinDice } from "./engine/claude.js";
@@ -257,7 +257,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.40.19";
+const APP_VERSION = "2.40.20";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -28248,7 +28248,9 @@ function chronicleViewCtx(character) {
     .map(s => ({ who: s.kind === "people" ? traditionLabel(s.holderId) : (CONTENT.locations?.[character.currentLocationId]?.name || s.holderId), band: s.band }));
   const dshape = traditions.map(traditionLabel).join(" · ");
   const aim = character.bio?.currentAim || character.bio?.motivation || "";
-  const arc = `${aim ? aim + " — " : ""}${dshape}`.trim();
+  // ⛔ CCODE-980 (§33.8 step 0, item 1): the Chronicle takes the line when their own story has closed
+  const pa980 = character.personalArc, f980 = pa980 ? arcFateOf(character, pa980.arcId) : null;
+  const arc = `${aim ? aim + " — " : ""}${dshape}${f980 ? ` · their own story, "${pa980.name || "their story"}", closed: ${f980.fate}${f980.note ? ` (${f980.note})` : ""}` : ""}`.trim();
   return { bonds, standing, arc, ratingLine: ratingLineForGM() };
 }
 
@@ -30244,7 +30246,8 @@ function renderChronicle() {
         if (pa && pa.premise) {
           const taken = (character.quests || []).find(q => q.arcId === pa.arcId);
           const stage = taken ? (pa.stages[taken.stageIndex] || pa.stages[pa.stages.length - 1]) : null;
-          return `<div class="chronicle-arc"><strong>${esc(pa.name)}</strong><p class="map-details-desc" style="margin-top:2px">${esc(storyText(pa.premise))}</p><div class="hint">${stage ? "Now: " + esc(stage.objective) : "a thread waiting to be pulled — it will find you in play"}</div></div>`;
+          const closed980 = arcFateOf(character, pa.arcId);   // ⛔ CCODE-980 (§33.8 step 0, item 1): the arc's view shows how it closed, and the note
+          return `<div class="chronicle-arc"><strong>${esc(pa.name)}</strong><p class="map-details-desc" style="margin-top:2px">${esc(storyText(pa.premise))}</p><div class="hint">${closed980 ? `Closed: ${esc(closed980.fate)}${closed980.note ? ` — ${esc(closed980.note)}` : ""}` : stage ? "Now: " + esc(stage.objective) : "a thread waiting to be pulled — it will find you in play"}</div></div>`;
         }
         return `<div class="chronicle-arc">${ctx.arc ? esc(ctx.arc) : "<span class='insight'>their path is still forming</span>"}</div>`;
       })()}

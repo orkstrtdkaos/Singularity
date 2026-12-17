@@ -139,6 +139,9 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
     was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)}` : null,   // CCODE-818
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
+    // ⛔ CCODE-980 (§33.8 step 0, items 2 and 3): what a quest's ending made of them, told to them as their own
+    person.questState ? `Where the end of a quest left you: ${smartClamp(String(person.questState), 60)}${person.questNote ? ` (${smartClamp(String(person.questNote), 200)})` : ""}.` : null,
+    person.ally ? `You stood with ${you} to the end of something that mattered${person.allyNote ? `: ${smartClamp(String(person.allyNote), 200)}` : ""}.` : null,
     list("What you know and have lived through:", person.knownFacts, much.facts), list(`What has passed between you and ${you}:`, (person.history || []).filter(h => h && !NOT_THEIRS.test(h)).slice(-5).map(h => { const [, d, what] = /^\[d(\d+)\]\s*([^]*)$/.exec(h) || [null, null, h]; return thing(h, { text: what, ago: since(d) }); }), 5, 250),
     list("What you have seen, heard or been told, and take to be so:", theirs.map(v => { const ago = since(v.day); return thing(`${v.text}${v.as === "told" ? " (You weren't there: you were told.)" : ""}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: v.text, ago }); }), much.facts, 380),
     now != null ? list("What is still to come, as far as you know, and what was promised you:", comingFor(character, person, now).map(t => thing(t)), 6, 380) : null,   // CCODE-811

@@ -17,7 +17,7 @@
       "description": "ONE machine-readable delta, usually a disposition bump or a codex fact. The errand's mark on the world is small by design.",
       "required": ["type"],
       "properties": {
-        "type": { "type": "string", "enum": ["disposition", "codex_fact", "ally", "npc_state", "xp", "quest_seed"] }
+        "type": { "type": "string", "enum": ["disposition", "codex_fact", "ally", "npc_state", "person", "xp", "quest_seed"] }
       }
     },
     "promotable": {

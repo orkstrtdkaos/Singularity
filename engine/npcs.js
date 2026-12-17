@@ -1480,6 +1480,9 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
       (desc ? ` ${desc}` : "") +
       (temper ? ` TEMPER: ${temper}.` : "") +
       (note ? ` CURRENT SITUATION: ${note}.` : "") +
+      // ⛔ CCODE-980 (§33.8 step 0, items 2 and 3): where a quest's ending left them, and that they stood with the character to one. Both were written and never read.
+      (n.questState ? ` WHERE A QUEST LEFT THEM: ${smartClamp(String(n.questState), 60)}${n.questNote ? ` (${smartClamp(String(n.questNote), wide ? 200 : 120)})` : ""}.` : "") +
+      (n.ally ? ` STOOD WITH ${String(character.name || "the character").toUpperCase()} TO A QUEST'S END${n.allyNote ? `: ${smartClamp(String(n.allyNote), wide ? 200 : 120)}` : ""}.` : "") +
       (saidNo ? saidNo(n, character.name || "this character") : "") +   // CCODE-806: asked to travel along, and said no
       (n.skillsObserved.length ? ` Skills seen: ${n.skillsObserved.join(", ")}.` : "") +
       (facts.length ? ` What they know/have experienced: ${facts.join("; ")}.` : "") +

@@ -17505,8 +17505,11 @@ console.log("\n── §222 · a deferral that was recorded as an advance ──
     `push is now ${c222.worldState.arcStages.arc_what_wakes_beneath.push}`);
   // ⛑ AND A PUSH THAT WAS RIGHT IS LEFT ALONE — Aevi called `the_second_manifestation` "correct by luck"; it is
   // correct by VERIFICATION now, re-derived from its own authored outcome and found to be +1 already.
-  check("§222: ⛑ …and a push that was already right is untouched, because it was re-derived and agreed",
-    c222.worldState.arcStages.the_second_manifestation.push === 1);
+  // ⛔ CCODE-980 (§33.8): `the_second_manifestation` is an id no arc has (the arc is `arc_manifestation_storm`), so the ladder's step 105 now moves the +1
+  // to the arc it meant and leaves the old id at 0. Version 62 still agreed with it and left it untouched; the +1 is kept, under its real id.
+  check("§222: ⛑ …and a push that was already right is untouched, because it was re-derived and agreed (and step 105 then moves it to its real arc, +1 kept)",
+    c222.worldState.arcStages.the_second_manifestation.push === 1
+    || (c222.worldState.arcStages.the_second_manifestation.movedTo === "arc_manifestation_storm" && c222.worldState.arcStages.arc_manifestation_storm?.push === 1));
   check("§222: …and the player is told which ending the world re-read, not that a number changed",
     (r222.notes || []).some(n => /re-read one of your endings/.test(n)));
   // ⚠️ IDEMPOTENT BY RECORD, not only by the version gate — a second load must not re-announce it.
@@ -48538,6 +48541,77 @@ console.log("\n── §664 · what's left of a death as an event (CCODE-979) �
     && /wanted: ws\.retrievalWanted \|\| \[\], careers: ws\.figureCareer \|\| \{\},   \/\/ CCODE-979/.test(A));
   check("§664: …and the storyteller reads it: the row has its reader in gm.js, in the world block",
     /passageDetail, deathWordDetail,/.test(rd("engine/gm.js")) && /if \(deathWordDetail\) world\.push\(`## WORD OF A DEATH NEARBY\\n\$\{deathWordDetail\}`\);/.test(rd("engine/gm.js")));
+}
+
+/* ═════ §665 — AN ENDING'S EFFECTS ARE READ (CCODE-980; Q12 step 0, spec §33.8) ═════
+ * Aevi traced each effect an ending can carry to whoever reads it: `arc` (a fate) and `ally` were written and never read, `npc_state`'s word went nowhere,
+ * and two ids pointed at no arc. Step 0 gives each a reader, adds the one new kind (`person`), moves the stranded pushes, and tests each kind by asking its reader. */
+console.log("\n── §665 · an ending's effects are read (CCODE-980) ──");
+{
+  const Q = await import("../engine/quests.js"), N = await import("../engine/npcs.js"), M = await import("../engine/npcmind.js");
+  const PA = await import("../engine/personalArc.js"), CH = await import("../engine/chronicle.js"), RC = await import("../engine/reconcile.js");
+  const A = rd("app.js"), REG = rd("engine/gm_registry.js");
+  const def = (effects) => ({ id: "fx_fixture", name: "Fixture", axis: "death_life", premise: "p", stakes: "s", stages: [{ id: "s1", title: "t", objective: "o", condition: "c" }],
+    outcomes: [{ id: "won", name: "Won", summary: "s", effects }] });
+  const run = (effects, c = {}) => {
+    const ch = { name: "Vell", quests: [], actionCount: 0, npcRegistry: { "keeper-ilma": { id: "keeper-ilma", name: "Keeper Ilma", relationship: 1, met: 3 } }, ...c };
+    Q.startStructuredQuest(ch, def(effects)); ch.quests[0].stageIndex = 1; ch.quests[0].awaitingResolution = true;
+    const r = Q.resolveStructuredQuest(ch, "fx_fixture", "won", { defs: [def(effects)], worldDay: 50 });
+    return { ch, r };
+  };
+  const card = (ch) => N.npcRegistryForGM(ch, { sceneNpcNames: ["Keeper Ilma"] }) || "";
+  // ally
+  const al = run([{ type: "ally", npc: "keeper_ilma", note: "she kept the archive door for you" }]);
+  const ilma = al.ch.npcRegistry["keeper-ilma"];
+  check("§665: ⛔ an ally rises through the regard door to an ally's rung, with the reason in their log, and on the same person (no second record)",
+    ilma.relationship >= 4 && Object.keys(al.ch.npcRegistry).length === 1 && (ilma.regard?.log || []).some(l => /kept the archive door/.test(l.how) && l.by === 3), JSON.stringify(ilma.regard?.log));
+  check("§665: …and its readers see it: the People card and the person's own mind",
+    /STOOD WITH VELL TO A QUEST'S END: she kept the archive door for you\./.test(card(al.ch)) && /You stood with/.test(rd("engine/npcmind.js")), card(al.ch).slice(0, 400));
+  // person
+  const pe = run([{ type: "person", npc: "keeper_ilma", delta: -2, says: "Ilma loses the sill" }]);
+  const ilma2 = pe.ch.npcRegistry["keeper-ilma"];
+  check("§665: ⛔ the new `person` kind moves one person's regard by its signed step, says why, and reports what it moved",
+    ilma2.relationship === -1 && (ilma2.regard?.log || []).some(l => l.how === "Ilma loses the sill" && l.did === "crossed") && (pe.r.applied || []).some(a => a.type === "person" && a.delta === -2)
+    && Object.keys(pe.ch.npcRegistry).length === 1, JSON.stringify(pe.r.applied));
+  // npc_state
+  const ns = run([{ type: "npc_state", npc: "keeper_ilma", state: "keeper of the open archive", note: "the door stays open by day" }]);
+  check("§665: ⛔ `npc_state`'s word reaches the People card the GM gets, and the person's mind",
+    /WHERE A QUEST LEFT THEM: keeper of the open archive \(the door stays open by day\)\./.test(card(ns.ch)) && /Where the end of a quest left you:/.test(rd("engine/npcmind.js")));
+  // arc
+  const pa = { id: "the-name-that-travels", name: "The Name That Travels", arcId: "saehara_prestige_arc", premise: "p", stakes: "s", stages: [{ objective: "o" }], source: "authored" };
+  const ar = run([{ type: "arc", arcId: "saehara_prestige_arc", fate: "resolved", note: "the name came home" }], { personalArc: pa, bio: { story: "x".repeat(200) } });
+  const fate = Q.arcFateOf(ar.ch, "saehara_prestige_arc");
+  check("§665: ⛔ an arc's fate is read: the storyteller is told their own story closed, it is owed no second one, and the Chronicle re-tells it",
+    fate?.fate === "resolved" && fate.note === "the name came home"
+    && /^THEIR OWN STORY HAS CLOSED: "The Name That Travels" ended resolved \(the name came home\)\./.test(Q.ownStoryClosedForGM(ar.ch) || "")
+    && PA.arcDebtOf(ar.ch).closed === true && PA.arcDebtOf(ar.ch).owed === false && /\|aresolved$/.test(CH.majorStateHash(ar.ch)) && Q.ownStoryClosedForGM({ personalArc: pa }) === null
+    && /ownStoryClosedForGM\(env\.character\)\]\.filter\(Boolean\)\.join/.test(REG) && /Closed: \$\{esc\(closed980\.fate\)\}/.test(A) && /closed: \$\{f980\.fate\}/.test(A));
+  // the stranded pushes
+  const step = RC.CHARACTER_STEPS.find(s => s.id === "a-push-under-a-name-no-arc-has");
+  const c5 = { worldState: { arcStages: { the_second_manifestation: { push: 1, byQuest: "the-reaching-light" }, the_poles_pull: { push: -1 }, saehara_prestige_arc: { push: 1 }, arc_the_poles_pull: { push: 2 } } } };
+  const out5 = step.apply(c5, { content: { greaterArcs: [{ id: "arc_manifestation_storm", name: "The Second Manifestation" }, { id: "arc_the_poles_pull", name: "The Poles Pull" }] } });
+  const S = c5.worldState.arcStages;
+  check("§665: ⛔ a push under an id no arc has moves to the arc it meant, the old entry is left at 0 so the shared store mends, and a personal arc is left alone",
+    S.arc_manifestation_storm.push === 1 && S.arc_manifestation_storm.byQuest === "the-reaching-light" && S.arc_the_poles_pull.push === 1
+    && S.the_second_manifestation.push === 0 && S.the_second_manifestation.movedTo === "arc_manifestation_storm" && S.saehara_prestige_arc.push === 1 && (out5.applied || []).length === 2, JSON.stringify(S));
+  // every arc id on an effect is an arc
+  const arcsDoc = rj("content/packs/valley/lore/greater_arcs.json"), arcIds = new Set((Array.isArray(arcsDoc) ? arcsDoc : arcsDoc.arcs || arcsDoc.greaterArcs || []).map(a => a.id));
+  const bad = [];
+  const fs = await import("node:fs"), path = await import("node:path");
+  const walk = (o, f, own) => { if (Array.isArray(o)) o.forEach(x => walk(x, f, own)); else if (o && typeof o === "object") {
+      const mine = o.arcId && o.stages ? o.arcId : own;
+      const id = o.type === "arc_stage" || o.type === "arc" ? o.arcId : o.type === "world_arc" ? o.arc : null;
+      if (id && !arcIds.has(id) && id !== mine && !/_arc$/.test(id)) bad.push(`${f}: ${o.type} ${id}`);
+      for (const v of Object.values(o)) walk(v, f, mine); } };
+  for (const f of fs.readdirSync("content/packs", { recursive: true }).filter(x => x.endsWith(".json") && /quest|ashwarden|reaching|thread|travels/i.test(x))) {
+    try { walk(JSON.parse(fs.readFileSync(path.join("content/packs", f), "utf8")), f, null); } catch {} }
+  // ⚑ Two creature sagas in valley/quests.json push `arc_stage` under the creature's own id (`the_unmoored_choir`, `the_ashen_wyrm`). No arc has those ids and
+  // nothing reads them. That is content, and Aevi's to decide (a real arc, or no push). They are named here so a new one fails and these stay in view.
+  const creatures = new Set((rj("content/packs/valley/bestiary.json")?.roster || []).map(b => b?.id).filter(Boolean));
+  const sagas = [...new Set(bad.filter(b => creatures.has(b.split(" ").pop())).map(b => b.split(" ").pop()))].sort();
+  check("§665: ⛔ every arc id an ending pushes or closes is a defined arc, or the quest's own personal arc (the two creature sagas aside, named below)",
+    bad.filter(b => !creatures.has(b.split(" ").pop())).length === 0 && arcIds.size > 5, bad.slice(0, 5).join(" · "));
+  check("§665: ⚑ known, for Aevi: two creature sagas push an id no arc has (the_ashen_wyrm, the_unmoored_choir); a new one fails here", sagas.join(",") === "the_ashen_wyrm,the_unmoored_choir", sagas.join(","));
 }
 
 /* ══════════ REPORT ══════════ */

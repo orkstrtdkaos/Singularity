@@ -269,7 +269,9 @@ export function arcDebtOf(character, { minWritten = 120 } = {}) {
     .reduce((n, v) => n + String(v || "").trim().length, 0);
   const takenUp = (character?.quests || []).some(q => q && arc && (q.id === arc.id || (arc.arcId && q.arcId === arc.arcId)));
   const fallback = isFallbackArc(arc);
-  return { owed: !!arc && fallback && !takenUp && written >= (Number(minWritten) || 0), written, takenUp, fallback };
+  // ⛔ CCODE-980 (§33.8 step 0, item 1): A STORY AN ENDING CLOSED IS NEVER OWED ANOTHER ON TOP. The `arc` effect writes its fate; this is one of its readers.
+  const closed = !!(arc?.arcId && character?.worldState?.arcStages?.[arc.arcId]?.fate);
+  return { owed: !!arc && fallback && !takenUp && !closed && written >= (Number(minWritten) || 0), written, takenUp, fallback, closed };
 }
 
 /** ⛔ CCODE-831 — WAYS THROUGH THAT WERE LOST. Four people's stories were written down, before CCODE-357, with "[object Object]" for every way through. Reading them drops the

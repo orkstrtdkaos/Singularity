@@ -3459,6 +3459,32 @@ export const CHARACTER_STEPS = [
     }
   },
   {
+    version: 105, id: "a-push-under-a-name-no-arc-has", playerFacing: false,
+    // ⛔ CCODE-980 (§33.8, Aevi's measure): The Reaching Light and The Second Thread pushed `the_second_manifestation` and `the_poles_pull`, and the arcs are
+    // `arc_manifestation_storm` (named "The Second Manifestation") and `arc_the_poles_pull`. Silas's +1 went to the shared store under an id no arc has, every
+    // save took it as `othersPush`, and the real arc never moved. Aevi fixed the content; this moves what a save already pushed to the arc it meant.
+    // ⛑ Matched, never guessed: only an id no arc has, whose arc is `arc_<id>` or whose name says the id. A personal arc's id matches neither and is left alone.
+    // ⛑ AND THE SHARED STORE MENDS ITSELF: the old entry keeps `push: 0`, so the next publish writes this player's 0 under the dead id, and every other save's
+    // `othersPush` there falls to 0 at its next sync (the store is a projection of the saves; see version 62).
+    apply: (c, ctx) => {
+      const stages = c?.worldState?.arcStages, arcs = ctx?.content?.greaterArcs || [];
+      if (!stages || !arcs.length) return {};
+      const known = new Set(arcs.map(a => a?.id).filter(Boolean));
+      const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const moved = [];
+      for (const [id, st] of Object.entries(stages)) {
+        if (known.has(id) || !st || !Number.isFinite(st.push) || !st.push) continue;
+        const real = arcs.find(a => a?.id === `arc_${id}`) || arcs.find(a => slug(a?.name) === slug(id));
+        if (!real) continue;
+        const to = stages[real.id] || {};
+        stages[real.id] = { ...to, push: (Number.isFinite(to.push) ? to.push : 0) + st.push, ...(to.byQuest || !st.byQuest ? {} : { byQuest: st.byQuest }), ...(to.sinceDay != null || st.sinceDay == null ? {} : { sinceDay: st.sinceDay }) };
+        moved.push(`${id} → ${real.id} (${st.push > 0 ? "+" : ""}${st.push})`);
+        stages[id] = { ...st, push: 0, movedTo: real.id };
+      }
+      return moved.length ? { applied: moved } : {};
+    }
+  },
+  {
     version: 104, id: "a-companions-gift-takes-no-room", playerFacing: true,
     // ⛔ CCODE-884 (Aevi's P117/F317): a craft a companion gave before 2.39.27 was written as if it were chosen, and took a learned place
     // ("10 of 9"). A craft the catalogue says a companion teaches (`companionTaught`, `companionId`) is marked `bond` once, and takes none.

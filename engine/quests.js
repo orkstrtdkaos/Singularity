@@ -19,7 +19,9 @@ import { recordDeed, questDeedWords } from "./reputation.js";   // SNG-282: a re
 import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
 import { whereForGM, whereShort } from "./questplace.js";   // CCODE-837
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: a giver grows by the weight of what was done for them
-import { renderNamesDeep } from "./names.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
+import { renderNamesDeep } from "./names.js";
+import { movedBecause } from "./npcgrown.js";   // ⛔ CCODE-980 (§33.8 step 0): an ally and a person move through the regard door
+import { REGARD } from "./regard.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
 
 /** SNG-217: models often "type" \n / \t as the literal two-character escape inside their JSON strings.
  *  Valid JSON parses that as backslash-n (two chars), which then renders verbatim — literal `\n` on screen
@@ -1169,13 +1171,32 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
       }
       case "ally": {
         if (e.npc) { const k = Object.keys(character.npcRegistry || {}).find(x => canonNpcId(x) === canonNpcId(e.npc)) || e.npc;   // CCODE-804: the person already there, as npc_state asks
-          character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc, ally: true, allyNote: e.note || null }; applied.push({ type: "ally", npc: e.npc }); } // CCODE-20: STAMP id (see npc_state)
+          character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc, ally: true, allyNote: e.note || null };
+          // ⛔ CCODE-980 (§33.8 step 0, item 2): AN ALLY IS A FACT ABOUT THE PERSON, NOT A FLAG. `ally: true` was written and nothing read it, so a person who
+          // stood with the character to a quest's end was a stranger by every reader. Now they rise through the regard door to at least an ally's rung, with
+          // the reason in their log, so the People packet, their mind and a `won` need all see the same thing.
+          const who = character.npcRegistry[k], lift = Math.max(0, REGARD.ally.from - (Number(who.relationship) || 0));
+          const moved = lift ? movedBecause(who, lift, e.note ? smartClamp(String(e.note), 160) : `they stood with you to the end of ${quest.title || "it"}`, { day: ctx.worldDay ?? null }) : 0;
+          applied.push({ type: "ally", npc: e.npc, ...(moved ? { moved } : {}) }); } // CCODE-20: STAMP id (see npc_state)
         break;
       }
       case "xp": {
         // CCODE-760: what is reported is what is paid. A personal story may have been written with 80 to 120; the ceiling on an ending is 60.
         // ✅ ERIK, 2026-12-12 (Aevi's status list): "an ending pays its written value, uncapped by the 60", for a personal story only. CCODE-794. They are written up to 120.
         const paid = Math.max(0, Math.min(quest?.tier === "personal" ? 120 : 60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
+        break;
+      }
+      // ⛔ CCODE-980 (§33.6 issue 6): ONE PERSON'S REGARD, MOVED BY AN ENDING. `standing` moves a whole people and `ally` lifts one person to a rung; this is the
+      // signed step between, `{ npc, delta, says }`, through the same door, resolved to the person already there (never a second record, the `sister_vreni` error).
+      case "person": {
+        const d = Number(e.delta);
+        if (e.npc && Number.isFinite(d) && d) {
+          character.npcRegistry = character.npcRegistry || {};
+          const k = Object.keys(character.npcRegistry).find(x => canonNpcId(x) === canonNpcId(e.npc)) || e.npc;
+          const who = character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc };
+          const moved = movedBecause(who, d, e.says ? smartClamp(String(e.says), 160) : `the end of ${quest.title || "a quest"}`, { day: ctx.worldDay ?? null });
+          applied.push({ type: "person", npc: e.npc, delta: moved, ...(e.says ? { says: String(e.says) } : {}) });
+        }
         break;
       }
       // SNG-235 §3: resolve a personal/greater arc's FATE when the quest that carries it ends.
@@ -1656,6 +1677,17 @@ export function stageThingsGone(character, quest, stage) {
 /** The same as the player reads it, under the stage: "" when nothing is missing. Pure. */
 export function thingsGoneSaid(gone) {
   return (gone || []).map(g => (g.with ? `${g.with} has the ${g.name} now.` : `You no longer have the ${g.name}: get it back, or find another way to do this.`)).join(" ");
+}
+
+/** ⛔ CCODE-980 (§33.8 step 0, item 1): HOW AN ARC CLOSED, if an ending closed it (the `arc` effect). Written since SNG-235 and read by nobody. Null while open. Pure. */
+export function arcFateOf(character, arcId) {
+  const st = arcId ? character?.worldState?.arcStages?.[arcId] : null;
+  return st?.fate ? { fate: String(st.fate), note: st.note || null, byQuest: st.resolvedByQuest || null, day: st.sinceDay ?? null } : null;
+}
+/** …and the storyteller's line when the character's own story has closed, so it is told as settled and never reopened. Null while it is open. Pure. */
+export function ownStoryClosedForGM(character) {
+  const pa = character?.personalArc, f = pa ? arcFateOf(character, pa.arcId) : null;
+  return f ? `THEIR OWN STORY HAS CLOSED: "${pa.name || "their story"}" ended ${f.fate}${f.note ? ` (${f.note})` : ""}. It is settled. Play what follows as its aftermath, and never reopen it as unfinished.` : null;
 }
 
 export function structuredQuestsForGM(character, opts = {}) {

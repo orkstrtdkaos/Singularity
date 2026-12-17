@@ -64,7 +64,7 @@ import { notSeenForGM } from "./witness.js";   // CCODE-810
 import { comingForGM, hoursAt } from "./tocome.js";   // CCODE-811
 import { casesForGM, closeForGM, closingNow, wayBack, caseNewsForGM } from "./casefile.js";   // CCODE-824
 import { waresForGM } from "./wares.js";   // CCODE-828
-import { questsForGMView, questsForGM, structuredQuestsForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
+import { questsForGMView, questsForGM, structuredQuestsForGM, ownStoryClosedForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
 import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wiring: legends pursuable as teachers; SNG-591: the rung a meeting happens across
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
 import { priceLine } from "./economy.js";   // SNG-302: what a thing fetches HERE, so the GM can be honest about it
@@ -472,10 +472,10 @@ export const GM_CONTEXT = [
   { key: "questsDetail", slot: "so", changes: "turn", builder: "quests.questsForGM", carries: ["quest log"],
     reachedBy: "quest log screen", spec: "§14", views: ["turn", "ask", "quest"],
     build: (env) => questsForGM(env.character, env.CONTENT.quests, env.CONTENT.locations ? { locations: env.CONTENT.locations, far: env.app?.daysTo } : null) },
-  { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM", carries: ["active structured quests", "stages", "personalArc once taken"],
+  { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM + ownStoryClosedForGM (CCODE-980)", carries: ["active structured quests", "stages", "personalArc once taken", "their own story's close, once an ending closed it"],
     reachedBy: "quest log 'Take it on'", spec: "§14", views: ["turn", "ask", "quest"],
-    build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
-      locations: env.CONTENT.locations || null, far: env.app?.daysTo }) },   // CCODE-837: where each one is, and how far off
+    build: (env) => [structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
+      locations: env.CONTENT.locations || null, far: env.app?.daysTo }), ownStoryClosedForGM(env.character)].filter(Boolean).join("\n") || null },   // CCODE-837: where each one is, and how far off · CCODE-980: a closed story
   // SNG-203 tier-2: the character's live tradition arc (finding→proving→ultimate), gated on teacher standing.
   { key: "traditionArcDetail", slot: "so", changes: "scene", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
     reachedBy: "always (a practiced tradition with an authored arc)", spec: "SNG-203 §4", views: ["turn", "ask", "quest"],

@@ -26,6 +26,13 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q53 · 🪞 2026-12-17 08:0x · THE FAIR HUNGERS: MONSTERS WHO LIE, AND THE TOWNS THAT KNOW THEM (`po/SPEC_fair_hungers.md`)
+Told Erik: 2026-12-17 08:0x, in chat (what it does, before you review).
+Review: pending (yours first. Issues go to `po/REPLY_ccode_fair_hungers.md`; if there are none, build it in the spec's two sessions.)
+- Erik's idea, 07:45–07:52: lovely NPCs who lie to lure the player into being robbed, owed, cut off or hurt; a ladder of tactics; tells decided up front so catching them is fair; bargains, feeding and alliances discoverable (his Halvex/Revel play is the model, and the player's play stays canon); towns where they're known suspect anyone too pretty.
+- Built mostly on what exists: CLM claims (`truth`/`speakerBelieves`), NPC minds, regard, the rating register, Reconcile 67's record-follows-play rule. New: the GM-only `hunger` block (mask, nature, feeds, lure, tells, satisfied_by, ladder) and a regional `folk` block.
+- Done when: the seven checks in §8.
+
 ### Q52 · 🌫 2026-12-17 08:1x · AURAS: TELL THE PLAYER WHEN TO STILL ONE. `po/SPEC_aura_advice.md` (Erik, 07:39)
 Told Erik: 2026-12-17 08:1x, in chat (the game already works out what an aura does to each craft; it will now say so on the choice, with one tap to still or wake it, and a summary on the companion and the item).
 Review: pending

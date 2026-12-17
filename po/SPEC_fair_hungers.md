@@ -1,0 +1,135 @@
+# SPEC · The Fair Hungers: monsters who lie, and the towns that know them
+
+**Aevi (PO) · 2026-12-17 · Erik's idea, 07:45–07:52.** Working name; Erik names them.
+
+> Erik: *"a monster and maybe a villain that is incredibly attractive but lies to the player to get them to a place where they can
+> be attacked, taken advantage of in other game ways, robbed, extorted, etc... they would try lots of different things so they aren't
+> single dimensional, but they are monsters, not just criminals. the most notorious ones are just like the npcs but out for their own
+> hungers... you'd have to beat their deception to get clues."*
+>
+> *"maybe it could become a running joke where attractive people are always kind of questioned on whether they are that kind of
+> monster in the areas those are known."*
+>
+> *"OF course you could bargain, feed, make it an ally... that's what i did with the Revel and it was AMAZING. But players have to
+> figure that out and the game has to be able to adapt to it."*
+
+## 0 · What this does, in plain words
+
+Some people in the world are not people. They look like the loveliest person in the room. They are kind and useful, and they lie,
+to walk you somewhere you can be robbed, owed, cut off or hurt, because they are hungry for something and can't stop. A careful
+player catches them by noticing what doesn't fit. A careless one pays, and survives. A clever one finds out what they hunger for and
+feeds it some other way, and gets a bargain or an ally out of it, the way Loki got Halvex Coil. In the places where they are known,
+everyone suspects anyone too pretty. Sometimes they're right, mostly they're not, and the real one laughs along.
+
+Little of this is new machinery. The rule for lies (CLM: claim with `truth` and `speakerBelieves`, decided once; confirm, refute,
+expose), NPC minds, regard, the rating register, legends and the record that follows play (Halvex's Reconcile 67) already do most of
+it. What's new is **a hidden sheet for the hunger**, **the lure plan**, **tells decided up front**, **the ladder of tactics**,
+**turning**, and **regional folk culture**.
+
+## 1 · A Fair Hunger is a person with four hidden things
+
+An NPC like any other (same record, mind, regard, sheet), plus a GM-only block, `hunger`:
+
+| field | what it holds | example (the archivist at the council stacks) |
+|---|---|---|
+| `mask` | who they say they are: the lie the whole relationship rests on | "Oren, under-archivist, night shift" |
+| `nature` | what they are, in a line | a thing that wears the lovely and eats the remembered |
+| `feeds` | the hunger, specific: coin, trust, a name, years, a memory, fear, warmth. It's a need, not a goal. They can't stop. | the player's memory of one person they love, taken whole |
+| `lure` | the place they're walking the player toward, and what waits there | the sealed stacks after the bell, where the door only opens from outside |
+| `tells` | 3–5 seams, **decided when the hunger is made**, never changed: what a careful eye could catch | his ink never dries; he quotes a letter he never saw; he never eats at the table; the lamp-cat won't come near him |
+| `satisfied_by` | what else would feed it, if anyone found out: the door to turning (§4) | a memory freely *told* to him, not taken; the archive's own lost letters |
+| `ladder` | the tactics, in order (§2); where they are on it | help → owe → rescue (staged) → isolate → lure |
+
+The tells are the fair part. They are fixed at creation like a CLM claim's truth, so no telling can invent a convenient seam or hide
+one that should show. They show **as what a careful eye could catch, and not every time** (CLM's own words), never as narration
+that says "he is lying".
+
+Every important thing the mask says goes in as a **claim** with `truth: false, speakerBelieves: false`. So their lies sit in
+WHAT PEOPLE CLAIM like anyone's, and a beat can refute them.
+
+## 2 · Not one-note: the ladder
+
+1. **Help.** Useful and charming, a step ahead of what the player needs.
+2. **Owe.** The help piles into a debt: money, a favour, a secret kept.
+3. **Rescue.** A danger they arranged, from which they save the player. Regard climbs.
+4. **Isolate.** They work on the player's companions and party: a rumour, a quarrel, an errand that splits the group.
+5. **Lure.** The place, the time, the trap.
+
+When the player sees through a rung (a refuted claim, a tell named out loud, a refusal), the hunger **drops back a rung and tries
+another way**, the way a hungry thing would. It doesn't give up and it doesn't switch to villain-monologue. Each Fair Hunger has its
+own order and favourite rungs, so two of them don't play alike.
+
+**Trust is the food.** The regard system already tracks how much the player trusts them. Their pull, and what they get away with,
+rises with the player's trust in them. Believing them is the danger, and doubt is the defence.
+
+## 3 · Losing costs, and doesn't end
+
+Reaching the lure unprepared costs something real and recoverable: the purse, a debt with teeth, a companion's trust, a memory
+(written into the character's record as gone, with a way back to find), a wound. Never a dead end. The player knows what happened
+afterwards, and the monster is still out there, fed and stronger.
+
+## 4 · Turning: bargain, feed, ally
+
+This is the part Erik found with the Revel, and it has to stay something players **discover**, never a menu option.
+
+- `satisfied_by` is the hidden door. A player who learns what it hungers for (through tells, refutes, other people's stories, the
+  folk lore) can offer something else: a bargain.
+- A **fed** Fair Hunger stops luring *this* player. Regard can climb honestly, and its mind can start doubting what it is, the way
+  Halvex began to doubt his proof.
+- An **ally** keeps its nature. It is still hungry, and the hunger is still a story: it may slip, it may ask for more, others may
+  hunt it, and the town may not forgive the player for walking with it.
+- **The game adapts the way it did for Halvex: the player's play is canon.** The hidden sheet updates with CLM-style `change` ops
+  ("how"), never silently rewritten. An authored legend that turns gets its record reconciled around the play (Reconcile 67's
+  rule), not the other way round.
+
+## 5 · The towns that know them (Erik's running joke)
+
+A region where Fair Hungers are known carries a `folk` block, made by the generator like any regional content:
+
+- **Folk tests:** offering bread and watching them eat it; asking a stranger's name three times; a mirror by the door; the lamp-cat.
+  Some work against some hungers, and none work against all.
+- **Sayings and signs:** "too lovely to be honest"; a tavern sign, *No one prettier than the barmaid after dark*.
+- **False alarms are most of it.** Lovely, honest NPCs get side-eyed. They carry a little bitterness about it, and a player who
+  believes them earns something for it. Accusations without proof are **rumour** (`open`) under CLM: nobody there can know.
+- **The real one plays along.** It jokes about the town's paranoia, or points at someone else first.
+- **The most notorious one is plain.** Everyone was watching the pretty ones.
+
+Regions without them have none of this; the joke belongs to where the danger is.
+
+## 6 · Rating
+
+"Attractive" comes out at each character's rating through the existing per-rating register (`ratingRegister()`) and romance
+guidance. For the family's younger players that's glamour, charm and the uncanny, never more. The hunger's harm is game harm
+(coin, debts, memories, wounds), never sexual.
+
+## 7 · Cost
+
+A Fair Hunger is worth its NPC mind (one Haiku call when it acts). Minds stay off elsewhere in playtests (`?mind=0`), but for a
+scene with a Fair Hunger in it the mind runs, because a deceiver without an inner life is a puppet. The hidden block lives in the
+cached scene tier (it doesn't change beat to beat). The ladder's rung and the regard number go in the changes-since-the-scene-began
+block (§6 of the cost lockdown).
+
+## 8 · Done when (each a check, not a feeling)
+
+1. **Fair:** in a scripted session (the simulator, with recorded answers from one real paid run), a player who acts only on the
+   shown tells and refuted claims declines the lure before rung 5, with no dice roll deciding it.
+2. **Costly, not fatal:** a player who believes everything reaches the lure and loses something listed in §3, and play continues.
+3. **Not one-note:** after a refuted claim, the next beat shows the hunger on a different rung or a different approach. No villain
+   speech, no retreat.
+4. **Fixed tells:** across ten beats, every shown seam is one of the `tells` set at creation; no new seam appears.
+5. **Turnable:** a player who finds `satisfied_by` and offers it gets a bargain, and later tellings honour it. The record shows the
+   change with its "how".
+6. **Folk:** a region marked as knowing them shows a folk test or saying within its first scenes. A lovely honest NPC there is
+   suspected at least once. A region without them shows none.
+7. **Rated:** the same lure told for a younger character stays at its register.
+
+## 9 · Who does what
+
+- **Erik:** the name; whether the first one is authored (a legend, like Halvex) or generated; which region knows them first.
+- **CCode:** review this first. Issues go to `po/REPLY_ccode_fair_hungers.md`; if it's clean, build it in two sessions: (a) the hidden
+  block, tells, claims and ladder; (b) turning, folk culture and the checks.
+- **Aevi:** the first playtest (Vell meets one), and the done-when runs.
+
+## Rollback
+
+Everything here is additive: a hidden block and a regional block. Removing a Fair Hunger leaves an ordinary NPC with claims on record.

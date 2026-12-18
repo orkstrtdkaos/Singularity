@@ -2921,7 +2921,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4114,
+    "lastGenCount": 4116,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -2983,7 +2983,7 @@
         "mason.leaden"
       ]
     },
-    "lastSharedReadAt": "2026-12-18T10:20:24.871Z",
+    "lastSharedReadAt": "2026-12-18T12:20:02.809Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -12155,8 +12155,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797589477003,
-  "rev": 1140,
+  "updatedAt": 1797596436243,
+  "rev": 1143,
   "corrections": [
     {
       "kind": "purse",
@@ -17918,7 +17918,51 @@
     },
     "points": 2
   },
-  "_pendingIntent": null,
+  "_pendingIntent": {
+    "kind": "departure",
+    "act": "Set out for The Far Bank Of The Chain Ferry? The way there isn't certain from here — leaving is a real journey, so it is yours to choose.",
+    "cost": "Travel takes hours on the road, and the scene here ends.",
+    "options": [
+      {
+        "id": "go",
+        "label": "Take the road to The Far Bank Of The Chain Ferry"
+      },
+      {
+        "id": "stay",
+        "label": "Stay here for now"
+      }
+    ],
+    "default": "stay",
+    "resume": {
+      "choice": {
+        "label": "saddle the grey mare, lead her to Aubade's winch and ask for passage over the…",
+        "attribute": "practical",
+        "subAttribute": "craft",
+        "axes": {},
+        "difficulty": "easy",
+        "intentTags": [
+          "travel",
+          "persuade"
+        ],
+        "abilityId": null,
+        "energyCost": null,
+        "spend": "standard",
+        "spendBy": "words",
+        "novel": false,
+        "comboAbilities": [],
+        "noveltyHint": "",
+        "stretch": null,
+        "trivial": false,
+        "ownWork": null,
+        "against": null,
+        "doneBy": null,
+        "doneByCraft": null,
+        "askInDoubt": true,
+        "travelTo": "the far bank of the chain ferry",
+        "exactWords": "I saddle the grey mare and lead her down to Aubade at his winch. \"Just the two of us over, please. I'm going to sit where the thin place can reach me, and I'd sooner nobody waited on my account. If I hang the lamp out, that's me wanting to come back.\""
+      }
+    }
+  },
   "toCome": [
     {
       "id": "due-1",
@@ -24123,10 +24167,10 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 156,
+    "acts": 157,
     "sent": {
       "scene": 142,
-      "journey": 14
+      "journey": 15
     },
     "unasked": 6
   },

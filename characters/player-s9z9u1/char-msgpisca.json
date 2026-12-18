@@ -538,28 +538,6 @@
       "sceneSummary": "At dawn above the switchback, Splarf looks for Boo and finds nothing; Cevaine has no skill to force the thing below to speak and will not guess while Boo is missing.",
       "choices": [
         {
-          "label": "Call Boo's name down the slope and wait for an answer",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
           "label": "Go down the switchback alone to look for Boo",
           "attribute": "physical",
           "subAttribute": "agility",
@@ -582,6 +560,28 @@
           "askInDoubt": false,
           "emergenceId": null,
           "_n": 1
+        },
+        {
+          "label": "Call Boo's name down the slope and wait for an answer",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
+          "against": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "_n": 0
         },
         {
           "label": "Ask Cevaine to walk the bend with you and read the ground",
@@ -959,8 +959,7 @@
       "startedWorldDay": 170,
       "stageStartedAt": 95,
       "takenUpAt": 93,
-      "livedAskedAt": 93,
-      "lived": {}
+      "livedAskedAt": 103
     },
     {
       "id": "the-first-season",
@@ -14739,8 +14738,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797628445806,
-  "rev": 568,
+  "updatedAt": 1797628492880,
+  "rev": 576,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18542,12 +18541,12 @@
     },
     "n": 23,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 20,
-    "asked": 20,
+    "beats": 21,
+    "asked": 21,
     "failed": 0,
-    "ms": 30066,
-    "read": 26858,
-    "wrote": 1627,
+    "ms": 31245,
+    "read": 28627,
+    "wrote": 1689,
     "up": 0,
     "down": 2,
     "held": 6,
@@ -19864,5 +19863,9 @@
   "levelRefill": {
     "level": 4,
     "beat": 100
+  },
+  "lean": {
+    "lead": "best",
+    "stance": "aggressive"
   }
 }

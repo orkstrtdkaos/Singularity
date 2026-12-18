@@ -113,7 +113,9 @@ export function applyAuthorOps(character, ops = [], ctx = {}) {
         character.worldState.arcStages = character.worldState.arcStages || {};
         const prev = character.worldState.arcStages[op.arcId] || {};
         // reuse the net-vector model: an author push that lands the canonical stage exactly on `target`.
-        character.worldState.arcStages[op.arcId] = { ...prev, push: target - base, othersPush: 0, authorSet: true };
+        // ⛔ CCODE-1139: with the one engine the stage is the world's, so the author's word goes to it (`setTo`, sent with the next push) and stands here at once
+        if (ctx.worldEngine) { character.worldState.arcStages[op.arcId] = { ...prev, setTo: target, authorSet: true }; const w = character.worldState.worldArcs?.arcs?.[op.arcId]; if (w) w.stage = target; }
+        else character.worldState.arcStages[op.arcId] = { ...prev, push: target - base, othersPush: 0, authorSet: true };
         logEdit(character, { kind: "arcStage", arcId: op.arcId, to: target, note: note(op) }, ctx);
         applied.push({ setArcStage: op.arcId, stage: target });
         break;

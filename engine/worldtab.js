@@ -25,6 +25,12 @@ export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", ta
     ? `<div class="wt-side"><span class="wt-side-label">${label}</span> ${list.slice(0, 3).map(m => `${person(m)} <span class="hint">· ${esc(m.lean)}</span>`).join(", ")}${list.length > 3 ? ` <span class="hint">and ${list.length - 3} others</span>` : ""}</div>`
     : "";
 
+  // ⛔ CCODE-1139 (Erik, 12-18: "they should get a heads up somewhere on what the current net effect will have on them and what they might do to push it back")
+  const headsHtml = h => `<div class="wt-ahead${h.sure ? " wt-sure" : ""}"><div>${esc(h.ahead)}</div>
+    ${h.who.map(w => `<div class="wt-line">${esc(w)}</div>`).join("")}
+    ${h.forYou.length ? `<div class="wt-line"><strong>${h.sure ? "For you:" : `If it came to "${esc(h.nextName)}", for you:`}</strong> ${h.forYou.map(esc).join(" ")}</div>` : h.sure ? `<div class="wt-line">It wouldn't change anything of yours directly.</div>` : ""}
+    ${h.couldDo.length ? `<div class="wt-line"><strong>What might be done:</strong> ${h.couldDo.map(esc).join(" ")}</div>` : ""}
+    ${h.roots.length ? `<details class="wt-roots"><summary>How it came to this</summary>${h.roots.map(r => `<div class="wt-line">Day ${esc(r.day)}: ${esc(r.text)}.</div>`).join("")}</details>` : ""}</div>`;
   const arcCards = arcs.map(a => `<div class="wt-arc">
     ${/* ⛔ SNG-642 §2.5 (C15) — NO STAGE NUMBER REACHES THE PLAYER. This read "stage 2/4", which is the
           machine counting; Erik's whole point is that the stage is a READING — "Hard Bargains", "Scouring
@@ -34,6 +40,7 @@ export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", ta
     <div class="wt-arc-head"><strong>${esc(a.name)}</strong> — ${esc(a.stageName)} ${dirMark(a)}</div>
     ${a.publicFace ? `<div class="wt-face">${esc(a.publicFace)}</div>` : ""}
     ${(effects.filter(x => x.arcName === a.name)).map(x => `<div class="wt-effect${x.inert ? " wt-inert" : ""}">▸ ${esc(x.text)}${x.inert ? ` <span class="hint">(authored, not yet felt)</span>` : ""}${x.why ? ` <span class="hint">— ${esc(x.why)}</span>` : ""}</div>`).join("")}
+    ${a.heads ? headsHtml(a.heads) : ""}
     ${side(a.forIt, "pushing it on")}
     ${side(a.againstIt, "holding it back")}
     ${!a.movers.length ? `<div class="hint">nobody is spending themselves on this one right now.</div>` : ""}

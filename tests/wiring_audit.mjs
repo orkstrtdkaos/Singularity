@@ -533,6 +533,7 @@ const { testOnlyExports, leverSuppressed } = (() => {
   const engSrc = Object.fromEntries(engFiles.map(f => [f, read(`engine/${f}`)]));
   const testSrc = (() => { try { return readdirSync(join(root, "tests")).filter(f => /\.(mjs|js)$/.test(f)).map(f => read(`tests/${f}`)).join("\n"); } catch { return ""; } })();
   const idx = read("index.html");
+  const jobSrc = read("scripts/world_engine.mjs");   // CCODE-1139: the one world engine's daily run, on GitHub's clock: what it calls fires in play as surely as the app's own calls
   const found = [], suppressed = [];
   for (const [file, src] of Object.entries(engSrc)) {
     for (const m of src.matchAll(/^export\s+(?:async\s+)?(?:function|const|let)\s+(\w+)/gm)) {
@@ -541,7 +542,7 @@ const { testOnlyExports, leverSuppressed } = (() => {
       const selfUses = wordCount(src, name) - 1;                            // minus its own declaration
       if (selfUses > 0) continue;                                            // internal helper — LIVE
       const runtime = Object.entries(engSrc).some(([f, s]) => f !== file && hasWord(s, name))
-        || hasWord(appSrc, name) || hasWord(idx, name);
+        || hasWord(appSrc, name) || hasWord(idx, name) || hasWord(jobSrc, name);
       if (runtime) continue;
       if (!hasWord(testSrc, name)) continue;
       // THE LEVER CHECK: this export WOULD count as test-only. If a marker is hiding it, the

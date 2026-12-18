@@ -30,6 +30,7 @@ function fit(head, lines, most = FEED.line) { let s = head; for (const l of line
 
 /** Where an arc stands for the WHOLE world: its authored stage and every player's push. ⚠️ One game's own offstage pushes are left out, because no other game has them. Pure. */
 export function sharedArcStage(arc, ws = {}) {
+  const shared = num(ws?.worldArcs?.arcs?.[arc?.id]?.stage); if (shared != null) return shared;   // CCODE-1139: the one engine's word
   const st = ws?.arcStages?.[arc?.id] || {}, base = num(arc?.currentStage) ?? 1, top = arr(arc?.stages).length || base;
   return Math.max(1, Math.min(top, Math.round(base + (num(st.push) ?? 0) + (num(st.othersPush) ?? 0))));
 }

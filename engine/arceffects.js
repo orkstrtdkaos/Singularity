@@ -57,7 +57,10 @@ export function activeArcEffects(content, character, stageOf, { regionId = null 
     try { stage = stageOf ? stageOf(arc.id) : (arc.currentStage ?? 1); } catch { stage = null; }
     if (stage == null) continue;
     const def = (arc.stages || []).find(s => s.stage === stage);
+    // ⛔ CCODE-1139 (Erik, 12-18, on a waking substrate slowing every road in the world): a road cost falls on the roads its reason names. A regional arc names its own places' roads
+    const roads = String(arc?.scale || "") === "regional" ? new Set((arc.places || []).map(id => content?.locations?.[id]?.regionId).filter(Boolean)) : null;
     for (const e of (def?.effects || [])) {
+      if (e.kind === "travelCost" && regionId && roads?.size && !roads.has(regionId)) continue;
       // ⛔ SNG-642 §2.5 — no numeric fallback; see worldtick's stageName for the measurement.
       out.push({ ...e, arcId: arc.id, arcName: arc.name, stage, stageName: def.name || null });
     }

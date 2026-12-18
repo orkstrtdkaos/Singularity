@@ -2,7 +2,7 @@
 
 > *"There needs to be only 1 offstage world engine and its effects. The players can add to that, but their own game doesn't control and run it... Each of these stage updates should be rooted in events that the saves that put in the most time have effected. Show me rationale by that standard and we'll unify the stages after that. And we should probably show how the arcs are being pushed and every month have the result take effect... They should get a heads up somewhere on what the current net effect will have on them and what they might do to push it back."*
 
-This is the one list's §13 (c), grown. **Waiting on Erik:** the starting stages and the travel change below.
+This is the one list's §13 (c), grown. ✅ **Erik, 2026-12-18: yes** to the stages, the travel change, and build (a). **Build (a) is in (CCODE-1139).** ⬜ not yet seen live: the first daily run, and the first turn on day 180 (27 December).
 
 ## What is wrong today
 
@@ -22,7 +22,7 @@ Saves by turns played: Silas 380, Loki 278, Maren 259, Vell 159, Brynjar 117, Sp
 
 ## Travel
 
-*What Wakes Beneath* slows every road in the world: 1.25 times at Stirring, 1.6 at Awake. The reasons written are "the ground is restless on the old roads" and "the old roads are in use again, by something". No player's event touches a road, except Silas's, who made one shorter. **Proposal:** no travel time from this arc. Awake already makes Precursor things 2.6 times as likely to be met, and that is the danger the words describe. And as a rule for every arc: a road cost falls only on the roads its reason names.
+*What Wakes Beneath* slows every road in the world: 1.25 times at Stirring, 1.6 at Awake. The reasons written are "the ground is restless on the old roads" and "the old roads are in use again, by something". No player's event touches a road, except Silas's, who made one shorter. **Done:** no travel time from this arc. Awake already makes Precursor things 2.6 times as likely to be met, and that is the danger the words describe. And as a rule for every arc: a road cost falls only on the roads its reason names. A regional arc's now falls only on its own places' roads. ⬜ **Aevi:** three world arcs still slow every road at stages they haven't reached: The Poles Pull ("the roads between poles"), The Second Manifestation's Storm ("the map is not reliable") and The Glare ("every road is watched"). Which roads are those?
 
 ## The engine
 
@@ -47,4 +47,13 @@ On the World tab, for each arc that is moving:
 
 A week before a turn that would change something for them, the news says so once, and the storyteller may have somebody mention it.
 
-⬜ **Aevi:** five arcs have quests that can push them, and five have none written (The Disagreement, The Long Petition, The Glare, The Long Sleep, The Widening). A warning needs something to do about it. One quest each, with an ending each way, would be enough to start.
+⬜ **Aevi:** five arcs have quests that can push them. Four more (The Long Petition, The Glare, The Long Sleep, The Widening) are pushed back by acting against the powers that feed them, so they need nothing. **The Disagreement has no lever at all:** one quest with an ending each way would do.
+
+## As built (CCODE-1139)
+
+- **One state:** `world/arcs/world.json`. `engine/worldengine.js` holds the rules; `scripts/world_engine.mjs` is the daily run; `.github/workflows/world_engine.yml` runs it at 08:20 UTC. The starting stages and what they are rooted in are on each arc in `greater_arcs.json` (`world`).
+- **The offstage lean** is every living figure's care for an arc, by weight, with the world's shared fates read first: the dead don't push. It counts at most 1 in a month. With nobody playing, about two arcs move in two years. An arc nobody offstage cares about moves only by players.
+- **A push carries:** what's left after a turn goes into the next month.
+- **An ending that holds an arc** ("the pull is checked here") is now one step of weight against it. Before, it did nothing.
+- **Found on the way:** the dice every game shares for the powers (`dayDraw`) barely changed from one day to the next, so a power followed its plan, or didn't, for more than a week at a time. Fixed.
+- `rules.worldEngine` "off" is each game summing for itself, as before. `world/arcs/valley.json` is left as it was.

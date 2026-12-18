@@ -50656,6 +50656,72 @@ console.log("\n── §773 · every mind is told what is true now (CCODE-1138) 
     (app.match(/world: feedForPerson\(/g) || []).length === 2 && /feedFor\(feed, \{ \.\.\.within\(p\), most: FEED\.power/.test(app) && C.rules.worldFeed === "live" && F.feedOn({}) && !F.feedOn({ worldFeed: "off" }));
 }
 
+/* ═════ §774 — ONE OFFSTAGE WORLD ENGINE: THE ARCS (CCODE-1139; Erik 12-18) ═════
+ * "There needs to be only 1 offstage world engine and it's effects. the players can add to that, but their own game doesn't control and run it... every month have the result take effect...
+ * They should get a heads up somewhere on what the current net effect will have on them and what they might do to push it back." Each save summed its own copy of 75 figures' pushes, so one
+ * arc stood at its first stage in some games and its last in others. Now each arc has one state in `world/arcs/world.json`: a daily job counts the offstage lean, a game adds its character's
+ * pushes, and at the month's turn an arc moves one stage at most. Where each starts is rooted in what the most-played saves did. */
+console.log("\n── §774 · one offstage world engine: the arcs (CCODE-1139) ──");
+{
+  const E = await import("../engine/worldengine.js"), W = await import("../engine/worldtick.js"), AF = await import("../engine/arceffects.js"), P = await import("../engine/powerminds.js"), Q = await import("../engine/quests.js"), WF = await import("../engine/worldfeed.js"), WT = await import("../engine/worldtab.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), arcs = C.greaterArcs, arc = (id) => arcs.find(a => a.id === id), STORM = "arc_manifestation_storm", WAKES = "arc_what_wakes_beneath", BLEED = "arc_block_bleed";
+  const at = (s, id) => s.arcs[id].stage, seed = () => E.seedArcs(arcs, 171), none = {};
+
+  check("§774: ⛔ the stages the world starts from, as Erik ruled, each above the first rooted in what somebody did, on a day",
+    arc(WAKES).world.stage === 4 && arc(STORM).world.stage === 2 && arcs.every(a => a.world && (a.world.stage === 1 || a.world.roots.length >= 2) && a.world.roots.every(r => r.day > 0 && r.what)) && arcs.filter(a => a.world.stage > 1).length === 2);
+  const mk = (over) => ({ id: "c1", name: "Vell", worldState: { epicArcPushes: { x: { arcId: STORM, push: 6 }, y: { arcId: BLEED, push: 6 } }, arcStages: { [WAKES]: { push: -3, othersPush: 0 } }, ...over } });
+  const inGame = (w) => arcs.map(a => W.arcStageNow(C, w, a.id)).join();
+  check("§774: ⛔ every game reads the same stage, whatever its own offstage world rolled; before it has read the world's, it reads where the world starts",
+    inGame(mk({})) === inGame(mk({ epicArcPushes: {}, arcStages: {} })) && W.arcStageNow(C, mk({}), STORM) === 2 && W.arcStageNow(C, mk({ worldArcs: { arcs: { [STORM]: { stage: 3 } } } }), STORM) === 3
+    && W.arcStageNow({ ...C, rules: { ...C.rules, worldEngine: "off" } }, mk({}), STORM) === 4 && WF.sharedArcStage(arc(STORM), { worldArcs: { arcs: { [STORM]: { stage: 3 } } }, arcStages: { [STORM]: { push: 1 } } }) === 3);
+
+  const quiet = E.runDays(seed(), { arcs, leans: none, today: 171 + 365 });
+  const leans = { arc_the_poles_pull: 0.07, [WAKES]: -0.02, [STORM]: -0.26, [BLEED]: -0.66, arc_green_schism: -0.1 }, two = E.runDays(seed(), { arcs, leans, today: 171 + 730 });
+  check("§774: with nobody playing, an arc nobody offstage cares about never moves, and the rest move seldom: a year's lean, not a month's", quiet.turned.length === 0 && two.turned.length <= 6 && quiet.state.turn === 540);
+  const day = (s, t) => E.runDays(s, { arcs, leans, today: t }).state;
+  check("§774: ⛔ a day is counted once, however often and in however many pieces it is run", JSON.stringify(day(day(day(seed(), 175), 175), 200)) === JSON.stringify(day(seed(), 200)));
+  const push = (amount, id = "p", arcId = STORM, d = 172) => ({ id, arcId, by: "c1", name: "Vell", amount, day: d, why: "The Maker" });
+  const strong = E.addPushes(seed(), [push(3)], arcs, 172);
+  check("§774: ⛔ a push waits for the month's turn, then moves the arc one stage at most, and what is over carries", at(day(strong, 179), STORM) === 2 && at(day(strong, 180), STORM) === 3 && day(strong, 180).arcs[STORM].carry === 0.9 && day(strong, 180).arcs[STORM].history.at(-1).by[0].name === "Vell");
+  check("§774: …back as well as on, and never past either end", at(day(E.addPushes(seed(), [push(-3)], arcs, 172), 180), STORM) === 1 && at(day(E.addPushes(seed(), [push(3, "q", WAKES)], arcs, 172), 180), WAKES) === 4
+    && at(E.runDays(E.addPushes(E.runDays(seed(), { arcs, leans, today: 400 }).state, [push(2, "b", BLEED, 401)], arcs, 401), { arcs, leans, today: 420 }).state, BLEED) === 2);
+  const worst = Array.from({ length: 60 }, (_, m) => Array.from({ length: 30 }, (_, i) => E.offstageDay(STORM, 171 + m * 30 + i, 1)).reduce((a, b) => a + b, 0)).map(x => Math.min(E.ENGINE.off, x));
+  check("§774: ⛔ players outweigh the offstage world: a month of everybody leaning one way counts 1 at most, and a strong push beats it", Math.max(...worst) <= 1 && 3 - 1 > 1 && E.countOf({ off: 9, pushes: [{ amount: -3 }] }) === -2);
+  const sent = E.addPushes(strong, [push(3)], arcs, 173), late = E.addPushes(day(strong, 181), [push(3)], arcs, 181);
+  check("§774: a push sent twice is counted once, even after the turn it was counted in", sent.arcs[STORM].pushes.length === 1 && late.arcs[STORM].pushes.length === 0);
+
+  const me = { id: "c1", name: "Vell", quests: [{ id: "maker", name: "The Maker" }], worldState: { arcStages: { [STORM]: { push: 1, byQuest: "maker", sinceDay: 28 } } } }, firstTime = E.newPushes(me, { day: 172 });
+  me.worldState.arcSent = firstTime.sent; me.worldState.arcStages[STORM].push = 3; const next = E.newPushes(me, { day: 173, titleOf: () => "The Maker" });
+  check("§774: what was pushed before the engine is in the starting stages and isn't sent again; after that a game sends only what is new, with what did it", firstTime.pushes.length === 0 && next.pushes.length === 1 && next.pushes[0].amount === 2 && next.pushes[0].why === "The Maker");
+  const hold = { type: "arc_stage", arcId: STORM, from: 1, to: 1, note: "the storm is held here" };
+  check("§774: an ending that holds an arc is weight against it", E.wayOf(hold) === -1 && E.wayOf({ from: 1, to: 2 }) === 1 && E.wayOf({ push: -2 }) === -1 && E.wayOf({ push: 0 }) === 0);
+  const held = { id: "c", name: "A", quests: [{ id: "q1", structured: true, status: "active", title: "Held", stageIndex: 0, stages: [{ id: "s" }], completedStages: ["s"], awaitingResolution: true, outcomes: [{ id: "o", name: "Hold", effects: [hold] }] }], worldState: {} };
+  try { Q.resolveStructuredQuest(held, "q1", "o", { content: C, worldDay: 172, nowISO: "2026-12-18T00:00:00Z" }); } catch { /* the rest of the ending isn't what is asked here */ }
+  check("§774: …and the game's own quest ending writes it so", held.worldState?.arcStages?.[STORM]?.push === -1);
+
+  const ws = { worldArcs: day(strong, 174) }, ctx = { day: 174, me: "c1", mine: { mason: 3, verist: 5 }, traditionName: (t) => t, quests: C.quests, log: [], done: {}, placeName: (id) => C.locations[id]?.name || id }, h = E.headsUp(arc(STORM), ws, ctx);
+  check("§774: ⛔ the heads-up says where it is going and when, who pushed it, what that changes for this character, and what might be done; never a stage's number",
+    /in 6 days\. As things stand, it moves on to "The Storm"/.test(h.ahead) && /You pushed it on, hard \(The Maker\)/.test(h.who[0]) && h.forYou.some(t => /your 3 mason crafts cost 60% more to use, instead of 30% more/i.test(t)) && h.forYou.some(t => /roads take 50% longer/.test(t)) && !h.forYou.some(t => /verist/.test(t))
+    && h.couldDo.some(t => /word of work at .* could push it on or hold it back/.test(t)) && !h.couldDo.some(t => C.quests.some(q => t.includes(q.name))) && h.roots.length >= 2 && !/stage \d|\d of \d/.test(JSON.stringify([h.ahead, h.who, h.forYou, h.couldDo])));
+  const calm = E.headsUp(arc("arc_the_disagreement"), ws, ctx), on = E.headsUp(arc(STORM), ws, { ...ctx, log: [{ id: C.quests.find(q => (q.outcomes || []).some(o => (o.effects || []).some(e => e.arcId === STORM))).id, status: "active" }] });
+  check("§774: nothing is said to change for them where an arc isn't set to move; a quest they are on is named", !calm.sure && calm.forYou.length === 0 && on.couldDo.some(t => /^You're on it: "/.test(t)));
+  const w2 = {}, warned = E.warningFor(h, STORM, w2);
+  check("§774: ⛔ the news warns a week before a turn that would change something of theirs, once", /will move on to "The Storm" in 6 days, unless somebody changes it/.test(warned) && E.warningFor(h, STORM, w2) === null && E.warningFor({ ...h, days: 20 }, STORM, {}) === null && E.warningFor({ ...h, forYou: [] }, STORM, {}) === null);
+  const page = WT.worldTabHtml({ arcs: [{ ...W.worldArcsPublic(C, { id: "c1", worldState: ws }).find(a => a.arcId === STORM), movers: [], forIt: [], againstIt: [], casualties: [], strikes: [], retrievals: [], births: [], heads: h }] });
+  check("§774: …and the World tab shows it, and the storyteller is told", /wt-sure/.test(page) && /For you:/.test(page) && /How it came to this/.test(page) && /if the month runs on as it has, it moves on in \d+ day/.test(W.worldArcsForGM(C, { id: "c1", worldState: ws }) || ""));
+
+  const fx = (id, region) => AF.activeArcEffects(C, {}, (a) => (a === id ? arc(id).stages.length : null), { regionId: region }).filter(e => e.kind === "travelCost");
+  check("§774: ⛔ a waking substrate slows no road, and a regional arc slows only its own places' roads", !arc(WAKES).stages.some(s => (s.effects || []).some(e => e.kind === "travelCost")) && fx("arc_green_schism", "valley").length === 0 && fx("arc_green_schism", C.locations[arc("arc_green_schism").places[0]]?.regionId).length === 1);
+  const seatC = { sovereignSeats: C.sovereignSeats, npcs: C.npcs }, tickSrc = rd("engine/worldtick.js").replace(/\r\n/g, "\n");
+  check("§774: ⛔ an arc at its last stage hands nobody a throne in one game alone: who finishes is the engine's to say", !!seatC.sovereignSeats && /if \(seatsDoc && !engineOn\(content\?\.rules\)\) \{/.test(tickSrc));
+  const draws = Array.from({ length: 400 }, (_, d) => P.dayDraw("power_x", d)), close = draws.slice(1).filter((x, i) => Math.abs(x - draws[i]) < 0.02).length;
+  check("§774: the shared dice change from one day to the next (nine days running came out the same)", close < 40 && Math.abs(draws.reduce((a, b) => a + b) / 400 - 0.5) < 0.06);
+
+  const yml = rd(".github/workflows/world_engine.yml"), job = rd("scripts/world_engine.mjs"), tick = rd("engine/worldtick.js").replace(/\r\n/g, "\n"), state = rj("world/arcs/world.json");
+  check("§774: ⛔ the one engine runs once a day for everybody, calls no model and reads no save, and starts over from whatever a game wrote meanwhile; a game never runs a day or makes a turn",
+    /cron: "\d+ \d+ \* \* \*"/.test(yml) && /node scripts\/world_engine\.mjs --write/.test(yml) && /git reset -q --hard origin\/main/.test(yml) && !/callClaude|characters\//.test(job) && !/runDays|turnArc/.test(tick + rd("app.js")) && C.rules.worldEngine === "live" && arcs.every(a => state.arcs[a.id]?.stage >= 1) && state.turn % 30 === 0);
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

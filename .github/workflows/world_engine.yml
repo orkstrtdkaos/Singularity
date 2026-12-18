@@ -1,0 +1,41 @@
+# ⛔ CCODE-1139 (Erik, 2026-12-18: "there needs to be only 1 offstage world engine"): the world's arcs are counted once a day, here, for every player's game.
+# No model is called and no save is read. A day is counted once, so a late or repeated run does no harm.
+name: world engine
+
+on:
+  schedule:
+    - cron: "20 8 * * *"   # 2:20 am Central in winter: after the day has turned, when few are playing
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: world-engine
+  cancel-in-progress: false
+
+jobs:
+  count-the-day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: count the day, and make the month's turn when it has come
+        env: { NODE_OPTIONS: "--max-old-space-size=6000" }
+        run: |
+          git config user.name "world engine"
+          git config user.email "actions@users.noreply.github.com"
+          # a game may push to the same file while this runs: then start again from what it wrote, so nobody's push is lost
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/world_engine.mjs --write
+            if git diff --quiet -- world/arcs/world.json && [ -z "$(git ls-files --others --exclude-standard world/arcs/world.json)" ]; then echo "nothing to write"; exit 0; fi
+            git add world/arcs/world.json
+            git commit -q -m "world-engine: the arcs counted for the day"
+            if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
+            sleep $((try * 5))
+          done
+          echo "could not push after five tries"; exit 1

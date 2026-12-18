@@ -16308,8 +16308,9 @@ await (async () => {
     // ⛑ INERT ON AUTHORED CONTENT, AND THAT IS THE POINT OF LANDING IT THIS WAY. None of Aevi's six arcs
     // carries `regions`, so every one of them is still in force everywhere — the world does not move on
     // the day the capability arrives, and she decides the reach when she is ready.
-    const nowhere = AE273.activeArcEffects(CT, {}, at3).length;
-    const moved = REGIONS.filter(r => AE273.activeArcEffects(CT, {}, at3, { regionId: r }).length !== nowhere);
+    // CCODE-1139: a regional arc's ROAD cost falls on its own places' roads now; everything else is as it was
+    const felt = (r) => AE273.activeArcEffects(CT, {}, at3, r ? { regionId: r } : {}).filter(e => e.kind !== "travelCost").length, nowhere = felt(null);
+    const moved = REGIONS.filter(r => felt(r) !== nowhere);
     check("272/273: ⛑ the place filter is INERT on authored content — no authored arc scopes itself yet",
       moved.length === 0, moved.slice(0, 4).join(", "));
     // ⚑ NON-VACUITY: "equal everywhere" is also true of nothing at all.

@@ -830,7 +830,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
       - **One question:** which "old map" goes (see the reply).
     - **§13 is reviewed: clean, and (a) and (b) are built (CCODE-1138, v2.48.0).** Every power and every person's mind is told what is true in the world now. The storyteller has the latest ending of the water crisis too: it still had the presence asleep.
       - ⚠️ In an event's `aftermath`, a line marked ⛔ or ⚠️ stays with the storyteller. Anything unmarked is common knowledge, and a person may say it.
-      - (c) is next, with what I found about arcs standing differently in each game (see the reply).
+      - **(c) is built, and grew (CCODE-1139, v2.48.1).** Erik: "there needs to be only 1 offstage world engine". Each world arc has one state, a daily job counts the offstage world, players add to the month's count, and an arc moves one stage at most at the month's turn. The World tab warns each player what that will change for them. The plan has the rulings, with two things for you: which roads three arcs slow, and a quest for The Disagreement.
     - **§11 is reviewed** (same reply). The shape is right. Six points: `generate` has five kinds; (a)'s test should check plans, not a model's answer; one world file per kind; names wait on Erik's lock file; count reads before reporting "unused"; and which models. I'd time (a) right after §8 (b).
     - **Erik, 12-18, on the review:**
       - **§8:** "Yes on the enemies of a dead player." A dead player's foes can come to seal them; that is session (e).

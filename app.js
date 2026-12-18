@@ -127,7 +127,7 @@ import { roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mounts
 import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, paidOnce, payOff, settleDebt, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
-import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
+import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
 import { ART_SERVICE, firstAddress } from "./engine/art.js";
@@ -162,7 +162,8 @@ import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
 import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
-import { noteWorldMovedOnShown } from "./engine/worldevents.js";
+import { noteWorldMovedOnShown, questKey } from "./engine/worldevents.js";
+import { engineOn, headsUp, warningFor } from "./engine/worldengine.js";   // CCODE-1139: one offstage world engine
 import { FEED, feedOn, worldDigest, feedFor, newsDayFor, sharedArcStage } from "./engine/worldfeed.js";   // CCODE-1138: every mind is told what is true now
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
@@ -268,7 +269,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.48.0";
+const APP_VERSION = "2.48.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -5453,7 +5454,7 @@ function renderAuthorPanel() {
     <button class="btn secondary" id="au-back" style="margin-top:12px">Back</button>
   </div>`);
 
-  const ctx = () => ({ rules: CONTENT.rules, items: CONTENT.items || {}, abilities: fullCatalog(), greaterArcs: CONTENT.greaterArcs || [], locations: CONTENT.locations || {}, worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() });
+  const ctx = () => ({ rules: CONTENT.rules, items: CONTENT.items || {}, abilities: fullCatalog(), greaterArcs: CONTENT.greaterArcs || [], worldEngine: engineOn(CONTENT.rules), locations: CONTENT.locations || {}, worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() });
   const status = document.getElementById("au-status");
   const numVal = id => Number(document.getElementById(id)?.value);
   const runAuthor = (op) => {
@@ -9587,6 +9588,7 @@ async function maybeTick() {
   // ⛑ CCODE-728: a hinge person the arc's birth minted is live this session, as a person the GM asked for is
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
+  try { warnOfArcTurns(); } catch (err) { console.warn("[arcs] no warning said:", err?.message); }   // CCODE-1139
   if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
   if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);
   if (!_fireTestDry) setTimeout(() => syncPictureList(), 7500);   // CCODE-1132: what last night's run drew   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
@@ -22361,6 +22363,7 @@ function renderMapWorld() {
       <div class="world-arc-top"><span class="world-arc-name">${esc(a.name)}</span><span class="world-arc-stage">${esc(a.stageName)} · ${a.stageNum}/${a.total}${arcMark(a) ? " " + arcMark(a) : ""}</span></div>
       <div class="world-arc-track">${Array.from({ length: a.total }, (_, i) => `<span class="wat-pip ${i < a.stageNum ? "on" : ""}"></span>`).join("")}</div>
       <p class="world-arc-face">${esc(a.publicFace)}</p>
+      ${a.ahead?.step ? `<p class="hint">At the month's turn, in ${a.ahead.days} day${a.ahead.days === 1 ? "" : "s"}, it ${a.ahead.step > 0 ? "moves on" : "is pushed back"} unless something changes. The World tab has the rest.</p>` : ""}
     </div>`).join("")}
   </div>` : "";
   chrome(`<div class="screen screen-ground">
@@ -30907,10 +30910,24 @@ function renderBandsTab() {
   const back = document.getElementById("cs-back"); if (back) back.onclick = () => renderCharacterScreen();
 }
 
+/** ⛔ CCODE-1139: what an arc's next turn means for this character: their crafts by people, the roads, the quests that could move it. */
+function arcHeadsUp(arcId) {
+  const arc = (CONTENT.greaterArcs || []).find(a => a.id === arcId); if (!arc) return null;
+  const cat = fullCatalog(), mine = {}; let crosses = false;
+  for (const a of character.abilities || []) { const ab = cat[a.abilityId], t = ab ? abilityTradition(ab) : null; if (t) mine[t] = (mine[t] || 0) + 1; if (ab && isCrossClass(ab, character)) crosses = true; }
+  const line = confirmedLines(character, { marks: CONTENT.sovereignMarks || null, npcs: CONTENT.npcs || {} }).find(l => l.arcId === arcId), feeder = line ? powersFrom(CONTENT).find(p => p.id === line.powerId)?.name || null : null;
+  return headsUp(arc, character.worldState || {}, { day: absoluteWorldDay(), me: character.id, mine, crosses, traditionName: (t) => traditionLabel(t).toLowerCase(), quests: CONTENT.quests || [], log: myQuests(), done: character.worldState?.questOutcomes || {}, keyOf: questKey, placeName: (id) => CONTENT.locations?.[id]?.name || "a place you haven't heard of", feeder });
+}
+/** A week before a turn that would change something of theirs, the news says so, once. */
+function warnOfArcTurns() {
+  const ws = character?.worldState; if (!ws?.worldArcs || !engineOn(CONTENT.rules)) return;
+  const items = (CONTENT.greaterArcs || []).map(a => { const t = warningFor(arcHeadsUp(a.id), a.id, ws); return t ? { text: t, section: "world", worldDay: absoluteWorldDay(), day: readClock(character.clock).day, tier: "event" } : null; }).filter(Boolean);
+  if (items.length) { ws.news = [...(ws.news || []), ...items].slice(-20); ws.unseenNews = [...(ws.unseenNews || []), ...items].slice(-60); }
+}
 function renderWorldTab() {
   bannerFrom("events");   // CCODE-355: the world tab shows what happened in it
   chrome(worldTabHtml({
-    arcs: arcPeopleView(character, CONTENT, { profile }),   // CCODE-854: through this viewer's rating lens
+    arcs: arcPeopleView(character, CONTENT, { profile }).map(a => ({ ...a, heads: engineOn(CONTENT.rules) ? arcHeadsUp(a.arcId) : null })),   // CCODE-854: through this viewer's rating lens · CCODE-1139: and what the month's turn will do
     foot: worldPeopleFooter(character, CONTENT),
     effects: effectsInPlainWords(arcEffectsNow()),   // SNG-273: what the world is doing, in plain words
     fallen: fallenHtml(fallenOf(character.worldState || {}, worldRoster(character.worldState || {}, CONTENT) || [], deathCardCtx()), { esc }),   // CCODE-962 (§29)

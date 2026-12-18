@@ -565,7 +565,7 @@ Neither is a door.
 |---|---|---|
 | (a) | **The digest,** and power minds read it. **✅ CCODE-1138, v2.48.0 · ⬜ not yet seen live** | The Castellany's next think, in shadow, doesn't name a poisoned river. Its aim reads the clean river and the works upstream. |
 | (b) | **Want steps, scene minds and the storyteller** read it, filtered by what each knows. **✅ CCODE-1138, v2.48.0 · ⬜ not yet seen live** | Brannoch in a scene at the bridge talks about the clean river and his dawn tests. |
-| (c) | **Arcs, one state per world.** | *What Wakes Beneath* has one stage in the world file, and every game reads it. |
+| (c) | **Arcs, one state per world.** **✅ CCODE-1139, v2.48.1 · ⬜ not yet seen live** (grown: one world engine, a monthly turn and a heads-up; `po/PLAN_ccode_one_world_engine.md`) | *What Wakes Beneath* has one stage in the world file, and every game reads it. |
 | (d) | **The stale-record report:** a record whose words disagree with the digest is listed for Aevi. | The report lists anything still saying the river is poisoned. |
 
 ✅ **Canon, [E] ruled 2026-12-18 07:41 ("Absolutely").** Silas answered the crisis on day 26 by rewriting the works' instruction, and the river runs clean. Cellaceron's world later woke the presence below (day 84). In one world the later act stands: **the presence is awake and walking**, it remembers who woke it, and *What Wakes Beneath* stands at its last stage, Awake. Session (c) writes that as the arc's one state, and the digest tells every mind. Whether it starts back up is for later.

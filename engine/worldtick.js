@@ -54,6 +54,7 @@ import { stampEventChange, mergeEventStages, mergeQuestOutcomes, actorOf, questK
 import { bandDialsOf } from "./melee.js";                                    // SNG-634 C1: a raiding power bleeds on the dials a band does
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
 import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
+import { ARCS_FILE, engineOn, worldStageOf, wholeState, addPushes, newPushes, forecast } from "./worldengine.js";   // CCODE-1139: one offstage world engine; the arcs first
 import { settleMissions, missionNews, closeGatherings, gatheringNews, invitedTo } from "./powerminds.js";   // CCODE-1119: and the gatherings   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
 import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers, answerMeetInto, leftMeetInto } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
@@ -122,6 +123,8 @@ function arcPushes(character, arcId) {
  *  (SNG-208) — clamped to the arc's real stage range. Not forward-only — a net-negative push pulls the arc
  *  BACK. Module-internal; covered through worldArcsPublic. */
 export function arcStageNow(content, character, arcId) {
+  // ⛔ CCODE-1139 (Erik, 12-18: "there needs to be only 1 offstage world engine") — a world arc has one stage, the world's. This game reads it and never works it out
+  if (engineOn(content?.rules)) { const w = worldStageOf(content?.greaterArcs, character?.worldState, arcId); if (w != null) return w; }
   const arc = findGreaterArc(content, arcId);
   const base = arc?.currentStage ?? 1;
   const total = (arc?.stages || []).length || base;
@@ -133,6 +136,28 @@ export function arcStageNow(content, character, arcId) {
   // stage-shaped number, and it would have reached the player as "Stage 2.35" and broken every lookup keyed
   // on the rung. The PUSH stays continuous — that is where the nuance belongs — and only the READOUT rounds.
   return Math.max(1, Math.min(total, Math.round(base + mine + others + epic)));
+}
+
+/** ⛔ CCODE-1139 — THIS GAME'S PART OF THE ONE ENGINE: what the character pushed since last time goes into the month's count; every arc's stage is read; what has changed since this save last
+ *  looked is news, and a turn that will change something of theirs within the week is said once. → news items. */
+async function syncWorldArcs({ character, content, profile = null }) {
+  const ws = character.worldState, arcs = content.greaterArcs || [], day = absoluteWorldDay(), was = Object.fromEntries(arcs.map(a => [a.id, arcStageNow(content, character, a.id)])), first = !ws.worldArcs;
+  if (first && ws.arcStages) for (const a of arcs) was[a.id] = arcStageNow({ ...content, rules: { ...content.rules, worldEngine: "off" } }, character, a.id);   // where this game's own sums had it
+  const titleOf = (st) => { const q = st?.byQuest && (character.quests || []).find(x => x.id === st.byQuest); return q ? (q.name || q.title) : st?.byDeed ? "what was done against what feeds it" : st?.byArtifact ? "the use of an old thing of power" : null; };
+  const { pushes, sent } = newPushes(character, { day, titleOf });
+  let state = null;
+  if (pushes.length) await pushMergedFile(ARCS_FILE, (remote) => { state = addPushes(remote, pushes, arcs, day); return { ...state, lastTick: new Date().toISOString() }; }, `arcs: ${character.name || "a traveler"} pushed the world`);
+  else state = await fetchRepoJSON(ARCS_FILE).catch(() => null);
+  if (!state?.arcs) return [];
+  ws.worldArcs = wholeState(state, arcs, day); ws.arcSent = sent;
+  for (const st of Object.values(ws.arcStages || {})) if (st?.setTo != null) delete st.setTo;
+  const out = [];
+  for (const a of arcs) {
+    const now = arcStageNow(content, character, a.id), def = (a.stages || []).find(s => s.stage === now); if (now === was[a.id] || !def) continue;
+    const last = (ws.worldArcs.arcs[a.id]?.history || []).at(-1), names = [...new Set((last?.by || []).map(p => p.name).filter(Boolean))];
+    out.push({ text: `${first ? `Travelers' accounts of ${a.name} now agree` : now > was[a.id] ? `${a.name} has moved on` : `${a.name} has been pushed back`}: ${def.name}. ${lensLine(def.publicFace || "", profile)}${!first && names.length ? ` Word credits ${names.slice(0, 3).join(" and ")}.` : ""}`.trim(), worldDay: first ? day : last?.day ?? day, arcId: a.id });
+  }
+  return out;
 }
 
 /** SNG-203 §3: the PUBLIC face of where the world arcs stand — the readable "state of the world" every
@@ -147,8 +172,10 @@ export function worldArcsPublic(content, character, { profile = null } = {}) {  
     const total = (arc.stages || []).length || 1;
     const stageNum = arcStageNow(content, character, arc.id);
     const def = (arc.stages || []).find(s => s.stage === stageNum) || (arc.stages || [])[Math.max(0, stageNum - 1)] || null;
-    const { mine, others, epic } = arcPushes(character, arc.id);
-    const net = mine + others + epic; // SNG-208: the epics' offstage lean is part of the net pressure
+    // CCODE-1139: with the one engine, the month's count as it stands; without it, this game's own sums
+    const live = engineOn(content?.rules) && worldStageOf(content.greaterArcs, character?.worldState, arc.id) != null, ahead = live ? forecast(arc, character?.worldState, { day: absoluteWorldDay(), me: character?.id }) : null;
+    const { mine, others, epic } = live ? { mine: ahead.players.filter(p => p.mine).reduce((n, p) => n + p.way, 0), others: ahead.players.filter(p => !p.mine).reduce((n, p) => n + p.way, 0), epic: ahead.offstage } : arcPushes(character, arc.id);
+    const net = live ? ahead.leaning : mine + others + epic; // SNG-208: the epics' offstage lean is part of the net pressure
     // direction is the NET PRESSURE on the arc, not its stage-vs-base — so downward pressure reads "receded"
     // even while the stage is clamped at its authored floor (a base-1 arc can't sit below stage 1, but the
     // valley can still be pulling it back). The actual backward MOVE surfaces as the stage number dropping +
@@ -192,7 +219,7 @@ export function worldArcsPublic(content, character, { profile = null } = {}) {  
       // until it lands they are false and null, and the reading is exactly the `publicFace` it always was.
       publicFace: lensLine((reading?.lines || []).map(l => l.text).join(" ") || def?.publicFace || arc.tendency || "", profile), // tendency is the authored fallback surface line (not the sealed truth)
       reading: reading ? { stageName: reading.stageName, layers: reading.lines.map(l => l.layer) } : null,
-      moved: stageNum !== base, direction, contested,
+      moved: stageNum !== base, direction, contested, ahead,
     };
   });
 }
@@ -322,8 +349,9 @@ export function worldPeopleFooter(character, content = {}) {
 export function worldArcsForGM(content, character) {
   const arcs = worldArcsPublic(content, character);
   if (!arcs.length) return null;
+  const soon = a => a.ahead?.step ? ` ▷ if the month runs on as it has, it ${a.ahead.step > 0 ? "moves on" : "is pushed back"} in ${a.ahead.days} day${a.ahead.days === 1 ? "" : "s"}; what people do before then can still change that` : "";   // CCODE-1139
   const mark = a => a.contested ? " ⚔ CONTESTED (pushed both ways)" : a.direction === "advanced" ? " ⤴ ADVANCED on the shared clock" : a.direction === "receded" ? " ⤵ RECEDED — pushed back on the shared clock" : "";
-  const lines = arcs.map(a => `- ${a.name} — ${a.stageName} (stage ${a.stageNum}/${a.total})${mark(a)}: ${a.publicFace}`);
+  const lines = arcs.map(a => `- ${a.name} — ${a.stageName} (stage ${a.stageNum}/${a.total})${mark(a)}${soon(a)}: ${a.publicFace}`);
   return `THE WORLD'S GREATER ARCS — the shared, public state of the valley (every traveler knows this much; the arcs' hidden direction is yours alone to know). Reference them as the weather of the wider world; when one has ADVANCED, RECEDED, or is CONTESTED, the change is felt everywhere — an arc pulled backward is as real as one pushed forward:\n${lines.join("\n")}`;
 }
 
@@ -821,7 +849,9 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
   // which matters here more than anywhere: this runs every pass forever.
   try {
     const seatsDoc = content?.sovereignSeats || null;
-    if (seatsDoc) {
+    // ⛔ CCODE-1139: with the one engine an arc's last stage is the whole world's, so who takes a throne by it is the engine's to say, once (its build (b)), never each game's by its own
+    // offstage figures. A seat already taken still reads from the shared file.
+    if (seatsDoc && !engineOn(content?.rules)) {
       const npcsAll = { ...(content?.npcs || {}), ...(character?.npcRegistry || {}) };
       const claims = seatClaims(character, { seats: seatsDoc, npcs: npcsAll,
         stageOf: (arcId) => arcStageNow(content, character, arcId),
@@ -1460,7 +1490,9 @@ export async function syncSharedWorld({ character, content, profile = null }) { 
     // concurrent pushes never clobber (a per-actor key makes the union safe). A no-push player just reads.
     const me = character.id;
     let mergedArcs = null;
-    if (me && ws.arcStages && Object.values(ws.arcStages).some(s => Number.isFinite(s.push))) {
+    // ⛔ CCODE-1139: the one engine keeps the arcs. This game adds what its character pushed, reads where each stands, and tells the news of it
+    if (engineOn(content.rules)) news.push(...await syncWorldArcs({ character, content, profile }));
+    else if (me && ws.arcStages && Object.values(ws.arcStages).some(s => Number.isFinite(s.push))) {
       await pushMergedFile("world/arcs/valley.json", (remoteArcs) => {
         const arcs = remoteArcs?.arcs ? { ...remoteArcs.arcs } : {};
         for (const [arcId, st] of Object.entries(ws.arcStages)) {
@@ -4217,13 +4249,15 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     // it takes the whole valley leaning one way for a season. Credited to everyone who leaned on it, not to a
     // leader — a stage does not move because one person pushed.
     ws.arcStageSeen = ws.arcStageSeen || {};
+    // ⛔ CCODE-1139: the first time a save reads the world's stages instead of its own sums, an arc may stand elsewhere. Nobody turned it: it is learned, not credited
+    const learning = engineOn(content?.rules) && !ws.arcsFromWorld; if (learning) ws.arcsFromWorld = true;
     for (const arcId of Object.keys(leaning)) {
       let now = null;
       try { now = arcStageNow(content, character, arcId); } catch { now = null; }
       if (now == null) continue;
       const before = ws.arcStageSeen[arcId];
       ws.arcStageSeen[arcId] = now;
-      if (before == null || now === before) continue;
+      if (before == null || now === before || learning) continue;
 
       // SNG-295 — WHO TURNED IT. Erik decided all four questions; this is the assembled rule.
       //

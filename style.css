@@ -1831,6 +1831,9 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
    heading and the names carry the weight; nothing here prints a raw number the engine keeps internally. */
 .wt-arc { border-top: 1px solid var(--border); padding: 10px 0 12px; }
 .wt-arc-head { font-size: 15px; margin-bottom: 2px; }
+.wt-ahead { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--border); font-size: 14px; }
+.wt-ahead.wt-sure { border-left-color: var(--accent); }
+.wt-roots summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 6px 0; }
 .wt-face { color: var(--muted); font-style: italic; margin: 2px 0 6px; }
 .wt-side { margin: 3px 0; line-height: 1.5; }
 .wt-side-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }

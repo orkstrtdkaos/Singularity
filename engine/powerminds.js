@@ -162,7 +162,7 @@ export function keepThink(minds, power, read, { season = null, at = Date.now(), 
 /** The verb its plan's step calls for, if the step names one of its verbs. Pure. */
 export function stepVerb(mind, power) { const v = mind?.plan?.[stepNow(mind)]?.verb; return v && arr(power?.verbs).includes(v) ? v : null; }   // CCODE-1117: the step its missions have reached
 /** A number from 0 to 1 that every game draws the same for one power on one day. Pure. */
-export function dayDraw(id, day) { let h = 2166136261; for (const ch of `${id}|${Math.round(Number(day) || 0)}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h / 4294967296; }
+export function dayDraw(id, day) { let h = 2166136261; for (const ch of `${id}|${Math.round(Number(day) || 0)}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }   // CCODE-1139: stirred at the end. Without it one day's number was the next day's, near enough, for nine days running
 
 /* ═════ ⛔ CCODE-1117 (Aevi's Q54, session (b) part 1; `po/SPEC_power_minds.md` §4) — MISSIONS: THEIR BUSINESS ON THE ROADS. A plan's step whose verb sends people out
  *  makes a mission: a party (a share of the power's authored strength, so every game agrees), from its seat to a place, by the road (`routeBetween`, P9), leaving and

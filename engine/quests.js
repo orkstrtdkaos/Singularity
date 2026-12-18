@@ -20,6 +20,7 @@ import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
 import { whereForGM, whereShort } from "./questplace.js";   // CCODE-837
 import { workWeight, creditWork } from "./workcredit.js";   // ⛔ CCODE-877: a giver grows by the weight of what was done for them
 import { renderNamesDeep } from "./names.js";
+import { engineOn, holdsIt } from "./worldengine.js";   // CCODE-1139: an ending that holds an arc
 import { movedBecause } from "./npcgrown.js";   // ⛔ CCODE-980 (§33.8 step 0): an ally and a person move through the regard door
 import { REGARD } from "./regard.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
 
@@ -1069,7 +1070,8 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
           const weight = Math.max(1, Math.min(3, Math.round(Math.abs(e.weight)) || 1));
           const dir = Number.isFinite(e.push) ? Math.sign(e.push)
             : (Number.isFinite(e.from) && Number.isFinite(e.to)) ? Math.sign(e.to - e.from) : 0;
-          const delta = dir * weight;
+          // ⛔ CCODE-1139: an ending that HOLDS an arc is weight against it in the month's count; before the one engine there was no count for it to weigh in
+          const delta = engineOn(ctx.content?.rules) && holdsIt(e) ? -1 : dir * weight;
           const push = (Number.isFinite(prev.push) ? prev.push : 0) + delta;
           character.worldState.arcStages[e.arcId] = { ...prev, push, sinceDay: ctx.worldDay ?? null, byQuest: quest.id };
           if (delta !== 0) {

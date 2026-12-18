@@ -1,7 +1,7 @@
 # THE APPARATUS — every harness, what it is for, and whether it runs
 
 ⛔ **ERIK, 2026-08-29: *"I want this to be a well oiled factory."*** ⚠️ **A factory you cannot see is not
-well oiled.** 121 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
+well oiled.** 122 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
 were gates, which were reports, and which had quietly stopped being wired into anything.
 
 ```bash
@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-18 · v2.48.0 · 121 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-18 · v2.48.1 · 122 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -133,7 +133,7 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/how_it_works` | ✅ GATE | 7736 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 7755 | CCODE-285 |
 | `tests/smoke` | ✅ GATE | 3913 | — |
 | `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |
@@ -252,6 +252,7 @@ worthless.
 | `scripts/turn_flow` | 🔧 TOOL | — | CCODE-254 |
 | `scripts/version_rule` | 🔧 TOOL | — | — |
 | `scripts/vocab_sweep` | 🔧 TOOL | — | NEAR-DUPLICATE TERMS |
+| `scripts/world_engine` | 🔧 TOOL | — | THE ONE OFFSTAGE WORLD ENGINE'S DAILY RUN |
 | `scripts/world_projection` | 🔧 TOOL | — | project the authored 12D disposition space onto the plane |
 | `tests/headless_content` | · LIBRARY | — | CCODE-96: run the app's REAL content assembly from node |
 <!-- APPARATUS:END -->

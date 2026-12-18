@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 14,
-  "xp": 1339,
+  "xp": 1352,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -128,7 +128,7 @@
     }
   ],
   "alignment": {
-    "emotional_logical": 0.01344154176012895,
+    "emotional_logical": -0.007230535327877501,
     "falsehood_truth": 0.30060537394810966,
     "concrete_abstract": 0.06651035915959475,
     "death_life": 0.07670263131989954,
@@ -337,143 +337,124 @@
         "degree": "success",
         "at": "2026-12-18T12:21:48.913Z",
         "day": 12
+      },
+      {
+        "player": "Ride the shingle track to the water and settle where the thin place can be heard",
+        "summary": "Maren crossed on the chain ferry to the far landing and settled on the shingle bank to let the thin place speak.",
+        "narration": "The chain pays out link by link and the flat grinds into the far apron with a long wet shudder. The rain has thinned to a drizzle. Aubade drops the ramp and holds it while the mare finds her feet on the planks. You lead her up the shingle past the net-lofts, where a single lamp still burns in a loft window, and do not look in.\n\nThe track runs down toward the water through the reeds, firm along the left where you drew it. You walk the mare in her own time. The tide has left the flat ground a dull pewter and the air tastes faintly of metal and salt. At the bend the shingle widens into a bank, and you stop there. You loop the reins over a stump and settle on a flat stone with the water ten paces off. Marrow lands on a spar of driftwood beside you, folds its wings, and says nothing.\n\nYou open yourself to the place the way you would open a window. The thin place has a lean to it here, a faint pressure on the inside of the ear like a held note. It is slow and patient, and it is turned toward you the way a face turns toward a voice it half-remembers. It asks for no answer yet. Behind you the chain begins to clank as Aubade swings the flat back across, and you hear the lamp-bracket on the apron post stay empty.",
+        "degree": "success",
+        "at": "2026-12-18T12:22:19.268Z",
+        "day": 12
       }
     ],
     "lastTurn": {
-      "narration": "You throw the blanket over the mare's back and settle the saddle on it, and she stands for the girth with only one flick of her ear. The strap is stiff with rain. You work it through the buckle by feel, check the stirrup leathers, and walk her out of the gate with the reins loose in your hand. Her shoes ring on the wet cobbles. Marrow drops from the gatepost and keeps pace on the lane's edge, hopping when the puddles get wide.\n\nThe chain ferry is already at the near apron when you come down, and Aubade is at the winch with his sleeves dark to the elbow, working the chain through its guide. He looks at the mare, then at you, and waits, as he always does, for you to speak first. You tell him plainly: you are going to sit by the water and let the thin place say what it has been trying to say. You would sooner nobody waited on your account. If you hang the lamp out, that is you wanting company.\n\nHe takes it in without hurry. His hand stays on the chain. \"Lamp out, I come,\" he says. \"No lamp, I leave you be.\" He nods at the flat, and you lead the mare onto the boards. She takes the sway badly, so you stand at her head with your palm flat on her cheek while he cranks, and the chain clanks up out of the grey water link by link. The far landing slides toward you through the rain, the net-lofts dark above it and the shingle track pale at its foot.",
-      "sceneSummary": "Maren saddled the grey mare, told Aubade at the winch she would sit by the water alone unless she hangs the lamp, and he agreed and began the crossing.",
+      "narration": "The chain pays out link by link and the flat grinds into the far apron with a long wet shudder. The rain has thinned to a drizzle. Aubade drops the ramp and holds it while the mare finds her feet on the planks. You lead her up the shingle past the net-lofts, where a single lamp still burns in a loft window, and do not look in.\n\nThe track runs down toward the water through the reeds, firm along the left where you drew it. You walk the mare in her own time. The tide has left the flat ground a dull pewter and the air tastes faintly of metal and salt. At the bend the shingle widens into a bank, and you stop there. You loop the reins over a stump and settle on a flat stone with the water ten paces off. Marrow lands on a spar of driftwood beside you, folds its wings, and says nothing.\n\nYou open yourself to the place the way you would open a window. The thin place has a lean to it here, a faint pressure on the inside of the ear like a held note. It is slow and patient, and it is turned toward you the way a face turns toward a voice it half-remembers. It asks for no answer yet. Behind you the chain begins to clank as Aubade swings the flat back across, and you hear the lamp-bracket on the apron post stay empty.",
+      "sceneSummary": "Maren crossed on the chain ferry to the far landing and settled on the shingle bank to let the thin place speak.",
       "choices": [
         {
-          "label": "Ask Aubade what he hears on the chain at the turn of the tide",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Hang the lamp out and wait for Aubade to cross",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
-          "difficulty": "easy",
-          "against": null,
+          "difficulty": "very easy",
           "intentTags": [
-            "study",
-            "persuade"
+            "help",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
-          "energyCost": null,
           "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
+          "_n": 2
         },
         {
-          "label": "Ride the shingle track to the water and settle where the thin place can be heard",
+          "label": "Take out your page and chart how the shingle bank meets the water",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "concrete_abstract": -0.2
+          },
+          "difficulty": "easy",
+          "intentTags": [
+            "plan",
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": false,
+          "ownWork": "trade",
+          "_n": 3
+        },
+        {
+          "label": "Sit still and let the pressure speak first",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "emotional_logical": -0.4
+            "emotional_logical": -0.3
           },
           "difficulty": "normal",
-          "against": null,
           "intentTags": [
-            "travel",
+            "study",
             "careful"
           ],
           "abilityId": "numen_sense",
           "spend": "standard",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
           "_n": 0
         },
         {
-          "label": "Stay on the flat with the mare and Marrow until the far apron touches, and look at the landing first",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Ask Marrow what it sees ending on this shore",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Put your name to the water and ask what it wants of the one who counts",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "death_life": -0.2
+            "falsehood_truth": 0.3
           },
-          "difficulty": "easy",
-          "against": null,
+          "difficulty": "hard",
           "intentTags": [
-            "study"
+            "persuade",
+            "devote"
           ],
+          "abilityId": "shared_grief",
+          "spend": "standard",
           "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          }
+          "_n": 1
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "xp": 3
-      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door-answers",
-          "note": "Maren has set out across the chain ferry to the far landing to sit by the water alone and let the thin place speak, with Aubade's word that he will come only if she hangs the lamp."
+          "note": "Maren crossed to the far landing and settled at the shingle bend to let the thin place speak, Aubade left behind on the near side unless she hangs the lamp."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "On the chain-ferry flat, mid-crossing in light rain, morning. The far landing and its net-lofts are drawing near across grey water; the mare stands braced on the wet boards with Maren at her head.",
+        "setting": "On the shingle bank at the water end of the far landing's middle track, morning, light drizzle, grey water ten paces off and reeds behind. The chain ferry is swinging back toward the near side.",
         "room": null,
         "npcsPresent": [
           {
-            "name": "Aubade Rondel",
-            "state": "cranking the winch, working the chain link by link toward the far apron"
-          },
-          {
             "name": "Marrow",
-            "state": "perched on the flat's rail, watching the far shore"
+            "state": "perched on a spar of driftwood beside Maren, silent and watching the water"
           },
           {
             "name": "the grey mare",
-            "state": "saddled, braced against the sway, Maren's palm on her cheek"
+            "state": "reins looped over a stump, standing quietly in the drizzle"
+          },
+          {
+            "name": "Aubade Rondel",
+            "state": "on the chain ferry flat, cranking back toward the near apron"
           }
         ],
         "objects": [
-          "the chain, rising and dripping with each link",
-          "the saddled grey mare",
-          "Maren's folded page against her thigh",
-          "the winch-post and the ferry's wet boards"
+          "the flat stone Maren sits on",
+          "the driftwood spar",
+          "the folded page against Maren's thigh",
+          "the empty lamp-bracket on the apron post",
+          "the net-loft lamp burning in a window behind"
         ],
         "threads": [
           "Maren will hang the lamp if she wants company at the water; otherwise nobody comes",
+          "The thin place is turned toward Maren and has not yet been answered",
           "Merrin, Sol and Motet are left alone with the cord on the Brine Stair sill"
         ]
       },
@@ -482,52 +463,23 @@
           "op": "update",
           "npcId": "aubade-rondel-ferryman",
           "here": true,
-          "note": "Heard Maren say she means to sit alone by the water and hang the lamp only if she wants company; agreed to come only on the lamp and ferried her over.",
-          "learned": [
-            "knows Maren will sit alone by the water at the far landing and will hang the lamp out when she wants company"
-          ],
-          "skillsObserved": [],
-          "relationshipWhy": {
-            "want": "to be asked plainly and left to his work",
-            "did": "you told him exactly what you mean to do and what a lamp would mean"
-          },
-          "relationshipDelta": 1
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Maren told Aubade Rondel she will sit alone by the water at the far landing and hang the lamp out only if she wants company; Aubade agreed to come only on the lamp.",
-          "by": "Maren Tollaway",
-          "to": "Aubade Rondel",
-          "at": "The Chain-Ferry Landing",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
+          "note": "Ferried Maren and the mare to the far landing and swung the flat back toward the near side, leaving her alone by the water as agreed."
         },
         {
-          "op": "add",
-          "text": "Aubade Rondel agreed to come to Maren at the far landing only if she hangs the lamp, and to leave her be otherwise.",
-          "due": "if the lamp is hung at the far landing",
-          "by": "Aubade Rondel",
-          "to": "Maren Tollaway",
-          "seenBy": [
-            "Aubade Rondel",
-            "Marrow"
-          ]
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Perched on a driftwood spar beside Maren at the shingle bend and held its silence."
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "saddling the mare and crossing on the chain ferry"
+        "hoursPassed": 1,
+        "why": "the crossing and the ride down the shingle track to the water"
       },
       "moveTo": {
         "location": "The Far Landing Of The Chain Ferry",
-        "why": "crossed on the chain ferry with Aubade"
+        "why": "crossed on the flat and rode down the middle track to the shingle bend"
       },
-      "placeUpdates": [],
-      "codexUpdates": [],
       "sceneEnded": false,
       "_order": "scene",
       "_tags": {
@@ -540,40 +492,42 @@
       }
     },
     "sceneState": {
-      "setting": "On the chain-ferry flat, mid-crossing in light rain, morning. The far landing and its net-lofts are drawing near across grey water; the mare stands braced on the wet boards with Maren at her head.",
+      "setting": "On the shingle bank at the water end of the far landing's middle track, morning, light drizzle, grey water ten paces off and reeds behind. The chain ferry is swinging back toward the near side.",
       "room": null,
       "npcsPresent": [
         {
-          "name": "Aubade Rondel",
-          "state": "cranking the winch, working the chain link by link toward the far apron"
-        },
-        {
           "name": "Marrow",
-          "state": "perched on the flat's rail, watching the far shore"
+          "state": "perched on a spar of driftwood beside Maren, silent and watching the water"
         },
         {
           "name": "the grey mare",
-          "state": "saddled, braced against the sway, Maren's palm on her cheek"
+          "state": "reins looped over a stump, standing quietly in the drizzle"
+        },
+        {
+          "name": "Aubade Rondel",
+          "state": "on the chain ferry flat, cranking back toward the near apron"
         }
       ],
       "objects": [
-        "the chain, rising and dripping with each link",
-        "the saddled grey mare",
-        "Maren's folded page against her thigh",
-        "the winch-post and the ferry's wet boards"
+        "the flat stone Maren sits on",
+        "the driftwood spar",
+        "the folded page against Maren's thigh",
+        "the empty lamp-bracket on the apron post",
+        "the net-loft lamp burning in a window behind"
       ],
       "threads": [
         "Maren will hang the lamp if she wants company at the water; otherwise nobody comes",
+        "The thin place is turned toward Maren and has not yet been answered",
         "Merrin, Sol and Motet are left alone with the cord on the Brine Stair sill"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 12,
-    "hour": 9,
+    "hour": 10,
     "realAnchor": null,
     "part": 0.75
   },
@@ -921,14 +875,14 @@
         "s2"
       ],
       "progress": [
-        "Maren returned to Merrin Tallow's loft with bread, asking nothing; Merrin drew the curtain and let herself be seen.",
         "Maren answered Merrin Tallow face-on, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear her name again.",
         "Maren asked Merrin Tallow about the quiet after the thin place, written and face-on; Merrin answered, the first time anyone has asked it of her.",
         "Maren told Merrin Tallow of the count Sol and Motet keep, stopped at the fourth band; Merrin said she had counted on past where it was safe, because somebody had to.",
         "Merrin Tallow chose to walk to the Brine Stair with Maren, to bring her own word to Sol and Motet in person.",
         "Maren brought Merrin Tallow to the Brine Stair and introduced her to Sol and Motet by name, then kept quiet on the sill.",
         "Merrin Tallow has met Sol and Motet at the Brine Stair sill and asked why the count stops at the fourth band.",
-        "Maren has set out across the chain ferry to the far landing to sit by the water alone and let the thin place speak, with Aubade's word that he will come only if she hangs the lamp."
+        "Maren has set out across the chain ferry to the far landing to sit by the water alone and let the thin place speak, with Aubade's word that he will come only if she hangs the lamp.",
+        "Maren crossed to the far landing and settled at the shingle bend to let the thin place speak, Aubade left behind on the near side unless she hangs the lamp."
       ],
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
@@ -2030,7 +1984,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d9] Agreed to pay four coin now and a bowl and bread on completion for a drawn map of the washed shingle track; will cross with Maren to see it.",
         "[d9] Walked the shingle track with Maren, probing the footing, and paid her the four coin; the bowl and bread wait at the near apron.",
         "[d9] Took his four coin back without argument, hauled Maren across with the turn of the tide, and had the bowl and bread ready on the crate.",
         "[d11] Agreed to ferry Maren and the mare across again without a fare, once he heard the word was for Dellan Rook's sister.",
@@ -2039,7 +1992,8 @@
         "[d11] Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of her on the strand road, and held the ramp as they landed.",
         "[d11] Swinging the flat round for the near apron, still waiting on the chain.",
         "[d11] Took Verity across gently at Maren's asking and said nothing about it.",
-        "[d12] Heard Maren say she means to sit alone by the water and hang the lamp only if she wants company; agreed to come only on the lamp and ferried her over."
+        "[d12] Heard Maren say she means to sit alone by the water and hang the lamp only if she wants company; agreed to come only on the lamp and ferried her over.",
+        "[d12] Ferried Maren and the mare to the far landing and swung the flat back toward the near side, leaving her alone by the water as agreed."
       ],
       "knownFacts": [
         "Ysenkar asked what hour the tide turns at the shingle bend where the strand road comes closest to the water",
@@ -2065,7 +2019,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 12
       },
-      "met": 26,
+      "met": 27,
       "regard": {
         "days": [
           4,
@@ -5526,7 +5480,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 27,
+    "turnsSinceOffer": 28,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -12112,18 +12066,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 17.082119296452703,
-    "risky": 0.42735505150306796,
-    "social": 39.62141474971901,
-    "cautious": 12.087269674794227,
-    "strategic": 2.7769778408518184,
-    "generous": 15.911485232780851,
-    "craft": 1.0450457879304675,
-    "carousing": 0.015720981600854115,
-    "patient": 1.3489059692567953,
-    "devotion": 0.04824005086723273,
-    "amorous": 1.1795110345478008,
-    "physical": 0.0491529138093712
+    "cerebral": 16.655066314041385,
+    "risky": 0.41667117521549124,
+    "social": 38.63087938097603,
+    "cautious": 12.785087932924371,
+    "strategic": 2.707553394830523,
+    "generous": 15.51369810196133,
+    "craft": 1.0189196432322059,
+    "carousing": 0.015327957060832762,
+    "patient": 1.3151833200253753,
+    "devotion": 0.04703404959555191,
+    "amorous": 1.1500232586841057,
+    "physical": 0.04792409096413692
   },
   "aptitudes": [
     "silver_tongue",
@@ -12135,7 +12089,7 @@
     "stalwart",
     "peacemaker"
   ],
-  "actionCount": 252,
+  "actionCount": 253,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12421,8 +12375,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797596511396,
-  "rev": 1149,
+  "updatedAt": 1797596539268,
+  "rev": 1150,
   "corrections": [
     {
       "kind": "purse",
@@ -17065,13 +17019,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-18T04:23:46.013Z",
-      "lastAt": "2026-12-18T12:21:48.598Z",
+      "lastAt": "2026-12-18T12:22:18.911Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 19
+      "beats": 20
     }
   ],
-  "_sincePair": 59,
+  "_sincePair": 60,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -17080,30 +17034,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Keep mending until the light is gone, and leave when the net is done without a word to Merrin",
-      "summary": "Maren mended net in Merrin Tallow's back room until the light went, left without a word to her, and was told by Dorrin that Merrin will want to know who did it, but not tonight.",
-      "narration": "You work the shuttle through the black cord, knot after knot, while the window at the far end goes from grey to the colour of wet slate. The stove ticks. Dorrin moves between the float-lines with her own shuttle, and twice you feel her glance rest on your hands and move off again. Merrin does not turn from the window. Near the end, her head tilts toward the sound of your shuttle, and it stays tilted until the last knot is pulled tight.\n\nYou bite off the cord and lay the mended net across the heap by the stove, folded square. The bowl of broth by your knee has long gone cold, and you drink it down anyway. You say nothing to Merrin. You lift your pack and notebook, shut, and Marrow shifts on the rafter above you. Dorrin comes to the door with you, looks at the folded net, runs a thumb along one seam, and finds nothing to correct. \"She'll want to know who did it,\" she says, low. \"Not tonight.\"\n\nOn the stair the tar kettles have gone dull, and the quarter smells of fish-scale and wet pitch. Behind you the plank door shuts, and the hook-latch drops. Down the stair and across the quarter, the grey mare is waiting at the horse yard for first light.",
-      "at": "2026-12-18T06:24:23.921Z",
-      "day": 11,
-      "names": [
-        {
-          "k": "p",
-          "id": "merrin-tallows-sister",
-          "name": "Dorrin Tallow Haske",
-          "said": "Dorrin",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "merrin-tallow",
-          "name": "Merrin Tallow",
-          "said": "Merrin",
-          "card": "npc"
-        }
-      ],
-      "over": "The Far Landing Of The Chain Ferry"
-    },
     {
       "player": "I go down to the horse yard, see that the grey mare has water and hay, and sleep in the straw beside her until first light, with Marrow on the beam above us.",
       "summary": "Maren watered and fed the grey mare at the horse yard and slept in the straw beside her until first light, with Marrow on the beam above.",
@@ -17279,16 +17209,16 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 254,
-    "choices": 253,
+    "sceneSummary": 255,
+    "choices": 254,
     "characterDeltas": 219,
-    "scene": 253,
-    "npcUpdates": 223,
+    "scene": 254,
+    "npcUpdates": 224,
     "codexUpdates": 118,
     "placeUpdates": 54,
-    "timeOps": 225,
-    "sceneEnded": 227,
-    "questUpdates": 95,
+    "timeOps": 226,
+    "sceneEnded": 228,
+    "questUpdates": 96,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
@@ -17298,13 +17228,13 @@
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 9,
-    "moveTo": 40,
+    "moveTo": 41,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 207,
+    "_tags": 208,
     "ledgerEvents": 7,
     "_beats": 22,
-    "_order": 203,
+    "_order": 204,
     "names": 157,
     "debtOps": 1,
     "threadOps": 41,
@@ -17315,7 +17245,7 @@
     "narration_full": 1,
     "_drains": 2
   },
-  "_opTurns": 254,
+  "_opTurns": 255,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-18T04:23:46.832Z",
@@ -17426,10 +17356,10 @@
   },
   "skillUses": {
     "persuade": 60,
-    "careful": 112,
+    "careful": 113,
     "study": 78,
     "scout": 25,
-    "travel": 61,
+    "travel": 62,
     "help": 52,
     "rapport": 41,
     "craft": 6,
@@ -17811,7 +17741,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 257,
+    "read": 258,
     "found": 2,
     "last": [
       {
@@ -18144,15 +18074,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
-  "_safeFor": 2,
+  "_ideaAgo": 1,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 234,
-    "choices": 883,
-    "fitting": 581,
-    "hardestFits": 188,
-    "hard": 187,
-    "withCompany": 234,
+    "turns": 235,
+    "choices": 887,
+    "fitting": 584,
+    "hardestFits": 189,
+    "hard": 188,
+    "withCompany": 235,
     "theirs": 54,
     "reach": 6,
     "against": 8,
@@ -20318,14 +20248,6 @@
   ],
   "_nameTags": [
     {
-      "tagged": 0,
-      "said": 1,
-      "bad": 0,
-      "bare": [
-        "Motet"
-      ]
-    },
-    {
       "tagged": 5,
       "said": 5,
       "bad": 0
@@ -20617,6 +20539,14 @@
       "bare": [
         "Aubade"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Aubade"
+      ]
     }
   ],
   "_orderTrial": {
@@ -20653,13 +20583,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 39,
-        "costed": 38,
-        "plain": 310822,
+        "turns": 40,
+        "costed": 39,
+        "plain": 319092,
         "kept": 918433,
         "checked": 38,
-        "read": 2328753,
-        "midCosted": 29,
+        "read": 2414156,
+        "midCosted": 30,
         "money": 1,
         "midKept": 147332
       }
@@ -23835,11 +23765,23 @@
       "on": true,
       "seen": 12,
       "is": "mood"
+    },
+    {
+      "id": "m109",
+      "ask": "The thin place is turned toward Maren and has not yet been answered",
+      "asks": [
+        "The thin place is turned toward Maren and has not yet been answered"
+      ],
+      "day": 12,
+      "beats": 0,
+      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "on": true,
+      "seen": 12
     }
   ],
-  "_caseNo": 108,
+  "_caseNo": 109,
   "_wordsTold": {
-    "tellings": 203,
+    "tellings": 204,
     "said": 11,
     "bare": 11,
     "words": {
@@ -24404,7 +24346,7 @@
     },
     "unasked": 6
   },
-  "syncedAt": 1797596436243,
+  "syncedAt": 1797596511396,
   "_opLedger": {
     "threadOps": {
       "applied": 45,
@@ -24436,7 +24378,7 @@
         "n": 2
       }
     },
-    "n": 194,
+    "n": 195,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 198,
     "asked": 192,
@@ -25083,14 +25025,6 @@
   },
   "_placeNames": [
     {
-      "ok": 1,
-      "fixed": 0,
-      "flag": 1,
-      "odd": [
-        "Wellspring"
-      ]
-    },
-    {
       "ok": 0,
       "fixed": 0,
       "flag": 1,
@@ -25233,6 +25167,11 @@
       "odd": [
         "the far bank of the chain ferry"
       ]
+    },
+    {
+      "ok": 1,
+      "fixed": 0,
+      "flag": 0
     }
   ],
   "chronicleCache": {
@@ -25332,7 +25271,7 @@
       }
     }
   },
-  "_lastToldAt": 1797596508414,
+  "_lastToldAt": 1797596538705,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -25352,7 +25291,7 @@
   "hungers": {},
   "hungersReadDay": 171,
   "plotBoard": {
-    "beat": 19,
+    "beat": 20,
     "seen": {
       "arc:maren-tollaway_2_personal_arc": {
         "sig": "q2|2",
@@ -25426,7 +25365,7 @@
       }
     },
     "swirl": {
-      "n": 0,
+      "n": 1,
       "place": "gen-the-far-landing-of-the-chain-ferry",
       "with": "aubade rondel|marrow|the grey mare"
     },
@@ -25445,10 +25384,6 @@
       "promise:due-22"
     ],
     "weights": [
-      {
-        "at": 8,
-        "w": "ordinary"
-      },
       {
         "at": 9,
         "w": "ordinary"
@@ -25492,12 +25427,14 @@
       {
         "at": 19,
         "w": "ordinary"
+      },
+      {
+        "at": 20,
+        "w": "ordinary"
       }
     ],
-    "moved": [
-      "closed: thread:m106"
-    ],
-    "at": "2026-12-18T12:21:48.910Z",
+    "moved": [],
+    "at": "2026-12-18T12:22:19.267Z",
     "ledger": [
       {
         "at": 4,
@@ -25530,11 +25467,5 @@
   ],
   "aurasOff": {
     "marrow": true
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

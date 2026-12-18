@@ -1877,6 +1877,8 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .ground-row-neutral { opacity: 0.65; }
 /* Aevi's ground tag (COPY_ground_tag_fight_menu): which way and how much, on a craft row — the same words on the wheel */
 .sb-ground { font-family: var(--font-ui); font-size: 11px; padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; white-space: nowrap; margin-left: 6px; }
+/* Aevi's F431: "up early · no read" had no style of its own, so it ran on in the move's bold type, hard against the chip before it */
+.sb-guard-early { display: inline-block; font-family: var(--font-ui); font-size: 11px; font-weight: 400; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); color: var(--ink-dim); white-space: nowrap; margin: 2px 0 0 6px; cursor: help; }
 .sb-ground-bad { color: var(--bad, #c46); }
 .sb-ground-warn { color: var(--warn, #c9913a); }
 .sb-ground-hold { color: var(--muted, #8a8f84); }

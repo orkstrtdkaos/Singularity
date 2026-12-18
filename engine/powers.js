@@ -544,7 +544,7 @@ export function powerPass(character, { content = null, rules = null, day = null 
           text: (g => how === "quest"
             ? `${p.name || p.id} ${g.is} stronger than ${g.it} ${g.was} — ${took} more under ${g.it === "it" ? "it" : "them"}, their champion home from the grey road.`
             : `${p.name || p.id} ${g.is} stronger than ${g.it} ${g.was} — ${took} more under ${g.it === "it" ? "it" : "them"}.`)(they(p.name || p.id)),
-          section: "world", powerId: p.id, grew: took });
+          section: "world", powerId: p.id, grew: took, home: "power" });   // CCODE-1140: a power's own business, told to its mind
       }
     } else if ((Number(s.losses) || 0) >= lossPer) {
       s.losses = 0;
@@ -566,7 +566,7 @@ export function powerPass(character, { content = null, rules = null, day = null 
           text: (g => !by ? `${p.name || p.id} ${g.has} lost people ${g.it} will not get back — ${took} of them, to a quarrel of ${g.its} own.`
             : how === "crusade" ? `${p.name || p.id} ${g.has} lost people ${g.it} will not get back — ${took} of them, to ${whoseName(by)} crusade.`
             : `${p.name || p.id} ${g.has} lost people ${g.it} will not get back — ${took} of them, to ${g.its} feud with ${by}.`)(they(p.name || p.id)),
-          section: "world", powerId: p.id, shrank: took });
+          section: "world", powerId: p.id, shrank: took, home: "power", tellNear: true, locationId: p.seat || null });   // CCODE-1140: news where the player is, its own business elsewhere
       }
     }
   };

@@ -55,6 +55,7 @@ import { bandDialsOf } from "./melee.js";                                    // 
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
 import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
 import { ARCS_FILE, engineOn, worldStageOf, wholeState, addPushes, newPushes, forecast } from "./worldengine.js";   // CCODE-1139: one offstage world engine; the arcs first
+import { tellNews, latelyOf, wasOrdinary } from "./newshome.js";   // CCODE-1140: every line of news goes where it belongs
 import { settleMissions, missionNews, closeGatherings, gatheringNews, invitedTo } from "./powerminds.js";   // CCODE-1119: and the gatherings   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
 import { INVITES_PATH, mergeInvitation, answerInto, applyAnswers, answerMeetInto, leftMeetInto } from "./invitations.js";   // CCODE-360: an invitation carried by someone you both know
@@ -552,7 +553,7 @@ const SECTION_IDS = new Set(NEWS_SECTIONS.map(s => s.id));
 
 // SNG-400 §1 · SNG-431 §3 adds the clash trio: a fight the player can see and cannot open is the whole of
 // "0 of 20 news items carry ids", and `winnerId`/`loserId`/`outcome` are what make one openable.
-const NEWS_FACTS = ["kind", "victimId", "killerId", "winnerId", "loserId", "outcome", "figureId",
+const NEWS_FACTS = ["home", "holdId", "holdName", "tellClose", "tellNear", "powerId", "kind", "victimId", "killerId", "winnerId", "loserId", "outcome", "figureId",
                     "abilityId", "locationId", "regionId", "arcId", "strike",
                     "eventId", "whoId", "placedBy", "communityId"];   // SNG-596: `strike` = quiet | crusade · CCODE-398: who/what it is about, and how it was placed
 
@@ -785,7 +786,7 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
         present: peoplePresentAt(loc.id, { registry: character?.npcRegistry || {}, npcs: content?.npcs || {} }),
         aura: holdingMeaningAura(character, loc.id, holdCfg) }) || 0) : 0 });
     if (st && grew) st.grew = grew;
-    for (const t of storeNews(h, st)) news.push(t);
+    { const told = storeNews(h, st); for (const t of told) news.push(told.book?.has(t) ? { text: t, section: "yours", home: "hold", holdId: h.id, holdName: h.name || h.id } : t); }   // CCODE-1140: its ordinary trade goes in its book
     // ⛔ SNG-641 §1 (C13, CORRECTED) — A RAID THAT FINISHED A POWER IS A DEED AGAINST WHATEVER IT WAS CARRYING.
     // Erik's R40b.2 has a Sovereign's supply DERIVED from its arc's stage, so there is no counter to lower: the
     // deed pushes the stage BACK and the supply follows. ⛑ This is the only reachable "broken" the game has —
@@ -998,7 +999,7 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   const grown = [];
   for (const [id, n] of Object.entries(character?.npcRegistry || {})) {
     if (!n || typeof n !== "object" || String(id).startsWith("companion-")) continue;
-    for (const c of commitGrowth(n, content?.abilities || {}, { day: currentDay, cfg: content?.rules?.npcStanding || {} })) grown.push({ text: `${n.name || id} has taken up ${c.name || c.id} — the story showed it, and now it is theirs.` });
+    for (const c of commitGrowth(n, content?.abilities || {}, { day: currentDay, cfg: content?.rules?.npcStanding || {} })) grown.push({ text: `${n.name || id} has taken up ${c.name || c.id} — the story showed it, and now it is theirs.`, home: "person", whoId: id, tellClose: true });
   }
   // ⚠️ THE POWERS’ NEWS IS CAPPED AT TWO A PASS. Eleven forces each doing something every day would bury
   // everything else a player needs to read — and only the rows that CHANGED something are emitted at all
@@ -1060,8 +1061,7 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
     const place446 = early.length ? placeBagOf(ws, character, content) : null;
     const stamped = early.map(n => stampNews(n, { day: currentDay, worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), place: place446 }));
     if (stamped.length) {
-      ws.news = [...(ws.news || []), ...stamped].slice(-NEWS_CAP);
-      ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+      tellHere(character, stamped, content);
     }
     return { ticked: delegated.moved + holdings358.moved + debtsPass.moved + grown.length > 0, news: stamped };
   }
@@ -1190,8 +1190,7 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
     const wd = absoluteWorldDay();
     const place398 = placeBagOf(ws, character, content);   // CCODE-398
     const stamped = news.map(n => stampNews(n, { day: currentDay, worldDay: wd, place: place398 })); // SNG-211: delegated-work outcomes are real, not ambient · SNG-364: the source assigns the section
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped, content);
     return { ticked: true, news: stamped };
   }
   return { ticked: true, news: [] };
@@ -1241,8 +1240,7 @@ export async function runGenerationTurn({ character, content, now = Date.now(), 
   if (news.length) {
     const place398 = placeBagOf(ws, character, content);   // CCODE-398
     const stamped = news.map(t => stampNews(t, { day: ws.lastTickDay ?? null, worldDay: absoluteWorldDay(now), section: "world", clamp: 400, place: place398 })); // SNG-211: an arc surfacing/resolving is a real event
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped, content);
   }
   return { news };
 }
@@ -1552,8 +1550,7 @@ export async function syncSharedWorld({ character, content, profile = null }) { 
     // each item carries its OWN absolute world-day (a cross-character event keeps the date it
     // actually happened; a local merge stamps now) — so the shared calendar stays coherent.
     const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay, worldDay: absoluteWorldDay(), section: "world", place: placeBagOf(ws, character, content) }));   // CCODE-398: placed // SNG-211: a cross-character arc move is a real event · SNG-364: sectioned at the source
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped, content);
   }
   return { synced: true, news: news.map(n => n.text) };
 }
@@ -1697,8 +1694,7 @@ export async function syncTrades({ character, now = Date.now(), economy = null }
   if (ws && news.length) {
     ws.news = ws.news || []; ws.unseenNews = ws.unseenNews || [];
     const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay, worldDay, section: "yours" }));
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...ws.unseenNews, ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped);
   }
   return { synced: true, store, news };
 }
@@ -1716,8 +1712,7 @@ export async function syncInvitations({ character } = {}) {
     const ws = character.worldState;
     if (lines.length && ws) {
       const stamped = lines.map(text => stampNews({ text, worldDay: wd }, { day: ws.lastTickDay, worldDay: wd, section: "elsewhere" }));
-      ws.news = [...(ws.news || []), ...stamped].slice(-NEWS_CAP);
-      ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+      tellHere(character, stamped);
     }
     return { synced: true, store, news: lines };
   } catch (err) {
@@ -1877,8 +1872,7 @@ export async function syncSharedFates({ character, content, publish = true, now 
   if (news.length) {
     ws.news = ws.news || []; ws.unseenNews = ws.unseenNews || [];
     const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay, worldDay, section: "world", place: placeBagOf(ws, character, content) }));   // CCODE-398: placed
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...ws.unseenNews, ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped, content);
   }
   return { synced: true, adopted, published, joined, peopleAdded, lived, news };
 }
@@ -1960,8 +1954,7 @@ export async function syncHeld({ character, viewer = {}, rating = null, store = 
   if (news.length) {
     ws.news = ws.news || []; ws.unseenNews = ws.unseenNews || [];
     const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay, worldDay, section: "yours" }));
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...ws.unseenNews, ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped);
   }
   return { synced: true, sent: out.rows.length + out.ends.length, news, elsewhere };
 }
@@ -2274,8 +2267,7 @@ export function resolvePlayerStrike(character, op = {}, { worldDay = null, conte
   const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay ?? null, worldDay, place: placeBagOf(ws, character, content) }));   // CCODE-398: placed
   if (stamped.length) {
     ws.news = ws.news || [];
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);   // the one stamper, the one writer's shape (smoke 431/3)
-    ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped, content);   // the one stamper, the one writer's shape (smoke 431/3)
   }
   return { ok: true, outcome, told, news: stamped };
 }
@@ -3647,8 +3639,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     // path the world-tick actually takes, which is why Aevi measured 0 of 20.
     if (news.length) {
       const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay ?? null, worldDay: n.worldDay, place: placeBagOf(ws, character, content) }));   // CCODE-398: placed
-      ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-      ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+      tellHere(character, stamped, content);
     }
     return news;
   }
@@ -4319,11 +4310,11 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
       const voice = newsVoiceOf(content);
       for (const b of personalBeats.slice(0, 3)) {
         const line = fragmentLine({ templates: voice.fragments, name: b.name, frag: b.pursuit, place: voice.place(b.locationId) });
-        news.push({ text: line || `${b.name} ${b.pursuit}`, worldDay: currentWorldDay, tier: "murmur", locationId: b.locationId || null });   // CCODE-367: placed
+        news.push({ text: line || `${b.name} ${b.pursuit}`, worldDay: currentWorldDay, tier: "murmur", locationId: b.locationId || null, home: "person", figureId: b.id || null });   // CCODE-367: placed · CCODE-1140: theirs to know
       }
     }
     for (const n of neglectedLives.slice(0, 2)) {
-      news.push({ text: `${n.name} has not been seen at home in a long while — whatever is happening has all of them.`, worldDay: currentWorldDay, tier: "murmur", locationId: n.locationId || null });   // CCODE-367: at the home they left
+      news.push({ text: `${n.name} has not been seen at home in a long while — whatever is happening has all of them.`, worldDay: currentWorldDay, tier: "murmur", locationId: n.locationId || null, home: "person", figureId: n.id || null });   // CCODE-367: at the home they left
     }
 
     // SNG-269/2c — WHO ROSE. Erik: "the ones that stay the longest are the true legends." Run after the
@@ -4516,7 +4507,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
           : hard ? `${s.name || "Someone"} has dug in over ${nameOfArc(hard.arcId)}.`
           : let_go ? `${s.name || "Someone"} has stopped spending themselves on ${nameOfArc(let_go.arcId)}.` : null;
         // ⛔ CCODE-398: the figure is right here and the line went out unplaced — 3 of every tick's vacancy murmurs, on every save
-        if (line) news.push({ text: line, worldDay: currentWorldDay, tier: "murmur", figureId: s.id || null, arcId: (got || hard || let_go)?.arcId || null });
+        if (line) news.push({ text: line, worldDay: currentWorldDay, tier: "murmur", figureId: s.id || null, arcId: (got || hard || let_go)?.arcId || null, home: "arc" });
       }
     }
     ws.arcStandings = { risen, fallen };
@@ -4538,12 +4529,13 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
       if (named) { r.title = named.title; (ws.figureTitles ||= {})[r.id] = named; }
       const line = `${r.name || "Someone"}${named ? `, ${named.title},` : ""} is called ${r.to} this season — ${r.why}.`;
       news.push({ text: r.causedByPlayer ? `${line} You are why.` : line,
-        worldDay: currentWorldDay, tier: "event", causedByPlayer: !!r.causedByPlayer });
+        worldDay: currentWorldDay, tier: "event", causedByPlayer: !!r.causedByPlayer, figureId: r.id || null,
+        ...(r.causedByPlayer || ["legendary", "mythic"].includes(String(r.to)) ? {} : { home: "person", tellClose: true }) });   // CCODE-1140: a new legend is news; a rung below it is theirs
     }
     // And the inverse is the sharper one. Aevi: "Nobody stood over him."
     for (const f of fallen) {
       news.push({ text: `${f.name || "Someone"} is not spoken of as ${f.from} any more. They stopped holding anything.`,
-        worldDay: currentWorldDay, tier: "event" });
+        worldDay: currentWorldDay, tier: "event", figureId: f.id || null, home: "person", tellClose: true });
     }
 
     // SNG-269/2b — THE WORLD REFILLS ITSELF. Aevi (Gap 2): "the roster never grows — a world simulated
@@ -4806,15 +4798,14 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
       // the real event out of it (§2, GUARD: rank ambient, don't kill it).
       const tier = (fig.source === "legend" || resolved || outcome === "problem") ? "event" : "ambient";
       // ⛔ CCODE-398: the ambient beats were the largest unplaced kind — 30 of 30 across the saves — and the figure is the loop's own
-      if (moved || outcome === "problem") news.push({ text: headline, worldDay: currentWorldDay, tier, figureId: fig.id || null });
+      if (moved || outcome === "problem") news.push({ text: headline, worldDay: currentWorldDay, tier, figureId: fig.id || null, ...(resolved || outcome === "problem" ? {} : { home: "person", tellClose: true }) });   // CCODE-1140: a day like any other is theirs; something finished or gone wrong is news
     }
   } catch (err) { console.warn("[offscreen-gen] skipped:", err.message); return []; }
 
   if (news.length) {
     // SNG-431 §3: the second of the two — see the note at the early return above.
     const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay ?? null, worldDay: n.worldDay, place: placeBagOf(ws, character, content) }));   // CCODE-398: placed
-    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
-    ws.unseenNews = [...(ws.unseenNews || []), ...stamped].slice(-UNSEEN_CAP);
+    tellHere(character, stamped, content);
   }
   return news;
 }
@@ -4872,6 +4863,12 @@ function rankNews(items = [], { maxAmbient = 2, maxTotal = 8 } = {}) {
   return [...events, ...ambient].slice(0, maxTotal); // events fill first; ambient is dropped before any event is
 }
 
+/** ⛔ CCODE-1140 — THE ONE DOOR INTO THE NEWS: a line whose writer gave it a home goes there (`newshome.js`), and the rest is news. `tellNear` lines are news in the player's own region. */
+function tellHere(character, stamped, content = null) {
+  const locs = content?.locations || {}, regionOf = (id) => locs[id]?.regionId || locs[id]?.region || null, here = regionOf(character?.currentLocationId);
+  return tellNews(character, stamped, { news: NEWS_CAP, unseen: UNSEEN_CAP, near: (n) => !!here && (regionOf(n.locationId) || n.regionId) === here });
+}
+
 /** Pull (and clear) news the player hasn't seen — shown once on return to play, ranked by stakes (SNG-211). */
 export function takeUnseenNews(character, opts = {}) {
   const items = character.worldState?.unseenNews || [];
@@ -4917,9 +4914,11 @@ export function logNews(character, items, { now = Date.now() } = {}) {
 }
 
 /** Recent news block for the GM prompt — rumors NPCs might repeat. */
-export function newsForGM(character, { locations = null } = {}) {
-  const news = character.worldState?.news || [];
-  if (!news.length) return null;
+export function newsForGM(character, { locations = null, present = [], worldDay = null } = {}) {
+  // ⛔ CCODE-1140: news only. What somebody in the scene has been about lately is told as theirs, beside it, and so is nobody else's
+  const news = (character.worldState?.news || []).filter(n => !wasOrdinary(n)), about = [];
+  for (const name of present) { const id = Object.entries(character.npcRegistry || {}).find(([, n]) => n?.name === name)?.[0]; for (const l of id ? latelyOf(character.worldState, "person", id, { worldDay, most: 2 }) : []) about.push(`- (${name}, who is here, lately) ${l.text}`); }
+  if (!news.length) return about.length ? about.slice(0, 4).join("\n") : null;
   // ⛔ CCODE-367 — NEAR NEWS IS WHAT A LOCAL REPEATS (Erik: "Nearby events should stand out more"). The last eight as before,
   // plus up to three older ones that happened within a few days' walk, and every near line says so. Without `locations` the
   // block is exactly what it was.
@@ -4934,7 +4933,7 @@ export function newsForGM(character, { locations = null } = {}) {
     const nm = nearOf(n);
     const tag = nm?.near ? (nm.here ? " (here, in this town)" : ` (near here — ${nm.place}, ${nm.days} ${nm.days === 1 ? "day" : "days"}' walk)`) : "";
     return `- [${Number.isFinite(n.worldDay) ? `world-day ${n.worldDay}` : `day ${n.day}`}] ${n.text}${tag}`;
-  }).join("\n");
+  }).concat(about.slice(0, 4)).join("\n");
 }
 
 /** ⛔ CCODE-428 — THE DEFAULT PASS IS THE DICE. SNG-191 §4's inversion stands — the tick asks what PROGRESSED on the work, and an

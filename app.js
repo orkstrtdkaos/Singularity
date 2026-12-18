@@ -163,6 +163,7 @@ import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's mar
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
 import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown, questKey } from "./engine/worldevents.js";
+import { latelyOf, agoShort, wasOrdinary } from "./engine/newshome.js";   // CCODE-1140: every line of news goes where it belongs
 import { engineOn, headsUp, warningFor } from "./engine/worldengine.js";   // CCODE-1139: one offstage world engine
 import { FEED, feedOn, worldDigest, feedFor, newsDayFor, sharedArcStage } from "./engine/worldfeed.js";   // CCODE-1138: every mind is told what is true now
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
@@ -269,7 +270,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.48.1";
+const APP_VERSION = "2.48.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -619,6 +620,12 @@ function creaturesFaced() {
   return [...new Set(Object.values(character?.customEncounters || {}).map(d => d?.creatureId).filter(Boolean))];
 }
 
+/** ⛔ CCODE-1140 (Erik, 12-18: ordinary things "have a better home now"): what somebody, or a power, has been about lately, on their own card instead of in the world's news. */
+function latelyHtml(known) {
+  const ids = [known?.id, known?.codexId].filter(Boolean), day = absoluteWorldDay();
+  const rows = ids.flatMap(id => [...latelyOf(character?.worldState, "person", id, { worldDay: day }), ...latelyOf(character?.worldState, "power", id, { worldDay: day })]).filter((l, i, all) => all.findIndex(x => x.text === l.text) === i);
+  return rows.length ? `<div class="whois-line"><strong>Lately</strong></div>${rows.map(l => `<div class="whois-line">${esc(l.text)} <span class="hint">${esc(agoShort(l.ago))}</span></div>`).join("")}` : "";
+}
 function showWhoIs(known) {
   document.getElementById("help-pop")?.remove();
   const pop = document.createElement("div");
@@ -660,6 +667,7 @@ function showWhoIs(known) {
     <div class="whois-head" style="flex:0 0 auto">${esc(known.label)} <span class="hint">· ${esc(known.kind)}</span></div>
     <div style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch">${whoPortrait}
       <div class="help-short">${known.lines.map(l => `<div class="whois-line">${esc(l)}</div>`).join("")}</div>
+      ${latelyHtml(known)}
       ${/* ⛔ THE GATE IS "DO I HAVE A RECORD OF THEM", NOT WHICH BRANCH OF `whoIs` ANSWERED. Measured in the
            running game: clicking Pell gave a card with `kind: "person"` — the CODEX branch answers before the
            registry one, and it returns no `id` at all — so a `kind === "npc"` guard showed the sheet to exactly
@@ -8849,8 +8857,10 @@ const _newsUi = { filter: "all", shown: 60 };
 function renderNewsTab() {
   const log = newsLogOf(character);
   const NAMES = { world: "The world", yours: "Your work", elsewhere: "Elsewhere" };
-  const FILTERS = [{ id: "all", title: "All" }, ...NEWS_SECTIONS.map(s => ({ id: s.id, title: NAMES[s.id] || s.title })), { id: "update", title: "Updates" }];
-  const fits = (f, n) => f === "all" || (f === "update" ? n?.kind === "update" : n?.kind !== "update" && (n?.section || "world") === f);
+  const FILTERS = [{ id: "all", title: "All" }, ...NEWS_SECTIONS.map(s => ({ id: s.id, title: NAMES[s.id] || s.title })), { id: "everyday", title: "Everyday" }, { id: "update", title: "Updates" }];
+  // CCODE-1140: "All" is the news. The game's updates and the ordinary lines kept from before have their own filters, so nothing is lost and nothing is buried
+  const kindOf = (n) => (n?.kind === "update" ? "update" : wasOrdinary(n) ? "everyday" : "news");
+  const fits = (f, n) => (f === "update" || f === "everyday" ? kindOf(n) === f : kindOf(n) === "news" && (f === "all" || (n?.section || "world") === f));
   // Aevi's F437 (S73): newest first BY WORLD-DAY, as it says above. Told order alone headed the page 171, 170, 171, 170, since a tick tells yesterday's clash after today's word. The sort is stable, so a day keeps its own order
   const dayOf = (n) => (n?.worldDay != null && Number.isFinite(Number(n.worldDay)) ? Number(n.worldDay) : -Infinity);
   const rows = log.filter(n => fits(_newsUi.filter, n)).slice().reverse().sort((a, b) => (dayOf(b) === dayOf(a) ? 0 : dayOf(b) - dayOf(a)));
@@ -9396,7 +9406,7 @@ async function maybeThinkPowers() {
     }
     for (const id of mine) {
       const p = all.find(x => x.id === id), m = ws.powerMinds[id]; if (!p || !m) continue;
-      const { system, user } = thinkAsk(p, m, { all, npcs: CONTENT.npcs || {}, arcs, season, locations: locs, ...(feedOn(CONTENT.rules) ? { feed: feedFor(feed, { ...within(p), most: FEED.power, without: ["arc"] }), stageOf: (a) => sharedArcStage(a, ws) } : {}) });
+      const { system, user } = thinkAsk(p, m, { all, npcs: CONTENT.npcs || {}, arcs, season, locations: locs, ...(feedOn(CONTENT.rules) ? { feed: feedFor(feed, { ...within(p), most: FEED.power, without: ["arc"] }), doings: latelyOf(ws, "power", p.id, { worldDay: day }), stageOf: (a) => sharedArcStage(a, ws) } : {}) });
       try { keepThink(ws.powerMinds, p, readThink(await callClaudeJSON([{ role: "user", content: user }], { task: "power-mind", system, maxTokens: 900 }), p, { known: Object.keys(m.stances || {}), arcs }), { season, day, by, all }); }
       catch (err) { console.warn(`[powers] ${p.name || id} did not think:`, err?.message || err); }   // prose-cap-ok: a console diagnostic
     }
@@ -14028,7 +14038,7 @@ async function peopleStep({ now = false } = {}) {
     const threads = [...(sceneState?.threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")), ...myQuests().filter(q => q.status === "active").map(q => [q.title, q.summary, q.stages?.[q.stageIndex || 0]?.objective].filter(Boolean).join(" "))];
     for (const [i, who] of due.entries()) {   // ⛔ one at a time, and never two in one question: each knows only their own things
       const p = who.person, sheet = npcs[p.id] || {};
-      const r = await askStep(mine, who, { world: feedForPerson(p), drives: drives[p.id] || null, personality: sheet.personality || null, dialWords: CONTENT.rules?.npcStanding?.dialWords || null, ratingLine: ratingLineForGM(tellingCeiling()), turns: [], day: absoluteWorldDay(), today, now: storyHour(), rung: who.rung,
+      const r = await askStep(mine, who, { world: feedForPerson(p), lately: latelyOf(mine.worldState, "person", p.id, { worldDay: absoluteWorldDay() }), drives: drives[p.id] || null, personality: sheet.personality || null, dialWords: CONTENT.rules?.npcStanding?.dialWords || null, ratingLine: ratingLineForGM(tellingCeiling()), turns: [], day: absoluteWorldDay(), today, now: storyHour(), rung: who.rung,
         beside: withMe.includes(p.name), where: CONTENT.locations?.[p.lastSeen?.locationId]?.name || "", known, offers: free.slice(i * 2, i * 2 + 2) });
       if (character !== mine) return asked;
       asked++; if (r.error) console.warn(`[steps] ${r.who}: ${r.error}. They stay on the list.`);
@@ -14112,7 +14122,7 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const digest = worldFeedNow();   // CCODE-1138: one reading of the world for everybody asked
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
-    const { asked, ms, slowest } = await askThem(character, who, (person, i) => ({ words, world: feedForPerson(person, digest), here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
+    const { asked, ms, slowest } = await askThem(character, who, (person, i) => ({ words, world: feedForPerson(person, digest), lately: latelyOf(character.worldState, "person", person.id, { worldDay: absoluteWorldDay() }), here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingHere()].filter(Boolean), degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
       dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), reached: lookedInto?.name && (lookedInto.who === person.id || lookedInto.name === person.name) ? feltLine(lookedInto, character.name) : null, day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) }));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     noteScene(character._mindTrial, { full: who.full.length, short: who.short.length, ms, slowest });
@@ -27607,6 +27617,8 @@ function renderHoldingsTab(manageId = null, tab = null) {
             // what Erik could do nothing about.
             return `<div class="codex-f"><strong style="min-width:110px">Stored</strong> <span>${esc(line)}${w ? ` · worth ~${w} crystal here` : ""}${h.arrears ? ` · ${esc(arrearsSaid(h))} <button class="opt" data-arrears-pay="${esc(h.id)}" title="${esc(`Pay ${h.arrears} against what it owes, out of your own purse`)}">Pay it now: ${esc(priceHere(Number(h.arrears), CONTENT.locations?.[h.locationId]?.regionId || null, CONTENT.rules?.economy || null).label)}</button>` : ""}</span></div>`;
           })()}
+        ${(() => { const b = latelyOf(character.worldState, "hold", h.id, { worldDay: absoluteWorldDay() });   // ⛔ CCODE-1140: its ordinary trade, which used to be news
+          return b.length ? `<div class="codex-f"><strong style="min-width:110px">The book</strong> <span>${b.map(l => `${esc(l.text)} <span class="hint">${esc(agoShort(l.ago))}</span>`).join("<br>")}</span></div>` : ""; })()}
         ${(() => { const v = vaultOf(h); if (!v.length) return ""; const atHold = hereNow()?.id === h.locationId;   // ⛔ CCODE-444: what its vault keeps
           return `<div class="hint hold-has hold-vault"><span class="hold-ctl-label">vault</span>${v.map((it, i) => { const c = chargeOf(it, CONTENT.items || {}); const on = it.active !== false;
             return `<span class="hold-chip vault-chip">${esc(it.customName || it.name)}${it.qty > 1 ? ` ×${it.qty}` : ""}${c ? `<button class="vault-charge ${on ? "on" : ""}" data-vault-charge="${esc(h.id)}" data-index="${i}" aria-pressed="${on}" title="${c > 0 ? "A well: it thickens the ground" : "A sink: it thins the ground"} at this place by ${Math.abs(c)} while it is on. Tap to switch it ${on ? "off" : "on"}.">${c > 0 ? "well" : "sink"} ${on ? "on" : "off"}</button>` : ""}${atHold ? `<button class="hold-chip-x" data-vault-take="${esc(h.id)}" data-index="${i}" title="Take it back into your pack">↩</button>` : ""}</span>`; }).join("")}</div>`; })()}
@@ -30927,7 +30939,7 @@ function warnOfArcTurns() {
 function renderWorldTab() {
   bannerFrom("events");   // CCODE-355: the world tab shows what happened in it
   chrome(worldTabHtml({
-    arcs: arcPeopleView(character, CONTENT, { profile }).map(a => ({ ...a, heads: engineOn(CONTENT.rules) ? arcHeadsUp(a.arcId) : null })),   // CCODE-854: through this viewer's rating lens · CCODE-1139: and what the month's turn will do
+    arcs: arcPeopleView(character, CONTENT, { profile }).map(a => ({ ...a, heads: engineOn(CONTENT.rules) ? arcHeadsUp(a.arcId) : null, lately: latelyOf(character.worldState, "arc", a.arcId, { worldDay: absoluteWorldDay(), most: 3 }) })),   // CCODE-854: through this viewer's rating lens · CCODE-1139: and what the month's turn will do
     foot: worldPeopleFooter(character, CONTENT),
     effects: effectsInPlainWords(arcEffectsNow()),   // SNG-273: what the world is doing, in plain words
     fallen: fallenHtml(fallenOf(character.worldState || {}, worldRoster(character.worldState || {}, CONTENT) || [], deathCardCtx()), { esc }),   // CCODE-962 (§29)

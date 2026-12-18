@@ -43,6 +43,7 @@ export function worldTabHtml({ arcs = [], foot = {}, effects = [], name = "", ta
     ${a.heads ? headsHtml(a.heads) : ""}
     ${side(a.forIt, "pushing it on")}
     ${side(a.againstIt, "holding it back")}
+    ${(a.lately || []).map(l => `<div class="wt-line">${esc(l.text)}${l.ago != null ? ` <span class="hint">${esc(l.ago === 0 ? "today" : l.ago === 1 ? "yesterday" : `${l.ago} days ago`)}</span>` : ""}</div>`).join("")}
     ${!a.movers.length ? `<div class="hint">nobody is spending themselves on this one right now.</div>` : ""}
     ${a.contest?.duels ? `<div class="wt-line">${a.contest.duels} came to blows over it · ${a.contest.worked || 0} quietly got on with it</div>` : ""}
     ${a.casualties.map(c => `<div class="wt-cost">${c.kind === "killed" ? "☠" : "✦"} ${person(c.loser)} ${c.kind === "killed" ? "was killed by" : c.kind === "wounded" ? "was wounded by" : "was checked by"} ${person(c.winner)}</div>`).join("")}

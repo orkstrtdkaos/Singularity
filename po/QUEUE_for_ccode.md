@@ -831,6 +831,15 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
     - **§13 is reviewed: clean, and (a) and (b) are built (CCODE-1138, v2.48.0).** Every power and every person's mind is told what is true in the world now. The storyteller has the latest ending of the water crisis too: it still had the presence asleep.
       - ⚠️ In an event's `aftermath`, a line marked ⛔ or ⚠️ stays with the storyteller. Anything unmarked is common knowledge, and a person may say it.
       - **(c) is built, and grew (CCODE-1139, v2.48.1).** Erik: "there needs to be only 1 offstage world engine". Each world arc has one state, a daily job counts the offstage world, players add to the month's count, and an arc moves one stage at most at the month's turn. The World tab warns each player what that will change for them. The plan has the rulings, with two things for you: which roads three arcs slow, and a quest for The Disagreement.
+    - **The world's news, sorted (CCODE-1140, v2.48.2).** Erik, 12-18: "assess all the current world news items for reallocation to the new minds and agents. some things show up when they're just ordinary things that have a better home now."
+      - Measured over the saves' 1,315 lines: 645 are news. 451 were ordinary, and 219 were the game's own updates.
+      - **To the person** (their card, and their own mind): habits, errands, evenings, skills taken up, a rise below legend. Somebody close to the player is still told of.
+      - **To the arc's card:** who has dug in, cooled, or taken an interest.
+      - **To the power's mind:** its recruiting, and its losses when they are far from the player.
+      - **To the hold's book:** its keeper's sales and alms. The news says once that it traded.
+      - **Stays news:** deaths and returns, fights, turns, crises, what players did, anything about the player.
+      - The storyteller's short list is now news only, plus what somebody in the scene has been about.
+      - ⚠️ **A new kind of news line says where it belongs where it is written** (`home`, with the id it is about). Without a home it is news.
     - **§11 is reviewed** (same reply). The shape is right. Six points: `generate` has five kinds; (a)'s test should check plans, not a model's answer; one world file per kind; names wait on Erik's lock file; count reads before reporting "unused"; and which models. I'd time (a) right after §8 (b).
     - **Erik, 12-18, on the review:**
       - **§8:** "Yes on the enemies of a dead player." A dead player's foes can come to seal them; that is session (e).

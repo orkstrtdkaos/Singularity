@@ -2068,7 +2068,7 @@ export function tickStore(character, holding, { cfg = null, economy = null, regi
 export function storeNews(holding, st) {
   if (!holding || !st) return [];
   const where = holding.name || holding.id;
-  const lines = [];
+  const lines = [], ordinary = (t) => { (lines.book ||= new Set()).add(t); lines.push(t); };   // CCODE-1140: a line in the hold's book, not the news
   // ✅ R46a: three endings, and they do not read alike
   if (st.raid) {
     const r = st.raid;
@@ -2094,7 +2094,7 @@ export function storeNews(holding, st) {
   // the purse with no line — while three crystal of alms had one.
   if (st.keeperSold && Object.keys(st.keeperSold.goods || {}).length) {
     const sold = Object.entries(st.keeperSold.goods).map(([g, n]) => `${n} ${String(g).replace(/_/g, " ")}`).join(", ");
-    lines.push(`${where}'s keeper sold ${sold} for ${st.keeperSold.said || `${st.keeperSold.crystal} crystal`}.`);
+    ordinary(`${where}'s keeper sold ${sold} for ${st.keeperSold.said || `${st.keeperSold.crystal} crystal`}.`);
   }
   // ✅ SNG-663 §2d — the stall fee, AFTER the sale it was charged on. ⚠️ Only when there is something to say: a market
   // nobody holds is not news, and a waiver is said ONCE rather than every pass.
@@ -2104,7 +2104,7 @@ export function storeNews(holding, st) {
   else if (st.marketFee?.fee > 0) lines.push(`${st.marketFee.line || `${st.marketFee.fee} to ${st.marketFee.powerName} for the stall.`}${st.marketFee.paid ? "" : " — unpaid, and it is owed."}`);
   else if (st.marketFee?.waived && !holding.marketWaiverSaid) { lines.push(`${st.marketFee.powerName} waives the stall fee for you now.`); holding.marketWaiverSaid = true; }
   if (st.marketFee && !st.marketFee.waived && holding.marketWaiverSaid) delete holding.marketWaiverSaid;
-  if (st.pilgrims) lines.push(`${st.pilgrimsSaid || `${st.pilgrims} crystal`} left at ${where} by those who came to it.`);
+  if (st.pilgrims) ordinary(`${st.pilgrimsSaid || `${st.pilgrims} crystal`} left at ${where} by those who came to it.`);
   if (Array.isArray(st.yields) && st.yields.length > 1) { /* several goods — the store line on the tab says which */ }
   if (st.grew) lines.push(`${where} has come up to ${holding.condition}${st.grew.keeper ? ` under ${st.grew.keeper}` : ""}.`);
   // ✅ AEVI item 12(a) — AND WHEN IT PAYS ITS DEBT DOWN, because a number that moves in silence is the same problem as

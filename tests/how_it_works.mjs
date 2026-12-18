@@ -20679,7 +20679,7 @@ console.log("\n── §255 · near news stands out, and a community is not a to
   check("§255: ⛔ the play screen puts near news first in each section with a chip saying how near, and the murmurs that knew their place keep it",
     // CCODE-439: the renderer is shared with the log, which keeps its own order — the flash still puts the near first
     /const items = \(list\) => (?:deathsFirst\()?\(keepOrder \? list : nearFirst\(list, nearOpts367\)\)/.test(A255) && /const body = told\.length \? newsBodyHtml\(told\) : "";/.test(A255) && /news-near-chip/.test(A255)
-    && /tier: "murmur", locationId: b\.locationId \|\| null \}\)/.test(src255) && /tier: "murmur", locationId: n\.locationId \|\| null \}\)/.test(src255));
+    && /tier: "murmur", locationId: b\.locationId \|\| null[,} ]/.test(src255) && /tier: "murmur", locationId: n\.locationId \|\| null[,} ]/.test(src255));   // CCODE-1140: and whose it is
 }
 
 // ⛔ CCODE-369 (Erik, 2026-09-16) — "Yes, a home is a different type than a hold... but it could BECOME a hold. to start with it's a
@@ -25353,7 +25353,8 @@ console.log("\n── §318 · the news, kept — every line taken to be shown g
   const S318 = rd("engine/worldtick.js").replace(/\r\n/g, "\n");
   const unseenWrites = S318.split("\n").filter(l => /unseenNews = \[\.\.\./.test(l));   // the writes that append — not the one that empties it
   check("§318: ⛔ nothing is dropped before it is shown — what waits has its own cap (60), not the GM's twenty; the log keeps the last 250",
-    unseenWrites.length >= 9 && unseenWrites.every(l => /\.slice\(-UNSEEN_CAP\)/.test(l)) && /const UNSEEN_CAP = 60;/.test(S318)   /* the RULE is every writer capped; CCODE-446's early return is the tenth */
+    // CCODE-1140: the writers go through one door, `tellHere`, which hands it both caps; whatever still writes by hand keeps its own
+    (S318.match(/tellHere\(character, stamped/g) || []).length >= 9 && /unseen: UNSEEN_CAP,/.test(S318) && /ws\.unseenNews = \[[^\n]*\.slice\(-unseen\)/.test(rd("engine/newshome.js")) && unseenWrites.every(l => /\.slice\(-UNSEEN_CAP\)/.test(l)) && /const UNSEEN_CAP = 60;/.test(S318)   /* the RULE is every writer capped; CCODE-446's early return is the tenth */
     && WT318.NEWS_LOG_CAP === 250 && WT318.newsLogOf(big).length === 250 && WT318.newsLogOf(big)[0].text === "line 30");
   const A318 = rd("app.js").replace(/\r\n/g, "\n").split("\n").filter(l => !/^\s*\/\//.test(l)).join("\n");
   check("§318: ⛑ a 📰 News tab on the character: newest first by world-day, filtered by whose it is, rendered by the SAME function the flash uses, with a fight still opening",
@@ -50720,6 +50721,52 @@ console.log("\n── §774 · one offstage world engine: the arcs (CCODE-1139) 
   const yml = rd(".github/workflows/world_engine.yml"), job = rd("scripts/world_engine.mjs"), tick = rd("engine/worldtick.js").replace(/\r\n/g, "\n"), state = rj("world/arcs/world.json");
   check("§774: ⛔ the one engine runs once a day for everybody, calls no model and reads no save, and starts over from whatever a game wrote meanwhile; a game never runs a day or makes a turn",
     /cron: "\d+ \d+ \* \* \*"/.test(yml) && /node scripts\/world_engine\.mjs --write/.test(yml) && /git reset -q --hard origin\/main/.test(yml) && !/callClaude|characters\//.test(job) && !/runDays|turnArc/.test(tick + rd("app.js")) && C.rules.worldEngine === "live" && arcs.every(a => state.arcs[a.id]?.stage >= 1) && state.turn % 30 === 0);
+}
+
+/* ═════ §775 — EVERY LINE OF NEWS GOES WHERE IT BELONGS (CCODE-1140; Erik 12-18) ═════
+ * "Make sure to assess all the current world news items for reallocation to the new minds and agents. some things show up when they're just ordinary things that have a better home now."
+ * Measured: 1,315 lines in the saves, near half of them ordinary, beside deaths and turns, and in the storyteller's short list. Each writer now says what its line is about, and one door sends
+ * it there: a person's doings to them and their mind, an arc's to its card, a power's to its mind, a hold's trade to its book. News keeps what is news. */
+console.log("\n── §775 · every line of news goes where it belongs (CCODE-1140) ──");
+{
+  const H = await import("../engine/newshome.js"), W = await import("../engine/worldtick.js"), N = await import("../engine/npcmind.js"), PM = await import("../engine/powerminds.js"), HO = await import("../engine/holdings.js"), PW = await import("../engine/powers.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless();
+  const who = () => ({ id: "c", name: "Vell", currentLocationId: "millbrook", npcRegistry: { sol: { id: "sol", name: "Sol Tidewell", relationship: 6 }, dray: { id: "dray", name: "Dray Pell", relationship: 1 } }, worldState: { news: [], unseenNews: [] } });
+  const st = (o) => W.stampNews(o, { day: 1, worldDay: 170 });
+  const c = who(); H.tellNews(c, [st({ text: "A legend has fallen.", victimId: "x", killerId: "y" }), st({ text: "Grael is spoken of: keeping the board tidy.", home: "person", figureId: "grael" }), st({ text: "The Lidded Calm has dug in over The Green Schism.", home: "arc", arcId: "arc_green_schism", figureId: "lidded" }),
+    st({ text: "The Harmonic Council is stronger than it was — 28 more under it.", home: "power", powerId: "power_harmonic" }), st({ text: "Dray Pell has taken up Load Reading.", home: "person", whoId: "dray", tellClose: true })]);
+  const ws = c.worldState;
+  check("§775: ⛔ news keeps the death, and an ordinary line goes to whom or what it is about", ws.news.length === 1 && ws.unseenNews.length === 1 && /legend has fallen/.test(ws.news[0].text)
+    && H.latelyOf(ws, "person", "grael").length === 1 && H.latelyOf(ws, "arc", "arc_green_schism").length === 1 && H.latelyOf(ws, "power", "power_harmonic").length === 1 && H.latelyOf(ws, "person", "dray").length === 1);
+  const d = who(); H.tellNews(d, [st({ text: "Sol Tidewell has taken up Wind-Band Count.", home: "person", whoId: "sol", tellClose: true }), st({ text: "Sol Tidewell is spoken of: mending a net.", home: "person", figureId: "sol" })]);
+  check("§775: ⛔ somebody close is not ordinary: what a friend takes up is told, under yours, and kept with them too; a friend's habit is not", d.worldState.news.length === 1 && d.worldState.news[0].section === "yours" && /Wind-Band/.test(d.worldState.news[0].text) && H.latelyOf(d.worldState, "person", "sol").length === 2);
+  const e = who(), loss = (at) => st({ text: "The Court has lost people it will not get back.", home: "power", powerId: "p", tellNear: true, locationId: at });
+  const near = (n) => n.locationId === "millbrook"; H.tellNews(e, [loss("millbrook")], { near }); H.tellNews(e, [loss("far")], { near });
+  check("§775: a power's losses are news where the player is, and its own business elsewhere", e.worldState.news.length === 1 && H.latelyOf(e.worldState, "power", "p").length === 1);
+  const f = who(); H.tellNews(f, ["Madegate", "Threshold Post"].flatMap(n => [1, 2].map(i => st({ text: `${n}'s keeper sold ${i} raw material for 4 crystal.`, home: "hold", holdId: n, holdName: n, section: "yours" }))));
+  check("§775: the trade at every hold is one line, and the figures are in each book", f.worldState.news.length === 1 && /^Madegate and Threshold Post did their trade as usual\. Their books have the figures\.$/.test(f.worldState.news[0].text) && H.latelyOf(f.worldState, "hold", "Madegate").length === 2 && !H.homeOf(f.worldState.news[0]));
+  const g = who(); for (let i = 0; i < 400; i++) H.tellNews(g, [st({ text: `line ${i}`, home: "person", figureId: `f${i % 200}` })]); for (let i = 0; i < 9; i++) H.tellNews(g, [st({ text: `again ${i}`, home: "person", figureId: "f1" })]);
+  check("§775: a home keeps the newest few, and a save keeps the homes heard of last", Object.keys(g.worldState.lately).length === H.LATELY.subjects && H.latelyOf(g.worldState, "person", "f1").length === H.LATELY.kept && H.latelyOf(g.worldState, "person", "f1")[0].text === "again 8" && g.worldState.news.length === 0);
+
+  const mind = N.mindAsk({ id: "c", name: "Vell", npcRegistry: {} }, { id: "sol", name: "Sol Tidewell" }, { words: "Good morning.", lately: [{ text: "Sol sat up with the tide tables.", ago: 1 }] }).user, all = PW.powersFrom(C), think = PM.thinkAsk(all[0], PM.mindOf(null, all[0], all), { all, doings: [{ text: "It has 28 more under it.", ago: 3 }] }).user;
+  check("§775: ⛔ the minds have them: a person knows what they have been about, and a power what its people did", /WHAT YOU HAVE BEEN ABOUT LATELY/.test(mind) && /tide tables\. \(yesterday\)/.test(mind) && /WHAT ITS PEOPLE HAVE BEEN DOING:\n- It has 28 more under it\. \(3 days ago\)/.test(think));
+  const h = who(); h.worldState.news = [{ text: "Word from The Maw — The Hollow King: cataloguing what he has been given.", worldDay: 160 }, { text: "Silas Weir fell at Millbrook.", worldDay: 168 }]; H.tellNews(h, [st({ text: "Sol sat up with the tide tables.", home: "person", figureId: "sol" })]);
+  const gm = W.newsForGM(h, { present: ["Sol Tidewell"] });
+  check("§775: ⛔ the storyteller's list is news, with what somebody in the scene has been about told as theirs", /Silas Weir fell/.test(gm) && !/cataloguing/.test(gm) && /\(Sol Tidewell, who is here, lately\) Sol sat up/.test(gm) && !/tide tables/.test(W.newsForGM(h, { present: [] })));
+
+  const old = ["Word from Greypool — Maren Ossitide: keeping a garden.", "The Starless One has dug in over The Green Schism.", "Calvar has taken up Bonesetting — the story showed it, and now it is theirs.", "Madegate's keeper sold 8 raw material for 32 crystal."], real = ["The Still Lattice killed The Nine-Year Master. They had never met.", "The Wardens of Cairnhold has taken an interest in you — you hold their gate.", "Word reaches you: Vell read the fallen seal.", "Calvar has been asking after you. More than once."];
+  check("§775: lines kept from before are known by the engine's own sentences, and real news never is", old.every(t => H.wasOrdinary({ text: t })) && real.every(t => !H.wasOrdinary({ text: t, tier: "event" })) && !H.wasOrdinary({ kind: "update", text: "The game was updated." }));
+  const hold = { id: "h", name: "Madegate", condition: "holding" }, lines = HO.storeNews(hold, { keeperSold: { goods: { raw_material: 8 }, crystal: 32 }, pilgrims: 3, grew: {}, raid: null });
+  check("§775: a hold's sale and its alms are its book's; that it has come up is told", lines.book?.size === 2 && lines.some(t => /has come up to/.test(t) && !lines.book.has(t)));
+  // a world run for half a year: the lines its own writers make, through the door
+  const t = { id: "t", name: "Tester", clock: { day: 14 }, currentLocationId: "millbrook", npcRegistry: {}, purse: {}, worldState: W.initWorldState({ clock: { day: 14 } }) }; t.worldState.news = t.worldState.news || []; t.worldState.unseenNews = [];
+  let seed = 7; const rng = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, t0 = Date.now(), seen = [];
+  for (let i = 1; i <= 24; i++) { await W.advanceGeneratedOffscreen({ character: t, content: C, evolveFn: async () => null, now: t0 + i * 8 * 864e5, rng }); seen.push(...t.worldState.unseenNews); t.worldState.unseenNews = []; }
+  const homes = Object.values(t.worldState.lately || {}).flat().length;
+  check("§775: ⛔ a world run on for months writes ordinary lines, and none of them reaches the news", homes > 10 && seen.length > 0 && !seen.some(H.wasOrdinary), `${homes} kept at home, ${seen.length} told; ${seen.filter(H.wasOrdinary).slice(0, 2).map(n => n.text).join(" / ")}`);
+  const tick = rd("engine/worldtick.js"), app = rd("app.js");
+  check("§775: there is one door into the news in the tick, and the cards, the books and the News tab read the homes", (tick.match(/ws\.unseenNews = \[\.\.\.[^\n]*stamped\]/g) || []).length === 0 && (tick.match(/tellHere\(character, stamped/g) || []).length >= 11
+    && /\$\{latelyHtml\(known\)\}/.test(app) && /latelyOf\(character\.worldState, "hold", h\.id/.test(app) && /latelyOf\(character\.worldState, "arc", a\.arcId/.test(app) && /id: "everyday", title: "Everyday"/.test(app) && (app.match(/lately: latelyOf\((?:mine|character)\.worldState, "person"/g) || []).length === 2 && /doings: latelyOf\(ws, "power"/.test(app));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

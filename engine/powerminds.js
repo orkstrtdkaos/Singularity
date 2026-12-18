@@ -103,7 +103,7 @@ const nameOf = (id, { all = [], npcs = {} } = {}) => all.find(p => p.id === id)?
 /** ⛔ THE THINK (§2, §3): what it is told is its own fields, what is true in the world now (`feed`, CCODE-1138), the shared arcs and where each stands, the season and
  *  what jolted it, and nothing from any one player's world. About 3,000
  *  characters in, a few hundred tokens out, on Haiku. Pure. */
-export function thinkAsk(power, mind, { all = [], npcs = {}, arcs = [], season = null, locations = {}, feed = [], stageOf = null } = {}) {
+export function thinkAsk(power, mind, { all = [], npcs = {}, arcs = [], season = null, locations = {}, feed = [], stageOf = null, doings = [] } = {}) {
   const n = (id) => nameOf(id, { all, npcs }), place = (id) => locations?.[id]?.name || n(id);
   const stances = Object.entries(mind?.stances || {}).map(([id, s]) => `- ${n(id)} [${id}]: ${s}`);
   const system = `You are the mind of ${power.name}, one power in a world, deciding what it is working toward now. You are not a narrator.
@@ -129,6 +129,7 @@ Reply with one JSON object and nothing else:
     stances.length ? `HOW IT STANDS NOW:\n${stances.join("\n")}` : null,
     mind?.aim ? `WHAT IT WAS WORKING TOWARD: ${mind.aim} (step ${(Number(mind.step) || 0) + 1}: ${mind.plan?.[mind.step]?.do || "?"}).` : null,
     arr(mind?.jolts).length ? `WHAT HAS HAPPENED SINCE:\n${arr(mind.jolts).map(j => `- ${j.why}`).join("\n")}` : null,
+    doings.length ? `WHAT ITS PEOPLE HAVE BEEN DOING:\n${doings.map(l => `- ${l.text}${l.ago ? ` (${l.ago} day${l.ago === 1 ? "" : "s"} ago)` : ""}`).join("\n")}` : null,   // CCODE-1140
     feed.length ? `WHAT IS TRUE IN THE WORLD NOW. It is newer than anything else written here: where they differ, this is how it is.\n${feed.map(l => `- ${l}`).join("\n")}` : null,
     arcs.length ? `THE WORLD'S ARCS:\n${arcs.slice(0, 12).map(a => { const at = typeof stageOf === "function" ? arr(a.stages).find(s => s.stage === stageOf(a)) : null; return `- ${a.name} [${a.id}]: ${at ? `it stands at "${at.name}", ${at.stage} of ${a.stages.length}. ${at.stage !== (a.currentStage ?? 1) && at.publicFace ? `${say(at.publicFace, 200)} ` : ""}Left alone: ` : ""}${say(a.tendency, 160)}`; }).join("\n")}` : null,
     season ? `THE SEASON: ${String(season).replace(/-/g, " ")}.` : null,

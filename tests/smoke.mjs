@@ -13728,8 +13728,9 @@ await (async () => {
             && r.locationId === "loc" && r.abilityId === "ab"; })());
       {
         const wsrc431 = readFileSync(join(root, "engine/worldtick.js"), "utf8");
-        const writes = (wsrc431.match(/ws\.news = \[\.\.\.ws\.news, \.\.\.stamped\]/g) || []).length;
-        const viaStamp = (wsrc431.match(/const stamped = news\.map\([^)]*=> stampNews\(/g) || []).length;
+        // CCODE-1140: the writers hand what they stamped to one door (`tellHere`); each of them must have stamped it
+        const writes = (wsrc431.match(/(?<!function )tellHere\(character, stamped/g) || []).length;
+        const viaStamp = (wsrc431.match(/const stamped = [a-z]+\.map\([^\n]*stampNews\(/g) || []).length;
         check("431/3: …and every writer of the news log goes through it — no second, thinner stamper",
           writes > 0 && viaStamp === writes, `${writes} writers, ${viaStamp} of them via stampNews`);
       }

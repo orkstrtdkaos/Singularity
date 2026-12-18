@@ -852,3 +852,4 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
     - §11 and §12's questions were ruled at 07:30 to 07:33.
     - The roles-to-jobs mapping is given, with six new roles.
     - The picture list is folded in as §14. Measurement and the redraws go on tonight's list.
+  - **12-18 12:3x · ⛔ The glass's pictures aren't in the game's popups** (Erik 12:31). The cause and fix are in one-list §10: extend the shared picture index to crafts, people and seats, seed it from the original addresses, and have `abilityImageFor` and the portraits read it. Erik also ruled §8: a dead player's foes can come to seal them.

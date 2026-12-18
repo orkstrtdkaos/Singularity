@@ -292,7 +292,7 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
 
 ⬜ **Erik:**
 1. ~~Does a refusal stop the people who love you?~~ **[E] Ruled 2026-12-18 06:55: yes.** A refusal stands every mission down, and the comers are told.
-2. Can a dead player's foes come to seal them? (Lean [A]: yes, rarely, only foes made in play.)
+2. ✅ **[E] Ruled 2026-12-18 12:31: "of course they can."** A dead player's foes can come to seal them, foes made in play only, never invented. A rescue and a seal heading for one body is the race (§8, the mirror).
 
 ---
 
@@ -361,6 +361,19 @@ Both run in prose today, with the odds told and rolled as the panel shows them. 
 - **It spins under the pointer.** It kept turning while I tried to click a plate, and I missed twice. It should hold still until it's dragged.
 - **The middle is crowded from the front:** labels knot together, and the far side blurs.
 - **It shows the world as written, not as played.** *What Wakes Beneath* hangs as an arc still coming, when the world (§13) has it Awake. The arcs' sheen and stage should come from the digest.
+
+**⛔ The glass's pictures never reach the game's own popups** (Erik 12-18 12:31: *"why aren't the pictures generated for the skill glass loading in the in-game popups?"*). Aevi found the cause in the code:
+- The glass carries its 403 pictures **inside its own page**: 175 crafts, 199 people, 22 seats and the peoples' places. They load there.
+- The game's popups look somewhere else. A craft card (`abilityImageFor`) reads the approved showcase, then the shared canon look, then the authored image, then **this save's own** `abilityImages`. People's portraits come from this save's `figureImages`. So:
+  - **162 craft pictures came from other players' saves.** Each shows only in the game that drew it.
+  - **The 9 Ashwarden death crafts and the 22 seats were drawn for the glass alone.** No game has them.
+  - With pictures off, or before a craft is first opened, nothing is drawn, so the popup is empty.
+- **Fix (CCode):** extend the shared picture index (`world/pictures/valley.json`, places only today, CCODE-1137) to **crafts, people and seats**.
+  - Seed it from the full-size addresses the glass's pictures came from: the saves' `abilityImages` and `figureImages`, and the addresses in `po/ref/skill_glass/real/README.md` for the drawn ones. Not the shrunk copies.
+  - `abilityImageFor` and the portrait readers ask the index after the save's own picture, and before drawing anything new.
+  - The six pictures left out of the glass on purpose (unclothed figures, at their own player's rating) stay out of the shared index.
+  - The three that don't read as Ashwarden (True Account, Palework, Kept Breath) go on tonight's list for redraw, not into the index.
+- This also gives the glass, once it's a module (connections), one place to read its pictures from: the same index the game uses.
 
 **Done when:** a test character opens the glass and sees their own crafts and their next steps, plans one, buys one at the Library's price, and the save shows both after a reload. The arcs and the mysteries come from that save. The old map's button is gone, and the suite says why.
 

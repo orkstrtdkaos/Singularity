@@ -83,6 +83,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **If a won roll gets you no answer, suspect the game before the person.** Read the console for "the GM emitted …, discarded" and the turn's `summary` in the save. "Tell it again, richer" won't bring back what was dropped; ask again in the story (Session 56, F331).
 - **If a script fails after its click, look before you send it again.** The click had gone; what failed was the next line, reading a box the redraw had already taken away (Session 71). A screenshot says whether the turn is running. Read what you need before the click, and make the click the last line.
 - **After playing on a new version, run `node tests/save_fixtures.mjs` and `node tests/schema_census.mjs`.** (Session 72: the fixtures passed, and the census was red on a field my save was the first to carry.) The first save to carry a new field is often ours, and it can turn main red with nobody having pushed code (Sessions 67 and 71).
+- **Before you push a fix to the code, run `node tests/import_integrity.mjs` with the other two.** Smoke and how_it_works passed on a bare `scrollY` in Session 74, and CI refused it: the check knows `window.scrollY`. Four minutes lost.
 - Never use the in-game Feedback form or post to the family feed. Those are the family's.
 
 ## 6 · When you finish

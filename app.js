@@ -162,7 +162,7 @@ import { knownIndex, figureArtRecord } from "./engine/whois.js";
 import { subjectOf } from "./engine/subject.js";   // CCODE-1144: one answer to "what is this?"   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, syncOffstage, syncPowerDeeds, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, daysOwed, syncOffstage, syncPowerDeeds, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown, questKey } from "./engine/worldevents.js";
 import { figuresOn } from "./engine/offstage.js";   // CCODE-1142
 import { latelyOf, agoShort, wasOrdinary } from "./engine/newshome.js";   // CCODE-1140: every line of news goes where it belongs
@@ -272,7 +272,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.0";
+const APP_VERSION = "2.49.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -550,7 +550,7 @@ function showMergePicker(fromId) {
   // so the player's list and the engine's question cannot disagree about who this might be.
   const likely = (() => {
     try {
-      const hits = perhapsTheSame(character, from, { npcs: CONTENT.npcs || {}, powers: CONTENT.powers || [], max: 4 });
+      const hits = perhapsTheSame(character, from, { npcs: CONTENT.npcs || {}, powers: CONTENT.powers || [], places: Object.values(codexEntities().places), max: 4 });
       return new Map(hits.map(h => [h.id, h.why]));
     } catch { return new Map(); }
   })();
@@ -8651,6 +8651,7 @@ async function landRound(row) {
   turn.narration = [told.trim(), leadLine(row, (id) => shortName(partyNameOf(id)) || partyNameOf(id))].filter(Boolean).join("\n\n");
   turn.onlyYou = [turn.onlyYou, notes.trim(), ...notes777].filter(Boolean).join("\n\n");
   if (row.did?.[me]?.away) turn._away = true;
+  setTimeout(() => worldHasItsDays(), 3000);   // CCODE-1146: a round's days too; whoever follows the leader's clock has theirs when they next come in
   const last = [...(character.storyBefore || []), ...sceneTurns].pop();   // a round that ended the scene is with the ones before
   if (last?.summary === turn.sceneSummary) Object.assign(last, { narration: smartClamp(turn.narration, STORY.words) }, turn.onlyYou ? { only: smartClamp(turn.onlyYou, STORY.only) } : {}, turn._away ? { away: true } : {});
   if (turn.sceneEnded) character.tableSeat.said = [];   // it is in the chronicle already
@@ -9542,6 +9543,17 @@ async function syncPictureList() {
   } catch (err) { console.warn("[pictures] the list was not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _picturesSyncing = false; }
 }
+/** ⛔ CCODE-1146 (Aevi's Q67, F) — DAYS THE STORY TELLS ARE DAYS THE WORLD HAS. The world's turn ran on entering, travelling and resting, and not when a telling said a month had gone by, so nothing moved until the
+ *  character next slept. Now the turn comes while the telling is read, the next act waits for it, and its news is on the page. If the player is already acting, the news waits for the next one. */
+let _toldTick = null;
+async function worldHasItsDays() {
+  if (_toldTick || busy || !character || !daysOwed(character, { following: iFollow(), fighting: !!activeEnc() })) return;
+  const who = character; _toldTick = maybeTick().catch(err => { console.warn("[world] the told days were not had:", err?.message || err); return null; });
+  const news = await _toldTick; _toldTick = null;
+  if (!news?.length) return;
+  if (character === who && !busy && document.getElementById("freeform-input") && character.activeScene?.lastTurn) return redrawPlay(character.activeScene.lastTurn, { newsFlash: news });
+  who.worldState.unseenNews = [...news, ...(who.worldState.unseenNews || [])]; if (character === who) saveCharacter(character);
+}
 /** CCODE-1128: a fight that killed the player keeps who did it, and writes the fall into the one world at once. */
 function fallenAfterBattle(opp) {
   if (character?.status !== "dead") return;
@@ -9550,7 +9562,7 @@ function fallenAfterBattle(opp) {
   if (!_fireTestDry) setTimeout(() => syncFallen({ now: true }), 0);
 }
 async function maybeTick() {
-  tellTheWorld();   // CCODE-745: anything that could not be sent last time goes now
+  tellTheWorld(); if (_toldTick) await _toldTick;   // CCODE-745: what waited goes now · CCODE-1146
   const currentDay = readClock(character.clock).day;
   settleJobsNow();   // ⛔ CCODE-420: …and on a journey, a rest, or opening the game after the days went by
   runQuestDeadlines();   // ⛔ CCODE-459b: …and a patient nobody treated for a week is not still waiting
@@ -9815,7 +9827,8 @@ function backgroundById(id) {
   const exact = list.find(b => b.id === id);
   if (exact) return exact;
   const normalised = String(id).replace(/-/g, "_");
-  const near = normalised !== id ? list.find(b => b.id === normalised) : null;
+  // CCODE-1146 (Aevi's Q67, J): …and by its name. `community-organizer` is "Community Organizer", whose id is `organizer`, so the repair written for it never found it
+  const near = list.find(b => b.id === normalised || String(b.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_") === normalised.toLowerCase()) || null;
   if (near) {
     if (!_bgMissWarned.has(id)) { _bgMissWarned.add(id); console.warn(`[background] legacy id "${id}" resolved to "${near.id}" — repairing on read (SNG-272)`); }
     return near;
@@ -13411,7 +13424,7 @@ function choiceWays() {
 const SHEET_SETTLED = "(THE SHEET IS ALREADY SETTLED: every wound and all the energy in this have been taken off it. Leave health and energy out of characterDeltas. Tell a wound by what it does to the body, never as a number of points.)";
 const settledHere = () => activeEnc()?.state?.mode === "skill_battle" ? "all" : activeEnc() ? "losses" : false;
 async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = false, label = null, settled = settledHere() }) {
-  busy = true; _atWork = newTurn(_atWork); worldGoesOn();
+  busy = true; _atWork = newTurn(_atWork); worldGoesOn(); if (_toldTick) await _toldTick;   // CCODE-1146: told in the world as it is now
   if (settled === "all" && playerInput) playerInput = `${playerInput}\n${SHEET_SETTLED}`;
   const under776 = tableOn() && !activeEnc() ? character.activeScene?.lastTurn || null : null;   // CCODE-776: the round on the page, for a telling of my own beside it
   // SNG-075: an encounter the narrative-time roll turned up last beat is WOVEN into this turn.
@@ -13630,6 +13643,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   checkTelling(result.turn, { resolution, words: exactWords || label, gave: kept?.truths });   // CCODE-819: while the record is as it stood
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded); } finally { _landing = was776; }
+  setTimeout(() => worldHasItsDays(), 3000);   // CCODE-1146: days told are the world's too
   setTimeout(() => maybeAllocateSexes(), 2500);   // CCODE-943: somebody met this beat with no sex said is given one
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;

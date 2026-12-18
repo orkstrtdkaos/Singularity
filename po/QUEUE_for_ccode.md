@@ -52,7 +52,7 @@ The scripts are in `po/ref/sim_complex/` (`t7_*`, `t8_*`). `drive.py` gained `ov
 ### Q67 · 🎲 2026-12-18 · THE GAME'S COMPLEX PATHS TRIED IN THE SIMULATOR (Erik, 13:29). `po/REVIEW_aevi_sim_complex_20261218.md`
 
 Told Erik: 2026-12-18 14:3x, in chat: what worked, and the findings below.
-Review: none (not a spec: a playtest by script, with questions for CCode)
+Review: answered, `po/REPLY_ccode_sim_complex.md` (CCode, 12-18). C and G are as designed; A, B, D, E, F, H, I and J were bugs, fixed in CCODE-1146, v2.49.1.
 
 Erik, 13:29: "If you can run the simulator from here... I want you to try out a few of the most complex things the game can do and see if and how well they work." [E]
 

@@ -95,16 +95,18 @@ export function commitPlace(character, locations, id, rec, { content = null } = 
  *  creature and arc theirs."* ⛔ CCODE-718 · the picker moved out of app.js so the gate drives the one the app uses. Arcs had theirs
  *  (the greater arcs); a creature got none — now up to three from the bestiary's roster, those whose habitat names the region first.
  *  The examples are the model's picture of a WHOLE record of the type; the numbers stay the engine's (G2: never ask for a level). */
+/** CCODE-1146 (Aevi's Q67, I): an example as the model should write one, without our working notes (`_was…`, `worldPosNote`, `substrateSource`), which were a quarter of a person and a third of a place. Pure. */
+export const withoutNotes = (rec) => Object.fromEntries(Object.entries(rec || {}).filter(([k]) => !/^_|(?:Note|Source)$/.test(k)));
 export function pickExamples(type, location, content) {
   if (type === "npc") {
     const all = Object.values(content?.npcs || {}).filter((n) => n.spectrum && !n._gen);
     const here = all.filter((n) => n.homeLocation === location?.id);
-    return (here.length ? here : all).slice(0, 3);
+    return (here.length ? here : all).slice(0, 3).map(withoutNotes);
   }
   if (type === "location") {
     const all = Object.values(content?.locations || {}).filter((l) => l.poleIntensity && !l._gen);
     const near = all.filter((l) => (location?.connections || []).includes(l.id));
-    return (near.length ? near : all).slice(0, 3);
+    return (near.length ? near : all).slice(0, 3).map(withoutNotes);
   }
   if (type === "arc") {
     return (Array.isArray(content?.greaterArcs) ? content.greaterArcs : []).slice(0, 2).map((a) => ({

@@ -52,7 +52,7 @@ export function reconcileGeneratedNpcWithMeet(character, npcUpdates, req, rec) {
   if (character.generated?.npc) character.generated.npc[rec.id] = rec;       // re-home under the met id
   const stub = character.npcRegistry[metId];
   stub.name = rec.name; stub._filledFromGenerate = true; stub._mergedFrom = oldId; // the stub becomes the person
-  for (const k of ["domains", "domainsSource", "people", "peopleSource", "appearance", "gender", "role"]) if (rec[k] != null && stub[k] == null) stub[k] = rec[k];
+  for (const k of ["domains", "domainsSource", "people", "peopleSource", "appearance", "gender", "role", "age", "sex", "homeLocation"]) if (rec[k] != null && stub[k] == null) stub[k] = rec[k];
   return rec.id;
 }
 
@@ -424,8 +424,15 @@ export function stageFloor(stage, { rules = null, taken = false } = {}) {
  *  list of forty names is a list nobody fills in. ⚠️ IT ASKS, IT DOES NOT GUESS: nothing here writes an age, and a
  *  person whose age is unknown stays protected by the conservative text check until a real number arrives.
  *  Returns a prompt line, or null when everyone nearby has one. */
+/** CCODE-1146 (Aevi's Q67, D): what the game decided about somebody it made is on their own record, and the people list had neither their age nor where they live, so the storyteller was asked for an age the
+ *  game already knew. Taken over where the list says nothing. */
+export function takeOwnRecord(character) {
+  const gen = character?.generated?.npc || {};
+  for (const [id, n] of Object.entries(character?.npcRegistry || {})) { const g = n && gen[id]; if (g) for (const k of ["age", "sex", "homeLocation"]) if (g[k] != null && n[k] == null) n[k] = g[k]; }
+}
 export function agesMissingForGM(character, { sceneNpcNames = [], limit = 6 } = {}) {
   const reg = character?.npcRegistry || {};
+  takeOwnRecord(character);
   const near = new Set(sceneNpcNames.map(n => String(n || "").toLowerCase()));
   const rank = (n) => (near.has(String(n.name || "").toLowerCase()) ? 0 : 1);
   const live = Object.values(reg).filter(n => n && n.status !== "dead" && n.status !== "departed");
@@ -620,7 +627,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
         let maybe = [];
         try {
           maybe = perhapsTheSame(character, { id, name: u.name, role: u.role, title: u.title, description: u.description },
-            { npcs: ctx.npcs || {}, powers: ctx.powers || [] });
+            { npcs: ctx.npcs || {}, powers: ctx.powers || [], places: Object.values(ctx.entities?.places || {}) });
         } catch { maybe = []; }                       // a reader that throws must never lose a meet
         const strong = maybe.filter(c => c.strength === "office");
         if (strong.length) {
@@ -2278,10 +2285,20 @@ export function whoAnswersTo(text, { npcs = {}, powers = [] } = {}) {
  *  ⚠️ NEVER SOMEBODY ALREADY RULED OUT. `distinctFrom` is the GM's or the player's answer to this very question, and
  *  asking it twice is how a held op becomes a held op forever. PURE. */
 export const SAME_PERSON_DIALS = { officeWords: 2, likenessWords: 5, rareAt: 3 };
-export function perhapsTheSame(character, incoming, { npcs = {}, powers = [], dials = null, max = 4 } = {}) {
+/** CCODE-1146 (Aevi's Q67, A): an office without the place it is held in. "Lamp-warden of the Lower Terrace" and "reader of the Lower Terrace" matched on "lower, terrace", which says WHERE and not WHO. A place whose name
+ *  is also a power's or a person's ("the Hollow Court") stays, since it does say who. Pure. */
+export function officeNotPlace(text, { places = [], npcs = {}, powers = [] } = {}) {
+  let out = String(text || ""); const low = out.toLowerCase(), bare = (s) => String(s || "").toLowerCase().replace(/^the\s+/, "").trim();
+  const here = [...new Set((places || []).map(bare))].filter(p => p.length > 3 && low.includes(p)).sort((a, b) => b.length - a.length);
+  if (!here.length) return out;
+  const who = [...(powers || []), ...Object.values(npcs || {})].flatMap(x => [bare(x?.name), bare(x?.title)]).filter(Boolean);
+  for (const p of here) if (!who.some(w => w.includes(p))) out = out.replace(new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), " ");
+  return out;
+}
+export function perhapsTheSame(character, incoming, { npcs = {}, powers = [], places = [], dials = null, max = 4 } = {}) {
   const d = { ...SAME_PERSON_DIALS, ...(dials && typeof dials === "object" ? dials : {}) };
   const reg = character?.npcRegistry || {};
-  const officeOf = (n) => [n?.role, n?.title].filter(Boolean).join(" \u00b7 ");
+  const officeOf = (n) => officeNotPlace([n?.role, n?.title].filter(Boolean).join(" \u00b7 "), { places, npcs, powers });
   const lookOf = (n) => [n?.description, ...(Array.isArray(n?.skillsObserved) ? n.skillsObserved : [])].filter(Boolean).join(" \u00b7 ");
   if (!officeOf(incoming).trim() && !lookOf(incoming).trim()) return [];
   // ⚠️ `canonNpcId`, NOT `slugify`. A registry key can spell an id with `_` (`halvex_coil`) where the slug says `-`,

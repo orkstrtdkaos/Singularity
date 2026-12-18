@@ -906,6 +906,12 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
   return { news: news.map(t => typeof t === "string" ? { text: t, section: "yours" } : t), moved };
 }
 
+/** CCODE-1146 (Aevi's Q67, F): the story days this game's world hasn't had yet. None in the middle of a fight, for somebody following another player's clock, or for the dead. Pure. */
+export function daysOwed(character, { day = null, following = false, fighting = false } = {}) {
+  const last = character?.worldState?.lastTickDay;
+  if (following || fighting || character?.status === "dead" || last == null || !Number.isFinite(Number(last))) return 0;
+  return Math.max(0, (day ?? readClock(character.clock).day) - Number(last));
+}
 export async function runWorldTick({ character, content, currentDay, advanceAssignments = rollAssignmentAdvancement, rng = Math.random, roadRoutes = null }) {
   if (!character.worldState) character.worldState = initWorldState(currentDay);
   const ws = character.worldState;

@@ -205,6 +205,9 @@ export function readsLikeBeat(label) {
   const words = String(label || "").trim().split(/\s+/).filter(Boolean);
   return words.length >= 5 || (words.length >= 4 && BEAT_JOINERS.test(label));
 }
+/** CCODE-1146 (Aevi's Q67, B): a long label that is somebody's or somewhere's NAME. "The Undercroft of Counted Lamps" was five words, so it was filed as a fact about the person told beside it; so was "Maren Ossitide,
+ *  Who Buried the Drowned Year", on a raven's page. Asked only of an entry that says it is a person, a place or a faction, with every word of weight a capital. Pure. */
+export const readsLikeName = (label, kind) => ["person", "place", "faction"].includes(kind) && String(label || "").trim().split(/\s+/).every(w => /^["'“‘(]?\p{Lu}/u.test(w) || /^(?:of|the|a|an|and|in|at|on|to|under|below|beneath|by|for|from|with|who|de|von)$/i.test(w)) && !/['’]s\b/.test(String(label));
 function admitTopic(character, u, raw, ctx = {}) {
   const topics = character.codex.topics;
   const n = normName(raw);
@@ -218,7 +221,7 @@ function admitTopic(character, u, raw, ctx = {}) {
   // DEFECT BEFORE ERIK RULED ON IT: seeding seven powers onto Silas's save, which stood at 59 of 60, listed ONE
   // and folded six onto "Silas — The Two Holds". The Whistling Woman is a person whether or not you already
   // know sixty things, and the fullness of the codex is not a fact about her.
-  if (readsLikeBeat(raw)) {
+  if (readsLikeBeat(raw) && !readsLikeName(raw, u.kind)) {
     for (const l of (Array.isArray(u.links) ? u.links : [])) {
       const lid = slugify(String(l));
       if (lid && topics[lid]) return { topic: topics[lid], why: "beat" };

@@ -50965,6 +50965,56 @@ console.log("\n── §780 · what a player does to a power is so for everybody
   check("§780: the game sends and reads them as it opens, sends a hold taken at once, and the daily job reads them before the powers' day", /await syncPowerDeeds\(\{ character, content: CONTENT \}\);/.test(app) && /if \(won\) setTimeout\(\(\) => syncPowerDeeds\(/.test(app) && /addDeeds\(remote, character\.id, mine, \{ rev: character\.rev \}\)/.test(tick) && /w\.worldDeeds = othersDeeds\(deeds\);/.test(job) && job.indexOf("w.worldDeeds = othersDeeds") < job.indexOf("PW.powersDay(actor"));
 }
 
+/* ═════ §781 — SEVEN THINGS THE SIMULATOR SHOWED (CCODE-1146; Aevi's Q67, Erik 12-18 13:29) ═════
+ * Erik asked Aevi to try the game's most complex paths in the simulator. Every one ran; seven things were asked about. Five were bugs: a foe the storyteller brought had 2 to 8 health, the scale
+ * retired on 09-05, so every such fight was over in one exchange (E); days told in the story never reached the world (F); a place's name read as a shared office (A); a long name filed as a fact on
+ * somebody else's page (B); and somebody at your side said to be asking after you (H). One more, an age the game knew and asked for again (D). */
+console.log("\n── §781 · seven things the simulator showed (CCODE-1146) ──");
+{
+  const E = await import("../engine/encounters.js"), B = await import("../engine/battle_turn.js"), N = await import("../engine/npcs.js"), X = await import("../engine/codex.js"), K = await import("../engine/seeking.js"), W = await import("../engine/worldtick.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), sb = C.skillBattle.engine;
+  // E
+  const raw = (o = {}, more = {}) => ({ type: "duel", name: "The Man in the Grey Coat", opponent: { name: "the thin man", health: 4, threat: 35, yieldAt: 1, ...o }, ...more });
+  const open = (d) => E.startEncounter(d, { oppSheet: E.contestSheetFor(d, { content: C }) }), st = open(E.sanitizeNewEncounter(raw())), big = open(E.sanitizeNewEncounter(raw({ threat: 80 }))), like = open(E.sanitizeNewEncounter(raw({ health: 400 })));
+  const st0 = C.rules.npcStanding, due = (threat) => st0.healthBase + Math.round(threat * 0.5) * st0.healthPerLevel;
+  check("§781: ⛔ a foe the storyteller brings has the health of somebody their threat makes them, whatever number it wrote", st.opponentHealth === due(35) && big.opponentHealth === due(80) && like.opponentHealth === due(35) && st.opponentHealth > 50);
+  check("§781: ⛔ …and gives in at a share of it: a quarter, what the telling said, or never in a fight to the death", st.opponentYieldAt === Math.round(due(35) * 0.25) && open(E.sanitizeNewEncounter(raw({ yieldAtFraction: 0.5 }))).opponentYieldAt === Math.round(due(35) * 0.5) && open(E.sanitizeNewEncounter(raw({}, { lethal: true }))).opponentYieldAt === 0 && open(E.sanitizeNewEncounter(raw({ yieldAt: 0 }))).opponentYieldAt === 0);
+  const old = { id: "gm-old", ...raw() }, kept = { ...old, id: "duel_somewhere" };
+  check("§781: …an offer already standing in a save is brought to the same scale; somebody else's fight, and a set health, are left", open(old).opponentHealth === due(35) && E.onLiveScale(kept) === kept && E.onLiveScale({ ...old, opponent: { ...old.opponent, opponentHealthOverride: 6 } }).opponent.health === 4);
+  const fs781 = await import("node:fs"), at781 = new URL("./fixtures/saves/", import.meta.url), who = fs781.readdirSync(at781).filter(x => /json$/.test(x)).map(x => { const s = JSON.parse(fs781.readFileSync(new URL(x, at781), "utf8")); return s.character || s; }).filter(c => c.level >= 8 && c.level <= 20)[0]; who.health = who.maxHealth || who.health; who.energy = who.maxEnergy || who.energy;
+  const d = E.sanitizeNewEncounter(raw()), f = B.forecastFight(who, d, { content: C, rules: C.rules, sb, catalog: C.abilities, oppSheet: E.contestSheetFor(d, { content: C }), runs: 12, maxExchanges: 20 });
+  check("§781: ⛔ …so it's a fight: more than two exchanges for a traveler of the middle levels, and not a hopeless one", f && f.exchanges.median > 2 && f.exchanges.median <= 12 && f.energy.median > 0 && f.won > 0.5);
+  check("§781: the storyteller's own example names no health", !/"opponent": \{"name": "\.\.\.", "health"/.test(rd("engine/gm.js")) && /"threat": 35, "yieldAtFraction": 0\.25/.test(rd("engine/gm.js")));
+  // F
+  const owed = (day, last, o = {}, more = {}) => W.daysOwed({ clock: {}, worldState: { lastTickDay: last }, ...more }, { day, ...o });
+  check("§781: ⛔ a month told is a month owed to the world; none the same day, in a fight, for a follower, for the dead, or for a game with no world yet", owed(37, 7) === 30 && owed(7, 7) === 0 && owed(5, 7) === 0 && owed(37, 7, { fighting: true }) === 0 && owed(37, 7, { following: true }) === 0 && owed(37, 7, {}, { status: "dead" }) === 0 && W.daysOwed({ clock: {} }, { day: 9 }) === 0);
+  const app = rd("app.js").replace(/\r\n/g, "\n"), fn = app.slice(app.indexOf("async function worldHasItsDays"), app.indexOf("/** CCODE-1128: a fight that killed the player"));
+  check("§781: ⛔ …paid after a telling, once at a time, before the next act is told, and its news is on the page or kept", /\n  setTimeout\(\(\) => worldHasItsDays\(\), 3000\);[^\n]*\n  setTimeout\(\(\) => maybeAllocateSexes\(\), 2500\);/.test(app) && (app.match(/setTimeout\(\(\) => worldHasItsDays\(\), 3000\);/g) || []).length === 2 && /worldGoesOn\(\); if \(_toldTick\) await _toldTick;/.test(app) && /tellTheWorld\(\); if \(_toldTick\) await _toldTick;/.test(app) && /redrawPlay\(character\.activeScene\.lastTurn, \{ newsFlash: news \}\)/.test(fn) && /unseenNews = \[\.\.\.news,/.test(fn) && /_toldTick = null;/.test(fn));
+  // A
+  const npcs = { fig_low: { id: "fig_low", name: "Oda Terrace", title: "Warden of the Lower Reach" } }, reg = { ilse: { id: "ilse", name: "Ilse Hathe", role: "reader of the dead, Lower Terrace", status: "active" } }, places = ["The Lower Terrace", "The Hollow Court"];
+  const ask = (role, p = places, powers = []) => N.perhapsTheSame({ npcRegistry: reg }, { id: "marit", name: "Marit Vey", role }, { npcs, powers, places: p }).filter(c => c.strength === "office").length;
+  check("§781: ⛔ two people of one place aren't taken for one person by its name", ask("lamp-warden of the Lower Terrace", []) === 1 && ask("lamp-warden of the Lower Terrace") === 0);
+  check("§781: …and a place that is also a power's name still says who", N.officeNotPlace("Agent of the Hollow Court", { places, powers: [{ id: "p", name: "The Hollow Court" }] }) === "Agent of the Hollow Court" && !/Hollow/.test(N.officeNotPlace("Cook at the Hollow Court", { places })));
+  // B
+  const cx = { codex: { topics: {} } }, c1 = { locationId: "lower_terrace", day: 3, entities: { people: {}, places: { lower_terrace: "The Lower Terrace" }, aliases: {} } };
+  X.applyCodexUpdates(cx, [{ topic: "Marit Vey", kind: "person", fact: "She keeps the lamps." }, { topic: "The Undercroft of Counted Lamps", kind: "place", fact: "A counting-vault under the stair.", links: ["marit-vey"] }, { topic: "The Seam in the Returned Animal", kind: "lore", fact: "It was sewn shut.", links: ["marit-vey"] }], c1);
+  const T = Object.values(cx.codex.topics), page = (l) => T.find(t => t.label === l);
+  check("§781: ⛔ a place with a long name has its own page, and nothing of it is on the person's beside it; a sentence is still a fact", !!page("The Undercroft of Counted Lamps") && page("The Undercroft of Counted Lamps").kind === "place" && !/counting-vault/.test(JSON.stringify(page("Marit Vey"))) && !page("The Seam in the Returned Animal") && /sewn shut/.test(JSON.stringify(page("Marit Vey"))));
+  check("§781: …so has somebody with an epithet; somebody's standing or crisis isn't a name", X.readsLikeName("Maren Ossitide, Who Buried the Drowned Year", "person") && !X.readsLikeName("Fendt's Standing in Millbrook", "person") && !X.readsLikeName("The moment the lamp went out", "place") && !X.readsLikeName("The Undercroft of Counted Lamps", "lore"));
+  // H
+  const friends = { currentLocationId: "a", npcRegistry: { corv: { id: "corv", name: "Corv", status: "active", relationship: 6, wants: ["his ledger back"], lastSeen: { day: 1 } } } }, seek = (c) => K.seekersAmong(c, { interiority: { npcs: { corv: { wants: ["his ledger back"] } } }, currentDay: 60, cfg: C.npcInteriority?.seeking || {} }).length;
+  check("§781: ⛔ somebody walking with you isn't asking after you; somebody who stayed behind still may be", seek(friends) === 1 && seek({ ...friends, company: [{ npcId: "corv", roles: ["ally"] }] }) === 0 && seek({ ...friends, company: [{ npcId: "corv", staysAt: { locationId: "b" } }] }) === 1);
+  // D
+  const tor = { npcRegistry: { tor: { id: "tor", name: "Tor Sheer", status: "active", sex: "male" } }, generated: { npc: { tor: { id: "tor", name: "Tor Sheer", age: 34, homeLocation: "undercroft" } } } }, line = N.agesMissingForGM(tor, {});
+  check("§781: an age and a home the game gave somebody are theirs in the people list too, and aren't asked for", !/Tor Sheer/.test(String(line || "")) && tor.npcRegistry.tor.age === 34 && tor.npcRegistry.tor.homeLocation === "undercroft" && (() => { const t = JSON.parse(JSON.stringify(tor)); t.npcRegistry.tor.age = 51; N.takeOwnRecord(t); return t.npcRegistry.tor.age === 51; })());
+  // J
+  const src = app.slice(app.indexOf("function backgroundById(id) {"), app.indexOf("\n}\n", app.indexOf("function backgroundById(id) {")) + 2), find = new Function("CONTENT", "_bgMissWarned", "backgroundsFallback", "console", `${src}; return backgroundById;`)({ backgrounds: C.backgrounds || JSON.parse(rd("content/packs/core/rules/backgrounds.json")).backgrounds }, new Set(), () => [], { warn() {}, error() {} });
+  check("§781: an old save's background is found by its name, so its aptitudes come; one nobody wrote is still not guessed at", find("community-organizer")?.id === "organizer" && find("organizer")?.id === "organizer" && find("medic") === null && find("") === null);
+  // I
+  const G = await import("../engine/generate.js"), exs = ["npc", "location"].flatMap(t => Object.keys(C.locations).slice(0, 60).flatMap(id => G.pickExamples(t, C.locations[id], C)));
+  check("§781: an example the generator is shown has none of our working notes, and all of the person or place", exs.length > 100 && !exs.some(e => Object.keys(e).some(k => /^_|Note$|Source$/.test(k))) && exs.every(e => e.id && e.name) && exs.some(e => e.appearance) && exs.some(e => e.descriptionSeed) && G.withoutNotes({ intimacyNotes: "kept", _was: 1, posNote: 2 }).intimacyNotes === "kept" && Object.keys(G.withoutNotes({ a: 1, _b: 2 })).length === 1);
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

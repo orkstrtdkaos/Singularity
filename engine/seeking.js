@@ -18,6 +18,7 @@
 // authored people would be lost in it. NO WANT, NO SEEKING.
 
 import { liveGrown } from "./npcgrown.js";
+import { withYou } from "./company.js";
 
 const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
 
@@ -50,11 +51,12 @@ export function seekingPressure({ daysApart = 0, relationship = 0, cfg = {} } = 
  *
  *  Returns [{ id, name, pressure, daysApart, wants, want }] sorted by pressure, longest-waiting first. */
 export function seekersAmong(character, { interiority = null, currentDay = 0, cfg = {} } = {}) {
-  const reg = character?.npcRegistry || {};
+  const reg = character?.npcRegistry || {}, beside = new Set(withYou(character).map(m => m.npcId));   // CCODE-1146 (Aevi's Q67, H): somebody walking with you isn't asking after you
   const out = [];
   for (const [key, n] of Object.entries(reg)) {
     if (!n) continue;
     const id = n.id || key;
+    if (beside.has(id) || beside.has(key)) continue;
     if (n.status && n.status !== "active") continue;      // the dead and the departed do not come looking
     const wants = wantsOf(id, interiority, n);
     if (!wants) continue;                                  // ⛔ no authored want, no seeking

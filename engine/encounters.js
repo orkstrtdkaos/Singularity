@@ -56,7 +56,7 @@ export function withKind(opponent, def) {
  *
  *  ⚠️ `sb` and `content` are PASSED, not reached for — this file must not know about a global CONTENT. */
 export function contestSheetFor(def, { sb = null, content = null, standing = null } = {}) {
-  const eng = sb || content?.skillBattle?.engine || null;
+  const eng = sb || content?.skillBattle?.engine || null; def = onLiveScale(def);
   if (!eng || !def || def.skillBattle === false) return null;
   // ⚠️ THE STANDING DIALS RIDE THROUGH so a synthesised foe has the pool a person of that standing has.
   // A caller that passes no content gets the old curve — degrading, not crashing.
@@ -97,6 +97,7 @@ export function yieldThreshold(def, state = null) {
 export function startEncounter(def, { oppSheet = null, standing = null, storyRuleKnown = false } = {}) {
   // ⛑ SNG-661 §3.2 — whether the tale is already theirs, decided by the caller (who holds the character) and
   // carried on the STATE, because it can also be learned mid-encounter by a KNOW success.
+  def = onLiveScale(def);
   const base = { schemaVersion: 1, encounterId: def.id, type: def.type, status: "active", round: 1, log: [],
     ...(def.storyRule && storyRuleKnown ? { storyRuleKnown: true } : {}) };
   if (def.type === "duel") {
@@ -925,6 +926,16 @@ export function applyEncounterOps(state, ops) {
 }
 
 /** GM-invented duel (rule 18 amended): engine-clamped stat block, duels only. */
+/** When a foe the storyteller brought gives in, as a share of the health they came with: what it says, 0 to 0.9; a fight to the death, or "yieldAt": 0, is fought to the end; else a quarter, as the authored duels do. Pure. */
+function yieldShare(raw) {
+  const o = raw.opponent || {}; if (o.yieldAtFraction != null && Number.isFinite(Number(o.yieldAtFraction))) return Math.max(0, Math.min(0.9, Number(o.yieldAtFraction)));
+  return raw.lethal || o.yieldAt === 0 ? 0 : 0.25;
+}
+/** An offer made before CCODE-1146 and still standing in a save, brought to the same scale. Pure. */
+export function onLiveScale(def) {
+  if (def?.type !== "duel" || !String(def.id || "").startsWith("gm-") || !(Number(def.opponent?.health) <= 8) || def.opponent.opponentHealthOverride != null) return def;
+  const { health, yieldAt, ...rest } = def.opponent; return { ...def, opponent: { ...rest, yieldAtFraction: rest.yieldAtFraction ?? yieldShare(def) } };
+}
 export function sanitizeNewEncounter(raw) {
   if (!raw || raw.type !== "duel" || !raw.name || !raw.opponent?.name) return null;
   const o = raw.opponent;
@@ -942,11 +953,10 @@ export function sanitizeNewEncounter(raw) {
     lethal: !!raw.lethal,
     // ⛔ SNG-598: THIS FIGHT IS THE STRIKE ON THE PLAYER — only ever `true`, never a string a prompt can bend.
     ...(raw.strike === true ? { strike: true } : {}),
-    opponent: { name: String(o.name).slice(0, 60), health: Math.max(2, Math.min(8, o.health | 0 || 4)),
-      threat: Math.max(10, o.threat | 0 || 35), yieldAt: Math.max(0, Math.min(3, o.yieldAt | 0)),   // SNG-249: no 70 ceiling
-      // ⚠️ THE RATIO IS SANITISED TOO, and as a ratio: 0–0.9 of the pool. An unsanitised field on a
-      // GM-authored opponent is a field a prompt can set to anything.
-      ...(Number.isFinite(Number(o.yieldAtFraction)) ? { yieldAtFraction: Math.max(0, Math.min(0.9, Number(o.yieldAtFraction))) } : {}),
+    // ⛔ CCODE-1146 (Aevi's Q67, E): NO HEALTH OF ITS OWN. This gave every foe the storyteller started a fight with 2 to 8, the scale retired on 09-05, and the sheet took it over the level's. All ten such fights in the
+    // saves were one exchange, won, at no cost. The threat says how much they can take, as for everybody else, and they yield at a share of it.
+    opponent: { name: String(o.name).slice(0, 60),
+      threat: Math.max(10, o.threat | 0 || 35), yieldAtFraction: yieldShare(raw),   // SNG-249: no 70 ceiling
       fleeDifficulty: Math.max(0, Math.min(30, o.fleeDifficulty | 0 || 15)),
       tacticTags: (Array.isArray(o.tacticTags) ? o.tacticTags : []).slice(0, 4).map(t => String(t).slice(0, 30)),
       // SNG-098: optional AUTHORED skill sheet — a set-piece opponent can carry real, tradition-specific

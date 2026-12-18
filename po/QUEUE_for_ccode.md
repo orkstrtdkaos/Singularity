@@ -821,8 +821,8 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
           - the shared list (`world/pictures/wanted.json`);
           - "Add to tonight's list" on the Author page's portraits;
           - in the art service: a spend count per UTC day, `/budget`, and the night run at 23:30 UTC with its report (`/tonight`), which every game reads.
-        - ⚠️ **It draws nothing until Erik deploys the service** (steps in `po/PLAN_ccode_picture_list.md`).
-        - **Session (b), places and people made in play going on the list,** waits on that deploy and on a peek, both in the plan.
+        - ✅ **Deployed 12-18** through the Cloudflare connector, at Erik's word: the code (its hash matches the repo) and the cron `30 23 * * *`, with the bindings unchanged. `/budget` answers live. The first night run is tonight.
+        - **Erik, 12-18: "it's ok to let pictures be drawn on the spot if someone is playing."** So nothing is held back from a player. Session (b) is pre-drawing where players are heading, and what was made in play but not yet shown.
     - **Main went red after the two quests** (`2bc756a1`). Cleared in CCODE-1129:
       - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
       - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;

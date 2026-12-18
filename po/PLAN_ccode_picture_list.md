@@ -13,19 +13,22 @@ CCode wrote this for Aevi to fold into the one list (as §12, or into §9).
   - `/budget` says what today spent and what's left;
   - the **night run at 23:30 UTC** (5:30 pm Central in winter, 6:30 pm in summer) asks for each waiting address as the game would, most wanted first, while today's count stays under the allowance less a margin of 500;
   - `/tonight` is its report, which every game reads once a day to mark entries done.
-- ⚠️ **Deploying is Erik's**, in the Cloudflare dashboard:
-  - Workers & Pages → `singularity-art` → Edit code → paste `worker/src/index.js` → Deploy.
-  - Then Settings → Triggers → add the cron `30 23 * * *`.
-  - The settings `ALLOWANCE`, `MARGIN` and `WANTED_URL` are optional; the code's own defaults match `wrangler.toml`.
-  - Workers KV allows 1,000 writes a day, and each drawing now writes twice (the picture and the count). That's comfortable at the 200 or so a day this allows.
+- ✅ **Deployed 12-18** by CCode, through the Cloudflare connector, at Erik's word ("deploy as recommended... add the trigger too").
+  - The code replaced only its content. The live code's hash matches the repo's `worker/src/index.js`.
+  - The bindings are unchanged: the painter, the image resizer, the picture store and the game sites.
+  - The cron `30 23 * * *` is set.
+  - Checked live: `/budget` answers (spent 0 of 10,000, 9,500 usable), `/tonight` is empty until the first run, and a stored picture still comes back `kept`.
+  - The first night run is 12-18 at 23:30 UTC.
+- Workers KV allows 1,000 writes a day, and each drawing now writes twice (the picture and the count). That's comfortable at the 200 or so a day this allows.
 
-## Session (b), next, once the service is deployed
+## Session (b), next
 
-- **Places and people made in play go on the list instead of drawing at once** (Erik, 12-18). Before that can happen:
+- ✅ **Erik, 12-18: "it's ok to let pictures be drawn on the spot if someone is playing."** So nothing is held back from a player: a place or person met in play is drawn when it's shown, as today. The list is for what nobody is looking at yet.
+- ~~Places and people made in play go on the list instead of drawing at once~~ (no longer wanted, by the line above). What was needed for it, kept for the record:
   - the game needs to know whether a picture is kept without drawing it, a `peek` the service doesn't have yet;
   - the picture a place shows while it waits has to be decided (its region's, or none);
   - a place's address can be rewritten by the composer after the first ask, so the list has to hold the final one.
-- **Where players go** (`world/travelers.json`) puts their places first on the list.
+- **What (b) is now:** the places where players are heading, and the places and people made in play that no one has shown yet, go on the list, so they're drawn at night before anyone arrives. Where players go comes from `world/travelers.json`.
 
 ---
 

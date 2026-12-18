@@ -22120,7 +22120,8 @@ console.log("\n── §275 · a place is drawn from its own look, at every door
   check("§275: ⛔ THE FIELD REACHES EVERY DOOR — the first-visit banner carries it (and stays a subset, so a minted url is never written into `image`), the codex's place art reads the place's own look, and Draw-again hands over the whole record",
     // CCODE-1136: the subset is one pair now, shared by drawing a place and by listing it ahead for the night run
     /const placeForArt = \(loc\) => \(\{ id: loc\.id, name: loc\.name, appearance: loc\.appearance, descriptionSeed: loc\.descriptionSeed, encounterFlavor: loc\.encounterFlavor, poleIntensity: loc\.poleIntensity \}\);/.test(A275)
-    && /const url = (?:shared \? shown : )?ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\), field: "image" \}\);/.test(A275)
+    && /const drawPlace = \(loc\) => ensureImage\(placeForArt\(loc\), "location", \{ \.\.\.placeArtOpts\(loc\), field: "image" \}\);/.test(A275)   // CCODE-1141: one call for a place
+   
     && /appearance: \(isPlace \? CONTENT\.locations\?\.\[artSeed\]\?\.appearance : null\) \|\| figureArtRecord\(fig\)/.test(A275)
     && /location: \{\n    needsId: true,\n    label: id => CONTENT\.locations\?\.\[id\]\?\.name \|\| "this place",\n    find: id => CONTENT\.locations\?\.\[id\] \|\| null,/.test(A275));
 }
@@ -50569,7 +50570,7 @@ console.log("\n── §772 · one drawing of a place serves everyone it may (CC
       const ensureImage = (...x) => { drawn.push(x[0].id); return A.ensureImage(...x); }, viewerRatingLevel = () => level, placeAesthetic = () => null, lookPinned = (k, id) => !!character.pinnedLooks?.[k + ":" + id], canonLookOf = () => null,
         addGalleryImage = (c, g) => (c.gallery = [...(c.gallery || []), g]), absoluteWorldDay = () => 1, autoVerifyLeg = () => {}, authoredSubjectId = (k, id) => (String(id).startsWith("gen-") ? null : id), canonEntityOf = () => null,
         fetchRepoJSON = async () => file, pushMergedFile = async (path, merge, why) => { file = merge(file); pushed.push(path); };
-      ${one("placeForArt")}\n${one("placeArtOpts")}\n${one("placeAddressAt")}\n${src.join("\n")}
+      ${one("placeForArt")}\n${one("placeArtOpts")}\n${one("drawPlace")}\n${one("placeAddressAt")}\n${src.join("\n")}
       return { syncDrawnPlaces, ensureLocationImage, locationImageFor, file: () => file, want: (w) => { _wantedNow = w; } };`)(character, { locations: locs }, level, file, pushed, drawn, A, P);
     return { ...api, pushed, drawn, character }; };
   check("§772: the four functions are in the game to run", src.every(s => s.length > 80));
@@ -50767,6 +50768,42 @@ console.log("\n── §775 · every line of news goes where it belongs (CCODE-1
   const tick = rd("engine/worldtick.js"), app = rd("app.js");
   check("§775: there is one door into the news in the tick, and the cards, the books and the News tab read the homes", (tick.match(/ws\.unseenNews = \[\.\.\.[^\n]*stamped\]/g) || []).length === 0 && (tick.match(/tellHere\(character, stamped/g) || []).length >= 11
     && /\$\{latelyHtml\(known\)\}/.test(app) && /latelyOf\(character\.worldState, "hold", h\.id/.test(app) && /latelyOf\(character\.worldState, "arc", a\.arcId/.test(app) && /id: "everyday", title: "Everyday"/.test(app) && (app.match(/lately: latelyOf\((?:mine|character)\.worldState, "person"/g) || []).length === 2 && /doings: latelyOf\(ws, "power"/.test(app));
+}
+
+/* ═════ §776 — ONE PICTURE FOR A THING, WHEREVER IT IS CLICKED (CCODE-1141; Erik 12-18, Aevi's Q66 step (a)) ═════
+ * "When i click on a place, a person, etc... i get the same picture for that thing." Measured: the card a name opens matched the picture shown everywhere else for 0 of 184 places, 0 of 91
+ * creatures and 0 of 106 things carried; only people agreed. Each kind has one helper now, every surface asks it, and nothing else decides what the painter is told. And a place nobody has
+ * visited shows its picture ("that represents what people have in mind when they hear a place described"). The game's own functions are run here. */
+console.log("\n── §776 · one picture for a thing, wherever it is clicked (CCODE-1141) ──");
+{
+  globalThis.localStorage = globalThis.localStorage || (() => { const d = {};   // the art mode is a browser preference; the same shim as §IMG
+    return { getItem: (k) => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: (k) => { delete d[k]; } }; })();
+  const A = await import("../engine/art.js"), { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless({ fresh: true }), locs = C.locations, was = A.getArtMode(); A.setArtMode("generate");
+  const app = rd("app.js").replace(/\r\n/g, "\n"), cut = (head) => { const i = app.indexOf(`\n${head}`); return i < 0 ? "" : app.slice(i, app.indexOf("\n}\n", i) + 3); }, one = (name) => (new RegExp(`\\nconst ${name} = .*`).exec(app) || [""])[0];
+  const line = (head) => { const i = app.indexOf(`\n${head}`), l = app.slice(i, app.indexOf("\n", i + 1)); return /\}$/.test(l.trim()) ? l : cut(head); };
+  const src = [line("function placePicture("), cut("function creaturePicture("), cut("function locationImageFor("), cut("function ensureLocationImage("), cut("function noteBeastImage(")];
+  const game = (character) => new Function("character", "CONTENT", "A", `const { lookFor, imagesEnabled, ensureImage, itemImage } = A, viewerRatingLevel = () => 2, lookPinned = (k, id) => !!character.pinnedLooks?.[k + ":" + id],
+      canonLookOf = (k, id) => character.worldLooks?.[id] ? { image: character.worldLooks[id] } : null, sharedPlacePicture = (id) => character.shared?.[id] || null, addGalleryImage = (c, g) => (c.gallery = [...(c.gallery || []), g]), absoluteWorldDay = () => 1,
+      autoVerifyLeg = () => {}, saveCharacter = () => {}, placeAesthetic = (loc) => ({ palette: "the manner of " + loc.regionId });
+    ${["placeForArt", "placeArtOpts", "drawPlace", "thingPicture"].map(one).join("\n")}\n${src.join("\n")}
+    return { placePicture, creaturePicture, thingPicture, ensureLocationImage, noteBeastImage };`)(character, C, A);
+  const ids = Object.keys(locs), fresh = () => ({ locationImages: {} });
+  check("§776: the functions are in the game to run", src.every(s => s.length > 60) && ids.length >= 150);
+  check("§776: ⛔ every place: the card's picture, before anybody has been there, is the one the banner shows on arriving", ids.every(id => game(fresh()).placePicture(id) === game(fresh()).ensureLocationImage(id)));
+  const authored = ids.filter(id => locs[id].image), bare = ids.find(id => !locs[id].image);
+  check("§776: …an authored picture is the card's too; then the world's look over it, and a look you chose over both; one drawn for somebody else before a new one",
+    authored.length >= 20 && authored.every(id => game(fresh()).placePicture(id) === locs[id].image) && game({ locationImages: {}, worldLooks: { [authored[0]]: "world.png" } }).placePicture(authored[0]) === "world.png"
+    && game({ locationImages: { [authored[0]]: "mine.png" }, pinnedLooks: { [`place:${authored[0]}`]: true }, worldLooks: { [authored[0]]: "world.png" } }).placePicture(authored[0]) === "mine.png" && game({ locationImages: {}, shared: { [bare]: "shared.png" } }).placePicture(bare) === "shared.png");
+  const beasts = C.bestiary?.roster || [], frame = (b) => { const c = {}; game(c).noteBeastImage({ id: `re-beast_${b.id}`, name: b.name }); return c.gallery?.[0]?.url; };
+  check("§776: ⛔ every creature: the card's picture is the one from the fight, and a look you kept for it is both", beasts.length >= 50 && beasts.every(b => game({}).creaturePicture(b) === frame(b)) && game({ beastImages: { [beasts[0].id]: "kept.png" } }).creaturePicture(beasts[0]) === "kept.png");
+  const spear = { id: "i1", name: "Memory", kind: "spear", description: "A death-bound spear." };
+  check("§776: a thing carried: the card's picture is the pack's, and one it already has is kept", game({}).thingPicture(spear) === A.itemImage(spear, { ratingLevel: 2 }) && game({}).thingPicture({ ...spear, image: "its.png" }) === "its.png" && game({}).thingPicture(null) === null);
+  check("§776: ⛔ every surface asks the one helper: the name card, the codex page, the map's card (visited or not), the pack and the jobs' faces",
+    /known\.kind === "place" \? placePicture\(known\.id\) : known\.kind === "creature" \? creaturePicture\(rec\) : thingPicture\(rec\)/.test(app) && /const shot = placePicture\(placeId\);/.test(app) && /\$\{placePicture\(l\.id\) \? `<img class="location-image"/.test(app) && !/visited && locationImageFor/.test(app)
+    && /faceOf = a\.npcId && !artOff\(\) \? figurePortrait\(/.test(app) && (app.match(/itemImage\(/g) || []).length === 1);
+  const direct = (app.match(/(?<![\w.])ensureImage\(/g) || []).length;
+  check("§776: the direct calls to the painter in the game are written down, and may only go down", direct <= 14, `${direct} calls`);
+  A.setArtMode("off"); check("§776: with pictures off, no card asks for one", game(fresh()).placePicture(bare) === null); A.setArtMode(was || "generate");
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

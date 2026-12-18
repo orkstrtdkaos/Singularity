@@ -270,7 +270,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.48.2";
+const APP_VERSION = "2.48.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -650,7 +650,7 @@ function showWhoIs(known) {
     // ⛔ CCODE-395: and the three new kinds get the picture their own record already draws — a place its authored look (CCODE-391), a
     // creature its bestiary look, a thing its own description. Same seeds as everywhere else, so the card and the banner agree.
     if (!whoPortrait && (known.kind === "place" || known.kind === "creature" || known.kind === "thing")) {
-      const rec = known.kind === "place" ? (() => { const l = CONTENT.locations?.[known.id]; return l ? { id: l.id, name: l.name, appearance: l.appearance, descriptionSeed: l.descriptionSeed, encounterFlavor: l.encounterFlavor } : null; })()
+      const rec = known.kind === "place" ? CONTENT.locations?.[known.id] || null
         : known.kind === "creature" ? ((CONTENT.bestiary?.roster) || (Array.isArray(CONTENT.bestiary) ? CONTENT.bestiary : [])).find(b => b?.id === known.id) || null
         : (character?.inventory || []).find(x => x && (x.customName === known.label || x.name === known.label)) || null;
       const kind = known.kind === "place" ? "location" : known.kind === "creature" ? "beast" : "item";
@@ -659,7 +659,8 @@ function showWhoIs(known) {
       // ⛔ AND IT CARRIES ITS PROVENANCE (CCODE-169: "a face you cannot redraw is the whole complaint") — the three kinds are already
       // in `REGEN_KINDS`, so Draw-again works from this card with no new plumbing; the subject is the id each one's `find` resolves.
       const subject = known.kind === "thing" ? (rec?.customName || rec?.name || known.label) : (known.id || known.label);
-      const url = rec ? ensureImage({ ...rec }, kind, { ratingLevel: viewerRatingLevel(), isMinor: false }) : null;
+      // ⛔ CCODE-1141 (Aevi's Q66): measured, this card's own call matched the picture shown everywhere else for 0 of 184 places, 0 of 91 creatures and 0 of 106 things carried. One helper for each kind now
+      const url = !rec ? null : known.kind === "place" ? placePicture(known.id) : known.kind === "creature" ? creaturePicture(rec) : thingPicture(rec);
       if (url) whoPortrait = `<img class="whois-portrait" src="${esc(url)}" alt="${esc(known.label)}" data-lightbox="${esc(known.kind)}" data-regen-kind="${esc(kind)}" data-regen-subject="${esc(subject)}" loading="lazy">`;
     }
   } catch { /* a face is never worth breaking the card for */ }
@@ -1631,7 +1632,7 @@ function bannerFromGear() {
   const weight = (it) => (it?.equipped ? 2 : 0) + (it?.pinned ? 1 : 0);
   const urls = [];
   for (const it of [...(character?.inventory || [])].sort((a, b) => weight(b) - weight(a))) {
-    try { const u = itemImage(it, { ratingLevel: viewerRatingLevel() }); if (u && !urls.includes(u)) urls.push(u); } catch { /* no picture is not an error */ }
+    try { const u = thingPicture(it); if (u && !urls.includes(u)) urls.push(u); } catch { /* no picture is not an error */ }
     if (urls.length >= 6) break;
   }
   _bannerPlates = urls;
@@ -2522,6 +2523,11 @@ function codexTopImage(open) {
     const chosen = comp?.url || lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
     const fig = rosterFigureOf(artSeed);
     const isPlace = open.kind === "place";
+    const placeId = isPlace ? [open.entityId, open.id, artSeed].find(x => CONTENT.locations?.[x]) || Object.values(CONTENT.locations || {}).find(l => l?.name && normName(l.name) === normName(open.label || ""))?.id || null : null;
+    if (placeId) {   // CCODE-1141: a place's page shows the place's one picture, and draws it again as a place
+      const shot = placePicture(placeId);
+      return shot ? `<img class="codex-top-art" src="${esc(shot)}" alt="${esc(open.label)}" data-lightbox="location" data-regen-kind="location" data-regen-subject="${esc(placeId)}" loading="lazy">` : "";
+    }
     const url = chosen || ensureImage(
       // ⛔ CCODE-391: a PLACE's picture is drawn from the place's own authored look, not from the first fact the codex happens to hold
       { id: artSeed, name: open.label, role: fig?.role || "", gender: fig?.gender || undefined,
@@ -6498,10 +6504,8 @@ function noteBeastImage(def) {
   const idGuess = /^re-beast_/.test(def.id || "") ? String(def.id).replace(/^re-beast_/, "") : null;
   const creature = roster.find(c => c && (c.id === idGuess || (c.name && oppName && oppName.includes(String(c.name).toLowerCase()))));
   if (!creature) return; // not a bestiary beast — a person duel; don't mint a "beast" tile
-  const seedKey = `beast-${creature.id}`;
   // CCODE-181: a look the player kept for this creature outranks a fresh mint, exactly as it does for people.
-  const chosenBeast = character?.beastImages?.[creature.id] || null;
-  const url = chosenBeast || ensureImage({ id: seedKey, name: creature.name, look: creature.look }, "beast", { ratingLevel: viewerRatingLevel(), seedKey });
+  const url = creaturePicture(creature);
   if (url) {
     try {
       // CCODE-181: the creature rides on the tile, so a later lightbox needs no caption guessing to know
@@ -6537,6 +6541,18 @@ function pruneEmptyGalleryTiles(c) {
 
 /** SNG-046 Layer 3: the persisted image for a location (no minting) — an authored/born-with
  *  image on the record, else this character's cached generate-once image. For display. */
+/* ═════ ⛔ CCODE-1141 (Erik, 12-18: "when i click on a place, a person, etc... i get the same picture for that thing"; Aevi's Q66, step (a)) — ONE PICTURE FOR A THING. Every card, page, map and
+ *  row asks one of these, and nothing else decides what the painter is told: `placePicture`, `creaturePicture`, `thingPicture`, and `figurePortrait` for a person. §776 holds it.
+ *  A place nobody has visited shows its picture too (Erik, 12:59: "show the picture if it exists. that represents what people have in mind when they hear a place described"). ═════ */
+const drawPlace = (loc) => ensureImage(placeForArt(loc), "location", { ...placeArtOpts(loc), field: "image" });   // CCODE-965: in its people's manner
+function placePicture(id) { const loc = CONTENT.locations?.[id]; return loc ? locationImageFor(id) || (imagesEnabled() ? drawPlace(loc) : null) : null; }
+/** The look the player kept for it, else the one its record draws. */
+function creaturePicture(creature) {
+  if (!creature?.id) return null;
+  const seedKey = `beast-${creature.id}`;
+  return character?.beastImages?.[creature.id] || ensureImage({ id: seedKey, name: creature.name, look: creature.look }, "beast", { ratingLevel: viewerRatingLevel(), seedKey });
+}
+const thingPicture = (it) => (it ? itemImage(it, { ratingLevel: viewerRatingLevel() }) : null);
 function locationImageFor(locId) {
   // ⛔ CCODE-422 — the one order every surface keeps (`lookFor`): what you CHOSE, then the world's look, then the authored picture, then
   // one the game drew for you. The cached draw stood ahead of the world's look, so a canon look never reached anyone who had visited.
@@ -6622,7 +6638,7 @@ function ensureLocationImage(locId) {
   // is the character's own, so handing it over would persist a generated url into `image`, the field that means "authored or born with
   // one". The whole fallback chain the art branch reads is carried instead.
   // CCODE-1137: one already drawn for somebody else is taken as this save's own on the first visit, so the place keeps that look from here on
-  const url = shared ? shown : ensureImage(placeForArt(loc), "location", { ...placeArtOpts(loc), field: "image" });   // CCODE-965: in its people's manner
+  const url = shared ? shown : drawPlace(loc);
   if (url) {
     character.locationImages[locId] = url;
     addGalleryImage(character, { kind: "location", prompt: loc.name, url, caption: loc.name, worldDay: absoluteWorldDay() });
@@ -24335,7 +24351,7 @@ function placeCardHTML(selectedId) {
         } catch { return ""; }
       })()}
       ${(() => { const ppl = knownPeopleAt(character, l.id, { locations: CONTENT.locations, npcs: CONTENT.npcs }); return ppl.length ? `<div class="loc-people"><span class="hint">You know here: </span>${ppl.map(p => `<span class="known-here">${esc(p.name)} <span class="cost">${esc(p.label)}</span></span>`).join(", ")}</div>` : ""; })()}
-      ${visited && locationImageFor(l.id) ? `<img class="location-image" src="${esc(locationImageFor(l.id))}" alt="${esc(l.name)}" data-lightbox="location" data-regen-kind="location" data-regen-subject="${esc(l.id)}" loading="lazy" onerror="this.style.display='none'">` : ""}
+      ${placePicture(l.id) ? `<img class="location-image" src="${esc(placePicture(l.id))}" alt="${esc(l.name)}" data-lightbox="location" data-regen-kind="location" data-regen-subject="${esc(l.id)}" loading="lazy" onerror="this.style.display='none'">` : ""}
       ${visited
         ? `<p class="map-details-desc">${esc(l.descriptionSeed)}</p>${/* SNG-076: authored descriptionSeed renders IN FULL */""}
            ${(() => { const vs = vectorSummary(character, l.id, l, CONTENT.spectrums, CONTENT.rules); return vs ? `<div class="place-vectors">${esc(vs)}</div>` : ""; })()}
@@ -30056,7 +30072,8 @@ function renderJobsTab(selId = null) {
     let o = null;
     try { o = errandOdds(character, a, { content: CONTENT, fnIndex: FN_INDEX, worldDay }); } catch (err) { console.warn("[jobs] errand odds failed:", err?.message); }
     let face = null;
-    try { face = lookOf(a.npcId, { mine: character?.figureImages?.[`whois-${a.npcId}`] || null, authored: CONTENT.npcs?.[a.npcId] || null })?.url || null; } catch { face = null; }
+    let faceOf = null;
+    try { faceOf = a.npcId && !artOff() ? figurePortrait({ id: a.npcId, label: a.npcName }) : null; face = faceOf?.url || null; } catch { face = null; }   // CCODE-1141: the same face as their card's
     const pc = (x) => Math.round(100 * (Number(x) || 0));
     const st = { working: "working", stalled: "stalled", problem: "in trouble" }[a.status] || a.status || "working";
     const steps = o?.steps ? `${Math.min(a.progress || 0, o.steps)} of ${o.steps} steps` : `${a.progress || 0} step${(a.progress || 0) === 1 ? "" : "s"} of headway`;
@@ -30064,7 +30081,7 @@ function renderJobsTab(selId = null) {
       : o.how === "effort" ? "by plain effort — nothing of theirs is made for this"
       : o.how === "uncovered" ? `nothing of theirs can ${JOB_WORD[o.family] || "do this"}` : `${JOB_WORD[o.family] || o.family}${o.craft ? ` with ${o.craft}` : ""}`;
     return `<div class="charge-row">
-      ${face ? `<img class="charge-face" src="${esc(face)}" alt="${esc(a.npcName || "")}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(`whois-${a.npcId}`)}" loading="lazy" title="Open it — draw again, or keep this look" onerror="this.style.visibility='hidden'">`
+      ${face ? `<img class="charge-face" src="${esc(face)}" alt="${esc(a.npcName || "")}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(faceOf?.artSeed || `whois-${a.npcId}`)}" loading="lazy" title="Open it — draw again, or keep this look" onerror="this.style.visibility='hidden'">`
         : `<span class="charge-face charge-face-none" aria-hidden="true">${esc(String(a.npcName || "?").charAt(0))}</span>`}
       <div class="charge-body">
         <div class="charge-head"><strong>${esc(a.npcName || a.npcId || "Someone")}</strong> <span class="hold-chip charge-st charge-st-${esc(a.status || "working")}">${esc(st)}</span> <span class="hint">${esc(steps)}</span></div>
@@ -32161,7 +32178,7 @@ function useItem(name) {
  *  rendered by BOTH the inventory popup and the play sidebar so the two can never drift again. The only
  *  per-surface difference is which attribute toggles it open (each surface owns its own open-state var). */
 function itemCard(it, { open = false, toggleAttr = "data-item-toggle", showPin = false } = {}) {
-  const img = open && imagesEnabled() ? itemImage(it, { ratingLevel: viewerRatingLevel() }) : null;
+  const img = open && imagesEnabled() ? thingPicture(it) : null;
   return `<div class="item-card ${open ? "open" : ""}">
     <button class="item-name" ${toggleAttr}="${esc(it.name)}">${esc(displayName(it))}${it.customName ? ` <span class="cost">(${esc(it.name)})</span>` : ""}${it.qty > 1 ? ` ×${it.qty}` : ""}${it.active === false && chargeOf(it, CONTENT.items || {}) ? ` <span class="cost">(switched off)</span>` : ""}</button>${showPin ? `<button class="item-pin ${it.pinned ? "on" : ""}" data-item-pin="${esc(it.name)}" title="${it.pinned ? "Pinned to the sidebar — tap to unpin" : "Pin to the sidebar for quick access"}">${it.pinned ? "📌" : "📍"}</button>` : ""}
     ${open ? `<div class="item-detail">

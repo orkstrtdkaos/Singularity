@@ -115,7 +115,7 @@ The other session found this morning why the glass's pictures don't reach the ga
 
 | | Goal | Size |
 |---|---|---|
-| (a) | The name card uses the same helper as the map for a place, as the frame for a creature, and as the inventory for a thing. The one-picture check goes in. | Small. It fixes what's proven and what's suspected. |
+| (a) | The name card uses the same helper as the map for a place, as the frame for a creature, and as the inventory for a thing. The one-picture check goes in. **✅ CCODE-1141, v2.48.3 · ⬜ not yet seen live** | Small. It fixes what's proven and what's suspected. |
 | (b) | `subjectOf` for person and place, and the name card, the map card, the jobs rows and the companion panel drawn from it. | Medium. |
 | (c) | The codex page as the long form of the same subject. One order for a person's words. | Medium, and it needs Erik's eye on how a person reads. |
 | (d) | Craft, quest, faction and thread get subjects, so their names become links. | Medium. |

@@ -31,7 +31,7 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 ### Q66 · 🪟 2026-12-18 · POPUPS AND CARDS: ONE PICTURE AND ONE SET OF WORDS FOR A THING (Erik, 12:32). `po/REVIEW_aevi_popups_20261218.md`
 
 Told Erik: 2026-12-18 12:5x, in chat: the catalogue, the proven place-picture mismatch, and the proposal that every card is a view of one subject whose words come from the codex.
-Review: pending
+Review: clean (CCode, 12-18: step (a) built in CCODE-1141, v2.48.3; creatures and things had drifted too, 0 of 91 and 0 of 106; answers in `po/REPLY_ccode_popups.md`)
 
 Erik, 12:32: "I want to make sure that when i click on a place, a person, etc... i get the same picture for that thing and it's description - likely a codex single source... you might want to catalog all the places that make a popup and figure out how to streamline them." [E]
 

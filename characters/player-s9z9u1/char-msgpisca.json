@@ -1571,6 +1571,16 @@
           "abilityId": "own-steady-watch",
           "level": 2,
           "gainedDay": 6
+        },
+        {
+          "abilityId": "own-structure-reading",
+          "level": 2,
+          "gainedDay": 6
+        },
+        {
+          "abilityId": "own-animal-steadying",
+          "level": 1,
+          "gainedDay": 6
         }
       ],
       "seenAs": {
@@ -2139,7 +2149,14 @@
           "gainedDay": 171
         }
       },
-      "statusNote": "half-hidden in the roots, edges eased, waiting for the price of passage"
+      "statusNote": "half-hidden in the roots, edges eased, waiting for the price of passage",
+      "abilities": [
+        {
+          "abilityId": "own-rooted-stance",
+          "level": 1,
+          "gainedDay": 6
+        }
+      ]
     }
   },
   "placeMemory": {
@@ -2270,32 +2287,6 @@
       "falsehood_truth": -0.05
     },
     "news": [
-      {
-        "day": 6,
-        "worldDay": 171,
-        "text": "The Deep Lantern, Who Walks Where Light Won't broke The One Who Walks Toward the Edge — a stranger, and now an enemy. The One is out of the reckoning while the wound holds.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "the_deep_lantern",
-        "loserId": "the_edge_seeker",
-        "outcome": "wounded",
-        "locationId": "the_underlight",
-        "placedBy": "winnerId"
-      },
-      {
-        "day": 6,
-        "worldDay": 171,
-        "text": "The One Who Ended the Long War came at Morvane of the Harvest Hand and went home the long way. The One will be back, and wiser for it.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "morvane_the_harvest",
-        "loserId": "the_war_ender",
-        "outcome": "stopped",
-        "locationId": "the_long_grey",
-        "placedBy": "winnerId"
-      },
       {
         "day": 6,
         "worldDay": 171,
@@ -2476,11 +2467,31 @@
         "home": "person",
         "tellClose": true,
         "whoId": "cevaine"
+      },
+      {
+        "day": 6,
+        "worldDay": 171,
+        "text": "Cevaine has taken up Structure Reading — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "yours",
+        "home": "person",
+        "tellClose": true,
+        "whoId": "cevaine"
+      },
+      {
+        "day": 6,
+        "worldDay": 171,
+        "text": "Cevaine has taken up Animal Steadying — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "yours",
+        "home": "person",
+        "tellClose": true,
+        "whoId": "cevaine"
       }
     ],
     "unseenNews": [],
-    "lastGenCount": 4125,
-    "lastSharedReadAt": "2026-12-18T21:30:52.161Z",
+    "lastGenCount": 4126,
+    "lastSharedReadAt": "2026-12-18T22:03:53.460Z",
     "lastTickWorldDay": 171,
     "lastCanonWorldDay": 171,
     "pressureQueue": [],
@@ -12228,6 +12239,28 @@
         "worldDay": 171,
         "text": "The game was updated to v2.49.4 — 1 changed.",
         "loggedAt": "2026-12-18T21:31:00.704Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 171,
+        "text": "Cevaine has taken up Structure Reading — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "yours",
+        "home": "person",
+        "tellClose": true,
+        "whoId": "cevaine",
+        "loggedAt": "2026-12-18T22:04:02.852Z"
+      },
+      {
+        "day": 6,
+        "worldDay": 171,
+        "text": "Cevaine has taken up Animal Steadying — the story showed it, and now it is theirs.",
+        "tier": "event",
+        "section": "yours",
+        "home": "person",
+        "tellClose": true,
+        "whoId": "cevaine",
+        "loggedAt": "2026-12-18T22:04:02.852Z"
       }
     ],
     "seatsTaken": {
@@ -12749,7 +12782,7 @@
     },
     "offstageFacts": {
       "name": "Splarf",
-      "level": 4,
+      "level": 5,
       "day": 171,
       "with": [],
       "nemesis": null,
@@ -13041,6 +13074,20 @@
       "person:cevaine": [
         {
           "text": "Cevaine has taken up Steady Watch — the story showed it, and now it is theirs.",
+          "worldDay": 171
+        },
+        {
+          "text": "Cevaine has taken up Structure Reading — the story showed it, and now it is theirs.",
+          "worldDay": 171
+        },
+        {
+          "text": "Cevaine has taken up Animal Steadying — the story showed it, and now it is theirs.",
+          "worldDay": 171
+        }
+      ],
+      "person:threshold-keeper-root-hollow": [
+        {
+          "text": "The Threshold-Keeper has taken up Rooted Stance — the story showed it, and now it is theirs.",
           "worldDay": 171
         }
       ]
@@ -14942,8 +14989,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797631081178,
-  "rev": 661,
+  "updatedAt": 1797631442867,
+  "rev": 664,
   "generated": {
     "schemaVersion": 1,
     "npc": {

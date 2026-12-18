@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "id": "sorrel_gaunt",
+ "name": "Sorrel Gaunt, the Tithe-Lord of the March",
+ "role": "Took a tithe of lives from the march road's travellers for twenty years; killed at Cairn-and-Scour, and his own are holding the door open for him",
+ "homeLocation": "cairn_and_scour",
+ "communityId": "ashwarden.cairnhold",
+ "personality": {
+  "warmth": 0.1,
+  "trust": 0.1,
+  "candor": 0.6,
+  "patience": 0.8
+ },
+ "spectrum": {
+  "death_life": -0.6,
+  "dark_light": -0.8,
+  "falsehood_truth": 0.2,
+  "emotional_logical": 0.6
+ },
+ "voiceHints": "From the dark he bargains, patient and exact, as though the dark owed him a tithe too. He calls everyone by what they cost.",
+ "knowledge": [
+  "Every name he tithed",
+  "Which wardens took his coin to look away"
+ ],
+ "wants": "To come back and collect.",
+ "fears": "Salt, fire and being forgotten by name.",
+ "reactsToReputation": {
+  "any": "tells you your price",
+  "ashwarden": "offers to name the wardens who took his coin, if you let him through"
+ },
+ "appearance": "A gaunt man of fifty-five, grey hair oiled back, a close white beard, pale grey eyes, a long face. A black wool coat with a collar of silver tithe-rings, one for every year, rings on every finger, a weighing chain at his belt.",
+ "physicality": "Tall, thin, unhurried. WHAT CATCHES THE EYE: the tithe-rings, which chime when he turns his head.",
+ "age": 55,
+ "people": "human",
+ "sex": "male",
+ "gender": "male",
+ "pronouns": "he/him",
+ "domains": {
+  "primary": "abyssal",
+  "secondary": "lattice"
+ },
+ "assistTags": [
+  "bargain",
+  "intimidate",
+  "recall"
+ ],
+ "vocation": "COMMANDER",
+ "tier": "heroic",
+ "level": 24,
+ "alignment": "villain",
+ "gear": [
+  "a collar of silver tithe-rings",
+  "a weighing chain",
+  "the tithe-book"
+ ],
+ "purse": 400,
+ "questSeeds": [
+  "Sorrel Gaunt is dead and his Tithe-Men are singing his name to hold the door",
+  "A renegade Caller-Back has been paid to bring the Tithe-Lord home"
+ ],
+ "_questNote": "⛑ Written by Aevi 2026-12-18 at Erik's word (06:58: \"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding\"). One-list §8. ⛔ DEAD WHEN `the_salt_for_the_tithe_lord` OPENS, held open by his followers. Whether he comes back or is sealed is the quest's, at the engine's odds."
+}

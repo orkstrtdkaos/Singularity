@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "the_salt_for_the_tithe_lord",
+ "locationId": "cairnhold",
+ "calledHere": [
+  "the Warden-Mother's table"
+ ],
+ "name": "The Salt for the Tithe-Lord",
+ "region": "the_palelands",
+ "tier": "heroic",
+ "giver": "warden_mother_redgate",
+ "axis": "death_life",
+ "traditions": [
+  "ashwarden",
+  "threnodist",
+  "warden",
+  "stillhold"
+ ],
+ "premise": "Sorrel Gaunt, who took a tithe of lives from the march road for twenty years, was killed at Cairn-and-Scour. He's not gone. His Tithe-Men are holding the body somewhere on the Scour and singing his name day and night, and they've paid Dellow the Fetcher, a Caller-Back the Ashwardens cast out, to bring him home. Warden-Mother Redgate wants him sealed before she gets there.",
+ "stakes": "⛔ TWO MISSIONS, ONE BODY. Whoever reaches him first acts first. ⚠️ The singing keeps him reachable longer than he deserves, and every day Dellow is closer. If she calls him back, the Tithe-Lord comes back owing nobody and remembering who killed him.",
+ "stages": [
+  {
+   "id": "s1",
+   "locationId": "cairnhold",
+   "there": "Redgate at her table, and the march road's dead in a ledger.",
+   "title": "The tithe-book",
+   "objective": "Hear Redgate's charge and what Sorrel Gaunt was.",
+   "condition": "A scene with Redgate. ⚠️ She asks, she doesn't order, and she'll tell you which wardens took his coin if you ask the right way.",
+   "change": "Codex: Sorrel Gaunt is dead and held open; Dellow the Fetcher is hired to call him back."
+  },
+  {
+   "id": "s2",
+   "locationId": "cairn_and_scour",
+   "there": "The Scour, and a sound carried on the wind: his name, over and over.",
+   "title": "Where they keep him",
+   "objective": "Find the body.",
+   "condition": "Follow the singing, a Tithe-Man, or Dellow's road. ⚠️ Finding it tells them you're coming."
+  },
+  {
+   "id": "s3",
+   "locationId": "cairn_and_scour",
+   "site": "the Tithe-Men's camp",
+   "there": "The Tithe-Men, the body, and the singers.",
+   "title": "Break the hold",
+   "objective": "Stop the singing and take the body, or the clock stays slow.",
+   "condition": "Silence the singers (fight, frighten, bribe, or turn one), or take the body from them. ⚠️ A body taken loose is a body they will come for."
+  },
+  {
+   "id": "s4",
+   "locationId": "the_last_cairn",
+   "site": "the sealing ground at the Last Cairn",
+   "there": "The body, the sealer, and everyone who loved him coming up the road.",
+   "title": "Hold the cairn",
+   "objective": "Guard the sealing until it's done.",
+   "condition": "⛔ THE TITHE-MEN AND DELLOW COME TO GET HIM BACK. Keep them off the body until the rite of sealing ends. If Dellow reaches him with the rite unfinished, her calling goes first.",
+   "change": "World: the sealing at the Last Cairn is known on the road, whichever way it went."
+  },
+  {
+   "id": "s5",
+   "locationId": "the_last_cairn",
+   "there": "The cairn, and whatever is under it.",
+   "title": "The salt",
+   "objective": "Seal him.",
+   "condition": "⛔ THE ENGINE ROLLS IT: the sealers' odds against any hold still on the body. Sealed; or the hold carries and he slips back a step; or Dellow's calling comes first and he walks out."
+  }
+ ],
+ "outcomes": [
+  {
+   "id": "sealed",
+   "when": "the sealing held",
+   "text": "⚑ The Tithe-Lord is sealed under the Last Cairn. The march road counts one fewer reason to be afraid. ⚠️ His Tithe-Men scatter, and some of them remember your face.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Sorrel Gaunt, the Tithe-Lord of the March, was sealed under the Last Cairn.",
+     "kind": "deed",
+     "permanent": true
+    },
+    {
+     "type": "npc_state",
+     "npc": "sorrel_gaunt",
+     "state": "sealed",
+     "note": "sealed under the Last Cairn"
+    },
+    {
+     "type": "standing",
+     "people": "ashwarden",
+     "delta": 2,
+     "why": "sealed a man the march road feared, and held the cairn to do it"
+    },
+    {
+     "type": "world_event",
+     "text": "Travellers on the march road stop paying the tithe; the Tithe-Men who are left turn to banditry.",
+     "propagates": true,
+     "delayDays": 3
+    }
+   ]
+  },
+  {
+   "id": "he_walks_out",
+   "when": "Dellow's calling came first",
+   "text": "⛔ Sorrel Gaunt comes back. He's changed, the dark took something, and he remembers every face at the cairn. ⚠️ Dellow is paid, and proven right in her own eyes.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Sorrel Gaunt was called back from the dark by Dellow the Fetcher, against the Ashwardens.",
+     "kind": "deed"
+    },
+    {
+     "type": "npc_state",
+     "npc": "sorrel_gaunt",
+     "state": "returned",
+     "note": "called back, changed, and hunting the people who tried to seal him"
+    },
+    {
+     "type": "quest_seed",
+     "text": "The Tithe-Lord is back on the march road, and he has a new name in the tithe-book: yours."
+    }
+   ]
+  },
+  {
+   "id": "dellow_turned",
+   "when": "you turned Dellow before the rite",
+   "text": "⚑ Dellow walks away from the job. ⚠️ She keeps the money. She tells you that's the market too.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Dellow the Fetcher walked away from the Tithe-Lord's calling.",
+     "kind": "deed"
+    },
+    {
+     "type": "npc_state",
+     "npc": "sorrel_gaunt",
+     "state": "sealed",
+     "note": "sealed with no one left to call him"
+    },
+    {
+     "type": "disposition",
+     "people": "ashwarden",
+     "delta": 1
+    }
+   ]
+  }
+ ],
+ "notes_for_gm": "⛔ THE STORYTELLER NEVER DECIDES THE SEALING OR THE CALLING. A seal is the sealers' roll against any hold on the body; Dellow's calling is `rollRetrieval` at her rank and the depth on the day she arrives. Until one-list §8 is built, tell the odds as the panel would and roll them as told. ⚠️ The Tithe-Men's singing is `slowSink` (the clock runs half as fast), so every day you let them sing is a day Dellow gains. ⛑ Written by Aevi 2026-12-18 at Erik's word (06:58: \"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding\"). One-list §8."
+}

@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "wenna_brannock",
+ "name": "Wenna Brannock",
+ "role": "Carter on the Ashwarden march road, out of Cairngate; Ivo Brannock's sister",
+ "homeLocation": "cairnhold_gate_yard",
+ "communityId": "ashwarden.cairnhold",
+ "personality": {
+  "warmth": 0.6,
+  "trust": 0.5,
+  "candor": 0.85,
+  "patience": 0.3
+ },
+ "spectrum": {
+  "death_life": 0.4,
+  "emotional_logical": -0.4,
+  "falsehood_truth": 0.5,
+  "concrete_abstract": -0.6
+ },
+ "voiceHints": "Talks while she works and doesn't stop working to cry. Counts days out loud. Says her brother's name every time, as if saying it were a job.",
+ "knowledge": [
+  "Which wagons went out with Ivo and which came back",
+  "Who on the march road owes the Brannocks",
+  "That the men who killed Ivo were afraid of something he'd seen"
+ ],
+ "wants": "Her brother back before anyone can salt him.",
+ "fears": "Being the one who waited too long.",
+ "reactsToReputation": {
+  "any": "asks whether you'll walk the road with her, before she asks your name",
+  "ashwarden": "asks you outright to call him back, and how much it will cost",
+  "threnodist": "asks you to sing his name, and gives you every one he answered to"
+ },
+ "appearance": "A sturdy woman of thirty-four with sunburnt forearms, brown hair cropped short under a carter's cap, a split lip healing. A canvas coat with the Cairngate wagon-mark stitched on the shoulder, leather gloves worn through at the palm, boots white with road dust.",
+ "physicality": "Square-built and quick. WHAT CATCHES THE EYE: she never sets the reins down, even standing still.",
+ "age": 34,
+ "people": "human",
+ "sex": "female",
+ "gender": "female",
+ "pronouns": "she/her",
+ "domains": {
+  "primary": "ashwarden",
+  "secondary": "marcher"
+ },
+ "assistTags": [
+  "haul",
+  "recall",
+  "endure"
+ ],
+ "vocation": "WALKER",
+ "tier": "notable",
+ "level": 9,
+ "gear": [
+  "a carter's whip she doesn't use on the mules",
+  "her brother's road knife",
+  "a tally stick, one notch a day"
+ ],
+ "purse": 14,
+ "questSeeds": [
+  "Wenna needs Ivo's body guarded tonight, and somebody to find a Caller-Back by morning",
+  "Wenna is counting the days: one notch for every day Ivo is in the dark"
+ ],
+ "_questNote": "⛑ Written by Aevi 2026-12-18 at Erik's word (06:58: \"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding\"). One-list §8. Giver of `before_the_salt`."
+}

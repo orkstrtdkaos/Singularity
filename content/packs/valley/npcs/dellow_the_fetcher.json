@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "id": "dellow_the_fetcher",
+ "name": "Dellow the Fetcher",
+ "role": "A Caller-Back cast out of Cairnhold for calling back anyone who could pay; hired to bring the Tithe-Lord home",
+ "homeLocation": "the_last_cairn",
+ "communityId": "ashwarden.cairnhold",
+ "personality": {
+  "warmth": 0.3,
+  "trust": 0.2,
+  "candor": 0.4,
+  "patience": 0.5
+ },
+ "spectrum": {
+  "death_life": 0.5,
+  "dark_light": -0.3,
+  "falsehood_truth": -0.4,
+  "emotional_logical": 0.5
+ },
+ "voiceHints": "Cheerful about it. Talks about the dead like freight. Will tell you, if you ask, that the Ashwardens decide who gets to live and she only lets the market decide.",
+ "knowledge": [
+  "The rite of Calling Back, done well",
+  "How long a held body can wait",
+  "Which wardens still trade with her"
+ ],
+ "wants": "Paid, and proven right that the gate shouldn't be the wardens' alone.",
+ "fears": "The Warden-Mother.",
+ "reactsToReputation": {
+  "any": "names her rate",
+  "ashwarden": "tells you to your face that you'd do the same if it were yours in the dark"
+ },
+ "appearance": "A wiry woman of forty-one, black hair in a long plait wound with grey cord, ash smudged at her temples, a crooked smile. A cast-off Ashwarden mantle with its badge cut away, layered wool, a satchel of salt-free candles, rope-soled shoes.",
+ "physicality": "Small and wiry, quick hands. WHAT CATCHES THE EYE: the pale square on the mantle where the badge was.",
+ "age": 41,
+ "people": "human",
+ "sex": "female",
+ "gender": "female",
+ "pronouns": "she/her",
+ "domains": {
+  "primary": "ashwarden",
+  "secondary": "threnodist"
+ },
+ "assistTags": [
+  "heal",
+  "bargain",
+  "study"
+ ],
+ "vocation": "ATTENDANT",
+ "tier": "heroic",
+ "level": 20,
+ "gear": [
+  "a mantle with its badge cut away",
+  "salt-free candles",
+  "a bone whistle for the dark"
+ ],
+ "purse": 60,
+ "questSeeds": [
+  "Dellow has been paid to call back the Tithe-Lord and is on the road to his body",
+  "Dellow will call back anyone who can pay — even yours"
+ ],
+ "_questNote": "⛑ Written by Aevi 2026-12-18 at Erik's word (06:58: \"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding\"). One-list §8. The retriever racing you in `the_salt_for_the_tithe_lord`."
+}

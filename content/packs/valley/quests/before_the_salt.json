@@ -1,0 +1,149 @@
+{
+ "schemaVersion": 1,
+ "id": "before_the_salt",
+ "locationId": "cairnhold_gate_yard",
+ "calledHere": [
+  "the Brannock wagon"
+ ],
+ "name": "Before the Salt",
+ "region": "the_palelands",
+ "tier": "heroic",
+ "giver": "wenna_brannock",
+ "axis": "death_life",
+ "traditions": [
+  "ashwarden",
+  "threnodist",
+  "marcher",
+  "warden"
+ ],
+ "premise": "Ivo Brannock, a road-warden on the march, was killed at Cairnsend three days ago by men who were paid to do it. His sister Wenna brought the body home on her own wagon. He is at the near dark and still reachable. The men who killed him know he saw their faces, and they mean to salt and burn him before anyone can call him back.",
+ "stakes": "⛔ IT'S A RACE, AND THE NUMBER IS REAL. Each day he sinks. A watch kept over the body stops the clock; a name sung slows it; a Caller-Back strong enough to reach him is two days away at best. ⚠️ The killers come at night. If they reach the body first, he's sealed, and what he saw goes into the ground with him.",
+ "stages": [
+  {
+   "id": "s1",
+   "locationId": "cairnhold_gate_yard",
+   "there": "Wenna, the wagon, and Ivo under a tarp.",
+   "title": "Three notches",
+   "objective": "Hear what happened, and see how far down he is.",
+   "condition": "A scene with Wenna, and the depth told plainly (the dead's panel, or someone who can read it). ⚠️ She'll ask you to keep the body or find a caller; she can't do both.",
+   "change": "Codex: Ivo Brannock is in the near dark; someone paid for his death; the days are counting."
+  },
+  {
+   "id": "s2",
+   "locationId": "cairnhold_gate_yard",
+   "site": "the wagon shed, overnight",
+   "there": "The body, a lamp, and whoever will sit with him.",
+   "title": "Keep him",
+   "objective": "Stop the clock, or slow it.",
+   "condition": "Someone keeps the body (Kept Breath, or a watch that doesn't break), or sings his name (Names of the Lost). Either one buys days. ⛔ The game's own clock decides how many: kept, no days count; sung, the days count half.",
+   "change": "World: someone is keeping Ivo Brannock, and the killers hear of it."
+  },
+  {
+   "id": "s3",
+   "locationId": "cairnhold",
+   "there": "Warden-Mother Redgate, and the Caller-Backs she will or won't lend.",
+   "title": "Someone who can reach him",
+   "objective": "Find a Caller-Back whose rank can reach the depth he'll be at when you get back.",
+   "condition": "Gather help: Redgate lends a Caller-Back if you can give her a reason the wardens should; or one of Ivo's own comes; or the player has Calling Back themselves. ⚠️ The odds shown are the odds rolled: rank, bond and a pledge each move them, and a stranger at a deep depth is poor."
+  },
+  {
+   "id": "s4",
+   "locationId": "cairnhold_gate_yard",
+   "site": "the wagon shed, the night of the rite",
+   "there": "The body, the caller, and the men with the salt.",
+   "title": "Hold the door",
+   "objective": "Guard the rite until it's done.",
+   "condition": "⛔ THE KILLERS COME. A fight, a trick or a wall: anything that keeps salt and fire off the body until the calling ends. If they reach it, Ivo is sealed.",
+   "change": "World: the night at the Brannock wagon is known on the road."
+  },
+  {
+   "id": "s5",
+   "locationId": "cairnhold_gate_yard",
+   "there": "Ivo, or the place where he was.",
+   "title": "The calling",
+   "objective": "Call him back.",
+   "condition": "⛔ THE ENGINE ROLLS IT, at the odds the panel shows for this caller on this day. Back (changed); failed (he sinks a step, and you may try again if he's still in reach); or he refuses, if asked through Ask the Dead, and that is honoured."
+  }
+ ],
+ "outcomes": [
+  {
+   "id": "he_comes_back",
+   "when": "the calling succeeded",
+   "text": "⚑ Ivo comes back, and he's not quite who went: the dark keeps something. He names the man who paid for the ambush, in front of Wenna and anyone else who'll listen.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Ivo Brannock was called back from the near dark at Cairngate, and named the man who paid for his death.",
+     "kind": "deed"
+    },
+    {
+     "type": "ally",
+     "npc": "ivo_brannock",
+     "note": "came back changed; owes you his second life"
+    },
+    {
+     "type": "standing",
+     "people": "ashwarden",
+     "delta": 1,
+     "why": "kept the door and the rite both"
+    },
+    {
+     "type": "quest_seed",
+     "text": "Ivo has named who paid for the ambush. That man knows it now."
+    }
+   ]
+  },
+  {
+   "id": "the_calling_failed",
+   "when": "the calling failed and he sank past reach, or the dark sealed him on its own",
+   "text": "⛔ You held the door and the calling didn't take. Wenna buries him by name. ⚠️ She doesn't blame you, and that's worse.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Ivo Brannock could not be called back and was buried by name at Cairngate.",
+     "kind": "deed"
+    },
+    {
+     "type": "disposition",
+     "people": "ashwarden",
+     "delta": 1
+    }
+   ]
+  },
+  {
+   "id": "salted",
+   "when": "the killers reached the body",
+   "text": "⛔ Salt and fire. Ivo is sealed, and what he saw goes with him. ⚠️ The men who did it know your face now.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Ivo Brannock's body was salted and burned in the Cairngate wagon shed before he could be called back.",
+     "kind": "deed"
+    },
+    {
+     "type": "npc_state",
+     "npc": "ivo_brannock",
+     "state": "sealed",
+     "note": "sealed by his killers"
+    }
+   ]
+  },
+  {
+   "id": "he_said_no",
+   "when": "asked through Ask the Dead, he refused",
+   "text": "⚑ He doesn't want to come back. He tells Wenna why, and gives you the name of the man who paid. The ending is his, and it's honoured.",
+   "effects": [
+    {
+     "type": "world_fact",
+     "text": "Ivo Brannock refused to be called back, and spoke the name of his killer's paymaster from the dark.",
+     "kind": "deed"
+    },
+    {
+     "type": "codex_fact",
+     "text": "Ivo Brannock named who paid for the ambush at Cairnsend."
+    }
+   ]
+  }
+ ],
+ "notes_for_gm": "⛔ THE STORYTELLER NEVER DECIDES THE CALLING. It's `rollRetrieval` at the panel's odds (engine/death.js). Until one-list §8 is built, tell the depth and the odds as the panel shows them and roll them as shown. ⚠️ Keeping the body (Kept Breath, `holdOpen`) stops the clock; singing his name (Names of the Lost, `slowSink`) halves it; both together are allowed. ⛑ IF THE PLAYER HAS A FALLEN FRIEND OR ALLY OF THEIR OWN in reach, this quest can be about them instead: Wenna's part goes to whoever loves them most, and the killers to whoever made the death. ⛑ Written by Aevi 2026-12-18 at Erik's word (06:58: \"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding\"). One-list §8."
+}

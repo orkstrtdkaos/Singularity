@@ -28,6 +28,24 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q67 · 🎲 2026-12-18 · THE GAME'S COMPLEX PATHS TRIED IN THE SIMULATOR (Erik, 13:29). `po/REVIEW_aevi_sim_complex_20261218.md`
+
+Told Erik: 2026-12-18 14:3x, in chat: what worked, and the findings below.
+Review: none (not a spec: a playtest by script, with questions for CCode)
+
+Erik, 13:29: "If you can run the simulator from here... I want you to try out a few of the most complex things the game can do and see if and how well they work." [E]
+
+**What ran [A]:** as Vell, with me answering every call from a script (`po/ref/sim_complex/`). One beat doing eight things; a new person and place made and walked into; a fight with typed moves; a three-step plan with fallbacks; a month passing; minds on; and the three-player scenario. All of them ran, with no page error.
+
+**Please say which of these are as designed:**
+- **A** A new person held back as maybe Ilse because "the same office (lower, terrace)": the two words are the place's name.
+- **B** The second codex entry of a beat (a place) refused and its text put on the first one's page (a person).
+- **C** An unanswered request for a person leaves the request's own words as a name and a codex topic.
+- **D** `generated.npc` has Tor's age and home; `npcRegistry` has neither.
+- **E** An opponent with the instructions' example health (4) falls to one hit of 7, while the screen shows "0 of 9".
+- **F** `maybeTick` runs on entering, travelling and resting, and not after a telling's `timeOps`. A month told moved nothing until a sleep, which then caught up 31 days.
+- **H** "Corv Quarrie has been asking after you" while Corv is an ally in the company.
+
 ### Q66 · 🪟 2026-12-18 · POPUPS AND CARDS: ONE PICTURE AND ONE SET OF WORDS FOR A THING (Erik, 12:32). `po/REVIEW_aevi_popups_20261218.md`
 
 Told Erik: 2026-12-18 12:5x, in chat: the catalogue, the proven place-picture mismatch, and the proposal that every card is a view of one subject whose words come from the codex.

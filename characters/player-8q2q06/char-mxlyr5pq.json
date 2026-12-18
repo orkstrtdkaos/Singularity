@@ -120,6 +120,10 @@
     },
     {
       "abilityId": "steady_soul",
+      "level": 2
+    },
+    {
+      "abilityId": "calm_word",
       "level": 1
     }
   ],
@@ -10296,14 +10300,14 @@
     "strength": 3,
     "agility": 3,
     "reason": 7,
-    "insight": 8,
+    "insight": 9,
     "presence": 4,
     "rapport": 7,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 0,
   "discoveries": [
     {
       "key": "pattern_sense:anchoring-pattern-recall",
@@ -12392,8 +12396,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797582344053,
-  "rev": 1112,
+  "updatedAt": 1797582434916,
+  "rev": 1116,
   "corrections": [
     {
       "kind": "purse",
@@ -17928,25 +17932,25 @@
   },
   "conditions": [],
   "_suggestCache": {
-    "level": 13,
+    "level": 14,
     "picks": [
       {
-        "abilityId": "steady_soul",
-        "why": "Your kit reads and mends people well but has almost nothing that steadies someone in the middle of a crisis, and your generous, cautious play keeps you near people who are falling apart. Steady the Soul rolls on your rapport 7 and fills that gap.",
+        "abilityId": "deduced_strike",
+        "why": "Your Insight is 9 and your Pattern-Sense is your signature, yet you have no harm craft that uses it: Cutting Figure sits at zero uses. Deduced Strike turns your reading of a foe into a blow, which fills the offensive gap without asking you to rely on Physical 3.",
         "fit": "gap"
       },
       {
-        "abilityId": "memory_palace",
-        "why": "Pattern-Sense (25 uses) is your signature, and Memory-Palace sharpens that same cerebral habit by drawing on what you already remember. You train cogitant by the unaided method, which is the school this craft uses, so it deepens what you already do.",
-        "fit": "synergy"
+        "abilityId": "ignore_me",
+        "why": "You lean hard on social reading and are marked cautious, but you have nothing that lets you make yourself unnoticed when a situation turns. Ignore Me uses your Insight 9 to step out of a scene quietly, which matches how you already avoid trouble.",
+        "fit": "strength"
       },
       {
         "abilityId": "calm_word",
-        "why": "Your social play runs on talking people down, yet you have no dedicated tool for pulling a single person back from violence. Calming Word rolls on your rapport 7 and costs little.",
-        "fit": "gap"
+        "why": "Your Rapport 7 and silver-tongue standing are unused in direct de-escalation; Calming Word talks a tense moment down from violence, a fit for a social, peacemaking character who already reaches for Under-Song.",
+        "fit": "synergy"
       }
     ],
-    "note": "The field is narrow this level, and the picks lean toward protecting and steadying people, which your kit currently lacks.",
+    "note": "The field is narrow this level: the strongest fit is an offensive craft that rolls on your Insight, since your defence is already covered by Shielding Word and Steady the Soul.",
     "uses": {
       "pattern_sense": 25,
       "numen_sense": 8,
@@ -17967,7 +17971,8 @@
       "made_elegy": 1,
       "mind_read_folk": 1,
       "stone_read": 0,
-      "shielding_word": 0
+      "shielding_word": 0,
+      "steady_soul": 0
     },
     "points": 2
   },
@@ -24107,7 +24112,7 @@
     },
     "unasked": 4
   },
-  "syncedAt": 1797582271943,
+  "syncedAt": 1797582344053,
   "_opLedger": {
     "threadOps": {
       "applied": 45,
@@ -24950,9 +24955,9 @@
   ],
   "_justLearned": [
     {
-      "abilityId": "steady_soul",
+      "abilityId": "calm_word",
       "cost": 1,
-      "beat": 227,
+      "beat": 246,
       "uses": 0
     }
   ],

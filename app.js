@@ -328,7 +328,7 @@ new MutationObserver(() => {
   else if (!pop && _popOpener) { const o = _popOpener; _popOpener = null; if (o.isConnected && (document.activeElement === document.body || !document.activeElement)) o.focus({ preventScroll: true }); }
 }).observe(document.body, { childList: true });
 window.addEventListener("keydown", e => {
-  const pop = e.key === "Escape" && document.getElementById("help-pop");
+  const pop = e.key === "Escape" && (document.getElementById("help-pop") || document.getElementById("item-modal"));   // F406: an item's card too, under any card opened from it
   if (!pop || document.querySelector("dialog[open]")) return;   // a game box asked over the card answers its own Escape
   e.preventDefault(); e.stopImmediatePropagation();
   pop.click();   // the same click a tap outside the card makes: target is the overlay itself
@@ -361,6 +361,8 @@ app.addEventListener("click", e => {
 // SNG-215 §C: tap a TRAIT (background / origin / tradition / form / aspiration) → its LORE + MECHANICS readout,
 // on the one shared popover surface. Authored (trait_readouts) wins; else derived from existing data.
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-trait]"); if (!el || !character) return; e.preventDefault(); e.stopPropagation(); const s = el.dataset.trait; const i = s.indexOf(":"); const txt = traitReadout(s.slice(0, i), s.slice(i + 1)); if (txt) showPopoverText(txt); });
+// Aevi's F414: …and by keyboard. These are words in a sentence, so they stay spans; Enter or Space is the tap.
+app.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("[data-trait]")) { e.preventDefault(); e.target.click(); } });
 
 // SNG-134: resolve "kind:id" → the shared detail text, gathering the live values the pure formatters need.
 function entityHover(spec) {
@@ -12013,7 +12015,8 @@ function renderCreate() {
   /** SNG-063 quick-start step 1: NAME → FORM → ORIGIN → BACKGROUND → attributes.
    *  NO abilities here — abilities come AFTER domains (the order fix), filtered by them. */
   // CCODE-749 (F62): a grey button that says what it is waiting for
-  const nextWhy = left => { const need = [!state.name.trim() && "a name", !state.sex && "a sex", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`].filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };
+  const stillNeeded = (...parts) => { const need = parts.filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };   // Aevi's F403: every door says it, not only Quick start
+  const nextWhy = left => stillNeeded(!state.name.trim() && "a name", !state.sex && "a sex", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`);
   function draw() {
     const spent = Object.values(state.attrs).reduce((a, b) => a + b, 0);
     const left = POOL - spent;
@@ -12676,6 +12679,7 @@ function renderCreate() {
     const folk = Array.isArray(sug.folk) ? sug.folk.filter(f => f?.name) : [];
     const notDom = Array.isArray(sug.notDomains) ? sug.notDomains.filter(n => n?.label) : [];
     const comp = state.companionId ? roster.find(c => c.id === state.companionId) : null;
+    const landWhy = () => stillNeeded(!d.primary && "a people of your own (Adjust on the circle)", !state.sex && "a sex");
     chrome(`<div class="screen">
       <h2>Where you land on the Great Circle</h2>
       <p class="hint" style="margin-bottom:8px">This is a suggestion: read the reasons and the costs, then keep it or change anything.</p>
@@ -12698,9 +12702,10 @@ function renderCreate() {
         <button class="btn secondary" id="dr-adjust">Adjust on the circle</button>
         <button class="btn" id="dr-confirm" ${d.primary && state.sex ? "" : "disabled"}>Yes — this is who I am</button>
       </div>
+      <p class="hint" id="dr-why" role="status">${landWhy()}</p>
     </div>`);
     document.getElementById("dr-rewrite").onclick = () => renderDescribeDoor();
-    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; document.getElementById("dr-confirm").disabled = !(d.primary && state.sex); };
+    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; document.getElementById("dr-confirm").disabled = !(d.primary && state.sex); document.getElementById("dr-why").textContent = landWhy(); };
     document.getElementById("dr-adjust").onclick = () => { state.domainReturn = null; renderDomainStep(); };
     document.getElementById("dr-confirm").onclick = () => renderAbilityStep();
   }
@@ -12729,9 +12734,10 @@ function renderCreate() {
         <button class="btn secondary" id="p-back">Back</button>
         <button class="btn" id="p-go" ${state.name.trim() && state.sex ? "" : "disabled"}>Choose an opening</button>
       </div>
+      <p class="hint" id="p-why" role="status">${nextWhy(0)}</p>
     </div>`);
     const nm = document.getElementById("p-name");
-    const pReady = () => { document.getElementById("p-go").disabled = !(state.name.trim() && state.sex); };
+    const pReady = () => { document.getElementById("p-go").disabled = !(state.name.trim() && state.sex); document.getElementById("p-why").textContent = nextWhy(0); };
     nm.oninput = () => { state.name = nm.value; pReady(); };
     document.getElementById("p-form").oninput = e => { state.form = e.target.value; };
     document.getElementById("p-sex").onchange = e => { state.sex = e.target.value; pReady(); };
@@ -18943,6 +18949,16 @@ function replanHere() {
 function coversHere(value) {
   try { return !!payAt({ purse: structuredClone(character?.purse || {}) }, value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character?.worldState || null })?.ok; } catch { return true; }
 }
+/** Aevi's F396: how far short of a price the purse is, in the money of the place ("0.26 more than you have"); "" when it covers it. Asked of a copy, like coversHere. */
+function shortHere(value) {
+  try {
+    const eco = CONTENT.rules?.economy || null, r = payAt({ purse: structuredClone(character?.purse || {}) }, value, hereRegionId(), eco, { worldState: character?.worldState || null });
+    if (r?.ok) return "";
+    const at = v => priceHere(v, hereRegionId(), eco, { worldState: character?.worldState || null }), whole = at(value), own = whole.currency === "scrip" ? character?.purse?.scrip?.[whole.regionId] : character?.purse?.[whole.currency];
+    const by = Number(r?.short) > 0 ? Math.round(100 * Math.min(at(r.short).amount, whole.amount - (Number(own) || 0))) / 100 : 0;   // the player's own subtraction, unless other money here helps
+    return `${by > 0 ? `${by} ` : ""}more than you have`;
+  } catch { return ""; }
+}
 
 /** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
 function buyMounts() {
@@ -23085,7 +23101,7 @@ function wireWorldGlobe() {
         if (pv.mark) drawStateMark(ctx, pv.mark, p.x, p.y - 1, isHere ? 7.5 : 6);
       }
       // CCODE-962 (§29, §34.1 point 4): where a legend fell, at a real place only, a small mark beside it
-      if (fallenAt962.has(p.id)) { ctx.fillStyle = "#d9c6c6"; ctx.font = "9px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.fillText("☠", p.x - 6, p.y - 4); }
+      if (fallenAt962.has(p.id)) { ctx.font = "13px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.lineWidth = 2; ctx.strokeStyle = "#14161c"; ctx.strokeText("☠", p.x - 11, p.y + 4); ctx.fillStyle = "#f3dede"; ctx.fillText("☠", p.x - 11, p.y + 4); }   // Aevi F397: 9 px and no edge, it was lost under the names
       const crowd = occupied.get(p.id);
       if (crowd && crowd.length) {
         // travellers stand BESIDE the place, not on it, so a marker never hides the ground it names
@@ -27621,7 +27637,7 @@ function renderCharacterScreen() {
       ${character.portrait && !artOff() ? `<img class="cs-portrait" src="${esc(character.portrait)}" alt="${esc(character.name)}" data-lightbox="portrait" data-regen-kind="character" data-regen-subject="${esc(character.id || "")}" onerror="this.style.display='none'">` : ""}
       <div class="cs-header-text">
         <h2 style="margin:0">${esc(character.name)}</h2>
-        <div class="hint"><span class="trait-tap" data-trait="origin:${esc(character.origin)}" title="tap: lore + mechanics">${esc(character.origin)}</span> · <span class="trait-tap" data-trait="background:${esc(character.background)}" title="tap: lore + mechanics">${esc(character.background)}</span> · level ${character.level} — ${character.xp}/${xpNeed} xp ${infoDot("growth.level")}${character.pendingSubPoints ? ` · <span class="grow-badge">+${character.pendingSubPoints} attribute</span>` : ""}${character.skillPoints ? ` · <span class="grow-badge">${character.skillPoints} skill</span>` : ""}</div>
+        <div class="hint"><span class="trait-tap" role="button" tabindex="0" data-trait="origin:${esc(character.origin)}" title="tap: lore + mechanics">${esc(character.origin)}</span> · <span class="trait-tap" role="button" tabindex="0" data-trait="background:${esc(character.background)}" title="tap: lore + mechanics">${esc(character.background)}</span> · level ${character.level} — ${character.xp}/${xpNeed} xp ${infoDot("growth.level")}${character.pendingSubPoints ? ` · <span class="grow-badge">+${character.pendingSubPoints} attribute</span>` : ""}${character.skillPoints ? ` · <span class="grow-badge">${character.skillPoints} skill</span>` : ""}</div>
         ${(() => {   // ⛔ CCODE-369: where they live, and the way back — by the same road test the map uses
           const h = homeOf(character, CONTENT.locations);
           if (!h) return "";
@@ -27629,7 +27645,7 @@ function renderCharacterScreen() {
           const reach = !atHome && h.exists && canTravelBetween(character.currentLocationId, h.locationId, CONTENT.locations, character.placeEdges);
           return `<div class="hint" style="margin-top:4px">⌂ Home: <strong>${esc(h.name)}</strong>${atHome ? " — you are home" : reach ? ` <button class="opt" id="cs-go-home" data-home="${esc(h.locationId)}">Go home (+${ADVANCE.travel}h)</button>` : " — find the road there on the map"}</div>`;
         })()}
-        ${character.form ? `<div class="hint" style="margin-top:4px"><em>Form:</em> <span class="trait-tap" data-trait="form:self" title="tap: lore + mechanics">${esc(character.form)}</span></div>` : ""}
+        ${character.form ? `<div class="hint" style="margin-top:4px"><em>Form:</em> <span class="trait-tap" role="button" tabindex="0" data-trait="form:self" title="tap: lore + mechanics">${esc(character.form)}</span></div>` : ""}
         <div style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap">
           <button class="opt" id="cs-form" title="Describe this character's physical form / species so the portrait renders it (e.g. an Ent, a construct)">✎ Appearance</button>
           ${imagesEnabled() && !character.portrait ? `<button class="opt" id="cs-gen-portrait">✦ Generate portrait</button>` : ""}
@@ -27657,14 +27673,15 @@ function renderCharacterScreen() {
       const curDefs = (CONTENT.rules?.economy?.currencies || []).filter(c => c && c.id);
       const held = Object.fromEntries(w.lines.filter(l => l.currency !== "scrip").map(l => [l.currency, l]));
       const scripRows = w.lines.filter(l => l.currency === "scrip");
+      const tidy = v => Math.round(v * 100) / 100;   // Aevi's F413: the line above was tidied (`purseLine`) and the table wasn't: "0.08000000000000007", over its own neighbour
       const curRow = (c) => {
         const l = held[c.id];
         const n = c.id === "scrip" ? scripRows.reduce((a, r) => a + r.count, 0) : (l?.count || 0);
         const tip = `${c.name} — ${c.unit}, worth ${c.baseValue} against crystal's ${curDefs.find(x => x.id === "crystal")?.baseValue ?? 10}.${c.note ? " " + String(c.note).replace(/^[⛔⚠️✅⛑\s]+/, "") : ""}`;
         return `<div class="purse-row${n ? "" : " purse-none"}" title="${esc(tip)}">
           <span class="purse-cur">${esc(c.name)}</span>
-          <span class="purse-n">${n}</span>
-          <span class="hint">${n ? (c.id === "scrip" ? scripRows.map(r => esc(`${r.count} ${regionDisplayName(r.regionId) || String(r.regionId || "").replace(/_/g, " ")}${r.usableHere === false ? " (not good here)" : ""}`)).join(" · ") : `${(l.worthInCrystal || 0).toFixed(1)} in crystal`) : "none"}</span></div>`;
+          <span class="purse-n">${tidy(n)}</span>
+          <span class="hint">${n ? (c.id === "scrip" ? scripRows.map(r => esc(`${tidy(r.count)} ${regionDisplayName(r.regionId) || String(r.regionId || "").replace(/_/g, " ")}${r.usableHere === false ? " (not good here)" : ""}`)).join(" · ") : `${(l.worthInCrystal || 0).toFixed(1)} in crystal`) : "none"}</span></div>`;
       };
       // ⛑ `estate`, `estSum` AND `cars` WENT WITH THE BLOCK. Nothing else read them, and a computation left standing
       // with no reader is the ⇧ defect in its data form — an assert on `estSum` caught all three.
@@ -27776,10 +27793,10 @@ function renderCharacterScreen() {
         // and it sits in a DOMAIN — the thirteen the craft list above now groups by — and the sheet named only the tradition, so
         // the two halves of the same word were never shown together.
         const dom = CONTENT.traditionIndex?.domainOfTrad?.[t] || null;
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — ${k}${promoted ? " · <em>promoted</em>" : ""}, to Tier ${ROM[c]}</div>`;
+        return `<div class="codex-fact"><strong class="trait-tap" role="button" tabindex="0" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — ${k}${promoted ? " · <em>promoted</em>" : ""}, to Tier ${ROM[c]}</div>`;
       }).join("");
       const acq = (character.domainsAcquired || []).map(t => { const dom = CONTENT.traditionIndex?.domainOfTrad?.[t] || null;
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — acquired, to Tier ${ROM[ceilOf(t, STATION_CEILING.acquired)]}</div>`; }).join("");
+        return `<div class="codex-fact"><strong class="trait-tap" role="button" tabindex="0" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${dom ? ` <span class="hint">of ${esc(dom)}</span>` : ""} — acquired, to Tier ${ROM[ceilOf(t, STATION_CEILING.acquired)]}</div>`; }).join("");
       // ⛔ THE ACCESS RULING AS IT STANDS — AND I HAVE NOW PRINTED TWO RETIRED ONES HERE IN A DAY. This sheet told Silas his two
       // foreclosed poles were "reachable only as a braid" (R9/R16 had removed foreclosure); I replaced that with CCODE-339's
       // "learnable, never castable" — and within the hour ERIK RULED: "It's both learnable and castable. Update those out of date
@@ -27794,7 +27811,7 @@ function renderCharacterScreen() {
         const v = ab ? domainVerdict(ab) : null;
         // ⚠️ NO LABEL OF MY OWN BESIDE IT: the engine's reason already opens "the people opposite your own", and saying it twice
         // in one row is how a sentence starts drifting from the thing it reports.
-        return `<div class="codex-fact"><strong class="trait-tap" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${v?.reason ? ` — ${esc(v.reason)}` : ` <span class="hint">across your axis</span>`}${v && v.penalty > 1 ? ` <span class="hint">(at ${v.penalty}× the price)</span>` : ""}</div>`;
+        return `<div class="codex-fact"><strong class="trait-tap" role="button" tabindex="0" data-trait="tradition:${esc(t)}" title="tap: lore + mechanics">${esc(traditionLabel(t))}</strong>${v?.reason ? ` — ${esc(v.reason)}` : ` <span class="hint">across your axis</span>`}${v && v.penalty > 1 ? ` <span class="hint">(at ${v.penalty}× the price)</span>` : ""}</div>`;
       };
       const fore = `${anti.length ? `<div style="margin-top:4px" title="The people most unlike yours. You can learn their crafts and use them. It costs more while nearly all your crafts are from your own side, and less as you carry some of theirs.">${anti.map(antiRow).join("")}</div>` : ""}`
         + `${(character.foreclosed || []).length ? `<div class="hint" style="margin-top:2px">Your save still lists ${character.foreclosed.map(traditionLabel).join(" and ")} as closed to you. That rule is gone. No people is closed to anybody now, and the line above says what holds instead.</div>` : ""}`;
@@ -27840,7 +27857,7 @@ function renderCharacterScreen() {
       ${(character.discoveries || []).map(d => `<div class="discovery" title="${esc(d.description)}">✦ ${esc(d.name)} (${d.together ? `found together with ${esc(d.together)}` : "discovered technique"})</div>`).join("")}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Aspirations <span class="hint" style="text-transform:none">(declare what you're working toward — practice makes it free)</span></h3>
       ${(character.practice?.aspirations || []).map(a => { const ab = fullCatalog()[a.abilityId]; const ripe = aspirationRipe(character, a.abilityId, rules); const need = rules.practice?.aspirationRipe ?? 10;
-        return `<div class="cs-attr"><span class="cs-attr-name trait-tap" style="width:140px" data-trait="aspiration:${esc(a.abilityId)}" title="tap: lore + mechanics">${esc(ab?.name || a.abilityId)}</span>
+        return `<div class="cs-attr"><span class="cs-attr-name trait-tap" style="width:140px" role="button" tabindex="0" data-trait="aspiration:${esc(a.abilityId)}" title="tap: lore + mechanics">${esc(ab?.name || a.abilityId)}</span>
           <div class="cs-bar"><div class="cs-fill" style="width:${Math.min(100, (a.progress || 0) / need * 100)}%"></div></div>
           <span class="cs-val">${Math.min(a.progress || 0, need)}/${need}</span>
           ${/* ⛔ ERIK 2026-09-12: "at this point I can't claim it, because i already have it." The ✓ appeared on a craft he already
@@ -28392,19 +28409,24 @@ function renderInventoryScreen(openName = null) {
     ${grid}${extra}
     <button class="btn secondary" id="inv-back" style="margin-top:10px">Back</button>
   </div>
-  ${openIt ? `<div class="item-detail-modal" id="item-modal"><div class="item-detail-sheet">
-    <button class="item-modal-close" id="item-modal-close" title="Close">✕</button>
+  ${openIt ? `<div class="item-detail-modal" id="item-modal"><div class="item-detail-sheet" role="dialog" aria-modal="true" aria-label="${esc(displayName(openIt))}" tabindex="-1">
+    <button class="item-modal-close" id="item-modal-close" title="Close" aria-label="Close">✕</button>
     ${itemCard(openIt, { open: true, showPin: true })}${growth}
   </div></div>` : ""}`);
   for (const b of app.querySelectorAll("[data-inv]")) b.onclick = () => renderInventoryScreen(openName === b.dataset.inv ? null : b.dataset.inv);
-  const closeM = document.getElementById("item-modal-close"); if (closeM) closeM.onclick = () => renderInventoryScreen(null);
-  const modal = document.getElementById("item-modal"); if (modal) modal.onclick = e => { if (e.target === modal) renderInventoryScreen(null); }; // backdrop closes
+  // F406: the card takes the keyboard when it opens, and gives it back to the item's tile when it goes (Escape is the backdrop's tap, above).
+  const backTo = () => [...app.querySelectorAll("[data-inv]")].find(b => b.dataset.inv === openName)?.focus({ preventScroll: true });
+  const closeM = document.getElementById("item-modal-close"); if (closeM) closeM.onclick = () => { renderInventoryScreen(null); backTo(); };
+  const modal = document.getElementById("item-modal"); if (modal) modal.onclick = e => { if (e.target === modal) renderInventoryScreen(null); if (!modal.isConnected) backTo(); }; // backdrop closes
+  if (modal) modal.firstElementChild.focus({ preventScroll: true });
   bindItemCardHandlers(name => renderInventoryScreen(name ?? openName)); // SNG-114: the ONE shared use/name/drop binding
   document.getElementById("inv-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
 }
 
 // ---------- quest detail ----------
 
+/** F417: the giver as a person, when the record holds their id ("aubade-rondel-ferryman"). */
+const questGiverSaid = (q) => character?.npcRegistry?.[giverRegistryId(character?.npcRegistry, q?.giver)]?.name || String(q?.giver || "");
 function renderQuestDetail(questId, guidance = null, loading = false) {
   const q = myQuests().find(x => x.id === questId);
   if (!q) { renderPlay(character.activeScene?.lastTurn || null, {}); return; }
@@ -28414,7 +28436,7 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
     <h2 style="margin-top:4px">${esc(q.title)}</h2>
     <p class="map-details-desc">${esc(q.summary)}</p>
     ${q.kind === "journey" && q.status === "active" && character.journey?.id === q.id ? `<div style="margin:8px 0"><button class="btn" id="quest-journey-go">${character.journey.underway ? "Take up the road to" : "Set out for"} ${esc(character.journey.destName)}</button> <button class="btn secondary" id="quest-journey-stay">${character.journey.underway ? "End the journey here" : "Stay"}</button></div>` : ""}
-    <div class="hint">${q.giver ? `From ${esc(q.giver)} · ` : ""}started ${String(q.startedAtDay ?? "").trim() ? "Day " + esc(String(q.startedAtDay).trim()) : q.startedAt ? "on " + esc(new Date(q.startedAt).toLocaleDateString()) : "a while back"}</div>
+    <div class="hint">${q.giver ? `From ${esc(questGiverSaid(q))} · ` : ""}started ${String(q.startedAtDay ?? "").trim() ? "Day " + esc(String(q.startedAtDay).trim()) : q.startedAt ? "on " + esc(new Date(q.startedAt).toLocaleDateString()) : "a while back"}</div>
     ${q.giverEntityId && character.codex?.topics?.[q.giverEntityId] ? `<button class="codex-link" data-questgiver="${esc(q.giverEntityId)}" style="margin-top:6px">◈ ${esc(character.codex.topics[q.giverEntityId].label)} in Codex</button>` : ""}
     ${q.progress?.length ? `<div style="margin-top:12px"><h3 class="codex-title" style="font-size:15px">The story so far</h3>${q.progress.map(p => `<div class="codex-fact">${esc(p)}</div>`).join("")}</div>` : ""}
     <div style="margin-top:14px">
@@ -28749,7 +28771,7 @@ function renderQuestLog() {
   const stageLabel = x => { if (!x.structured) return x.progress?.length ? x.progress[x.progress.length - 1] : x.kind === "journey" && x.status !== "active" ? (x.status === "completed" ? "You arrived." : "Set down before it was walked.") : x.summary;
     const s = x.stages?.[x.stageIndex] || x.stages?.[x.stages.length - 1]; return x.status === "active" ? (s?.objective || "resolve") : (x.outcomeName || x.summary || ""); };
   const row = x => `<button class="quest quest-click" data-quest="${esc(x.id)}" style="display:block;width:100%;text-align:left;margin:3px 0">
-      <span class="quest-title">${esc(x.title)}</span>${x.structured ? ` <span class="cost">${x.status === "active" ? `stage ${Math.min((x.stageIndex || 0) + 1, x.stages?.length || 1)} of ${x.stages?.length || 1}` : "a story with stages"}${x.axis ? " · " + esc(String(x.axis).replace(/_/g, "↔")) : ""}</span>` : x.giver ? ` <span class="cost">from ${esc(x.giver)}${x.giverEntityId && character.codex?.topics?.[x.giverEntityId] ? " ◈" : ""}</span>` : ""}
+      <span class="quest-title">${esc(x.title)}</span>${x.structured ? ` <span class="cost">${x.status === "active" ? `stage ${Math.min((x.stageIndex || 0) + 1, x.stages?.length || 1)} of ${x.stages?.length || 1}` : "a story with stages"}${x.axis ? " · " + esc(String(x.axis).replace(/_/g, "↔")) : ""}</span>` : x.giver ? ` <span class="cost">from ${esc(questGiverSaid(x))}${x.giverEntityId && character.codex?.topics?.[x.giverEntityId] ? " ◈" : ""}</span>` : ""}
       <div class="quest-note">${esc(stageLabel(x))}</div>${thingsGoneHtml(x)}</button>`;
   const section = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(row).join("")}</div>` : "";
   // SNG-065/SNG-112: authored quests startable HERE — giver present, at/adjacent to the quest's place, or thread already touched (not bare region).
@@ -33579,6 +33601,7 @@ let _lastPage = null;
 let _beatShown = null;   // the act and the roll of the telling on the page
 let _newsShown = null;   // the news of a time away, on the page until it's dismissed or the next act
 function renderPlay(turn, opts = {}) {
+  if (character.journey && !character.journey.underway) refreshJourneyQuest();   // F404: rations got on the way to setting out count in the quest's line too, as they do on the card
   if (character.activeScene) _lastPage = null;
   else if (turn) _lastPage = { turn, who: character.id, at: character.currentLocationId };
   else if (!opts.thinking && !opts.error && _lastPage?.who === character.id && _lastPage.at === character.currentLocationId) turn = _lastPage.turn;
@@ -33804,7 +33827,7 @@ function renderPlay(turn, opts = {}) {
         // ⛔ SNG-353 — THE WHOLE NAME IS THE TAP TARGET, because `title=` was the ONLY delivery for role
         // and appearance and hover does not exist on touch. And the badge reads as PROGRESS, not a score:
         // every number in it (`bond 4/10 · s2 · next at 7`) was already computed and never said.
-        return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) && !canStill({ kind: "companion", delta: Number(c.substrateAura), def: c }, auraDials(CONTENT.rules)) ? `<span class="company-action aura-always" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. It's what they are: it can't be stilled.">aura always</span>` : Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span>${Number(c.substrateAura) ? auraHereHtml998(`companion:${id}`) : ""}</div>`; }).join("")}</div>` : "";   // CCODE-998: what it does here
+        return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) && !canStill({ kind: "companion", delta: Number(c.substrateAura), def: c }, auraDials(CONTENT.rules)) ? `<span class="company-action aura-always" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. It's what they are: it can't be stilled.">aura always</span>` : Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span></div>${Number(c.substrateAura) ? auraHereHtml998(`companion:${id}`) : ""}`; }).join("")}</div>` : "";   // CCODE-998: what it does here
       // CCODE-748 (F26): somebody who would come if asked is not yet an ally, so the two stopped sharing a heading
       const allyBody = (roster.length || recruitable.length) ? `<div class="company-group">${roster.length ? `<div class="sys-label">Allies</div>` : ""}${
         roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}${r.stayedAt ? ` <span class="hint">· stayed at ${esc(CONTENT.locations?.[r.stayedAt.locationId]?.name || r.stayedAt.placeName || "where you left them")}</span>` : ""}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer: while they are with you, you can learn this people's highest crafts (capstones)">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
@@ -34330,10 +34353,10 @@ function renderPlay(turn, opts = {}) {
       ${openCountryLine(j) ? `<div class="jc-line hint">${esc(openCountryLine(j))}</div>` : ""}
       ${roadsYouKnowLine(j, CONTENT.rules) ? `<div class="jc-line hint">${esc(roadsYouKnowLine(j, CONTENT.rules))}</div>` : ""}
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
-      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => { const short = !!o.fee && !o.paid && !coversHere(o.fee); return `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}"${short ? " disabled" : ""}>${esc(wayWords(o))}${short ? ": more than you have" : ""}</button>`; }).join("")}</div>` : ""}
+      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => { const short = !!o.fee && !o.paid && shortHere(o.fee); return `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}"${short ? " disabled" : ""}>${esc(wayWords(o))}${short ? `: ${short}` : ""}</button>`; }).join("")}</div>` : ""}
       ${j.only?.length ? `<div class="jc-line hint">${esc(j.only.join(". "))}.</div>` : ""}
       ${whoGoesHtml(j)}
-      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy" ${coversHere(j.buy.value) ? "" : "disabled"}>Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}${coversHere(j.buy.value) ? "" : ": more than you have"}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
+      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy" ${coversHere(j.buy.value) ? "" : "disabled"}>Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}${shortHere(j.buy.value) ? `: ${shortHere(j.buy.value)}` : ""}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
     </div>`;
   }
   main += newBuildBannerHtml();   // ⛔ CCODE-396: a newer build is out, and the reload is the player's to take

@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–72; last 2026-12-18 00:53 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–72; last 2026-12-18 00:49 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,7 +71,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| main (no bump) | PR #57, Session 72: the craft step at creation says what your sense does, keeps your place and shows the whole wheel; the six shapes in plain words; a stilled aura says so; "out of your pack"; "up early" as a chip; `took` declared (F422, F424 to F426, F428, F429, F431) | ✅ **Merged, S72**: smoke, how_it_works (7802 ok) and CI green on the merged tree, which puts **main green again** (red since 00:23, Maren's own save); looked at headless at 1264, 768 and 390 px. SERVED |
+| main (no bump) | PR #57, Session 72: the craft step at creation says what your sense does, keeps your place and shows the whole wheel; the six shapes in plain words; a stilled aura says so; "out of your pack"; "up early" as a chip; `took` declared (F422, F424 to F426, F428, F429, F431) | ✅ **Merged, S72**: smoke, how_it_works (7802 ok) and CI green on the merged tree, which puts **main green again** (red since 00:23, Maren's own save); looked at headless at 1264, 768 and 390 px. ✅ Served live, 00:49 (read in the files). ⬜ "out of your pack" in play |
 | 2.45.2 | CCODE-1114: how they took it | ✅ S72: Dorrin's record, in her own words, true to the beat |
 | 2.44.6 | CCODE-1104: one sense, chosen at creation | ✅ S72, headless, Quick start: a people with none of its own chooses one of three. Fixed on PR #57: what each does (F424). ⬜ The other two doors; a character played with it |
 | main (no bump) | PR #56, Sessions 67 to 71: the news at full width on a phone; how far short the purse is; the mark where a legend fell; every creation door says what it's waiting for; the pack's names whole; the purse's numbers; the sheet's readouts by keyboard; the aura's line under its choice; the giver's name; "Where:" you can read (F395 to F397, F403 to F406, F413 to F418) | ✅ **Merged, S71** (`f0d530e9e`): CI green on the merged tree, which puts **main green again** (red since 20:44); looked at headless at 1264 and 390 px. ✅ Served live, 22:45 |

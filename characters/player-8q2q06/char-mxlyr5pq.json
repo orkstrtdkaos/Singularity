@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 13,
-  "xp": 1241,
+  "xp": 1246,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -124,10 +124,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.01924171832817055,
+    "emotional_logical": -0.03827963241176203,
     "falsehood_truth": 0.28350240437161056,
     "concrete_abstract": 0.06651035915959475,
-    "death_life": 0.08581738759390163,
+    "death_life": 0.09152651821420654,
     "violence_peace": 0.08653331060692955,
     "body_mind": 0.0007452354605468735,
     "dark_light": 0.07696155601562499,
@@ -356,204 +356,255 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I go up and find Verity. \"Wenna has it now. She counted the tides on her fingers, and she didn't ask me what you told him. She says come over yourself, and soon. The lamp will be lit.\" Then I ask her if she wants somebody beside her on the way down.",
+        "summary": "Maren gave Verity Rook Wenna's words at the Halls' arcade, and Verity asked her to walk her down to the chain ferry.",
+        "narration": "You find Verity where the Halls' arcade ends, on the lee side of the last pillar, her shawl still slipping off one shoulder. The tide has come up under the pilings since you left her and the boards smell of wet rope. You say it as you rehearsed it on the flat: \"Wenna has it now. She counted the tides on her fingers, and she didn't ask me what you told him. She says come over yourself, and soon. The lamp will be lit.\"\n\nVerity hears it with her hands pressed flat against her knees. Her breath goes out of her in one long push, and when she looks up her eyes are dry and very bright. \"She didn't ask,\" she says. \"No. She wouldn't.\" She turns the word over once more, nods at it, and does not say what she told Dellan about the boat. You do not ask. You wait a moment, then offer it plainly: would she like someone beside her on the way down to the flat?\n\n\"Down to the flat,\" Verity says, and almost smiles. \"Yes. Walk with me. I'll not manage the stair alone, and I'll not have Wenna see me carried.\" She gets up in two stages, one hand on the pillar, and takes your forearm above the wrist, a firm, practical grip. Marrow drops from the beam above to the rail ahead of you and stands there like a lamp-post with feathers, patient as ever. The chain sings faintly out on the water where Aubade is already swinging the flat round for the near apron, and the morning is slow and grey and nothing in it is in a hurry.",
+        "degree": "success",
+        "at": "2026-12-18T04:23:46.428Z",
+        "day": 11,
+        "names": [
+          {
+            "k": "p",
+            "id": "grieving-woman-halls-arcade",
+            "name": "Verity Anselle Rook",
+            "said": "Verity",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          },
+          {
+            "k": "p",
+            "id": "aubade-rondel-ferryman",
+            "name": "Aubade Rondel",
+            "said": "Aubade",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "dellan-rook",
+            "name": "Dellan Rook",
+            "said": "Dellan",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "The flat grinds out from under the lee of the far landing and the chain sings through its guides. The tide is shoving at the hull from upstream, so Aubade leans his weight on the winch-bar and the deck tilts a hand's width toward the sea. You stand at the rail with the mare's rope looped twice round your wrist. Marrow has walked down your arm to the rail itself and sits with its feathers flattened against the spray, eye on the strand road where it bends away along the shingle beyond Wellspring's last pilings.\n\nYou turn the road over. The Halls' record says the sea stays on the left hand the whole way, and that the old tide-warden did not cut across where the track meets the water. Nineteen days to the Grief House, near four weeks there and back, and you will be doing it on a hired mare with ten days' provisions in the pack. \"Soon,\" Marrow says, so low it is almost the chain's noise. You do not remark on it, and it does not look at you.\n\nAubade says nothing until the near apron is a stone's throw off and the water has gone from grey-green to brown. \"Past the bend you'll want the mare on the landward side of you,\" he says, eyes on the chain. \"Spray cuts a horse's patience quicker than a rider's.\" Then the flat bumps the apron and he drops the ramp. The mare is already scrabbling for the planks.\n\nAubade holds the ramp steady with his boot while you lead her up onto the wet stone of the Wellspring side, the Brine Stair tide-lights still lit above the quarter.",
-      "sceneSummary": "Maren crosses back on the chain ferry with Aubade and the mare, thinking over the strand road, and lands on the Wellspring side.",
+      "narration": "You find Verity where the Halls' arcade ends, on the lee side of the last pillar, her shawl still slipping off one shoulder. The tide has come up under the pilings since you left her and the boards smell of wet rope. You say it as you rehearsed it on the flat: \"Wenna has it now. She counted the tides on her fingers, and she didn't ask me what you told him. She says come over yourself, and soon. The lamp will be lit.\"\n\nVerity hears it with her hands pressed flat against her knees. Her breath goes out of her in one long push, and when she looks up her eyes are dry and very bright. \"She didn't ask,\" she says. \"No. She wouldn't.\" She turns the word over once more, nods at it, and does not say what she told Dellan about the boat. You do not ask. You wait a moment, then offer it plainly: would she like someone beside her on the way down to the flat?\n\n\"Down to the flat,\" Verity says, and almost smiles. \"Yes. Walk with me. I'll not manage the stair alone, and I'll not have Wenna see me carried.\" She gets up in two stages, one hand on the pillar, and takes your forearm above the wrist, a firm, practical grip. Marrow drops from the beam above to the rail ahead of you and stands there like a lamp-post with feathers, patient as ever. The chain sings faintly out on the water where Aubade is already swinging the flat round for the near apron, and the morning is slow and grey and nothing in it is in a hurry.",
+      "sceneSummary": "Maren gave Verity Rook Wenna's words at the Halls' arcade, and Verity asked her to walk her down to the chain ferry.",
       "choices": [
         {
-          "label": "Ask Aubade what he knows of the strand road past the shingle bend",
+          "label": "Walk Verity down the stair to the flat at her own pace, saying nothing unless she speaks",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
+          "difficulty": "very easy",
           "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Lead the mare up the Brine Stair to tell Sol and Motet you are leaving at first light",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "travel"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Sketch the strand road from memory and the Halls' record while the tide is still making",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
-          "intentTags": [
-            "plan",
-            "craft"
-          ],
-          "abilityId": "solved_route",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Cross to Verity at the Halls now and tell her Wenna will come when the light goes",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "easy",
-          "against": null,
           "intentTags": [
             "comfort",
             "help"
           ],
-          "abilityId": "the_true_feeling",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
-          "novel": true,
+          "_n": 0
+        },
+        {
+          "label": "Tell Verity the sitting-hour at the Halls was a kindness she gave and she need not carry the lie alone to Wenna",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "difficulty": "normal",
+          "intentTags": [
+            "comfort",
+            "persuade"
+          ],
+          "_n": 1
+        },
+        {
+          "label": "Ask Aubade to hold the flat steady at the apron while Verity steps aboard, and cross with her",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "difficulty": "easy",
+          "trivial": true,
+          "intentTags": [
+            "help",
+            "travel"
+          ],
+          "_n": 2
+        },
+        {
+          "label": "Stay here, ask Verity gently whether she wants to say aloud what she told Dellan, before she meets Wenna",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "difficulty": "hard",
+          "intentTags": [
+            "comfort",
+            "study"
+          ],
           "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
       "ledgerEvents": [],
-      "questUpdates": [],
-      "scene": {
-        "setting": "The Wellspring-side apron of the chain ferry, wet stone under a grey rains morning, tide making and the Brine Stair lights still lit above the fishers' quarter.",
-        "room": null,
-        "npcsPresent": [
-          {
-            "name": "Aubade Rondel",
-            "state": "holding the ferry ramp steady with his boot as the mare comes off"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on the flat's rail, eye on the strand road"
-          }
-        ],
-        "objects": [
-          "the grey mare",
-          "the chain-ferry flat and its winch",
-          "the ten days' provisions in the pack"
-        ],
-        "threads": [
-          "the strand road to the Grief House, near four weeks there and back",
-          "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes",
-          "Maren means to leave at first light"
-        ]
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
+      "questUpdates": [],
       "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "grieving-woman-halls-arcade",
+          "here": true,
+          "note": "Heard Wenna's words from Maren, said Wenna wouldn't ask, and accepted Maren's offer to walk beside her down to the flat.",
+          "learned": [
+            "Wenna did not ask what she told Dellan",
+            "Wenna wants her to cross soon and will leave the lamp lit"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "to reach Wenna without carrying the lie alone to the stair",
+            "did": "you carried Wenna's words to her and offered to walk beside her down to the flat"
+          }
+        },
         {
           "op": "update",
           "npcId": "aubade-rondel-ferryman",
           "here": true,
-          "note": "Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of her on the strand road, and held the ramp as they landed.",
-          "learned": [
-            "knows spray wears a horse's patience quicker than a rider's"
+          "note": "Swinging the flat round for the near apron, still waiting on the chain."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Maren found Verity Rook at the Halls' arcade and gave her Wenna's words: that Wenna has it, counted the tides on her fingers, did not ask what Verity told Dellan, and wants her to cross soon with the lamp lit. Verity asked Maren to walk her down to the flat.",
+          "by": "Maren Tollaway",
+          "to": "Verity Anselle Rook",
+          "at": "The Halls of Wellspring",
+          "seenBy": [
+            "Verity Anselle Rook",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "tell",
+          "text": "Wenna Rook has Verity's word that Dellan lived till the second tide and asked after the boat and was answered, and wants Verity to cross soon with the lamp lit",
+          "seenBy": [
+            "Verity Anselle Rook"
           ]
         }
       ],
-      "factUpdates": [],
       "placeUpdates": [],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "the chain-ferry crossing back"
+      "codexUpdates": [],
+      "scene": {
+        "setting": "The lee side of the last pillar at the end of the Halls' arcade, Wellspring, morning, grey and damp, the tide up under the pilings and the chain-ferry flat swinging round on the water below.",
+        "room": null,
+        "npcsPresent": [
+          {
+            "name": "Verity Anselle Rook",
+            "state": "standing with one hand on the pillar, gripping Maren's forearm, about to go down to the flat"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on the rail ahead, watching the water"
+          },
+          {
+            "name": "Aubade Rondel",
+            "state": "bringing the flat round to the near apron"
+          }
+        ],
+        "objects": [
+          "the pillar",
+          "the grey mare, tethered nearby",
+          "the chain-ferry flat and its winch",
+          "the pack with ten days' provisions"
+        ],
+        "threads": [
+          "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
+        ]
       },
-      "moveTo": {
-        "location": "Wellspring",
-        "why": "the flat lands on the Wellspring side"
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "a short walk and a quiet word at the arcade"
       },
       "sceneEnded": false,
       "names": [
+        {
+          "k": "p",
+          "id": "grieving-woman-halls-arcade",
+          "name": "Verity Anselle Rook",
+          "said": "Verity",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        },
         {
           "k": "p",
           "id": "aubade-rondel-ferryman",
           "name": "Aubade Rondel",
           "said": "Aubade",
           "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "dellan-rook",
+          "name": "Dellan Rook",
+          "said": "Dellan",
+          "card": "npc"
         }
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 1,
-        "said": 3,
+        "tagged": 4,
+        "said": 5,
         "bare": [
-          "Grief House",
-          "Wellspring"
+          "Wenna"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "The Wellspring-side apron of the chain ferry, wet stone under a grey rains morning, tide making and the Brine Stair lights still lit above the fishers' quarter.",
+      "setting": "The lee side of the last pillar at the end of the Halls' arcade, Wellspring, morning, grey and damp, the tide up under the pilings and the chain-ferry flat swinging round on the water below.",
       "room": null,
       "npcsPresent": [
         {
-          "name": "Aubade Rondel",
-          "state": "holding the ferry ramp steady with his boot as the mare comes off"
+          "name": "Verity Anselle Rook",
+          "state": "standing with one hand on the pillar, gripping Maren's forearm, about to go down to the flat"
         },
         {
           "name": "Marrow",
-          "state": "perched on the flat's rail, eye on the strand road"
+          "state": "perched on the rail ahead, watching the water"
+        },
+        {
+          "name": "Aubade Rondel",
+          "state": "bringing the flat round to the near apron"
         }
       ],
       "objects": [
-        "the grey mare",
+        "the pillar",
+        "the grey mare, tethered nearby",
         "the chain-ferry flat and its winch",
-        "the ten days' provisions in the pack"
+        "the pack with ten days' provisions"
       ],
       "threads": [
         "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 11,
-    "hour": 11,
-    "realAnchor": null,
-    "part": 0.5
+    "hour": 12,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -829,7 +880,8 @@
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
         "rel": 3
-      }
+      },
+      "regard": {}
     },
     "motet-tidewell-brine-stair": {
       "id": "motet-tidewell-brine-stair",
@@ -1023,7 +1075,12 @@
           8,
           9
         ],
-        "big": 6
+        "big": 6,
+        "strain": {
+          "n": 0,
+          "why": [],
+          "day": 11
+        }
       },
       "readIn": [
         {
@@ -1142,7 +1199,8 @@
           "level": 1,
           "gainedDay": 4
         }
-      ]
+      ],
+      "regard": {}
     },
     "pell-anselm": {
       "id": "pell-anselm",
@@ -1183,7 +1241,8 @@
         "day": 3
       },
       "met": 5,
-      "roleSince": 167
+      "roleSince": 167,
+      "regard": {}
     },
     "corvane-ledgerlow": {
       "id": "corvane-ledgerlow",
@@ -1671,6 +1730,11 @@
           "title": "The Thin Door",
           "day": 3,
           "want": "Maren turns back without crossing through"
+        },
+        "strain": {
+          "n": 0,
+          "why": [],
+          "day": 11
         }
       },
       "roleSince": 168,
@@ -1798,7 +1862,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d9] Hauling the chain toward the far apron; listened and said nothing.",
         "[d9] Pressed plainly, he gave up what he had held back: that Ysenkar looked up the middle track and asked the hour of the tide's turn at the shingle bend.",
         "[d9] Stayed with the flat at the far apron as you went up the middle track.",
         "[d9] Agreed to pay four coin now and a bowl and bread on completion for a drawn map of the washed shingle track; will cross with Maren to see it.",
@@ -1807,7 +1870,8 @@
         "[d11] Agreed to ferry Maren and the mare across again without a fare, once he heard the word was for Dellan Rook's sister.",
         "[d11] Worked the chain across and asked no fare, then waited at the winch while Maren delivered her word",
         "[d11] Took Maren and the grey mare back across without comment, reading her face once and saying only that the tide was making.",
-        "[d11] Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of her on the strand road, and held the ramp as they landed."
+        "[d11] Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of her on the strand road, and held the ramp as they landed.",
+        "[d11] Swinging the flat round for the near apron, still waiting on the chain."
       ],
       "knownFacts": [
         "Ysenkar sat at the dry end of the winch hut twice, against the planking, and left before he woke, shutting the door behind her",
@@ -1833,7 +1897,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 11
       },
-      "met": 23,
+      "met": 24,
       "regard": {
         "days": [
           4,
@@ -1913,7 +1977,16 @@
             "want": "“The Washed Shingle Track” to come out well: Draw the shingle track off the far landing for Aubade Rondel: four coin now, a bowl and bread on completion",
             "from": "mind"
           }
-        ]
+        ],
+        "draw": {
+          "them": 6,
+          "you": 10,
+          "day": 11,
+          "seen": 11,
+          "scenes": 1,
+          "lastScene": "24:11"
+        },
+        "pull": 0
       },
       "readIn": [
         {
@@ -2100,7 +2173,8 @@
       },
       "met": 5,
       "roleSince": 170,
-      "statusNote": "Keeps the door and the larder at the Halls of Wellspring."
+      "statusNote": "Keeps the door and the larder at the Halls of Wellspring.",
+      "regard": {}
     },
     "grieving-woman-halls-arcade": {
       "id": "grieving-woman-halls-arcade",
@@ -2115,10 +2189,13 @@
       "mintedWorldDay": 170,
       "relationship": 1,
       "history": [
-        "[d11] Let Maren sit beside her and hold her note until it ended, and thanked her."
+        "[d11] Let Maren sit beside her and hold her note until it ended, and thanked her.",
+        "[d11] Heard Wenna's words from Maren, said Wenna wouldn't ask, and accepted Maren's offer to walk beside her down to the flat."
       ],
       "knownFacts": [
-        "has let Maren listen to what lay under her grief"
+        "has let Maren listen to what lay under her grief",
+        "Wenna did not ask what she told Dellan",
+        "Wenna wants her to cross soon and will leave the lamp lit"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -2131,10 +2208,10 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "wellspring",
+        "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 11
       },
-      "met": 1,
+      "met": 2,
       "regard": {
         "days": [
           11
@@ -2189,7 +2266,37 @@
         "locationId": "wellspring",
         "day": 11
       },
-      "met": 1
+      "met": 1,
+      "regard": {}
+    },
+    "dellan-rook": {
+      "id": "dellan-rook",
+      "name": "Dellan Rook",
+      "role": "",
+      "description": "",
+      "firstMet": {
+        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "day": 11,
+        "worldDay": 171
+      },
+      "mintedWorldDay": 171,
+      "relationship": 0,
+      "history": [
+        "[d11] named in a telling"
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": null,
+      "gender": null,
+      "pronouns": null,
+      "age": null,
+      "domains": {
+        "primary": "threnodist"
+      },
+      "domainsSource": "derived",
+      "heardOf": true,
+      "regard": {}
     }
   },
   "placeMemory": {
@@ -5077,7 +5184,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 8,
+    "turnsSinceOffer": 9,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -11000,6 +11107,19 @@
         "createdDay": 11,
         "entityId": "wenna-rook",
         "updatedDay": 11
+      },
+      "dellan-rook": {
+        "id": "dellan-rook",
+        "label": "Dellan Rook",
+        "kind": "person",
+        "facts": [
+          "[d11] met in play"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 11,
+        "entityId": "dellan-rook",
+        "updatedDay": 11
       }
     }
   },
@@ -11623,18 +11743,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.200057373067864,
-    "risky": 0.6913550565095594,
-    "social": 34.02402783652156,
-    "cautious": 10.710676941958608,
-    "strategic": 4.49246514188945,
-    "generous": 14.24399767767181,
-    "craft": 1.690626300610275,
-    "carousing": 0.025432670293277705,
-    "patient": 0.9576850384412963,
-    "devotion": 0.0780405027998137,
-    "amorous": 0.4827624111263434,
-    "physical": 0.07951728986183138
+    "cerebral": 18.720055938741165,
+    "risky": 0.6740711800968204,
+    "social": 34.173427140608524,
+    "cautious": 10.442910018409643,
+    "strategic": 4.380153513342213,
+    "generous": 14.887897735730014,
+    "craft": 1.6483606430950182,
+    "carousing": 0.02479685353594576,
+    "patient": 0.9337429124802639,
+    "devotion": 0.07608949022981835,
+    "amorous": 0.4706933508481848,
+    "physical": 0.0775293576152856
   },
   "aptitudes": [
     "silver_tongue",
@@ -11645,7 +11765,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 233,
+  "actionCount": 234,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11947,8 +12067,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797567776354,
-  "rev": 1052,
+  "updatedAt": 1797567826428,
+  "rev": 1053,
   "corrections": [
     {
       "kind": "purse",
@@ -15458,6 +15578,9 @@
         "wenna-rook",
         "aubade-rondel-ferryman",
         "marrow"
+      ],
+      "told": [
+        "grieving-woman-halls-arcade"
       ]
     },
     {
@@ -15475,6 +15598,19 @@
         "marrow",
         "sol-tidewell-old-counts",
         "motet-tidewell-brine-stair"
+      ]
+    },
+    {
+      "id": "f221",
+      "text": "Maren found Verity Rook at the Halls' arcade and gave her Wenna's words: that Wenna has it, counted the tides on her fingers, did not ask what Verity told Dellan, and wants her to cross soon with the lamp lit. Verity asked Maren to walk her down to the flat.",
+      "day": 11,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Verity Anselle Rook",
+      "at": "The Halls of Wellspring",
+      "saw": [
+        "grieving-woman-halls-arcade",
+        "marrow"
       ]
     }
   ],
@@ -16275,9 +16411,17 @@
       "startDay": 170,
       "endDay": 170,
       "beats": 20
+    },
+    {
+      "id": "sess-3",
+      "startedAt": "2026-12-18T04:23:46.013Z",
+      "lastAt": "2026-12-18T04:23:46.013Z",
+      "startDay": 171,
+      "endDay": 171,
+      "beats": 1
     }
   ],
-  "_sincePair": 40,
+  "_sincePair": 41,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -16286,30 +16430,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I thank him, take the scrip and the supper, and walk with Marrow to the yard where Wellspring hires out its horses. I count my scrip onto the rail in front of whoever keeps it. \"Thirteen and a bit. It's all I have, and I know a hire to the Grief House is thirteen and a third. Will you let me have a horse for this, at first light?\"",
-      "summary": "Maren paid out her scrip at the horse yard and secured a grey mare for first light, to ride to the Grief House.",
-      "narration": "You thank Corvane, fold the five scrip into your sleeve beside the rest and take the cloth of salt fish and the heel of bread. He nods once, already drawing the next sheet toward him, and does not look up again. Marrow hops from the desk corner to your shoulder, and you cross the arcade with the last of the light coming flat between the pillars.\n\nThe horse yard lies past the east stair, a muddy rectangle of rails and a sagging lean-to, with four horses nosing at a trough and a heavy woman in a tide-grey coat counting hay bales into a stack. You wait until she turns, then lay your scrip on the top rail in a row and count it aloud: thirteen and a bit. \"It's all I have, and I know a hire to the Grief House is thirteen and a third. Will you let me have a horse for this, at first light?\"\n\nThe yard-keeper looks at the coins and then at you, at the pack, at the bird on your shoulder. She says the rate is the rate, and she has turned travellers down for less. Then she pushes the odd coin back along the rail with one finger and tells you a hire has to come back, so she will want a name left at the Halls and a hand that has kept its word on the sheet. She says she knows Corvane's desk, and that his scrip is clean. You say yes to all of it, and she sweeps the row of coin into her palm, marks a slate by the lean-to door, and points to a lean grey mare with a white blaze. It will be saddled at first light, she says, and you will not be early.\n\nThe mare lifts her head to look at you and goes back to the trough. Behind you the arcade bells begin the evening count, and the horse yard smells of wet straw and salt. You have a horse for tomorrow, and a night to spend. The Brine Stair is a short walk away, and Sol and Motet will have the sill by now.\n\n*✦ Salt Fish and Bread — added to your pack.*",
-      "degree": "success",
-      "at": "2026-12-17T06:23:35.096Z",
-      "day": 10,
-      "names": [
-        {
-          "k": "p",
-          "id": "corvane-ledgerlow",
-          "name": "Corvane Ledgerlow",
-          "said": "Corvane",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "marrow",
-          "name": "Marrow",
-          "said": "Marrow"
-        }
-      ],
-      "over": "Wellspring"
-    },
     {
       "player": "I share the salt fish with Sol and Motet and sleep on the Brine Stair sill. At first light I'm at the horse yard with Marrow, and not early. \"Maren Tollaway. I paid you thirteen scrip last evening for the hire of the grey mare with the white blaze, to ride to the Grief House. May I have her reins? And who do I say I had her from?\"",
       "summary": "Maren shared the salt fish, slept on the Brine Stair sill, and at first light claimed the grey mare from Hesper Dunn, who bound her to leave a name at the Halls before departing.",
@@ -16507,20 +16627,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 235,
-    "choices": 234,
-    "characterDeltas": 203,
-    "scene": 234,
-    "npcUpdates": 205,
+    "sceneSummary": 236,
+    "choices": 235,
+    "characterDeltas": 204,
+    "scene": 235,
+    "npcUpdates": 206,
     "codexUpdates": 111,
     "placeUpdates": 53,
-    "timeOps": 206,
-    "sceneEnded": 210,
+    "timeOps": 207,
+    "sceneEnded": 211,
     "questUpdates": 82,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 183,
+    "factUpdates": 184,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -16529,25 +16649,25 @@
     "moveTo": 36,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 188,
+    "_tags": 189,
     "ledgerEvents": 7,
     "_beats": 20,
-    "_order": 184,
-    "names": 144,
+    "_order": 185,
+    "names": 145,
     "debtOps": 1,
     "threadOps": 40,
-    "_suggest": 30,
+    "_suggest": 31,
     "gambitApt": 2,
     "deeds": 4,
     "offer": 2,
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 235,
+  "_opTurns": 236,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
-    "at": "2026-12-17T06:21:22.969Z",
-    "build": "2.40.14",
+    "at": "2026-12-18T04:23:46.832Z",
+    "build": "2.47.2",
     "results": [
       {
         "op": "jobOps",
@@ -16562,43 +16682,43 @@
         "op": "debtOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "projectOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "deathOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "markTeacher",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "deriveItem",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "unlockSubstrate",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "unlockPrecursor",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "arcOps",
@@ -16610,19 +16730,19 @@
         "op": "offerPromotion",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "offerAcquisition",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "offerIntent",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "holdingOps",
@@ -16636,19 +16756,19 @@
         "op": "bandOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "adoptSchool",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       },
       {
         "op": "newAbility",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, plotBoard, sessions, worldState)"
       }
     ]
   },
@@ -16657,8 +16777,8 @@
     "careful": 105,
     "study": 75,
     "scout": 25,
-    "travel": 55,
-    "help": 45,
+    "travel": 56,
+    "help": 46,
     "rapport": 31,
     "craft": 6,
     "plan": 20,
@@ -16676,7 +16796,7 @@
     "analyze": 10,
     "sustain": 4,
     "endure": 3,
-    "comfort": 32,
+    "comfort": 33,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -17038,7 +17158,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 238,
+    "read": 239,
     "found": 2,
     "last": [
       {
@@ -17344,15 +17464,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 5,
-  "_safeFor": 7,
+  "_ideaAgo": 6,
+  "_safeFor": 0,
   "_choiceFit": {
-    "turns": 215,
-    "choices": 813,
-    "fitting": 535,
-    "hardestFits": 173,
-    "hard": 178,
-    "withCompany": 215,
+    "turns": 216,
+    "choices": 817,
+    "fitting": 538,
+    "hardestFits": 174,
+    "hard": 179,
+    "withCompany": 216,
     "theirs": 50,
     "reach": 6,
     "against": 7,
@@ -19448,14 +19568,13 @@
     {
       "at": "2026-12-15T15:00:50.423Z",
       "name": "Ysenkar Vael"
+    },
+    {
+      "at": "2026-12-18T04:23:46.021Z",
+      "name": "Dellan Rook"
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
     {
       "tagged": 3,
       "said": 3,
@@ -19743,6 +19862,14 @@
         "Grief House",
         "Wellspring"
       ]
+    },
+    {
+      "tagged": 4,
+      "said": 5,
+      "bad": 0,
+      "bare": [
+        "Wenna"
+      ]
     }
   ],
   "_orderTrial": {
@@ -19779,10 +19906,10 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 20,
-        "costed": 20,
-        "plain": 168196,
-        "kept": 555927,
+        "turns": 21,
+        "costed": 21,
+        "plain": 172509,
+        "kept": 639840,
         "checked": 19,
         "read": 1163034,
         "midCosted": 15,
@@ -22788,7 +22915,7 @@
         "Verity has not yet told Wenna the rest, and Wenna will cross when the light goes"
       ],
       "day": 11,
-      "beats": 2,
+      "beats": 3,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
       "on": true,
@@ -22828,7 +22955,7 @@
   ],
   "_caseNo": 98,
   "_wordsTold": {
-    "tellings": 184,
+    "tellings": 185,
     "said": 10,
     "bare": 10,
     "words": {
@@ -23384,7 +23511,7 @@
     },
     "unasked": 3
   },
-  "syncedAt": 1797510356964,
+  "syncedAt": 1797567776354,
   "_opLedger": {
     "threadOps": {
       "applied": 45,
@@ -23416,7 +23543,7 @@
         "n": 0
       }
     },
-    "n": 175,
+    "n": 176,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 180,
     "asked": 174,
@@ -24098,11 +24225,6 @@
       "flag": 0
     },
     {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
-    {
       "ok": 1,
       "fixed": 0,
       "flag": 0
@@ -24170,6 +24292,14 @@
     },
     {
       "ok": 1,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
+        "Wellspring"
+      ]
+    },
+    {
+      "ok": 0,
       "fixed": 0,
       "flag": 1,
       "odd": [
@@ -24337,7 +24467,7 @@
       }
     }
   },
-  "_lastToldAt": 1797510480565,
+  "_lastToldAt": 1797567825855,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -24361,10 +24491,107 @@
   },
   "hungers": {},
   "hungersReadDay": 171,
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
+  "plotBoard": {
+    "beat": 1,
+    "seen": {
+      "tradition:ashwarden": {
+        "sig": "finding",
+        "at": 1,
+        "from": 1
+      },
+      "group:ysenkar vael": {
+        "sig": "g4|4",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m34": {
+        "sig": "c1",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m47": {
+        "sig": "c1",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m48": {
+        "sig": "c1",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m58": {
+        "sig": "c3",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m63": {
+        "sig": "c1",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m68": {
+        "sig": "c0",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m83": {
+        "sig": "c1",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m86": {
+        "sig": "c0",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m96": {
+        "sig": "c0",
+        "at": 1,
+        "from": 1
+      },
+      "thread:m98": {
+        "sig": "c0",
+        "at": 1,
+        "from": 1
+      }
+    },
+    "swirl": {
+      "n": 0,
+      "place": "gen-the-far-landing-of-the-chain-ferry",
+      "with": "aubade rondel|marrow|verity anselle rook"
+    },
+    "hp": 98,
+    "landed": [
+      "quest:aubade-shingle-track",
+      "promise:due-1",
+      "promise:due-2",
+      "promise:due-4",
+      "promise:due-8",
+      "promise:due-10",
+      "promise:due-17",
+      "promise:due-18",
+      "promise:due-20",
+      "promise:due-21"
+    ],
+    "weights": [
+      {
+        "at": 1,
+        "w": "ordinary"
+      }
+    ],
+    "moved": [
+      "opened: The ashwarden tradition",
+      "opened: Ysenkar Vael",
+      "opened: what wore the trough into the floor",
+      "opened: Aubade will ferry you over but not carry you back",
+      "opened: what Aubade is holding back about Ysenkar's road",
+      "opened: The cairn count leaves the fourth stack unbuilt, matching the rings' last band one cord short"
+    ],
+    "at": "2026-12-18T04:23:46.423Z",
+    "nextArc": {
+      "for": "maren-tollaway_personal_arc",
+      "tries": 1,
+      "at": 1797567826423
+    }
   }
 }

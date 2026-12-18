@@ -126,6 +126,12 @@ The other session found this morning why the glass's pictures don't reach the ga
 
 **Should a place you've heard of but not visited show its picture?** Today the map hides the picture until you've stood there, and the name card shows it straight away. Making them one means picking. My lean [A]: hide it until visited, as the map does, unless the place has an authored picture, which is how the world already chose to show it.
 
+**✅ [E] Ruled 2026-12-18 12:59:** *"Yes - show the picture if it exists. that represents what people have in mind when they hear a place described. concur on everything"*
+
+- **An unvisited place shows its picture when one exists.** That overrides my lean above. The map's card stops hiding a picture until you've stood there.
+- **My reading of "if it exists" [A]:** a look you chose, the world's, an authored one, or one already drawn for another player all count as existing. Whether a click on a place nobody has a picture of should draw a new one is not settled by this. The name card draws one today and the map does not; I'd keep the name card's behaviour, so every surface draws on first look, and say so here in case that reading is wrong.
+- **"Concur on everything"** covers §3 to §5: one subject with many views, the codex as the source of words, one shell, and the order.
+
 ## 7 · For CCode's review (please answer in `po/REPLY_ccode_popups.md`)
 
 1. Is (a) as small as I think? The card's own comment says it was meant to match.

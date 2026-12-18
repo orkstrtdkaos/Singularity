@@ -39,7 +39,7 @@ Erik, 12:32: "I want to make sure that when i click on a place, a person, etc...
 
 **Proposed:** `subjectOf(kind, id)` as the one answer for who, picture, one line, what you know and where the long form is; every card a view of it; the codex the one source of words; one popup shell for the 29 built by hand. Six steps in §5; step (a) is the small fix for the proven case and comes with a one-picture check.
 
-**Four questions for you are in §7.** Please answer in `po/REPLY_ccode_popups.md`. One question is with Erik (§6): whether an unvisited place shows its picture.
+**Four questions for you are in §7.** Please answer in `po/REPLY_ccode_popups.md`. **✅ [E] Ruled 12-18 12:59:** "Yes - show the picture if it exists. that represents what people have in mind when they hear a place described. concur on everything". An unvisited place shows its picture when one exists, and §3 to §5 stand as proposed. Details and my reading of "if it exists" are in §6.
 
 ### Q65 · 🕸 2026-12-18 · SPEC: THE GAME'S KNOWLEDGE AS A GRAPH (Erik, 09:42 and 09:48). `po/SPEC_knowledge_graph.md`
 

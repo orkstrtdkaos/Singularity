@@ -1513,7 +1513,7 @@
       "trueName": "Corm Nettles",
       "nameUnknown": true,
       "craftsAsked": {
-        "unhurried competence": 168,
+        "unhurried competence": 171,
         "fire-tending as a discipline": 168,
         "the ability to welcome without question or demand": 168,
         "reading the melt and the pass's seasonal patterns": 168,
@@ -1624,7 +1624,7 @@
       "abilities": [
         {
           "abilityId": "own-hearthkeeping",
-          "level": 1,
+          "level": 2,
           "gainedDay": 5
         },
         {
@@ -1640,7 +1640,13 @@
       ],
       "sex": "none",
       "_sexFrom": "read",
-      "regard": {}
+      "regard": {},
+      "seenAs": {
+        "unhurried competence": "own-hearthkeeping"
+      },
+      "practised": {
+        "own-hearthkeeping": 1
+      }
     }
   },
   "placeMemory": {
@@ -14046,8 +14052,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797622995305,
-  "rev": 507,
+  "updatedAt": 1797622997022,
+  "rev": 508,
   "generated": {
     "schemaVersion": 1,
     "npc": {

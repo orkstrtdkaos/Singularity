@@ -178,5 +178,5 @@ out["real"] = {os.path.basename(p)[:-4]: "data:image/jpeg;base64," + base64.b64e
 tpl = open(os.path.join(os.path.dirname(__file__), "template.html")).read()
 html = tpl.replace("/*DATA*/", json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 open(os.path.join(root, "po/ref/skill_glass_prototype.html"), "w").write(html)
-open(os.path.join(root, "skill_glass.html"), "w").write(html)   # the page the game opens from the Library (app.js renderSkillGlass); rebuild it when crafts, people or places change
+# CCODE-1150: the game has its own glass now (engine/skillglass.js reads the world, engine/skillglass_draw.js draws it), so nothing is written beside it; this builds the prototype alone
 print("wrote po/ref/skill_glass_prototype.html", len(html), "bytes;", len(out["crafts"]), "crafts,", len(out["traditions"]), "peoples")

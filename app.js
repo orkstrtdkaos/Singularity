@@ -21,7 +21,7 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, sectionsOf, sceneBlocks, toldToYou, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, pointsBuy, pointsTrue, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle, lookAtMoment, lookAtFigure } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
-import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, personFig, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords, setPortraitWorld } from "./engine/sheets.js";
+import { sheetURL, sheetStands, withKey, fightFromSheets, likenessFig, likenessStands, likenessRef, personFig, writtenFig, metFig, keepMetLook, craftPowerFig, fightsWith, sheetWords, sheetLine, withOwnWords, setPortraitWorld } from "./engine/sheets.js";
 import { PREMIUM, SELLING, hasFeature, planOf, tellingFor, inPlay } from "./engine/plans.js";   // CCODE-844: what the full app adds, and who has it   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -39,8 +39,8 @@ import { protectionFromCraft, tickProtections } from "./engine/intercept.js"; //
 import { receiptLine, roundVerdict, unhurt, SB_VERB } from "./engine/roundreceipt.js"; // the round receipt, extracted so it can be simulated (it shipped a permanent "it's even" because nothing could test it)   // SNG-250 §4: the born-whole gate + which types it covers
 import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscoveryAbility, braidsAwaitingMoment } from "./engine/braids.js"; // SNG-197 p2: in-play braid mint + the moment; SNG-226: a discovery becomes a usable craft; SNG-592: whose moment a ledger row is
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
-import { mountEnergyMap } from "./engine/energymap_draw.js"; // CCODE-850: the skill wheel's island mode (§27)
-import { inUseOf } from "./engine/energymap.js";
+import { glassData, glassNext, planCraft, GLASS_LORE } from "./engine/skillglass.js";   // CCODE-1150: the world in a glass, read from the game
+import { mountGlass } from "./engine/skillglass_draw.js";
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync, tryingWith, tryingAfter, refusalOvertaken } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf, movedBecause } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
@@ -129,8 +129,8 @@ import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } 
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
 import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
-import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
-import { ART_SERVICE, firstAddress } from "./engine/art.js";
+import { storedAt, WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
+import { ART_SERVICE, firstAddress, canonLookRecord } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
 import { POWER_MIND, MINDS_FILE, seedMinds, dueToThink, mindSeason, claimThinks, mergeMinds, thinkAsk, readThink, keepThink, planMission, touchMission, planGathering, touchGathering, FEAST_STANDING, applyServiceOps } from "./engine/powerminds.js";   // CCODE-1113 (Q54 session (a))
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
@@ -272,7 +272,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.49.4";
+const APP_VERSION = "2.49.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -680,7 +680,7 @@ function showWhoIs(known) {
            registry one, and it returns no `id` at all — so a `kind === "npc"` guard showed the sheet to exactly
            the people who did NOT have a codex page and hid it from everyone who did. ⚠️ Reading the registry is
            the whole test: `personSheetHtml` returns nothing for someone I have no record of, and `codexId` is
-           the topic id, which IS the registry key wherever the two join. */""}${sheetsHtml(rosterFigureOf(known.id || known.codexId))}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${sawHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
+           the topic id, which IS the registry key wherever the two join. */""}${sheetsHtml(sheetFigureOf(known.id || known.codexId))}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${sawHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
     </div>
     <div class="help-foot" style="flex:0 0 auto">
       ${known.codexId ? `<button class="btn secondary" id="whois-codex">📖 Read the codex page</button>` : ""}
@@ -1867,7 +1867,14 @@ async function smallPicture(url) {
   } catch { return null; }
 }
 // ---------- CCODE-834 (§25b): the reference sheets, for developers ----------
-const filedSheet = (kind, id) => sharedCanonLooks?.[lookKey(kind, id)] || null;
+const filedSheet = (kind, id) => sharedCanonLooks?.[lookKey(kind, id)] || character?.npcRegistry?.[id]?.looks?.[kind] || null;   // CCODE-1150: the world's, or, for somebody this game made, what is kept on their own record
+/** Keep a look where it belongs (CCODE-1150): the shared world's for a legend or any written person, their own record for somebody this game made. → `{ ok, why }`. */
+async function keepLook(fig, look) {
+  if (!fig?._met) return adoptCanonLook(await pushCanonLook({ entityId: fig.id, authored: true, ...look }), look.kind);
+  const n = character?.npcRegistry?.[fig.id], r = keepMetLook(n, look.kind, base => canonLookRecord(base, { ...look, where: look.place || null }));
+  if (r.ok) { if (look.kind === "show" && look.url) character.figureImages = { ...(character.figureImages || {}), [`whois-${fig.id}`]: look.url }; saveCharacter(character); }
+  return r;
+}
 /** Which try at each sheet this browser is on. A try is nobody's but the one who drew it, until they approve it. */
 function sheetTries(key = null, n = 0) {
   let all = {}; try { all = JSON.parse(localStorage.getItem("singularity.sheetTries") || "{}") || {}; } catch { all = {}; }
@@ -1924,8 +1931,8 @@ async function drawSheetTry({ kind, fig, at, words, urlFor }) {
  *  craft's own line, subjects and place, so they are kept on its power record, which both of its pictures are drawn from. → why not, or null. */
 async function keepRecordWords(kind, fig, own) {
   const recKind = kind === "powerShow" ? "power" : kind;
-  const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, appearance: own.line, style: kind === "show" || kind === "powerShow" ? own.style || null : null, place: kind === "powerShow" ? own.where || null : null,
-    by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind: recKind, authored: true }), recKind);
+  const r = await keepLook(fig, { appearance: own.line, style: kind === "show" || kind === "powerShow" ? own.style || null : null, place: kind === "powerShow" ? own.where || null : null,
+    by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind: recKind });
   return r?.ok ? null : `the record's words weren't changed, because ${r?.why || "the shared world could not be reached"}`;
 }
 /** The approve doors for a waiting try: one, or, when it was drawn from changed words, the two ways to keep them (CCODE-867). */
@@ -1965,11 +1972,11 @@ async function askSheet(url) {
 }
 function wireSheets(root) {
   for (const box of root?.querySelectorAll?.("[data-sheets]") || []) {
-    const fig = rosterFigureOf(box.dataset.sheets), said = box.querySelector(".sheet-said"); if (!fig) continue;
+    const fig = sheetFigureOf(box.dataset.sheets), said = box.querySelector(".sheet-said"); if (!fig) continue;
     const again = (words = "") => { const t = document.createElement("div"); t.innerHTML = sheetsHtml(fig); const next = t.firstElementChild; box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wireSheets(next.parentElement); };
     const doing = async (b, words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (typeof why === "string") { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(why?.said); };
     const portrait = () => filedSheet("show", fig.id)?.image || null;
-    const keep = async (kind, url, key, also = {}) => { const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, authored: true, ...also }), kind); return r?.ok ? null : r?.why || "the shared world could not be reached"; };
+    const keep = async (kind, url, key, also = {}) => { const r = await keepLook(fig, { url: withKey(url, key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, ...also }); return r?.ok ? null : r?.why || "the shared world could not be reached"; };
     const tooBig = why => (/smaller than 512/.test(why) ? "the picture service can't make a portrait smaller yet" : why);
     /** ⛔ CCODE-842 — APPROVING A PORTRAIT MAKES ITS FIGURE, and that figure is in use at once. The portrait is kept whatever becomes of the figure. */
     const makeFigure = async () => {
@@ -1995,7 +2002,7 @@ function wireSheets(root) {
       // ⛔ CCODE-867: the words go to the record first when that is how they are kept, and the picture is then drawn from the record's own words
       const toRecord = own && b.dataset.keep === "record" && kind !== "sheet", refused = toRecord ? await keepRecordWords(kind, fig, own) : null;
       if (refused) return `Not kept: ${refused}.`;
-      const now = toRecord ? rosterFigureOf(fig.id) || fig : fig;
+      const now = toRecord ? sheetFigureOf(fig.id) || fig : fig;
       const why = await keep(kind, url, got.key, kind === "sheet" ? { ownWords: own } : { drawnFrom: sheetWords(kind, now), ownWords: toRecord ? null : own });
       if (why) return `Not kept: ${why}.`;
       if (kind !== "show") return null;
@@ -2118,7 +2125,9 @@ function wireLikeness(root) {
 /** The legends with a look on file, those in this character's news first: they are the ones who get drawn. */
 function sheetRoster() {
   const inNews = new Set(newsLogOf(character).flatMap(n => [n?.victimId, n?.killerId, n?.winnerId, n?.loserId]).filter(Boolean)), all = (worldRoster(character.worldState || {}, CONTENT) || []).filter(f => f?.look);
-  return { near: all.filter(f => inNews.has(f.id)), rest: all.filter(f => !inNews.has(f.id)) };
+  const on = new Set(all.map(f => f.id)), named = (a, b) => String(a.name).localeCompare(String(b.name)), people = Object.values(CONTENT.npcs || {}).map(writtenFig).filter(f => f && !on.has(f.id)).sort(named);
+  const met = Object.entries(character.npcRegistry || {}).filter(([id, n]) => n?.name && !n.nameUnknown && !authoredSubjectId("person", id) && !String(id).startsWith("companion-")).map(([id, n]) => metFig(n, id)).filter(Boolean).sort(named);
+  return { near: all.filter(f => inNews.has(f.id)), rest: all.filter(f => !inNews.has(f.id)), people, met };
 }
 
 const _lookingAtMoments = new Set();
@@ -2619,6 +2628,12 @@ let _filmPortraitHit = null;
  *  the next shot stays drawn rather than re-growing. Cleared when a film starts. */
 const _filmLandSince = new Map();
 
+/** CCODE-1150: whose reference pictures a sheet is for: a legend, any other written person, or somebody this game made. ⛔ Only the sheets ask this: `rosterFigureOf` also words the pictures already drawn,
+ *  and widening that would change their faces. */
+function sheetFigureOf(seed) {
+  const id = String(seed || "").replace(/^whois-(?:death-)?/, ""), known = authoredSubjectId("person", id) || id;
+  return rosterFigureOf(seed) || writtenFig(CONTENT.npcs?.[known]) || metFig(character?.npcRegistry?.[id], id);
+}
 function rosterFigureOf(seed) {
   const id = String(seed || "").replace(/^whois-(?:death-)?/, "");
   return (worldRoster(character?.worldState || {}, CONTENT) || []).find(f => f.id === id) || null;
@@ -2670,7 +2685,7 @@ const artOff = () => getArtMode() === "off";
 function lookOf(id, { mine = null, authored = null } = {}) {
   // ⛔ CCODE-422: an authored person's look is filed under their AUTHORED id — found through the registry record when the card has that
   const known = authoredSubjectId("person", id) || id;
-  return lookFor(id, { mine, canon: portraitFiled(known) || canonLookOf("person", known), authored });   // ⛔ CCODE-842: an approved portrait is how a legend's page shows them; a player's own look still wins at their table
+  return lookFor(id, { mine, canon: portraitFiled(known) || canonLookOf("person", known), authored, cached: storedPicture("people", known) });   // ⛔ CCODE-842: an approved portrait is how a legend's page shows them; a player's own look still wins at their table
 }
 const portraitFiled = id => filedSheet("show", String(id || ""));
 /** Is this picture a legend's approved portrait? It is shown whole: cropped to a strip, it is a chin and a wall. */
@@ -5463,9 +5478,9 @@ function renderAuthorPanel() {
 
     ${arcs.length ? `<h3>World arcs</h3>${arcs.map(a => `<div class="author-row"><label>${esc(a.name)}</label><select id="au-arc-${esc(a.id)}">${Array.from({ length: (a.stages || []).length }, (_, i) => `<option value="${i + 1}">stage ${i + 1}${(a.stages[i]?.name) ? " — " + esc(a.stages[i].name) : ""}</option>`).join("")}</select><button class="btn secondary" data-au="setArcStage" data-arc="${esc(a.id)}">Set</button></div>`).join("")}` : ""}
 
-    ${(() => { const { near, rest } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("show", f.id) || filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
-      return near.length || rest.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— an approved portrait is what everybody sees on a legend's page. Fights are drawn from the figure made from it. Each drawing uses a little of the day's free allowance</span></h3>
-        ${near.length ? `<p class="hint">In this character's news (${near.length})</p>${rows(near)}` : ""}${rest.length ? `<details><summary>Every other legend (${rest.length})</summary>${rows(rest)}</details>` : ""}` : ""; })()}
+    ${(() => { const { near, rest, people, met } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("show", f.id) || filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
+      return near.length || rest.length || people.length || met.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— an approved portrait is what everybody sees on a legend's page. Fights are drawn from the figure made from it. Each drawing uses a little of the day's free allowance</span></h3>
+        ${near.length ? `<p class="hint">In this character's news (${near.length})</p>${rows(near)}` : ""}${rest.length ? `<details><summary>Every other legend (${rest.length})</summary>${rows(rest)}</details>` : ""}${people.length ? `<details><summary>Everybody else who is written (${people.length})</summary>${rows(people)}</details>` : ""}${met.length ? `<details><summary>People ${esc(character.name)} has met, whom this game made (${met.length})</summary><p class="hint">Their looks are kept in this game: another game may have a stranger by the same name.</p>${rows(met)}</details>` : ""}` : ""; })()}
     ${powerLooksHtml()}
 
     <div id="au-status" class="hint" style="margin-top:10px;min-height:1.2em"></div>
@@ -6583,13 +6598,18 @@ function sharedPlacePicture(id) {
 
 /** SNG-223: an image for a craft — authored (born-with) first, else the per-character generate-once cache
  *  (`character.abilityImages`, the exact parallel to locationImages). READ-ONLY: never generates. */
+/** ⛔ CCODE-1150 (Erik, 12-18 12:31: "why aren't the pictures generated for the skill glass loading in the in-game popups?") — THE PICTURES ALREADY DRAWN, FOR EVERYBODY. 186 crafts and 152 people had one that
+ *  showed only in the game that drew it, or in the glass alone. They are filed by the rating they were drawn at, and asked for after a player's own and the world's, before anything new is drawn. */
+let _pictureStore = null, _pictureStoreAsked = null;
+function loadPictureStore() { _pictureStoreAsked ||= libFetch("content/packs/valley/pictures.json", "json").then(d => { _pictureStore = d || {}; }).catch(err => { _pictureStore = {}; console.warn("[pictures] the shared ones were not read:", err?.message || err); }); return _pictureStoreAsked; }
+const storedPicture = (kind, id) => storedAt(_pictureStore?.[kind], String(id || ""), viewerRatingLevel());
 function abilityImageFor(id) {
   // ⛔ CCODE-422 — the same order as a place's: chosen, the world's, authored, drawn
   const mine = character?.abilityImages?.[id] || null;
   const pinned = lookPinned("craft", id);
   const card = pinned ? null : filedSheet("powerShow", `craft-${id}`)?.image; if (card) return card;   // ⛔ §31.3: the approved showcase
   return lookFor(id, { mine: pinned ? mine : null, canon: canonLookOf("craft", id), authored: CONTENT.abilities[id] || null,
-    cached: pinned ? null : mine }).url;
+    cached: pinned ? null : mine || storedPicture("crafts", id) }).url;
 }
 
 /** SNG-223: generate-ONCE-and-CACHE a craft's image on FIRST MEANINGFUL CONTACT (opened in the detail panel,
@@ -24875,149 +24895,71 @@ function wheelNodeShape(kind, cx, cy, r, { fill, stroke, sw = 1.5, cls = "" } = 
   }
 }
 
-// ══ CCODE-850 · THE ENERGY MAP (spec §27): the skill wheel's island mode, and the world's map in the Library with no character open. ══
-// ⛔ ONE PLACE TO LEARN CRAFTS, TWO WAYS TO SEE THEM (Erik, 2026-12-14: "Toggle"). The island draws the SAME model the wheel draws
-// (`buildWheelModel`), so what it lights as learnable now is the wheel's `reachable`, which is `canLearnAbility`, the one gate, never
-// the prototype's guess; and it hides exactly what the wheel's own filters hide (`wheelRejects`), so a chip means the same in both modes.
-const ISLAND_KEY = "singularity.wheelMode";
-function islandOn() { try { return localStorage.getItem(ISLAND_KEY) === "island"; } catch { return false; } }
-function setIslandOn(on) { try { localStorage.setItem(ISLAND_KEY, on ? "island" : "wheel"); } catch { /* the choice is only remembered */ } }
-let _island = null;          // { canvas, api, key, onPick, onSeat }: kept across re-renders, so the island goes on turning where it was
-let _islandFlyTo = null;     // a people tapped in the sidebar: fly to its corner once the screen is drawn
-let islandFnFilter = new Set();   // the world map's own "by function" chips (the wheel has its own)
-function dropIsland() { if (_island) { try { _island.api.destroy(); } catch { /* already gone */ } _island.canvas.remove(); _island = null; } }
-const islandReduced = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
-const islandCfg = () => CONTENT.rules?.energyMap || {};
-
-/** The wheel's model as the island's nodes: kind, ring seat, tier as a number, families, and the lens ("world" with no sheet). */
-function islandNodes(m, sheet, cat) {
-  const cfg = islandCfg(), out = m.nodes.map(nd => {
-    const ab = cat[nd.id] || {}, trad = traditionOf(ab, m.idx), pos = trad ? m.posOf(trad) : -1;
-    const kind = nd.braid ? "braid" : nd.isPrecursor ? "precursor" : (nd.isFolk || pos < 0) ? "folk" : "pole";
-    return { id: nd.id, name: nd.name, tier: abilityTier(ab), pos: kind === "pole" ? pos : -1, kind,
-      from: nd.braid ? (nd.parentTrads || []).map(t => m.posOf(t)) : undefined, families: nd.families || [],
-      lens: !sheet ? "world" : nd.owned ? "mine" : nd.reachable ? "now" : "later", inUse: inUseOf(nd.families, cfg) };
-  });
-  return out;
+/** ⛔ CCODE-1150 (one list §10, Q61; Erik, 12-18 15:07, playing Splarf: "the new glass globe doesn't show up when i click into his level up path... i want ccode to take the full fix and integration of that
+ *  next") — THE WORLD IN A GLASS, PART OF THE GAME. It was a page in a frame with the world baked into it, opened from the Library alone. `glassData` reads the world from what is loaded, `mountGlass` draws it,
+ *  and what it asks is answered here: the character's crafts, the one learn gate with its price and its reason, the plan (kept in the save), the suggestions, where the world's arcs stand, and the pictures.
+ *  One glass is kept while a character is at the table, so going from the level-up page to the Library and back finds it where it was left. */
+let _glass = null, _glassLore = null;
+const gateOpts = () => ({ attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: CONTENT.traditionIndex });
+function dropGlass() { try { _glass?.view.stop(); } catch { /* already gone */ } _glass?.host.remove(); _glass = null; }
+async function glassLore() {
+  _glassLore ||= Promise.all([...Object.entries(GLASS_LORE).map(async ([k, f]) => [k, await libFetch(f, "json").catch(() => null)]), loadPictureStore()]).then(rows => Object.fromEntries(rows.filter(Array.isArray)));
+  return _glassLore;
 }
-/** Each seat's name and domain, for the rim. */
-function islandSeats(m) {
-  const rows = islandCfg().traditions || {};
-  return m.order.map(t => ({ id: t, name: traditionLabel(t).replace(/^The\s+/i, ""), domain: rows[t]?.domain || "" }));
+/** What the gate says of one craft, for its card: whether it can be learned now, its price, and why or why not. */
+function glassGate(id) {
+  const ab = fullCatalog()[id]; if (!ab || !character) return null;
+  const free = aspirationRipe(character, id, CONTENT.rules), g = canLearnAbility(character, id, fullCatalog(), CONTENT.rules, { free, ...gateOpts() }), cost = g.cost ?? null;
+  return { ok: !!g.ok, price: free ? "free, you've practised it" : cost != null ? `${cost} skill point${cost === 1 ? "" : "s"}` : "", why: g.ok ? (free ? "" : `You have ${character.skillPoints || 0}.`) : playerText(g.why || "Not yet.") };
 }
-/** Put the island in `wrap`, reusing the live one when the crafts are the same, and hand it what the screen holds now. */
-function placeIsland(wrap, { m, sheet, cat, visible = null, selectedId = null, onPick = () => {}, onSeat = () => {} }) {
-  const nodes = islandNodes(m, sheet, cat), key = `${sheet?.id || "world"}|${nodes.length}|${nodes.map(n => n.id).join(",")}`;
-  if (!_island || _island.key !== key) {
-    dropIsland();
-    const canvas = document.createElement("canvas");
-    canvas.className = "energy-canvas";
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "The energy map: every craft set where its energy lives. Drag to turn it, pinch or scroll to come closer, tap a craft for its card, tap a name at the rim to go to its corner.");
-    wrap.appendChild(canvas);
-    const api = mountEnergyMap(canvas, { nodes, ring: m.order, seats: islandSeats(m), cfg: islandCfg(), reduced: islandReduced(),
-      onPick: n => _island?.onPick?.(n), onSeat: p => _island?.onSeat?.(p) });
-    _island = { canvas, api, key };
-  } else wrap.appendChild(_island.canvas);
-  _island.onPick = onPick; _island.onSeat = onSeat;
-  _island.api.update({ nodes, visible, selectedId });
-  return _island.api;
+/** Learning it: the Library's own door, and the same words for what came of it. */
+function glassLearn(id) {
+  const free = aspirationRipe(character, id, CONTENT.rules), r = learnAbility(character, id, fullCatalog(), CONTENT.rules, { free, ...gateOpts() });
+  if (!r.ok) return r.why;
+  planCraft(character); saveCharacter(character); document.dispatchEvent(new CustomEvent("glass:learned", { detail: id }));
+  return `Learned ${fullCatalog()[id]?.name}${free ? ", no point spent" : ""}. You have ${character.skillPoints || 0} left.`;
 }
-/** The bar over the island: a chip per domain (each flies to its corner) and a search box. Its state lives in the island itself. */
-function islandBarHtml() {
-  const f = _island?.api?.getFilter?.() || {};
-  const doms = [...new Set(Object.values(islandCfg().traditions || {}).map(r => r.domain).filter(Boolean))];
-  return `<div class="island-bar">
-    <input class="island-q" id="island-q" type="search" placeholder="Find a craft" aria-label="Find a craft by name" value="${esc(f.said || "")}">
-    <span class="island-none" id="island-none" role="status"></span>
-    <div class="island-doms" role="group" aria-label="Domains">
-      <button class="island-dom ${!f.dom ? "on" : ""}" data-islanddom="" aria-pressed="${!f.dom}">All</button>
-      ${doms.map(d => `<button class="island-dom ${f.dom === d ? "on" : ""}" data-islanddom="${esc(d)}" aria-pressed="${f.dom === d}">${esc(d)}</button>`).join("")}
-    </div></div>`;
+/** A picture the glass asks for, by what it shows. Nothing is drawn for it but a people's own seat, which the game draws once for everybody. */
+function glassPicture(key) {
+  const [kind, id] = [key.slice(0, key.indexOf("_")), key.slice(key.indexOf("_") + 1)];
+  if (kind === "craft") return abilityImageFor(id);
+  if (kind === "person") return lookOf(id, { mine: character?.figureImages?.[`whois-${id}`] || null }).url || character?.npcRegistry?.[id]?.image || null;
+  if (kind === "place") return Object.values(CONTENT.traditionIndex?.byId || {}).some(t => normName(t?.locus) === normName(CONTENT.locations?.[id]?.name)) ? placePicture(id) : locationImageFor(id);
+  return null;
 }
-function wireIslandBar(api, onOne = () => {}, onEnter = onOne) {
-  const light = (dom) => { for (const x of app.querySelectorAll("[data-islanddom]")) { const on = (x.dataset.islanddom || null) === dom; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); } };
-  const none = () => { const el = document.getElementById("island-none"); if (el) el.textContent = api.getFilter().q && !api.matches().length ? "No craft by that name here." : ""; };
-  for (const b of app.querySelectorAll("[data-islanddom]")) b.onclick = () => {
-    const d = b.dataset.islanddom || null, cur = api.getFilter().dom || null, next = d === cur ? null : d;
-    api.setFilter({ dom: next }); light(next); none();
-    api.focusSeat(next ? api.seatOfDomain(next) : null);
-  };
-  const q = document.getElementById("island-q");
-  // Aevi's F271: a search looks over the whole island. With a domain's chip still lit, "pattern-sense" found nothing and said nothing.
-  const find = () => { if (q.value.trim() && api.getFilter().dom) { api.setFilter({ dom: null }); light(null); } api.setFilter({ q: q.value }); none(); return q.value.trim() ? api.matches() : []; };
-  if (q) {
-    q.oninput = () => { const hits = find(); if (hits.length === 1) { api.focusNode(hits[0]); onOne(hits[0]); } };
-    q.onkeydown = (e) => { if (e.key !== "Enter") return; const hits = find(); if (hits.length === 1) onEnter(hits[0]); };   // …and Enter opens its card, so the keyboard can
-  }
-  none();
+/** Stand the glass in `slot`: the one already turning, or a new one. → the glass's view, or null when the screen has moved on. */
+async function standGlass(slot, { craft = null } = {}) {
+  const key = character?.id || "world";
+  if (_glass && _glass.key !== key) dropGlass();
+  if (!_glass) {
+    slot.innerHTML = `<p class="hint glass-wait" role="status">The glass is turning…</p>`;
+    const lore = await glassLore(); if (!slot.isConnected || (character?.id || "world") !== key) return null;
+    const world = { ...CONTENT, abilities: fullCatalog() }, data = glassData(world, { lore, stageOf: id => arcStageNow(CONTENT, character || {}, id) }), seats = Object.fromEntries(data.traditions.map(t => [t.id, t]));
+    const host = document.createElement("div"); host.className = "glass-host"; slot.innerHTML = ""; slot.appendChild(host);
+    const model = () => (character ? buildWheelModel(character).nodes : []);
+    const view = mountGlass(host, data, { name: character?.name || "", mine: () => (character?.abilities || []).map(a => a.abilityId), next: () => glassNext(model()), plan: () => character?.craftPlan || [],
+      gate: character ? glassGate : null, advice: () => [...wheelRecommended].map(id => ({ id, why: (character?._suggestCache?.picks || []).find(p => p.abilityId === id)?.why || "" })),
+      picture: glassPicture, places: t => { const s = seats[t]; if (!s?.seatId) return []; return [[`place_${s.seatId}`, 0.9, s.seat], ...Object.values(CONTENT.locations || {}).filter(l => l?.parentId === s.seatId && locationImageFor(l.id)).slice(0, 3).map((l, i) => [`place_${l.id}`, 0.2 + i * 0.25, l.name])]; },
+      onPlan: character ? (id, on) => { planCraft(character, id, on); saveCharacter(character); } : null, onBuy: character ? glassLearn : null,
+      onOpen: id => { const t = entityHover(`skill:${id}`); if (t) showPopoverText(t, {}); },
+      onPicture: (kind, id) => { if (kind === "person") { const who = subjectOf(id, "figure", whoIsCtx()) || subjectOf(id, "npc", whoIsCtx()); if (who) showWhoIs(who); } else { const t = entityHover(`skill:${id}`); if (t) showPopoverText(t, {}); } } });
+    _glass = { key, host, view };
+  } else { slot.innerHTML = ""; slot.appendChild(_glass.host); _glass.view.follow(); }
+  if (craft) _glass.view.craft(craft);
+  return _glass.view;
 }
-/** On the island, one line on what a craft's corner looks like and what it shows in use. */
-function islandLine(abilityId) {
-  const ab = fullCatalog()[abilityId] || CONTENT.abilities?.[abilityId]; if (!ab) return "";
-  const cfg = islandCfg(), trad = traditionOf(ab, CONTENT.traditionIndex), row = cfg.traditions?.[trad];
-  const use = inUseOf(familiesOfAbility(ab, FN_INDEX), cfg);
-  return `${row?.expresses ? `${row.expresses} ` : ""}Shown in use, it ${use.says}.`;
-}
-
-/** THE WORLD'S MAP (§27.5): every craft, no character, from the Library. The same island, with the "world" lens and no Learn. */
-/** [Aevi] 2026-12-17, at Erik's word ("please put this into the game replacing the current energy prototype"). The skill glass is one built page,
- *  `skill_glass.html` (source and build: po/ref/skill_glass/). It is shown in a frame and handed the character at the table: what they hold, and
- *  what `canLearnAbility` says they can learn now (the wheel's `reachable`, the one gate). With no character it opens on its own stand-in.
- *  ✅ Reviewed by CCode, 12-18 (CCODE-1129; po/REPLY_ccode_one_list_8_to_10.md §10): a frame for now, with no stand-in character, its messages
- *  checked by origin and source, and its address pinned to the version; a module next. The older map (`renderEnergyMapWorld`) is still reachable from the Library. */
-function renderSkillGlass(back = () => renderLibrary()) {
+function renderSkillGlass(back = () => renderLibrary(), { craft = null } = {}) {
   chrome(`<div class="screen screen-ground">
-    <iframe id="skill-glass" src="skill_glass.html?v=${APP_VERSION}" title="The world in a glass" style="width:100%; border:0; border-radius:12px; background:#05060d"></iframe>
+    <div id="glass-slot" class="glass-slot"></div>
     <button class="btn secondary" id="glass-back" style="margin-top:10px">Back</button>
   </div>`);
-  const fr = document.getElementById("skill-glass");
-  fr.style.height = `max(420px, calc(100vh - ${Math.round(fr.getBoundingClientRect().top + window.scrollY) + 12}px))`;   // all of it in the window, its bar at the bottom too, under a header of any height (F421)
-  fr.addEventListener("load", () => { if (!character) return;
-    try { const m = buildWheelModel(character); fr.contentWindow.postMessage({ type: "glass:character", name: character.name, mine: m.nodes.filter(n => n.owned).map(n => n.id), next: m.nodes.filter(n => n.reachable && !n.owned).map(n => n.id) }, location.origin); }
-    catch (e) { console.warn("skill glass: the character was not handed over", e); } });
+  const slot = document.getElementById("glass-slot");
+  slot.style.height = `max(420px, calc(100dvh - ${Math.round(slot.getBoundingClientRect().top + window.scrollY) + 64}px))`;   // all of it in the window, its bar too, under a header of any height (F421)
+  standGlass(slot, { craft }).catch(err => { console.warn("[glass] it could not be stood up:", err?.message || err); slot.innerHTML = `<div class="insight">The glass could not be opened: ${esc(err?.message || "something went wrong")}.</div>`; });
   document.getElementById("glass-back").onclick = back;
 }
-function renderEnergyMapWorld(back = () => renderLibrary()) {
-  const cat = CONTENT.abilities || {};
-  if (!CONTENT.traditionIndex || !islandCfg().traditions) { back(); return; }
-  const m = buildWheelModel(null, { catalog: cat });
-  const visibleNow = () => islandFnFilter.size ? m.nodes.filter(nd => matchesFunction(nd, islandFnFilter)).map(nd => nd.id) : null;
-  chrome(`<div class="screen screen-ground">
-    <h2>✦ The energy map <span class="hint" style="text-transform:none">— every craft in the world, set where its energy lives</span></h2>
-    <details class="wheel-legend"><summary class="hint" style="cursor:pointer; margin-bottom:6px">How to read the island ↓</summary>
-      <p class="hint" style="margin-bottom:8px">Each people's crafts stand in their own corner of the island, and the corner looks like their power. Light and the angelic stand up in the sky, higher with each tier. The dark, the demonic and the dead lie under the rock, deeper with each tier. A people stands across the island from the one most unlike it. The crafts anybody can learn sit round the hearth at the centre. The arts older than any people stand on the ring of old stones about it. Drag to turn the island, and pinch or scroll to come closer. Tap a craft to see it in use, or a name at the rim to go to that corner. To learn a craft, open it on your character's own wheel.</p></details>
-    <div class="fn-filter-row"><span class="hint" style="margin-right:2px">By function:</span>
-      ${FUNCTION_FAMILIES.map(f => `<button class="fn-filter ${familyClass(f)} ${islandFnFilter.has(f) ? "on" : ""}" data-islandfn="${f}" title="${f} — only the crafts that can ${f.toLowerCase()}" style="${islandFnFilter.has(f) ? `background:${FAMILY_COLOR[f]};color:var(--bg);border-color:${FAMILY_COLOR[f]}` : `color:${FAMILY_COLOR[f]};border-color:${FAMILY_COLOR[f]}`}">${FAMILY_GLYPH[f] || ""} ${f.toLowerCase()}</button>`).join("")}
-    </div>
-    <div class="graph-wrap island-wrap" id="graph-wrap">${islandBarHtml()}<div class="island-card" id="island-card" hidden></div></div>
-    <button class="btn secondary" id="island-back" style="margin-top:12px">Back</button>
-  </div>`);
-  const card = document.getElementById("island-card");
-  const showCard = (n) => {
-    if (!n) { card.hidden = true; card.innerHTML = ""; return; }
-    const ab = cat[n.id] || {}, trad = traditionOf(ab, CONTENT.traditionIndex), row = islandCfg().traditions?.[trad];
-    const where = n.kind === "pole" ? `${traditionLabel(trad)}${row?.domain ? ` · ${row.domain}` : ""}` : n.kind === "precursor" ? "Older than any people" : "Open to anybody";
-    card.hidden = false;
-    card.innerHTML = `<button class="island-card-x" id="island-card-x" aria-label="Close">✕</button>
-      <h3>${esc(ab.name || n.name)}</h3>
-      <div class="hint">${esc(where)} · Tier ${esc(tierOf(abilityTier(ab)))} · from level ${ab.levelReq || 1}</div>
-      <p class="map-details-desc">${esc(ab.description || "")}</p>
-      ${(ab.functions || []).length ? `<div style="margin:4px 0">${functionChips(ab)}</div>` : ""}
-      <div class="hint">${esc(islandLine(n.id))}</div>`;
-    document.getElementById("island-card-x").onclick = () => { _island?.api?.focusNode(null); showCard(null); };
-  };
-  const api = placeIsland(document.getElementById("graph-wrap"), { m, sheet: null, cat, visible: visibleNow(), selectedId: null, onPick: showCard });
-  wireIslandBar(api, showCard);
-  for (const b of app.querySelectorAll("[data-islandfn]")) b.onclick = () => {
-    const f = b.dataset.islandfn; if (islandFnFilter.has(f)) islandFnFilter.delete(f); else islandFnFilter.add(f);
-    renderEnergyMapWorld(back);
-  };
-  document.getElementById("island-back").onclick = () => { dropIsland(); back(); };
-}
-
 /** ✅ CCODE-944: one craft's card, as the wheel shows it under the picture and a phone's list shows it under the craft's row. */
-function craftCardFor(m, selectedId, island = false) {
+function craftCardFor(m, selectedId) {
   const sel = selectedId ? m.nodes.find(nd => nd.id === selectedId) : null;
   const selAb = sel ? fullCatalog()[sel.id] : null;
   // SNG-223: the craft's image — generate-once on this first meaningful contact (the player opened its detail),
@@ -25042,7 +24984,6 @@ function craftCardFor(m, selectedId, island = false) {
       ${sel.owned ? `<span class="rep-band trusted">owned</span>` : sealedSel ? `<span class="rep-band" style="border-color:var(--accent);color:var(--accent)">✦ sealed</span>` : ""}</div>
     ${selImg ? `<img class="craft-detail-art" src="${esc(selImg)}" alt="${esc(sel.name)}" data-lightbox="${esc(selImg)}" data-regen-kind="ability" data-regen-subject="${esc(sel.id)}">` : ""}
     <div class="hint">${sealedSel ? "✦ older than any people: a craft out of the power in the ground itself" : esc(gateLine)}${!sealedSel && sel.effCost != null ? ` · ⚡${sel.effCost} energy${selAb?.energyCost && sel.effCost !== selAb.energyCost ? ` (base ${selAb.energyCost})` : ""}` : ""}</div>
-    ${island && selAb ? `<div class="hint island-line">⛰ ${esc(islandLine(sel.id))}</div>` : ""}
     ${selAb ? `<div class="hint craft-rolls">${esc(craftRollsLine(craftRollsOf(selAb)))}</div>` : ""}
     ${groundRow(selAb)}
     ${(selAb?.functions || []).length ? `<div style="margin:4px 0">${functionChips(selAb)}</div>` : ""}
@@ -25064,13 +25005,13 @@ const onPhone = () => { try { return window.matchMedia("(max-width: 600px)").mat
 const PHONE_ZOOM = 2.4;   // the zoom a phone's wheel opens at: names of the crafts you could learn are drawn from 2.2 (`wheelLodBucket`)
 let wheelOnPhone = false;   // the player asked for the wheel itself from the list
 /** Leaving the crafts, from the wheel or the list, back to where they came from. */
-function leaveWheel() { dropIsland(); graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; wheelOnPhone = false; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else if (rt === "play") renderPlay(character.activeScene?.lastTurn || null, {}); else renderCharacterScreen(); }
+function leaveWheel() { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; wheelOnPhone = false; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else if (rt === "play") renderPlay(character.activeScene?.lastTurn || null, {}); else renderCharacterScreen(); }
 const CRAFT_GROUPS = { _folk: "Folk crafts, open to all", _braid: "Braids", _precursor: "Precursor crafts", _other: "Other crafts" };
 function renderCraftList(selectedId = null, status = "") {
   bannerFrom("crafts");
   wheelOnPhone = false;
   const m = buildWheelModel(), d = character.domains || {}, mine = [d.primary, d.secondary, d.tertiary].filter(Boolean);
-  const { details } = craftCardFor(m, selectedId, false);
+  const { details } = craftCardFor(m, selectedId);
   const groupOf = nd => (nd.braid ? "_braid" : nd.isPrecursor ? "_precursor" : nd.isFolk ? "_folk" : nd.cls || nd.tradition || "_other");
   const groups = new Map([...mine, ...(m.order || []).filter(t => !mine.includes(t)), "_folk", "_braid", "_precursor", "_other"].map(k => [k, []]));
   for (const nd of m.nodes || []) { const k = groupOf(nd); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(nd); }
@@ -25091,12 +25032,14 @@ function renderCraftList(selectedId = null, status = "") {
     ${sections}
     <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
       <button class="btn secondary" id="craft-list-back">Back</button>
+      <button class="btn" id="craft-list-glass">◍ The glass</button>
       <button class="btn secondary" id="craft-list-wheel">See the wheel</button>
     </div>
   </div>`);
   for (const b of app.querySelectorAll("[data-craftrow]")) b.onclick = () => { const id = b.dataset.craftrow; renderCraftList(id === selectedId ? null : id);
     [...app.querySelectorAll("[data-craftrow]")].find(x => x.dataset.craftrow === id)?.focus({ preventScroll: true }); };   // the list is drawn again: the keyboard stays on the row it opened
   wireSkillSelectionActions((id, msg) => renderCraftList(id, msg));
+  document.getElementById("craft-list-glass").onclick = () => renderSkillGlass(() => renderCraftList(selectedId), { craft: selectedId });   // CCODE-1150
   document.getElementById("craft-list-wheel").onclick = () => { wheelOnPhone = true; graphViews.wheel = null; renderSkillWheel(selectedId); };
   document.getElementById("craft-list-back").onclick = () => leaveWheel();
 }
@@ -25110,7 +25053,6 @@ function renderSkillWheel(selectedId = null, status = "") {
   const primary = domains.primary, secondary = domains.secondary;
   const antiP = primary ? antipodeOf(primary, idx) : null, antiS = secondary ? antipodeOf(secondary, idx) : null;
   const S = WHEEL;
-  const island = islandOn() && !!islandCfg().traditions;   // CCODE-850: the wheel's island mode, as the player last left it
   // the 24 tradition nodes on the ring + their spokes
   const ringNodes = m.order.map((t, i) => { const ang = wheelAngle(i, m.n); const p = wheelPt(ang, S.rNode); const st = (idx.stations || []).find(s => s.traditionId === t);
     const closed = t === antiP || t === antiS; const isPrimary = t === primary, isSecondary = t === secondary, isTertiary = t === domains.tertiary;
@@ -25262,16 +25204,14 @@ function renderSkillWheel(selectedId = null, status = "") {
     })()}
   </g></svg>`;
 
-  const { sel, details } = craftCardFor(m, selectedId, island);   // CCODE-944: the same card the phone's list shows
+  const { sel, details } = craftCardFor(m, selectedId);   // CCODE-944: the same card the phone's list shows
 
   chrome(`<div class="screen screen-ground">
     <h2>The Skill Wheel ${infoDot("circle.what")}</h2>
     <div class="wheel-mode" role="group" aria-label="How to see the crafts">
-      <button class="wheel-mode-btn ${island ? "" : "on"}" data-wheelmode="wheel" aria-pressed="${!island}" title="The great circle: each people's crafts on their spoke">◎ Wheel</button>
-      <button class="wheel-mode-btn ${island ? "on" : ""}" data-wheelmode="island" aria-pressed="${island}" title="The energy map: each craft where its energy lives">⛰ Island</button>
+      <button class="wheel-mode-btn on" aria-pressed="true" title="The great circle: each people's crafts on their spoke">◎ Wheel</button>
+      <button class="wheel-mode-btn" id="wheel-glass" title="The world in a glass: every craft where it comes from, yours lit, what you could take next, and what you plan">◍ Glass</button>
     </div>
-    ${island ? `<details class="wheel-legend island-legend"><summary class="hint" style="cursor:pointer; margin-bottom:6px">How to read the island ↓</summary>
-      <p class="hint" style="margin-bottom:8px">The same crafts as the wheel, set where their energy lives. Light and the angelic stand up in the sky, higher with each tier. The dark, the demonic and the dead lie under the rock, deeper with each tier. Each people's corner looks like its power, and stands across the island from the people most unlike it. <strong style="color:#f2c46b">Gold</strong> is yours, bright is what you could learn now, and dim is later. Drag to turn the island, and pinch or scroll to come closer. Tap a craft for its card, or a name at the rim to go to its corner. The chips above filter it just as they filter the wheel.</p></details>` : ""}
     ${/* ⛔ SNG-365 (Erik): "we need to get more room in for the skill wheel". This legend was THREE LINES
          of standing prose above a viewport that is the actual feature — read once, then in the way forever.
          It moves behind the ⓘ that was already next to the title, which is where a legend belongs: available
@@ -25322,14 +25262,14 @@ function renderSkillWheel(selectedId = null, status = "") {
          §238 keeps self-scrolling to the waits.) */""}
     ${sel ? `<div class="hint wheel-sel-note"><a href="#craft-card">${esc(sel.name)}: its card is below the wheel ↓</a></div>` : ""}
     <div class="wheel-split">
-    ${island ? `<div class="graph-wrap island-wrap" id="graph-wrap">${islandBarHtml()}</div>` : `<div class="graph-wrap" id="graph-wrap">
+    <div class="graph-wrap" id="graph-wrap">
       <div class="graph-zoom-ctl">
         <button id="gz-in" title="Zoom in">＋</button>
         <button id="gz-out" title="Zoom out">－</button>
         <button id="gz-fit" title="Fit to view">⤢</button>
       </div>
       ${svg}
-    </div>`}
+    </div>
     ${/* ✅ AEVI item 3 — THE PEOPLES, BESIDE THE WHEEL. ⛔ ERIK: the "Learn The …" list popped up inside the abilities
           panel, which is a sidebar pretending to be a screen. It is the wheel's own sidebar now: click a people and the
           wheel holds it.
@@ -25383,16 +25323,7 @@ function renderSkillWheel(selectedId = null, status = "") {
   </div>`);
   setGraphSurface("wheel");   // SNG-168: its own view, not the map's
   wireSkillGraphViewport();
-  // CCODE-850: the island, given what the wheel's own filters leave shown, so the two modes can never disagree about a chip.
-  if (island) {
-    const shown = m.nodes.filter(nd => !(wheelLearnMode && nd.owned && !nd.braid) && !wheelRejects(nd, { fnFilter: wheelFnFilter, suggestOnly: wheelSuggestFilter,
-      buyableOnly: wheelBuyableFilter, selTrads: wheelSelTrads })).map(nd => nd.id);
-    const api = placeIsland(document.getElementById("graph-wrap"), { m, sheet: character, cat: fullCatalog(), visible: shown.length < m.nodes.length ? shown : null,
-      selectedId, onPick: n => renderSkillWheel(n ? n.id : null, status) });
-    wireIslandBar(api, undefined, n => renderSkillWheel(n.id, status));
-    if (_islandFlyTo != null) { const at = m.posOf(_islandFlyTo); if (at >= 0) api.focusSeat(at); _islandFlyTo = null; }
-  } else dropIsland();
-  for (const b of app.querySelectorAll("[data-wheelmode]")) b.onclick = () => { const on = b.dataset.wheelmode === "island"; if (on === island) return; setIslandOn(on); if (!on) dropIsland(); renderSkillWheel(selectedId, status); };
+  { const g = document.getElementById("wheel-glass"); if (g) g.onclick = () => { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; renderSkillGlass(() => renderSkillWheel(selectedId, status), { craft: selectedId }); }; }
   _rerenderWheel = () => renderSkillWheel(selectedId, status); // SNG-218 §3: zoom-LOD re-render (preserves zoom/pan via graphViews)
   _wheelLODBucket = wheelLodBucket(graphViews.wheel?.k || 1);
   for (const g of app.querySelectorAll("[data-wheelnode]")) g.onclick = () => {
@@ -25429,11 +25360,11 @@ function renderSkillWheel(selectedId = null, status = "") {
   // use, so the sidebar and the circle are one selection and cannot disagree about what is held.
   for (const b3 of document.querySelectorAll("[data-wheel-people]")) b3.onclick = () => {
     const tid = b3.dataset.wheelPeople;
-    if (wheelSelTrads.has(tid)) wheelSelTrads.delete(tid); else { wheelSelTrads.add(tid); _islandFlyTo = tid; }   // CCODE-850: on the island, go to its corner
+    if (wheelSelTrads.has(tid)) wheelSelTrads.delete(tid); else wheelSelTrads.add(tid);
     renderSkillWheel(selectedId, status);
   };
   document.getElementById("wheel-back").onclick = () => leaveWheel();   // SNG-218 §3: reset browse modes + cancel any pending LOD re-render (CCODE-944: one way out, shared with the phone's list) // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
-  document.getElementById("wheel-list").onclick = () => { dropIsland(); graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; if (onPhone()) renderCraftList(selectedId, status); else renderSkillGraph(); };   // CCODE-944: on a phone, the list that can be read there
+  document.getElementById("wheel-list").onclick = () => { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; if (onPhone()) renderCraftList(selectedId, status); else renderSkillGraph(); };   // CCODE-944: on a phone, the list that can be read there
 }
 
 function renderSkillGraph(selectedId = null, status = "") {
@@ -25636,6 +25567,13 @@ function wireSkillGraphViewport() {
  *  been used enough, rank 3 is a defining moment the GM marks. Neither costs a point, and this screen has
  *  had no button for either in a long time. The DEEPEN section here is a READOUT — what you hold, how close
  *  the next rank is — not a shop. A stale docstring is the version of the rule a future reader believes. */
+/** What they plan to learn, on the level-up page: each opens in the glass. */
+function craftPlanHtml() {
+  const plan = planCraft(character); if (!plan.length) return "";
+  return `<div class="hint" style="margin-top:8px">Planned: ${plan.map(id => fullCatalog()[id] ? `<button class="link-btn" data-planned="${esc(id)}">${esc(fullCatalog()[id].name)}</button>` : "").filter(Boolean).join(" · ")}</div>`;
+}
+// CCODE-1150: a craft learned in the glass on the level-up page is learned on the rest of the page too; the glass stays where it was
+document.addEventListener("glass:learned", () => { if (!document.getElementById("lvl-glass")) return; const y = window.scrollY; setTimeout(() => { if (!document.getElementById("lvl-glass")) return; renderLevelUp(); window.scrollTo(0, y); }, 0); });
 function renderLevelUp(status = "") {
   bannerFrom("crafts");   // CCODE-355
   const rules = CONTENT.rules;
@@ -25771,6 +25709,9 @@ function renderLevelUp(status = "") {
         ${spinner}<div class="hint" style="margin-bottom:6px">${gap}</div>${rows}</div>`;   // ⛔ CCODE-749 (F30): the reasoned list never replaces this one unasked; the spinner's own line becomes its button
     })()}
 
+    ${/* ⛔ CCODE-1150 (Erik, 12-18, playing Splarf: "the new glass globe doesn't show up when i click into his level up path") */""}<div class="cs-block" id="lvl-path"><h3 class="codex-title" style="font-size:15px">Your skill path <span class="hint" style="text-transform:none">— the world in a glass: your crafts lit, what you could take next, and what you plan</span></h3>
+      ${onPhone() ? `<button class="btn" id="lvl-glass-open" style="width:100%">◍ Open the glass</button>` : `<div id="lvl-glass" class="glass-slot" style="height:min(66vh,620px)"></div><button class="btn secondary" id="lvl-glass-open" style="margin-top:8px">See it on a page of its own</button>`}
+      ${craftPlanHtml()}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Your crafts ${infoDot("ability.ranks")} <span class="hint" style="text-transform:none">— depth grows as you use them</span></h3>
       ${rankRows.map(r => { const p = rankProgress(character, r.a.abilityId); return `<div class="cs-ability">
         <div><strong class="entity-hover" data-entity="skill:${esc(r.a.abilityId)}" title="Tap to see how this craft grows rank by rank">${esc(r.ab.name)}</strong> ${functionChips(r.ab)} <span class="cs-ranks">${[1, 2, 3].map(n => `<span class="${n <= r.a.level ? "cs-rank-on" : "cs-rank-off"}">${n <= r.a.level ? "●" : "○"}</span>`).join("")}</span> <span class="hint">${r.now ? esc(r.now.name) : ""}</span></div>
@@ -25821,6 +25762,8 @@ function renderLevelUp(status = "") {
   // SNG-218 §3: open the wheel as the browse+highlight surface; its Back returns here (wheelReturnTo).
   const lvlBuyable = document.getElementById("lvl-buyable");
   if (lvlBuyable) lvlBuyable.onclick = () => { learnBuyableOnly = !learnBuyableOnly; renderLevelUp(); };
+  { const slot = document.getElementById("lvl-glass"), open = document.getElementById("lvl-glass-open"); if (slot) standGlass(slot).catch(err => console.warn("[glass] not on the level-up page:", err?.message || err)); if (open) open.onclick = () => renderSkillGlass(() => renderLevelUp());
+    for (const b of app.querySelectorAll("[data-planned]")) b.onclick = () => (slot && _glass ? _glass.view.craft(b.dataset.planned) : renderSkillGlass(() => renderLevelUp(), { craft: b.dataset.planned })); }
   const lvlWheel = document.getElementById("lvl-wheel"); if (lvlWheel) lvlWheel.onclick = () => { wheelReturnTo = "levelup"; wheelLearnMode = true; renderSkillWheel(); }; // SNG-218 §3: learn-browse — hide owned crafts
 
   // SNG-218 §2: upgrade the instant heuristic to a GENUINELY-REASONED suggestion (async, non-blocking). Reads
@@ -25883,7 +25826,7 @@ function renderLevelUp(status = "") {
         if ((res?.picks || []).length) console.warn("[level-up] reasoned suggestion returned picks, none matched the reachable pool — heuristic stands. model ids:", (res.picks || []).map(p => p.abilityId), "· pool:", [...okIds].slice(0, 12));
         return;
       }
-      wheelRecommended = new Set(picks.map(p => p.abilityId)); // SNG-218 §3: the reasoned picks light up ON the wheel
+      wheelRecommended = new Set(picks.map(p => p.abilityId)); _glass?.view.follow(); // SNG-218 §3: the reasoned picks light up ON the wheel
       // SNG-218 §2: cache this reasoned read at the CURRENT level so it persists across leave/return until a new
       // level grants another (Erik's ask); save so it survives a reload too.
       character._suggestCache = { level: character.level, picks: picks.map(p => ({ abilityId: p.abilityId, why: p.why, fit: p.fit })), note: res?.note || "", uses: Object.fromEntries((character.abilities || []).map(a => [a.abilityId, usesMap[a.abilityId] || 0])), points: character.skillPoints || 0 };
@@ -31386,8 +31329,7 @@ async function renderLibrary(catIdx = 0, entryId = null) {
       : entry.kind === "md" ? libMdToHtml(data) : loreToHtml(data, 0); }
   chrome(`<div class="screen screen-ground">
     <h2>📖 The Library <span class="hint" style="text-transform:none">— the world's guide, open to read</span></h2>
-    <button class="btn secondary lib-energy" id="lib-glass" title="Every people's crafts, people and places, on the island they come from">✦ The world in a glass</button>
-    ${CONTENT.rules?.energyMap?.traditions ? `<button class="btn secondary lib-energy" id="lib-energy" title="Every craft in the world, set where its energy lives">✦ The older energy map</button>` : ""}
+    <button class="btn secondary lib-energy" id="lib-glass" title="Every people's crafts, people and places, where they come from">✦ The world in a glass</button>
     <div class="library-cats">${LIBRARY_INDEX.map((c, i) => `<button class="lib-cat ${i === catIdx ? "on" : ""}" aria-pressed="${i === catIdx}" data-libcat="${i}">${esc(c.cat)}</button>`).join("")}</div>
     <div class="library-entries">${cat.entries.map(e => `<button class="lib-entry ${e.id === entry.id ? "on" : ""}" aria-pressed="${e.id === entry.id}" data-libentry="${esc(e.id)}">${esc(e.label)}</button>`).join("")}</div>
     <div class="library-body"><h3 class="lore-title">${esc(entry.label)}</h3>${body}</div>
@@ -31395,7 +31337,6 @@ async function renderLibrary(catIdx = 0, entryId = null) {
   </div>`);
   for (const b of app.querySelectorAll("[data-libcat]")) b.onclick = () => renderLibrary(+b.dataset.libcat, null);
   const libGlass = document.getElementById("lib-glass"); if (libGlass) libGlass.onclick = () => renderSkillGlass(() => renderLibrary(catIdx, entryId));   // [Aevi] 12-17, Erik: "put this into the game replacing the current energy prototype"
-  const libEnergy = document.getElementById("lib-energy"); if (libEnergy) libEnergy.onclick = () => renderEnergyMapWorld(() => renderLibrary(catIdx, entryId));   // CCODE-850
   for (const b of app.querySelectorAll("[data-libentry]")) b.onclick = () => renderLibrary(catIdx, b.dataset.libentry);
   document.getElementById("lib-back").onclick = () => { if (character) renderPlay(character.activeScene?.lastTurn || null, {}); else renderRoster(); };
 }

@@ -179,6 +179,20 @@
       "type": "string",
       "description": "7% — platonic · mentor · student · rival · family · romantic · sworn. ⛔ `sworn` outranks the band on both doors: a sworn person travels with you and comes forward at any standing (CCODE-511)."
     },
+    "looks": {
+      "type": "object",
+      "description": "CCODE-1150 (Erik, 12-18: a canon look for any person): for somebody this game made, what was kept on their reference sheet, by kind: `show` the portrait, `sheet` just the figure, `power` their power. Each is a look record, as the shared world files a legend's.",
+      "additionalProperties": { "type": "object" }
+    },
+    "readings": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "What they have made of the character, each from something they saw done (engine/npcgrown.js): `of` what was done, `reads` what they took it to mean, `foundational` how deep it goes, `since` the world day, `from` the act's own words, and `true`/`state` for how it stood up. Declared 2026-12-18, when Splarf's save was the first to carry one."
+    },
+    "readingsMade": {
+      "type": "integer",
+      "description": "How many readings they have ever made, so each has an id of its own (engine/npcgrown.js)."
+    },
     "imagePinned": {
       "type": "boolean",
       "description": "7% — the player has fixed this portrait."

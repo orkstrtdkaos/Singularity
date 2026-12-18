@@ -110,6 +110,12 @@ export function drawnFor(places, id, level, addressAt) {
   }
   return null;
 }
+/** CCODE-1150: a picture already drawn and kept for everybody (`content/packs/valley/pictures.json`), at the viewer's rating or the nearest milder one; never one above it. Pure. */
+export function storedAt(kept, id, level) {
+  const had = kept?.[id], top = Number.isFinite(Number(level)) ? Math.min(4, Math.floor(Number(level))) : -1;
+  if (had) for (let l = top; l >= 0; l--) if (typeof had[l] === "string" && had[l].startsWith("https://")) return had[l];
+  return null;
+}
 /** What this game can add to the file: `seen` is `[{ id, url, addressAt, authored }]`. An authored place's new words replace its old mark; a place
  *  made in play is one game's to word, so the mark it first came with stays. → `{ id: { level: mark } }`, only what is new. */
 export function newlyDrawn(places = {}, seen = []) {

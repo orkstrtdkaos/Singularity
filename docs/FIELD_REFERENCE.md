@@ -39,9 +39,9 @@ file is replaced.**
 
 | bucket | n | means |
 |---|---|---|
-| ✅ **READ** | **107** | a play-path file names it outside a comment |
+| ✅ **READ** | **108** | a play-path file names it outside a comment |
 | ⛔ **DARK** | **14** | **no literal reader anywhere** — see the four lies below |
-| ⚠️ **CI-ONLY** | **2** | the only consumer is a test. **That is a real consumer for correctness and not one for play** |
+| ⚠️ **CI-ONLY** | **1** | the only consumer is a test. **That is a real consumer for correctness and not one for play** |
 | ⚠️ **COLLISION** | **0** | the name is live, but on a *different owner* |
 
 ### ⛔ THE FOUR WAYS "UNREAD" LIES — all four produced a false finding here inside one day
@@ -698,7 +698,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `wardTypes` | 55 | `mechanic`×55 | ✅ READ | `activecrafts.js`, `damagetypes.js`, `gm.js` |
 | `folkAccessible` | 47 | `root`×47 | ✅ READ | `state.js` |
 | `marginFloorPer` | 45 | `mechanic`×45 | ✅ READ | `craftmechanics.js` |
-| `learnedAt` | 43 | `root`×43 | ⚠️ CI-ONLY | _3 test/script only_ |
+| `learnedAt` | 43 | `root`×43 | ✅ READ | `skillglass.js` |
 | `soak` | 33 | `mechanic`×33 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
 | `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `atwork.js`, `canon.js` |
 | `soakRank` | 32 | `mechanic`×32 | ✅ READ | `skill_battle.js`, `app.js` |
@@ -732,7 +732,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `evasionRank` | 7 | `mechanic`×7 | ✅ READ | `skill_battle.js` |
 | `namedCurrent` | 7 | `root`×7 | ⛔ DARK | — |
 | `penetration` | 6 | `mechanic`×6 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `skill_battle.js` |
-| `peril` | 6 | `root`×6 | ✅ READ | `art.js`, `gm.js`, `spectrum.js` |
+| `peril` | 6 | `root`×6 | ✅ READ | `art.js`, `gm.js`, `skillglass.js` |
 | `persistUntilHealed` | 6 | `tree`×6 | ✅ READ | `battle_turn.js`, `capabilities.js`, `conditions.js` |
 | `requiresSelf` | 6 | `mechanic`×6 | ✅ READ | `skill_battle.js` |
 | `powerSubjects` | 5 | `root`×5 | ✅ READ | `sheets.js`, `app.js` |

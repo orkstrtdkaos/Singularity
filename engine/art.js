@@ -635,6 +635,12 @@ export function plainForArt(text) {
   return s.replace(/\s+/g, " ").replace(/\s+([,.;])/g, "$1").replace(/^[\s,;:—–-]+/, "").trim();
 }
 
+/** CCODE-1150: the rating a picture was drawn at, from the words of its own address; null when they don't say. Pure. */
+export function levelSaid(url) {
+  let words = ""; try { words = decodeURIComponent(String(url || "").split("/prompt/")[1]?.split("?")[0] || ""); } catch { return null; }
+  for (let l = CEILING_TONE.length - 1; l >= 0; l--) if (CEILING_TONE[l] && words.includes(CEILING_TONE[l])) return l;
+  return null;
+}
 /** THE FLOORS, applied to a prompt STRING. Strips above-ceiling + always-prohibited content,
  *  then appends the ceiling tone + the absolute safety tail. A minor subject is forced
  *  child-safe (sexual/romantic/graphic-violence terms removed, wholesome tone imposed) at ANY

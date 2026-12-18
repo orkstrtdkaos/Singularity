@@ -200,6 +200,20 @@ export const likenessRef = (character) => (character?.refPicture?.figure && !isM
 /** An approved sheet's address keeps its key behind a `#`, which no request ever carries. → the key to draw from, or the address where there is none. Pure. */
 export const refOf = refKeyOf;   // CCODE-986: one reader of a picture's key, in art.js, which moments read too
 /** ⛔ CCODE-986 (§25c): SOMEBODY ELSE'S FIGURE, made the way the character's is: from their portrait, never from words alone. Pure. */
+/** ⛔ CCODE-1150 (Erik, 12-18: "for any person i want the interface to allow me to update and save the canon look like the legends do. I can do that slowly as I play") — WHOSE SHEET THIS IS.
+ *  A WRITTEN person is the same in every game, so their look is filed for everybody, as a legend's is (Aevi, 12-18 14:4x: 43 of her 53 redraws had no sheet to be drawn on). Pure. */
+export const writtenFig = (p) => { const look = String(p?.look || p?.appearance || "").trim(); return p?.id && look && !p._gen && !p._canon ? { ...p, look } : null; };
+/** Somebody this game made and the character has met. Another game may have a stranger by the same id, so their look is kept on their own record here (`keepMetLook`) and never filed for everybody. Pure. */
+export const metFig = (n, id = n?.id) => { const look = String(n?.appearance || n?.look || n?.description || "").trim(); return id && look ? { ...n, id, look, _met: true } : null; };
+/** Keep a look for somebody this game made: the picture or the words, on their own record, in the same shape the shared world files a legend's. Changes `n`. → `{ ok, look }`. */
+export function keepMetLook(n, kind, make) {
+  if (!n || !kind || typeof make !== "function") return { ok: false, why: "nobody by that name is in this game" };
+  const next = make(n.looks?.[kind] || { id: n.id, kind }); if (!next) return { ok: false, why: "there was nothing to keep" };
+  n.looks = { ...(n.looks || {}), [kind]: next };
+  if (kind === "show") { if (next.image) { n.image = next.image; n.imagePinned = true; } if (next.appearance) n.appearance = next.appearance; }
+  if (kind === "sheet" && next.image) n.refPicture = { ...(n.refPicture || {}), figure: next.image, from: n.image || null, looked: "yes" };
+  return { ok: true, look: next };
+}
 export const personFig = (p) => (p?.id ? { ...p, id: `npc-${p.id}`, look: p.look || p.appearance || p.form || "a person" } : null);
 export const withKey = (url, key) => (/^[0-9a-f]{40}$/.test(String(key || "")) ? `${String(url).split("#")[0]}#k=${key}` : String(url).split("#")[0]);
 

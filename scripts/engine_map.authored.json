@@ -616,14 +616,14 @@
     "playerVisibleSurface": "None for a player yet. A developer sees them on a legend's card and the Author page, and one arrow on from a fight's picture.",
     "whatMakesItFire": "Draw it or Approve, and opening a fight whose two people both have an approved picture."
   },
-  "energymap.js": {
-    "purpose": "Where each craft's energy lives on the energy map (§27): its corner of the floating island, its height by tier (up for light and the angelic, under the rock for the dark), worked out from the catalogue and the ring, never stored; and which of the eight families it shows in use.",
-    "playerVisibleSurface": "The skill wheel's island mode and the Library's energy map: where every craft stands.",
-    "whatMakesItFire": "Opening the island on the skill wheel, or the energy map in the Library."
+  "skillglass.js": {
+    "purpose": "What the world in a glass shows, read from what the game has loaded: the peoples and their seats, every craft, every written person, the roads and the arcs where they stand now; what is within a character's reach; and the plan of what they mean to learn, kept in the save.",
+    "playerVisibleSurface": "The glass: on the level-up page, from the skill wheel, and in the Library.",
+    "whatMakesItFire": "Opening any of those."
   },
-  "energymap_draw.js": {
-    "purpose": "Draws the energy map on one canvas with no library: the island, each tradition's motif, the crafts with the lens, a craft in use, turning, zooming, picking, and flying to a craft or a corner. Stands still under reduced motion.",
-    "playerVisibleSurface": "The island itself: its motifs, its lit crafts, the effect a tapped craft plays.",
-    "whatMakesItFire": "The island being on screen; it stops drawing when it is not."
+  "skillglass_draw.js": {
+    "purpose": "Draws the glass on one canvas with no library, in a root of its own, and asks the game for the character, the learn gate, the plan, the suggestions and the pictures.",
+    "playerVisibleSurface": "The glass itself: turning it, the plates, the cards, planning and learning a craft from one.",
+    "whatMakesItFire": "Standing it in a box; it sleeps when the box is put away."
   }
 }

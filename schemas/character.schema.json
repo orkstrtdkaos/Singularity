@@ -65,6 +65,11 @@
       "enum": ["male", "female", "none"],
       "description": "The player character's own sex, chosen on the creation screen (`finishOnce` in app.js). `none` is a real answer; absent means it was left unset. Declared 2026-12-12 (CCODE-744) when Halvard Ness's save was the first to carry it."
     },
+    "craftPlan": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "CCODE-1150 (one list §10): the crafts they mean to learn, by id, in the order they chose them in the glass. One they learn comes off it. Absent means no plan."
+    },
     "refPicture": {
       "type": "object",
       "description": "CCODE-845 (§25c): the player's own reference picture. `figure` is made from their kept portrait and every moment they are in is drawn from it; `from` is that portrait, `waits` a try they have not used yet, `waitsFrom` its portrait, `go` how many tries.",

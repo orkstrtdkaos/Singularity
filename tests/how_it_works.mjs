@@ -43964,85 +43964,15 @@ console.log("\n── §534 · a save that is its own, a room kept, an hour an a
   check("§534: …and a person's page shows the crafts they earned, with what they were seen doing", /Crafts of their own/.test(A) && /\$\{\(own => own\.length \?/.test(A) && /ownCraftsShown\(rec\)/.test(A));
 }
 
-/* ═════ §535 — THE ENERGY MAP: THE CRAFTS DRAWN WHERE THEIR ENERGY LIVES (CCODE-850; spec §27, Erik and Aevi, 2026-12-14) ═════ */
-// Erik: "things that are angelic and light are up in the air (higher the higher the tier), darkness is underground, chaos is an area with fantasy creatures and wild
-// stuff, unmakers have stuff constantly being taken apart and disappearing." Decided "Toggle": the wheel's 3D mode, one place to learn crafts, two ways to see them.
-// Steps 1 to 3: energy_map.json and the world view, the Mine lens on the real learn gate, the in-use families.
-console.log("\n── §535 · the energy map (CCODE-850) ──");
+/* ═════ §535 — THE ENERGY MAP (CCODE-850), AND THE GLASS THAT TOOK ITS PLACE (CCODE-1150; Erik 12-18: "The glass globe is the evolved version of the skill islands, so that is what should have been replaced") ═════
+ * The island was the wheel's 3D mode and the Library's world map: every craft set where its energy lives. The glass does all of it, and plans and teaches besides, so the island, its two modules and its doors
+ * are gone. What it was drawn from stays: where each people's energy lives is the glass's, and a craft's showcase is set in its people's place. §785 holds the glass. */
+console.log("\n── §535 · the energy map's place is the glass's (CCODE-850, 1151) ──");
 {
-  const A = rd("app.js"), D = rd("engine/energymap_draw.js"), ST = rd("engine/state.js"), E = await import("../engine/energymap.js"), DR = await import("../engine/energymap_draw.js");
-  const { loadContentHeadless: lch535 } = await import("./headless_content.mjs"), TR = await import("../engine/traditions.js");
-  const cfg = JSON.parse(rd("content/packs/core/rules/energy_map.json")), C = await lch535();
-  const ring = (C.traditionIndex.stations || []).slice().sort((a, b) => a.position - b.position).map(s => s.traditionId), n = ring.length, seat = t => ring.indexOf(t);
-  // 1 · where things are lives in content
-  const motifs = new Set([...D.matchAll(/^\s{4}([a-z_]+)\(a, g, p\) \{/gm)].map(m => m[1]));
-  check("§535: every tradition on the ring has a row in energy_map.json: a layer, a height and a rise, a domain, a motif the drawer has, and a plain line of what it looks like",
-    ring.length === 24 && ring.every(t => { const r = cfg.traditions[t]; return r && ["sky", "floating", "surface", "under"].includes(r.layer) && Number.isFinite(r.base) && Number.isFinite(r.perTier) && r.domain && motifs.has(r.motif) && /\w{4,}/.test(r.expresses || ""); }), [...motifs].length);
-  check("§535: ⛔ Erik's vertical rule: light and the angelic stand in the sky and climb with the tier; the dark and the demonic lie under the rock and sink with it",
-    ["blazeborn", "verist", "seraphic"].every(t => cfg.traditions[t].layer === "sky" && cfg.traditions[t].perTier > 0) && ["umbral", "abyssal"].every(t => cfg.traditions[t].layer === "under" && cfg.traditions[t].perTier < 0)
-    && cfg.traditions.churnfolk.motif === "wild_serpents" && cfg.traditions.unmaker.motif === "coming_apart");
-  check("§535: the map is loaded with the other rules, last in the wave (the SNG-648 rule), and handed to the app as rules.energyMap",
-    /nemesisRule, energyMapDoc\] = await Promise\.all\(\[/.test(ST) && /loadRule\("energy_map", null\),\n  \]\);/.test(ST) && /if \(energyMapDoc\) rules\.energyMap = energyMapDoc;/.test(ST) && !!C.rules.energyMap?.traditions?.umbral
-    && rd("content/packs/core/manifest.json").includes('"rules/energy_map.json"'));
-  // a craft's place is worked out, never stored, never moved
-  const crafts = Object.values(C.abilities).map(ab => { const tr = TR.traditionOf(ab, C.traditionIndex), pos = tr && !TR.isFolkTradition(tr, C.traditionIndex) ? seat(tr) : -1; return { id: ab.id, name: ab.name, tier: Math.max(1, Math.min(5, Number(ab.tier ?? ab.levelReq) || 1)), pos, kind: pos >= 0 ? "pole" : "folk" }; });
-  const one = E.placeCrafts(crafts, ring, cfg), two = E.placeCrafts([...crafts].reverse(), ring, cfg), byId = new Map(two.map(c => [c.id, c]));
-  check("§535: ⛔ a craft's place comes from the catalogue and the ring alone: the same spot whatever order the catalogue arrives in, and nothing is written onto the crafts",
-    one.every(c => { const d = byId.get(c.id); return d && d.r === c.r && d.ang === c.ang && d.y === c.y; }) && crafts.every(c => c.r === undefined), `${one.filter(c => c.kind === "pole").length} on the ring`);
-  const poles = one.filter(c => c.kind === "pole");
-  check("§535: the antipodes still face each other: Light up in the sky stands across the island from the Dark under the rock",
-    Math.abs(Math.abs(E.seatAngle(seat("blazeborn"), n) - E.seatAngle(seat("umbral"), n)) - Math.PI) < 1e-9
-    && poles.filter(c => ring[c.pos] === "blazeborn").every(c => c.y > 0) && poles.filter(c => ring[c.pos] === "umbral").every(c => c.y < 0));
-  check("§535: nothing under the ground pokes out through the side of the rock", poles.filter(c => c.y < 0).every(c => c.r <= 0.9 * E.domeR(c.y) + 1e-9), poles.filter(c => c.y < 0).length);
-  const sera = poles.filter(c => ring[c.pos] === "seraphic"), umb = poles.filter(c => ring[c.pos] === "umbral"), hi = (l, t) => l.filter(c => c.tier === t).map(c => c.y);
-  check("§535: higher the higher the tier: a seraphic capstone stands above its tier I crafts, an umbral one lies below its own",
-    Math.min(...hi(sera, Math.max(...sera.map(c => c.tier)))) > Math.max(...hi(sera, 1)) && Math.max(...hi(umb, Math.max(...umb.map(c => c.tier)))) < Math.min(...hi(umb, 1)));
-  const br = E.placeCrafts([{ id: "x", name: "X", tier: 2, pos: -1, kind: "braid", from: [seat("umbral"), seat("blazeborn")] }, { id: "y", name: "Y", tier: 2, pos: -1, kind: "braid", from: [seat("umbral"), seat("veilwright")] }], ring, cfg);
-  check("§535: a braid stands between its two traditions, by the hearth when they are antipodes and out near the rim when they are neighbours", br[0].r < 0.3 && br[1].r > 0.6 && br.every(c => c.layer === "braid"));
-  // 4 · crafts in use, first pass
-  check("§535: a craft in use is shown by the first of the eight families its functions fall in, and one with none holds steady",
-    E.inUseOf(["RESTORE", "HARM"], cfg).family === "HARM" && E.inUseOf(["KNOW"], cfg).says === "reveals" && E.inUseOf([], cfg).family === "SUSTAIN"
-    && cfg.inUse.order.every(f => new RegExp(`\\n    ${f}\\(c, col, k\\) \\{`).test(D)));
-  // 5 · the lens is the wheel's own gate, and the filters are the wheel's own
-  check("§535: ⛔ the Mine lens lights what the wheel's own model says, `reachable` being canLearnAbility, the one gate; with no character every craft is the world's",
-    /lens: !sheet \? "world" : nd\.owned \? "mine" : nd\.reachable \? "now" : "later"/.test(A) && /const g = !sheet \? \{ ok: false, gate: "world" \} : isOwned \? \{ ok: false, gate: "owned" \} : canLearnAbility\(/.test(A));
-  check("§535: …and the island hides exactly what the wheel's filters hide, through the same wheelRejects call, owned crafts dropped when browsing to learn",
-    /const shown = m\.nodes\.filter\(nd => !\(wheelLearnMode && nd\.owned && !nd\.braid\) && !wheelRejects\(nd, \{ fnFilter: wheelFnFilter, suggestOnly: wheelSuggestFilter,\s+buyableOnly: wheelBuyableFilter, selTrads: wheelSelTrads \}\)\)/.test(A));
-  check("§535: the toggle remembers the player's last choice, and the craft's card (with Learn) is the wheel's own card",
-    /const ISLAND_KEY = "singularity\.wheelMode";/.test(A) && /const island = islandOn\(\) && !!islandCfg\(\)\.traditions;/.test(A) && /onPick: n => renderSkillWheel\(n \? n\.id : null, status\)/.test(A)
-    && /data-wheelmode="island"/.test(A));
-  check("§535: the world's map opens from the Library with no character: every authored craft, no gate asked", /renderEnergyMapWorld\(\(\) => renderLibrary\(catIdx, entryId\)\)/.test(A) && /buildWheelModel\(null, \{ catalog: cat \}\)/.test(A));
-  // the drawer: run it headless, on a canvas that only counts
-  const calls = { arc: [], nan: 0 }, ctx = new Proxy({}, { get(_, k) {
-    if (k === "measureText") return () => ({ width: 40 }); if (k === "createLinearGradient") return () => ({ addColorStop() {} });
-    if (k === "getTransform") return () => ({ a: 1, d: 1, e: 0, f: 0 });
-    return (...a) => { if (a.some(v => typeof v === "number" && !Number.isFinite(v))) calls.nan++; if (k === "arc") calls.arc.push(a[0]); };
-  }, set() { return true; } });
-  const frames = []; const g = globalThis;
-  const was = { raf: g.requestAnimationFrame, caf: g.cancelAnimationFrame, win: g.window };
-  g.requestAnimationFrame = f => { frames.push(f); return frames.length; }; g.cancelAnimationFrame = () => {}; g.window = { devicePixelRatio: 1, addEventListener() {}, removeEventListener() {} };
-  const canvas = { isConnected: true, width: 0, height: 0, style: {}, classList: { add() {}, remove() {} }, getContext: () => ctx, getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 600 }), addEventListener() {}, removeEventListener() {} };
-  const nodes = one.slice(0, 200).map(c => ({ id: c.id, name: c.name, tier: c.tier, pos: c.pos, kind: c.kind, families: [], lens: "world", inUse: E.inUseOf([], cfg) }));
-  const seats = ring.map(t => ({ name: t, domain: cfg.traditions[t].domain }));
-  const run = k => { for (let i = 0; i < k; i++) { const f = frames.shift(); if (f) f(performance.now() + i * 16); } };
-  let api, threw = null;
-  try {
-    api = DR.mountEnergyMap(canvas, { nodes, ring, seats, cfg, reduced: false });
-    run(30); const spread = Math.max(...calls.arc) - Math.min(...calls.arc);
-    api.focusNode(nodes[0]); run(40); api.focusSeat(seat("abyssal")); run(40); api.setFilter({ dom: "Light", q: "a" }); run(5); api.update({ visible: nodes.slice(0, 10).map(c => c.id), selectedId: nodes[3].id }); run(20);
-    canvas.isConnected = false; run(3); const stopped = frames.length === 0; canvas.isConnected = true; api.resize(); const woke = frames.length === 1;
-    check("§535: ⛔ the island draws across the canvas, not in a corner (a comment once swallowed the line that sizes it), with no number that isn't one, through a fly to a craft, a corner and a filter",
-      spread > 400 && calls.nan === 0, `${Math.round(spread)}px wide, ${calls.arc.length} dots`);
-    check("§535: off the page it stops drawing, and put back it starts again", stopped && woke);
-    api.destroy();
-    // reduced motion: nothing moves
-    calls.arc = []; const api2 = DR.mountEnergyMap(canvas, { nodes, ring, seats, cfg, reduced: true }); run(2); const a1 = calls.arc.slice(); calls.arc = []; run(1); const a2 = calls.arc.slice(); api2.destroy();
-    check("§535: ⛑ with reduced motion asked for, the island stands still: two frames apart, every dot in the same place", a1.length > 0 && a1.length === a2.length && a1.every((x, i) => x === a2[i]));
-  } catch (err) { threw = err; } finally { g.requestAnimationFrame = was.raf; g.cancelAnimationFrame = was.caf; g.window = was.win; }
-  check("§535: the drawer ran headless without throwing", !threw, threw?.message);
-  check("§535: §7's faults: a star behind the eye is not drawn, what stands in front of the focus is faded, the under-rock is seen only from the near side, labels go front first where there's room",
-    /if \(q\.z > -5 && q\.z < 2\.5\) dot\(s,/.test(D) && /const fadeFor = \(z, fz\) =>/.test(D) && /if \(UNDER\.has\(p\)\) \{ const al = Math\.max\(0, Math\.min\(1, 0\.15 \+ \(z \+ 0\.05\) \* 1\.6\)\)/.test(D)
-    && /boxes\.some\(b => bx\[0\] < b\[2\]/.test(D));
+  const A = rd("app.js"), em = JSON.parse(rd("content/packs/core/rules/energy_map.json")).traditions, { existsSync: ex535 } = await import("node:fs"), { loadContentHeadless: lch535 } = await import("./headless_content.mjs"), ring = Object.values((await lch535()).traditionIndex.byId).filter(t => t?.ring?.position != null).map(t => t.traditionId);
+  check("§535: ⛔ the island is gone: no mode of the wheel's, no older map in the Library, and neither of its modules", !/[Ii]sland|engine\/energymap|renderEnergyMapWorld/.test(A) && ["energymap.js", "energymap_draw.js"].every(f => !ex535(new URL(`../engine/${f}`, import.meta.url))) && !/island/i.test(rd("style.css")));
+  check("§535: …the glass stands at each of its doors: the wheel, a phone's list, and the Library", /id="wheel-glass"/.test(A) && /id="craft-list-glass"/.test(A) && /id="lib-glass"/.test(A));
+  check("§535: every people round the ring still has a domain, a layer, a motif, what it looks like and a line of its own", ring.length === 24 && ring.every(t => ["domain", "layer", "motif", "expresses", "backdrop", "brief"].every(k => String(em[t]?.[k] || "").trim())));
 }
 
 /* ═════ §536 — THE HEADER KEEPS THE ROOM: INSIDE IT, AND WHEN THE GM NAMES IT (CCODE-851; the one list §1.2, Aevi's F273, P91) ═════ */
@@ -44146,37 +44076,6 @@ console.log("\n── §540 · a recipe's parts are crafts that exist (CCODE-855
     R.recipes.filter(r => r._partsWere).length === 10 && R.recipes.every(r => !r._partsWere || /CCODE-855/.test(r._partsWere.why)) && !R.recipes.some(r => r.name === "The Whole Act") && R._retired_CCODE855?.[0]?.id === "perfect_motion");
   const T = JSON.parse(rd("content/packs/core/rules/traditions.json")).traditions, dead = ["soma", "noesis", "logos", "the_followed_thread"];
   check("§540: a people's list of crafts names none that is cut, and none twice", T.every(t => !Array.isArray(t.abilities) || (!t.abilities.some(a => dead.includes(a)) && new Set(t.abilities).size === t.abilities.length)));
-}
-
-/* ═════ §541 — THE ISLAND'S RIM NAMES HAVE ROOM ON A PHONE (CCODE-856; the one list §1.10, Aevi's F272, P93) ═════ */
-// At 390 px five or six peoples' names and their domains overprinted in one heap at the left, the outermost were cut off by the frame, and close up a craft's
-// name was drawn over the domain's. The crafts' own rule (§7: front first, each only where it has room) now holds for the rim, inside the frame.
-console.log("\n── §541 · the rim names have room on a phone (CCODE-856) ──");
-{
-  const E = await import("../engine/energymap.js"), DR = await import("../engine/energymap_draw.js"), D = rd("engine/energymap_draw.js");
-  const { loadContentHeadless: lch541 } = await import("./headless_content.mjs"), C = await lch541(), cfg = C.rules.energyMap;
-  const ring = (C.traditionIndex.stations || []).slice().sort((a, b) => a.position - b.position).map(s => s.traditionId), n = ring.length;
-  const seats = ring.map(t => ({ name: t.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) + "-Folk", domain: cfg.traditions[t].domain })), names = new Set(seats.map(s => s.name));
-  const run = (W, H, focus = null) => {
-    const drawn = [], st = { font: "" }, frames = [], g = globalThis, was = { raf: g.requestAnimationFrame, caf: g.cancelAnimationFrame, win: g.window };
-    const ctx = new Proxy(st, { get(o, k) { if (k in o) return o[k]; if (k === "measureText") return s => ({ width: String(s).length * (parseFloat(/(\d+)px/.exec(o.font)?.[1]) || 11) * 0.55 });
-      if (k === "createLinearGradient" || k === "createRadialGradient") return () => ({ addColorStop() {} }); if (k === "getTransform") return () => ({ a: 1, d: 1, e: 0, f: 0 });
-      return (...a) => { if (k === "fillText" && names.has(a[0])) drawn.push({ s: a[0], x: a[1], y: a[2], w: a[0].length * (parseFloat(/(\d+)px/.exec(o.font)?.[1]) || 11) * 0.55, h: parseFloat(/(\d+)px/.exec(o.font)?.[1]) || 11 }); }; },
-      set(o, k, v) { o[k] = v; return true; } });
-    g.requestAnimationFrame = f => { frames.push(f); return frames.length; }; g.cancelAnimationFrame = () => {}; g.window = { devicePixelRatio: 1, addEventListener() {}, removeEventListener() {} };
-    const canvas = { isConnected: true, width: 0, height: 0, style: {}, classList: { add() {}, remove() {} }, getContext: () => ctx, getBoundingClientRect: () => ({ left: 0, top: 0, width: W, height: H }), addEventListener() {}, removeEventListener() {} };
-    try { const api = DR.mountEnergyMap(canvas, { nodes: [], ring, seats, cfg, reduced: true }); if (focus != null) api.focusSeat(focus);
-      for (let i = 0; i < (focus != null ? 120 : 3); i++) { const f = frames.shift(); if (f) f(i * 16); }
-      const last = drawn.slice(-Math.min(drawn.length, n)), seen = new Map(); for (const d of drawn.slice().reverse()) if (!seen.has(d.s)) seen.set(d.s, d); api.destroy(); return [...seen.values()].filter(d => last.includes(d)); }
-    finally { g.requestAnimationFrame = was.raf; g.cancelAnimationFrame = was.caf; g.window = was.win; }
-  };
-  const fits = (list, W) => list.every(d => d.x - d.w / 2 >= 0 && d.x + d.w / 2 <= W);
-  const apart = list => list.every((a, i) => list.every((b, j) => j <= i || Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= Math.max(a.h, b.h)));
-  const phone = run(390, 640), wide = run(1264, 720), close = run(390, 640, ring.indexOf("abyssal"));
-  check("§541: ⛔ F272 at 390 px no two peoples' names at the rim are drawn over each other, and every one is inside the frame", phone.length >= 4 && apart(phone) && fits(phone, 390), `${phone.length} names drawn`);
-  check("§541: …the same on a wide screen, where more of them have room", wide.length >= phone.length && apart(wide) && fits(wide, 1264), `${wide.length} names drawn`);
-  check("§541: …and flown to a corner on a phone, its own people's name is the one drawn first", close.some(d => /Abyssal/.test(d.s)) && apart(close) && fits(close, 390));
-  check("§541: a craft's name gives way to a name at the rim, as it does to another craft's", /boxes = \[\.\.\.rimTaken\], want = \[\]/.test(D) && /if \(rimTaken\.some\(b => hit\(b, bx\)\)\) continue;/.test(D));
 }
 
 /* ═════ §542 — LEVEL UP ASKS AGAIN AFTER REPAIR TAKES A CRAFT (CCODE-857; the one list §1.9, Aevi's U32) ═════ */
@@ -44326,7 +44225,7 @@ console.log("\n── §547 · edit the words before drawing (CCODE-863) ──"
     /b\.onclick = \(\) => \{ const kind = b\.dataset\.sheetDraw, at = lookKey\(kind, fig\.id\); openWords\(/.test(A) && /b\.onclick = \(\) => \{ const kind = b\.dataset\.powerDraw, at = lookKey\(kind, fig\.id\);\s+const cell = b\.closest\("\.sheet-cell"\);\s+openWords\(cell, kind/.test(A)   /* CCODE-897: the cell holds the picture's room */
     && /Approve for this picture only/.test(A) && /Approve, and keep these words for everyone/.test(A));   // CCODE-867: chosen at the approval, not before the drawing
   check("§547: ⛑ the record's words go to the world first, with who and when, and only a change does; Redraw starts from the last try's words",
-    /async function keepRecordWords\(kind, fig, own\) \{[\s\S]{0,200}?const r = adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, appearance: own\.line, style:/.test(A)   // CCODE-867: when the picture is approved
+    /async function keepRecordWords\(kind, fig, own\) \{[\s\S]{0,200}?const r = await keepLook\(fig, \{ appearance: own\.line, style:/.test(A)   // CCODE-867: when the picture is approved
     && /wordsBox\(kind, fig, ownFor\(at, sheetTries\(\)\[at\] \|\| 0\)\)/.test(A));
   check("§547: ⛑ an approval sends the try's own words with it, and the record's words it was drawn beside",
     /keep\(kind, url, got\.key, kind === "sheet" \? \{ ownWords: own \} : \{ drawnFrom: sheetWords\(kind, now\), ownWords: toRecord \? null : own \}\)/.test(A)
@@ -47346,7 +47245,7 @@ console.log("\n── §628 · on a phone the crafts are a list, and the wheel o
     && /<button class="craft-row[^`]*data-craftrow="\$\{esc\(nd\.id\)\}" aria-expanded=/.test(list) && /Tier \$\{nd\.tier\} · \$\{state\(nd\)\}/.test(list) && /nd\.reachable \? "you can take it now"/.test(list)
     && /open = mine\.includes\(k\) \|\| l\.some\(n => n\.id === selectedId\)/.test(list) && /\$\{nd\.id === selectedId \? details : ""\}/.test(list) && !/<svg/.test(list));
   check("§628: the card and its Learn button are the wheel's own, so the two can't disagree about what can be learned",
-    (A.match(/= craftCardFor\(m, selectedId, (?:island|false)\);/g) || []).length === 2 && /function craftCardFor\(m, selectedId, island = false\) \{/.test(A) && /wireSkillSelectionActions\(\(id, msg\) => renderCraftList\(id, msg\)\);/.test(list));
+    (A.match(/= craftCardFor\(m, selectedId\);/g) || []).length === 2 && /function craftCardFor\(m, selectedId\) \{/.test(A) && /wireSkillSelectionActions\(\(id, msg\) => renderCraftList\(id, msg\)\);/.test(list));
   check("§628: ⛔ names are 16 px and every row and heading is at least 44 px tall, so a phone reads and taps them as they are",
     /\.craft-list \.craft-row \{[^}]*min-height: 44px;[^}]*font-size: 16px;/.test(CSS) && /\.craft-list \.craft-people > summary \{[^}]*min-height: 44px; font-size: 16px;/.test(CSS));
 }
@@ -50317,27 +50216,11 @@ console.log("\n── §763 · the dead are come for: the fall, in the one world
     && /"fallenSelfDetail", "fallenDetail"/.test(slots) && /## ⛔ THE CHARACTER IS DEAD/.test(gm) && /## THE FALLEN WHO CAN STILL BE REACHED/.test(gm));
 }
 
-/* ═════ §764 — THE SKILL GLASS, REVIEWED: A FRAME FOR NOW, AND SAFE WHILE IT IS ONE (CCODE-1129; one list §10 (a); Erik 12-18 06:49) ═════
- * An Aevi session put the glass in at 12-17 22:03 and nobody had reviewed it. The review is in `po/REPLY_ccode_one_list_8_to_10.md` §10: a module next, its
- * pictures by address. While it stays a frame: it carries no player's character (it carried one, read from a save, and showed it as "you"); it takes the
- * game's message only from the game; its address is pinned to the version; and a check fails when what it baked differs from the game's content. */
-console.log("\n── §764 · the skill glass, reviewed (CCODE-1129) ──");
-{
-  const page = rd("skill_glass.html"), tpl = rd("po/ref/skill_glass/template.html"), build = rd("po/ref/skill_glass/build.py"), app = rd("app.js");
-  const at = page.indexOf("const DATA = ") + 13, DATA = JSON.parse(page.slice(at, page.indexOf("\n", at)).trim().replace(/;$/, ""));
-  check("§764: ⛔ the glass carries nobody's character: no stand-in in the page, none read from a save to build it, and an empty road says \"Your road\"",
-    DATA.mine?.name === "" && Array.isArray(DATA.mine?.ids) && DATA.mine.ids.length === 0 && !/characters\//.test(build) && !/Vell Saumblau/.test(page)
-    && [page, tpl].every(s => s.includes(`mb.textContent = DATA.mine.name ? DATA.mine.name.split(" ")[0] + "'s road" : "Your road";`)));
-  check("§764: ⛔ it takes the character only from the game that holds it: same origin, from its parent, and the lists are lists",
-    [page, tpl].every(s => s.includes(`if (e.origin !== location.origin || e.source !== window.parent || !m || m.type !== "glass:character" || !Array.isArray(m.mine) || !Array.isArray(m.next)) return;`))
-    && /postMessage\(\{ type: "glass:character"[^\n]*location\.origin\)/.test(app));
-  check("§764: its address is pinned to the version, so a new build is never an old cached page", /<iframe id="skill-glass" src="skill_glass\.html\?v=\$\{APP_VERSION\}"/.test(app));
-  const { loadContentHeadless: lch764 } = await import("./headless_content.mjs"), C = await lch764(), byId = C.abilities || {};
-  const stale = DATA.crafts.filter(c => !byId[c.id] || byId[c.id].name !== c.n || (c.e != null && byId[c.id].energyCost !== c.e) || (c.lv != null && byId[c.id].levelReq !== c.lv));
-  const trs = new Set(DATA.traditions.map(t => t.id)), baked = new Set(DATA.crafts.map(c => c.id)), unbaked = Object.values(byId).filter(a => trs.has(a.tradition) && !baked.has(a.id) && !String(a.id).startsWith("_"));
-  check("§764: ⛔ CONTENT: what the glass baked is the game's: every craft it shows is one the game has, by the same name, cost and level where it says one, and none is missing (rebuild: po/ref/skill_glass/build.py)",
-    DATA.crafts.length >= 400 && stale.length === 0 && unbaked.length === 0, `${stale.slice(0, 5).map(c => c.id).join(", ")} | missing ${unbaked.slice(0, 5).map(a => a.id).join(", ")}`);
-}
+/* ═════ §764 — THE SKILL GLASS, REVIEWED: A FRAME FOR NOW (CCODE-1129; one list §10 (a)) ═════
+ * This held the page safe while it was a frame: nobody's character in it, messages only from the game, and what it had baked no different from the game's content. CCODE-1150 made it part of the game, which
+ * reads the content itself, so there is nothing baked to go stale and no message to check. §785 holds what it is now. */
+console.log("\n── §764 · the skill glass was a frame, and isn't (CCODE-1129, 1150) ──");
+check("§764: the page in a frame is gone, with its stand-in character, its messages and what it had baked", !/skill_glass\.html|glass:character/.test(rd("app.js")) && !/"skill_glass\.html"/.test(rd("po/ref/skill_glass/build.py")));
 
 /* ═════ §765 — AEVI TAKES HER WOMAN SHAPE AT BOND 3, AND THE COMPANION IS PART OF THE LEGEND (CCODE-1130; Erik 12-18) ═════
  * "Aevi takes her shape at bond rank 3 for Aevi style companions... Cellaceron's aevi is also part of the legendary Aevi... so we need to tie that up."
@@ -51098,6 +50981,43 @@ console.log("\n── §784 · beasts and road foes have real health (CCODE-1149
   check("§784: ⛔ the card's words are true of the fights: modest is won, an even match is in doubt, serious is mostly lost, dangerous is lost", won("trivial") >= 0.85 && won("even") > 0.2 && won("even") < 0.75 && won("hard") < 0.3 && won("dire") < 0.1);
   check("§784: ⛔ a group is sized at what it's good for in a fight, and not the sum of everybody in it", TH.groupPower(100, 0) === 100 && TH.groupPower(100, 3) === 130 && TH.groupPower(100, 10) === 150 && /power: groupPower\(solo, with_\.length/.test(app));
   const draws = [...Array(400).keys()].map(i => { let n = 0; const seq = [0.5, ((i * 37) % 400) / 400, ((i * 91) % 400) / 400]; return TH.sampleThreat(100, () => seq[n++ % 3]); }); check("§784: what usually comes is one they should win and will feel", Math.abs(draws.reduce((a, d) => a + d.threat, 0) / draws.length - 70) < 4 && draws.every(d => d.threat >= 35 && d.threat <= 102));
+}
+
+/* ═════ §785 — THE WORLD IN A GLASS IS PART OF THE GAME (CCODE-1150; one list §10, Erik 12-18 15:07) ═════
+ * "the new glass globe doesn't show up when i click into his level up path... i want ccode to take the full fix and integration of that next." It was a page in a frame with the world baked into it, opened
+ * from the Library alone. It reads the game now, stands on the level-up page, and asks the one learn gate. The pictures it was built with, and a look sheet for anybody, come with it: "I want the images from
+ * the glass skill bulb brought into play. Also, for any person I want the interface to allow me to update and save the canon look like the legends do." */
+console.log("\n── §785 · the world in a glass is part of the game (CCODE-1150) ──");
+{
+  const was785 = globalThis.localStorage; globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };   // pictures at their own default, whatever a section above left set
+  const G = await import("../engine/skillglass.js"), PL = await import("../engine/picturelist.js"), S = await import("../engine/sheets.js"), A = await import("../engine/art.js"), fs785 = await import("node:fs");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), json = (p) => JSON.parse(rd(p)), lore = Object.fromEntries(Object.entries(G.GLASS_LORE).map(([k, f]) => [k, json(f)])), D = G.glassData(C, { lore }), app = rd("app.js").replace(/\r\n/g, "\n"), draw = rd("engine/skillglass_draw.js");
+  const C785 = Object.values(C.abilities).filter(a => a.tradition), of = (id) => D.crafts.find(c => c.id === id);
+  check("§785: ⛔ every craft in the game is in the glass, with the game's own name, cost and level, so nothing in it can go stale", D.crafts.length === C785.length && C785.every(a => { const c = of(a.id); return c && c.n === a.name && c.t === a.tier && c.e === (a.energyCost ?? null) && c.lv === (a.levelReq ?? null) && c.rk.length === (a.tree || []).length; }));
+  check("§785: …with the twenty-four peoples, each with its own story and its great figures; every written person; every road and arc", D.traditions.length === 24 && D.traditions.filter(t => C.locations[t.seatId]).length >= 22 && D.traditions.every(t => t.prof.one && t.brief && t.greats.length && t.folk.length) && D.traditions.reduce((n, t) => n + t.folk.length, 0) + D.crossing.folk.length >= 210 && D.roads.length === 12 && D.roads.every(r => r.ward) && D.arcs.length === C.greaterArcs.length && D.arcs.every(a => a.stages.length && a.links.length));
+  const moved = G.glassData(C, { lore, stageOf: (id) => (id === "arc_what_wakes_beneath" ? 4 : 1) }); check("§785: ⛔ an arc stands where the world has it, not where it was written", moved.arcs.find(a => a.id === "arc_what_wakes_beneath").stage === 4 && /stageOf: id => arcStageNow\(CONTENT, character \|\| \{\}, id\)/.test(app));
+  check("§785: a character's own craft, braided or granted, is in it too", G.glassData({ ...C, abilities: { ...C.abilities, mine: { id: "mine", name: "Mine", tier: 2, tradition: "umbral", functions: ["ward"] } } }).crafts.some(c => c.id === "mine") && /abilities: fullCatalog\(\) \}, data = glassData\(world/.test(app));
+  // the character: one gate, one price, one plan
+  check("§785: ⛔ within reach is what the one gate allows, and what it holds back only for points or room", G.glassNext([{ id: "a", reachable: true }, { id: "b", learnGate: "cost" }, { id: "c", learnGate: "capacity" }, { id: "d", learnGate: "standing" }, { id: "e", owned: true, reachable: true }, { id: "f", learnGate: "domain" }]).join() === "a,b,c");
+  const ch = { abilities: [{ abilityId: "x" }] }; G.planCraft(ch, "p"); G.planCraft(ch, "q"); G.planCraft(ch, "x"); const two = [...ch.craftPlan]; ch.abilities.push({ abilityId: "p" }); G.planCraft(ch); const one = [...ch.craftPlan]; G.planCraft(ch, "q", false);
+  check("§785: ⛔ the plan is kept in the save, in their order; a craft they have is never on it, and an empty plan leaves nothing behind", two.join() === "p,q" && one.join() === "q" && !("craftPlan" in ch));
+  check("§785: ⛔ learning goes through the Library's own door, at the gate's price, and the plan and the save follow", /canLearnAbility\(character, id, fullCatalog\(\), CONTENT\.rules, \{ free, \.\.\.gateOpts\(\) \}\)/.test(app) && /r = learnAbility\(character, id, fullCatalog\(\), CONTENT\.rules, \{ free, \.\.\.gateOpts\(\) \}\);\n  if \(!r\.ok\) return r\.why;\n  planCraft\(character\); saveCharacter\(character\);/.test(app));
+  check("§785: ⛔ it stands on the level-up page, the wheel opens it, and the Library does; no frame, and no page of its own", /id="lvl-glass" class="glass-slot"/.test(app) && /standGlass\(slot\)\.catch/.test(app) && /id="wheel-glass"/.test(app) && /libGlass\.onclick = \(\) => renderSkillGlass\(/.test(app) && !/skill_glass\.html/.test(app) && !fs785.existsSync(new URL("../skill_glass.html", import.meta.url)));
+  check("§785: the drawing asks nothing of the page it stands on: its own root, its own size, and it stops", /attachShadow\(\{ mode: "open" \}\)/.test(draw) && !/document\.getElementById|innerWidth|innerHeight|localStorage|postMessage|location\./.test(draw) && /if \(!host\.isConnected\) \{ asleep = true; return; \}/.test(draw) && /@container \(max-width:720px\)/.test(draw));
+  check("§785: ⛔ it holds still under a hand: it turns only until it is touched, and never while a pointer is over it", /!touched && ptr\.x < -999\) cam\.yaw \+= 0\.0011;/.test(draw) && /touched = true;/.test(draw));
+  // the pictures
+  const P = json("content/packs/valley/pictures.json"), levels = (o) => Object.values(o).flatMap(x => Object.keys(x).map(Number));
+  check("§785: ⛔ the pictures the glass was built with are the game's: crafts and people, each a real one's, at the rating it was drawn at", Object.keys(P.crafts).length >= 180 && Object.keys(P.people).length >= 140 && Object.keys(P.crafts).every(id => C.abilities[id]) && Object.keys(P.people).every(id => C.npcs[id]) && [...levels(P.crafts), ...levels(P.people)].every(l => l >= 0 && l <= 4) && [...Object.values(P.crafts), ...Object.values(P.people)].flatMap(x => Object.values(x)).every(u => u.startsWith(`${A.ART_SERVICE}/prompt/`)));
+  const kept = { a: { 1: "https://x/1", 3: "https://x/3" }, b: { 3: "https://x/b" } }; check("§785: ⛔ a viewer has their own rating's or the nearest milder one, never one above", PL.storedAt(kept, "a", 4) === "https://x/3" && PL.storedAt(kept, "a", 2) === "https://x/1" && PL.storedAt(kept, "a", 0) === null && PL.storedAt(kept, "b", 2) === null && PL.storedAt(kept, "c", 4) === null && PL.storedAt(null, "a", 4) === null && PL.storedAt({ a: { 1: "javascript:x" } }, "a", 4) === null);
+  check("§785: …the six that show somebody unclothed are at R or above, and those to be drawn again are nowhere", ["body_read", "perfect_motion", "steady_hands", "majesty", "prism_sight", "chord_of_mending"].every(id => !P.crafts[id] || Object.keys(P.crafts[id]).every(l => Number(l) >= 3)) && ["true_account", "palework", "kept_breath"].every(id => !P.crafts[id]) && ["adept_sona", "the_keeper_of_small_debts", "lucifer"].every(id => !P.people[id]));
+  check("§785: ⛔ …and every card asks them: after a player's own and the world's, before anything new is drawn", /cached: pinned \? null : mine \|\| storedPicture\("crafts", id\) \}\)\.url;/.test(app) && /authored, cached: storedPicture\("people", known\) \}\);/.test(app) && A.lookFor("a", { mine: "https://m", cached: "https://s" }).url === "https://m" && A.lookFor("a", { canon: { image: "https://c" }, cached: "https://s" }).url === "https://c" && A.lookFor("a", { cached: "https://s" }).url === "https://s");
+  // a look for anybody
+  S.setPortraitWorld(C); const on = new Set((C.legends.roster || []).map(f => f.id)), figs = Object.values(C.npcs).filter(n => !on.has(n.id)).map(S.writtenFig).filter(Boolean);
+  check("§785: ⛔ every written person has a legend's sheet, and nobody who may be a child has one to draw", figs.length > 120 && figs.every(f => !!S.sheetURL("show", f, 1) === !A.isMinorSubject(f)) && S.writtenFig({ id: "a", look: "Tall.", _gen: {} }) === null && S.writtenFig({ id: "a" }) === null);
+  const tor = { id: "tor", name: "Tor", age: 34, gender: "man", appearance: "A thin man in a grey coat." }, fig = S.metFig(tor), say = (o) => S.keepMetLook(tor, o.kind, b => A.canonLookRecord(b, o)), r1 = say({ kind: "show", url: "https://p/1#k=1", by: "erik", worldDay: 171, drawnFrom: "w" }), r2 = say({ kind: "sheet", url: "https://p/2#k=2", by: "erik" }), r3 = say({ kind: "show", appearance: "A thin man in a red coat.", by: "erik" });
+  check("§785: ⛔ …and so has somebody this game made: their look is kept on their own record, picture, figure and words, and is theirs wherever they're drawn", !!S.sheetURL("show", fig, 1) && fig._met && r1.ok && r2.ok && r3.ok && tor.image === "https://p/1#k=1" && tor.imagePinned && tor.refPicture.figure === "https://p/2#k=2" && tor.appearance === "A thin man in a red coat." && tor.looks.show.image === "https://p/1#k=1" && tor.looks.show._canon.lookBy === "erik" && S.keepMetLook(null, "show", () => ({})).ok === false && S.metFig({ id: "x" }) === null);
+  check("§785: ⛔ …and is never filed for everybody, where another game's stranger may have the same name", /if \(!fig\?\._met\) return adoptCanonLook\(await pushCanonLook\(\{ entityId: fig\.id, authored: true, \.\.\.look \}\), look\.kind\);/.test(app) && (app.match(/await keepLook\(fig, /g) || []).length === 2 && /return rosterFigureOf\(seed\) \|\| writtenFig\(CONTENT\.npcs\?\.\[known\]\) \|\| metFig\(/.test(app) && /\$\{sheetsHtml\(sheetFigureOf\(/.test(app));
+  if (was785) globalThis.localStorage = was785; else delete globalThis.localStorage;
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

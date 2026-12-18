@@ -13,13 +13,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #crumb{position:fixed;left:14px;top:12px;font-size:15px;text-shadow:0 1px 6px #000;z-index:3}
 #crumb button{background:none;border:0;padding:2px 0;color:var(--gold)}
 #crumb .here{color:var(--ink)}
-#sugg{position:fixed;left:12px;bottom:58px;display:none;gap:6px;flex-wrap:wrap;z-index:4;max-width:min(560px,calc(100% - 24px));background:rgba(8,10,20,.92);border:1px solid var(--line);border-radius:12px;padding:8px}#sugg button{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:inherit}#sugg .sub{width:100%;font-size:11.5px;color:var(--dim)}
+#sugg{position:fixed;left:12px;bottom:calc(var(--bar,38px) + 20px);display:none;gap:6px;flex-wrap:wrap;z-index:4;max-width:min(560px,calc(100% - 24px));background:rgba(8,10,20,.92);border:1px solid var(--line);border-radius:12px;padding:8px}#sugg button{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:inherit}#sugg .sub{width:100%;font-size:11.5px;color:var(--dim)}
 #bar{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:3;max-width:calc(100% - 24px)}
 #bar input,#bar button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);backdrop-filter:blur(6px)}
-#bar input{width:150px;outline:none}
+#bar input{width:226px;outline:none}
 #bar button[aria-pressed=true]{background:var(--ink);color:#11131f;border-color:var(--ink)}
 #hint{color:var(--dim);font-size:12.5px;padding-left:4px;text-shadow:0 1px 4px #000}
-#card{position:fixed;right:12px;top:12px;width:min(330px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;backdrop-filter:blur(8px);display:none}
+#card{position:fixed;right:12px;top:12px;width:min(330px,calc(100% - 24px));max-height:calc(100% - var(--bar,38px) - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;z-index:4;backdrop-filter:blur(8px);display:none}
 #card h2{margin:0 0 2px;font-size:19px;font-weight:600}
 #card .sub{color:var(--dim);font-size:13px;margin-bottom:8px}
 #card p{margin:8px 0}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #card .chip.mine{border-color:var(--gold);color:var(--gold)}
 #card .go{display:inline-block;margin-top:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 #card .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:var(--dim)}
-@media (max-width:720px){#card{top:auto;bottom:64px;right:8px;left:8px;width:auto;max-height:42%}#hint{display:none}}
+@media (max-width:720px){#bar{right:12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bar>*{flex:none;white-space:nowrap}#card{top:auto;bottom:calc(var(--bar,38px) + 24px);right:8px;left:8px;width:auto;max-height:42%}#hint{display:none}}
 </style>
 </head>
 <body>
@@ -945,6 +945,8 @@ cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end)
 cv.addEventListener("wheel", (e) => { e.preventDefault(); if (fly) return; idle = performance.now(); cam.dist = clamp(cam.dist * Math.exp(e.deltaY * .0012), ZMIN(), ZMAX()); }, { passive: false });
 addEventListener("keydown", (e) => { if (e.target && e.target.tagName === "INPUT") { if (e.key !== "Escape") return; } else if (mode !== "orb" && !fly) { const st = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key]; if (st) { slide(st[0], st[1]); e.preventDefault(); return; } if (e.key === "+" || e.key === "=") cam.dist = clamp(cam.dist * .87, ZMIN(), ZMAX()); if (e.key === "-") cam.dist = clamp(cam.dist / .87, ZMIN(), ZMAX()); if (e.key === "0" && cur) flyTo(homeCam(cur), 700); }
   if (e.key === "Escape") { if (mode === "craft") { sel = null; mode = "plate"; crumb(); showCard(); } else if (mode === "plate" || hub || arcSel) goOrb(); } });
+/* The card ends where the bar begins, however many lines the bar takes (Aevi's F441): it covered the buttons that move you on. */
+new ResizeObserver(() => document.documentElement.style.setProperty("--bar", $("bar").offsetHeight + "px")).observe($("bar"));
 crumb(); requestAnimationFrame(frame);
 </script>
 </body>

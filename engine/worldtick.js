@@ -906,13 +906,63 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
   return { news: news.map(t => typeof t === "string" ? { text: t, section: "yours" } : t), moved };
 }
 
-/** CCODE-1146 (Aevi's Q67, F): the story days this game's world hasn't had yet. None in the middle of a fight, for somebody following another player's clock, or for the dead. Pure. */
-export function daysOwed(character, { day = null, following = false, fighting = false } = {}) {
-  const last = character?.worldState?.lastTickDay;
-  if (following || fighting || character?.status === "dead" || last == null || !Number.isFinite(Number(last))) return 0;
-  return Math.max(0, (day ?? readClock(character.clock).day) - Number(last));
+/** ⛔ CCODE-1148 (Erik, 12-18: "each player's clock was intentionally free of the world clock... I don't want the world spinning by while someone is talking to an npc") — A REGION'S CRISIS IS THE WORLD'S, so it keeps
+ *  REAL days. It was counted in the character's own story days and shared with everybody, so one player telling a month, or crossing the map in ten minutes, made it worse for the whole valley. `sinceWorldDay` is its
+ *  clock now (`sinceDay` stays on old records and is read by nothing here). Returns the news of it; changes `worldState`. */
+export function regionCrises(character, { content = {}, worldDay = null } = {}) {
+  const ws = character.worldState, news = [], wdNow354 = worldDay ?? (() => { try { return absoluteWorldDay(); } catch { return null; } })(); if (!ws || wdNow354 == null) return news;
+  ws.eventStages = ws.eventStages || {}; ws.spectrumDrift = ws.spectrumDrift || {};
+  const clampDrift = v => Math.max(-0.5, Math.min(0.5, v));
+
+  // 1. event advancement — and SNG-191 §4.2: a crisis RESPONDS to the delegated work. Ignoring a
+  //    crisis worsens it (this always worked); the missing half is that DOING something measurably
+  //    helps, and the mechanism is a charge set against it. A crisis nothing can affect is theatre.
+  // ⚠️ 2026-09-05: OPTIONAL, like every other content read in this function. A world with no active events is legitimate —
+  // a fresh save, a pack that authors none, a test of one other pass — and this line crashed the whole tick for it.
+  for (const { eventId, stage } of content?.region?.activeEvents || []) {
+    const ev = content?.events?.[eventId];
+    if (!ev) continue;
+    let st = ws.eventStages[eventId] || (ws.eventStages[eventId] = { stage, sinceDay: ws.lastTickDay, sinceWorldDay: wdNow354 });
+    if (st.sinceWorldDay == null) st.sinceWorldDay = st.atWorldDay != null ? Math.max(Number(st.atWorldDay), wdNow354 - 1) : wdNow354;   // a save from before: its days are counted from now
+    // ⛔ CCODE-354: AN ANSWERED CRISIS DOES NOT WORSEN. Nothing could mark one answered before this, so the loop never had
+    // to ask — and a resolution adopted from another traveler would otherwise be ticked straight back up to The Brink.
+    if (st.resolved) continue;
+    // ⚑ every change below is STAMPED, because the shared merge now keeps the LATEST state rather than the worst one, and
+    // an unstamped change cannot win it. The actor is named only for easing: easing is somebody's work, worsening is neglect.
+    let guard = 0;
+    while (guard++ < 10) {
+      const def = ev.stages.find(s => s.stage === st.stage);
+      if (!def || !def.days || def.days >= 900) break;
+      if (wdNow354 - st.sinceWorldDay < def.days) break;
+      const helped = progressAgainst(ws, eventId).length; // charges making headway against THIS crisis
+      if (helped >= 2 && st.stage > 1) {
+        // eased — strong, sustained delegated work pushes the crisis a stage back toward resolution.
+        st.sinceWorldDay += def.days; st.stage = st.stage - 1;
+        stampEventChange(st, { by: actorOf(character), worldDay: wdNow354 });
+        for (const [ax, v] of Object.entries(def.spectrumShift || {})) ws.spectrumDrift[ax] = clampDrift((ws.spectrumDrift[ax] || 0) - v); // unwind this stage's pressure
+        const now = ev.stages.find(s => s.stage === st.stage);
+        news.push(`${ev.name} has EASED — the delegated work held and pushed it back${now ? ` to ${now.name}` : ""}.`);
+        continue;
+      }
+      if (helped >= 1) {
+        // held — the crews bought this interval; the crisis does not worsen, but it does not recede.
+        st.sinceWorldDay += def.days;
+        news.push(`${ev.name} was HELD at ${def.name} — the delegated work kept it from worsening.`);
+        continue;
+      }
+      // untended — it worsens (UNGUARDRAILED, §4b: it runs as far as its own logic takes it).
+      const next = ev.stages.find(s => s.stage === st.stage + 1);
+      if (!next) break;
+      st.sinceWorldDay += def.days;
+      st.stage = next.stage;
+      stampEventChange(st, { by: null, worldDay: wdNow354 });
+      for (const [ax, v] of Object.entries(next.spectrumShift || {})) ws.spectrumDrift[ax] = clampDrift((ws.spectrumDrift[ax] || 0) + v);
+      news.push(`${ev.name} has worsened — ${next.name}: ${next.summary}`);
+    }
+  }
+  return news;
 }
-export async function runWorldTick({ character, content, currentDay, advanceAssignments = rollAssignmentAdvancement, rng = Math.random, roadRoutes = null }) {
+export async function runWorldTick({ character, content, currentDay, worldDay = null, advanceAssignments = rollAssignmentAdvancement, rng = Math.random, roadRoutes = null }) {
   if (!character.worldState) character.worldState = initWorldState(currentDay);
   const ws = character.worldState;
   // ⛔ CCODE-473 — AND A `worldState` THAT EXISTS BUT IS MISSING A FIELD, which the line above does not
@@ -980,12 +1030,14 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // ⛑ AND THE LETTING-GO IS UNCONDITIONAL — asked every pass of every power holding one, because a power that could
   // seize and never release would be half a rule, and the half that is missing is the one the news was going to tell.
   try {
-    for (const p of (content?.powers || [])) {
-      if (verbForPass(p, currentDay) !== "seize_arch") continue;
-      const took = powerSeizesArch(character, p, { content, rules: content?.rules || null, day: currentDay });
+    // ⛔ CCODE-1148: a gate taken is the world's, so it follows the real day, once, and never how many story days a player has been through
+    const wd1148 = worldDay ?? absoluteWorldDay(), due1148 = ws.gatesPassDay !== wd1148; ws.gatesPassDay = wd1148;
+    for (const p of (due1148 ? content?.powers || [] : [])) {
+      if (verbForPass(p, wd1148) !== "seize_arch") continue;
+      const took = powerSeizesArch(character, p, { content, rules: content?.rules || null, day: wd1148 });
       if (took.ok) news.push(took.news);
     }
-    for (const let_ of powersReleaseArches(character, { content, rules: content?.rules || null, day: currentDay })) {
+    for (const let_ of !due1148 ? [] : powersReleaseArches(character, { content, rules: content?.rules || null, day: wd1148 })) {
       news.push(let_.news);
     }
   } catch { /* a power's arch is never a reason the world stops turning */ }
@@ -1056,7 +1108,8 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   const holdDebt731 = (() => { try { return holdDebtPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
   // ⛔ CCODE-1128 (one list §8 (a)): another player's character fell in this one world; once per game, and never your own
   const fallenNews1128 = (() => { try { ws.fallenTold = ws.fallenTold && typeof ws.fallenTold === "object" ? ws.fallenTold : {}; return fallenNews(ws.fallen || {}, ws.fallenTold, { selfKey: fallenKey(character), rules: content?.rules || {} }); } catch { return []; } })();
-  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...fallenNews1128, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
+  const crises1148 = regionCrises(character, { content, worldDay });   // before the gate on the character's own day: its days are real ones
+  const extraNews = [...mendNews680, ...crises1148, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...fallenNews1128, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
 
   // ⚠️ SNG-368: the RETURN is stamped too, on BOTH paths. The early return handed back raw entries
   // while the normal path handed back stamped ones, so a caller reading `.news[0].section` got a section on
@@ -1087,54 +1140,6 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
     for (const line of seek.news) news.push(line);
     if (seek.seekers.length) ws.seeking = seek.seekers.map(s => ({ id: s.id, since: currentDay - s.daysApart }));
   } catch { /* a want nobody authored is not an error */ }
-  const clampDrift = v => Math.max(-0.5, Math.min(0.5, v));
-
-  // 1. event advancement — and SNG-191 §4.2: a crisis RESPONDS to the delegated work. Ignoring a
-  //    crisis worsens it (this always worked); the missing half is that DOING something measurably
-  //    helps, and the mechanism is a charge set against it. A crisis nothing can affect is theatre.
-  // ⚠️ 2026-09-05: OPTIONAL, like every other content read in this function. A world with no active events is legitimate —
-  // a fresh save, a pack that authors none, a test of one other pass — and this line crashed the whole tick for it.
-  for (const { eventId, stage } of content?.region?.activeEvents || []) {
-    const ev = content?.events?.[eventId];
-    if (!ev) continue;
-    let st = ws.eventStages[eventId] || (ws.eventStages[eventId] = { stage, sinceDay: ws.lastTickDay });
-    // ⛔ CCODE-354: AN ANSWERED CRISIS DOES NOT WORSEN. Nothing could mark one answered before this, so the loop never had
-    // to ask — and a resolution adopted from another traveler would otherwise be ticked straight back up to The Brink.
-    if (st.resolved) continue;
-    // ⚑ every change below is STAMPED, because the shared merge now keeps the LATEST state rather than the worst one, and
-    // an unstamped change cannot win it. The actor is named only for easing: easing is somebody's work, worsening is neglect.
-    const wdNow354 = (() => { try { return absoluteWorldDay(); } catch { return null; } })();
-    let guard = 0;
-    while (guard++ < 10) {
-      const def = ev.stages.find(s => s.stage === st.stage);
-      if (!def || !def.days || def.days >= 900) break;
-      if (currentDay - st.sinceDay < def.days) break;
-      const helped = progressAgainst(ws, eventId).length; // charges making headway against THIS crisis
-      if (helped >= 2 && st.stage > 1) {
-        // eased — strong, sustained delegated work pushes the crisis a stage back toward resolution.
-        st.sinceDay += def.days; st.stage = st.stage - 1;
-        stampEventChange(st, { by: actorOf(character), worldDay: wdNow354 });
-        for (const [ax, v] of Object.entries(def.spectrumShift || {})) ws.spectrumDrift[ax] = clampDrift((ws.spectrumDrift[ax] || 0) - v); // unwind this stage's pressure
-        const now = ev.stages.find(s => s.stage === st.stage);
-        news.push(`${ev.name} has EASED — the delegated work held and pushed it back${now ? ` to ${now.name}` : ""}.`);
-        continue;
-      }
-      if (helped >= 1) {
-        // held — the crews bought this interval; the crisis does not worsen, but it does not recede.
-        st.sinceDay += def.days;
-        news.push(`${ev.name} was HELD at ${def.name} — the delegated work kept it from worsening.`);
-        continue;
-      }
-      // untended — it worsens (UNGUARDRAILED, §4b: it runs as far as its own logic takes it).
-      const next = ev.stages.find(s => s.stage === st.stage + 1);
-      if (!next) break;
-      st.sinceDay += def.days;
-      st.stage = next.stage;
-      stampEventChange(st, { by: null, worldDay: wdNow354 });
-      for (const [ax, v] of Object.entries(next.spectrumShift || {})) ws.spectrumDrift[ax] = clampDrift((ws.spectrumDrift[ax] || 0) + v);
-      news.push(`${ev.name} has worsened — ${next.name}: ${next.summary}`);
-    }
-  }
 
   // 2. NEWS SPREAD — ONE MODEL, GRADED BY WEIGHT (Erik, SNG-289: "i like grading deeds by weight,
   //    reconcile the two that way").
@@ -1405,7 +1410,7 @@ export async function syncSharedWorld({ character, content, profile = null }) { 
       for (const { eventId, before, after } of adopted) {
         // ⚠️ `sinceDay` is a CHARACTER's clock, and the remote one is somebody else's — adopting it would start this save's
         // timer at another player's day count. The adopted state starts its interval here.
-        merged[eventId] = { ...merged[eventId], sinceDay: localTickDay354 };
+        merged[eventId] = { ...merged[eventId], sinceDay: localTickDay354, sinceWorldDay: after.sinceWorldDay ?? after.atWorldDay ?? absoluteWorldDay() };   // CCODE-1148: its own clock is the world's, so every game counts the same days
         const ev = content.events?.[eventId];
         if (!ev) continue;
         if (after.resolved && !before?.resolved) {

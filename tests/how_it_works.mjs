@@ -19812,11 +19812,11 @@ console.log("\n── §246 · a crisis another traveler answered reads as answe
     { stage: 3, name: "Three", summary: "rationing", days: 2, spectrumShift: {} }, { stage: 4, name: "Four", summary: "the brink", days: 999, spectrumShift: {} }] };
   const tickContent246 = { locations: {}, rules: {}, npcs: {}, items: {}, abilities: {}, region: { activeEvents: [{ eventId: "w", stage: 2 }] }, events: { w: ev246 } };
   const pc246 = (resolved) => ({ id: "pc246", name: "Tester", clock: { day: 40 }, holdings: [], company: [], npcRegistry: {}, deeds: [],
-    worldState: { lastTickDay: 1, news: [], unseenNews: [], spectrumDrift: {}, eventStages: { w: { stage: 2, sinceDay: 1,
+    worldState: { lastTickDay: 1, news: [], unseenNews: [], spectrumDrift: {}, eventStages: { w: { stage: 2, sinceDay: 1, sinceWorldDay: 1,
       ...(resolved ? { rev: 1, resolved: { outcome: "x", by: silas246, worldDay: 5 } } : {}) } } } });
   const open246 = pc246(false), shut246 = pc246(true);
-  await W246.runWorldTick({ character: open246, content: tickContent246, currentDay: 40, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.5 });
-  await W246.runWorldTick({ character: shut246, content: tickContent246, currentDay: 40, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.5 });
+  await W246.runWorldTick({ character: open246, content: tickContent246, currentDay: 40, worldDay: 40, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.5 });
+  await W246.runWorldTick({ character: shut246, content: tickContent246, currentDay: 40, worldDay: 40, advanceAssignments: async () => ({ advancements: [] }), rng: () => 0.5 });
   check("§246: ⛑ the control — an UNANSWERED crisis left untended still worsens, and each worsening is STAMPED so the merge can see it",
     open246.worldState.eventStages.w.stage === 4 && open246.worldState.eventStages.w.rev === 2,
     JSON.stringify(open246.worldState.eventStages.w));
@@ -24665,7 +24665,7 @@ console.log("\n── §307 · errands by the job's roll — a charge is a one-n
   /* ---- 3 · ⛔ THE TICK: the dice by default, every roll applied, one line per person ---- */
   const WT307 = rd("engine/worldtick.js");
   check("§307: ⛔ the tick's default pass is the dice — no model decides delegated work any more, and the prompt that did is gone",
-    /export async function runWorldTick\(\{ character, content, currentDay, advanceAssignments = rollAssignmentAdvancement,/.test(WT307)
+    /export async function runWorldTick\(\{ character, content, currentDay, worldDay = null, advanceAssignments = rollAssignmentAdvancement,/.test(WT307)
     && /return rollErrands\(\{ character, content, assignments, worldCount, intervalHours, rng, fnIndex \}\);/.test(WT307)
     && !/async function aiAssignmentAdvancement\(/.test(WT307) && !/You advance DELEGATED WORK/.test(WT307));
   const nowFor = (count) => { let lo = 0, hi = Date.now() * 4; for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (wc307(mid) < count) lo = mid; else hi = mid; } return hi; };
@@ -50986,10 +50986,7 @@ console.log("\n── §781 · seven things the simulator showed (CCODE-1146) �
   check("§781: ⛔ …so it's a fight: more than two exchanges for a traveler of the middle levels, and not a hopeless one", f && f.exchanges.median > 2 && f.exchanges.median <= 12 && f.energy.median > 0 && f.won > 0.5);
   check("§781: the storyteller's own example names no health", !/"opponent": \{"name": "\.\.\.", "health"/.test(rd("engine/gm.js")) && /"threat": [^{}]*"yieldAtFraction": 0\.25/.test(rd("engine/gm.js")));
   // F
-  const owed = (day, last, o = {}, more = {}) => W.daysOwed({ clock: {}, worldState: { lastTickDay: last }, ...more }, { day, ...o });
-  check("§781: ⛔ a month told is a month owed to the world; none the same day, in a fight, for a follower, for the dead, or for a game with no world yet", owed(37, 7) === 30 && owed(7, 7) === 0 && owed(5, 7) === 0 && owed(37, 7, { fighting: true }) === 0 && owed(37, 7, { following: true }) === 0 && owed(37, 7, {}, { status: "dead" }) === 0 && W.daysOwed({ clock: {} }, { day: 9 }) === 0);
-  const app = rd("app.js").replace(/\r\n/g, "\n"), fn = app.slice(app.indexOf("async function worldHasItsDays"), app.indexOf("/** CCODE-1128: a fight that killed the player"));
-  check("§781: ⛔ …paid after a telling, once at a time, before the next act is told, and its news is on the page or kept", /\n  setTimeout\(\(\) => worldHasItsDays\(\), 3000\);[^\n]*\n  setTimeout\(\(\) => maybeAllocateSexes\(\), 2500\);/.test(app) && (app.match(/setTimeout\(\(\) => worldHasItsDays\(\), 3000\);/g) || []).length === 2 && /worldGoesOn\(\); if \(_toldTick\) await _toldTick;/.test(app) && /tellTheWorld\(\); if \(_toldTick\) await _toldTick;/.test(app) && /redrawPlay\(character\.activeScene\.lastTurn, \{ newsFlash: news \}\)/.test(fn) && /unseenNews = \[\.\.\.news,/.test(fn) && /_toldTick = null;/.test(fn));
+  const app = rd("app.js").replace(/\r\n/g, "\n");   // ⛔ CCODE-1148 (Erik, 12-18): the world's turn after a telling, which stood here for an afternoon, is taken out again; §783 has the ruling
   // A
   const npcs = { fig_low: { id: "fig_low", name: "Oda Terrace", title: "Warden of the Lower Reach" } }, reg = { ilse: { id: "ilse", name: "Ilse Hathe", role: "reader of the dead, Lower Terrace", status: "active" } }, places = ["The Lower Terrace", "The Hollow Court"];
   const ask = (role, p = places, powers = []) => N.perhapsTheSame({ npcRegistry: reg }, { id: "marit", name: "Marit Vey", role }, { npcs, powers, places: p }).filter(c => c.strength === "office").length;
@@ -51050,6 +51047,31 @@ console.log("\n── §782 · dying, and bands: the player and the storyteller 
   check("§782: …six band changes a telling, and more than that said; and a strike nobody sent", /for \(const op of asked1147\.slice\(0, 6\)\)/.test(app) && /asked1147\.length > 6/.test(app) && (app.match(/const band = bandFor\(op\);/g) || []).length === 2 && /if \(r\?\.ok === false\) \(turn\._notDone \|\|= \[\]\)\.push/.test(app) && !/character\.bands \|\| \[\]\)\.find\(b => b\.id === String\(op\.id/.test(app));
   // a chase
   check("§782: a foe hurt past half of what they came with can think better of following (it asked a number no fight carries)", /const hurt = full1147 > 0 && Number\.isFinite\(st\.opponentHealth\) && st\.opponentHealth <= full1147 \/ 2;/.test(app) && /st\.opponentMaxHealth \|\| st\.opponentSheet\?\.maxHealth/.test(app));
+}
+
+/* ═════ §783 — A PLAYER'S CLOCK IS THEIR OWN, AND THE WORLD'S IS REAL (CCODE-1148; Erik 12-18) ═════
+ * "each player's clock was intentionally free of teh world clock to allow them to do things in pseudo time. some players will play for hours in one day and others will travel from place to place in minutes. I
+ * don't want teh world spinning by while someone is talking to an npc." CCODE-1146 had the world take its turn after a telling that moved the day; that is out. And two things of the world's had been reading a
+ * character's story days since they were written: a region's crisis, which everybody shares, and a power taking a gate. Both keep real days now. */
+console.log("\n── §783 · a player's clock is their own, and the world's is real (CCODE-1148) ──");
+{
+  const W = await import("../engine/worldtick.js"), PW = await import("../engine/powers.js"), { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), app = rd("app.js").replace(/\r\n/g, "\n");
+  const ev = C.events.water_crisis, d2 = ev.stages.find(s => s.stage === 2).days, d3 = ev.stages.find(s => s.stage === 3).days;
+  const who = (more = {}) => ({ id: "c1", name: "Usnea", clock: { day: 3 }, currentLocationId: "millbrook", npcRegistry: {}, deeds: [], holdings: [], company: [], worldState: { ...W.initWorldState(3), worldPowers: {}, eventStages: { water_crisis: { stage: 2, sinceDay: 3, sinceWorldDay: 100 } }, ...more } });
+  const go = (c, currentDay, worldDay) => W.runWorldTick({ character: c, content: C, currentDay, worldDay, advanceAssignments: null, rng: () => 0.99 }), stage = (c) => c.worldState.eventStages.water_crisis.stage;
+  const told = who(); await go(told, 63, 100); const months = who(); for (let d = 4; d < 64; d += 3) await go(months, d, 101);
+  check("§783: ⛔ sixty story days in one real day, told at once or travelled, and the valley's crisis hasn't moved", stage(told) === 2 && stage(months) === 2 && !(told.worldState.news || []).some(n => /Water Crisis/.test(n.text)));
+  const still = who(); await go(still, 3, 100 + d2 - 1); const before = stage(still); await go(still, 3, 100 + d2); const at = stage(still); await go(still, 3, 100 + d2 + d3);
+  check("§783: ⛔ …and it moves by real days, for a character who hasn't lived one, at the day its stage is up, and once", before === 2 && at === 3 && stage(still) === 4 && still.worldState.news.filter(n => /has worsened/.test(n.text)).length === 2);
+  const old = who({ eventStages: { water_crisis: { stage: 2, sinceDay: 13 } } }); await go(old, 90, 171); const held = stage(old); await go(old, 90, 171 + d2);
+  check("§783: a save from before starts counting real days from the day it's opened, and isn't made to pay for the past", held === 2 && old.worldState.eventStages.water_crisis.sinceWorldDay === 171 + d2 && stage(old) === 3);
+  const done = who({ eventStages: { water_crisis: { stage: 2, sinceDay: 1, resolved: { outcome: "redirected" } } } }); await go(done, 90, 400); check("§783: …and an answered crisis stays answered", stage(done) === 2);
+  const { latticeGates } = await import("../engine/gatehold.js"), gate = [...latticeGates(C.locations)][0], p = { id: "power_test", name: "The Test", verbs: ["seize_arch", "toll"], holds: [{ at: gate }], reach: [], strength: { contingents: [{ n: 40, what: "guards" }] } }, C2 = { ...C, powers: [p] };   // no written power has the verb yet
+  const run = (c, d, w) => W.runWorldTick({ character: c, content: C2, currentDay: d, worldDay: w, advanceAssignments: null, rng: () => 0.99 }), on = [200, 201].find(d => PW.verbForPass(p, d) === "seize_arch"), off = on === 200 ? 201 : 200, spin = who(), taken = who(); for (let d = 4; d < 44; d++) await run(spin, d, off); await run(taken, 3, on);
+  check("§783: ⛔ a power takes a gate on the world's day for it, and never because somebody lived through forty story days on another", !!gate && !spin.powerState?.[p.id]?.gateHeld && taken.powerState?.[p.id]?.gateHeld === gate);
+  const own = who(); own.deeds = [{ description: "Pulled two children from the channel", tags: ["child-rescuer"], weight: 3, communityId: C.locations.millbrook.communityId, day: 3, spread: [] }]; const r0 = () => 0; await W.runWorldTick({ character: own, content: C, currentDay: 33, worldDay: 100, advanceAssignments: null, rng: r0 });
+  check("§783: what is theirs still goes by their own days: word of what they did has travelled", own.deeds[0].spread.length === 1 && own.worldState.lastTickDay === 33 && stage(own) === 2);
+  check("§783: ⛔ a telling moves the player's clock and never the world's: no turn of the world follows one", !/worldHasItsDays|_toldTick|daysOwed/.test(app) && !("daysOwed" in W) && !/maybeTick\(/.test(app.slice(app.indexOf("\nfunction applyTurn("), app.indexOf("\nfunction applyTurn(") + 90000).split("\n}\n")[0]) && !/maybeTick\(/.test((app.match(/\nasync function runGM\([\s\S]*?\n\}\n/) || [""])[0]));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

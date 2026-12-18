@@ -369,9 +369,10 @@ const wanderer = {
 // `rate: 1`, which made `spreadDeeds`' throttle unreachable — so these checks were driven by the DEFECT and would now be a
 // coin flip on the authored 0.35. A test of the MODEL (one hop, local first, never twice) must not ride on the RATE.
 const alwaysHops = () => 0;   // `spreadDeeds` skips on `rng() >= rate`; zero never skips
-await runWorldTick({ character: wanderer, content: tickContent, currentDay: 1, evolveNpcs: null, rng: alwaysHops });
+await runWorldTick({ character: wanderer, content: tickContent, currentDay: 1, worldDay: 1, evolveNpcs: null, rng: alwaysHops });
 check("same-day tick is a no-op", wanderer.worldState.news.length === 0);
-await runWorldTick({ character: wanderer, content: tickContent, currentDay: 14, evolveNpcs: null, rng: alwaysHops });
+await runWorldTick({ character: wanderer, content: tickContent, currentDay: 14, worldDay: 14, evolveNpcs: null, rng: alwaysHops });
+// ⛔ CCODE-1148 (Erik, 12-18): a crisis is the world's and counts REAL days, so these give both clocks the same day; §783 moves one without the other
 check("event advances after stage days (12)", wanderer.worldState.eventStages.water_crisis.stage === 2);
 check("stage shift drifts the spectrum", wanderer.worldState.spectrumDrift.death_life < 0);
 // SNG-289 (Erik): ONE spread model, graded by weight. This asserted the old all-at-once behaviour — a deed
@@ -390,14 +391,14 @@ check("news block for GM renders", newsForGM(wanderer).includes("First Sickness"
 // running one before `news.length === 2` made a test about the spread model fail a test about the news.
 {
   const before = wanderer.deeds[0].spread.length;
-  await runWorldTick({ character: wanderer, content: tickContent, currentDay: 21, evolveNpcs: null, rng: alwaysHops });
+  await runWorldTick({ character: wanderer, content: tickContent, currentDay: 21, worldDay: 21, evolveNpcs: null, rng: alwaysHops });
   check("…and it keeps travelling on later passes", wanderer.deeds[0].spread.length > before);
   check("…without ever being heard twice in the same place",
     new Set(wanderer.deeds[0].spread).size === wanderer.deeds[0].spread.length);
 }
-await runWorldTick({ character: wanderer, content: tickContent, currentDay: 30, evolveNpcs: null, rng: alwaysHops });
+await runWorldTick({ character: wanderer, content: tickContent, currentDay: 30, worldDay: 30, evolveNpcs: null, rng: alwaysHops });
 check("event advances again (12+15=27 < 30)", wanderer.worldState.eventStages.water_crisis.stage === 3);
-await runWorldTick({ character: wanderer, content: tickContent, currentDay: 200, evolveNpcs: null, rng: alwaysHops });
+await runWorldTick({ character: wanderer, content: tickContent, currentDay: 200, worldDay: 200, evolveNpcs: null, rng: alwaysHops });
 check("final stage holds (999 days)", wanderer.worldState.eventStages.water_crisis.stage === 4);
 const region2 = buildRegionView(tickContent, wanderer);
 check("region view reflects campaign stage", region2.activeEvents[0].stage === 4);
@@ -413,7 +414,8 @@ check("191 §4.5: personal colour rides on the person's statusNote, never a news
 // §4.2 — the delegated work is the mechanism a crisis is affected by: charges pushing on it HOLD it
 // from worsening (without help the same tick advances the stage — the test above at day 14 proves that).
 const defended = { name: "D", worldState: { ...initWorldState(1), assignments: { "c::crews": { id: "c::crews", npcId: "c", npcName: "C", charge: "the crews", targetEventId: "water_crisis", progress: 3, status: "working" }, "m::supply": { id: "m::supply", npcId: "m", npcName: "M", charge: "supply", targetEventId: "water_crisis", progress: 2, status: "working" } } }, npcRegistry: {}, deeds: [] };
-await runWorldTick({ character: defended, content: tickContent, currentDay: 14, advanceAssignments: null });
+defended.worldState.eventStages.water_crisis = { stage: 1, sinceDay: 1, sinceWorldDay: 1 };   // CCODE-1148: begun on the world's first day
+await runWorldTick({ character: defended, content: tickContent, currentDay: 14, worldDay: 14, advanceAssignments: null });
 check("191 §4.2: charges set against a crisis HOLD it from worsening (delegation is the mechanism)", defended.worldState.eventStages.water_crisis.stage === 1 && defended.worldState.news.some(n => /HELD/.test(n.text)));
 const failing = { name: "K", worldState: { ...initWorldState(1), assignments: { "x::y": { id: "x::y", npcId: "x", npcName: "X", charge: "y", targetEventId: null, progress: 0, status: "working" } } }, npcRegistry: { x: { id: "x", name: "X", role: "", relationship: 0, history: [], knownFacts: [], skillsObserved: [], status: "active" } }, deeds: [] };
 await runWorldTick({ character: failing, content: tickContent, currentDay: 8, advanceAssignments: async () => { throw new Error("api down"); } });
@@ -14932,11 +14934,11 @@ await (async () => {
     // ⚠️ …AND NOT THE DISTANCE EITHER. The `{0,300}` window above was a pinned measurement wearing an
     // invariant's clothes: four lines of SNG-368 commentary between the call and the gate pushed them apart
     // and turned it red without anything moving. ORDER is the invariant — the call comes BEFORE the gate.
-    check("366: only the world-time passes were lifted above the early return — the rest keeps character cadence",
+    check("366: only the world-time passes were lifted above the early return — the rest keeps character cadence (the region's crisis went up with them in CCODE-1148, on Erik's ruling: it is the world's)",
       (() => { const body = tickSrc.slice(tickSrc.indexOf("export async function runWorldTick"));
         // CCODE-446: the gate became a block (it now WRITES its news before returning) — find the gate, not its old one-line form
         const call = body.indexOf("await advanceDelegatedWork("), gate = body.indexOf("if (elapsed <= 0)");
-        return call > -1 && gate > call && /for \(const \{ eventId, stage \}/.test(body.slice(gate)); })());
+        return call > -1 && gate > call && body.indexOf("regionCrises(character") < gate && body.indexOf("regionCrises(character") > -1 && body.indexOf("spreadDeeds(") > gate && body.indexOf("advanceSeeking(") > gate; })());
     // ⚠️ And it reports what MOVED, not what was worth SAYING — a quiet `progress` prints no line by design,
     // and inferring "nothing happened" from "no news" is the same error as reading absence as evidence.
     // ⚠️ MATCHED ON `moved: moved.length` ALONE, not the whole return literal. Pinning the exact line went

@@ -77,7 +77,8 @@ let ticked = 0, tickErr = null;
 for (let day = 1; day <= DAYS; day++) {
   character.clock.day = day;
   try {
-    await runWorldTick({ character, content: CONTENT, currentDay: day, advanceAssignments: stubAdvance });
+    // ⛔ CCODE-1148: both clocks go by, as they do for a world left alone for months. A character's own days move none of the world's (Erik, 12-18)
+    await runWorldTick({ character, content: CONTENT, currentDay: day, worldDay: 100 + day, advanceAssignments: stubAdvance });
     ticked++;
   } catch (e) { tickErr = e.message; break; }
 }

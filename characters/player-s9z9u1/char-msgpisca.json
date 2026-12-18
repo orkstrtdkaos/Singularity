@@ -983,7 +983,7 @@
       "startedWorldDay": 170,
       "stageStartedAt": 95,
       "takenUpAt": 93,
-      "livedAskedAt": 103
+      "livedAskedAt": 111
     },
     {
       "id": "the-first-season",
@@ -14845,8 +14845,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797629946576,
-  "rev": 615,
+  "updatedAt": 1797629952075,
+  "rev": 619,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18853,7 +18853,7 @@
         "costed": 20,
         "plain": 123498,
         "kept": 395073,
-        "checked": 19,
+        "checked": 20,
         "read": 1227138,
         "midCosted": 18,
         "midKept": 236074
@@ -18878,12 +18878,12 @@
     },
     "n": 31,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 27,
-    "asked": 27,
+    "beats": 28,
+    "asked": 28,
     "failed": 0,
-    "ms": 38691,
-    "read": 38676,
-    "wrote": 2105,
+    "ms": 40188,
+    "read": 40481,
+    "wrote": 2261,
     "up": 0,
     "down": 2,
     "held": 7,
@@ -19739,7 +19739,8 @@
       "beats": 0,
       "at": "the_crossing",
       "on": true,
-      "seen": 6
+      "seen": 6,
+      "tries": 1
     }
   ],
   "_caseNo": 11,
@@ -19962,11 +19963,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 30,
+    "asked": 31,
     "failed": 0,
-    "ms": 38067,
-    "read": 99217,
-    "wrote": 1455,
+    "ms": 39337,
+    "read": 103486,
+    "wrote": 1473,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -20104,7 +20105,7 @@
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 7,
+    "asked": 8,
     "failed": 0,
     "cut": 0,
     "mystery": 4,
@@ -20120,9 +20121,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 37280,
-    "read": 51005,
-    "wrote": 5174,
+    "ms": 41760,
+    "read": 58819,
+    "wrote": 5859,
     "log": [
       {
         "day": 5,
@@ -20205,31 +20206,6 @@
       }
     ],
     "shapes": [
-      {
-        "at": "2026-12-17T18:40:59.101Z",
-        "day": 6,
-        "wrote": 747,
-        "ms": 4446,
-        "asked": 1,
-        "chars": 2023,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1787,
-            "clues": 3
-          },
-          {
-            "n": 3,
-            "is": "same",
-            "chars": 150,
-            "clues": 0
-          }
-        ]
-      },
       {
         "at": "2026-12-18T19:52:46.383Z",
         "day": 6,
@@ -20350,6 +20326,25 @@
             "n": 2,
             "is": "same",
             "chars": 26
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T21:39:11.071Z",
+        "day": 6,
+        "wrote": 685,
+        "ms": 4480,
+        "asked": 1,
+        "chars": 1865,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mystery",
+            "chars": 1806,
+            "clues": 3
           }
         ]
       }

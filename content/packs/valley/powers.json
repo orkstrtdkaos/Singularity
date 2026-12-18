@@ -519,21 +519,27 @@
    "noticesYouWhen": [
     "crossed"
    ],
-   "wantsFromYou": "The posted toll, and whatever you know about who is poisoning his river.",
+   "wantsFromYou": "The posted toll, and anything you know about what lies under the works upstream, now that the river runs clean.",
    "offersYou": "A bridge that is always open, a toll that is always the same, and a castellan who will hold it against either city.",
    "leverage": "Both Harmonic Heights and the Radiant Plateau have offered to buy the bridge from him. He has refused both and told each what the other offered.",
    "whenBroken": "The only crossing for miles goes to whichever city moves first, and the Disputed Zone gets a front line.",
    "rivals": [],
    "opposedBy": [],
    "plainly": "The castellan of the Echo Bridge serves neither city. His toll is posted, never changes, and is the same for everyone.",
-   "descriptionSeed": "Brannoch holds the only bridge for miles in country two cities both want. He tolls it fairly and defends it against everyone. He is not kind, and he is not cruel; he is exact. The river under his bridge is going bad, worse every week, and he wants to know who is doing it more than he wants anything else.",
-   "appearance": "An old stone-and-cable bridge between granite shoulders, two squat towers at either end, wardens with halberds, grey-green water sheeting over rocks below",
+   "descriptionSeed": "Brannoch holds the only bridge for miles in country two cities both want. He tolls it fairly and defends it against everyone. He is not kind, and he is not cruel; he is exact. The river under his bridge ran bad for a season and has run clean since the works upstream were set right. He tests it every dawn anyway, because he doesn't believe a thing is over just because it's quiet.",
+   "appearance": "An old stone-and-cable bridge between granite shoulders, two squat towers at either end, wardens with halberds, clear fast water sheeting over rocks below",
    "courtedBy": [
     "power_radiant_plateau",
     "power_harmonic_heights"
    ],
    "comes": "loud",
-   "houseAt": "the_crossing"
+   "houseAt": "the_crossing",
+   "_was_20261218": {
+    "wantsFromYou": "The posted toll, and whatever you know about who is poisoning his river.",
+    "descriptionSeed": "Brannoch holds the only bridge for miles in country two cities both want. He tolls it fairly and defends it against everyone. He is not kind, and he is not cruel; he is exact. The river under his bridge is going bad, worse every week, and he wants to know who is doing it more than he wants anything else.",
+    "appearance": "An old stone-and-cable bridge between granite shoulders, two squat towers at either end, wardens with halberds, grey-green water sheeting over rocks below"
+   },
+   "_riverFix_20261218": "⛔ Erik 2026-12-18 07:37: the river poisoning is resolved, so fix it everywhere. The shared world (world/regions/valley.json) has water_crisis answered by Silas Weir on world day 26 (\"The Instruction Rewritten\"). The old words still told the storyteller and the power minds the river was going bad."
   },
   {
    "id": "power_ender_host",

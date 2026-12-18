@@ -31,7 +31,7 @@
   "the_mountain_pass",
   "the_reclamation_site"
  ],
- "descriptionSeed": "A riverside farming village on the valley floor, home to a few hundred unaligned folk — Traditionalists, Adaptors, and a handful of Explorers living side by side. Water wheels turn along the Echo River; terraced gardens climb the lower slopes. The village well and the river dock are the two centers of daily life. Lately the water runs faintly gray-green some mornings, and everyone pretends not to notice out loud.",
+ "descriptionSeed": "A riverside farming village on the valley floor, home to a few hundred unaligned folk — Traditionalists, Adaptors, and a handful of Explorers living side by side. Water wheels turn along the Echo River; terraced gardens climb the lower slopes. The village well and the river dock are the two centers of daily life. For a season the water ran gray-green some mornings; it runs clear now, and people still sniff a cup before they drink it.",
  "loreRefs": [
   "valley_primer"
  ],
@@ -69,7 +69,11 @@
   0
  ],
  "axisVectorNote": "Derived from authored poleIntensity against world_node_atlas.axisOrder (SNG-180). Disposition — what this place IS. Distinct from world position.",
- "_worldPosWas_20261006": {"colatitude":20.31,"longitude":251.895,"depth":0},
+ "_worldPosWas_20261006": {
+  "colatitude": 20.31,
+  "longitude": 251.895,
+  "depth": 0
+ },
  "worldPos": {
   "colatitude": 20.291,
   "longitude": 251.662,
@@ -78,5 +82,9 @@
  "worldPosNote": "⛔ ERIK 2026-10-06: 'Millbrook should be ON the river.' MOVED ONTO THE ECHO — the authored water (waterauth.json: 'a RIVERSIDE farming village; water wheels turn along the Echo River') traced as terrain.json river 89, which also runs through Echo River Crossing 14 mi downstream and past Archive Hollow upstream. The village is on the WEST bank, about 230 m from the channel; the river runs along its east edge and the dock and wheels are at the waterfront. ⚠️ SUPERSEDES SNG-427's '2 mi of floodplain between the well and the bank', which read Erik's 'the Well IN the river' as 'the village away from the river'. He meant the well, not the town.",
  "tier": "settlement",
  "parentId": "echo_river_crossing",
- "appearance": "A riverside village of timber and thatch cottages along a broad slow river, with wooden water wheels turning at the bank. Fields and hedgerows behind. A stone bridge, a mill house, jetties and moored flat-bottomed boats."
+ "appearance": "A riverside village of timber and thatch cottages along a broad slow river, with wooden water wheels turning at the bank. Fields and hedgerows behind. A stone bridge, a mill house, jetties and moored flat-bottomed boats.",
+ "_was_20261218": {
+  "descriptionSeed": "A riverside farming village on the valley floor, home to a few hundred unaligned folk — Traditionalists, Adaptors, and a handful of Explorers living side by side. Water wheels turn along the Echo River; terraced gardens climb the lower slopes. The village well and the river dock are the two centers of daily life. Lately the water runs faintly gray-green some mornings, and everyone pretends not to notice out loud."
+ },
+ "_riverFix_20261218": "⛔ Erik 2026-12-18 07:37: the river poisoning is resolved, so fix it everywhere. The shared world (world/regions/valley.json) has water_crisis answered by Silas Weir on world day 26 (\"The Instruction Rewritten\"). The old words still told the storyteller and the power minds the river was going bad."
 }

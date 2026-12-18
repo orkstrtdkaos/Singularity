@@ -27,7 +27,7 @@
   "the_reclamation_site",
   "waystone"
  ],
- "descriptionSeed": "The old stone-and-cable bridge where the Echo River narrows between granite shoulders. Upstream the water sheets gray-green over the rocks — the contamination is unmistakable here, worse every week. Fisher shacks stand empty. The bridge is the only crossing for miles, so everyone passes through: Harmonic traders, Radiant surveyors, valley farmers, and lately, strangers no one recognizes. The old bridge-stone at the crossing is a waygate, and the least ceremonious one in the world — carters queue behind it, and the ferrymen charge the same either way.",
+ "descriptionSeed": "The old stone-and-cable bridge where the Echo River narrows between granite shoulders. Upstream the water sheets clear over the rocks again. A season ago it ran gray-green and the fisher shacks emptied; some of them have smoke in the chimneys now. The bridge is the only crossing for miles, so everyone passes through: Harmonic traders, Radiant surveyors, valley farmers, and lately, strangers no one recognizes. The old bridge-stone at the crossing is a waygate, and the least ceremonious one in the world — carters queue behind it, and the ferrymen charge the same either way.",
  "loreRefs": [
   "valley_primer"
  ],
@@ -80,5 +80,10 @@
  "parentId": "disputed_zone_fringe",
  "_regionNote": "⛔ SNG-427: MOVED FROM `the_echo_vale` TO `valley`. After the cluster was placed on the real Echo, the Crossing sat 936–1164 mi from every other Vale member and 14 mi from Millbrook. ⚠️ IT IS A VALLEY BRIDGE, NOT AN INTERFERENCE-BAND TOWN. And this makes the Echo Vale MORE coherent, not less: it becomes purely the ground between the Harmonic Heights and the Radiant Plateau, which is what its own definition always said.",
  "_communityNote": "⛔ CCODE-162 (CCode): the tail of Aevi's own SNG-427 move. She repointed regionId `the_echo_vale` → `valley` and wrote why — \"IT IS A VALLEY BRIDGE, NOT AN INTERFERENCE-BAND TOWN\" — but communityId kept the old prefix, leaving `echo_vale.millbrook` in a `valley` location while its four siblings (millbrook, archive_hollow, gen-mara-wells-store, gen-watershed-road) all say `valley.millbrook`. `echo_vale` is not a region id either (the region is `the_echo_vale`), so the old value was coherent under no reading. It split ONE community in two and made the deed-spread gate fail intermittently — the hop landed on the other spelling of the same place.",
- "appearance": "An old stone-and-cable bridge spanning a narrow gorge between granite shoulders. Below, grey-green water sheets over rock. Cable stays run from stone piers; the deck is timber, patched. Steep rocky banks on both sides."
+ "appearance": "An old stone-and-cable bridge spanning a narrow gorge between granite shoulders. Below, clear water sheets over rock. Cable stays run from stone piers; the deck is timber, patched. Steep rocky banks on both sides.",
+ "_was_20261218": {
+  "descriptionSeed": "The old stone-and-cable bridge where the Echo River narrows between granite shoulders. Upstream the water sheets gray-green over the rocks — the contamination is unmistakable here, worse every week. Fisher shacks stand empty. The bridge is the only crossing for miles, so everyone passes through: Harmonic traders, Radiant surveyors, valley farmers, and lately, strangers no one recognizes. The old bridge-stone at the crossing is a waygate, and the least ceremonious one in the world — carters queue behind it, and the ferrymen charge the same either way.",
+  "appearance": "An old stone-and-cable bridge spanning a narrow gorge between granite shoulders. Below, grey-green water sheets over rock. Cable stays run from stone piers; the deck is timber, patched. Steep rocky banks on both sides."
+ },
+ "_riverFix_20261218": "⛔ Erik 2026-12-18 07:37: the river poisoning is resolved, so fix it everywhere. The shared world (world/regions/valley.json) has water_crisis answered by Silas Weir on world day 26 (\"The Instruction Rewritten\"). The old words still told the storyteller and the power minds the river was going bad."
 }

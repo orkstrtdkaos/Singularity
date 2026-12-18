@@ -39,12 +39,12 @@
   "patience": 0.7
  },
  "voiceHints": "Exact, unhurried and unbribable. States the toll, states the law, and asks nothing else of you.",
- "wants": "The bridge held for neither city, and the name of whoever is poisoning his river.",
+ "wants": "The bridge held for neither city, and to know for certain that whatever fouled his river is finished. He doesn't trust things that stop on their own.",
  "fears": "The day both cities stop offering to buy the bridge and start sending soldiers for it.",
  "knowledge": [
   "Everyone who has crossed his bridge in eleven years, and which way",
   "What Harmonic Heights and the Radiant Plateau each offered for the bridge",
-  "That the contamination in the river gets worse after certain nights, not certain days"
+  "That the river went bad after certain nights, not certain days, and that it cleared over a fortnight once the works upstream were set right; he still tests it at dawn"
  ],
  "reactsToReputation": {
   "any": "charges you the posted toll",
@@ -73,5 +73,7 @@
   "primary": "verist",
   "secondary": "marcher"
  },
- "_domainsWhy": "exact truth, a held line, and a peace he keeps between two cities"
+ "_domainsWhy": "exact truth, a held line, and a peace he keeps between two cities",
+ "_wantsWas_20261218": "The bridge held for neither city, and the name of whoever is poisoning his river.",
+ "_riverFix_20261218": "⛔ Erik 2026-12-18 07:37: the river poisoning is resolved, so fix it everywhere. The shared world (world/regions/valley.json) has water_crisis answered by Silas Weir on world day 26 (\"The Instruction Rewritten\"). The old words still told the storyteller and the power minds the river was going bad."
 }

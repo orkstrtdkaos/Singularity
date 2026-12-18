@@ -38,7 +38,8 @@ The list went stale within a day: CCode stopped writing versions beside items, a
    4. **§10, the skill glass in the game (Q61),** first CCode's review of the code an Aevi session put in at 22:03, then its connections to the game.
    5. **§11, the Creator and the makers:** one door for everything new in the game. CCode shapes and times it with §8, since rescue missions and seal quests are its first customers.
    6. **§12, the Quest Keeper:** one keeper who knows every quest and the reason each might reach a player. Quests come only through a door. It goes with §11, since every made quest needs one.
-   7. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
+   7. **§13, the world's feed to every mind:** first, since every mind built so far reads stale facts. Erik, 07:37: *"fixed everywhere"*.
+   8. **The Needlings (Q53) and power minds (Q54)** sessions still open, read as **one world** (Erik 17:32): shared across every player's game, not one family's.
 
 **Parked by this order:**
 - §2.4, plain words layer 2: its approval batches need Erik's sittings.
@@ -500,4 +501,42 @@ Neither is a door.
 **Rollback:** `rules.quests.doors` = `off` | `live`. Off restores today's gate, leaks included.
 
 ✅ **Erik ruled 07:33** (point 4 above): both by default; `oneAtATime` and `unique` (with a reason in the world) where the quest says so; never restarted, since a quest is the world's.
+
+---
+
+## 13 · The world's feed: every mind is told what's true now (Erik 2026-12-18 07:37)
+
+> *"One major thing that is probably something we need to make sure is fixed everywhere, and that is that the river poisoning was resolved. As a primary quest arc for now. I don't know if it'll start back up, but all of these powers and minds need to have a feed in from the world, that gives them that information."*
+
+**The finding** (Aevi, 07:40):
+- **The world knows.** `world/regions/valley.json` has `water_crisis` answered by **Silas Weir on world day 26**, as "The Instruction Rewritten" (`redirected`). `worldevents.js` (CCODE-354) tells the storyteller so.
+- **The minds don't.** `powerminds.thinkAsk` gives a power its own fields, its stances, its jolts, and the world's arcs by their *tendency* (what they'd do if untended), never their state. So the Castellany's mind was told *"the river under his bridge is going bad, worse every week"* and *"the contamination spreads"*. `ownsteps` and the scene minds read the same records.
+- **The words were stale too.** The Castellan, his power, the Echo Bridge and Millbrook all said the river was going bad.
+
+**✅ Fixed in content now (Aevi):** those four records say the river ran bad for a season and runs clean. Brannoch still tests it at dawn. Each carries `_was_20261218` and the reason. Left as history, where it's true: the quest *What the Water Remembers*, the crisis's own stages, Mara's and the water-keeper's knowledge, the reclamation site.
+
+**The feed (for CCode):**
+- **One digest of what's true now,** built by code from the shared world, never written by hand:
+  - answered crises with who and when, and their authored aftermath;
+  - each world arc's **state** (stage, and who moved it), not just its tendency;
+  - settled world facts from `questOutcomes` and the ledger;
+  - the fallen (§8);
+  - what's moving within the mind's reach (missions, gatherings, quests in progress, §12).
+- **Every mind reads it, filtered to what it would know:** power minds (`thinkAsk`), want steps (`ownsteps`), scene minds (`npcmind`), the rescue minds (§8), the Creator and the Quest Keeper (§11, §12), and the storyteller (already partly, through `worldevents`).
+  - A power knows what's true **in its reach** and what's news.
+  - A person knows what's true where they live and what they've been told.
+  - Nobody gets anyone's private save.
+- **The digest wins over a record's own words.** Where a record's prose disagrees with the world (a "worsening" river that the world has answered), the mind is told the world's version, and the mismatch is logged as a stale record for Aevi to fix.
+- **Arcs in one world** (§9): `world/arcs/valley.json` still keeps each arc **per actor** (`byActor`). *What Wakes Beneath* reads 0 for Silas and 3, Awake, for Cellaceron. One world needs one state per arc, with the latest actor's change kept (the rule CCODE-354 already uses for crises).
+
+**Sessions:**
+
+| | Goal | Done when |
+|---|---|---|
+| (a) | **The digest,** and power minds read it. | The Castellany's next think, in shadow, doesn't name a poisoned river. Its aim reads the clean river and the works upstream. |
+| (b) | **Want steps, scene minds and the storyteller** read it, filtered by what each knows. | Brannoch in a scene at the bridge talks about the clean river and his dawn tests. |
+| (c) | **Arcs, one state per world.** | *What Wakes Beneath* has one stage in the world file, and every game reads it. |
+| (d) | **The stale-record report:** a record whose words disagree with the digest is listed for Aevi. | The report lists anything still saying the river is poisoned. |
+
+⬜ **Erik, one canon question.** Silas answered the crisis on day 26 by rewriting the works' instruction, and the presence below **sleeps on**. Cellaceron's world later woke it on day 84; the ledger says it *walked into the world, cleansed the river, and remembers who woke it*. In one world, the later act stands. So the river is clean either way, and the presence is **awake and walking**. Is that the canon? (Lean [A]: yes. It's the later act, it fits "I don't know if it'll start back up", and it makes the presence a figure in the world, not a quest that's done.)
 

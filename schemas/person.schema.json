@@ -746,7 +746,8 @@
               "cost": { "type": "string" },
               "big": { "type": "boolean" },
               "side": { "type": "boolean" },
-              "held": { "type": "string" }
+              "held": { "type": "string" },
+              "took": { "type": "string", "description": "CCODE-1114 (Q57 (b)): how they took it, as they would say it. Written by the mind that reads the beat (`readRegard`, engine/regard.js); first seen in a save in playtest Session 72." }
             }
           }
         }

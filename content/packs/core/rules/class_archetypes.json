@@ -9,67 +9,67 @@
 
   "archetypes": [
     {
-      "archetype": "Magus / Shaper", "role": "Seeker+Maker", "whatItIsHere": "One who bends reality directly through a tradition's deep principle \u2014 the closest thing to a 'mage.' Not one class: the shaping IS the Reach. A Magus reshapes the world by the grammar of their pole.",
+      "archetype": "Magus / Shaper", "role": "Seeker+Maker", "whatItIsHere": "One who bends the world directly, through the deepest part of their own people's craft. The nearest thing to a mage. It isn't one class: it's what any people's craft becomes when you go all the way into it.",
       "byReach": [
         {"reach": "chaos_order", "as": "The Latticewright (order-magus) \u2014 binds reality into rule and structure; vs the Unspooler (chaos-magus) who breaks and improvises. Same 'shape reality,' opposite method."},
         {"reach": "mechanical_spiritual", "as": "The Numen (spirit-magus) \u2014 shapes by meaning and attention; vs the Enginewright (mechanism-magus) who shapes by built system."},
         {"reach": "death_life", "as": "The Vivimancer / Paleworker \u2014 shapes the quick and the ending."},
         {"reach": "dark_light", "as": "The Radiant / Umbral \u2014 shapes by revelation or concealment."}
       ],
-      "signature": "deep single-Reach mastery; the Magus is who drifts pole-hot fastest \u2014 the classic power-vs-foreclosure temptation.",
+      "signature": "Goes deep in one people's crafts, and the deeper they go the harder it pulls at them.",
       "coreFunctions": ["bind","break","reveal","mend"]
     },
     {
-      "archetype": "Shadow / Stealth", "role": "Seeker (unseen)", "whatItIsHere": "One who works unseen \u2014 infiltration, concealment, the unwitnessed act. Fits this world through MORE than one Reach, which makes 'stealth' genuinely varied.",
+      "archetype": "Shadow / Stealth", "role": "Seeker (unseen)", "whatItIsHere": "One who works unseen: getting in, staying hidden, the act nobody saw. More than one people teach it, each in their own way.",
       "byReach": [
         {"reach": "dark_light", "as": "The Umbral \u2014 the true stealth-tradition: Seeing Dark, the Harbor, move unseen. Hides in shadow."},
         {"reach": "chaos_order", "as": "The Churn-ghost \u2014 hides in NOISE and unpredictability; lost in chaos rather than shadow."},
         {"reach": "falsehood_truth", "as": "The Veilwright \u2014 stealth by DISGUISE and illusion, not darkness; hidden in plain sight behind a false face."},
         {"reach": "body_mind", "as": "The Soma-ghost \u2014 stealth by perfect bodily control; the silent, still, unnoticed body."}
       ],
-      "signature": "conceal+move heavy; the archetype the current corpus UNDER-serves (only 8 conceal abilities) \u2014 flagged for expansion.",
+      "signature": "Hides and moves, and has read the room before anybody knows they were in it.",
       "coreFunctions": ["conceal","move","reveal"]
     },
     {
-      "archetype": "Seer / Reader", "role": "Seeker (revealing)", "whatItIsHere": "One who perceives the hidden truth \u2014 of a place, a person, a mystery, the coordinate-world itself. This world is BUILT for seers (rune-casting reads pole-intensities; the whole map is discoverable). The most world-native archetype.",
+      "archetype": "Seer / Reader", "role": "Seeker (revealing)", "whatItIsHere": "One who sees what's hidden: in a place, a person, a mystery, the shape of the world itself. This world is full of things to find, and a seer finds them.",
       "byReach": [
         {"reach": "falsehood_truth", "as": "The Truthwarden (Verity) \u2014 pierces deception, speaks the unfalsifiable word."},
         {"reach": "dark_light", "as": "The Radiant seer \u2014 reveals by burning light; nothing hidden survives."},
         {"reach": "mechanical_spiritual", "as": "The Attender (Numenwork) \u2014 True Attention; reads meaning-truth."},
         {"reach": "emotional_logical", "as": "The Reader \u2014 Pathos (reads feeling) or Logos (deduces truth)."}
       ],
-      "signature": "reveal-heavy \u2014 the corpus's MOST-served function (41!), so seers are rich; the risk is reveal-glut (see skill audit).",
+      "signature": "Reads nearly everything. What to do about it is the other half of the build.",
       "coreFunctions": ["reveal","conceal"]
     },
     {
-      "archetype": "Warden / Healer", "role": "Warden", "whatItIsHere": "One who tends, heals, and keeps the vulnerable \u2014 already deep (martial_paths Thorn-Warden is its militant cousin). The peaceful healer-archetype.",
+      "archetype": "Warden / Healer", "role": "Warden", "whatItIsHere": "One who tends, heals, and keeps the vulnerable.",
       "byReach": [
         {"reach": "death_life", "as": "Vivimancer (heals the living) / Ashwarden (tends the dying) \u2014 the two faces."},
         {"reach": "mechanical_spiritual", "as": "The Steadier (Numenwork) \u2014 heals spirit by presence."},
         {"reach": "emotional_logical", "as": "The Deepfeeler (Pathos) \u2014 heals feeling, shares grief."},
         {"reach": "body_mind", "as": "The Soma-tender \u2014 heals by bodily craft."}
       ],
-      "signature": "heal+shield+ward; travels to where a locale can't tend itself (the life-warden in the Cogitarium).",
+      "signature": "Heals, shields and wards, and goes where a place can't look after its own.",
       "coreFunctions": ["heal","mend","shield","ward"]
     },
     {
-      "archetype": "Artificer / Maker", "role": "Maker", "whatItIsHere": "One who builds, mends, inscribes, and makes \u2014 the crafter. Fits this world sharply through the substrate/inscription model: a Maker who INSCRIBES leaves persistent will behind them.",
+      "archetype": "Artificer / Maker", "role": "Maker", "whatItIsHere": "One who builds, mends, inscribes and makes. What a maker inscribes goes on working after they've gone.",
       "byReach": [
         {"reach": "mechanical_spiritual", "as": "The Enginewright \u2014 deep machine/Precursor building."},
         {"reach": "chaos_order", "as": "The Churn-maker (Orrin) \u2014 improvised wonders / the Latticewright \u2014 structured build."},
         {"reach": "manifest_domain", "as": "The Block-crafter \u2014 builds by manifest grammar."}
       ],
-      "signature": "mend+bind+ward; the natural INSCRIPTION user (will_expression_modality) \u2014 leaves wards, sigils, persistent works.",
+      "signature": "Mends and binds, and leaves wards and signs behind that last.",
       "coreFunctions": ["mend","bind","ward","break"]
     },
     {
-      "archetype": "Voice / Mediator", "role": "Mediator", "whatItIsHere": "One who moves people \u2014 negotiation, de-escalation, persuasion, rousing. The social 'class,' and the natural driver of SNG-027 social contests. This world's talk-heavy center of gravity.",
+      "archetype": "Voice / Mediator", "role": "Mediator", "whatItIsHere": "One who moves people: bargaining, calming, persuading, rousing. So much here is settled by talk that it goes a long way.",
       "byReach": [
         {"reach": "violence_peace", "as": "The Stillcrafter \u2014 de-escalates, brokers truce."},
         {"reach": "emotional_logical", "as": "The Deepfeeler (Pathos, moves by feeling) / the Reasoner (Logos, moves by proof)."},
         {"reach": "falsehood_truth", "as": "The Veilwright (persuades by constructed story) / Truthwarden (by unfalsifiable truth)."}
       ],
-      "signature": "bind+reveal social; carries the social-contest system; pairs with universal_roles Mediator.",
+      "signature": "Reads people, holds them to their word, and wins the contests that are fought with words.",
       "coreFunctions": ["bind","reveal","heal"]
     }
   ],

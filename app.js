@@ -12135,7 +12135,7 @@ function renderCreate() {
     const choosable = creationChoosable(state, grantSet);
     state.abilities = state.abilities.filter(id => choosable.some(a => a.id === id)).slice(0, maxAbilities());
     const abTitle = (a) => { const r1 = a.tree?.find(x => x.rank === 1); return esc(playerText((r1 ? "Rank 1 “" + r1.name + "” — CAN: " + r1.grants + (r1.cannot ? " | CANNOT: " + r1.cannot : "") : a.description) + (a.notFor ? " | NOT FOR: " + a.notFor : ""))); };
-    const abBtn = (a, extraCls = "", whyHtml = "") => `<button class="opt ${extraCls} ${state.abilities.includes(a.id) ? "selected" : ""}" data-ab="${a.id}" title="${abTitle(a)}">${esc(a.name)}${whyHtml}</button>`;
+    const abBtn = (a, extraCls = "", whyHtml = "") => `<button class="opt ${extraCls} ${state.abilities.includes(a.id) ? "selected" : ""}" aria-pressed="${state.abilities.includes(a.id)}" data-ab="${a.id}" title="${abTitle(a)}">${esc(a.name)}${whyHtml}</button>`;
     // SNG-192 §4: the archetype LENS (optional front door) — pick a shape (Magus, Shadow, Seer…) and the
     // suggestions lean toward its coreFunctions. A lens, never a class: it biases, the player changes any of it.
     const archetypes = CONTENT.classArchetypes?.archetypes || [];
@@ -12179,23 +12179,27 @@ function renderCreate() {
         : (trads.length > 1 ? `<div class="hint" style="margin-top:2px">A <strong>coherent</strong> build — strong in its own country. <em>Coherence makes you strong here; divergence makes you new.</em></div>` : "");
       return (covLine || groundLine || frameLine) ? `<div class="sys-group" style="margin-top:10px"><div class="sys-label">Your build so far</div>${covLine}${groundLine}${frameLine}</div>` : "";
     })();
+    // Aevi's F424, F425: what the chosen sense does was in a tooltip, which a phone never shows; and a pick drew the step again with the list shut and the keyboard's place lost
+    const senseAt = sense1104.pool.length > 1 ? fullCatalog()[state.senseChoice] : null, senseDoes = senseAt?.tree?.find(x => x.rank === 1)?.grants || "";
+    const senseSaid = senseDoes ? `<strong>${esc(senseAt.name)}</strong>: ${esc(playerText(senseDoes))}` : "";
+    const listOpen = document.getElementById("ab-list")?.open ?? !suggestions.length;
     chrome(`<div class="screen">
       <h2>What have you learned?</h2>
       <p class="hint" style="margin-bottom:10px">Choose <strong>${maxAbilities()}</strong>. Nothing is barred. Your own people, their kin and the Valley's folk arts are the near ground. Anything further is a <em>reach</em>, and it is yours to take. The people opposite yours (your <strong>antipode</strong>) are the furthest reach of all.</p>
       ${grantIds.length ? `<div class="sys-group"><div class="sys-label">Yours by right of being ${esc(traditionLabel(state.domains?.primary || state.nativeTradition || state.origin))}</div>
         <p class="hint" style="margin:0 0 6px">Already yours — you don't spend a pick on these.</p>
         ${sense1104.pool.length > 1 ? `<p class="hint" style="margin:0 0 4px"><strong>Your sense</strong>: how you take in the world, one of ${esc(sense1104.domain)}'s ways of perceiving.${sense1104.own ? " Your people's own is chosen to start; take another if it suits you better." : " Your people have none of their own, so choose one."} It costs energy to use, like any craft.</p>
-        <div class="opt-row" style="margin-bottom:6px">${sense1104.pool.map(id => { const g = fullCatalog()[id]; return g ? `<button class="opt ${state.senseChoice === id ? "selected" : ""}" data-sense="${esc(id)}" title="${abTitle(g)}">${esc(g.name)}${id === sense1104.own ? ` <span class="hint" style="opacity:.75">(your people's)</span>` : ""}</button>` : ""; }).join("")}</div>` : ""}
+        <div class="opt-row" style="margin-bottom:6px">${sense1104.pool.map(id => { const g = fullCatalog()[id]; return g ? `<button class="opt ${state.senseChoice === id ? "selected" : ""}" aria-pressed="${state.senseChoice === id}" data-sense="${esc(id)}" title="${abTitle(g)}">${esc(g.name)}${id === sense1104.own ? ` <span class="hint">(your people's)</span>` : ""}</button>` : ""; }).join("")}</div>${senseSaid ? `<p class="hint" style="margin:0 0 8px">${senseSaid}</p>` : ""}` : ""}
         <div class="opt-row">${grantIds.filter(id => !(sense1104.pool.length > 1 && id === state.senseChoice)).map(id => { const g = fullCatalog()[id]; return g ? `<span class="opt" style="opacity:.6;cursor:default;border-style:dashed" title="${abTitle(g)}">✓ ${esc(g.name)}</span>` : ""; }).join("")}</div></div>` : ""}
       ${archetypes.length ? `<div class="sys-group"><div class="sys-label">A shape to start from — optional, a lens not a class</div>
-        <div class="opt-row">${archetypes.map(a => `<button class="opt ${state.archetype === a.archetype ? "selected" : ""}" data-arch="${esc(a.archetype)}" title="${esc(a.whatItIsHere)}">${esc(a.archetype)}</button>`).join("")}</div>
+        <div class="opt-row">${archetypes.map(a => `<button class="opt ${state.archetype === a.archetype ? "selected" : ""}" aria-pressed="${state.archetype === a.archetype}" data-arch="${esc(a.archetype)}" title="${esc(a.whatItIsHere)}">${esc(a.archetype)}</button>`).join("")}</div>
         ${selectedArch ? `<p class="hint" style="margin-top:6px">${esc(selectedArch.whatItIsHere)} <em>${esc(selectedArch.signature)}</em> The suggestions below lean toward this shape now — change any, or click ${esc(selectedArch.archetype)} again to clear.</p>` : `<p class="hint" style="margin-top:4px">Pick a shape — Magus, Shadow, Seer, Warden… — to see a build lean your way, or ignore it and choose freely.</p>`}</div>` : ""}
       ${suggestions.length ? `<div class="sys-group"><div class="sys-label">Suggested for you</div>
-        <div class="opt-row" style="flex-direction:column;align-items:stretch;gap:6px">${suggestions.map(s => { const a = abById[s.abilityId]; return a ? abBtn(a, "", ` <span class="hint" style="opacity:.75">— ${esc(s.why)}</span>`) : ""; }).join("")}</div></div>` : ""}
+        <div class="opt-row" style="flex-direction:column;align-items:stretch;gap:6px">${suggestions.map(s => { const a = abById[s.abilityId]; return a ? abBtn(a, "", ` <span class="hint">— ${esc(s.why)}</span>`) : ""; }).join("")}</div></div>` : ""}
       ${CONTENT.traditionIndex ? `<div class="sys-group" style="margin-top:10px"><div class="sys-label">Your wheel — this is your skill tree, and it is the one you will use all game</div>
         <p class="hint" style="margin:0 0 4px">Each people has a line of crafts, and the last on it is their highest (the capstone). The peoples <strong>beside yours</strong> are your kin. The <strong>folk</strong> crafts sit at the centre, open to all. <strong>Hollow, on a dotted line,</strong> are the people most unlike yours (your antipode). They stay outside your three, and their crafts come hardest to you. Bright ones are yours to take now (<strong>${maxAbilities() - state.abilities.length}</strong> left). Faint ones are earned in play, never bought.</p>
         <div class="graph-wrap create-wheel-wrap">${creationWheelSvg(state, grantSet, state.abilities)}</div></div>` : ""}
-      <details ${suggestions.length ? "" : "open"} style="margin-top:4px">
+      <details id="ab-list" ${listOpen ? "open" : ""} style="margin-top:4px">
         <summary style="cursor:pointer;color:var(--muted,#9aa2ad);padding:6px 0">…or as a list — see all crafts your domains open (${choosable.length})</summary>
         ${Object.keys(byTrad).sort((a, b) => traditionLabel(a).localeCompare(traditionLabel(b))).map(t => `
           <div class="sys-group"><div class="sys-label">${esc(traditionLabel(t))}</div>
@@ -12207,6 +12211,11 @@ function renderCreate() {
         <button class="btn" id="ab-done" ${state.abilities.length === maxAbilities() || !choosable.length ? "" : "disabled"}>Next: your companion</button>
       </div>
     </div>`);
+    // Aevi's F425: a pick draws the step again; the keyboard goes back to the same button (a craft can be both suggested and listed)
+    const placeOf = (from, attr) => {
+      const same = () => [...app.querySelectorAll(`[${attr}]`)].filter(x => x.getAttribute(attr) === from.getAttribute(attr)), at = same().indexOf(from);
+      return () => { const now = same(); (now[at] || now[0])?.focus?.({ preventScroll: true }); };
+    };
     // ⚠️ ONE TOGGLE, TWO SURFACES. The wheel and the list must not each own a copy of "picking" - the
     // second copy is where the max-picks bound gets forgotten on one of them.
     const togglePick = (id) => {
@@ -12214,13 +12223,14 @@ function renderCreate() {
       else if (state.abilities.length < maxAbilities()) state.abilities.push(id);
       renderAbilityStep();
     };
-    for (const b of app.querySelectorAll("[data-ab]")) b.onclick = () => togglePick(b.dataset.ab);
+    for (const b of app.querySelectorAll("[data-ab]")) b.onclick = () => { const back = placeOf(b, "data-ab"); togglePick(b.dataset.ab); back(); };
     for (const g of app.querySelectorAll("[data-cwnode]")) g.onclick = () => togglePick(g.dataset.cwnode);
-    for (const b of app.querySelectorAll("[data-sense]")) b.onclick = () => { state.senseChoice = b.dataset.sense; renderAbilityStep(); };   // CCODE-1104
+    for (const b of app.querySelectorAll("[data-sense]")) b.onclick = () => { const back = placeOf(b, "data-sense"); state.senseChoice = b.dataset.sense; renderAbilityStep(); back(); };   // CCODE-1104
     // SNG-192 §4: the archetype lens toggles — it biases the suggestions, never touches the picks (never locks).
     for (const b of app.querySelectorAll("[data-arch]")) b.onclick = () => {
+      const back = placeOf(b, "data-arch");
       state.archetype = (state.archetype === b.dataset.arch) ? null : b.dataset.arch;
-      renderAbilityStep();
+      renderAbilityStep(); back();
     };
     document.getElementById("ab-back").onclick = () => renderDomainStep();
     document.getElementById("ab-done").onclick = () => renderCompanionStep();
@@ -15076,7 +15086,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       }
     }
   }
-  for (const item of d.inventoryRemove || []) { const nm = typeof item === "string" ? item : item?.name; removeItem(character, nm); if (nm) _invNotes.push(`− ${nm} — taken from you.`); }
+  for (const item of d.inventoryRemove || []) { const nm = typeof item === "string" ? item : item?.name; removeItem(character, nm); if (nm) _invNotes.push(`− ${nm} — out of your pack.`); }
   // ⛔ CCODE-973 (Aevi's P166, F393): FOOD EATEN IN THE STORY LEAVES THE PACK, and does what eating it does. A bag of several days gives up one (CCODE-969).
   if (!ask) for (const it of eatenInStory({ act: playerWords || "", narration: turn.narration || "", inventory: character.inventory || [], removed: d.inventoryRemove || [] })) {
     const nm = it.customName || it.name, day = eatADayFrom(character, it, CONTENT.rules, CONTENT.items || {}), fx = day ? day.fx : consumeItem(character, it.name);
@@ -18263,7 +18273,8 @@ function auraHereHtml998(srcId) {
     const x = auraCtx998(), src = x.sources.find(s => s.id === srcId); if (!src) return "";
     const crafts = (character.abilities || []).map(a => fullCatalog()[a?.abilityId || a?.id]).filter(Boolean);
     const party = myGroup1100(), moved = party.length > 1 ? othersMoved(src, x.sources, party, character.id, fullCatalog(), { ground: x.ground, dials: x.dials }) : [];   // ⛔ CCODE-1100 (§6.4)
-    return `<div class="aura-here hint" style="text-transform:none">${esc(hereSaidWith(auraHere(src, crafts, character, x.sources, x), moved))}</div>`;
+    const said = esc(hereSaidWith(auraHere(src, crafts, character, x.sources, x), moved));   // Aevi's F422: stilled, it's what waking it would do, not what it is doing
+    return `<div class="aura-here hint" style="text-transform:none">${src.on ? said : said.replace(/^Here: (?:it )?/, "Stilled. Awake here, it ")}</div>`;
   } catch (err) { console.warn("[aura]", err?.message); return ""; }
 }
 /** A tap writes the record the switches write, and the odds redraw. */

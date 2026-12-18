@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 13,
-  "xp": 1286,
+  "xp": 1299,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -124,8 +124,8 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.024530831104728604,
-    "falsehood_truth": 0.28432728415303005,
+    "emotional_logical": -0.03830428954949217,
+    "falsehood_truth": 0.2901109199453786,
     "concrete_abstract": 0.06651035915959475,
     "death_life": 0.08443504855390532,
     "violence_peace": 0.05984631282275391,
@@ -354,76 +354,158 @@
         "narration": "You tear a heel off the loaf and chew it slowly, eyes on the float-lines. Warm crumb, a little salt, the sound of your own jaw louder than you'd like. By the door Dorrin eats standing, her gaze going to the back room and away again. Marrow shifts on the rafter and settles. The rain ticks off the eaves.\n\nThe curtain stays where it is for a long while. Then it moves: a hand's width becomes an arm's, and Merrin steps through, a thin woman in a wool shawl, her head tilted a little to one side, the way people carry it who have learned to listen with the whole body. She goes past you to the stove and rests two fingers on the folded black net, tracing the new cord to where the old one ends. Her mouth tightens, then eases.\n\nShe turns toward the sound of your chewing and says, loudly and flat, the way the half-deaf do, \"Which of you tied the cord the old way?\" Dorrin has stopped eating. You swallow, and you are the only one who can answer.",
         "at": "2026-12-18T08:24:27.946Z",
         "day": 12
+      },
+      {
+        "player": "I turn my face to her so she can see my mouth, and say it loud and slow. \"I did. The old cord went left over right, so I went with it. I'm Maren. I came about the thin place, and you needn't give me a word of it. The net wanted mending either way.\"",
+        "summary": "Maren answered Merrin Tallow's question face-on and plainly, naming herself and her errand while freeing Merrin of any obligation to speak of the thin place; Merrin sat and asked to hear her name again.",
+        "narration": "You turn on the stool until the lamp lights your mouth and Merrin's face is square to you, and you say it loud and slow, each word given its full shape. \"I did. The old cord went left over right, so I went with it. I'm Maren. I came about the thin place, and you needn't give me a word of it. The net wanted mending either way.\"\n\nMerrin's eyes stay on your lips until the last word is done. Her two fingers, still on the black cord, press once and lift away. She breathes out through her nose, long, and her shoulders come down from somewhere near her ears. \"Left over right,\" she says, too loudly, in the flat voice of someone who can't hear herself. \"Nobody has tied it that way for me since the Halls.\" She finds the stool by the stove with the back of her knee and sits, never taking her gaze from your mouth. \"Say the rest slow again. The name. I lose names.\"\n\nBy the door, Dorrin has gone very still, the shuttle hanging from her fist. On the rafter above the float-lines, Marrow shifts its feet and says nothing. The rain ticks off the eaves. Merrin waits for your name with her hands open in her lap, and she is not asking you to leave.",
+        "degree": "crit_success",
+        "at": "2026-12-18T08:25:07.193Z",
+        "day": 12,
+        "names": [
+          {
+            "k": "p",
+            "id": "merrin-tallows-sister",
+            "name": "Dorrin Tallow Haske",
+            "said": "Dorrin",
+            "card": "npc"
+          },
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You tear a heel off the loaf and chew it slowly, eyes on the float-lines. Warm crumb, a little salt, the sound of your own jaw louder than you'd like. By the door Dorrin eats standing, her gaze going to the back room and away again. Marrow shifts on the rafter and settles. The rain ticks off the eaves.\n\nThe curtain stays where it is for a long while. Then it moves: a hand's width becomes an arm's, and Merrin steps through, a thin woman in a wool shawl, her head tilted a little to one side, the way people carry it who have learned to listen with the whole body. She goes past you to the stove and rests two fingers on the folded black net, tracing the new cord to where the old one ends. Her mouth tightens, then eases.\n\nShe turns toward the sound of your chewing and says, loudly and flat, the way the half-deaf do, \"Which of you tied the cord the old way?\" Dorrin has stopped eating. You swallow, and you are the only one who can answer.",
-      "sceneSummary": "Maren ate bread in silence among the float-lines; Merrin Tallow came out of the back room, found the mended net, and asked who tied the cord the old way.",
+      "narration": "You turn on the stool until the lamp lights your mouth and Merrin's face is square to you, and you say it loud and slow, each word given its full shape. \"I did. The old cord went left over right, so I went with it. I'm Maren. I came about the thin place, and you needn't give me a word of it. The net wanted mending either way.\"\n\nMerrin's eyes stay on your lips until the last word is done. Her two fingers, still on the black cord, press once and lift away. She breathes out through her nose, long, and her shoulders come down from somewhere near her ears. \"Left over right,\" she says, too loudly, in the flat voice of someone who can't hear herself. \"Nobody has tied it that way for me since the Halls.\" She finds the stool by the stove with the back of her knee and sits, never taking her gaze from your mouth. \"Say the rest slow again. The name. I lose names.\"\n\nBy the door, Dorrin has gone very still, the shuttle hanging from her fist. On the rafter above the float-lines, Marrow shifts its feet and says nothing. The rain ticks off the eaves. Merrin waits for your name with her hands open in her lap, and she is not asking you to leave.",
+      "sceneSummary": "Maren answered Merrin Tallow's question face-on and plainly, naming herself and her errand while freeing Merrin of any obligation to speak of the thin place; Merrin sat and asked to hear her name again.",
       "choices": [
         {
-          "label": "Say it plainly: you did, and you tied it the way the old cord ran because you could read it",
+          "label": "Say your name again, slow and square to her face, and then wait",
           "attribute": "social",
           "subAttribute": "rapport",
-          "difficulty": "easy",
+          "axes": {
+            "violence_peace": 0.3
+          },
+          "difficulty": "very easy",
+          "against": null,
           "intentTags": [
             "comfort",
             "careful"
           ],
-          "trivial": false,
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Offer her the other loaf, and ask nothing: let the answer be the bread and the mended net",
+          "label": "Ask Merrin what the quiet after was like, the quiet she told the Halls about",
           "attribute": "social",
           "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "hard",
+          "against": "merrin-tallow",
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
+          "craftOff": "the_true_feeling",
+          "_n": 1
+        },
+        {
+          "label": "Offer Merrin the second loaf's heel and sit with her through the quiet; ask nothing more this morning",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": 0.4
+          },
           "difficulty": "easy",
+          "against": null,
           "intentTags": [
             "comfort",
             "help"
           ],
-          "trivial": true,
-          "_n": 1
-        },
-        {
-          "label": "Tell her you came about the thin place and what it cost the one who spoke through it, and that she may refuse you",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "difficulty": "hard",
-          "intentTags": [
-            "negotiate",
-            "careful"
-          ],
           "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": false,
+          "emergenceId": null,
+          "craftOff": "steady_soul",
           "_n": 2
         },
         {
-          "label": "Ask Marrow to tell her, in its few words, that you are leaving for the Grief House at first light",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "difficulty": "easy",
+          "label": "Tell Merrin you leave for the Grief House soon, and ask whether she ever heard it named",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "against": null,
           "intentTags": [
-            "help"
+            "study",
+            "persuade"
           ],
-          "trivial": true,
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "ownWork": null,
+          "encounterId": null,
+          "doneBy": null,
+          "askInDoubt": true,
+          "emergenceId": null,
           "_n": 3
         }
       ],
       "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 5
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-thin-door-answers",
+          "note": "Maren answered Merrin Tallow face-on, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear her name again."
+        }
+      ],
+      "stageOps": [],
       "scene": {
-        "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles in Wellspring, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread.",
+        "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles in Wellspring, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread. Maren sits on a stool turned to face Merrin so the lamp lights her mouth.",
         "room": "The Net-Lofts",
         "npcsPresent": [
           {
-            "name": "Dorrin Tallow Haske",
-            "state": "standing by the door, bread forgotten in her hand, watching her sister"
+            "name": "Merrin Tallow",
+            "state": "seated on the stool by the stove, eyes fixed on Maren's mouth, hands open in her lap, waiting to hear Maren's name again"
           },
           {
-            "name": "Merrin Tallow",
-            "state": "at the stove with two fingers on the mended net, head tilted to listen, waiting for an answer"
+            "name": "Dorrin Tallow Haske",
+            "state": "standing still by the door, shuttle hanging from her fist, watching her sister"
           },
           {
             "name": "Marrow",
-            "state": "perched on a rafter above the float-lines, watching"
+            "state": "perched on a rafter above the float-lines, silent"
           }
         ],
         "objects": [
@@ -433,7 +515,7 @@
           "low lamp"
         ],
         "threads": [
-          "Merrin has asked who tied the cord the old way and is waiting to be answered",
+          "Merrin has asked to hear Maren's name again, slowly, and is waiting",
           "The grey mare is still at the horse yard waiting to be saddled at first light and returned",
           "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find"
         ]
@@ -441,69 +523,100 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "merrin-tallows-sister",
-          "here": true,
-          "note": "Stood silent while Maren ate, then came to the stove, found the mended net and asked aloud who tied the cord the old way.",
-          "relationshipWhy": null
-        },
-        {
-          "op": "meet",
           "npcId": "merrin-tallow",
           "here": true,
-          "name": "Merrin Tallow",
-          "role": "former door-keeper of the Halls of Wellspring",
-          "age": 55,
-          "sex": "female",
-          "gender": "woman",
-          "pronouns": "she/her",
-          "description": "A thin woman in a wool shawl who carries her head tilted to one side, listening with her whole body."
+          "note": "Maren faced her, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear the name again.",
+          "learned": [
+            "Maren's net is tied left over right in the old way and she did it on purpose",
+            "Maren came about the thin place but asked nothing of her"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "to be met as a person and not as a voice or a door",
+            "did": "you turned your face so she could read your mouth, spoke slow and plain, and told her she owed you nothing"
+          }
+        },
+        {
+          "op": "update",
+          "npcId": "merrin-tallows-sister",
+          "here": true,
+          "note": "Went still by the door as Maren answered her sister face-on and Merrin sat to listen."
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Watched from the rafter and kept silent."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Merrin Tallow came out of the back room at dawn, found the mended net by the stove and asked aloud who tied the cord the old way.",
-          "by": "Merrin Tallow",
-          "to": "Maren Tollaway",
+          "text": "Maren told Merrin Tallow, face-on and slowly, that she tied the net's old cord left over right on purpose, that her name is Maren, that she came about the thin place, and that Merrin owes her no word of it. Merrin sat and asked to hear her name again.",
+          "by": "Maren Tollaway",
+          "to": "Merrin Tallow",
           "at": "The Net-Lofts"
         },
         {
-          "op": "came",
-          "id": "due-22",
-          "kept": "kept",
-          "how": "Maren slept beside the mare and rose to see to her at first light."
+          "op": "add",
+          "text": "Merrin Tallow reads lips and relies on being faced to follow speech; she says nobody has tied the cord left over right for her since the Halls.",
+          "by": "Merrin Tallow",
+          "to": "Maren Tollaway",
+          "at": "The Net-Lofts"
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "clue",
+          "id": "m103",
+          "clue": 1
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet breakfast in the loft"
+        "why": "a short exchange"
       },
       "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "merrin-tallows-sister",
+          "name": "Dorrin Tallow Haske",
+          "said": "Dorrin",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
+        }
+      ],
       "_order": "scene",
       "_tags": {
-        "tagged": 0,
-        "said": 1,
+        "tagged": 2,
+        "said": 3,
         "bare": [
-          "Dorrin"
+          "Maren"
         ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles in Wellspring, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread.",
+      "setting": "Net-loft above the fishers' net-shed, up the east stair past the tar kettles in Wellspring, at dawn. A low lamp, float-lines hanging from the rafters, rain dripping off the eaves, the smell of tar and warm bread. Maren sits on a stool turned to face Merrin so the lamp lights her mouth.",
       "room": "The Net-Lofts",
       "npcsPresent": [
         {
-          "name": "Dorrin Tallow Haske",
-          "state": "standing by the door, bread forgotten in her hand, watching her sister"
+          "name": "Merrin Tallow",
+          "state": "seated on the stool by the stove, eyes fixed on Maren's mouth, hands open in her lap, waiting to hear Maren's name again"
         },
         {
-          "name": "Merrin Tallow",
-          "state": "at the stove with two fingers on the mended net, head tilted to listen, waiting for an answer"
+          "name": "Dorrin Tallow Haske",
+          "state": "standing still by the door, shuttle hanging from her fist, watching her sister"
         },
         {
           "name": "Marrow",
-          "state": "perched on a rafter above the float-lines, watching"
+          "state": "perched on a rafter above the float-lines, silent"
         }
       ],
       "objects": [
@@ -513,12 +626,12 @@
         "low lamp"
       ],
       "threads": [
-        "Merrin has asked who tied the cord the old way and is waiting to be answered",
+        "Merrin has asked to hear Maren's name again, slowly, and is waiting",
         "The grey mare is still at the horse yard waiting to be saddled at first light and returned",
         "The strand road to the Grief House, nineteen days along the coast, with the cairn above the second river-mouth to find"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-net-lofts",
       "name": "The Net-Lofts",
@@ -530,7 +643,7 @@
     "day": 12,
     "hour": 7,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -881,7 +994,8 @@
         "Learned that Merrin Tallow, the Halls' earlier door-keeper who spoke through the thin place, is still living in her sister's net-loft in the fishers' quarter, and that she avoids anyone who comes asking for a voice.",
         "Maren found Merrin Tallow in her sister's net-loft and sat mending net in the same room, asking nothing of her.",
         "Maren mended net beside Merrin Tallow all afternoon, asking nothing, and left without a word; Merrin's hearing turned toward her work.",
-        "Maren returned to Merrin Tallow's loft with bread, asking nothing; Merrin drew the curtain and let herself be seen."
+        "Maren returned to Merrin Tallow's loft with bread, asking nothing; Merrin drew the curtain and let herself be seen.",
+        "Maren answered Merrin Tallow face-on, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear her name again."
       ],
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
@@ -2420,12 +2534,16 @@
         "[d11] named in a telling",
         "[d11] Let Maren in when she asked for net to mend and nothing else; set a bowl of broth by her knee.",
         "[d12] Drew the curtain back and looked at Maren and the folded net without speaking.",
-        "[d12] Stood silent while Maren ate, then came to the stove, found the mended net and asked aloud who tied the cord the old way."
+        "[d12] Stood silent while Maren ate, then came to the stove, found the mended net and asked aloud who tied the cord the old way.",
+        "[d12] Maren faced her, named herself and her errand, and released her from any duty to speak of the thin place; Merrin sat and asked to hear the name again.",
+        "[d12] Went still by the door as Maren answered her sister face-on and Merrin sat to listen."
       ],
       "knownFacts": [
         "Guards Merrin from anyone coming for a voice",
         "Judges a visitor by what they ask for",
-        "Merrin knows the net by the stove was mended by someone who asked her for nothing"
+        "Merrin knows the net by the stove was mended by someone who asked her for nothing",
+        "Maren's net is tied left over right in the old way and she did it on purpose",
+        "Maren came about the thin place but asked nothing of her"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -2441,7 +2559,7 @@
         "locationId": "gen-the-far-landing-of-the-chain-ferry",
         "day": 12
       },
-      "met": 4,
+      "met": 6,
       "regard": {
         "days": [
           11,
@@ -5378,7 +5496,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 19,
+    "turnsSinceOffer": 20,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -11968,18 +12086,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 18.786409621906405,
-    "risky": 0.523301423674816,
-    "social": 35.413942021850026,
-    "cautious": 13.636955952159934,
-    "strategic": 3.4004429163059533,
-    "generous": 16.04543099722416,
-    "craft": 1.279671193088629,
-    "carousing": 0.01925053190399339,
-    "patient": 1.6517516562231889,
-    "devotion": 0.059070525101274494,
-    "amorous": 0.36541319060361743,
-    "physical": 0.060188336802717825
+    "cerebral": 18.316749381358743,
+    "risky": 0.5102188880829456,
+    "social": 37.52859347130377,
+    "cautious": 13.296032053355935,
+    "strategic": 3.3154318433983043,
+    "generous": 15.644295222293554,
+    "craft": 1.2476794132614133,
+    "carousing": 0.018769268606393552,
+    "patient": 1.610457864817609,
+    "devotion": 0.05759376197374263,
+    "amorous": 0.35627786083852697,
+    "physical": 0.05868362838264988
   },
   "aptitudes": [
     "silver_tongue",
@@ -11991,7 +12109,7 @@
     "stalwart",
     "peacemaker"
   ],
-  "actionCount": 244,
+  "actionCount": 245,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12277,8 +12395,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797582271943,
-  "rev": 1105,
+  "updatedAt": 1797582307193,
+  "rev": 1106,
   "corrections": [
     {
       "kind": "purse",
@@ -15978,6 +16096,46 @@
         "merrin-tallows-sister",
         "marrow"
       ]
+    },
+    {
+      "id": "f234",
+      "text": "Maren told Merrin Tallow, face-on and slowly, that she tied the net's old cord left over right on purpose, that her name is Maren, that she came about the thin place, and that Merrin owes her no word of it. Merrin sat and asked to hear her name again.",
+      "day": 12,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Merrin Tallow",
+      "at": "The Net-Lofts",
+      "saw": [
+        "merrin-tallows-sister",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f235",
+      "text": "Merrin Tallow reads lips and relies on being faced to follow speech; she says nobody has tied the cord left over right for her since the Halls.",
+      "day": 12,
+      "subjectId": null,
+      "by": "Merrin Tallow",
+      "to": "Maren Tollaway",
+      "at": "The Net-Lofts",
+      "saw": [
+        "merrin-tallows-sister",
+        "marrow"
+      ]
+    },
+    {
+      "id": "claim-20",
+      "text": "Nobody has tied the cord left over right for her since the Halls.",
+      "day": 12,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "merrin-tallows-sister",
+      "saidByName": "Dorrin Tallow Haske",
+      "status": "open",
+      "at": "The Net-Lofts, The Far Landing Of The Chain Ferry",
+      "heard": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -16781,13 +16939,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-18T04:23:46.013Z",
-      "lastAt": "2026-12-18T08:24:27.719Z",
+      "lastAt": "2026-12-18T08:25:06.962Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 11
+      "beats": 12
     }
   ],
-  "_sincePair": 51,
+  "_sincePair": 52,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -16796,22 +16954,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Stand at the rail beside Marrow and watch the near landing come up, thinking over the strand road ahead",
-      "summary": "Maren crosses back on the chain ferry with Aubade and the mare, thinking over the strand road, and lands on the Wellspring side.",
-      "narration": "The flat grinds out from under the lee of the far landing and the chain sings through its guides. The tide is shoving at the hull from upstream, so Aubade leans his weight on the winch-bar and the deck tilts a hand's width toward the sea. You stand at the rail with the mare's rope looped twice round your wrist. Marrow has walked down your arm to the rail itself and sits with its feathers flattened against the spray, eye on the strand road where it bends away along the shingle beyond Wellspring's last pilings.\n\nYou turn the road over. The Halls' record says the sea stays on the left hand the whole way, and that the old tide-warden did not cut across where the track meets the water. Nineteen days to the Grief House, near four weeks there and back, and you will be doing it on a hired mare with ten days' provisions in the pack. \"Soon,\" Marrow says, so low it is almost the chain's noise. You do not remark on it, and it does not look at you.\n\nAubade says nothing until the near apron is a stone's throw off and the water has gone from grey-green to brown. \"Past the bend you'll want the mare on the landward side of you,\" he says, eyes on the chain. \"Spray cuts a horse's patience quicker than a rider's.\" Then the flat bumps the apron and he drops the ramp. The mare is already scrabbling for the planks.\n\nAubade holds the ramp steady with his boot while you lead her up onto the wet stone of the Wellspring side, the Brine Stair tide-lights still lit above the quarter.",
-      "at": "2026-12-17T12:28:00.933Z",
-      "day": 11,
-      "names": [
-        {
-          "k": "p",
-          "id": "aubade-rondel-ferryman",
-          "name": "Aubade Rondel",
-          "said": "Aubade",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I go up and find Verity. \"Wenna has it now. She counted the tides on her fingers, and she didn't ask me what you told him. She says come over yourself, and soon. The lamp will be lit.\" Then I ask her if she wants somebody beside her on the way down.",
       "summary": "Maren gave Verity Rook Wenna's words at the Halls' arcade, and Verity asked her to walk her down to the chain ferry.",
@@ -16959,20 +17101,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 246,
-    "choices": 245,
-    "characterDeltas": 212,
-    "scene": 245,
-    "npcUpdates": 215,
+    "sceneSummary": 247,
+    "choices": 246,
+    "characterDeltas": 213,
+    "scene": 246,
+    "npcUpdates": 216,
     "codexUpdates": 116,
     "placeUpdates": 54,
-    "timeOps": 217,
-    "sceneEnded": 219,
-    "questUpdates": 88,
+    "timeOps": 218,
+    "sceneEnded": 220,
+    "questUpdates": 89,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 194,
+    "factUpdates": 195,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -16981,21 +17123,21 @@
     "moveTo": 37,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 199,
+    "_tags": 200,
     "ledgerEvents": 7,
     "_beats": 21,
-    "_order": 195,
-    "names": 151,
+    "_order": 196,
+    "names": 152,
     "debtOps": 1,
-    "threadOps": 40,
-    "_suggest": 33,
+    "threadOps": 41,
+    "_suggest": 34,
     "gambitApt": 2,
     "deeds": 4,
     "offer": 2,
     "narration_full": 1,
     "_drains": 2
   },
-  "_opTurns": 246,
+  "_opTurns": 247,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-18T04:23:46.832Z",
@@ -17105,13 +17247,13 @@
     ]
   },
   "skillUses": {
-    "persuade": 58,
+    "persuade": 59,
     "careful": 111,
     "study": 78,
     "scout": 25,
     "travel": 58,
     "help": 50,
-    "rapport": 36,
+    "rapport": 37,
     "craft": 6,
     "plan": 20,
     "obey": 1,
@@ -17128,7 +17270,7 @@
     "analyze": 10,
     "sustain": 5,
     "endure": 3,
-    "comfort": 38,
+    "comfort": 39,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -17491,7 +17633,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 249,
+    "read": 250,
     "found": 2,
     "last": [
       {
@@ -17796,23 +17938,23 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 226,
-    "choices": 853,
-    "fitting": 559,
-    "hardestFits": 182,
-    "hard": 183,
-    "withCompany": 226,
+    "turns": 227,
+    "choices": 857,
+    "fitting": 562,
+    "hardestFits": 183,
+    "hard": 184,
+    "withCompany": 227,
     "theirs": 52,
     "reach": 6,
-    "against": 7,
-    "craftOff": 12,
-    "listsAgainst": 7
+    "against": 8,
+    "craftOff": 14,
+    "listsAgainst": 8
   },
   "_choiceLed": [
-    "stone_read",
+    "",
     "",
     ""
   ],
@@ -19951,11 +20093,6 @@
   "_nameTags": [
     {
       "tagged": 3,
-      "said": 3,
-      "bad": 0
-    },
-    {
-      "tagged": 3,
       "said": 4,
       "bad": 0,
       "bare": [
@@ -20246,6 +20383,14 @@
       "bare": [
         "Dorrin"
       ]
+    },
+    {
+      "tagged": 2,
+      "said": 3,
+      "bad": 0,
+      "bare": [
+        "Maren"
+      ]
     }
   ],
   "_orderTrial": {
@@ -20282,13 +20427,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 31,
-        "costed": 31,
-        "plain": 252003,
+        "turns": 32,
+        "costed": 32,
+        "plain": 262248,
         "kept": 808981,
         "checked": 30,
-        "read": 1839318,
-        "midCosted": 23,
+        "read": 1923371,
+        "midCosted": 24,
         "money": 1,
         "midKept": 123283
       }
@@ -23395,7 +23540,7 @@
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "room": "The Net-Lofts",
-      "on": true,
+      "on": false,
       "seen": 12,
       "is": "mystery",
       "answer": "Maren mended the black cord net the old way, the way Ysenkar's hands were taught, tying the final cord shut without a loose end. Merrin hears the cord-tying's rhythm in the mend and recognizes her own mother's habit, asking who tied it because she needs to know the mender still carries the old craft. Merrin wants to know whether the old knotting still lives on in someone's hands, since her hearing failed and she has lost her place in the craft.",
@@ -23427,11 +23572,24 @@
       ],
       "since": 12,
       "filed": 61
+    },
+    {
+      "id": "m104",
+      "ask": "Merrin has asked to hear Maren's name again, slowly, and is waiting",
+      "asks": [
+        "Merrin has asked to hear Maren's name again, slowly, and is waiting"
+      ],
+      "day": 12,
+      "beats": 0,
+      "at": "gen-the-far-landing-of-the-chain-ferry",
+      "room": "The Net-Lofts",
+      "on": true,
+      "seen": 12
     }
   ],
-  "_caseNo": 103,
+  "_caseNo": 104,
   "_wordsTold": {
-    "tellings": 195,
+    "tellings": 196,
     "said": 10,
     "bare": 10,
     "words": {
@@ -23619,7 +23777,7 @@
     "mood": 12,
     "same": 15,
     "clues": 30,
-    "loose": 3,
+    "loose": 4,
     "answered": 25,
     "letGo": 3,
     "left": 0,
@@ -23996,11 +24154,11 @@
     },
     "unasked": 4
   },
-  "syncedAt": 1797582227342,
+  "syncedAt": 1797582271943,
   "_opLedger": {
     "threadOps": {
       "applied": 45,
-      "rejected": 3,
+      "rejected": 4,
       "lastWhy": "rejected-not-shown"
     },
     "moveTo": {
@@ -24028,7 +24186,7 @@
         "n": 1
       }
     },
-    "n": 186,
+    "n": 187,
     "since": "2026-12-14T22:54:44.107Z",
     "beats": 190,
     "asked": 184,
@@ -24697,11 +24855,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 0
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 3,
       "odd": [
         "the ferry landing",
@@ -24792,6 +24945,14 @@
       "fixed": 1,
       "flag": 0,
       "put": [
+        "Wellspring"
+      ]
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
         "Wellspring"
       ]
     },
@@ -24917,7 +25078,7 @@
       }
     }
   },
-  "_lastToldAt": 1797582267554,
+  "_lastToldAt": 1797582306795,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -24937,7 +25098,7 @@
   "hungers": {},
   "hungersReadDay": 171,
   "plotBoard": {
-    "beat": 11,
+    "beat": 12,
     "seen": {
       "arc:maren-tollaway_2_personal_arc": {
         "sig": "q1|1",
@@ -25003,6 +25164,11 @@
         "sig": "c0",
         "at": 1,
         "from": 1
+      },
+      "thread:m103": {
+        "sig": "c0",
+        "at": 12,
+        "from": 12
       }
     },
     "swirl": {
@@ -25068,12 +25234,16 @@
       {
         "at": 11,
         "w": "finish (small)"
+      },
+      {
+        "at": 12,
+        "w": "landing (small)"
       }
     ],
     "moved": [
-      "came: due-22"
+      "opened: Merrin has asked who tied the cord the old way and is waiting to be answered"
     ],
-    "at": "2026-12-18T08:24:27.945Z",
+    "at": "2026-12-18T08:25:07.191Z",
     "ledger": [
       {
         "at": 4,
@@ -25090,7 +25260,7 @@
       "what": "Maren Tollaway kept their word: Maren watered and fed the grey mare at the horse yard and slept in the straw beside her through the night, with Marrow…",
       "at": 11,
       "day": 12,
-      "told": false,
+      "told": true,
       "shown": true,
       "slotted": true
     }
@@ -25112,10 +25282,5 @@
     "name": "Wellspring",
     "days": 1.6
   },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  "_caseAside": "m103 clue 1 is still to be found: the telling said it wasn't so (\"Nobody has tied it that way for me since the Halls.\"). It is found when a telling shows it as it is, and not before."
 }

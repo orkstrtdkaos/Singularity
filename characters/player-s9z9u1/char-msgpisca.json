@@ -1426,7 +1426,8 @@
         "reads unseen forces by their patterns.": 170,
         "holds a steady watch while openly naming her worry": 171,
         "holds a steady watch under pressure.": 171,
-        "held the watch above while sending splarf down alone": 171
+        "held the watch above while sending splarf down alone": 171,
+        "reads a holding stillness by the weight behind it.": 171
       },
       "ownCrafts": {
         "own-held-stillness": {
@@ -1646,10 +1647,12 @@
         }
       ],
       "seenAs": {
-        "holds a steady watch under pressure.": "own-steady-watch"
+        "holds a steady watch under pressure.": "own-steady-watch",
+        "reads a holding stillness by the weight behind it.": "own-structure-reading"
       },
       "practised": {
-        "own-steady-watch": 1
+        "own-steady-watch": 1,
+        "own-structure-reading": 1
       }
     },
     "the-messenger": {
@@ -2077,6 +2080,18 @@
             "how": "you pushed Cevaine's steadiness through Boo, pressing toward the bend",
             "want": "For Boo to stop pressing toward the bend until I've decided whether he may pass",
             "from": "mind"
+          },
+          {
+            "day": 6,
+            "scene": "9:6",
+            "turn": 36,
+            "did": "crossed",
+            "by": 0,
+            "how": "you asked Cevaine to read what the stillness holds",
+            "want": "For Splarf to stop pushing and say plainly what they intend for Boo, so I can judge it without the bend being forced",
+            "from": "mind",
+            "took": "you are using Cevaine to pry my line open",
+            "held": "one scene cools them once"
           }
         ]
       },
@@ -14964,8 +14979,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797630637625,
-  "rev": 640,
+  "updatedAt": 1797630640889,
+  "rev": 643,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -19137,7 +19152,7 @@
         "costed": 25,
         "plain": 166813,
         "kept": 411812,
-        "checked": 24,
+        "checked": 25,
         "read": 1625508,
         "midCosted": 23,
         "midKept": 252813,
@@ -19163,15 +19178,15 @@
     },
     "n": 36,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 32,
-    "asked": 32,
+    "beats": 33,
+    "asked": 33,
     "failed": 0,
-    "ms": 46145,
-    "read": 48287,
-    "wrote": 2851,
+    "ms": 47889,
+    "read": 50282,
+    "wrote": 3025,
     "up": 0,
     "down": 3,
-    "held": 8,
+    "held": 9,
     "talk": 6,
     "moves": [
       {
@@ -19311,6 +19326,18 @@
         "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
         "from": "mind",
         "cost": "you spent her gift and her breath on this"
+      },
+      {
+        "day": 6,
+        "id": "threshold-keeper-root-hollow",
+        "name": "The Threshold-Keeper",
+        "was": -1,
+        "by": 0,
+        "now": -1,
+        "want": "For Splarf to stop pushing and say plainly what they intend for Boo, so I can judge it without the bend being forced",
+        "how": "you asked Cevaine to read what the stillness holds",
+        "held": "one scene cools them once",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -19388,6 +19415,13 @@
         "day": 6,
         "name": "The Threshold-Keeper",
         "by": "you asked it plainly what it needs, and kept still",
+        "why": "that was talk",
+        "mind": true
+      },
+      {
+        "day": 6,
+        "name": "Cevaine",
+        "by": "you asked her quietly what the stillness wants",
         "why": "that was talk",
         "mind": true
       }
@@ -20275,11 +20309,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 35,
+    "asked": 36,
     "failed": 0,
-    "ms": 44648,
-    "read": 118740,
-    "wrote": 1686,
+    "ms": 45680,
+    "read": 122707,
+    "wrote": 1704,
     "against": 0,
     "out": 1,
     "untold": 0,

@@ -28,6 +28,27 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q68 · 🎲 2026-12-18 · SIMULATOR, SECOND ROUND: DYING, BANDS AND HOLDINGS, AND THE PROMPT'S SIZE (Erik, 14:09). `po/REVIEW_aevi_sim_complex_20261218.md` §5 to §7
+
+Told Erik: 2026-12-18 15:3x, in chat: the prompt is 94% cached and cheap per turn, and the rules cut was never built; a dead player isn't told; band changes past two are dropped.
+Review: none (not a spec: a playtest by script, with questions for CCode)
+
+Erik, 14:09: "Try the dying things. And band and holdings things. Plus, why is the prompt so huge when we've done all that work on reducing it and caching things?!" [E]
+
+**The prompt [A]:** 260,455 characters on a telling; 245,848 of them in four cached blocks; 14,607 plain (45,014 on 12-16). The churn finder shows 0 marked characters rewritten on tellings 2 to 5. The rules block is 118,893 (115,777 on 12-16). The diet's §5 rules cut is the unbuilt part; is it queued anywhere?
+
+**Please say which are as designed:**
+- **K** No word on the player's screen, or in the character list, that the character is dead.
+- **L** A dead character acts, sleeps and regains health and energy.
+- **M** At the death, the fight's message says "incapacitated… return to the scene" and the changes block says "THE CHARACTER IS DEAD".
+- **N** `lethal: true, strike: true` on a `newEncounter` duel gives aggressor kind `_default`.
+- **O** The emergency banner stays a turn after the death.
+- **P** `strikeOps: killed` with no world strike changes nothing while the telling says she died. Likewise a telling's 200 harm is taken as 20 (that one I take to be the design).
+- **Q** `bandOps` past the second are dropped (`slice(0, 2)`) with no note to anybody.
+- **R** A band id that matches nothing is skipped with no note.
+
+The scripts are in `po/ref/sim_complex/` (`t7_*`, `t8_*`). `drive.py` gained `overrides`, which serves one content file changed, so a dial can be set for a test.
+
 ### Q67 · 🎲 2026-12-18 · THE GAME'S COMPLEX PATHS TRIED IN THE SIMULATOR (Erik, 13:29). `po/REVIEW_aevi_sim_complex_20261218.md`
 
 Told Erik: 2026-12-18 14:3x, in chat: what worked, and the findings below.

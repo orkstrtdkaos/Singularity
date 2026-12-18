@@ -49,3 +49,73 @@ Dying and the last gift; a mind held over the player; travel by road with its ev
 ## 4 · For CCode
 
 A to F are each a question before they are a defect: please say which are as designed. E and F are the two I'd expect Erik to care about most. The scripts rerun in one to five minutes each if a fix wants checking.
+
+---
+
+# Second round, the same afternoon: dying, bands and holdings, and why the prompt is so large
+
+Erik, 14:09: *"Try the dying things. And band and holdings things. Plus, why is the prompt so huge when we've done all that work on reducing it and caching things?!"* [E] (Game version 2.48.6.)
+
+## 5 · Why the prompt is huge
+
+**It is huge in characters and cheap per turn. The work you did is working. The part that would shrink it was never built.**
+
+Measured on one telling as Vell (260,455 characters, about 65,000 tokens):
+
+| Part | Characters | Cached | What it is |
+|---|---:|---|---|
+| The rules | 118,893 | yes, an hour | The same for every player and every turn |
+| More rules, by another name | 26,382 | yes | The peoples' ids, what makes a quest, the repair panel, the recovery guide |
+| The place | 26,310 | yes | Where she is and who is around |
+| The scene as it opened | 74,263 | yes | Sheets, facts (14,699), known people (12,868), ability law (12,518), claims, codex |
+| What changed since | 7,689 | no | |
+| The turn's own message | 6,918 | no | |
+
+- **94% of it is cached.** Only 14,607 characters are sent at full price each turn. On 12-16 that figure was 45,014. That is the diet's tier work (CCODE-935), and it holds.
+- **Nothing cached was rewritten inside a scene.** I ran the five-turn scenario with the churn finder today: 0 marked characters rewritten on tellings 2 to 5. Before the tier work it was about 6,000 tokens a telling.
+- **The rules are bigger than they were.** 115,777 characters on 12-16, 118,893 now. The diet's §5 (rules that leave the prompt for an agent, taking it to about 75,000) is marked in CCode's reply as "measured, not built" for the minds, and I found no build of the rules cut.
+
+At the prices in the diet spec, a telling inside a scene now costs about 3.7 cents: 0.6 to read the cache, 1.0 for the plain part, 2.1 for the words written. On 12-16 it was about 10.
+
+**Where the cost still is:** the first telling of a scene. Everything cached has to be written once, at twice the plain price. Cold, that is about 25 cents; when only the place and scene change, about 10. A session of many short scenes pays that each time. That is what cutting the rules would reduce, and it is also the model holding 145,000 characters of rules in mind to write four paragraphs.
+
+**What I said badly this morning:** I reported "248,000 to 270,000 characters every time" as a cost finding without saying that 94% of it is read from the cache. The size is real. The cost I implied is not.
+
+## 6 · Dying
+
+| Tried | What happened |
+|---|---|
+| A telling that does 200 harm | **The game took 20.** Health went 85 to 65. A telling cannot kill by itself. |
+| A fight marked lethal, lost on purpose | The choice was labelled "blood is on the table (lethal)" and every odd read "a long shot". Vell went 85, 53, 20, 17, 17, then "You fall, overcome." She woke at 1 health **three days later**, alive. |
+| A telling that says the killer finished her (`strikeOps: killed`) | The words appeared and the scene ended. **The sheet did not change:** alive, 1 health. That outcome only applies to a strike the world sent. |
+| The same fight with the going-down table set so the roll comes up death | **She died.** Status dead, health 0, three items taken, killer recorded, and the storyteller told each turn: she is at the threshold, one day before it goes deeper, and Hessa, Quill and Corv would each come for her at 95%. |
+
+Death is a roll after you go down, by who put you there: a duellist kills 1 time in 10, an assassin 8 in 10, and a companion on their feet shifts it toward rescue. That is the design and it ran as written. I changed the table for one run to see what follows a death, and for nothing else.
+
+**What I'd look at:**
+
+- **K · Nothing on the player's screen said she was dead.** The line read "You fall, overcome", the same as when she lived. The usual three choices were offered at 5 energy each. The character list shows "Vell Saumblau · verist · level 13 · Play". Only the storyteller is told, so the player learns it from the prose or not at all.
+- **L · A dead character plays on, and heals.** Two turns and a sleep later she was still dead, with health 4 and energy back to 192. Nobody had come: the rescue is settled on the world's clock, which is real time, and the simulator's clock is frozen, so I could not see one arrive.
+- **M · The storyteller got two stories at the moment of death.** The fight's own message said "outcome: incapacitated… return to the scene". A block further up said "THE CHARACTER IS DEAD".
+- **N · A lethal duel with an assassin's flag counted as neither.** The record says kind `_default`, not duellist and not assassin.
+- **O · The warning outlived her.** "At stake: their life and health. 1 more turn to act" stayed on the screen for a turn after she died.
+- **P · A telling can say somebody died when the game says they didn't,** and nothing reconciles the two (the `killed` case above).
+
+Not reached: the last gift, raising, holding a death open, and a pledge. Each needs a dead person the player can reach for, and I ran out of afternoon.
+
+## 7 · Bands and holdings, as Silas (level 34, five holdings, a band of 33)
+
+| Tried | What happened |
+|---|---|
+| A telling that claims a new holding and builds a wall and four sentries | The Fulling Yard was added at Millbrook with its obligation, both features and a history line for each. |
+| Raising a new band | The Millbrook Levy, 20 strong: "answers to you now". |
+| Mustering the Fellowship | "146 effective · beneath notice · can SHAPE, HARM, RESTORE, MOVE, SUSTAIN, KNOW, PROTECT, MARTIAL". |
+| The Fellowship (33) against forty | "breakthrough: The Fellowship of the Fell Pell loses 2". 33 became 31. |
+| A night's sleep after | 22 crystal left the purse. I did not trace what for. |
+
+**What I'd look at:**
+
+- **Q · A telling may change a band twice, and a third change is dropped without a word.** I sent raise, muster and clash together. The battle was told and never happened in the record: no loss, no note. Sent alone, it resolved.
+- **R · A band named slightly wrong is ignored the same way.** "the-fellowship-of-the-fell-pell" for `fellowship-of-the-fell-pell`: the muster and the battle both did nothing, and nothing said so.
+
+P, Q and R are one pattern: the telling says a thing happened, the game doesn't apply it, and neither the player nor the storyteller is told. The Continuity agent reads tellings against the record; this is the reverse case, and nothing covers it.

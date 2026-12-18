@@ -11,13 +11,14 @@ def _load(name, p):
 run = _load("simrun", ROOT / "tests/sim/run.py"); auto = _load("simauto", ROOT / "tests/sim/autoanswer.py")
 
 class Sim:
-    def __init__(self, character, script, mind=0, shots="/tmp/sim_complex/shots", dump="/tmp/sim_complex/dump", decline=("codex-summarise",)):
+    def __init__(self, character, script, mind=0, overrides=None, shots="/tmp/sim_complex/shots", dump="/tmp/sim_complex/dump", decline=("codex-summarise",)):
         self.s = {"character": character, "seed": "7", "clock": "2026-12-16T22:00:00Z", "acts": [], "mind": mind}
         self.script, self.calls, self.seen, self.decline = script, [], {}, set(decline)
         self.shots, self.dump, self.n = shots, dump, 0
         os.makedirs(shots, exist_ok=True); os.makedirs(dump, exist_ok=True)
         for f in Path(dump).glob("*.json"): f.unlink()
         self.errors = []
+        self.overrides = overrides or {}   # {a path's ending: a function(json) -> json}: serve one content file changed, to set a dial for a test (say so in the write-up)
     def _api(self, route):
         req = route.request; u = urlparse(req.url)
         if u.path == "/api/me": return route.fulfill(status=200, content_type="application/json", body=json.dumps({"family": True, "key": True, "sync": False, "email": "sim@sim.local"}))
@@ -52,6 +53,10 @@ class Sim:
         self.pw = sync_playwright().start(); self.b = self.pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         ctx = self.b.new_context(viewport={"width": 1264, "height": 900}); self.page = p = ctx.new_page()
         p.route(lambda url: url.startswith(self.host + "/api/"), self._api); p.route(lambda url: not url.startswith(self.host), lambda r: r.abort())
+        for tail, change in self.overrides.items():
+            def serve(route, tail=tail, change=change):
+                f = ROOT / urlparse(route.request.url).path.lstrip("/"); route.fulfill(status=200, content_type="application/json", body=json.dumps(change(json.loads(f.read_text()))))
+            p.route(lambda url, tail=tail: url.startswith(self.host) and url.split("?")[0].endswith(tail), serve)
         p.add_init_script(init); p.clock.set_fixed_time(run.CLOCK_MS(self.s) / 1000)
         p.on("console", lambda m: m.type == "error" and "reconcile" not in m.text and "ERR_FAILED" not in m.text and self.errors.append("console: " + m.text[:260]))
         p.on("pageerror", lambda e: self.errors.append("PAGE ERROR: " + str(e)[:400]))

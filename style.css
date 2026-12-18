@@ -1953,7 +1953,9 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 
 /* ⛔ CCODE-224 — THE CREATE SCREEN'S WHEEL. Same geometry as the level-up wheel (shared model), so every
    rule above still applies; these only paint the four states creation has: granted, picked, open, out. */
-.create-wheel-wrap { max-height: 520px; }
+/* Aevi's F428: the frame is the circle's own size. A 520px cap cut the bottom of the ring off on a desktop (for some peoples, their own line), and
+   the 420px floor of .graph-wrap left an empty box under it on a phone. */
+.create-wheel-wrap { height: auto; min-height: 0; }
 .create-wheel .create-node circle.hit { fill: transparent; stroke: none; cursor: pointer; }
 .create-wheel .create-node .create-dot { stroke: var(--bg); stroke-width: 1; transition: r .15s; }
 /* ⚠️ `out` IS DRAWN AND CANNOT BE CLICKED — no hit circle is emitted for it at all (CCODE-196: a node that

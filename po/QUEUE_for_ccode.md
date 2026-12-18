@@ -48,6 +48,10 @@ Erik, 08:20, on the review in Q62: "this seems important, let's get it done." [E
 - The shared bag isn't frozen. A write is caught at the end of the suite, not where it happens. The print doesn't see inside functions.
 - The notes lane from Q62 is NOT built: 15 suites read `po/` or `docs/`, so a notes-only push still needs most of them.
 
+**Added 09:0x, the same day [A]: `tests/wiring_audit.mjs`.** With `how_it_works` faster, GitHub's first run showed this suite as the slowest (84 s). A profile put 91% of its time in about 5,800 `\\bname\\b` patterns run over megabytes of text. It now cuts each text into its words once (`wordsOf`, `wordCount`, `hasWord`) and strips each engine file's imports once, not once per other file. 75 s to 13 s here, and its whole output is byte for byte the same (84 lines, `cmp`). Names that aren't plain words still use the old pattern. Also `RUN_TESTS_TIMES: 1` in `ci.yml`, so the log shows each suite's seconds.
+
+**The first run on GitHub (c6fb6435d) did what was meant:** the lane step found the last green commit and chose the full suite; the docs step refreshed `ROSTER.md` and `NPC_PIPELINE.md` and pushed them as 2ccd5eefd; `roster --check` and `npc_pipeline --check` went green; `how_it_works` fell from 4 red to the 3 below. The saves lane has not run yet: it needs a green main first.
+
 **Main is red and these changes don't fix it** (they would only have refreshed the two docs). Still owed, from the people and quests added 12-18 07:05: §148 `sorrel_gaunt` heroic@24 and `dellow_the_fetcher` heroic@20 sit below heroic's floor; §234 assist tags `endure` and `haul` reach no family; §83 `docs/EXESA.md` line 200 says 142 great figures and the content has 144. The first two are authoring calls for the session that wrote them; the count follows from them.
 
 **Smaller, found on the way:** §602 fails wherever the caller's `NODE_OPTIONS` is already set, because `heapOptions(undefined)` falls back to the environment. It fails in my container and passes on GitHub.

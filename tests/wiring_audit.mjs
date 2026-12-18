@@ -48,6 +48,14 @@ const check = (label, ok, detail = "") => {
 };
 
 const read = (p) => readFileSync(join(root, p), "utf8");
+/** [Aevi] 2026-12-18 (po/REVIEW_aevi_test_suites_20261218.md; Q63). A WHOLE WORD IS LOOKED UP, NOT SEARCHED FOR. This suite asked "is the word `name`
+ *  anywhere in this text" about 5,800 times by building `\bname\b` and running it over megabytes: 91% of its 75 seconds (profiled). Each text is now
+ *  cut into its words once and the answer is read from a table. For a name made only of letters, digits and underscores the two give the same answer,
+ *  because `\b` and `\w` are defined by that same set of characters; any other name still goes through the pattern it always did. */
+const __words = new Map();
+const wordsOf = (text) => { let m = __words.get(text); if (!m) { m = new Map(); for (const w of text.match(/\w+/g) || []) m.set(w, (m.get(w) || 0) + 1); __words.set(text, m); } return m; };
+const wordCount = (text, name) => /^\w+$/.test(name) ? (wordsOf(text).get(name) || 0) : (text.match(new RegExp(`\\b${name}\\b`, "g")) || []).length;
+const hasWord = (text, name) => wordCount(text, name) > 0;
 
 // ---------- 1. registry ↔ consumer parity ----------
 const { GM_CONTEXT, registryKeys } = await import("../engine/gm_registry.js");
@@ -278,7 +286,7 @@ const GAMEPLAY_CONTROLS = {
 };
 for (const [key, what] of Object.entries(GAMEPLAY_CONTROLS)) {
   const written = new RegExp("profile\\." + key + "\\s*=").test(appSrc);
-  const readByEngine = new RegExp("\\b" + key + "\\b").test(engineSrc);
+  const readByEngine = hasWord(engineSrc, key);
   check(`player control '${key}' is written by Settings AND read by the engine (${what})`, written && readByEngine,
     `${!written ? "not written by the Settings screen" : ""}${!readByEngine ? `${!written ? "; " : ""}no engine module reads it — an unwired dial (SNG-205 §2b, the encounterRate class)` : ""}`);
 }
@@ -530,13 +538,12 @@ const { testOnlyExports, leverSuppressed } = (() => {
     for (const m of src.matchAll(/^export\s+(?:async\s+)?(?:function|const|let)\s+(\w+)/gm)) {
       const name = m[1];
       const declLine = src.slice(src.lastIndexOf("\n", m.index) + 1, src.indexOf("\n", m.index));
-      const re = () => new RegExp(`\\b${name}\\b`, "g");
-      const selfUses = (src.match(re()) || []).length - 1;                  // minus its own declaration
+      const selfUses = wordCount(src, name) - 1;                            // minus its own declaration
       if (selfUses > 0) continue;                                            // internal helper — LIVE
-      const runtime = Object.entries(engSrc).some(([f, s]) => f !== file && re().test(s))
-        || re().test(appSrc) || re().test(idx);
+      const runtime = Object.entries(engSrc).some(([f, s]) => f !== file && hasWord(s, name))
+        || hasWord(appSrc, name) || hasWord(idx, name);
       if (runtime) continue;
-      if (!re().test(testSrc)) continue;
+      if (!hasWord(testSrc, name)) continue;
       // THE LEVER CHECK: this export WOULD count as test-only. If a marker is hiding it, the
       // ratchet just went down without anything being wired — say so out loud. Marking a genuine
       // module-internal helper never lands here, because selfUses > 0 already returned above.
@@ -624,16 +631,15 @@ const consumerNoImports = [appSrc, read("index.html"), readDirSrc("tests", [".mj
 }
 
 const importedNeverCalled = [];
+const strippedOf = new Map(allSrc.map(x => [x.f, stripImports(x.src)]));   // [Aevi] 12-18: each file stripped once, not once for every other file
 for (const { f, src } of allSrc) {
-  const othersNoImports = allSrc.filter(x => x.f !== f).map(x => stripImports(x.src)).join("\n");
   for (const m of src.matchAll(/^export (?:async )?(?:function|const|let) (\w+)/gm)) {
     const name = m[1];
     const line = src.slice(src.lastIndexOf("\n", m.index) + 1, src.indexOf("\n", m.index));
     if (/registry:internal/.test(line)) continue;
     const importRe = new RegExp(`import[^;]*\\b${name}\\b[^;]*from`, "s");
     if (!importRe.test(appSrc) && !allSrc.some(x => x.f !== f && importRe.test(x.src))) continue; // orphan sweep owns that case
-    const re = new RegExp(`\\b${name}\\b`);
-    if (re.test(consumerNoImports) || re.test(othersNoImports)) continue;
+    if (hasWord(consumerNoImports, name) || allSrc.some(x => x.f !== f && hasWord(strippedOf.get(x.f), name))) continue;
     importedNeverCalled.push(`${f}:${name}`);
   }
 }
@@ -767,7 +773,7 @@ const unreadRuleConstants = (() => {
       // underscore can buy you is a comment.
       if (k.startsWith("_") && typeof v === "string" && Object.hasOwn(node, k.slice(1))) continue;
       if (v && typeof v === "object") { walk(v, path.concat(k)); continue; }
-      if (!new RegExp(`\\b${k.replace(/[^\w]/g, "\\$&")}\\b`).test(consumers)) out.push(path.concat(k).join("."));
+      if (!(/^\w+$/.test(k) ? hasWord(consumers, k) : new RegExp(`\\b${k.replace(/[^\w]/g, "\\$&")}\\b`).test(consumers))) out.push(path.concat(k).join("."));
     }
   };
   walk(JSON.parse(read("content/packs/core/rules/resolution.json")), []);
@@ -946,8 +952,8 @@ for (const { f, src } of allSrc) {
     const name = m[1];
     const line = src.slice(src.lastIndexOf("\n", m.index) + 1, src.indexOf("\n", m.index));
     if (/registry:internal/.test(line)) continue;
-    const refs = [...consumerCorpus.matchAll(new RegExp(`\\b${name}\\b`, "g"))].length;
-    const selfRefs = [...src.matchAll(new RegExp(`\\b${name}\\b`, "g"))].length;
+    const refs = wordCount(consumerCorpus, name);
+    const selfRefs = wordCount(src, name);
     if (refs <= selfRefs) orphans.push(`${f}:${name}`);
   }
 }

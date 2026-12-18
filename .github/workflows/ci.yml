@@ -86,6 +86,8 @@ jobs:
       # day one is a CI everybody stops reading, which is worse than none.
       - name: the whole suite, ratcheted
         if: steps.lane.outputs.lane != 'saves'
+        env:
+          RUN_TESTS_TIMES: 1   # each suite's seconds in the log, so a suite that grows slow can be seen
         run: node scripts/run_tests.mjs --ratchet
       # The pre-push hook has skipped a saves-only push since 09-12; this lane still runs the three quick suites that read the live saves.
       - name: only saves changed since the last green run, so the suites that read saves

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-18T21:52:37.634Z",
+  "at": "2026-12-18T21:57:33.557Z",
   "build": "2.49.4",
   "field": null,
   "character": {
     "id": "char-msgpisca",
     "name": "Splarf",
     "playerKey": "player-s9z9u1",
-    "level": 4,
-    "rev": 643,
+    "level": 5,
+    "rev": 657,
     "day": 6,
-    "turns": 116,
+    "turns": 118,
     "countingSince": "2026-09-30T02:56:49.559Z",
     "countsCoverWholeLife": false
   },
@@ -45,17 +45,17 @@
   },
   "names": {
     "since": "2026-12-15T18:07:03.405Z",
-    "read": 36,
+    "read": 38,
     "found": 0,
     "last": []
   },
   "minds": {
     "since": "2026-12-15T18:06:56.497Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
-    "ms": 20513,
-    "read": 17905,
-    "wrote": 2689,
+    "ms": 26597,
+    "read": 21927,
+    "wrote": 3676,
     "last": [
       {
         "at": "2026-12-18T21:41:37.843Z",
@@ -145,6 +145,46 @@
         "does": "Turns my attention from Boo to Cevaine, and lets a thread of stillness show along my edges as she looks, holding the line still.",
         "says": "Only what it is: 'I hold what I am given to hold. Look if you must, but I will not open for looking.'",
         "hides": "My name, Estry Whitlock, and what I was before the roots."
+      },
+      {
+        "at": "2026-12-18T21:55:23.537Z",
+        "who": "The Threshold-Keeper",
+        "ms": 6084,
+        "wants": "To let Boo out of the hollow and up the slope, and to keep the bend true while I do it.",
+        "feels": "Stilled by hearing my name spoken aloud, and wary of what that hold means, but steadier for being asked plainly.",
+        "fears": "That my name in their mouths is a crossing I did not choose, and that it can be used to unmake me.",
+        "refuses": "To let Boo be pushed past the bend by steadying forced into him, or any passage that takes the line by force.",
+        "does": "Eases my line from the back wall, draws back from the root-mouth, and leaves the slope path open for them to carry Boo out.",
+        "says": "Estry Whitlock. You have my name, and I hear it. Carry him out and tend him. Do not take him past my line.",
+        "hides": "What I was before the roots.",
+        "change": {
+          "kind": "hides",
+          "text": "My name is no longer kept back from Splarf; what I was before the roots is still kept back.",
+          "was": "My name, Estry Whitlock, and what I was before the roots.",
+          "because": {
+            "n": 10,
+            "text": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue…",
+            "key": "something speaks to splarf through time and the name arrives in his mind he say ",
+            "ago": 0
+          }
+        },
+        "reading": {
+          "id": "rd1",
+          "was": {
+            "of": "Splarf calling for steadying on Boo a second time, now with Cevaine's empowerment",
+            "reads": "Splarf is trying to calm the animal enough to get it past me, and is using Cevaine to force my line open.",
+            "foundational": 1
+          },
+          "now": "bends",
+          "to": "Splarf wants Boo carried out and tended, not forced past my line. The steadying was for the animal's calm, not to take the bend, though I still watch it.",
+          "how": "",
+          "because": {
+            "n": 10,
+            "text": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue…",
+            "key": "something speaks to splarf through time and the name arrives in his mind he say ",
+            "ago": 0
+          }
+        }
       }
     ],
     "pairs": [],
@@ -155,28 +195,12 @@
     },
     "short": {
       "since": "2026-12-15T18:06:56.497Z",
-      "asked": 29,
+      "asked": 31,
       "failed": 0,
-      "ms": 69964,
-      "read": 87322,
-      "wrote": 3965,
+      "ms": 73531,
+      "read": 94188,
+      "wrote": 4247,
       "last": [
-        {
-          "at": "2026-12-18T21:10:20.617Z",
-          "who": "Cevaine",
-          "ms": 2590,
-          "why": "Splarf's promise to wait is a relief I can't yet trust, because I need my own want clear before I answer, not the lattice's shape of permission.",
-          "wants": "To feel my own desire settle plainly, and to see the bend before anything comes up the slope.",
-          "does": "I keep my fingers laced through Splarf's and say, quietly, that I am watching the bend with them."
-        },
-        {
-          "at": "2026-12-18T21:11:08.407Z",
-          "who": "Cevaine",
-          "ms": 2407,
-          "why": "Her own desire is still a tangle of lattice shape, and I need to know it is really mine before I reach for anything. The empty bend keeps pulling my eyes back to it.",
-          "wants": "To feel my own want settle plainly, without the lattice's permission bending it, and to see the bend clear before anything climbs.",
-          "does": "I tighten my laced fingers around Splarf's and keep my shoulder against them, my gaze fixed on the trail."
-        },
         {
           "at": "2026-12-18T21:13:56.988Z",
           "who": "Cevaine",
@@ -257,29 +281,31 @@
           "why": "The Keeper has finally answered, and the price it names frightens me; I fear Cevaine will be asked to spend more of herself to meet it.",
           "wants": "For Boo to keep breathing, and for Cevaine to stop draining herself on this door.",
           "does": "I lean closer to Cevaine's shoulder and wait, watching her face for what she sees in the stillness."
+        },
+        {
+          "at": "2026-12-18T21:55:23.537Z",
+          "who": "Cevaine",
+          "ms": 1609,
+          "why": "Splarf is asking me to read the stillness, and I see the line it holds, but I fear what it will name as the price for Boo's passage.",
+          "wants": "Boo carried out of the hollow and breathing easier, and no more of myself spent on this door.",
+          "does": "I lower my eyes from the shape in the roots and reach to steady Boo's dragged forepaw with my hand."
+        },
+        {
+          "at": "2026-12-18T21:56:31.660Z",
+          "who": "Cevaine",
+          "ms": 1958,
+          "why": "Boo's breathing is getting worse, and I fear the Keeper will name a price for his passage that I can't pay, so I'm steadying his paw to keep him quiet.",
+          "wants": "Boo breathing easier and out of this hollow, with no more of myself spent on this door.",
+          "does": "She keeps her palm on the forepaw and says, low, \"Lift him slow. Keep his head above the roots.\""
         }
       ]
     },
     "scenes": {
-      "turns": 30,
-      "people": 34,
-      "ms": 82247,
+      "turns": 32,
+      "people": 37,
+      "ms": 90290,
       "over": 1,
       "last": [
-        {
-          "at": "2026-12-18T21:31:39.479Z",
-          "full": 0,
-          "short": 1,
-          "ms": 1946,
-          "slowest": 1945
-        },
-        {
-          "at": "2026-12-18T21:33:39.703Z",
-          "full": 0,
-          "short": 1,
-          "ms": 2597,
-          "slowest": 2597
-        },
         {
           "at": "2026-12-18T21:35:21.779Z",
           "full": 0,
@@ -321,6 +347,20 @@
           "short": 1,
           "ms": 3215,
           "slowest": 3215
+        },
+        {
+          "at": "2026-12-18T21:55:23.537Z",
+          "full": 1,
+          "short": 1,
+          "ms": 6084,
+          "slowest": 6084
+        },
+        {
+          "at": "2026-12-18T21:56:31.660Z",
+          "full": 0,
+          "short": 1,
+          "ms": 1959,
+          "slowest": 1958
         }
       ]
     }
@@ -331,88 +371,15 @@
   },
   "keeper": {
     "since": "2026-12-15T18:06:54.900Z",
-    "asked": 36,
+    "asked": 38,
     "failed": 0,
-    "ms": 54658,
-    "read": 126433,
-    "wrote": 1480,
-    "gave": 278,
-    "untold": 36,
+    "ms": 57765,
+    "read": 133839,
+    "wrote": 1579,
+    "gave": 298,
+    "untold": 37,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-18T21:38:54.575Z",
-        "ms": 974,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Boo is in the root-hollow, pinned against the back wall with one forepaw injured, beside an upright still presence…"
-          },
-          {
-            "text": "Splarf reached the root-hollow past the second switchback bend, and a stone dislodged under their boot fell into the…"
-          },
-          {
-            "text": "Cevaine named the thing below as a threshold-keeper: an upright reader that stops where paths bend and decides who…"
-          },
-          {
-            "text": "The answering taps from the root-hollow follow a four-and-two pattern, and a whistle sounds between them."
-          },
-          {
-            "text": "Splarf answered the hollow's four-and-two tapping with a matching stone-tap, and the thing inside returned the same…"
-          },
-          {
-            "text": "Boo was sent down the slope to read the thing in the trees and failed to bring anything back; the thing below has gone…"
-          },
-          {
-            "text": "Splarf called Boo's name into the root-hollow and got a faint whistling answer from deeper in the dark that may not…"
-          },
-          {
-            "text": "At dawn Splarf looked for Boo and found nothing on the switchback; Cevaine said she cannot read the thing below now…"
-          },
-          {
-            "text": "Cevaine: Said she cannot read the thing below now that its pattern has stopped, and will not guess while Boo is missing.",
-            "untold": true
-          }
-        ]
-      },
-      {
-        "at": "2026-12-18T21:41:34.246Z",
-        "ms": 1174,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Boo is in the root-hollow, pinned against the back wall with one forepaw injured, beside an upright still presence…"
-          },
-          {
-            "text": "The upright still presence in the root-hollow is a threshold-keeper: it stands where a path bends and decides who may…"
-          },
-          {
-            "text": "Splarf reached the root-hollow past the second switchback bend, and a stone dislodged under their boot fell into the…"
-          },
-          {
-            "text": "The Threshold-Keeper: Read by Numen-Sense at surge as a threshold-keeper that decides who may pass the bend."
-          },
-          {
-            "text": "Splarf called Boo's name into the root-hollow and got a faint whistling answer from deeper in the dark that may not…"
-          },
-          {
-            "text": "The answering taps from the root-hollow follow a four-and-two pattern, and a whistle sounds between them."
-          },
-          {
-            "text": "Boo was sent down the slope to read the thing in the trees and failed to bring anything back; the thing below has gone…"
-          },
-          {
-            "text": "At dawn Splarf looked for Boo and found nothing on the switchback; Cevaine said she cannot read the thing below now…"
-          },
-          {
-            "text": "Cevaine: Said she cannot read the thing below now that its pattern has stopped, and will not guess while Boo is missing.",
-            "untold": true
-          },
-          {
-            "text": "Splarf answered the hollow's four-and-two tapping with a matching stone-tap, and the thing inside returned the same…"
-          }
-        ]
-      },
       {
         "at": "2026-12-18T21:44:33.698Z",
         "ms": 1216,
@@ -549,16 +516,91 @@
             "text": "Boo is in the root-hollow, pinned against the back wall with one forepaw injured, beside an upright still presence…"
           }
         ]
+      },
+      {
+        "at": "2026-12-18T21:55:18.788Z",
+        "ms": 1346,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About The Threshold-Keeper: Holds its line at the root-hollow and will not let the wounded animal pass while the…"
+          },
+          {
+            "text": "About The Threshold-Keeper: asks for the price of passage, not the wish"
+          },
+          {
+            "text": "About The Threshold-Keeper: Splarf and Cevaine pushed a borrowed steadying at the animal and it did not take."
+          },
+          {
+            "text": "The Threshold-Keeper eased its line when Splarf spoke plainly about Boo, and asked for the price of letting the animal…"
+          },
+          {
+            "text": "The upright still presence in the root-hollow is a threshold-keeper: it stands where a path bends and decides who may…"
+          },
+          {
+            "text": "Splarf's steadying of Boo failed; the animal's distress held and the Threshold-Keeper kept its line in the root-hollow."
+          },
+          {
+            "text": "Splarf's surge of Steady the Soul, borrowed through Cevaine, failed to steady Boo; the Threshold-Keeper held its line."
+          },
+          {
+            "text": "Cevaine reads the Threshold-Keeper as holding a line over something it keeps in place, not as guarding against the…"
+          },
+          {
+            "text": "About The Threshold-Keeper: Cevaine has come close to what it keeps back."
+          },
+          {
+            "text": "The Threshold-Keeper: Felt Cevaine reading its edges and held still rather than yield."
+          }
+        ]
+      },
+      {
+        "at": "2026-12-18T21:56:31.444Z",
+        "ms": 1761,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The Threshold-Keeper: Heard its name spoken, eased its line and let Boo be carried out."
+          },
+          {
+            "text": "The Threshold-Keeper heard Splarf speak its name, Estry Whitlock, and allowed Boo to be carried out of the root-hollow."
+          },
+          {
+            "text": "The Threshold-Keeper: Splarf spoke plainly and asked what it needs; it eased its line and asked for the price of…"
+          },
+          {
+            "text": "Splarf's surge of Steady the Soul, borrowed through Cevaine, failed to steady Boo; the Threshold-Keeper held its line."
+          },
+          {
+            "text": "Splarf's steadying of Boo failed; the animal's distress held and the Threshold-Keeper kept its line in the root-hollow."
+          },
+          {
+            "text": "About The Threshold-Keeper: Holds its line at the root-hollow and will not let the wounded animal pass while the…"
+          },
+          {
+            "text": "The Threshold-Keeper: Held its line as Splarf pushed a surge of steadying at Boo; never felt the working coming.",
+            "untold": true
+          },
+          {
+            "text": "Boo is in the root-hollow, pinned against the back wall with one forepaw injured, beside an upright still presence…"
+          },
+          {
+            "text": "The upright still presence in the root-hollow is a threshold-keeper: it stands where a path bends and decides who may…"
+          },
+          {
+            "text": "The Threshold-Keeper: Felt Cevaine reading its edges and held still rather than yield."
+          }
+        ]
       }
     ]
   },
   "continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 36,
+    "asked": 38,
     "failed": 0,
-    "ms": 45680,
-    "read": 122707,
-    "wrote": 1704,
+    "ms": 48510,
+    "read": 130260,
+    "wrote": 1772,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -646,6 +688,14 @@
         "words": "Boo makes a low sound, not a whistle, and does not look away from it.",
         "thread": "m6",
         "so": "A faint whistling came from deep in the root-hollow and stopped"
+      },
+      {
+        "day": 6,
+        "at": "2026-12-18T21:55:34.517Z",
+        "kind": "new",
+        "words": "Boo does not fight the hands you lift toward him.",
+        "thread": "m6",
+        "so": "A faint whistling came from deep in the root-hollow and stopped"
       }
     ],
     "refused": [
@@ -704,7 +754,7 @@
         "why": "that is a clue on its file"
       }
     ],
-    "new": 9
+    "new": 10
   },
   "ends": {
     "days": [
@@ -747,16 +797,16 @@
   },
   "regard": {
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 33,
-    "asked": 33,
+    "beats": 35,
+    "asked": 35,
     "failed": 0,
-    "ms": 47889,
-    "read": 50282,
-    "wrote": 3025,
+    "ms": 50921,
+    "read": 54277,
+    "wrote": 3337,
     "up": 0,
     "down": 3,
-    "held": 9,
-    "talk": 6,
+    "held": 10,
+    "talk": 7,
     "moves": [
       {
         "day": 5,
@@ -907,6 +957,18 @@
         "how": "you asked Cevaine to read what the stillness holds",
         "held": "one scene cools them once",
         "from": "mind"
+      },
+      {
+        "day": 6,
+        "id": "cevaine",
+        "name": "Cevaine",
+        "was": 8,
+        "by": 0,
+        "now": 8,
+        "want": "Nobody has written down what they want. Go by who they are and what they plainly need here",
+        "how": "you carried Boo clear of the roots with Cevaine's help",
+        "held": "devotion takes ten days of knowing each other (5 so far), and help on four different days (2 so far)",
+        "from": "mind"
       }
     ],
     "refused": [
@@ -993,30 +1055,44 @@
         "by": "you asked her quietly what the stillness wants",
         "why": "that was talk",
         "mind": true
+      },
+      {
+        "day": 6,
+        "name": "The Threshold-Keeper",
+        "delta": 1,
+        "by": "You spoke its name and asked to carry Boo out, promising to talk after he is safe",
+        "why": "it neither helped nor hurt anything they want"
+      },
+      {
+        "day": 6,
+        "name": "The Threshold-Keeper",
+        "by": "you said my name and asked to carry Boo out",
+        "why": "that was talk",
+        "mind": true
       }
     ]
   },
   "cases": {
     "since": "2026-12-15T18:07:13.543Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 0,
     "cut": 0,
     "mystery": 4,
     "back": 1,
     "owed": 0,
-    "mood": 1,
+    "mood": 2,
     "same": 2,
     "bent": 0,
     "clues": 2,
     "loose": 3,
-    "answered": 3,
+    "answered": 4,
     "letGo": 1,
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 47360,
-    "read": 66739,
-    "wrote": 6850,
+    "ms": 48945,
+    "read": 74640,
+    "wrote": 6927,
     "log": [
       {
         "day": 5,
@@ -1102,28 +1178,23 @@
         "id": "m9",
         "ask": "Boo is wounded and pinned; the threshold-keeper is still and undecided about the party; the tapping has resumed",
         "is": "mood"
+      },
+      {
+        "day": 6,
+        "id": "m12",
+        "ask": "Boo is wounded and being carried out; the Threshold-Keeper has not yet been paid for its line",
+        "is": "mood"
+      },
+      {
+        "day": 6,
+        "id": "m6",
+        "ask": "A faint whistling came from deep in the root-hollow and stopped",
+        "is": "over",
+        "by": "told",
+        "beats": 1
       }
     ],
     "shapes": [
-      {
-        "at": "2026-12-18T21:24:42.789Z",
-        "day": 6,
-        "wrote": 682,
-        "ms": 4904,
-        "asked": 1,
-        "chars": 1839,
-        "before": 0,
-        "after": 0,
-        "closed": true,
-        "entries": [
-          {
-            "n": 1,
-            "is": "mystery",
-            "chars": 1776,
-            "clues": 4
-          }
-        ]
-      },
       {
         "at": "2026-12-18T21:27:23.577Z",
         "day": 6,
@@ -1256,23 +1327,42 @@
             "chars": 26
           }
         ]
+      },
+      {
+        "at": "2026-12-18T21:55:35.150Z",
+        "day": 6,
+        "wrote": 77,
+        "ms": 1585,
+        "asked": 1,
+        "chars": 170,
+        "before": 0,
+        "after": 0,
+        "closed": true,
+        "entries": [
+          {
+            "n": 1,
+            "is": "mood",
+            "chars": 134,
+            "clues": 0
+          }
+        ]
       }
     ],
     "scenes": {
-      "asked": 1,
-      "questions": 1,
-      "answered": 0,
+      "asked": 2,
+      "questions": 2,
+      "answered": 1,
       "dropped": 0,
       "failed": 0,
-      "ms": 972,
-      "read": 4002,
-      "wrote": 23
+      "ms": 2114,
+      "read": 8606,
+      "wrote": 127
     }
   },
   "choices": null,
   "telling": {
     "frames": {
-      "warned": 4,
+      "warned": 6,
       "again": 1,
       "last": [
         "the way you would check a knot before trusting it with weight"
@@ -1281,11 +1371,11 @@
     "money": null,
     "short": null,
     "words": {
-      "tellings": 36,
-      "said": 3,
-      "bare": 2,
+      "tellings": 38,
+      "said": 4,
+      "bare": 3,
       "words": {
-        "attunement": 1,
+        "attunement": 2,
         "lattice": 1
       }
     }
@@ -1334,42 +1424,55 @@
       "id": "hides-171-0-my-name-estry-whitlock-and-what-",
       "text": "My name, Estry Whitlock, and what I was before the roots.",
       "why": "first"
+    },
+    {
+      "at": "2026-12-18T21:55:33.569Z",
+      "day": 171,
+      "npcId": "threshold-keeper-root-hollow",
+      "who": "The Threshold-Keeper",
+      "kind": "hides",
+      "op": "replaced",
+      "id": "hides-171-1-my-name-is-no-longer-kept-back-f",
+      "text": "My name is no longer kept back from Splarf; what I was before the roots is still kept back.",
+      "why": "because",
+      "because": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue…",
+      "was": "My name, Estry Whitlock, and what I was before the roots."
     }
   ],
   "ops": {
     "emitted": {
-      "sceneSummary": 116,
-      "scene": 111,
-      "choices": 116,
+      "sceneSummary": 118,
+      "scene": 113,
+      "choices": 118,
       "offer": 34,
       "codexUpdates": 40,
       "imagePrompt": 32,
-      "gambitApt": 66,
-      "sceneEnded": 113,
-      "characterDeltas": 102,
+      "gambitApt": 67,
+      "sceneEnded": 115,
+      "characterDeltas": 104,
       "arcOps": 1,
-      "factUpdates": 38,
+      "factUpdates": 40,
       "placeUpdates": 19,
-      "timeOps": 83,
+      "timeOps": 85,
       "deeds": 13,
       "ledgerEvents": 4,
       "questUpdates": 18,
-      "npcUpdates": 104,
+      "npcUpdates": 106,
       "generateRequest": 2,
       "newEncounter": 1,
       "encounterOps": 1,
       "markDefiningMoment": 1,
-      "_engineClosedScene": 8,
+      "_engineClosedScene": 9,
       "itemUpdates": 1,
       "stageOps": 5,
       "standingOps": 1,
       "moveTo": 1,
-      "_order": 36,
-      "_tags": 36,
-      "_suggest": 12,
+      "_order": 38,
+      "_tags": 38,
+      "_suggest": 13,
       "threadOps": 7,
-      "_beats": 2,
-      "names": 13
+      "_beats": 3,
+      "names": 15
     },
     "outcomes": {
       "offer": {
@@ -1566,619 +1669,619 @@
   },
   "promptRows": {
     "character": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "location": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "region": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "mapHere": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "groundDetail": {
-      "reached": 36,
-      "produced": 35
+      "reached": 38,
+      "produced": 37
     },
     "sovereignMark": {
-      "reached": 36,
-      "produced": 26
+      "reached": 38,
+      "produced": 28
     },
     "seats": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "lore": {
-      "reached": 36,
-      "produced": 35
+      "reached": 38,
+      "produced": 37
     },
     "traditionMotiveDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "sheetsDetail": {
-      "reached": 36,
-      "produced": 33
+      "reached": 38,
+      "produced": 35
     },
     "rules": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "recentTurns": {
-      "reached": 36,
-      "produced": 34
+      "reached": 38,
+      "produced": 36
     },
     "lastSceneDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "timeLabel": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "npcRegistryDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "mintedUnmetDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "npcSeedDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "standingDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "recalledDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 2
     },
     "bearingsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "caravansDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "presenceDetail": {
-      "reached": 36,
-      "produced": 27
+      "reached": 38,
+      "produced": 29
     },
     "worthHereDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "sceneState": {
-      "reached": 36,
-      "produced": 34
+      "reached": 38,
+      "produced": 36
     },
     "holdingsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "archDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 9
     },
     "moneyDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "debtsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "questsDetail": {
-      "reached": 36,
-      "produced": 23
+      "reached": 38,
+      "produced": 25
     },
     "structuredQuestsDetail": {
-      "reached": 36,
-      "produced": 23
+      "reached": 38,
+      "produced": 25
     },
     "traditionArcDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "companionsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "placeMemoryDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 9
     },
     "agesMissingDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "newsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "worldArcsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "legendsPursuableDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "reachableDeadDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 8
     },
     "undeadDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "resolution": {
-      "reached": 36,
-      "produced": 34
+      "reached": 38,
+      "produced": 36
     },
     "playerInput": {
-      "reached": 36,
+      "reached": 38,
       "produced": 2
     },
     "exactWords": {
-      "reached": 36,
-      "produced": 13
+      "reached": 38,
+      "produced": 14
     },
     "travelDirective": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 3
     },
     "encounterOfferDetail": {
-      "reached": 36,
-      "produced": 5
+      "reached": 38,
+      "produced": 6
     },
     "fightFramingDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 36,
-      "produced": 19
+      "reached": 38,
+      "produced": 20
     },
     "teacherOfferDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 13
     },
     "truthsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "choiceWaysDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "ideaDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 1
     },
     "moneyToldDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 36,
-      "produced": 4
+      "reached": 38,
+      "produced": 6
     },
     "mindHeldDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "comingDetail": {
-      "reached": 36,
-      "produced": 13
+      "reached": 38,
+      "produced": 15
     },
     "caseDetail": {
-      "reached": 36,
-      "produced": 32
+      "reached": 38,
+      "produced": 34
     },
     "caseNewsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "backDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "caseEndDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 6
     },
     "notSeenDetail": {
-      "reached": 36,
-      "produced": 28
-    },
-    "npcMindDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 30
     },
+    "npcMindDetail": {
+      "reached": 38,
+      "produced": 32
+    },
     "foeMindDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "askAlongDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "pairDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "heldDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 36,
-      "produced": 27
+      "reached": 38,
+      "produced": 29
     },
     "romanceGuidanceDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 5
     },
     "factsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "claimsDetail": {
-      "reached": 36,
-      "produced": 30
+      "reached": 38,
+      "produced": 32
     },
     "evolvedItemsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "perilNote": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "heldMeetDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "repairPanelDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "teacherDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "availableEncounters": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "partyDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "registerDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "legendDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 9
     },
     "assignmentsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "schoolsDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "sharedCanonDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "wishesDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 36,
-      "produced": 25
+      "reached": 38,
+      "produced": 27
     },
     "journeyDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 36,
-      "produced": 35
+      "reached": 38,
+      "produced": 37
     },
     "benchDetail": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "housesHereDetail": {
-      "reached": 36,
-      "produced": 26
+      "reached": 38,
+      "produced": 28
     },
     "nemesisDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 36,
-      "produced": 26
+      "reached": 38,
+      "produced": 28
     },
     "travelersDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "worldCountLabel": {
-      "reached": 36,
-      "produced": 36
+      "reached": 38,
+      "produced": 38
     },
     "jobsDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 9
     },
     "readAloudDetail": {
-      "reached": 36,
+      "reached": 38,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 36,
-      "produced": 17
+      "reached": 38,
+      "produced": 19
     },
     "plotPushDetail": {
-      "reached": 25,
-      "produced": 1
+      "reached": 27,
+      "produced": 2
     },
     "finishDetail": {
-      "reached": 25,
+      "reached": 27,
       "produced": 0
     },
     "emergencyDetail": {
-      "reached": 25,
+      "reached": 27,
       "produced": 0
     },
     "upDetail": {
-      "reached": 25,
-      "produced": 12
+      "reached": 27,
+      "produced": 14
     },
     "deathWordDetail": {
-      "reached": 25,
+      "reached": 27,
       "produced": 0
     },
     "passingDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     },
     "feastDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     },
     "serviceDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     },
     "fallenSelfDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     },
     "fallenDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     },
     "takenDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     },
     "hungerDetail": {
-      "reached": 21,
+      "reached": 23,
       "produced": 0
     }
   },
   "promptBlocks": {
-    "turns": 36,
-    "compared": 26,
-    "sameFromTop": 66,
-    "chars": 113847,
+    "turns": 38,
+    "compared": 28,
+    "sameFromTop": 68,
+    "chars": 115201,
     "breaksAt": [
       {
         "block": "SINCE THIS SCENE BEGAN",
-        "times": 17
+        "times": 19
       },
       {
         "block": "WHAT THESE PEOPLE CAN DO",
@@ -2195,83 +2298,90 @@
     ],
     "wrong": [
       {
+        "block": "THERE IS ROOM IN THIS BEAT",
+        "row": "offerDetail",
+        "says": "turn",
+        "changed": 0,
+        "of": 8
+      },
+      {
         "block": "SINCE THIS SCENE BEGAN",
         "row": "agesMissingDetail",
         "says": "scene",
         "changed": 100,
-        "of": 12
+        "of": 14
       }
     ],
     "blocks": [
       {
+        "block": "SINCE THIS SCENE BEGAN",
+        "row": "agesMissingDetail",
+        "tier": "now",
+        "sent": 20,
+        "changed": 100,
+        "came": 6,
+        "chars": 7159
+      },
+      {
         "block": "THIS SCENE SO FAR",
         "row": "recentTurns",
         "tier": "now",
-        "sent": 34,
+        "sent": 36,
         "changed": 100,
         "came": 0,
-        "chars": 3787
+        "chars": 3898
       },
       {
         "block": "KNOWN PEOPLE",
         "row": "npcRegistryDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 35,
+        "sent": 38,
+        "changed": 32,
         "came": 0,
         "chars": 8556
-      },
-      {
-        "block": "THE MIND OF SOMEBODY HERE",
-        "row": "npcMindDetail",
-        "tier": "player",
-        "sent": 30,
-        "changed": 100,
-        "came": 2,
-        "chars": 2166
       },
       {
         "block": "WHAT IS ALREADY SO, AND BEARS ON THIS",
         "row": "truthsDetail",
         "tier": "player",
-        "sent": 36,
+        "sent": 38,
         "changed": 100,
         "came": 0,
-        "chars": 1810
+        "chars": 2046
       },
       {
         "block": "CURRENT SCENE STATE",
         "row": "sceneState",
         "tier": "now",
-        "sent": 34,
-        "changed": 84,
+        "sent": 36,
+        "changed": 85,
         "came": 0,
-        "chars": 1212
-      },
-      {
-        "block": "SINCE THIS SCENE BEGAN",
-        "row": "agesMissingDetail",
-        "tier": "now",
-        "sent": 18,
-        "changed": 100,
-        "came": 6,
-        "chars": 977
+        "chars": 1157
       },
       {
         "block": "WHAT SOMEBODY HERE DOESN'T KNOW",
         "row": "notSeenDetail",
         "tier": "player",
-        "sent": 28,
-        "changed": 63,
+        "sent": 30,
+        "changed": 67,
         "came": 0,
-        "chars": 1390
+        "chars": 1445
+      },
+      {
+        "block": "THE MIND OF SOMEBODY HERE",
+        "row": "npcMindDetail",
+        "tier": "player",
+        "sent": 32,
+        "changed": 100,
+        "came": 2,
+        "chars": 904
       },
       {
         "block": "CHARACTER",
         "row": "character",
         "tier": "character",
-        "sent": 36,
-        "changed": 23,
+        "sent": 38,
+        "changed": 21,
         "came": 0,
         "chars": 3613
       },
@@ -2279,25 +2389,25 @@
         "block": "ESTABLISHED FACTS",
         "row": "factsDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 12,
+        "sent": 38,
+        "changed": 11,
         "came": 0,
         "chars": 6437
       },
       {
         "block": "RESOLUTION",
         "tier": "player",
-        "sent": 34,
+        "sent": 36,
         "changed": 100,
         "came": 0,
-        "chars": 637
+        "chars": 596
       },
       {
         "block": "CODEX",
         "row": "codexDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 15,
+        "sent": 38,
+        "changed": 14,
         "came": 0,
         "chars": 4143
       },
@@ -2305,28 +2415,37 @@
         "block": "HOW THEY THINK",
         "row": "choiceWaysDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 31,
+        "sent": 38,
+        "changed": 29,
         "came": 0,
         "chars": 1669
+      },
+      {
+        "block": "SCENE PACING",
+        "row": "scenePacingDetail",
+        "tier": "now",
+        "sent": 19,
+        "changed": 100,
+        "came": 2,
+        "chars": 459
       },
       {
         "block": "WHAT LIES BEHIND THE OPEN QUESTIONS",
         "row": "caseDetail",
         "tier": "scene",
-        "sent": 32,
-        "changed": 26,
+        "sent": 34,
+        "changed": 24,
         "came": 2,
         "chars": 1725
       },
       {
-        "block": "STRUCTURED QUESTS",
-        "row": "structuredQuestsDetail",
-        "tier": "scene",
-        "sent": 21,
-        "changed": 7,
-        "came": 0,
-        "chars": 5394
+        "block": "PLAYER'S EXACT WORDS",
+        "row": "exactWords",
+        "tier": "player",
+        "sent": 14,
+        "changed": 100,
+        "came": 4,
+        "chars": 410
       },
       {
         "block": "PLAYER SAYS",
@@ -2338,28 +2457,28 @@
         "chars": 333
       },
       {
+        "block": "STRUCTURED QUESTS",
+        "row": "structuredQuestsDetail",
+        "tier": "scene",
+        "sent": 23,
+        "changed": 6,
+        "came": 0,
+        "chars": 5394
+      },
+      {
         "block": "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE",
         "row": "couldBeHereDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 23,
+        "sent": 38,
+        "changed": 21,
         "came": 0,
         "chars": 1089
-      },
-      {
-        "block": "PLAYER'S EXACT WORDS",
-        "row": "exactWords",
-        "tier": "player",
-        "sent": 13,
-        "changed": 100,
-        "came": 3,
-        "chars": 228
       },
       {
         "block": "CRAFTS THAT ARE UP",
         "row": "upDetail",
         "tier": "player",
-        "sent": 12,
+        "sent": 14,
         "changed": 50,
         "came": 0,
         "chars": 446
@@ -2368,26 +2487,26 @@
         "block": "COMPANIONS",
         "row": "companionsDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 8,
+        "sent": 38,
+        "changed": 7,
         "came": 0,
         "chars": 2712
       },
       {
-        "block": "SCENE PACING",
-        "row": "scenePacingDetail",
-        "tier": "now",
-        "sent": 17,
-        "changed": 100,
-        "came": 2,
-        "chars": 204
+        "block": "ALREADY SAID THAT WAY",
+        "row": "framesUsedDetail",
+        "tier": "player",
+        "sent": 6,
+        "changed": 33,
+        "came": 3,
+        "chars": 459
       },
       {
         "block": "NAMES ALREADY TAKEN IN THIS STORY",
         "row": "namesTakenDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 35,
+        "sent": 38,
+        "changed": 32,
         "came": 0,
         "chars": 472
       },
@@ -2395,8 +2514,8 @@
         "block": "CURRENT TIME",
         "row": "timeLabel",
         "tier": "player",
-        "sent": 36,
-        "changed": 23,
+        "sent": 38,
+        "changed": 21,
         "came": 0,
         "chars": 684
       },
@@ -2404,8 +2523,8 @@
         "block": "TOOLKIT",
         "row": "toolkitDetail",
         "tier": "scene",
-        "sent": 36,
-        "changed": 12,
+        "sent": 38,
+        "changed": 11,
         "came": 0,
         "chars": 1271
       },
@@ -2413,8 +2532,8 @@
         "block": "WHAT THESE PEOPLE CAN DO",
         "row": "sheetsDetail",
         "tier": "scene",
-        "sent": 34,
-        "changed": 24,
+        "sent": 36,
+        "changed": 22,
         "came": 0,
         "chars": 603
       },
@@ -2422,37 +2541,19 @@
         "block": "WHAT PEOPLE CLAIM",
         "row": "claimsDetail",
         "tier": "scene",
-        "sent": 30,
+        "sent": 32,
         "changed": 5,
         "came": 1,
         "chars": 1761
       },
       {
-        "block": "WHAT IS STILL TO COME",
-        "row": "comingDetail",
-        "tier": "player",
-        "sent": 13,
-        "changed": 29,
-        "came": 2,
-        "chars": 294
-      },
-      {
         "block": "WHICH WAY THINGS LIE FROM HERE",
         "row": "bearingsDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 1873
-      },
-      {
-        "block": "ACTIVE QUESTS",
-        "row": "questsDetail",
-        "tier": "scene",
-        "sent": 21,
-        "changed": 7,
-        "came": 0,
-        "chars": 1036
       },
       {
         "block": "THE SUBSTRATE",
@@ -2467,7 +2568,7 @@
         "block": "WHAT STANDS HERE AND CAN CHANGE",
         "row": "mapHere",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 1682
@@ -2476,7 +2577,7 @@
         "block": "AVAILABLE ENCOUNTERS at this location",
         "row": "availableEncounters",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 1674
@@ -2485,16 +2586,34 @@
         "block": "RECENT NEWS in the valley",
         "row": "newsDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 1661
       },
       {
+        "block": "WHAT IS STILL TO COME",
+        "row": "comingDetail",
+        "tier": "player",
+        "sent": 15,
+        "changed": 22,
+        "came": 2,
+        "chars": 294
+      },
+      {
+        "block": "ACTIVE QUESTS",
+        "row": "questsDetail",
+        "tier": "scene",
+        "sent": 23,
+        "changed": 6,
+        "came": 0,
+        "chars": 1036
+      },
+      {
         "block": "WHO IS AROUND TODAY",
         "row": "presenceDetail",
         "tier": "place",
-        "sent": 27,
+        "sent": 29,
         "changed": 5,
         "came": 0,
         "chars": 979
@@ -2503,7 +2622,7 @@
         "block": "THE COLISEUM'S CARD",
         "row": "benchDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 1188
@@ -2511,8 +2630,8 @@
       {
         "block": "CHARACTER, NOW",
         "tier": "now",
-        "sent": 25,
-        "changed": 94,
+        "sent": 27,
+        "changed": 95,
         "came": 0,
         "chars": 46
       },
@@ -2520,7 +2639,7 @@
         "block": "LOCATION",
         "row": "location",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 820
@@ -2529,8 +2648,8 @@
         "block": "POSSIBLE ERROR",
         "row": "anomalyDetail",
         "tier": "now",
-        "sent": 36,
-        "changed": 8,
+        "sent": 38,
+        "changed": 7,
         "came": 0,
         "chars": 376
       },
@@ -2538,7 +2657,7 @@
         "block": "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW",
         "row": "agesMissingDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 385
@@ -2547,7 +2666,7 @@
         "block": "MONEY",
         "row": "moneyDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 340
@@ -2556,7 +2675,7 @@
         "block": "QUEST SEEDS for this location",
         "row": "location",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 4,
         "came": 0,
         "chars": 247
@@ -2565,7 +2684,7 @@
         "block": "RECOVERY GUIDE",
         "row": "rules",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 521
@@ -2574,7 +2693,7 @@
         "block": "CONTENT CEILING",
         "row": "ratingDetail",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 2977
@@ -2583,7 +2702,7 @@
         "block": "NARRATIVE REGISTER",
         "row": "registerDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 327
@@ -2592,7 +2711,7 @@
         "block": "WHO FOLLOWS YOU",
         "row": "commandDetail",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1071
@@ -2601,7 +2720,7 @@
         "block": "THE GROUND HERE",
         "row": "groundDetail",
         "tier": "place",
-        "sent": 35,
+        "sent": 37,
         "changed": 0,
         "came": 1,
         "chars": 360
@@ -2610,7 +2729,7 @@
         "block": "THE SEATS, AND WHO IS IN THE WAY",
         "row": "seats",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1699
@@ -2619,7 +2738,7 @@
         "block": "LORE",
         "row": "lore",
         "tier": "place",
-        "sent": 35,
+        "sent": 37,
         "changed": 0,
         "came": 1,
         "chars": 17394
@@ -2628,7 +2747,7 @@
         "block": "WHY THESE TRADITIONS ACT",
         "row": "traditionMotiveDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1594
@@ -2637,7 +2756,7 @@
         "block": "ACTIVE WORLD EVENTS",
         "row": "region",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1591
@@ -2646,7 +2765,7 @@
         "block": "THE WORLD'S GREATER ARCS",
         "row": "worldArcsDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1923
@@ -2655,7 +2774,7 @@
         "block": "HOW PEOPLE ARE CARRYING THEMSELVES",
         "row": "arcMoodDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 676
@@ -2673,7 +2792,7 @@
         "block": "THE SEASON",
         "row": "seasonalDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 226
@@ -2691,7 +2810,7 @@
         "block": "ABILITY LAW",
         "row": "abilityLawDetail",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 6483
@@ -2700,7 +2819,7 @@
         "block": "POWERS THAT HOLD THIS GROUND",
         "row": "powersHereDetail",
         "tier": "place",
-        "sent": 35,
+        "sent": 37,
         "changed": 0,
         "came": 1,
         "chars": 1605
@@ -2709,7 +2828,7 @@
         "block": "THE PEOPLES",
         "row": "traditionVocab",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1008
@@ -2718,7 +2837,7 @@
         "block": "HOW YOU ARE REGARDED",
         "row": "standingDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 558
@@ -2727,7 +2846,7 @@
         "block": "PEOPLE MINTED FOR THIS STORY, NOT YET IN KNOWN PEOPLE",
         "row": "mintedUnmetDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 599
@@ -2745,7 +2864,7 @@
         "block": "SHARED WORLD CANON",
         "row": "sharedCanonDetail",
         "tier": "place",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1479
@@ -2772,7 +2891,7 @@
         "block": "LOCAL REPUTATION",
         "row": "location",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 55
@@ -2781,7 +2900,7 @@
         "block": "INVENTORY",
         "row": "inventoryDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 780
@@ -2790,7 +2909,7 @@
         "block": "WHAT MAKES A QUEST",
         "row": "rules",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 2949
@@ -2799,7 +2918,7 @@
         "block": "THE REPAIR PANEL",
         "row": "repairPanelDetail",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 3436
@@ -2808,7 +2927,7 @@
         "block": "THE CHARACTER'S SCHOOLS",
         "row": "schoolsDetail",
         "tier": "character",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1015
@@ -2817,7 +2936,7 @@
         "block": "CHRONICLE",
         "row": "lastSceneDetail",
         "tier": "scene",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 1644
@@ -2826,7 +2945,7 @@
         "block": "TWO CRAFTS TOGETHER",
         "row": "pairDetail",
         "tier": "player",
-        "sent": 36,
+        "sent": 38,
         "changed": 0,
         "came": 0,
         "chars": 406
@@ -2835,7 +2954,7 @@
         "block": "WHERE ARE THEY?",
         "row": "placeSlipDetail",
         "tier": "player",
-        "sent": 27,
+        "sent": 29,
         "changed": 0,
         "came": 1,
         "chars": 373
@@ -2844,7 +2963,7 @@
         "block": "THERE IS ROOM IN THIS BEAT",
         "row": "offerDetail",
         "tier": "now",
-        "sent": 19,
+        "sent": 20,
         "changed": 0,
         "came": 10,
         "chars": 976
@@ -2853,10 +2972,10 @@
         "block": "AN ENCOUNTER IS UPON YOU",
         "row": "encounterOfferDetail",
         "tier": "now",
-        "sent": 5,
+        "sent": 6,
         "changed": null,
-        "came": 5,
-        "chars": 770
+        "came": 6,
+        "chars": 766
       },
       {
         "block": "THIS IS A ROMANCE BEAT",
@@ -2880,7 +2999,7 @@
         "block": "SOMETHING YOU COULD NOTICE HERE",
         "row": "sovereignMark",
         "tier": "place",
-        "sent": 26,
+        "sent": 28,
         "changed": 0,
         "came": 1,
         "chars": 716
@@ -2889,7 +3008,7 @@
         "block": "POWERS THAT KEEP A HOUSE HERE",
         "row": "housesHereDetail",
         "tier": "place",
-        "sent": 26,
+        "sent": 28,
         "changed": 0,
         "came": 1,
         "chars": 3632
@@ -2898,7 +3017,7 @@
         "block": "HOLDS NEAR HERE",
         "row": "holdsNearDetail",
         "tier": "place",
-        "sent": 26,
+        "sent": 28,
         "changed": 0,
         "came": 1,
         "chars": 1629
@@ -2925,7 +3044,7 @@
         "block": "ANOTHER TRAVELER IS NEAR",
         "row": "travelersHereDetail",
         "tier": "scene",
-        "sent": 25,
+        "sent": 27,
         "changed": 0,
         "came": 0,
         "chars": 966
@@ -2943,19 +3062,10 @@
         "block": "THE STORY MOVES",
         "row": "plotPushDetail",
         "tier": "now",
-        "sent": 1,
+        "sent": 2,
         "changed": null,
-        "came": 1,
-        "chars": 369
-      },
-      {
-        "block": "ALREADY SAID THAT WAY",
-        "row": "framesUsedDetail",
-        "tier": "player",
-        "sent": 4,
-        "changed": 0,
-        "came": 3,
-        "chars": 431
+        "came": 2,
+        "chars": 350
       },
       {
         "block": "WHOSE IDEA THIS WAS",
@@ -3008,12 +3118,12 @@
       },
       {
         "order": "scene",
-        "turns": 25,
-        "fromCache": 74,
-        "cost": 46120,
-        "wrote": 16472,
-        "wroteMid": 10992,
-        "checked": 25,
+        "turns": 27,
+        "fromCache": 75,
+        "cost": 43954,
+        "wrote": 15252,
+        "wroteMid": 10113,
+        "checked": 27,
         "against": 0,
         "out": 0,
         "again": 1,
@@ -3039,10 +3149,10 @@
     ]
   },
   "nameTags": {
-    "turns": 36,
-    "said": 47,
-    "tagged": 15,
-    "share": 32,
+    "turns": 38,
+    "said": 51,
+    "tagged": 18,
+    "share": 35,
     "bad": 0,
     "missed": [
       {
@@ -3051,7 +3161,7 @@
       },
       {
         "name": "Boo",
-        "times": 7
+        "times": 8
       },
       {
         "name": "The Threshold-Keeper",
@@ -3061,9 +3171,9 @@
     "wrong": []
   },
   "route": {
-    "acts": 26,
+    "acts": 28,
     "sent": {
-      "scene": 26,
+      "scene": 28,
       "journey": 0,
       "battle": 0
     },

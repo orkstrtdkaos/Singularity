@@ -644,3 +644,9 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - **Also ruled by Erik 17:32:** one world, not one family (Q53 and Q54 read that way); and new people should flow in at the rate people leave, measured first.
   - **Erik 18:00 answered Q60: they come on their own.** "They have minds now… they would even quest and find allies to assist them to get you back… or to seal a foe." Build F1 through the minds (`npc-step`): the rescue is a want they act on, with travel, allies and a quest before the roll. Mirror it for sealing a dead foe. Population balancing is *later*; the normal rate stays while the world is still being generated. Details are in the RESULTS file.
 
+- **2026-12-17 19:30 · Q61 · Aevi: the portrait review is done** (`po/TASK_aevi_portrait_review.md`). Results: `po/RESULTS_aevi_20261217_portrait_review.md`.
+  - **Findings:** 25 to redraw first, 24 off. Four causes: sex never sent, clothes never sent (gear and the people's dress), behaviour-only looks, and a few content errors (Vael's "himself", now fixed).
+  - **Tested on eleven pictures, same seeds, new words:** every one fixed what it aimed at.
+  - **Ask:** review the seven-point change to `sheetWords` (results §"What every first portrait should be told"). If it's clean, build it, and the batch of 49 runs through `sheetURL`. The words are in `po/ref/portrait_review/redraw_words.json`; the look lines wait on Erik's yes.
+  - **Ask:** two CI content checks (a look's pronouns must match its sex; a look must name a body or something worn).
+

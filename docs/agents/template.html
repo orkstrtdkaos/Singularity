@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singularity agents</title>
+<meta name="claude:search" content="A reference list of every agent in the Singularity game: each model call and each job done by code, with what it takes in, what it gives out, which model runs it, whether the player waits for it, and where it lives in the code. Filter by stage of the turn, model, waiting and status, and read a coverage grid of what the game does against where agents work. An agent catalogue or call map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: a reference sheet. summary and findings first, then a grid of what-the-game-does × where-agents-work, then every agent as a two-column in/out row */
+:root{--bg:#f2f4f6;--card:#ffffff;--ink:#16212c;--mute:#5a6775;--line:#d6dce3;--acc:#0b6b70;--acc-bg:#dff0f0;--wait:#9a5b00;--wait-bg:#fbeacb;--gap:#a3262a;--gap-bg:#f8dcdc;--quiet:#44536a;--quiet-bg:#e4e9f0;
+ --disp:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--card:#18212a;--ink:#e6ecf2;--mute:#97a4b3;--line:#2b3742;--acc:#5fc4c4;--acc-bg:#143a3d;--wait:#f0b45a;--wait-bg:#3d2c0c;--gap:#f08a8a;--gap-bg:#421a1c;--quiet:#b3c0d2;--quiet-bg:#232e3b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--card:#18212a;--ink:#e6ecf2;--mute:#97a4b3;--line:#2b3742;--acc:#5fc4c4;--acc-bg:#143a3d;--wait:#f0b45a;--wait-bg:#3d2c0c;--gap:#f08a8a;--gap-bg:#421a1c;--quiet:#b3c0d2;--quiet-bg:#232e3b}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--disp);font-weight:600;margin:0;text-wrap:balance}h1{font-size:34px;line-height:1.1}h2{font-size:21px}h3{font-size:17px}
+p{margin:0}.mute{color:var(--mute)}code,.mono{font:12.5px/1.45 var(--mono)}
+button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:10px}.top p{max-width:68ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}.tile b{display:block;font:600 26px/1.1 var(--disp);font-variant-numeric:tabular-nums}.tile span{color:var(--mute);font-size:13px}
+</style>
+<header class="top">
+  <h1>Singularity agents</h1>
+  <p>Every job in the game that reads something and hands something back, whether a model does it or code does. Read from the code on <span id="asof"></span> (commit <code id="commit"></code>). Sizes are the limits written in the code unless a line says "measured".</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<style>
+.find{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.find ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:92ch}
+</style>
+<section class="find">
+  <h2>What the list shows</h2>
+  <ul id="findings"></ul>
+</section>
+
+<style>
+.grid-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+table.cov{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+.cov th,.cov td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.cov th{font-weight:500;color:var(--mute);vertical-align:bottom;font-size:12.5px}.cov th:first-child,.cov td:first-child{text-align:left;color:var(--ink);font-weight:500;white-space:nowrap}
+.cov tr:last-child td{border-bottom:0}.cov td button{border:0;background:var(--acc-bg);color:var(--acc);border-radius:4px;min-width:30px;padding:2px 6px;cursor:pointer;font-weight:600}
+.cov td.zero{color:var(--line)}.cov td.plan button{background:var(--gap-bg);color:var(--gap)}
+.sec-head{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.sec-head p{max-width:72ch}
+</style>
+<section>
+  <div class="sec-head"><h2>Coverage: what the game does, against where agents work</h2>
+  <p class="mute">Each number is how many built agents touch that part of the game at that point. An empty cell means nothing works there. The last column counts what is ruled or designed and not built. Select a number to see those agents.</p></div>
+  <div class="grid-wrap"><table class="cov" id="cov"></table></div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+.bar input[type=search]{flex:1 1 220px;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.grp>span{font-size:12.5px;color:var(--mute);margin-right:2px}
+.chipb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}.chipb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+#count{font-size:13px;color:var(--mute);margin-left:auto}
+.stage{display:flex;flex-direction:column;gap:8px;margin-top:22px}.stage>header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.row{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:minmax(190px,1.1fr) 2fr 2fr;gap:6px 18px}
+.row.gap{border-left:4px solid var(--gap)}.row.quiet{border-left:4px solid var(--quiet)}
+.who{display:flex;flex-direction:column;gap:6px;min-width:0}.who h3{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:12px;border-radius:4px;padding:1px 7px;background:var(--quiet-bg);color:var(--quiet);white-space:nowrap}
+.chip.w{background:var(--wait-bg);color:var(--wait)}.chip.g{background:var(--gap-bg);color:var(--gap)}.chip.m{background:var(--acc-bg);color:var(--acc)}
+.io{min-width:0}.io b{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.02em;margin-bottom:2px}
+.foot{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;border-top:1px dashed var(--line);padding-top:7px;font-size:13.5px}.foot .mono{color:var(--mute);overflow-wrap:anywhere}
+@media (max-width:760px){.row{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+<section>
+  <div class="sec-head"><h2>Every agent, in the order a turn meets them</h2></div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search a name, a task or a file" aria-label="Search agents">
+    <div class="grp" id="f-kind"><span>Done by</span></div>
+    <div class="grp" id="f-wait"><span>Player waits</span></div>
+    <div class="grp" id="f-status"><span>Status</span></div>
+    <span id="count"></span>
+  </div>
+  <div id="list"></div>
+</section>
+
+</main>
+<script>
+const DATA = /*DATA*/;
+const A = DATA.agents, $ = (id) => document.getElementById(id), esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const built = (a) => a.stage !== "planned" && a.status !== "in the table, never called";
+const waits = (a) => /^yes/.test(a.waits);
+const tasksOf = (a) => a.kind === "model" && a.task ? a.task.split("·").map((t) => t.trim()) : [];
+$("asof").textContent = DATA.asOf; $("commit").textContent = DATA.commit;
+
+/* the tiles and the findings are counted from the list, never typed in */
+const live = A.filter(built), models = live.filter((a) => a.kind === "model"), allTasks = new Set(models.flatMap(tasksOf));
+const untabled = A.filter((a) => /missing from the model table/.test(a.note)), dead = A.filter((a) => a.status === "in the table, never called");
+const shared = {}; models.forEach((a) => tasksOf(a).forEach((t) => (shared[t] = shared[t] || []).push(a.name)));
+const sharedTasks = Object.entries(shared).filter(([, n]) => n.length > 1);
+const logged = A.filter((a) => a.status === "built, logged only"), planned = A.filter((a) => a.stage === "planned");
+$("tiles").innerHTML = [[models.length, "jobs a model does"], [allTasks.size, "model tasks they are filed under"], [live.filter((a) => a.kind === "code").length, "jobs code does"], [models.filter(waits).length, "model jobs the player waits for"], [planned.length, "ruled or designed, not built"]]
+  .map(([n, t]) => `<div class="tile"><b>${n}</b><span>${t}</span></div>`).join("");
+$("findings").innerHTML = [
+  `<b>One call is most of the cost.</b> The storyteller reads about 207,000 characters of prompt each turn (measured 12-16), and more than half of that is its fixed preamble. Outside the tellings, every agent has an answer limit between 60 and 4,000 tokens.`,
+  `<b>${models.filter(waits).length} of the ${models.length} model jobs hold the player.</b> Four read what was typed, three come before the telling with a time limit and a fallback each, and the rest are the telling itself or something the player asked for. The other ${models.length - models.filter(waits).length} run while the player reads.`,
+  `<b>${untabled.length} tasks are called but have no row in the model table</b> (${untabled.map((a) => esc(a.task)).join(", ")}), so each runs on the default model, Sonnet. <b>${dead.length} task has a row and no caller</b> (${dead.map((a) => esc(a.task)).join(", ")}).`,
+  `<b>${sharedTasks.length} tasks carry more than one job</b> (${sharedTasks.map(([t, n]) => `${esc(t)}: ${n.length}`).join(" · ")}). The log counts cost by task, so those jobs can't be told apart in it.`,
+  `<b>${logged.length} agents are built and change nothing yet</b> (${logged.map((a) => esc(a.name)).join(", ")}): they write a log so their answers can be judged first.`,
+  `<b>The game's own registry lists 17 agents</b> (<code>docs/ontology.json</code>). This page finds ${live.length} built jobs. The registry is the place a check could hold this list to the code.`,
+].map((t) => `<li>${t}</li>`).join("");
+
+/* coverage grid */
+const COLS = [["reads", "Reads your words"], ["before", "Before the telling"], ["telling", "The telling"], ["after", "After the telling"], ["party", "Shared table"], ["world", "Between turns"], ["making", "Making"], ["pictures", "Pictures"], ["records", "Records"], ["code", "Code jobs"]];
+const state = { q: "", kind: "", wait: "", status: "", stage: "", cover: "" };
+$("cov").innerHTML = `<tr><th>What the game does</th>${COLS.map(([, n]) => `<th>${n}</th>`).join("")}<th>Not built</th></tr>` + DATA.covers.map((c) => {
+  const cells = COLS.map(([s]) => { const n = A.filter((a) => built(a) && a.stage === s && a.covers.includes(c.id)).length; return n ? `<td><button data-s="${s}" data-c="${c.id}" aria-label="${n} agents: ${esc(c.name)}, ${s}">${n}</button></td>` : `<td class="zero">·</td>`; }).join("");
+  const p = planned.filter((a) => a.covers.includes(c.id)).length;
+  return `<tr><td>${esc(c.name)}</td>${cells}${p ? `<td class="plan"><button data-s="planned" data-c="${c.id}" aria-label="${p} not built: ${esc(c.name)}">${p}</button></td>` : `<td class="zero">·</td>`}</tr>`;
+}).join("");
+$("cov").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.stage = b.dataset.s; state.cover = b.dataset.c; draw(); $("list").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+/* filters */
+const chips = (host, key, opts) => { opts.forEach(([v, label]) => { const b = document.createElement("button"); b.className = "chipb"; b.textContent = label; b.setAttribute("aria-pressed", "false"); b.onclick = () => { state[key] = state[key] === v ? "" : v; draw(); }; b.dataset.v = v; $(host).appendChild(b); }); };
+chips("f-kind", "kind", [["sonnet", "Sonnet"], ["haiku", "Haiku"], ["code", "Code"]]);
+chips("f-wait", "wait", [["yes", "Yes"], ["no", "No"]]);
+chips("f-status", "status", [["built", "Built"], ["partial", "Logged only or partial"], ["gap", "Not built"]]);
+$("q").addEventListener("input", (e) => { state.q = e.target.value.toLowerCase(); draw(); });
+const statusKind = (a) => a.status === "built" ? "built" : /not built|never called/.test(a.status) ? "gap" : "partial";
+const match = (a) => (!state.q || [a.name, a.task, a.where, a.takes, a.gives, a.note, a.when].join(" ").toLowerCase().includes(state.q))
+  && (!state.kind || (state.kind === "code" ? a.kind === "code" : a.kind !== "code" && new RegExp("^" + state.kind, "i").test(a.model)))
+  && (!state.wait || (state.wait === "yes" ? waits(a) : a.kind === "model" && !waits(a)))
+  && (!state.status || statusKind(a) === state.status) && (!state.stage || a.stage === state.stage) && (!state.cover || a.covers.includes(state.cover));
+const rowHtml = (a) => { const k = statusKind(a); return `<article class="row ${k === "gap" ? "gap" : k === "partial" ? "quiet" : ""}">
+  <div class="who"><h3>${esc(a.name)}</h3><div class="chips">${a.kind === "code" ? `<span class="chip">code</span>` : a.model ? `<span class="chip m">${esc(a.model.replace(/ \(the default.*/, " (default)"))}</span>` : ""}${a.cap ? `<span class="chip">answer limit ${esc(typeof a.cap === "number" ? a.cap.toLocaleString("en-US") : a.cap)}</span>` : ""}${waits(a) ? `<span class="chip w">player waits${a.waits.length > 3 ? esc(a.waits.slice(3)) : ""}</span>` : ""}${k !== "built" ? `<span class="chip ${k === "gap" ? "g" : ""}">${esc(a.status)}</span>` : ""}</div><p class="mute" style="font-size:13.5px">${esc(a.when)}</p></div>
+  <div class="io"><b>TAKES IN</b>${esc(a.takes) || "<span class='mute'>nothing</span>"}</div><div class="io"><b>GIVES OUT</b>${esc(a.gives) || "<span class='mute'>nothing</span>"}</div>
+  <div class="foot">${a.note ? `<span>${esc(a.note)}</span>` : ""}<span class="mono">${a.task ? esc(a.task) + " · " : ""}${esc(a.where)}</span></div></article>`; };
+function draw() {
+  const shown = A.filter(match);
+  $("list").innerHTML = DATA.stages.map((s) => { const rows = shown.filter((a) => a.stage === s.id); return rows.length ? `<div class="stage"><header><h2>${esc(s.name)}</h2><span class="mute">${esc(s.say)}</span></header>${rows.map(rowHtml).join("")}</div>` : ""; }).join("") || `<p class="mute" style="margin-top:18px">No agent matches. Clear a filter to see more.</p>`;
+  const extra = [state.stage && DATA.stages.find((s) => s.id === state.stage).name, state.cover && DATA.covers.find((c) => c.id === state.cover).name].filter(Boolean);
+  $("count").innerHTML = `${shown.length} of ${A.length} shown` + (extra.length ? ` · ${esc(extra.join(", "))} <button class="chipb" id="clr">Show all stages</button>` : "");
+  if ($("clr")) $("clr").onclick = () => { state.stage = ""; state.cover = ""; draw(); };
+  document.querySelectorAll(".bar .chipb[data-v]").forEach((b) => { const key = b.parentElement.id.slice(2); b.setAttribute("aria-pressed", String(state[key] === b.dataset.v)); });
+}
+draw();
+addEventListener("claude:export", (e) => e.detail.setRows("#list", A.map((a) => ({ Stage: DATA.stages.find((s) => s.id === a.stage).name, Agent: a.name, "Done by": a.kind === "code" ? "code" : a.model, Task: a.task, "Answer limit": String(a.cap || ""), "Player waits": a.waits, When: a.when, "Takes in": a.takes, "Gives out": a.gives, Status: a.status, Where: a.where, Note: a.note }))));
+</script>
+</body>
+</html>

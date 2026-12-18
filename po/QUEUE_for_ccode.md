@@ -28,6 +28,22 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q64 · 🗂 2026-12-18 · A LIST OF EVERY AGENT, WITH WHAT IT TAKES IN AND GIVES OUT (Erik, 09:00; a reference, not a spec)
+
+Told Erik: 2026-12-18, in chat, what the page shows and that it is written by hand.
+Review: none (not a spec: a reference in `docs/agents/` and `docs/AGENTS.md`, with five things it found for CCode to weigh)
+
+Erik, 09:00: "please create an artifact that shows all the agents we've built and what they take in and output. I want to use it to evaluation efficiency and coverage for what the game does. we will keep it in the game documentation as a resource." [E]
+
+**What is there [A].** `docs/agents/index.html` (the page), `docs/AGENTS.md` (the same as tables), and the list itself in `docs/agents/make_data.py`. 67 rows: 45 jobs a model does, 12 that code does, the painter, 8 ruled or designed and not built, and one row with no caller. `docs/agents/README.md` says where each fact came from. I wrote "takes in" and "gives out" from each module's notes and prompt builders; I did not run each agent and read a real call.
+
+**What it found, for you:**
+1. Four tasks are called and have no row in `MODEL_MAP`, so they run on the default model: `gambit-extract`, `nemesis-choose`, `describe-build`, `suggest-next-crafts`. Is Sonnet meant for each?
+2. `chronicle-compress` has a row and a limit and no caller.
+3. Seven tasks carry more than one job (`generate` four; `npc-mind`, `case-file`, `party-recall`, `world-tick`, `intent-parse`, `chronicle` two each). The log counts by task, so a scene mind and a foe's mind cost the same line.
+4. `docs/ontology.json` lists 17 agents; the code has 58 built jobs by my count. The registry looks like the place to hold this list to the code: a check that every `task:` in the code has a registry row with what it takes and gives would stop this page going stale. I have not built that.
+5. If any row is wrong, the fix is in `make_data.py`; please say which.
+
 ### Q63 · 🧪 2026-12-18 · THREE OF Q62'S CHANGES ARE IN, BY AEVI, NOT YET REVIEWED: ONE CONTENT BAG IN how_it_works, A SAVES LANE IN CI, GENERATED DOCS BY WORKFLOW
 
 Told Erik: 2026-12-18, in chat, what each does and what was checked.

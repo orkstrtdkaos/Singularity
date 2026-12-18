@@ -1,0 +1,1340 @@
+{
+ "asOf": "2026-12-18",
+ "commit": "c8a18c4db",
+ "stages": [
+  {
+   "id": "reads",
+   "name": "Reads your words",
+   "say": "Before the turn starts. The player is waiting."
+  },
+  {
+   "id": "before",
+   "name": "Before the telling",
+   "say": "Small questions asked at the same time. Each has a time limit and a fallback."
+  },
+  {
+   "id": "telling",
+   "name": "The telling",
+   "say": "The one voice. This is where most of the cost is."
+  },
+  {
+   "id": "after",
+   "name": "After the telling",
+   "say": "Nobody waits for these. They read what was told and tidy the record."
+  },
+  {
+   "id": "party",
+   "name": "At a shared table",
+   "say": "Each player's own game answers for their story."
+  },
+  {
+   "id": "world",
+   "name": "The world between turns",
+   "say": "The world's clock, not the player's."
+  },
+  {
+   "id": "making",
+   "name": "Making new things",
+   "say": "People, places, crafts, stories."
+  },
+  {
+   "id": "pictures",
+   "name": "Pictures",
+   "say": "Words for the painter, the painter, and a look at the result."
+  },
+  {
+   "id": "records",
+   "name": "Records and looking back",
+   "say": "Chronicle, codex and the family feed."
+  },
+  {
+   "id": "code",
+   "name": "Jobs done by code",
+   "say": "No model. The answer can be looked up or counted."
+  },
+  {
+   "id": "planned",
+   "name": "Ruled or designed, not built",
+   "say": "Kept here so the gaps can be seen."
+  }
+ ],
+ "covers": [
+  {
+   "id": "telling",
+   "name": "Telling the turn"
+  },
+  {
+   "id": "people",
+   "name": "People and what they want"
+  },
+  {
+   "id": "truth",
+   "name": "What is true"
+  },
+  {
+   "id": "questions",
+   "name": "Quests, promises and open questions"
+  },
+  {
+   "id": "fights",
+   "name": "Fights"
+  },
+  {
+   "id": "world",
+   "name": "The world moving"
+  },
+  {
+   "id": "making",
+   "name": "New things"
+  },
+  {
+   "id": "pictures",
+   "name": "Pictures"
+  },
+  {
+   "id": "party",
+   "name": "Shared tables"
+  },
+  {
+   "id": "records",
+   "name": "Looking back"
+  },
+  {
+   "id": "process",
+   "name": "How it is built"
+  }
+ ],
+ "agents": [
+  {
+   "stage": "reads",
+   "name": "What you mean",
+   "kind": "model",
+   "task": "intent-parse",
+   "model": "Haiku 5.5",
+   "cap": 1024,
+   "waits": "yes",
+   "when": "When a player types an action of their own",
+   "takes": "What the player typed.",
+   "gives": "An action the engine can roll: what is being tried and with what.",
+   "where": "engine/gm.js parseIntent",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "reads",
+   "name": "Gambit steps",
+   "kind": "model",
+   "task": "intent-parse",
+   "model": "Haiku 5.5",
+   "cap": 1024,
+   "waits": "yes",
+   "when": "When a player sets out a plan in steps",
+   "takes": "The text of every step, with the craft list so a step can roll the craft's own attribute.",
+   "gives": "One action per step, all in one call.",
+   "where": "engine/gambit.js parseGambitSteps",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "reads",
+   "name": "A plan from the talk",
+   "kind": "model",
+   "task": "gambit-extract",
+   "model": "Sonnet 5.5 (the default: this task has no row in the model table)",
+   "cap": 900,
+   "waits": "yes",
+   "when": "When a player has talked a plan through with the storyteller and opens the plan builder",
+   "takes": "The recent conversation.",
+   "gives": "The goal and the ordered steps, with fallbacks if any were discussed, so the builder fills itself in.",
+   "where": "engine/gm.js extractGambit",
+   "status": "built",
+   "note": "Called, but missing from the model table, so it runs on the default model and the default limit.",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "reads",
+   "name": "Your move",
+   "kind": "model",
+   "task": "fight-move",
+   "model": "Haiku 5.5",
+   "cap": 60,
+   "waits": "yes, up to 7 s",
+   "when": "In a fight, when a move is typed in the player's own words",
+   "takes": "The typed words and the list of moves open in this fight.",
+   "gives": "One number: which move it is. With no answer code reads the words; if neither can tell, the player picks.",
+   "where": "engine/fight_words.js readFightWords",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "fights"
+   ]
+  },
+  {
+   "stage": "before",
+   "name": "Canon keeper",
+   "kind": "model",
+   "task": "canon-keeper",
+   "model": "Haiku 5.5",
+   "cap": 400,
+   "waits": "yes, up to 8 s",
+   "when": "Before each telling",
+   "takes": "A numbered list of up to 48 things already true, shortlisted by code from the whole record, and the moment.",
+   "gives": "Numbers only: up to 10 lines that bear on this moment. The storyteller is handed the record's own words for them.",
+   "where": "engine/truth.js askKeeper",
+   "status": "built",
+   "note": "If it is slow or fails, code's own pick goes instead and costs nothing. Measured 12-13: 39 of Vell's 79 true facts had stopped reaching the storyteller without it.",
+   "covers": [
+    "truth"
+   ]
+  },
+  {
+   "stage": "before",
+   "name": "A mind",
+   "kind": "model",
+   "task": "npc-mind",
+   "model": "Sonnet 5.5",
+   "cap": 900,
+   "waits": "yes, up to 15 s",
+   "when": "Before a telling, for each person the turn touches: those spoken to, the one acted on, anyone whose standing moved. Asked at the same time.",
+   "takes": "Only what that person could know: their own record, their word, what they have been told, the beats they were in, and the end of the last telling (1,600 characters).",
+   "gives": "What they want right now, what they would do and say, and what they keep back. About 220 words. The storyteller voices it; the dice still decide.",
+   "where": "engine/npcmind.js askMind",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people"
+   ]
+  },
+  {
+   "stage": "before",
+   "name": "A mind, short form",
+   "kind": "model",
+   "task": "mind-short",
+   "model": "Haiku 5.5",
+   "cap": 260,
+   "waits": "yes, up to 8 s",
+   "when": "Before a telling, for somebody at the edge of the scene whom the last telling showed doing something",
+   "takes": "The same kind of packet, smaller.",
+   "gives": "What they want and the one thing they would do. About 60 words.",
+   "where": "engine/npcmind.js askMind (short)",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people"
+   ]
+  },
+  {
+   "stage": "before",
+   "name": "An opponent's mind",
+   "kind": "model",
+   "task": "npc-mind",
+   "model": "Sonnet 5.5",
+   "cap": 900,
+   "waits": "no",
+   "when": "When a fight turn opens, while the player reads and picks. Only for a foe who is somebody on record.",
+   "takes": "The foe's own record, the moves on their sheet, and how earlier fights with this player ended.",
+   "gives": "What they want out of this fight, which of their own moves they try, what would make them stop, and what they hide. Never whether a move lands.",
+   "where": "engine/foemind.js askFoe",
+   "status": "built",
+   "note": "Shares the npc-mind task, so its cost can't be told apart from scene minds in the log.",
+   "covers": [
+    "fights",
+    "people"
+   ]
+  },
+  {
+   "stage": "telling",
+   "name": "The storyteller",
+   "kind": "model",
+   "task": "gm-narrate · gm-narrate-fast · gm-narrate-rich",
+   "model": "Sonnet 5.5 (Fast: Haiku 5.5)",
+   "cap": "8,000 · 4,000 · 12,000",
+   "waits": "yes",
+   "when": "Every turn",
+   "takes": "The whole prompt in fixed slots: rules, lore, the character, the place, known people, facts, quests, the scene so far, the minds' answers, the keeper's truths, what lies behind open questions, and what the player did with its roll.",
+   "gives": "The telling, the next choices, the changes to the save (ops), the questions left open, and any request for something new.",
+   "where": "engine/gm.js gmTurn",
+   "status": "built",
+   "note": "Measured 12-16: about 207,000 characters of prompt, 56% of it the fixed preamble. This one call is most of a turn's cost.",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "telling",
+   "name": "The party's round",
+   "kind": "model",
+   "task": "party-round",
+   "model": "Sonnet 5.5",
+   "cap": 14000,
+   "waits": "yes",
+   "when": "Once a round at a shared table",
+   "takes": "Each player's act, the scene's own copy, and each player's recall lines.",
+   "gives": "One telling for the whole party, with each player's own part in it.",
+   "where": "engine/gm.js gmRound",
+   "status": "built",
+   "note": "Measured 12-13, before the scene copy and recall: about 57,000 tokens read to write 4,200.",
+   "covers": [
+    "telling",
+    "party"
+   ]
+  },
+  {
+   "stage": "telling",
+   "name": "The round, quickly",
+   "kind": "model",
+   "task": "combat-quick-beat",
+   "model": "Haiku 5.5",
+   "cap": 2048,
+   "waits": "yes (it is what fills the wait)",
+   "when": "In a fight, the moment a round is resolved",
+   "takes": "The crafts each side is using this round.",
+   "gives": "A short line of what is happening, shown while the full telling is written.",
+   "where": "app.js sbExecuteTurn",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "fights",
+    "telling"
+   ]
+  },
+  {
+   "stage": "telling",
+   "name": "Telling it again",
+   "kind": "model",
+   "task": "gm-retell",
+   "model": "Sonnet 5.5",
+   "cap": 4000,
+   "waits": "yes",
+   "when": "When a player asks for a richer telling of a beat already played",
+   "takes": "The beat as it was committed.",
+   "gives": "New prose for the same events. No dice, no changes to the save.",
+   "where": "engine/gm.js reNarrateRich",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "telling",
+   "name": "An answer",
+   "kind": "model",
+   "task": "gm-meta",
+   "model": "Sonnet 5.5",
+   "cap": 1024,
+   "waits": "yes",
+   "when": "When a player asks the storyteller a question out of character",
+   "takes": "The question, with the world, the scene, the rules and what the character knows.",
+   "gives": "An answer. The story doesn't move and nothing is rolled.",
+   "where": "engine/gm.js gmAsk",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "Continuity",
+   "kind": "model",
+   "task": "continuity",
+   "model": "Haiku 5.5",
+   "cap": 500,
+   "waits": "no",
+   "when": "After each telling",
+   "takes": "The telling (up to 4,200 characters), up to 30 lines of the record as it stood before the beat, and the beat's own changes.",
+   "gives": "The number of a record line and the words in the telling that go against it.",
+   "where": "engine/continuity.js askCheck",
+   "status": "built, logged only",
+   "note": "It changes nothing yet. It is there to count how often a telling contradicts the record.",
+   "covers": [
+    "truth"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "What they make of it",
+   "kind": "model",
+   "task": "regard",
+   "model": "Haiku 5.5",
+   "cap": 600,
+   "waits": "no",
+   "when": "After a beat in which the character did something",
+   "takes": "The beat (up to 3,600 characters) and up to 4 people who were there, each with what they want.",
+   "gives": "For each person: it served what they want, it cut against it, or neither. That moves their standing.",
+   "where": "engine/regard.js askRegard",
+   "status": "built",
+   "note": "With no answer a plain rule on the record decides. The storyteller only suggests.",
+   "covers": [
+    "people"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "What lies behind it",
+   "kind": "model",
+   "task": "case-file",
+   "model": "Haiku 5.5",
+   "cap": 4000,
+   "waits": "no",
+   "when": "After a telling that left a question open",
+   "takes": "Up to 5 open questions from the scene, and the record.",
+   "gives": "What truly lies behind each one, decided once and kept where only the storyteller sees it (2 full files a call).",
+   "where": "engine/casefile.js askCases",
+   "status": "built",
+   "note": "This is the Mystery agent. The storyteller is handed only the parts a player has earned.",
+   "covers": [
+    "truth",
+    "questions"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "Does this point back",
+   "kind": "model",
+   "task": "case-file",
+   "model": "Haiku 5.5",
+   "cap": 4000,
+   "waits": "no",
+   "when": "When a scene ends",
+   "takes": "The telling and the open questions on file.",
+   "gives": "Whether the telling answered or fed a question already on file, or raised one of its own.",
+   "where": "engine/casefile.js askTold",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "questions"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "How it came out",
+   "kind": "model",
+   "task": "how-it-ended",
+   "model": "Haiku 5.5",
+   "cap": 700,
+   "waits": "no",
+   "when": "When a promise's hour has gone by, or what it waited on has been told. Once or twice a story day.",
+   "takes": "Up to 4 such items and 28 lines of the record.",
+   "gives": "How each came out, naming a record line and copying words from it. Code checks the words are there; then it becomes a fact.",
+   "where": "engine/ends.js askEnds",
+   "status": "built",
+   "note": "No line, no answer: then the storyteller is asked, as before.",
+   "covers": [
+    "truth",
+    "questions"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "What they said to coming along",
+   "kind": "model",
+   "task": "ask-answer",
+   "model": "Haiku 5.5",
+   "cap": 2048,
+   "waits": "no",
+   "when": "After a beat in which the character asked somebody something and the storyteller recorded no answer",
+   "takes": "The telling.",
+   "gives": "Yes, no, or neither.",
+   "where": "app.js readAnswersAfter",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "Their own skills",
+   "kind": "model",
+   "task": "person-crafts",
+   "model": "Sonnet 5.5",
+   "cap": 2048,
+   "waits": "no",
+   "when": "When a person has stayed long enough to be owed crafts of their own",
+   "takes": "The person, what they are owed, the list of verbs and the crafts they already have.",
+   "gives": "Crafts written as records, checked against the born-whole contract.",
+   "where": "app.js growOwnCraftsAfter",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people",
+    "making"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "Who is who",
+   "kind": "model",
+   "task": "npc-sex",
+   "model": "Haiku 5.5",
+   "cap": 700,
+   "waits": "no",
+   "when": "When people on record have no sex written down",
+   "takes": "Those people, all in one read.",
+   "gives": "A sex for each, used by the pictures.",
+   "where": "app.js maybeAllocateSexes",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people",
+    "pictures"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "Their story",
+   "kind": "model",
+   "task": "story-lived",
+   "model": "Sonnet 5.5",
+   "cap": 1000,
+   "waits": "no",
+   "when": "Rarely: when a stage of a character's own story may already have been played",
+   "takes": "The stages in question and the record.",
+   "gives": "Yes or no for each.",
+   "where": "app.js maybeAskLivedStages",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "questions"
+   ]
+  },
+  {
+   "stage": "after",
+   "name": "A nemesis",
+   "kind": "model",
+   "task": "nemesis-choose",
+   "model": "Sonnet 5.5 (the default: this task has no row in the model table)",
+   "cap": 700,
+   "waits": "no",
+   "when": "When a nemesis is pending and code has a shortlist",
+   "takes": "A shortlist built by code from recorded reasons.",
+   "gives": "One name from the list. A name that isn't on it is refused.",
+   "where": "app.js maybeChooseNemesis",
+   "status": "built",
+   "note": "Called, but missing from the model table.",
+   "covers": [
+    "people"
+   ]
+  },
+  {
+   "stage": "party",
+   "name": "Recall, at the seat",
+   "kind": "model",
+   "task": "party-recall",
+   "model": "Haiku 5.5",
+   "cap": 1800,
+   "waits": "no",
+   "when": "When a player joins a shared scene",
+   "takes": "That player's own record, numbered, held in a stored prompt (up to 64,000 characters).",
+   "gives": "Up to 24 lines on what from their story bears on this place, these people and this party. Each line names the entry it comes from.",
+   "where": "engine/recall.js askRecall (brief)",
+   "status": "built",
+   "note": "A line whose entry isn't there is dropped and counted.",
+   "covers": [
+    "party",
+    "truth"
+   ]
+  },
+  {
+   "stage": "party",
+   "name": "Recall, with a choice",
+   "kind": "model",
+   "task": "party-recall",
+   "model": "Haiku 5.5",
+   "cap": 1800,
+   "waits": "no",
+   "when": "With each choice a player makes at a shared table",
+   "takes": "The same record, and the act.",
+   "gives": "Up to 3 lines the storyteller must know to tell this act right, or nothing.",
+   "where": "engine/recall.js askRecall (recall)",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "party",
+    "truth"
+   ]
+  },
+  {
+   "stage": "world",
+   "name": "Their own wants",
+   "kind": "model",
+   "task": "npc-step",
+   "model": "Haiku 5.5",
+   "cap": 600,
+   "waits": "no",
+   "when": "Some story days (a 10 to 22% chance by how much the person matters), for a person with a want of their own",
+   "takes": "One person, and only what they know.",
+   "gives": "What they set about, what is so if it comes off, and what is so if it doesn't. One die picks.",
+   "where": "engine/ownsteps.js askStep",
+   "status": "built, logged only",
+   "note": "Written down as what they would have done. Nothing in the world moves from it yet.",
+   "covers": [
+    "world",
+    "people"
+   ]
+  },
+  {
+   "stage": "world",
+   "name": "A power's mind",
+   "kind": "model",
+   "task": "power-mind",
+   "model": "Haiku 5.5",
+   "cap": 900,
+   "waits": "no",
+   "when": "At a season's turn, or when something jolts a power, and only for powers reaching where a player is",
+   "takes": "The power's fixed fields and the shared events. Never one player's holds or standing.",
+   "gives": "An aim, the reason for it, a plan in 3 to 5 steps, and how it stands toward those around it. Shared by every player in the valley.",
+   "where": "engine/powerminds.js · app.js maybeThinkPowers",
+   "status": "built",
+   "note": "On other days code takes one verb, leaning toward the plan's step.",
+   "covers": [
+    "world"
+   ]
+  },
+  {
+   "stage": "world",
+   "name": "What is stirring",
+   "kind": "model",
+   "task": "world-tick",
+   "model": "Sonnet 5.5",
+   "cap": 1024,
+   "waits": "no",
+   "when": "On the world's clock",
+   "takes": "The regions the player knows and how each is disposed.",
+   "gives": "Arcs beginning to form, each following from something already true of the place.",
+   "where": "engine/worldtick.js aiSeedArcs",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "world"
+   ]
+  },
+  {
+   "stage": "world",
+   "name": "Lives offstage",
+   "kind": "model",
+   "task": "world-tick",
+   "model": "Sonnet 5.5",
+   "cap": 1024,
+   "waits": "no",
+   "when": "On the world's clock",
+   "takes": "An established figure or thread the game made, and how far each of its wants has travelled.",
+   "gives": "What it did offstage, as an outcome that can be counted.",
+   "where": "engine/worldtick.js aiGeneratedEvolution",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "world",
+    "people"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "Somebody or something new",
+   "kind": "model",
+   "task": "generate",
+   "model": "Sonnet 5.5",
+   "cap": 1500,
+   "waits": "no",
+   "when": "When the storyteller asks for something that doesn't exist yet",
+   "takes": "The kind (person, place, arc, creature, item) and the context: where, the role, the season, the hint, the rating.",
+   "gives": "One record: looked for first so nothing is made twice, checked against its schema, repaired or stubbed if it fails, then saved.",
+   "where": "engine/generate.js generate",
+   "status": "built",
+   "note": "One thing at a time, into one player's save. Nothing plans what else the new thing needs.",
+   "covers": [
+    "making"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "Depth, once earned",
+   "kind": "model",
+   "task": "generate",
+   "model": "Sonnet 5.5",
+   "cap": 1500,
+   "waits": "no",
+   "when": "When a person has become important, or a place is come back to",
+   "takes": "The record as it stands.",
+   "gives": "The fields it has earned: a fuller person, a place's look. Added, never replaced.",
+   "where": "app.js enrichNpcDepth · enrichPlaceDepth",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "making",
+    "people"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "A braid's first finder",
+   "kind": "model",
+   "task": "generate",
+   "model": "Sonnet 5.5",
+   "cap": 1500,
+   "waits": "no",
+   "when": "When a player first pairs two crafts nobody has paired",
+   "takes": "The two crafts.",
+   "gives": "The braid's name and prose. The numbers are the engine's. A pairing the world already knows is adopted with no call.",
+   "where": "app.js authorAndMintBraid · presentBackfilledBraids",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "making"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "Their own story",
+   "kind": "model",
+   "task": "generate",
+   "model": "Sonnet 5.5",
+   "cap": 1500,
+   "waits": "no",
+   "when": "At creation, and when a character's own story ends",
+   "takes": "The biography, or what the last story left.",
+   "gives": "A personal arc: premise, stakes, stages, ways through, and the person who sets it off.",
+   "where": "app.js enrichPersonalArc · nextArc997 · mendLostWays",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "making",
+    "questions"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "A biography",
+   "kind": "model",
+   "task": "bio-gen",
+   "model": "Sonnet 5.5",
+   "cap": 2400,
+   "waits": "yes",
+   "when": "At character creation",
+   "takes": "The choices made so far.",
+   "gives": "A draft biography the player edits before accepting.",
+   "where": "engine/gm.js generateBio",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "making"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "A build from a description",
+   "kind": "model",
+   "task": "describe-build",
+   "model": "Sonnet 5.5 (the default: this task has no row in the model table)",
+   "cap": 2200,
+   "waits": "yes",
+   "when": "At character creation, the third door",
+   "takes": "A description in the player's own words.",
+   "gives": "A place on the great circle with reasons and costs named. The engine checks every id.",
+   "where": "engine/gm.js suggestBuild",
+   "status": "built",
+   "note": "Called, but missing from the model table.",
+   "covers": [
+    "making"
+   ]
+  },
+  {
+   "stage": "making",
+   "name": "What to learn next",
+   "kind": "model",
+   "task": "suggest-next-crafts",
+   "model": "Sonnet 5.5 (the default: this task has no row in the model table)",
+   "cap": 900,
+   "waits": "yes",
+   "when": "When a player asks for advice at a level-up",
+   "takes": "Schools, play style, aptitudes, how often each craft is used, points to spend, and the crafts within reach.",
+   "gives": "Suggestions, only from the crafts within reach.",
+   "where": "engine/gm.js suggestNextCrafts",
+   "status": "built",
+   "note": "Called, but missing from the model table.",
+   "covers": [
+    "making"
+   ]
+  },
+  {
+   "stage": "pictures",
+   "name": "A picture's sentence",
+   "kind": "model",
+   "task": "image-prompt",
+   "model": "Haiku 5.5",
+   "cap": 300,
+   "waits": "no",
+   "when": "Once for each subject, then kept",
+   "takes": "The fields code selected for the picture.",
+   "gives": "One sentence, or the input back.",
+   "where": "engine/imageprompt.js composeImagePrompt",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "pictures"
+   ]
+  },
+  {
+   "stage": "pictures",
+   "name": "A picture of the fight",
+   "kind": "model",
+   "task": "battle-scene",
+   "model": "Haiku 5.5",
+   "cap": 900,
+   "waits": "no",
+   "when": "Once for each fight, then kept",
+   "takes": "The fight, and each fighter's look as it is on file.",
+   "gives": "The fight as one moment in five parts of a fixed shape. The looks are put in by code, word for word.",
+   "where": "engine/battlescene.js composeBattle",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "pictures",
+    "fights"
+   ]
+  },
+  {
+   "stage": "pictures",
+   "name": "Looking at a picture",
+   "kind": "model",
+   "task": "picture-check",
+   "model": "Haiku 5.5",
+   "cap": 220,
+   "waits": "no",
+   "when": "After a fight's picture is drawn",
+   "takes": "The picture and what was asked for.",
+   "gives": "Three short answers: two people, touching, doing what was asked.",
+   "where": "engine/battlescene.js lookAtBattle · lookAtFigure",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "pictures"
+   ]
+  },
+  {
+   "stage": "pictures",
+   "name": "Looking at a moment's picture",
+   "kind": "model",
+   "task": "moment-check",
+   "model": "Haiku 5.5",
+   "cap": 220,
+   "waits": "no",
+   "when": "After a moment's picture is drawn",
+   "takes": "The picture, the words, and the reference when there is one.",
+   "gives": "The same short look. Left out in the lean and minimal cost modes.",
+   "where": "engine/battlescene.js lookAtMoment",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "pictures"
+   ]
+  },
+  {
+   "stage": "pictures",
+   "name": "The painter",
+   "kind": "service",
+   "task": "(the art service)",
+   "model": "flux-2-klein-4b",
+   "cap": "",
+   "waits": "no",
+   "when": "Whenever the game shows a picture it doesn't have stored",
+   "takes": "Words, a size, a seed, and reference pictures.",
+   "gives": "A picture, stored and served again without redrawing.",
+   "where": "engine/art.js · singularity-art worker",
+   "status": "built",
+   "note": "Not a text model. Draws only for requests from the game's own pages.",
+   "covers": [
+    "pictures"
+   ]
+  },
+  {
+   "stage": "records",
+   "name": "The story so far",
+   "kind": "model",
+   "task": "chronicle",
+   "model": "Sonnet 5.5",
+   "cap": 768,
+   "waits": "no",
+   "when": "When the major state of the story has changed, or the player asks",
+   "takes": "The record.",
+   "gives": "One cached paragraph.",
+   "where": "app.js ensureChronicleParagraph",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "records"
+   ]
+  },
+  {
+   "stage": "records",
+   "name": "A session's recap",
+   "kind": "model",
+   "task": "chronicle",
+   "model": "Sonnet 5.5",
+   "cap": 768,
+   "waits": "yes",
+   "when": "On demand, once per session; again when shaped for the family feed",
+   "takes": "One session.",
+   "gives": "A paragraph, or two to three as a chapter. A draft the player trims before posting.",
+   "where": "app.js ensureSessionRecap · renderSessionSynopsisReview",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "records"
+   ]
+  },
+  {
+   "stage": "records",
+   "name": "Codex topics",
+   "kind": "model",
+   "task": "codex-summarise",
+   "model": "Haiku 5.5",
+   "cap": 1600,
+   "waits": "no",
+   "when": "When the codex is opened",
+   "takes": "Topics that need a summary, in one batch.",
+   "gives": "A short summary of each.",
+   "where": "app.js maybeSummariseTopics",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "records"
+   ]
+  },
+  {
+   "stage": "records",
+   "name": "Codex merges",
+   "kind": "model",
+   "task": "codex-adjudicate",
+   "model": "Sonnet 5.5",
+   "cap": 1600,
+   "waits": "no",
+   "when": "When two codex entries may be the same thing",
+   "takes": "The pairs, in one batch.",
+   "gives": "Same or different, for each.",
+   "where": "app.js maybeAdjudicateMerges",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "records",
+    "truth"
+   ]
+  },
+  {
+   "stage": "records",
+   "name": "The gentle line",
+   "kind": "model",
+   "task": "feed-gentle",
+   "model": "Haiku 5.5",
+   "cap": 300,
+   "waits": "no",
+   "when": "Once, when a player posts an intense moment to the family feed",
+   "takes": "The moment.",
+   "gives": "One gentle line for readers at a lower rating.",
+   "where": "app.js withGentleLine",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "records"
+   ]
+  },
+  {
+   "stage": "records",
+   "name": "Chronicle compression",
+   "kind": "model",
+   "task": "chronicle-compress",
+   "model": "Haiku 5.5",
+   "cap": 1024,
+   "waits": "no",
+   "when": "Never: no code calls it",
+   "takes": "",
+   "gives": "",
+   "where": "engine/claude.js (model table only)",
+   "status": "in the table, never called",
+   "note": "A row in the model table with no caller.",
+   "covers": [
+    "records"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "The orchestrator",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Every choice",
+   "takes": "What the player did.",
+   "gives": "Sends it to whoever handles it. A missed route is counted in the developer report.",
+   "where": "app.js onChoice",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "Slot assembly",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Before each telling",
+   "takes": "Every part of the storyteller's prompt.",
+   "gives": "The prompt in fixed slots, settled parts first, so the stored copy is reused.",
+   "where": "engine/gm.js tierParts",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "The librarians",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Before each telling",
+   "takes": "The whole record.",
+   "gives": "The shortlist the Canon keeper picks from.",
+   "where": "engine/truth.js pickTruths",
+   "status": "part built",
+   "note": "The nine packets in the design are not built: the prompt is still put together whole each turn.",
+   "covers": [
+    "truth"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "Names taken",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Before a new person is named",
+   "takes": "Everybody's names.",
+   "gives": "Which names are already somebody's.",
+   "where": "engine/namematch.js namesTaken",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people",
+    "making"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "The countdown",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Each turn",
+   "takes": "Everything logged with a clock or a trigger.",
+   "gives": "What has come to its end.",
+   "where": "engine/ends.js atAnEnd",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "questions"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "Tag resolution",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "After each telling",
+   "takes": "The telling, with its tags.",
+   "gives": "Which person each name was.",
+   "where": "engine/tags.js untagTurn",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "people",
+    "truth"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "The plot board",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Built per character",
+   "takes": "Arcs in reach and plot points, from records that already exist.",
+   "gives": "A short list of what is in play, where each stands, and how many beats since it moved.",
+   "where": "engine/plotboard.js",
+   "status": "built, read only",
+   "note": "Nothing acts on the board yet.",
+   "covers": [
+    "world",
+    "questions"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "A power's daily verb",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Every story day",
+   "takes": "A power's plan and the day.",
+   "gives": "One verb, leaning toward the plan's next step.",
+   "where": "engine/powerminds.js verbForPass",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "world"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "A mind that isn't its own",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "When a craft or creature muddles, sways or commands somebody",
+   "takes": "The condition and its depth.",
+   "gives": "The choices changed to match: chances hidden, a lean that isn't theirs, or three choices that all obey.",
+   "where": "engine/mindheld.js",
+   "status": "built",
+   "note": "The fourth depth, ridden, is not built.",
+   "covers": [
+    "people",
+    "telling"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "Who is working",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Every model call",
+   "takes": "Each call as it begins and ends.",
+   "gives": "The row of icons under a turn, with seconds and sizes. It watches and does nothing else.",
+   "where": "engine/atwork.js",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "process"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "The plain-words scan",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "In the test suite",
+   "takes": "Every line a player is shown.",
+   "gives": "House words with no plain word beside them. The count may only fall.",
+   "where": "tests/plain_words.mjs",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "process"
+   ]
+  },
+  {
+   "stage": "code",
+   "name": "The process keeper",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Before a push, on a pull request, and at session open",
+   "takes": "What a push adds to the queue, the one list and the flows.",
+   "gives": "Blocked or let through, and a report of what is owed. Works on how the game is built, not on play.",
+   "where": "scripts/process_keeper.mjs",
+   "status": "built",
+   "note": "",
+   "covers": [
+    "process"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The Creator",
+   "kind": "model",
+   "task": "",
+   "model": "Haiku first",
+   "cap": "",
+   "waits": "no",
+   "when": "When something new is needed",
+   "takes": "A need, such as a quest to seal a villain at a named place.",
+   "gives": "A plan of parts, each one existing or new, with what each is for.",
+   "where": "one list §11",
+   "status": "not built",
+   "note": "",
+   "covers": [
+    "making"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The makers: skill and ripple",
+   "kind": "model",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "no",
+   "when": "After the Creator's plan",
+   "takes": "A part of the plan.",
+   "gives": "A craft inside its tradition's lanes, waiting for Erik's approval; or a world event that carries the new thing outward.",
+   "where": "one list §11",
+   "status": "not built",
+   "note": "Person, place and object already have a maker in generate.",
+   "covers": [
+    "making",
+    "world"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The Registrar",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "no",
+   "when": "After the makers",
+   "takes": "The finished set.",
+   "gives": "Every part checked and filed into the one shared world as a single change, and everyone who must know is told.",
+   "where": "one list §11",
+   "status": "not built",
+   "note": "",
+   "covers": [
+    "making",
+    "truth"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The Quest Keeper",
+   "kind": "model",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "no",
+   "when": "Wherever a player is, and whoever they talk to",
+   "takes": "Every quest and the reasons each might reach a player.",
+   "gives": "Quests offered only through a door: a person, place or thing. It also makes new quests.",
+   "where": "one list §12",
+   "status": "not built",
+   "note": "Today's gate is availableStructuredQuests, with two known leaks.",
+   "covers": [
+    "questions",
+    "making"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The world's feed",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "no",
+   "when": "Before any mind thinks",
+   "takes": "What is true in the world now.",
+   "gives": "Every mind told the same current facts.",
+   "where": "one list §13",
+   "status": "not built",
+   "note": "Every mind built so far can read stale facts.",
+   "covers": [
+    "truth",
+    "world",
+    "people"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "Deltas",
+   "kind": "code",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "",
+   "when": "Each turn",
+   "takes": "What moved since the last turn.",
+   "gives": "Only the parts of the prompt that changed are rebuilt.",
+   "where": "architecture §7b",
+   "status": "not built",
+   "note": "",
+   "covers": [
+    "telling"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The plot agent, acting",
+   "kind": "model",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "no",
+   "when": "When a thread has sat too long",
+   "takes": "The plot board.",
+   "gives": "Movement: something happens to keep things fresh.",
+   "where": "architecture §33",
+   "status": "not built",
+   "note": "The board it would read is built.",
+   "covers": [
+    "world",
+    "questions"
+   ]
+  },
+  {
+   "stage": "planned",
+   "name": "The plain-words reader",
+   "kind": "model",
+   "task": "",
+   "model": "",
+   "cap": "",
+   "waits": "no",
+   "when": "On lines the scan let through",
+   "takes": "A line a player is shown.",
+   "gives": "Whether a player would follow it.",
+   "where": "architecture §22, layer 2",
+   "status": "not built",
+   "note": "",
+   "covers": [
+    "process"
+   ]
+  }
+ ]
+}

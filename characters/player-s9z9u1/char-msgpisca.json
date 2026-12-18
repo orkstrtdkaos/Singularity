@@ -7,8 +7,8 @@
   "nativeTradition": "numinous",
   "whyHere": "You came back into the world to find out whether it still holds anything worth staying material for.",
   "background": "orphan",
-  "level": 4,
-  "xp": 394,
+  "level": 5,
+  "xp": 402,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -76,11 +76,11 @@
     "dark_light": -0.033929312499999996,
     "death_life": 0.005750000000000005
   },
-  "attunement": 4,
-  "maxHealth": 66,
-  "health": 66,
-  "maxEnergy": 115,
-  "energy": 40,
+  "attunement": 5,
+  "maxHealth": 71,
+  "health": 71,
+  "maxEnergy": 120,
+  "energy": 120,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -375,179 +375,30 @@
     "On the switchback descent into deep night, Splarf calls ahead to Cevaine seeking conversation—and learns that some forms of presence work best when they do not break into speech.",
     "At dawn in the overhang, Splarf tells Cevaine they believe they will serve her when the time comes, and she receives it with quiet trust.",
     "Splarf tells Cevaine plainly what they feel and that they want her, leaving the choice in her hands; she grows quieter and more open in the overhang at night.",
-    "At dawn above the switchback, Splarf calls down the slope for Boo and gets no answer; the thing below stays silent and the bend stays empty."
+    "At dawn above the switchback, Splarf calls down the slope for Boo and gets no answer; the thing below stays silent and the bend stays empty.",
+    "Splarf lifts the wounded Boo out of the root-hollow with Cevaine's help and begins carrying him up the slope path, the Threshold-Keeper holding still."
   ],
   "currentLocationId": "the_crossing",
   "activeScene": {
     "locationId": "the_crossing",
-    "turns": [
-      {
-        "player": "Tell cevaine to back you up as she see's fit.  You're going after Boo. Use Hush's dark to cover your next moves. then use Wayfinding to track boo.",
-        "summary": "At dawn, Splarf sets out down the switchback after Boo under Hush's Dark, tracking the signs of his passage while Cevaine holds the watch above.",
-        "degree": "success",
-        "at": "2026-12-18T21:24:37.862Z",
-        "day": 6
-      },
-      {
-        "player": "Follow the knocking into the dark hollow beyond the second switchback",
-        "summary": "Splarf follows the knocking to a root-hollow past the second bend; the sound stops, and a stone betrays their approach.",
-        "narration": "The switchback below the overhang is grey with early light and frost. Hush's Dark sits thick around you, and you move down the trail one careful step at a time, reading the ground. The fur thread on the low branch is still there. Following the knocking leads you past the second bend to a hollow in the bank, a dark gap under the roots of a fallen tree. The knocking has gone quiet. Your footing shifts on wet mud, and a stone breaks loose under your boot and clatters into the hollow. Nothing answers. A cold draught comes out of the gap, and the mud at its lip is torn up, as if something dragged itself out and back in again.",
-        "degree": "failure",
-        "at": "2026-12-18T21:27:19.225Z",
-        "day": 6
-      },
-      {
-        "player": "Kneel at the root-mouth and call Boo's name softly into the hollow",
-        "summary": "At the root-hollow past the second bend, Splarf calls Boo's name into the dark and gets a faint whistle back that may not be meant for them.",
-        "narration": "The root-mouth is cold under your hand and the mud smells of wet leaf. You kneel at the lip of the hollow and say Boo's name, low, the way you'd call a dog in from a yard. The sound goes into the dark and comes back flat, with nothing in it. For a moment there is only the drip of melt from the roots above.\n\nThen, faintly, from somewhere deeper than the reach of your arm, a small whistling answers, once, and stops. It is not Boo's voice you know. It could be wind moving through a crack in the bank. You can't tell whether it was meant for you.\n\nBehind you on the path, the shadow your craft holds around you does not shift. Up on the overhang, Cevaine's shape is still and watching.",
-        "degree": "partial",
-        "at": "2026-12-18T21:28:13.019Z",
-        "day": 6
-      },
-      {
-        "player": "Wait at the hollow's edge and listen for a second answer",
-        "summary": "Splarf kneels at the root-hollow, counts a patterned answer of taps and a whistle from within, and hears it fade; Cevaine listens from above.",
-        "narration": "You kneel at the lip of the hollow, cold mud soaking through your knee, and listen with everything you have. Hush's Dark keeps the dawn light off you, so the only sound is the drip of melt from the roots and the faint whistle from deeper in the dark, once more, then a pause, then a tap against wood, slow and deliberate.\n\nYou count the taps. Four, a gap, then two. It is not random. Whatever is in there is answering you, or answering something, and it is keeping time. Above on the overhang, Cevaine has gone still in a new way, her breath held, eyes on the bend. She is listening too.\n\nThe whistling does not come again. The rhythm holds for a few heartbeats longer, then fades into the roots like a door being eased shut from inside.",
-        "degree": "success",
-        "at": "2026-12-18T21:31:49.356Z",
-        "day": 6,
-        "names": [
-          {
-            "k": "p",
-            "id": "cevaine",
-            "name": "Cevaine",
-            "said": "Cevaine",
-            "card": "npc"
-          }
-        ]
-      },
-      {
-        "player": "Tap back on the root with a stone, matching the four-and-two pattern",
-        "summary": "Splarf answers the tapping from the root-hollow with the same four-and-two rhythm, and whatever is inside keeps time back.",
-        "narration": "You kneel at the root-mouth with the cold mud soaking your knee and set a flat stone against the wet bark. Four taps, a gap, then two, matching the rhythm you counted from the hollow. Your breath hangs in the grey light under the frost-laden branches, and Hush's Dark keeps your shape soft against the bank.\n\nThe knocking inside stops dead. For the length of a held breath there is only the drip of melt from the roots. Then a single tap answers from deeper in the hollow, not the four-and-two pattern this time, but the same count you gave it, returned to you. Something inside has heard your pattern and kept it.\n\nUp on the overhang, Cevaine's shape shifts; she has leaned out over the lip to see the bend. The whistle comes again, faint and close to the cavity mouth, and then the tapping resumes in the rhythm you just gave it.",
-        "degree": "success",
-        "at": "2026-12-18T21:33:48.875Z",
-        "day": 6
-      },
-      {
-        "player": "Enter the hollow and directly confront whatever it is. find boo.",
-        "summary": "Splarf crawls into the root-hollow after Boo, finds Boo wounded and pinned against the back wall beside an upright, still presence, and the knocking stops.",
-        "narration": "You drop to a crouch at the root-mouth, and the cold of the place meets you before the dark does, a breath of it, steady and patient, rising out of the ground. Then you turn your shoulder and push into the gap beneath the fallen trunk. The mud takes hold of your sleeve at once, sucking and clinging, reluctant to let you pass, and you work yourself through the way you'd work through a narrowing throat.\n\nThe hollow opens wider than it had any right to. You come up into a low chamber, its ceiling a lattice of roots thick as your wrist, pale and knotted and wet, hanging in the half-dark like the ribs of something enormous that died here and was slowly swallowed. The air is cold on your face, heavy with wet stone and old leaf, the smell of a place that has kept its own counsel for a very long time.\n\nThe knocking stops. Four and two, the rhythm that has been pulling you along, cut off clean the instant you move inside, and the silence it leaves is thick enough to lean against.\n\nThen, at the far end of the chamber, beyond the reach of the grey light, something shifts. A dull scrape of body against earth. A weight settling, deliberate, as if it has decided to stay exactly where it is. A pale shape turns toward you, low to the ground, and it is too still. Even the stillness is wrong, held rather than natural.\n\nIt is Boo.\n\nBoo is pressed hard against the back wall, flat to the dirt, one forepaw dragged up under its chest and held there, curled in on itself. It does not come to you. It does not whimper or crawl or lift its head to greet you. It only looks, and you know that look, the way you'd regard a door that might open onto a drop, weighing what waits on the other side against the cost of finding out.\n\nBeside it there is a second shape. Upright. Half-hidden among the roots, folded into them so that you almost take it for one more of their tangle. And it is not moving. Its outline does not catch the light as it should; the grey slides off it, finds no edge to hold, and leaves the thing a darker patch against the dark, wrong in some way you can't yet name.\n\nBoo makes a low sound in its chest. It isn't the whistle. It is something older and more guarded. And it does not look away from the thing beside it, not for a heartbeat, not even for you.",
-        "degree": "partial",
-        "at": "2026-12-18T21:35:30.609Z",
-        "day": 6,
-        "names": [
-          {
-            "k": "p",
-            "id": "hush",
-            "name": "Boo",
-            "said": "Boo"
-          }
-        ]
-      },
-      {
-        "player": "Call Cevaine down to you and read teh upright shapes stillness and try to name what it is. surge numen-sense",
-        "summary": "Splarf calls Cevaine down and, using Numen-Sense at surge, reads the still presence in the root-hollow as a threshold-keeper that holds a line and has not yet decided about them.",
-        "narration": "You call up toward the overhang, low and urgent, and Cevaine comes down the switchback without a word, boots skidding on wet stone. She kneels at the root-mouth beside you, and you tell her what you need: the upright shape at the back of the hollow, still as a post.\n\nYou reach for the Numen-Sense and push it hard, past where it normally sits. The hollow sharpens. The still shape resolves into something that is not quite a body: a stillness that holds its own edges, a presence that stops where the roots stop. It keeps its attention on Boo and on you both. You can feel its patience, and under the patience a second thing that is closer to refusal than fear.\n\nYou can name what it is for now: a threshold-keeper. It stands where a path bends and decides who may pass it. Whether it has decided about you, or only about the injured animal pinned to the wall, you cannot yet tell. Cevaine looks at you sideways, quietly confirming that she sees the same shape you do.",
-        "degree": "partial",
-        "at": "2026-12-18T21:39:06.575Z",
-        "day": 6
-      },
-      {
-        "player": "Turn on unbroken practice, then use steady the soul on Boo to help him do whatever he needs to.",
-        "summary": "In the root-hollow past the second switchback bend, Splarf's attempt to steady the wounded Boo fails; the Threshold-Keeper holds its line and the tapping resumes.",
-        "narration": "You set your hand flat on the root beside the mud and start the steadying, slow, the way you'd settle a spooked ox. Boo's ears press flat. The grey shape along the back wall shivers under the roots, its injured forepaw dragged up against its chest, and the steadiness you offer slides off it like rain off a stone. It doesn't take. The animal's breath keeps climbing, short and high, and its eyes stay fixed on the upright still shape at the back of the hollow.\n\nThe Threshold-Keeper does not move. Its edges tighten a little more, the way a gate-post settles when someone leans on it. Cevaine shifts closer at your side, her shoulder almost against yours, her eyes on the still presence and not on Boo. She says nothing, but her breath has gone shallow.\n\nBoo tries to rise and the injured leg buckles. The thing at the back of the hollow lets out a faint whistle, and the four-and-two tapping starts up again from the roots, slower now, as if counting down.",
-        "degree": "failure",
-        "at": "2026-12-18T21:41:48.721Z",
-        "day": 6
-      },
-      {
-        "player": "Team up with Cevaine and her skills ask her to empower you and surge steady the soul on boo again.",
-        "summary": "In the root-hollow past the second switchback, Splarf pushed Steady the Soul through Cevaine's borrowed gift to steady Boo; it failed, and the Threshold-Keeper held its line.",
-        "narration": "You ask Cevaine to lend you her steadiness, and she does, her palm pressing flat against your back between the shoulder blades. Her gift comes through you like warm water through a cracked jug, and you turn it on Boo with everything you have, pushing it hard past where it normally sits. The grey shape along the back wall flinches as the warmth reaches it, then goes rigid, eyes fixed past you at the upright thing in the roots. The steadiness slides off the animal the same way it did before. Its breath stays high and fast.\n\nThe Threshold-Keeper does not move. Its edges tighten a fraction, the way a post settles under weight. It never felt the working coming, and you can tell from the way its attention snaps to Cevaine's hand on your back, then back to Boo. Cevaine's breath goes uneven beside you. She pulls her hand away slowly, flexing her fingers, and the cost of what she gave you sits visible on her face.\n\nYou have spent yourself on this and gotten nothing for it. Boo is still pinned, still shaking, and the stillness at the back of the hollow is still deciding whether you may pass.",
-        "degree": "failure",
-        "at": "2026-12-18T21:44:48.467Z",
-        "day": 6
-      },
-      {
-        "player": "Ask Cevaine what she thinks we should do.",
-        "summary": "In the root-hollow past the second switchback, Splarf asks Cevaine what to do. She is unsure, worried about Boo's breathing and her own strain; the Threshold-Keeper still holds its line.",
-        "narration": "You turn to Cevaine and ask her plainly what she thinks you should do. She keeps her eyes on the still shape at the back of the hollow and takes a moment before answering.\n\n\"I don't know yet,\" she says. Her fingers flex once against her knee, the way they did after the gift left her. \"Boo is breathing worse than before. Pushing harder won't help him, and I don't want to spend more of myself on a door that hasn't decided to open.\"\n\nThe Threshold-Keeper does not move. Its edges stay tight at the back of the root-hollow, and the tapping has stopped. Boo's ribs rise and fall fast under the roots.",
-        "degree": "failure",
-        "at": "2026-12-18T21:47:27.461Z",
-        "day": 6
-      },
-      {
-        "player": "Speak to the Threshold-Keeper directly and ask what it needs to let Boo pass",
-        "summary": "In the root-hollow, Splarf speaks plainly to the Threshold-Keeper, which eases its line and asks for the price of letting Boo pass.",
-        "narration": "You kneel at the root-mouth and speak to the still shape in the roots, plainly, the way you'd speak to a gatekeeper who has not yet decided about you. You tell it you are not here to force the bend. You tell it Boo is hurt, that Boo came down after something it could not refuse, and that you want to carry Boo out of the hollow and up the slope, not past the line into anything else. You name what you would give for that, and you hold still while you say it.\n\nThe edges of the thing in the roots ease. It does not step forward, but the tightness along its shape loosens by a little, and for the first time since you came in, the tapping does not start again. Its attention comes off Boo and settles on you. There is a long pause, long enough that the drip of melt from the roots is the only sound in the hollow.\n\n\"Then say the price,\" it says at last, the voice dry and close, as if it had to remember how to use one. \"Not the wish. The price. What leaves this hollow with the animal, and what stays behind for the bend.\"\n\nBeside you, Cevaine has gone very still. Boo's ribs keep climbing fast under the roots, but the grey shape has stopped trying to press toward the back wall.\n\n*✦ The Countersign (2 of 3) — Splarf is speaking plainly to the Threshold-Keeper and asking what it needs, which sets up a direct bargain about who may pass the bend.*",
-        "degree": "success",
-        "at": "2026-12-18T21:48:56.154Z",
-        "day": 6
-      },
-      {
-        "player": "Ask Cevaine quietly whether she can read anything in the stillness that would tell you what it wants",
-        "summary": "In the root-hollow, Splarf asks Cevaine to read the Threshold-Keeper; she senses it holds a line over something it keeps in place, and it notices her looking.",
-        "narration": "You ask Cevaine quietly whether she can read anything in the stillness that would tell you what it wants. She does not look away from the shape in the roots. Her eyes move along its edges, slow and measuring, the way you would check a knot before trusting it with weight. Her breath goes shallow and even.\n\n\"It is holding a line,\" she says at last, low enough that the words barely carry past the mouth of the hollow. \"Not to keep us out. To keep something in its place. It does not care about the wish. It cares about the weight behind it.\"\n\nThe Threshold-Keeper does not move. Its edges tighten a fraction as she looks, then ease again. Something in the tightness says she has come close to a place it had not meant to show her, and that it noticed. Boo's ribs rise and fall fast against the back wall, and the forepaw stays dragged up under him.",
-        "degree": "success",
-        "at": "2026-12-18T21:50:37.616Z",
-        "day": 6,
-        "names": [
-          {
-            "k": "p",
-            "id": "threshold-keeper-root-hollow",
-            "name": "The Threshold-Keeper",
-            "said": "The Threshold-Keeper",
-            "card": "npc"
-          },
-          {
-            "k": "p",
-            "id": "hush",
-            "name": "Boo",
-            "said": "Boo"
-          }
-        ]
-      },
-      {
-        "player": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue to talk after he is safe.",
-        "summary": "Splarf speaks the Threshold-Keeper's name and asks to carry Boo out of the root-hollow; the Keeper eases its line and Cevaine steadies Boo's paw.",
-        "narration": "You say the name plainly, and the still shape in the roots goes quiet in a different way. Its edges, which have been tight since you came down, loosen by a finger's width. It does not turn to you. The tapping stays stopped.\n\nYou tell it you want to carry Boo out of the hollow and up the slope to tend the dragged forepaw. You tell it you will talk after he is safe. Boo's ribs keep rising fast under the roots, but Boo does not fight the hands you lift toward him.\n\nCevaine lowers her eyes from the shape in the roots and reaches to steady the injured forepaw with her palm, keeping her other hand on the stone at the root-mouth.",
-        "degree": "success",
-        "at": "2026-12-18T21:55:33.534Z",
-        "day": 6,
-        "names": [
-          {
-            "k": "p",
-            "id": "hush",
-            "name": "Boo",
-            "said": "Boo"
-          },
-          {
-            "k": "p",
-            "id": "cevaine",
-            "name": "Cevaine",
-            "said": "Cevaine",
-            "card": "npc"
-          }
-        ]
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You say the name plainly, and the still shape in the roots goes quiet in a different way. Its edges, which have been tight since you came down, loosen by a finger's width. It does not turn to you. The tapping stays stopped.\n\nYou tell it you want to carry Boo out of the hollow and up the slope to tend the dragged forepaw. You tell it you will talk after he is safe. Boo's ribs keep rising fast under the roots, but Boo does not fight the hands you lift toward him.\n\nCevaine lowers her eyes from the shape in the roots and reaches to steady the injured forepaw with her palm, keeping her other hand on the stone at the root-mouth.",
-      "sceneSummary": "Splarf speaks the Threshold-Keeper's name and asks to carry Boo out of the root-hollow; the Keeper eases its line and Cevaine steadies Boo's paw.",
+      "narration": "You kneel at the root-mouth and get your arms under Boo's ribs. He is heavier than he looks, his breath quick and shallow against your wrist. You lift him slowly, keeping his injured forepaw clear of the roots, and Cevaine shifts with you, one hand still on the stone, the other steadying the dragged leg as it comes free.\n\nThe Keeper in the roots does not turn. Its edges stay loose. You take the first step backward out of the hollow, then another, and the tapping does not start again. Boo's head rolls against your shoulder, and his eyes stay open, watching the dark behind you.\n\nThe slope path runs upward past the switchback bend, wet with melt and strewn with broken root-tangle. You carry Boo toward it, one careful foot after another, and Cevaine keeps pace at your side.\n\n*You feel it settle into you — a new steadiness. (Level 5: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
+      "sceneSummary": "Splarf lifts the wounded Boo out of the root-hollow with Cevaine's help and begins carrying him up the slope path, the Threshold-Keeper holding still.",
       "choices": [
         {
-          "label": "Ask Cevaine what the Keeper will want in return for Boo's passage",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Stop at the path's edge and check Boo's breathing before going on",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "easy",
           "against": null,
           "intentTags": [
-            "negotiate"
+            "careful",
+            "craft"
           ],
-          "abilityId": null,
-          "spend": "standard",
+          "abilityId": "greenlore",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "ownWork": null,
@@ -555,17 +406,17 @@
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 1
+          "_n": 2
         },
         {
-          "label": "Lift Boo carefully and carry him toward the slope path",
+          "label": "Keep climbing toward the overhang with Boo, slow and steady",
           "attribute": "physical",
           "subAttribute": "strength",
           "axes": {},
           "difficulty": "easy",
           "against": null,
           "intentTags": [
-            "help",
+            "travel",
             "careful"
           ],
           "abilityId": null,
@@ -580,26 +431,23 @@
           "_n": 0
         },
         {
-          "label": "Keep your eyes on the Keeper while you move Boo",
+          "label": "Ask Cevaine what she sees of the Keeper as you leave",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
           "difficulty": "normal",
           "against": null,
           "intentTags": [
-            "careful",
-            "guard"
+            "study"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
           "trivial": false,
           "ownWork": null,
           "encounterId": null,
           "doneBy": null,
           "askInDoubt": false,
           "emergenceId": null,
-          "_n": 2
+          "craftOff": "numen_sense",
+          "_n": 1
         }
       ],
       "deeds": [],
@@ -620,110 +468,69 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "threshold-keeper-root-hollow",
-          "relationshipDelta": 1,
-          "relationshipWhy": {
-            "want": "To let Boo out of the hollow and up the slope, and to keep the bend true while I do it.",
-            "did": "You spoke its name and asked to carry Boo out, promising to talk after he is safe."
-          },
-          "note": "Heard its name spoken, eased its line and let Boo be carried out.",
-          "learned": [
-            "Splarf spoke its name and asked to carry Boo out; it allowed it, pending later talk."
-          ]
-        },
-        {
-          "op": "update",
           "npcId": "cevaine",
-          "note": "Lowered her eyes from the Keeper and steadied Boo's forepaw with her palm.",
+          "here": true,
+          "note": "Cevaine lifted Boo's dragged forepaw with Splarf and fell in at their side on the climb.",
+          "learned": [
+            "Steadied Boo's injured forepaw as they lifted him out of the hollow."
+          ],
           "skillsObserved": [
             "Steadies an injured animal with a steady palm while keeping watch."
-          ]
+          ],
+          "relationshipDelta": 0,
+          "relationshipWhy": {
+            "want": "Boo breathing easier and out of the hollow",
+            "did": "helped lift and steady him out"
+          }
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The Threshold-Keeper heard Splarf speak its name, Estry Whitlock, and allowed Boo to be carried out of the root-hollow.",
+          "text": "Splarf lifted Boo out of the root-hollow and began carrying him up the slope path, with Cevaine at their side, while the Threshold-Keeper held still.",
           "by": "pc",
-          "to": "the threshold-keeper",
-          "at": "the root-hollow past the second switchback bend",
-          "seenBy": []
+          "to": "Boo",
+          "at": "the root-hollow past the second switchback bend"
         }
       ],
       "placeUpdates": [],
-      "discovery": null,
       "codexUpdates": [],
-      "holdingOps": [],
-      "mapOps": [],
-      "holdTrades": [],
-      "debtOps": [],
-      "exchangeOps": [],
-      "passageOps": [],
-      "craftOps": [],
-      "mindOps": [],
-      "threadOps": [],
-      "emergencyOps": [],
-      "partyOps": [],
-      "generateRequest": [],
-      "encounterOps": [],
-      "projectOps": [],
-      "bandOps": [],
-      "strikeOps": [],
-      "deathOps": [],
-      "newEncounter": null,
-      "unlockPrecursor": null,
-      "unlockSubstrate": null,
-      "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "carrying Boo out of the hollow and up the slope"
-      },
-      "moveTo": null,
-      "stateOps": [],
-      "itemUpdates": [],
-      "deriveItem": null,
-      "imagePrompt": null,
-      "newAbility": null,
-      "gambitOps": null,
-      "gambitApt": false,
-      "markDefiningMoment": null,
-      "markTeacher": null,
-      "offerPromotion": null,
-      "offerAcquisition": null,
-      "offerIntent": null,
+      "discovery": null,
       "scene": {
-        "setting": "Inside a root-hollow under a fallen tree, past the second switchback bend below the Stone Overhang Shelter, The Thinning. Cold, dim, grey light at the mouth, melt dripping from the roots, the Keeper's edges eased back.",
+        "setting": "On the wet slope path climbing away from the root-hollow past the second switchback bend, The Thinning. Grey afternoon light, melt dripping from the roots, cold air.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Boo",
-            "state": "pinned against the back wall, one forepaw dragged up, being lifted by Splarf"
-          },
-          {
-            "name": "The Threshold-Keeper",
-            "state": "half-hidden in the roots, edges loosened, not turning to them"
+            "state": "carried in Splarf's arms, injured forepaw held clear, breathing fast"
           },
           {
             "name": "Cevaine",
-            "state": "kneeling at the root-mouth, steadying Boo's forepaw with her palm"
+            "state": "walking alongside, steadying the injured leg"
+          },
+          {
+            "name": "The Threshold-Keeper",
+            "state": "still half-hidden in the roots behind them, not turning"
           }
         ],
         "objects": [
           "root-hollow",
-          "flat stone at the root-mouth",
-          "damp mud at the hollow's lip"
+          "broken root-tangle along the path",
+          "melt water running down the slope"
         ],
         "threads": [
-          "Boo is wounded and being carried out; the Threshold-Keeper has not yet been paid for its line"
+          "Boo is wounded and being carried out",
+          "the Threshold-Keeper has not been paid for its line"
         ]
       },
-      "sceneEnded": false,
+      "npcUpdates_note": null,
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "slow climb carrying Boo up the slope"
+      },
+      "moveTo": null,
+      "sceneEnded": true,
       "names": [
-        {
-          "k": "p",
-          "id": "hush",
-          "name": "Boo",
-          "said": "Boo"
-        },
         {
           "k": "p",
           "id": "cevaine",
@@ -734,46 +541,54 @@
       ],
       "_order": "scene",
       "_tags": {
-        "tagged": 2,
+        "tagged": 1,
         "said": 2,
-        "bare": [],
+        "bare": [
+          "Boo"
+        ],
         "bad": 0
-      }
+      },
+      "_beats": 14,
+      "_engineClosedScene": 14,
+      "imagePrompt": "A strong young man with a bit of Fae look lifts the wounded Boo out of the root-hollow with Cevaine's help and begins carrying him up the slope path, the Threshold-Keeper holding still, at The Crossing. The strong young man with a bit of Fae look: curly medium length dark auburn hair - wild, yet kind eys, ful of michief. Black shadow cat creature. Cevaine: Sentinel of the released veil, lattice-trained order-reader, aged 28, about seven and a half heads tall. Seen from a few steps back, everyone in it dressed for the place and the weather and busy with what is happening, the things named here in plain sight",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20strong%20young%20man%20with%20a%20bit%20of%20Fae%20look%20lifts%20the%20wounded%20Boo%20out%20of%20the%20root-hollow%20with%20Cevaine's%20help%20and%20begins%20carrying%20him%20up%20the%20slope%20path%2C%20the%20Threshold-Keeper%20holding%20still%2C%20at%20The%20Crossing.%20The%20strong%20young%20man%20with%20a%20bit%20of%20Fae%20look%3A%20curly%20medium%20length%20dark%20auburn%20hair%20-%20wild%2C%20yet%20kind%20eys%2C%20ful%20of%20michief.%20Black%20shadow%20cat%20creature.%20Cevaine%3A%20Sentinel%20of%20the%20released%20veil%2C%20lattice-trained%20order-reader%2C%20aged%2028%2C%20about%20seven%20and%20a%20half%20heads%20tall.%20Seen%20from%20a%20few%20steps%20back%2C%20everyone%20in%20it%20dressed%20for%20the%20place%20and%20the%20weather%20and%20busy%20with%20what%20is%20happening%2C%20the%20things%20named%20here%20in%20plain%20sight%2C%20candid%20cinematic%20still%2C%20caught%20in%20the%20middle%20of%20it%2C%20everyone%20in%20it%20true%20to%20life%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=58812&nologo=true&with=flux-2-klein-4b"
     },
     "sceneState": {
-      "setting": "Inside a root-hollow under a fallen tree, past the second switchback bend below the Stone Overhang Shelter, The Thinning. Cold, dim, grey light at the mouth, melt dripping from the roots, the Keeper's edges eased back.",
+      "setting": "On the wet slope path climbing away from the root-hollow past the second switchback bend, The Thinning. Grey afternoon light, melt dripping from the roots, cold air.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Boo",
-          "state": "pinned against the back wall, one forepaw dragged up, being lifted by Splarf"
-        },
-        {
-          "name": "The Threshold-Keeper",
-          "state": "half-hidden in the roots, edges loosened, not turning to them"
+          "state": "carried in Splarf's arms, injured forepaw held clear, breathing fast"
         },
         {
           "name": "Cevaine",
-          "state": "kneeling at the root-mouth, steadying Boo's forepaw with her palm"
+          "state": "walking alongside, steadying the injured leg"
+        },
+        {
+          "name": "The Threshold-Keeper",
+          "state": "still half-hidden in the roots behind them, not turning"
         }
       ],
       "objects": [
         "root-hollow",
-        "flat stone at the root-mouth",
-        "damp mud at the hollow's lip"
+        "broken root-tangle along the path",
+        "melt water running down the slope"
       ],
       "threads": [
-        "Boo is wounded and being carried out; the Threshold-Keeper has not yet been paid for its line"
+        "Boo is wounded and being carried out",
+        "the Threshold-Keeper has not been paid for its line"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
     "hour": 16,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "hush"
@@ -1235,7 +1050,6 @@
       },
       "relationship": 8,
       "history": [
-        "[d6] Agreed to hold the watch from the ledge while Splarf goes after Boo.",
         "[d6] Holding the watch on the overhang above; out of sight from the hollow.",
         "[d6] Held the overhang watch and listened for the taps from above while Splarf knelt at the root-hollow.",
         "[d6] Leaned out over the overhang to watch the bend while Splarf answered the taps.",
@@ -1244,17 +1058,18 @@
         "[d6] Named the strain and the worry about Boo's breathing when asked what to do; kept her eyes on the Keeper.",
         "[d6] Splarf asked her to read the stillness; she stayed watching the bend.",
         "[d6] Read the Threshold-Keeper's line aloud for Splarf and noticed it notice her.",
-        "[d6] Lowered her eyes from the Keeper and steadied Boo's forepaw with her palm."
+        "[d6] Lowered her eyes from the Keeper and steadied Boo's forepaw with her palm.",
+        "[d6] Cevaine lifted Boo's dragged forepaw with Splarf and fell in at their side on the climb."
       ],
       "knownFacts": [
-        "Her own want is still tangled with lattice-shaped permission, and she wants that cleared before she reaches for anything.",
         "Cannot force the thing below to speak; will not guess at it while Boo is missing.",
         "Cevaine heard the rhythmic taps from the overhang.",
         "Watched the bend closely as the tapping answered Splarf's pattern",
         "Cevaine's borrowed empowerment cost her strain when it failed to reach Boo.",
         "Is worried Boo's breathing is getting worse",
         "Will not spend more of herself on a door that has not decided to open",
-        "The Threshold-Keeper holds a line over something it keeps in place, not against the party."
+        "The Threshold-Keeper holds a line over something it keeps in place, not against the party.",
+        "Steadied Boo's injured forepaw as they lifted him out of the hollow."
       ],
       "skillsObserved": [
         "Reads unseen forces by their patterns.",
@@ -1278,7 +1093,7 @@
       },
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Tall%20angular%20woman%2C%20translucent%20pale%20skin%2C%20geometric%20precision%20in%20gaze%2C%20rigid%20lattice-disciplined%20posture%2C%20ethereal%20sentinel%20bearing%20witness%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=47408&nologo=true",
       "_portraitTier": "devoted",
-      "met": 77,
+      "met": 78,
       "bondType": "romantic",
       "bondStage": "together",
       "deeds": [
@@ -1300,7 +1115,7 @@
       "sex": "female",
       "age": 28,
       "mind": {
-        "lately": "Splarf is asking me to read the stillness, and I see the line it holds, but I fear what it will name as the price for Boo's passage. Boo carried out of the hollow and breathing easier, and no more of myself spent on this door.",
+        "lately": "Boo's breathing is getting worse, and I fear the Keeper will name a price for his passage that I can't pay, so I'm steadying his paw to keep him quiet. Boo breathing easier and out of this hollow, with no more of myself spent on this door.",
         "day": 171,
         "rel": 8,
         "note": "kneeling at the root-mouth beside Splarf, watching the stillness"
@@ -1444,8 +1259,8 @@
           "you": 2,
           "day": 6,
           "seen": 6,
-          "scenes": 2,
-          "lastScene": "9:6"
+          "scenes": 3,
+          "lastScene": "10:6"
         }
       },
       "craftsAsked": {
@@ -2605,7 +2420,7 @@
     "lastTickWorldDay": 171,
     "lastCanonWorldDay": 171,
     "pressureQueue": [],
-    "turnsSinceOffer": 58,
+    "turnsSinceOffer": 59,
     "recentOffers": [
       {
         "thing": "The caretaker's quiet competence and the shelter's genuine welcome—a place that asks nothing and offers warmth without demand",
@@ -13199,8 +13014,8 @@
     "craft": 4,
     "wits": 4
   },
-  "pendingSubPoints": 0,
-  "skillPoints": 5,
+  "pendingSubPoints": 1,
+  "skillPoints": 7,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -14512,33 +14327,32 @@
     ]
   },
   "tendencies": {
-    "stealth": 0.6721765991025125,
-    "strategic": 13.753947547811707,
-    "cautious": 15.496211236070804,
-    "cerebral": 12.103592689858212,
-    "patient": 1.592192118238763,
-    "devotion": 0.24132354230165776,
-    "risky": 3.21458224644062,
-    "generous": 8.387300402980054,
-    "social": 18.430166210981152,
-    "craft": 0.1513761018052865,
-    "amorous": 10.081007746693261,
-    "leadership": 0.18336196388932613,
-    "physical": 0.8375915934997556
+    "stealth": 0.6553721841249497,
+    "strategic": 13.410098859116415,
+    "cautious": 16.108805955169032,
+    "cerebral": 11.801002872611758,
+    "patient": 1.5523873152827938,
+    "devotion": 0.2352904537441163,
+    "risky": 3.134217690279604,
+    "generous": 9.177617892905554,
+    "social": 17.969412055706623,
+    "craft": 0.14759169926015434,
+    "amorous": 9.828982553025929,
+    "leadership": 0.17877791479209298,
+    "physical": 0.8166518036622618
   },
   "aptitudes": [
     "strategist",
     "silver_tongue",
     "scholar",
+    "good_samaritan",
     "orator",
     "stalwart",
     "shadow",
     "charmer",
-    "devoted_lover",
-    "ardent",
     "naive"
   ],
-  "actionCount": 117,
+  "actionCount": 118,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -14601,6 +14415,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 107,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "A strong young man with a bit of Fae look lifts the wounded Boo out of the root-hollow with Cevaine's help and begins carrying him up the slope path, the Threshold-Keeper holding still, at The Crossin",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20strong%20young%20man%20with%20a%20bit%20of%20Fae%20look%20lifts%20the%20wounded%20Boo%20out%20of%20the%20root-hollow%20with%20Cevaine's%20help%20and%20begins%20carrying%20him%20up%20the%20slope%20path%2C%20the%20Threshold-Keeper%20holding%20still%2C%20at%20The%20Crossing.%20The%20strong%20young%20man%20with%20a%20bit%20of%20Fae%20look%3A%20curly%20medium%20length%20dark%20auburn%20hair%20-%20wild%2C%20yet%20kind%20eys%2C%20ful%20of%20michief.%20Black%20shadow%20cat%20creature.%20Cevaine%3A%20Sentinel%20of%20the%20released%20veil%2C%20lattice-trained%20order-reader%2C%20aged%2028%2C%20about%20seven%20and%20a%20half%20heads%20tall.%20Seen%20from%20a%20few%20steps%20back%2C%20everyone%20in%20it%20dressed%20for%20the%20place%20and%20the%20weather%20and%20busy%20with%20what%20is%20happening%2C%20the%20things%20named%20here%20in%20plain%20sight%2C%20candid%20cinematic%20still%2C%20caught%20in%20the%20middle%20of%20it%2C%20everyone%20in%20it%20true%20to%20life%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=58812&nologo=true&with=flux-2-klein-4b",
+      "caption": "Splarf lifts the wounded Boo out of the root-hollow with Cevaine's help and begins carryin",
+      "worldDay": 171,
+      "at": "2026-12-18T21:56:40.543Z"
+    },
     {
       "kind": "ability",
       "prompt": "Wrong Moment",
@@ -15055,8 +14877,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797630938694,
-  "rev": 649,
+  "updatedAt": 1797631000555,
+  "rev": 652,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -15387,10 +15209,10 @@
     {
       "id": "sess-10",
       "startedAt": "2026-12-18T19:43:13.954Z",
-      "lastAt": "2026-12-18T21:55:33.340Z",
+      "lastAt": "2026-12-18T21:56:40.354Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 22
+      "beats": 23
     }
   ],
   "establishedFacts": [
@@ -15756,6 +15578,20 @@
       "to": "the threshold-keeper",
       "at": "the root-hollow past the second switchback bend",
       "saw": []
+    },
+    {
+      "id": "f39",
+      "text": "Splarf lifted Boo out of the root-hollow and began carrying him up the slope path, with Cevaine at their side, while the Threshold-Keeper held still.",
+      "day": 6,
+      "subjectId": null,
+      "by": "pc",
+      "to": "Boo",
+      "at": "the root-hollow past the second switchback bend",
+      "saw": [
+        "threshold-keeper-root-hollow",
+        "cevaine",
+        "hush"
+      ]
     }
   ],
   "_opLedger": {
@@ -15772,40 +15608,40 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 117,
-    "scene": 112,
-    "choices": 117,
+    "sceneSummary": 118,
+    "scene": 113,
+    "choices": 118,
     "offer": 34,
     "codexUpdates": 40,
     "imagePrompt": 32,
     "gambitApt": 67,
-    "sceneEnded": 114,
-    "characterDeltas": 103,
+    "sceneEnded": 115,
+    "characterDeltas": 104,
     "arcOps": 1,
-    "factUpdates": 39,
+    "factUpdates": 40,
     "placeUpdates": 19,
-    "timeOps": 84,
+    "timeOps": 85,
     "deeds": 13,
     "ledgerEvents": 4,
     "questUpdates": 18,
-    "npcUpdates": 105,
+    "npcUpdates": 106,
     "generateRequest": 2,
     "newEncounter": 1,
     "encounterOps": 1,
     "markDefiningMoment": 1,
-    "_engineClosedScene": 8,
+    "_engineClosedScene": 9,
     "itemUpdates": 1,
     "stageOps": 5,
     "standingOps": 1,
     "moveTo": 1,
-    "_order": 37,
-    "_tags": 37,
+    "_order": 38,
+    "_tags": 38,
     "_suggest": 13,
     "threadOps": 7,
-    "_beats": 2,
-    "names": 14
+    "_beats": 3,
+    "names": 15
   },
-  "_opTurns": 117,
+  "_opTurns": 118,
   "practice": {
     "schemaVersion": 1,
     "uses": {
@@ -16162,7 +15998,7 @@
     "lastBeat": "witness_power"
   },
   "_intentAsked": null,
-  "syncedAt": 1797630640889,
+  "syncedAt": 1797630938694,
   "corrections": [
     {
       "kind": "gender",
@@ -16183,10 +16019,10 @@
   "_pendingLedger": [],
   "placeEdges": {},
   "skillUses": {
-    "help": 13,
+    "help": 14,
     "comfort": 18,
     "sustain": 3,
-    "careful": 29,
+    "careful": 30,
     "speak": 1,
     "honest": 1,
     "devote": 1,
@@ -16230,7 +16066,8 @@
     "devoted_lover": 1,
     "ardent": 1,
     "scholar": 1,
-    "strategist": 1
+    "strategist": 1,
+    "good_samaritan": 1
   },
   "_suggestCache": {
     "level": 4,
@@ -17194,7 +17031,7 @@
     "keys": {}
   },
   "damagesClosed": {},
-  "_sincePair": 49,
+  "_sincePair": 50,
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_chaos_order": 165,
@@ -19287,13 +19124,13 @@
         "out": 1
       },
       "scene": {
-        "turns": 26,
-        "costed": 26,
-        "plain": 175448,
+        "turns": 27,
+        "costed": 27,
+        "plain": 183741,
         "kept": 411812,
         "checked": 26,
-        "read": 1709769,
-        "midCosted": 24,
+        "read": 1794030,
+        "midCosted": 25,
         "midKept": 252813,
         "again": 1
       }
@@ -19315,7 +19152,7 @@
         "n": 0
       }
     },
-    "n": 37,
+    "n": 38,
     "since": "2026-12-15T18:07:05.519Z",
     "beats": 34,
     "asked": 34,
@@ -19580,16 +19417,16 @@
       }
     ]
   },
-  "_ideaAgo": 2,
-  "_safeFor": 3,
+  "_ideaAgo": 3,
+  "_safeFor": 4,
   "_choiceLed": [
-    "storykeeper",
     "",
-    ""
+    "",
+    "greenlore"
   ],
   "_namesTold": {
     "since": "2026-12-15T18:07:03.405Z",
-    "read": 37,
+    "read": 38,
     "found": 0,
     "last": []
   },
@@ -19856,6 +19693,14 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Boo"
+      ]
     }
   ],
   "_exchangeReceipts": [],
@@ -19863,14 +19708,6 @@
     {
       "ok": 0,
       "fixed": 0,
-      "flag": 1,
-      "odd": [
-        "The Thinning"
-      ]
-    },
-    {
-      "ok": 0,
-      "fixed": 0,
       "flag": 0
     },
     {
@@ -19983,6 +19820,14 @@
       "ok": 0,
       "fixed": 0,
       "flag": 0
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
+        "The Thinning"
+      ]
     },
     {
       "ok": 0,
@@ -20309,9 +20154,11 @@
     },
     {
       "id": "m12",
-      "ask": "Boo is wounded and being carried out; the Threshold-Keeper has not yet been paid for its line",
+      "ask": "the Threshold-Keeper has not been paid for its line",
       "asks": [
-        "Boo is wounded and being carried out; the Threshold-Keeper has not yet been paid for its line"
+        "Boo is wounded and being carried out; the Threshold-Keeper has not yet been paid for its line",
+        "Boo is wounded and being carried out",
+        "the Threshold-Keeper has not been paid for its line"
       ],
       "day": 6,
       "beats": 0,
@@ -20323,15 +20170,170 @@
   ],
   "_caseNo": 12,
   "_wordsTold": {
-    "tellings": 37,
-    "said": 3,
-    "bare": 2,
+    "tellings": 38,
+    "said": 4,
+    "bare": 3,
     "words": {
-      "attunement": 1,
+      "attunement": 2,
       "lattice": 1
     }
   },
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Kneel at the root-mouth and call Boo's name softly into the hollow",
+      "summary": "At the root-hollow past the second bend, Splarf calls Boo's name into the dark and gets a faint whistle back that may not be meant for them.",
+      "narration": "The root-mouth is cold under your hand and the mud smells of wet leaf. You kneel at the lip of the hollow and say Boo's name, low, the way you'd call a dog in from a yard. The sound goes into the dark and comes back flat, with nothing in it. For a moment there is only the drip of melt from the roots above.\n\nThen, faintly, from somewhere deeper than the reach of your arm, a small whistling answers, once, and stops. It is not Boo's voice you know. It could be wind moving through a crack in the bank. You can't tell whether it was meant for you.\n\nBehind you on the path, the shadow your craft holds around you does not shift. Up on the overhang, Cevaine's shape is still and watching.",
+      "degree": "partial",
+      "at": "2026-12-18T21:28:13.019Z",
+      "day": 6
+    },
+    {
+      "player": "Wait at the hollow's edge and listen for a second answer",
+      "summary": "Splarf kneels at the root-hollow, counts a patterned answer of taps and a whistle from within, and hears it fade; Cevaine listens from above.",
+      "narration": "You kneel at the lip of the hollow, cold mud soaking through your knee, and listen with everything you have. Hush's Dark keeps the dawn light off you, so the only sound is the drip of melt from the roots and the faint whistle from deeper in the dark, once more, then a pause, then a tap against wood, slow and deliberate.\n\nYou count the taps. Four, a gap, then two. It is not random. Whatever is in there is answering you, or answering something, and it is keeping time. Above on the overhang, Cevaine has gone still in a new way, her breath held, eyes on the bend. She is listening too.\n\nThe whistling does not come again. The rhythm holds for a few heartbeats longer, then fades into the roots like a door being eased shut from inside.",
+      "degree": "success",
+      "at": "2026-12-18T21:31:49.356Z",
+      "day": 6,
+      "names": [
+        {
+          "k": "p",
+          "id": "cevaine",
+          "name": "Cevaine",
+          "said": "Cevaine",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Tap back on the root with a stone, matching the four-and-two pattern",
+      "summary": "Splarf answers the tapping from the root-hollow with the same four-and-two rhythm, and whatever is inside keeps time back.",
+      "narration": "You kneel at the root-mouth with the cold mud soaking your knee and set a flat stone against the wet bark. Four taps, a gap, then two, matching the rhythm you counted from the hollow. Your breath hangs in the grey light under the frost-laden branches, and Hush's Dark keeps your shape soft against the bank.\n\nThe knocking inside stops dead. For the length of a held breath there is only the drip of melt from the roots. Then a single tap answers from deeper in the hollow, not the four-and-two pattern this time, but the same count you gave it, returned to you. Something inside has heard your pattern and kept it.\n\nUp on the overhang, Cevaine's shape shifts; she has leaned out over the lip to see the bend. The whistle comes again, faint and close to the cavity mouth, and then the tapping resumes in the rhythm you just gave it.",
+      "degree": "success",
+      "at": "2026-12-18T21:33:48.875Z",
+      "day": 6
+    },
+    {
+      "player": "Enter the hollow and directly confront whatever it is. find boo.",
+      "summary": "Splarf crawls into the root-hollow after Boo, finds Boo wounded and pinned against the back wall beside an upright, still presence, and the knocking stops.",
+      "narration": "You drop to a crouch at the root-mouth, and the cold of the place meets you before the dark does, a breath of it, steady and patient, rising out of the ground. Then you turn your shoulder and push into the gap beneath the fallen trunk. The mud takes hold of your sleeve at once, sucking and clinging, reluctant to let you pass, and you work yourself through the way you'd work through a narrowing throat.\n\nThe hollow opens wider than it had any right to. You come up into a low chamber, its ceiling a lattice of roots thick as your wrist, pale and knotted and wet, hanging in the half-dark like the ribs of something enormous that died here and was slowly swallowed. The air is cold on your face, heavy with wet stone and old leaf, the smell of a place that has kept its own counsel for a very long time.\n\nThe knocking stops. Four and two, the rhythm that has been pulling you along, cut off clean the instant you move inside, and the silence it leaves is thick enough to lean against.\n\nThen, at the far end of the chamber, beyond the reach of the grey light, something shifts. A dull scrape of body against earth. A weight settling, deliberate, as if it has decided to stay exactly where it is. A pale shape turns toward you, low to the ground, and it is too still. Even the stillness is wrong, held rather than natural.\n\nIt is Boo.\n\nBoo is pressed hard against the back wall, flat to the dirt, one forepaw dragged up under its chest and held there, curled in on itself. It does not come to you. It does not whimper or crawl or lift its head to greet you. It only looks, and you know that look, the way you'd regard a door that might open onto a drop, weighing what waits on the other side against the cost of finding out.\n\nBeside it there is a second shape. Upright. Half-hidden among the roots, folded into them so that you almost take it for one more of their tangle. And it is not moving. Its outline does not catch the light as it should; the grey slides off it, finds no edge to hold, and leaves the thing a darker patch against the dark, wrong in some way you can't yet name.\n\nBoo makes a low sound in its chest. It isn't the whistle. It is something older and more guarded. And it does not look away from the thing beside it, not for a heartbeat, not even for you.",
+      "degree": "partial",
+      "at": "2026-12-18T21:35:30.609Z",
+      "day": 6,
+      "names": [
+        {
+          "k": "p",
+          "id": "hush",
+          "name": "Boo",
+          "said": "Boo"
+        }
+      ]
+    },
+    {
+      "player": "Call Cevaine down to you and read teh upright shapes stillness and try to name what it is. surge numen-sense",
+      "summary": "Splarf calls Cevaine down and, using Numen-Sense at surge, reads the still presence in the root-hollow as a threshold-keeper that holds a line and has not yet decided about them.",
+      "narration": "You call up toward the overhang, low and urgent, and Cevaine comes down the switchback without a word, boots skidding on wet stone. She kneels at the root-mouth beside you, and you tell her what you need: the upright shape at the back of the hollow, still as a post.\n\nYou reach for the Numen-Sense and push it hard, past where it normally sits. The hollow sharpens. The still shape resolves into something that is not quite a body: a stillness that holds its own edges, a presence that stops where the roots stop. It keeps its attention on Boo and on you both. You can feel its patience, and under the patience a second thing that is closer to refusal than fear.\n\nYou can name what it is for now: a threshold-keeper. It stands where a path bends and decides who may pass it. Whether it has decided about you, or only about the injured animal pinned to the wall, you cannot yet tell. Cevaine looks at you sideways, quietly confirming that she sees the same shape you do.",
+      "degree": "partial",
+      "at": "2026-12-18T21:39:06.575Z",
+      "day": 6
+    },
+    {
+      "player": "Turn on unbroken practice, then use steady the soul on Boo to help him do whatever he needs to.",
+      "summary": "In the root-hollow past the second switchback bend, Splarf's attempt to steady the wounded Boo fails; the Threshold-Keeper holds its line and the tapping resumes.",
+      "narration": "You set your hand flat on the root beside the mud and start the steadying, slow, the way you'd settle a spooked ox. Boo's ears press flat. The grey shape along the back wall shivers under the roots, its injured forepaw dragged up against its chest, and the steadiness you offer slides off it like rain off a stone. It doesn't take. The animal's breath keeps climbing, short and high, and its eyes stay fixed on the upright still shape at the back of the hollow.\n\nThe Threshold-Keeper does not move. Its edges tighten a little more, the way a gate-post settles when someone leans on it. Cevaine shifts closer at your side, her shoulder almost against yours, her eyes on the still presence and not on Boo. She says nothing, but her breath has gone shallow.\n\nBoo tries to rise and the injured leg buckles. The thing at the back of the hollow lets out a faint whistle, and the four-and-two tapping starts up again from the roots, slower now, as if counting down.",
+      "degree": "failure",
+      "at": "2026-12-18T21:41:48.721Z",
+      "day": 6
+    },
+    {
+      "player": "Team up with Cevaine and her skills ask her to empower you and surge steady the soul on boo again.",
+      "summary": "In the root-hollow past the second switchback, Splarf pushed Steady the Soul through Cevaine's borrowed gift to steady Boo; it failed, and the Threshold-Keeper held its line.",
+      "narration": "You ask Cevaine to lend you her steadiness, and she does, her palm pressing flat against your back between the shoulder blades. Her gift comes through you like warm water through a cracked jug, and you turn it on Boo with everything you have, pushing it hard past where it normally sits. The grey shape along the back wall flinches as the warmth reaches it, then goes rigid, eyes fixed past you at the upright thing in the roots. The steadiness slides off the animal the same way it did before. Its breath stays high and fast.\n\nThe Threshold-Keeper does not move. Its edges tighten a fraction, the way a post settles under weight. It never felt the working coming, and you can tell from the way its attention snaps to Cevaine's hand on your back, then back to Boo. Cevaine's breath goes uneven beside you. She pulls her hand away slowly, flexing her fingers, and the cost of what she gave you sits visible on her face.\n\nYou have spent yourself on this and gotten nothing for it. Boo is still pinned, still shaking, and the stillness at the back of the hollow is still deciding whether you may pass.",
+      "degree": "failure",
+      "at": "2026-12-18T21:44:48.467Z",
+      "day": 6
+    },
+    {
+      "player": "Ask Cevaine what she thinks we should do.",
+      "summary": "In the root-hollow past the second switchback, Splarf asks Cevaine what to do. She is unsure, worried about Boo's breathing and her own strain; the Threshold-Keeper still holds its line.",
+      "narration": "You turn to Cevaine and ask her plainly what she thinks you should do. She keeps her eyes on the still shape at the back of the hollow and takes a moment before answering.\n\n\"I don't know yet,\" she says. Her fingers flex once against her knee, the way they did after the gift left her. \"Boo is breathing worse than before. Pushing harder won't help him, and I don't want to spend more of myself on a door that hasn't decided to open.\"\n\nThe Threshold-Keeper does not move. Its edges stay tight at the back of the root-hollow, and the tapping has stopped. Boo's ribs rise and fall fast under the roots.",
+      "degree": "failure",
+      "at": "2026-12-18T21:47:27.461Z",
+      "day": 6
+    },
+    {
+      "player": "Speak to the Threshold-Keeper directly and ask what it needs to let Boo pass",
+      "summary": "In the root-hollow, Splarf speaks plainly to the Threshold-Keeper, which eases its line and asks for the price of letting Boo pass.",
+      "narration": "You kneel at the root-mouth and speak to the still shape in the roots, plainly, the way you'd speak to a gatekeeper who has not yet decided about you. You tell it you are not here to force the bend. You tell it Boo is hurt, that Boo came down after something it could not refuse, and that you want to carry Boo out of the hollow and up the slope, not past the line into anything else. You name what you would give for that, and you hold still while you say it.\n\nThe edges of the thing in the roots ease. It does not step forward, but the tightness along its shape loosens by a little, and for the first time since you came in, the tapping does not start again. Its attention comes off Boo and settles on you. There is a long pause, long enough that the drip of melt from the roots is the only sound in the hollow.\n\n\"Then say the price,\" it says at last, the voice dry and close, as if it had to remember how to use one. \"Not the wish. The price. What leaves this hollow with the animal, and what stays behind for the bend.\"\n\nBeside you, Cevaine has gone very still. Boo's ribs keep climbing fast under the roots, but the grey shape has stopped trying to press toward the back wall.\n\n*✦ The Countersign (2 of 3) — Splarf is speaking plainly to the Threshold-Keeper and asking what it needs, which sets up a direct bargain about who may pass the bend.*",
+      "degree": "success",
+      "at": "2026-12-18T21:48:56.154Z",
+      "day": 6
+    },
+    {
+      "player": "Ask Cevaine quietly whether she can read anything in the stillness that would tell you what it wants",
+      "summary": "In the root-hollow, Splarf asks Cevaine to read the Threshold-Keeper; she senses it holds a line over something it keeps in place, and it notices her looking.",
+      "narration": "You ask Cevaine quietly whether she can read anything in the stillness that would tell you what it wants. She does not look away from the shape in the roots. Her eyes move along its edges, slow and measuring, the way you would check a knot before trusting it with weight. Her breath goes shallow and even.\n\n\"It is holding a line,\" she says at last, low enough that the words barely carry past the mouth of the hollow. \"Not to keep us out. To keep something in its place. It does not care about the wish. It cares about the weight behind it.\"\n\nThe Threshold-Keeper does not move. Its edges tighten a fraction as she looks, then ease again. Something in the tightness says she has come close to a place it had not meant to show her, and that it noticed. Boo's ribs rise and fall fast against the back wall, and the forepaw stays dragged up under him.",
+      "degree": "success",
+      "at": "2026-12-18T21:50:37.616Z",
+      "day": 6,
+      "names": [
+        {
+          "k": "p",
+          "id": "threshold-keeper-root-hollow",
+          "name": "The Threshold-Keeper",
+          "said": "The Threshold-Keeper",
+          "card": "npc"
+        },
+        {
+          "k": "p",
+          "id": "hush",
+          "name": "Boo",
+          "said": "Boo"
+        }
+      ]
+    },
+    {
+      "player": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue to talk after he is safe.",
+      "summary": "Splarf speaks the Threshold-Keeper's name and asks to carry Boo out of the root-hollow; the Keeper eases its line and Cevaine steadies Boo's paw.",
+      "narration": "You say the name plainly, and the still shape in the roots goes quiet in a different way. Its edges, which have been tight since you came down, loosen by a finger's width. It does not turn to you. The tapping stays stopped.\n\nYou tell it you want to carry Boo out of the hollow and up the slope to tend the dragged forepaw. You tell it you will talk after he is safe. Boo's ribs keep rising fast under the roots, but Boo does not fight the hands you lift toward him.\n\nCevaine lowers her eyes from the shape in the roots and reaches to steady the injured forepaw with her palm, keeping her other hand on the stone at the root-mouth.",
+      "degree": "success",
+      "at": "2026-12-18T21:55:33.534Z",
+      "day": 6,
+      "names": [
+        {
+          "k": "p",
+          "id": "hush",
+          "name": "Boo",
+          "said": "Boo"
+        },
+        {
+          "k": "p",
+          "id": "cevaine",
+          "name": "Cevaine",
+          "said": "Cevaine",
+          "card": "npc"
+        }
+      ]
+    },
+    {
+      "player": "Lift Boo carefully and carry him toward the slope path",
+      "summary": "Splarf lifts the wounded Boo out of the root-hollow with Cevaine's help and begins carrying him up the slope path, the Threshold-Keeper holding still.",
+      "narration": "You kneel at the root-mouth and get your arms under Boo's ribs. He is heavier than he looks, his breath quick and shallow against your wrist. You lift him slowly, keeping his injured forepaw clear of the roots, and Cevaine shifts with you, one hand still on the stone, the other steadying the dragged leg as it comes free.\n\nThe Keeper in the roots does not turn. Its edges stay loose. You take the first step backward out of the hollow, then another, and the tapping does not start again. Boo's head rolls against your shoulder, and his eyes stay open, watching the dark behind you.\n\nThe slope path runs upward past the switchback bend, wet with melt and strewn with broken root-tangle. You carry Boo toward it, one careful foot after another, and Cevaine keeps pace at your side.\n\n*You feel it settle into you — a new steadiness. (Level 5: +1 attunement, +5 reserves and both bars full again (a wound the story gave you stands until it mends), and growth to choose — a sub-attribute point and 2 skill points.)*",
+      "degree": "crit_success",
+      "at": "2026-12-18T21:56:40.531Z",
+      "day": 6,
+      "names": [
+        {
+          "k": "p",
+          "id": "cevaine",
+          "name": "Cevaine",
+          "said": "Cevaine",
+          "card": "npc"
+        }
+      ],
+      "over": "The Crossing",
+      "cut": true
+    }
+  ],
   "_ends": {
     "days": [
       {
@@ -21036,7 +21038,7 @@
     }
   },
   "sex": "male",
-  "_lastToldAt": 1797630933292,
+  "_lastToldAt": 1797631000315,
   "toCome": [
     {
       "id": "due-1",
@@ -21099,7 +21101,7 @@
     }
   ],
   "plotBoard": {
-    "beat": 26,
+    "beat": 27,
     "seen": {
       "arc:splarf_2_personal_arc": {
         "sig": "q2|2",
@@ -21128,17 +21130,13 @@
       }
     },
     "swirl": {
-      "n": 2,
+      "n": 3,
       "place": "the_crossing",
       "with": "boo|cevaine|the threshold-keeper"
     },
-    "hp": 66,
+    "hp": 71,
     "landed": [],
     "weights": [
-      {
-        "at": 15,
-        "w": "ordinary"
-      },
       {
         "at": 16,
         "w": "ordinary"
@@ -21182,10 +21180,14 @@
       {
         "at": 26,
         "w": "ordinary"
+      },
+      {
+        "at": 27,
+        "w": "ordinary"
       }
     ],
     "moved": [],
-    "at": "2026-12-18T21:55:33.533Z",
+    "at": "2026-12-18T21:56:40.530Z",
     "push": {
       "kind": "way",
       "key": "quest:the-first-season",
@@ -21215,8 +21217,8 @@
   "hungers": {},
   "hungersReadDay": 171,
   "levelRefill": {
-    "level": 4,
-    "beat": 100
+    "level": 5,
+    "beat": 118
   },
   "lean": {
     "lead": "best",
@@ -21246,7 +21248,7 @@
     }
   ],
   "_framesTold": {
-    "warned": 5,
+    "warned": 6,
     "again": 1,
     "last": [
       "the way you would check a knot before trusting it with weight"
@@ -21310,11 +21312,5 @@
       "because": "Something speaks to Splarf through time and the name arrives in his mind - He say \"Estry Whitlock\" - I name you and ask that you let me Bring boo out of this hollow and tend to him. we can continue…",
       "was": "My name, Estry Whitlock, and what I was before the roots."
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

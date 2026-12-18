@@ -1,7 +1,43 @@
 {
- "schemaVersion": 1,
- "region": "valley",
- "_note": "CCODE-1132: the picture list. Each entry is a picture the game will ask for, by its exact address; the art service draws the waiting ones at 23:30 UTC while the day's free allowance lasts. Written by the game (engine/picturelist.js); read by the service from the public repo.",
- "wanted": {},
- "lastTick": null
+  "schemaVersion": 1,
+  "region": "valley",
+  "wanted": {
+    "place:gen-north-gate-registry-ossian-office": {
+      "key": "place:gen-north-gate-registry-ossian-office",
+      "kind": "place",
+      "id": "gen-north-gate-registry-ossian-office",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/North%20Gate%20Registry%20%E2%80%94%20Ossian's%20Office%3A%20A%20small%20office%20of%20dark%20panelled%20wood%2C%20walls%20lined%20floor%20to%20ceiling%20with%20ledger%20boxes.%20A%20heavy%20desk%2C%20a%20single%20tall%20window%20with%20small%20panes%2C%20a%20lamp%2C%20and%20stacked%20papers%20weighted%20with%20stones.%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20white-on-white%2C%20palest%20grey%2C%20no%20accent%2C%20even%2C%20sourceless%2C%20a%20quiet%20that%20has%20forgotten%20its%20reason%2C%20unbroken%20peace%2C%20almost%20eerie%20in%20its%20calm?width=1024&height=320&seed=7567&nologo=true",
+      "why": "one step from where a player is",
+      "by": "player-s9z9u1",
+      "at": "2026-12-18T18:09:44.077Z",
+      "want": 1,
+      "sheet": null,
+      "done": null
+    },
+    "place:gen-the-ent-grove": {
+      "key": "place:gen-the-ent-grove",
+      "kind": "place",
+      "id": "gen-the-ent-grove",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Entgrove%3A%20Seven%20or%20eight%20enormous%20old%20trees%20in%20a%20rough%20ring%2C%20trunks%20buttressed%20and%20deeply%20fissured%2C%20set%20far%20apart%20on%20cleared%20ground%20edged%20with%20low%20stone.%20The%20floor%20inside%20is%20leaf-litter%20and%20moss%2C%20dry%20whatever%20the%20season%2C%20in%20green%20half-light%20from%20far%20overhead.%20One%20trunk%20is%20an%20ancient%20Ent%20rooted%20here%20on%20purpose%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20white-on-white%2C%20palest%20grey%2C%20no%20accent%2C%20even%2C%20sourceless%2C%20a%20quiet%20that%20has%20forgotten%20its%20reason%2C%20unbroken%20peace%2C%20almost%20eerie%20in%20its%20calm?width=1024&height=320&seed=84728&nologo=true",
+      "why": "one step from where a player is",
+      "by": "player-s9z9u1",
+      "at": "2026-12-18T18:09:44.077Z",
+      "want": 1,
+      "sheet": null,
+      "done": null
+    },
+    "place:the_axis_gate": {
+      "key": "place:the_axis_gate",
+      "kind": "place",
+      "id": "the_axis_gate",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Axis%20Gate%3A%20A%20wide%20paved%20circle%20at%20a%20crossroads%20where%20twelve%20roads%20leave%20in%20twelve%20directions%2C%20each%20marked%20by%20a%20tall%20standing%20pillar.%20Milestones%20and%20waymarkers%20crowd%20the%20verges.%20Open%20sky%2C%20flat%20ground%2C%20and%20the%20roads%20visible%20running%20to%20the%20horizon.%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20white-on-white%2C%20palest%20grey%2C%20no%20accent%2C%20even%2C%20sourceless%2C%20a%20quiet%20that%20has%20forgotten%20its%20reason%2C%20unbroken%20peace%2C%20almost%20eerie%20in%20its%20calm?width=1024&height=320&seed=7013&nologo=true",
+      "why": "one step from where a player is",
+      "by": "player-s9z9u1",
+      "at": "2026-12-18T18:09:44.077Z",
+      "want": 1,
+      "sheet": null,
+      "done": null
+    }
+  },
+  "lastTick": "2026-12-18T18:09:44.077Z"
 }

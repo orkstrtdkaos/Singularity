@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 13,
-  "xp": 1273,
+  "xp": 1278,
   "attributes": {
     "physical": 3,
     "mental": 8,
@@ -124,10 +124,10 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.044632499839034466,
+    "emotional_logical": -0.05740087484708274,
     "falsehood_truth": 0.28432728415303005,
     "concrete_abstract": 0.06651035915959475,
-    "death_life": 0.0783526826883214,
+    "death_life": 0.08443504855390532,
     "violence_peace": 0.08653331060692955,
     "body_mind": 0.0007452354605468735,
     "dark_light": 0.07696155601562499,
@@ -139,7 +139,7 @@
   "maxHealth": 98,
   "health": 98,
   "maxEnergy": 197,
-  "energy": 147,
+  "energy": 142,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -451,101 +451,75 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "I go up the east stair past the tar kettles to the sister's loft, say my name at the door, and ask if there's net that wants mending. Then I sit in the back room near Merrin and mend it until the light goes. I don't ask her for anything.",
+        "summary": "Maren went up the east stair to the sister's net-loft, said her name, and mended net in the back room near Merrin Tallow, asking nothing of her.",
+        "narration": "Eight minutes and a lot of east stair later, you are at the tar kettles. The stair is wet and steep, and the quarter smells of pitch and fish-scale. The loft sits above a net-shed, a plank door at the top with a hook-latch. You knock and say your name through the wood. It opens on a broad, sun-browned woman with a shuttle tucked in her belt, who looks at your pack and the grey mare's hay still caught on your sleeve, then at your hands. \"If you've come for a voice, she's not selling,\" she says. You tell her you've come to ask if there's net that wants mending, and nothing else. Her mouth works once. She steps aside and points with the shuttle toward a heap of black cord by the stove.\n\nYou take it and sit. The loft is long and low, the rafters hung with drying float-lines, and at the far end a back room stands open to the light, a narrow bed and one stool. A thin woman sits on the stool with her back to you and her face to the window, her head tilted a little toward the door as if she has been listening to the stair the whole way up. She does not turn. You work a torn mesh on your knee with the sister's shuttle, loop and draw and knot, and you say nothing to her at all.\n\nThe afternoon goes in small sounds: the tar kettles ticking down the lane, the sister's feet moving about, the shuttle clicking. You mend one length, then another. Marrow settles on a rafter near the stove and shuts its eyes. Toward the light's end, the thin woman at the window shifts her head half an inch toward the sound of your knots, then back, and her hands loosen where they lie in her lap. The sister watches that, and watches you, and sets a bowl of thin fish broth on the floor by your knee without a word.",
+        "degree": "success",
+        "at": "2026-12-18T06:23:17.521Z",
+        "day": 11
       }
     ],
     "lastTurn": {
-      "narration": "You ask it straight: is Merrin Tallow still living, and where. Ilsabet sets the half-eaten bread down on the plank and does not answer at once. Then she turns the ledger a quarter-turn toward you and lays her thumb under the last line of Merrin's page, where the ink simply stops.\n\n\"Living, as far as anyone's told me. She left the Halls the autumn the hearing went, with a bundle and no word to the desk. Her sister keeps a net-loft in the fishers' quarter, up the east stair past the tar kettles. Merrin sits in the back room there, or did at the turn of the year. She doesn't come to the arcade and she won't take a message through the Halls.\" Her thumb presses the page. \"If you go, go as someone who isn't asking her for a voice. She hears people coming for one a long way off.\"\n\nThe mare shifts on her rope outside, and the tide knocks at the pilings. You hold the name of the sister in your head, and the east stair, and the warning, and nothing else is spoken.",
-      "sceneSummary": "Maren asked Ilsabet whether Merrin Tallow still lives; Ilsabet said she does, in her sister's net-loft in the fishers' quarter, and cautioned Maren not to come asking for a voice.",
+      "narration": "Eight minutes and a lot of east stair later, you are at the tar kettles. The stair is wet and steep, and the quarter smells of pitch and fish-scale. The loft sits above a net-shed, a plank door at the top with a hook-latch. You knock and say your name through the wood. It opens on a broad, sun-browned woman with a shuttle tucked in her belt, who looks at your pack and the grey mare's hay still caught on your sleeve, then at your hands. \"If you've come for a voice, she's not selling,\" she says. You tell her you've come to ask if there's net that wants mending, and nothing else. Her mouth works once. She steps aside and points with the shuttle toward a heap of black cord by the stove.\n\nYou take it and sit. The loft is long and low, the rafters hung with drying float-lines, and at the far end a back room stands open to the light, a narrow bed and one stool. A thin woman sits on the stool with her back to you and her face to the window, her head tilted a little toward the door as if she has been listening to the stair the whole way up. She does not turn. You work a torn mesh on your knee with the sister's shuttle, loop and draw and knot, and you say nothing to her at all.\n\nThe afternoon goes in small sounds: the tar kettles ticking down the lane, the sister's feet moving about, the shuttle clicking. You mend one length, then another. Marrow settles on a rafter near the stove and shuts its eyes. Toward the light's end, the thin woman at the window shifts her head half an inch toward the sound of your knots, then back, and her hands loosen where they lie in her lap. The sister watches that, and watches you, and sets a bowl of thin fish broth on the floor by your knee without a word.",
+      "sceneSummary": "Maren went up the east stair to the sister's net-loft, said her name, and mended net in the back room near Merrin Tallow, asking nothing of her.",
       "choices": [
         {
-          "label": "Tell Ilsabet you'll go up the east stair now and sit with Merrin as someone who wants nothing from her",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.3
-          },
-          "difficulty": "normal",
-          "against": null,
+          "label": "Keep mending until the light is gone, and leave when the net is done without a word to Merrin",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "difficulty": "very easy",
           "intentTags": [
-            "comfort",
-            "careful"
+            "careful",
+            "sustain"
           ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
+          "abilityId": null,
+          "axes": {},
           "_n": 0
         },
         {
-          "label": "Ask Ilsabet to go up ahead of you and tell Merrin only that someone is coming who wants nothing",
+          "label": "Thank the sister for the broth and ask, plainly, what the quarter pays for a day of net-mending",
           "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "normal",
-          "against": null,
+          "subAttribute": "rapport",
+          "difficulty": "easy",
           "intentTags": [
             "negotiate",
-            "careful"
+            "help"
           ],
+          "trivial": true,
           "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": true,
-          "emergenceId": null,
+          "axes": {},
           "_n": 1
         },
         {
-          "label": "Draw the fishers' quarter from the east stair to the loft in your notebook so you can find it without asking at every door",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "concrete_abstract": -0.2
-          },
-          "difficulty": "easy",
-          "against": null,
+          "label": "Say your name once toward the window, and the road you ride tomorrow, and ask nothing",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "difficulty": "normal",
           "intentTags": [
-            "plan",
-            "scout"
+            "persuade",
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
           "trivial": false,
-          "ownWork": "trade",
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
+          "abilityId": null,
+          "axes": {},
           "_n": 2
         },
         {
-          "label": "Let Merrin be, thank Ilsabet, and set out on the strand road while the tide is right",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "easy",
-          "against": null,
+          "label": "Quietly read Merrin's feeling as she sits with her back to you, to learn whether your being here is bearable",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "difficulty": "normal",
           "intentTags": [
-            "travel"
+            "study",
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "ownWork": null,
-          "encounterId": null,
-          "doneBy": null,
-          "askInDoubt": false,
-          "emergenceId": null,
+          "trivial": false,
+          "abilityId": "the_true_feeling",
+          "axes": {},
           "_n": 3
         }
       ],
@@ -560,52 +534,95 @@
         {
           "op": "progress",
           "questId": "the-thin-door-answers",
-          "note": "Learned that Merrin Tallow, the Halls' earlier door-keeper who spoke through the thin place, is still living in her sister's net-loft in the fishers' quarter, and that she avoids anyone who comes asking for a voice."
+          "note": "Maren found Merrin Tallow in her sister's net-loft and sat mending net in the same room, asking nothing of her."
         }
       ],
       "scene": {
-        "setting": "The Halls of Wellspring's arcade, midday, grey and damp; the tide up under the pilings, the plank desk of the door-keeper at the near end.",
+        "setting": "The net-loft above the net-shed, up the east stair past the tar kettles, late afternoon going toward dusk, grey and damp; a long low room hung with float-lines and a stove, with a narrow back room open to a window at the far end.",
         "room": null,
         "npcsPresent": [
           {
-            "name": "Ilsabet Marren Quay",
-            "state": "at her plank desk, thumb under the end of Merrin's line in the ledger, the other half of the bread beside her"
+            "name": "Merrin Tallow",
+            "state": "seated on the stool in the back room with her back to Maren and her face to the window, head tilted toward the sound of the knots"
+          },
+          {
+            "name": "Merrin's sister",
+            "state": "moving about the loft, working her shuttle, watching Maren"
           }
         ],
         "objects": [
-          "the ledger with the second small hand",
-          "the plank desk",
+          "a heap of black net-cord by the stove",
+          "the sister's shuttle in Maren's hand",
+          "a bowl of thin fish broth by Maren's knee",
           "Maren's notebook, shut",
-          "the pack with ten days' provisions on her shoulder"
+          "Maren's pack with ten days' provisions"
         ],
         "threads": [
-          "whether to seek Merrin Tallow in her sister's net-loft before riding out"
+          "whether Merrin will speak, and what Maren will do with the quiet if she does not",
+          "leaving Wellspring for the Grief House the morning after tomorrow"
         ]
       },
       "npcUpdates": [
         {
-          "op": "update",
-          "npcId": "hall-keeper-wellspring-door",
+          "op": "meet",
+          "npcId": "merrin-tallow",
           "here": true,
-          "note": "Told Maren that Merrin Tallow is living in her sister's net-loft up the east stair and warned her to come wanting nothing.",
+          "name": "Merrin Tallow",
+          "role": "former door-keeper of the Halls, once spoke the drowned through the thin place",
+          "age": 58,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A thin woman on a stool by a window, head tilted toward the door as if listening to the stair a long way off.",
+          "note": "Did not turn as Maren mended net in the room, but her hands loosened toward the end of the afternoon.",
           "learned": [
-            "Knows Merrin Tallow left the Halls the autumn her hearing went and has since taken no messages through the desk",
-            "Knows Merrin hears people coming for a voice a long way off"
+            "Hears people coming up the stair a long way off",
+            "Sits with her back to the door and her face to the window"
           ],
-          "relationshipDelta": 0
+          "status": "active"
+        },
+        {
+          "op": "meet",
+          "npcId": "merrin-tallows-sister",
+          "here": true,
+          "name": "Dorrin Tallow Haske",
+          "role": "net-loft keeper, Merrin's sister",
+          "age": 55,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
+          "note": "Let Maren in when she asked for net to mend and nothing else; set a bowl of broth by her knee.",
+          "learned": [
+            "Guards Merrin from anyone coming for a voice",
+            "Judges a visitor by what they ask for"
+          ],
+          "relationshipDelta": 1,
+          "relationshipWhy": {
+            "want": "keeping her sister from being asked for a voice",
+            "did": "you came asking only to mend net and sat without asking Merrin for anything"
+          },
+          "status": "active"
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Merrin Tallow, the Halls' former door-keeper, is living in her sister's net-loft in the fishers' quarter up the east stair past the tar kettles; she left the Halls the autumn her hearing went, takes no messages through the desk, and avoids anyone who comes asking for a voice.",
-          "by": "Ilsabet Marren Quay",
-          "to": "Maren Tollaway",
-          "at": "The Halls of Wellspring",
-          "seenBy": [
-            "Maren Tollaway",
-            "Ilsabet Marren Quay"
-          ]
+          "text": "Maren was let into the net-loft by Merrin Tallow's sister and mended net in the back room beside Merrin through the afternoon, asking nothing of her; Merrin's hands loosened toward the end.",
+          "by": "Maren Tollaway",
+          "to": "Merrin Tallow",
+          "at": "the net-loft up the east stair"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The net-loft above the net-shed, up the east stair past the tar kettles, is where Merrin Tallow lives with her sister.",
+          "subPlace": {
+            "name": "The Tallow Net-Loft",
+            "parent": "Wellspring",
+            "note": "A long low loft hung with float-lines, with a narrow back room where Merrin Tallow sits at a window.",
+            "visited": true
+          }
         }
       ],
       "codexUpdates": [
@@ -613,61 +630,61 @@
           "topic": "the-thin-door",
           "label": "The Thin Door",
           "kind": "mystery",
-          "fact": "Merrin Tallow, who once voiced the drowned through the thin place, is still living, in her sister's net-loft up the east stair in the fishers' quarter; she avoids anyone who comes asking for a voice.",
+          "fact": "Merrin Tallow, former door-keeper who spoke the drowned through the thin place, lives with her sister in a net-loft up the east stair and hears visitors on the stair from far off; she does not answer those who come asking for a voice.",
           "links": [
-            "wellspring",
-            "hall-keeper-wellspring-door"
+            "hall-keeper-wellspring-door",
+            "wellspring"
           ]
         }
       ],
+      "moveTo": {
+        "location": "Wellspring",
+        "why": "up the east stair to the net-loft"
+      },
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short exchange at the desk"
+        "hoursPassed": 3,
+        "why": "an afternoon of mending net until the light began to go"
       },
       "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "hall-keeper-wellspring-door",
-          "name": "Ilsabet Marren Quay",
-          "said": "Ilsabet",
-          "card": "npc"
-        }
-      ],
       "_order": "scene",
       "_tags": {
-        "tagged": 1,
-        "said": 1,
+        "tagged": 0,
+        "said": 0,
         "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "The Halls of Wellspring's arcade, midday, grey and damp; the tide up under the pilings, the plank desk of the door-keeper at the near end.",
+      "setting": "The net-loft above the net-shed, up the east stair past the tar kettles, late afternoon going toward dusk, grey and damp; a long low room hung with float-lines and a stove, with a narrow back room open to a window at the far end.",
       "room": null,
       "npcsPresent": [
         {
-          "name": "Ilsabet Marren Quay",
-          "state": "at her plank desk, thumb under the end of Merrin's line in the ledger, the other half of the bread beside her"
+          "name": "Merrin Tallow",
+          "state": "seated on the stool in the back room with her back to Maren and her face to the window, head tilted toward the sound of "
+        },
+        {
+          "name": "Merrin's sister",
+          "state": "moving about the loft, working her shuttle, watching Maren"
         }
       ],
       "objects": [
-        "the ledger with the second small hand",
-        "the plank desk",
+        "a heap of black net-cord by the stove",
+        "the sister's shuttle in Maren's hand",
+        "a bowl of thin fish broth by Maren's knee",
         "Maren's notebook, shut",
-        "the pack with ten days' provisions on her shoulder"
+        "Maren's pack with ten days' provisions"
       ],
       "threads": [
-        "whether to seek Merrin Tallow in her sister's net-loft before riding out"
+        "whether Merrin will speak, and what Maren will do with the quiet if she does not"
       ]
     },
-    "beats": 7,
+    "beats": 8,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 11,
-    "hour": 14,
+    "hour": 17,
     "realAnchor": null
   },
   "companions": [
@@ -1016,7 +1033,8 @@
         "↳ You read the Thin Door, the symbol that stands before the door and answers to the one who once felt things out loud.",
         "Learned from Ilsabet Quay what speaking through the thin place cost the Halls' earlier door-keeper: a winter of naming the drowned left her hoarse, then unable to hear a loved name without her knees failing, and the line in the record simply stops.",
         "Learned the earlier door-keeper's name, Merrin Tallow, and that speaking through the thin place felt like being a doorway with everyone coming through at once and no way to ask them to wait.",
-        "Learned that Merrin Tallow, the Halls' earlier door-keeper who spoke through the thin place, is still living in her sister's net-loft in the fishers' quarter, and that she avoids anyone who comes asking for a voice."
+        "Learned that Merrin Tallow, the Halls' earlier door-keeper who spoke through the thin place, is still living in her sister's net-loft in the fishers' quarter, and that she avoids anyone who comes asking for a voice.",
+        "Maren found Merrin Tallow in her sister's net-loft and sat mending net in the same room, asking nothing of her."
       ],
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
@@ -1025,6 +1043,19 @@
       "takenUpAt": 235,
       "livedAskedAt": 235,
       "lived": {}
+    },
+    {
+      "id": "journey-wellspring-171",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to Wellspring",
+      "summary": "about 1.6 days on foot · 1 ration for the road — you carry 5; a ration is 2 days' food · 1 night in the open · the worst of the road: Wellspring (dangerous) · with Marrow, Sol Tidewell and Motet Tidewell · What Wakes Beneath makes every road about 1.6 times as long: the old roads are in use again, by something. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-18T06:23:17.502Z",
+      "startedAtDay": 11,
+      "journeyDestId": "wellspring"
     }
   ],
   "npcRegistry": {
@@ -2539,6 +2570,42 @@
       "heardOf": true,
       "regard": {},
       "_sexFrom": "read"
+    },
+    "merrin-tallows-sister": {
+      "id": "merrin-tallows-sister",
+      "name": "Dorrin Tallow Haske",
+      "role": "net-loft keeper, Merrin's sister",
+      "description": "A broad, sun-browned net-mender with a shuttle tucked in her belt, wary of anyone who climbs the stair asking after her sister.",
+      "firstMet": {
+        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "day": 11,
+        "worldDay": 171
+      },
+      "mintedWorldDay": 171,
+      "relationship": 0,
+      "history": [
+        "[d11] Let Maren in when she asked for net to mend and nothing else; set a bowl of broth by her knee."
+      ],
+      "knownFacts": [
+        "Guards Merrin from anyone coming for a voice",
+        "Judges a visitor by what they ask for"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 55,
+      "domains": {
+        "primary": "threnodist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "gen-the-far-landing-of-the-chain-ferry",
+        "day": 11
+      },
+      "met": 1,
+      "regard": {}
     }
   },
   "placeMemory": {
@@ -2739,11 +2806,19 @@
           "lastSeen": 11,
           "visited": true,
           "note": "A low door behind the third pillar of the arcade, with shelves of dry-cured fish, biscuit and oats."
+        },
+        "the-tallow-net-loft": {
+          "name": "The Tallow Net-Loft",
+          "parentId": "wellspring",
+          "day": 11,
+          "lastSeen": 11,
+          "visited": true,
+          "note": "A long low loft hung with float-lines, with a narrow back room where Merrin Tallow sits at a window."
         }
       },
       "lastEntered": {
-        "slug": "the-chain-ferry-landing",
-        "name": "The Chain-Ferry Landing",
+        "slug": "the-tallow-net-loft",
+        "name": "The Tallow Net-Loft",
         "day": 11
       },
       "vectorsKnown": [
@@ -2789,7 +2864,9 @@
     },
     "gen-the-far-landing-of-the-chain-ferry": {
       "visits": 2,
-      "notes": [],
+      "notes": [
+        "[d11] The net-loft above the net-shed, up the east stair past the tar kettles, is where Merrin Tallow lives with her sister."
+      ],
       "flags": {},
       "subPlaces": {
         "the-net-lofts": {
@@ -2811,7 +2888,10 @@
         "emotional_logical",
         "death_life"
       ],
-      "seen": 11
+      "seen": 11,
+      "_containmentNotes": [
+        "\"The Tallow Net-Loft\" was placed in wellspring (the fiction named it), not gen-the-far-landing-of-the-chain-ferry"
+      ]
     }
   },
   "worldState": {
@@ -5426,7 +5506,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 14,
+    "turnsSinceOffer": 15,
     "offscreenCursor": 5,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -10207,7 +10287,39 @@
       }
     },
     "powerMindsDay": 171,
-    "powerMindsSeen": 0
+    "powerMindsSeen": 0,
+    "heldMeets": [
+      {
+        "op": {
+          "op": "meet",
+          "npcId": "merrin-tallow",
+          "here": true,
+          "name": "Merrin Tallow",
+          "role": "former door-keeper of the Halls, once spoke the drowned through the thin place",
+          "age": 58,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A thin woman on a stool by a window, head tilted toward the door as if listening to the stair a long way off.",
+          "note": "Did not turn as Maren mended net in the room, but her hands loosened toward the end of the afternoon.",
+          "learned": [
+            "Hears people coming up the stair a long way off",
+            "Sits with her back to the door and her face to the window"
+          ],
+          "status": "active"
+        },
+        "id": "merrin-tallow",
+        "name": "Merrin Tallow",
+        "candidates": [
+          {
+            "id": "hall-keeper-wellspring-door",
+            "name": "Ilsabet Marren Quay",
+            "why": "the same office (door, halls) and answers to the same person"
+          }
+        ],
+        "day": 11
+      }
+    ]
   },
   "domains": {
     "primary": "figurist",
@@ -10979,7 +11091,8 @@
           "[d8] At the turn of the tide on day 8, Motet Tidewell opened the closed-ring leaf at the water and read aloud the first keeper's name, the first time anyone in her line has spoken it; she then closed the leaf and means to keep it with the strap, shut, as Ysenkar did.",
           "[d11] Speaking through the thin place has a price the Halls know: the earlier door-keeper who voiced a winter's drowned lost her hearing for a loved name and the record of her stops without a word, so a voice put to use and put down is safe and one kept going empties the person.",
           "[d11] Merrin Tallow, the Halls' door-keeper before Ilsabet, described speaking through the thin place as being a doorway with everyone coming through at once and no way to ask them to wait; the worst was the quiet after, when she could not tell which voices had been hers.",
-          "[d11] Merrin Tallow, who once voiced the drowned through the thin place, is still living, in her sister's net-loft up the east stair in the fishers' quarter; she avoids anyone who comes asking for a voice."
+          "[d11] Merrin Tallow, who once voiced the drowned through the thin place, is still living, in her sister's net-loft up the east stair in the fishers' quarter; she avoids anyone who comes asking for a voice.",
+          "[d11] Merrin Tallow, former door-keeper who spoke the drowned through the thin place, lives with her sister in a net-loft up the east stair and hears visitors on the stair from far off; she does not answer those who come asking for a voice."
         ],
         "links": [
           "sol-tidewell-old-counts",
@@ -11365,6 +11478,19 @@
         "aliases": [],
         "createdDay": 11,
         "entityId": "dellan-rook",
+        "updatedDay": 11
+      },
+      "merrin-tallows-sister": {
+        "id": "merrin-tallows-sister",
+        "label": "Dorrin Tallow Haske",
+        "kind": "person",
+        "facts": [
+          "[d11] net-loft keeper, Merrin's sister"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 11,
+        "entityId": "merrin-tallows-sister",
         "updatedDay": 11
       }
     }
@@ -11989,18 +12115,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.321645042071427,
-    "risky": 0.5939212138009801,
-    "social": 34.79368526217055,
-    "cautious": 11.104890933985208,
-    "strategic": 3.8593343968587592,
-    "generous": 14.971975468751504,
-    "craft": 1.45236346373411,
-    "carousing": 0.021848400859384998,
-    "patient": 0.8227168588912002,
-    "devotion": 0.06704212215140319,
-    "amorous": 0.4147258843252289,
-    "physical": 0.068310783103747
+    "cerebral": 20.788603916019643,
+    "risky": 0.5790731834559556,
+    "social": 35.923843130616284,
+    "cautious": 10.827268660635578,
+    "strategic": 3.76285103693729,
+    "generous": 15.597676082032716,
+    "craft": 1.4160543771407572,
+    "carousing": 0.021302190837900373,
+    "patient": 0.8021489374189201,
+    "devotion": 0.0653660690976181,
+    "amorous": 0.40435773721709817,
+    "physical": 0.06660301352615332
   },
   "aptitudes": [
     "silver_tongue",
@@ -12011,7 +12137,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 239,
+  "actionCount": 240,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -12296,8 +12422,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797574952756,
-  "rev": 1080,
+  "updatedAt": 1797574997521,
+  "rev": 1083,
   "corrections": [
     {
       "kind": "purse",
@@ -15904,606 +16030,618 @@
       "saw": [
         "hall-keeper-wellspring-door"
       ]
+    },
+    {
+      "id": "f227",
+      "text": "Maren was let into the net-loft by Merrin Tallow's sister and mended net in the back room beside Merrin through the afternoon, asking nothing of her; Merrin's hands loosened toward the end.",
+      "day": 11,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "Merrin Tallow",
+      "at": "the net-loft up the east stair",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 248
+    "the_feeling_coast": 249
   },
   "_promptRows": {
     "character": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "location": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "region": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "mapHere": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "groundDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "seats": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "lore": {
-      "reached": 248,
-      "produced": 217
+      "reached": 249,
+      "produced": 218
     },
     "traditionMotiveDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "sheetsDetail": {
-      "reached": 248,
-      "produced": 190
+      "reached": 249,
+      "produced": 191
     },
     "rules": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "recentTurns": {
-      "reached": 248,
-      "produced": 233
+      "reached": 249,
+      "produced": 234
     },
     "timeLabel": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "npcRegistryDetail": {
-      "reached": 248,
-      "produced": 247
+      "reached": 249,
+      "produced": 248
     },
     "mintedUnmetDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 176
     },
     "traditionVocab": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "standingDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "recalledDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 19
     },
     "bearingsDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "caravansDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "presenceDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 115
     },
     "worthHereDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "sceneState": {
-      "reached": 248,
-      "produced": 233
+      "reached": 249,
+      "produced": 234
     },
     "holdingsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "archDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 31
     },
     "moneyDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "debtsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "questsDetail": {
-      "reached": 248,
-      "produced": 132
+      "reached": 249,
+      "produced": 133
     },
     "structuredQuestsDetail": {
-      "reached": 248,
-      "produced": 111
+      "reached": 249,
+      "produced": 112
     },
     "traditionArcDetail": {
-      "reached": 248,
-      "produced": 105
+      "reached": 249,
+      "produced": 106
     },
     "npcErrandsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "companionsDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "placeMemoryDetail": {
-      "reached": 248,
-      "produced": 237
+      "reached": 249,
+      "produced": 238
     },
     "agesMissingDetail": {
-      "reached": 248,
-      "produced": 91
+      "reached": 249,
+      "produced": 92
     },
     "newsDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "worldArcsDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "legendsPursuableDetail": {
-      "reached": 248,
-      "produced": 25
+      "reached": 249,
+      "produced": 26
     },
     "wakesDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "reachableDeadDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 34
     },
     "undeadDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "resolution": {
-      "reached": 248,
-      "produced": 239
+      "reached": 249,
+      "produced": 240
     },
     "playerInput": {
-      "reached": 248,
+      "reached": 249,
       "produced": 9
     },
     "exactWords": {
-      "reached": 248,
-      "produced": 99
+      "reached": 249,
+      "produced": 100
     },
     "travelDirective": {
-      "reached": 248,
+      "reached": 249,
       "produced": 8
     },
     "itemAdvance": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 23
     },
     "encounterOfferDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 18
     },
     "fightFramingDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 2
     },
     "offerDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 92
     },
     "teacherOfferDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 62
     },
     "pairDetail": {
-      "reached": 248,
-      "produced": 197
+      "reached": 249,
+      "produced": 198
     },
     "heldDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 9
     },
     "placeSlipDetail": {
-      "reached": 248,
-      "produced": 7
+      "reached": 249,
+      "produced": 8
     },
     "romanceGuidanceDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 3
     },
     "factsDetail": {
-      "reached": 248,
-      "produced": 237
+      "reached": 249,
+      "produced": 238
     },
     "claimsDetail": {
-      "reached": 248,
-      "produced": 213
+      "reached": 249,
+      "produced": 214
     },
     "evolvedItemsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "perilNote": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 248,
-      "produced": 147
+      "reached": 249,
+      "produced": 148
     },
     "bookkeepingRestate": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 248,
-      "produced": 247
+      "reached": 249,
+      "produced": 248
     },
     "heldMeetDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 248,
-      "produced": 105
+      "reached": 249,
+      "produced": 106
     },
     "repairPanelDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "teacherDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "availableEncounters": {
-      "reached": 248,
-      "produced": 242
+      "reached": 249,
+      "produced": 243
     },
     "partyDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "registerDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "legendDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 248,
-      "produced": 193
+      "reached": 249,
+      "produced": 194
     },
     "assignmentsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "schoolsDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "sharedCanonDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "wishesDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 21
     },
     "journeyUnderwayDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 209
     },
     "benchDetail": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "housesHereDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 248,
-      "produced": 248
+      "reached": 249,
+      "produced": 249
     },
     "jobsDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 31
     },
     "readAloudDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 248,
+      "reached": 249,
       "produced": 79
     },
     "lastSceneDetail": {
-      "reached": 240,
+      "reached": 241,
       "produced": 14
     },
     "npcMindDetail": {
-      "reached": 240,
+      "reached": 241,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 240,
-      "produced": 240
+      "reached": 241,
+      "produced": 241
     },
     "askAlongDetail": {
-      "reached": 240,
+      "reached": 241,
       "produced": 6
     },
     "truthsDetail": {
-      "reached": 233,
-      "produced": 217
+      "reached": 234,
+      "produced": 218
     },
     "choiceWaysDetail": {
-      "reached": 225,
-      "produced": 225
+      "reached": 226,
+      "produced": 226
     },
     "mindHeldDetail": {
-      "reached": 225,
+      "reached": 226,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 220,
+      "reached": 221,
       "produced": 2
     },
     "framesUsedDetail": {
-      "reached": 220,
+      "reached": 221,
       "produced": 9
     },
     "notSeenDetail": {
-      "reached": 220,
-      "produced": 214
+      "reached": 221,
+      "produced": 215
     },
     "comingDetail": {
-      "reached": 215,
-      "produced": 214
+      "reached": 216,
+      "produced": 215
     },
     "foeMindDetail": {
-      "reached": 215,
+      "reached": 216,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 215,
+      "reached": 216,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 212,
+      "reached": 213,
       "produced": 5
     },
     "whichOneDetail": {
-      "reached": 194,
+      "reached": 195,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 190,
+      "reached": 191,
       "produced": 6
     },
     "caseDetail": {
-      "reached": 190,
-      "produced": 189
+      "reached": 191,
+      "produced": 190
     },
     "caseNewsDetail": {
-      "reached": 190,
+      "reached": 191,
       "produced": 19
     },
     "backDetail": {
-      "reached": 190,
+      "reached": 191,
       "produced": 2
     },
     "waresDetail": {
-      "reached": 190,
+      "reached": 191,
       "produced": 13
     },
     "caseEndDetail": {
-      "reached": 190,
+      "reached": 191,
       "produced": 40
     },
     "upDetail": {
-      "reached": 31,
-      "produced": 21
+      "reached": 32,
+      "produced": 22
     },
     "passingDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "feastDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "serviceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "takenDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "hungerDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "plotPushDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "finishDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "emergencyDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "deathWordDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     }
   },
@@ -16707,13 +16845,13 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-18T04:23:46.013Z",
-      "lastAt": "2026-12-18T06:22:32.519Z",
+      "lastAt": "2026-12-18T06:23:17.243Z",
       "startDay": 171,
       "endDay": 171,
-      "beats": 6
+      "beats": 7
     }
   ],
-  "_sincePair": 46,
+  "_sincePair": 47,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -16722,23 +16860,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Ask whether Dellan has anyone left to tell, and offer to carry word to them when you pass back through",
-      "summary": "Maren asked Verity Rook whether Dellan had anyone left to tell. Verity named her sister Wenna in the far landing net-lofts and asked that Maren pass on only that Dellan asked after the boat and was answered; Maren agreed to carry it.",
-      "narration": "You keep your voice low and let the question sit on the paving between you. \"Has Dellan anyone left to tell? Kin on another quay, a brother, a child. I ride out on the strand road past the east stair, and I'll be back through Wellspring. I can carry a word either way.\"\n\nVerity's fists loosen on the shawl. She looks at the frost-furred stone a long moment, and when she answers it comes slowly, as though she is checking each name against something. \"A sister. Wenna, in the net-lofts at the far landing. She'll have heard he fell, because the whole quarter has. She won't have heard how long he lasted.\" Her mouth works. \"Tell her he asked after the boat, and that it was answered. Don't tell her what I answered. I'll say that part to her myself, when I can stand to.\"\n\nYou nod once and say you will carry exactly that. Across the arcade, Ilsabet has stopped bending over her slate. She watches you rise, hand on the wall for the stiffness of the cold, and gives the barest dip of her head toward the grey mare tied at the ring, loaded and waiting. The cleaner's broom starts again at the far end. Behind you Verity has stopped holding her breath, and takes the next one deep and ragged.",
-      "degree": "success",
-      "at": "2026-12-17T10:24:07.347Z",
-      "day": 11,
-      "names": [
-        {
-          "k": "p",
-          "id": "hall-keeper-wellspring-door",
-          "name": "Ilsabet Marren Quay",
-          "said": "Ilsabet",
-          "card": "npc"
-        }
-      ]
-    },
     {
       "player": "I go to the larder door and keep my voice down. \"Ilsabet, has anybody from the Halls ridden to the Grief House and come home again? I'd like to know how many days it took them, and whether there's a shorter way than the one on everybody's map.\"",
       "summary": "Maren asked Ilsabet Quay at the larder door whether anyone from the Halls had gone to the Grief House and returned. Ilsabet told her of one tide-warden who walked there and back in four weeks, with no shorter way known, and advised keeping the sea on her left hand.",
@@ -16815,43 +16936,43 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 241,
-    "choices": 240,
-    "characterDeltas": 208,
-    "scene": 240,
-    "npcUpdates": 211,
-    "codexUpdates": 115,
-    "placeUpdates": 53,
-    "timeOps": 212,
-    "sceneEnded": 215,
-    "questUpdates": 85,
+    "sceneSummary": 242,
+    "choices": 241,
+    "characterDeltas": 209,
+    "scene": 241,
+    "npcUpdates": 212,
+    "codexUpdates": 116,
+    "placeUpdates": 54,
+    "timeOps": 213,
+    "sceneEnded": 216,
+    "questUpdates": 86,
     "partyOps": 4,
     "stageOps": 2,
     "imagePrompt": 9,
-    "factUpdates": 189,
+    "factUpdates": 190,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 9,
-    "moveTo": 36,
+    "moveTo": 37,
     "discovery": 1,
     "exchangeOps": 7,
-    "_tags": 194,
+    "_tags": 195,
     "ledgerEvents": 7,
     "_beats": 20,
-    "_order": 190,
+    "_order": 191,
     "names": 149,
     "debtOps": 1,
     "threadOps": 40,
-    "_suggest": 32,
+    "_suggest": 33,
     "gambitApt": 2,
     "deeds": 4,
     "offer": 2,
     "narration_full": 1,
     "_drains": 1
   },
-  "_opTurns": 241,
+  "_opTurns": 242,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-18T04:23:46.832Z",
@@ -16965,9 +17086,9 @@
     "careful": 107,
     "study": 78,
     "scout": 25,
-    "travel": 57,
-    "help": 48,
-    "rapport": 34,
+    "travel": 58,
+    "help": 49,
+    "rapport": 35,
     "craft": 6,
     "plan": 20,
     "obey": 1,
@@ -16984,7 +17105,7 @@
     "analyze": 10,
     "sustain": 4,
     "endure": 3,
-    "comfort": 35,
+    "comfort": 36,
     "finesse": 1,
     "retreat": 1,
     "devote": 2,
@@ -17346,7 +17467,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 244,
+    "read": 245,
     "found": 2,
     "last": [
       {
@@ -17422,54 +17543,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 217,
+    "asked": 218,
     "failed": 0,
-    "ms": 234962,
-    "read": 789962,
-    "wrote": 9573,
-    "gave": 1346,
+    "ms": 236078,
+    "read": 794648,
+    "wrote": 9619,
+    "gave": 1355,
     "untold": 148,
     "over": 12,
     "last": [
-      {
-        "at": "2026-12-18T04:23:31.097Z",
-        "ms": 1104,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Maren delivered Verity Rook's word to Wenna Rook in the far landing net-lofts on day 11: that Dellan lived till the…"
-          },
-          {
-            "text": "Wenna Rook: Heard Maren's word that Verity wants her to come across soon and will leave the lamp lit; said she would…"
-          },
-          {
-            "text": "Wenna Rook said: \"She would cross to Verity when the light goes, and did not take Maren's offer to be walked down to…"
-          },
-          {
-            "text": "Wenna Rook works in the net-lofts at the far landing and has been given Verity's word; she waits for Verity to cross",
-            "untold": true
-          },
-          {
-            "text": "Maren would carry Verity Rook's message to Wenna in the far landing net-lofts when she next passes back through…",
-            "untold": true
-          },
-          {
-            "text": "Maren promised Verity Rook to carry word to Dellan's sister Wenna that he asked after the boat and was answered…"
-          },
-          {
-            "text": "Verity Rook told her dying husband the fishing boat had gone out when it had not; it went out empty at dawn, and she…"
-          },
-          {
-            "text": "Aubade Rondel agreed to ferry Maren and the grey mare across to the far landing on day 11 without a fare, because her…"
-          },
-          {
-            "text": "Aubade Rondel: Took Maren and the grey mare back across without comment, reading her face once and saying only that…"
-          },
-          {
-            "text": "Aubade Rondel: Ferried Maren and the mare back without comment, gave her a plain warning to keep the mare landward of…"
-          }
-        ]
-      },
       {
         "at": "2026-12-18T04:24:17.251Z",
         "ms": 1054,
@@ -17623,6 +17705,40 @@
             "text": "About Ilsabet Marren Quay: Told Maren that the door-keeper before her named every drowned man of a lost ship and was…"
           }
         ]
+      },
+      {
+        "at": "2026-12-18T06:22:58.164Z",
+        "ms": 1116,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Ilsabet Marren Quay: Told Maren that Merrin Tallow is living in her sister's net-loft up the east stair and warned her…"
+          },
+          {
+            "text": "Ilsabet Marren Quay: Gave Maren the name of the door-keeper before her, Merrin Tallow, and the one thing Merrin ever…"
+          },
+          {
+            "text": "The Halls' door-keeper before Ilsabet was named Merrin Tallow and sat the door eleven years; of the thin place she…"
+          },
+          {
+            "text": "Merrin Tallow, the Halls' former door-keeper, is living in her sister's net-loft in the fishers' quarter up the east…"
+          },
+          {
+            "text": "About Ilsabet Marren Quay: Knows Merrin Tallow left the Halls the autumn her hearing went and has since taken no…"
+          },
+          {
+            "text": "About Ilsabet Marren Quay: Knows Merrin hears people coming for a voice a long way off"
+          },
+          {
+            "text": "Maren owes the Halls an hour of sitting with the grieving woman near the far wall of the arcade, in return for the…"
+          },
+          {
+            "text": "Ilsabet Quay told Maren that the Halls' door-keeper before her gave voice to the whole of a drowned ship's crew one…"
+          },
+          {
+            "text": "About Ilsabet Marren Quay: Held back nothing about Merrin Tallow once Maren asked for her name rather than her story"
+          }
+        ]
       }
     ]
   },
@@ -17630,15 +17746,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
-  "_safeFor": 2,
+  "_ideaAgo": 4,
+  "_safeFor": 3,
   "_choiceFit": {
-    "turns": 221,
-    "choices": 835,
-    "fitting": 547,
-    "hardestFits": 178,
+    "turns": 222,
+    "choices": 839,
+    "fitting": 549,
+    "hardestFits": 179,
     "hard": 181,
-    "withCompany": 221,
+    "withCompany": 222,
     "theirs": 51,
     "reach": 6,
     "against": 7,
@@ -17646,7 +17762,7 @@
     "listsAgainst": 7
   },
   "_choiceLed": [
-    "steady_soul",
+    "",
     "",
     ""
   ],
@@ -18364,15 +18480,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 200,
+    "asked": 201,
     "failed": 1,
-    "ms": 298661,
-    "read": 705107,
-    "wrote": 16925,
+    "ms": 300336,
+    "read": 709808,
+    "wrote": 17051,
     "against": 3,
     "out": 9,
     "untold": 0,
-    "dropped": 116,
+    "dropped": 118,
     "log": [
       {
         "day": 8,
@@ -18621,18 +18737,6 @@
       {
         "day": 9,
         "kind": "new",
-        "words": "A piece of the walker's cord, the same pale knotted kind Ysenkar carried, laid across the threshold of the gap before the seal was set",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 9,
-        "kind": "out",
-        "words": "Ysenkar walked out onto the Pale Reach after she sealed the second keeping. She did not return by dusk or any dusk after.",
-        "why": "those words aren't in the telling"
-      },
-      {
-        "day": 9,
-        "kind": "new",
         "words": "The Grief House lies outward and spinward of Wellspring, about nineteen days' walk",
         "why": "those words aren't in the telling"
       },
@@ -18677,6 +18781,18 @@
         "kind": "new",
         "words": "Ilsabet turns the ledger toward you with one finger. It reads: a stone cairn marks where the track climbs off the shingle above the second river-mouth",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 11,
+        "kind": "against",
+        "words": "the ledger's line on her simply ends",
+        "why": "those words aren't in the telling"
+      },
+      {
+        "day": 11,
+        "kind": "new",
+        "words": "The gap in the record is the place where she sat, and it is always the same",
+        "why": "those words aren't in the telling"
       }
     ],
     "new": 57,
@@ -18695,12 +18811,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 194,
+    "turns": 195,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 5,
         "came": 0,
         "chars": 521,
@@ -18708,8 +18824,8 @@
       },
       "CONTENT CEILING": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -18717,8 +18833,8 @@
       },
       "LOCATION": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 3,
         "came": 0,
         "chars": 264,
@@ -18726,8 +18842,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -18753,8 +18869,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 2,
         "came": 0,
         "chars": 1028,
@@ -18762,8 +18878,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 5,
         "came": 0,
         "chars": 715,
@@ -18780,8 +18896,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 5,
         "came": 0,
         "chars": 397,
@@ -18789,8 +18905,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -18798,8 +18914,8 @@
       },
       "LORE": {
         "tier": "place",
-        "sent": 163,
-        "against": 120,
+        "sent": 164,
+        "against": 121,
         "changed": 0,
         "came": 1,
         "chars": 7968,
@@ -18807,8 +18923,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 1,
         "came": 0,
         "chars": 1458,
@@ -18816,8 +18932,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -18825,8 +18941,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 2,
         "came": 0,
         "chars": 1314,
@@ -18834,8 +18950,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 2097,
@@ -18843,8 +18959,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 797,
@@ -18852,8 +18968,8 @@
       },
       "THE SEASON": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 224,
@@ -18861,8 +18977,8 @@
       },
       "MONEY": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 3,
         "came": 0,
         "chars": 312,
@@ -18870,8 +18986,8 @@
       },
       "ABILITY LAW": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 8,
         "came": 0,
         "chars": 16240,
@@ -18888,8 +19004,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 7,
         "came": 0,
         "chars": 1238,
@@ -18897,8 +19013,8 @@
       },
       "THE PEOPLES": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -18906,8 +19022,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 3,
         "came": 0,
         "chars": 201,
@@ -18915,8 +19031,8 @@
       },
       "KNOWN PEOPLE": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 111,
         "came": 0,
         "chars": 12142,
@@ -18924,8 +19040,8 @@
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 119,
         "came": 0,
         "chars": 1724,
@@ -18933,8 +19049,8 @@
       },
       "CODEX": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 110,
         "came": 0,
         "chars": 4640,
@@ -18942,8 +19058,8 @@
       },
       "LIVING WORLD": {
         "tier": "place",
-        "sent": 163,
-        "against": 120,
+        "sent": 164,
+        "against": 121,
         "changed": 5,
         "came": 1,
         "chars": 364,
@@ -18951,8 +19067,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -18960,8 +19076,8 @@
       },
       "PLACE HISTORY": {
         "tier": "scene",
-        "sent": 184,
-        "against": 138,
+        "sent": 185,
+        "against": 139,
         "changed": 55,
         "came": 1,
         "chars": 240,
@@ -18969,8 +19085,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 3,
         "came": 0,
         "chars": 101,
@@ -18978,8 +19094,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "place",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 1,
         "came": 0,
         "chars": 1672,
@@ -18987,11 +19103,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "now",
-        "sent": 182,
-        "against": 133,
-        "changed": 132,
+        "sent": 183,
+        "against": 134,
+        "changed": 133,
         "came": 7,
-        "chars": 863,
+        "chars": 970,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -19005,8 +19121,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 10,
         "came": 0,
         "chars": 2885,
@@ -19014,8 +19130,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 1,
         "came": 0,
         "chars": 799,
@@ -19023,8 +19139,8 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 79,
-        "against": 60,
+        "sent": 80,
+        "against": 61,
         "changed": 34,
         "came": 1,
         "chars": 390,
@@ -19032,8 +19148,8 @@
       },
       "WHAT MAKES A QUEST": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -19041,8 +19157,8 @@
       },
       "STRUCTURED QUESTS": {
         "tier": "scene",
-        "sent": 56,
-        "against": 44,
+        "sent": 57,
+        "against": 45,
         "changed": 42,
         "came": 0,
         "chars": 3279,
@@ -19050,8 +19166,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -19059,8 +19175,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 7,
         "came": 0,
         "chars": 944,
@@ -19077,8 +19193,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -19086,8 +19202,8 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 96,
         "came": 0,
         "chars": 14216,
@@ -19095,8 +19211,8 @@
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 19,
         "came": 0,
         "chars": 6176,
@@ -19104,8 +19220,8 @@
       },
       "CHARACTER": {
         "tier": "character",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 127,
         "came": 0,
         "chars": 1710,
@@ -19113,8 +19229,8 @@
       },
       "CHRONICLE": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 14,
         "came": 0,
         "chars": 2854,
@@ -19122,34 +19238,34 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "now",
-        "sent": 182,
-        "against": 133,
-        "changed": 133,
+        "sent": 183,
+        "against": 134,
+        "changed": 134,
         "came": 7,
-        "chars": 4577,
+        "chars": 4582,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 194,
-        "against": 148,
-        "changed": 33,
+        "sent": 195,
+        "against": 149,
+        "changed": 34,
         "came": 0,
-        "chars": 680,
-        "row": "worldCountLabel"
+        "chars": 683,
+        "row": "timeLabel"
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 194,
-        "against": 148,
-        "changed": 148,
+        "sent": 195,
+        "against": 149,
+        "changed": 149,
         "came": 0,
-        "chars": 597
+        "chars": 727
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 101,
         "came": 0,
         "chars": 564,
@@ -19157,17 +19273,17 @@
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 182,
-        "against": 130,
-        "changed": 130,
+        "sent": 183,
+        "against": 131,
+        "changed": 131,
         "came": 8,
-        "chars": 1562,
+        "chars": 2331,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 33,
         "came": 0,
         "chars": 797,
@@ -19175,17 +19291,17 @@
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 193,
-        "against": 146,
-        "changed": 94,
+        "sent": 194,
+        "against": 147,
+        "changed": 95,
         "came": 1,
-        "chars": 1892,
+        "chars": 2004,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "scene",
-        "sent": 194,
-        "against": 148,
+        "sent": 195,
+        "against": 149,
         "changed": 103,
         "came": 0,
         "chars": 2014,
@@ -19193,8 +19309,8 @@
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 154,
-        "against": 109,
+        "sent": 155,
+        "against": 110,
         "changed": 0,
         "came": 6,
         "chars": 406,
@@ -19202,8 +19318,8 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "scene",
-        "sent": 157,
-        "against": 115,
+        "sent": 158,
+        "against": 116,
         "changed": 40,
         "came": 9,
         "chars": 247,
@@ -19220,8 +19336,8 @@
       },
       "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW": {
         "tier": "scene",
-        "sent": 89,
-        "against": 66,
+        "sent": 90,
+        "against": 67,
         "changed": 0,
         "came": 1,
         "chars": 350,
@@ -19229,11 +19345,11 @@
       },
       "PLAYER'S EXACT WORDS": {
         "tier": "player",
-        "sent": 91,
+        "sent": 92,
         "against": 30,
         "changed": 30,
-        "came": 39,
-        "chars": 372,
+        "came": 40,
+        "chars": 424,
         "row": "exactWords"
       },
       "AN ENCOUNTER IS UPON YOU": {
@@ -19256,8 +19372,8 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "scene",
-        "sent": 189,
-        "against": 144,
+        "sent": 190,
+        "against": 145,
         "changed": 101,
         "came": 1,
         "chars": 979,
@@ -19399,8 +19515,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 147,
-        "against": 111,
+        "sent": 148,
+        "against": 112,
         "changed": 0,
         "came": 0,
         "chars": 443,
@@ -19444,8 +19560,8 @@
       },
       "TRADITION ARC": {
         "tier": "scene",
-        "sent": 105,
-        "against": 78,
+        "sent": 106,
+        "against": 79,
         "changed": 0,
         "came": 0,
         "chars": 1096,
@@ -19453,8 +19569,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "now",
-        "sent": 105,
-        "against": 78,
+        "sent": 106,
+        "against": 79,
         "changed": 4,
         "came": 0,
         "chars": 597,
@@ -19480,25 +19596,25 @@
       },
       "CHARACTER, NOW": {
         "tier": "now",
-        "sent": 26,
-        "against": 19,
-        "changed": 17,
+        "sent": 27,
+        "against": 20,
+        "changed": 18,
         "came": 0,
         "chars": 47
       },
       "SINCE THIS SCENE BEGAN": {
         "tier": "now",
-        "sent": 16,
-        "against": 9,
-        "changed": 9,
+        "sent": 17,
+        "against": 10,
+        "changed": 10,
         "came": 7,
-        "chars": 9359,
+        "chars": 10850,
         "row": "inventoryDetail"
       },
       "THE GREAT FIGURES YOU COULD REACH": {
         "tier": "character",
-        "sent": 21,
-        "against": 15,
+        "sent": 22,
+        "against": 16,
         "changed": 0,
         "came": 0,
         "chars": 838,
@@ -19506,8 +19622,8 @@
       },
       "CRAFTS THAT ARE UP": {
         "tier": "player",
-        "sent": 21,
-        "against": 15,
+        "sent": 22,
+        "against": 16,
         "changed": 6,
         "came": 0,
         "chars": 487,
@@ -19515,8 +19631,8 @@
       },
       "WHERE ARE THEY?": {
         "tier": "player",
-        "sent": 7,
-        "against": 4,
+        "sent": 8,
+        "against": 5,
         "changed": 0,
         "came": 1,
         "chars": 393,
@@ -19524,11 +19640,6 @@
       }
     },
     "runs": [
-      {
-        "chars": 125344,
-        "same": 64569,
-        "first": "WHAT THESE PEOPLE CAN DO"
-      },
       {
         "chars": 125713,
         "same": 61648,
@@ -19723,6 +19834,11 @@
         "chars": 133304,
         "same": 112015,
         "first": "SINCE THIS SCENE BEGAN"
+      },
+      {
+        "chars": 136345,
+        "same": 112055,
+        "first": "SINCE THIS SCENE BEGAN"
       }
     ]
   },
@@ -19741,11 +19857,6 @@
     }
   ],
   "_nameTags": [
-    {
-      "tagged": 2,
-      "said": 2,
-      "bad": 0
-    },
     {
       "tagged": 2,
       "said": 2,
@@ -20034,6 +20145,11 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 0,
+      "bad": 0
     }
   ],
   "_orderTrial": {
@@ -20070,13 +20186,13 @@
         "midKept": 23472
       },
       "scene": {
-        "turns": 26,
-        "costed": 26,
-        "plain": 213477,
+        "turns": 27,
+        "costed": 27,
+        "plain": 223028,
         "kept": 724928,
-        "checked": 24,
-        "read": 1501036,
-        "midCosted": 19,
+        "checked": 25,
+        "read": 1586124,
+        "midCosted": 20,
         "money": 1,
         "midKept": 123283
       }
@@ -22680,15 +22796,16 @@
     },
     {
       "id": "m84",
-      "ask": "whether Maren asks a second question or keeps her word to be quiet",
+      "ask": "whether Merrin will speak, and what Maren will do with the quiet if she does not",
       "asks": [
-        "whether Maren asks a second question or keeps her word to be quiet"
+        "whether Maren asks a second question or keeps her word to be quiet",
+        "whether Merrin will speak, and what Maren will do with the quiet if she does not"
       ],
       "day": 9,
       "beats": 0,
       "at": "wellspring",
-      "on": false,
-      "seen": 9,
+      "on": true,
+      "seen": 11,
       "is": "mood"
     },
     {
@@ -23130,13 +23247,13 @@
       "beats": 0,
       "at": "gen-the-far-landing-of-the-chain-ferry",
       "is": "mood",
-      "on": true,
+      "on": false,
       "seen": 11
     }
   ],
   "_caseNo": 99,
   "_wordsTold": {
-    "tellings": 190,
+    "tellings": 191,
     "said": 10,
     "bare": 10,
     "words": {
@@ -23683,12 +23800,12 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 149,
+    "acts": 150,
     "sent": {
-      "scene": 135,
+      "scene": 136,
       "journey": 14
     },
-    "unasked": 3
+    "unasked": 4
   },
   "syncedAt": 1797574914302,
   "_opLedger": {
@@ -23699,7 +23816,7 @@
     },
     "moveTo": {
       "applied": 3,
-      "rejected": 6,
+      "rejected": 7,
       "lastWhy": "journey-planned"
     },
     "offer": {
@@ -23720,16 +23837,19 @@
       },
       "the-thin-door-answers": {
         "n": 1
+      },
+      "journey-wellspring-171": {
+        "n": 0
       }
     },
-    "n": 181,
+    "n": 182,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 185,
-    "asked": 179,
+    "beats": 186,
+    "asked": 180,
     "failed": 0,
-    "ms": 287827,
-    "read": 261132,
-    "wrote": 21786,
+    "ms": 289312,
+    "read": 262919,
+    "wrote": 21917,
     "up": 37,
     "down": 34,
     "held": 32,
@@ -24227,13 +24347,6 @@
     "refused": [
       {
         "day": 9,
-        "name": "Sol Tidewell",
-        "by": "you told her the keeping is allowed to stop, no debt owed",
-        "why": "that was talk",
-        "mind": true
-      },
-      {
-        "day": 9,
         "name": "Motet Tidewell",
         "by": "you spoke the words that let Sol see the mercy in what Motet taught",
         "why": "that was talk",
@@ -24364,15 +24477,17 @@
         "by": "you asked her name and what it cost, and let her tell it",
         "why": "it named nothing they want",
         "mind": true
+      },
+      {
+        "day": 11,
+        "name": "Ilsabet Marren Quay",
+        "by": "you asked where Merrin Tallow is, and she told you the sister's net-loft",
+        "why": "it named nothing they want",
+        "mind": true
       }
     ]
   },
   "_placeNames": [
-    {
-      "ok": 0,
-      "fixed": 0,
-      "flag": 0
-    },
     {
       "ok": 0,
       "fixed": 0,
@@ -24500,6 +24615,14 @@
       "odd": [
         "Wellspring"
       ]
+    },
+    {
+      "ok": 1,
+      "fixed": 0,
+      "flag": 1,
+      "odd": [
+        "The fishers' quarter, up the east stair past the tar kettles"
+      ]
     }
   ],
   "chronicleCache": {
@@ -24582,7 +24705,70 @@
       "gen-the-strand-road"
     ]
   },
-  "journey": null,
+  "journey": {
+    "id": "journey-wellspring-171",
+    "destId": "wellspring",
+    "destName": "Wellspring",
+    "fromId": "gen-the-far-landing-of-the-chain-ferry",
+    "fromName": "The Far Landing Of The Chain Ferry",
+    "createdWorldDay": 171,
+    "options": [
+      {
+        "key": "road-0",
+        "kind": "road",
+        "label": "on foot",
+        "days": 1.6,
+        "energy": 0,
+        "path": [
+          "gen-the-far-landing-of-the-chain-ferry",
+          "wellspring"
+        ],
+        "gate": null,
+        "slowed": true,
+        "worst": {
+          "id": "wellspring",
+          "name": "Wellspring",
+          "level": 2
+        },
+        "nights": 1,
+        "roofs": 0,
+        "camps": 1,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "gen-the-far-landing-of-the-chain-ferry",
+            "toId": "wellspring",
+            "fromName": "The Far Landing Of The Chain Ferry",
+            "toName": "Wellspring",
+            "days": 1.6001164318530776,
+            "danger": 2,
+            "roof": true,
+            "gate": null,
+            "straight": true
+          }
+        ]
+      }
+    ],
+    "chosenKey": "road-0",
+    "soleWay": true,
+    "rations": {
+      "needed": 1,
+      "carried": 5
+    },
+    "company": [
+      "Marrow",
+      "Sol Tidewell",
+      "Motet Tidewell"
+    ],
+    "crafts": {},
+    "slow": {
+      "mult": 1.6,
+      "arcName": "What Wakes Beneath",
+      "why": "the old roads are in use again, by something"
+    },
+    "riders": 3,
+    "only": []
+  },
   "ladderBonusPaid": {
     "insight": 8
   },
@@ -24599,7 +24785,7 @@
       }
     }
   },
-  "_lastToldAt": 1797574952365,
+  "_lastToldAt": 1797574997090,
   "_questMatchNotes": [
     "(couldn't match a quest for \"journey-the_grief_house-170\" — not applied)"
   ],
@@ -24616,15 +24802,10 @@
     }
   ],
   "_pendingLedger": [],
-  "_placeSlip": {
-    "id": "wellspring",
-    "name": "Wellspring",
-    "days": 1.6
-  },
   "hungers": {},
   "hungersReadDay": 171,
   "plotBoard": {
-    "beat": 6,
+    "beat": 7,
     "seen": {
       "arc:maren-tollaway_2_personal_arc": {
         "sig": "q1|1",
@@ -24688,9 +24869,9 @@
       }
     },
     "swirl": {
-      "n": 1,
+      "n": 0,
       "place": "gen-the-far-landing-of-the-chain-ferry",
-      "with": "ilsabet marren quay"
+      "with": "merrin tallow|merrin's sister"
     },
     "hp": 98,
     "landed": [
@@ -24729,10 +24910,14 @@
       {
         "at": 6,
         "w": "ordinary"
+      },
+      {
+        "at": 7,
+        "w": "ordinary"
       }
     ],
     "moved": [],
-    "at": "2026-12-18T06:22:32.754Z",
+    "at": "2026-12-18T06:23:17.520Z",
     "ledger": [
       {
         "at": 4,

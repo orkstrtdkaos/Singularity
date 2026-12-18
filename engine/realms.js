@@ -17,7 +17,7 @@
  * or broken looked exactly as it did before they touched it.
  * ═════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 
-import { powersFrom, contingentsOf, isStanding, powerStateOf, foesOf, headsOf as headsOfContingents } from "./powers.js";
+import { yourBlows, powersFrom, contingentsOf, isStanding, powerStateOf, foesOf, headsOf as headsOfContingents } from "./powers.js";
 import { watchOf, featuresOf, featureDef } from "./holdings.js";
 import { gatesHeldBy, gateHeldByPower } from "./gatehold.js";
 import { REACH, radiusDegOf, ANCHOR_WEIGHT, isTerritorial } from "./influence.js";
@@ -212,8 +212,7 @@ export function powerRelation(a, b, character, { content = null, allPowers = nul
     if (!x.yours && !y.yours) return null;
     const st = powerStateOf(character, them.id) || {};
     if (Number(st.standing) < 0) return "rival";
-    if (Number(st.lost) > 0 || Number(st.lostToYou) > 0) return "rival";
-    if (st.lost && typeof st.lost === "object" && Object.keys(st.lost).length) return "rival";
+    if (Number(st.lostToYou) > 0 || Object.keys(yourBlows(st)).length) return "rival";   // CCODE-1143: what YOU took off them, never what their own feuds did
     if (st.holdLost && Object.keys(st.holdLost).length) return "rival";
     if (st.holdsTaken && Object.keys(st.holdsTaken).length) return "rival";
     if (st.raidedYou) return "rival";

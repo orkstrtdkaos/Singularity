@@ -128,7 +128,7 @@ import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featu
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { confirmedLines, deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
-import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
+import { powersOn, assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt, powersFrom, isStanding} from "./engine/powers.js";
 import { WANTED_FILE, wantedEntry, mergeWanted, markDrawn, pruneWanted, tonightOrder, costOfURL, headingPlaces, DRAWN_FILE, drawnFor, newlyDrawn, mergeDrawn } from "./engine/picturelist.js";   // CCODE-1132: the picture list, drawn at the 5:30 pm run
 import { ART_SERVICE, firstAddress } from "./engine/art.js";
 import { applyHungerOps, seenThrough, HUNGERS_FILE, mergeHungers } from "./engine/hungers.js";   // CCODE-1115 (Q53 session (a))
@@ -271,7 +271,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.48.4";
+const APP_VERSION = "2.48.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9428,10 +9428,11 @@ async function maybeThinkPowers() {
       catch (err) { console.warn(`[powers] ${p.name || id} did not think:`, err?.message || err); }   // prose-cap-ok: a console diagnostic
     }
     // ⛔ CCODE-1117 (Q54 §4): a plan's step that sends people out makes a mission, by the road (P9). Only where a mind has an aim, and once for a step
+    const theWorlds = powersOn(CONTENT.rules) && !!ws.worldPowers;   // CCODE-1143: then who is sent, and who is feasted, is the one engine's
     const road = (a, b) => { try { return routeBetween(a, b, locs, { rules: CONTENT.rules, content: CONTENT }); } catch { return null; } };
-    for (const p of near) planMission(ws.powerMinds, p, { all, worldDay: day, route: road });
+    if (!theWorlds) for (const p of near) planMission(ws.powerMinds, p, { all, worldDay: day, route: road });
     // ⛔ CCODE-1119 (Q54 §5): a lordship or a sovereignty here holds a gathering at its seat once a season, its guests from its own fields and stances
-    for (const p of near) planGathering(ws.powerMinds, p, { all, worldDay: day, season, npcs: CONTENT.npcs || {}, legends: CONTENT.legends?.roster || [], hungers: CONTENT.hungers || {} });
+    if (!theWorlds) for (const p of near) planGathering(ws.powerMinds, p, { all, worldDay: day, season, npcs: CONTENT.npcs || {}, legends: CONTENT.legends?.roster || [], hungers: CONTENT.hungers || {} });
     if (shared) await pushMergedFile(MINDS_FILE, (fresh) => { const minds = mergeMinds(ws.powerMinds, fresh?.minds || {}); for (const id of mine) if (minds[id]?.claim?.by === by) delete minds[id].claim; ws.powerMinds = minds; return fileOf(minds); }, `powers: ${who.name || by} ${mine.length ? "thought" : "carried word"}`);
     ws.powerMindsDay = day; ws.powerMindsSeen = lastJolt();
     if (character === who) saveCharacter(who);

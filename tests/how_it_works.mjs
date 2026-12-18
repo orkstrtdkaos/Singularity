@@ -36660,7 +36660,7 @@ console.log("\n── §416 · the world as it stands ──");
   check("§416: ⛔ …and a clash makes a rival: blood, a hold taken, or a standing gone sour",
     (() => {
       const mine = { id: "realm:c", yours: true };
-      const blood = { powerState: { b: { lost: { 0: 3 } } } };
+      const blood = { powerState: { b: { lost: { 0: 3 }, lostToYou: 3 } } };   // as `notePowerLoss` writes a player's blow; a loss without it is the power's own feud (CCODE-1143)
       const took = { powerState: { b: { holdsTaken: { B: true } } } };
       const sour = { powerState: { b: { standing: -4 } } };
       return RE.powerRelation(mine, PB, blood) === "rival"
@@ -50855,6 +50855,45 @@ console.log("\n── §777 · the figures' lives are lived once, for everybody 
   check("§777: the game reads the world's days before its own people have theirs, and the job writes fates, people and thrones where every game reads them",
     /await syncOffstage\(\{ character, content: CONTENT \}\);\s+const offscreen = await advanceGeneratedOffscreen\(\{[^\n]*worldRuns: figuresOn\(CONTENT\.rules\) && syncEnabled\(\) \}\)/.test(app) && C.rules.worldFigures === "live" && !O.figuresOn({ worldEngine: "off", worldFigures: "live" }) && !O.figuresOn({ worldEngine: "live", worldFigures: "off" })
     && /fateBy\?\.characterId !== "world"/.test(tick) && /pushMergedFile\(PLAYERS_FILE/.test(tick) && !/pushMergedFile\(OFFSTAGE_FILE/.test(tick) && /files\[F\.FATES_PATH\]/.test(job) && /files\[SEATS_FILE\]/.test(job) && !/characters\//.test(job) && !/Math\.random/.test(job));
+}
+
+/* ═════ §778 — THE POWERS' DAY, ONCE FOR EVERYBODY (CCODE-1143; Erik 12-18, the one world engine's build (c)) ═════
+ * "There needs to be only 1 offstage world engine... the players can add to that, but their own game doesn't control and run it." Each game turned the powers' verbs, settled their missions and
+ * held their feasts for itself, by its own character's clock. What a power does offstage is the world's now. What a player did to one stays that player's (Erik 12-17: holds and standing "stay
+ * each player's own"): whom they killed, holds taken, a power broken, what they know. */
+console.log("\n── §778 · the powers' day, once for everybody (CCODE-1143) ──");
+{
+  const PW = await import("../engine/powers.js"), PM = await import("../engine/powerminds.js"), O = await import("../engine/offstage.js"), W = await import("../engine/worldtick.js"), J = await import("../engine/journey.js"), RE = await import("../engine/realms.js"), H = await import("../engine/newshome.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), all = PW.powersFrom(C), p = all.find(x => (x.strength?.contingents || []).length >= 2), heads = (c) => PW.headsOf(PW.contingentsOf(p, c)), authored = PW.headsOf(p.strength.contingents);
+  const route = (a, b) => { try { return J.routeBetween(a, b, C.locations, { rules: C.rules, content: C }); } catch { return null; } };
+  const run = (days, start = {}) => { const a = { id: "world", knowsEveryPower: true, powerState: JSON.parse(JSON.stringify(start)), worldState: { powerMinds: {} } }, news = []; for (let d = 400; d < 400 + days; d++) news.push(...PW.powersDay(a, { content: C, day: d, route }).map(n => ({ ...n, worldDay: d }))); return { a, news }; };
+  const one = run(120), two = run(120);
+  check("§778: ⛔ the powers' days come out the same however often they are run", JSON.stringify(one.a) === JSON.stringify(two.a) && one.news.some(n => n.grew) && Object.keys(one.a.powerState).length >= 50);
+  const front = one.news.filter(n => !n.home), feasts = one.news.filter(n => / held (?:a|an) /.test(n.text)), perHost = {}; for (const n of feasts) perHost[n.powerId] = (perHost[n.powerId] || 0) + 1;
+  check("§778: ⛔ a lord's feast is once a season of the year, and the world isn't told of it: it's news where you are, or where a player had a hand in it", feasts.length > 10 && Math.max(...Object.values(perHost)) <= 5 && front.length === 0 && feasts.every(n => n.tellNear && n.locationId && n.powerId), `${feasts.length} feasts, ${front.length} told to everybody`);
+  const minds = { [p.id]: { aim: "a", plan: [], step: 0, stances: {}, gatherings: [{ id: "g1", powerId: p.id, what: "a feast", at: p.seat, day: 100, season: "x", guests: [], touched: [{ by: "Loki", did: "toast" }] }] } }, host = { id: "world", knowsEveryPower: true, powerState: {}, worldState: { powerMinds: minds } };
+  const hand = PW.powersDay(host, { content: C, day: 110, route }).find(n => /Loki raised a toast/.test(n.text));
+  check("§778: …and where a player did have a hand in it, everybody hears", !!hand && !hand.home);
+
+  // whose loss is whose
+  const was = { powerState: { [p.id]: { lost: { 0: 30, 1: 4 }, lostToYou: 6, grownHeads: 9, standing: -3 } }, worldState: {} }, now = { ...was, worldState: { worldPowers: { [p.id]: { grownHeads: 20, lost: { 0: 5 } } } } };
+  check("§778: ⛔ a player's own kills are theirs, in an old save too, and everything else of a power's strength is the world's", JSON.stringify(PW.yourBlows(was.powerState[p.id])) === JSON.stringify({ 0: 6 }) && Math.abs(heads(now) - (authored + 20 - 5 - 6)) <= 2 && heads({ powerState: {}, worldState: { worldPowers: { [p.id]: { grownHeads: 20 } } } }) >= authored + 18 && heads({ powerState: {}, worldState: {} }) === authored);
+  const killer = JSON.parse(JSON.stringify(now)), before = heads(killer); PW.notePowerLoss(killer, p, { 1: 2 }, { day: 5 }); const other = { powerState: {}, worldState: now.worldState };
+  check("§778: …a blow struck now is kept as this player's, counts at once, and touches no other game", heads(killer) === before - 2 && JSON.stringify(killer.powerState[p.id].byYou) === JSON.stringify({ 0: 6, 1: 2 }) && heads(other) === heads({ powerState: {}, worldState: now.worldState }));
+  const broke = { powerState: {}, worldState: { worldPowers: {} } }; PW.breakPower(broke, p, { day: 3 });
+  check("§778: a power a player broke is broken in that player's game", !PW.isStanding(broke, p) && PW.isStanding(other, p));
+
+  // the engine keeps it, a game takes it, and its own day is over
+  const state = O.keepDay(O.wholeOffstage({}, 399), { ...one.a, worldState: { ...one.a.worldState, worldArcs: {} } }, { day: 400, news: [] });
+  check("§778: the engine keeps the powers' account and not the minds, which have their own file", Object.keys(state.ws.worldPowers || {}).length >= 50 && !("powerMinds" in state.ws) && O.worldActor(state, { day: 401 }).powerState[p.id] !== undefined && O.worldActor(state, { day: 401 }).worldState.worldPowers === undefined);
+  const mk = (over = {}) => ({ id: "g", name: "Tester", clock: { day: 14 }, currentLocationId: "millbrook", npcRegistry: {}, purse: {}, holdings: [], powerState: { [p.id]: { known: { how: "home" }, wins: 2 } }, worldState: { lastTickDay: 14, eventStages: {}, spectrumDrift: {}, news: [], unseenNews: [], ...over } });
+  const mine = mk({ worldPowers: {} }), theirs = mk(); for (const c of [mine, theirs]) await W.runWorldTick({ character: c, content: C, currentDay: 15, advanceAssignments: async () => ({ advancements: [] }) });
+  check("§778: ⛔ a game that reads the world's account turns no power's verb itself; one that has none yet does as before", !Object.values(mine.powerState).some(s => s.lastVerb) && Object.values(theirs.powerState).filter(s => s.lastVerb).length >= 50);
+  const reader = mk(); reader.worldState.offstageDay = 400; const unknown = all.find(x => x.id !== p.id).id, lines = O.takeOffstage(reader, { ws: {}, lastDay: 402, news: [{ text: "known", powerId: p.id, worldDay: 401 }, { text: "unheard of", powerId: unknown, worldDay: 401 }, { text: "a feast", home: "power", tellNear: true, powerId: unknown, worldDay: 401 }, { text: "a death", worldDay: 401 }] }, { hears: (n) => !n.powerId || PW.isKnownPower(reader, n.powerId) });
+  check("§778: nobody is told of a power they have never heard of", lines.map(n => n.text).join() === "a feast,known,a death" && !lines[0].tellNear);
+  check("§778: ⛔ a power's own feuds don't make it the player's rival; the player's blows do", !/st\.lost === "object"/.test(rd("engine/realms.js")) && /Object\.keys\(yourBlows\(st\)\)\.length\) return "rival"/.test(rd("engine/realms.js")));
+  const job = rd("scripts/world_engine.mjs"), app = rd("app.js");
+  check("§778: the daily job runs the powers' day and writes the minds where the games read them, and a game sends nobody out itself", /PW\.powersDay\(actor, \{ content: C, day, route \}\)/.test(job) && /files\[PM\.MINDS_FILE\]/.test(job) && /if \(!theWorlds\) for \(const p of near\) planMission\(/.test(app) && /if \(!theWorlds\) for \(const p of near\) planGathering\(/.test(app) && PW.powersOn(C.rules) && !PW.powersOn({ ...C.rules, worldPowers: "off" }) && !PW.powersOn({ worldPowers: "live" }));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

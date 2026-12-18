@@ -20,11 +20,11 @@ const copy = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x))
 
 /** What the pass leaves that ISN'T the world's: its stand-in's own news and clock, and what other files hold. Everything else is kept from one day to the next, so a field the pass learns to keep
  *  tomorrow is kept here without anybody remembering to. */
-export const NOT_KEPT = ["news", "unseenNews", "newsLog", "lately", "worldArcs", "arcStages", "eventStages", "questOutcomes", "spectrumDrift", "pendingStrikes", "lastTickDay", "lastTickWorldDay", "offscreenBacklog", "offscreenCursor", "wantProgress", "wakes",
+export const NOT_KEPT = ["news", "unseenNews", "newsLog", "lately", "worldArcs", "arcStages", "eventStages", "questOutcomes", "spectrumDrift", "pendingStrikes", "powerMinds", "lastTickDay", "lastTickWorldDay", "offscreenBacklog", "offscreenCursor", "wantProgress", "wakes",
   "lastEpicOffscreenDay", "arcSent", "arcWarned"];
 /** What a game shows or reads, and so takes. The rest is the engine's working. (Fates, people and thrones come by their own files.) */
 export const SHOWN = ["figureCareer", "figureTier", "figureTitles", "figureDormant", "figureCares", "unavenged", "figureExposure", "crusades", "epicArcPushes", "arcContests", "arcCasualties", "arcVacancies", "arcStrikes", "arcBirths",
-  "arcRetrievals", "arcChallenges", "retrievalWanted", "neglectedLives", "personalBeats", "personalCoverage", "careShifts"];
+  "worldPowers", "arcRetrievals", "arcChallenges", "retrievalWanted", "neglectedLives", "personalBeats", "personalCoverage", "careShifts"];
 
 /** The world's offstage, whole. Pure. */
 export function wholeOffstage(state, day = 0) { const s = state && typeof state === "object" ? state : {}; return { schemaVersion: 1, region: "valley", ...s, lastDay: num(s.lastDay) ?? num(day) ?? 0, ws: s.ws || {}, news: arr(s.news), forYou: s.forYou || {} }; }
@@ -56,12 +56,14 @@ export function playersSeen(players, { day = 0, pushes = {} } = {}) {
 /** The one who stands in for a character while the world's own day is run: it owns the world's figures and nothing else. Pure. */
 export function worldActor(state, { seen, names = {}, worldArcs = null, day = 0 } = {}) {
   return { id: "world", name: "the world", npcRegistry: Object.fromEntries(arr(seen?.known).map(id => [id, { id, name: names[id] || id }])), quests: [], clock: { day: num(day) || 1 },
-    worldState: { news: [], unseenNews: [], eventStages: {}, spectrumDrift: {}, ...copy(state?.ws || {}), ...(worldArcs ? { worldArcs } : {}), lastTickWorldDay: (num(day) || 1) - 1, lastTickDay: num(day),
+    powerState: copy(state?.ws?.worldPowers || {}), knowsEveryPower: true,
+    worldState: { news: [], unseenNews: [], eventStages: {}, spectrumDrift: {}, ...copy(state?.ws || {}), ...(worldArcs ? { worldArcs } : {}), lastTickWorldDay: (num(day) || 1) - 1, lastTickDay: num(day), worldPowers: undefined,
       arcStages: Object.fromEntries(Object.entries(seen?.target || {}).map(([arcId, t]) => [arcId, { push: t.push }])) } };
 }
 /** ⛔ A DAY KEPT: what the pass left, its news for everybody, and what was aimed at one player, in their own tray. `stamp` makes a kept line of a raw one. Pure. */
 export function keepDay(state, actor, { day = 0, news = [], seen = null, stamp = (n) => n } = {}) {
   const s = wholeOffstage(state, day), ws = {}; for (const [k, v] of Object.entries(actor.worldState)) if (!NOT_KEPT.includes(k) && v !== undefined) ws[k] = copy(v);
+  if (actor.powerState && Object.keys(actor.powerState).length) ws.worldPowers = copy(actor.powerState);   // CCODE-1143: what each power has done offstage
   const all = arr(news).filter(n => n.text || typeof n === "string"), mine = (n) => n?.forPlayer, forYou = { ...s.forYou }, tray = (id) => (forYou[id] = { strikes: [...arr(forYou[id]?.strikes)], news: [...arr(forYou[id]?.news)] });
   for (const t of arr(actor.worldState.pendingStrikes)) { const who = seen?.target?.[t.arcId]?.id; if (who) tray(who).strikes.push({ ...t, id: `${day}|${t.arcId}|${t.sender}` }); }
   for (const n of all.filter(mine)) { const { forPlayer, ...rest } = n; if (forPlayer) tray(forPlayer).news.push({ ...stamp(rest), worldDay: day }); }
@@ -72,12 +74,12 @@ export function keepDay(state, actor, { day = 0, news = [], seen = null, stamp =
 }
 
 /** ⛔ A GAME READS THE WORLD'S DAYS: what it shows is taken whole; the news since it last looked is returned (the newest of it, after a long while away); what was aimed at this character is
- *  planted here once. The first time it reads, it takes the world as it is and is told nothing old. Changes `ws`; returns the lines to tell. */
-export function takeOffstage(character, state) {
+ *  planted here once. `hears(line)` leaves out what this character wouldn't hear (a power they have never heard of). The first time it reads, it takes the world as it is and is told nothing old. Changes `ws`; returns the lines to tell. */
+export function takeOffstage(character, state, { hears = () => true } = {}) {
   const ws = character?.worldState; if (!ws || !state?.ws) return [];
   for (const k of SHOWN) if (state.ws[k] !== undefined) ws[k] = copy(state.ws[k]);
   const last = num(ws.offstageDay), took = new Set(arr(ws.offstageTook)), mine = state.forYou?.[character.id] || {}, out = [];
-  if (last != null) { const since = arr(state.news).filter(n => (num(n.worldDay) ?? 0) > last); out.push(...since.filter(n => n.home), ...since.filter(n => !n.home).slice(-OFFSTAGE.catchUp)); }
+  if (last != null) { const since = arr(state.news).filter(n => (num(n.worldDay) ?? 0) > last); out.push(...since.filter(n => n.home).map(n => (hears(n) ? n : { ...n, tellNear: undefined })), ...since.filter(n => !n.home && hears(n)).slice(-OFFSTAGE.catchUp)); }
   for (const t of arr(mine.strikes)) if (!took.has(t.id)) { took.add(t.id); if (!arr(ws.pendingStrikes).some(x => x.id === t.id)) (ws.pendingStrikes ||= []).push(copy(t)); }
   for (const n of arr(mine.news)) { const id = `${n.worldDay}|${n.text}`; if (!took.has(id)) { took.add(id); out.push(copy(n)); } }
   ws.offstageDay = num(state.lastDay) ?? last; ws.offstageTook = [...took].slice(-40);

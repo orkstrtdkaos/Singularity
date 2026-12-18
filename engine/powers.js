@@ -24,7 +24,7 @@ import { smartClamp } from "./namematch.js";   // a reason is prose, and prose i
 import { sheetFor, tierOf, personRecordFor } from "./npcsheet.js";   // SNG-655: a named raider is a person, and a person has a rung
 import { walkingDays } from "./worldmap.js";    // ⛔ SNG-634 C7 `neighbour`: how close your ground is to theirs
 import { applyMapChange } from "./mapstate.js";
-import { stepVerb, dayDraw, POWER_MIND, joltMind } from "./powerminds.js";   // ⛔ CCODE-1113 (Q54 session (a)): a power's mind leans its verb, and a player's act jolts it   // ✅ SNG-679 S4: a seat broken by force leaves its gate damaged, through the one door
+import { stepVerb, dayDraw, POWER_MIND, joltMind, seedMinds, settleMissions, missionNews, closeGatherings, gatheringNews, planMission, planGathering } from "./powerminds.js";   // ⛔ CCODE-1113 (Q54 session (a)): a power's mind leans its verb, and a player's act jolts it   // ✅ SNG-679 S4: a seat broken by force leaves its gate damaged, through the one door
 
 /** ⛔ THE LOADED POWERS, or an empty list. ⚠️ ALWAYS AN ARRAY: every reader below runs on a world with no
  *  powers in it at all and must behave exactly as the game did before them, because for most of the
@@ -70,12 +70,23 @@ export function headsOf(contingents) {
   return (Array.isArray(contingents) ? contingents : []).reduce((n, c) => n + Math.max(0, Number(c?.n) || 0), 0);
 }
 
+/** ⛔ WHAT THIS PLAYER TOOK OFF A POWER, by contingent. Kept apart since CCODE-1143 (`byYou`); in a save from before it, the one tally of the player's own (`lostToYou`, CCODE-525) is laid over the
+ *  losses it was counted in, the largest first, and the rest of them were the power's own feuds. Pure. */
+export function yourBlows(st) {
+  if (st?.byYou && typeof st.byYou === "object") return st.byYou;
+  let left = Math.max(0, Number(st?.lostToYou) || 0); const out = {};
+  for (const [at, n] of Object.entries(st?.lost || {}).sort((a, b) => (Number(b[1]) || 0) - (Number(a[1]) || 0))) { const k = Math.min(left, Math.max(0, Number(n) || 0)); if (k) { out[at] = k; left -= k; } }
+  return out;
+}
+const sumLosses = (a = {}, b = {}) => { const out = { ...(a || {}) }; for (const [at, n] of Object.entries(b || {})) out[at] = (Number(out[at]) || 0) + (Number(n) || 0); return out; };
+
 /** ⛔ WHAT A POWER CAN STILL FIELD: its authored contingents MINUS what this character has taken off them.
  *  ⚑ This is the whole of "losses persist". The authored record is never mutated; the save carries the
  *  subtraction, indexed by contingent so a crossbow line and a cudgel line are not one pool. */
 export function contingentsOf(power, character) {
   const base = Array.isArray(power?.strength?.contingents) ? power.strength.contingents : [];
-  const st = powerStateOf(character, power?.id);
+  // ⛔ CCODE-1143: where the world's own account of the powers has been read, what a power did OFFSTAGE is the world's and only the player's own blows are this save's
+  const mine = powerStateOf(character, power?.id), world = character?.worldState?.worldPowers, st = world ? { grownHeads: world[power?.id]?.grownHeads, lost: sumLosses(world[power?.id]?.lost, yourBlows(mine)) } : mine;
   const lost = st?.lost;
   // ⛔ SNG-634 C4 — AND A POWER CAN GROW. `grownHeads` is what its verbs have earned it (see `powerPass`),
   // spread across its own contingents in proportion so a crossbow line and a household blade grow together
@@ -222,10 +233,11 @@ export function notePowerLoss(character, power, killed = {}, { day = null } = {}
   character.powerState = (character.powerState && typeof character.powerState === "object") ? character.powerState : {};
   const st = (character.powerState[power.id] = character.powerState[power.id] || {});
   st.lost = (st.lost && typeof st.lost === "object") ? st.lost : {};
-  let took = 0;
+  let took = 0; st.byYou = { ...yourBlows(st) };
   for (const [at, n] of Object.entries(killed || {})) {
     const k = Math.max(0, Number(n) || 0);
     if (!k) continue;
+    st.byYou[at] = (Number(st.byYou[at]) || 0) + k;
     st.lost[at] = (Number(st.lost[at]) || 0) + k;
     took += k;
   }
@@ -840,6 +852,7 @@ export function knowPower(character, power, { how = "renown", day = null } = {})
 }
 
 export function isKnownPower(character, powerId) {
+  if (character?.knowsEveryPower) return true;   // CCODE-1143: the one engine tells everybody's news; each game keeps what its character would hear
   return !!powerStateOf(character, powerId)?.known;
 }
 
@@ -1146,4 +1159,25 @@ export function exposeMarket(character, locationId, { content = null, powers = n
   return { power: power.id, powerName: power.name || power.id, moved,
     wardens: null,   // ⬜ no warden record exists to make an enemy of — SNG-663 §2e.4, reported to the PO
     said: `${power.name || power.id} knows now what its wardens were taking.` };
+}
+
+/* ═════ ⛔ CCODE-1143 (Erik, 12-18: "there needs to be only 1 offstage world engine and it's effects. the players can add to that, but their own game doesn't control and run it") — THE POWERS' DAY,
+ *  ONCE FOR EVERYBODY: the one engine's build (c). What a power does offstage is the world's: its verb, what it wins and loses by it, its missions settled and sent, its gatherings held. ⚠️ What a
+ *  PLAYER did to it stays that player's, as Erik ruled on 12-17 ("Growth, holds and standing stay each player's own", of which growth is now the world's): whom they killed, the holds they took,
+ *  a power they broke, their standing, and what they know. `actor` is the world's stand-in, with the world's account as its `powerState`. A mind still thinks by a game's key, for whoever is near,
+ *  and once (`claimThinks`). → the day's news, for everybody. ═════ */
+export const powersOn = (rules = {}) => rules?.worldEngine === "live" && rules?.worldFigures === "live" && String(rules?.worldPowers || "off") === "live";
+export function powersDay(actor, { content = {}, day = 0, season = null, route = null } = {}) {
+  const all = powersFrom(content), ws = actor.worldState, locations = content.locations || {}, minds = seedMinds(ws, all, all), news = powerPass(actor, { content, rules: content.rules || null, day });
+  // news where it happened, and wherever a player had a hand in it; otherwise the power's own business, for its mind (CCODE-1140's rule)
+  const local = (n, at, hand) => (n ? { ...n, locationId: at || n.locationId || null, ...(hand ? {} : { home: "power", tellNear: true }) } : null), touched = (x) => (Array.isArray(x?.touched) ? x.touched : []).some(t => t?.by);
+  for (const x of settleMissions(minds, { all, worldDay: day })) news.push(local(missionNews(x, { all, locations }), x.to, touched(x)));
+  for (const g of closeGatherings(minds, { worldDay: day })) news.push(local(gatheringNews(g, { all, locations }), g.at, touched(g)));
+  for (const p of all) {
+    if (!isStanding(actor, p)) continue;
+    planMission(minds, p, { all, worldDay: day, route });
+    planGathering(minds, p, { all, worldDay: day, season: season ?? `quarter ${Math.floor((Number(day) || 0) / growWindow({ rules: content.rules || null, content }))}`,   // one a season of the year, not of its early, middle and late
+      npcs: content.npcs || {}, legends: content.legends?.roster || [], hungers: content.hungers || {} });
+  }
+  return news;
 }

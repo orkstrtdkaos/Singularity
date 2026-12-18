@@ -32,15 +32,20 @@ for (const t of turned) say(`  ⟳ ${t.arcId}: ${t.from} → ${t.to} on day ${t.
  * did to somebody stands; it ends by writing them, and the new people, where every game already reads them. Who sits on a throne is settled here too (SNG-663), once for everybody. */
 const SEATS_FILE = "world/seats/valley.json", files = {};
 if (figuresOn(C.rules)) {
+  // ⛔ CCODE-1143 (build (c)): and the powers' day: their verbs, their missions settled and sent by the road, their gatherings. The minds file is the games' too: a mind thinks by a game's key, for whoever is near
+  const PW = await import("../engine/powers.js"), PM = await import("../engine/powerminds.js"), { routeBetween } = await import("../engine/journey.js"), hadMinds = read(PM.MINDS_FILE) || { schemaVersion: 1, region: "valley", minds: {} };
+  let minds = JSON.parse(JSON.stringify(hadMinds.minds || {})); const route = (a, b) => { try { return routeBetween(a, b, C.locations, { rules: C.rules, content: C }); } catch { return null; } };
   const V = await import("../engine/sovereign.js"), hadOff = read(OFFSTAGE_FILE), players = (read(PLAYERS_FILE) || {}).players || {};
   let off = wholeOffstage(hadOff, today - 1), people = shared, seats = read(SEATS_FILE) || { schemaVersion: 1, region: "valley", seats: {} };
   const ms = (d) => Date.now() - (today - d) * 86400000, WORLD = { characterId: "world", name: "the world" };
   for (let day = off.lastDay + 1; day <= today; day++) {
     const pushes = Object.fromEntries(Object.entries(state.arcs).map(([id, a]) => [id, a.pushes])), seen = playersSeen(players, { day, pushes });
     const names = Object.fromEntries(roster.map(f => [f.id, f.name])), actor = worldActor(off, { seen, names, worldArcs: state, day }), w = actor.worldState;
-    w.seatsTaken = { ...(seats.seats || {}) };
+    w.seatsTaken = { ...(seats.seats || {}) }; w.powerMinds = minds;
     F.adoptPeople(w, people.people || {}); const ids = () => W.worldRoster(w, C).map(f => f.id); F.adoptFates(w, people.fates || {}, ids(), { by: WORLD });
     const dice = dayDice(day), news = await W.advanceGeneratedOffscreen({ character: actor, content: C, now: ms(day), rng: dice, asWorld: seen });
+    if (PW.powersOn(C.rules)) news.push(...PW.powersDay(actor, { content: C, day, route }));
+    minds = w.powerMinds;
     const claims = V.seatClaims(actor, { seats: C.sovereignSeats, npcs: C.npcs, stageOf: (id) => W.arcStageNow(C, actor, id), totalOf: (id) => (arcs.find(a => a.id === id)?.stages || []).length });
     for (const line of V.applySeatClaims(actor, claims, { day })) news.push({ text: line, section: "world", tier: "event", worldDay: day });
     off = keepDay(off, actor, { day, news, seen, stamp: (n) => W.stampNews(n, { worldDay: day, section: "world" }) });
@@ -51,6 +56,7 @@ if (figuresOn(C.rules)) {
   }
   const at = new Date().toISOString();
   if (!hadOff || off.lastDay !== hadOff.lastDay) files[OFFSTAGE_FILE] = { _note: "CCODE-1142: the offstage world, lived once a day for everybody by scripts/world_engine.mjs. `ws` is what the pass keeps, `news` the last three weeks', `forYou` what was aimed at one of them. See engine/offstage.js.", ...off, lastTick: at };
+  if (JSON.stringify(minds) !== JSON.stringify(hadMinds.minds || {})) files[PM.MINDS_FILE] = { ...hadMinds, minds, lastTick: at };
   if (JSON.stringify(people) !== JSON.stringify(shared)) files[F.FATES_PATH] = people;
   if (JSON.stringify(seats.seats) !== JSON.stringify((read(SEATS_FILE) || {}).seats || {})) files[SEATS_FILE] = { ...seats, lastTick: at };
 }

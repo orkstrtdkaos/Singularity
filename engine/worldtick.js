@@ -53,7 +53,7 @@ import { travelerCard, cardChanged, mergeTravelerCard, ledgerMonthsSince, whereO
 import { stampEventChange, mergeEventStages, mergeQuestOutcomes, actorOf, questKey } from "./worldevents.js";   // CCODE-354: a crisis another traveler answered reads as answered
 import { bandDialsOf } from "./melee.js";                                    // SNG-634 C1: a raiding power bleeds on the dials a band does
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
-import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
+import { powersOn, raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
 import { ARCS_FILE, engineOn, worldStageOf, wholeState, addPushes, newPushes, forecast } from "./worldengine.js";   // CCODE-1139: one offstage world engine; the arcs first
 import { OFFSTAGE_FILE, PLAYERS_FILE, figuresOn, factsOf, factsStale, addFacts, takeOffstage } from "./offstage.js";   // CCODE-1142: the figures' lives, run once for everybody
 import { tellNews, latelyOf, wasOrdinary } from "./newshome.js";   // CCODE-1140: every line of news goes where it belongs
@@ -945,17 +945,19 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // ⛔ CCODE-1110 (Aevi's P55): ONE PASS A DAY. The tick runs on every screen the play draws, an open with no turn among them, and the pass ran each time: the same
   //  day's verbs credited again and again, so a power's wins moved on an unchanged day (Vell: 2 → 1, `lastVerbDay` 5 throughout, four opens and no turn). It was the
   //  day re-run, not the world moving on. The day's pass is taken once; the world's own clock (`runGenerationTurn`) still moves by real time.
-  const powersPass = ws.powersPassDay === currentDay ? [] : powerPass(character, { content, rules: content?.rules || null, day: currentDay });
+  // ⛔ CCODE-1143: once this save reads the world's account of the powers, their day is the world's and this game takes none of it
+  const worldsPowers = powersOn(content?.rules) && !!ws.worldPowers;
+  const powersPass = worldsPowers || ws.powersPassDay === currentDay ? [] : powerPass(character, { content, rules: content?.rules || null, day: currentDay });
   ws.powersPassDay = currentDay;
   // ⛔ CCODE-1117 (Q54 §4): a mission that has arrived is settled, by the world's day and a draw seeded by the mission, so every game settles it alike; its news is
   //  this player's when they know the power
-  const missionNews1117 = (() => { try { const all = powersFrom(content), done = settleMissions(ws.powerMinds, { all, worldDay: absoluteWorldDay() });
+  const missionNews1117 = worldsPowers ? [] : (() => { try { const all = powersFrom(content), done = settleMissions(ws.powerMinds, { all, worldDay: absoluteWorldDay() });
     return done.filter(x => isKnownPower(character, x.powerId)).slice(0, 2).map(x => missionNews(x, { all, locations: content?.locations || {} })); } catch { return []; } })();
   // ⛔ CCODE-1119 (Q54 §5): a gathering over is closed alike in every game, and its story is news to whoever knows the host; an invitation reaches a player the host has
   //  noticed and who stands well enough with it, or one close to a guest, once
   const feastNews1119 = (() => { try {
     const all = powersFrom(content), wd = absoluteWorldDay(), locs = content?.locations || {}, told = ws.invitesTold = ws.invitesTold && typeof ws.invitesTold === "object" ? ws.invitesTold : {};
-    const news = closeGatherings(ws.powerMinds, { worldDay: wd }).filter(g => isKnownPower(character, g.powerId)).slice(0, 2).map(g => gatheringNews(g, { all, locations: locs }));
+    const news = (worldsPowers ? [] : closeGatherings(ws.powerMinds, { worldDay: wd })).filter(g => isKnownPower(character, g.powerId)).slice(0, 2).map(g => gatheringNews(g, { all, locations: locs }));
     for (const m of Object.values(ws.powerMinds || {})) for (const g of (Array.isArray(m?.gatherings) ? m.gatherings : [])) {
       if (g.over || told[g.id] || wd > g.day) continue;
       const st = powerStateOf(character, g.powerId) || {}, inv = invitedTo(g, { standing: st.standing, noticed: !!st.noticed, bonds: character.npcRegistry || {} }); if (!inv.yes) continue;
@@ -1825,7 +1827,7 @@ export async function syncOffstage({ character, content = {} } = {}) {
     if (factsStale(ws.offstageFacts, facts)) { await pushMergedFile(PLAYERS_FILE, (remote) => addFacts(remote, character.id, facts), `offstage: who walks with ${character.name || character.id}`); ws.offstageFacts = facts; }
     const state = await fetchRepoJSON(OFFSTAGE_FILE).catch(() => null);
     if (!state?.ws) return { synced: false, told: 0 };
-    const lines = takeOffstage(character, state);
+    const lines = takeOffstage(character, state, { hears: (n) => !n.powerId || isKnownPower(character, n.powerId) });
     for (const n of companionWishNews(ws, ws.retrievalWanted || [], with_, day)) lines.push(n);
     if (lines.length) { const place = placeBagOf(ws, character, content); tellHere(character, lines.map(n => stampNews(n, { day: ws.lastTickDay ?? null, worldDay: n.worldDay ?? day, place })), content); }
     return { synced: true, told: lines.length };

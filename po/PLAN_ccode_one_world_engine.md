@@ -73,4 +73,19 @@ A week before a turn that would change something for them, the news says so once
 - **Thrones** are settled here now, once. With *What Wakes Beneath* at Awake, Morvane of the Harvest Hand has finished what they started and found Neth in the way, for everybody.
 - `rules.worldFigures` "off" is each game rolling for itself.
 
-⬜ Not yet seen live. **Next, (c):** the powers' daily acts, missions and gatherings.
+⬜ Not yet seen live.
+
+## Build (c), as built (CCODE-1143, v2.48.5): the powers' day
+
+- **In the daily job now, once for everybody:** each power's verb, what it wins and loses by it, its missions settled and sent by the road, and its gatherings.
+- **What a player did to a power stays that player's,** as Erik ruled on 12-17: whom they killed, the holds they took, a power they broke, their standing, and what they know. Growth was on that list too. It moves to the world, because it comes from what a power does offstage, and Erik's newer ruling is that a game doesn't run that.
+- **Old saves split cleanly.** A player's own kills have had their own tally since CCODE-525. The rest of a power's losses were its own feuds, and those are the world's.
+- **A mind still thinks by a game's key,** for whoever is near, and once (`claimThinks`). The engine has no key and calls no model.
+- **A gathering is once a season of the year.** It was once for each of a season's early, middle and late parts. With every lord in the world holding one, that was three a day.
+- **News:** a feast, a mission, or a power's losses are news where the player is, or where a player had a hand in them. Elsewhere they're the power's own business, and its mind knows them.
+- **Found on the way:** a power that lost people in its own feuds read as a rival of the player's realm. Only the player's own blows do that now.
+- `rules.worldPowers` "off" is each game running them, as before.
+
+⬜ **Erik:** when a player breaks a power, or takes its hold, is that so for everybody, the way a legend they kill is dead for everybody? Today it's so only in their own game, by the ruling of 12-17.
+
+**All three builds are in.** The one thing still rolled in each game is what only that player would see: the people they know, their own holds, and a strike that has reached them.

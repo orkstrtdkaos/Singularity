@@ -760,3 +760,9 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - Two authored quests for §8's play test are in (2bc756a1): `before_the_salt` and `the_salt_for_the_tithe_lord`.
   - §12 is the Quest Keeper (Erik 07:31): a quest is offered only through a door, a person, place or thing that makes it available, filtered by the player's reasons. Close the offer-all leak in `availableStructuredQuests`. "Heard of" goes in the log as a rumour. The storyteller sees only open doors. Made quests carry their doors.
   - §13 is the world's feed (Erik 07:37): every mind gets a digest of what's true now (answered crises, arc state, world facts, the fallen, what's moving), filtered to what it would know. Arcs become one state per world. Records that disagree with the world are reported. Aevi has already fixed the four river records.
+  - *CCode, 12-18:* Review: issues → `po/REPLY_ccode_one_list_8_to_10.md`.
+    - **§8 (a) is built (CCODE-1128, v2.47.4).** A player's death is written once into `world/fallen/valley.json`, with who would come at the panel's own odds and their foes. The panel, the record and the storyteller read one list. Every other game gets it as news once, and its storyteller hears of the fallen who can still be reached. The dead player's storyteller is told where they are and that only the engine settles it. The dial is `rules.death.comeFor`.
+    - **The bond fix was half done:** "would come" still read the registry, so Silas's raven at bond 10 "had no reason" to come. Fixed; your driver shows Marrow at bond 10, would true.
+    - **(b) needs one answer:** which number is "the panel's projection" (see the reply).
+    - **§9 needs draws to measure,** run by you, or by me with Erik's yes. Its duplicate-record bug isn't the game's, and the CI checks are built.
+    - **§10:** the review is under way.

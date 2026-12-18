@@ -182,7 +182,7 @@ import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367:
 import { contributionsOf, familiesOfKit, DEFAULT_TAG_FAMILIES } from "./engine/combatants.js";   // CCODE-885: what an act's tags are for
 import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
 import { workWeight } from "./engine/workcredit.js";   // ⛔ CCODE-877: a champion's fight, weighed
-import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
+import { derivedLevel, deathRankFor, authoredFor, craftsOf as personCrafts, topTierFromBands, craftsOwed, craftsAskFor, keepOwnCrafts } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
 import { STANCE_NAMES, FIGHT_FAMILIES, FAMILY_WORDS, FAMILY_LANDS, stanceTable, stanceOf, allocateTurn, allyChoice, partyRound } from "./engine/orderofbattle.js";   // CCODE-448: the order of battle
@@ -265,7 +265,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.47.3";
+const APP_VERSION = "2.47.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7256,6 +7256,7 @@ function endEncounter(outcome) {
   // table when the player went down. The skill-battle path never reached this until `sbEnd` called it too.
   endBattle(character, { outcome, def: enc.def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })(), now: nowHours() });   // CCODE-924: a guard still standing stays up
+  fallenAfterBattle(enc.def?.opponent);   // CCODE-1128
   movesOpen = false; // SNG-252b §2a: reset to COLLAPSED, so the next encounter opens clean
   saveCharacter(character);
 }
@@ -9390,6 +9391,38 @@ async function syncHungers() {
   } catch (err) { console.warn("[hungers] the shared ones were not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
   finally { _hungersSyncing = false; }
 }
+/* ═════ ⛔ CCODE-1128 (one list §8, session (a); Erik 12-17: "it's one world") — THE FALLEN: a player who has died writes it once into `world/fallen/valley.json`
+ *  (who, where, when, the body, the cause, who would come with the panel's own numbers, and their foes); every game reads them all, for the news and the
+ *  storyteller. Once a world day, or at once after a death; never holds up a beat. `rules.death.comeFor` "off" leaves the game as it was. ═════ */
+let _fallenSyncing = false;
+async function syncFallen({ now = false } = {}) {
+  const who = character; if (!who || _fallenSyncing || !syncEnabled()) return;
+  const rules = CONTENT.rules || {}; if (DeathModel.comeForMode(rules) === "off") return;
+  const ws = who.worldState = who.worldState && typeof who.worldState === "object" ? who.worldState : {};
+  const day = absoluteWorldDay(), key = DeathModel.fallenKey(who), mark = `${key}@${who.deathState?.diedDay ?? ""}`;
+  const owe = who.status === "dead" && !DeathModel.isSealed(who, day, rules) && ws.fallenSent !== mark;
+  if (!now && !owe && ws.fallenReadDay === day) return;
+  _fallenSyncing = true;
+  try {
+    let mine = null;
+    if (owe) {
+      const { rows, oddsAt } = deathComersNow(), at = who.currentLocationId || null, loc = at ? CONTENT.locations?.[at] : null;
+      mine = DeathModel.fallenRecord(who, { comers: rows, oddsFor: oddsAt, killer: ws.fallenBy || null, place: at ? { id: at, name: loc?.name || at } : null, currentDay: day, rules, at: new Date().toISOString() });
+    }
+    let all = (await fetchRepoJSON(DeathModel.FALLEN_FILE).catch(() => null))?.fallen || {};
+    if (mine) await pushMergedFile(DeathModel.FALLEN_FILE, (fresh) => { all = DeathModel.mergeFallen({ [key]: mine }, fresh?.fallen || {}); return { schemaVersion: 1, region: "valley", fallen: all, lastTick: new Date().toISOString() }; }, `fallen: ${who.name || "someone"}`);
+    ws.fallen = all; ws.fallenReadDay = day; if (mine) ws.fallenSent = mark;
+    if (character === who) saveCharacter(who);
+  } catch (err) { console.warn("[fallen] the one world's fallen were not read:", err?.message || err); }   // prose-cap-ok: a console diagnostic
+  finally { _fallenSyncing = false; }
+}
+/** CCODE-1128: a fight that killed the player keeps who did it, and writes the fall into the one world at once. */
+function fallenAfterBattle(opp) {
+  if (character?.status !== "dead") return;
+  const ws = character.worldState = character.worldState && typeof character.worldState === "object" ? character.worldState : {};
+  if (opp && (opp.id || opp.name)) ws.fallenBy = { id: opp.id || null, name: opp.name || opp.id };
+  if (!_fireTestDry) setTimeout(() => syncFallen({ now: true }), 0);
+}
 async function maybeTick() {
   tellTheWorld();   // CCODE-745: anything that could not be sent last time goes now
   const currentDay = readClock(character.clock).day;
@@ -9463,6 +9496,7 @@ async function maybeTick() {
   for (const rec of generatedRecords(character, "npc")) if (rec?.id && !CONTENT.npcs[rec.id]) CONTENT.npcs[rec.id] = rec;
   await syncSharedWorld({ character, content: CONTENT, profile }); // one valley for everyone (no-op without sync)
   if (!_fireTestDry) setTimeout(() => maybeThinkPowers(), 4500);
+  if (!_fireTestDry) setTimeout(() => syncFallen(), 6500);   // CCODE-1128: the fallen of the one world, and this character's own if it fell while away
   if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });
@@ -30105,14 +30139,15 @@ function partyNow() {
  *  the button rendered on the character screen: two screens that never run together. Measured in the browser on
  *  Loki's save — **3 buttons rendered, 0 with a handler**. SNG-653 §5 added that button precisely because "the screen
  *  kept telling him to have a conversation it could not help him start", and it has never once worked. */
+/** CCODE-1128: who would come for this character, and the odds the panel pays, as `comersFor` gives them today. */
+function deathComersNow() { return DeathModel.comersFor(character, { rules: CONTENT.rules, currentDay: absoluteWorldDay(), rankFor: deathRankFor(absoluteWorldDay(), CONTENT.rules?.npcStanding) }); }
 function deathWishesHtml() {
   const st = DeathModel.deathStandingFor(character, { currentDay: absoluteWorldDay(), rules: CONTENT.rules });
   const held = st.heldOpenBy ? (character.npcRegistry?.[st.heldOpenBy]?.name || st.heldOpenBy) : null;
   // ⛑ CAN IS DERIVED, AND SAYS SO. Of 114 registry people across 14 saves, ZERO store a level; `npcsheet` derives
   // one for 114 of 114, which is what makes `canReach` answer per person instead of "unknown" for everybody.
-  const people = Object.fromEntries(Object.entries(character.npcRegistry || {}).filter(([, n]) => n && n.status !== "dead" && n.status !== "departed"));
-  const rows = DeathModel.whoComesFor(character, people, { rules: CONTENT.rules, currentDay: absoluteWorldDay(),
-    rankFor: (n) => { try { return Math.max(1, Math.round((derivedLevel(n, { day: absoluteWorldDay(), cfg: CONTENT.rules?.npcStanding }) || 1) / 5)); } catch { return 1; } } });
+  // ⛔ CCODE-1128: the list and the odds come from one place (`comersFor`), the same one the fallen record and the storyteller read
+  const { rows, oddsAt } = deathComersNow();
   const pledged = rows.filter(r => r.pledge);
   const coming = pledged.filter(r => r.canAtAll);
   const shortR = pledged.filter(r => !r.canAtAll);
@@ -30122,13 +30157,6 @@ function deathWishesHtml() {
 
   // ✅ CCODE-504 (ERIK: "Yes on the rolls for return from death") — the % is the one `rollRetrieval` pays, asked
   // only where they CAN reach: a depth past their reach has no odds, it has a refusal, and the two must not read alike.
-  const oddsAt = (r, depth) => {
-    try {
-      const o = DeathModel.retrievalOdds({ status: "dead", deathState: { diedDay: absoluteWorldDay() - 1, depthOverride: depth } },
-        { rank: r.rank, bond: r.bond, rules: CONTENT.rules, currentDay: absoluteWorldDay() });
-      return o.pct || null;
-    } catch { return null; }
-  };
   const nameWithOdds = (r, depth, strong) => {
     const pct = oddsAt(r, depth);
     const nm = `${esc(r.name)}${pct ? ` ${pct}%` : ""}`;
@@ -33449,6 +33477,7 @@ async function sbEndInner(rr) {
   endBattle(character, { outcome: rr.outcome, def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })(), now: nowHours(), effects: rr.state?.effects || null });   // CCODE-924: a guard still standing stays up
   // CCODE-814: they will remember it, whoever won; and the telling of its end knows what they wanted of it
+  fallenAfterBattle(def?.opponent);   // CCODE-1128: a fight that killed the player is written into the one world
   foeRemembers(rr.outcome, def, enc?.state);
   _foeEnded = enc?.state?.foeMind ? { foeMind: enc.state.foeMind, foeKnown: enc.state.foeKnown } : null; _foeAsked = null;
   movesOpen = false; saveCharacter(character);

@@ -1132,3 +1132,7 @@ export function sheetsForGM(people = [], { catalog = {}, day = null, cfg = {}, r
   }
   return lines.join("\n");
 }
+
+/** ⛔ CCODE-1128: THE RANK A PERSON REACHES INTO DEATH WITH, as the death panel has always asked it (a fifth of their derived level, at least 1). One function,
+ *  so the panel, the fallen record and the storyteller ask the same question. Pure. */
+export const deathRankFor = (day, cfg = {}) => (n) => { try { return Math.max(1, Math.round((derivedLevel(n, { day, cfg }) || 1) / 5)); } catch { return 1; } };

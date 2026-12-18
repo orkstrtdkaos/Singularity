@@ -17308,9 +17308,12 @@ console.log("\n── §220 · what you were to them reaches too ──");
   // and the screen renders its answer. The claim was never about where the call is written; it is that the
   // threshold is not retyped in the UI. ⛑ So: the engine reader consults it, and app.js holds no bare
   // relationship threshold of its own.
+  // widened by CCODE-1128: "would come" asks the companion's bond too (`{ ...n, relationship: bond }`), and the screen reaches `whoComesFor` through `comersFor`,
+  // the one list the fallen record and the storyteller read as well
   check("§220: ⛑ …and the death screen's \"it would be them\" reads the engine, not an inline threshold",
-    /wouldReachFor\(character, n, \{ rules \}\)/.test(rd("engine/death.js"))
-    && /DeathModel\.whoComesFor\(character, people/.test(rd("app.js"))
+    /wouldReachFor\(character, \{ \.\.\.n, relationship: bond \}, \{ rules \}\)/.test(rd("engine/death.js"))
+    && /const rows = whoComesFor\(character, people, \{ rules, currentDay, rankFor \}\);/.test(rd("engine/death.js"))
+    && /DeathModel\.comersFor\(character, /.test(rd("app.js"))
     && !/relationship\s*(>=|>)\s*\d/.test(rd("app.js").split("Who comes for you")[1]?.slice(0, 3000) || ""),
     "a threshold retyped in the UI is how this screen and the engine came to disagree in the first place");
 
@@ -50264,6 +50267,52 @@ console.log("\n── the shared content was only read ──");
 {
   const wrote = (await import("./headless_content.mjs")).sharedContentWrittenBy();
   check("shared content: ⛔ no section wrote to the content bag the others read. One that must write asks for its own with loadContentHeadless({ fresh: true })", wrote.length === 0, wrote.slice(0, 8).join("\n      "));
+}
+
+/* ═════ §763 — THE DEAD ARE COME FOR: THE FALL, IN THE ONE WORLD (CCODE-1128; one list §8, session (a); Erik 12-17 18:00 and 17:32: "it's one world") ═════
+ * A player's death is written once into `world/fallen/valley.json`: who, where, when, the body, the cause, who would come with the panel's own numbers, and their
+ * foes. Every other game hears it as news once, and its storyteller is told of the fallen who can still be reached; the dead player's own storyteller is told
+ * where they are, who would come, and that only the engine settles it. ⛔ The number the panel shows is the number rolled: the panel, the record and the
+ * storyteller read one list (`comersFor`). `rules.death.comeFor` off is the game before this. */
+console.log("\n── §763 · the dead are come for: the fall, in the one world (CCODE-1128) ──");
+{
+  const D = await import("../engine/death.js"), NS = await import("../engine/npcsheet.js"), app = rd("app.js").replace(/\r\n/g, "\n");
+  const { loadContentHeadless: lch763 } = await import("./headless_content.mjs"); const C = await lch763(), rules = C.rules || {};
+  const day = 400, live = { ...rules, death: { ...(rules.death || {}), comeFor: "live" } };
+  const ch = { id: "char-t", playerKey: "player-t", name: "Ilse", status: "alive", currentLocationId: "millbrook", companionBonds: { raven: 10 },
+    npcRegistry: { raven: { name: "Huginn", relationship: 2, level: 30 }, ama: { name: "Ama", relationship: 6, level: 12 }, brask: { name: "Brask", relationship: -8 }, gone: { name: "Old Tom", relationship: 9, status: "dead" } } };
+  const rows = D.comersFor(ch, { rules, currentDay: day, rankFor: NS.deathRankFor(day, rules.npcStanding) }).rows, hug = rows.find(r => r.id === "raven");
+  check("§763: ⛔ a companion's bond is the one that counts, in who would come at all as well as how far (Huginn, bond 2 in the registry, 10 as a companion)", hug?.bond === 10 && hug.would === true && !rows.some(r => r.id === "gone"), JSON.stringify(hug));
+  D.enterDeathState(ch, { diedDay: day, cause: "killed on the road" });
+  const { rows: cr, oddsAt } = D.comersFor(ch, { rules, currentDay: day, rankFor: NS.deathRankFor(day, rules.npcStanding) });
+  const rec = D.fallenRecord(ch, { comers: cr, oddsFor: oddsAt, killer: { id: "wolf", name: "the grey wolf" }, place: { id: "millbrook", name: "Millbrook" }, currentDay: day, rules, at: "t1" });
+  const rh = rec?.comers.find(c => c.id === "raven");
+  check("§763: ⛔ a killed character's fall is written: who, where, when, the cause, who would come with the panel's own odds (never a foe), and their foes",
+    rec?.key === "player-t:char-t" && rec.where?.name === "Millbrook" && rec.day === day && rec.cause === "killed on the road" && rh?.bond === 10 && rh.pct === oddsAt(cr.find(r => r.id === "raven"), rec.depth)
+    && rec.foes.some(f => f.name === "the grey wolf" && f.why === "killed them") && rec.foes.some(f => f.id === "brask" && f.why === "an enemy") && !rec.comers.some(c => c.id === "brask") && rec.outcome === null && D.fallenRecord({ status: "alive" }) === null, JSON.stringify(rec).slice(0, 400));
+  const a = { [rec.key]: rec }, later = { [rec.key]: { ...rec, day: day + 30, at: "t9" } }, settled = { [rec.key]: { ...rec, outcome: "back", at: "t5" } };
+  check("§763: two games' fallen made one: a later death replaces, a settled one wins over an open one, else the first written stays",
+    D.mergeFallen(later, a)[rec.key].day === day + 30 && D.mergeFallen(a, settled)[rec.key].outcome === "back" && D.mergeFallen({ [rec.key]: { ...rec, at: "t2" } }, a)[rec.key].at === "t1");
+  const self = D.fallenSelfForGM(ch, { comers: cr, oddsFor: oddsAt, currentDay: day, rules: live, place: { name: "Millbrook" } }) || "";
+  check("§763: ⛔ the dead player's storyteller is told where they are, who would come at the engine's own numbers, and that only the engine settles it",
+    /Ilse is dead: fell at Millbrook \(killed on the road\), and is in the threshold/.test(self) && /Huginn \(bond 10/.test(self) && /The engine settles a rescue/.test(self)
+    && D.fallenSelfForGM({ ...ch, status: "alive" }, { rules: live }) === null && D.fallenSelfForGM(ch, { comers: cr, rules: { ...live, death: { ...live.death, comeFor: "shadow" } }, currentDay: day }) === null, self);
+  const other = D.fallenForGM(a, { selfKey: "player-u:char-u", currentDay: day + 2, rules: live }) || "";
+  check("§763: ⛔ every other game's storyteller hears of the fallen who can still be reached, never its own, never one sealed or settled",
+    /- Ilse fell at Millbrook on day 400/.test(other) && /Their foes: the grey wolf/.test(other) && D.fallenForGM(a, { selfKey: rec.key, currentDay: day + 2, rules: live }) === null
+    && D.fallenForGM(a, { selfKey: "x", currentDay: day + 400, rules: live }) === null && D.fallenForGM(settled, { selfKey: "x", currentDay: day + 2, rules: live }) === null, other);
+  const told = {}, n1 = D.fallenNews(a, told, { selfKey: "x", rules: live }), n2 = D.fallenNews(a, told, { selfKey: "x", rules: live });
+  check("§763: a fall is news once in every other game, and never in your own", n1.length === 1 && /^Ilse fell at Millbrook, killed on the road\. (?:One|Two|Three|\d+) would come for them\.$/.test(n1[0].text) && n1[0].section === "world" && n2.length === 0 && D.fallenNews(a, {}, { selfKey: rec.key, rules: live }).length === 0, JSON.stringify(n1));
+  check("§763: ⛔ the dial: off is the game before this, and shadow writes the fall and tells nobody", D.comeForMode({}) === "live" && D.comeForMode({ death: { comeFor: "off" } }) === "off" && D.comeForMode({ death: { comeFor: "nonsense" } }) === "live"
+    && D.fallenNews(a, {}, { rules: { death: { comeFor: "shadow" } } }).length === 0 && /if \(DeathModel\.comeForMode\(rules\) === "off"\) return;/.test(app) && rj("content/packs/core/rules/resolution.json").death.comeFor === "live");
+  check("§763: ⛔ one list, one set of odds: the panel reads `comersFor`, the same the fall and the storyteller read",
+    /function deathComersNow\(\) \{ return DeathModel\.comersFor\(character, \{ rules: CONTENT\.rules, currentDay: absoluteWorldDay\(\), rankFor: deathRankFor\(absoluteWorldDay\(\), CONTENT\.rules\?\.npcStanding\) \}\); \}/.test(app)
+    && /function deathWishesHtml\(\) \{[\s\S]{0,1200}const \{ rows, oddsAt \} = deathComersNow\(\);/.test(app) && !/DeathModel\.whoComesFor\(character, people/.test(app) && /comersFor\(env\.character, \{ rules, currentDay: day, rankFor: deathRankFor\(day, rules\.npcStanding\) \}\)/.test(rd("engine/gm_registry.js")));
+  const reg = rd("engine/gm_registry.js"), gm = rd("engine/gm.js"), slots = rd("engine/slots.js"), tick = rd("engine/worldtick.js");
+  check("§763: it is wired: a fatal fight writes it at once (both ends of a fight), every game reads it at start, the tick tells the news, the storyteller gets both blocks",
+    (app.match(/fallenAfterBattle\((?:enc\.def|def)\?\.opponent\)/g) || []).length === 2 && /if \(!_fireTestDry\) setTimeout\(\(\) => syncFallen\(\), 6500\);/.test(app) && /pushMergedFile\(DeathModel\.FALLEN_FILE/.test(app)
+    && D.FALLEN_FILE === "world/fallen/valley.json" && /\.\.\.fallenNews1128,/.test(tick) && /key: "fallenSelfDetail"/.test(reg) && /key: "fallenDetail"/.test(reg)
+    && /"fallenSelfDetail", "fallenDetail"/.test(slots) && /## ⛔ THE CHARACTER IS DEAD/.test(gm) && /## THE FALLEN WHO CAN STILL BE REACHED/.test(gm));
 }
 
 /* ══════════ REPORT ══════════ */

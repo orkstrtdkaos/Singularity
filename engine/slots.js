@@ -104,7 +104,7 @@ export const TIER_ROWS = {
       "availableEncounters", "waygateDetail", "archDetail", "latentArcsDetail", "benchDetail"],
   // Q48 (Aevi's churn finder, 12-16): what is won or lost between scenes is here, so taking the scene again never writes the character or the place again
   4: ["moneyDetail", "standingDetail", "inventoryDetail", "evolvedItemsDetail", "companionsDetail", "toolkitDetail", "worthHereDetail", "newsDetail", "questsDetail", "structuredQuestsDetail", "codexDetail", "placeMemoryDetail", "factsDetail", "claimsDetail",
-      "heldDetail", "npcRegistryDetail", "couldBeHereDetail", "hungerDetail", "sheetsDetail", "passingDetail", "feastDetail", "serviceDetail", "takenDetail", "mintedUnmetDetail", "caseDetail", "namesTakenDetail", "choiceWaysDetail", "traditionMotiveDetail",
+      "heldDetail", "npcRegistryDetail", "couldBeHereDetail", "hungerDetail", "sheetsDetail", "passingDetail", "feastDetail", "serviceDetail", "takenDetail", "fallenSelfDetail", "fallenDetail", "mintedUnmetDetail", "caseDetail", "namesTakenDetail", "choiceWaysDetail", "traditionMotiveDetail",
       "traditionArcDetail", "npcErrandsDetail", "jobsDetail", "journeyDetail", "journeyUnderwayDetail", "passageDetail", "debtsDetail", "holdingsDetail", "carriedDetail", "assignmentsDetail",
       "caravansDetail", "bandsJoinedDetail", "travelersHereDetail", "reachableDeadDetail", "undeadDetail", "nemesisDetail", "threatToPlayer", "guardiansDetail", "agesMissingDetail",
       "companionLivesDetail", "emergenceDetail", "masteryDetail", "invitationsDetail", "worldMovedOnDetail", "teacherDetail"],

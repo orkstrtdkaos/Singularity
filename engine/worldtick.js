@@ -65,7 +65,7 @@ import { FATES_PATH, WOUND_DAYS, STOP_DAYS, fatesOfWorld, foldFates, adoptFates,
 import { giverRegistryId } from "./quests.js";   // ⛔ CCODE-463: a giver resolved by the SAME ladder that decides whether to credit them
 import { HOLDS_PATH, holdCardsOf, holdCardsChanged, mergeHoldCards } from "./sharedholds.js";   // CCODE-383: a hold nearby is known
 import { TRADES_PATH, settleOrders, refundOrders, mergeOrders } from "./holdtrade.js";   // CCODE-388: trading with another player's hold
-import { enterDeathState, deepenDeaths, deathDepth, isRetrievable, resolveRetrieval, rollRetrieval } from "./death.js"; // SNG-209: a killed figure ENTERS the death state; the clock sinks untended deaths toward sealed
+import { enterDeathState, deepenDeaths, deathDepth, isRetrievable, resolveRetrieval, rollRetrieval, fallenNews, fallenKey } from "./death.js"; // SNG-209: a killed figure ENTERS the death state; the clock sinks untended deaths toward sealed
 import { absoluteWorldDay, worldDayAt, worldCount, readClock, positionedPlace } from "./worldtime.js";
 import { localsMendPass, mapThingOf, learnMapEvents, knownStateOf, ladderOf, MAP_STORE_PATH, unpublishedMapEvents, mergeMapEvents, adoptMapStore } from "./mapstate.js";   // ✅ SNG-679 Part R · R2 · S7: what the character learns
 import { postMendingJobs, reckoningPass, postHuntJobs, holdHitsPass, holdDebtPass, closeDamages } from "./mending.js";   // ✅ SNG-679 Part R · R6: mending is a job on the job list · R3: the reckoning
@@ -1013,7 +1013,9 @@ export async function runWorldTick({ character, content, currentDay, advanceAssi
   // someone else's, the damages are owed — to its keeper, who comes after them up R3's ladder, or to its owner alone
   const holdHits731 = (() => { try { return holdHitsPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
   const holdDebt731 = (() => { try { return holdDebtPass(character, { content, worldDay: absoluteWorldDay() }).news; } catch { return []; } })();
-  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
+  // ⛔ CCODE-1128 (one list §8 (a)): another player's character fell in this one world; once per game, and never your own
+  const fallenNews1128 = (() => { try { ws.fallenTold = ws.fallenTold && typeof ws.fallenTold === "object" ? ws.fallenTold : {}; return fallenNews(ws.fallen || {}, ws.fallenTold, { selfKey: fallenKey(character), rules: content?.rules || {} }); } catch { return []; } })();
+  const extraNews = [...mendNews680, ...holdHits731.map(t => ({ text: t, section: "yours" })), ...holdDebt731.map(t => ({ text: t, section: "yours" })), ...reckon682.map(t => ({ text: t, section: "yours" })), ...debtsPass.news.map(t => ({ text: t, section: "yours" })), ...grown.slice(0, 3), ...woke.slice(0, 3), ...powersPass.slice(0, 2), ...missionNews1117, ...feastNews1119, ...fallenNews1128, ...noticedPass.slice(0, 2)];   // ⛑ a power NOTICING you is always worth a line — it is about you
 
   // ⚠️ SNG-368: the RETURN is stamped too, on BOTH paths. The early return handed back raw entries
   // while the normal path handed back stamped ones, so a caller reading `.news[0].section` got a section on

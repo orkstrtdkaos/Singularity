@@ -258,7 +258,7 @@ Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.
 
 | | Goal | Done when |
 |---|---|---|
-| (a) | The bond fix, the fallen record, the GM told, the news | The driver lists Huginn at bond 10. A killed test character writes `theFallen` with comers. Both GM prompts carry their block. |
+| (a) | The bond fix, the fallen record, the GM told, the news | The driver lists Huginn at bond 10. A killed test character writes `theFallen` with comers. Both GM prompts carry their block. **✅ CCODE-1128, v2.47.4 · ⬜ not yet seen live** (the driver's raven is Marrow; the record is `world/fallen/valley.json`) |
 | (b) | Rescue missions without minds: pledged go, others sing; travel, attempt, retry, settled once | Over 2,000 seeded runs the share brought back matches the panel's projection within 2 points. No seal before day 120 without a failed deep-dark reach or a refusal. |
 | (c) | The minds: go, gather, sing, keep, can't; allies; jolts. Shadow for three days, then live | A logged death shows a *gather* that raised the party's odds above the leader's alone. |
 | (d) | The dead player's screen: who's coming, Answer, Witness, Refuse | A refusal seals and stands every mission down. An attempt is told once as a scene. |

@@ -504,7 +504,8 @@ export function whoComesFor(character, people = {}, { rules = {}, rankFor = null
     //  raven Marrow reads bond 10 there and 2 here, so the panel said the one person built to walk that road wouldn't bother. The larger of the two
     const bond = Math.max(Number(n.relationship) || 0, Number(character?.companionBonds?.[id]) || 0);
     const pledge = pledgeFrom(character, id);
-    const would = wouldReachFor(character, n, { rules });
+    // ⛔ CCODE-1128: …and whether they would come at all asks the same bond. `wouldReachFor` reads `relationship`, so the raven at bond 10 "had no particular reason"
+    const would = wouldReachFor(character, { ...n, relationship: bond }, { rules });
     const rank = rankFor ? Math.max(1, Number(rankFor(n)) || 1) : 1;
     // ⚠️ ONE PROBE PER DEPTH, through the engine's own gate — never a recomputation of it.
     const reach = depths.map(d => {
@@ -618,4 +619,102 @@ export function giveLastGift(entity, { currentDay = null, rules = {}, by = null,
   delete entity.deathState;
   delete entity.fateBy;   // as a return does (CCODE-381): the death this record was of did not happen
   return { ok: true, averted: true, gift };
+}
+
+/* ═════ ⛔ CCODE-1128 (one list §8, session (a); Erik 2026-12-17 18:00: "when you die the people who'd come for you set out on their own", and 17:32: "it's one
+ *  world") — THE FALLEN. A player's death is written once into the shared world (`world/fallen/valley.json`), so every game can see who fell, where, and who
+ *  would come. ⛔ The number the panel shows is the number rolled: `comers` is the panel's own list with the panel's own odds, handed in, never worked out
+ *  again here. Nothing here rolls or sends anyone: sessions (b) and (c) do that. `rules.death.comeFor`: "off" is the game before this (nothing written,
+ *  nothing told), "shadow" writes the record and tells nobody, "live" tells the storyteller and the news. ═════ */
+export const FALLEN_FILE = "world/fallen/valley.json";
+/** ⛔ THE PANEL'S OWN LIST AND ODDS, in one place, so the panel, the fallen record and the storyteller can never say different numbers: the living people in
+ *  the registry through `whoComesFor`, and `oddsAt(row, depth)` as `retrievalOdds` pays it. `rankFor` is handed in (`deathRankFor` in npcsheet.js). Pure. */
+export function comersFor(character, { rules = {}, currentDay = null, rankFor = null } = {}) {
+  const people = Object.fromEntries(Object.entries(character?.npcRegistry || {}).filter(([, n]) => n && n.status !== "dead" && n.status !== "departed"));
+  const rows = whoComesFor(character, people, { rules, currentDay, rankFor });
+  const oddsAt = (r, depth) => {
+    try { const o = retrievalOdds({ status: "dead", deathState: { diedDay: (Number(currentDay) || 0) - 1, depthOverride: depth } }, { rank: r.rank, bond: r.bond, rules, currentDay }); return o.pct || null; }
+    catch { return null; }
+  };
+  return { rows, oddsAt };
+}
+/** How far the fallen reach the other games. Pure. */
+export function comeForMode(rules = {}) { const m = String(rules?.death?.comeFor || "live"); return ["off", "shadow", "live"].includes(m) ? m : "live"; }
+/** The key a fallen player is filed under in the one world: their player and their character. Pure. */
+export const fallenKey = (character) => `${character?.playerKey || "anon"}:${character?.id || "char"}`;
+/** WHAT A PLAYER'S DEATH LEAVES IN THE ONE WORLD: who, where, when, the body, the cause, the depth; who would come (`comers`, the panel's rows, pledged
+ *  first then by bond, each with the odds the panel shows at this depth); and their foes, whoever killed them and anyone they had made an enemy of
+ *  (relationship −4 or worse). `outcome` stays empty until a rescue or a seal settles it. Null for anyone who isn't dead. Pure. */
+export function fallenRecord(character, { comers = [], oddsFor = null, killer = null, place = null, currentDay = null, rules = {}, at = null } = {}) {
+  if (character?.status !== "dead") return null;
+  const ds = character.deathState || {}, depth = deathDepth(character, currentDay, rules), foes = [];
+  if (killer && (killer.id || killer.name)) foes.push({ id: killer.id || null, name: killer.name || killer.id, why: "killed them" });
+  for (const [id, n] of Object.entries(character.npcRegistry || {})) {
+    if (!n || n.status === "dead" || !(Number(n.relationship) <= -4) || foes.some(f => f.id === id)) continue;
+    foes.push({ id, name: n.name || id, why: Number(n.relationship) <= -7 ? "an enemy" : "hostile" });
+  }
+  return {
+    key: fallenKey(character), playerKey: character.playerKey || null, id: character.id || null, name: character.name || "someone",
+    where: place ? { id: place.id || null, name: place.name || place.id || null } : null, day: ds.diedDay ?? currentDay ?? null,
+    body: ds.bodyStatus || "intact", cause: ds.cause || null, depth,
+    comers: (comers || []).filter(r => r?.pledge || r?.would).slice(0, 8).map(r => ({   // those who would come: pledged, or a bond that would bother; never a foe who merely could
+ id: r.id, name: r.name, bond: Number(r.bond) || 0, pledged: !!r.pledge, mutual: !!r.mutual, would: !!r.would,
+      rank: r.rank ?? 1, canAtAll: !!r.canAtAll, reach: (r.reach || []).filter(x => x?.can).map(x => x.depth), pct: oddsFor ? (oddsFor(r, depth) ?? null) : null })),
+    foes: foes.slice(0, 6), outcome: null, at,
+  };
+}
+/** Two games' fallen made one: a later death of the same character replaces the earlier; for the same death, the one with an outcome wins, else the first
+ *  written stays. Pure. */
+export function mergeFallen(mine = {}, theirs = {}) {
+  const out = { ...(theirs || {}) };
+  for (const [k, r] of Object.entries(mine || {})) {
+    const t = out[k];
+    if (!t) { out[k] = r; continue; }
+    const rd = Number(r?.day) || 0, td = Number(t?.day) || 0;
+    out[k] = rd !== td ? (rd > td ? r : t) : (r?.outcome && !t?.outcome) ? r : (t?.outcome && !r?.outcome) ? t : (String(t?.at || "") <= String(r?.at || "") ? t : r);
+  }
+  return out;
+}
+/** Where a fallen record stands today, from its own day and body, as `deathDepth` would read the dead character. Pure. */
+const fallenAsDead = (f) => ({ status: "dead", deathState: { diedDay: f?.day ?? 0, bodyStatus: f?.body || "intact" } });
+/** Sealed by the clock as `deepenDeaths` seals the dead player's own record: the depth alone never reaches the seal. Pure. */
+const fallenSealed = (f, currentDay, rules) => { const p = fallenAsDead(f); deepenDeaths([p], currentDay, rules); return isSealed(p, currentDay, rules); };
+const comerLine = (c) => `${c.name} (bond ${c.bond}${c.pledged ? ", said they would come" : ""}${c.canAtAll ? `${c.pct ? `, ${c.pct}% where you are` : ""}` : ", cannot reach that deep"})`;
+/** ⛔ THE STORYTELLER, IN THE DEAD PLAYER'S OWN GAME: where they are, who would come with the panel's numbers, and that only the engine settles it. Null
+ *  unless this character is dead and the mode is live. Pure. */
+export function fallenSelfForGM(character, { comers = [], oddsFor = null, currentDay = null, rules = {}, place = null } = {}) {
+  if (character?.status !== "dead" || comeForMode(rules) !== "live") return null;
+  const st = deathStandingFor(character, { currentDay, rules }); if (st.sealed) return null;
+  const rows = (comers || []).filter(r => r?.pledge || r?.would).slice(0, 4).map(r => ({ ...r, pct: oddsFor ? oddsFor(r, st.depth) : null }));   // the top four who would come, pledged first
+  const would = rows.filter(r => r.canAtAll), cant = rows.filter(r => !r.canAtAll);
+  return [
+    `${character.name || "The character"} is dead: fell${place?.name ? ` at ${place.name}` : ""}${st.cause ? ` (${st.cause})` : ""}, and is in ${st.depthName}${st.daysLeft != null ? `, ${st.daysLeft} day${st.daysLeft === 1 ? "" : "s"} before it goes deeper` : ""}.`,
+    would.length ? `Who would come for them, by the engine's own numbers: ${would.map(c => comerLine({ ...c, pledged: !!c.pledge })).join("; ")}.` : "Nobody who would come can reach that deep yet.",
+    cant.length ? `Who would come but cannot reach that deep: ${cant.map(c => c.name).join(", ")}.` : "",
+    "⛔ The engine settles a rescue, a failed reach and the seal. Tell only what it reports: nobody arrives, succeeds or fails because the story wants it. The player can still speak with the dead and wait in the dark.",
+  ].filter(Boolean).join("\n");
+}
+/** ⛔ THE STORYTELLER, IN EVERY OTHER GAME: the fallen of the one world who can still be reached, the most recent first, at most three; never this
+ *  character's own. Null when there are none or the mode isn't live. Pure. */
+export function fallenForGM(fallen = {}, { selfKey = null, currentDay = null, rules = {} } = {}) {
+  if (comeForMode(rules) !== "live") return null;
+  const open = Object.values(fallen || {}).filter(f => f && f.key !== selfKey && !f.outcome && !fallenSealed(f, currentDay, rules))
+    .sort((a, b) => (Number(b.day) || 0) - (Number(a.day) || 0)).slice(0, 3);
+  if (!open.length) return null;
+  return [...open.map(f => { const d = deathDepth(fallenAsDead(f), currentDay, rules), who = (f.comers || []).filter(c => c.canAtAll).slice(0, 3).map(c => c.name);
+    return `- ${f.name} fell${f.where?.name ? ` at ${f.where.name}` : ""} on day ${f.day ?? "?"}${f.cause ? ` (${f.cause})` : ""}; in ${DEATH_DEPTH_NAMES[d]}${f.body === "lost" ? ", the body lost" : ""}.${who.length ? ` Those who would come: ${who.join(", ")}.` : ""}${(f.foes || []).length ? ` Their foes: ${f.foes.slice(0, 2).map(x => x.name).join(", ")}.` : ""}`; }),
+    "Another player's character, in this same world. Bring it in only where the story goes there; a rescue is the engine's, never yours."].join("\n");
+}
+/** The news of a fall, once per game, for anyone but this character's own: "Ilse fell at the Gap. Three would come for her." Pure. */
+export function fallenNews(fallen = {}, told = {}, { selfKey = null, rules = {} } = {}) {
+  if (comeForMode(rules) !== "live") return [];
+  const out = [];
+  for (const f of Object.values(fallen || {})) {
+    const mark = `${f?.key}@${f?.day ?? ""}`;
+    if (!f || f.key === selfKey || told[mark]) continue;
+    told[mark] = true;
+    const n = (f.comers || []).filter(c => c.canAtAll).length;
+    out.push({ text: `${f.name} fell${f.where?.name ? ` at ${f.where.name}` : ""}${f.cause ? `, ${f.cause}` : ""}. ${n ? `${n === 1 ? "One" : n === 2 ? "Two" : n === 3 ? "Three" : n} would come for them.` : "Nobody who would come can reach them yet."}`, section: "world" });
+  }
+  return out.slice(0, 3);
 }

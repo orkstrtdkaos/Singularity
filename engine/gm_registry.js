@@ -68,7 +68,7 @@ import { questsForGMView, questsForGM, structuredQuestsForGM, ownStoryClosedForG
 import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wiring: legends pursuable as teachers; SNG-591: the rung a meeting happens across
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
 import { priceLine } from "./economy.js";   // SNG-302: what a thing fetches HERE, so the GM can be honest about it
-import { reachableDeadForGM } from "./death.js"; // SNG-209: the dead who are NOT gone — reachable in the death state, latent hooks
+import { reachableDeadForGM, comersFor, fallenSelfForGM, fallenForGM, fallenKey } from "./death.js"; // SNG-209: the dead who are NOT gone — reachable in the death state, latent hooks
 import { undeadForGM } from "./undeath.js";     // §48: and the ones who are not gone because they are standing up
 import { threatToPlayer, guardiansFor, worldRoster } from "./worldtick.js"; // SNG-310: the mark the world engine leaves for the GM to narrate
 import { regardForGM } from "./regard.js";   // CCODE-838
@@ -76,7 +76,7 @@ import { npcRegistryForGM, npcQuestSeedBlock, bearersOf, carriedForGM, findExist
 import { debtRefusalAt } from "./holdings.js";   // §177: "The GM block reads it" — now it does
 import { presenceForGM, resolvePresence } from "./presence.js";   // SPEC_npc_presence_cadence: who the day could offer
 import { placeMemoryForGM, recallForGM, backForGM, awayFrom } from "./places.js";
-import { sheetsForGM } from "./npcsheet.js";     // the person-keyed sheet, first live caller
+import { sheetsForGM, deathRankFor } from "./npcsheet.js";     // the person-keyed sheet, first live caller
 import { groundForGM } from "./places.js";       // R28: authored ground is canon
 import { assignmentsForGM } from "./assignments.js"; // SNG-191 §4: delegated commitments the world is honouring
 import { arcsForGM, seasonalDetailForGM } from "./latentarcs.js"; // SNG-191 §7: surfaced arcs + §7.4 seasonal pressure
@@ -242,6 +242,15 @@ export const GM_CONTEXT = [
       const here = powersReaching(c?.currentLocationId, { content: env.CONTENT, character: c }), served = all.filter(p => c?.service?.[p.id] && !c.service[p.id].ended && !here.includes(p));
       return serviceForGM(c, [...here, ...served], { minds: c?.worldState?.powerMinds || {}, all, you: c?.name || "the character" }); } },
   // ⛔ CCODE-1124 (Aevi's Q53 §3) — WHAT THE CHARACTER HAS LOST: a memory a Fair Hunger took, and the way back, on every beat until it is found.
+  // ⛔ CCODE-1128 (one list §8 (a)): the player's own death, told with the panel's own numbers; and the one world's fallen, in every other game
+  { key: "fallenSelfDetail", slot: "people", changes: "scene", builder: "death.fallenSelfForGM", carries: ["the character is dead: where, how deep", "who would come, at the panel's odds", "only the engine settles it"],
+    reachedBy: "the character is dead and not sealed, and rules.death.comeFor is live", spec: "one list §8 (a)", views: ALL,
+    build: (env) => { if (env.character?.status !== "dead") return null; const day = absoluteWorldDay(), rules = env.CONTENT?.rules || {}, at = env.character.currentLocationId || null;
+      const { rows, oddsAt } = comersFor(env.character, { rules, currentDay: day, rankFor: deathRankFor(day, rules.npcStanding) });
+      return fallenSelfForGM(env.character, { comers: rows, oddsFor: oddsAt, currentDay: day, rules, place: at ? { id: at, name: env.CONTENT?.locations?.[at]?.name || at } : null }); } },
+  { key: "fallenDetail", slot: "people", changes: "scene", builder: "death.fallenForGM", carries: ["other players' fallen who can still be reached", "who would come", "their foes"],
+    reachedBy: "another player's character fell in this world, is not sealed, and nothing has settled it", spec: "one list §8 (a)", views: ["turn", "ask"],
+    build: (env) => fallenForGM(env.character?.worldState?.fallen || {}, { selfKey: fallenKey(env.character), currentDay: absoluteWorldDay(), rules: env.CONTENT?.rules || {} }) },
   { key: "takenDetail", slot: "people", changes: "turn", builder: "hungers.takenForGM", carries: ["memories taken from the character", "the way back"],
     reachedBy: "a memory taken at a Fair Hunger's lure, not yet found", spec: "Q53 / SPEC_fair_hungers §3", views: ALL,
     build: (env) => takenForGM(env.character, { names: Object.fromEntries([...Object.values(env.CONTENT?.npcs || {}), ...Object.values(env.character?.npcRegistry || {})].filter(n => n?.id).map(n => [n.id, n.name])) }) },

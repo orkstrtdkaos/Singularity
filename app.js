@@ -8816,7 +8816,9 @@ function renderNewsTab() {
   const NAMES = { world: "The world", yours: "Your work", elsewhere: "Elsewhere" };
   const FILTERS = [{ id: "all", title: "All" }, ...NEWS_SECTIONS.map(s => ({ id: s.id, title: NAMES[s.id] || s.title })), { id: "update", title: "Updates" }];
   const fits = (f, n) => f === "all" || (f === "update" ? n?.kind === "update" : n?.kind !== "update" && (n?.section || "world") === f);
-  const rows = log.filter(n => fits(_newsUi.filter, n)).slice().reverse();
+  // Aevi's F437 (S73): newest first BY WORLD-DAY, as it says above. Told order alone headed the page 171, 170, 171, 170, since a tick tells yesterday's clash after today's word. The sort is stable, so a day keeps its own order
+  const dayOf = (n) => (n?.worldDay != null && Number.isFinite(Number(n.worldDay)) ? Number(n.worldDay) : -Infinity);
+  const rows = log.filter(n => fits(_newsUi.filter, n)).slice().reverse().sort((a, b) => (dayOf(b) === dayOf(a) ? 0 : dayOf(b) - dayOf(a)));
   const shown = rows.slice(0, _newsUi.shown);
   const groups = [];
   for (const n of shown) {
@@ -25666,13 +25668,14 @@ function renderLevelUp(status = "") {
         return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
       const res = await suggestNextCrafts({
-        owned: (character.abilities || []).map(a => `${cat[a.abilityId]?.name || a.abilityId} r${rankOf(a.abilityId)}`).join(", "),
+        // Aevi's F435 (S73): with no hand named, the advisor told Maren that no harm craft of hers used her Insight, and Cutting Figure rolls nothing else first
+        owned: (character.abilities || []).map(a => { const ab = cat[a.abilityId], on = ab ? handsFor(character, craftRollsOf(ab)).map(h => plainId(h.sub)).join("/") : ""; return `${ab?.name || a.abilityId} r${rankOf(a.abilityId)}${ab ? ` (${(familiesOfAbility(ab, FN_INDEX) || []).map(plainId).join("/")}${on ? `, rolls ${on}` : ""})` : ""}`; }).join(", "),
         domains: character.domains || {}, tendencies: topTend, aptitudes: (character.aptitudes || []).map(plainId).join(", ") || "none",
         reachablePool: pool, aspirations: asp, uses: `most-used: ${usesTop || "—"}${usesUnused ? ` · used least: ${usesUnused}` : ""}`,
         boosted: (character.boostedCrafts || []).map(id => cat[id]?.name || id).join(", "), // SNG-215 §A1: the player's thumb on the scale
         schools: schoolsStr, skillPoints: character.skillPoints || 0, level: character.level || 1,
         people: character.origin ? plainId(character.origin) : "", pointsLine: pointsBuy(poolCosts, character.skillPoints || 0),
-        attributes: Object.entries({ ...(character.attributes || {}), ...(character.subAttributes || {}) }).map(([k, v]) => `${plainId(k)} ${v}`).join(", ")
+        attributes: Object.entries(Object.keys(character.subAttributes || {}).length ? character.subAttributes : character.attributes || {}).map(([k, v]) => `${plainId(k)} ${v}`).join(", ")   // F435: the eight on the sheet. "Physical 3" is on no page a player can see
       });
       // SNG-218 fix: canonicalize each model pick to a REAL reachable id before the guardrail filter. A model
       // often echoes the display NAME ("The Dread") or a near-miss slug instead of the exact id — and an
@@ -25821,11 +25824,11 @@ function sheetBack(id) {
  *  who runs work in your name, and who is actually at your side is a page about PEOPLE. Erik read them there and asked
  *  for them here. PURE but for the module-level `character`/`CONTENT` the other composers on this screen also read. */
 function capacityMeter(label, used, total, why, said = null) {
-  return `<div class="codex-f" style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap">
-    <strong style="min-width:150px">${esc(label)}</strong>
+  return `<div class="codex-f cap-meter">
+    <strong>${esc(label)}</strong>
     <span style="font-variant-numeric:tabular-nums">${said ? esc(said) : `${used} of ${total}`}</span>
     ${!said && used >= total && total > 0 ? `<span class="hint" style="color:var(--warn,#e0b25a)">full</span>` : ""}
-    <span class="hint" style="width:100%">${esc(why)}</span></div>`;
+    <span class="hint">${esc(why)}</span></div>`;
 }
 
 function holdCapacityHtml({ company, delegates, places, delegCap, band, holdings, nameOf, meter = capacityMeter }) {
@@ -25833,7 +25836,7 @@ function holdCapacityHtml({ company, delegates, places, delegCap, band, holdings
   return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Capacity</h3>
       ${meter("At your side", company.length, places, "Rapport carries the first four places; presence carries the fifth and sixth. Rapport is who will follow you — presence is who will follow a name.", `${company.length} with you · ${places} can stand forward`)}
       ${meter("Running things for you", delegates.length, delegCap, delegCap === 0 ? "Nobody yet runs work in your name — that comes with level, and with rapport at 14." : "People who hold a charge while you are elsewhere. A second errand for someone you already trust costs nothing more.")}
-      <div class="codex-f"><strong style="min-width:150px">A following</strong>
+      <div class="codex-f cap-meter"><strong>A following</strong>
         <span>${band.ready ? "within reach" : "not yet"}</span>
         <span class="hint" style="width:100%">${esc(band.why)}</span></div></div>
     ${company.length || delegates.length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Personnel</h3>
@@ -26469,7 +26472,7 @@ function renderHoldingsTab(manageId = null, tab = null) {
     <strong style="min-width:150px">${esc(label)}</strong>
     <span style="font-variant-numeric:tabular-nums">${said ? esc(said) : `${used} of ${total}`}</span>
     ${!said && used >= total && total > 0 ? `<span class="hint" style="color:var(--warn,#e0b25a)">full</span>` : ""}
-    <span class="hint" style="width:100%">${esc(why)}</span></div>`;
+    <span class="hint">${esc(why)}</span></div>`;
 
   // ⛔ SPEC_holdings_screen §3/§4 — ONE line of facts, the SAME on the list and in the popup (hands, guard, features, store,
   // arrears, what it watches), composed in the engine so the two surfaces cannot disagree. §5.4 — whose it is, when not yours.
@@ -30224,9 +30227,9 @@ function renderPartyTab() {
       const rec = character.npcRegistry?.[a.id] || CONTENT.npcs?.[a.id] || CONTENT.companions?.[a.id] || null;
       const nm = a.name || rec?.name || a.id;
       return `<article class="ob-card ob-alongside">
-        <div class="ob-top"><span class="ob-nm">${esc(nm)}</span><span class="hint">no craft the engine can name yet</span></div>
+        <div class="ob-top"><span class="ob-nm">${esc(nm)}</span><span class="hint">no craft for a fight yet</span></div>
         <div class="hint">Travels with you and stands in the line — they help as they are able, or keep out of it.
-          Nothing is recorded of what they can do, so there is no craft to choose for them.</div>
+          No craft of theirs is written down for a fight, so there is none to choose.</div>
         <div class="ob-row"><button class="opt" data-ally-hold="${esc(a.id)}" title="${a.present === false ? "Bring them back into the line" : "Let them keep out of the fighting"}">${a.present === false ? "Back into the line" : "Keep out of it"}</button></div>
       </article>`;
     }
@@ -30293,7 +30296,7 @@ function renderPartyTab() {
         const rows = [];
         if (fc?.why) rows.push({ cls: "", said: fc.why });
         if (!split.everyoneActs) rows.push({ cls: fwdAllies.length ? "good" : "warn", said: split.why });
-        if (along) rows.push({ cls: "warn", said: `${along} of them travel with you without a named place — they are in the line, and closeness is what earns the rest.` });
+        if (along) rows.push({ cls: "warn", said: `${along} of them ${along === 1 ? "travels" : "travel"} with you without a named place — in the line, and closeness is what earns the rest.` });
         if (!rows.length) return "";
         return `<section class="ob-before">
           <div class="l">how the line stands</div>
@@ -30303,7 +30306,7 @@ function renderPartyTab() {
       <div class="ob-roster">${allies.map(card).join("")}</div>
       <div class="ob-panel"><div class="ob-head"><h3 class="codex-title" style="margin:0">The next round, as the GM receives it</h3><button class="btn" id="party-roll">Roll a round</button></div>
         ${roundHtml}<p class="hint">In a fight the GM is handed this every turn. Each ally's craft is chosen by their stance and what you prefer, rolled by the engine, and told as it fell. The fight's own numbers are unchanged.</p></div>`
-      : `<p class="hint">Nobody walks at your side. ⚠️ <b>Ask someone to walk with you</b>, above — anyone you know who would come.</p>`}
+      : `<p class="hint">Nobody walks at your side. <b>Ask someone to walk with you</b>, above — anyone you know who would come.</p>`}
     ${/* ✅ ERIK 2026-10-01 — "If it goes badly" lives here now, below the party, collapsed to its one line. */""}
     ${(() => { try { return deathWishesHtml(); } catch { return ""; } })()}
   </div>`);

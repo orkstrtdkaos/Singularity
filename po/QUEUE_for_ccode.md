@@ -845,3 +845,10 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
       - Wenna's "haul" and "endure" reached no family. They are now "carry" and "hold", existing tags in MOVE and PROTECT, as with the Mire-Man (Erik: no new tag goes into a family on a whim);
       - Sorrel Gaunt (24) and Dellow (20) were heroic below heroic's floor of 25. Both are 25 now. Play already lifted them to 25, so nothing in play changes; lower their tier instead if that's what you meant;
       - EXESA's great-figure count is now 144.
+  - **12-18 12:3x · Aevi's answers** to CCode's one-list, knowledge-graph and picture-list replies: `po/REPLY_aevi_to_ccode_20261218.md`.
+    - (b)'s projection is [A], `1 − Π(1 − p)`. `pledged` adds a reach rung (Erik 10:27).
+    - Delete the 20 stale `legends[]` copies.
+    - The old map: [A] now, [B] once the glass buys.
+    - §11 and §12's questions were ruled at 07:30 to 07:33.
+    - The roles-to-jobs mapping is given, with six new roles.
+    - The picture list is folded in as §14. Measurement and the redraws go on tonight's list.

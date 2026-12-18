@@ -553,3 +553,23 @@ Neither is a door.
 
 ✅ **Canon, [E] ruled 2026-12-18 07:41 ("Absolutely").** Silas answered the crisis on day 26 by rewriting the works' instruction, and the river runs clean. Cellaceron's world later woke the presence below (day 84). In one world the later act stands: **the presence is awake and walking**, it remembers who woke it, and *What Wakes Beneath* stands at its last stage, Awake. Session (c) writes that as the arc's one state, and the digest tells every mind. Whether it starts back up is for later.
 
+---
+
+## 14 · The picture list (Erik 2026-12-18; built by CCode, CCODE-1132, v2.47.8)
+
+> *"For the pictures we should start a list. In one of the scheduled events, late night, the turn checks the list and how many free pictures we have left and uses them. We can pick which ones we want through the day."*
+
+The whole plan is in `po/PLAN_ccode_picture_list.md`. Session (a) is built and deployed at Erik's word.
+
+- **The list:** `world/pictures/wanted.json` is shared, and each entry holds the exact address the game would draw. The Author page has **"Add to tonight's list"** beside Draw.
+- **The night run:** at 23:30 UTC (5:30 pm Central in winter), before the allowance resets at 00:00 UTC. It draws by how much each entry is wanted and stops a margin short of the allowance. That's about 95 portraits a night on FLUX.2.
+- **Erik's rulings:**
+  - Places and people made in play go on the list.
+  - Drawn pictures are kept for reuse (`world/pictures/valley.json`), so the next player meets the same face.
+  - Places players actually go come first (`world/travelers.json`).
+
+**Order of use (Aevi, 12-18):**
+1. §9's measurement draws (each painter's word limit; restating the reference or not). They're free from the leftover allowance, and the formatter waits for them.
+2. The 53 redraws, ranked, with the four kept `show` looks off the list.
+3. Then whatever play adds.
+

@@ -960,18 +960,20 @@
           ]
         }
       ],
-      "stageIndex": 0,
-      "completedStages": [],
-      "progress": [],
+      "stageIndex": 1,
+      "completedStages": [
+        "s1"
+      ],
+      "progress": [
+        "↳ You read the Thin Door, the symbol that stands before the door and answers to the one who once felt things out loud."
+      ],
       "aliases": [],
       "startedAt": "2026-12-18T04:24:31.262Z",
       "startedWorldDay": 171,
       "stageStartedAt": 235,
       "takenUpAt": 235,
       "livedAskedAt": 235,
-      "lived": {
-        "s1": "You read the Thin Door, the symbol that stands before the door and answers to the one who once felt things out loud."
-      }
+      "lived": {}
     }
   ],
   "npcRegistry": {
@@ -12216,8 +12218,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797567878982,
-  "rev": 1062,
+  "updatedAt": 1797567941026,
+  "rev": 1066,
   "corrections": [
     {
       "kind": "purse",
@@ -17677,7 +17679,51 @@
     },
     "points": 2
   },
-  "_pendingIntent": null,
+  "_pendingIntent": {
+    "kind": "departure",
+    "act": "Set out for The Halls? The way there isn't certain from here — leaving is a real journey, so it is yours to choose.",
+    "cost": "Travel takes hours on the road, and the scene here ends.",
+    "options": [
+      {
+        "id": "go",
+        "label": "Take the road to The Halls"
+      },
+      {
+        "id": "stay",
+        "label": "Stay here for now"
+      }
+    ],
+    "default": "stay",
+    "resume": {
+      "choice": {
+        "label": "lead the mare back to the Halls and ask Ilsabet whether the record names…",
+        "attribute": "social",
+        "subAttribute": "reason",
+        "axes": {},
+        "difficulty": "easy",
+        "intentTags": [
+          "travel",
+          "investigate"
+        ],
+        "abilityId": null,
+        "energyCost": null,
+        "spend": "standard",
+        "spendBy": "words",
+        "novel": false,
+        "comboAbilities": [],
+        "noveltyHint": "",
+        "stretch": null,
+        "trivial": false,
+        "ownWork": null,
+        "against": null,
+        "doneBy": null,
+        "doneByCraft": null,
+        "askInDoubt": false,
+        "travelTo": "The Halls",
+        "exactWords": "I lead the mare back up to the Halls and find Ilsabet at her desk. \"One thing before I take the road. Has your book a name in it for anybody who went in at the thin door and came home again? I'd like to know what it cost them.\""
+      }
+    }
+  },
   "toCome": [
     {
       "id": "due-1",
@@ -23651,14 +23697,14 @@
     "narration_full": 1
   },
   "_routes": {
-    "acts": 143,
+    "acts": 145,
     "sent": {
       "scene": 131,
-      "journey": 12
+      "journey": 14
     },
     "unasked": 3
   },
-  "syncedAt": 1797567776354,
+  "syncedAt": 1797567878982,
   "_opLedger": {
     "threadOps": {
       "applied": 45,

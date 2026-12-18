@@ -284,7 +284,7 @@ export function protectsOffscreen(nemesisId, figureId, { content = null, byChara
   // the one-liner each caller uses, so the field is named in one place.
   const d = dials(content);
   if (!d?.offscreenProtection) return null;
-  if (!figureId || !nemesisId || nemesisId !== figureId) return null;
+  if (!figureId || !nemesisId || (nemesisId instanceof Set ? !nemesisId.has(figureId) : nemesisId !== figureId)) return null;   // CCODE-1142: the one engine minds every player's
   if (byCharacter || presentForIt) return null;          // theirs to take, and the only way it is taken
   // ⛑ SNG-648 §3.2 — the ticket lives here and not in the string: §262 ratchets ticket tags in engine strings down,
   // because a tag that reaches a prompt or a log is a tag that can reach a player.

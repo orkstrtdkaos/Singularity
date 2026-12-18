@@ -161,8 +161,9 @@ import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, np
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
 import { deathCardOf, deathCardHtml, fallenOf, fallenHtml, deathsFirst, fallenMarks, legendOfPerson, deathSceneKey } from "./engine/fallen.js";   // CCODE-962 (§29): a death told as one
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, syncOffstage, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, TRAVELERS_PATH, syncInvitations, sendInvitation, answerInvitation, answerMeet, noteMeetLeft, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook, legendFellInPlay} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown, questKey } from "./engine/worldevents.js";
+import { figuresOn } from "./engine/offstage.js";   // CCODE-1142
 import { latelyOf, agoShort, wasOrdinary } from "./engine/newshome.js";   // CCODE-1140: every line of news goes where it belongs
 import { engineOn, headsUp, warningFor } from "./engine/worldengine.js";   // CCODE-1139: one offstage world engine
 import { FEED, feedOn, worldDigest, feedFor, newsDayFor, sharedArcStage } from "./engine/worldfeed.js";   // CCODE-1138: every mind is told what is true now
@@ -270,7 +271,7 @@ import { frameModel, frameSize, chaseFromFight, chaseDirection, chaseMove, overW
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.48.3";
+const APP_VERSION = "2.48.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -9621,7 +9622,9 @@ async function maybeTick() {
   if (!_fireTestDry) setTimeout(() => syncHungers(), 5500);   // CCODE-1120: one monster in every game   // CCODE-1113: the powers around them think, when one is due; a fire test's copy asks nothing
   // ⛔ CCODE-381: the valley's legends as the WORLD has them, before this world moves them — a legend buried elsewhere is buried here
   await syncSharedFates({ character, content: CONTENT, publish: false });
-  const offscreen = await advanceGeneratedOffscreen({ character, content: CONTENT, model: worldTickModel() }); // SNG-BATCH-9 Phase 2 + SNG-198B: your grown world AND the people/great figures you know moved on while away (SNG-242: in-play world-tick model switch)
+  // ⛔ CCODE-1142 (Erik, 12-18: "their own game doesn't control and run it"): the world's figures had their day once, for everybody; this reads it. The people this character knows still get theirs told here
+  await syncOffstage({ character, content: CONTENT });
+  const offscreen = await advanceGeneratedOffscreen({ character, content: CONTENT, model: worldTickModel(), worldRuns: figuresOn(CONTENT.rules) && syncEnabled() }); // SNG-BATCH-9 Phase 2 + SNG-198B: your grown world AND the people/great figures you know moved on while away (SNG-242: in-play world-tick model switch)
   if (offscreen && offscreen.length) autoVerifyLeg("b9p2-offscreen", "an established entity advanced offscreen; away-digest dated"); // SNG-051 auto-verify
   // ⛔ CCODE-381: …and what this world did to them goes back to the world, folded by the one rule every client applies
   await syncSharedFates({ character, content: CONTENT });

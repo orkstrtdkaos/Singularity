@@ -1567,6 +1567,8 @@
  },
  "worldEngine": "live",
  "_worldEngine": "⛔ CCODE-1139 (Erik 12-18: \"there needs to be only 1 offstage world engine\"). live: each world arc has one stage, kept in world/arcs/world.json by the daily job (scripts/world_engine.mjs); a game reads it and adds its character's pushes, and at the month's turn an arc moves one stage at most. off: each game sums the pushes itself, as before. Read by engine/worldengine.js.",
+ "worldFigures": "live",
+ "_worldFigures": "⛔ CCODE-1142 (Erik 12-18: one offstage world engine), build (b). live: the figures' fights, wounds, deaths, strikes, births, ranks and thrones are rolled once a day for everybody by the daily job, and a game reads them from world/offstage/world.json. off: each game rolls its own, as before. Needs worldEngine live. Read by engine/offstage.js.",
  "worldFeed": "live",
  "_worldFeed": "⛔ CCODE-1138 (one list §13; Erik 12-18: every power and mind needs a feed from the world). live: each mind is told what is true now, from the shared world: crises answered, arcs that have moved, the recently fallen, and who is on the road or holding a table, each the part it would know. off: the game before that. Read by engine/worldfeed.js.",
  "death": {

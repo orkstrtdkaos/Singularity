@@ -55,6 +55,7 @@ import { bandDialsOf } from "./melee.js";                                    // 
 import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, deedAgainstSupply, supplyDeedLine, seatClaims, applySeatClaims, mergeSeatsTaken} from "./sovereign.js";   // ⛔ SNG-642 §2.3: which of an arc's three readings this character has unlocked, and the mask over the name
 import { raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
 import { ARCS_FILE, engineOn, worldStageOf, wholeState, addPushes, newPushes, forecast } from "./worldengine.js";   // CCODE-1139: one offstage world engine; the arcs first
+import { OFFSTAGE_FILE, PLAYERS_FILE, figuresOn, factsOf, factsStale, addFacts, takeOffstage } from "./offstage.js";   // CCODE-1142: the figures' lives, run once for everybody
 import { tellNews, latelyOf, wasOrdinary } from "./newshome.js";   // CCODE-1140: every line of news goes where it belongs
 import { settleMissions, missionNews, closeGatherings, gatheringNews, invitedTo } from "./powerminds.js";   // CCODE-1119: and the gatherings   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
@@ -1814,6 +1815,23 @@ export async function pushCanonLook({ entityId, url = null, appearance = null, b
  *  not fought here. `publish: true` (after the pass) folds this world's fates into `world/people/valley.json` through the merge, by
  *  the one rule in `fates.js` every client applies the same way, writes only when something of this world's stands, and adopts what
  *  the fold decided. News for what this world did not see itself, within ten days. Authored legends only. Never throws. */
+/** ⛔ CCODE-1142 — A GAME READS THE WORLD'S DAYS. What the engine kept is taken, its news is told through the one door, and what was aimed at this character is planted here. The four facts about
+ *  them (`offstage.factsOf`) go up when they change. Never throws. → how many lines were told. */
+export async function syncOffstage({ character, content = {} } = {}) {
+  if (!character?.worldState || !syncEnabled() || !figuresOn(content.rules)) return { synced: false, told: 0 };
+  try {
+    const ws = character.worldState, day = absoluteWorldDay(), roster = worldRoster(ws, content), with_ = boundFigures(character, { content, roster });
+    const facts = factsOf(character, { bound: with_.map(b => b.figureId), nemesis: nemesisIdOf(character), roster, day });
+    if (factsStale(ws.offstageFacts, facts)) { await pushMergedFile(PLAYERS_FILE, (remote) => addFacts(remote, character.id, facts), `offstage: who walks with ${character.name || character.id}`); ws.offstageFacts = facts; }
+    const state = await fetchRepoJSON(OFFSTAGE_FILE).catch(() => null);
+    if (!state?.ws) return { synced: false, told: 0 };
+    const lines = takeOffstage(character, state);
+    for (const n of companionWishNews(ws, ws.retrievalWanted || [], with_, day)) lines.push(n);
+    if (lines.length) { const place = placeBagOf(ws, character, content); tellHere(character, lines.map(n => stampNews(n, { day: ws.lastTickDay ?? null, worldDay: n.worldDay ?? day, place })), content); }
+    return { synced: true, told: lines.length };
+  } catch (err) { console.warn("[offstage] the world's days were not read:", err?.message || err); return { synced: false, told: 0 }; }   // prose-cap-ok: a console diagnostic
+}
+
 export async function syncSharedFates({ character, content, publish = true, now = Date.now() } = {}) {
   let shared = false;
   try { shared = syncEnabled(); } catch { shared = false; }   // no storage at all (a harness, a locked-down browser) is no shared world
@@ -1865,8 +1883,10 @@ export async function syncSharedFates({ character, content, publish = true, now 
   for (const a of adopted) if (a.after?.status === "dead" && Number.isFinite(a.atWorldDay)) ws.lastEpicDeathDay = Math.max(Number(ws.lastEpicDeathDay) || 0, a.atWorldDay);
   // ⚠️ A SAVE'S FIRST READ IS SILENT: it takes the world as it is. After that, only what happened since its last read is news.
   const lastRead = Number.isFinite(Number(ws.fatesReadWorldDay)) && ws.fatesReadWorldDay !== null ? Number(ws.fatesReadWorldDay) : null;
-  const news = lastRead == null ? [] : [...birthNews(joined, { worldDay, sinceWorldDay: lastRead - 1 }),
-    ...fateNews(adopted, { roster, content, worldDay, sinceWorldDay: lastRead - 1 }),
+  // ⛔ CCODE-1142: what the one engine did is told with its own day (`syncOffstage`); here only what a PLAYER did to a figure, in another game
+  const theirs = figuresOn(content.rules), byPlayers = theirs ? adopted.filter(a => a.after?.fateBy?.characterId !== "world") : adopted;
+  const news = lastRead == null ? [] : [...(theirs ? [] : birthNews(joined, { worldDay, sinceWorldDay: lastRead - 1 })),
+    ...fateNews(byPlayers, { roster, content, worldDay, sinceWorldDay: lastRead - 1 }),
     ...lifeNews(lived, { sinceWorldDay: lastRead - 1 })];
   ws.fatesReadWorldDay = worldDay;
   if (news.length) {
@@ -3577,13 +3597,16 @@ export function offscreenPopulation(character, content = {}, { worldDay = 0, rng
   return out;
 }
 
-export async function advanceGeneratedOffscreen({ character, content = {}, evolveFn = aiGeneratedEvolution, now = Date.now(), rng = Math.random, model = null } = {}) {
+/** ⛔ CCODE-1142 (Erik, 12-18: "there needs to be only 1 offstage world engine... their own game doesn't control and run it") — TWO WAYS TO CALL IT NOW. `worldRuns`: a game whose figures the one
+ *  engine runs: the people this character knows still get their days told, and the world's figures are left alone. `asWorld`: the engine's own daily run, `offstage.playersSeen`'s account of the
+ *  players in hand: whom it may not harm, who has pushed which arc, and no telling by a model. Neither: each game for itself, as before (`rules.worldFigures` off). */
+export async function advanceGeneratedOffscreen({ character, content = {}, evolveFn = aiGeneratedEvolution, now = Date.now(), rng = Math.random, model = null, worldRuns = false, asWorld = null } = {}) {
   // ⛔ SNG-648 §3.2 — THE BOUND NEMESIS, READ ONCE AND PASSED AT EVERY CLASH SITE BELOW.
   // ⚠️ I WRAPPED `applyEpicClashOutcome` FIRST, TO AVOID TOUCHING FOUR ARGUMENT LISTS, AND TWO GATES CAUGHT IT:
   // smoke 400 §1 and 433 count the CLASH SITES by that function's name, and a wrapper made them read zero. A
   // convenience that hides call sites from the audit whose whole job is call sites is a bad trade, so the option
   // is passed at each one and the sites stay visible to the tools that count them.
-  const _nemesisId = nemesisIdOf(character);
+  const _nemesisId = asWorld ? asWorld.nemeses : nemesisIdOf(character);
   if (!character) return [];
   if (!character.worldState) character.worldState = initWorldState(1);
   const ws = character.worldState;
@@ -3596,7 +3619,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
   // SNG-198B: the widened population, minus anyone whose want has already resolved (§2 — a resolved want
   // stops ripening). Batched (cap 4), never fanned out (§5 cost).
   const population = offscreenPopulation(character, content, { worldDay: currentWorldDay, rng, lastEpicDay: ws.lastEpicOffscreenDay })
-    .filter(e => ws.wantProgress?.[e.id]?.status !== "resolved");
+    .filter(e => ws.wantProgress?.[e.id]?.status !== "resolved" && !(worldRuns && (e.source === "legend" || e.source === "minted")));   // CCODE-1142: the world's figures are the one engine's
   ws.lastTickWorldDay = currentWorldDay; // advance the baseline even if nobody's in scope
   const news = [];
   // SNG-204: open wakes decay over world-time; one nobody engaged closes unspawned (the world moves on). This
@@ -3607,7 +3630,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
   // kills, wired in applyEpicClashOutcome); a pre-209 death without a state reads as "near dark" and is left
   // alone until someone stamps it. Names resolved for the news line; the seal itself is a real event.
   const deathNames = new Map();
-  for (const f of worldRoster(ws, content)) { const st = ws.epicStatus?.[f.id]; if (st) deathNames.set(st, f.name); }
+  if (!worldRuns) for (const f of worldRoster(ws, content)) { const st = ws.epicStatus?.[f.id]; if (st) deathNames.set(st, f.name); }   // CCODE-1142: a legend's is the world's clock
   for (const n of Object.values(character.npcRegistry || {})) if (n && typeof n === "object") deathNames.set(n, n.name);
   // ⚠️ SNG-309 — AND THE PLAYER. This pass walked the roster and the NPC registry and stopped there, so a
   // dead player would sit at their starting depth FOREVER: never sinking, never sealing, permanently
@@ -3631,7 +3654,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     const name = deathNames.get(e);
     if (name) news.push({ text: `${name} has passed beyond the roads back — the dark has closed over them, and no return remains.`, worldDay: currentWorldDay, tier: "event" });
   }
-  if (!population.length || !evolveFn) {
+  if (!asWorld && (!population.length || !evolveFn)) {
     // ⛔ SNG-431 §3 — `stampNews`, NOT A SECOND HAND-ROLLED COPY OF IT. This is SNG-400's own finding
     // repeating inside the file that fixed it: `stampNews` was taught to carry the facts, and the TWO
     // stampers in this function were never switched over. They keep four fields and drop every id, so a
@@ -3704,7 +3727,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
   //
   // This also answers "is 4 enough for the world?" — 4 was never the world's reach, only its VOICE. The world
   // now moves at full population; 4 is how many of those movements get words this pass.
-  {
+  if (!worldRuns) {
     // ⛔ SNG-431 §2: …AND NOT THE DORMANT. This is the spec's rule doing its actual work — "drops out of
     // world-tick and proactive GM reference. NEVER DELETED." They keep their rank, their record and their
     // place in the roster; they simply stop being spent on until attention comes back to them.
@@ -3754,7 +3777,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     // "Do not take the arc away from her. Take the silence away." While they travel, their CARES still lean on the world, and what
     // they WANT is theirs to bring to the player — but nothing physical happens to or through them somewhere else: no duel, no strike
     // sent or taken or stood over, no challenge, no going into the dark. Those would happen where the player is, and are the GM's.
-    const bound = new Set(boundFigures(character, { content, roster: worldRoster(ws, content) }).map(b => b.figureId));
+    const bound = asWorld ? new Set(asWorld.bound) : new Set(boundFigures(character, { content, roster: worldRoster(ws, content) }).map(b => b.figureId));
     const { attempts: retrievals, retrievers, wanted: wantedNow } =
       attemptRetrievals(ws, worldRoster(ws, content), living, currentWorldDay, content.rules, cfg, rng, { bound });
     ws.arcRetrievals = retrievals;
@@ -4088,8 +4111,8 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
         const playerHere = playerOnArc(arcId);
         const dSide = playerHere
           ? { ...defenders, working: [...defenders.working, {
-              f: { id: PLAYER_MARK_ID, name: character?.name || "you",
-                   weight: Math.max(1, Number(character?.level) || 1) },
+              f: { id: PLAYER_MARK_ID, name: (asWorld ? asWorld.target?.[arcId]?.name : character?.name) || "you",
+                   weight: Math.max(1, Number(asWorld ? asWorld.target?.[arcId]?.level : character?.level) || 1) },
               care: { arcId, dir: "pro" }, urgency: 1, share: 1 }] }
           : defenders;
         // SNG-597 §3: a companion is not sent, not struck and does not stand guard elsewhere while they travel
@@ -4114,7 +4137,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
         if (mark.f.id === PLAYER_MARK_ID) {
           plantPlayerStrike(ws, { arcId, kind, sender: sender.f, guard: guarded && guard?.f?.id !== PLAYER_MARK_ID ? guard.f : null, worldDay: currentWorldDay });
           if (kind === "crusade") news.push({ text: `${sender.f.name || "Someone"} has declared against you over ${(content?.greaterArcs || []).find(a => a?.id === arcId)?.name || arcId}. They are not hiding it.`,
-            worldDay: currentWorldDay, tier: "event" });
+            worldDay: currentWorldDay, tier: "event", ...(asWorld ? { forPlayer: asWorld.target?.[arcId]?.id || null } : {}) });
           if (!guarded) creditDeed(ws, sender.f.id, "strikeLanded", { worldDay: currentWorldDay });
           continue;
         }
@@ -4722,6 +4745,7 @@ export async function advanceGeneratedOffscreen({ character, content = {}, evolv
     }
     ws.arcNetPush = net;
   }
+  if (asWorld) return news;   // ⛔ CCODE-1142: the engine's day ends here: nobody is asked to tell it, and nothing goes to a save
 
   ws.offscreenBacklog = ws.offscreenBacklog || {};
   const inWindow = new Set(batch.map(e => e.id));

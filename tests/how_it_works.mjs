@@ -50806,6 +50806,57 @@ console.log("\n── §776 · one picture for a thing, wherever it is clicked (
   A.setArtMode("off"); check("§776: with pictures off, no card asks for one", game(fresh()).placePicture(bare) === null); A.setArtMode(was || "generate");
 }
 
+/* ═════ §777 — THE FIGURES' LIVES ARE LIVED ONCE, FOR EVERYBODY (CCODE-1142; Erik 12-18, the one world engine's build (b)) ═════
+ * "There needs to be only 1 offstage world engine and it's effects. the players can add to that, but their own game doesn't control and run it." Every game rolled its own fights, deaths, strikes,
+ * births and ranks for the same legends. The daily job runs the same pass once, with dice fixed by the day; a game reads the result, and tells the world four facts about its character so
+ * nobody's companion is sent into a melee, nobody's nemesis is killed for them, and a knife meant for a player reaches that player's game alone. */
+console.log("\n── §777 · the figures' lives are lived once, for everybody (CCODE-1142) ──");
+{
+  const O = await import("../engine/offstage.js"), W = await import("../engine/worldtick.js"), F = await import("../engine/fates.js"), NM = await import("../engine/nemesis.js"), E = await import("../engine/worldengine.js"), T = await import("../engine/worldtime.js"), H = await import("../engine/newshome.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), today = T.absoluteWorldDay(), arcs = E.seedArcs(C.greaterArcs, today), roster = W.worldRoster({}, C), BY = { characterId: "world", name: "the world" };
+  const live = async (players, from, to, { pushes = {}, off = O.wholeOffstage(null, from - 1), each = () => {} } = {}) => {
+    for (let day = from; day <= to; day++) { const seen = O.playersSeen(players, { day, pushes }), a = O.worldActor(off, { seen, worldArcs: arcs, day });
+      const news = await W.advanceGeneratedOffscreen({ character: a, content: C, now: Date.now() - (today - day) * 864e5, rng: O.dayDice(day), asWorld: seen }); each(a, news, day); off = O.keepDay(off, a, { day, news, seen, stamp: (n) => W.stampNews(n, { worldDay: day, section: "world" }) }); }
+    return off; };
+  const one = await live({}, today - 39, today), two = await live({}, today - 39, today);
+  check("§777: ⛔ the world's days come out the same wherever and however often they are run", JSON.stringify(one) === JSON.stringify(two) && one.lastDay === today && Object.keys(one.ws).length > 15);
+  check("§777: in forty days it has something to tell, and not a flood", one.news.filter(n => !n.home).length >= 5 && one.news.every(n => today - n.worldDay <= O.OFFSTAGE.newsDays) && Math.max(...Array.from({ length: 21 }, (_, i) => one.news.filter(n => n.worldDay === today - i && !n.home).length)) <= O.OFFSTAGE.newsADay, `${one.news.filter(n => !n.home).length} told`);
+  check("§777: ⛔ what is kept is the world's, and a stand-in's own news and clock are not", !["news", "unseenNews", "worldArcs", "arcStages", "pendingStrikes", "lately"].some(k => k in one.ws) && ["figureCareer", "epicArcPushes", "arcContests"].every(k => k in one.ws));
+
+  // whoever the world would have hurt most, made somebody's companion, and then somebody's nemesis
+  const hurt = {}; await live({}, today - 119, today, { each: (a) => { for (const [id, st] of Object.entries(a.worldState.epicStatus || {})) if (["wounded", "dead"].includes(st?.status)) hurt[id] = (hurt[id] || 0) + (st.status === "dead" ? 100 : 1); } });
+  const worst = Object.entries(hurt).sort((x, y) => y[1] - x[1])[0]?.[0], dead = Object.entries(hurt).filter(([, n]) => n >= 100).map(([id]) => id);
+  const facts = (over) => ({ c1: { name: "Vell", level: 13, day: today, with: [], nemesis: null, knows: [], ...over } });
+  let touched = 0; await live(facts({ with: [worst] }), today - 119, today, { each: (a) => { if (["wounded", "dead"].includes(a.worldState.epicStatus?.[worst]?.status)) touched++; } });
+  check("§777: ⛔ somebody's companion is sent into no melee and no strike finds them, whoever they are", !!worst && touched === 0, `${worst}: hurt on ${hurt[worst]} days without a player, ${touched} with`);
+  const guard = O.playersSeen({ a: { day: today, nemesis: "the_scouring_hand" }, b: { day: today, nemesis: worst }, c: { day: today - 90, nemesis: "old" }, d: { day: today, dead: true, with: ["x"] } }, { day: today });
+  check("§777: ⛔ every player's nemesis is wounded and never killed, at once; a player nobody has heard from in two months, or who is dead, holds nobody", guard.nemeses.size === 2 && !!NM.protectsOffscreen(guard.nemeses, worst, { content: C }) && !NM.protectsOffscreen(guard.nemeses, "nobody", { content: C }) && !guard.nemeses.has("old") && !guard.bound.has("x"));
+
+  // a knife for a player: whoever has pushed hardest is the one answered, and only their game hears
+  const pushes = { arc_what_wakes_beneath: [{ by: "c1", amount: 3 }, { by: "c2", amount: -1 }] }, both = { ...facts({}), c2: { name: "Loki", level: 11, day: today, with: [], knows: [] } };
+  const hunted = await live(both, today - 199, today, { pushes }), from = today - 199; let trays = []; { let off = O.wholeOffstage(null, from - 1); for (let d = from; d <= today; d++) { off = await live(both, d, d, { pushes, off }); trays.push(...Object.entries(off.forYou).map(([id, t]) => [id, t.strikes.length, JSON.stringify(t)])); } }
+  check("§777: ⛔ a strike on a player goes to the one who pushed hardest, in their own tray, and is nobody else's news", O.playersSeen(both, { day: today, pushes }).target.arc_what_wakes_beneath.id === "c1" && trays.length > 0 && trays.every(([id]) => id === "c1") && trays.some(([, n]) => n > 0) && !hunted.news.some(n => /against you|for you/.test(n.text)));
+
+  // a game reads it
+  const me = () => ({ id: "c1", name: "Vell", level: 13, npcRegistry: {}, worldState: { news: [], unseenNews: [], epicArcPushes: { mine: { arcId: "x", push: 6 } } } });
+  const state = { ...one, forYou: { c1: { strikes: [{ id: "s1", arcId: "a", kind: "quiet", sender: "y", worldDay: today, resolved: false }], news: [{ text: "Y has declared against you.", worldDay: today }] }, c9: { strikes: [{ id: "s2" }], news: [] } } };
+  const g = me(), first = O.takeOffstage(g, state), again = O.takeOffstage(g, state), old = me(); old.worldState.offstageDay = today - 5; const since = O.takeOffstage(old, state);
+  check("§777: ⛔ a game takes the world's account whole in place of its own, plants what was aimed at it once, and is told only what is new", JSON.stringify(g.worldState.epicArcPushes) === JSON.stringify(one.ws.epicArcPushes) && g.worldState.pendingStrikes.length === 1 && first.length === 1 && again.length === 0
+    && since.filter(n => !/against you/.test(n.text)).every(n => n.worldDay > today - 5) && !("figureTenure" in g.worldState));
+  const played = async (worldRuns) => { const game = { id: "g", name: "Tester", clock: { day: 14 }, currentLocationId: "millbrook", npcRegistry: { aunt: { id: "aunt", name: "Aunt Issa", role: "weaver" } }, purse: {}, worldState: { ...W.initWorldState({}), news: [], unseenNews: [], lastTickWorldDay: today - 30 } }, asked = []; let n = 0; const rng = () => ((n = (n * 16807 + 11) % 2147483647) / 2147483647) * 0.5;
+    await W.advanceGeneratedOffscreen({ character: game, content: C, worldRuns, rng, evolveFn: async ({ entities }) => { asked.push(...entities.map(e => e.id)); return { developments: [] }; } }); return { ws: game.worldState, asked }; };
+  const its = await played(true), before = await played(false);
+  check("§777: ⛔ a game whose figures the world runs rolls nothing for them and asks no model about them; the people its own character knows still have their days", !its.ws.arcContests && !its.ws.epicArcPushes && its.asked.join() === "aunt" && !!before.ws.arcContests && Object.keys(before.ws.epicArcPushes || {}).length > 10 && before.asked.length > 1, `asked about ${its.asked.join(", ")}`);
+  const fa = O.factsOf({ id: "c1", name: "Vell", level: 13, npcRegistry: { [roster[0].id]: { name: "a", secret: "x" }, "my-aunt": { name: "Aunt" } }, purse: { crystal: 900 } }, { bound: [roster[1].id, "my-dog"], nemesis: "nobody-real", roster, day: today });
+  check("§777: ⛔ a game tells the world four facts and nothing else of the save", Object.keys(JSON.parse(JSON.stringify(fa))).sort().join() === "day,knows,level,name,nemesis,with" && fa.knows.join() === roster[0].id && fa.with.join() === roster[1].id && fa.nemesis === null && !O.factsStale(fa, { ...fa, day: today + 3 }) && O.factsStale(fa, { ...fa, level: 14 }) && O.factsStale(fa, { ...fa, day: today + 20 }));
+  const w = { epicStatus: {} }; F.adoptFates(w, { [roster[0].id]: { status: "dead", killedBy: "char-x", atWorldDay: today - 1, deathState: { diedDay: today - 1 }, fateBy: { characterId: "char-x", name: "Loki" } } }, [roster[0].id], { by: BY });
+  check("§777: ⛔ what a player did to a figure stands: the engine's day starts from the shared fates, and says whose it was", w.epicStatus[roster[0].id]?.status === "dead" && F.fatesOfWorld(w, [roster[0].id], { by: BY })[roster[0].id].fateBy.characterId === "char-x");
+  const app = rd("app.js"), tick = rd("engine/worldtick.js"), job = rd("scripts/world_engine.mjs");
+  check("§777: the game reads the world's days before its own people have theirs, and the job writes fates, people and thrones where every game reads them",
+    /await syncOffstage\(\{ character, content: CONTENT \}\);\s+const offscreen = await advanceGeneratedOffscreen\(\{[^\n]*worldRuns: figuresOn\(CONTENT\.rules\) && syncEnabled\(\) \}\)/.test(app) && C.rules.worldFigures === "live" && !O.figuresOn({ worldEngine: "off", worldFigures: "live" }) && !O.figuresOn({ worldEngine: "live", worldFigures: "off" })
+    && /fateBy\?\.characterId !== "world"/.test(tick) && /pushMergedFile\(PLAYERS_FILE/.test(tick) && !/pushMergedFile\(OFFSTAGE_FILE/.test(tick) && /files\[F\.FATES_PATH\]/.test(job) && /files\[SEATS_FILE\]/.test(job) && !/characters\//.test(job) && !/Math\.random/.test(job));
+}
+
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.
    A section that writes to it changes what every later section sees, so it must ask for its own: loadContentHeadless({ fresh: true }). ═════ */
 console.log("\n── the shared content was only read ──");

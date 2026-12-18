@@ -1,4 +1,4 @@
-# ⛔ CCODE-1139 (Erik, 2026-12-18: "there needs to be only 1 offstage world engine"): the world's arcs are counted once a day, here, for every player's game.
+# ⛔ CCODE-1139 (Erik, 2026-12-18: "there needs to be only 1 offstage world engine"): the world's arcs are counted and its figures live their day (CCODE-1142), once, here, for every player's game.
 # No model is called and no save is read. A day is counted once, so a late or repeated run does no harm.
 name: world engine
 
@@ -32,9 +32,9 @@ jobs:
           for try in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             node scripts/world_engine.mjs --write
-            if git diff --quiet -- world/arcs/world.json && [ -z "$(git ls-files --others --exclude-standard world/arcs/world.json)" ]; then echo "nothing to write"; exit 0; fi
-            git add world/arcs/world.json
-            git commit -q -m "world-engine: the arcs counted for the day"
+            if [ -z "$(git status --porcelain world/)" ]; then echo "nothing to write"; exit 0; fi
+            git add world/
+            git commit -q -m "world-engine: the world's day"
             if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
             sleep $((try * 5))
           done

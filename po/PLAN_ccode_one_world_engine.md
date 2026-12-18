@@ -57,3 +57,20 @@ A week before a turn that would change something for them, the news says so once
 - **An ending that holds an arc** ("the pull is checked here") is now one step of weight against it. Before, it did nothing.
 - **Found on the way:** the dice every game shares for the powers (`dayDraw`) barely changed from one day to the next, so a power followed its plan, or didn't, for more than a week at a time. Fixed.
 - `rules.worldEngine` "off" is each game summing for itself, as before. `world/arcs/valley.json` is left as it was.
+
+## Build (b), as built (CCODE-1142, v2.48.4): the figures' lives
+
+- **The daily job runs the same pass the games ran,** once for each day, with dice fixed by the day. It keeps fights, wounds, deaths, strikes, births, ranks, rescues and thrones in `world/offstage/world.json`. Deaths, new people and thrones also go to the files every game already reads.
+- **A game rolls nothing for the world's figures.** It reads the world's account, and the news since it last looked. The people its own character knows still have their days told in that game.
+- **Where it starts:** from Silas's game's account, the most played (380 turns), by Erik's standard for the arcs.
+- **What a game tells the world** is four facts, in `world/offstage/players.json`: who walks with the character, their nemesis, which of the world's figures they know, and their level.
+  - Nobody's companion is sent into a melee or found by a strike.
+  - Nobody's nemesis is killed for them, only wounded.
+  - A player unheard of for 60 days, or dead, holds nobody.
+- **A strike on a player** answers whoever pushed that arc hardest this month. It goes to that player's game alone.
+- **What a player does to a figure stands.** The engine's day starts from the shared fates, so somebody a player killed is dead for everybody.
+- **The pace,** run forward from today with nobody playing: about one piece of news a day; 7 deaths, 4 returns and 6 new people in six months.
+- **Thrones** are settled here now, once. With *What Wakes Beneath* at Awake, Morvane of the Harvest Hand has finished what they started and found Neth in the way, for everybody.
+- `rules.worldFigures` "off" is each game rolling for itself.
+
+⬜ Not yet seen live. **Next, (c):** the powers' daily acts, missions and gatherings.

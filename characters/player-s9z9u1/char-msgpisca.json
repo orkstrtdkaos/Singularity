@@ -1382,7 +1382,8 @@
         "the precision to say exactly what the form knows": 168,
         "self-audit mid-intimacy without withdrawing": 168,
         "reads unseen forces by their patterns.": 170,
-        "holds a steady watch while openly naming her worry": 171
+        "holds a steady watch while openly naming her worry": 171,
+        "holds a steady watch under pressure.": 171
       },
       "ownCrafts": {
         "own-held-stillness": {
@@ -1597,10 +1598,16 @@
         },
         {
           "abilityId": "own-steady-watch",
-          "level": 1,
+          "level": 2,
           "gainedDay": 6
         }
-      ]
+      ],
+      "seenAs": {
+        "holds a steady watch under pressure.": "own-steady-watch"
+      },
+      "practised": {
+        "own-steady-watch": 1
+      }
     },
     "the-messenger": {
       "id": "the-messenger",
@@ -14743,8 +14750,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797628275781,
-  "rev": 561,
+  "updatedAt": 1797628277369,
+  "rev": 564,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -18485,7 +18492,7 @@
         "costed": 11,
         "plain": 65115,
         "kept": 317174,
-        "checked": 10,
+        "checked": 11,
         "read": 565092,
         "midCosted": 9,
         "midKept": 158175
@@ -18510,12 +18517,12 @@
     },
     "n": 22,
     "since": "2026-12-15T18:07:05.519Z",
-    "beats": 19,
-    "asked": 19,
+    "beats": 20,
+    "asked": 20,
     "failed": 0,
-    "ms": 28937,
-    "read": 25124,
-    "wrote": 1565,
+    "ms": 30066,
+    "read": 26858,
+    "wrote": 1627,
     "up": 0,
     "down": 2,
     "held": 6,
@@ -19367,11 +19374,11 @@
   },
   "_continuity": {
     "since": "2026-12-15T18:07:04.248Z",
-    "asked": 21,
+    "asked": 22,
     "failed": 0,
-    "ms": 24865,
-    "read": 64731,
-    "wrote": 729,
+    "ms": 26429,
+    "read": 68702,
+    "wrote": 811,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -19419,6 +19426,14 @@
         "words": "Cevaine's thumb moves once against your knuckles, and then she says quietly that she is watching the bend with you, and that she is not looking away from it to think about anything else yet.",
         "thread": "m3",
         "so": "Cevaine's unspoken answer to what Splarf said"
+      },
+      {
+        "day": 6,
+        "at": "2026-12-18T21:11:17.128Z",
+        "kind": "new",
+        "words": "Nothing comes up the switchback. The thing that stepped upright through the trees last night does not show itself, and the bend stays empty as the sky lightens.",
+        "thread": "m5",
+        "so": "Something upright moving below the overhang"
       }
     ],
     "refused": [
@@ -19429,7 +19444,7 @@
         "why": "those words aren't in the telling"
       }
     ],
-    "new": 4
+    "new": 5
   },
   "_cases": {
     "since": "2026-12-15T18:07:13.543Z",

@@ -56,6 +56,7 @@ import { arcReading, knowsSovereign, masksFrom, sovereignOfArc, confirmedLines, 
 import { powersOn, raiderPowerAt, dangerLiftAt, powerPass, noticePass , verbForPass, powersFrom, isKnownPower, powerStateOf } from "./powers.js";
 import { ARCS_FILE, engineOn, worldStageOf, wholeState, addPushes, newPushes, forecast } from "./worldengine.js";   // CCODE-1139: one offstage world engine; the arcs first
 import { OFFSTAGE_FILE, PLAYERS_FILE, figuresOn, factsOf, factsStale, addFacts, takeOffstage } from "./offstage.js";   // CCODE-1142: the figures' lives, run once for everybody
+import { DEEDS_FILE, deedsOf, deedsNew, addDeeds, othersDeeds, deedNews } from "./powerdeeds.js";   // CCODE-1145: what players do to the powers is so for everybody
 import { tellNews, latelyOf, wasOrdinary } from "./newshome.js";   // CCODE-1140: every line of news goes where it belongs
 import { settleMissions, missionNews, closeGatherings, gatheringNews, invitedTo } from "./powerminds.js";   // CCODE-1119: and the gatherings   // ⛔ CCODE-1117 (Q54 (b)): the powers' missions, settled the same in every game  // SNG-634 C1/C2/C4/C7: whose raid, whose ground, what they do, who has noticed you
 import { worthOf } from "./purse.js";                                              // ⛔ SNG-634 C7 `wealth`: a crown notices a rich stranger
@@ -1817,6 +1818,24 @@ export async function pushCanonLook({ entityId, url = null, appearance = null, b
  *  not fought here. `publish: true` (after the pass) folds this world's fates into `world/people/valley.json` through the merge, by
  *  the one rule in `fates.js` every client applies the same way, writes only when something of this world's stands, and adopts what
  *  the fold decided. News for what this world did not see itself, within ten days. Authored legends only. Never throws. */
+/** ⛔ CCODE-1145 (Erik, 12-18: "Yes") — WHAT PLAYERS DO TO THE POWERS, BOTH WAYS: this character's own account goes up when it says something new, everybody else's is read, and what is new in
+ *  it is told to whoever would hear. Never throws. */
+export async function syncPowerDeeds({ character, content = {} } = {}) {
+  if (!character?.worldState || !syncEnabled() || !powersOn(content.rules)) return { synced: false };
+  try {
+    const ws = character.worldState, day = absoluteWorldDay(), mine = deedsOf(character, { day });
+    let doc = null;
+    if (deedsNew(ws.deedsSent || null, mine)) { await pushMergedFile(DEEDS_FILE, (remote) => { doc = addDeeds(remote, character.id, mine, { rev: character.rev }); return doc; }, `powers: what ${character.name || character.id} did`); ws.deedsSent = mine; }
+    doc = doc || await fetchRepoJSON(DEEDS_FILE).catch(() => null);
+    if (!doc?.players) return { synced: false };
+    ws.worldDeeds = othersDeeds(doc, character.id);
+    const all = powersFrom(content), reach = (n) => { const r = content.locations?.[n.locationId]?.regionId, here = content.locations?.[character.currentLocationId]?.regionId; return !!r && r === here; };
+    const lines = deedNews(ws, ws.worldDeeds, { powers: all, worldDay: day }).filter(n => isKnownPower(character, n.powerId) || reach(n));
+    if (lines.length) { const place = placeBagOf(ws, character, content); tellHere(character, lines.map(n => stampNews(n, { day: ws.lastTickDay ?? null, worldDay: day, place })), content); }
+    return { synced: true, told: lines.length };
+  } catch (err) { console.warn("[powers] what others did was not read:", err?.message || err); return { synced: false }; }   // prose-cap-ok: a console diagnostic
+}
+
 /** ⛔ CCODE-1142 — A GAME READS THE WORLD'S DAYS. What the engine kept is taken, its news is told through the one door, and what was aimed at this character is planted here. The four facts about
  *  them (`offstage.factsOf`) go up when they change. Never throws. → how many lines were told. */
 export async function syncOffstage({ character, content = {} } = {}) {

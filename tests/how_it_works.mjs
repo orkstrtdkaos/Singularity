@@ -36595,15 +36595,15 @@ console.log("\n── §416 · the world as it stands ──");
     (() => {
       const content = { powers: [POW("p", 100, "A", ["B"])] };
       const before = RE.resolvedPowers({}, content)[0];
-      const after = RE.resolvedPowers({ powerState: { p: { holdsTaken: { B: true } } } }, content)[0];
+      const after = RE.resolvedPowers({ powerState: { p: { holdsTaken: ["p--B"] } } }, content)[0];   // as `takeHold` writes it (CCODE-1145: this held a shape no save has, so the map never dropped one)
       return before.anchors.some((a) => a.at === "B") && !after.anchors.some((a) => a.at === "B");
     })());
   // ⛑ and a garrison ground down keeps the PLACE without the REACH — its own doorstep, which is the empty weight
   check("§416: ⛑ …while one whose garrison was ground down keeps the place and loses the reach",
     (() => {
-      const content = { powers: [POW("p", 100, "A", ["B"])] };
-      const a = RE.resolvedPowers({ powerState: { p: { holdLost: { B: 9 } } } })[0];
-      const after = RE.resolvedPowers({ powerState: { p: { holdLost: { B: 9 } } } }, content)[0];
+      const content = { powers: [{ ...POW("p", 100, "A"), holds: [{ at: "B", garrison: 20 }] }] };
+      const a = RE.resolvedPowers({ powerState: { p: { holdLost: { "p--B": 9 } } } })[0];
+      const after = RE.resolvedPowers({ powerState: { p: { holdLost: { "p--B": 9 } } } }, content)[0];
       const anchor = after.anchors.find((x) => x.at === "B");
       return !!anchor && anchor.w === RE.EMPTY_HOLD && a === undefined;
     })());
@@ -36661,7 +36661,7 @@ console.log("\n── §416 · the world as it stands ──");
     (() => {
       const mine = { id: "realm:c", yours: true };
       const blood = { powerState: { b: { lost: { 0: 3 }, lostToYou: 3 } } };   // as `notePowerLoss` writes a player's blow; a loss without it is the power's own feud (CCODE-1143)
-      const took = { powerState: { b: { holdsTaken: { B: true } } } };
+      const took = { powerState: { b: { holdsTaken: ["b--B"] } } };
       const sour = { powerState: { b: { standing: -4 } } };
       return RE.powerRelation(mine, PB, blood) === "rival"
         && RE.powerRelation(mine, PB, took) === "rival"
@@ -50853,7 +50853,7 @@ console.log("\n── §777 · the figures' lives are lived once, for everybody 
   check("§777: ⛔ what a player did to a figure stands: the engine's day starts from the shared fates, and says whose it was", w.epicStatus[roster[0].id]?.status === "dead" && F.fatesOfWorld(w, [roster[0].id], { by: BY })[roster[0].id].fateBy.characterId === "char-x");
   const app = rd("app.js"), tick = rd("engine/worldtick.js"), job = rd("scripts/world_engine.mjs");
   check("§777: the game reads the world's days before its own people have theirs, and the job writes fates, people and thrones where every game reads them",
-    /await syncOffstage\(\{ character, content: CONTENT \}\);\s+const offscreen = await advanceGeneratedOffscreen\(\{[^\n]*worldRuns: figuresOn\(CONTENT\.rules\) && syncEnabled\(\) \}\)/.test(app) && C.rules.worldFigures === "live" && !O.figuresOn({ worldEngine: "off", worldFigures: "live" }) && !O.figuresOn({ worldEngine: "live", worldFigures: "off" })
+    /await syncOffstage\(\{ character, content: CONTENT \}\);\s+(?:await syncPowerDeeds\([^\n]*\s+)?const offscreen = await advanceGeneratedOffscreen\(\{[^\n]*worldRuns: figuresOn\(CONTENT\.rules\) && syncEnabled\(\) \}\)/.test(app) && C.rules.worldFigures === "live" && !O.figuresOn({ worldEngine: "off", worldFigures: "live" }) && !O.figuresOn({ worldEngine: "live", worldFigures: "off" })
     && /fateBy\?\.characterId !== "world"/.test(tick) && /pushMergedFile\(PLAYERS_FILE/.test(tick) && !/pushMergedFile\(OFFSTAGE_FILE/.test(tick) && /files\[F\.FATES_PATH\]/.test(job) && /files\[SEATS_FILE\]/.test(job) && !/characters\//.test(job) && !/Math\.random/.test(job));
 }
 
@@ -50924,6 +50924,45 @@ console.log("\n── §779 · one answer to \"what is this?\" (CCODE-1144) ─�
   check("§779: a kind with no subject of its own yet answers as before", !!b.line && b.kind === "creature" && S.subjectOf("legendary", "tier", {}).line.length > 10);
   const app = rd("app.js").replace(/\r\n/g, "\n");
   check("§779: ⛔ the name card and the map's card ask the one door, and nothing in the game asks the old one", /const known = subjectOf\(el\.dataset\.whois, el\.dataset\.whoiskind, whoIsCtx\(\)\);/.test(app) && /\$\{subjectHtml\(known\)\}/.test(app) && (app.match(/subjectOf\(l\.id, "place", whoIsCtx\(\)\)/g) || []).length === 2 && !/(?<![\w.])whoIs\(/.test(app) && /stageOf: \(id\) => arcStageNow\(CONTENT, character, id\)/.test(app));
+}
+
+/* ═════ §780 — WHAT A PLAYER DOES TO A POWER IS SO FOR EVERYBODY (CCODE-1145; Erik 12-18) ═════
+ * Asked whether a power a player breaks, or a hold they take, should be so for everybody "the way a legend they kill is dead for everybody": "Yes." It overturns, for these, the ruling of 12-17;
+ * standing and what a character knows stay their own. Each game writes its own character's account; every game adds the others' to its own; the one engine reads them all, so a broken power
+ * does nothing more. */
+console.log("\n── §780 · what a player does to a power is so for everybody (CCODE-1145) ──");
+{
+  const PW = await import("../engine/powers.js"), D = await import("../engine/powerdeeds.js"), RE = await import("../engine/realms.js"), J = await import("../engine/journey.js");
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), all = PW.powersFrom(C), p = all.find(x => (x.holds || []).length && (x.verbs || []).length && (x.strength?.contingents || []).length && x.whenBroken), total = PW.headsOf(p.strength.contingents);
+  const who = (id, name) => ({ id, name, rev: 5, powerState: {}, worldState: { worldPowers: {} } }), loki = who("c-loki", "Loki"), vell = who("c-vell", "Vell"), hold = PW.holdsOf(p, loki)[0];
+  const share = (...from) => { let doc = null; for (const c of from) doc = D.addDeeds(doc, c.id, D.deedsOf(c, { day: 171 })) || doc; return doc; }, read = (c, doc) => { c.worldState.worldDeeds = D.othersDeeds(doc, c.id); return c; };
+
+  check("§780: somebody who has done nothing to any power has nothing to tell", D.deedsOf(vell) === null && D.addDeeds(null, vell.id, null) === null);
+  PW.notePowerLoss(loki, p, { 0: 3 }, { day: 4 }); PW.noteHoldLoss(loki, p, hold.key, 1, { day: 4 }); PW.takeHold(loki, p, hold, { day: 4 });
+  let doc = share(loki); read(vell, doc);
+  const seen = PW.holdsOf(p, vell)[0];
+  check("§780: ⛔ a hold one player took is taken in every game, and says whose it is; nobody can take it again", seen.taken && seen.takenBy === "Loki" && !PW.holdsOf(p, loki)[0].takenBy && PW.takeHold(vell, p, hold, { day: 5 }) === null && !PW.assaultableAt(hold.at, { content: C, character: vell }).some(x => x.hold.key === hold.key)
+    && /TAKEN, it is Loki's \(another traveler\) now/.test(PW.powersHoldingForGM(hold.at, { content: C, character: vell })));
+  check("§780: …and the people killed are dead in every game, once", PW.headsOf(PW.contingentsOf(p, vell)) === total - 3 && PW.headsOf(PW.contingentsOf(p, read(loki, doc))) === total - 3);
+  check("§780: ⛔ what they think of you, and whom you know, stay your own", !vell.powerState[p.id] && Number(loki.powerState[p.id].standing) < 0 && !/standing|known|noticed/.test(JSON.stringify(doc)));
+  const ground = (c) => (RE.resolvedPowers(c, C, { standingOnly: false }).find(x => x.id === p.id)?.anchors || []).filter(x => x.kind === "hold" && x.at === hold.at).length;
+  check("§780: ⛔ a hold somebody took is no more that power's ground on the map, in the taker's game or anybody's (it was looked up by a key nobody writes)", ground(who("c-none", "Nobody")) === 1 && ground(loki) === 0 && ground(vell) === 0);
+
+  // between them they break it
+  const left = Object.fromEntries(PW.contingentsOf(p, vell).map((c) => [p.strength.contingents.findIndex(x => x.what === c.what), c.n])), hit = PW.notePowerLoss(vell, p, left, { day: 6 });
+  doc = share(loki, vell); const third = read(who("c-third", "Usnea"), doc); read(loki, doc);
+  check("§780: ⛔ a power two players ground down between them is broken by whoever struck last, and broken for everybody", hit.broken && vell.powerState[p.id].broken && !PW.isStanding(third, p) && !PW.isStanding(loki, p) && third.worldState.worldDeeds[p.id].broken.name === "Vell" && PW.breakPower(third, p, { day: 7 }) === null);
+  const day = (deeds) => { const a = { id: "world", knowsEveryPower: true, powerState: {}, worldState: { powerMinds: {}, worldDeeds: deeds } }, news = []; for (let d = 300; d < 420; d++) news.push(...PW.powersDay(a, { content: C, day: d })); return { a, news }; }, broken = day(D.othersDeeds(doc)), whole = day({});
+  check("§780: ⛔ …and in the one engine it takes no verb, feasts nobody and grows no more", !broken.a.powerState[p.id]?.lastVerb && !broken.news.some(n => n.powerId === p.id) && !!whole.a.powerState[p.id]?.lastVerb);
+
+  const ws = {}, told0 = D.deedNews(ws, {}, { powers: all }), told = D.deedNews(ws, third.worldState.worldDeeds, { powers: all, worldDay: 171 }), again = D.deedNews(ws, third.worldState.worldDeeds, { powers: all }), late = D.deedNews({}, third.worldState.worldDeeds, { powers: all });
+  check("§780: ⛔ everybody hears who did it and what came of it, once; a save that has never looked learns it without being told", told0.length === 0 && told.length === 2 && told.some(n => n.text === `Vell broke ${p.name}. ${p.whenBroken}`) && told.some(n => /^Loki took .+ from /.test(n.text)) && told.every(n => n.powerId === p.id && n.locationId) && again.length === 0 && late.length === 0);
+
+  const older = { ...JSON.parse(JSON.stringify(loki)), rev: 2, powerState: {} }, mended = { ...older, rev: 9 };
+  check("§780: ⛔ an old copy of a character can't undo a deed; their own later save can; and nobody writes anybody else's", D.addDeeds(doc, older.id, D.deedsOf(older), { rev: older.rev }) === null && !D.addDeeds(doc, mended.id, D.deedsOf(mended), { rev: mended.rev }).players["c-loki"] && !!D.addDeeds(doc, mended.id, null, { rev: 9 }).players["c-vell"]);
+  check("§780: the developer's test character changes nobody's world", D.deedsOf({ ...loki, id: "char-devtest" }) === null && D.addDeeds(null, "char-devtest", D.deedsOf(loki)) === null && Object.keys(D.othersDeeds({ players: { "char-devtest": D.deedsOf(loki) } })).length === 0);
+  const tick = rd("engine/worldtick.js"), app = rd("app.js"), job = rd("scripts/world_engine.mjs");
+  check("§780: the game sends and reads them as it opens, sends a hold taken at once, and the daily job reads them before the powers' day", /await syncPowerDeeds\(\{ character, content: CONTENT \}\);/.test(app) && /if \(won\) setTimeout\(\(\) => syncPowerDeeds\(/.test(app) && /addDeeds\(remote, character\.id, mine, \{ rev: character\.rev \}\)/.test(tick) && /w\.worldDeeds = othersDeeds\(deeds\);/.test(job) && job.indexOf("w.worldDeeds = othersDeeds") < job.indexOf("PW.powersDay(actor"));
 }
 
 /* ═════ THE SHARED CONTENT WAS ONLY READ ([Aevi] 12-18, po/REVIEW_aevi_test_suites_20261218.md §2C). Every section above was handed the same content bag.

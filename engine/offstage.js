@@ -20,7 +20,7 @@ const copy = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x))
 
 /** What the pass leaves that ISN'T the world's: its stand-in's own news and clock, and what other files hold. Everything else is kept from one day to the next, so a field the pass learns to keep
  *  tomorrow is kept here without anybody remembering to. */
-export const NOT_KEPT = ["news", "unseenNews", "newsLog", "lately", "worldArcs", "arcStages", "eventStages", "questOutcomes", "spectrumDrift", "pendingStrikes", "powerMinds", "lastTickDay", "lastTickWorldDay", "offscreenBacklog", "offscreenCursor", "wantProgress", "wakes",
+export const NOT_KEPT = ["news", "unseenNews", "newsLog", "lately", "worldArcs", "arcStages", "eventStages", "questOutcomes", "spectrumDrift", "pendingStrikes", "powerMinds", "worldDeeds", "lastTickDay", "lastTickWorldDay", "offscreenBacklog", "offscreenCursor", "wantProgress", "wakes",
   "lastEpicOffscreenDay", "arcSent", "arcWarned"];
 /** What a game shows or reads, and so takes. The rest is the engine's working. (Fates, people and thrones come by their own files.) */
 export const SHOWN = ["figureCareer", "figureTier", "figureTitles", "figureDormant", "figureCares", "unavenged", "figureExposure", "crusades", "epicArcPushes", "arcContests", "arcCasualties", "arcVacancies", "arcStrikes", "arcBirths",

@@ -55,13 +55,16 @@ export function powerStateOf(character, id) {
   return (s && typeof s === "object" && s[id]) || null;
 }
 
+/** ⛔ CCODE-1145 (Erik, 12-18: "Yes", it is so for everybody): what OTHER players have done to a power, as this save last read it (`powerdeeds.othersDeeds`). Null when nobody has. Pure. */
+export const doneByOthers = (character, id) => character?.worldState?.worldDeeds?.[id] || null;
+
 /** ⛔ STANDING = NOT BROKEN. The one predicate C2 turns on, named so the question reads the same everywhere.
  *  ⚠️ A power with every contingent dead is broken WHETHER OR NOT anybody said so — otherwise a band you
  *  wiped out would keep lifting the danger of the road it no longer holds. */
 export function isStanding(character, power) {
   if (!power) return false;
   const st = powerStateOf(character, power.id);
-  if (st?.broken) return false;
+  if (st?.broken || doneByOthers(character, power.id)?.broken) return false;   // CCODE-1145: broken by anybody is broken
   return headsOf(contingentsOf(power, character)) > 0;
 }
 
@@ -86,7 +89,7 @@ const sumLosses = (a = {}, b = {}) => { const out = { ...(a || {}) }; for (const
 export function contingentsOf(power, character) {
   const base = Array.isArray(power?.strength?.contingents) ? power.strength.contingents : [];
   // ⛔ CCODE-1143: where the world's own account of the powers has been read, what a power did OFFSTAGE is the world's and only the player's own blows are this save's
-  const mine = powerStateOf(character, power?.id), world = character?.worldState?.worldPowers, st = world ? { grownHeads: world[power?.id]?.grownHeads, lost: sumLosses(world[power?.id]?.lost, yourBlows(mine)) } : mine;
+  const mine = powerStateOf(character, power?.id), world = character?.worldState?.worldPowers, st = world ? { grownHeads: world[power?.id]?.grownHeads, lost: sumLosses(sumLosses(world[power?.id]?.lost, yourBlows(mine)), doneByOthers(character, power?.id)?.lost) } : mine;
   const lost = st?.lost;
   // ⛔ SNG-634 C4 — AND A POWER CAN GROW. `grownHeads` is what its verbs have earned it (see `powerPass`),
   // spread across its own contingents in proportion so a crossbow line and a household blade grow together
@@ -276,18 +279,19 @@ export function holdKeyOf(power, hold, i = 0) {
 /** Every hold a power holds, with what this character has done to it folded in. */
 export function holdsOf(power, character) {
   const list = Array.isArray(power?.holds) ? power.holds : [];
-  const st = powerStateOf(character, power?.id);
+  const st = powerStateOf(character, power?.id), others = doneByOthers(character, power?.id);
   const seen = new Map();
   return list.map((h) => {
     const n = seen.get(h?.at) || 0;
     seen.set(h?.at, n + 1);
     const key = holdKeyOf(power, h, n);
-    const lost = Math.max(0, Number(st?.holdLost?.[key]) || 0);
+    const lost = Math.max(0, Number(st?.holdLost?.[key]) || 0) + Math.max(0, Number(others?.holdLost?.[key]) || 0), mine = Array.isArray(st?.holdsTaken) && st.holdsTaken.includes(key);
     return {
       key, at: h?.at || null, kind: h?.kind || "post", name: h?.name || null,
       garrison: Math.max(0, (Number(h?.garrison) || 0) - lost),
       garrisonAuthored: Math.max(0, Number(h?.garrison) || 0),
-      taken: Array.isArray(st?.holdsTaken) ? st.holdsTaken.includes(key) : false,
+      taken: mine || !!others?.holdsTaken?.[key],
+      ...(others?.holdsTaken?.[key] && !mine ? { takenBy: others.holdsTaken[key].name } : {}),   // CCODE-1145: another traveler's now
     };
   });
 }
@@ -340,6 +344,7 @@ export function noteHoldLoss(character, power, holdKey, killed = 0, { day = null
  *  they drift. This says the power no longer has it and hands back what the caller needs to file it. */
 export function takeHold(character, power, hold, { day = null } = {}) {
   if (!character || !power?.id || !hold?.key) return null;
+  if (doneByOthers(character, power.id)?.holdsTaken?.[hold.key]) return null;   // CCODE-1145: somebody has it
   character.powerState = (character.powerState && typeof character.powerState === "object") ? character.powerState : {};
   const st = (character.powerState[power.id] = character.powerState[power.id] || {});
   st.holdsTaken = Array.isArray(st.holdsTaken) ? st.holdsTaken : [];
@@ -375,7 +380,7 @@ export function powersHoldingForGM(locationId, { content = null, character = nul
     const own = holdsOf(p, character).filter(h => h.at === locationId);
     const heads = headsOf(contingentsOf(p, character));
     const bits = own.map(h => h.taken
-      ? `${h.name || h.kind} — TAKEN, it is this character's now`
+      ? `${h.name || h.kind} — TAKEN, it is ${h.takenBy ? `${h.takenBy}'s (another traveler)` : "this character's"} now`
       : `${h.name || h.kind} (${h.kind}, ${h.garrison} on it${h.garrison < h.garrisonAuthored ? `, down from ${h.garrisonAuthored}` : ""})`);
     const noticed = powerStateOf(character, p.id)?.noticed;
     const mind = standingWithPower(character, p.id, content?.rules || null);
@@ -958,7 +963,7 @@ export function breakPower(character, power, { day = null, why = null, content =
   if (!character || !power?.id) return null;
   character.powerState = (character.powerState && typeof character.powerState === "object") ? character.powerState : {};
   const st = (character.powerState[power.id] = character.powerState[power.id] || {});
-  if (st.broken) return null;
+  if (st.broken || doneByOthers(character, power.id)?.broken) return null;
   st.broken = true; st.brokenDay = day ?? null;
   if (character.worldState) joltMind(character.worldState, power.id, `${power.name || power.id} was broken${why ? `: ${why}` : ""}`, { day });   // CCODE-1113
   // ✅ SNG-679 S4: *"when a power takes or loses a seat … a fought gate becomes damaged"* — the seat is a place; where it is a
@@ -1163,8 +1168,8 @@ export function exposeMarket(character, locationId, { content = null, powers = n
 
 /* ═════ ⛔ CCODE-1143 (Erik, 12-18: "there needs to be only 1 offstage world engine and it's effects. the players can add to that, but their own game doesn't control and run it") — THE POWERS' DAY,
  *  ONCE FOR EVERYBODY: the one engine's build (c). What a power does offstage is the world's: its verb, what it wins and loses by it, its missions settled and sent, its gatherings held. ⚠️ What a
- *  PLAYER did to it stays that player's, as Erik ruled on 12-17 ("Growth, holds and standing stay each player's own", of which growth is now the world's): whom they killed, the holds they took,
- *  a power they broke, their standing, and what they know. `actor` is the world's stand-in, with the world's account as its `powerState`. A mind still thinks by a game's key, for whoever is near,
+ *  PLAYER did to it they write themselves and everybody reads (`powerdeeds.js`, CCODE-1145; Erik, 12-18: "Yes"): whom they killed, the holds they took, a power they broke. Their standing, and what
+ *  they know, stay their own. `actor` is the world's stand-in, with the world's account as its `powerState`. A mind still thinks by a game's key, for whoever is near,
  *  and once (`claimThinks`). → the day's news, for everybody. ═════ */
 export const powersOn = (rules = {}) => rules?.worldEngine === "live" && rules?.worldFigures === "live" && String(rules?.worldPowers || "off") === "live";
 export function powersDay(actor, { content = {}, day = 0, season = null, route = null } = {}) {

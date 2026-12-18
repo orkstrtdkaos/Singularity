@@ -86,6 +86,18 @@ A week before a turn that would change something for them, the news says so once
 - **Found on the way:** a power that lost people in its own feuds read as a rival of the player's realm. Only the player's own blows do that now.
 - `rules.worldPowers` "off" is each game running them, as before.
 
-⬜ **Erik:** when a player breaks a power, or takes its hold, is that so for everybody, the way a legend they kill is dead for everybody? Today it's so only in their own game, by the ruling of 12-17.
+## What players do to the powers, so for everybody (CCODE-1145, v2.49.0)
+
+**Ruled (Erik, 12-18):** asked whether a power a player breaks, or a hold they take, is so for everybody, "Yes." This replaces the ruling of 12-17 for those. Standing, and what a character knows, stay their own.
+
+- **Each game writes its own character's account** in `world/powers/deeds.json`: whom they killed in a power's ranks, the holds they took or ground down, a power they broke. Nobody writes anybody else's. An older copy of a save can't undo a deed.
+- **Every game adds the others' to its own.** A hold somebody took is off the list to assault, and the storyteller is told whose it is. A broken power is broken everywhere.
+- **The people killed count for everybody too.** A power's strength is one number in the world since build (c), and killing is how one is broken. So two players can break a power between them.
+- **The daily job reads them first,** so a broken power takes no verb, sends nobody out and feasts nobody.
+- **Players hear of it once,** by name, with what the breaking brought: when they know the power, or it's in their region. The first time a game looks, it learns without being told.
+- **Found on the way:** a hold a player had taken never left the map, because the map looked it up by a key nothing writes. An older check had the same made-up key, so it passed.
+- **No save has a broken power or a taken hold yet,** so nothing changes for anybody today.
+
+⬜ Not yet seen live.
 
 **All three builds are in.** The one thing still rolled in each game is what only that player would see: the people they know, their own holds, and a strike that has reached them.

@@ -17,7 +17,7 @@
  * or broken looked exactly as it did before they touched it.
  * ═════════════════════════════════════════════════════════════════════════════════════════════════════════ */
 
-import { yourBlows, powersFrom, contingentsOf, isStanding, powerStateOf, foesOf, headsOf as headsOfContingents } from "./powers.js";
+import { holdsOf, yourBlows, powersFrom, contingentsOf, isStanding, powerStateOf, foesOf, headsOf as headsOfContingents } from "./powers.js";
 import { watchOf, featuresOf, featureDef } from "./holdings.js";
 import { gatesHeldBy, gateHeldByPower } from "./gatehold.js";
 import { REACH, radiusDegOf, ANCHOR_WEIGHT, isTerritorial } from "./influence.js";
@@ -61,8 +61,8 @@ export function resolvedPowers(character, content, { standingOnly = true } = {})
     if (standingOnly && !isStanding(character, p)) continue;
     const st = powerStateOf(character, p.id) || {};
     const live = contingentsOf(p, character);
-    const taken = new Set(Object.keys(st.holdsTaken || {}));
-    const ground = new Set(Object.keys(st.holdLost || {}));
+    // ⛔ CCODE-1145: asked of the one reader of a power's holds. It was looked up by a key nobody writes, so a hold a player had taken never left the map
+    const holds = holdsOf(p, character);
 
     const anchors = [];
     const seen = new Set();
@@ -76,10 +76,9 @@ export function resolvedPowers(character, content, { standingOnly = true } = {})
       const at = h?.at;
       if (!at) return;
       // ⛔ a hold the player has taken is no longer this power's anchor at all
-      const key = `${p.id}:${i}`;
-      if (taken.has(at) || taken.has(key)) return;
+      if (holds[i]?.taken) return;
       // ⚠️ …and one whose garrison was ground down keeps the place without the reach
-      const emptied = ground.has(at) || ground.has(key);
+      const emptied = !!holds[i] && holds[i].garrisonAuthored > 0 && holds[i].garrison < holds[i].garrisonAuthored;
       add(at, "hold", emptied ? EMPTY_HOLD : ANCHOR_WEIGHT.hold);
     });
     // ⛑ a gate this power holds is a hold anchor of whoever holds it (gatehold.js is the one reader)
@@ -254,7 +253,8 @@ export function stateStamp(character, powers = []) {
   for (const p of powers) {
     heads += headsOfContingents(p?.strength?.contingents || []);
     const st = powerStateOf(character, p?.id) || {};
-    marks += Object.keys(st.holdsTaken || {}).length + Object.keys(st.holdLost || {}).length
+    const o = character?.worldState?.worldDeeds?.[p?.id];
+    marks += (o ? Object.keys(o.holdsTaken || {}).length + Object.keys(o.holdLost || {}).length + (o.broken ? 1 : 0) : 0) + Object.keys(st.holdsTaken || {}).length + Object.keys(st.holdLost || {}).length
       + (st.broken ? 1 : 0) + (st.gateHeld ? 1 : 0) + (Number(st.standing) || 0);
   }
   const holds = Array.isArray(character?.holdings) ? character.holdings : [];

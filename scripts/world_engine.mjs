@@ -34,6 +34,7 @@ const SEATS_FILE = "world/seats/valley.json", files = {};
 if (figuresOn(C.rules)) {
   // ⛔ CCODE-1143 (build (c)): and the powers' day: their verbs, their missions settled and sent by the road, their gatherings. The minds file is the games' too: a mind thinks by a game's key, for whoever is near
   const PW = await import("../engine/powers.js"), PM = await import("../engine/powerminds.js"), { routeBetween } = await import("../engine/journey.js"), hadMinds = read(PM.MINDS_FILE) || { schemaVersion: 1, region: "valley", minds: {} };
+  const { DEEDS_FILE, othersDeeds } = await import("../engine/powerdeeds.js"), deeds = read(DEEDS_FILE);
   let minds = JSON.parse(JSON.stringify(hadMinds.minds || {})); const route = (a, b) => { try { return routeBetween(a, b, C.locations, { rules: C.rules, content: C }); } catch { return null; } };
   const V = await import("../engine/sovereign.js"), hadOff = read(OFFSTAGE_FILE), players = (read(PLAYERS_FILE) || {}).players || {};
   let off = wholeOffstage(hadOff, today - 1), people = shared, seats = read(SEATS_FILE) || { schemaVersion: 1, region: "valley", seats: {} };
@@ -41,7 +42,7 @@ if (figuresOn(C.rules)) {
   for (let day = off.lastDay + 1; day <= today; day++) {
     const pushes = Object.fromEntries(Object.entries(state.arcs).map(([id, a]) => [id, a.pushes])), seen = playersSeen(players, { day, pushes });
     const names = Object.fromEntries(roster.map(f => [f.id, f.name])), actor = worldActor(off, { seen, names, worldArcs: state, day }), w = actor.worldState;
-    w.seatsTaken = { ...(seats.seats || {}) }; w.powerMinds = minds;
+    w.seatsTaken = { ...(seats.seats || {}) }; w.powerMinds = minds; w.worldDeeds = othersDeeds(deeds);   // ⛔ CCODE-1145: and what players have done to the powers
     F.adoptPeople(w, people.people || {}); const ids = () => W.worldRoster(w, C).map(f => f.id); F.adoptFates(w, people.fates || {}, ids(), { by: WORLD });
     const dice = dayDice(day), news = await W.advanceGeneratedOffscreen({ character: actor, content: C, now: ms(day), rng: dice, asWorld: seen });
     if (PW.powersOn(C.rules)) news.push(...PW.powersDay(actor, { content: C, day, route }));

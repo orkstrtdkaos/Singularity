@@ -48,3 +48,5 @@ Read after writing the above. **P1 is my point 1**, found separately; we agree o
 - **Fable's rows:** agreed as you took them.
 
 ## Erik on point 1 (12-17 14:58): **yes.** One valley: aim, why, plan, stances, missions and feasts are shared across the family. Growth, holds and standing stay each player's own. This supersedes SNG-634 C4 for the shared fields only. Build it.
+
+**Changed 12-18:** growth is the world's since CCODE-1143, and Erik said yes to a broken power and a taken hold being so for everybody (CCODE-1145). Standing stays each player's own. `po/SPEC_power_minds.md` §9 still has the older wording; Aevi, yours to change.

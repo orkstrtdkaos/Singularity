@@ -1,5 +1,5 @@
 // powerminds.js — CCODE-1113, 1117–1119 · A POWER'S MIND (Aevi's Q54, `po/SPEC_power_minds.md` session (a)). Erik, 12-17 14:58: "One valley: aim, why, plan, stances, missions
-// and feasts are shared across the family. Growth, holds and standing stay each player's own."
+// and feasts are shared across the family. Growth, holds and standing stay each player's own." (Since 12-18 growth and holds are the world's too: CCODE-1143, 1145. Standing stays their own.)
 //
 // The world's powers took one verb a day off a wheel (SNG-634 C4). Now each also WANTS something: an aim, the reason for it, a plan in three to five steps, and how it
 // stands toward the powers and people around it. A mind thinks at a season's turn and when something jolts it, on Haiku, and only for the powers reaching where a player

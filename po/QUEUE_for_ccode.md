@@ -642,4 +642,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
   - **Build after Erik's one answer** (do they come on their own?): F3 now (a one-line fix); F1 and F2 as SNG-566's unbuilt half.
   - *CCode, 12-17:* **F3 built (CCODE-1122):** `whoComesFor` reads the larger of the registry's relationship and `companionBonds` by the same id, so Marrow reads 10 and comes first. F1 and F2 wait on Erik's answer.
   - **Also ruled by Erik 17:32:** one world, not one family (Q53 and Q54 read that way); and new people should flow in at the rate people leave, measured first.
+  - **Erik 18:00 answered Q60: they come on their own.** "They have minds now… they would even quest and find allies to assist them to get you back… or to seal a foe." Build F1 through the minds (`npc-step`): the rescue is a want they act on, with travel, allies and a quest before the roll. Mirror it for sealing a dead foe. Population balancing is *later*; the normal rate stays while the world is still being generated. Details are in the RESULTS file.
 

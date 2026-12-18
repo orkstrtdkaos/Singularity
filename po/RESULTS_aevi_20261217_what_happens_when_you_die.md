@@ -75,3 +75,12 @@
 
 - **"It's not just one family rule... it's one world."** Read every "one valley for the family" in Q53 and Q54 as one world: every player's game shares the powers' minds, the Fair Hungers and the fates.
 - **"At some point we'll need to turn off the generative spawning, or set the flow of new to equal the flow of those that drop out of existence."** The world's population should stop growing without limit: new people minted at the rate people leave it (die and seal, depart). It needs measuring first: births against deaths per world day, now. That's a spec to come; this records the ruling.
+
+## Erik's answers (18:00)
+
+- **They come on their own: ruled.** "Yes, when you die the people who'd come for you set out on their own... they have minds now and they will do something like that because of how much you meant to them. They would even quest and find allies to assist them to get you back.... or to seal a foe."
+  - So the rescue is the minds' work, not a bare roll on the tick. A person who would come takes it up as a want in their own mind's pass (`npc-step`, minds that act, §11b). They set out, travel, and may quest and recruit allies first, which raises their odds; then `rollRetrieval` at the panel's own odds.
+  - **The mirror:** the same minds can go to *seal* a dead foe, making sure someone stays down, the way a friend goes to bring someone back.
+  - Each of these is news, and in one world every game can see it.
+- **Population: not now.** "New people should flow in at the normal rate right now because we're still generating the world." Balancing new people against people leaving is for later.
+

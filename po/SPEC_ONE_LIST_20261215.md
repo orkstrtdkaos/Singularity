@@ -430,7 +430,7 @@ need ("a quest: seal a villain at the Last Cairn")
 
 **Cost:** one Creator call per need, then one maker call per *new* part (reused parts cost nothing). Haiku everywhere but the quest and ripple plans. The door rows (`singularity:creator`, `singularity:maker-*`) are mine to add when (a) lands.
 
-⬜ **Erik:**
-1. Must every made **skill** wait for your yes before it spreads to other worlds? (Lean [A]: yes. A craft changes what everyone can do; a person doesn't.)
-2. Should made **quests** reach other players' boards, or only the world they were made in? (Lean [A]: everyone's, by one world, with the giver where they live.)
+✅ **Erik ruled both:**
+1. ✅ **[E] Ruled 2026-12-18 07:30: yes.** Every skill the game makes waits for Erik's approval before it spreads.
+2. ✅ **[E] Ruled 2026-12-18 07:30:** made quests are for everyone, *"since that's the point of the game."* They go on every player's board, with the giver where they live.
 

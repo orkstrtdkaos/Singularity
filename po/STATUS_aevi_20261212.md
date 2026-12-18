@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–72; last 2026-12-18 00:49 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–73; last 2026-12-18 02:40 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -71,6 +71,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
+| main (no bump) | PR #58, Session 73: the craft advisor is told what each craft rolls on, and only the eight attributes; the Party tab's counts sit with their own notes; the News in order of day (F435 to F437) | ✅ **Merged, S73**: smoke (4929) and how_it_works (7802 ok) and CI green on the merged tree; looked at headless at 1264 and 390 px. ⬜ The advisor's words, at somebody's next level |
 | main (no bump) | PR #57, Session 72: the craft step at creation says what your sense does, keeps your place and shows the whole wheel; the six shapes in plain words; a stilled aura says so; "out of your pack"; "up early" as a chip; `took` declared (F422, F424 to F426, F428, F429, F431) | ✅ **Merged, S72**: smoke, how_it_works (7802 ok) and CI green on the merged tree, which puts **main green again** (red since 00:23, Maren's own save); looked at headless at 1264, 768 and 390 px. ✅ Served live, 00:49 (read in the files). ⬜ "out of your pack" in play |
 | 2.45.2 | CCODE-1114: how they took it | ✅ S72: Dorrin's record, in her own words, true to the beat |
 | 2.44.6 | CCODE-1104: one sense, chosen at creation | ✅ S72, headless, Quick start: a people with none of its own chooses one of three. Fixed on PR #57: what each does (F424). ⬜ The other two doors; a character played with it |
@@ -79,7 +80,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.45.1 | CCODE-1113: the powers think | ◐ S71: one thought, and its plan reads well (the Halls of Wellspring: "ride out to the Grief House villages and bring the bereaved to the hall"). ❌ `?mind=0` doesn't hold it (P176) |
 | 2.44.0 | CCODE-998: an aura says what it does to this craft | ◐ S71: the line and its numbers are there ✅; its look fixed on PR #56. ✅ S72: stilled from the Company list, the odds move at once (its words when off: F422, fixed). ⬜ "Still it" on a choice; in a fight. U71: helps 0, hurts 16 |
 | 2.43.4 | CCODE-997: the next story rises from the last one's ending | ❌ S71: it came, and it was the last one again (P175) |
-| 2.40.18 | CCODE-972 to 978: P165, P166, P167, P169, P171, P172, P174 | ◐ S72: P167 ✅ in a sentence of its own, ❌ after a question (P178); P166, the pack agrees, the meal feeds nobody (P179). ⬜ P165, P169, P171, P172, P174 |
+| 2.40.18 | CCODE-972 to 978: P165, P166, P167, P169, P171, P172, P174 | ◐ S72: P167 ✅ in a sentence of its own (S73 again), ❌ after a question (P178); P166, the pack agrees, the meal feeds nobody (P179). ◐ S73: P172, the pool had the hands and her own list didn't (F435, on PR #58). ⬜ P165, P169, P171, P174 |
 | 2.40.17 | CCODE-969 to 971: P170, P164, P173, P109 | ◐ S71: food on the card ✅. ⬜ A new hire; a leg eaten. ❌ Maren is still at the ghost landing (waits on A) |
 | 2.41 to 2.47 | The rest of 12-17: people who keep faith, fear you or leave; meeting up; endings earned; finishes; emergencies; auras for others; the sense at creation; readings; missions, gatherings, service; the Fair Hungers; Dread Mantle | ⬜ One row until a run meets them; split it as each is seen. Solo can meet: the sense at creation (a test character), meeting up by letter, an earned ending, a gathering at the Halls |
 | main (no bump) | PR #55: the news of a time away stays till it's read; unticked boxes on the road card; the phone's craft list keeps the keyboard's place; "cannot:" lines readable (F389) | ✅ Merged, S66: the whole suite and CI green on the merged tree (with 2.40.9); looked at headless at 1264 and 390 px. ◐ S67, live: the dark tick boxes ✅; ⬜ the news staying after a tick |
@@ -97,7 +98,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.39.59, 2.39.60 | CCODE-937, 938: a cut-off telling keeps its words; the character is "you" | ◐ S66: five tellings, "you" throughout ✅. ⬜ No cut-off telling came |
 | 2.39.56 | CCODE-934: a partial "partly succeeds"; no two crafts share a name | ◐ S66: The Long Watch on her sheet ✅. ⬜ No partial came |
 | 2.39.54 | CCODE-932: a road takes only who goes (P157) | ✅ **S66, live:** a tick each, "stays here, and is still of your company", and the days, horses and food follow. ⬜ A fresh no, unticked by itself; ⬜ whoever stays, met again |
-| 2.39.52 | CCODE-928, 929: the 5.5 models by name; answered questions come off a place's list (P160) | ◐ S66: the models ✅ (the world's tick is answered by Opus 5.5, see B). ⬜ The place's card not opened |
+| 2.39.52 | CCODE-928, 929: the 5.5 models by name; answered questions come off a place's list (P160) | ◐ S66: the models ✅ (the world's tick is answered by Opus 5.5, see B). ◐ S73: the card opens from the header and lists no questions; hers is the ghost landing, so it can't be judged |
 | 2.39.57 | **The scene-order prompt (CCODE-935).** The telling's cached prompt is now a copy of the scene's first beat; what changed since is in a "SINCE THIS SCENE BEGAN" block that wins. Check on a real telling: after a payment, an item used or someone moving mid-scene, does the telling use the NEW purse, pack and situation, never the frozen ones? Look for any line that tells an old amount or a person where they no longer are. Also: on the models page, the playtest's later tellings should write well under 3,000 tokens each (cache alarm) | ✅ **S66, live (2.40.8), five beats:** the first telling wrote 85,911 to the cache, the next four **0**, over a payment, people moving, two places and a reopening; no old place, person or purse told. The purse figure was right; the same wage was still paid twice (**F387 → P162**), because the purse says how much and not what for. Simulator, 12-16 18:3x: five beats with a payment, an item and people moving, **no cached block rewritten on any beat**; the plain part ~15,000 characters a beat against ~45,000 before. A real model hasn't seen it yet |
 | 2.39.58 | **The third try reads the cache; pictures off asks for no picture (CCODE-936).** With pictures off, no portrait or kept picture should load (watch the page's network: no singularity-art requests). A telling that fails twice should still arrive | ⬜ Not checked: the runs play with kept pictures shown (`art=static`), not off; no telling failed in S66 |
 | 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Session 26: "✦ Long Reach · 4 energy" charged "Long Reach, standard 4". Session 25: "Do It — Land Knowledge, Standard, 4 Energy" charged 4. Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5". Session 22: "✦ Way-Sense · 3 energy" charged standard 3, "· conserve, 2 energy" charged conserve 2. Session 24: Way-Sense standard 3 and "✦ Road Ahead · 3 energy" charged 3, both right |
@@ -379,6 +380,13 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P119 / F313 (Session 53): "You rolled 100 — FAILURE (partial)".** Proposed: "a partial: past the line, but close". Succeeds and Fails are your words, so it's yours to say.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 73 (2.47.2, Maren); details in the log, rows P182 to P185. P182 comes first, before P175: it rewrites people on every load.**
+- **P182 / F432 (P1; people):** two sisters made one, because one was first met as "Merrin Tallow's sister". Merrin's whole story is on Dorrin's page. Both the rule and Maren's save need putting right; no ruling needed.
+- **P183 / F433 (P2; rest):** a night slept in the story is paid by the GM and again by the game, and the line says the smaller half.
+- **P184 / F434 (P3; Still to come):** an account of the night stands as a promise to a horse.
+- **P185 / F438 (P3; words):** "and 1 others".
+- **P162, P179:** each seen again (two loaves paid for out of an empty purse; a loaf that feeds nobody).
 
 **From Session 72 (2.47.2, Maren); details in the log, rows P178 to P181. P175 still comes first.**
 - **P178 / F423 (P2; time):** an hour named after a question in the same act is lost ("ask if… then mend until the light goes").

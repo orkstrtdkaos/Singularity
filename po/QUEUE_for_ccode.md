@@ -658,4 +658,11 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
     - **Redraws:** Corvane, the Cornerstone (more notable), the Unbodied (a ghost), and the Slow Green (a noble Ent of the Unbought Court, with moss).
     - **Pending Erik's sex calls:** the Two Who Are One (a complete redo) and the Undecided.
     - All of it is in `redraw_words.json`.
+  - **Erik 20:48:**
+    - **The Undecided** is sexless and called *it* (`sex: none`, `it/its`).
+    - **The Slow Green** is a man.
+    - **The Two Who Are One** are a man and a woman, a couple who act as one. They keep they/them because they're two people; the look is redone.
+    - **The Unbodied is a woman** (Syntha), and the ghost look follows.
+    - ⚠️ **An Ent's `gear` gets no "Wearing"/"Holding" clause** in the proposed words (heartwood plate and maul-limbs aren't clothes or tools).
+    - All redraw words are final in `redraw_words.json`.
 

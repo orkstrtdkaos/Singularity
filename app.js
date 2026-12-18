@@ -24746,6 +24746,21 @@ function islandLine(abilityId) {
 }
 
 /** THE WORLD'S MAP (§27.5): every craft, no character, from the Library. The same island, with the "world" lens and no Learn. */
+/** [Aevi] 2026-12-17, at Erik's word ("please put this into the game replacing the current energy prototype"). The skill glass is one built page,
+ *  `skill_glass.html` (source and build: po/ref/skill_glass/). It is shown in a frame and handed the character at the table: what they hold, and
+ *  what `canLearnAbility` says they can learn now (the wheel's `reachable`, the one gate). With no character it opens on its own stand-in.
+ *  ⚠ NOT YET REVIEWED: Q61. The older map (`renderEnergyMapWorld`) and its checks are untouched and still reachable from the Library. */
+function renderSkillGlass(back = () => renderLibrary()) {
+  chrome(`<div class="screen screen-ground">
+    <iframe id="skill-glass" src="skill_glass.html" title="The world in a glass" style="width:100%; height:calc(100vh - 150px); min-height:520px; border:0; border-radius:12px; background:#05060d"></iframe>
+    <button class="btn secondary" id="glass-back" style="margin-top:10px">Back</button>
+  </div>`);
+  const fr = document.getElementById("skill-glass");
+  fr.addEventListener("load", () => { if (!character) return;
+    try { const m = buildWheelModel(character); fr.contentWindow.postMessage({ type: "glass:character", name: character.name, mine: m.nodes.filter(n => n.owned).map(n => n.id), next: m.nodes.filter(n => n.reachable && !n.owned).map(n => n.id) }, location.origin); }
+    catch (e) { console.warn("skill glass: the character was not handed over", e); } });
+  document.getElementById("glass-back").onclick = back;
+}
 function renderEnergyMapWorld(back = () => renderLibrary()) {
   const cat = CONTENT.abilities || {};
   if (!CONTENT.traditionIndex || !islandCfg().traditions) { back(); return; }
@@ -31134,13 +31149,15 @@ async function renderLibrary(catIdx = 0, entryId = null) {
       : entry.kind === "md" ? libMdToHtml(data) : loreToHtml(data, 0); }
   chrome(`<div class="screen screen-ground">
     <h2>📖 The Library <span class="hint" style="text-transform:none">— the world's guide, open to read</span></h2>
-    ${CONTENT.rules?.energyMap?.traditions ? `<button class="btn secondary lib-energy" id="lib-energy" title="Every craft in the world, set where its energy lives">✦ The energy map</button>` : ""}
+    <button class="btn secondary lib-energy" id="lib-glass" title="Every people's crafts, people and places, on the island they come from">✦ The world in a glass</button>
+    ${CONTENT.rules?.energyMap?.traditions ? `<button class="btn secondary lib-energy" id="lib-energy" title="Every craft in the world, set where its energy lives">✦ The older energy map</button>` : ""}
     <div class="library-cats">${LIBRARY_INDEX.map((c, i) => `<button class="lib-cat ${i === catIdx ? "on" : ""}" aria-pressed="${i === catIdx}" data-libcat="${i}">${esc(c.cat)}</button>`).join("")}</div>
     <div class="library-entries">${cat.entries.map(e => `<button class="lib-entry ${e.id === entry.id ? "on" : ""}" aria-pressed="${e.id === entry.id}" data-libentry="${esc(e.id)}">${esc(e.label)}</button>`).join("")}</div>
     <div class="library-body"><h3 class="lore-title">${esc(entry.label)}</h3>${body}</div>
     <button class="btn secondary" id="lib-back" style="margin-top:14px">Back</button>
   </div>`);
   for (const b of app.querySelectorAll("[data-libcat]")) b.onclick = () => renderLibrary(+b.dataset.libcat, null);
+  const libGlass = document.getElementById("lib-glass"); if (libGlass) libGlass.onclick = () => renderSkillGlass(() => renderLibrary(catIdx, entryId));   // [Aevi] 12-17, Erik: "put this into the game replacing the current energy prototype"
   const libEnergy = document.getElementById("lib-energy"); if (libEnergy) libEnergy.onclick = () => renderEnergyMapWorld(() => renderLibrary(catIdx, entryId));   // CCODE-850
   for (const b of app.querySelectorAll("[data-libentry]")) b.onclick = () => renderLibrary(catIdx, b.dataset.libentry);
   document.getElementById("lib-back").onclick = () => { if (character) renderPlay(character.activeScene?.lastTurn || null, {}); else renderRoster(); };

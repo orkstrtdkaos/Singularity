@@ -28,6 +28,27 @@ Told Erik: 2026-12-17 07:5x, in chat (this order). Each item's own entry carries
 
 ## ⛔ OPEN
 
+### Q61 · 🔮 2026-12-17 · THE SKILL GLASS IS IN THE GAME, FROM THE LIBRARY (Erik, 22:00). CODE BY AEVI, NOT YET REVIEWED
+
+Told Erik: 2026-12-17, in chat, what it does and what it does not do yet.
+Review: pending
+
+Erik, 22:00: "please put this into the game replacing the current energy prototype." [E]
+
+**What I did [A].** Three small things, all mine, none checked by anyone but me:
+1. `skill_glass.html` at the repo root. It is the prototype as built (`python3 po/ref/skill_glass/build.py` now writes it beside the `po/ref` copy). About 5.7 MB, because the pictures are inside it.
+2. `app.js`: a new `renderSkillGlass(back)` just above `renderEnergyMapWorld`. It shows the page in a frame and, once it has loaded, posts the character at the table to it: the crafts they hold (`buildWheelModel(character)` nodes with `owned`) and the crafts they can learn now (`reachable`, which is `canLearnAbility`, the one gate). Same-origin `postMessage`; the page ignores messages from any other origin.
+3. `app.js` Library: a first button "✦ The world in a glass" (`#lib-glass`). The old button is still there, renamed "✦ The older energy map". I did not remove the old map: `energy_map.json`, `craftFig`, the creation island and the checks in §535 and §541 all lean on it, and taking it out is engine work that should be yours.
+
+**What I checked.** `node --check` on both; `import_integrity`, `plain_words`, `smoke`, `parse_probe` pass. In headless Chrome on localhost: a new player, the Library, the new button, the glass drawing in its frame, Back returning to the Library, no page errors. The handover posted by hand to the page: it took the name, kept the two real craft ids, dropped a made-up one, and kept an owned craft out of "can learn". **Not checked:** the handover from the game with a real character (the test player had none); a phone; `how_it_works` (it runs out of memory here; CI is its check).
+
+**For you to weigh.**
+- Is a frame the right way in, or should the glass be a module drawn from `CONTENT`? The page carries its own copy of crafts, people and places from the day it was built, so it goes stale until someone runs the build. A suite check that the built page matches the content would catch that.
+- The 5.7 MB page. Pictures by address from the art service would shrink it; I left them inside so it works with no network.
+- Whether to retire the older map, and what §535 and §541 should then assert.
+- No version bump and no changeset from me; say if this needs one.
+- Still stand-ins inside the glass: mysteries found (always none), every arc advancing, the plan-to-learn list kept in the browser and not in the save. Buying a craft from the glass is not built.
+
 ### Q60 · 🖼 2026-12-17 · A PERSON'S FIRST PORTRAIT IS NOT TOLD THEIR SEX OR THEIR DRESS (a finding; not a spec)
 
 Told Erik: 2026-12-17, in chat. He saw many of today's portraits with the wrong sex and asked whether the words left it out or the records don't have it; and he called "storeys" a shocking spelling error and wants American spelling.

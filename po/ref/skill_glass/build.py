@@ -61,16 +61,18 @@ for t in out["traditions"]:
         if sp: f["name"] = cl(sp.get("name")) if "no town" in f["name"] else f["name"]; f["one"] = cl(sp.get("oneLine")); f["trade"] = cl(sp.get("theTrade")); f["say"] = f.get("say") or cl(sp.get("oneLine"))
 # the places where more than one pole runs hot ("the jewels" of the pole-intensity model), each put on the plate of every pole that is hot there
 AX = [("death","life"),("chaos","order"),("dark","light"),("violence","peace"),("body","mind"),("mechanical","spiritual"),("emotional","logical"),("falsehood","truth"),("demonic","angelic"),("concrete","abstract"),("space","time"),("destruction","creation")]
-seatIds = set(seatOf.values())
+seatIds = set(seatOf.values()); bear = {t["id"]: t["bearing"] for t in d["traditions"]}
 for t in out["traditions"]: t["jewels"] = []
 for l in locs.values():
-    pi = l.get("poleIntensity")
-    if not isinstance(pi, dict) or l.get("id") in seatIds or l.get("parentId") in seatIds: continue
+    pi = l.get("poleIntensity"); wp = l.get("worldPos") or {}
+    if not isinstance(pi, dict) or l.get("id") in seatIds or l.get("parentId") in seatIds or not wp.get("colatitude"): continue   # a place at the Crossing itself belongs to the Crossing
     hot = sorted([(pl, v) for pl, v in pi.items() if v >= .6 and pole2t.get(pl)], key=lambda q: -q[1]); both = next(((a2, b2) for a2, b2 in AX if pi.get(a2, 0) >= .5 and pi.get(b2, 0) >= .5), None)
     if both: hot = sorted([(pl, v) for pl, v in pi.items() if v >= .5 and pole2t.get(pl)], key=lambda q: -q[1])
     if len(hot) < 2: continue
-    j = {"n": l.get("name"), "say": first(l.get("descriptionSeed")), "poles": [[pl, v, pole2t[pl]] for pl, v in hot[:4]], "both": list(both) if both else None}
-    for pl, v in hot[:4]: next(t for t in out["traditions"] if t["id"] == pole2t[pl])["jewels"].append(j | {"at": v})
+    # it stands where it IS: on the plate whose bearing is nearest its own, as far out as its own distance from the Crossing, off the walk by its own angle
+    diff = lambda tid: ((wp.get("longitude", 0) - bear[tid] + 180) % 360) - 180
+    tid = min(bear, key=lambda k2: abs(diff(k2)))
+    next(t for t in out["traditions"] if t["id"] == tid)["jewels"].append({"n": l.get("name"), "say": first(l.get("descriptionSeed")), "poles": [[pl, v, pole2t[pl]] for pl, v in hot[:4]], "both": list(both) if both else None, "at": wp["colatitude"] / 90, "lat": diff(tid) * 3.14159265 / 180})
 out["fams"] = [[fam, [(vb if isinstance(vb, str) else vb.get("verb")) for vb in (vs if isinstance(vs, list) else vs.get("verbs", []))]] for fam, vs in (json.load(open(os.path.join(root, "content/packs/core/rules/function_vocabulary.json"))).get("families") or {}).items()]
 out["valley"] = first(json.load(open(os.path.join(root, "content/packs/valley/lore/the_twelve_reaches.json"))).get("the_valley_placement"))
 # every written person: the 66 great figures and the 155 people in the valley's npc files, each on their own people's plate

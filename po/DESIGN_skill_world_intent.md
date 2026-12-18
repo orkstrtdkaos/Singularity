@@ -389,3 +389,21 @@ My lean: the first, with the second for backdrops, drawn by the graphics card. T
 - **Suggestions.** Click in the search box: on a plate it offers the acts that people's crafts can do, in the world view every act, narrowing as you type, with matching craft names under them. Choosing an act on a plate lights the crafts that do it; in the world view it opens the list across every people.
 - **[E] Painted cut-outs** are the way to make scenery real "for now".
 
+---
+
+## 20. Erik on prototype 12, and prototype 13 [A, 12-17]
+
+**[E] 12-17 20:01:** "the skill view looks good. it should center above for best view. the people view could bring the two sides closer to the middle with the line dividing them. those who aren't clearly good or evil can be in the middle. In the people view the waygate and jewels need to be hidden still. we have some confusing labels... neither means neither hero nor villain, but hero is a tier as well... we should have the opposite of villain be something else and change the Heroes tier to Heroic. The two who are one need to show a man and a woman. show them entwined. the jewel locations aren't in the right places sometimes. put a giant hourglass at the end of the hourkeepers pole. the cogitants fill whole walls and halls. their lane needs a lot of work. it should have the cogitarium near the end. Proceed with the fleshing out of the rest of the poles."
+
+- **Crafts only looks straight down.** Choosing it flies the camera above the plate, seat at the top, lanes running up the screen. Leaving it flies back to the side.
+- **People only: one line down the middle.** Champions stand close on one side of it, villains close on the other, and those on neither side stand on the line. The three are named at the gate end.
+- **Words.** The standings are Notable, Heroic, Epic, Legendary, Mythic. The sides are champion and villain; "neither" reads "on neither side". "Champion" is my word for the files' `hero`; Erik to say if he wants another.
+- **Hidden in the people view:** the waygate and the jewels. The waygate is hidden in the crafts view too, where its name ran into the lane names.
+- **The Two Who Are One** are a man and a woman wound round each other, in two colours, where the other epics have a Crest.
+- **Jewels stand where they are.** Each place has its own position in the files: a bearing and a distance from the Crossing. A jewel now stands on the one plate whose bearing is nearest its own, as far out as it really is, and off the walk by its real angle. Before, I had put each on every plate whose pole ran hot there, at a distance read from the heat. Places at the Crossing itself are left to the Crossing. Nine are shown.
+- **A giant hourglass** stands past the Hourkeepers' seat, sand running.
+- **The Cogitants, rebuilt.** Walls of working run down both sides of the walk, twelve panels a side, each full of lines. Four halls span the walk with a word on each lintel. The floor is chalked with figures. People stand writing at the walls, some up ladders. Thought-halls drift overhead. The Cogitarium stands near the end: three terraces of columns under a dome with a cold light going up out of it, its walls written on.
+- **A named landmark for eight more peoples:** the bath-temple (Somatics), the half-built hall (Churnfolk), the grief-hall (Threnodists), the masquerade (Veilwrights), the open court (Verists), the Maw (Abyssal Choir), the counting-house (Masons), the peak (Numinous). Three of those names are from the peoples' own briefs (the Maw, the half-built hall, the peak); the other five are mine (examples).
+
+**Where the scenes stand:** Seraphic, Ashwardens, Rootkin, Enginewrights, Umbrals, Marchers have the fullest. Cogitants now with them. Blazeborn, Stillhold and the fifteen from prototype 9 have four or five kinds of thing each; eight of those gained a landmark this round. Still to come for each: a hidden or second side where the lore gives one, its own weather, and its named places.
+

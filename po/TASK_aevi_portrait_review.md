@@ -28,3 +28,8 @@ Also his, same message: "so many images got the sex of the subject wrong"; "a lo
 3. Write the words to use. Decide what a first portrait should always be told: sex, dress from gear and people, age where written.
 4. **Test on a handful before any batch.** Erik asked for that in so many words.
 5. Tell Erik what you'd change in `sheetWords`, for CCode to review (his 12-16 rule).
+
+## Added 12-17 20:01, from Erik
+
+"The two who are one need to show a man and a woman. show them entwined." The record (`the_two_who_are_one`, Threnodist epic) says "they" and "two slender singers moving as one… shoulder to shoulder". Nothing in it says a man and a woman, or entwined. The record wants that line before its portrait is redrawn.
+

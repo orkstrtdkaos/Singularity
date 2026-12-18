@@ -8,25 +8,101 @@
         "warden-coll": "wary",
         "broker_sain": "wary"
       },
-      "plan": [],
+      "plan": [
+        {
+          "do": "Watch the new arrivals at the Crossing and learn who carries coin.",
+          "verb": "inform"
+        },
+        {
+          "do": "Lift purses and small goods from the crowds around the Hundred Markets.",
+          "verb": "steal"
+        },
+        {
+          "do": "Move the loot through Dusklow and Lowmarket fences.",
+          "verb": "fence"
+        },
+        {
+          "do": "Bring the new holders under its tenth, or threaten their walls.",
+          "verb": "extort"
+        }
+      ],
       "step": 0,
-      "aim": null,
+      "aim": "Quietly take a tenth of the new wealth settling near the Crossing, through a storeroom and a blind eye.",
       "jolts": [],
-      "claim": {
-        "by": "char-msgpisca",
-        "at": "2026-12-18T18:09:40.820Z"
+      "why": "It feeds on the Hundred Markets and any fresh money, so it works to be the count under every count.",
+      "arc": "arc_the_widening",
+      "wantsFromYouNow": "A storeroom at your post and a blind eye, for a tenth of whatever passes through it.",
+      "season": "late-spring",
+      "thought": {
+        "at": "2026-12-18T18:09:44.451Z",
+        "day": 171,
+        "by": "char-msgpisca"
       }
     },
     "power_council_of_mavens": {
       "stances": {},
-      "plan": [],
+      "plan": [
+        {
+          "do": "Open the benches to every tradition's voice and hear claims in full.",
+          "verb": "inform"
+        },
+        {
+          "do": "Weigh each crown, hold and debt against the proof brought before the Mavens.",
+          "verb": "protect"
+        },
+        {
+          "do": "Post the recognised claims along the roads so they are believed beyond the Crossing.",
+          "verb": "inform"
+        },
+        {
+          "do": "Watch the houses for voices listening for the Hollow Court and turn them away.",
+          "verb": "patrol"
+        }
+      ],
       "step": 0,
-      "aim": null,
+      "aim": "Keep the Crossing the place every claim is weighed, so its recognition stays the currency of trust.",
       "jolts": [],
-      "claim": {
-        "by": "char-msgpisca",
-        "at": "2026-12-18T18:09:40.820Z"
-      }
+      "why": "Its recognition only means something while every tradition still brings claims to its benches, and refusals keep the weighing honest.",
+      "arc": "arc_the_long_petition",
+      "wantsFromYouNow": "A claim you can weigh: proof of what you hold and how you came by it, said openly, and patience while they decide.",
+      "hosting": "a court day",
+      "season": "late-spring",
+      "thought": {
+        "at": "2026-12-18T18:09:46.851Z",
+        "day": 171,
+        "by": "char-msgpisca"
+      },
+      "gatherings": [
+        {
+          "id": "g-power_council_of_mavens-174",
+          "powerId": "power_council_of_mavens",
+          "what": "a court day",
+          "at": "the_crossing",
+          "day": 174,
+          "season": "late-spring",
+          "guests": [
+            {
+              "id": "the_nine_year_master",
+              "name": "The Nine-Year Master",
+              "kind": "legend",
+              "why": "neither who lives in its reach"
+            },
+            {
+              "id": "the_undefeated",
+              "name": "Saehara the Undefeated",
+              "kind": "legend",
+              "why": "hero who lives in its reach"
+            },
+            {
+              "id": "master_quell",
+              "name": "Master Quell",
+              "kind": "person",
+              "why": "a lovely regular at its table"
+            }
+          ],
+          "leftOff": []
+        }
+      ]
     },
     "power_table_of_kept_terms": {
       "stances": {},
@@ -130,5 +206,5 @@
       ]
     }
   },
-  "lastTick": "2026-12-18T18:09:40.820Z"
+  "lastTick": "2026-12-18T18:09:47.031Z"
 }

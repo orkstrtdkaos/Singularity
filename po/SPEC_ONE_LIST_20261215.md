@@ -275,6 +275,13 @@ Found while building the skill-map prototype (`po/ref/crossing_skill_map/README.
 
 Each case reports when the depth changes, the seal day, and the share brought back by a party that has to gather first. It's the case where the singing is the difference between back and sealed.
 
+**✅ A spoken promise reaches one rung deeper** (Erik ruled 2026-12-18 10:27, *"I concur"*, on Aevi's reading of the live odds).
+- **Measured:** at the deep dark, a rank-3 stranger rolls 32%. A rank-1 caller who promised aloud to come, at bond 8, can't try at all: `canReach` says *"your craft and what you were to them together fall 1 short"*. A pledge raises the odds (+10) but never extends the reach.
+- **The rule:** in `canReach`, `pledged` adds one rung to the reach, the same way `bondRungs` does, still capped at the deep dark. A sworn friend can always at least try. The odds stay as built, so the try at depth is still poor.
+- **Not changed:** rank and love stay about even on each roll; that's right, because they're different jobs (Erik agreed). Love's advantage comes from the count and the clock: more people come, the vigil keeps you in reach, and a group gathers a skilled hand. §8 already builds those.
+- **The tests:** at the deep dark, rank 1, bond 8, pledged → can reach, and the odds are shown and rolled. Unpledged → still one rung short.
+- **Session (a),** one line in `canReach` plus the test.
+
 **Two quests to test it in play** (Erik 2026-12-18 06:58: *"a couple quests that 1 have you try to resurrect a friend or ally, and 2 have you go on a mission to seal a bad guy... both need guarding"*), written by Aevi in `content/packs/valley/quests/`:
 - **`before_the_salt`.** Ivo Hesketh, a road-warden, was killed by paid men. You keep his body or sing his name, find a Caller-Back who can reach him, and guard the rite against the killers who come to salt him. The calling is the engine's roll.
 - **`the_salt_for_the_tithe_lord`.** Sorrel Gaunt, a dead tyrant, is held open by his followers' singing while Dellow the Fetcher comes to call him back. You break the hold, take the body to the Last Cairn, and guard the sealing against them. Whoever gets there first acts first.
